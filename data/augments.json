@@ -1,0 +1,3607 @@
+[
+  {
+    "id": "vaelis_pulse_aegis",
+    "name": "Aegis Resonance",
+    "description": "At the start of each Clash Pulse, grant 8 Shield and 15 Mana to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "pylon_pulse_shield",
+    "name": "Hardlight Bastion",
+    "description": "At the start of each Clash Pulse, grant 12 Shield to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relay_pulse_mana",
+    "name": "Astral Conduit",
+    "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 25,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_hardlight_link",
+    "name": "Hardlight Link",
+    "description": "Whenever the augmented unit casts its ability, grant 15 Shield to adjacent allies.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_shield_reflect",
+    "name": "Shield Reflect",
+    "description": "Whenever the augmented unit gains Shield, deal 10 Flux damage to adjacent enemies.",
+    "eventKind": "ShieldGained",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_overclock_protocol",
+    "name": "Overclock Protocol",
+    "description": "Whenever an allied unit casts an ability, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Overload",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_blight_capacitor",
+    "name": "Blight Capacitor",
+    "description": "Whenever an allied unit dies, deal 6 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_vanguard_core",
+    "name": "Vanguard Core Trigger",
+    "description": "At the start of each Clash Pulse, grant 6 Shield to allies within radius 2 of your Commander.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_cluster",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 2,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_astral_capacitor",
+    "name": "Astral Capacitor Trigger",
+    "description": "Whenever an allied unit casts an ability, grant 10 Mana to allies adjacent to your Commander.",
+    "eventKind": "AbilityCast",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_void_reaper",
+    "name": "Void Reaper Trigger",
+    "description": "Whenever any unit dies, deal 8 Flux damage to the lowest-HP enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "ossuary_pulse_blight",
+    "name": "Abyssal Spore Miasma",
+    "description": "At the start of each Clash Pulse, apply 2 Blight to all living enemies and heal your Commander for 2 HP.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "heal_commander",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "soul_furnace_death_trigger",
+    "name": "Spore Bloom Ignition",
+    "description": "Whenever an allied unit dies, grant 8 Shield to adjacent allies and deal 4 Flux damage with 1 Blight to the lowest-HP enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_volatile_death",
+    "name": "Volatile Core",
+    "description": "When the augmented unit dies, deal 20 Flux damage and apply 2 Plasma Burn to adjacent enemies.",
+    "eventKind": "UnitDied",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 20,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_blight_on_attack",
+    "name": "Blighted Edge",
+    "description": "Whenever the augmented unit executes an attack, apply 2 Blight to the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_sanguine_harvest",
+    "name": "Bio-Siphon",
+    "description": "Whenever an allied unit dies, heal all living allies for 6 HP.",
+    "eventKind": "UnitDied",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "heal_all_allies",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_necrotic_surge",
+    "name": "Mycelial Bloom",
+    "description": "Whenever an allied unit deploys, deal 4 Flux damage and apply 2 Blight to the lowest-HP enemy.",
+    "eventKind": "UnitDeployed",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_ossuary_sigil",
+    "name": "Symbiont Core Trigger",
+    "description": "Whenever an allied unit dies, deal 5 Flux damage and apply 1 Blight to the lowest-HP enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_chrono_prism",
+    "name": "Chrono Prism Trigger",
+    "description": "At the start of each Clash Pulse, apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to your Commander.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Stasis",
+        "statusStacks": 3,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_blood_furnace",
+    "name": "Nectar Conduit Trigger",
+    "description": "Whenever any unit dies, heal your Commander for 2 HP.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "heal_commander",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_plasma_inductor",
+    "name": "Plasma Inductor Trigger",
+    "description": "Whenever an allied unit casts an ability, deal 6 Flux damage and apply 2 Plasma Burn to the lowest-HP enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_aegis_overdrive",
+    "name": "Aegis Overdrive Trigger",
+    "description": "Whenever an allied unit gains Shield, deal 5 Flux damage to the lowest-HP enemy.",
+    "eventKind": "ShieldGained",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_nanite_hive",
+    "name": "Nanite Hive Trigger",
+    "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer near your Commander.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "summon_unit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": "bone_drone",
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_blight_reactor",
+    "name": "Blight Reactor",
+    "description": "Whenever the equipped unit executes an attack, apply 2 Blight to the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_energy_harvester",
+    "name": "Energy Harvester Rig",
+    "description": "Whenever the equipped unit casts its ability, bank 1 Energy for the next Command Phase.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_phase_cloak",
+    "name": "Phase Cloak",
+    "description": "Whenever the equipped unit executes an attack, grant 8 Shield to self.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_stasis_emitter",
+    "name": "Stasis Emitter",
+    "description": "Whenever the equipped unit executes an attack, apply 2 Stasis to the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Stasis",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_seraphina_radiance",
+    "name": "Solar Radiance",
+    "description": "At the start of each Clash Pulse, grant 14 Shield to allied units within radius 2.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self_cluster",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 2,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_vex9_phantom_harvest",
+    "name": "Phantom Harvest",
+    "description": "Whenever VEX-9 casts Rift Guillotine, bank 1 Energy and grant 10 Shield to self.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_morthos_necropolis",
+    "name": "Reef Sovereign Surge",
+    "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer and apply 2 Blight to all living enemies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "summon_unit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": "bone_drone",
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_chronos4_dilation",
+    "name": "Temporal Dilation",
+    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 12 Mana to all allied units.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Stasis",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_all_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_aether_extractor_pulse",
+    "name": "Aether Extraction",
+    "description": "At the start of each Clash Pulse, grant 15 Mana to adjacent allied units.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_flux_siphon_cast",
+    "name": "Flux Recovery",
+    "description": "Whenever Flux Siphon casts Siphon Overload, bank 1 Energy for the next Command Phase.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_void_leech_cast",
+    "name": "Abyssal Essence",
+    "description": "Whenever Abyssal Siphon casts Bio-Drain, bank 1 Energy and heal your Commander for 4 HP.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "heal_commander",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_aether_conduit",
+    "name": "Aether Conduit",
+    "description": "Whenever the augmented unit casts its ability, bank 1 Energy for the next Command Phase.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_scavengers_mark",
+    "name": "Scavenger's Mark",
+    "description": "Whenever the augmented unit executes an attack, grant 8 Mana to adjacent allies and apply 1 Overload to the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Overload",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "vexia_pulse_chrono",
+    "name": "Chrono-Weaver Pulse",
+    "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 10 Mana to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Stasis",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_chronos_pendulum",
+    "name": "Chronos Pendulum Trigger",
+    "description": "Whenever any unit dies, grant 15 Mana to allies adjacent to your Commander, deal 5 Flux damage, and apply 2 Rift Bleed to the lowest-HP enemy.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "RiftBleed",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "obelisk_pulse_reap",
+    "name": "Rift Reaping",
+    "description": "At the start of each Clash Pulse, deal 7 Flux damage and apply 2 Rift Bleed to the lowest-HP enemy.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "RiftBleed",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_chrono_reaper_edge",
+    "name": "Chrono-Reaper Edge",
+    "description": "Whenever the augmented unit executes an attack, apply 2 Rift Bleed and 1 Stasis to the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "RiftBleed",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Stasis",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "ion_amplifier_pulse_buff",
+    "name": "Ion Overdrive",
+    "description": "At the start of each Clash Pulse, grant adjacent allies +3 Attack and +4 Flux.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 3,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 4,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "venom_totem_pulse_blight",
+    "name": "Mire Pulse",
+    "description": "At the start of each Clash Pulse, deal 4 Flux damage and apply 2 Blight to all living enemies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_all_enemies",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "nyx0_kill_tempo",
+    "name": "Chrono Tempo",
+    "description": "Whenever NYX-0 casts an ability, gain 20 Shield and bank 1 Energy for the next Command Phase.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 20,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "gauss_turret_pulse_volley",
+    "name": "Gauss Volley",
+    "description": "At the start of each Clash Pulse, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Overload",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_kinetic_core",
+    "name": "Kinetic Core",
+    "description": "Whenever the augmented unit executes an attack, it gains 5 Shield and grants 6 Mana to adjacent allies.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_plasma_capacitors",
+    "name": "Plasma Capacitors",
+    "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies, and grant +4 Flux.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 18,
+        "fluxScaling": 0.4,
+        "radius": 1,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 3,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_target_ally_stats",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 4,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_venom_glands",
+    "name": "Venom Glands",
+    "description": "Whenever the augmented unit executes an attack, apply 2 Blight to the target and heal your Commander for 2 HP.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "heal_commander",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_spore_reincarnation",
+    "name": "Spore Reincarnation",
+    "description": "Whenever an allied unit dies, summon a Spore Skitterer and grant all allies +2 Attack.",
+    "eventKind": "UnitDied",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "summon_unit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": "bone_drone",
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_all_allies_attack",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_chrono_capacitor",
+    "name": "Chrono Capacitor",
+    "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies and +0.12 Haste to the augmented unit.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 25,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_target_ally_haste",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_execution_matrix",
+    "name": "Execution Matrix",
+    "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and apply 3 Rift Bleed to the lowest-HP enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 18,
+        "fluxScaling": 0.4,
+        "radius": 0,
+        "range": 0,
+        "status": "RiftBleed",
+        "statusStacks": 3,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_phase_reactor",
+    "name": "Phase Reactor",
+    "description": "Whenever the augmented unit executes an attack, siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "siphon_mana_to_adjacent",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_tactical_uplink",
+    "name": "Tactical Uplink",
+    "description": "Whenever the augmented unit casts an ability, draw 1 card and bank 1 Energy for the next Command Phase.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "draw_cards_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "bank_energy_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_aegis_plating",
+    "name": "Aegis Plating",
+    "description": "At the start of each Clash Pulse, the augmented unit gains 20 Shield and +2 Armor.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 20,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_target_ally_stats",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 2,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_vampiric_siphon",
+    "name": "Vampiric Siphon",
+    "description": "Whenever the augmented unit executes an attack, deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "heal_commander",
+        "amount": 3,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_bulwark_bastion",
+    "name": "Tier II: Bulwark Bastion",
+    "description": "At the start of each Clash Pulse, gain 22 Shield and +1 Armor.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 22,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_target_ally_stats",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_vanguard_cleave",
+    "name": "Tier II: Vanguard Cleave",
+    "description": "Whenever this unit executes an attack, deal 8 Flux damage to adjacent enemies.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_skirmisher_volley",
+    "name": "Tier II: Skirmisher Volley",
+    "description": "Whenever this unit casts its ability, grant 18 Mana to adjacent allies.",
+    "eventKind": "AbilityCast",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 18,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_stalker_ambush",
+    "name": "Tier II: Stalker Ambush",
+    "description": "Whenever this unit executes an attack, apply 2 Rift Bleed to the target and gain 6 Shield.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "RiftBleed",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_swarm_brood",
+    "name": "Tier II: Swarm Brood Burst",
+    "description": "When this unit dies, deal 12 Flux damage to adjacent enemies.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier2_banner_overdrive",
+    "name": "Tier II: Banner Overdrive",
+    "description": "At the start of each Clash Pulse, grant 12 Shield and +2 Attack to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "tier3_apex_surge",
+    "name": "Tier III: Apex Surge",
+    "description": "At the start of each Clash Pulse, gain 18 Shield and grant 15 Mana to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 18,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 15,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_starlight_anvil",
+    "name": "Starlight Anvil Trigger",
+    "description": "Whenever an Augment or Armament attaches to an ally, gain 1 Star and grant 6 Shield.",
+    "eventKind": "AugmentAttached",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_target",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_celestial_crucible",
+    "name": "Celestial Crucible Trigger",
+    "description": "Whenever an allied unit is promoted, gain 2 Stars and grant that ally 20 Shield.",
+    "eventKind": "UnitPromoted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_target",
+        "amount": 20,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_ember_drone_star",
+    "name": "Crucible Spark",
+    "description": "When Crucible Drone dies, gain 1 Star and deal 10 Flux damage to adjacent enemies.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_world_anvil_pulse",
+    "name": "Foundry Resonance",
+    "description": "At the start of each Clash Pulse, gain 1 Star and grant adjacent allies 14 Shield and +2 Attack.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_starforged_glaive",
+    "name": "Starforged Glaive",
+    "description": "Weapon: +4 Attack, +8% Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "bonusAttack": 4,
+    "bonusHaste": 0.08,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_gilded_plate",
+    "name": "Gilded Plate",
+    "description": "Armor: +18 Max HP, +2 Armor, +3 Thorns, and 8 Shield on equip.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "bonusMaxHp": 18,
+    "bonusArmor": 2,
+    "bonusThorns": 3,
+    "grantShieldOnAttach": 8,
+    "effects": []
+  },
+  {
+    "id": "aug_arm_solar_aura_core",
+    "name": "Solar Aura Core",
+    "description": "Aura: +22 Max HP, +6 Flux. Each Clash Pulse, grant adjacent allies 14 Shield and +3 Attack.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "bonusMaxHp": 22,
+    "bonusFlux": 6,
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 3,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_lunar_astrolabe",
+    "name": "Lunar Astrolabe Trigger",
+    "description": "Whenever Polarity shifts, grant your Commander 5 Shield.",
+    "eventKind": "PolarityShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_eclipse_diadem",
+    "name": "Eclipse Diadem Trigger",
+    "description": "Whenever Polarity shifts, grant 12 Mana to all allied units.",
+    "eventKind": "PolarityShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_mana_all_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_star_moth_burn",
+    "name": "Corona Burst",
+    "description": "When Corona Wisp dies, apply 2 Plasma Burn to adjacent enemies and gain +2 Conduit.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "apply_status_adjacent_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "gain_conduit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_lunar_obelisk_pulse",
+    "name": "Sundial Resonance",
+    "description": "At the start of each Clash Pulse, gain +3 Conduit and grant 16 Mana to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "gain_conduit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_lunar_mantle",
+    "name": "Lunar Mantle",
+    "description": "Armor: +16 Max HP, +3 Flux, +2 Armor, +10 Shield. Gain 8 Shield whenever Polarity shifts.",
+    "eventKind": "PolarityShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "bonusMaxHp": 16,
+    "bonusFlux": 3,
+    "bonusArmor": 2,
+    "grantShieldOnAttach": 10,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_corona_rod",
+    "name": "Corona Rod",
+    "description": "Weapon: +4 Attack, +12 Flux. Whenever the equipped unit casts its ability, deal 12 Flux damage and apply 3 Plasma Burn to adjacent enemies.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "bonusAttack": 4,
+    "bonusFlux": 12,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 3,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_vector_thrusters",
+    "name": "Vector Thrusters Trigger",
+    "description": "Whenever an allied unit shifts hexes, it gains 5 Shield.",
+    "eventKind": "UnitShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "grant_shield_target",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_seismic_gyroscope",
+    "name": "Seismic Gyroscope Trigger",
+    "description": "Whenever an allied unit shifts hexes, deal 4 Kinetic damage to adjacent enemies.",
+    "eventKind": "UnitShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_repulsor_pulse",
+    "name": "Repulsor Wave",
+    "description": "At the start of each Clash Pulse, knock back enemies within radius 2 for 12 collision damage and grant 14 Shield to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "effectKey": "knockback_adjacent_enemies",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 2,
+        "range": 1,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_piston_gauntlets",
+    "name": "Piston Gauntlets",
+    "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit shifts hexes, deal 5 Kinetic damage to adjacent enemies.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "bonusAttack": 4,
+    "bonusArmor": 1,
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_inertial_plating",
+    "name": "Inertial Plating",
+    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +12 Shield. Gain 7 Shield whenever this unit shifts hexes.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "bonusMaxHp": 24,
+    "bonusArmor": 3,
+    "bonusThorns": 3,
+    "grantShieldOnAttach": 12,
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_rail_carbine",
+    "name": "Rail Carbine",
+    "description": "Weapon: +7 Attack, +1 Range, +0.10 Haste.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "bonusAttack": 7,
+    "bonusRange": 1,
+    "bonusHaste": 0.1,
+    "effects": []
+  },
+  {
+    "id": "aug_arm_aegis_carapace",
+    "name": "Aegis Carapace",
+    "description": "Armor: +38 Max HP, +4 Armor, +6 Thorns, and grant 20 Shield on attach.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "bonusMaxHp": 38,
+    "bonusArmor": 4,
+    "bonusThorns": 6,
+    "grantShieldOnAttach": 20,
+    "effects": []
+  },
+  {
+    "id": "aug_arm_war_banner_aura",
+    "name": "War Banner Aura",
+    "description": "Aura: +24 Max HP, +2 Armor. At the start of each Clash Pulse, grant adjacent allies +3 Attack and 12 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "bonusMaxHp": 24,
+    "bonusArmor": 2,
+    "effects": [
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 3,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_siphon_blade",
+    "name": "Siphon Blade",
+    "description": "Weapon: +9 Attack, +20% Leech. Whenever this unit executes an attack, heal your Commander for 2 HP.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "bonusAttack": 9,
+    "bonusLeech": 0.2,
+    "effects": [
+      {
+        "effectKey": "heal_commander",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_flux_reactor",
+    "name": "Flux Reactor",
+    "description": "Aura: +10 Flux. Whenever this unit casts its ability, grant 14 Mana to adjacent allies.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "bonusFlux": 10,
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_scrap_turret_drop",
+    "name": "Salvage Drop Chute",
+    "description": "Every Clash Pulse, deploys an Automated Scrap Turret near the Sovereign.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "summon_unit",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 1,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": "enemy_scrap_turret",
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_eclipse_phase_shift",
+    "name": "Twin-Phase Pulse",
+    "description": "Every Clash Pulse, blasts adjacent foes for 10 Flux + 2 Plasma Burn and shields itself for 18.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 18,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_leviathan_ram",
+    "name": "Reactor Wake",
+    "description": "On attack, deals 5 Kinetic splash around its target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_praetorian_bulwark",
+    "name": "Molten Shieldwall",
+    "description": "Each Clash Pulse, shields self and adjacent allies for 10.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "aug_arm_crucible_sledge",
+    "name": "Crucible Sledge",
+    "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 \u2605 Star.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 15,
+    "bonusAttack": 8
+  },
+  {
+    "id": "aug_arm_bastion_rivets",
+    "name": "Slag-Iron Rivets",
+    "description": "Armor: +28 Max HP, +3 Armor, +6 Thorns. Grants 16 Shield when equipped.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [],
+    "bonusMaxHp": 28,
+    "bonusArmor": 3,
+    "bonusThorns": 6,
+    "grantShieldOnAttach": 16
+  },
+  {
+    "id": "aug_arm_forge_beacon_core",
+    "name": "Starforge Relay Core",
+    "description": "Aura: +10 Max HP, +8 Flux. Whenever this unit casts its ability, Forge your Colossus (+4/+10/+10).",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "effects": [
+      {
+        "effectKey": "forge_construct",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 10,
+        "range": 10,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 10,
+    "bonusFlux": 8
+  },
+  {
+    "id": "aug_arm_solstice_edge",
+    "name": "Solstice Glaive",
+    "description": "Weapon: +6 Attack, +8 Flux, +12% Leech. On attack, inflict 1 Plasma Burn.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "PlasmaBurn",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusAttack": 6,
+    "bonusFlux": 8,
+    "bonusLeech": 0.12
+  },
+  {
+    "id": "aug_arm_umbral_shroud",
+    "name": "Umbral Shroud",
+    "description": "Armor: +20 Max HP, +2 Armor. On Polarity Shift, gain 14 Shield.",
+    "eventKind": "PolarityShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 20,
+    "bonusArmor": 2
+  },
+  {
+    "id": "aug_arm_conduit_crown",
+    "name": "Astral Conduit Band",
+    "description": "Aura: +10 Flux, +0.10 Haste. Whenever Polarity shifts, gain +1 Conduit.",
+    "eventKind": "PolarityShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "effects": [
+      {
+        "effectKey": "gain_conduit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusFlux": 10,
+    "bonusHaste": 0.1
+  },
+  {
+    "id": "aug_arm_pile_driver_fist",
+    "name": "Hydraulic Piledriver",
+    "description": "Weapon: +6 Attack, +10 Max HP. Whenever this unit shifts hexes, gain +7 Shield.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 10,
+    "bonusAttack": 6
+  },
+  {
+    "id": "aug_arm_vector_thrusters",
+    "name": "Mach-6 Jet Harness",
+    "description": "Armor: +16 Max HP, +0.12 Haste. Whenever this unit shifts hexes, gain +1 Attack.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [
+      {
+        "effectKey": "buff_target_ally_stats",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 16,
+    "bonusHaste": 0.12
+  },
+  {
+    "id": "aug_arm_shockwave_gyro",
+    "name": "Shockwave Gyro",
+    "description": "Aura: +14 Max HP, +2 Armor. On Shift, deals 7 Kinetic damage to adjacent enemies.",
+    "eventKind": "UnitShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 14,
+    "bonusArmor": 2
+  },
+  {
+    "id": "aug_arm_chrono_rapier",
+    "name": "Chronometric Edge",
+    "description": "Weapon: +6 Attack, +0.16 Haste. On ability cast, gain +12 Shield.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusAttack": 6,
+    "bonusHaste": 0.16
+  },
+  {
+    "id": "aug_arm_dilation_plate",
+    "name": "Dilation Carapace",
+    "description": "Armor: +22 Max HP, +2 Armor, +0.10 Haste. Each Pulse, gain 10 Mana.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 22,
+    "bonusArmor": 2,
+    "bonusHaste": 0.1
+  },
+  {
+    "id": "aug_arm_spined_mandibles",
+    "name": "Brood Mandibles",
+    "description": "Weapon: +7 Attack, +15% Leech. Attacks inflict 1 Blight.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [
+      {
+        "effectKey": "apply_status_target",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusAttack": 7,
+    "bonusLeech": 0.15
+  },
+  {
+    "id": "aug_arm_spore_carapace",
+    "name": "Spore-Vented Carapace",
+    "description": "Armor: +26 Max HP, +2 Armor, +4 Thorns. On death, inflicts 3 Blight on all enemies.",
+    "eventKind": "UnitDied",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 3,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 26,
+    "bonusArmor": 2,
+    "bonusThorns": 4
+  },
+  {
+    "id": "aug_arm_vanguard_pike",
+    "name": "Vanguard Halberd",
+    "description": "Weapon: +6 Attack, +1 Range, +12 Max HP. Grants 12 Shield on equip.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [],
+    "bonusMaxHp": 12,
+    "bonusAttack": 6,
+    "bonusRange": 1,
+    "grantShieldOnAttach": 12
+  },
+  {
+    "id": "aug_arm_reactive_shield",
+    "name": "Reactive Capacitor",
+    "description": "Armor: +22 Max HP, +3 Armor. Whenever this unit gains Shield, deal 5 Flux to adjacent enemies.",
+    "eventKind": "ShieldGained",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusMaxHp": 22,
+    "bonusArmor": 3
+  },
+  {
+    "id": "aug_arm_longshot_optic",
+    "name": "Longshot Telemetry Scope",
+    "description": "Weapon: +5 Attack, +1 Range, +0.08 Haste.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [],
+    "bonusAttack": 5,
+    "bonusHaste": 0.08,
+    "bonusRange": 1
+  },
+  {
+    "id": "aug_arm_blood_reactor",
+    "name": "Crimson Leech Injector",
+    "description": "Weapon: +5 Attack, +22% Leech, +12 Max HP.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Weapon",
+    "effects": [],
+    "bonusMaxHp": 12,
+    "bonusAttack": 5,
+    "bonusLeech": 0.22
+  },
+  {
+    "id": "aug_arm_titan_plating",
+    "name": "Titan Blast-Plating",
+    "description": "Armor: +42 Max HP, +4 Armor, +5 Thorns.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Armor",
+    "effects": [],
+    "bonusMaxHp": 42,
+    "bonusArmor": 4,
+    "bonusThorns": 5
+  },
+  {
+    "id": "aug_arm_command_standard",
+    "name": "Field Officer Standard",
+    "description": "Aura: +16 Max HP, +5 Attack, +5 Flux. Grants 18 Shield and promotes target 1 Tier on equip.",
+    "eventKind": "",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "effects": [],
+    "bonusMaxHp": 16,
+    "bonusAttack": 5,
+    "bonusFlux": 5,
+    "grantShieldOnAttach": 18,
+    "promotesTargetOnAttach": true
+  },
+  {
+    "id": "aug_arm_surge_halo",
+    "name": "Overclocked Halo",
+    "description": "Aura: +8 Flux, +0.15 Haste. Grants +12 Mana to adjacent allies on Pulse.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Aura",
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ],
+    "bonusFlux": 8,
+    "bonusHaste": 0.15
+  },
+  {
+    "id": "innate_banner_forge_foundry",
+    "name": "Foundry Bellows",
+    "description": "Each Clash Pulse, generates +1 \u2605 Star and Forges (+3/+8/+8).",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "forge_construct",
+        "amount": 3,
+        "fluxScaling": 0.0,
+        "radius": 8,
+        "range": 8,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_forge_beacon",
+    "name": "Starlight Conduit",
+    "description": "Each Clash Pulse, shields allies around this banner per Forge stack.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "shield_all_allies_per_forge",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 2,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_eclipse_totem",
+    "name": "Twin-Moon Resonance",
+    "description": "Whenever Polarity shifts, gains +1 Conduit and shields self for 10.",
+    "eventKind": "PolarityShifted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "gain_conduit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_eclipse_prism",
+    "name": "Solstice Prism",
+    "description": "Every Clash Pulse, fires an Eclipse Polarity bolt at the lowest HP enemy.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "eclipse_polarity_strike",
+        "amount": 8,
+        "fluxScaling": 0.4,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_kinetic_pylon",
+    "name": "Repulsor Field",
+    "description": "Whenever an ally shifts hexes, shields the shifted unit for 8.",
+    "eventKind": "UnitShifted",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_target",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_kinetic_beacon",
+    "name": "Slipstream Anchor",
+    "description": "Each Clash Pulse, grants all allies +0.05 Haste and +8 Mana.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "haste_and_mana_all_allies",
+        "amount": 8,
+        "fluxScaling": 0.05,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_chrono_dilation",
+    "name": "Timepiece Spire",
+    "description": "Each Clash Pulse, grants adjacent allies +20 Mana and +0.05 Haste.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 20,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "haste_and_mana_all_allies",
+        "amount": 0,
+        "fluxScaling": 0.05,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_ossuary_hive",
+    "name": "Brood Nest",
+    "description": "Each Clash Pulse, deploys a Bone Drone and inflicts 1 Blight on all enemies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "summon_unit",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": "bone_drone",
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 1,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_aegis_relay",
+    "name": "Bastion Telemetry",
+    "description": "Each Clash Pulse, grants +2 Armor and 12 Shield to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_adjacent_allies",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_cluster_armor",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "innate_banner_tactician",
+    "name": "Command Guidon",
+    "description": "Each Clash Pulse, grants +2 Attack and +10 Shield to adjacent allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "buff_adjacent_allies_stats",
+        "amount": 2,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 10,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_blight_chalice",
+    "name": "Blight Chalice",
+    "description": "Whenever an enemy dies, inflict 2 Blight on all surviving enemies.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "apply_status_all_enemies",
+        "amount": 0,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": "Blight",
+        "statusStacks": 2,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_brood_catalyst",
+    "name": "Brood Catalyst",
+    "description": "Whenever any allied Swarm unit dies, heal your Commander for 4 HP and draw 0 cards.",
+    "eventKind": "UnitDied",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "heal_commander",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_paradox_lens",
+    "name": "Paradox Lens",
+    "description": "Whenever an ally casts an ability, deal 5 Flux to the lowest HP enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 5,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_temporal_compass",
+    "name": "Temporal Compass",
+    "description": "Each Clash Pulse, grant all allies +10 Mana.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_mana_all_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_molten_tongs",
+    "name": "Molten Tongs",
+    "description": "Whenever you gain Armor or Shield from Pulse start, Forge your Colossus (+4/+12/+12).",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "forge_construct",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 12,
+        "range": 12,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_eclipse_orrery",
+    "name": "Eclipse Orrery",
+    "description": "Whenever Polarity shifts, heal your Commander for 4 HP and shock enemies with an Eclipse pulse.",
+    "eventKind": "PolarityShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "heal_commander",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "damage_lowest_hp_enemy",
+        "amount": 7,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_thruster_manifold",
+    "name": "Thruster Manifold",
+    "description": "Whenever an ally shifts hexes, grant them +6 Shield and +1 Attack.",
+    "eventKind": "UnitShifted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_target",
+        "amount": 6,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "buff_target_ally_stats",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_scrap_magnet",
+    "name": "Scrap Magnet",
+    "description": "Each Clash Pulse, grant your lowest HP ally 12 Shield.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_cluster",
+        "amount": 12,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "relic_blood_vat_trigger",
+    "name": "Emergency Med-Pod",
+    "description": "Each Clash Pulse, restore 4 HP to all allies.",
+    "eventKind": "PulseStarted",
+    "priority": "Relic",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "heal_all_allies",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_star_core",
+    "name": "Star-Core Matrix",
+    "description": "Each Clash Pulse, grants +1 \u2605 Star.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_shock_ram",
+    "name": "Shock-Ram Thruster",
+    "description": "On Attack, deals 4 Kinetic damage around the target.",
+    "eventKind": "AttackExecuted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "damage_adjacent_enemies",
+        "amount": 4,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Kinetic",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "item_trig_eclipse_prism",
+    "name": "Dual-Phase Prism",
+    "description": "On Polarity Shift, gains +1 Conduit and +8 Shield.",
+    "eventKind": "PolarityShifted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "gain_conduit",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 8,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "ench_trig_apex_sigil",
+    "name": "Apex Crest",
+    "description": "Grants 14 Shield to self and 10 Mana to adjacent allies on Ability Cast.",
+    "eventKind": "AbilityCast",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "grant_shield_self",
+        "amount": 14,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      },
+      {
+        "effectKey": "grant_mana_adjacent_allies",
+        "amount": 10,
+        "fluxScaling": 0.0,
+        "radius": 1,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  },
+  {
+    "id": "ench_trig_star_tempered",
+    "name": "Star-Tempered Pulse",
+    "description": "Each Clash Pulse, grants +1 \u2605 Star.",
+    "eventKind": "PulseStarted",
+    "priority": "Augment",
+    "ownerOnly": true,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "effectKey": "gain_stars_player",
+        "amount": 1,
+        "fluxScaling": 0.0,
+        "radius": 0,
+        "range": 0,
+        "status": null,
+        "statusStacks": 0,
+        "damageType": "Flux",
+        "summonUnitDefId": null,
+        "augmentDefId": null
+      }
+    ]
+  }
+]

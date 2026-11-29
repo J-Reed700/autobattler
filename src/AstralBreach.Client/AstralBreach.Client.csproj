@@ -1,0 +1,16 @@
+<Project Sdk="Godot.NET.Sdk/4.7.2">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <RootNamespace>AstralBreach.Client</RootNamespace>
+    <!-- Godot's partial Node classes trigger benign CA design rules; keep Domain/Application/Tests strict -->
+    <AnalysisLevel>none</AnalysisLevel>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AstralBreach.Domain\AstralBreach.Domain.csproj" />
+    <ProjectReference Include="..\AstralBreach.Application\AstralBreach.Application.csproj" />
+    <ProjectReference Include="..\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

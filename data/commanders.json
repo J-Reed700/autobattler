@@ -1,0 +1,140 @@
+[
+  {
+    "id": "vaelis",
+    "unitDefId": "commander_vaelis",
+    "name": "Vaelis, The Aegis-Conduit",
+    "title": "Hardlight Bastion & Orbital Mechs",
+    "factionTag": "aegis",
+    "description": "Commands Aegis Directorate hardlight mechs, reinforced shields, and cascading Flux relays.",
+    "startingRelicId": "vanguard_core",
+    "starterDeckCardIds": [
+      "card_aegis_bulwark",
+      "card_aegis_bulwark",
+      "card_flux_battery",
+      "card_flux_battery",
+      "card_railgunner",
+      "card_phase_stalker",
+      "card_bone_drone",
+      "card_overclocked_relay",
+      "card_hardlight_pylon",
+      "card_hardlight_link",
+      "card_aegis_dome",
+      "card_phase_step"
+    ]
+  },
+  {
+    "id": "kaelen",
+    "unitDefId": "commander_ossuary",
+    "name": "Kaelen, The Reef Symbiont",
+    "title": "Bioluminescent Swarm & Spore Symbiosis",
+    "factionTag": "ossuary",
+    "description": "Commands adaptive Abyssal Verdance bio-swarms, virulent Blight spores, and symbiotic reef leviathans.",
+    "startingRelicId": "ossuary_sigil",
+    "starterDeckCardIds": [
+      "card_plague_harvester",
+      "card_plague_harvester",
+      "card_blight_spitter",
+      "card_blight_spitter",
+      "card_bone_drone",
+      "card_bone_drone",
+      "card_nanite_wisp",
+      "card_dark_pact",
+      "card_soul_furnace",
+      "card_blight_capacitor",
+      "card_ritual_sacrifice",
+      "card_blight_detonation"
+    ]
+  },
+  {
+    "id": "vexia",
+    "unitDefId": "commander_vexia",
+    "name": "Vexia, The Chrono-Weaver",
+    "title": "Temporal Stasis & Precision Execution",
+    "factionTag": "chrono",
+    "description": "Commands Chrono-Syndicate temporal operatives and cybernetic Reaper assassins that freeze foes with Stasis and cull weakened targets with Rift Bleed.",
+    "startingRelicId": "chronos_pendulum",
+    "starterDeckCardIds": [
+      "card_temporal_executioner",
+      "card_temporal_executioner",
+      "card_chrono_lancer",
+      "card_chrono_lancer",
+      "card_chrono_warden",
+      "card_phase_stalker",
+      "card_bone_drone",
+      "card_rift_obelisk",
+      "card_chrono_reaper_edge",
+      "card_stasis_bolt",
+      "card_reapers_toll",
+      "card_temporal_battery"
+    ]
+  },
+  {
+    "id": "solarius",
+    "unitDefId": "commander_solarius",
+    "name": "Solarius, The Astral Forgemaster",
+    "title": "Persistent Stars & Forged Constructs",
+    "factionTag": "forge",
+    "description": "Commands Astral Forge artificers, persistent Star economies, armaments, and a relentlessly upgraded Sovereign Colossus construct.",
+    "startingRelicId": "starlight_anvil",
+    "starterDeckCardIds": [
+      "card_forge_colossus_construct",
+      "card_forge_anvil_smith",
+      "card_forge_anvil_smith",
+      "card_forge_ember_drone",
+      "card_forge_ember_drone",
+      "card_forge_world_anvil",
+      "card_arm_starforged_glaive",
+      "card_arm_gilded_plate",
+      "card_stoke_the_forge",
+      "card_stoke_the_forge",
+      "card_hammer_of_dawn",
+      "card_field_promotion"
+    ]
+  },
+  {
+    "id": "selene",
+    "unitDefId": "commander_selene",
+    "name": "Selene, The Eclipse Weaver",
+    "title": "Solar-Umbral Polarity & Conduit",
+    "factionTag": "eclipse",
+    "description": "Commands Eclipse Order channelers who shift between scorching Solar fire and shielding Umbral tides scaled by Conduit.",
+    "startingRelicId": "lunar_astrolabe",
+    "starterDeckCardIds": [
+      "card_eclipse_moon_sentinel",
+      "card_eclipse_moon_sentinel",
+      "card_eclipse_sun_acolyte",
+      "card_eclipse_sun_acolyte",
+      "card_eclipse_star_moth",
+      "card_eclipse_lunar_obelisk",
+      "card_arm_lunar_mantle",
+      "card_phase_shift",
+      "card_solar_flare",
+      "card_solar_flare",
+      "card_eclipse_convergence",
+      "card_conduit_surge"
+    ]
+  },
+  {
+    "id": "varek",
+    "unitDefId": "commander_varek",
+    "name": "Varek, The Kinetic Vanguard",
+    "title": "Hex-Shift Momentum & Collisions",
+    "factionTag": "kinetic",
+    "description": "Commands Kinetic Vanguard breachers who swap formations, dash through enemy lines, and slam foes into devastating collisions.",
+    "startingRelicId": "vector_thrusters",
+    "starterDeckCardIds": [
+      "card_kinetic_impact_warden",
+      "card_kinetic_ram_trooper",
+      "card_kinetic_ram_trooper",
+      "card_kinetic_grav_lancer",
+      "card_kinetic_grav_lancer",
+      "card_kinetic_thruster_drone",
+      "card_kinetic_repulsor_pylon",
+      "card_arm_piston_gauntlets",
+      "card_vector_swap",
+      "card_vector_swap",
+      "card_kinetic_ram",
+      "card_shockwave_pulse"
+    ]
+  }
+]
