@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ench_vampiric",
+    "name": "Vampiric Core",
+    "description": "+4 Attack and +18% Leech.",
+    "bonusMaxHp": 0,
+    "bonusAttack": 4,
+    "bonusFlux": 0,
+    "bonusArmor": 0,
+    "bonusHaste": 0.0,
+    "bonusLeech": 0.18,
+    "startingShield": 0,
+    "grantedAugmentId": null
+  },
+  {
+    "id": "ench_bastion",
+    "name": "Bastion Plating",
+    "description": "+25 Max HP, +3 Armor, and 20 starting Shield.",
+    "bonusMaxHp": 25,
+    "bonusAttack": 0,
+    "bonusFlux": 0,
+    "bonusArmor": 3,
+    "bonusHaste": 0.0,
+    "bonusLeech": 0.0,
+    "startingShield": 20,
+    "grantedAugmentId": null
+  },
+  {
+    "id": "ench_overclocked",
+    "name": "Overclocked Coil",
+    "description": "+0.25 Haste and +6 Flux.",
+    "bonusMaxHp": 0,
+    "bonusAttack": 0,
+    "bonusFlux": 6,
+    "bonusArmor": 0,
+    "bonusHaste": 0.25,
+    "bonusLeech": 0.0,
+    "startingShield": 0,
+    "grantedAugmentId": null
+  },
+  {
+    "id": "ench_volatile",
+    "name": "Volatile Core",
+    "description": "+8 Attack and grants Volatile Core (explodes on death for 20 Flux + 2 Plasma Burn).",
+    "bonusMaxHp": 0,
+    "bonusAttack": 8,
+    "bonusFlux": 0,
+    "bonusArmor": 0,
+    "bonusHaste": 0.0,
+    "bonusLeech": 0.0,
+    "startingShield": 0,
+    "grantedAugmentId": "aug_volatile_death"
+  },
+  {
+    "id": "ench_blight_edge",
+    "name": "Blighted Edge",
+    "description": "+4 Attack, +4 Flux, and grants Blighted Edge (applies 2 Blight on attack).",
+    "bonusMaxHp": 0,
+    "bonusAttack": 4,
+    "bonusFlux": 4,
+    "bonusArmor": 0,
+    "bonusHaste": 0.0,
+    "bonusLeech": 0.0,
+    "startingShield": 0,
+    "grantedAugmentId": "aug_blight_on_attack"
+  },
+  {
+    "id": "ench_capacitor",
+    "name": "Hardlight Capacitor",
+    "description": "+10 Flux and grants Hardlight Link (shields adjacent allies on ability cast).",
+    "bonusMaxHp": 0,
+    "bonusAttack": 0,
+    "bonusFlux": 10,
+    "bonusArmor": 0,
+    "bonusHaste": 0.0,
+    "bonusLeech": 0.0,
+    "startingShield": 0,
+    "grantedAugmentId": "aug_hardlight_link"
+  },
+  {
+    "id": "ench_star_tempered",
+    "name": "Star-Tempered",
+    "description": "+15 Max HP, +4 Attack, and generates +1 \u2605 Star each Clash Pulse.",
+    "bonusMaxHp": 15,
+    "bonusAttack": 4,
+    "grantedAugmentId": "ench_trig_star_tempered"
+  },
+  {
+    "id": "ench_solar_edged",
+    "name": "Solar-Edged",
+    "description": "+6 Attack, +6 Flux, +12% Leech.",
+    "bonusAttack": 6,
+    "bonusFlux": 6,
+    "bonusLeech": 0.12
+  },
+  {
+    "id": "ench_kinetic_coiled",
+    "name": "Kinetic-Coiled",
+    "description": "+5 Attack, +0.30 Haste.",
+    "bonusAttack": 5,
+    "bonusHaste": 0.3
+  },
+  {
+    "id": "ench_thorns_plated",
+    "name": "Reactor-Plated",
+    "description": "+35 Max HP, +4 Armor, +18 Starting Shield.",
+    "bonusMaxHp": 35,
+    "bonusArmor": 4,
+    "startingShield": 18
+  },
+  {
+    "id": "ench_siphon_matrix",
+    "name": "Siphon Matrix",
+    "description": "+15 Max HP, +8 Flux, +20% Leech.",
+    "bonusMaxHp": 15,
+    "bonusFlux": 8,
+    "bonusLeech": 0.2
+  },
+  {
+    "id": "ench_apex_sigil",
+    "name": "Apex Crest",
+    "description": "+10 Flux, +15 Shield, and feeds Shield + Mana on every Ability Cast.",
+    "bonusFlux": 10,
+    "startingShield": 15,
+    "grantedAugmentId": "ench_trig_apex_sigil"
+  }
+]

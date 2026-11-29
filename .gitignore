@@ -1,0 +1,15 @@
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Godot 4
+.godot/
+*.import
+export_presets.cfg
+
+# OS
+.DS_Store

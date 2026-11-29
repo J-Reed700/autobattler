@@ -1,0 +1,1661 @@
+[
+  {
+    "id": "enc_01_skirmish",
+    "name": "Breach Perimeter",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_02_ambush",
+    "name": "Rift Ambush",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_03_obsidian_warden",
+    "name": "Sanctum of the Obsidian Warden",
+    "actNumber": 1,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "obsidian_warden",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_04_hound_pack",
+    "name": "Rift Hound Pack",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_05_corrupted_vanguard",
+    "name": "Corrupted Vanguard",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_06_void_choir",
+    "name": "Void Choir",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_elite_iron_phalanx",
+    "name": "Iron Phalanx",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_elite_rift_stalkers",
+    "name": "Rift Stalker Hunt",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_slag_foundry",
+    "name": "Slag Foundry Patrol",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_arc_relay",
+    "name": "Voltaic Relay",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_molten_vanguard",
+    "name": "Molten Vanguard",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_furnace_pack",
+    "name": "Furnace Hound Run",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_crucible_guard",
+    "name": "Crucible Guard",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_storm_conclave",
+    "name": "Storm Conclave",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_boss_forge_colossus",
+    "name": "Crucible of the Forge Colossus",
+    "actNumber": 2,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "forge_colossus",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_horizon_patrol",
+    "name": "Horizon Vanguard",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_void_covenant",
+    "name": "Void Covenant",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_astral_wardens",
+    "name": "Astral Revenants",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_rift_choir",
+    "name": "Singularity Choir",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_eclipse_order",
+    "name": "Order of the Eclipse",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_abyssal_phalanx",
+    "name": "Abyssal Phalanx",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_boss_singularity_core",
+    "name": "Heart of the Singularity",
+    "actNumber": 3,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "singularity_core",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_07_sniper_cordon",
+    "name": "Orbital Sniper Cordon",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_08_flank_raiders",
+    "name": "Perimeter Flank Raiders",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_elite_void_inquisition",
+    "name": "Void Inquisition",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_crucible_battery",
+    "name": "Crucible Artillery Battery",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_iron_stampede",
+    "name": "Slag Stampede",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_reactor_wardens",
+    "name": "Reactor Core Wardens",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_wraith_coven",
+    "name": "Event Horizon Ambush",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_obsidian_wall",
+    "name": "Singularity Bulwark",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 5,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_singularity_vanguard",
+    "name": "Singularity Vanguard",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_boss_scrapyard_sovereign",
+    "name": "Vault of the Scrapyard Sovereign",
+    "actNumber": 1,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_scrapyard_sovereign",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_turret",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_boss_eclipse_archon",
+    "name": "Spire of the Twin-Phase Archon",
+    "actNumber": 2,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_eclipse_archon",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_starforged_praetorian",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_boss_apex_leviathan",
+    "name": "Cauldron of the Apex Leviathan",
+    "actNumber": 3,
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_apex_leviathan",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_elite_scrap_turrets",
+    "name": "Scrapyard Kill-Box",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_starforged_praetorian",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_turret",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_turret",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_kinetic_breachers",
+    "name": "Mach-9 Shock Column",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_starforged_guard",
+    "name": "Obsidian High Guard",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_starforged_praetorian",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_starforged_praetorian",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 6,
+        "row": 5,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  }
+]
