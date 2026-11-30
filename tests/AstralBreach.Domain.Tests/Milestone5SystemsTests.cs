@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -128,19 +129,14 @@ public sealed class Milestone5SystemsTests
             [new EnemySpawnSpec(EnemyDummyId, 5, 2)]);
 
         return new BattleAggregate(
-            grid,
-            deck,
-            eventBus,
-            rng,
-            effectExecutor,
-            CreateDefaultStatusHandlers(),
-            units,
-            augments,
-            enc,
-            units[CommanderUnitId],
-            commanderStartingHp,
-            relics,
-            commanderItems: commanderItems);
+            new BattleServices(grid, deck, eventBus, rng, effectExecutor, CreateDefaultStatusHandlers()),
+            new BattleSetup(
+                enc,
+                new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+                new BattleCommander(units[CommanderUnitId], commanderStartingHp, MaxHpOverride: null, commanderItems ?? []),
+                relics ?? [],
+                units,
+                augments));
     }
 
     private static CombatTickService CreateTickService() =>

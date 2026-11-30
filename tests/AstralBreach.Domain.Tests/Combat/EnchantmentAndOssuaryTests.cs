@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
@@ -97,17 +98,14 @@ public sealed class EnchantmentAndOssuaryTests
             [new EnemySpawnSpec(EnemyGruntDefId, 6, 3)]);
 
         return new BattleAggregate(
-            grid,
-            deck,
-            bus,
-            rng,
-            executor,
-            CreateDefaultStatusHandlers(),
-            units,
-            augments,
-            enc,
-            units[CommanderDefId],
-            units[CommanderDefId].BaseStats.MaxHp);
+            new BattleServices(grid, deck, bus, rng, executor, CreateDefaultStatusHandlers()),
+            new BattleSetup(
+                enc,
+                new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+                new BattleCommander(units[CommanderDefId], units[CommanderDefId].BaseStats.MaxHp, MaxHpOverride: null, Items: []),
+                Relics: [],
+                units,
+                augments));
     }
 
     [Fact]

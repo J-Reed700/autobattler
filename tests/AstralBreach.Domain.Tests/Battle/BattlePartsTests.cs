@@ -1,4 +1,4 @@
-using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
@@ -9,42 +9,95 @@ using AstralBreach.Domain.Tests.Combat;
 
 namespace AstralBreach.Domain.Tests.Battle;
 
-/// <summary>A battle refuses to be built without any of the parts it runs on, naming the missing part.</summary>
+/// <summary>
+/// A battle is built from parts that refuse to be made without what they hold, naming what is missing, and from a
+/// sector that refuses a place no run reaches.
+/// </summary>
 public sealed class BattlePartsTests
 {
     [Theory]
-    [InlineData("grid")]
-    [InlineData("deck")]
-    [InlineData("eventBus")]
-    [InlineData("rng")]
-    [InlineData("effectExecutor")]
-    [InlineData("statusHandlers")]
-    [InlineData("unitCatalog")]
-    [InlineData("augmentCatalog")]
-    [InlineData("encounter")]
-    [InlineData("commanderDef")]
-    public void ABattleNeedsEveryPart(string part)
+    [InlineData("Grid")]
+    [InlineData("Deck")]
+    [InlineData("EventBus")]
+    [InlineData("Rng")]
+    [InlineData("EffectExecutor")]
+    [InlineData("StatusHandlers")]
+    public void TheServicesNeedEveryService(string part)
     {
-        ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => BuildWithout(part));
+        ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => ServicesWithout(part));
 
         Assert.Equal(part, refusal.ParamName);
     }
 
-    private static BattleAggregate BuildWithout(string missing)
+    [Theory]
+    [InlineData("Encounter")]
+    [InlineData("Sector")]
+    [InlineData("Commander")]
+    [InlineData("Relics")]
+    [InlineData("UnitCatalog")]
+    [InlineData("AugmentCatalog")]
+    public void TheSetupNeedsEveryPart(string part)
+    {
+        ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => SetupWithout(part));
+
+        Assert.Equal(part, refusal.ParamName);
+    }
+
+    [Fact]
+    public void TheCommanderNeedsAUnit()
+    {
+        ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => new BattleCommander(null!, 100, null, []));
+
+        Assert.Equal("Definition", refusal.ParamName);
+    }
+
+    [Fact]
+    public void TheCommanderNeedsItsItems()
+    {
+        ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => new BattleCommander(Commander(), 100, null, null!));
+
+        Assert.Equal("Items", refusal.ParamName);
+    }
+
+    [Fact]
+    public void ASectorRefusesADepthNoRunIsPlayedAt()
+    {
+        int depth = BreachDepthModifiers.MaxBreachDepth + 1;
+
+        ArgumentOutOfRangeException refusal = Assert.Throws<ArgumentOutOfRangeException>(() => new BattleSector(1, 0, depth, SectorModifier.None));
+
+        Assert.Contains(BreachDepthModifiers.PlayedRange, refusal.Message, StringComparison.Ordinal);
+        Assert.Equal(depth, refusal.ActualValue);
+    }
+
+    [Fact]
+    public void ASectorRefusesAFloorBelowZero()
+    {
+        ArgumentOutOfRangeException refusal = Assert.Throws<ArgumentOutOfRangeException>(() => new BattleSector(1, -1, 0, SectorModifier.None));
+
+        Assert.Equal("FloorIndex", refusal.ParamName);
+        Assert.Equal(-1, refusal.ActualValue);
+    }
+
+    private static BattleServices ServicesWithout(string missing)
     {
         var rng = new DeterministicRng(7UL);
-        UnitDefinition commander = new UnitDefinitionBuilder().OfClass(UnitClass.Commander).Build();
-        return new BattleAggregate(
-            missing == "grid" ? null! : new BattlefieldGrid(),
-            missing == "deck" ? null! : new DeckAggregate([], rng),
-            missing == "eventBus" ? null! : new SynchronousDomainEventBus(),
-            missing == "rng" ? null! : rng,
-            missing == "effectExecutor" ? null! : new EffectExecutor(),
-            missing == "statusHandlers" ? null! : [],
-            missing == "unitCatalog" ? null! : new Dictionary<UnitDefId, UnitDefinition>(),
-            missing == "augmentCatalog" ? null! : new Dictionary<AugmentDefId, TriggerDefinition>(),
-            missing == "encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", false, []),
-            missing == "commanderDef" ? null! : commander,
-            commanderStartingHp: UnitDefinitionBuilder.DefaultMaxHp);
+        return new BattleServices(
+            missing == "Grid" ? null! : new BattlefieldGrid(),
+            missing == "Deck" ? null! : new DeckAggregate([], rng),
+            missing == "EventBus" ? null! : new SynchronousDomainEventBus(),
+            missing == "Rng" ? null! : rng,
+            missing == "EffectExecutor" ? null! : new EffectExecutor(),
+            missing == "StatusHandlers" ? null! : []);
     }
+
+    private static BattleSetup SetupWithout(string missing) => new(
+        missing == "Encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", false, []),
+        missing == "Sector" ? null! : new BattleSector(1, 0, 0, SectorModifier.None),
+        missing == "Commander" ? null! : new BattleCommander(Commander(), 100, null, []),
+        missing == "Relics" ? null! : [],
+        missing == "UnitCatalog" ? null! : new Dictionary<UnitDefId, UnitDefinition>(),
+        missing == "AugmentCatalog" ? null! : new Dictionary<AugmentDefId, TriggerDefinition>());
+
+    private static UnitDefinition Commander() => new UnitDefinitionBuilder().OfClass(UnitClass.Commander).Build();
 }

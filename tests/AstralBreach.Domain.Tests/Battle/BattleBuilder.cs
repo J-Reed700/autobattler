@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
@@ -130,23 +131,13 @@ internal sealed class BattleBuilder
         IRandomNumberGenerator rng = _rng ?? new DeterministicRng(7UL);
         var encounter = new EncounterDefinition(new EncounterDefId("enc_net"), "Net Encounter", _isBossEncounter, _spawns, _tier);
         return new BattleAggregate(
-            Grid,
-            new DeckAggregate(_cards, rng),
-            Bus,
-            rng,
-            new EffectExecutor(),
-            _statusHandlers,
-            _units,
-            _augments,
-            encounter,
-            _units[CommanderId],
-            _commanderHp,
-            _relics,
-            _commanderMaxHp,
-            _commanderItems,
-            _breachDepth,
-            _actNumber,
-            _floorIndex,
-            _sectorModifier);
+            new BattleServices(Grid, new DeckAggregate(_cards, rng), Bus, rng, new EffectExecutor(), _statusHandlers),
+            new BattleSetup(
+                encounter,
+                new BattleSector(_actNumber, _floorIndex, _breachDepth, _sectorModifier),
+                new BattleCommander(_units[CommanderId], _commanderHp, _commanderMaxHp, _commanderItems),
+                _relics,
+                _units,
+                _augments));
     }
 }
