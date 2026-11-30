@@ -47,7 +47,7 @@ internal sealed class TestContent : IContentDefinitions
     public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters { get; }
     public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders { get; }
     public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments { get; init; } = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition>();
-    public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; }
+    public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; init; }
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; init; } = new Dictionary<ItemDefId, ItemDefinition>();
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; init; } = new Dictionary<CosmeticDefId, HeroCosmeticDefinition>();
 }
