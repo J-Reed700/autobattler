@@ -1,0 +1,81 @@
+using AstralBreach.Application.Services;
+using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Domain.Primitives;
+using Godot;
+
+namespace AstralBreach.Client.Tests.Scenes.Board.Geometry;
+
+public sealed class BoardGeometryTests
+{
+    private const float Tolerance = 1e-4f;
+
+    [Fact]
+    public void EveryBoardHexMapsBackToItself()
+    {
+        foreach (HexCoord hex in BattleFactory.Board.Hexes)
+        {
+            Assert.Equal(hex, BoardGeometry.World3DToHex(BoardGeometry.HexToWorld3D(hex)));
+        }
+    }
+
+    [Fact]
+    public void PointsInsideAHexLieOnIt()
+    {
+        // The circle a hex's sides touch has √3/2 of the hex's radius, so a point just inside it lies on the hex whichever
+        // way it lies from the centre, toward a side or toward a corner.
+        const int Bearings = 48;
+        float reach = BoardGeometry.HexRadius * Mathf.Sqrt(3.0f) * 0.5f * 0.95f;
+
+        foreach (HexCoord hex in BattleFactory.Board.Hexes)
+        {
+            for (int step = 0; step < Bearings; step++)
+            {
+                float bearing = Mathf.Tau * step / Bearings;
+                var offset = new Vector3(Mathf.Cos(bearing), 0.0f, Mathf.Sin(bearing)) * reach;
+
+                Assert.Equal(hex, BoardGeometry.World3DToHex(BoardGeometry.HexToWorld3D(hex) + offset));
+            }
+        }
+    }
+
+    [Fact]
+    public void TheBoardIsCentredOnTheOrigin()
+    {
+        Vector3[] centres = [.. BattleFactory.Board.Hexes.Select(BoardGeometry.HexToWorld3D)];
+
+        Assert.Equal(0.0f, centres.Min(c => c.X) + centres.Max(c => c.X), Tolerance);
+        Assert.Equal(0.0f, centres.Min(c => c.Z) + centres.Max(c => c.Z), Tolerance);
+        Assert.All(centres, c => Assert.Equal(0.0f, c.Y));
+    }
+
+    [Fact]
+    public void NeighbouringHexesSitOneHexWidthApart()
+    {
+        // A hex 0.92 from centre to corner is 0.92 × √3 across its flats.
+        const float HexWidth = 1.5934867f;
+        HexCoord hex = BattleFactory.Board.Hexes[0];
+
+        foreach (HexCoord neighbour in new[] { new HexCoord(hex.Q + 1, hex.R), new HexCoord(hex.Q, hex.R + 1), new HexCoord(hex.Q - 1, hex.R + 1) })
+        {
+            Assert.Equal(HexWidth, BoardGeometry.HexToWorld3D(hex).DistanceTo(BoardGeometry.HexToWorld3D(neighbour)), Tolerance);
+        }
+    }
+
+    [Fact]
+    public void AUnitStandsOnTheTopFaceOfItsSlab()
+    {
+        // A slab 0.34 tall, centred on y = 0, has its top face 0.17 up.
+        HexCoord hex = BattleFactory.Board.Hexes[^1];
+        Vector3 centre = BoardGeometry.HexToWorld3D(hex);
+
+        Assert.Equal(new Vector3(centre.X, 0.17f, centre.Z), BoardGeometry.FloorOf(hex));
+    }
+
+    [Fact]
+    public void AboveRaisesAPointStraightUp()
+    {
+        var point = new Vector3(1.5f, 0.25f, -2.0f);
+
+        Assert.Equal(new Vector3(1.5f, 1.0f, -2.0f), BoardGeometry.Above(point, 0.75f));
+    }
+}

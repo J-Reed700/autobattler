@@ -14,4 +14,8 @@
     <ProjectReference Include="..\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
     <ProjectReference Include="..\AstralBreach.Audio\AstralBreach.Audio.csproj" />
   </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.Client.Tests" />
+  </ItemGroup>
 </Project>

@@ -4,13 +4,6 @@
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 30
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 23
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawUnitTelemetry(1) | 20
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ProcessVisualEvents(1) | 99
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ResolveWeaponVfxProfile(1) | 18
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.UpdateHexTileMaterials(0) | 17
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView._GuiInput(1) | 27
 Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildCrownCosmetic(3) | 16
 Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.RefreshVisualMaterials(1) | 54
 Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.ResolveRimColor(1) | 35
@@ -67,7 +60,6 @@ Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 18
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1159
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
-FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2655
 FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 1955
 FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 518
@@ -107,22 +99,6 @@ MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.CollectNonOverlappingSpans(2) | 49
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.ToClickableBbCode(2) | 42
 MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | SectorModifierInfo.For(1) | 51
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ApplyActTheme(1) | 74
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildAtmosphericBackdrop(0) | 93
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildHexBoardSlabs(0) | 49
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildPerimeterMonoliths(0) | 59
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 58
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawEnemyIntents(1) | 46
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 63
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawTargetingArc(0) | 50
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawUnitTelemetry(1) | 79
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.EnsureSceneBuilt(0) | 55
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ProcessVisualEvents(1) | 312
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ResolveWeaponVfxProfile(1) | 66
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.SpawnSparkBurst3D(4) | 52
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.UpdateHexTileMaterials(0) | 55
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.UpdateVfx3D(1) | 96
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView._GuiInput(1) | 99
 MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.ApplyHeroCosmetics(1) | 60
 MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildAuraCosmetic(3) | 43
 MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildCrownCosmetic(3) | 75
@@ -331,7 +307,6 @@ MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleB
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ScoreDashCandidate(4) | 45
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
-ParameterCount | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.AddShaderVfx(9) | 9
 ParameterCount | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 10
 ParameterCount | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 18
 ParameterCount | src/AstralBreach.Domain/Battle/Scaling/SectorCombatScaling.cs | SectorCombatScaling.ctor(primary) | 10
