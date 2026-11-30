@@ -2,6 +2,7 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -81,6 +82,18 @@ public sealed class BattleSession
     /// next to their commander or one of their banners.
     /// </summary>
     public bool IsValidPlayerDeployHex(HexCoord hex) => _battle.IsValidPlayerDeployHex(hex);
+
+    /// <summary>
+    /// Whether a <see cref="PlayCardCommand"/> for a card aimed as <paramref name="card"/> may target
+    /// <paramref name="hex"/> now: the refusal the play would give there, by the same rule the play checks. A play is
+    /// still refused when the battle has ended, outside the phase its mode plays cards in, or when the card's Energy,
+    /// Stars or health cost can't be paid; this answers for the target only.
+    /// </summary>
+    public CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex)
+    {
+        CardTargetVerdict verdict = CardTargetJudge.Judge(_battle, card, hex);
+        return verdict.IsAllowed ? CardTargetSnapshot.Allowed(verdict.Promotes) : CardTargetSnapshot.Refused(verdict.Refusal);
+    }
 
     /// <summary>Whether a <see cref="RepositionUnitCommand"/> would move or swap the unit onto <paramref name="hex"/> now.</summary>
     public bool IsValidRepositionDestination(UnitId unitId, HexCoord hex) => _modeController.CanRepositionUnitTo(_battle, unitId, hex);

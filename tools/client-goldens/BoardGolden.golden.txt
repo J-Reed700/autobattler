@@ -52856,3 +52856,447 @@ gone /BoardGolden/[2]SecondBoard/[0]BoardViewportContainer/[0]BoardViewport/[10]
 gone /BoardGolden/[2]SecondBoard/[0]BoardViewportContainer/[0]BoardViewport/[11]Vfx3DLayer
 gone /BoardGolden/[2]SecondBoard/[1]TacticalOverlay2D
 gone overlay draw calls of SecondBoard
+== checkpoint 728 at frame 2009: sacrifice order over the commander it can't target
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
+  transform = [x:(1.0000, 0.0000, -0.0040) y:(-0.0030, 0.6483, -0.7613) z:(0.0026, 0.7613, 0.6483) o:(0.0335, 9.6229, 8.8000)]
+  current = true
+  fov = 38.0000
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[0]Monolith_0 Node3D visible
+  transform = [x:(-0.4151, -0.0782, 0.9064) y:(-0.1119, 0.9931, 0.0344) z:(-0.9029, -0.0872, -0.4210) o:(-7.3411, -0.4250, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[1]Monolith_1 Node3D visible
+  transform = [x:(-0.8192, 0.0000, 0.5736) y:(0.0400, 0.9976, 0.0571) z:(-0.5722, 0.0698, -0.8172) o:(-4.6460, -0.1382, -4.5873)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[2]Monolith_2 Node3D visible
+  transform = [x:(-0.9937, 0.0782, 0.0801) y:(0.0706, 0.9931, -0.0934) z:(-0.0868, -0.0872, -0.9924) o:(-0.7060, -0.0751, -5.5787)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[3]Monolith_3 Node3D visible
+  transform = [x:(-0.9012, -0.0783, -0.4263) y:(-0.1005, 0.9945, 0.0299) z:(0.4216, 0.0698, -0.9041) o:(3.4232, -0.5816, -5.0753)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[4]Monolith_4 Node3D visible
+  transform = [x:(-0.4226, 0.0000, -0.9063) y:(0.0790, 0.9962, -0.0368) z:(0.9029, -0.0872, -0.4210) o:(7.3411, -0.4783, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[5]Monolith_5 Node3D visible
+  transform = [x:(0.2019, 0.0783, -0.9763) y:(-0.0843, 0.9945, 0.0623) z:(0.9758, 0.0698, 0.2074) o:(7.9230, -0.1286, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[6]Monolith_6 Node3D visible
+  transform = [x:(0.2140, -0.0782, 0.9737) y:(-0.0687, 0.9931, 0.0948) z:(-0.9744, -0.0872, 0.2071) o:(-7.9230, -0.6226, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[7]Monolith_7 Node3D visible
+  transform = [x:(-0.4226, 0.0000, 0.9063) y:(0.0632, 0.9976, 0.0295) z:(-0.9041, 0.0698, -0.4216) o:(-7.3411, -0.1658, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[2]Hex_2_0 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-1.9919, 0.0000, -3.4500)]
+  material_override = ShaderMaterial#7e8296725ad73ea9
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[10]Hex_3_1 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.3984, 0.0000, -2.0700)]
+  material_override = ShaderMaterial#3b67efe8b0682038
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[15]Hex_1_2 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-3.5853, 0.0000, -0.6900)]
+  material_override = ShaderMaterial#7e8296725ad73ea9
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[17]Hex_3_2 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-0.3984, 0.0000, -0.6900)]
+  material_override = ShaderMaterial#3b67efe8b0682038
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8564, 0.0000)]
+  material_override = ShaderMaterial#714697240ff5e8cf
+  mesh = QuadMesh#951c897aceeae38b
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[0]CosmeticCrownPivot Node3D visible
+  transform = [x:(0.5487, 0.0000, -0.8360) y:(0.0000, 1.0000, 0.0000) z:(0.8360, 0.0000, 0.5487) o:(0.0000, 1.5889, -0.1000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[1]CosmeticAuraPivot Node3D visible
+  transform = [x:(0.8165, 0.0000, -0.5892) y:(0.0000, 1.0000, 0.0000) z:(0.5892, 0.0000, 0.8165) o:(0.0000, 0.1000, 0.0000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[2]CosmeticMantlePivot Node3D visible
+  transform = [x:(1.0000, -0.0032, 0.0009) y:(0.0033, 0.9646, -0.2639) z:(0.0000, 0.2639, 0.9646) o:(0.0000, 0.8400, -0.2000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[1]Standee_3/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7725, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[2]Standee_5/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7521, 0.0000)]
+  material_override = ShaderMaterial#af990a2bb055988c
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[3]Standee_6/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7794, 0.0000)]
+  material_override = ShaderMaterial#ca67893f23d17caf
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[4]Standee_8/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7889, 0.0000)]
+  material_override = ShaderMaterial#0966b5987d2b02f3
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[5]Standee_12/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7724, 0.0000)]
+  material_override = ShaderMaterial#fc9077b520664c16
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[6]Standee_15/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8047, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[7]Standee_16/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7775, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+overlay draw calls of Board: 59
+  rect rect((131.4450, 132.4243) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((133.4450, 135.4243) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4450, 135.4243) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((133.4450, 132.9243) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (134.4450, 132.4243) "88+121" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (133.4450, 131.4243) "88+121" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((133.4450, 144.4243) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4450, 144.4243) (21.0450, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((706.6194, 133.8867) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((708.6194, 136.8867) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((708.6194, 136.8867) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (709.6194, 133.8867) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (708.6194, 132.8867) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((414.8310, 254.2602) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((416.8310, 257.2602) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8310, 257.2602) (40.2740, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((416.8310, 254.7602) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (417.8310, 254.2602) "98+148" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (416.8310, 253.2602) "98+148" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((416.8310, 266.2602) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8310, 266.2602) (31.2825, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((197.6705, 129.3269) (34.0000, 16.0000)) rgba(0.0600, 0.0500, 0.0300, 0.9000)
+  rect rect((197.6705, 129.3269) (34.0000, 16.0000)) rgba(0.9500, 0.7200, 0.2200, 1.0000) filled=False width=1.1000
+  string fallback-font (197.6705, 142.3269) "★★" Center width=34.0000 size=13 rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  rect rect((196.7211, 253.6289) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((198.7211, 256.6289) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7211, 256.6289) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((198.7211, 254.1289) (38.2500, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (199.7211, 253.6289) "80+51" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (198.7211, 252.6289) "80+51" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((198.7211, 265.6289) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7211, 265.6289) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((467.9793, 189.9279) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((469.9793, 192.9279) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((469.9793, 192.9279) (54.3750, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((469.9793, 190.4279) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (470.9793, 189.9279) "29+79" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (469.9793, 188.9279) "29+79" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((322.9563, 132.9113) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((324.9563, 135.9113) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9563, 135.9113) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((324.9563, 133.4113) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (325.9563, 132.9113) "64+66" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (324.9563, 131.9113) "64+66" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((324.9563, 144.9113) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9563, 144.9113) (41.7280, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((570.1040, 190.2043) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((572.1040, 193.2043) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((572.1040, 193.2043) (12.5000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (573.1040, 190.2043) "15" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (572.1040, 189.2043) "15" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((633.2175, 254.8923) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((635.2175, 257.8923) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((635.2175, 257.8923) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (636.2175, 254.8923) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (635.2175, 253.8923) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  polyline [(456.0000, 802.0000), (444.2794, 768.6057), (432.5588, 735.6627), (420.8382, 703.1712), (409.1176, 671.1310), (397.3970, 639.5423), (385.6763, 608.4048), (373.9557, 577.7189), (362.2350, 547.4842), (350.5145, 517.7010), (338.7939, 488.3693), (327.0732, 459.4887), (315.3527, 431.0598), (303.6320, 403.0821), (291.9114, 375.5558), (280.1908, 348.4809), (268.4702, 321.8575), (256.7496, 295.6853), (245.0289, 269.9646), (233.3083, 244.6953), (221.5877, 219.8773), (209.8671, 195.5108), (198.1465, 171.5956), (186.4259, 148.1319), (174.7053, 125.1195)] rgba(0.5950, 0.5050, 0.7250, 0.3500) width=7.0000 antialiased=True
+  polyline [(456.0000, 802.0000), (444.2794, 768.6057), (432.5588, 735.6627), (420.8382, 703.1712), (409.1176, 671.1310), (397.3970, 639.5423), (385.6763, 608.4048), (373.9557, 577.7189), (362.2350, 547.4842), (350.5145, 517.7010), (338.7939, 488.3693), (327.0732, 459.4887), (315.3527, 431.0598), (303.6320, 403.0821), (291.9114, 375.5558), (280.1908, 348.4809), (268.4702, 321.8575), (256.7496, 295.6853), (245.0289, 269.9646), (233.3083, 244.6953), (221.5877, 219.8773), (209.8671, 195.5108), (198.1465, 171.5956), (186.4259, 148.1319), (174.7053, 125.1195)] rgba(0.5950, 0.5050, 0.7250, 1.0000) width=3.0000 antialiased=True
+  circle (174.7053, 125.1195) radius=6.5000 rgba(0.5950, 0.5050, 0.7250, 1.0000)
+event HexHovered((2,2))
+== checkpoint 729 at frame 2010: sacrifice order over an ally
+resource ShaderMaterial#c6c01a565577967a
+  shader = Shader#1405bf9314c9eed3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/base_color: Color = Color rgba(0.0800, 0.0800, 0.1400, 1.0000)
+  shader_parameter/edge_color: Color = Color rgba(0.3600, 0.3000, 0.5600, 1.0000)
+  shader_parameter/highlight_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/highlight_strength: Float = Float 0.8800
+  shader_parameter/hover_strength: Float = Float 1.0000
+  shader_parameter/breach_strength: Float = Float 0.0000
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
+  transform = [x:(1.0000, 0.0000, -0.0039) y:(-0.0030, 0.6483, -0.7613) z:(0.0025, 0.7614, 0.6483) o:(0.0332, 9.6230, 8.8000)]
+  current = true
+  fov = 38.0000
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[2]StarlightKey DirectionalLight3D visible
+  transform = [x:(0.6508, 0.0000, 0.7593) y:(0.6021, 0.6092, -0.5161) z:(-0.4626, 0.7930, 0.3965) o:(-7.0000, 12.0000, 6.0000)]
+  light_color = rgba(0.8400, 0.9000, 1.0000, 1.0000)
+  light_energy = 1.2500
+  shadow_enabled = true
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[0]Monolith_0 Node3D visible
+  transform = [x:(-0.4151, -0.0782, 0.9064) y:(-0.1119, 0.9931, 0.0344) z:(-0.9029, -0.0872, -0.4210) o:(-7.3411, -0.4225, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[1]Monolith_1 Node3D visible
+  transform = [x:(-0.8192, 0.0000, 0.5736) y:(0.0400, 0.9976, 0.0571) z:(-0.5722, 0.0698, -0.8172) o:(-4.6460, -0.1400, -4.5873)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[2]Monolith_2 Node3D visible
+  transform = [x:(-0.9937, 0.0782, 0.0801) y:(0.0706, 0.9931, -0.0934) z:(-0.0868, -0.0872, -0.9924) o:(-0.7060, -0.0797, -5.5787)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[3]Monolith_3 Node3D visible
+  transform = [x:(-0.9012, -0.0783, -0.4263) y:(-0.1005, 0.9945, 0.0299) z:(0.4216, 0.0698, -0.9041) o:(3.4232, -0.5850, -5.0753)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[4]Monolith_4 Node3D visible
+  transform = [x:(-0.4226, 0.0000, -0.9063) y:(0.0790, 0.9962, -0.0368) z:(0.9029, -0.0872, -0.4210) o:(7.3411, -0.4788, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[5]Monolith_5 Node3D visible
+  transform = [x:(0.2019, 0.0783, -0.9763) y:(-0.0843, 0.9945, 0.0623) z:(0.9758, 0.0698, 0.2074) o:(7.9230, -0.1244, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[6]Monolith_6 Node3D visible
+  transform = [x:(0.2140, -0.0782, 0.9737) y:(-0.0687, 0.9931, 0.0948) z:(-0.9744, -0.0872, 0.2071) o:(-7.9230, -0.6194, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[7]Monolith_7 Node3D visible
+  transform = [x:(-0.4226, 0.0000, 0.9063) y:(0.0632, 0.9976, 0.0295) z:(-0.9041, 0.0698, -0.4216) o:(-7.3411, -0.1631, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.0000, -3.4500)]
+  material_override = ShaderMaterial#3bc11a65a70f7f1b
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[17]Hex_3_2 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-0.3984, 0.0000, -0.6900)]
+  material_override = ShaderMaterial#c6c01a565577967a
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8552, 0.0000)]
+  material_override = ShaderMaterial#714697240ff5e8cf
+  mesh = QuadMesh#951c897aceeae38b
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[0]CosmeticCrownPivot Node3D visible
+  transform = [x:(0.5404, 0.0000, -0.8414) y:(0.0000, 1.0000, 0.0000) z:(0.8414, 0.0000, 0.5404) o:(0.0000, 1.5885, -0.1000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[1]CosmeticAuraPivot Node3D visible
+  transform = [x:(0.8253, 0.0000, -0.5803) y:(0.0000, 1.0000, 0.0000) z:(0.5803, 0.0000, 0.8253) o:(0.0000, 0.1000, 0.0000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[2]CosmeticMantlePivot Node3D visible
+  transform = [x:(1.0000, -0.0014, 0.0004) y:(0.0015, 0.9646, -0.2639) z:(0.0000, 0.2639, 0.9646) o:(0.0000, 0.8400, -0.2000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[1]Standee_3/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7736, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[2]Standee_5/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7522, 0.0000)]
+  material_override = ShaderMaterial#af990a2bb055988c
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[3]Standee_6/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7782, 0.0000)]
+  material_override = ShaderMaterial#ca67893f23d17caf
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[4]Standee_8/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7878, 0.0000)]
+  material_override = ShaderMaterial#0966b5987d2b02f3
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[5]Standee_12/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7735, 0.0000)]
+  material_override = ShaderMaterial#fc9077b520664c16
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[6]Standee_15/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8053, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[7]Standee_16/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7787, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+overlay draw calls of Board: 62
+  rect rect((131.4368, 132.4323) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((133.4368, 135.4323) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4368, 135.4323) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((133.4368, 132.9323) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (134.4368, 132.4323) "88+121" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (133.4368, 131.4323) "88+121" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((133.4368, 144.4323) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4368, 144.4323) (21.0450, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((706.6083, 133.8804) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((708.6083, 136.8804) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((708.6083, 136.8804) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (709.6083, 133.8804) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (708.6083, 132.8804) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((414.8301, 254.2614) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((416.8301, 257.2614) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8301, 257.2614) (40.2740, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((416.8301, 254.7614) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (417.8301, 254.2614) "98+148" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (416.8301, 253.2614) "98+148" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((416.8301, 266.2614) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8301, 266.2614) (31.2825, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((197.6677, 129.3352) (34.0000, 16.0000)) rgba(0.0600, 0.0500, 0.0300, 0.9000)
+  rect rect((197.6677, 129.3352) (34.0000, 16.0000)) rgba(0.9500, 0.7200, 0.2200, 1.0000) filled=False width=1.1000
+  string fallback-font (197.6677, 142.3352) "★★" Center width=34.0000 size=13 rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  rect rect((196.7204, 253.6363) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((198.7204, 256.6363) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7204, 256.6363) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((198.7204, 254.1363) (38.2500, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (199.7204, 253.6363) "80+51" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (198.7204, 252.6363) "80+51" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((198.7204, 265.6363) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7204, 265.6363) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((467.9746, 189.9276) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((469.9746, 192.9276) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((469.9746, 192.9276) (54.3750, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((469.9746, 190.4276) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (470.9746, 189.9276) "29+79" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (469.9746, 188.9276) "29+79" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((322.9492, 132.9145) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((324.9492, 135.9145) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9492, 135.9145) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((324.9492, 133.4145) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (325.9492, 132.9145) "64+66" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (324.9492, 131.9145) "64+66" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((324.9492, 144.9145) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9492, 144.9145) (41.7280, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((570.0981, 190.2014) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((572.0981, 193.2014) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((572.0981, 193.2014) (12.5000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (573.0981, 190.2014) "15" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (572.0981, 189.2014) "15" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((633.2137, 254.8873) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((635.2137, 257.8873) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((635.2137, 257.8873) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (636.2137, 254.8873) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (635.2137, 253.8873) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((401.3080, 203.3255) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
+  rect rect((401.3080, 203.3255) (92.0000, 20.0000)) rgba(0.4350, 0.6750, 0.8120, 1.0000) filled=False width=1.0000
+  string fallback-font (401.3080, 217.3255) "CAST" Center width=92.0000 size=10 rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  polyline [(456.0000, 802.0000), (455.6706, 773.3970), (455.3412, 745.2454), (455.0118, 717.5451), (454.6824, 690.2963), (454.3530, 663.4989), (454.0236, 637.1528), (453.6942, 611.2582), (453.3647, 585.8148), (453.0354, 560.8229), (452.7060, 536.2825), (452.3765, 512.1933), (452.0472, 488.5556), (451.7178, 465.3693), (451.3884, 442.6343), (451.0590, 420.3508), (450.7296, 398.5186), (450.4002, 377.1378), (450.0708, 356.2084), (449.7414, 335.7304), (449.4120, 315.7038), (449.0826, 296.1285), (448.7532, 277.0047), (448.4238, 258.3323), (448.0944, 240.1112)] rgba(0.5950, 0.5050, 0.7250, 0.3500) width=7.0000 antialiased=True
+  polyline [(456.0000, 802.0000), (455.6706, 773.3970), (455.3412, 745.2454), (455.0118, 717.5451), (454.6824, 690.2963), (454.3530, 663.4989), (454.0236, 637.1528), (453.6942, 611.2582), (453.3647, 585.8148), (453.0354, 560.8229), (452.7060, 536.2825), (452.3765, 512.1933), (452.0472, 488.5556), (451.7178, 465.3693), (451.3884, 442.6343), (451.0590, 420.3508), (450.7296, 398.5186), (450.4002, 377.1378), (450.0708, 356.2084), (449.7414, 335.7304), (449.4120, 315.7038), (449.0826, 296.1285), (448.7532, 277.0047), (448.4238, 258.3323), (448.0944, 240.1112)] rgba(0.5950, 0.5050, 0.7250, 1.0000) width=3.0000 antialiased=True
+  circle (448.0944, 240.1112) radius=6.5000 rgba(0.5950, 0.5050, 0.7250, 1.0000)
+event HexHovered((0,0))
+== checkpoint 730 at frame 2011: order for an ally that sacrifices nothing over the commander
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
+  transform = [x:(1.0000, 0.0000, -0.0039) y:(-0.0030, 0.6483, -0.7614) z:(0.0025, 0.7614, 0.6483) o:(0.0329, 9.6232, 8.8000)]
+  current = true
+  fov = 38.0000
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[0]Monolith_0 Node3D visible
+  transform = [x:(-0.4151, -0.0782, 0.9064) y:(-0.1119, 0.9931, 0.0344) z:(-0.9029, -0.0872, -0.4210) o:(-7.3411, -0.4201, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[1]Monolith_1 Node3D visible
+  transform = [x:(-0.8192, 0.0000, 0.5736) y:(0.0400, 0.9976, 0.0571) z:(-0.5722, 0.0698, -0.8172) o:(-4.6460, -0.1419, -4.5873)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[2]Monolith_2 Node3D visible
+  transform = [x:(-0.9937, 0.0782, 0.0801) y:(0.0706, 0.9931, -0.0934) z:(-0.0868, -0.0872, -0.9924) o:(-0.7060, -0.0843, -5.5787)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[3]Monolith_3 Node3D visible
+  transform = [x:(-0.9012, -0.0783, -0.4263) y:(-0.1005, 0.9945, 0.0299) z:(0.4216, 0.0698, -0.9041) o:(3.4232, -0.5884, -5.0753)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[4]Monolith_4 Node3D visible
+  transform = [x:(-0.4226, 0.0000, -0.9063) y:(0.0790, 0.9962, -0.0368) z:(0.9029, -0.0872, -0.4210) o:(7.3411, -0.4792, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[5]Monolith_5 Node3D visible
+  transform = [x:(0.2019, 0.0783, -0.9763) y:(-0.0843, 0.9945, 0.0623) z:(0.9758, 0.0698, 0.2074) o:(7.9230, -0.1201, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[6]Monolith_6 Node3D visible
+  transform = [x:(0.2140, -0.0782, 0.9737) y:(-0.0687, 0.9931, 0.0948) z:(-0.9744, -0.0872, 0.2071) o:(-7.9230, -0.6162, 1.1643)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[7]Monoliths/[7]Monolith_7 Node3D visible
+  transform = [x:(-0.4226, 0.0000, 0.9063) y:(0.0632, 0.9976, 0.0295) z:(-0.9041, 0.0698, -0.4216) o:(-7.3411, -0.1605, -2.3667)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-5.1788, 0.0000, -3.4500)]
+  material_override = ShaderMaterial#cd45a4b89a6ae5b1
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]HexBoardSlabs/[17]Hex_3_2 MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(-0.3984, 0.0000, -0.6900)]
+  material_override = ShaderMaterial#3b67efe8b0682038
+  mesh = ArrayMesh#76a1160398fa27be
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8541, 0.0000)]
+  material_override = ShaderMaterial#714697240ff5e8cf
+  mesh = QuadMesh#951c897aceeae38b
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[0]CosmeticCrownPivot Node3D visible
+  transform = [x:(0.5321, 0.0000, -0.8467) y:(0.0000, 1.0000, 0.0000) z:(0.8467, 0.0000, 0.5321) o:(0.0000, 1.5883, -0.1000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[1]CosmeticAuraPivot Node3D visible
+  transform = [x:(0.8340, 0.0000, -0.5714) y:(0.0000, 1.0000, 0.0000) z:(0.5714, 0.0000, 0.8340) o:(0.0000, 0.1000, 0.0000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[0]Standee_1/[5]HeroCosmeticsRoot/[2]CosmeticMantlePivot Node3D visible
+  transform = [x:(1.0000, 0.0003, -0.0001) y:(-0.0004, 0.9646, -0.2639) z:(0.0000, 0.2639, 0.9646) o:(0.0000, 0.8400, -0.2000)]
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[1]Standee_3/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7747, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[2]Standee_5/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7524, 0.0000)]
+  material_override = ShaderMaterial#af990a2bb055988c
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[3]Standee_6/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7771, 0.0000)]
+  material_override = ShaderMaterial#ca67893f23d17caf
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[4]Standee_8/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7866, 0.0000)]
+  material_override = ShaderMaterial#0966b5987d2b02f3
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[5]Standee_12/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7746, 0.0000)]
+  material_override = ShaderMaterial#fc9077b520664c16
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[6]Standee_15/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8058, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]StandeeLayer/[7]Standee_16/[3]StandeeCard MeshInstance3D visible
+  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7799, 0.0000)]
+  material_override = ShaderMaterial#00304353a9714edb
+  mesh = QuadMesh#6366c7dbb6438c01
+  surface_material_override/0 = null
+overlay draw calls of Board: 62
+  rect rect((131.4286, 132.4404) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((133.4286, 135.4404) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4286, 135.4404) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((133.4286, 132.9404) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (134.4286, 132.4404) "88+121" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (133.4286, 131.4404) "88+121" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((133.4286, 144.4404) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((133.4286, 144.4404) (21.0450, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((706.5971, 133.8741) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((708.5971, 136.8741) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((708.5971, 136.8741) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (709.5971, 133.8741) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (708.5971, 132.8741) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((414.8292, 254.2626) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((416.8292, 257.2626) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8292, 257.2626) (40.2740, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((416.8292, 254.7626) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (417.8292, 254.2626) "98+148" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (416.8292, 253.2626) "98+148" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((416.8292, 266.2626) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((416.8292, 266.2626) (31.2825, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((197.6650, 129.3434) (34.0000, 16.0000)) rgba(0.0600, 0.0500, 0.0300, 0.9000)
+  rect rect((197.6650, 129.3434) (34.0000, 16.0000)) rgba(0.9500, 0.7200, 0.2200, 1.0000) filled=False width=1.1000
+  string fallback-font (197.6650, 142.3434) "★★" Center width=34.0000 size=13 rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  rect rect((196.7196, 253.6437) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((198.7196, 256.6437) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7196, 256.6437) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((198.7196, 254.1437) (38.2500, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (199.7196, 253.6437) "80+51" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (198.7196, 252.6437) "80+51" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((198.7196, 265.6437) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((198.7196, 265.6437) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((467.9699, 189.9273) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((469.9699, 192.9273) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((469.9699, 192.9273) (54.3750, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((469.9699, 190.4273) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (470.9699, 189.9273) "29+79" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (469.9699, 188.9273) "29+79" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((322.9421, 132.9177) (64.0000, 20.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((324.9421, 135.9177) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9421, 135.9177) (60.0000, 7.0000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  rect rect((324.9421, 133.4177) (60.0000, 2.5000)) rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  string fallback-font (325.9421, 132.9177) "64+66" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (324.9421, 131.9177) "64+66" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((324.9421, 144.9177) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((324.9421, 144.9177) (41.7280, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
+  rect rect((570.0922, 190.1984) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((572.0922, 193.1984) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((572.0922, 193.1984) (12.5000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (573.0922, 190.1984) "15" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (572.0922, 189.1984) "15" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((633.2100, 254.8823) (64.0000, 14.0000)) rgba(0.0300, 0.0400, 0.0800, 0.8400)
+  rect rect((635.2100, 257.8823) (60.0000, 7.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
+  rect rect((635.2100, 257.8823) (60.0000, 7.0000)) rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  string fallback-font (636.2100, 254.8823) "72" Center width=60.0000 size=9 rgba(0.0000, 0.0000, 0.0000, 1.0000)
+  string fallback-font (635.2100, 253.8823) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  rect rect((120.7165, 88.2970) (92.0000, 20.0000)) rgba(0.0590, 0.0680, 0.0880, 0.9400)
+  rect rect((120.7165, 88.2970) (92.0000, 20.0000)) rgba(0.4350, 0.6750, 0.8120, 1.0000) filled=False width=1.0000
+  string fallback-font (120.7165, 102.2970) "CAST" Center width=92.0000 size=10 rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  polyline [(456.0000, 802.0000), (444.2786, 768.6063), (432.5573, 735.6639), (420.8358, 703.1730), (409.1144, 671.1334), (397.3931, 639.5453), (385.6717, 608.4085), (373.9503, 577.7232), (362.2289, 547.4891), (350.5075, 517.7065), (338.7862, 488.3754), (327.0647, 459.4955), (315.3434, 431.0671), (303.6220, 403.0900), (291.9006, 375.5644), (280.1792, 348.4901), (268.4578, 321.8672), (256.7364, 295.6957), (245.0150, 269.9756), (233.2936, 244.7069), (221.5723, 219.8896), (209.8509, 195.5236), (198.1295, 171.6091), (186.4081, 148.1459), (174.6867, 125.1341)] rgba(0.5950, 0.5050, 0.7250, 0.3500) width=7.0000 antialiased=True
+  polyline [(456.0000, 802.0000), (444.2786, 768.6063), (432.5573, 735.6639), (420.8358, 703.1730), (409.1144, 671.1334), (397.3931, 639.5453), (385.6717, 608.4085), (373.9503, 577.7232), (362.2289, 547.4891), (350.5075, 517.7065), (338.7862, 488.3754), (327.0647, 459.4955), (315.3434, 431.0671), (303.6220, 403.0900), (291.9006, 375.5644), (280.1792, 348.4901), (268.4578, 321.8672), (256.7364, 295.6957), (245.0150, 269.9756), (233.2936, 244.7069), (221.5723, 219.8896), (209.8509, 195.5236), (198.1295, 171.6091), (186.4081, 148.1459), (174.6867, 125.1341)] rgba(0.5950, 0.5050, 0.7250, 1.0000) width=3.0000 antialiased=True
+  circle (174.6867, 125.1341) radius=6.5000 rgba(0.5950, 0.5050, 0.7250, 1.0000)
