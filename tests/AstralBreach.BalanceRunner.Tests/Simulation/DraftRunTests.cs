@@ -1,0 +1,114 @@
+using AstralBreach.Application.Services;
+using AstralBreach.BalanceRunner.Scenarios;
+using AstralBreach.BalanceRunner.Simulation;
+using AstralBreach.BalanceRunner.Tests.Support;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.BalanceRunner.Tests.Simulation;
+
+public sealed class DraftRunTests
+{
+    [Fact]
+    public void TheRunKeepsItsOwnCopyOfTheDeckAndRelicsItIsGiven()
+    {
+        List<BattleDeckCard> deck = [BattleDeckCard.Unmodified(new CardDefId("a"))];
+        List<RelicDefId> relics = [new RelicDefId("r")];
+        var run = new DraftRun(deck, relics, maxHp: 100);
+
+        deck.Add(BattleDeckCard.Unmodified(new CardDefId("b")));
+        relics.Clear();
+        run.AddCard(new CardDefId("c"), upgradeLevel: 0);
+
+        Assert.Equal(["a", "c"], run.Deck.Select(c => c.CardId.Value));
+        Assert.Equal(["r"], run.Relics.Select(r => r.Value));
+    }
+
+    [Fact]
+    public void ARunStartsAtFullHp()
+    {
+        var run = new DraftRun([], [], maxHp: 80);
+
+        Assert.Equal(80, run.CurrentHp);
+        Assert.Equal(80, run.MaxHp);
+    }
+
+    [Theory]
+    [InlineData(30, 30)]
+    [InlineData(100, 100)]
+    [InlineData(0, 1)]
+    [InlineData(-5, 1)]
+    [InlineData(500, 100)]
+    public void AWonFightLeavesTheHpItWasWonWithKeptBetweenOneAndMax(int hpLeft, int expected)
+    {
+        var run = new DraftRun([], [], maxHp: 100);
+
+        run.Record(Fight(won: true, hpLeft));
+
+        Assert.Equal(expected, run.CurrentHp);
+    }
+
+    [Fact]
+    public void AWonFightDoesNotHealTheRunToFull()
+    {
+        var run = new DraftRun([], [], maxHp: 100);
+
+        run.Record(Fight(won: true, hpLeft: 10));
+        run.Record(Fight(won: true, hpLeft: 20));
+
+        Assert.Equal(20, run.CurrentHp);
+    }
+
+    [Fact]
+    public void ALostFightCountsAsFoughtButNotClearedAndLeavesTheHpAlone()
+    {
+        var run = new DraftRun([], [], maxHp: 100);
+        run.Record(Fight(won: true, hpLeft: 40));
+
+        run.Record(Fight(won: false, hpLeft: 0));
+        DraftTrialOutcome outcome = run.ToOutcome();
+
+        Assert.Equal(40, run.CurrentHp);
+        Assert.Equal(1, outcome.FightsCleared);
+        Assert.Equal(2, outcome.FightsSimulated);
+    }
+
+    [Fact]
+    public void EveryFightAddsItsUnattributedDotToTheRunWhetherWonOrNot()
+    {
+        var run = new DraftRun([], [], maxHp: 100);
+
+        run.Record(Fight(won: true, hpLeft: 40));
+        run.Record(Fight(won: false, hpLeft: 0));
+
+        Assert.Equal(2 * RealBattle.Fought().Telemetry.UnattributedStatusDamage, run.ToOutcome().TotalUnattributedDot);
+    }
+
+    [Fact]
+    public void ARunThatClearedTheWholeCampaignEndsWithItsHpAsAPercentOfMax()
+    {
+        var run = new DraftRun([], [], maxHp: 80);
+
+        for (int fight = 0; fight < DraftCampaign.Fights.Length; fight++)
+        {
+            run.Record(Fight(won: true, hpLeft: 20));
+        }
+
+        Assert.Equal(25.0, run.ToOutcome().FinalHpPercent);
+    }
+
+    [Fact]
+    public void ARunThatFellShortOfTheWholeCampaignEndsWithNoHpPercent()
+    {
+        var run = new DraftRun([], [], maxHp: 80);
+
+        for (int fight = 0; fight < DraftCampaign.Fights.Length - 1; fight++)
+        {
+            run.Record(Fight(won: true, hpLeft: 20));
+        }
+
+        Assert.Equal(0.0, run.ToOutcome().FinalHpPercent);
+    }
+
+    private static BattleTrialOutcome Fight(bool won, int hpLeft) =>
+        RealBattle.Outcome(won, hpLeft, maxHp: 100, hpLeftPercent: hpLeft, pulses: 5);
+}

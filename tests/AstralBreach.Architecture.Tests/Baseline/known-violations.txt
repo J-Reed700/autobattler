@@ -65,10 +65,6 @@ Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindTargetForCard(6) | 22
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.PlayPath(7) | 16
 Complexity | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.StructuralInvariantsHoldAcrossTwentyFiveSeeds(0) | 21
-Complexity | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.BuildProgressionProfileForAct(3) | 23
-Complexity | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunUnitsSuite(2) | 26
-Complexity | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 16
-Complexity | tools/AstralBreach.BalanceRunner/Program.cs | Program.TryParseArgs(3) | 27
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 49
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyEnemyTarget(7) | 18
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyHexTarget(5) | 22
@@ -107,7 +103,6 @@ FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs |
 FileLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | (file) | 1154
 FileLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | (file) | 456
 FileLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | (file) | 1236
-FileLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | (file) | 1343
 FileLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | (file) | 1294
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
@@ -344,15 +339,6 @@ MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAgg
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.MetaProfileRecordRunEnforcesIdempotencyRecentCapAndHighestDepthByCommander(0) | 52
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.VoidMarketPurchasesAndCardRemovalEnforceSalvageDoubleBuyAndMinimumDeckSize(0) | 78
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.VoidMarketRerollRefreshesOffersEscalatesPriceAndPreservesPurchasedRelicsAndRemoval(0) | 64
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.BuildProgressionProfileForAct(3) | 69
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunCardsSuite(2) | 99
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunDraftsSuite(2) | 127
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunEncounterTrials(7) | 71
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunEncountersSuite(2) | 67
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunGauntletForCardAudit(7) | 66
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunUnitsSuite(2) | 167
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 93
-MethodLength | tools/AstralBreach.BalanceRunner/Program.cs | Program.TryParseArgs(3) | 132
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 182
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyEnemyTarget(7) | 108
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyHexTarget(5) | 109
@@ -415,11 +401,6 @@ ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs 
 ParameterCount | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.CreateStats(8) | 8
 ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateBattle(8) | 8
 ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateStats(9) | 9
-ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.CardAuditRow.ctor(primary) | 11
-ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.EncounterAggregateRow.ctor(primary) | 11
-ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 11
-ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.UnitTelemetryRow.ctor(primary) | 12
-ParameterCount | tools/AstralBreach.BalanceRunner/BattleRunRequest.cs | BattleRunRequest.ctor(primary) | 9
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.ShaderCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.TextureCache
@@ -436,12 +417,6 @@ StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs |
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderSpeakerTags
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.FallbackBossTaunts
 StaticMutableState | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.StandardHazards
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.Act2ItemCandidates
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.Act3SecondItemCandidates
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.Commanders
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.CuratedGauntletSpecs
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.DraftCampaignSchedule
-StaticMutableState | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.ProgressionAdditionsByCommander
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.BacklineColPreference
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.FrontlineColPreference
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.MiddleFirstRows

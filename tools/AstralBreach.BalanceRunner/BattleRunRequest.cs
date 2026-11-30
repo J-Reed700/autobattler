@@ -3,14 +3,12 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner;
 
+/// <summary>A battle for the bot to play: the fight, the commander, the deck and relics it brings, the mode and the seed.</summary>
 internal sealed record BattleRunRequest(
     BattleEncounterSetup Encounter,
-    UnitDefId CommanderUnitId,
-    int CommanderStartingHp,
-    int? CommanderMaxHpOverride,
+    BattleCommanderSetup Commander,
     IReadOnlyList<BattleDeckCard> Deck,
     IReadOnlyList<RelicDefId> RelicIds,
-    IReadOnlyList<ItemDefId> CommanderEquippedItemIds,
     BattleModeKind Mode,
     ulong Seed)
 {
@@ -18,7 +16,7 @@ internal sealed record BattleRunRequest(
     public BattleSetupConfig ToBattleSetup() =>
         new(
             Encounter: Encounter,
-            Commander: new BattleCommanderSetup(CommanderUnitId, CommanderStartingHp, CommanderMaxHpOverride, CommanderEquippedItemIds),
+            Commander: Commander,
             Deck: Deck,
             RelicIds: RelicIds,
             Mode: Mode,

@@ -154,6 +154,7 @@ done
 $DOTNET test tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj
 $DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that needs no running engine
 $DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
+$DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj   # the balance runner's option parser, statistics and scenario lookups
 tools/smoke.sh                                                            # headless end-to-end client run
 tools/sfx-golden.sh                                                       # Godot bakes and plays every cue as the sound golden records
 ```
