@@ -39,15 +39,16 @@ internal sealed class PlayPriority(IContentCatalog catalog)
 
     private static PlayTier OrderTier(CardSnapshot card, CardDefinition order, BoardView view)
     {
+        // Flip first when the battle is not in the bot's polarity, so the Eclipse cards after it fire as the bot wants;
+        // a free flip that also draws waits like any other flip.
+        if (IsPolarityFlip(order))
+        {
+            return view.Snapshot.Flow.Polarity != DesiredPolarity.For(view) ? PlayTier.Immediate : PlayTier.Deferred;
+        }
+
         if (IsFreeEconomy(card, order))
         {
             return PlayTier.Immediate;
-        }
-
-        // Flip first when the battle is not in the bot's polarity, so the Eclipse cards after it fire as the bot wants.
-        if (CardEffects.Has<ShiftPolarityStep>(order) && !CardEffects.Has<PromoteAction>(order))
-        {
-            return view.Snapshot.Flow.Polarity != DesiredPolarity.For(view) ? PlayTier.Immediate : PlayTier.Deferred;
         }
 
         if (CardEffects.Has<ForgeConstructStep>(order))
@@ -61,6 +62,11 @@ internal sealed class PlayPriority(IContentCatalog catalog)
             ? PlayTier.Setup
             : PlayTier.Standard;
     }
+
+    // An order that flips the polarity and is played for that: one that also promotes an ally or strikes every enemy is
+    // played for those.
+    private static bool IsPolarityFlip(CardDefinition order) =>
+        CardEffects.Has<ShiftPolarityStep>(order) && !CardEffects.Has<PromoteAction>(order) && !CardEffects.StrikesEveryEnemy(order);
 
     // An order that costs nothing and pays back stars, energy or cards. The commander's escape is never one, whatever it grants.
     private static bool IsFreeEconomy(CardSnapshot card, CardDefinition order) =>

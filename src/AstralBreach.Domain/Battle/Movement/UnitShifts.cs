@@ -19,7 +19,7 @@ internal sealed class UnitShifts(
     BattleTimeline timeline,
     IDomainEventBus bus) : IPulseAllowance
 {
-    public const int MaxBuffsPerUnitPerPulse = 4;
+    public const int MaxBuffsPerUnitPerPulse = 3;
 
     private readonly Dictionary<UnitId, int> _buffsThisPulse = [];
 

@@ -2763,7 +2763,7 @@
     "name": "Phase Shift",
     "description": "Shift Battlefield Polarity (Solar <-> Umbral) and gain +2 Conduit.",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 0,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
@@ -2779,10 +2779,10 @@
   {
     "id": "card_solar_flare",
     "name": "Solar Flare",
-    "description": "Solar: Deal 12 (+Conduit) Flux damage and 2 Plasma Burn to target enemy. Umbral: Grant 12 (+Conduit) Shield and 12 Mana to an ally.",
+    "description": "Solar: Deal 16 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 16 (+40% Flux + Conduit) Shield and 16 Mana to an ally.",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyEnemy",
+    "targetRule": "AnyUnit",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
@@ -2802,8 +2802,8 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 12,
-                  "fluxRatio": 0.0
+                  "base": 16,
+                  "fluxRatio": 0.4
                 },
                 "bonusPerConduit": 1
               }
@@ -2830,15 +2830,15 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 12,
-                  "fluxRatio": 0.0
+                  "base": 16,
+                  "fluxRatio": 0.4
                 },
                 "bonusPerConduit": 1
               }
             },
             {
               "kind": "grantMana",
-              "mana": 12
+              "mana": 16
             }
           ]
         }
@@ -2850,7 +2850,7 @@
   {
     "id": "card_eclipse_convergence",
     "name": "Eclipse Convergence",
-    "description": "Solar: Deal 9 (+Conduit) Flux damage and 1 Plasma Burn to all enemies. Umbral: Grant 9 (+Conduit) Shield and 10 Mana to all allies.",
+    "description": "Solar: Deal 14 (+35% Flux + Conduit) Flux damage and 2 Plasma Burn to ALL enemies. Umbral: Grant 14 (+35% Flux + Conduit) Shield and 14 Mana to ALL allies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2873,8 +2873,8 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 9,
-                  "fluxRatio": 0.0
+                  "base": 14,
+                  "fluxRatio": 0.35
                 },
                 "bonusPerConduit": 1
               }
@@ -2884,7 +2884,7 @@
             {
               "kind": "statusOnHit",
               "status": "PlasmaBurn",
-              "stacks": 1
+              "stacks": 2
             }
           ]
         },
@@ -2901,15 +2901,15 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 9,
-                  "fluxRatio": 0.0
+                  "base": 14,
+                  "fluxRatio": 0.35
                 },
                 "bonusPerConduit": 1
               }
             },
             {
               "kind": "grantMana",
-              "mana": 10
+              "mana": 14
             }
           ]
         }
@@ -2921,13 +2921,26 @@
   {
     "id": "card_corona_detonation",
     "name": "Corona Detonation",
-    "description": "Detonate all Plasma Burn stacks on an enemy for 6 (+50% Conduit) Flux damage per stack, splashing 50% damage within radius 1.",
+    "description": "Inflict 2 Plasma Burn on target enemy, then detonate all Plasma Burn stacks for 6 (+50% Conduit) Flux damage per stack, splashing 50% damage within radius 1.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      },
       {
         "kind": "targeted",
         "targets": {
@@ -2952,35 +2965,16 @@
   {
     "id": "card_conduit_surge",
     "name": "Conduit Surge",
-    "description": "Gain +2 Conduit, grant 14 Mana to allies near target, and draw 1 card.",
+    "description": "Gain +3 Conduit and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyAlly",
+    "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
         "kind": "gainConduit",
-        "conduit": 2
-      },
-      {
-        "kind": "targeted",
-        "targets": {
-          "kind": "adjacent",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "SourceHex",
-              "TargetHex"
-            ]
-          }
-        },
-        "actions": [
-          {
-            "kind": "grantMana",
-            "mana": 14
-          }
-        ]
+        "conduit": 3
       },
       {
         "kind": "drawCards",
@@ -2993,7 +2987,7 @@
   {
     "id": "card_twilight_ascension",
     "name": "Twilight Ascension",
-    "description": "Shift Polarity (+3 Conduit), promote an allied unit to the next Tier, and grant it 20 Shield.",
+    "description": "Shift Polarity (+2 Conduit), promote an ally to the next Tier with 22 (+30% Flux) Shield, and grant all allies +14 Mana.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3002,7 +2996,7 @@
     "orderEffects": [
       {
         "kind": "shiftPolarity",
-        "bonusConduit": 3
+        "bonusConduit": 2
       },
       {
         "kind": "targeted",
@@ -3017,9 +3011,22 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 20,
-              "fluxRatio": 0.0
+              "base": 22,
+              "fluxRatio": 0.3
             }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 14
           }
         ]
       }
@@ -3108,7 +3115,7 @@
   {
     "id": "card_arm_inertial_plating",
     "name": "Inertial Plating",
-    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +12 Shield. Gain 7 Shield whenever this unit shifts hexes.",
+    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3121,7 +3128,7 @@
   {
     "id": "card_vector_swap",
     "name": "Vector Swap",
-    "description": "Swap target ally with your Commander (or another ally). Both shift, gain 10 Shield and +1 Attack, and draw 1 card.",
+    "description": "Swap target ally with your Commander (or another ally). Both shift, gain 8 Shield and +1 Attack, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3138,7 +3145,7 @@
             "kind": "swap",
             "shield": {
               "kind": "fluxScaled",
-              "base": 10,
+              "base": 8,
               "fluxRatio": 0.0
             },
             "attackBonus": 1
@@ -3156,7 +3163,7 @@
   {
     "id": "card_kinetic_ram",
     "name": "Kinetic Ram",
-    "description": "Target ally dashes toward the nearest enemy, cleaving for 11 Kinetic damage, knocking back 1 hex, and gaining 8 Shield.",
+    "description": "Target ally dashes toward the nearest enemy, cleaving for 10 Kinetic damage, knocking back 1 hex, and gaining 7 Shield.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3176,7 +3183,7 @@
             "damageType": "Kinetic",
             "damage": {
               "kind": "fluxScaled",
-              "base": 11,
+              "base": 10,
               "fluxRatio": 0.0
             },
             "knockbackDistance": 1
@@ -3193,7 +3200,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 8,
+              "base": 7,
               "fluxRatio": 0.0
             }
           }
@@ -3316,7 +3323,7 @@
   {
     "id": "card_momentum_overdrive",
     "name": "Momentum Overdrive",
-    "description": "Promote an allied unit to the next Tier, grant it 18 Shield, and permanently grant +0.15 Haste.",
+    "description": "Promote an allied unit to the next Tier, grant it 28 Shield, and permanently grant +0.25 Haste.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3336,14 +3343,14 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 18,
+              "base": 28,
               "fluxRatio": 0.0
             }
           },
           {
             "kind": "buff",
             "modifier": {
-              "haste": 0.15
+              "haste": 0.25
             }
           }
         ]
@@ -3355,7 +3362,7 @@
   {
     "id": "card_orbital_impact",
     "name": "Orbital Impact",
-    "description": "Blast enemies within radius 2 of the target hex away for 22 Kinetic collision damage and 2 Stasis.",
+    "description": "Blast enemies within radius 2 of the target hex away for 34 Kinetic collision damage and 2 Stasis.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyHex",
@@ -3387,7 +3394,7 @@
             "distance": 1,
             "collisionDamage": {
               "kind": "fluxScaled",
-              "base": 22,
+              "base": 34,
               "fluxRatio": 0.0
             },
             "collisionStatus": {
@@ -3402,7 +3409,7 @@
               "kind": "half",
               "of": {
                 "kind": "fluxScaled",
-                "base": 22,
+                "base": 34,
                 "fluxRatio": 0.0
               },
               "atLeast": 6
@@ -3921,7 +3928,7 @@
   {
     "id": "card_eclipse_conduit_surge",
     "name": "Conduit Discharge",
-    "description": "Deal 12 + 3 per Conduit Flux damage to all enemies, then shift Polarity.",
+    "description": "Deal 14 (+40% Flux + 2 per Conduit) Flux damage and 2 Plasma Burn to ALL enemies, then shift Polarity.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3942,14 +3949,19 @@
               "kind": "plusPerConduit",
               "base": {
                 "kind": "fluxScaled",
-                "base": 12,
-                "fluxRatio": 0.0
+                "base": 14,
+                "fluxRatio": 0.4
               },
-              "bonusPerConduit": 3
+              "bonusPerConduit": 2
             }
           }
         ],
         "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          },
           {
             "kind": "shiftPolarityAfter",
             "bonusConduit": 0
@@ -3963,17 +3975,13 @@
   {
     "id": "card_eclipse_solar_scourge",
     "name": "Solar Scourge",
-    "description": "Shift Polarity (+2 Conduit) and ignite 3 Plasma Burn on all enemies.",
+    "description": "Deal 8 (+30% Flux) Flux damage and inflict 3 Plasma Burn on ALL enemies, then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
-      {
-        "kind": "shiftPolarity",
-        "bonusConduit": 2
-      },
       {
         "kind": "targeted",
         "targets": {
@@ -3982,11 +3990,26 @@
         },
         "actions": [
           {
-            "kind": "applyStatus",
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.3
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
             "status": "PlasmaBurn",
             "stacks": 3
           }
         ]
+      },
+      {
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3995,7 +4018,7 @@
   {
     "id": "card_eclipse_umbral_triage",
     "name": "Umbral Veil",
-    "description": "Grant target ally 22 Shield, +18 Mana, and shift Polarity (+1 Conduit).",
+    "description": "Grant target ally 22 (+40% Flux) Shield, grant all allies +12 Mana, and shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -4013,7 +4036,7 @@
             "amount": {
               "kind": "fluxScaled",
               "base": 22,
-              "fluxRatio": 0.0
+              "fluxRatio": 0.4
             }
           }
         ]
@@ -4021,19 +4044,13 @@
       {
         "kind": "targeted",
         "targets": {
-          "kind": "adjacent",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "SourceHex",
-              "TargetHex"
-            ]
-          }
+          "kind": "all",
+          "side": "Allies"
         },
         "actions": [
           {
             "kind": "grantMana",
-            "mana": 18
+            "mana": 12
           }
         ]
       },
@@ -4048,10 +4065,10 @@
   {
     "id": "card_eclipse_twin_alignment",
     "name": "Equinox Strike",
-    "description": "Hit target enemy with Solar/Umbral Strike (22 dmg), then shift Polarity.",
+    "description": "Solar: Deal 18 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 18 (+40% Flux + Conduit) Shield and 16 Mana to an ally. Then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyEnemy",
+    "targetRule": "AnyUnit",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
@@ -4071,11 +4088,18 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 22,
-                  "fluxRatio": 0.0
+                  "base": 18,
+                  "fluxRatio": 0.4
                 },
                 "bonusPerConduit": 1
               }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
             }
           ]
         },
@@ -4092,11 +4116,15 @@
                 "kind": "plusPerConduit",
                 "base": {
                   "kind": "fluxScaled",
-                  "base": 22,
-                  "fluxRatio": 0.0
+                  "base": 18,
+                  "fluxRatio": 0.4
                 },
                 "bonusPerConduit": 1
               }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 16
             }
           ]
         }
@@ -4112,13 +4140,26 @@
   {
     "id": "card_eclipse_corona_detonation",
     "name": "Corona Blast",
-    "description": "Detonate Plasma Burn on target enemy (8/stack + Conduit/2) splashing 1 hex.",
+    "description": "Inflict 2 Plasma Burn on target enemy, detonate all stacks for 8 (+50% Conduit) Flux damage per stack (50% splash radius 1), and shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      },
       {
         "kind": "targeted",
         "targets": {
@@ -4135,6 +4176,10 @@
             "splashRadius": 1
           }
         ]
+      },
+      {
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -4143,9 +4188,9 @@
   {
     "id": "card_eclipse_solstice_vow",
     "name": "Solstice Alignment",
-    "description": "Shift Polarity twice (+3 Conduit total) and draw 2 cards. Exhausts.",
+    "description": "Shift Polarity twice (+3 Conduit total) and draw 1 card. Exhausts.",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 0,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
@@ -4160,7 +4205,7 @@
       },
       {
         "kind": "drawCards",
-        "cards": 2
+        "cards": 1
       }
     ],
     "factionTag": "eclipse",

@@ -60,6 +60,11 @@ internal static class CardEffects
         where TSelector : TargetSelector =>
         card.OrderEffectParts().OfType<PolarityStep>().Any(step => step.Solar is TargetedStep { Targets: TSelector });
 
+    /// <summary>Whether a targeted step, a polarity side's included, damages every enemy.</summary>
+    public static bool StrikesEveryEnemy(CardDefinition card) =>
+        card.OrderEffectParts().OfType<TargetedStep>().Any(step =>
+            step.Targets is AllSelector { Side: TargetSide.Enemies } && step.Actions.OfType<DamageAction>().Any());
+
     /// <summary>Whether the card has a hit that grows with the stars spent.</summary>
     public static bool HasDamagePerStar(CardDefinition card) => StarScaledHits(card).Any();
 

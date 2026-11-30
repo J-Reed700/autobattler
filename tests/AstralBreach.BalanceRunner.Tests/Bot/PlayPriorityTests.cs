@@ -26,7 +26,9 @@ public sealed class PlayPriorityTests
     [InlineData("card_command_overdrive", nameof(PlayTier.Standard))]
     [InlineData("card_phase_step", nameof(PlayTier.Standard))]
     [InlineData("card_orbital_lance", nameof(PlayTier.Standard))]
+    [InlineData("card_eclipse_solar_scourge", nameof(PlayTier.Standard))]
     [InlineData(PhaseShift, nameof(PlayTier.Deferred))]
+    [InlineData("card_eclipse_solstice_vow", nameof(PlayTier.Deferred))]
     public void EachKindOfCardPlaysInItsTier(string cardId, string expected)
     {
         StagedBattle battle = StagedBattle.With(cardId);

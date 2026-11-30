@@ -563,7 +563,7 @@ public sealed class ExpansionMechanicsTests
         BattleAggregate battle = CreateBattle([]);
         battle.BeginCommandPhase();
 
-        // Deploy 2 unique Kinetic units -> activates Kinetic Tier 1 (+6 Shield, +1 ATK per shift, capped at 4/pulse).
+        // Deploy 2 unique Kinetic units -> activates Kinetic Tier 1 (+6 Shield, +1 ATK per shift, capped per pulse).
         Unit kineticA = battle.DeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10))!;
         _ = battle.DeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11))!;
 
@@ -574,7 +574,7 @@ public sealed class ExpansionMechanicsTests
         HexCoord hexA = HexCoord.FromOffset(1, 2);
         HexCoord hexB = HexCoord.FromOffset(2, 2);
 
-        // Shift 6 times within Pulse 1 -> only the first MaxShiftBuffsPerUnitPerPulse (4) grant stats/shield.
+        // Shift twice more than the cap within Pulse 1 -> only the first MaxShiftBuffsPerUnitPerPulse grant stats/shield.
         for (int i = 0; i < BattleAggregate.MaxShiftBuffsPerUnitPerPulse + 2; i++)
         {
             HexCoord from = i % 2 == 0 ? hexA : hexB;

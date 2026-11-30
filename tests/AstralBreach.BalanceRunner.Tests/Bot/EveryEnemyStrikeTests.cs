@@ -6,10 +6,12 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
-// Eclipse Convergence strikes every enemy in Solar and shields every ally in Umbral.
-public sealed class EclipseConvergenceTests
+// Eclipse Convergence strikes every enemy in Solar and shields every ally in Umbral. Solar Scourge strikes every enemy,
+// then flips the polarity.
+public sealed class EveryEnemyStrikeTests
 {
     private const string Convergence = "card_eclipse_convergence";
+    private const string SolarScourge = "card_eclipse_solar_scourge";
 
     private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(Convergence));
 
@@ -21,8 +23,18 @@ public sealed class EclipseConvergenceTests
         StagedBattle battle = StagedBattle.With(Convergence);
         BoardView view = battle.View(s => s.WithPolarity(polarity).WithoutEnemies());
 
-        TargetChoice choice = new EclipseConvergence().Choose(new OrderPlay(battle.InHand(Convergence), Order, view));
+        TargetChoice choice = new EveryEnemyStrike().Choose(new OrderPlay(battle.InHand(Convergence), Order, view));
 
         Assert.Equal(plays ? TargetChoice.Untargeted : TargetChoice.Skip, choice);
+    }
+
+    // The opening board is in Solar, the polarity the bot wants, so a flip alone would wait.
+    [Fact]
+    public void AFlipThatStrikesEveryEnemyIsPlayedForItsStrike()
+    {
+        StagedBattle battle = StagedBattle.With(SolarScourge);
+        var play = new OrderPlay(battle.InHand(SolarScourge), ShippedCatalog.Instance.GetCard(new(SolarScourge)), battle.View());
+
+        Assert.Equal(TargetChoice.Untargeted, OrderTactics.Untargeted(ShippedCatalog.Instance).Choose(play));
     }
 }
