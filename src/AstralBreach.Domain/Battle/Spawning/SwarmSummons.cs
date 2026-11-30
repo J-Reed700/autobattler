@@ -8,16 +8,17 @@ namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
 /// The Swarm synergy's summons: a unit that falls leaves its side's summon near where it fell (the player's a bone
-/// drone, the enemy's a mite), up to its side's cap each pulse. A summon that falls leaves none. Content without a
-/// side's summon has none for that side: its Swarm synergy still counts, and its deaths summon nothing.
+/// drone, the enemy's a mite), up to its side's cap each pulse. A summon that falls leaves none. Content validation
+/// makes sure each side's summon is a unit, so a summon the battle's catalog lacks is a fault, and summoning it throws.
 /// </summary>
-internal sealed class SwarmSummons(UnitCatalog units, BattleSynergies synergies, UnitSummons summons) : IPulseAllowance
+internal sealed class SwarmSummons(BattleSynergies synergies, UnitSummons summons) : IPulseAllowance
 {
     private readonly Dictionary<Faction, int> _summonedThisPulse = [];
 
     public void BeginPulse() => _summonedThisPulse.Clear();
 
     /// <summary>A summon that finds no open hex is lost but still counts toward its side's cap.</summary>
+    /// <exception cref="InvalidOperationException">The battle's catalog has no unit for the side's summon.</exception>
     public void OnUnitDied(Unit fallen, HexCoord where)
     {
         TraitSynergies swarm = synergies.For(fallen.Faction);
@@ -28,7 +29,7 @@ internal sealed class SwarmSummons(UnitCatalog units, BattleSynergies synergies,
         }
 
         _summonedThisPulse.TryGetValue(fallen.Faction, out int summoned);
-        if (summoned < swarm.SwarmDeathSummonsPerPulse && units.Contains(summon))
+        if (summoned < swarm.SwarmDeathSummonsPerPulse)
         {
             _summonedThisPulse[fallen.Faction] = summoned + 1;
             summons.SummonNear(summon, fallen.Faction, where);

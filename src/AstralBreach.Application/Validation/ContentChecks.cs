@@ -1,5 +1,6 @@
 using System.Globalization;
 using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Parts;
@@ -232,6 +233,19 @@ internal sealed class ContentChecks
         if (!inRange)
         {
             Report(ContentProblemKind.ValueOutOfRange, location, value.ToString(null, CultureInfo.InvariantCulture));
+        }
+    }
+
+    /// <summary>
+    /// <paramref name="side"/>'s Swarm synergy leaves its summon where one of the side's units falls, so the summon must
+    /// be a unit; one the units lack is reported at the entry they lack.
+    /// </summary>
+    public void SwarmSummon(Faction side)
+    {
+        UnitDefId summon = TraitSynergyService.SwarmSummonOf(side);
+        if (!_catalog.Units.ContainsKey(summon))
+        {
+            Report(ContentProblemKind.MissingSwarmSummon, Owner(nameof(_catalog.Units), summon.Value), side.ToString());
         }
     }
 

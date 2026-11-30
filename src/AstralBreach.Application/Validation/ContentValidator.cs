@@ -13,8 +13,8 @@ namespace AstralBreach.Application.Validation;
 /// every list holds what its owner needs to work. A definition that holds another definition rather than its ID,
 /// such as a unit's innate triggers, had that reference resolved by the loader, which reports one that names
 /// nothing. Doctrine triggers stay with doctrines: each encounter's doctrine has its one bearer, and nothing the
-/// player can be given names a doctrine trigger. All problems come back in one report so a single failed start lists
-/// everything that needs fixing.
+/// player can be given names a doctrine trigger. Each side's Swarm summon is a unit. All problems come back in one
+/// report so a single failed start lists everything that needs fixing.
 /// </summary>
 public sealed class ContentValidator
 {
@@ -64,6 +64,7 @@ public sealed class ContentValidator
         CheckCatalogKeys(catalog, checks);
         CheckAugments(catalog, checks);
         CheckUnits(catalog, checks);
+        CheckSwarmSummons(checks);
         CheckCards(catalog, checks);
         CheckEncounters(catalog, checks);
         CheckCommanders(catalog, checks);
@@ -120,6 +121,13 @@ public sealed class ContentValidator
                 checks.NotOffered($"{at}.InnateTriggerIds", innate);
             }
         }
+    }
+
+    // A battle summons each side's Swarm summon from the units, whichever side's synergy is in play.
+    private static void CheckSwarmSummons(ContentChecks checks)
+    {
+        checks.SwarmSummon(Faction.Player);
+        checks.SwarmSummon(Faction.Enemy);
     }
 
     private static void CheckCards(IContentCatalog catalog, ContentChecks checks)

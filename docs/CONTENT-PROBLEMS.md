@@ -24,6 +24,7 @@ everything else in an entry.
 | `MissingDoctrineBearer` | An encounter names a `doctrineId` but marks no spawn `isDoctrineBearer`. | the doctrine's ID |
 | `DuplicateDoctrineBearer` | An encounter marks a second spawn `isDoctrineBearer`; it lies at that spawn. | the first bearer's spawn, e.g. `Spawns[2]` |
 | `BearerWithoutDoctrine` | An encounter with no `doctrineId` marks a spawn `isDoctrineBearer`; it lies at that spawn. | (empty) |
+| `MissingSwarmSummon` | `units.json` has no entry for the unit a side's Swarm synergy leaves where one of the side's units falls: `bone_drone` for the player, `enemy_swarm_mite` for the enemy. It lies at the entry the file lacks, as in `units.json: Units[bone_drone]`. | the side, `Player` or `Enemy` |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an

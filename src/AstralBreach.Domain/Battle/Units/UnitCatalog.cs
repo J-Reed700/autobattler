@@ -4,8 +4,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Units;
 
 /// <summary>
-/// The unit definitions a battle looks ids up in. Content validation guarantees that every unit an encounter, a card
-/// or an effect names is in the catalog.
+/// The unit definitions a battle looks ids up in. Content validation guarantees that every unit an encounter, a card,
+/// an effect or a side's Swarm synergy names is in the catalog.
 /// </summary>
 internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition> definitions)
 {
@@ -22,6 +22,4 @@ internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition>
     /// costs are paid, a known bug its refusal tests pin, so a missing unit fails the deploy instead of faulting.
     /// </summary>
     public UnitDefinition? Find(UnitDefId id) => definitions.TryGetValue(id, out UnitDefinition? definition) ? definition : null;
-
-    public bool Contains(UnitDefId id) => definitions.ContainsKey(id);
 }
