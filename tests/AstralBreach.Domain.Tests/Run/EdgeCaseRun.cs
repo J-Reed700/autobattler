@@ -1,0 +1,68 @@
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
+
+namespace AstralBreach.Domain.Tests.Run;
+
+/// <summary>
+/// The small run the edge-case and threshold tests play: a vanguard commander whose starter deck is three units and
+/// three orders, on an act map of one room and then the boss.
+/// </summary>
+internal static class EdgeCaseRun
+{
+    public static readonly CardDefId UnitCardId = new("card_unit");
+    public static readonly CardDefId OrderCardId = new("card_order");
+    public static readonly RelicDefId StarterRelicId = new("relic_starter");
+    public static readonly MapNodeId FirstRoomId = new(1);
+    private static readonly MapNodeId BossRoomId = new(2);
+
+    public static CommanderDefinition Commander { get; } = new(
+        new CommanderDefId("cmd_guard"),
+        new UnitDefId("unit_cmd_guard"),
+        "Guard",
+        "Tester",
+        "vanguard",
+        "Test commander.",
+        StarterRelicId,
+        [UnitCardId, OrderCardId, UnitCardId, OrderCardId, UnitCardId, OrderCardId]);
+
+    public static UnitDefinition CommanderUnit { get; } = new(
+        Commander.UnitDefId,
+        "Guard",
+        UnitClass.Commander,
+        MovementArchetype.Vanguard,
+        TargetingPriority.Nearest,
+        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
+        Reforming: false);
+
+    /// <summary>The starter deck's two cards.</summary>
+    public static IReadOnlyList<CardDefinition> Cards { get; } =
+    [
+        new(UnitCardId, "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_trooper"), FactionTag: "vanguard", Rarity: CardRarity.Starter),
+        new(OrderCardId, "Strike", "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Starter),
+    ];
+
+    /// <summary>The commander's starting relic.</summary>
+    public static IReadOnlyList<RelicDefinition> Relics { get; } =
+    [
+        new(StarterRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: "vanguard"),
+    ];
+
+    public static RunAggregate Start(ActMap map, ulong seed = 0x5EEDUL) =>
+        RunAggregate.StartNew(Commander, CommanderUnit, BattleModeKind.TacticalClash, seed, map, itemPool: []);
+
+    public static CardDefinition UnitCard(string id, CardRarity rarity = CardRarity.Common) =>
+        new(new CardDefId(id), id, "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_" + id), FactionTag: "vanguard", Rarity: rarity);
+
+    public static CardDefinition OrderCard(string id, CardRarity rarity, string factionTag = "vanguard") =>
+        new(new CardDefId(id), id, "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: factionTag, Rarity: rarity);
+
+    /// <summary>An act map whose first room is <paramref name="firstRoom"/> and whose second is the boss.</summary>
+    public static ActMap MapOf(int actNumber, MapNodeType firstRoom)
+    {
+        EncounterDefId? encounter = firstRoom is MapNodeType.Skirmish or MapNodeType.Elite ? new EncounterDefId("enc_first") : null;
+        var first = new MapNode(FirstRoomId, 0, 0, firstRoom, encounter, null, [BossRoomId]);
+        var boss = new MapNode(BossRoomId, 1, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
+        return new ActMap(actNumber, 2, 1, [first, boss], boss.Id);
+    }
+}

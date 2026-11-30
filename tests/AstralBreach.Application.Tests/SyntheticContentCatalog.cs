@@ -5,7 +5,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Application.Tests;
 
 /// <summary>
-/// Editable catalog for validator tests, so a test can inject exactly the defects it checks for.
+/// Editable catalog for validator tests, so a test can inject exactly the defects it checks for, and for run tests
+/// that need thinner pools than the real content has.
 /// </summary>
 internal sealed class SyntheticContentCatalog : IContentCatalog
 {
@@ -52,7 +53,14 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void PutUnderKey(UnitDefId key, UnitDefinition unit) => _units[key] = unit;
     public void Put(CardDefinition card) => _cards[card.Id] = card;
     public void Put(EncounterDefinition encounter) => _encounters[encounter.Id] = encounter;
+    public void Put(RelicDefinition relic) => _relics[relic.Id] = relic;
     public void Put(CommanderDefinition commander) => _commanders[commander.Id] = commander;
+
+    public void RetainCards(Func<CardDefinition, bool> keep) => Retain(_cards, keep);
+    public void RetainRelics(Func<RelicDefinition, bool> keep) => Retain(_relics, keep);
+    public void RetainItems(Func<ItemDefinition, bool> keep) => Retain(_items, keep);
+    public void RetainCosmetics(Func<HeroCosmeticDefinition, bool> keep) => Retain(_cosmetics, keep);
+    public void RetainCommanders(Func<CommanderDefinition, bool> keep) => Retain(_commanders, keep);
 
     public UnitDefinition GetUnit(UnitDefId id) => _units[id];
     public CardDefinition GetCard(CardDefId id) => _cards[id];
@@ -64,6 +72,15 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id) => _anomalyEvents[id];
     public ItemDefinition GetItem(ItemDefId id) => _items[id];
     public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => _cosmetics[id];
+
+    private static void Retain<TKey, TValue>(Dictionary<TKey, TValue> table, Func<TValue, bool> keep)
+        where TKey : notnull
+    {
+        foreach (TKey key in table.Where(entry => !keep(entry.Value)).Select(static entry => entry.Key).ToList())
+        {
+            table.Remove(key);
+        }
+    }
 
     private static void Copy<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> source, Dictionary<TKey, TValue> target)
         where TKey : notnull
