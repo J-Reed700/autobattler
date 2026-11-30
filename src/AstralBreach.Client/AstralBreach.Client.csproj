@@ -12,5 +12,6 @@
     <ProjectReference Include="..\AstralBreach.Domain\AstralBreach.Domain.csproj" />
     <ProjectReference Include="..\AstralBreach.Application\AstralBreach.Application.csproj" />
     <ProjectReference Include="..\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
+    <ProjectReference Include="..\AstralBreach.Audio\AstralBreach.Audio.csproj" />
   </ItemGroup>
 </Project>

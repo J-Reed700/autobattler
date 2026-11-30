@@ -4,7 +4,6 @@
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
-Complexity | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.GetSnakeCaseName(1) | 21
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 30
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 23
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawUnitTelemetry(1) | 20
@@ -79,7 +78,6 @@ Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 18
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1171
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
-FileLength | src/AstralBreach.Client/Presentation/SfxManager.cs | (file) | 1550
 FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2691
 FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 1955
@@ -124,22 +122,6 @@ MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.CollectNonOverlappingSpans(2) | 49
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.ToClickableBbCode(2) | 42
 MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | SectorModifierInfo.For(1) | 51
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeAbilityCast(0) | 47
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeActClear(0) | 54
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeAttack(0) | 48
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeCriticalHit(0) | 52
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeDefeat(0) | 41
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeDeploy(0) | 55
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeHeroDeploy(0) | 73
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeKnockbackCollision(0) | 41
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakePromote(0) | 56
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakePurchase(0) | 52
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeShield(0) | 44
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeShieldBreak(0) | 77
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeUnitDeath(0) | 59
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeVictory(0) | 51
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.BakeWaveHorn(0) | 47
-MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.RenderMonoWav(2) | 43
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ApplyActTheme(1) | 74
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildAtmosphericBackdrop(0) | 93
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildHexBoardSlabs(0) | 49

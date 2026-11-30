@@ -1,3 +1,5 @@
+using AstralBreach.TestSupport;
+
 namespace AstralBreach.Architecture.Tests.Ratchet;
 
 /// <summary>Runs the scan once for all ratchet tests and writes the human-readable report.</summary>
@@ -5,7 +7,7 @@ public sealed class ArchitectureScanFixture
 {
     public ArchitectureScanFixture()
     {
-        string root = Rules.SourceTree.FindRepositoryRoot();
+        string root = RepositoryRoot.Find();
         Scan = ArchitectureScan.Run(root);
         ReportPath = ArchitectureReport.Write(Scan);
     }

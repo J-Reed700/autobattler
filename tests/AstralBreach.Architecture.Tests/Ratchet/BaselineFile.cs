@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Architecture.Tests.Ratchet;
 
@@ -22,8 +23,8 @@ internal static class BaselineFile
         "# Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests",
     ];
 
-    public static bool UpdateRequested =>
-        string.Equals(Environment.GetEnvironmentVariable(UpdateVariable), "1", StringComparison.Ordinal);
+    /// <summary>Whether to judge by the baseline or rewrite it, by the same rule as the golden files.</summary>
+    public static GoldenMode Mode => GoldenFolder.ModeFrom(Environment.GetEnvironmentVariable(UpdateVariable));
 
     public static string FullPath(string repositoryRoot) => Path.Combine(repositoryRoot, RelativePath);
 

@@ -5,6 +5,7 @@ using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -36,23 +37,7 @@ internal static class TestHelpers
         repository.Save(saved with { Memento = edit(saved.Memento) });
     }
 
-    public static string ResolveDataDirectory()
-    {
-        var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir is not null)
-        {
-            string candidate = Path.Combine(dir.FullName, "data");
-            if (File.Exists(Path.Combine(candidate, "units.json")))
-            {
-                return candidate;
-            }
-
-            dir = dir.Parent;
-        }
-
-        throw new DirectoryNotFoundException(
-            $"Could not locate 'data/units.json' walking up from '{AppContext.BaseDirectory}'.");
-    }
+    public static string ResolveDataDirectory() => Path.Combine(RepositoryRoot.Find(), "data");
 
     public static JsonContentCatalog LoadRealCatalog()
     {

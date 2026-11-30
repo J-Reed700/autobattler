@@ -3,6 +3,7 @@ using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -57,7 +58,7 @@ public sealed class ContentCatalogTests
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Boss || e.IsBossEncounter) >= 2, $"Act {act} needs >=2 Bosses.");
         }
 
-        string tokensDir = Path.GetFullPath(Path.Combine(TestHelpers.ResolveDataDirectory(), "..", "src", "AstralBreach.Client", "Assets", "Tokens"));
+        string tokensDir = Path.Combine(RepositoryRoot.Find(), "src", "AstralBreach.Client", "Assets", "Tokens");
         foreach (UnitDefId unitId in catalog.Units.Keys)
         {
             string pngPath = Path.Combine(tokensDir, $"{unitId.Value}.png");

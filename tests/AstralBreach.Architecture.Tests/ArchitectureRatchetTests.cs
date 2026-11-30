@@ -1,5 +1,6 @@
 using AstralBreach.Architecture.Tests.Ratchet;
 using AstralBreach.Architecture.Tests.Rules;
+using AstralBreach.TestSupport;
 using Xunit.Abstractions;
 
 namespace AstralBreach.Architecture.Tests;
@@ -106,6 +107,7 @@ public sealed class ArchitectureRatchetTests : IClassFixture<ArchitectureScanFix
         Assert.True(tree.Files.Count >= 50, $"only {tree.Files.Count} files scanned");
         Assert.NotEmpty(tree.FilesUnder(SourceTree.DomainRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.ApplicationRoot));
+        Assert.NotEmpty(tree.FilesUnder(SourceTree.AudioRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.ClientRoot));
         Assert.NotEmpty(tree.FilesUnder("tools/"));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.TestsRoot));
@@ -136,7 +138,7 @@ public sealed class ArchitectureRatchetTests : IClassFixture<ArchitectureScanFix
     {
         _output.WriteLine(ArchitectureReport.Summary(Scan));
         _output.WriteLine($"Report: {_fixture.ReportPath}");
-        if (BaselineFile.UpdateRequested)
+        if (BaselineFile.Mode == GoldenMode.Update)
         {
             _output.WriteLine($"Baseline regenerated: {BaselineFile.FullPath(Scan.RepositoryRoot)}");
         }
