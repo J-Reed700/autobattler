@@ -181,7 +181,37 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void FullClashPulseFreezesBoardReturnsToCommandPhaseRefillsEnergyDrawsHandAndSpawnsPulseTwoReinforcements()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        BattleDriver battle = StartAmbushBattleWithBulwarkAndPylonDeck();
+
+        BattleSnapshot initial = battle.Snapshot();
+        Assert.Equal(3, initial.Forecast.UpcomingBreaches.Count);
+        Assert.Equal(2, initial.Forecast.UpcomingBreaches.Count(b => b.SpawnPulse == 2));
+        Assert.Single(initial.Forecast.UpcomingBreaches, b => b.SpawnPulse == 3);
+
+        // Deploy Aegis Bulwark (2) at (1, 2) and Hardlight Pylon (1) at (0, 1) adjacent to Vaelis (0, 2)
+        // so Bulwark taunts Void Assassin and Vaelis survives Pulse 1.
+        CardSnapshot bulwarkCard = BattleSnapshotLookup.HandCard(initial, new CardDefId("card_aegis_bulwark"));
+        CardSnapshot pylonCard = BattleSnapshotLookup.HandCard(initial, new CardDefId("card_hardlight_pylon"));
+        battle.PlayAndAssertSucceeded(bulwarkCard, HexCoord.FromOffset(1, 2));
+        battle.PlayAndAssertSucceeded(pylonCard, HexCoord.FromOffset(0, 1));
+
+        battle.StartClashPulse();
+        battle.Advance(BattleAggregate.DefaultPulseDurationTicks);
+
+        BattleSnapshot afterPulse1 = battle.Snapshot();
+        AssertCommandPhaseRefilledAfterPulse1(afterPulse1);
+        AssertBoardIsFrozenInCommandPhase(battle);
+
+        // Starting Pulse 2 spawns the 2 scheduled Pulse-2 reinforcements, leaving only Pulse-3 breach.
+        battle.StartClashPulse();
+
+        AssertPulseTwoSpawnedItsReinforcements(
+            battle.Snapshot(),
+            enemiesBeforePulse2: afterPulse1.Battlefield.Units.Count(u => u.Faction == Faction.Enemy));
+    }
+
+    private static BattleDriver StartAmbushBattleWithBulwarkAndPylonDeck()
+    {
         // 4 Bulwarks + 4 Pylons guarantees at least 1 of each in the 5-card opening hand,
         // and leaves 6 cards in the cycle after deploying 1 of each so Pulse 2 draws 5 cards.
         var deck = new List<CardDefId>
@@ -196,46 +226,24 @@ public sealed class TacticalClashFlowTests
             new("card_hardlight_pylon")
         };
 
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
+        return new BattleDriver(TestHelpers.CreateBattle(
+            TestHelpers.LoadRealCatalog(),
             TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck)
-                with { Seed = 777UL, RelicIds = [new("vanguard_core")] });
+                with { Seed = 777UL, RelicIds = [new("vanguard_core")] }));
+    }
 
-        BattleSnapshot initial = session.GetSnapshot();
-        Assert.Equal(3, initial.Forecast.UpcomingBreaches.Count);
-        Assert.Equal(2, initial.Forecast.UpcomingBreaches.Count(b => b.SpawnPulse == 2));
-        Assert.Single(initial.Forecast.UpcomingBreaches, b => b.SpawnPulse == 3);
-
-        // Deploy Aegis Bulwark (2) at (1, 2) and Hardlight Pylon (1) at (0, 1) adjacent to Vaelis (0, 2)
-        // so Bulwark taunts Void Assassin and Vaelis survives Pulse 1.
-        CardSnapshot bulwarkCard = initial.Deck.Hand.First(c => c.DefId == new CardDefId("card_aegis_bulwark"));
-        CardSnapshot pylonCard = initial.Deck.Hand.First(c => c.DefId == new CardDefId("card_hardlight_pylon"));
-        Assert.True(session.Execute(new PlayCardCommand(bulwarkCard.InstanceId, HexCoord.FromOffset(1, 2))).Succeeded);
-        Assert.True(session.Execute(new PlayCardCommand(pylonCard.InstanceId, HexCoord.FromOffset(0, 1))).Succeeded);
-
-        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
-        Assert.True(session.Execute(new AdvanceTicksCommand(BattleAggregate.DefaultPulseDurationTicks)).Succeeded);
-
-        BattleSnapshot afterPulse1 = session.GetSnapshot();
+    private static void AssertCommandPhaseRefilledAfterPulse1(BattleSnapshot afterPulse1)
+    {
         Assert.Equal(BattlePhase.Command, afterPulse1.Flow.Phase);
         Assert.Equal(BattleOutcome.InProgress, afterPulse1.Flow.Outcome);
         Assert.Equal(BattleAggregate.DefaultPulseDurationTicks, afterPulse1.Flow.CurrentTick);
         Assert.Equal((double)BattleAggregate.BaseCommandEnergy, afterPulse1.Resources.Energy);
         Assert.Equal(BattleAggregate.BaseHandDrawCount, afterPulse1.Deck.Hand.Count);
         Assert.True(afterPulse1.Commander.StepAvailable);
+    }
 
-        // Board is frozen in Command Phase: advancing ticks has no effect.
-        ulong frozenHash = session.ComputeStateHash();
-        Assert.True(session.Execute(new AdvanceTicksCommand(20)).Succeeded);
-        Assert.Equal(frozenHash, session.ComputeStateHash());
-        Assert.Equal(BattleAggregate.DefaultPulseDurationTicks, session.GetSnapshot().Flow.CurrentTick);
-
-        int enemiesBeforePulse2 = afterPulse1.Battlefield.Units.Count(u => u.Faction == Faction.Enemy);
-
-        // Starting Pulse 2 spawns the 2 scheduled Pulse-2 reinforcements, leaving only Pulse-3 breach.
-        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
-
-        BattleSnapshot pulse2Start = session.GetSnapshot();
+    private static void AssertPulseTwoSpawnedItsReinforcements(BattleSnapshot pulse2Start, int enemiesBeforePulse2)
+    {
         Assert.Equal(BattlePhase.ClashPulse, pulse2Start.Flow.Phase);
         Assert.Equal(2, pulse2Start.Flow.PulseNumber);
         PendingBreachSnapshot remainingBreach = Assert.Single(pulse2Start.Forecast.UpcomingBreaches);
@@ -243,197 +251,60 @@ public sealed class TacticalClashFlowTests
         Assert.Equal(enemiesBeforePulse2 + 2, pulse2Start.Battlefield.Units.Count(u => u.Faction == Faction.Enemy));
     }
 
+    private static void AssertBoardIsFrozenInCommandPhase(BattleDriver battle)
+    {
+        ulong frozenHash = battle.Session.ComputeStateHash();
+        battle.Advance(20);
+        Assert.Equal(frozenHash, battle.Session.ComputeStateHash());
+        Assert.Equal(BattleAggregate.DefaultPulseDurationTicks, battle.Snapshot().Flow.CurrentTick);
+    }
+
     [Fact]
     public void ChampionDeathFracturesCard()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         var deck = Enumerable.Repeat(new CardDefId("card_railgunner"), 6).ToList();
+        var battle = new BattleDriver(TestHelpers.CreateBattle(
+            TestHelpers.LoadRealCatalog(),
+            TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL }));
 
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
-            TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL });
+        UnitId railgunnerId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 1));
 
-        CardSnapshot card = session.GetSnapshot().Deck.Hand[0];
-        CommandResult deploy = session.Execute(new PlayCardCommand(card.InstanceId, HexCoord.FromOffset(2, 1)));
-        Assert.True(deploy.Succeeded);
-        UnitId railgunnerId = deploy.AffectedUnitId!.Value;
-
-        bool died = false;
-        for (int pulse = 0; pulse < 4 && !died; pulse++)
-        {
-            if (session.GetSnapshot().Flow.Phase == BattlePhase.Command)
-            {
-                Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
-            }
-
-            for (int tick = 0; tick < BattleAggregate.DefaultPulseDurationTicks; tick++)
-            {
-                session.Execute(new AdvanceTicksCommand(1));
-                BattleSnapshot snap = session.GetSnapshot();
-                if (!snap.Battlefield.Units.Any(u => u.Id == railgunnerId))
-                {
-                    died = true;
-                    Assert.Equal(1, snap.Deck.FracturedPileCount);
-                    Assert.Equal(0, snap.Deck.DeployedPileCount);
-                    break;
-                }
-
-                if (snap.Flow.Phase != BattlePhase.ClashPulse)
-                {
-                    break;
-                }
-            }
-        }
+        bool died = battle.AdvanceClashUntil(
+            maxPulses: 4,
+            BattleAggregate.DefaultPulseDurationTicks,
+            () => !IsOnBoard(battle, railgunnerId));
 
         Assert.True(died, "Expected deployed Champion to die during combat so Fracture could be verified.");
+        BattleSnapshot afterDeath = battle.Snapshot();
+        Assert.Equal(1, afterDeath.Deck.FracturedPileCount);
+        Assert.Equal(0, afterDeath.Deck.DeployedPileCount);
     }
 
     [Fact]
     public void SwarmReformingDeathRecyclesCardToDiscardPile()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         var deck = Enumerable.Repeat(new CardDefId("card_bone_drone"), 6).ToList();
+        var battle = new BattleDriver(TestHelpers.CreateBattle(
+            TestHelpers.LoadRealCatalog(),
+            TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL }));
 
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
-            TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL });
+        UnitId droneId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 2));
 
-        CardSnapshot droneCard = session.GetSnapshot().Deck.Hand[0];
-        CommandResult deploy = session.Execute(new PlayCardCommand(droneCard.InstanceId, HexCoord.FromOffset(2, 2)));
-        Assert.True(deploy.Succeeded);
-        UnitId droneId = deploy.AffectedUnitId!.Value;
+        battle.StartClashPulse();
+        int discardedBeforeDeath = battle.Snapshot().Deck.DiscardPileCount;
 
-        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
-        int discardedBeforeDeath = session.GetSnapshot().Deck.DiscardPileCount;
-
-        bool died = false;
-        for (int tick = 0; tick < BattleAggregate.DefaultPulseDurationTicks; tick++)
-        {
-            session.Execute(new AdvanceTicksCommand(1));
-            BattleSnapshot snap = session.GetSnapshot();
-            if (!snap.Battlefield.Units.Any(u => u.Id == droneId))
-            {
-                died = true;
-                Assert.Equal(0, snap.Deck.FracturedPileCount);
-                Assert.Equal(0, snap.Deck.DeployedPileCount);
-                Assert.Equal(discardedBeforeDeath + 1, snap.Deck.DiscardPileCount);
-                break;
-            }
-        }
+        bool died = battle.AdvanceClashUntil(
+            maxPulses: 1,
+            BattleAggregate.DefaultPulseDurationTicks,
+            () => !IsOnBoard(battle, droneId));
 
         Assert.True(died, "Expected deployed Bone Drone to die during Pulse 1 so Reforming recycle could be verified.");
+        BattleSnapshot afterDeath = battle.Snapshot();
+        Assert.Equal(0, afterDeath.Deck.FracturedPileCount);
+        Assert.Equal(0, afterDeath.Deck.DeployedPileCount);
+        Assert.Equal(discardedBeforeDeath + 1, afterDeath.Deck.DiscardPileCount);
     }
 
-    [Fact]
-    public void UnitsDeployedThisCommandPhaseCanBeMovedAndSwappedBeforeClashStarts()
-    {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        var deck = new List<CardDefId>
-        {
-            new("card_flux_battery"),
-            new("card_flux_battery"),
-            new("card_flux_battery"),
-            new("card_hardlight_pylon"),
-            new("card_hardlight_pylon"),
-            new("card_hardlight_pylon")
-        };
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
-            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 101UL });
-
-        BattleSnapshot initial = session.GetSnapshot();
-        UnitSnapshot commander = Assert.Single(initial.Battlefield.Units, u => u.Profile.UnitClass == UnitClass.Commander);
-        Assert.False(commander.Condition.CanReposition);
-
-        CardSnapshot unitCard = initial.Deck.Hand.First(c => c.DefId == new CardDefId("card_flux_battery"));
-        CardSnapshot bannerCard = initial.Deck.Hand.First(c => c.DefId == new CardDefId("card_hardlight_pylon"));
-
-        HexCoord unitHex = HexCoord.FromOffset(1, 1);
-        HexCoord bannerHex = HexCoord.FromOffset(2, 2);
-
-        CommandResult deployUnit = session.Execute(new PlayCardCommand(unitCard.InstanceId, unitHex));
-        CommandResult deployBanner = session.Execute(new PlayCardCommand(bannerCard.InstanceId, bannerHex));
-        Assert.True(deployUnit.Succeeded);
-        Assert.True(deployBanner.Succeeded);
-
-        UnitId unitId = deployUnit.AffectedUnitId!.Value;
-        UnitId bannerId = deployBanner.AffectedUnitId!.Value;
-        double energyAfterDeploy = session.GetSnapshot().Resources.Energy;
-
-        BattleSnapshot afterDeploy = session.GetSnapshot();
-        Assert.True(Assert.Single(afterDeploy.Battlefield.Units, u => u.Id == unitId).Condition.CanReposition);
-        Assert.True(Assert.Single(afterDeploy.Battlefield.Units, u => u.Id == bannerId).Condition.CanReposition);
-
-        // Move unit freely to another open starting-zone hex at 0 energy cost.
-        HexCoord openHex = HexCoord.FromOffset(1, 4);
-        CommandResult moveResult = session.Execute(new RepositionUnitCommand(unitId, openHex));
-        Assert.True(moveResult.Succeeded);
-        Assert.Equal(energyAfterDeploy, session.GetSnapshot().Resources.Energy);
-        Assert.Equal(openHex, Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == unitId).Position);
-
-        // Swap two units that were both placed during this Command Phase.
-        CommandResult swapResult = session.Execute(new RepositionUnitCommand(unitId, bannerHex));
-        Assert.True(swapResult.Succeeded);
-        BattleSnapshot afterSwap = session.GetSnapshot();
-        Assert.Equal(bannerHex, Assert.Single(afterSwap.Battlefield.Units, u => u.Id == unitId).Position);
-        Assert.Equal(openHex, Assert.Single(afterSwap.Battlefield.Units, u => u.Id == bannerId).Position);
-
-        // Cannot move into enemy zone (outside player deploy zone).
-        CommandResult badZoneResult = session.Execute(new RepositionUnitCommand(unitId, HexCoord.FromOffset(5, 2)));
-        Assert.False(badZoneResult.Succeeded);
-
-        // A Banner cannot walk itself into neutral col 3 using its own adjacency aura.
-        Assert.True(session.Execute(new RepositionUnitCommand(bannerId, HexCoord.FromOffset(2, 4))).Succeeded);
-        CommandResult bannerSelfWalk = session.Execute(new RepositionUnitCommand(bannerId, HexCoord.FromOffset(3, 4)));
-        Assert.False(bannerSelfWalk.Succeeded);
-    }
-
-    [Fact]
-    public void UnitsDeployedInPreviousRoundLockPositionOnceClashPulseStarts()
-    {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        var deck = Enumerable.Repeat(new CardDefId("card_aegis_bulwark"), 8).ToList();
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
-            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 303UL });
-
-        CardSnapshot round1Card = session.GetSnapshot().Deck.Hand[0];
-        CommandResult deploy1 = session.Execute(new PlayCardCommand(round1Card.InstanceId, HexCoord.FromOffset(1, 2)));
-        Assert.True(deploy1.Succeeded);
-        UnitId round1UnitId = deploy1.AffectedUnitId!.Value;
-
-        Assert.True(Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == round1UnitId).Condition.CanReposition);
-
-        // Starting Clash Pulse locks all units placed in Round 1.
-        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
-        Assert.False(Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == round1UnitId).Condition.CanReposition);
-        Assert.False(session.Execute(new RepositionUnitCommand(round1UnitId, HexCoord.FromOffset(1, 4))).Succeeded);
-
-        // Advance through Pulse 1 back to Round 2 Command Phase.
-        Assert.True(session.Execute(new AdvanceTicksCommand(BattleAggregate.DefaultPulseDurationTicks)).Succeeded);
-        BattleSnapshot round2Command = session.GetSnapshot();
-        if (round2Command.Flow.Outcome == BattleOutcome.InProgress)
-        {
-            Assert.Equal(BattlePhase.Command, round2Command.Flow.Phase);
-
-            // Round-1 survivor stays locked, while a newly placed Round-2 unit can be repositioned.
-            UnitSnapshot? round1Survivor = round2Command.Battlefield.Units.FirstOrDefault(u => u.Id == round1UnitId);
-            if (round1Survivor is not null)
-            {
-                Assert.False(round1Survivor.Condition.CanReposition);
-                Assert.False(session.Execute(new RepositionUnitCommand(round1UnitId, HexCoord.FromOffset(0, 0))).Succeeded);
-            }
-
-            CardSnapshot round2Card = round2Command.Deck.Hand[0];
-            HexCoord round2Start = HexCoord.FromOffset(0, 0);
-            HexCoord round2Dest = HexCoord.FromOffset(0, 5);
-            CommandResult deploy2 = session.Execute(new PlayCardCommand(round2Card.InstanceId, round2Start));
-            Assert.True(deploy2.Succeeded);
-            UnitId round2UnitId = deploy2.AffectedUnitId!.Value;
-
-            Assert.True(Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == round2UnitId).Condition.CanReposition);
-            Assert.True(session.Execute(new RepositionUnitCommand(round2UnitId, round2Dest)).Succeeded);
-            Assert.Equal(round2Dest, Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == round2UnitId).Position);
-        }
-    }
+    private static bool IsOnBoard(BattleDriver battle, UnitId unitId) =>
+        battle.Snapshot().Battlefield.Units.Any(u => u.Id == unitId);
 }

@@ -46,48 +46,68 @@ public sealed class BattlefieldGridAndPathfinderTests
     [Fact]
     public void PlacementMoveSwapRemoveEnforceSpatialInvariants()
     {
-        var grid = new BattlefieldGrid();
-        var unitA = new UnitId(1);
-        var unitB = new UnitId(2);
-        var unitC = new UnitId(3);
+        var board = new InvariantBoard();
 
-        HexCoord aStart = HexCoord.FromOffset(1, 2);
-        HexCoord bStart = HexCoord.FromOffset(4, 2);
-        HexCoord openHex = HexCoord.FromOffset(2, 2);
-        HexCoord outOfBounds = HexCoord.FromOffset(-1, 0);
+        board.AssertPlacementRejectsInvalidAndDuplicatePlacements();
+        board.AssertMoveRejectsInvalidMovesAndVacatesTheOldHex();
+        board.AssertSwapExchangesHexesAndRejectsUnplacedUnits();
+        board.AssertRemoveFreesTheHexAndAllowsReplacing();
+    }
 
-        Assert.False(grid.TryPlace(unitA, outOfBounds));
-        Assert.True(grid.TryPlace(unitA, aStart));
-        Assert.False(grid.TryPlace(unitA, openHex)); // Same unit cannot occupy two hexes.
-        Assert.False(grid.TryPlace(unitB, aStart));  // Occupied hex cannot be double-booked.
+    /// <summary>Units A and B on a fresh grid, with the hexes the invariant checks play against; each check builds on the last.</summary>
+    private sealed class InvariantBoard
+    {
+        private readonly UnitId _unitA = new(1);
+        private readonly UnitId _unitB = new(2);
+        private readonly UnitId _unitC = new(3);
 
-        Assert.True(grid.TryPlace(unitB, bStart));
-        Assert.Equal(unitA, grid.GetOccupant(aStart));
-        Assert.Equal(aStart, grid.GetUnitPosition(unitA));
+        private readonly BattlefieldGrid _grid = new();
+        private readonly HexCoord _aStart = HexCoord.FromOffset(1, 2);
+        private readonly HexCoord _bStart = HexCoord.FromOffset(4, 2);
+        private readonly HexCoord _openHex = HexCoord.FromOffset(2, 2);
+        private readonly HexCoord _outOfBounds = HexCoord.FromOffset(-1, 0);
 
-        // Move invariants
-        Assert.False(grid.TryMove(unitA, outOfBounds));
-        Assert.False(grid.TryMove(unitA, bStart));
-        Assert.False(grid.TryMove(unitC, openHex));
-        Assert.True(grid.TryMove(unitA, openHex));
-        Assert.False(grid.IsOccupied(aStart));
-        Assert.Equal(unitA, grid.GetOccupant(openHex));
-        Assert.Equal(openHex, grid.GetUnitPosition(unitA));
+        public void AssertPlacementRejectsInvalidAndDuplicatePlacements()
+        {
+            Assert.False(_grid.TryPlace(_unitA, _outOfBounds));
+            Assert.True(_grid.TryPlace(_unitA, _aStart));
+            Assert.False(_grid.TryPlace(_unitA, _openHex)); // Same unit cannot occupy two hexes.
+            Assert.False(_grid.TryPlace(_unitB, _aStart));  // Occupied hex cannot be double-booked.
 
-        // Swap invariants
-        Assert.False(grid.TrySwap(unitA, unitC));
-        Assert.True(grid.TrySwap(unitA, unitB));
-        Assert.Equal(bStart, grid.GetUnitPosition(unitA));
-        Assert.Equal(openHex, grid.GetUnitPosition(unitB));
-        Assert.Equal(unitA, grid.GetOccupant(bStart));
-        Assert.Equal(unitB, grid.GetOccupant(openHex));
+            Assert.True(_grid.TryPlace(_unitB, _bStart));
+            Assert.Equal(_unitA, _grid.GetOccupant(_aStart));
+            Assert.Equal(_aStart, _grid.GetUnitPosition(_unitA));
+        }
 
-        // Remove invariants
-        Assert.False(grid.Remove(unitC));
-        Assert.True(grid.Remove(unitA));
-        Assert.Null(grid.GetUnitPosition(unitA));
-        Assert.False(grid.IsOccupied(bStart));
-        Assert.True(grid.TryPlace(unitA, aStart));
+        public void AssertMoveRejectsInvalidMovesAndVacatesTheOldHex()
+        {
+            Assert.False(_grid.TryMove(_unitA, _outOfBounds));
+            Assert.False(_grid.TryMove(_unitA, _bStart));
+            Assert.False(_grid.TryMove(_unitC, _openHex));
+            Assert.True(_grid.TryMove(_unitA, _openHex));
+            Assert.False(_grid.IsOccupied(_aStart));
+            Assert.Equal(_unitA, _grid.GetOccupant(_openHex));
+            Assert.Equal(_openHex, _grid.GetUnitPosition(_unitA));
+        }
+
+        public void AssertSwapExchangesHexesAndRejectsUnplacedUnits()
+        {
+            Assert.False(_grid.TrySwap(_unitA, _unitC));
+            Assert.True(_grid.TrySwap(_unitA, _unitB));
+            Assert.Equal(_bStart, _grid.GetUnitPosition(_unitA));
+            Assert.Equal(_openHex, _grid.GetUnitPosition(_unitB));
+            Assert.Equal(_unitA, _grid.GetOccupant(_bStart));
+            Assert.Equal(_unitB, _grid.GetOccupant(_openHex));
+        }
+
+        public void AssertRemoveFreesTheHexAndAllowsReplacing()
+        {
+            Assert.False(_grid.Remove(_unitC));
+            Assert.True(_grid.Remove(_unitA));
+            Assert.Null(_grid.GetUnitPosition(_unitA));
+            Assert.False(_grid.IsOccupied(_bStart));
+            Assert.True(_grid.TryPlace(_unitA, _aStart));
+        }
     }
 
     [Fact]
@@ -101,6 +121,29 @@ public sealed class BattlefieldGridAndPathfinderTests
 
         Assert.Null(pathfinder.FindNextStep(grid, start, goal, desiredRange: 2));
         Assert.Null(pathfinder.FindNextStep(grid, start, goal, desiredRange: 3));
+    }
+
+    [Fact]
+    public void PathfinderAdvancesTowardTheGoalWhenEveryHexInRangeIsTaken()
+    {
+        var grid = new BattlefieldGrid();
+        var pathfinder = new AStarHexPathfinder();
+        HexCoord start = HexCoord.FromOffset(1, 2);
+        HexCoord goal = HexCoord.FromOffset(5, 2);
+
+        int nextId = 1;
+        Assert.True(grid.TryPlace(new UnitId(nextId++), goal));
+        foreach (HexCoord neighbor in grid.GetValidNeighbors(goal))
+        {
+            Assert.True(grid.TryPlace(new UnitId(nextId++), neighbor));
+        }
+
+        HexCoord? step = pathfinder.FindNextStep(grid, start, goal, desiredRange: 1);
+
+        Assert.NotNull(step);
+        Assert.Equal(1, start.DistanceTo(step.Value));
+        Assert.False(grid.IsOccupied(step.Value));
+        Assert.True(step.Value.DistanceTo(goal) < start.DistanceTo(goal));
     }
 
     [Fact]

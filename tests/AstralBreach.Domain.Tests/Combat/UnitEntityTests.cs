@@ -7,43 +7,10 @@ namespace AstralBreach.Domain.Tests.Combat;
 
 public sealed class UnitEntityTests
 {
-    private static UnitDefinition CreateUnitDef(
-        int maxHp = 100,
-        int attack = 20,
-        int flux = 30,
-        double haste = 1.0,
-        int armor = 5,
-        int maxMana = 100,
-        double manaRegen = 10.0,
-        AbilityDefinition? ability = null)
-    {
-        return new UnitDefinition(
-            new UnitDefId("test_unit"),
-            "Test Unit",
-            UnitClass.Champion,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
-            new UnitStats(
-                MaxHp: maxHp,
-                Attack: attack,
-                Flux: flux,
-                Haste: haste,
-                Armor: armor,
-                MaxMana: maxMana,
-                ManaRegen: manaRegen,
-                CritChance: 0.0,
-                CritMultiplier: 1.5,
-                Leech: 0.0,
-                Range: 1,
-                MoveTicks: 10),
-            Reforming: false,
-            ActiveAbility: ability);
-    }
-
     [Fact]
     public void ApplyDamageShieldAbsorbsBeforeHp()
     {
-        var unit = new Unit(new UnitId(1), CreateUnitDef(maxHp: 100, armor: 0), Faction.Player);
+        var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Player);
         unit.AddShield(30);
 
         DamageResult firstHit = unit.ApplyDamage(20, DamageType.Flux);
@@ -64,9 +31,9 @@ public sealed class UnitEntityTests
     [Fact]
     public void ApplyDamageArmorMitigatesKineticOnlyNotFluxOrTrue()
     {
-        Unit kineticTarget = new(new UnitId(1), CreateUnitDef(maxHp: 100, armor: 8), Faction.Enemy);
-        Unit fluxTarget = new(new UnitId(2), CreateUnitDef(maxHp: 100, armor: 8), Faction.Enemy);
-        Unit trueTarget = new(new UnitId(3), CreateUnitDef(maxHp: 100, armor: 8), Faction.Enemy);
+        Unit kineticTarget = new(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(8).Build(), Faction.Enemy);
+        Unit fluxTarget = new(new UnitId(2), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(8).Build(), Faction.Enemy);
+        Unit trueTarget = new(new UnitId(3), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(8).Build(), Faction.Enemy);
 
         DamageResult kineticRes = kineticTarget.ApplyDamage(20, DamageType.Kinetic);
         DamageResult fluxRes = fluxTarget.ApplyDamage(20, DamageType.Flux);
@@ -89,13 +56,13 @@ public sealed class UnitEntityTests
     [Fact]
     public void ApplyDamageOverloadAmplifiesNonTrueDamageBy20Percent()
     {
-        var kineticVictim = new Unit(new UnitId(1), CreateUnitDef(maxHp: 100, armor: 0), Faction.Enemy);
+        var kineticVictim = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
         kineticVictim.Statuses.AddStacks(StatusType.Overload, 2);
 
-        var fluxVictim = new Unit(new UnitId(2), CreateUnitDef(maxHp: 100, armor: 0), Faction.Enemy);
+        var fluxVictim = new Unit(new UnitId(2), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
         fluxVictim.Statuses.AddStacks(StatusType.Overload, 1);
 
-        var trueVictim = new Unit(new UnitId(3), CreateUnitDef(maxHp: 100, armor: 0), Faction.Enemy);
+        var trueVictim = new Unit(new UnitId(3), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
         trueVictim.Statuses.AddStacks(StatusType.Overload, 3);
 
         DamageResult kineticRes = kineticVictim.ApplyDamage(25, DamageType.Kinetic);
@@ -110,7 +77,7 @@ public sealed class UnitEntityTests
     [Fact]
     public void BlightReducesHealingAndShieldingBy35Percent()
     {
-        var unit = new Unit(new UnitId(1), CreateUnitDef(maxHp: 200, armor: 0), Faction.Player, startingHp: 50);
+        var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(200).WithArmor(0).Build(), Faction.Player, startingHp: 50);
         unit.Statuses.AddStacks(StatusType.Blight, 1);
 
         int healed = unit.Heal(100);
@@ -126,7 +93,7 @@ public sealed class UnitEntityTests
     public void StasisSlowsHasteAndManaRegenAndFreezesAtTenStacks()
     {
         var ability = new AbilityDefinition(new AbilityDefId("bolt"), "Bolt", "Test", []);
-        var unit = new Unit(new UnitId(1), CreateUnitDef(haste: 2.0, manaRegen: 10.0, maxMana: 50, ability: ability), Faction.Player);
+        var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithHaste(2.0).WithManaRegen(10.0).WithMaxMana(50).WithAbility(ability).Build(), Faction.Player);
         unit.AddMana(50);
         Assert.True(unit.CanCastAbility);
 
@@ -159,7 +126,7 @@ public sealed class UnitEntityTests
     [Fact]
     public void PromoteIncreasesTierStatsAndCurrentHpProportionally()
     {
-        var unit = new Unit(new UnitId(1), CreateUnitDef(maxHp: 100, attack: 20, flux: 40, haste: 1.0, armor: 4), Faction.Player, startingHp: 60);
+        var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(100).WithAttack(20).WithFlux(40).WithHaste(1.0).WithArmor(4).Build(), Faction.Player, startingHp: 60);
 
         unit.Promote();
 
@@ -183,8 +150,8 @@ public sealed class UnitEntityTests
     public void ManaClampsAtMaxManaAndGatesCastReadiness()
     {
         var ability = new AbilityDefinition(new AbilityDefId("nova"), "Nova", "Test", []);
-        var caster = new Unit(new UnitId(1), CreateUnitDef(maxMana: 60, ability: ability), Faction.Player);
-        var noManaUnit = new Unit(new UnitId(2), CreateUnitDef(maxMana: 0, ability: ability), Faction.Player);
+        var caster = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxMana(60).WithAbility(ability).Build(), Faction.Player);
+        var noManaUnit = new Unit(new UnitId(2), new UnitDefinitionBuilder().WithMaxMana(0).WithAbility(ability).Build(), Faction.Player);
 
         Assert.False(caster.CanCastAbility);
         double firstGain = caster.AddMana(40);
