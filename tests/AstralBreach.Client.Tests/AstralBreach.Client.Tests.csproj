@@ -21,6 +21,7 @@
   <!-- Only the client's plain C# classes are tested here: nothing that needs the Godot engine running. -->
   <ItemGroup>
     <ProjectReference Include="..\..\src\AstralBreach.Client\AstralBreach.Client.csproj" />
+    <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>

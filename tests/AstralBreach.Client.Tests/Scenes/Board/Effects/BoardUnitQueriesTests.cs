@@ -1,0 +1,73 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.Board.Effects;
+using AstralBreach.Domain.Primitives;
+using Godot;
+using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
+
+namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
+
+public sealed class BoardUnitQueriesTests
+{
+    private readonly FakeBoardUnits _units = new();
+    private readonly UnitSnapshot _unit = TestBattle.Unit(1, Faction.Player, new HexCoord(2, 2));
+
+    [Fact]
+    public void AStandingUnitIsWhereItsStandeeStandsOnItsSnapshotsHex()
+    {
+        Vector3 between = FloorOf(new HexCoord(3, 2)).Lerp(FloorOf(new HexCoord(4, 2)), 0.6f);
+        _units.StandAt(_unit, between);
+
+        Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
+        Assert.Equal(new UnitLocation(between, _unit.Position), location);
+    }
+
+    [Fact]
+    public void AUnitJustRemovedIsWhereItFellOnTheHexBeneath()
+    {
+        var fell = new HexCoord(5, 1);
+        _units.Remove(_unit.Id, FloorOf(fell), isHighValue: false);
+
+        Assert.True(_units.TryLocate(_unit.Id, out UnitLocation location));
+        Assert.Equal(new UnitLocation(FloorOf(fell), fell), location);
+    }
+
+    [Fact]
+    public void AUnitTheBoardDoesNotShowIsNowhere()
+    {
+        Assert.False(_units.TryLocate(_unit.Id, out _));
+    }
+
+    [Fact]
+    public void AUnitTheBoardShowsIsWhereItIsWhateverTheFallback()
+    {
+        Vector3 at = _units.Stand(_unit);
+
+        Assert.Equal(at, _units.LocateOr(_unit.Id, new HexCoord(6, 3)));
+    }
+
+    [Fact]
+    public void AUnitTheBoardDoesNotShowIsOnTheFloorOfTheFallback()
+    {
+        var fallback = new HexCoord(6, 3);
+
+        Assert.Equal(FloorOf(fallback), _units.LocateOr(_unit.Id, fallback));
+    }
+
+    [Theory]
+    [InlineData(true, true)]
+    [InlineData(false, false)]
+    public void AUnitJustRemovedWasHighValueOnlyIfItsStandeeShowedOne(bool isHighValue, bool expected)
+    {
+        _units.Remove(_unit.Id, FloorOf(_unit.Position), isHighValue);
+
+        Assert.Equal(expected, _units.WasHighValue(_unit.Id));
+    }
+
+    [Fact]
+    public void AStandingUnitWasNotHighValue()
+    {
+        _units.Stand(_unit.AsClass(UnitClass.Boss));
+
+        Assert.False(_units.WasHighValue(_unit.Id));
+    }
+}

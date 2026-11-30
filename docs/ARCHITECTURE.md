@@ -103,7 +103,9 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   serializes Domain types directly. A save that can't be loaded is reported, never thrown at the player.
 - **Client: presenters and dumb views.** `GameApp` composes the object graph and routes screens by run
   phase. Each screen has a presenter that talks to the Application layer; views only build nodes and
-  forward input. Board effects, audio and the combat log each register one handler per event type
+  forward input. A view that builds its scene lazily keeps what it is told in a state object, and builds its
+  collaborators with the scene, which share that state and live exactly as long as the scene (the hex board's
+  `BoardState` and `LiveBoard`). Board effects, audio and the combat log each register one handler per event type
   instead of using large type switches. Colors and fonts come from the palette and theme. Client
   services (art cache, audio, glossary) are owned by the game's composition root and passed in. There are
   no static mutable caches and no static event hubs.

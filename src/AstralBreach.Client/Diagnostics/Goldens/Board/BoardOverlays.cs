@@ -10,12 +10,12 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// </summary>
 internal sealed class BoardOverlays
 {
-    private readonly Dictionary<HexBoard3DView, Overlay> _overlays = [];
+    private readonly Dictionary<HexBoard3DView, RecordedOverlay> _overlays = [];
 
     /// <summary>A board named <paramref name="name"/>, built as BattleScreen builds one but with its overlay recorded.</summary>
     public HexBoard3DView Build(string name)
     {
-        var overlay = new Overlay();
+        var overlay = new RecordedOverlay();
         var board = new HexBoard3DView(overlay.StartDraw) { Name = name };
         _overlays.Add(board, overlay);
         return board;
@@ -32,7 +32,7 @@ internal sealed class BoardOverlays
     }
 
     // One board's overlay: each draw starts a new recording, and the latest is kept.
-    private sealed class Overlay
+    private sealed class RecordedOverlay
     {
         private RecordingBoardCanvas? _latest;
 

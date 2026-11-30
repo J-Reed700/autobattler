@@ -5,9 +5,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
 /// <summary>
-/// A ranged attack and a ranged cast from a unit of every weapon profile the board tells apart, each at a foe two or
-/// more hexes off, so each profile's colour, its bolt or beam, and its burst style all show. A unit's traits pick its
-/// profile before its id does, so each profile is reached by a unit whose traits and id lead there.
+/// A ranged attack and a ranged cast from one unit for each profile the table gives, and a second unit for three of
+/// them, each at a foe two or more hexes off, so each profile's colour, its bolt or beam, and its burst style all show.
 /// </summary>
 internal sealed class BoardWeaponEvents
 {
@@ -21,29 +20,29 @@ internal sealed class BoardWeaponEvents
         _showcase = showcase;
     }
 
-    /// <summary>One plain ranged attack from each weapon profile's unit.</summary>
+    /// <summary>One plain ranged attack from each of those units.</summary>
     public IReadOnlyList<IDomainEvent> RangedAttacks() =>
         [.. Shooters().Select(shooter => new AttackExecutedEvent(Tick, shooter.Id, FarFoe(shooter).Id, Damage, IsCritical: false))];
 
-    /// <summary>One ability cast from each weapon profile's unit at a far foe.</summary>
+    /// <summary>One ability cast from each of those units at a far foe.</summary>
     public IReadOnlyList<IDomainEvent> RangedCasts() =>
         [.. Shooters().Select(shooter => new AbilityCastEvent(Tick, shooter.Id, new AbilityDefId("ab_showcase"), FarFoe(shooter).Id))];
 
     private IEnumerable<UnitSnapshot> Shooters() =>
     [
-        _showcase.Unit("commander", u => u.Profile.UnitClass == UnitClass.Commander),   // hardlight, by id
-        _showcase.Unit(BoardShowcase.Brawler),                                           // the plain player beam
-        _showcase.Unit("enemy_scrap_turret"),                                            // forge, by trait
-        _showcase.Unit(BoardShowcase.Colossus),                                          // forge, by id
-        _showcase.Unit(BoardShowcase.Oracle),                                            // eclipse, by trait
-        _showcase.Unit(BoardShowcase.Vanguard),                                          // eclipse, by id
-        _showcase.Unit(BoardShowcase.KineticDrone),                                      // kinetic, by trait
-        _showcase.Unit(BoardShowcase.Sovereign),                                         // bio, orchid
-        _showcase.Unit(BoardShowcase.BoneDrone),                                         // bio, lime
+        _showcase.Unit("commander", u => u.Profile.UnitClass == UnitClass.Commander),   // hardlight
+        _showcase.Unit(BoardShowcase.Brawler),                                           // hardlight
+        _showcase.Unit("enemy_scrap_turret"),                                            // forge
+        _showcase.Unit(BoardShowcase.Colossus),                                          // forge
+        _showcase.Unit(BoardShowcase.Oracle),                                            // eclipse
+        _showcase.Unit(BoardShowcase.Vanguard),                                          // eclipse
+        _showcase.Unit(BoardShowcase.KineticDrone),                                      // kinetic
+        _showcase.Unit(BoardShowcase.Sovereign),                                         // ossuary bio
+        _showcase.Unit(BoardShowcase.BoneDrone),                                         // blight bio
         _showcase.Unit(BoardShowcase.Archon),                                            // chrono
-        _showcase.Unit("breach_trooper"),                                                // an enemy's plain beam
-        _showcase.Unit(BoardShowcase.Hound),                                             // an enemy's needle bolt
-        _showcase.Unit(BoardShowcase.Warden),                                            // a boss's beam
+        _showcase.Unit("breach_trooper"),                                                // enemy beam
+        _showcase.Unit(BoardShowcase.Hound),                                             // enemy needle
+        _showcase.Unit(BoardShowcase.Warden),                                            // boss beam
     ];
 
     // The first unit of the other side two or more hexes off, so the shot is ranged rather than melee.
