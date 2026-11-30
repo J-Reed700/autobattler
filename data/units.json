@@ -3872,7 +3872,7 @@
     "activeAbility": {
       "id": "ab_selene_celestial_alignment",
       "name": "Celestial Alignment",
-      "description": "Shift Polarity (+3 Conduit), then unleash an Eclipse Nova (10 + Conduit): Solar burns all enemies (+2 Plasma Burn); Umbral shields all allies (+14 Mana).",
+      "description": "Shift Polarity (+1 Conduit), then unleash an Eclipse Nova (7 + 30% Flux + Conduit): Solar blasts all enemies (+1 Plasma Burn); Umbral shields all allies (+10 Mana).",
       "effects": [
         {
           "kind": "shiftPolarity",
@@ -3894,8 +3894,8 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 6,
-                    "fluxRatio": 0.0
+                    "base": 7,
+                    "fluxRatio": 0.3
                   },
                   "bonusPerConduit": 1
                 }
@@ -3922,15 +3922,15 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 6,
-                    "fluxRatio": 0.0
+                    "base": 7,
+                    "fluxRatio": 0.3
                   },
                   "bonusPerConduit": 1
                 }
               },
               {
                 "kind": "grantMana",
-                "mana": 8
+                "mana": 10
               }
             ]
           }
@@ -3951,11 +3951,11 @@
       "Flux"
     ],
     "baseStats": {
-      "maxHp": 80,
+      "maxHp": 64,
       "attack": 8,
       "flux": 14,
       "haste": 0.9,
-      "armor": 2,
+      "armor": 1,
       "maxMana": 75,
       "manaRegen": 5.5,
       "critChance": 0.1,
@@ -3967,7 +3967,7 @@
     "activeAbility": {
       "id": "ab_eclipse_solstice_bolt",
       "name": "Solstice Bolt",
-      "description": "Channel Polarity (14 + Conduit, radius 1): Solar blasts enemies (+2 Plasma Burn); Umbral shields allies (+16 Mana).",
+      "description": "Channel Polarity (9 + 25% Flux + Conduit): Solar blasts an enemy (+1 Plasma Burn); Umbral shields an ally (+10 Mana).",
       "effects": [
         {
           "kind": "polarity",
@@ -3985,8 +3985,8 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 10,
-                    "fluxRatio": 0.0
+                    "base": 9,
+                    "fluxRatio": 0.25
                   },
                   "bonusPerConduit": 1
                 }
@@ -4013,8 +4013,8 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 10,
-                    "fluxRatio": 0.0
+                    "base": 9,
+                    "fluxRatio": 0.25
                   },
                   "bonusPerConduit": 1
                 }
@@ -4042,7 +4042,7 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 128,
+      "maxHp": 120,
       "attack": 9,
       "flux": 16,
       "haste": 0.78,
@@ -4058,7 +4058,7 @@
     "activeAbility": {
       "id": "ab_eclipse_crescent_ward",
       "name": "Crescent Ward",
-      "description": "Gain 28 (+40% Flux) Shield and channel Polarity (10 + Conduit, radius 1): Solar deals Flux + 2 Plasma Burn; Umbral shields allies + 12 Mana.",
+      "description": "Gain 16 (+25% Flux) Shield and channel Polarity (7 + 20% Flux + Conduit): Solar deals Flux + 1 Plasma Burn; Umbral shields an ally (+10 Mana).",
       "effects": [
         {
           "kind": "targeted",
@@ -4070,8 +4070,8 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 18,
-                "fluxRatio": 0.3
+                "base": 16,
+                "fluxRatio": 0.25
               }
             }
           ]
@@ -4092,8 +4092,8 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 6,
-                    "fluxRatio": 0.0
+                    "base": 7,
+                    "fluxRatio": 0.2
                   },
                   "bonusPerConduit": 1
                 }
@@ -4120,15 +4120,15 @@
                   "kind": "plusPerConduit",
                   "base": {
                     "kind": "fluxScaled",
-                    "base": 6,
-                    "fluxRatio": 0.0
+                    "base": 7,
+                    "fluxRatio": 0.2
                   },
                   "bonusPerConduit": 1
                 }
               },
               {
                 "kind": "grantMana",
-                "mana": 12
+                "mana": 10
               }
             ]
           }
@@ -4149,7 +4149,7 @@
       "Swarm"
     ],
     "baseStats": {
-      "maxHp": 44,
+      "maxHp": 34,
       "attack": 8,
       "flux": 12,
       "haste": 1.05,
@@ -4242,7 +4242,7 @@
       "Eclipse"
     ],
     "baseStats": {
-      "maxHp": 105,
+      "maxHp": 78,
       "attack": 0,
       "flux": 14,
       "haste": 0.0,
@@ -4426,8 +4426,8 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 84,
-      "attack": 12,
+      "maxHp": 82,
+      "attack": 11,
       "flux": 12,
       "haste": 0.9,
       "armor": 3,
@@ -4442,7 +4442,7 @@
     "activeAbility": {
       "id": "ab_varek_seismic_ram",
       "name": "Seismic Ram",
-      "description": "Dash up to 2 hexes toward the nearest enemy, cleave adjacent foes for 16 Kinetic damage with knockback, and gain 20 Shield.",
+      "description": "Dash up to 2 hexes toward the nearest enemy, cleave adjacent foes for 12 Kinetic damage with knockback, and gain 15 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4457,7 +4457,7 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 13,
+                "base": 12,
                 "fluxRatio": 0.0
               },
               "knockbackDistance": 1
@@ -4474,7 +4474,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 16,
+                "base": 15,
                 "fluxRatio": 0.0
               }
             }
@@ -4493,14 +4493,14 @@
     "reforming": false,
     "traits": [
       "Kinetic",
-      "Aegis"
+      "Reaper"
     ],
     "baseStats": {
-      "maxHp": 86,
+      "maxHp": 82,
       "attack": 10,
       "flux": 10,
       "haste": 0.92,
-      "armor": 3,
+      "armor": 2,
       "maxMana": 75,
       "manaRegen": 6.0,
       "critChance": 0.1,
@@ -4512,7 +4512,7 @@
     "activeAbility": {
       "id": "ab_kinetic_vector_charge",
       "name": "Vector Charge",
-      "description": "Dash up to 2 hexes into combat, cleave adjacent enemies for 14 Kinetic damage with knockback, and gain 16 Shield.",
+      "description": "Dash up to 2 hexes into combat, cleave adjacent enemies for 9 Kinetic damage with knockback, and gain 9 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4544,7 +4544,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 10,
+                "base": 9,
                 "fluxRatio": 0.0
               }
             }
@@ -4566,7 +4566,7 @@
       "Chrono"
     ],
     "baseStats": {
-      "maxHp": 80,
+      "maxHp": 74,
       "attack": 9,
       "flux": 12,
       "haste": 0.95,
@@ -4582,7 +4582,7 @@
     "activeAbility": {
       "id": "ab_kinetic_grav_harpoon",
       "name": "Grav-Harpoon",
-      "description": "Pull the target enemy 2 hexes closer, deal 16 Kinetic damage, and inflict 2 Overload.",
+      "description": "Pull the target enemy 2 hexes closer, deal 10 Kinetic damage, and inflict 1 Overload.",
       "effects": [
         {
           "kind": "targeted",
@@ -4638,7 +4638,7 @@
       "Aegis"
     ],
     "baseStats": {
-      "maxHp": 148,
+      "maxHp": 142,
       "attack": 12,
       "flux": 12,
       "haste": 0.78,
@@ -4654,7 +4654,7 @@
     "activeAbility": {
       "id": "ab_kinetic_seismic_shockwave",
       "name": "Seismic Shockwave",
-      "description": "Knock back adjacent enemies for 18 collision damage and 2 Stasis, and fortify self with 28 Shield.",
+      "description": "Knock back adjacent enemies for 14 collision damage and 1 Stasis, and fortify self with 22 Shield.",
       "effects": [
         {
           "kind": "targeted",
@@ -4714,7 +4714,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 24,
+                "base": 22,
                 "fluxRatio": 0.0
               }
             }
@@ -4736,11 +4736,11 @@
       "Swarm"
     ],
     "baseStats": {
-      "maxHp": 40,
+      "maxHp": 36,
       "attack": 8,
       "flux": 6,
       "haste": 1.0,
-      "armor": 2,
+      "armor": 1,
       "maxMana": 0,
       "manaRegen": 0.0,
       "critChance": 0.08,
@@ -4766,11 +4766,11 @@
     "isLegendaryHero": true,
     "commandPhaseEnergyBonus": 1,
     "baseStats": {
-      "maxHp": 174,
-      "attack": 18,
+      "maxHp": 210,
+      "attack": 22,
       "flux": 16,
       "haste": 1.05,
-      "armor": 5,
+      "armor": 6,
       "maxMana": 80,
       "manaRegen": 7.0,
       "critChance": 0.2,
@@ -4797,7 +4797,7 @@
               "damageType": "Kinetic",
               "damage": {
                 "kind": "fluxScaled",
-                "base": 18,
+                "base": 24,
                 "fluxRatio": 0.0
               },
               "knockbackDistance": 1
@@ -4829,7 +4829,7 @@
               "distance": 1,
               "collisionDamage": {
                 "kind": "fluxScaled",
-                "base": 16,
+                "base": 22,
                 "fluxRatio": 0.0
               },
               "collisionStatus": {
@@ -4844,7 +4844,7 @@
                 "kind": "half",
                 "of": {
                   "kind": "fluxScaled",
-                  "base": 16,
+                  "base": 22,
                   "fluxRatio": 0.0
                 },
                 "atLeast": 6
@@ -4862,7 +4862,7 @@
               "kind": "grantShield",
               "amount": {
                 "kind": "fluxScaled",
-                "base": 18,
+                "base": 26,
                 "fluxRatio": 0.0
               }
             }
@@ -6415,7 +6415,7 @@
     "isLegendaryHero": false,
     "commandPhaseEnergyBonus": 0,
     "baseStats": {
-      "maxHp": 106,
+      "maxHp": 90,
       "attack": 0,
       "flux": 8,
       "haste": 0.0,

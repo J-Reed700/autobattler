@@ -2424,7 +2424,7 @@
   {
     "id": "relic_lunar_astrolabe",
     "name": "Lunar Astrolabe Trigger",
-    "description": "Whenever Polarity shifts, grant your Commander 5 Shield.",
+    "description": "Whenever Polarity shifts, grant your Commander 6 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
     "ownerOnly": false,
@@ -2440,7 +2440,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 5,
+              "base": 6,
               "fluxRatio": 0.0
             }
           }
@@ -2623,7 +2623,7 @@
   {
     "id": "relic_vector_thrusters",
     "name": "Vector Thrusters Trigger",
-    "description": "Whenever an allied unit shifts hexes, it gains 5 Shield.",
+    "description": "Whenever an allied unit shifts hexes, it gains 4 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "ownerOnly": false,
@@ -2639,7 +2639,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 5,
+              "base": 4,
               "fluxRatio": 0.0
             }
           }
@@ -2650,7 +2650,7 @@
   {
     "id": "relic_seismic_gyroscope",
     "name": "Seismic Gyroscope Trigger",
-    "description": "Whenever an allied unit shifts hexes, deal 4 Kinetic damage to adjacent enemies.",
+    "description": "Whenever an allied unit shifts hexes, deal 12 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "ownerOnly": false,
@@ -2675,7 +2675,7 @@
             "damageType": "Kinetic",
             "amount": {
               "kind": "fluxScaled",
-              "base": 4,
+              "base": 12,
               "fluxRatio": 0.0
             }
           }
@@ -2803,7 +2803,7 @@
   {
     "id": "aug_arm_inertial_plating",
     "name": "Inertial Plating",
-    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +12 Shield. Gain 7 Shield whenever this unit shifts hexes.",
+    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "ownerOnly": true,
@@ -2812,7 +2812,7 @@
     "bonusMaxHp": 24,
     "bonusArmor": 3,
     "bonusThorns": 3,
-    "grantShieldOnAttach": 12,
+    "grantShieldOnAttach": 22,
     "effects": [
       {
         "kind": "targeted",
@@ -2824,7 +2824,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 7,
+              "base": 12,
               "fluxRatio": 0.0
             }
           }
@@ -3793,7 +3793,7 @@
   {
     "id": "innate_banner_kinetic_pylon",
     "name": "Repulsor Field",
-    "description": "Whenever an ally shifts hexes, shields the shifted unit for 8.",
+    "description": "Whenever an ally shifts hexes, shields the shifted unit for 6.",
     "eventKind": "UnitShifted",
     "priority": "Innate",
     "ownerOnly": false,
@@ -3810,7 +3810,7 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 8,
+              "base": 6,
               "fluxRatio": 0.0
             }
           }

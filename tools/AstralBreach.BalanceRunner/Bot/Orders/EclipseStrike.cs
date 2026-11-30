@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects.Targeting;
@@ -6,30 +7,29 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.BalanceRunner.Bot.Orders;
 
 /// <summary>
-/// An order whose Solar side strikes its target or the weakest enemy (Solar Flare): in Solar the bot aims it at the
-/// enemy with the most enemies beside it, in Umbral at the enemy with the least health and shield.
+/// An order aimed at any unit whose Solar side strikes an enemy and whose Umbral side supports an ally (Solar Flare,
+/// Equinox Strike): in Solar the bot aims it at the enemy with the least health and shield, and skips it with no enemy
+/// on the board; in Umbral it aims it at the fighting ally with the least, which is never a banner, since the
+/// commander always fights.
 /// </summary>
 internal sealed class EclipseStrike : IOrderTactic
 {
-    // The strike hits one unit; in Solar the bot still favours a target with enemies beside it.
-    private const int ClusterRadius = 1;
-
     public bool Takes(CardDefinition order) => CardEffects.HasPolarityStrikeWith<TargetOrLowestHealthSelector>(order);
 
     public TargetChoice Choose(OrderPlay play)
     {
         BoardView view = play.View;
-        UnitSnapshot target = view.Snapshot.Flow.Polarity == BattlePolarity.Solar
-            ? view.Enemies
-                .OrderByDescending(u => view.Enemies.Count(other => u.Position.DistanceTo(other.Position) <= ClusterRadius))
-                .ThenBy(u => u.Condition.CurrentHp + u.Condition.Shield)
-                .ThenBy(u => u.Id.Value)
-                .First()
-            : view.Enemies
-                .OrderBy(u => u.Condition.CurrentHp + u.Condition.Shield)
-                .ThenBy(u => u.Id.Value)
-                .First();
+        if (view.Snapshot.Flow.Polarity != BattlePolarity.Solar)
+        {
+            return TargetChoice.At(Weakest(view.NonBannerAllies).Position);
+        }
 
-        return TargetChoice.At(target.Position);
+        return view.Enemies.IsEmpty ? TargetChoice.Skip : TargetChoice.At(Weakest(view.Enemies).Position);
     }
+
+    private static UnitSnapshot Weakest(ImmutableArray<UnitSnapshot> units) =>
+        units
+            .OrderBy(u => u.Condition.CurrentHp + u.Condition.Shield)
+            .ThenBy(u => u.Id.Value)
+            .First();
 }
