@@ -37,7 +37,7 @@ internal static class BalanceSuites
 
         if (options.Suite is BalanceSuiteKind.Drafts or BalanceSuiteKind.All)
         {
-            var simulator = new DraftRunSimulator(catalog, DraftWorld.Create(catalog), new DraftedCardUpgrade(catalog), starterKit);
+            var simulator = new DraftRunSimulator(catalog, DraftWorld.Create(catalog), new DraftedCardLevels(catalog), starterKit);
             new DraftsSuite(catalog, roster, simulator, output).Run(options);
         }
     }

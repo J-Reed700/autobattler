@@ -16,9 +16,6 @@ public sealed class MetaProfileRulesTests
     private static readonly CommanderDefId Removed = new("cmd_removed");
     private static readonly CosmeticDefId RemovedCosmetic = new("cos_removed");
 
-    private static readonly string PlayedDepths =
-        $"a run is played at breach depth {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.";
-
     private static readonly ImmutableArray<(string Name, string Message, Func<MetaProfileParts> Parts)> Cases =
     [
         ("more recent runs than kept", $"has {MetaProfile.MaxRecentRuns + 1} recent runs; it keeps the latest {MetaProfile.MaxRecentRuns}",
@@ -37,13 +34,13 @@ public sealed class MetaProfileRulesTests
             static () => MetaProfileParts.Recorded with { TotalRuns = 3, TotalVictories = 2, RecentRuns = [MetaProfileParts.Victory, MetaProfileParts.Victory] }),
         ("entry not named for its seed and commander", "'run-renamed' is not named for its seed and commander",
             static () => WithDefeat(static defeat => defeat with { RunId = "run-renamed" })),
-        ("entry below the least breach depth", $"was played at breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {PlayedDepths}",
+        ("entry below the least breach depth", $"was played at breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { BreachDepth = BreachDepthModifiers.MinBreachDepth - 1 })),
-        ("entry above the greatest breach depth", $"was played at breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {PlayedDepths}",
+        ("entry above the greatest breach depth", $"was played at breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { BreachDepth = BreachDepthModifiers.MaxBreachDepth + 1 })),
-        ("entry before the first act", "reached Act 0; it is never below 1.",
-            static () => WithDefeat(static defeat => defeat with { ActReached = 0 })),
-        ("entry after the last act", $"reached Act {RunActs.Total + 1}; it is never above {RunActs.Total}.",
+        ("entry before the first act", $"reached Act {RunActs.First - 1}; {RunActs.PlayedRange}.",
+            static () => WithDefeat(static defeat => defeat with { ActReached = RunActs.First - 1 })),
+        ("entry after the last act", $"reached Act {RunActs.Total + 1}; {RunActs.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { ActReached = RunActs.Total + 1 })),
         ("entry won before the last act", $"was won in Act 2; a run is won by beating Act {RunActs.Total}.",
             static () => MetaProfileParts.Recorded with { RecentRuns = [MetaProfileParts.Victory with { ActReached = 2 }, MetaProfileParts.Defeat] }),
@@ -53,9 +50,9 @@ public sealed class MetaProfileRulesTests
             static () => WithDefeat(static defeat => defeat with { ElitesDefeated = -1 })),
         ("entry with more elites than battles", "defeated 5 elites in 4 battles won; every elite defeated is a battle won.",
             static () => WithDefeat(static defeat => defeat with { ElitesDefeated = 5 })),
-        ("commander cleared below the least depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {PlayedDepths}",
+        ("commander cleared below the least depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MinBreachDepth - 1) }),
-        ("commander cleared above the greatest depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {PlayedDepths}",
+        ("commander cleared above the greatest depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MaxBreachDepth + 1) }),
         ("depths for more commanders than victories", "has depths cleared for 2 commanders in 1 victories",
             static () => MetaProfileParts.Recorded with { HighestDepthByCommander = new Dictionary<CommanderDefId, int> { [MetaProfileParts.Commander] = 2, [Removed] = 0 } }),

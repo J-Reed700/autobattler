@@ -34,6 +34,8 @@ internal sealed class RunContent
 
     public IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics => _definitions.Relics;
 
+    public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items => _definitions.Items;
+
     public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments => _definitions.Enchantments;
 
     public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters => _definitions.Encounters;

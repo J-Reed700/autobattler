@@ -16,9 +16,7 @@ internal sealed record RunSetup(string RunId, ulong Seed, CommanderDefinition Co
         if (!BreachDepthModifiers.IsBreachDepth(breachDepth))
         {
             throw new ArgumentOutOfRangeException(
-                nameof(breachDepth),
-                breachDepth,
-                $"A run is played at breach depth {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");
+                nameof(breachDepth), breachDepth, $"{breachDepth} is not a breach depth; {BreachDepthModifiers.PlayedRange}.");
         }
 
         return new RunSetup(RunIds.For(seed, commander.Id), seed, commander, breachDepth, mode);

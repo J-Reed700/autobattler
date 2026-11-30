@@ -9,7 +9,7 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal static class RoomEntry
 {
-    /// <exception cref="ArgumentOutOfRangeException">The node's type is not a defined <see cref="MapNodeType"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The node's type leads to no room (<see cref="MapNodePhases.LeadsToRoom"/>).</exception>
     /// <exception cref="ArgumentException">The node is a shrine that names no event.</exception>
     public static RunChange Enter(RunState state, RunContent content, MapNode node) => MapNodePhases.Entered(node.NodeType) switch
     {

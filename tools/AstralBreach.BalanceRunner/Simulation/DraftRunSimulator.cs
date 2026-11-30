@@ -12,7 +12,7 @@ namespace AstralBreach.BalanceRunner.Simulation;
 internal sealed class DraftRunSimulator(
     IContentCatalog catalog,
     DraftWorld world,
-    DraftedCardUpgrade cardUpgrade,
+    DraftedCardLevels cardLevels,
     StarterKit starterKit)
 {
     // Constants that mix the trial seed, the commander and the fight into the run's and each battle's seed.
@@ -88,5 +88,5 @@ internal sealed class DraftRunSimulator(
     }
 
     private void DraftCard(DraftRun run, CardDefId cardId) =>
-        run.AddCard(cardId, cardUpgrade.LevelFor(cardId, run.Relics));
+        run.AddCard(cardId, cardLevels.LevelFor(cardId, run.Relics));
 }

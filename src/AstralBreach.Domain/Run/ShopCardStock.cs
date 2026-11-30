@@ -73,7 +73,7 @@ internal static class ShopCardStock
         picker.PickAmong(shelves.AllNonStarter, taken, eliteOdds) ??
         picker.PickAmong(shelves.All, taken, eliteOdds);
 
-    /// <summary>The chance a card on sale comes upgraded, by act: none in act 1, then growing with the act, a little behind a battle reward's.</summary>
+    /// <summary>The chance a card on sale comes upgraded, by act: none in act 1, a battle reward's chance in act 2, then a little below it.</summary>
     private static double UpgradeChance(int actNumber) => actNumber switch
     {
         1 => 0.0,

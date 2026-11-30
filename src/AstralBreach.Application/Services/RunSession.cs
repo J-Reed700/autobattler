@@ -53,7 +53,7 @@ public sealed class RunSession
         ArgumentNullException.ThrowIfNull(mapGenerator);
 
         CommanderDefinition commander = catalog.GetCommander(request.CommanderId);
-        ActMap map = GenerateActMap(mapGenerator, actNumber: 1, request.Seed, catalog);
+        ActMap map = GenerateActMap(mapGenerator, RunActs.First, request.Seed, catalog);
         RunAggregate run = RunAggregate.StartNew(commander, request.Mode, request.Seed, request.BreachDepth, map, catalog);
 
         var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
@@ -198,28 +198,14 @@ public sealed class RunSession
     public RunOperationResult BuyShopItem(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopItem(offerIndex));
 
-    public RunOperationResult EquipItemOnCard(int runCardId, ItemDefId itemId)
-    {
-        if (!Catalog.Items.ContainsKey(itemId))
-        {
-            return new RunOperationResult(RunOperationError.UnknownItem);
-        }
-
-        return ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId));
-    }
+    public RunOperationResult EquipItemOnCard(int runCardId, ItemDefId itemId) =>
+        ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId));
 
     public RunOperationResult UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCard(runCardId, itemId));
 
-    public RunOperationResult EquipItemOnCommander(ItemDefId itemId)
-    {
-        if (!Catalog.Items.ContainsKey(itemId))
-        {
-            return new RunOperationResult(RunOperationError.UnknownItem);
-        }
-
-        return ExecuteAndPersist(() => Run.EquipItemOnCommander(itemId));
-    }
+    public RunOperationResult EquipItemOnCommander(ItemDefId itemId) =>
+        ExecuteAndPersist(() => Run.EquipItemOnCommander(itemId));
 
     public RunOperationResult UnequipItemFromCommander(ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCommander(itemId));

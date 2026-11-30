@@ -9,7 +9,7 @@ namespace AstralBreach.Domain.Run;
 /// <remarks>
 /// The run holds its <see cref="RunState"/> and the content it was started or restored with. Each command hands both
 /// to the collaborator that owns its rule and moves to the state that comes back, or stays put when it is refused.
-/// The rules themselves live in those collaborators and in the rooms, not here.
+/// The rules themselves live in those collaborators, not here.
 /// </remarks>
 public sealed class RunAggregate
 {
@@ -91,11 +91,11 @@ public sealed class RunAggregate
     public RunOperationError UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
         Apply(LoadoutActions.UnequipFromCard(_state, runCardId, itemId));
 
-    public RunOperationError EquipItemOnCommander(ItemDefId itemId) => Apply(LoadoutActions.EquipOnCommander(_state, itemId));
+    public RunOperationError EquipItemOnCommander(ItemDefId itemId) => Apply(LoadoutActions.EquipOnCommander(_state, _content, itemId));
 
     public RunOperationError UnequipItemFromCommander(ItemDefId itemId) => Apply(LoadoutActions.UnequipFromCommander(_state, itemId));
 
-    /// <exception cref="ArgumentOutOfRangeException">The node's type is not a defined <see cref="MapNodeType"/>.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">The node's type leads to no room.</exception>
     /// <exception cref="ArgumentException">The node is a shrine that names no event.</exception>
     public RunOperationError SelectNode(MapNodeId nodeId) => Apply(NodeSelection.Select(_state, _content, nodeId));
 
