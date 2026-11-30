@@ -1,3 +1,5 @@
+using AstralBreach.Domain.Primitives;
+
 namespace AstralBreach.BalanceRunner;
 
 /// <summary>
@@ -6,17 +8,14 @@ namespace AstralBreach.BalanceRunner;
 /// </summary>
 internal static class StableHash
 {
-    private const ulong FnvOffsetBasis = 14695981039346656037UL;
-    private const ulong FnvPrime = 1099511628211UL;
-
     /// <summary>The 64-bit FNV-1a hash of <paramref name="text"/>'s UTF-16 code units.</summary>
     public static ulong Of(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
-        ulong hash = FnvOffsetBasis;
+        ulong hash = Fnv1a.OffsetBasis;
         foreach (char unit in text)
         {
-            hash = unchecked((hash ^ unit) * FnvPrime);
+            hash = Fnv1a.Step(hash, unit);
         }
 
         return hash;

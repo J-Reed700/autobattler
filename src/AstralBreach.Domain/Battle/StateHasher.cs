@@ -4,18 +4,17 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle;
 
 /// <summary>
-/// Computes a deterministic 64-bit FNV-1a hash of the complete BattleAggregate state for replay and determinism proofs.
+/// Computes a deterministic hash of the complete BattleAggregate state for replay and determinism proofs. It applies
+/// the 64-bit FNV-1a step once per whole 64-bit value rather than once per byte, so it is not the standard byte-wise
+/// FNV-1a digest of the same data.
 /// </summary>
 public static class StateHasher
 {
-    private const ulong FnvOffset = 14695981039346656037UL;
-    private const ulong FnvPrime = 1099511628211UL;
-
     public static ulong ComputeHash(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
 
-        ulong hash = FnvOffset;
+        ulong hash = Fnv1a.OffsetBasis;
         Mix(ref hash, (ulong)battle.CurrentTick);
         Mix(ref hash, (ulong)battle.PulseNumber);
         Mix(ref hash, (ulong)battle.Phase);
@@ -58,7 +57,6 @@ public static class StateHasher
 
     private static void Mix(ref ulong hash, ulong value)
     {
-        hash ^= value;
-        hash *= FnvPrime;
+        hash = Fnv1a.Step(hash, value);
     }
 }
