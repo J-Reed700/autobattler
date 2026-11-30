@@ -163,9 +163,12 @@ tools/sfx-golden.sh                                                       # Godo
   `#if EXPORTRELEASE`, or a reference or item a build file adds for some configurations, is checked only in those.
   The architecture tests therefore run once in each configuration the projects are built in: Debug (editor play,
   and `dotnet test` with no `-c`), Release, ExportDebug and ExportRelease (Godot's exported games).
-- **Golden master.** The battle and run characterization traces in the Application tests must stay
+- **Golden master.** The battle, run and effect characterization traces in the Application tests must stay
   byte-identical through refactors. An intentional behavior change gets its own commit that updates the
-  golden files and explains why.
+  golden files and explains why. An effect golden line holds only event counts and a hash; to see why one
+  changed, run `EffectCharacterizationTests` at both commits with `ASTRAL_EFFECT_TRACE_FILE` set to a path and
+  `ASTRAL_EFFECT_TRACE_FILTER` set to the start of the line's key (such as `play:card:card_solar_flare`), and
+  diff the two files.
 - **Sound golden.** `tests/AstralBreach.Audio.Tests/Golden/sfx-cues.golden.txt` records every cue's PCM bytes
   (SHA-256), sample count, format, volume and cooldown. The Audio tests are its only writer: a deliberate
   change to a sound updates it in the same commit. `tools/sfx-golden.sh` bakes every cue inside Godot,
