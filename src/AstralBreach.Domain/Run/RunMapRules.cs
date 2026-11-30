@@ -13,7 +13,7 @@ internal static class RunMapRules
     }
 
     /// <summary>
-    /// A run is only played on maps <see cref="ActMapGenerator"/> returns, and it returns only maps that pass
+    /// A run is only played on maps <see cref="MapGeneration.ActMapGenerator"/> returns, and it returns only maps that pass
     /// <see cref="ActMapRuleValidator.ForPlayableMaps"/>. A saved map is held to the same rules, so a map the generator
     /// would have thrown away can't be restored.
     /// </summary>

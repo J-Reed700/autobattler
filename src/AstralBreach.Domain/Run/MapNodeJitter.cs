@@ -1,7 +1,7 @@
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// How far <see cref="ActMapGenerator"/> strays a node's drawn position, either way, so the map doesn't read as a grid;
+/// How far <see cref="MapGeneration.ActMapGenerator"/> strays a node's drawn position, either way, so the map doesn't read as a grid;
 /// the boss never strays.
 /// </summary>
 internal static class MapNodeJitter

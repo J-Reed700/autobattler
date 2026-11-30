@@ -36,15 +36,9 @@ Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.KnockbackUnit(7) | 29
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 25
 Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 39
-Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.CarveRandomWalkGraph(1) | 23
-Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RollConstrainedNodeType(3) | 29
-Complexity | src/AstralBreach.Domain/Run/FloorRoleConstraintRule.cs | FloorRoleConstraintRule.Validate(2) | 22
-Complexity | src/AstralBreach.Domain/Run/PathPacingConstraintRule.cs | PathPacingConstraintRule.Validate(2) | 20
-Complexity | src/AstralBreach.Domain/Run/TopologicalIntegrityRule.cs | TopologicalIntegrityRule.Validate(2) | 25
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 26
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindTargetForCard(6) | 22
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.PlayPath(7) | 16
-Complexity | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.StructuralInvariantsHoldAcrossTwentyFiveSeeds(0) | 21
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 48
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyHexTarget(5) | 20
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAugmentTarget(5) | 28
@@ -71,12 +65,10 @@ FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 
 FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 791
 FileLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | (file) | 1730
 FileLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | (file) | 418
-FileLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | (file) | 1113
 FileLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | (file) | 1431
 FileLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | (file) | 491
 FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | (file) | 835
 FileLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | (file) | 1142
-FileLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | (file) | 456
 FileLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | (file) | 1090
 FileLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | (file) | 1210
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
@@ -211,18 +203,6 @@ MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickS
 MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | SectorScalingPolicy.Compute(5) | 69
 MethodLength | src/AstralBreach.Domain/Battle/StateHasher.cs | StateHasher.ComputeHash(1) | 41
 MethodLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | Unit.Promote(0) | 66
-MethodLength | src/AstralBreach.Domain/Run/ActDensityBudgetRule.cs | ActDensityBudgetRule.Validate(2) | 52
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignEncountersAndEvents(5) | 56
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignNodeTypes(2) | 71
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignSectorModifiers(3) | 60
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.CarveRandomWalkGraph(1) | 127
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RepairMinimumBudgets(3) | 50
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RollConstrainedNodeType(3) | 81
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.TryPromoteSkirmishNode(5) | 59
-MethodLength | src/AstralBreach.Domain/Run/FloorRoleConstraintRule.cs | FloorRoleConstraintRule.Validate(2) | 119
-MethodLength | src/AstralBreach.Domain/Run/PathPacingConstraintRule.cs | PathPacingConstraintRule.Validate(2) | 104
-MethodLength | src/AstralBreach.Domain/Run/SiblingBranchDiversityRule.cs | SiblingBranchDiversityRule.Validate(2) | 48
-MethodLength | src/AstralBreach.Domain/Run/TopologicalIntegrityRule.cs | TopologicalIntegrityRule.Validate(2) | 136
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 74
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 52
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 47
@@ -261,9 +241,6 @@ MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Miles
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.PrismaticLensRefundsOneEnergyAndDrawsOneCardOnFirstAugmentOnly(0) | 46
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.SwarmTierOneSummonsBoneDroneOnNonDroneAllyDeathUpToCapTwoPerPulse(0) | 61
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.ThornsCarapaceReflectsFluxDamageWithoutInfiniteRecursionWhenBothUnitsHaveThorns(0) | 48
-MethodLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.BuildCraftedMap(2) | 45
-MethodLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.GenerateIsolatesEncountersByActNumberAndSatisfiesAllRulesAcrossActs(0) | 45
-MethodLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.StructuralInvariantsHoldAcrossTwentyFiveSeeds(0) | 124
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.AnomalyShrineEnforcesSalvageCheckNoDoubleHealAndLethalDefeat(0) | 71
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.CompleteBattleSkirmishAndEliteRewardsSupportSingleClaimsAndReturnToMap(0) | 67
 MethodLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | RunAggregateTests.CompleteBattleTransitionsToVictoryOnBossAndDefeatOnLossOrZeroHp(0) | 41
@@ -321,7 +298,6 @@ StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs |
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderDefaultFactions
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderSpeakerTags
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.FallbackBossTaunts
-StaticMutableState | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.StandardHazards
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.BacklineColPreference
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.FrontlineColPreference
 StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.MiddleFirstRows

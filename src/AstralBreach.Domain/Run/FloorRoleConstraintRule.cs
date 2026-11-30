@@ -7,6 +7,17 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 public sealed class FloorRoleConstraintRule : IActMapRule
 {
+    /// <summary>The floor every path starts on, which holds only skirmishes.</summary>
+    public const int StartFloor = 0;
+
+    public const int MinStartSkirmishes = 3;
+
+    /// <summary>The floor after the start, which holds only skirmishes and shrines.</summary>
+    public const int SkirmishOrShrineFloor = 1;
+
+    /// <summary>The first floor an elite may stand on.</summary>
+    public const int FirstEliteFloor = 3;
+
     public string Name => "FloorRoleConstraint";
 
     public void Validate(ActMap map, List<ActMapRuleViolation> violations)
@@ -14,121 +25,108 @@ public sealed class FloorRoleConstraintRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        int vaultFloor = ActMapGenerator.MidActVaultFloor;
-        int preBossFloor = ActMapGenerator.PreBossForgeFloor;
-        int bossFloor = ActMapGenerator.BossFloor;
+        CheckNoBossBeforeItsFloor(map, violations);
+        CheckStartFloor(map, violations);
+        CheckSkirmishOrShrineFloor(map, violations);
+        CheckNoEliteBeforeItsFloor(map, violations);
+        CheckFixedFloor(map, ActMapLayout.MidActVaultFloor, MapNodeType.TreasureVault, violations);
+        CheckNoForgeBeforePreBossForges(map, violations);
+        CheckFixedFloor(map, ActMapLayout.PreBossForgeFloor, MapNodeType.ForgeCamp, violations);
+        CheckBossFloor(map, violations);
+    }
 
-        for (int f = 0; f < bossFloor; f++)
+    private void CheckNoBossBeforeItsFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        for (int floor = 0; floor < ActMapLayout.BossFloor; floor++)
         {
-            IReadOnlyList<MapNode> nodes = map.GetFloorNodes(f);
-            for (int i = 0; i < nodes.Count; i++)
+            foreach (MapNode node in map.GetFloorNodes(floor).Where(static node => node.NodeType == MapNodeType.Boss))
             {
-                if (nodes[i].NodeType == MapNodeType.Boss)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Boss node {nodes[i].Id} cannot appear on floor {f}."));
-                }
+                violations.Add(new ActMapRuleViolation(Name, $"Boss node {node.Id} cannot appear on floor {floor}."));
             }
         }
+    }
 
-        IReadOnlyList<MapNode> floor0 = map.GetFloorNodes(0);
-        if (floor0.Count < 3)
+    private void CheckStartFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> starts = map.GetFloorNodes(StartFloor);
+        if (starts.Count < MinStartSkirmishes)
         {
-            violations.Add(new ActMapRuleViolation(Name, $"Floor 0 must contain at least 3 Skirmish nodes, found {floor0.Count}."));
-        }
-
-        for (int i = 0; i < floor0.Count; i++)
-        {
-            if (floor0[i].NodeType != MapNodeType.Skirmish)
-            {
-                violations.Add(new ActMapRuleViolation(
-                    Name,
-                    $"Floor 0 node {floor0[i].Id} must be Skirmish, found {floor0[i].NodeType}."));
-            }
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {StartFloor} must contain at least {MinStartSkirmishes} Skirmish nodes, found {starts.Count}."));
         }
 
-        IReadOnlyList<MapNode> floor1 = map.GetFloorNodes(1);
-        for (int i = 0; i < floor1.Count; i++)
+        foreach (MapNode node in starts.Where(static node => node.NodeType != MapNodeType.Skirmish))
         {
-            if (floor1[i].NodeType is not (MapNodeType.Skirmish or MapNodeType.AnomalyShrine))
-            {
-                violations.Add(new ActMapRuleViolation(
-                    Name,
-                    $"Floor 1 node {floor1[i].Id} must be Skirmish or AnomalyShrine, found {floor1[i].NodeType}."));
-            }
+            violations.Add(new ActMapRuleViolation(Name, $"Floor {StartFloor} node {node.Id} must be Skirmish, found {node.NodeType}."));
+        }
+    }
+
+    private void CheckSkirmishOrShrineFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IEnumerable<MapNode> misplaced = map.GetFloorNodes(SkirmishOrShrineFloor)
+            .Where(static node => node.NodeType is not (MapNodeType.Skirmish or MapNodeType.AnomalyShrine));
+        foreach (MapNode node in misplaced)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {SkirmishOrShrineFloor} node {node.Id} must be Skirmish or AnomalyShrine, found {node.NodeType}."));
+        }
+    }
+
+    /// <summary>
+    /// Only the floor just before <see cref="FirstEliteFloor"/> is checked here: the two before it already allow no
+    /// elite.
+    /// </summary>
+    private void CheckNoEliteBeforeItsFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        const int floor = FirstEliteFloor - 1;
+        foreach (MapNode node in map.GetFloorNodes(floor).Where(static node => node.NodeType == MapNodeType.Elite))
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Floor {floor} node {node.Id} cannot be Elite."));
+        }
+    }
+
+    private void CheckNoForgeBeforePreBossForges(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        const int floor = ActMapLayout.PreBossForgeFloor - 1;
+        foreach (MapNode node in map.GetFloorNodes(floor).Where(static node => node.NodeType == MapNodeType.ForgeCamp))
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Floor {floor} node {node.Id} cannot be ForgeCamp before Floor {ActMapLayout.PreBossForgeFloor} pre-boss ForgeCamps."));
+        }
+    }
+
+    /// <summary>A floor given over to one type holds at least one node, and only nodes of that type.</summary>
+    private void CheckFixedFloor(ActMap map, int floor, MapNodeType type, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> nodes = map.GetFloorNodes(floor);
+        if (nodes.Count == 0)
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Floor {floor} must contain at least one {type} node."));
         }
 
-        IReadOnlyList<MapNode> floor2 = map.GetFloorNodes(2);
-        for (int i = 0; i < floor2.Count; i++)
+        foreach (MapNode node in nodes.Where(node => node.NodeType != type))
         {
-            if (floor2[i].NodeType == MapNodeType.Elite)
-            {
-                violations.Add(new ActMapRuleViolation(
-                    Name,
-                    $"Floor 2 node {floor2[i].Id} cannot be Elite."));
-            }
+            violations.Add(new ActMapRuleViolation(Name, $"Floor {floor} node {node.Id} must be {type}, found {node.NodeType}."));
         }
+    }
 
-        IReadOnlyList<MapNode> vaultNodes = map.GetFloorNodes(vaultFloor);
-        if (vaultNodes.Count == 0)
-        {
-            violations.Add(new ActMapRuleViolation(Name, $"Floor {vaultFloor} must contain at least one TreasureVault node."));
-        }
-        else
-        {
-            for (int i = 0; i < vaultNodes.Count; i++)
-            {
-                if (vaultNodes[i].NodeType != MapNodeType.TreasureVault)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Floor {vaultFloor} node {vaultNodes[i].Id} must be TreasureVault, found {vaultNodes[i].NodeType}."));
-                }
-            }
-        }
-
-        IReadOnlyList<MapNode> floorBeforePreBoss = map.GetFloorNodes(preBossFloor - 1);
-        for (int i = 0; i < floorBeforePreBoss.Count; i++)
-        {
-            if (floorBeforePreBoss[i].NodeType == MapNodeType.ForgeCamp)
-            {
-                violations.Add(new ActMapRuleViolation(
-                    Name,
-                    $"Floor {preBossFloor - 1} node {floorBeforePreBoss[i].Id} cannot be ForgeCamp before Floor {preBossFloor} pre-boss ForgeCamps."));
-            }
-        }
-
-        IReadOnlyList<MapNode> preBossNodes = map.GetFloorNodes(preBossFloor);
-        if (preBossNodes.Count == 0)
-        {
-            violations.Add(new ActMapRuleViolation(Name, $"Floor {preBossFloor} must contain at least one ForgeCamp node."));
-        }
-        else
-        {
-            for (int i = 0; i < preBossNodes.Count; i++)
-            {
-                if (preBossNodes[i].NodeType != MapNodeType.ForgeCamp)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Floor {preBossFloor} node {preBossNodes[i].Id} must be ForgeCamp, found {preBossNodes[i].NodeType}."));
-                }
-            }
-        }
-
-        IReadOnlyList<MapNode> bossNodes = map.GetFloorNodes(bossFloor);
+    private void CheckBossFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        IReadOnlyList<MapNode> bossNodes = map.GetFloorNodes(ActMapLayout.BossFloor);
         if (bossNodes.Count != 1)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {bossFloor} must contain a single Boss node, found {bossNodes.Count} nodes."));
+                $"Floor {ActMapLayout.BossFloor} must contain a single Boss node, found {bossNodes.Count} nodes."));
         }
         else if (bossNodes[0].NodeType != MapNodeType.Boss || bossNodes[0].Id != map.BossNodeId)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Floor {bossFloor} node {bossNodes[0].Id} must be the Boss node ({map.BossNodeId}), found {bossNodes[0].NodeType}."));
+                $"Floor {ActMapLayout.BossFloor} node {bossNodes[0].Id} must be the Boss node ({map.BossNodeId}), found {bossNodes[0].NodeType}."));
         }
     }
 }

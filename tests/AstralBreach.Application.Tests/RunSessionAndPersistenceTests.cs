@@ -59,7 +59,7 @@ public sealed class RunSessionAndPersistenceTests
             RelicDefinition relic = Assert.Single(snap.Inventory.Relics);
             Assert.Equal(commanderDef.StartingRelicId, relic.Id);
 
-            Assert.Equal(ActMapGenerator.DefaultTotalFloors, snap.Map.TotalFloors);
+            Assert.Equal(ActMapLayout.TotalFloors, snap.Map.TotalFloors);
             Assert.InRange(snap.Map.Route.ReachableNodeIds.Count, 3, 4);
             Assert.All(
                 snap.Map.Route.ReachableNodeIds,
@@ -664,7 +664,7 @@ public sealed class RunSessionAndPersistenceTests
         BattleFactory battleFactory,
         out List<MapNodeId> winningPath)
     {
-        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
+        var generator = new AstralBreach.Domain.Run.MapGeneration.ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
         var encounters = catalog.Encounters.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
         var events = catalog.AnomalyEvents.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
 

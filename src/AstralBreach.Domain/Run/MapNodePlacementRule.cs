@@ -1,8 +1,8 @@
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// Enforces that every node sits on one of the Act's <see cref="ActMapGenerator.DefaultTotalFloors"/> floors and
-/// <see cref="ActMapGenerator.DefaultLanesPerFloor"/> lanes, and strays from that place by no more than
+/// Enforces that every node sits on one of the Act's <see cref="ActMapLayout.TotalFloors"/> floors and
+/// <see cref="ActMapLayout.LanesPerFloor"/> lanes, and strays from that place by no more than
 /// <see cref="MapNodeJitter"/> allows, so the map draws inside its frame.
 /// </summary>
 public sealed class MapNodePlacementRule : IActMapRule
@@ -14,11 +14,11 @@ public sealed class MapNodePlacementRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (map.LanesPerFloor != ActMapGenerator.DefaultLanesPerFloor)
+        if (map.LanesPerFloor != ActMapLayout.LanesPerFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Act map must have {ActMapGenerator.DefaultLanesPerFloor} lanes per floor, found {map.LanesPerFloor}."));
+                $"Act map must have {ActMapLayout.LanesPerFloor} lanes per floor, found {map.LanesPerFloor}."));
         }
 
         foreach (MapNode node in map.Nodes)
@@ -30,18 +30,18 @@ public sealed class MapNodePlacementRule : IActMapRule
 
     private void ValidatePlace(MapNode node, List<ActMapRuleViolation> violations)
     {
-        if (node.Floor is < 0 or >= ActMapGenerator.DefaultTotalFloors)
+        if (node.Floor is < 0 or >= ActMapLayout.TotalFloors)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is on floor {node.Floor}; an Act's floors are 0 to {ActMapGenerator.DefaultTotalFloors - 1}."));
+                $"Node {node.Id} is on floor {node.Floor}; an Act's floors are 0 to {ActMapLayout.TotalFloors - 1}."));
         }
 
-        if (node.Lane is < 0 or >= ActMapGenerator.DefaultLanesPerFloor)
+        if (node.Lane is < 0 or >= ActMapLayout.LanesPerFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is in lane {node.Lane}; a floor's lanes are 0 to {ActMapGenerator.DefaultLanesPerFloor - 1}."));
+                $"Node {node.Id} is in lane {node.Lane}; a floor's lanes are 0 to {ActMapLayout.LanesPerFloor - 1}."));
         }
     }
 

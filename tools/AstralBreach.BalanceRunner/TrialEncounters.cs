@@ -1,7 +1,7 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.BalanceRunner;
 

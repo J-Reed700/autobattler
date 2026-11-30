@@ -15,50 +15,30 @@ public sealed class SiblingBranchDiversityRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        for (int i = 0; i < map.Nodes.Count; i++)
+        foreach (MapNode parent in map.Nodes)
         {
-            MapNode parent = map.Nodes[i];
-            if (parent.NextNodeIds.Count < 2 || parent.Floor >= ActMapGenerator.PreBossForgeFloor - 1)
+            if (parent.NextNodeIds.Count >= 2 && parent.Floor < ActMapLayout.PreBossForgeFloor - 1)
             {
-                continue;
+                CheckBranch(map, parent, violations);
             }
+        }
+    }
 
-            MapNodeType? firstSpecialType = null;
-            bool allSameSpecial = true;
-            int resolvedCount = 0;
+    /// <summary>Links to nodes the map lacks are left out, and fewer than two nodes left offer no choice.</summary>
+    private void CheckBranch(ActMap map, MapNode parent, List<ActMapRuleViolation> violations)
+    {
+        List<MapNode> children = [.. parent.NextNodeIds.Select(map.TryGetNode).OfType<MapNode>()];
+        if (children.Count < 2)
+        {
+            return;
+        }
 
-            for (int c = 0; c < parent.NextNodeIds.Count; c++)
-            {
-                MapNode? child = map.TryGetNode(parent.NextNodeIds[c]);
-                if (child is null)
-                {
-                    continue;
-                }
-
-                resolvedCount++;
-                if (!firstSpecialType.HasValue)
-                {
-                    if (!ActMapNodeClassification.IsSpecial(child.NodeType))
-                    {
-                        allSameSpecial = false;
-                        break;
-                    }
-
-                    firstSpecialType = child.NodeType;
-                }
-                else if (child.NodeType != firstSpecialType.Value)
-                {
-                    allSameSpecial = false;
-                    break;
-                }
-            }
-
-            if (resolvedCount >= 2 && allSameSpecial && firstSpecialType.HasValue)
-            {
-                violations.Add(new ActMapRuleViolation(
-                    Name,
-                    $"Node {parent.Id} on floor {parent.Floor} branches into {resolvedCount} identical {firstSpecialType.Value} nodes."));
-            }
+        MapNodeType firstType = children[0].NodeType;
+        if (ActMapNodeClassification.IsSpecial(firstType) && children.All(child => child.NodeType == firstType))
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Node {parent.Id} on floor {parent.Floor} branches into {children.Count} identical {firstType} nodes."));
         }
     }
 }
