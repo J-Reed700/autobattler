@@ -3,8 +3,9 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Content;
 
 /// <summary>
-/// Every content definition, by ID: what restored state is checked against, so a reference to content this build no
-/// longer has is refused when the state is restored rather than failing mid-play.
+/// Every content definition, by ID: what a run is checked against when it starts, moves to its next act or is restored,
+/// and what a profile is checked against when it is restored, so a reference to content this build doesn't have is
+/// refused there rather than failing mid-play.
 /// </summary>
 public interface IContentDefinitions
 {

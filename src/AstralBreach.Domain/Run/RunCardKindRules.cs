@@ -1,11 +1,12 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// The rules on which cards carry gear and which cards a run offers, judged by each card's definition through
-/// <see cref="RunCardKinds"/>; see <see cref="RunRestoreRules"/>. A card the content no longer defines is left to
+/// <see cref="RunCardKinds"/> and <see cref="RewardCardPicks"/>; see <see cref="RunRestoreRules"/>. A card the content no longer defines is left to
 /// <see cref="RunContentReferences"/>.
 /// </summary>
 internal static class RunCardKindRules
@@ -42,7 +43,7 @@ internal static class RunCardKindRules
     /// </summary>
     private static void CheckSpoils(RunMemento memento, IContentDefinitions content)
     {
-        if (!RunCardKinds.ContentOffersSpoils(content.Cards.Values))
+        if (!RewardCardPicks.ContentOffersSpoils(content.Cards.Values))
         {
             return;
         }
@@ -55,7 +56,7 @@ internal static class RunCardKindRules
         foreach ((string holder, CardDefId cardId) in offered)
         {
             UnreachableStateException.ThrowUnless(
-                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || RunCardKinds.IsOfferedAsSpoil(definition),
+                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || RewardCardPicks.IsOfferedAsSpoil(definition),
                 $"Saved {holder} {cardId} is a starter card, which spoils never offer.");
         }
     }

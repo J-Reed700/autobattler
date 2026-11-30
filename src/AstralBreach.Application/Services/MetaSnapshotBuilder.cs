@@ -15,7 +15,7 @@ internal static class MetaSnapshotBuilder
             profile.HighestBreachDepthCleared,
             profile.HighestDepthByCommander.ToFrozenDictionary()),
         [.. profile.RecentRuns.Select(ToSnapshot)],
-        RunAggregate.TotalActs,
+        RunActs.Total,
         Cosmetics(profile));
 
     private static RunHistorySnapshot ToSnapshot(RunHistoryEntry entry) => new(

@@ -74,7 +74,7 @@ internal static class RestoreFixture
     public static RunMemento AtShopRerolled()
     {
         RunPlayer player = Start().SelectVia(NodeOf(MapNodeType.VoidMarket));
-        return player.Do(player.Run.RerollShop(RestoreContent.Cards, RestoreContent.Relics, RestoreContent.Items)).Memento();
+        return player.Do(player.Run.RerollShop()).Memento();
     }
 
     public static RunMemento AtShrine() => Start().SelectVia(NodeOf(MapNodeType.AnomalyShrine)).Memento();
@@ -158,18 +158,18 @@ internal static class RestoreFixture
         RunPlayer player = Start().SelectVia(NodeOf(MapNodeType.ForgeCamp));
         RunAggregate run = player.Run;
         int unitCard = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
-        player.Do(run.UseForgeEnchant(unitCard, RestoreContent.Enchantment, RestoreContent.CardsById));
+        player.Do(run.UseForgeEnchant(unitCard, RestoreContent.Enchantment));
         player.SelectVia(run.Map.GetNode(run.Map.BossNodeId));
         ItemDefId[] gear = [.. run.ItemStash];
-        Assert.True(gear.Length >= 2 * RunAggregate.MaxItemsPerUnit, $"The run won {gear.Length} items on the way to the boss.");
-        foreach (ItemDefId item in gear.Take(RunAggregate.MaxItemsPerUnit))
+        Assert.True(gear.Length >= 2 * RunLoadout.MaxItemsPerUnit, $"The run won {gear.Length} items on the way to the boss.");
+        foreach (ItemDefId item in gear.Take(RunLoadout.MaxItemsPerUnit))
         {
             player.Do(run.EquipItemOnCommander(item));
         }
 
-        foreach (ItemDefId item in gear.Skip(RunAggregate.MaxItemsPerUnit).Take(RunAggregate.MaxItemsPerUnit))
+        foreach (ItemDefId item in gear.Skip(RunLoadout.MaxItemsPerUnit).Take(RunLoadout.MaxItemsPerUnit))
         {
-            player.Do(run.EquipItemOnCard(unitCard, item, RestoreContent.CardsById));
+            player.Do(run.EquipItemOnCard(unitCard, item));
         }
 
         return player;

@@ -66,20 +66,20 @@ public sealed class ContentValidatorTests
     [Fact]
     public void AStarterDeckBelowTheLeastRunDeckIsReportedNamingTheMinimum()
     {
-        SyntheticContentCatalog catalog = CatalogWithStarterDeckOf(RunAggregate.MinimumDeckSize - 1);
+        SyntheticContentCatalog catalog = CatalogWithStarterDeckOf(RunDeck.MinimumSize - 1);
 
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(catalog);
 
         ContentProblem problem = Assert.Single(report.Problems);
         Assert.Equal(new ContentProblem(ContentProblemKind.TooFewEntries, $"Commanders[{SmallDeckCommanderId}].StarterDeckCardIds",
-            $"{RunAggregate.MinimumDeckSize - 1}, under the minimum of {RunAggregate.MinimumDeckSize}"), problem);
-        Assert.Contains($"the minimum of {RunAggregate.MinimumDeckSize}", problem.ToString(), StringComparison.Ordinal);
+            $"{RunDeck.MinimumSize - 1}, under the minimum of {RunDeck.MinimumSize}"), problem);
+        Assert.Contains($"the minimum of {RunDeck.MinimumSize}", problem.ToString(), StringComparison.Ordinal);
     }
 
     [Fact]
     public void AStarterDeckOfExactlyTheLeastRunDeckPasses()
     {
-        ContentValidationReport report = ContentValidator.CreateDefault().Validate(CatalogWithStarterDeckOf(RunAggregate.MinimumDeckSize));
+        ContentValidationReport report = ContentValidator.CreateDefault().Validate(CatalogWithStarterDeckOf(RunDeck.MinimumSize));
 
         Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
     }

@@ -3,6 +3,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Tests.Run.Restore;
 using static AstralBreach.Domain.Tests.Run.EdgeCaseRun;
+using static AstralBreach.Domain.Tests.Run.TestRuns;
 
 namespace AstralBreach.Domain.Tests.Run;
 
@@ -35,7 +36,7 @@ public sealed class RunAggregateThresholdTests
         AssertCostsExactly(atShop, map, content, shop.Cards[0].Price, run => run.BuyShopCard(shop.Cards[0].OfferIndex));
         AssertCostsExactly(atShop, map, content, shop.Relics[0].Price, run => run.BuyShopRelic(shop.Relics[0].OfferIndex));
         AssertCostsExactly(atShop, map, content, shop.Items[0].Price, run => run.BuyShopItem(shop.Items[0].OfferIndex));
-        AssertCostsExactly(atShop, map, content, shop.RerollPrice, run => run.RerollShop(RestoreContent.Cards, RestoreContent.Relics, RestoreContent.Items));
+        AssertCostsExactly(atShop, map, content, shop.RerollPrice, static run => run.RerollShop());
         AssertCostsExactly(atShop, map, content, shop.CardRemovalPrice, run => run.RemoveCardAtShop(atShop.Deck[0].RunCardId));
     }
 
@@ -45,7 +46,7 @@ public sealed class RunAggregateThresholdTests
         var toll = new AnomalyChoiceDefinition("Pay", "Paid.", SalvageDelta: -30);
         (RunMemento atShrine, ActMap map, TestContent content) = AtShrine(toll);
 
-        AssertCostsExactly(atShrine, map, content, 30, run => run.ResolveAnomalyChoice(0, ShrineEvent(run, content), RestoreContent.Cards, RestoreContent.Relics));
+        AssertCostsExactly(atShrine, map, content, 30, static run => run.ResolveAnomalyChoice(0));
     }
 
     [Fact]
@@ -55,7 +56,7 @@ public sealed class RunAggregateThresholdTests
         (RunMemento atShrine, ActMap map, TestContent content) = AtShrine(drain);
         RunAggregate run = RunAggregate.FromMemento(atShrine with { MaxHp = 25, CurrentHp = 25 }, map, content);
 
-        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0, ShrineEvent(run, content), RestoreContent.Cards, RestoreContent.Relics));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
 
         Assert.Equal(20, run.MaxHp);
         Assert.Equal(20, run.CurrentHp);
@@ -73,7 +74,7 @@ public sealed class RunAggregateThresholdTests
         };
         RunAggregate run = RunAggregate.FromMemento(geared, map, content);
 
-        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0, ShrineEvent(run, content), RestoreContent.Cards, RestoreContent.Relics));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
 
         Assert.Equal(geared.Deck.Count - 1, run.Deck.Count);
         Assert.Equal([RestoreContent.Item], run.ItemStash);
@@ -88,7 +89,7 @@ public sealed class RunAggregateThresholdTests
             .Memento();
         RunAggregate run = RestoreFixture.Restore(onTheBoss with { MaxHp = 40, CurrentHp = 40 }, map);
 
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 5, RestoreContent.Cards, RestoreContent.Relics));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 5, NoCosmetics));
 
         // The boss adds 10 max HP, then heals the larger of 30 and half the new 50.
         Assert.Equal(50, run.MaxHp);
@@ -101,10 +102,10 @@ public sealed class RunAggregateThresholdTests
     {
         CardDefinition[] pool = [.. Cards, UnitCard("card_unit_a"), UnitCard("card_unit_b"), OrderCard("card_order_rare", CardRarity.Rare)];
         ActMap map = RestoreFixture.Map;
-        RunAggregate run = Restore(Start(map).ToMemento() with { RarePityOffset = 39 }, map, pool);
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstSkirmish(map).Id, pool, Relics, []));
+        RunAggregate run = Restored(map, pool, seed: 0x5EEDUL, rarePityOffset: 39);
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstSkirmish(map).Id));
 
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, pool, Relics));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
 
         // Three offers with no heroic among them lift the pity by 2 each, but it stops at 40.
         Assert.Equal(40, run.RarePityOffset);
@@ -118,10 +119,10 @@ public sealed class RunAggregateThresholdTests
         // Seed 10's first rarity roll is 65: at no pity it is under 20 + 46 and rare, one point of pity less it is
         // common.
         ActMap map = RestoreFixture.MapFor(3);
-        RunAggregate run = Restore(Start(map, seed: 10).ToMemento() with { RarePityOffset = rarePityOffset }, map, RarityPool);
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstSkirmish(map).Id, RarityPool, Relics, []));
+        RunAggregate run = Restored(map, RarityPool, seed: 10, rarePityOffset);
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstSkirmish(map).Id));
 
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, RarityPool, Relics));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
 
         Assert.Equal(new CardDefId(firstOffer), run.PendingReward!.CardChoices[0]);
     }
@@ -134,26 +135,29 @@ public sealed class RunAggregateThresholdTests
         // Seed 26's trophy roll lands just under 0.80 and seed 17's just over.
         var trophy = new HeroCosmeticDefinition(
             new CosmeticDefId("cos_trophy"), "Trophy", "Trophy", CosmeticSlot.Crown, CosmeticRarity.Rare, "trophy", "#000000", "#FFFFFF");
-        RunAggregate run = Start(MapOf(1, MapNodeType.Elite), seed);
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId, RarityPool, Relics, []));
+        ActMap map = MapOf(1, MapNodeType.Elite);
+        TestContent content = ContentFor(map, RarityPool) with { Cosmetics = new Dictionary<CosmeticDefId, HeroCosmeticDefinition> { [trophy.Id] = trophy } };
+        RunAggregate run = Start(map, content, seed);
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
 
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, RarityPool, Relics, [], [trophy], new HashSet<CosmeticDefId>()));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
 
         Assert.Equal(drops, run.PendingReward!.CosmeticReward is not null);
     }
 
     [Fact]
-    public void AShopFillsAnOpenSlotWithACardOfNoFactionBeforeAStarter()
+    public void AShopFillsAnOpenSlotWithAnotherFactionsCardBeforeAStarter()
     {
-        // No faction card is left for the first open slot, so it takes the one card outside every faction; drawing
-        // from the whole pool instead, a common roll finds no common and could land on a starter.
-        CardDefinition unaligned = OrderCard("card_unaligned", CardRarity.Rare, factionTag: "");
-        CardDefinition[] pool = [.. Cards, unaligned];
-        RunAggregate run = Start(MapOf(1, MapNodeType.VoidMarket));
+        // Three cards stock three slots, short of the exotic one, and no card of the commander's faction is left for the
+        // first, so it takes the other faction's card; drawing from the whole pool instead, a common roll finds no
+        // common and could land on a starter.
+        CardDefinition foreign = OrderCard("card_foreign", CardRarity.Rare, factionTag: "aegis");
+        ActMap map = MapOf(1, MapNodeType.VoidMarket);
+        RunAggregate run = Start(map, ContentFor(map, [.. Cards, foreign]));
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId, pool, Relics, []));
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
 
-        Assert.Equal(unaligned.Id, run.ActiveShop!.Cards[0].CardDefId);
+        Assert.Equal(foreign.Id, run.ActiveShop!.Cards[0].CardDefId);
     }
 
     private static void AssertCostsExactly(
@@ -168,32 +172,26 @@ public sealed class RunAggregateThresholdTests
         Assert.Equal(0, exact.Salvage);
     }
 
-    private static RunAggregate Restore(RunMemento memento, ActMap map, IEnumerable<CardDefinition> cards) =>
-        RunAggregate.FromMemento(memento, map, TestContent.Defining(Commander, map, cards, Relics, [], []));
-
     /// <summary>The floor-0 skirmish in the lowest lane of <paramref name="map"/>.</summary>
     private static MapNode FirstSkirmish(ActMap map) =>
         map.Nodes.Where(static node => node.Floor == 0 && node.NodeType == MapNodeType.Skirmish).OrderBy(static node => node.Lane).First();
 
-    /// <summary>The event of the shrine <paramref name="run"/> stands at.</summary>
-    private static AnomalyEventDefinition ShrineEvent(RunAggregate run, TestContent content) => content.AnomalyEvents[run.ActiveEventId!.Value];
+    /// <summary>A run started on <paramref name="map"/> drawing from <paramref name="cards"/>, restored at another rare pity.</summary>
+    private static RunAggregate Restored(ActMap map, IEnumerable<CardDefinition> cards, ulong seed, int rarePityOffset)
+    {
+        TestContent content = ContentFor(map, cards);
+        RunMemento started = Start(map, content, seed).ToMemento();
+        return RunAggregate.FromMemento(started with { RarePityOffset = rarePityOffset }, map, content);
+    }
 
     /// <summary>
-    /// The save of a run standing at a shrine, and what restores it: <see cref="RestoreContent"/>, with every event the
-    /// map names given <paramref name="choice"/> as its one choice.
+    /// The save of a run standing at a shrine, and what restores it: <see cref="RestoreContent"/>, with every event
+    /// given <paramref name="choice"/> as its one choice.
     /// </summary>
     private static (RunMemento Memento, ActMap Map, TestContent Content) AtShrine(AnomalyChoiceDefinition choice)
     {
         ActMap map = RestoreFixture.Map;
-        var content = new TestContent(RestoreContent.Commander, map)
-        {
-            Cards = RestoreContent.CardsById,
-            Relics = RestoreContent.Relics.ToDictionary(static relic => relic.Id),
-            Items = RestoreContent.Items.ToDictionary(static item => item.Id),
-            AnomalyEvents = map.Nodes
-                .Select(static node => node.EventId).OfType<AnomalyEventDefId>().Distinct()
-                .ToDictionary(static id => id, id => new AnomalyEventDefinition(id, id.Value, id.Value, [choice])),
-        };
+        TestContent content = RestoreContent.For(map).WithEvents(RestoreContent.Events.Select(anomalyEvent => anomalyEvent with { Choices = [choice] }));
         return (RestoreFixture.AtShrine(), map, content);
     }
 }

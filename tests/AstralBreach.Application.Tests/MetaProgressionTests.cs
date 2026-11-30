@@ -68,7 +68,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(new RunSettingsSnapshot(entry.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
         Assert.Equal((Vaelis, "Vaelis", FinishedAt), (run.CommanderId, run.CommanderName, run.CompletedAtUtc));
         Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2), run.Outcome);
-        Assert.Equal(RunAggregate.TotalActs, meta.TotalActs);
+        Assert.Equal(RunActs.Total, meta.TotalActs);
         Assert.True(meta.Cosmetics.IsUnlocked(Crown));
         Assert.Equal(Crown, meta.Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
     }
@@ -195,7 +195,7 @@ public sealed class MetaProgressionTests
         RunSession session = PlayToTheEnd(BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
         RunSnapshot lost = session.GetSnapshot();
         Assert.Equal(RunPhase.Defeat, lost.Phase);
-        Assert.InRange(lost.Progress.ActNumber, 1, RunAggregate.TotalActs - 1);
+        Assert.InRange(lost.Progress.ActNumber, 1, RunActs.Total - 1);
 
         progression.RecordFinishedRun(session, FinishedAt);
 

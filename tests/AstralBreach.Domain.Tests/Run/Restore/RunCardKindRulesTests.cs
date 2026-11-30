@@ -44,11 +44,10 @@ public sealed class RunCardKindRulesTests
     public void StarterSpoilsFromContentOfferingNoOtherCardRestore()
     {
         CardDefinition[] starters = [.. RestoreContent.Cards.Where(static card => card.Rarity == CardRarity.Starter)];
-        RunPlayer player = RunPlayer.Start(RestoreFixture.Seed, RestoreContent.CommanderUnit, breachDepth: 0)
-            .SelectVia(RestoreFixture.NodeOf(MapNodeType.Skirmish));
-        player.Do(player.Run.CompleteBattle(
-            BattleOutcome.Victory, player.Run.CurrentHp, starters, RestoreContent.Relics, RestoreContent.Items, RestoreContent.Cosmetics));
-        RunMemento memento = player.Memento();
+        RunMemento memento = RunPlayer.Start(RestoreFixture.Seed, RestoreContent.CommanderUnit, breachDepth: 0, starters)
+            .SelectVia(RestoreFixture.NodeOf(MapNodeType.Skirmish))
+            .WinBattle()
+            .Memento();
 
         RunAggregate restored = RunAggregate.FromMemento(memento, RestoreFixture.Map, RestoreContent.Holding(starters, RestoreFixture.Map));
 

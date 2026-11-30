@@ -75,7 +75,7 @@ internal static class RestoreContent
     /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>
     public static IReadOnlyList<EncounterDefinition> Encounters { get; } =
     [
-        .. Enumerable.Range(1, RunAggregate.TotalActs).SelectMany(static act => new EncounterDefinition[]
+        .. Enumerable.Range(1, RunActs.Total).SelectMany(static act => new EncounterDefinition[]
         {
             new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", false, [], EncounterTier.Skirmish, act),
             new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", false, [], EncounterTier.Skirmish, act),
@@ -91,20 +91,18 @@ internal static class RestoreContent
         new(new AnomalyEventDefId("evt_obelisk"), "Obelisk", "An obelisk.", [new AnomalyChoiceDefinition("Leave", "You move on.")])
     ];
 
-    public static IReadOnlyDictionary<CardDefId, CardDefinition> CardsById { get; } = Cards.ToDictionary(static card => card.Id);
-
-    /// <summary>The content above, with <paramref name="maps"/> naming the encounters and events.</summary>
+    /// <summary>The content above, with a stand-in for any other encounter or event <paramref name="maps"/> name.</summary>
     public static TestContent For(params ActMap[] maps) => Holding(Cards, maps);
 
-    /// <summary>The content above with only <paramref name="cards"/> for its cards, and <paramref name="maps"/> naming the encounters and events.</summary>
-    public static TestContent Holding(IEnumerable<CardDefinition> cards, params ActMap[] maps) => new(Commander, maps)
+    /// <summary>The content above with only <paramref name="cards"/> for its cards, and a stand-in for any other encounter or event <paramref name="maps"/> name.</summary>
+    public static TestContent Holding(IEnumerable<CardDefinition> cards, params ActMap[] maps) => new TestContent(Commander, maps)
     {
         Cards = cards.ToDictionary(static card => card.Id),
         Relics = Relics.ToDictionary(static relic => relic.Id),
         Items = Items.ToDictionary(static item => item.Id),
         Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [Enchantment] = new(Enchantment, "Reactive", "Test.") },
         Cosmetics = Cosmetics.ToDictionary(static cosmetic => cosmetic.Id)
-    };
+    }.WithEncounters(Encounters).WithEvents(Events);
 
     private static CardDefinition CardOf(CardDefId id, CardType type, CardRarity rarity) =>
         new(id, id.Value, "Test card.", type, 1, type == CardType.Order ? CardTargetRule.AnyEnemy : CardTargetRule.EmptyDeployHex,

@@ -16,10 +16,6 @@ public sealed class RunSession
     private readonly BattleFactory _battleFactory;
     private readonly IActMapGenerator _mapGenerator;
     private readonly IRunRepository _repository;
-    private readonly List<CardDefinition> _cardPool;
-    private readonly List<RelicDefinition> _relicPool;
-    private readonly List<ItemDefinition> _itemPool;
-    private readonly List<HeroCosmeticDefinition> _cosmeticPool;
 
     private RunSession(
         RunAggregate run,
@@ -33,10 +29,6 @@ public sealed class RunSession
         _battleFactory = battleFactory;
         _mapGenerator = mapGenerator;
         _repository = repository;
-        _cardPool = catalog.Cards.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).ToList();
-        _relicPool = catalog.Relics.Values.OrderBy(r => r.Id.Value, StringComparer.Ordinal).ToList();
-        _itemPool = catalog.Items.Values.OrderBy(i => i.Id.Value, StringComparer.Ordinal).ToList();
-        _cosmeticPool = catalog.Cosmetics.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).ToList();
     }
 
     private RunAggregate Run { get; }
@@ -61,18 +53,8 @@ public sealed class RunSession
         ArgumentNullException.ThrowIfNull(mapGenerator);
 
         CommanderDefinition commander = catalog.GetCommander(request.CommanderId);
-        UnitDefinition commanderUnit = catalog.GetUnit(commander.UnitDefId);
-
         ActMap map = GenerateActMap(mapGenerator, actNumber: 1, request.Seed, catalog);
-
-        RunAggregate run = RunAggregate.StartNew(
-            commander,
-            commanderUnit,
-            request.Mode,
-            request.Seed,
-            map,
-            itemPool: [.. catalog.Items.Values],
-            breachDepth: request.BreachDepth);
+        RunAggregate run = RunAggregate.StartNew(commander, request.Mode, request.Seed, request.BreachDepth, map, catalog);
 
         var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         session.Save();
@@ -123,7 +105,7 @@ public sealed class RunSession
 
     public RunOperationResult SelectMapNode(MapNodeId nodeId)
     {
-        RunOperationResult result = new(Run.SelectNode(nodeId, _cardPool, _relicPool, _itemPool));
+        RunOperationResult result = new(Run.SelectNode(nodeId));
         if (!result.Succeeded)
         {
             return result;
@@ -153,14 +135,7 @@ public sealed class RunSession
             return new RunOperationResult(RunOperationError.BattleStillInProgress);
         }
 
-        RunOperationResult result = new(Run.CompleteBattle(
-            battleEnd.Flow.Outcome,
-            battleEnd.Commander.CurrentHp,
-            _cardPool,
-            _relicPool,
-            _itemPool,
-            _cosmeticPool,
-            ownedCosmeticIds));
+        RunOperationResult result = new(Run.CompleteBattle(battleEnd.Flow.Outcome, battleEnd.Commander.CurrentHp, ownedCosmeticIds));
         if (!result.Succeeded)
         {
             return result;
@@ -172,7 +147,7 @@ public sealed class RunSession
     }
 
     public RunOperationResult ClaimRewardCard(CardDefId cardId) =>
-        ExecuteAndPersist(() => Run.ClaimRewardCard(cardId, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.ClaimRewardCard(cardId));
 
     public RunOperationResult ClaimRewardRelic() =>
         ExecuteAndPersist(Run.ClaimRewardRelic);
@@ -196,7 +171,7 @@ public sealed class RunSession
             return new RunOperationResult(RunOperationError.WrongPhase);
         }
 
-        if (Run.ActNumber >= RunAggregate.TotalActs)
+        if (!RunActs.HasNext(Run.ActNumber))
         {
             return new RunOperationResult(RunOperationError.InvalidNextAct);
         }
@@ -211,18 +186,11 @@ public sealed class RunSession
     public RunOperationResult UseForgeUpgrade(int runCardId) =>
         ExecuteAndPersist(() => Run.UseForgeUpgrade(runCardId));
 
-    public RunOperationResult UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId)
-    {
-        if (!Catalog.Enchantments.ContainsKey(enchantmentId))
-        {
-            return new RunOperationResult(RunOperationError.UnknownEnchantment);
-        }
-
-        return ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId, Catalog.Cards));
-    }
+    public RunOperationResult UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId) =>
+        ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId));
 
     public RunOperationResult BuyShopCard(int offerIndex) =>
-        ExecuteAndPersist(() => Run.BuyShopCard(offerIndex, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.BuyShopCard(offerIndex));
 
     public RunOperationResult BuyShopRelic(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopRelic(offerIndex));
@@ -237,7 +205,7 @@ public sealed class RunSession
             return new RunOperationResult(RunOperationError.UnknownItem);
         }
 
-        return ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId, Catalog.Cards));
+        return ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId));
     }
 
     public RunOperationResult UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
@@ -260,7 +228,7 @@ public sealed class RunSession
         ExecuteAndPersist(() => Run.RemoveCardAtShop(runCardId));
 
     public RunOperationResult RerollShop() =>
-        ExecuteAndPersist(() => Run.RerollShop(_cardPool, _relicPool, _itemPool));
+        ExecuteAndPersist(Run.RerollShop);
 
     public RunOperationResult LeaveShop() =>
         ExecuteAndPersist(Run.LeaveShop);
@@ -278,7 +246,7 @@ public sealed class RunSession
         ExecuteAndPersist(() => Run.ClaimArmoryGear(itemId));
 
     public RunOperationResult ClaimArmoryCard(CardDefId cardId) =>
-        ExecuteAndPersist(() => Run.ClaimArmoryCard(cardId, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.ClaimArmoryCard(cardId));
 
     public RunOperationResult ReplicateDeckCardAtArmory(int runCardId) =>
         ExecuteAndPersist(() => Run.ReplicateDeckCardAtArmory(runCardId));
@@ -286,20 +254,8 @@ public sealed class RunSession
     public RunOperationResult LeaveArmoryRelay() =>
         ExecuteAndPersist(Run.LeaveArmoryRelay);
 
-    public RunOperationResult ResolveAnomalyChoice(int choiceIndex)
-    {
-        if (Run.Phase != RunPhase.AnomalyShrine || !Run.ActiveEventId.HasValue)
-        {
-            return new RunOperationResult(RunOperationError.WrongPhase);
-        }
-
-        if (!Catalog.AnomalyEvents.TryGetValue(Run.ActiveEventId.Value, out AnomalyEventDefinition? evt))
-        {
-            return new RunOperationResult(RunOperationError.UnknownAnomalyEvent);
-        }
-
-        return ExecuteAndPersist(() => Run.ResolveAnomalyChoice(choiceIndex, evt, _cardPool, _relicPool, _itemPool));
-    }
+    public RunOperationResult ResolveAnomalyChoice(int choiceIndex) =>
+        ExecuteAndPersist(() => Run.ResolveAnomalyChoice(choiceIndex));
 
     public void Save()
     {
@@ -362,8 +318,10 @@ public sealed class RunSession
 
     private static ActMap GenerateActMap(IActMapGenerator generator, int actNumber, ulong seed, IContentCatalog catalog)
     {
-        var encounters = catalog.Encounters.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
-        var events = catalog.AnomalyEvents.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
-        return generator.Generate(actNumber, seed, encounters, events);
+        return generator.Generate(
+            actNumber,
+            seed,
+            ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
+            ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value));
     }
 }

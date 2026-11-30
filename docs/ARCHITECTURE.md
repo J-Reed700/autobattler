@@ -73,17 +73,21 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 - `Deck`: in-battle deck (`DeckAggregate`, `CardInstance`).
 - `Combat`: units, statuses, ability effects (`Combat.Abilities`, handlers in `Combat.Abilities.Effects`), traits, targeting/movement policies.
 - `Battle`: `BattleAggregate` and its collaborators, battle modes, the tick loop, sector enemy scaling (`Battle.Scaling`).
-- `Run`: `RunAggregate`, run phases, rewards, shop, map generation.
+- `Run`: `RunAggregate` and its collaborators, run phases and rooms, rewards, shop, map generation, and the offer
+  pickers for cards, relics, items and cosmetics (`Run.Picking`).
 - `Meta`: meta progression profile.
 
 ## 2. Target design
 
-- **Run phases are types, not flags.** The run's current phase is one object from a closed set
-  (map, battle, reward, shop, forge, event, vault, armory, act transition, ended). Each phase object
-  owns its own state and commands. Invalid combinations such as "in shop with a pending reward" cannot be built.
+- **Run phases are types, not flags.** The run's position holds one room from a closed set
+  (map, battle, reward, shop, forge, shrine, vault, armory, act transition, victory, defeat). A room is a
+  passive record of that room's state; the phase is read from it. Invalid combinations such as "in shop
+  with a pending reward" cannot be built.
 - **Aggregates stay small and delegate.** `BattleAggregate` coordinates focused collaborators
-  (command economy, deployment, damage pipeline, forced movement, waves). `RunAggregate` coordinates
-  phase objects and generators (rewards, shop stock). Tuning numbers live in named tuning records.
+  (command economy, deployment, damage pipeline, forced movement, waves). `RunAggregate` holds the run's
+  state and content and hands each command to the single-job collaborator that owns its rule (node
+  selection, battle completion, rewards, shop, forge, vault, armory, shrine, loadout, act transition),
+  which returns the next state or a refusal. Tuning numbers live in named tuning records.
 - **Passives are modifiers.** Relic and trait effects plug into modifier pipelines instead of each
   getting a dedicated property or `if` branch.
 - **Effects are composed.** An effect is a target selector plus an action plus scaling, with typed
@@ -125,7 +129,8 @@ Rules the tests can't measure, which reviewers enforce:
 
 - **Fail loudly.** No silent skips, no `?? new HexCoord(0, 0)`-style fallbacks that hide missing state, and no
   optional parameters that quietly turn a rule off. Missing required state throws, or is modelled explicitly.
-- **CQS.** Methods that return a value don't mutate state (`DeriveStepSeed` must not advance a counter).
+- **CQS.** Methods that return a value don't mutate state (`RunState.Step` returns the stepped state and its
+  generator instead of advancing the run's step counter in place).
 - **No magic numbers in rules.** Use named constants grouped in tuning records, or data that designers can edit.
 - **No duplicated rules.** Each rule has exactly one implementation. Tooltip and glossary numbers are
   generated from the same constants or data the rules use.

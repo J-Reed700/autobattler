@@ -4,26 +4,20 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// Which kinds of card a run lets carry gear, and which it offers as spoils. <see cref="RunAggregate"/> refuses or
-/// skips every other card, and a saved run is checked against the same answers.
+/// Which kinds of card a run lets carry gear, take an enchantment or a draft upgrade. The run's commands refuse or
+/// skip every other card, and a saved run is checked against the same answers.
 /// </summary>
 internal static class RunCardKinds
 {
     /// <summary>Only Unit and Banner cards carry items.</summary>
-    public static bool CanCarryItems(CardDefinition card) => card.CardType is CardType.Unit or CardType.Banner;
+    public static bool CanCarryItems(CardDefinition card) => IsFielded(card.CardType);
 
     /// <summary>Only Unit and Banner cards take a forge enchantment.</summary>
-    public static bool CanTakeEnchantment(CardDefinition card) => card.CardType is CardType.Unit or CardType.Banner;
+    public static bool CanTakeEnchantment(CardDefinition card) => IsFielded(card.CardType);
 
-    /// <summary>
-    /// Battle spoils and armory requisitions offer cards from beyond the starter decks; the picker only falls back on
-    /// starter cards when <see cref="ContentOffersSpoils"/> is false.
-    /// </summary>
-    public static bool IsOfferedAsSpoil(CardDefinition card) => card.Rarity != CardRarity.Starter;
+    /// <summary>Only Unit and Banner cards are upgraded as they are drafted by a relic that upgrades drafted units.</summary>
+    public static bool TakesDraftUpgrade(CardType cardType) => IsFielded(cardType);
 
-    /// <summary>
-    /// Whether any of <paramref name="cards"/> is offered as a spoil. When none is, the spoils picker offers starter
-    /// cards instead, so a saved offer of starter cards is only reachable then.
-    /// </summary>
-    public static bool ContentOffersSpoils(IEnumerable<CardDefinition> cards) => cards.Any(IsOfferedAsSpoil);
+    /// <summary>Unit and Banner cards put something on the field, which gear, enchantments and draft upgrades work through.</summary>
+    private static bool IsFielded(CardType cardType) => cardType is CardType.Unit or CardType.Banner;
 }

@@ -55,11 +55,15 @@ internal static class MetaProfileRules
         UnreachableStateException.ThrowUnless(
             entry.RunId == RunIds.For(entry.Seed, entry.CommanderId),
             $"Saved run history entry '{entry.RunId}' is not named for its seed and commander.");
-        RequireWithin(entry.BreachDepth, BreachDepthModifiers.MinBreachDepth, BreachDepthModifiers.MaxBreachDepth, $"run '{entry.RunId}' was played at breach depth");
-        RequireWithin(entry.ActReached, 1, RunAggregate.TotalActs, $"run '{entry.RunId}' reached Act");
+        RequireBreachDepth(entry.BreachDepth, $"run '{entry.RunId}' was played at breach depth");
         UnreachableStateException.ThrowUnless(
-            !entry.Victory || entry.ActReached == RunAggregate.TotalActs,
-            $"Saved run '{entry.RunId}' was won in Act {entry.ActReached}; a run is won by beating Act {RunAggregate.TotalActs}.");
+            RunActs.IsAct(entry.ActReached),
+            entry.ActReached < RunActs.First
+                ? $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; it is never below {RunActs.First}."
+                : $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; it is never above {RunActs.Total}.");
+        UnreachableStateException.ThrowUnless(
+            !entry.Victory || RunActs.IsLast(entry.ActReached),
+            $"Saved run '{entry.RunId}' was won in Act {entry.ActReached}; a run is won by beating Act {RunActs.Total}.");
         RequireAtLeast(entry.BattlesWon, 0, $"run '{entry.RunId}' has battles won");
         RequireAtLeast(entry.ElitesDefeated, 0, $"run '{entry.RunId}' has elites defeated");
         UnreachableStateException.ThrowUnless(
@@ -75,7 +79,7 @@ internal static class MetaProfileRules
     {
         foreach ((CommanderDefId commanderId, int depth) in profile.HighestDepthByCommander)
         {
-            RequireWithin(depth, BreachDepthModifiers.MinBreachDepth, BreachDepthModifiers.MaxBreachDepth, $"profile has {commanderId} cleared to breach depth");
+            RequireBreachDepth(depth, $"profile has {commanderId} cleared to breach depth");
         }
 
         UnreachableStateException.ThrowUnless(
@@ -117,11 +121,10 @@ internal static class MetaProfileRules
         }
     }
 
-    private static void RequireWithin(int value, int least, int most, string what)
-    {
-        RequireAtLeast(value, least, what);
-        UnreachableStateException.ThrowUnless(value <= most, $"Saved {what} {value}; it is never above {most}.");
-    }
+    private static void RequireBreachDepth(int depth, string what) =>
+        UnreachableStateException.ThrowUnless(
+            BreachDepthModifiers.IsBreachDepth(depth),
+            $"Saved {what} {depth}; a run is played at breach depth {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");
 
     private static void RequireAtLeast(int value, int least, string what) =>
         UnreachableStateException.ThrowUnless(value >= least, $"Saved {what} {value}; it is never below {least}.");

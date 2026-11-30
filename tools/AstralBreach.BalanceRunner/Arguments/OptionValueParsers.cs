@@ -44,7 +44,7 @@ internal static class OptionValueParsers
     /// <summary>A Breach Depth the content scales to; one outside that range is rejected, not clamped.</summary>
     public static ParseResult<int> Depth(string text) =>
         int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int depth)
-        && depth is >= BreachDepthModifiers.MinBreachDepth and <= BreachDepthModifiers.MaxBreachDepth
+        && BreachDepthModifiers.IsBreachDepth(depth)
             ? ParseResult.Ok(depth)
             : ParseResult.Fail<int>(
                 $"Invalid value for --depth. Expected an integer from {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");

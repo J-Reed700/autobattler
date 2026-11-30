@@ -23,11 +23,13 @@ public sealed record BreachDepthModifiers(
 
     private static readonly ImmutableArray<BreachDepthModifiers> Presets = BuildPresets();
 
-    public static BreachDepthModifiers ForDepth(int depth)
-    {
-        int clamped = Math.Clamp(depth, MinBreachDepth, MaxBreachDepth);
-        return Presets[clamped];
-    }
+    /// <summary>Whether <paramref name="depth"/> is one of the depths a run can be played at.</summary>
+    public static bool IsBreachDepth(int depth) => depth is >= MinBreachDepth and <= MaxBreachDepth;
+
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="depth"/> is not a depth a run is played at.</exception>
+    public static BreachDepthModifiers ForDepth(int depth) => IsBreachDepth(depth)
+        ? Presets[depth]
+        : throw new ArgumentOutOfRangeException(nameof(depth), depth, $"A run is played at breach depth {MinBreachDepth} to {MaxBreachDepth}.");
 
     private static ImmutableArray<BreachDepthModifiers> BuildPresets()
     {

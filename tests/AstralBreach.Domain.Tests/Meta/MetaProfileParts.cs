@@ -31,7 +31,7 @@ internal sealed record MetaProfileParts(
     };
 
     /// <summary>A victory at breach depth 2, which unlocked and dressed the commander in a crown.</summary>
-    public static RunHistoryEntry Victory => Entry(seed: 1, victory: true, actReached: RunAggregate.TotalActs) with { BreachDepth = 2 };
+    public static RunHistoryEntry Victory => Entry(seed: 1, victory: true, actReached: RunActs.Total) with { BreachDepth = 2 };
 
     /// <summary>A defeat in Act 2.</summary>
     public static RunHistoryEntry Defeat => Entry(seed: 2, victory: false, actReached: 2);

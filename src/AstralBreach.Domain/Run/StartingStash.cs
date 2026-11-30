@@ -8,12 +8,11 @@ internal static class StartingStash
 {
     private const ulong SeedSalt = 0x7777UL;
 
-    public static List<ItemDefId> Roll(ulong seed, IReadOnlyList<ItemDefinition> itemPool)
+    /// <param name="seed">The run's seed.</param>
+    /// <param name="content">The run's content, whose item pool is in <see cref="ContentOrder"/>, so the roll doesn't depend on load order.</param>
+    public static List<ItemDefId> Roll(ulong seed, RunContent content)
     {
-        var commonItems = itemPool
-            .Where(i => i.Rarity == ItemRarity.Common)
-            .OrderBy(i => i.Id.Value, StringComparer.Ordinal)
-            .ToList();
+        var commonItems = content.ItemPool.Where(static item => item.Rarity == ItemRarity.Common).ToList();
         return commonItems.Count > 0
             ? [commonItems[new DeterministicRng(seed ^ SeedSalt).NextInt(commonItems.Count)].Id]
             : [];

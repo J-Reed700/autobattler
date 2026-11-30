@@ -7,9 +7,9 @@ namespace AstralBreach.Domain.Tests.Run.Restore;
 /// <summary>One case per clause in RunRoomRules: the Void Market's offers and prices, the act transition and the vault.</summary>
 public sealed class RunRoomRulesTests
 {
-    private const int BelowMinimumPrice = RunAggregate.MinimumShopPrice - 1;
+    private const int BelowMinimumPrice = ShopPricing.MinimumPrice - 1;
 
-    private static readonly string NeverBelowMinimumPrice = $"it never asks less than {RunAggregate.MinimumShopPrice}.";
+    private static readonly string NeverBelowMinimumPrice = $"it never asks less than {ShopPricing.MinimumPrice}.";
 
     private static readonly ImmutableArray<RestoreCase> Cases =
     [
@@ -29,14 +29,14 @@ public sealed class RunRoomRulesTests
             static () => RestoreFixture.AtShop(static shop => shop with { RerollPrice = BelowMinimumPrice })),
         RestoreCase.OnMap("negative reroll count", "Saved Void Market has been rerolled -1 times; the count only counts up.",
             static () => RestoreFixture.AtShop(static shop => shop with { RerollCount = -1 })),
-        new("transition out of the last act", $"Saved run is in a transition in Act {RunAggregate.TotalActs}; beating the last act's boss wins the run instead.",
+        new("transition out of the last act", $"Saved run is in a transition in Act {RunActs.Total}; beating the last act's boss wins the run instead.",
             static () =>
             {
                 (RunMemento onTheLastBoss, ActMap map) = RestoreFixture.OnTheLastBoss();
                 ActTransitionState transition = RestoreFixture.Transition with
                 {
-                    CompletedActNumber = RunAggregate.TotalActs,
-                    NextActNumber = RunAggregate.TotalActs + 1
+                    CompletedActNumber = RunActs.Total,
+                    NextActNumber = RunActs.Total + 1
                 };
                 return (onTheLastBoss with { Phase = RunPhase.ActTransition, PendingActTransition = transition }, map);
             }),
