@@ -23,7 +23,7 @@ internal sealed class StandeeAnimator : IStandeeStage
 
     public void MeleeAttack(MeleeAttackCue cue) => _roster.StandeeOf(cue.Unit).TriggerMeleeAttack(cue.Target, cue.IsCritical);
 
-    public void RangedRecoil(RangedRecoilCue cue) => _roster.StandeeOf(cue.Unit).TriggerRangedRecoil(cue.Target, isAbility: false);
+    public void RangedRecoil(RangedRecoilCue cue) => _roster.StandeeOf(cue.Unit).TriggerRangedRecoil(cue.Target);
 
     public void AbilityCast(UnitId unit) => _roster.StandeeOf(unit).TriggerAbilityCast();
 

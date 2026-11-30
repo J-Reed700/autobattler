@@ -4,10 +4,6 @@
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
-Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildCrownCosmetic(3) | 16
-Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.RefreshVisualMaterials(1) | 54
-Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.ResolveRimColor(1) | 35
-Complexity | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D._Process(1) | 22
 Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.ApplySnapshot(1) | 23
 Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.StarChartCanvas.DrawEdges(1) | 18
 Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.StarChartCanvas.DrawMapNode(3) | 46
@@ -34,7 +30,6 @@ Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketVie
 Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 39
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1159
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
-FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 1955
 FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 518
 FileLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | (file) | 411
@@ -66,14 +61,6 @@ MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.CollectNonOverlappingSpans(2) | 49
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.ToClickableBbCode(2) | 42
 MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | SectorModifierInfo.For(1) | 51
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.ApplyHeroCosmetics(1) | 60
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildAuraCosmetic(3) | 43
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.BuildCrownCosmetic(3) | 75
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.EnsureBuilt(0) | 138
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.EvaluateMeleeChoreography(6) | 53
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.RefreshVisualMaterials(1) | 119
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D.ResolveRimColor(1) | 88
-MethodLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | UnitStandee3D._Process(1) | 132
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.ApplySnapshot(1) | 108
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildFloatingTooltip(1) | 85
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildMapLegend(1) | 59

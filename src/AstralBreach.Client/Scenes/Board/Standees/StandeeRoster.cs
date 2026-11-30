@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
+using AstralBreach.Client.Scenes.Board.Standees.Look;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -38,7 +39,7 @@ internal sealed class StandeeRoster
             aliveIds.Add(unit.Id);
             UnitStandee3D standee = _standees.TryGetValue(unit.Id, out UnitStandee3D? existing) ? existing : AddStandee(unit.Id);
             standee.SyncState(unit, BoardGeometry.FloorOf(unit.Position), instant);
-            if (IsPlayerCommander(unit))
+            if (PlayerCommander.Is(unit))
             {
                 standee.ApplyHeroCosmetics(commanderCosmetics);
             }
@@ -52,7 +53,7 @@ internal sealed class StandeeRoster
     {
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot is { } unit && IsPlayerCommander(unit))
+            if (standee.Snapshot is { } unit && PlayerCommander.Is(unit))
             {
                 standee.ApplyHeroCosmetics(cosmetics);
             }
@@ -98,9 +99,6 @@ internal sealed class StandeeRoster
     // Sync shows each standee its unit's snapshot as it adds it, so a standee without one is a broken roster.
     private static BoardUnit UnitOf(UnitId id, UnitStandee3D standee) =>
         new(id, standee.Position, standee.Snapshot ?? throw new InvalidOperationException($"Unit {id.Value}'s standee has shown no snapshot."));
-
-    private static bool IsPlayerCommander(UnitSnapshot unit) =>
-        unit.Profile.UnitClass == UnitClass.Commander && unit.Faction == Faction.Player;
 
     private UnitStandee3D AddStandee(UnitId id)
     {
