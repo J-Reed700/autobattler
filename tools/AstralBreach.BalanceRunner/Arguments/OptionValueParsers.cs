@@ -46,6 +46,5 @@ internal static class OptionValueParsers
         int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int depth)
         && BreachDepthModifiers.IsBreachDepth(depth)
             ? ParseResult.Ok(depth)
-            : ParseResult.Fail<int>(
-                $"Invalid value for --depth. Expected an integer from {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");
+            : ParseResult.Fail<int>($"Invalid value for --depth. Expected an integer; {BreachDepthModifiers.PlayedRange}.");
 }

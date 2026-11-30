@@ -14,7 +14,7 @@ public sealed class DraftTrialRunnerTests
         var simulator = new DraftRunSimulator(
             ShippedCatalog.Instance,
             DraftWorld.Create(ShippedCatalog.Instance),
-            new DraftedCardUpgrade(ShippedCatalog.Instance),
+            new DraftedCardLevels(ShippedCatalog.Instance),
             new StarterKit(ShippedCatalog.Instance));
         var entrant = new DraftEntrant(RealBattle.Vaelis, RosterIndex: 0, DraftPools.CardsFor(ShippedCatalog.Instance, RealBattle.Vaelis));
         var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, Trials);

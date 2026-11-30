@@ -25,7 +25,9 @@ internal static class RunProgressRules
         UnreachableStateException.ThrowUnless(
             memento.RunId == expectedRunId,
             $"Saved run ID '{memento.RunId}' is not the ID of a run with its seed and commander, '{expectedRunId}'.");
-        RequireWithin(RunActs.IsAct(memento.ActNumber), memento.ActNumber, RunActs.First, RunActs.Total, "act number");
+        UnreachableStateException.ThrowUnless(
+            RunActs.IsAct(memento.ActNumber),
+            $"Saved run is in Act {memento.ActNumber}; {RunActs.PlayedRange}.");
         UnreachableStateException.ThrowUnless(
             map.ActNumber == memento.ActNumber,
             $"Saved map is for Act {map.ActNumber} but the run is in Act {memento.ActNumber}.");
@@ -59,19 +61,15 @@ internal static class RunProgressRules
             $"Saved run has defeated {memento.ElitesDefeated} elites in {memento.BattlesWon} battles won; every elite defeated is a battle won.");
         UnreachableStateException.ThrowUnless(
             BreachDepthModifiers.IsBreachDepth(memento.BreachDepth),
-            $"Saved run has breach depth {memento.BreachDepth}; a run is played at breach depth " +
-            $"{BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");
+            $"Saved run has breach depth {memento.BreachDepth}; {BreachDepthModifiers.PlayedRange}.");
         RequireWithin(memento.RarePityOffset, CardOfferHistory.InitialRarePityOffset, CardOfferHistory.MaxRarePityOffset, "rare pity offset");
     }
 
-    private static void RequireWithin(int value, int least, int most, string name) =>
-        RequireWithin(value >= least && value <= most, value, least, most, name);
-
-    /// <summary>Refuses <paramref name="value"/> unless <paramref name="within"/>, the rule's test of the range <paramref name="least"/> to <paramref name="most"/>.</summary>
-    private static void RequireWithin(bool within, int value, int least, int most, string name) =>
-        UnreachableStateException.ThrowUnless(
-            within,
-            value < least ? $"Saved run has {name} {value}; it is never below {least}." : $"Saved run has {name} {value}; it is never above {most}.");
+    private static void RequireWithin(int value, int least, int most, string name)
+    {
+        RequireAtLeast(value, least, name);
+        UnreachableStateException.ThrowUnless(value <= most, $"Saved run has {name} {value}; it is never above {most}.");
+    }
 
     private static void RequireAtLeast(int value, int least, string name) =>
         UnreachableStateException.ThrowUnless(value >= least, $"Saved run has {name} {value}; it is never below {least}.");

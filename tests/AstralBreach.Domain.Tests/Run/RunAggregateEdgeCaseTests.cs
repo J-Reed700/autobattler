@@ -11,11 +11,14 @@ namespace AstralBreach.Domain.Tests.Run;
 /// <summary>
 /// Cases of the run's rules that the game's own play never or seldom reaches. The session checks a command's room before
 /// the run does, so the run's own guards for it are pinned here, as are the refusals whose order only a thin deck, a
-/// thin relic pool or an unknown enchantment shows; the vault's upgrade with no card left to upgrade, the card reward's
+/// thin relic pool or an unknown enchantment or item shows; the vault's upgrade with no card left to upgrade, the card reward's
 /// type diversity on a thin pool and a shrine granting both a relic and an item are reached only by long or unlucky runs.
 /// </summary>
 public sealed class RunAggregateEdgeCaseTests
 {
+    private static readonly ItemDefId DefinedItemId = new("item_plating");
+    private static readonly ItemDefId UnknownItemId = new("item_unknown");
+
     [Fact]
     public void CommandsOutsideTheirRoomAreTheWrongPhaseBeforeAnyOtherCheck()
     {
@@ -82,6 +85,28 @@ public sealed class RunAggregateEdgeCaseTests
 
         Assert.Equal(RunOperationError.None, run.UseForgeEnchant(unitCard, reactive));
         Assert.Equal(reactive, run.Deck.Single(card => card.RunCardId == unitCard).EnchantmentId);
+    }
+
+    [Fact]
+    public void EquippingACardWithAnItemTheContentDoesNotDefineIsRefusedAsUnknownBeforeAnythingElse()
+    {
+        RunAggregate run = StartDefiningAnItem();
+        int unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
+
+        Assert.Equal(RunOperationError.ItemNotInStash, run.EquipItemOnCard(unitCard, DefinedItemId));
+        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(unitCard, UnknownItemId));
+        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(runCardId: -1, UnknownItemId));
+        Assert.All(run.Deck, static card => Assert.Empty(card.EquippedItemIds));
+    }
+
+    [Fact]
+    public void EquippingTheCommanderWithAnItemTheContentDoesNotDefineIsRefusedAsUnknownBeforeAnythingElse()
+    {
+        RunAggregate run = StartDefiningAnItem();
+
+        Assert.Equal(RunOperationError.ItemNotInStash, run.EquipItemOnCommander(DefinedItemId));
+        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCommander(UnknownItemId));
+        Assert.Empty(run.CommanderEquippedItemIds);
     }
 
     [Fact]
@@ -195,4 +220,16 @@ public sealed class RunAggregateEdgeCaseTests
 
     private static RelicDefinition CommonRelic(string id) =>
         new(new RelicDefId(id), id, "Common", Rarity: RelicRarity.Common, FactionTag: "vanguard");
+
+    /// <summary>A run whose content defines <see cref="DefinedItemId"/>, a rare, so the run starts holding no item, but not <see cref="UnknownItemId"/>.</summary>
+    private static RunAggregate StartDefiningAnItem()
+    {
+        ActMap map = MapOf(1, MapNodeType.ForgeCamp);
+        RunAggregate run = Start(map, ContentFor(map, Cards) with
+        {
+            Items = new Dictionary<ItemDefId, ItemDefinition> { [DefinedItemId] = new(DefinedItemId, "Plating", "Test.", ItemRarity.Rare) }
+        });
+        Assert.Empty(run.ItemStash);
+        return run;
+    }
 }

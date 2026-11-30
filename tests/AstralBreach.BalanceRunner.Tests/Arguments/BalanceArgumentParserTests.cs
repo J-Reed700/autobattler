@@ -7,7 +7,7 @@ namespace AstralBreach.BalanceRunner.Tests.Arguments;
 public sealed class BalanceArgumentParserTests
 {
     private const string TrialsMessage = "Invalid value for --trials. Expected a positive integer.";
-    private const string DepthMessage = "Invalid value for --depth. Expected an integer from 0 to 5.";
+    private const string DepthMessage = "Invalid value for --depth. Expected an integer; a run is played at breach depth 0 to 5.";
 
     private static BalanceRunOptions Options(params string[] args)
     {

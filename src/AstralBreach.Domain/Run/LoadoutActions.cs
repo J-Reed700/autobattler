@@ -5,12 +5,18 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// Moving items between the stash and their carriers, the deck's fielded cards and the commander, at any point of a run
-/// that hasn't ended. A carrier holds at most <see cref="RunLoadout.MaxItemsPerUnit"/> items.
+/// that hasn't ended. A carrier holds at most <see cref="RunLoadout.MaxItemsPerUnit"/> items. The item to equip is the
+/// player's choice, so one the content doesn't define is refused before anything else.
 /// </summary>
 internal static class LoadoutActions
 {
     public static RunChange EquipOnCard(RunState state, RunContent content, int runCardId, ItemDefId itemId)
     {
+        if (!content.Items.ContainsKey(itemId))
+        {
+            return RunChange.Refused(RunOperationError.UnknownItem);
+        }
+
         if (state.Position.IsOver)
         {
             return RunChange.Refused(RunOperationError.WrongPhase);
@@ -59,10 +65,11 @@ internal static class LoadoutActions
         });
     }
 
-    public static RunChange EquipOnCommander(RunState state, ItemDefId itemId)
+    public static RunChange EquipOnCommander(RunState state, RunContent content, ItemDefId itemId)
     {
         RunLoadout loadout = state.Loadout;
-        RunOperationError refusal = state.Position.IsOver ? RunOperationError.WrongPhase
+        RunOperationError refusal = !content.Items.ContainsKey(itemId) ? RunOperationError.UnknownItem
+            : state.Position.IsOver ? RunOperationError.WrongPhase
             : !RunLoadout.HasFreeItemSlot(loadout.CommanderItems.Length) ? RunOperationError.ItemSlotsFull
             : !loadout.ItemStash.Contains(itemId) ? RunOperationError.ItemNotInStash
             : RunOperationError.None;

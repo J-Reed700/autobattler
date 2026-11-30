@@ -58,9 +58,7 @@ internal static class MetaProfileRules
         RequireBreachDepth(entry.BreachDepth, $"run '{entry.RunId}' was played at breach depth");
         UnreachableStateException.ThrowUnless(
             RunActs.IsAct(entry.ActReached),
-            entry.ActReached < RunActs.First
-                ? $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; it is never below {RunActs.First}."
-                : $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; it is never above {RunActs.Total}.");
+            $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; {RunActs.PlayedRange}.");
         UnreachableStateException.ThrowUnless(
             !entry.Victory || RunActs.IsLast(entry.ActReached),
             $"Saved run '{entry.RunId}' was won in Act {entry.ActReached}; a run is won by beating Act {RunActs.Total}.");
@@ -124,7 +122,7 @@ internal static class MetaProfileRules
     private static void RequireBreachDepth(int depth, string what) =>
         UnreachableStateException.ThrowUnless(
             BreachDepthModifiers.IsBreachDepth(depth),
-            $"Saved {what} {depth}; a run is played at breach depth {BreachDepthModifiers.MinBreachDepth} to {BreachDepthModifiers.MaxBreachDepth}.");
+            $"Saved {what} {depth}; {BreachDepthModifiers.PlayedRange}.");
 
     private static void RequireAtLeast(int value, int least, string what) =>
         UnreachableStateException.ThrowUnless(value >= least, $"Saved {what} {value}; it is never below {least}.");
