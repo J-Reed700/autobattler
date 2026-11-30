@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Battle;
@@ -8,7 +9,7 @@ public sealed class CommanderStepTests
     [Fact]
     public void TheCommanderStepsOncePerCommandPhaseAndGetsItsStepBackInTheNext()
     {
-        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, []);
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
         HexCoord step = OpenNeighbors(battle)[0];
         Assert.True(battle.CommanderStepAvailable);
         Assert.True(battle.CanMoveCommanderTo(step));
@@ -26,9 +27,23 @@ public sealed class CommanderStepTests
         Assert.True(battle.TryMoveCommanderOneHex(OpenNeighbors(battle)[0]));
     }
 
-    private static List<HexCoord> OpenNeighbors(BattleAggregate battle)
+    [Fact]
+    public void TheStepReportsTheMoveFromTheHexTheCommanderStoodOn()
     {
-        HexCoord commander = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
-        return battle.Grid.GetValidNeighbors(commander).Where(hex => !battle.Grid.IsOccupied(hex)).ToList();
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        HexCoord origin = CommanderHex(battle);
+        HexCoord step = OpenNeighbors(battle)[0];
+        RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);
+
+        Assert.True(battle.TryMoveCommanderOneHex(step));
+
+        UnitMovedEvent moved = Assert.Single(events.Events.OfType<UnitMovedEvent>());
+        Assert.Equal(new UnitMovedEvent(battle.CurrentTick, battle.PlayerCommanderId, origin, step), moved);
+        Assert.Equal(step, CommanderHex(battle));
     }
+
+    private static HexCoord CommanderHex(BattleAggregate battle) => battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
+
+    private static List<HexCoord> OpenNeighbors(BattleAggregate battle) =>
+        battle.Grid.GetValidNeighbors(CommanderHex(battle)).Where(hex => !battle.Grid.IsOccupied(hex)).ToList();
 }

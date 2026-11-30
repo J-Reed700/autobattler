@@ -32,7 +32,6 @@ public sealed class BattleCommandErrorTextTests
     [InlineData(BattleCommandError.XCostNeedsEnergy, "X-Cost card requires at least 1 Energy.")]
     [InlineData(BattleCommandError.NotEnoughEnergy, "Not enough Energy (need 3, have 1.5).")]
     [InlineData(BattleCommandError.NotEnoughStars, "Not enough Stars (need 2, have 1).")]
-    [InlineData(BattleCommandError.InsufficientEnergyOrStars, "Insufficient Energy or Stars.")]
     [InlineData(BattleCommandError.CommanderHpTooLow, "Commander HP too low to pay self-damage cost.")]
     [InlineData(BattleCommandError.UnitCardNeedsTargetHex, "Unit card requires a target hex and unit definition.")]
     [InlineData(BattleCommandError.HexHeldByOtherUnit, "Target hex is occupied by a non-matching unit.")]

@@ -25,29 +25,21 @@ public static class EnergyAffordability
     public static double ShownInTenths(double energy) => Math.Floor((energy + RoundingSlack) * 10) / 10;
 
     /// <summary>
-    /// Whether <paramref name="energy"/> pays for playing <paramref name="card"/>: an X-cost card needs an X above
-    /// zero, any other card its effective cost.
+    /// Whether <paramref name="energy"/> pays for playing a card that costs <paramref name="cost"/>: an X-cost card
+    /// needs an X above zero, any other card its effective cost.
     /// </summary>
-    public static bool CanPayFor(double energy, CardInstance card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.IsXCost ? XValue(energy, card) > 0 : Covers(energy, card.EffectiveCost);
-    }
-
-    /// <summary>The Energy playing <paramref name="card"/> spends: all the whole Energy for an X-cost card, else its effective cost.</summary>
-    public static int CostToPlay(double energy, CardInstance card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.IsXCost ? WholeEnergy(energy) : card.EffectiveCost;
-    }
+    public static bool CanPayFor(double energy, CardEnergyCost cost) =>
+        cost.IsXCost ? XValue(energy, cost) > 0 : Covers(energy, cost.EffectiveCost);
 
     /// <summary>
-    /// The X an X-cost card is cast with: the whole Energy it spends plus its <see cref="CardInstance.XBonus"/>. Other
-    /// cards have none.
+    /// The Energy playing a card that costs <paramref name="cost"/> spends: all the whole Energy for an X-cost card,
+    /// else its effective cost.
     /// </summary>
-    public static int XValue(double energy, CardInstance card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.IsXCost ? WholeEnergy(energy) + card.XBonus : 0;
-    }
+    public static int CostToPlay(double energy, CardEnergyCost cost) => cost.IsXCost ? WholeEnergy(energy) : cost.EffectiveCost;
+
+    /// <summary>
+    /// The X a card that costs <paramref name="cost"/> is cast with: for an X-cost card the whole Energy it spends plus
+    /// its <see cref="CardEnergyCost.XBonus"/>. Other cards have none.
+    /// </summary>
+    public static int XValue(double energy, CardEnergyCost cost) => cost.IsXCost ? WholeEnergy(energy) + cost.XBonus : 0;
 }

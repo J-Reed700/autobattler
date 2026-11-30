@@ -33,7 +33,7 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.CardNotInHand);
         }
 
-        if (!EnergyAffordability.CanPayFor(battle.Energy, card))
+        if (!EnergyAffordability.CanPayFor(battle.Energy, card.EnergyCost))
         {
             return CardPlayOutcome.Fail(card.Definition.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
         }
@@ -43,8 +43,8 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.NotEnoughStars);
         }
 
-        int cost = EnergyAffordability.CostToPlay(battle.Energy, card);
-        int xValue = EnergyAffordability.XValue(battle.Energy, card);
+        int cost = EnergyAffordability.CostToPlay(battle.Energy, card.EnergyCost);
+        int xValue = EnergyAffordability.XValue(battle.Energy, card.EnergyCost);
         int starCost = StarAffordability.CostToPlay(card);
 
         CardPlayOutcome outcome = card.Definition.CardType switch
@@ -64,25 +64,19 @@ public sealed class CardPlayService : ICardPlayService
         return outcome;
     }
 
-    private static bool TrySpendCardCosts(BattleAggregate battle, int energyCost, int starCost)
+    // PlayCard refuses a card unless the Energy and Stars cover its cost, and nothing between that check and this spend
+    // spends either, so a spend that fails here means the battle's state broke that promise.
+    private static void SpendCardCosts(BattleAggregate battle, int energyCost, int starCost)
     {
-        if (energyCost < 0 || !EnergyAffordability.Covers(battle.Energy, energyCost) || starCost < 0 || !StarAffordability.Covers(battle.Stars, starCost))
-        {
-            return false;
-        }
-
         if (!battle.TrySpendEnergy(energyCost))
         {
-            return false;
+            throw new InvalidOperationException($"A card's {energyCost} Energy could not be spent after its play was allowed.");
         }
 
-        if (starCost > 0 && !battle.TrySpendStars(starCost))
+        if (!battle.TrySpendStars(starCost))
         {
-            battle.AddEnergy(energyCost);
-            return false;
+            throw new InvalidOperationException($"Energy was spent on a card whose {starCost} Stars the player no longer has.");
         }
-
-        return true;
     }
 
     private static CardPlayOutcome ResolveUnitCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, int cost, int starCost)
@@ -105,10 +99,7 @@ public sealed class CardPlayService : ICardPlayService
                 existing.Faction == Faction.Player &&
                 existing.Definition.Id == unitDefId)
             {
-                if (!TrySpendCardCosts(battle, cost, starCost))
-                {
-                    return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
-                }
+                SpendCardCosts(battle, cost, starCost);
 
                 battle.PromoteUnit(existing.Id);
                 battle.Deck.MoveFromHandToExhausted(card.Id);
@@ -123,10 +114,7 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.HexOutsideDeployZone);
         }
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
-        }
+        SpendCardCosts(battle, cost, starCost);
 
         Unit? deployed = battle.DeployUnitFromCard(
             unitDefId,
@@ -158,10 +146,7 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.HexNotOpenDeployHex);
         }
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
-        }
+        SpendCardCosts(battle, cost, starCost);
 
         Unit? banner = battle.DeployUnitFromCard(
             card.Definition.DeployUnitDefId.Value,
@@ -194,10 +179,7 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.AugmentNeedsLivingAlly);
         }
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
-        }
+        SpendCardCosts(battle, cost, starCost);
 
         if (!battle.AttachAugment(target.Id, card.Definition.AugmentDefId.Value))
         {
@@ -286,10 +268,7 @@ public sealed class CardPlayService : ICardPlayService
             }
         }
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
-        }
+        SpendCardCosts(battle, cost, starCost);
 
         if (card.Definition.OrderEffects is not null)
         {

@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Effects;
@@ -106,7 +107,7 @@ public sealed class AbilityEffectTests
 
         public bool TrySpendStars(int amount)
         {
-            if (amount < 0 || Stars < amount)
+            if (amount < 0 || !StarAffordability.Covers(Stars, amount))
             {
                 return false;
             }

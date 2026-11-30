@@ -388,7 +388,7 @@ internal static class BalanceSuites
                             {
                                 ulong runSeed = unchecked(
                                     (ulong)seed * 6364136223846793005UL +
-                                    (ulong)StringComparer.Ordinal.GetHashCode(card.Id.Value) * 1442695040888963407UL +
+                                    StableHash.Of(card.Id.Value) * 1442695040888963407UL +
                                     (ulong)encounter.ActNumber * 37UL);
 
                                 var rng = new DeterministicRng(runSeed);

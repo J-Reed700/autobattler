@@ -10,7 +10,7 @@ public sealed class ClashPulseTests
     [InlineData(-1)]
     public void AClashPulseNeedsALengthAboveZero(int pulseDurationTicks)
     {
-        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, []);
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
 
         Assert.Throws<ArgumentOutOfRangeException>(() => battle.BeginClashPulse(pulseDurationTicks));
         Assert.Equal(0, battle.PulseNumber);

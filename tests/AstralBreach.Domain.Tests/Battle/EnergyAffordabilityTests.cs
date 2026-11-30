@@ -42,9 +42,9 @@ public sealed class EnergyAffordabilityTests
     {
         var card = new CardInstance(new CardInstanceId(1), Order(cost: 3, isXCost: false));
 
-        Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card));
-        Assert.Equal(3, EnergyAffordability.CostToPlay(energy, card));
-        Assert.Equal(0, EnergyAffordability.XValue(energy, card));
+        Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card.EnergyCost));
+        Assert.Equal(3, EnergyAffordability.CostToPlay(energy, card.EnergyCost));
+        Assert.Equal(0, EnergyAffordability.XValue(energy, card.EnergyCost));
     }
 
     [Theory]
@@ -55,7 +55,7 @@ public sealed class EnergyAffordabilityTests
     {
         var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel);
 
-        Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card));
+        Assert.Equal(payable, EnergyAffordability.CanPayFor(energy, card.EnergyCost));
     }
 
     [Fact]
@@ -63,8 +63,8 @@ public sealed class EnergyAffordabilityTests
     {
         var card = new CardInstance(new CardInstanceId(1), Order(cost: 0, isXCost: true), upgradeLevel: 1);
 
-        Assert.Equal(1, EnergyAffordability.CostToPlay(OneAccruedInTenths, card));
-        Assert.Equal(2, EnergyAffordability.XValue(OneAccruedInTenths, card));
+        Assert.Equal(1, EnergyAffordability.CostToPlay(OneAccruedInTenths, card.EnergyCost));
+        Assert.Equal(2, EnergyAffordability.XValue(OneAccruedInTenths, card.EnergyCost));
     }
 
     [Theory]

@@ -15,7 +15,7 @@ public sealed class EnergySpendTests
     public void ACardEnergyRegeneratedToARoundingErrorShortOfItsCostPlaysAndSpendsItAll()
     {
         var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", CardType.Order, OrderCost, CardTargetRule.None);
-        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [new CardInstance(OrderId, order)]);
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [new CardInstance(OrderId, order)], breachDepth: 0);
         battle.EnterRealtimeMode(0);
         // Sixty twentieths fall a rounding error short of three: regeneration's fractions do not sum to whole numbers.
         for (int i = 0; i < 60; i++)
@@ -30,5 +30,20 @@ public sealed class EnergySpendTests
 
         Assert.True(outcome.Succeeded, $"The play failed with {outcome.Error}.");
         Assert.Equal(0.0, battle.Energy);
+    }
+
+    [Fact]
+    public void ACardTheEnergyDoesNotCoverIsRefusedBeforeAnythingIsSpent()
+    {
+        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", CardType.Order, OrderCost, CardTargetRule.None);
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [new CardInstance(OrderId, order)], breachDepth: 0);
+        battle.EnterRealtimeMode(OrderCost - 1);
+        Assert.Equal(OrderCost - 1, battle.Energy);
+
+        CardPlayOutcome outcome = new CardPlayService(new AbilityEffectRegistry()).PlayCard(battle, OrderId, null);
+
+        Assert.Equal(BattleCommandError.NotEnoughEnergy, outcome.Error);
+        Assert.Equal(OrderCost - 1, battle.Energy);
+        Assert.Contains(battle.Deck.Hand, c => c.Id == OrderId);
     }
 }

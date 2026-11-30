@@ -143,7 +143,7 @@ internal sealed class BattleSnapshotBuilder
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),
                 StarCost: c.Definition.StarCost,
-                HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c),
+                HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c.EnergyCost),
                 HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c)),
             Payload: new CardPayloadSnapshot(
                 DeployUnitDefId: c.Definition.DeployUnitDefId,
