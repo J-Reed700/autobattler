@@ -1,0 +1,70 @@
+using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Tests.Combat;
+
+namespace AstralBreach.Domain.Tests.Battle;
+
+/// <summary>What starting a Clash Pulse does, in its order, and that an ended battle starts none.</summary>
+public sealed class PulseStartTests
+{
+    [Fact]
+    public void AnEndedBattleStartsNoClashPulse()
+    {
+        BattleAggregate battle = new BattleBuilder().Build();
+        Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.EvaluateOutcome();
+
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
+
+        Assert.Equal(BattleOutcome.Victory, battle.Outcome);
+        Assert.Equal(BattlePhase.Ended, battle.Phase);
+        Assert.Equal(0, battle.PulseNumber);
+    }
+
+    [Fact]
+    public void AWaveArrivingAsTheSpireEscalatesIsEscalatedToo()
+    {
+        BattleAggregate battle = new BattleBuilder()
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1, SpawnPulse: 4))
+            .Build();
+
+        for (int pulse = 1; pulse <= 4; pulse++)
+        {
+            battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
+        }
+
+        IReadOnlyList<Unit> enemies = battle.GetAliveUnits(Faction.Enemy);
+        Assert.Equal(2, enemies.Count);
+        Assert.All(enemies, enemy => Assert.Equal(1.15, enemy.EscalationMultiplier));
+    }
+
+    /// <summary>
+    /// Entering real time starts its one long clash, which brings the Forge synergy's Stars for a pulse: here the
+    /// commander and an ally, two different Forge units, reach the synergy's first tier.
+    /// </summary>
+    [Fact]
+    public void EnteringRealTimeGrantsTheForgeSynergysPulseStars()
+    {
+        UnitDefId allyId = new("unit_net_forge_ally");
+        UnitDefinition commander = new UnitDefinitionBuilder()
+            .Named(BattleBuilder.CommanderId, "Net Commander")
+            .OfClass(UnitClass.Commander)
+            .Build() with { Traits = [UnitTrait.Forge] };
+        BattleAggregate battle = new BattleBuilder()
+            .WithUnit(commander)
+            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").Build() with { Traits = [UnitTrait.Forge] })
+            .Build();
+        Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
+        int stars = battle.Stars;
+        int pulseStars = TraitSynergyService.GetForgePulseStars(battle.ActivePlayerTraits);
+        Assert.True(pulseStars > 0);
+
+        battle.EnterRealtimeMode();
+
+        Assert.Equal(stars + pulseStars, battle.Stars);
+    }
+}

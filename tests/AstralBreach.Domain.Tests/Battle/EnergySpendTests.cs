@@ -46,4 +46,35 @@ public sealed class EnergySpendTests
         Assert.Equal(OrderCost - 1, battle.Energy);
         Assert.Contains(battle.Deck.Hand, c => c.Id == OrderId);
     }
+
+    [Fact]
+    public void ACostTheEnergyDoesNotCoverIsNotSpent()
+    {
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        battle.EnterRealtimeMode(OrderCost - 1);
+
+        Assert.False(battle.TrySpendEnergy(OrderCost));
+        Assert.Equal(OrderCost - 1, battle.Energy);
+    }
+
+    [Fact]
+    public void ANegativeCostIsRefused()
+    {
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        battle.EnterRealtimeMode(OrderCost - 1);
+
+        Assert.False(battle.TrySpendEnergy(-1));
+        Assert.Equal(OrderCost - 1, battle.Energy);
+    }
+
+    [Fact]
+    public void ALossOfMoreEnergyThanThereIsLeavesNone()
+    {
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        battle.EnterRealtimeMode(OrderCost - 1);
+
+        battle.AddEnergy(-100);
+
+        Assert.Equal(0.0, battle.Energy);
+    }
 }

@@ -16,4 +16,16 @@ public sealed class ClashPulseTests
         Assert.Equal(0, battle.PulseNumber);
         Assert.Equal(BattlePhase.Command, battle.Phase);
     }
+
+    [Fact]
+    public void APulsesTicksCountDownToZeroAndNoFurther()
+    {
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        battle.BeginClashPulse(1);
+
+        battle.AdvanceTickCounters();
+        battle.AdvanceTickCounters();
+
+        Assert.Equal(0, battle.PulseTicksRemaining);
+    }
 }
