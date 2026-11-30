@@ -2,7 +2,7 @@
   {
     "id": "doctrine_shield_wall",
     "name": "Shield Wall",
-    "description": "The phalanx locks shields: at the start of each Clash Pulse, every enemy gains Shield. Kill the bearer to break the wall.",
+    "description": "At the start of each Clash Pulse, every enemy gains 6 Shield plus 25% of the bearer's Flux. Kill the bearer to break the wall.",
     "triggerIds": [
       "doctrine_shield_wall_pulse"
     ]
@@ -10,7 +10,7 @@
   {
     "id": "doctrine_vengeance_protocol",
     "name": "Vengeance Protocol",
-    "description": "Each fallen stalker drives the pack faster: when an enemy falls, the survivors gain Haste for the rest of the battle.",
+    "description": "Whenever an enemy falls, every surviving enemy gains +0.08 Haste for the rest of the battle. Kill the bearer to stop the pack speeding up.",
     "triggerIds": [
       "doctrine_vengeance_protocol_fall"
     ]
@@ -18,7 +18,7 @@
   {
     "id": "doctrine_field_triage",
     "name": "Field Triage",
-    "description": "The inquisition tends its wounded: whenever an enemy casts an ability, the most hurt enemy heals.",
+    "description": "Whenever an enemy casts an ability, the enemy with the lowest share of its max health heals for 8 plus 50% of the bearer's Flux. Kill the bearer to stop the healing.",
     "triggerIds": [
       "doctrine_field_triage_cast"
     ]
@@ -26,7 +26,7 @@
   {
     "id": "doctrine_feedback_loop",
     "name": "Feedback Loop",
-    "description": "The conductor drinks the storm: every hit it takes gives it Mana, so a wounded conductor casts sooner.",
+    "description": "Whenever the bearer takes damage, it gains 6 Mana, so a wounded bearer casts sooner.",
     "triggerIds": [
       "doctrine_feedback_loop_hit"
     ]
@@ -34,7 +34,7 @@
   {
     "id": "doctrine_eclipse_liturgy",
     "name": "Eclipse Liturgy",
-    "description": "The archon's choir answers the tide: whenever the polarity shifts, the most hurt enemy gains Shield.",
+    "description": "Whenever the polarity shifts, the enemy with the lowest share of its max health gains 20 Shield plus 100% of the bearer's Flux. Kill the bearer to silence the choir.",
     "triggerIds": [
       "doctrine_eclipse_liturgy_shift"
     ]
@@ -42,9 +42,121 @@
   {
     "id": "doctrine_umbral_mark",
     "name": "Umbral Mark",
-    "description": "The order's champion marks its prey: each of its attacks inflicts Rift Bleed on its target.",
+    "description": "Each of the bearer's attacks applies 2 Rift Bleed to its target.",
     "triggerIds": [
       "doctrine_umbral_mark_attack"
+    ]
+  },
+  {
+    "id": "doctrine_slow_burn",
+    "name": "Slow Burn",
+    "description": "At the start of each Clash Pulse, every one of your units gains 1 Plasma Burn. Killing the bearer stops new stacks, but Plasma Burn already applied stays.",
+    "triggerIds": [
+      "doctrine_slow_burn_pulse"
+    ]
+  },
+  {
+    "id": "doctrine_martyrs_wake",
+    "name": "Martyr's Wake",
+    "description": "Whenever an enemy falls, the bearer and every enemy adjacent to it gain 10 Shield. Kill the bearer to stop it.",
+    "triggerIds": [
+      "doctrine_martyrs_wake_fall"
+    ]
+  },
+  {
+    "id": "doctrine_blood_tithe",
+    "name": "Blood Tithe",
+    "description": "Whenever an enemy attacks, your lowest-health unit takes 2 True damage. Kill the bearer to end it.",
+    "triggerIds": [
+      "doctrine_blood_tithe_attack"
+    ]
+  },
+  {
+    "id": "doctrine_brood_call",
+    "name": "Brood Call",
+    "description": "At the end of each Clash Pulse, 1 Chitin Scuttler appears near the bearer. Kill the bearer to stop the hatching.",
+    "triggerIds": [
+      "doctrine_brood_call_pulse_end"
+    ]
+  },
+  {
+    "id": "doctrine_temporal_backlash",
+    "name": "Temporal Backlash",
+    "description": "Whenever the polarity shifts, your lowest-health unit gains 4 Stasis. Killing the bearer stops new Stasis, but Stasis already applied stays.",
+    "triggerIds": [
+      "doctrine_temporal_backlash_shift"
+    ]
+  },
+  {
+    "id": "doctrine_static_surge",
+    "name": "Static Surge",
+    "description": "Whenever an enemy casts an ability, every one of your units gains 1 Overload. Kill the bearer to cut the grid.",
+    "triggerIds": [
+      "doctrine_static_surge_cast"
+    ]
+  },
+  {
+    "id": "doctrine_barbed_aegis",
+    "name": "Barbed Aegis",
+    "description": "Whenever an enemy gains Shield, your lowest-health unit takes 4 Flux damage. Kill the bearer to dull the barbs.",
+    "triggerIds": [
+      "doctrine_barbed_aegis_shield"
+    ]
+  },
+  {
+    "id": "doctrine_last_stand",
+    "name": "Last Stand",
+    "description": "Whenever an enemy falls, the bearer gains 8 Shield and +1 Attack for the rest of the battle. Kill it first.",
+    "triggerIds": [
+      "doctrine_last_stand_fall"
+    ]
+  },
+  {
+    "id": "doctrine_spiteful_hull",
+    "name": "Spiteful Hull",
+    "description": "Whenever the bearer takes damage, your lowest-health unit takes 3 Kinetic damage. Kill the bearer to silence it.",
+    "triggerIds": [
+      "doctrine_spiteful_hull_hit"
+    ]
+  },
+  {
+    "id": "doctrine_skirmish_net",
+    "name": "Skirmish Net",
+    "description": "Whenever an enemy moves to a new hex, your lowest-health unit gains 1 Stasis. Kill the bearer to cut the net.",
+    "triggerIds": [
+      "doctrine_skirmish_net_move"
+    ]
+  },
+  {
+    "id": "doctrine_blood_in_the_water",
+    "name": "Blood in the Water",
+    "description": "Whenever your Commander loses health, every enemy gains +0.02 Haste for the rest of the battle. Kill the bearer to break the frenzy.",
+    "triggerIds": [
+      "doctrine_blood_in_the_water_wound"
+    ]
+  },
+  {
+    "id": "doctrine_cull_the_weak",
+    "name": "Cull the Weak",
+    "description": "At the start of each Clash Pulse, your lowest-health unit takes 6 True damage. Kill the bearer to spare it.",
+    "triggerIds": [
+      "doctrine_cull_the_weak_pulse"
+    ]
+  },
+  {
+    "id": "doctrine_venom_lash",
+    "name": "Venom Lash",
+    "description": "Whenever an enemy attacks, your lowest-health unit gains 1 Blight. Kill the bearer to stop the venom.",
+    "triggerIds": [
+      "doctrine_venom_lash_attack"
+    ]
+  },
+  {
+    "id": "doctrine_battle_hymn",
+    "name": "Battle Hymn",
+    "description": "Whenever an enemy casts an ability, every enemy gains 6 Mana, so casts chain. Kill the bearer to break the chant.",
+    "triggerIds": [
+      "doctrine_battle_hymn_cast"
     ]
   }
 ]

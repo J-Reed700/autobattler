@@ -8,7 +8,7 @@ namespace AstralBreach.Application.Tests.EffectCharacterization;
 
 /// <summary>
 /// Raises the event a trigger waits for, through the operation that raises it in a battle wherever one exists:
-/// a real death, hit, shield, promotion, shift, deployment, pulse or polarity shift. Casts, attacks and attachments
+/// a real death, hit, commander wound, shield, promotion, shift, deployment, pulse or polarity shift. Casts, attacks and attachments
 /// are published as the tick service and the battle publish them, without running what comes with them.
 /// The event's actor matches the trigger's filter: the owner for an owner-only trigger, another ally for an
 /// allied-only one, and an enemy of the owner otherwise.
@@ -35,8 +35,19 @@ internal static class TriggerEvents
                 battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
                 notes.Add(Invariant($"{trigger.Event}"));
                 return;
+            case TriggerEvent.PulseEnded:
+                battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
+                battle.EndClashPulse();
+                notes.Add(Invariant($"{trigger.Event}"));
+                return;
             case TriggerEvent.PolarityShifted:
                 battle.ShiftPolarity();
+                battle.EventBus.Flush();
+                notes.Add(Invariant($"{trigger.Event}"));
+                return;
+            case TriggerEvent.CommanderDamaged:
+                // Whoever the trigger's filter names, the event is the player's commander losing health.
+                battle.DealDamage(null, battle.PlayerCommanderId, ProbeDamage, DamageType.Kinetic);
                 battle.EventBus.Flush();
                 notes.Add(Invariant($"{trigger.Event}"));
                 return;

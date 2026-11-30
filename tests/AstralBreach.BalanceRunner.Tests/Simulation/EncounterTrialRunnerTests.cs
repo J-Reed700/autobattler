@@ -7,48 +7,43 @@ namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
 public sealed class EncounterTrialRunnerTests
 {
-    // Enough trials that adding the win percentages in another order gives another double.
-    private const int Trials = 24;
+    private static readonly EncounterDefinition Encounter = GauntletEncounters.Resolve(ShippedCatalog.Instance)[0];
 
     [Fact]
     public void TheTallyHoldsEverySeedsBattleAndAddsTheirFiguresInSeedOrder()
     {
-        (EncounterDefinition encounter, List<BattleTrialOutcome> battles) = FirstEncounterWhoseSumDependsOnOrder();
-        var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, Trials);
+        var battles = new ScriptedBattles();
+        var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, ScriptedBattles.Trials);
+
+        EncounterTally tally = new EncounterTrialRunner(ShippedCatalog.Instance, battles.Fight).Run(
+            RealBattle.Vaelis,
+            RealBattle.ProfileBuilder.Build(RealBattle.Vaelis, actNumber: 1),
+            Encounter,
+            conditions);
+
+        BattleTrialOutcome[] bySeed = [.. Enumerable.Range(1, ScriptedBattles.Trials).Select(seed => battles.OutcomeOf((ulong)seed))];
+        double inSeedOrder = bySeed.Aggregate(0.0, (sum, b) => sum + b.HpLeftPercent);
+        double backwards = bySeed.Reverse().Aggregate(0.0, (sum, b) => sum + b.HpLeftPercent);
+
+        Assert.NotEqual(inSeedOrder, backwards);
+        Assert.Equal(bySeed.Count(b => b.Won), tally.Wins);
+        Assert.Equal(bySeed.Sum(b => (long)b.HpLeft), tally.HpLeft);
+        Assert.Equal(bySeed.Sum(b => (long)b.Pulses), tally.Pulses);
+        Assert.Equal(bySeed.Sum(b => b.Telemetry.UnattributedStatusDamage), tally.UnattributedDot);
+        Assert.Equal(inSeedOrder, tally.HpLeftPercent);
+    }
+
+    [Fact]
+    public void TheRealBattleIsFoughtWhenNoneIsGiven()
+    {
+        var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, 2);
 
         EncounterTally tally = new EncounterTrialRunner(ShippedCatalog.Instance).Run(
             RealBattle.Vaelis,
             RealBattle.ProfileBuilder.Build(RealBattle.Vaelis, actNumber: 1),
-            encounter,
+            Encounter,
             conditions);
 
-        double inSeedOrder = 0.0;
-        foreach (BattleTrialOutcome battle in battles)
-        {
-            inSeedOrder += battle.HpLeftPercent;
-        }
-
-        Assert.Equal(battles.Count(b => b.Won), tally.Wins);
-        Assert.Equal(battles.Sum(b => (long)b.HpLeft), tally.HpLeft);
-        Assert.Equal(battles.Sum(b => (long)b.Pulses), tally.Pulses);
-        Assert.Equal(battles.Sum(b => b.Telemetry.UnattributedStatusDamage), tally.UnattributedDot);
-        Assert.Equal(inSeedOrder, tally.HpLeftPercent);
-    }
-
-    /// <summary>The first encounter of the gauntlet whose win percentages add up differently in reverse order, so a runner that adds them in any other order than the seeds' is caught.</summary>
-    private static (EncounterDefinition Encounter, List<BattleTrialOutcome> Battles) FirstEncounterWhoseSumDependsOnOrder()
-    {
-        foreach (EncounterDefinition encounter in GauntletEncounters.Resolve(ShippedCatalog.Instance))
-        {
-            List<BattleTrialOutcome> battles = [.. Enumerable.Range(1, Trials).Select(seed => RealBattle.Fight(encounter, (ulong)seed))];
-            double forward = battles.Aggregate(0.0, (sum, b) => sum + b.HpLeftPercent);
-            double backward = battles.AsEnumerable().Reverse().Aggregate(0.0, (sum, b) => sum + b.HpLeftPercent);
-            if (forward != backward)
-            {
-                return (encounter, battles);
-            }
-        }
-
-        throw new InvalidOperationException("No gauntlet encounter has win percentages that add up differently in reverse order; use more trials.");
+        Assert.True(tally.Pulses > 0);
     }
 }

@@ -67,6 +67,15 @@ internal sealed class ContentChecks
         }
     }
 
+    /// <summary>A unit's active ability must not refill a whole mana pool for free, which recasts without end; each such action is reported.</summary>
+    public void NoManaLoop(string location, UnitDefinition unit)
+    {
+        foreach ((string at, string kind) in UnitManaLoops.In(unit, location))
+        {
+            Report(ContentProblemKind.UnitManaLoop, at, kind);
+        }
+    }
+
     /// <summary>
     /// An order card is played for its order effects and no other card type runs them, so an order card must
     /// have them and any other card must not.

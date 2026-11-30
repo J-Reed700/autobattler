@@ -15,6 +15,12 @@ internal static class SweepPlan
     private const ulong SeedStride = 7919UL;
     private const int RotationOffsets = 12;
 
+    /// <summary>One golden run, to be played through <see cref="PushoverContent"/>, which wins it.</summary>
+    public static IReadOnlyList<SweepRun> WonRun() =>
+    [
+        new(new RecordedRun(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, SeedBase, BreachDepth: 0, RotationOffset: 0, SeeksApexElites: false), SweepPolicy.Golden)
+    ];
+
     public static IReadOnlyList<IReadOnlyList<SweepRun>> ByPlayer(IContentDefinitions content)
     {
         ArgumentNullException.ThrowIfNull(content);

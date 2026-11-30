@@ -168,7 +168,7 @@ MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | S
 MethodLength | src/AstralBreach.Domain/Battle/StateHasher.cs | StateHasher.ComputeHash(1) | 41
 MethodLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | Unit.Promote(0) | 66
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 74
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 52
+MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 47
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 47
 MethodLength | tests/AstralBreach.Domain.Tests/Combat/AbilityEffectTests.cs | AbilityEffectTests.ArmyBuffPromoteShieldStripCleanseAndKillRefundPrimitivesWorkDeterministically(0) | 70
 MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.DetonateBlightAllEnemiesDamagesAfflictedEnemiesAndHalvesStacks(0) | 44

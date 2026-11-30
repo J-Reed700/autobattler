@@ -7,17 +7,20 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Simulation;
 
-/// <summary>Fights a commander through a fixed gauntlet, with or without extra copies of one card in its deck.</summary>
+/// <summary>Fights a commander through a fixed gauntlet, with or without extra copies of one card in its deck, with <c>fight</c> or the bot's battle.</summary>
 internal sealed class GauntletRunner(
     IContentCatalog catalog,
     ProgressionProfileBuilder profiles,
-    ImmutableArray<EncounterDefinition> gauntlet)
+    ImmutableArray<EncounterDefinition> gauntlet,
+    BattleFight? fight = null)
 {
     private const int InjectedCopies = 2;
 
     // The gauntlet fights the first act's encounters with the first act's deck and the rest with the second act's.
     private const int FirstActNumber = 1;
     private const int SecondActNumber = 2;
+
+    private readonly BattleFight _fight = fight ?? BotBattleRunner.Run;
 
     /// <summary>The commander's results with the deck it has at each act.</summary>
     public GauntletMetrics RunBaseline(CommanderDefinition commander, TrialConditions conditions) =>
@@ -61,7 +64,7 @@ internal sealed class GauntletRunner(
             conditions.Trials,
             seed =>
             {
-                BattleTrialOutcome outcome = BotBattleRunner.Run(
+                BattleTrialOutcome outcome = _fight(
                     catalog,
                     profile.RequestFor(
                         TrialEncounters.AtTierFloor(encounter, conditions.Depth),

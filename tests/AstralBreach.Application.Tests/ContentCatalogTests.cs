@@ -14,12 +14,12 @@ public sealed class ContentCatalogTests
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
-        Assert.Equal(111, catalog.Units.Count);
+        Assert.Equal(138, catalog.Units.Count);
         Assert.Equal(220, catalog.Cards.Count);
-        Assert.Equal(137, catalog.Augments.Count);
+        Assert.Equal(154, catalog.Augments.Count);
         Assert.Equal(46, catalog.Relics.Count);
         Assert.Equal(20, catalog.Items.Count);
-        Assert.Equal(37, catalog.Encounters.Count);
+        Assert.Equal(75, catalog.Encounters.Count);
         Assert.Equal(6, catalog.Commanders.Count);
         Assert.Equal(12, catalog.Enchantments.Count);
         Assert.Equal(14, catalog.AnomalyEvents.Count);
@@ -58,8 +58,19 @@ public sealed class ContentCatalogTests
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Boss || e.IsBossEncounter) >= 2, $"Act {act} needs >=2 Bosses.");
         }
 
+        AssertEveryPlayerUnitHasAToken(catalog);
+    }
+
+    /// <summary>A token PNG is owed by every unit a player can field. Enemy-only units get theirs from the art pipeline.</summary>
+    private static void AssertEveryPlayerUnitHasAToken(JsonContentCatalog catalog)
+    {
         string tokensDir = Path.Combine(RepositoryRoot.Find(), "src", "AstralBreach.Client", "Assets", "Tokens");
-        foreach (UnitDefId unitId in catalog.Units.Keys)
+        HashSet<UnitDefId> playerUnits =
+        [
+            .. catalog.Cards.Values.Where(static c => c.DeployUnitDefId is not null).Select(static c => c.DeployUnitDefId!.Value),
+            .. catalog.Commanders.Values.Select(static c => c.UnitDefId),
+        ];
+        foreach (UnitDefId unitId in playerUnits)
         {
             string pngPath = Path.Combine(tokensDir, $"{unitId.Value}.png");
             Assert.True(File.Exists(pngPath), $"Missing token portrait PNG for unit '{unitId.Value}': {pngPath}");

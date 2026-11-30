@@ -26,29 +26,26 @@ public sealed class DoctrineContentTests
         DoctrineDefinition doctrine = catalog.GetDoctrine(new DoctrineDefId("doctrine_shield_wall"));
 
         Assert.Equal("Shield Wall", doctrine.Name);
-        Assert.StartsWith("The phalanx locks shields", doctrine.Description, StringComparison.Ordinal);
+        Assert.Contains("6 Shield plus 25% of the bearer's Flux", doctrine.Description, StringComparison.Ordinal);
         Assert.Same(catalog.GetAugment(new AugmentDefId(ShieldWallPulse)), Assert.Single(doctrine.Triggers));
     }
 
     /// <summary>
-    /// Six doctrines ship, each on an elite or boss encounter of its own, each listening for an event no other
-    /// doctrine listens for, and each made only of doctrine triggers.
+    /// Twenty doctrines ship, every one on at least one encounter, each encounter marking exactly one bearer, and each
+    /// doctrine made only of doctrine triggers.
     /// </summary>
     [Fact]
-    public void EachShippedDoctrineHasItsOwnEliteOrBossEncounterAndItsOwnEvent()
+    public void EveryShippedDoctrineIsUsedAndMadeOfDoctrineTriggers()
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         List<EncounterDefinition> withDoctrine = [.. catalog.Encounters.Values.Where(encounter => encounter.DoctrineId is not null)];
 
-        Assert.Equal(6, catalog.Doctrines.Count);
+        Assert.Equal(20, catalog.Doctrines.Count);
         Assert.Equal(
             catalog.Doctrines.Keys.Select(id => id.Value).Order(StringComparer.Ordinal),
-            withDoctrine.Select(encounter => encounter.DoctrineId!.Value.Value).Order(StringComparer.Ordinal));
-        Assert.All(withDoctrine, encounter => Assert.NotEqual(EncounterTier.Skirmish, encounter.Tier));
+            withDoctrine.Select(encounter => encounter.DoctrineId!.Value.Value).Distinct().Order(StringComparer.Ordinal));
         Assert.All(withDoctrine, encounter => Assert.Single(encounter.Spawns, spawn => spawn.IsDoctrineBearer));
-        List<TriggerDefinition> triggers = [.. catalog.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers)];
-        Assert.All(triggers, trigger => Assert.Equal(TriggerPriority.Doctrine, trigger.Priority));
-        Assert.Equal(catalog.Doctrines.Count, triggers.Select(trigger => trigger.EventKind).Distinct().Count());
+        Assert.All(catalog.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers), trigger => Assert.Equal(TriggerPriority.Doctrine, trigger.Priority));
     }
 
     [Theory]

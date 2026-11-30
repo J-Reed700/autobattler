@@ -104,5 +104,12 @@ public enum ContentProblemKind
     /// The units lack the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the entry
     /// they lack, and the value is the side.
     /// </summary>
-    MissingSwarmSummon = 24
+    MissingSwarmSummon = 24,
+
+    /// <summary>
+    /// A unit's active ability refills a whole mana pool for free, so it can recast without end: it uses
+    /// <c>fillMana</c>, or it grants at least the unit's max mana, whatever its targets; it lies at the action and the
+    /// value is the action's kind.
+    /// </summary>
+    UnitManaLoop = 25
 }
