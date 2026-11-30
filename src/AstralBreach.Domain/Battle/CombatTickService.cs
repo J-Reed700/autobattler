@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
@@ -18,12 +19,12 @@ public sealed class CombatTickService : ICombatTickService
 
     private readonly ITargetingPolicy _targeting;
     private readonly IMovementPolicy _movement;
-    private readonly IAbilityEffectRegistry _effects;
+    private readonly IEffectExecutor _effects;
 
     public CombatTickService(
         ITargetingPolicy targeting,
         IMovementPolicy movement,
-        IAbilityEffectRegistry effects)
+        IEffectExecutor effects)
     {
         _targeting = targeting ?? throw new ArgumentNullException(nameof(targeting));
         _movement = movement ?? throw new ArgumentNullException(nameof(movement));
@@ -204,15 +205,16 @@ public sealed class CombatTickService : ICombatTickService
 
         battle.EventBus.Publish(new AbilityCastEvent(battle.CurrentTick, caster.Id, ability.Id, target.Id));
 
-        var ctx = new EffectExecutionContext(
+        var context = new EffectContext(
             Battle: battle,
             SourceUnit: caster,
             SourceFaction: caster.Faction,
             PrimaryTarget: target,
             TargetHex: targetPos,
-            IsAbilityEffect: true);
+            SourceHex: null,
+            XValue: 0);
 
-        _effects.ExecuteEffects(ability.Effects, ctx);
+        _effects.Execute(ability.Effects, context);
     }
 
     private static void ExecuteBasicAttack(BattleAggregate battle, Unit attacker, Unit target)

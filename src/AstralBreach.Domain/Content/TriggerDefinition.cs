@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Content;
@@ -10,7 +11,7 @@ public sealed record TriggerDefinition(
     TriggerPriority Priority,
     bool OwnerOnly,           // True if only fires when event actor == owner unit
     bool AlliedOnly,          // True if fires for any allied unit
-    IReadOnlyList<EffectSpec> Effects,
+    IReadOnlyList<EffectStep> Effects,
     string SlotCategory = "Augment",
     int BonusMaxHp = 0,
     int BonusAttack = 0,

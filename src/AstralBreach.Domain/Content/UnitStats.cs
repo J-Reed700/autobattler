@@ -1,3 +1,5 @@
+using AstralBreach.Domain.Content.Stats;
+
 namespace AstralBreach.Domain.Content;
 
 public readonly record struct UnitStats(
@@ -69,32 +71,33 @@ public readonly record struct UnitStats(
         };
     }
 
-    public UnitStats WithCombatBuff(
-        int bonusAttack = 0,
-        int bonusFlux = 0,
-        int bonusArmor = 0,
-        double bonusHaste = 0.0,
-        int bonusMaxHp = 0) => this with
+    public UnitStats With(StatModifier modifier)
     {
-        MaxHp = Math.Max(1, MaxHp + bonusMaxHp),
-        Attack = Math.Max(0, Attack + bonusAttack),
-        Flux = Math.Max(0, Flux + bonusFlux),
-        Armor = Math.Max(0, Armor + bonusArmor),
-        Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + bonusHaste), 3)
-    };
+        ArgumentNullException.ThrowIfNull(modifier);
+        return this with
+        {
+            MaxHp = Math.Max(1, MaxHp + modifier.MaxHp),
+            Attack = Math.Max(0, Attack + modifier.Attack),
+            Flux = Math.Max(0, Flux + modifier.Flux),
+            Armor = Math.Max(0, Armor + modifier.Armor),
+            Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + modifier.Haste), 3),
+            Leech = Math.Clamp(Leech + modifier.Leech, 0.0, 0.95),
+            Range = Math.Max(0, Range + modifier.Range)
+        };
+    }
 
     public UnitStats WithEquipmentTrigger(TriggerDefinition trigger)
     {
         ArgumentNullException.ThrowIfNull(trigger);
-        return this with
+        return With(new StatModifier
         {
-            MaxHp = Math.Max(1, MaxHp + trigger.BonusMaxHp),
-            Attack = Math.Max(0, Attack + trigger.BonusAttack),
-            Flux = Math.Max(0, Flux + trigger.BonusFlux),
-            Armor = Math.Max(0, Armor + trigger.BonusArmor),
-            Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + trigger.BonusHaste), 3),
-            Leech = Math.Clamp(Leech + trigger.BonusLeech, 0.0, 0.95),
-            Range = Math.Max(0, Range + trigger.BonusRange)
-        };
+            MaxHp = trigger.BonusMaxHp,
+            Attack = trigger.BonusAttack,
+            Flux = trigger.BonusFlux,
+            Armor = trigger.BonusArmor,
+            Haste = trigger.BonusHaste,
+            Leech = trigger.BonusLeech,
+            Range = trigger.BonusRange
+        });
     }
 }

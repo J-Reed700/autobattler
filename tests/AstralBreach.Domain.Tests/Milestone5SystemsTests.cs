@@ -1,11 +1,12 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -117,7 +118,7 @@ public sealed class Milestone5SystemsTests
             .ToList();
         var deck = new DeckAggregate(deckCards, rng);
         var eventBus = new SynchronousDomainEventBus();
-        var effectRegistry = new AbilityEffectRegistry();
+        var effectExecutor = new EffectExecutor();
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units = unitCatalog ?? CreateBaseUnitCatalog();
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments = augmentCatalog ?? new Dictionary<AugmentDefId, TriggerDefinition>();
         EncounterDefinition enc = encounter ?? new EncounterDefinition(
@@ -131,7 +132,7 @@ public sealed class Milestone5SystemsTests
             deck,
             eventBus,
             rng,
-            effectRegistry,
+            effectExecutor,
             CreateDefaultStatusHandlers(),
             units,
             augments,
@@ -143,7 +144,7 @@ public sealed class Milestone5SystemsTests
     }
 
     private static CombatTickService CreateTickService() =>
-        new(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new AbilityEffectRegistry());
+        new(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new EffectExecutor());
 
     // =========================================================================
     // 1. Energy & Pacing
@@ -153,7 +154,7 @@ public sealed class Milestone5SystemsTests
     public void OpeningCommandPhaseStartsWithFiveEnergySixCardsAndPulseTwoRefillsToFourEnergyFiveCards()
     {
         BattleAggregate battle = CreateBattle();
-        var mode = new TacticalPulseModeController(new CardPlayService(new AbilityEffectRegistry()), CreateTickService(), BattleAggregate.DefaultPulseDurationTicks);
+        var mode = new TacticalPulseModeController(new CardPlayService(new EffectExecutor()), CreateTickService(), BattleAggregate.DefaultPulseDurationTicks);
 
         mode.Initialize(battle);
 
@@ -259,7 +260,7 @@ public sealed class Milestone5SystemsTests
         battle.BeginCommandPhase();
         Assert.Equal(5.0, battle.Energy);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome deploy = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(1, 2));
         Assert.True(deploy.Succeeded);
         UnitId extractorId = deploy.AffectedUnitId!.Value;
@@ -295,13 +296,7 @@ public sealed class Milestone5SystemsTests
             CardTargetRule.None,
             OrderEffects:
             [
-                new EffectSpec(
-                    "damage_all_enemies_x",
-                    Amount: 12,
-                    FluxScaling: 0.4,
-                    Status: StatusType.PlasmaBurn,
-                    StatusStacks: 2,
-                    DamageType: DamageType.Flux)
+                TestSteps.DamageAllEnemiesPerX(12, fluxRatio: 0.4, plasmaBurn: 2)
             ],
             IsXCost: true);
 
@@ -320,7 +315,7 @@ public sealed class Milestone5SystemsTests
 
         BattleAggregate battle = CreateBattle(cards: cards, encounter: encounter);
         battle.BeginCommandPhase();
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // Spend 2 Energy so 3.0 remains.
         Assert.True(battle.TrySpendEnergy(2));
@@ -366,16 +361,16 @@ public sealed class Milestone5SystemsTests
             CardTargetRule.None,
             OrderEffects:
             [
-                new EffectSpec("damage_commander_self", Amount: 5, DamageType: DamageType.True),
-                new EffectSpec("grant_energy_player", Amount: 2),
-                new EffectSpec("draw_cards_player", Amount: 2)
+                new PayCommanderHealthStep(5),
+                new GrantEnergyStep(2),
+                new DrawCardsStep(2)
             ]);
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
             .Select(i => new CardInstance(new CardInstanceId(i), darkPactDef))
             .ToList();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // Commander at exactly 5 HP (<= self-damage 5) -> rejected to prevent self-KO.
         BattleAggregate battleAt5 = CreateBattle(cards: cards, commanderStartingHp: 5);
@@ -480,7 +475,7 @@ public sealed class Milestone5SystemsTests
             relics: [lens]);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         HexCoord commanderPos = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
 
         Assert.Equal(5.0, battle.Energy);
@@ -712,7 +707,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battle = CreateBattle(cards: cards);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(2, 2));
         Assert.True(deployed.Succeeded);
 
@@ -814,7 +809,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battle = CreateBattle(cards: cards, unitCatalog: units);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(2, 2));
         Assert.True(deployed.Succeeded);
 
@@ -910,7 +905,7 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(20, shieldBefore);
 
         // Deploy Aegis Bulwark -> Aegis Tier 1 (+25%) -> 20 Shield grants 25!
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(1, 2));
         Assert.True(deployed.Succeeded);
         Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Aegis));
@@ -942,7 +937,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battle = CreateBattle(cards: [new CardInstance(new CardInstanceId(1), c1), new CardInstance(new CardInstanceId(2), c2)], unitCatalog: units);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardInstance cardOne = battle.Deck.Hand.First(c => c.Definition.Id == c1.Id);
         CardInstance cardTwo = battle.Deck.Hand.First(c => c.Definition.Id == c2.Id);
 
@@ -1000,7 +995,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battle = CreateBattle(cards: [new CardInstance(new CardInstanceId(1), c1), new CardInstance(new CardInstanceId(2), c2)], unitCatalog: units);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         cardPlay.PlayCard(battle, battle.Deck.Hand.First(c => c.Definition.Id == c1.Id).Id, HexCoord.FromOffset(1, 2));
         cardPlay.PlayCard(battle, battle.Deck.Hand.First(c => c.Definition.Id == c2.Id).Id, HexCoord.FromOffset(1, 3));
 
@@ -1060,7 +1055,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battle = CreateBattle(cards: cards, unitCatalog: units);
         battle.BeginCommandPhase();
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         cardPlay.PlayCard(battle, battle.Deck.Hand.First(c => c.Definition.Id == cSwarm.Id).Id, HexCoord.FromOffset(1, 2));
 
         List<UnitId> disposableAllies = [];
@@ -1111,7 +1106,7 @@ public sealed class Milestone5SystemsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("damage_target", Amount: 10)],
+            OrderEffects: [TestSteps.DamageTarget(10)],
             ExhaustsOnPlay: true);
         var normalOrderDef = new CardDefinition(
             new CardDefId("c_normal_order"),
@@ -1120,7 +1115,7 @@ public sealed class Milestone5SystemsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("damage_target", Amount: 5)]);
+            OrderEffects: [TestSteps.DamageTarget(5)]);
 
         var exhaustingCard = new CardInstance(new CardInstanceId(1), exhaustingOrderDef);
         var normalCard = new CardInstance(new CardInstanceId(2), normalOrderDef);
@@ -1130,7 +1125,7 @@ public sealed class Milestone5SystemsTests
 
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         HexCoord enemyPos = battle.Grid.GetUnitPosition(enemy.Id)!.Value;
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         CardPlayOutcome exhaustOutcome = cardPlay.PlayCard(battle, exhaustingCard.Id, enemyPos);
         Assert.True(exhaustOutcome.Succeeded);

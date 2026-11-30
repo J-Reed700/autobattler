@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
@@ -13,9 +14,6 @@ internal sealed class ContentSides
     // The swarm trait raises a bone drone for the player when one of the player's units dies.
     private static readonly UnitDefId BoneDrone = new("bone_drone");
 
-    // A forge construct effect that names no unit builds this one.
-    private static readonly UnitDefId DefaultConstruct = new("forge_colossus_construct");
-
     private readonly IContentDefinitions _content;
 
     public ContentSides(IContentDefinitions content)
@@ -24,7 +22,7 @@ internal sealed class ContentSides
         EnemyUnits = WithSummons(content.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId));
         PlayerUnits = WithSummons(content.Cards.Values.Select(card => card.DeployUnitDefId).OfType<UnitDefId>()
             .Concat(content.Commanders.Values.Select(commander => commander.UnitDefId))
-            .Concat(PlayerEffects().Select(SummonOf).OfType<UnitDefId>())
+            .Concat(PlayerEffects().SelectMany(SummonsIn))
             .Append(BoneDrone));
     }
 
@@ -32,12 +30,14 @@ internal sealed class ContentSides
 
     public IReadOnlySet<UnitDefId> PlayerUnits { get; }
 
-    private static UnitDefId? SummonOf(EffectSpec effect) => effect.EffectKey switch
-    {
-        "summon_unit" => effect.SummonUnitDefId,
-        "forge_construct" => effect.SummonUnitDefId ?? DefaultConstruct,
-        _ => null,
-    };
+    // A summon or forge construct step fields the unit it names, wherever it sits in the step.
+    private static IEnumerable<UnitDefId> SummonsIn(EffectStep step) =>
+        step.Flatten().Select(part => part switch
+        {
+            SummonStep summon => summon.Unit,
+            ForgeConstructStep forge => forge.Construct,
+            _ => (UnitDefId?)null,
+        }).OfType<UnitDefId>();
 
     private HashSet<UnitDefId> WithSummons(IEnumerable<UnitDefId> fielded)
     {
@@ -45,7 +45,7 @@ internal sealed class ContentSides
         var unvisited = new Queue<UnitDefId>(side);
         while (unvisited.TryDequeue(out UnitDefId unit))
         {
-            foreach (UnitDefId summon in UnitEffects(unit).Select(SummonOf).OfType<UnitDefId>().Where(side.Add))
+            foreach (UnitDefId summon in UnitEffects(unit).SelectMany(SummonsIn).Where(side.Add))
             {
                 unvisited.Enqueue(summon);
             }
@@ -54,13 +54,13 @@ internal sealed class ContentSides
         return side;
     }
 
-    private IEnumerable<EffectSpec> PlayerEffects() =>
+    private IEnumerable<EffectStep> PlayerEffects() =>
         _content.Cards.Values.SelectMany(card => (card.OrderEffects ?? []).Concat(AugmentEffects(card.AugmentDefId)))
             .Concat(_content.Relics.Values.SelectMany(relic => relic.Trigger?.Effects ?? []))
             .Concat(_content.Items.Values.SelectMany(item => AugmentEffects(item.GrantedAugmentId)))
             .Concat(_content.Enchantments.Values.SelectMany(enchantment => AugmentEffects(enchantment.GrantedAugmentId)));
 
-    private IEnumerable<EffectSpec> UnitEffects(UnitDefId unit)
+    private IEnumerable<EffectStep> UnitEffects(UnitDefId unit)
     {
         UnitDefinition definition = _content.Units[unit];
         return (definition.ActiveAbility?.Effects ?? [])
@@ -68,6 +68,6 @@ internal sealed class ContentSides
             .Concat(AugmentEffects(definition.Tier2UnlockTriggerId));
     }
 
-    private IEnumerable<EffectSpec> AugmentEffects(AugmentDefId? augment) =>
+    private IEnumerable<EffectStep> AugmentEffects(AugmentDefId? augment) =>
         augment is { } id ? _content.Augments[id].Effects : [];
 }

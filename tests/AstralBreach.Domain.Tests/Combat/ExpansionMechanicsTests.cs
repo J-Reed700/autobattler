@@ -1,9 +1,11 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -120,7 +122,7 @@ public sealed class ExpansionMechanicsTests
             TriggerPriority.Innate,
             OwnerOnly: false,
             AlliedOnly: false,
-            Effects: [new EffectSpec("grant_shield_self", Amount: 15)]),
+            Effects: [TestSteps.ShieldSelf(15)]),
         [Tier3ApexSurgeId] = new TriggerDefinition(
             Tier3ApexSurgeId,
             "Apex Surge",
@@ -129,7 +131,7 @@ public sealed class ExpansionMechanicsTests
             TriggerPriority.Innate,
             OwnerOnly: false,
             AlliedOnly: false,
-            Effects: [new EffectSpec("grant_shield_self", Amount: 10)]),
+            Effects: [TestSteps.ShieldSelf(10)]),
         [ArmamentGildedPlateId] = new TriggerDefinition(
             ArmamentGildedPlateId,
             "Gilded Plate",
@@ -162,7 +164,7 @@ public sealed class ExpansionMechanicsTests
         var deck = new DeckAggregate(cards, rng);
         var bus = new SynchronousDomainEventBus();
         bus.RegisterListener(_recordedEvents);
-        var registry = new AbilityEffectRegistry();
+        var executor = new EffectExecutor();
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units = unitCatalog ?? CreateUnitCatalog();
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments = augmentCatalog ?? CreateAugmentCatalog();
         EncounterDefinition enc = encounter ?? new EncounterDefinition(
@@ -176,7 +178,7 @@ public sealed class ExpansionMechanicsTests
             deck,
             bus,
             rng,
-            registry,
+            executor,
             CreateStatusHandlers(),
             units,
             augments,
@@ -209,7 +211,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("damage_target", Amount: 25, DamageType: DamageType.Flux)],
+            OrderEffects: [TestSteps.DamageTarget(25)],
             StarCost: 2);
 
         var hoardCard = new CardInstance(new CardInstanceId(1), starGrantCardDef);
@@ -220,7 +222,7 @@ public sealed class ExpansionMechanicsTests
 
         Assert.Equal(0, battle.Stars);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         HexCoord enemyHex = HexCoord.FromOffset(6, 3);
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(enemyHex)!.Value)!;
         int enemyHpBefore = enemy.CurrentHp;
@@ -267,7 +269,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.None,
-            OrderEffects: [new EffectSpec("forge_construct", Amount: 5, Range: 18)],
+            OrderEffects: [new ForgeConstructStep(new UnitDefId("forge_colossus_construct"), 5, 10, 18)],
             StarsGranted: 1);
 
         var forge1 = new CardInstance(new CardInstanceId(1), forgeCardDef);
@@ -277,7 +279,7 @@ public sealed class ExpansionMechanicsTests
         BattleAggregate battle = CreateBattle([forge1, forge2, forge3]);
         battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // 1st play (Colossus absent): deploys forge_colossus_construct with 18 Shield, Tier 1, ForgeCount == 0.
         Assert.True(cardPlay.PlayCard(battle, forge1.Id, null).Succeeded);
@@ -345,7 +347,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 0,
             CardTargetRule.None,
-            OrderEffects: [new EffectSpec("shift_polarity", Amount: 3)]);
+            OrderEffects: [new ShiftPolarityStep(3)]);
 
         var shift1 = new CardInstance(new CardInstanceId(1), shiftCardDef);
         var shift2 = new CardInstance(new CardInstanceId(2), shiftCardDef);
@@ -356,7 +358,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
         Assert.Equal(0, battle.Conduit);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         Assert.True(cardPlay.PlayCard(battle, shift1.Id, null).Succeeded);
         Assert.Equal(BattlePolarity.Umbral, battle.Polarity);
@@ -386,13 +388,7 @@ public sealed class ExpansionMechanicsTests
             CardTargetRule.AnyEnemy,
             OrderEffects:
             [
-                new EffectSpec(
-                    "eclipse_polarity_strike",
-                    Amount: 16,
-                    Range: 18,
-                    Radius: 0,
-                    Status: StatusType.PlasmaBurn,
-                    StatusStacks: 3)
+                TestSteps.EclipseStrike(16, plasmaBurn: 3, mana: 18)
             ]);
 
         var strike1 = new CardInstance(new CardInstanceId(1), strikeCardDef);
@@ -406,7 +402,7 @@ public sealed class ExpansionMechanicsTests
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(enemyHex)!.Value)!;
         int enemyHpBefore = enemy.CurrentHp;
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // In Solar: deals Amount (16) + Conduit (5) = 21 Flux damage + 3 PlasmaBurn.
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
@@ -450,7 +446,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("detonate_plasma_burn", Amount: 6, Radius: 1)]);
+            OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)]);
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateDef);
         BattleAggregate battle = CreateBattle([detonateCard], encounter);
@@ -463,7 +459,7 @@ public sealed class ExpansionMechanicsTests
 
         battle.ApplyStatus(battle.PlayerCommanderId, primary.Id, StatusType.PlasmaBurn, 5);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         Assert.True(cardPlay.PlayCard(battle, detonateCard.Id, HexCoord.FromOffset(4, 2)).Succeeded);
 
         // 5 stacks * (6 + 4/2) = 40 primary Flux damage; 40 / 2 = 20 splash to adjacent; 0 to distant.
@@ -487,7 +483,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyAlly,
-            OrderEffects: [new EffectSpec("swap_allies_and_buff", Amount: 16, Range: 3)]);
+            OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)]);
 
         var swapCard = new CardInstance(new CardInstanceId(1), swapDef);
         BattleAggregate battle = CreateBattle([swapCard]);
@@ -500,7 +496,7 @@ public sealed class ExpansionMechanicsTests
         int commanderAtkBefore = battle.PlayerCommander.Stats.Attack;
         int allyAtkBefore = ally.Stats.Attack;
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         Assert.True(cardPlay.PlayCard(battle, swapCard.Id, allyStart).Succeeded);
 
         // Positions swapped.
@@ -539,7 +535,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("knockback_target", Amount: 20, Range: 2)]);
+            OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)]);
 
         var knockEdge = new CardInstance(new CardInstanceId(1), knockbackDef);
         var knockSlam = new CardInstance(new CardInstanceId(2), knockbackDef);
@@ -551,7 +547,7 @@ public sealed class ExpansionMechanicsTests
         Unit frontEnemy = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(4, 3))!.Value)!;
         Unit blockerEnemy = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(5, 3))!.Value)!;
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // Case 1: Board edge collision -> 20 collision damage + 10 base kinetic damage = 30 total.
         Assert.True(cardPlay.PlayCard(battle, knockEdge.Id, HexCoord.FromOffset(6, 3)).Succeeded);
@@ -681,18 +677,19 @@ public sealed class ExpansionMechanicsTests
         Assert.Contains(caster.AttachedAugments, a => a.Id == Tier3ApexSurgeId);
 
         // Execute an active ability effect (Amount 20, FluxScaling 0.0) -> scaled by 1.35 => 27 Flux damage.
-        var registry = new AbilityEffectRegistry();
-        var spec = new EffectSpec("damage_target", Amount: 20, FluxScaling: 0.0, DamageType: DamageType.Flux);
-        var ctx = new EffectExecutionContext(
+        var executor = new EffectExecutor();
+        var step = TestSteps.DamageTarget(20);
+        var ctx = new EffectContext(
             Battle: battle,
             SourceUnit: caster,
             SourceFaction: Faction.Player,
             PrimaryTarget: enemy,
             TargetHex: HexCoord.FromOffset(6, 3),
-            IsAbilityEffect: true);
+            SourceHex: null,
+            XValue: 0);
 
         int hpBefore = enemy.CurrentHp;
-        registry.ExecuteEffects([spec], ctx);
+        executor.Execute([step], ctx);
 
         Assert.Equal(hpBefore - 27, enemy.CurrentHp);
     }
@@ -733,12 +730,12 @@ public sealed class ExpansionMechanicsTests
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         battle.GrantShield(ally.Id, ally.Id, 40);
 
-        var registry = new AbilityEffectRegistry();
-        var spec = new EffectSpec("damage_target_per_shield", Amount: 10, FluxScaling: 0.75, DamageType: DamageType.Kinetic);
-        var ctx = new EffectExecutionContext(battle, ally, Faction.Player, ally, null, IsAbilityEffect: true);
+        var executor = new EffectExecutor();
+        var step = TestSteps.ShieldBashTarget(10, shieldRatio: 0.75);
+        var ctx = new EffectContext(battle, ally, Faction.Player, ally, null, SourceHex: null, XValue: 0);
 
         int hpBefore = enemy.CurrentHp;
-        registry.ExecuteEffects([spec], ctx);
+        executor.Execute([step], ctx);
 
         Assert.Equal(hpBefore - 40, enemy.CurrentHp);
     }
@@ -750,12 +747,12 @@ public sealed class ExpansionMechanicsTests
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         battle.ApplyStatus(battle.PlayerCommanderId, enemy.Id, StatusType.Blight, 4);
 
-        var registry = new AbilityEffectRegistry();
-        var spec = new EffectSpec("damage_all_enemies_per_blight", Amount: 5, Radius: 3, DamageType: DamageType.Flux);
-        var ctx = new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, null, null, IsAbilityEffect: true);
+        var executor = new EffectExecutor();
+        var step = TestSteps.DamageAllEnemiesPerBlightStack(5, bonusPerStack: 3);
+        var ctx = new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, null, SourceHex: null, XValue: 0);
 
         int hpBefore = enemy.CurrentHp;
-        registry.ExecuteEffects([spec], ctx);
+        executor.Execute([step], ctx);
 
         Assert.Equal(hpBefore - 17, enemy.CurrentHp);
         Assert.Equal(4, enemy.Statuses.GetStacks(StatusType.Blight));
@@ -768,11 +765,11 @@ public sealed class ExpansionMechanicsTests
         Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(81))!;
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
 
-        var registry = new AbilityEffectRegistry();
+        var executor = new EffectExecutor();
         double hasteBefore = ally.Stats.Haste;
-        registry.ExecuteEffects(
-            [new EffectSpec("haste_and_mana_all_allies", Amount: 25, FluxScaling: 0.20, StatusStacks: 10)],
-            new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, null, null, IsAbilityEffect: true));
+        executor.Execute(
+            [TestSteps.HasteManaAndShieldAllAllies(haste: 0.2, mana: 25, shield: 10)],
+            new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, null, SourceHex: null, XValue: 0));
 
         Assert.Equal(Math.Round(hasteBefore + 0.20, 3), ally.Stats.Haste);
         Assert.Equal(25.0, ally.Mana);
@@ -781,9 +778,9 @@ public sealed class ExpansionMechanicsTests
         battle.AddConduit(3);
         BattlePolarity beforePol = battle.Polarity;
         int enemyHpBefore = enemy.CurrentHp;
-        registry.ExecuteEffects(
-            [new EffectSpec("conduit_surge_damage_all", Amount: 10, Radius: 2)],
-            new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, null, null, IsAbilityEffect: true));
+        executor.Execute(
+            [TestSteps.ConduitSurge(10, bonusPerConduit: 2)],
+            new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, null, SourceHex: null, XValue: 0));
 
         Assert.Equal(enemyHpBefore - 16, enemy.CurrentHp);
         Assert.NotEqual(beforePol, battle.Polarity);
@@ -797,27 +794,27 @@ public sealed class ExpansionMechanicsTests
         battle.ForgeConstruct(ForgeColossusDefId, 3, 10, 10);
         battle.ForgeConstruct(ForgeColossusDefId, 3, 10, 10);
 
-        var registry = new AbilityEffectRegistry();
+        var executor = new EffectExecutor();
         int allyShieldBefore = ally.Shield;
-        registry.ExecuteEffects(
-            [new EffectSpec("shield_all_allies_per_forge", Amount: 4, Radius: 3)],
-            new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, null, null, IsAbilityEffect: true));
+        executor.Execute(
+            [TestSteps.ShieldAllAlliesPerForge(4, bonusPerForge: 3)],
+            new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, null, SourceHex: null, XValue: 0));
         Assert.Equal(allyShieldBefore + 7, ally.Shield);
 
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         HexCoord farHex = battle.Grid.GetUnitPosition(enemy.Id)!.Value;
         HexCoord center = HexCoord.FromOffset(2, 2);
-        registry.ExecuteEffects(
-            [new EffectSpec("pull_all_enemies_to_center", Amount: 8, Range: 1, DamageType: DamageType.Kinetic)],
-            new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, null, center, IsAbilityEffect: true));
+        executor.Execute(
+            [TestSteps.PullEnemiesToCenter(8, distance: 1)],
+            new EffectContext(battle, battle.PlayerCommander, Faction.Player, null, center, SourceHex: null, XValue: 0));
         HexCoord afterHex = battle.Grid.GetUnitPosition(enemy.Id)!.Value;
         Assert.True(afterHex.DistanceTo(center) <= farHex.DistanceTo(center));
 
         int atkBefore = ally.Stats.Attack;
         double leechBefore = ally.Stats.Leech;
-        registry.ExecuteEffects(
-            [new EffectSpec("buff_target_crit_and_leech", Amount: 5, Radius: 4, Range: 15, FluxScaling: 0.10, StatusStacks: 8)],
-            new EffectExecutionContext(battle, battle.PlayerCommander, Faction.Player, ally, null, IsAbilityEffect: true));
+        executor.Execute(
+            [TestSteps.BuffAndShieldTargetAlly(new StatModifier { Attack = 5, Flux = 4, Haste = 0.1, Leech = 0.15 }, shield: 8)],
+            new EffectContext(battle, battle.PlayerCommander, Faction.Player, ally, null, SourceHex: null, XValue: 0));
         Assert.Equal(atkBefore + 5, ally.Stats.Attack);
         Assert.Equal(Math.Round(leechBefore + 0.15, 3), Math.Round(ally.Stats.Leech, 3));
     }

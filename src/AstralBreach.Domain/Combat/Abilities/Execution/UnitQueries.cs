@@ -1,0 +1,36 @@
+using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Combat.Abilities.Execution;
+
+/// <summary>Ways of picking living units on the board that several effect rules share.</summary>
+internal static class UnitQueries
+{
+    /// <summary>The faction's living units within radius hexes of center, in ID order.</summary>
+    public static List<Unit> WithinRadius(IBattleCombatContext battle, Faction faction, HexCoord center, int radius) =>
+    [
+        .. battle.GetAliveUnits(faction)
+            .Where(unit => battle.Grid.GetUnitPosition(unit.Id) is HexCoord position && center.DistanceTo(position) <= radius)
+            .OrderBy(unit => unit.Id),
+    ];
+
+    /// <summary>
+    /// The faction's living units, nearest center first. Ties, units off the board and every unit when there is
+    /// no center go by ID.
+    /// </summary>
+    public static List<Unit> NearestFirst(IBattleCombatContext battle, Faction faction, HexCoord? center) =>
+    [
+        .. battle.GetAliveUnits(faction)
+            .OrderBy(unit => center.HasValue && battle.Grid.GetUnitPosition(unit.Id) is HexCoord position
+                ? center.Value.DistanceTo(position)
+                : int.MaxValue)
+            .ThenBy(unit => unit.Id),
+    ];
+
+    /// <summary>The faction's living unit with the least health plus shield; ties go to the lower ID.</summary>
+    public static Unit? LowestHealth(IBattleCombatContext battle, Faction faction) =>
+        battle.GetAliveUnits(faction)
+            .OrderBy(unit => unit.CurrentHp + unit.Shield)
+            .ThenBy(unit => unit.Id)
+            .FirstOrDefault();
+}

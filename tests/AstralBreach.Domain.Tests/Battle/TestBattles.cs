@@ -1,5 +1,5 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
@@ -16,9 +16,9 @@ internal static class TestBattles
 
     /// <summary>
     /// A battle at <paramref name="breachDepth"/> against one enemy of an encounter of <paramref name="tier"/>, with
-    /// <paramref name="deck"/> to draw from.
+    /// <paramref name="deck"/> to draw from and the commander at <paramref name="commanderStartingHp"/>.
     /// </summary>
-    public static BattleAggregate AgainstOneEnemy(EncounterTier tier, IEnumerable<CardInstance> deck, int breachDepth)
+    public static BattleAggregate AgainstOneEnemy(EncounterTier tier, IEnumerable<CardInstance> deck, int breachDepth, int commanderStartingHp = 100)
     {
         var rng = new DeterministicRng(7UL);
         var units = new Dictionary<UnitDefId, UnitDefinition>
@@ -38,13 +38,13 @@ internal static class TestBattles
             new DeckAggregate(deck, rng),
             new SynchronousDomainEventBus(),
             rng,
-            new AbilityEffectRegistry(),
+            new EffectExecutor(),
             [],
             units,
             new Dictionary<AugmentDefId, TriggerDefinition>(),
             encounter,
             units[CommanderId],
-            commanderStartingHp: 100,
+            commanderStartingHp: commanderStartingHp,
             breachDepth: breachDepth);
     }
 

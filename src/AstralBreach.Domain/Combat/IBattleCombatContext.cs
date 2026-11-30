@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
@@ -29,13 +30,12 @@ public interface IBattleCombatContext
     double GrantMana(UnitId? sourceId, UnitId targetId, double amount);
     double DrainMana(UnitId? sourceId, UnitId targetId, double amount);
     void ApplyStatus(UnitId? sourceId, UnitId targetId, StatusType status, int stacks);
-    void BuffUnitStats(UnitId targetId, int bonusAttack = 0, int bonusFlux = 0, int bonusArmor = 0, double bonusHaste = 0.0, int bonusMaxHp = 0);
+    void BuffUnitStats(UnitId targetId, StatModifier modifier);
     bool PromoteUnit(UnitId unitId);
     int StripShield(UnitId targetId, int maxAmount = 0);
     void CleanseUnitStatuses(UnitId targetId);
     bool BlinkUnit(UnitId unitId, HexCoord destination);
     Unit? SummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor);
-    bool AttachAugment(UnitId targetUnitId, AugmentDefId augmentDefId);
     void AddPlayerEnergy(double amount);
     void BankPlayerEnergy(int amount);
     int DrawPlayerCards(int count);

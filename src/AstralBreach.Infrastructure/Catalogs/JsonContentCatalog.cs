@@ -4,6 +4,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
+using AstralBreach.Infrastructure.Catalogs.Effects;
 
 namespace AstralBreach.Infrastructure.Catalogs;
 
@@ -12,14 +13,6 @@ namespace AstralBreach.Infrastructure.Catalogs;
 /// </summary>
 public sealed class JsonContentCatalog : IContentCatalog
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNameCaseInsensitive = true,
-        ReadCommentHandling = JsonCommentHandling.Skip,
-        AllowTrailingCommas = true,
-        Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false) }
-    };
-
     private JsonContentCatalog(
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments,
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units,
@@ -85,7 +78,8 @@ public sealed class JsonContentCatalog : IContentCatalog
     public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) =>
         Cosmetics.TryGetValue(id, out HeroCosmeticDefinition? def) ? def : throw new KeyNotFoundException($"Unknown cosmetic '{id}'.");
 
-    public static JsonContentCatalog LoadFromDirectory(string dataDirectory)
+    /// <summary>Loads every content file; effect problems come back with the catalog for the content validator.</summary>
+    public static LoadedContent<JsonContentCatalog> LoadFromDirectory(string dataDirectory)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(dataDirectory);
         if (!Directory.Exists(dataDirectory))
@@ -93,45 +87,22 @@ public sealed class JsonContentCatalog : IContentCatalog
             throw new DirectoryNotFoundException($"Content data directory not found: {dataDirectory}");
         }
 
-        List<TriggerDto> augmentDtos = ReadJsonList<TriggerDto>(Path.Combine(dataDirectory, "augments.json"), dto => dto.Id);
-        List<UnitDto> unitDtos = ReadJsonList<UnitDto>(Path.Combine(dataDirectory, "units.json"), dto => dto.Id);
-        List<CardDto> cardDtos = ReadJsonList<CardDto>(Path.Combine(dataDirectory, "cards.json"), dto => dto.Id);
-        List<RelicDto> relicDtos = ReadJsonList<RelicDto>(Path.Combine(dataDirectory, "relics.json"), dto => dto.Id);
-        List<EncounterDto> encounterDtos = ReadJsonList<EncounterDto>(Path.Combine(dataDirectory, "encounters.json"), dto => dto.Id);
-        List<CommanderDto> commanderDtos = ReadJsonList<CommanderDto>(Path.Combine(dataDirectory, "commanders.json"), dto => dto.Id);
-        List<EnchantmentDto> enchantmentDtos = ReadJsonList<EnchantmentDto>(Path.Combine(dataDirectory, "enchantments.json"), dto => dto.Id);
-        List<AnomalyEventDto> eventDtos = ReadJsonList<AnomalyEventDto>(Path.Combine(dataDirectory, "events.json"), dto => dto.Id);
-        List<ItemDto> itemDtos = ReadJsonList<ItemDto>(Path.Combine(dataDirectory, "items.json"), dto => dto.Id);
-        string cosmeticsPath = Path.Combine(dataDirectory, "cosmetics.json");
+        List<TriggerDto> augmentDtos = ContentFiles.ReadList<TriggerDto>(Path.Combine(dataDirectory, ContentFiles.Augments), dto => dto.Id);
+        List<UnitDto> unitDtos = ContentFiles.ReadList<UnitDto>(Path.Combine(dataDirectory, ContentFiles.Units), dto => dto.Id);
+        List<CardDto> cardDtos = ContentFiles.ReadList<CardDto>(Path.Combine(dataDirectory, ContentFiles.Cards), dto => dto.Id);
+        List<RelicDto> relicDtos = ContentFiles.ReadList<RelicDto>(Path.Combine(dataDirectory, ContentFiles.Relics), dto => dto.Id);
+        List<EncounterDto> encounterDtos = ContentFiles.ReadList<EncounterDto>(Path.Combine(dataDirectory, ContentFiles.Encounters), dto => dto.Id);
+        List<CommanderDto> commanderDtos = ContentFiles.ReadList<CommanderDto>(Path.Combine(dataDirectory, ContentFiles.Commanders), dto => dto.Id);
+        List<EnchantmentDto> enchantmentDtos = ContentFiles.ReadList<EnchantmentDto>(Path.Combine(dataDirectory, ContentFiles.Enchantments), dto => dto.Id);
+        List<AnomalyEventDto> eventDtos = ContentFiles.ReadList<AnomalyEventDto>(Path.Combine(dataDirectory, ContentFiles.Events), dto => dto.Id);
+        List<ItemDto> itemDtos = ContentFiles.ReadList<ItemDto>(Path.Combine(dataDirectory, ContentFiles.Items), dto => dto.Id);
+        string cosmeticsPath = Path.Combine(dataDirectory, ContentFiles.Cosmetics);
         List<CosmeticDto> cosmeticDtos = File.Exists(cosmeticsPath)
-            ? ReadJsonList<CosmeticDto>(cosmeticsPath, dto => dto.Id)
+            ? ContentFiles.ReadList<CosmeticDto>(cosmeticsPath, dto => dto.Id)
             : [];
 
-        var augments = new Dictionary<AugmentDefId, TriggerDefinition>();
-        foreach (TriggerDto dto in augmentDtos)
-        {
-            var id = new AugmentDefId(dto.Id);
-            augments[id] = new TriggerDefinition(
-                Id: id,
-                Name: dto.Name,
-                Description: dto.Description,
-                EventKind: dto.EventKind ?? string.Empty,
-                Priority: dto.Priority,
-                OwnerOnly: dto.OwnerOnly,
-                AlliedOnly: dto.AlliedOnly,
-                Effects: MapEffects(dto.Effects),
-                SlotCategory: string.IsNullOrWhiteSpace(dto.SlotCategory) ? "Augment" : dto.SlotCategory,
-                BonusMaxHp: dto.BonusMaxHp,
-                BonusAttack: dto.BonusAttack,
-                BonusFlux: dto.BonusFlux,
-                BonusArmor: dto.BonusArmor,
-                BonusHaste: dto.BonusHaste,
-                BonusLeech: dto.BonusLeech,
-                BonusRange: dto.BonusRange,
-                BonusThorns: dto.BonusThorns,
-                GrantShieldOnAttach: dto.GrantShieldOnAttach,
-                PromotesTargetOnAttach: dto.PromotesTargetOnAttach);
-        }
+        var effects = new EffectJsonReader();
+        Dictionary<AugmentDefId, TriggerDefinition> augments = MapAugments(augmentDtos, effects);
 
         var units = new Dictionary<UnitDefId, UnitDefinition>();
         foreach (UnitDto dto in unitDtos)
@@ -153,13 +124,9 @@ public sealed class JsonContentCatalog : IContentCatalog
                 }
             }
 
-            AbilityDefinition? ability = dto.ActiveAbility is null
-                ? null
-                : new AbilityDefinition(
-                    Id: new AbilityDefId(dto.ActiveAbility.Id),
-                    Name: dto.ActiveAbility.Name,
-                    Description: dto.ActiveAbility.Description,
-                    Effects: MapEffects(dto.ActiveAbility.Effects));
+            string unitAt = ContentFiles.Owner(nameof(Units), dto.Id);
+            effects.ReportUnknownKeys(unitAt, dto.UnknownKeys);
+            AbilityDefinition? ability = MapAbility(dto.ActiveAbility, unitAt, effects);
 
             var stats = new UnitStats(
                 MaxHp: dto.BaseStats.MaxHp,
@@ -217,6 +184,8 @@ public sealed class JsonContentCatalog : IContentCatalog
                 throw new InvalidDataException($"Card '{dto.Id}' references unknown augment '{augmentId.Value}'.");
             }
 
+            string cardAt = ContentFiles.Owner(nameof(Cards), dto.Id);
+            effects.ReportUnknownKeys(cardAt, dto.UnknownKeys);
             var id = new CardDefId(dto.Id);
             cards[id] = new CardDefinition(
                 Id: id,
@@ -227,7 +196,7 @@ public sealed class JsonContentCatalog : IContentCatalog
                 TargetRule: dto.TargetRule,
                 DeployUnitDefId: deployUnitId,
                 AugmentDefId: augmentId,
-                OrderEffects: dto.OrderEffects is null ? null : MapEffects(dto.OrderEffects),
+                OrderEffects: effects.ReadOptionalSteps(dto.OrderEffects, $"{cardAt}.OrderEffects", minCount: 1),
                 FactionTag: string.IsNullOrWhiteSpace(dto.FactionTag) ? "neutral" : dto.FactionTag,
                 Rarity: dto.Rarity ?? CardRarity.Common,
                 IsXCost: dto.IsXCost,
@@ -452,62 +421,70 @@ public sealed class JsonContentCatalog : IContentCatalog
                 SourceHint: string.IsNullOrWhiteSpace(dto.SourceHint) ? "Elite & Boss Trophy Drop" : dto.SourceHint);
         }
 
-        return new JsonContentCatalog(augments, units, cards, relics, encounters, commanders, enchantments, anomalyEvents, items, cosmetics);
+        var catalog = new JsonContentCatalog(augments, units, cards, relics, encounters, commanders, enchantments, anomalyEvents, items, cosmetics);
+        return new LoadedContent<JsonContentCatalog>(catalog, effects.Problems, ContentFiles.BySection);
     }
 
-    private static List<T> ReadJsonList<T>(string path, Func<T, string> idOf)
+    private static AbilityDefinition? MapAbility(AbilityDto? dto, string unitAt, EffectJsonReader effects)
     {
-        if (!File.Exists(path))
+        if (dto is null)
         {
-            throw new FileNotFoundException($"Missing content file: {path}", path);
+            return null;
         }
 
-        string json = File.ReadAllText(path);
-        List<T> dtos = JsonSerializer.Deserialize<List<T>>(json, JsonOptions)
-            ?? throw new InvalidDataException($"Failed to deserialize JSON array in {path}.");
-
-        ContentFileIds.Check(path, dtos.Select(idOf));
-        return dtos;
+        string at = $"{unitAt}.ActiveAbility";
+        effects.ReportUnknownKeys(at, dto.UnknownKeys);
+        return new AbilityDefinition(
+            new AbilityDefId(dto.Id), dto.Name, dto.Description, effects.ReadSteps(dto.Effects, $"{at}.Effects", minCount: 1));
     }
 
-    private static List<EffectSpec> MapEffects(List<EffectDto>? dtos)
+    private static Dictionary<AugmentDefId, TriggerDefinition> MapAugments(List<TriggerDto> augmentDtos, EffectJsonReader effects)
     {
-        if (dtos is null || dtos.Count == 0)
+        var augments = new Dictionary<AugmentDefId, TriggerDefinition>();
+        foreach (TriggerDto dto in augmentDtos)
         {
-            return [];
+            string at = ContentFiles.Owner(nameof(Augments), dto.Id);
+            effects.ReportUnknownKeys(at, dto.UnknownKeys);
+            var id = new AugmentDefId(dto.Id);
+            augments[id] = new TriggerDefinition(
+                Id: id,
+                Name: dto.Name,
+                Description: dto.Description,
+                EventKind: dto.EventKind ?? string.Empty,
+                Priority: dto.Priority,
+                OwnerOnly: dto.OwnerOnly,
+                AlliedOnly: dto.AlliedOnly,
+                Effects: effects.ReadSteps(dto.Effects, $"{at}.Effects", minCount: 0),
+                SlotCategory: string.IsNullOrWhiteSpace(dto.SlotCategory) ? "Augment" : dto.SlotCategory,
+                BonusMaxHp: dto.BonusMaxHp,
+                BonusAttack: dto.BonusAttack,
+                BonusFlux: dto.BonusFlux,
+                BonusArmor: dto.BonusArmor,
+                BonusHaste: dto.BonusHaste,
+                BonusLeech: dto.BonusLeech,
+                BonusRange: dto.BonusRange,
+                BonusThorns: dto.BonusThorns,
+                GrantShieldOnAttach: dto.GrantShieldOnAttach,
+                PromotesTargetOnAttach: dto.PromotesTargetOnAttach);
         }
 
-        return dtos.Select(e => new EffectSpec(
-            EffectKey: e.EffectKey,
-            Amount: e.Amount,
-            FluxScaling: e.FluxScaling,
-            Radius: e.Radius,
-            Range: e.Range,
-            Status: e.Status,
-            StatusStacks: e.StatusStacks,
-            DamageType: e.DamageType ?? DamageType.Flux,
-            SummonUnitDefId: string.IsNullOrWhiteSpace(e.SummonUnitDefId) ? null : new UnitDefId(e.SummonUnitDefId),
-            AugmentDefId: string.IsNullOrWhiteSpace(e.AugmentDefId) ? null : new AugmentDefId(e.AugmentDefId)))
-            .ToList();
+        return augments;
     }
 
-    private sealed record EffectDto(
-        string EffectKey,
-        int Amount = 0,
-        double FluxScaling = 0.0,
-        int Radius = 0,
-        int Range = 0,
-        StatusType? Status = null,
-        int StatusStacks = 0,
-        DamageType? DamageType = null,
-        string? SummonUnitDefId = null,
-        string? AugmentDefId = null);
+    // Holds the keys an entry's JSON has that its DTO lacks, so each is reported: a misspelled key would otherwise
+    // load as if left out, such as an ability with no effects or a unit with no innate triggers. A missing effect
+    // list stays an undefined JsonElement for the same reason.
+    private abstract record KeyCheckedDto
+    {
+        [JsonExtensionData]
+        public Dictionary<string, JsonElement>? UnknownKeys { get; init; }
+    }
 
     private sealed record AbilityDto(
         string Id,
         string Name,
         string Description,
-        List<EffectDto> Effects);
+        [property: JsonConverter(typeof(EffectJsonConverter))] JsonElement Effects) : KeyCheckedDto;
 
     private sealed record TriggerDto(
         string Id,
@@ -517,7 +494,7 @@ public sealed class JsonContentCatalog : IContentCatalog
         TriggerPriority Priority = TriggerPriority.Augment,
         bool OwnerOnly = false,
         bool AlliedOnly = false,
-        List<EffectDto>? Effects = null,
+        [property: JsonConverter(typeof(EffectJsonConverter))] JsonElement Effects = default,
         string? SlotCategory = null,
         int BonusMaxHp = 0,
         int BonusAttack = 0,
@@ -528,7 +505,7 @@ public sealed class JsonContentCatalog : IContentCatalog
         int BonusRange = 0,
         int BonusThorns = 0,
         int GrantShieldOnAttach = 0,
-        bool PromotesTargetOnAttach = false);
+        bool PromotesTargetOnAttach = false) : KeyCheckedDto;
 
     private sealed record UnitStatsDto(
         int MaxHp,
@@ -552,14 +529,14 @@ public sealed class JsonContentCatalog : IContentCatalog
         TargetingPriority TargetingPriority,
         bool Reforming,
         UnitStatsDto BaseStats,
-        AbilityDto? ActiveAbility,
+        [property: JsonRequired] AbilityDto? ActiveAbility,
         List<string>? InnateTriggerIds,
         List<UnitTrait>? Traits = null,
         bool IsLegendaryHero = false,
         int CommandPhaseEnergyBonus = 0,
         string? Tier2UnlockTriggerId = null,
         string? Tier2BonusSummary = null,
-        string? Tier3BonusSummary = null);
+        string? Tier3BonusSummary = null) : KeyCheckedDto;
 
     private sealed record CardDto(
         string Id,
@@ -570,13 +547,13 @@ public sealed class JsonContentCatalog : IContentCatalog
         CardTargetRule TargetRule,
         string? DeployUnitDefId,
         string? AugmentDefId,
-        List<EffectDto>? OrderEffects,
+        [property: JsonConverter(typeof(EffectJsonConverter))] JsonElement OrderEffects,
         string? FactionTag = null,
         CardRarity? Rarity = null,
         bool IsXCost = false,
         bool ExhaustsOnPlay = false,
         int StarCost = 0,
-        int StarsGranted = 0);
+        int StarsGranted = 0) : KeyCheckedDto;
 
     private sealed record RelicPassiveModifiersDto(
         int BonusEnergyPerPhase = 0,

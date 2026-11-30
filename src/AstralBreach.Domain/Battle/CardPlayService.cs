@@ -1,6 +1,9 @@
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -11,9 +14,9 @@ namespace AstralBreach.Domain.Battle;
 /// </summary>
 public sealed class CardPlayService : ICardPlayService
 {
-    private readonly IAbilityEffectRegistry _effects;
+    private readonly IEffectExecutor _effects;
 
-    public CardPlayService(IAbilityEffectRegistry effects)
+    public CardPlayService(IEffectExecutor effects)
     {
         _effects = effects ?? throw new ArgumentNullException(nameof(effects));
     }
@@ -205,9 +208,7 @@ public sealed class CardPlayService : ICardPlayService
                     return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsLivingAlly);
                 }
 
-                if (targetUnit.IsCommander &&
-                    card.Definition.OrderEffects is not null &&
-                    card.Definition.OrderEffects.Any(e => string.Equals(e.EffectKey, "sacrifice_ally_for_burst", StringComparison.OrdinalIgnoreCase)))
+                if (targetUnit.IsCommander && SacrificesTarget(card.Definition))
                 {
                     return CardPlayOutcome.Fail(BattleCommandError.CannotSacrificeCommander);
                 }
@@ -250,39 +251,26 @@ public sealed class CardPlayService : ICardPlayService
                 break;
         }
 
-        if (card.Definition.OrderEffects is not null)
+        // The commander must survive paying the card's health cost.
+        if (card.Definition.CommanderHealthCost() >= battle.PlayerCommander.CurrentHp)
         {
-            int selfDamage = 0;
-            for (int i = 0; i < card.Definition.OrderEffects.Count; i++)
-            {
-                EffectSpec eff = card.Definition.OrderEffects[i];
-                if (string.Equals(eff.EffectKey, "damage_commander_self", StringComparison.OrdinalIgnoreCase) && eff.Amount > 0)
-                {
-                    selfDamage += eff.Amount;
-                }
-            }
-
-            if (selfDamage >= battle.PlayerCommander.CurrentHp)
-            {
-                return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
-            }
+            return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
         }
 
         SpendCardCosts(battle, cost, starCost);
 
-        if (card.Definition.OrderEffects is not null)
+        if (card.Definition.OrderEffects is IReadOnlyList<EffectStep> orderEffects)
         {
-            var ctx = new EffectExecutionContext(
+            var context = new EffectContext(
                 Battle: battle,
                 SourceUnit: battle.PlayerCommander,
                 SourceFaction: Faction.Player,
                 PrimaryTarget: targetUnit,
                 TargetHex: targetHex,
-                IsAbilityEffect: true,
                 SourceHex: card.Definition.TargetRule == CardTargetRule.AnyHex ? targetHex : null,
                 XValue: xValue);
 
-            _effects.ExecuteEffects(card.Definition.OrderEffects, ctx);
+            _effects.Execute(orderEffects, context);
         }
 
         battle.EventBus.Flush();
@@ -326,4 +314,7 @@ public sealed class CardPlayService : ICardPlayService
 
         return unit;
     }
+
+    // A card that sacrifices its target cannot be aimed at the commander.
+    private static bool SacrificesTarget(CardDefinition card) => card.OrderEffectParts().OfType<SacrificeAction>().Any();
 }

@@ -1,5 +1,5 @@
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -8,30 +8,46 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Application.Validation;
 
 /// <summary>
-/// Checks a loaded catalog before anything runs on it: every effect key has a handler, every trigger listens
-/// for a real event kind, and every ID reference resolves. All problems come back in one report so a single
-/// failed start lists everything that needs fixing.
+/// Checks a loaded catalog before anything runs on it: the source loaded cleanly, the effect executor has a rule
+/// for every kind of effect part, every trigger listens for a real event kind, and every ID reference resolves.
+/// All problems come back in one report so a single failed start lists everything that needs fixing.
 /// </summary>
 public sealed class ContentValidator
 {
-    private readonly IReadOnlySet<string> _registeredEffectKeys;
+    private readonly IReadOnlySet<Type> _supportedEffectKinds;
     private readonly IReadOnlySet<string> _knownEventKinds;
 
-    public ContentValidator(IReadOnlySet<string> registeredEffectKeys, IReadOnlySet<string> knownEventKinds)
+    public ContentValidator(IReadOnlySet<Type> supportedEffectKinds, IReadOnlySet<string> knownEventKinds)
     {
-        _registeredEffectKeys = registeredEffectKeys ?? throw new ArgumentNullException(nameof(registeredEffectKeys));
+        _supportedEffectKinds = supportedEffectKinds ?? throw new ArgumentNullException(nameof(supportedEffectKinds));
         _knownEventKinds = knownEventKinds ?? throw new ArgumentNullException(nameof(knownEventKinds));
     }
 
-    /// <summary>Validates against the effect handlers every battle is built with and every declared event kind.</summary>
+    /// <summary>Validates against the effect executor every battle is built with and every declared event kind.</summary>
     public static ContentValidator CreateDefault() =>
-        new(new AbilityEffectRegistry().RegisteredEffectKeys, DomainEventKinds.Discover());
+        new(new EffectExecutor().SupportedKinds, DomainEventKinds.Discover());
 
-    public ContentValidationReport Validate(IContentCatalog catalog)
+    /// <summary>
+    /// The catalog a load produced, once it validates clean. It is the one way to a loaded catalog, so nothing
+    /// runs on content with a problem.
+    /// </summary>
+    /// <exception cref="ContentValidationException">The content has problems; the message lists every one.</exception>
+    public TCatalog ValidCatalog<TCatalog>(LoadedContent<TCatalog> content)
+        where TCatalog : IContentCatalog
     {
-        ArgumentNullException.ThrowIfNull(catalog);
+        Validate(content).ThrowIfInvalid();
+        return content.Catalog;
+    }
 
-        var checks = new ContentChecks(catalog, _registeredEffectKeys, _knownEventKinds);
+    /// <summary>Validates what a load produced: its problems come first, then the checks on its catalog.</summary>
+    public ContentValidationReport Validate<TCatalog>(LoadedContent<TCatalog> content)
+        where TCatalog : IContentCatalog
+    {
+        ArgumentNullException.ThrowIfNull(content);
+
+        TCatalog catalog = content.Catalog;
+        var checks = new ContentChecks(catalog, content.Sources, _supportedEffectKinds, _knownEventKinds);
+        checks.Loaded(content.Problems);
         CheckCatalogKeys(catalog, checks);
         CheckAugments(catalog, checks);
         CheckUnits(catalog, checks);
@@ -61,7 +77,7 @@ public sealed class ContentValidator
     {
         foreach (TriggerDefinition augment in Ordered(catalog.Augments.Values, a => a.Id.Value))
         {
-            string at = Location(nameof(catalog.Augments), augment.Id.Value);
+            string at = checks.Owner(nameof(catalog.Augments), augment.Id.Value);
             checks.EventKind(at, augment);
             checks.Effects($"{at}.Effects", augment.Effects);
         }
@@ -71,7 +87,7 @@ public sealed class ContentValidator
     {
         foreach (UnitDefinition unit in Ordered(catalog.Units.Values, u => u.Id.Value))
         {
-            string at = Location(nameof(catalog.Units), unit.Id.Value);
+            string at = checks.Owner(nameof(catalog.Units), unit.Id.Value);
             if (unit.ActiveAbility is not null)
             {
                 checks.Effects($"{at}.ActiveAbility.Effects", unit.ActiveAbility.Effects);
@@ -91,7 +107,7 @@ public sealed class ContentValidator
     {
         foreach (CardDefinition card in Ordered(catalog.Cards.Values, c => c.Id.Value))
         {
-            string at = Location(nameof(catalog.Cards), card.Id.Value);
+            string at = checks.Owner(nameof(catalog.Cards), card.Id.Value);
             string deployAt = $"{at}.DeployUnitDefId";
             string augmentAt = $"{at}.AugmentDefId";
             checks.NotNegativeCost($"{at}.EnergyCost", card.EnergyCost);
@@ -117,7 +133,7 @@ public sealed class ContentValidator
                 checks.OptionalReference(augmentAt, card.AugmentDefId, catalog.Augments);
             }
 
-            checks.Effects($"{at}.OrderEffects", card.OrderEffects ?? []);
+            checks.OrderEffects($"{at}.OrderEffects", card);
         }
     }
 
@@ -125,7 +141,7 @@ public sealed class ContentValidator
     {
         foreach (RelicDefinition relic in Ordered(catalog.Relics.Values, r => r.Id.Value))
         {
-            string at = Location(nameof(catalog.Relics), relic.Id.Value);
+            string at = checks.Owner(nameof(catalog.Relics), relic.Id.Value);
             checks.OptionalReference($"{at}.Trigger", relic.Trigger?.Id, catalog.Augments);
         }
     }
@@ -134,7 +150,7 @@ public sealed class ContentValidator
     {
         foreach (EncounterDefinition encounter in Ordered(catalog.Encounters.Values, e => e.Id.Value))
         {
-            string at = Location(nameof(catalog.Encounters), encounter.Id.Value);
+            string at = checks.Owner(nameof(catalog.Encounters), encounter.Id.Value);
             for (int i = 0; i < encounter.Spawns.Count; i++)
             {
                 checks.Reference($"{at}.Spawns[{i}].UnitDefId", encounter.Spawns[i].UnitDefId, catalog.Units);
@@ -146,7 +162,7 @@ public sealed class ContentValidator
     {
         foreach (CommanderDefinition commander in Ordered(catalog.Commanders.Values, c => c.Id.Value))
         {
-            string at = Location(nameof(catalog.Commanders), commander.Id.Value);
+            string at = checks.Owner(nameof(catalog.Commanders), commander.Id.Value);
             checks.Reference($"{at}.UnitDefId", commander.UnitDefId, catalog.Units);
             checks.Reference($"{at}.StartingRelicId", commander.StartingRelicId, catalog.Relics);
             // A run's deck never drops below the minimum and restore refuses a save that does, so a smaller
@@ -163,13 +179,13 @@ public sealed class ContentValidator
     {
         foreach (CardEnchantmentDefinition enchantment in Ordered(catalog.Enchantments.Values, e => e.Id.Value))
         {
-            string at = Location(nameof(catalog.Enchantments), enchantment.Id.Value);
+            string at = checks.Owner(nameof(catalog.Enchantments), enchantment.Id.Value);
             checks.OptionalReference($"{at}.GrantedAugmentId", enchantment.GrantedAugmentId, catalog.Augments);
         }
 
         foreach (ItemDefinition item in Ordered(catalog.Items.Values, i => i.Id.Value))
         {
-            string at = Location(nameof(catalog.Items), item.Id.Value);
+            string at = checks.Owner(nameof(catalog.Items), item.Id.Value);
             checks.OptionalReference($"{at}.GrantedAugmentId", item.GrantedAugmentId, catalog.Augments);
         }
     }
@@ -177,6 +193,4 @@ public sealed class ContentValidator
     // Problems are reported in ID order so the report reads the same regardless of catalog insertion order.
     private static IEnumerable<T> Ordered<T>(IEnumerable<T> definitions, Func<T, string> idOf) =>
         definitions.OrderBy(idOf, StringComparer.Ordinal);
-
-    private static string Location(string section, string id) => $"{section}[{id}]";
 }

@@ -79,12 +79,27 @@ internal static class TestHelpers
 
     public static string ResolveDataDirectory() => Path.Combine(RepositoryRoot.Find(), "data");
 
-    public static JsonContentCatalog LoadRealCatalog()
+    /// <summary>Copies the content files to a new temporary directory a test may edit; the test deletes it.</summary>
+    public static string CopyDataDirectory()
     {
-        JsonContentCatalog catalog = JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory());
-        ContentValidator.CreateDefault().Validate(catalog).ThrowIfInvalid();
-        return catalog;
+        string source = ResolveDataDirectory();
+        string target = Path.Combine(Path.GetTempPath(), "astral-breach-data-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(target);
+        foreach (string file in Directory.GetFiles(source, "*.json"))
+        {
+            File.Copy(file, Path.Combine(target, Path.GetFileName(file)));
+        }
+
+        return target;
     }
+
+    /// <summary>The real content's catalog, which the validator has found clean.</summary>
+    public static JsonContentCatalog LoadRealCatalog() =>
+        ContentValidator.CreateDefault().ValidCatalog(JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()));
+
+    /// <summary>Where the loader reads each section of the real content from.</summary>
+    public static IReadOnlyDictionary<string, string> RealSources() =>
+        JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()).Sources;
 
     public static IReadOnlyList<CardDefId> BuildVaelisStarterDeck() =>
     [

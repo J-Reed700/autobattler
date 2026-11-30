@@ -35,7 +35,7 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | Namespace | Contents |
 |---|---|
 | `AstralBreach.Domain.Primitives` | Strongly typed IDs, `HexCoord`, shared enums (including `BattleModeKind`), the deterministic RNG, small value types |
-| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `EffectSpec`), and the Breach Depth difficulty presets |
+| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), and the Breach Depth difficulty presets |
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
 - The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`
@@ -73,7 +73,7 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 - `Events`: domain event records and the event bus.
 - `Spatial`: battlefield grid, pathfinding.
 - `Deck`: in-battle deck (`DeckAggregate`, `CardInstance`).
-- `Combat`: units, statuses, ability effects (`Combat.Abilities`, handlers in `Combat.Abilities.Effects`), traits, targeting/movement policies.
+- `Combat`: units, statuses, ability effects (`Combat.Abilities`: the effect executor, with one rule per kind of effect part in `Combat.Abilities.Execution`), traits, targeting/movement policies.
 - `Battle`: `BattleAggregate` and its collaborators, battle modes, the tick loop, sector enemy scaling (`Battle.Scaling`).
 - `Run`: `RunAggregate` and its collaborators, run phases and rooms, rewards, shop, map generation, and the offer
   pickers for cards, relics, items and cosmetics (`Run.Picking`).
@@ -94,11 +94,13 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   getting a dedicated property or `if` branch.
 - **Effects are composed.** An effect is a target selector plus an action plus scaling, with typed
   parameters per effect kind. No generic parameter bags whose fields mean different things to different handlers.
+  [CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) documents every kind and field, and how to add a kind.
 - **Events are matched by type.** Triggers and presentation code subscribe to event types. There are
   no string comparisons against event names.
 - **Content is validated at startup.** Every key and ID reference in `data/*.json` is checked when
   content loads. Unknown effect kinds, unknown event kinds, dangling references and duplicate IDs stop
-  startup with a complete error list.
+  startup with a complete error list. A load hands its catalog only to the validator, and
+  `ContentValidator.ValidCatalog` returns it once it is clean, so nothing runs on content with a problem.
 - **Saves are versioned DTOs.** Persistence writes a versioned envelope of Infrastructure DTOs. It never
   serializes Domain types directly. A save that can't be loaded is reported, never thrown at the player.
 - **Client: presenters and dumb views.** `GameApp` composes the object graph and routes screens by run
