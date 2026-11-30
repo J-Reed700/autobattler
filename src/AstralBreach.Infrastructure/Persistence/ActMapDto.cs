@@ -31,11 +31,13 @@ internal sealed class ActMapDto
     /// Rebuilds the Domain map. <see cref="ActMap"/> validates IDs and the boss node; edges are checked here
     /// because a dangling edge would otherwise only fail later, mid-run, when the player reaches it.
     /// </summary>
-    /// <exception cref="InvalidDataException">An edge points at a node that isn't in the map.</exception>
+    /// <exception cref="InvalidDataException">
+    /// The node list contains a null entry, or an edge points at a node that isn't in the map.
+    /// </exception>
     /// <exception cref="ArgumentException">The map violates an <see cref="ActMap"/> invariant.</exception>
     public ActMap ToDomain()
     {
-        List<MapNode> nodes = Nodes.Select(static dto => dto.ToDomain()).ToList();
+        List<MapNode> nodes = SaveDtoLists.ToDomain(Nodes, static dto => dto.ToDomain(), "map nodes");
         var knownIds = nodes.Select(static n => n.Id).ToHashSet();
         foreach (MapNode node in nodes)
         {

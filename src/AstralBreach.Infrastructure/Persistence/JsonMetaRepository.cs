@@ -1,6 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Meta;
-using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Persistence.MetaSaves;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
@@ -10,8 +10,8 @@ namespace AstralBreach.Infrastructure.Persistence;
 public sealed class JsonMetaRepository : IMetaRepository
 {
     /// <summary>
-    /// Bump whenever the envelope or the serialized profile changes shape. Unversioned (version 0) files are
-    /// upgraded by <see cref="LegacyMetaProfileUpgrade"/>; any other version is reported as Incompatible.
+    /// Bump whenever the envelope or the serialized profile changes shape. Files with any other version, or with
+    /// none, load as <see cref="SaveLoadStatus.Incompatible"/>.
     /// </summary>
     public const int CurrentSchemaVersion = 1;
 
@@ -24,7 +24,7 @@ public sealed class JsonMetaRepository : IMetaRepository
 
     public SaveLoadResult<MetaProfile> Load()
     {
-        SaveLoadResult<MetaSaveEnvelope> read = _file.Read(LegacyMetaProfileUpgrade.Upgrade);
+        SaveLoadResult<MetaSaveEnvelope> read = _file.Read<MetaSaveEnvelope>();
         if (!read.IsLoaded)
         {
             return read.AsFailure<MetaProfile>();
@@ -32,7 +32,7 @@ public sealed class JsonMetaRepository : IMetaRepository
 
         try
         {
-            return SaveLoadResult.Loaded(RestoreComparers(read.Value.Profile));
+            return SaveLoadResult.Loaded(read.Value.Profile.ToDomain());
         }
         catch (InvalidDataException ex)
         {
@@ -43,37 +43,8 @@ public sealed class JsonMetaRepository : IMetaRepository
     public void Save(MetaProfile profile)
     {
         ArgumentNullException.ThrowIfNull(profile);
-        _file.Write(new MetaSaveEnvelope { SchemaVersion = CurrentSchemaVersion, Profile = profile });
+        _file.Write(new MetaSaveEnvelope { SchemaVersion = CurrentSchemaVersion, Profile = MetaProfileDto.FromDomain(profile) });
     }
 
     public void PreserveUnreadableSave() => _file.MoveAside();
-
-    /// <summary>
-    /// JSON dictionaries deserialize with the default comparer; restore the comparers <see cref="MetaProfile.Empty"/>
-    /// uses so lookups behave the same before and after a reload (cosmetic slots are case-insensitive).
-    /// The serializer's null checks stop at members, so null collection elements are rejected here.
-    /// </summary>
-    /// <exception cref="InvalidDataException">The profile contains a null collection element.</exception>
-    private static MetaProfile RestoreComparers(MetaProfile loaded)
-    {
-        if (loaded.RecentRuns.Any(static entry => entry is null))
-        {
-            throw new InvalidDataException("Meta profile contains a null run history entry.");
-        }
-
-        var equippedByCommander = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
-        foreach ((string commanderKey, IReadOnlyDictionary<string, CosmeticDefId>? slotMap) in loaded.SafeEquippedCosmeticsByCommander)
-        {
-            equippedByCommander[commanderKey] = slotMap is null
-                ? throw new InvalidDataException($"Meta profile has null cosmetic slots for '{commanderKey}'.")
-                : new Dictionary<string, CosmeticDefId>(slotMap, StringComparer.OrdinalIgnoreCase);
-        }
-
-        return loaded with
-        {
-            HighestDepthByCommander = new Dictionary<string, int>(loaded.HighestDepthByCommander, StringComparer.Ordinal),
-            UnlockedCosmeticIds = loaded.SafeUnlockedCosmeticIds,
-            EquippedCosmeticsByCommander = equippedByCommander
-        };
-    }
 }

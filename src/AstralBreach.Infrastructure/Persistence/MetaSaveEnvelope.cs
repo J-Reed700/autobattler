@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using AstralBreach.Domain.Meta;
+using AstralBreach.Infrastructure.Persistence.MetaSaves;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
@@ -11,5 +11,5 @@ internal sealed class MetaSaveEnvelope
     [JsonPropertyName(VersionedSaveFile.SchemaVersionPropertyName)]
     public required int SchemaVersion { get; init; }
 
-    public required MetaProfile Profile { get; init; }
+    public required MetaProfileDto Profile { get; init; }
 }
