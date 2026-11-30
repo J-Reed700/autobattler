@@ -1,7 +1,7 @@
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -80,7 +80,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
             : _battle.GetCommander(_ownerFaction);
 
         // Preserve dying unit's last hex position so on-death AoE augments (e.g. Volatile Reactor) fire centered on the corpse.
-        Spatial.HexCoord? sourceHex = domainEvent is UnitDiedEvent died && _ownerUnitId.HasValue && died.UnitId == _ownerUnitId.Value
+        HexCoord? sourceHex = domainEvent is UnitDiedEvent died && _ownerUnitId.HasValue && died.UnitId == _ownerUnitId.Value
             ? died.LastPosition
             : source is not null ? _battle.Grid.GetUnitPosition(source.Id) : null;
 

@@ -1,16 +1,7 @@
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
-
-public interface IActMapGenerator
-{
-    ActMap Generate(
-        int actNumber,
-        ulong seed,
-        IReadOnlyList<EncounterDefinition> encounters,
-        IReadOnlyList<AnomalyEventDefinition> events);
-}
 
 /// <summary>
 /// Deterministic Slay-the-Spire-inspired 6-path random-walk Act Star-Chart generator producing a

@@ -1,163 +1,79 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
 /// <summary>
-/// JSON file persistence adapter for MetaProfile supporting atomic writes and strongly-typed ID round-trips.
+/// JSON file adapter for <see cref="IMetaRepository"/>. Writes a versioned envelope holding the meta profile.
 /// </summary>
 public sealed class JsonMetaRepository : IMetaRepository
 {
-    private static readonly JsonSerializerOptions JsonOptions = CreateJsonOptions();
+    /// <summary>
+    /// Bump whenever the envelope or the serialized profile changes shape. Unversioned (version 0) files are
+    /// upgraded by <see cref="LegacyMetaProfileUpgrade"/>; any other version is reported as Incompatible.
+    /// </summary>
+    public const int CurrentSchemaVersion = 1;
 
-    private readonly string _metaFilePath;
+    private readonly VersionedSaveFile _file;
 
     public JsonMetaRepository(string metaFilePath)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(metaFilePath);
-        _metaFilePath = Path.GetFullPath(metaFilePath);
+        _file = new VersionedSaveFile(metaFilePath, CurrentSchemaVersion);
     }
 
-    public MetaProfile Load()
+    public SaveLoadResult<MetaProfile> Load()
     {
-        if (!File.Exists(_metaFilePath))
+        SaveLoadResult<MetaSaveEnvelope> read = _file.Read(LegacyMetaProfileUpgrade.Upgrade);
+        if (!read.IsLoaded)
         {
-            return MetaProfile.Empty;
+            return read.AsFailure<MetaProfile>();
         }
 
         try
         {
-            string json = File.ReadAllText(_metaFilePath);
-            if (string.IsNullOrWhiteSpace(json))
-            {
-                return MetaProfile.Empty;
-            }
-
-            MetaProfile? loaded = JsonSerializer.Deserialize<MetaProfile>(json, JsonOptions);
-            if (loaded is null)
-            {
-                return MetaProfile.Empty;
-            }
-
-            IReadOnlyDictionary<string, int> byCommander = loaded.HighestDepthByCommander is not null
-                ? new Dictionary<string, int>(loaded.HighestDepthByCommander, StringComparer.Ordinal)
-                : new Dictionary<string, int>(StringComparer.Ordinal);
-            IReadOnlyList<RunHistoryEntry> recentRuns = loaded.RecentRuns ?? [];
-            IReadOnlyList<CosmeticDefId> unlockedCosmetics = loaded.UnlockedCosmeticIds ?? [];
-            var equippedByCommander = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
-            if (loaded.EquippedCosmeticsByCommander is not null)
-            {
-                foreach ((string cmdKey, IReadOnlyDictionary<string, CosmeticDefId> slotMap) in loaded.EquippedCosmeticsByCommander)
-                {
-                    if (slotMap is not null)
-                    {
-                        equippedByCommander[cmdKey] = new Dictionary<string, CosmeticDefId>(slotMap, StringComparer.OrdinalIgnoreCase);
-                    }
-                }
-            }
-
-            return loaded with
-            {
-                HighestDepthByCommander = byCommander,
-                RecentRuns = recentRuns,
-                UnlockedCosmeticIds = unlockedCosmetics,
-                EquippedCosmeticsByCommander = equippedByCommander
-            };
+            return SaveLoadResult.Loaded(RestoreComparers(read.Value.Profile));
         }
-        catch (IOException)
+        catch (InvalidDataException ex)
         {
-            return MetaProfile.Empty;
-        }
-        catch (UnauthorizedAccessException)
-        {
-            return MetaProfile.Empty;
-        }
-        catch (JsonException)
-        {
-            return MetaProfile.Empty;
+            return SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Corrupt, ex.Message);
         }
     }
 
     public void Save(MetaProfile profile)
     {
         ArgumentNullException.ThrowIfNull(profile);
-
-        string? directory = Path.GetDirectoryName(_metaFilePath);
-        if (!string.IsNullOrWhiteSpace(directory))
-        {
-            Directory.CreateDirectory(directory);
-        }
-
-        string tempPath = $"{_metaFilePath}.{Guid.NewGuid():N}.tmp";
-        try
-        {
-            string json = JsonSerializer.Serialize(profile, JsonOptions);
-            File.WriteAllText(tempPath, json);
-            File.Move(tempPath, _metaFilePath, overwrite: true);
-        }
-        finally
-        {
-            if (File.Exists(tempPath))
-            {
-                File.Delete(tempPath);
-            }
-        }
+        _file.Write(new MetaSaveEnvelope { SchemaVersion = CurrentSchemaVersion, Profile = profile });
     }
 
-    private static JsonSerializerOptions CreateJsonOptions() => new()
-    {
-        WriteIndented = true,
-        PropertyNameCaseInsensitive = true,
-        Converters =
-        {
-            new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
-            new IntIdConverter<MapNodeId>(static v => new MapNodeId(v), static id => id.Value),
-            new StringIdConverter<CardDefId>(static v => new CardDefId(v), static id => id.Value),
-            new StringIdConverter<RelicDefId>(static v => new RelicDefId(v), static id => id.Value),
-            new StringIdConverter<EnchantmentDefId>(static v => new EnchantmentDefId(v), static id => id.Value),
-            new StringIdConverter<CommanderDefId>(static v => new CommanderDefId(v), static id => id.Value),
-            new StringIdConverter<AnomalyEventDefId>(static v => new AnomalyEventDefId(v), static id => id.Value),
-            new StringIdConverter<ItemDefId>(static v => new ItemDefId(v), static id => id.Value),
-            new StringIdConverter<CosmeticDefId>(static v => new CosmeticDefId(v), static id => id.Value)
-        }
-    };
+    public void PreserveUnreadableSave() => _file.MoveAside();
 
-    private sealed class IntIdConverter<T>(Func<int, T> factory, Func<T, int> selector) : JsonConverter<T>
-        where T : struct
+    /// <summary>
+    /// JSON dictionaries deserialize with the default comparer; restore the comparers <see cref="MetaProfile.Empty"/>
+    /// uses so lookups behave the same before and after a reload (cosmetic slots are case-insensitive).
+    /// The serializer's null checks stop at members, so null collection elements are rejected here.
+    /// </summary>
+    /// <exception cref="InvalidDataException">The profile contains a null collection element.</exception>
+    private static MetaProfile RestoreComparers(MetaProfile loaded)
     {
-        public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        if (loaded.RecentRuns.Any(static entry => entry is null))
         {
-            if (reader.TokenType != JsonTokenType.Number || !reader.TryGetInt32(out int value))
-            {
-                throw new JsonException($"Expected integer token for {typeof(T).Name}.");
-            }
-
-            return factory(value);
+            throw new InvalidDataException("Meta profile contains a null run history entry.");
         }
 
-        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
-            writer.WriteNumberValue(selector(value));
-    }
-
-    private sealed class StringIdConverter<T>(Func<string, T> factory, Func<T, string> selector) : JsonConverter<T>
-        where T : struct
-    {
-        public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        var equippedByCommander = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
+        foreach ((string commanderKey, IReadOnlyDictionary<string, CosmeticDefId>? slotMap) in loaded.SafeEquippedCosmeticsByCommander)
         {
-            if (reader.TokenType != JsonTokenType.String)
-            {
-                throw new JsonException($"Expected string token for {typeof(T).Name}.");
-            }
-
-            string value = reader.GetString()
-                ?? throw new JsonException($"Unexpected null string for {typeof(T).Name}.");
-            return factory(value);
+            equippedByCommander[commanderKey] = slotMap is null
+                ? throw new InvalidDataException($"Meta profile has null cosmetic slots for '{commanderKey}'.")
+                : new Dictionary<string, CosmeticDefId>(slotMap, StringComparer.OrdinalIgnoreCase);
         }
 
-        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
-            writer.WriteStringValue(selector(value));
+        return loaded with
+        {
+            HighestDepthByCommander = new Dictionary<string, int>(loaded.HighestDepthByCommander, StringComparer.Ordinal),
+            UnlockedCosmeticIds = loaded.SafeUnlockedCosmeticIds,
+            EquippedCosmeticsByCommander = equippedByCommander
+        };
     }
 }

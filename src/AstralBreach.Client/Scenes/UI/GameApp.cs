@@ -1,9 +1,10 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Validation;
+using AstralBreach.Client.Diagnostics;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
@@ -46,6 +47,7 @@ public sealed partial class GameApp : Control
 
         string dataDir = ResolveDataDirectory();
         _catalog = JsonContentCatalog.LoadFromDirectory(dataDir);
+        ContentValidator.CreateDefault().Validate(_catalog).ThrowIfInvalid();
         _battleFactory = new BattleFactory(_catalog);
 
         string savePath = ProjectSettings.GlobalizePath("user://astral_breach_run_save.json");
@@ -53,13 +55,21 @@ public sealed partial class GameApp : Control
 
         string metaPath = ProjectSettings.GlobalizePath("user://astral_breach_meta_profile.json");
         _metaRepository = new JsonMetaRepository(metaPath);
-        _metaProfile = _metaRepository.Load();
+        SaveLoadResult<MetaProfile> meta = _metaRepository.Load();
+        if (meta.IsUnusable)
+        {
+            GD.PushWarning($"Meta profile unusable ({meta.Status}), moved aside and starting fresh: {meta.Diagnostic}");
+            _metaRepository.PreserveUnreadableSave();
+        }
+
+        _metaProfile = meta.Value ?? MetaProfile.Empty;
 
         _sfx = new SfxManager { Name = "SfxManager" };
         AddChild(_sfx);
 
         BuildScreens();
         ShowTitleScreen();
+        SmokeTestDriver.AttachIfRequested(this, () => _runSession);
     }
 
     private void BuildScreens()
@@ -325,8 +335,19 @@ public sealed partial class GameApp : Control
     private void ShowTitleScreen()
     {
         HideAllPrimaryScreens();
-        _titleScreen.Configure(_catalog, _runRepository.HasSavedRun(), _metaProfile);
+        _titleScreen.Configure(_catalog, HasLoadableSavedRun(), _metaProfile);
         _titleScreen.Visible = true;
+    }
+
+    private bool HasLoadableSavedRun()
+    {
+        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _runRepository);
+        if (inspection.IsUnusable)
+        {
+            GD.PushWarning($"Saved run can't be continued ({inspection.Status}): {inspection.Diagnostic}");
+        }
+
+        return inspection.IsLoaded;
     }
 
     private void OnStartNewRun(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
@@ -346,14 +367,16 @@ public sealed partial class GameApp : Control
     private void OnContinueRun()
     {
         _sfx.PlayUiClick();
-        RunSession? loaded = RunSession.LoadSavedRun(_catalog, _battleFactory, _runRepository);
-        if (loaded is null)
+        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, _runRepository);
+        if (!resume.IsLoaded)
         {
-            ShowTitleScreen();
+            // Only reachable if the file changed since the title screen inspected it; stay there with Continue disabled.
+            GD.PushWarning($"Saved run could not be continued ({resume.Status}): {resume.Diagnostic}");
+            _titleScreen.Configure(_catalog, hasSavedRun: false, _metaProfile);
             return;
         }
 
-        _runSession = loaded;
+        _runSession = resume.Value;
         SyncCurrentPhaseScreen();
     }
 

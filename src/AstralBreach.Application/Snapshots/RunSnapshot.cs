@@ -1,24 +1,8 @@
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Snapshots;
-
-public sealed record RunCardSnapshot(
-    int RunCardId,
-    CardDefId CardDefId,
-    string Name,
-    string Description,
-    CardType CardType,
-    int EffectiveCost,
-    int UpgradeLevel,
-    EnchantmentDefId? EnchantmentId,
-    string? EnchantmentName,
-    string? EnchantmentDescription,
-    IReadOnlyList<ItemDefId>? EquippedItemIds = null,
-    CardRarity Rarity = CardRarity.Common,
-    bool IsXCost = false);
 
 public sealed record RunSnapshot(
     string RunId,

@@ -1,7 +1,9 @@
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
@@ -266,5 +268,30 @@ public sealed class AbilityEffectTests
         Assert.False(enemy1.IsAlive);
         Assert.Equal(1.0, ctx.EnergyAdded, precision: 6);
         Assert.Equal(1, ctx.CardsDrawn);
+    }
+
+    [Fact]
+    public void ExecutingAnUnknownEffectKeyThrowsNamingTheKey()
+    {
+        var ctx = new MiniCombatContext();
+        Unit caster = ctx.AddUnit(1, Faction.Player, HexCoord.FromOffset(1, 2));
+        var registry = new AbilityEffectRegistry();
+
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => registry.ExecuteEffects(
+            [new EffectSpec("not_a_real_effect", Amount: 5)],
+            new EffectExecutionContext(ctx, caster, Faction.Player, null, null, true)));
+
+        Assert.Contains("'not_a_real_effect'", error.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void RegisteredEffectKeysMatchHandlerKeysIgnoringCase()
+    {
+        var registry = new AbilityEffectRegistry([new GrantEnergyPlayerEffect(), new DrawCardsPlayerEffect()]);
+
+        Assert.Equal(2, registry.RegisteredEffectKeys.Count);
+        Assert.Contains("grant_energy_player", registry.RegisteredEffectKeys);
+        Assert.Contains("DRAW_CARDS_PLAYER", registry.RegisteredEffectKeys);
+        Assert.DoesNotContain("gain_energy_player", registry.RegisteredEffectKeys);
     }
 }

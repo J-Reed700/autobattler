@@ -1,8 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using Godot;
@@ -574,4 +573,10 @@ public sealed partial class ReliquaryVaultView : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses the salvage cache's extract button.</summary>
+    internal void SmokeClaimSalvageCache() => ClaimSalvageCacheRequested?.Invoke();
 }

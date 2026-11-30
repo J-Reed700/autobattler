@@ -1,8 +1,8 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Battle.Scaling;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using Godot;
@@ -810,7 +810,7 @@ public sealed partial class ActMapScreen : Control
 
         if (node.Modifier != SectorModifier.None)
         {
-            SectorModifierInfo modInfo = SectorScalingPolicy.GetModifierInfo(node.Modifier);
+            SectorModifierInfo modInfo = SectorModifierInfo.For(node.Modifier);
             Color modColor = GetModifierAccentColor(node.Modifier);
             PanelContainer modBadge = AstralUiKit.CreateBadge(modInfo.Title, modColor, 10);
             modBadge.MouseFilter = MouseFilterEnum.Ignore;
@@ -924,7 +924,7 @@ public sealed partial class ActMapScreen : Control
             return ".";
         }
 
-        SectorModifierInfo modInfo = SectorScalingPolicy.GetModifierInfo(modifier);
+        SectorModifierInfo modInfo = SectorModifierInfo.For(modifier);
         return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {modInfo.RewardBonus}";
     }
 
@@ -1023,6 +1023,21 @@ public sealed partial class ActMapScreen : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Clicks the star-chart node <paramref name="nodeId"/>.</summary>
+    internal void SmokeSelectNode(MapNodeId nodeId) => OnCanvasNodeClicked(nodeId);
+
+    /// <summary>Presses the MODE pill.</summary>
+    internal void SmokeToggleMode() => ToggleModeRequested?.Invoke();
+
+    /// <summary>Presses DECK.</summary>
+    internal void SmokeOpenDeck() => ViewDeckRequested?.Invoke();
+
+    /// <summary>Presses MENU (save and return to title).</summary>
+    internal void SmokeSaveAndReturnToTitle() => SaveAndReturnToTitleRequested?.Invoke();
 
     /// <summary>
     /// Custom-drawn interactive 12-floor left-to-right tactical orbital navigation table.
@@ -1791,7 +1806,7 @@ public sealed partial class ActMapScreen : Control
             {
                 string typeLabel = FormatNodeType(node.NodeType);
                 string modShortTag = hasModifier
-                    ? SectorScalingPolicy.GetModifierInfo(node.Modifier).ShortTag
+                    ? SectorModifierInfo.For(node.Modifier).ShortTag
                     : string.Empty;
                 string caption = string.IsNullOrEmpty(modShortTag)
                     ? typeLabel

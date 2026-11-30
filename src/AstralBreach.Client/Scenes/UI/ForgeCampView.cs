@@ -1,9 +1,8 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -989,4 +988,10 @@ public sealed partial class ForgeCampView : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses REPAIR HULL.</summary>
+    internal void SmokeRest() => RestRequested?.Invoke();
 }

@@ -3,9 +3,9 @@
     <TargetFramework>net11.0</TargetFramework>
     <EnableDynamicLoading>true</EnableDynamicLoading>
     <RootNamespace>AstralBreach.Client</RootNamespace>
-    <!-- Godot's partial Node classes trigger benign CA design rules; keep Domain/Application/Tests strict -->
+    <!-- Godot's partial Node classes trigger benign CA design rules, so the CA analyzers are off here.
+         Compiler warnings and the .editorconfig code-style rules still fail the build, as everywhere else. -->
     <AnalysisLevel>none</AnalysisLevel>
-    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
   </PropertyGroup>
 
   <ItemGroup>

@@ -5,14 +5,8 @@ using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Battle;
-
-public interface ICombatTickService
-{
-    void StepTick(BattleAggregate battle);
-}
 
 /// <summary>
 /// Executes one deterministic fixed-timestep (20Hz / 50ms) combat tick across all units.

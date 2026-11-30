@@ -1,9 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using Godot;
@@ -170,11 +168,7 @@ public sealed partial class VoidMarketView : Control
         Button leaveBtn = AstralUiKit.CreateSecondaryButton("LEAVE MARKET", minHeight: 40f, fontSize: 13);
         leaveBtn.CustomMinimumSize = new Vector2(168f, 40f);
         leaveBtn.SizeFlagsVertical = SizeFlags.ShrinkCenter;
-        leaveBtn.Pressed += () =>
-        {
-            _purgePickerOpen = false;
-            LeaveShopRequested?.Invoke();
-        };
+        leaveBtn.Pressed += OnLeavePressed;
         headerRow.AddChild(leaveBtn);
 
         // Body Container
@@ -890,6 +884,12 @@ public sealed partial class VoidMarketView : Control
         }
     }
 
+    private void OnLeavePressed()
+    {
+        _purgePickerOpen = false;
+        LeaveShopRequested?.Invoke();
+    }
+
     private static void ClearChildren(Node container)
     {
         foreach (Node child in container.GetChildren())
@@ -898,4 +898,10 @@ public sealed partial class VoidMarketView : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses LEAVE MARKET.</summary>
+    internal void SmokeLeave() => OnLeavePressed();
 }

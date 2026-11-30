@@ -5,14 +5,11 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Spatial;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -917,7 +914,7 @@ public sealed partial class BattleScreen : Control
         bool hasThreatScale = snap.EnemyHpBonusPercent > 0 || snap.EnemyDamageBonusPercent > 0;
         if (hasSectorMod || hasThreatScale)
         {
-            SectorModifierInfo modInfo = SectorScalingPolicy.GetModifierInfo(snap.SectorModifier);
+            SectorModifierInfo modInfo = SectorModifierInfo.For(snap.SectorModifier);
             bool isApex = snap.SectorModifier == SectorModifier.Overclocked;
             Color modColor = isApex
                 ? AstralPalette.EnemyAccent
@@ -2318,16 +2315,20 @@ public sealed partial class BattleScreen : Control
             : AstralUiKit.CreateSecondaryButton("SKIP CARD & RETURN TO STAR-CHART", minHeight: 40f, fontSize: 12);
         proceedBtn.CustomMinimumSize = new Vector2(300, 40);
         proceedBtn.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
-        proceedBtn.Pressed += () =>
-        {
-            _sfx?.PlayUiClick();
-            _runSession.FinishReward();
-            _modalOverlay.Visible = false;
-            ReturnToMapRequested?.Invoke();
-        };
+        proceedBtn.Pressed += OnRewardProceedPressed;
         _modalContent.AddChild(proceedBtn);
 
         _modalOverlay.Visible = true;
+    }
+
+    private void OnRewardProceedPressed()
+    {
+        RunSession runSession = _runSession
+            ?? throw new InvalidOperationException("The reward modal is open without a bound run session.");
+        _sfx?.PlayUiClick();
+        runSession.FinishReward();
+        _modalOverlay.Visible = false;
+        ReturnToMapRequested?.Invoke();
     }
 
     private static PanelContainer BuildSpoilChoiceCard(
@@ -2630,5 +2631,37 @@ public sealed partial class BattleScreen : Control
         }
 
         return false;
+    }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>True while the BREACH SPOILS reward modal is showing.</summary>
+    internal bool SmokeRewardModalOpen => _modalOverlay.Visible;
+
+    /// <summary>Clicks <paramref name="card"/> in the hand.</summary>
+    internal void SmokeClickCard(CardSnapshot card) => OnCardClicked(card);
+
+    /// <summary>Whether <paramref name="card"/> is the hand card currently selected for targeting.</summary>
+    internal bool SmokeIsCardSelected(CardSnapshot card) => _selectedCard?.InstanceId == card.InstanceId;
+
+    /// <summary>Clicks the board hex <paramref name="hex"/>.</summary>
+    internal void SmokeClickHex(HexCoord hex) => OnHexClicked(hex);
+
+    /// <summary>Right-click / Esc: drops any card selection, commander step or picked-up unit.</summary>
+    internal void SmokeCancelSelection() => ClearSelection();
+
+    /// <summary>Presses START CLASH.</summary>
+    internal void SmokeStartClash() => OnClashPressed();
+
+    /// <summary>Presses the reward modal's continue / skip button; throws when the modal is not showing.</summary>
+    internal void SmokeFinishReward()
+    {
+        if (!_modalOverlay.Visible)
+        {
+            throw new InvalidOperationException("The reward modal is not showing.");
+        }
+
+        OnRewardProceedPressed();
     }
 }

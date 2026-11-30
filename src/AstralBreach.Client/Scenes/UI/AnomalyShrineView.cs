@@ -1,7 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Content;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -411,4 +411,10 @@ public sealed partial class AnomalyShrineView : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses CHOOSE on the choice at <paramref name="choiceIndex"/>.</summary>
+    internal void SmokeChoose(int choiceIndex) => ChoiceSelected?.Invoke(choiceIndex);
 }

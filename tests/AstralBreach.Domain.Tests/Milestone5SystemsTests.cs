@@ -1,14 +1,13 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Items;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
@@ -983,6 +982,7 @@ public sealed class Milestone5SystemsTests
 
         // Keep Commander out of attack range so only chrono units attack.
         Unit attacker = battle.GetUnit(u1)!;
+        RecordingEventListener recorded = RecordingEventListener.AttachTo(battle.EventBus);
         battle.BeginClashPulse();
 
         CombatTickService tickService = CreateTickService();
@@ -990,7 +990,7 @@ public sealed class Milestone5SystemsTests
         for (int t = 1; t <= 15; t++)
         {
             tickService.StepTick(battle);
-            if (battle.EventBus.EventHistory.OfType<AttackExecutedEvent>().Any(e => e.AttackerId == u1))
+            if (recorded.Events.OfType<AttackExecutedEvent>().Any(e => e.AttackerId == u1))
             {
                 firstAttackTick = t;
                 break;
@@ -1008,7 +1008,7 @@ public sealed class Milestone5SystemsTests
             tickService.StepTick(battle);
         }
 
-        int attackCount = battle.EventBus.EventHistory.OfType<AttackExecutedEvent>().Count(e => e.AttackerId == u1);
+        int attackCount = recorded.Events.OfType<AttackExecutedEvent>().Count(e => e.AttackerId == u1);
         Assert.Equal(2, attackCount);
         Assert.True(battle.GetUnit(u2)!.IsAlive);
     }
@@ -1139,7 +1139,7 @@ public sealed class Milestone5SystemsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("deal_flux_damage", Amount: 10)],
+            OrderEffects: [new EffectSpec("damage_target", Amount: 10)],
             ExhaustsOnPlay: true);
         var normalOrderDef = new CardDefinition(
             new CardDefId("c_normal_order"),
@@ -1148,7 +1148,7 @@ public sealed class Milestone5SystemsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("deal_flux_damage", Amount: 5)]);
+            OrderEffects: [new EffectSpec("damage_target", Amount: 5)]);
 
         var exhaustingCard = new CardInstance(new CardInstanceId(1), exhaustingOrderDef);
         var normalCard = new CardInstance(new CardInstanceId(2), normalOrderDef);

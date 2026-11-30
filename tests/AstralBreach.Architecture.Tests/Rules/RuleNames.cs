@@ -1,0 +1,32 @@
+using System.Collections.Frozen;
+
+namespace AstralBreach.Architecture.Tests.Rules;
+
+/// <summary>Rule identifiers; the first column of every baseline key.</summary>
+internal static class RuleNames
+{
+    public const string FileLength = "FileLength";
+    public const string TypesPerFile = "TypesPerFile";
+    public const string MethodLength = "MethodLength";
+    public const string Complexity = "Complexity";
+    public const string ParameterCount = "ParameterCount";
+    public const string StaticMutableState = "StaticMutableState";
+    public const string LayerIo = "LayerIo";
+    public const string ClientDependency = "ClientDependency";
+    public const string DomainNamespaceCycle = "DomainNamespaceCycle";
+    public const string DomainModuleOrder = "DomainModuleOrder";
+    public const string ApplicationApi = "ApplicationApi";
+
+    public static IReadOnlyList<string> All { get; } =
+    [
+        FileLength, TypesPerFile, MethodLength, Complexity, ParameterCount, StaticMutableState, LayerIo,
+        ClientDependency, DomainNamespaceCycle, DomainModuleOrder, ApplicationApi,
+    ];
+
+    /// <summary>
+    /// Rules whose violations carry a <see cref="Violation.Measure"/>. Their baseline entries record it, and a
+    /// baselined violation of one of them may not grow.
+    /// </summary>
+    public static IReadOnlySet<string> SizeRules { get; } =
+        new[] { FileLength, MethodLength, Complexity, ParameterCount }.ToFrozenSet(StringComparer.Ordinal);
+}

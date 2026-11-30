@@ -1,8 +1,8 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using Godot;
@@ -571,4 +571,13 @@ public sealed partial class ActTransitionScreen : Control
             child.QueueFree();
         }
     }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses the claim button of the offered relic <paramref name="relicId"/>.</summary>
+    internal void SmokeClaimRelic(RelicDefId relicId) => RelicSelected?.Invoke(relicId);
+
+    /// <summary>Presses the proceed-to-next-act button.</summary>
+    internal void SmokeProceed() => ProceedToNextActRequested?.Invoke();
 }

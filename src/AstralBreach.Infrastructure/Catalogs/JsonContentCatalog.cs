@@ -1,11 +1,8 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Infrastructure.Catalogs;
@@ -96,18 +93,18 @@ public sealed class JsonContentCatalog : IContentCatalog
             throw new DirectoryNotFoundException($"Content data directory not found: {dataDirectory}");
         }
 
-        List<TriggerDto> augmentDtos = ReadJsonList<TriggerDto>(Path.Combine(dataDirectory, "augments.json"));
-        List<UnitDto> unitDtos = ReadJsonList<UnitDto>(Path.Combine(dataDirectory, "units.json"));
-        List<CardDto> cardDtos = ReadJsonList<CardDto>(Path.Combine(dataDirectory, "cards.json"));
-        List<RelicDto> relicDtos = ReadJsonList<RelicDto>(Path.Combine(dataDirectory, "relics.json"));
-        List<EncounterDto> encounterDtos = ReadJsonList<EncounterDto>(Path.Combine(dataDirectory, "encounters.json"));
-        List<CommanderDto> commanderDtos = ReadJsonList<CommanderDto>(Path.Combine(dataDirectory, "commanders.json"));
-        List<EnchantmentDto> enchantmentDtos = ReadJsonList<EnchantmentDto>(Path.Combine(dataDirectory, "enchantments.json"));
-        List<AnomalyEventDto> eventDtos = ReadJsonList<AnomalyEventDto>(Path.Combine(dataDirectory, "events.json"));
-        List<ItemDto> itemDtos = ReadJsonList<ItemDto>(Path.Combine(dataDirectory, "items.json"));
+        List<TriggerDto> augmentDtos = ReadJsonList<TriggerDto>(Path.Combine(dataDirectory, "augments.json"), dto => dto.Id);
+        List<UnitDto> unitDtos = ReadJsonList<UnitDto>(Path.Combine(dataDirectory, "units.json"), dto => dto.Id);
+        List<CardDto> cardDtos = ReadJsonList<CardDto>(Path.Combine(dataDirectory, "cards.json"), dto => dto.Id);
+        List<RelicDto> relicDtos = ReadJsonList<RelicDto>(Path.Combine(dataDirectory, "relics.json"), dto => dto.Id);
+        List<EncounterDto> encounterDtos = ReadJsonList<EncounterDto>(Path.Combine(dataDirectory, "encounters.json"), dto => dto.Id);
+        List<CommanderDto> commanderDtos = ReadJsonList<CommanderDto>(Path.Combine(dataDirectory, "commanders.json"), dto => dto.Id);
+        List<EnchantmentDto> enchantmentDtos = ReadJsonList<EnchantmentDto>(Path.Combine(dataDirectory, "enchantments.json"), dto => dto.Id);
+        List<AnomalyEventDto> eventDtos = ReadJsonList<AnomalyEventDto>(Path.Combine(dataDirectory, "events.json"), dto => dto.Id);
+        List<ItemDto> itemDtos = ReadJsonList<ItemDto>(Path.Combine(dataDirectory, "items.json"), dto => dto.Id);
         string cosmeticsPath = Path.Combine(dataDirectory, "cosmetics.json");
         List<CosmeticDto> cosmeticDtos = File.Exists(cosmeticsPath)
-            ? ReadJsonList<CosmeticDto>(cosmeticsPath)
+            ? ReadJsonList<CosmeticDto>(cosmeticsPath, dto => dto.Id)
             : [];
 
         var augments = new Dictionary<AugmentDefId, TriggerDefinition>();
@@ -458,7 +455,7 @@ public sealed class JsonContentCatalog : IContentCatalog
         return new JsonContentCatalog(augments, units, cards, relics, encounters, commanders, enchantments, anomalyEvents, items, cosmetics);
     }
 
-    private static List<T> ReadJsonList<T>(string path)
+    private static List<T> ReadJsonList<T>(string path, Func<T, string> idOf)
     {
         if (!File.Exists(path))
         {
@@ -466,8 +463,21 @@ public sealed class JsonContentCatalog : IContentCatalog
         }
 
         string json = File.ReadAllText(path);
-        return JsonSerializer.Deserialize<List<T>>(json, JsonOptions)
+        List<T> dtos = JsonSerializer.Deserialize<List<T>>(json, JsonOptions)
             ?? throw new InvalidDataException($"Failed to deserialize JSON array in {path}.");
+
+        // Mapping into dictionaries would silently keep only the last entry for a repeated ID.
+        var seenIds = new HashSet<string>(StringComparer.Ordinal);
+        foreach (T dto in dtos)
+        {
+            string id = idOf(dto);
+            if (!seenIds.Add(id))
+            {
+                throw new InvalidDataException($"Duplicate id '{id}' in content file {path}.");
+            }
+        }
+
+        return dtos;
     }
 
     private static List<EffectSpec> MapEffects(List<EffectDto>? dtos)

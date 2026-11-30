@@ -1,0 +1,35 @@
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Run;
+
+public sealed record RunMemento(
+    string RunId,
+    ulong Seed,
+    CommanderDefId CommanderId,
+    BattleModeKind Mode,
+    int ActNumber,
+    int CurrentHp,
+    int MaxHp,
+    int Salvage,
+    int NextRunCardId,
+    int StepCounter,
+    int BattlesWon,
+    int ElitesDefeated,
+    MapNodeId? CurrentNodeId,
+    IReadOnlyList<MapNodeId> VisitedNodeIds,
+    RunPhase Phase,
+    IReadOnlyList<RunCardEntry> Deck,
+    IReadOnlyList<RelicDefId> Relics,
+    BattleRewardState? PendingReward,
+    ShopState? ActiveShop,
+    AnomalyEventDefId? ActiveEventId,
+    string? LastEventSummary,
+    IReadOnlyList<ItemDefId>? ItemStash = null,
+    IReadOnlyList<ItemDefId>? CommanderEquippedItemIds = null,
+    ActTransitionState? PendingActTransition = null,
+    int BreachDepth = 0,
+    int RarePityOffset = -5,
+    VaultCacheState? ActiveVault = null,
+    ArmoryRelayState? ActiveArmory = null,
+    IReadOnlyList<CardDefId>? RecentlyOfferedCardIds = null,
+    CosmeticDefId? VictoryCosmeticReward = null);

@@ -1,24 +1,10 @@
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Battle;
-
-public readonly record struct CardPlayOutcome(bool Success, string? ErrorMessage = null, bool WasPromotion = false, UnitId? AffectedUnitId = null)
-{
-    public static CardPlayOutcome Ok(UnitId? affectedUnitId = null, bool wasPromotion = false) =>
-        new(true, null, wasPromotion, affectedUnitId);
-
-    public static CardPlayOutcome Fail(string error) => new(false, error);
-}
-
-public interface ICardPlayService
-{
-    CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex);
-}
 
 /// <summary>
 /// Domain Service validating and resolving Unit (Deploy/Promote), Banner, Order, and Augment card plays.

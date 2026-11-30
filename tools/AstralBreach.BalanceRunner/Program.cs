@@ -1,5 +1,6 @@
 using System.Globalization;
-using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Application.Validation;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
 
 namespace AstralBreach.BalanceRunner;
@@ -18,6 +19,7 @@ internal static class Program
 
         string dataDir = ResolveDataDirectory();
         JsonContentCatalog catalog = JsonContentCatalog.LoadFromDirectory(dataDir);
+        ContentValidator.CreateDefault().Validate(catalog).ThrowIfInvalid();
 
         BalanceSuites.Execute(catalog, options);
         return 0;

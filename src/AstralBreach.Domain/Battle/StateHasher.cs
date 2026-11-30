@@ -1,11 +1,10 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Battle;
 
 /// <summary>
-/// Computes a deterministic 64-bit FNV-1a hash of the complete BattleAggregate state for replay & determinism proofs.
+/// Computes a deterministic 64-bit FNV-1a hash of the complete BattleAggregate state for replay and determinism proofs.
 /// </summary>
 public static class StateHasher
 {

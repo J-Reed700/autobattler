@@ -1,12 +1,11 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -74,7 +73,10 @@ public sealed class EnchantmentAndOssuaryTests
             Effects: [new EffectSpec("grant_shield_self", Amount: 12)])
     };
 
-    private static BattleAggregate CreateBattle(
+    // Registered before the battle is built so construction-time events are recorded too.
+    private readonly RecordingEventListener _recordedEvents = new();
+
+    private BattleAggregate CreateBattle(
         IEnumerable<CardInstance> cards,
         EncounterDefinition? encounter = null,
         IReadOnlyDictionary<UnitDefId, UnitDefinition>? unitCatalog = null,
@@ -84,6 +86,7 @@ public sealed class EnchantmentAndOssuaryTests
         var grid = new BattlefieldGrid();
         var deck = new DeckAggregate(cards, rng);
         var bus = new SynchronousDomainEventBus();
+        bus.RegisterListener(_recordedEvents);
         var registry = new AbilityEffectRegistry();
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units = unitCatalog ?? CreateUnitCatalog();
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments = augmentCatalog ?? CreateAugmentCatalog();
@@ -203,7 +206,7 @@ public sealed class EnchantmentAndOssuaryTests
 
         TriggerDefinition attached = Assert.Single(unit.AttachedAugments);
         Assert.Equal(PulseBarrierId, attached.Id);
-        Assert.Contains(battle.EventBus.EventHistory, e => e is AugmentAttachedEvent ae && ae.TargetUnitId == unit.Id && ae.AugmentId == PulseBarrierId);
+        Assert.Contains(_recordedEvents.Events, e => e is AugmentAttachedEvent ae && ae.TargetUnitId == unit.Id && ae.AugmentId == PulseBarrierId);
 
         // Trigger PulseStarted -> attached Pulse Barrier augment executes and adds +12 shield.
         battle.BeginClashPulse();
@@ -251,7 +254,7 @@ public sealed class EnchantmentAndOssuaryTests
         Assert.False(reactorUnit.IsAlive);
         Assert.Null(battle.Grid.GetUnitPosition(reactorUnit.Id));
 
-        UnitDiedEvent diedEvent = Assert.Single(battle.EventBus.EventHistory.OfType<UnitDiedEvent>(), e => e.UnitId == reactorUnit.Id);
+        UnitDiedEvent diedEvent = Assert.Single(_recordedEvents.Events.OfType<UnitDiedEvent>(), e => e.UnitId == reactorUnit.Id);
         Assert.Equal(dyingUnitPos, diedEvent.LastPosition);
 
         // Adjacent enemy took 20 Flux damage centered on LastPosition; distant enemy was untouched.
@@ -433,7 +436,7 @@ public sealed class EnchantmentAndOssuaryTests
         // Ally died, removed from grid, UnitDiedEvent emitted, and Reforming card recycled to DiscardPile.
         Assert.False(deployedAlly.IsAlive);
         Assert.Null(battle.Grid.GetUnitPosition(deployedAlly.Id));
-        Assert.Contains(battle.EventBus.EventHistory, e => e is UnitDiedEvent ud && ud.UnitId == deployedAlly.Id);
+        Assert.Contains(_recordedEvents.Events, e => e is UnitDiedEvent ud && ud.UnitId == deployedAlly.Id);
         Assert.DoesNotContain(swarmCard, battle.Deck.DeployedPile);
         Assert.DoesNotContain(swarmCard, battle.Deck.FracturedPile);
         Assert.Contains(swarmCard, battle.Deck.DiscardPile);

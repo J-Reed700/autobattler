@@ -5,7 +5,6 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 
 namespace AstralBreach.Application.Tests;
@@ -37,8 +36,9 @@ public sealed class DeterminismAndModesTests
 
         Assert.Equal(sessionA.ComputeStateHash(), sessionB.ComputeStateHash());
 
-        IReadOnlyList<IDomainEvent> eventsA = sessionA.Battle.EventBus.EventHistory;
-        IReadOnlyList<IDomainEvent> eventsB = sessionB.Battle.EventBus.EventHistory;
+        // Nothing drains the visual buffer during the script, so it holds every event since battle creation.
+        IReadOnlyList<IDomainEvent> eventsA = sessionA.DrainVisualEvents();
+        IReadOnlyList<IDomainEvent> eventsB = sessionB.DrainVisualEvents();
 
         Assert.NotEmpty(eventsA);
         Assert.Equal(eventsA.Count, eventsB.Count);

@@ -3,36 +3,10 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.BalanceRunner;
-
-internal sealed record BattleRunRequest(
-    EncounterDefinition Encounter,
-    UnitDefId CommanderUnitId,
-    int CommanderStartingHp,
-    int? CommanderMaxHpOverride,
-    IReadOnlyList<RunCardEntry> RunDeckCards,
-    IReadOnlyList<RelicDefId> RelicIds,
-    IReadOnlyList<ItemDefId> CommanderEquippedItemIds,
-    BattleModeKind Mode,
-    int BreachDepth,
-    ulong Seed,
-    int? FloorIndexOverride = null);
-
-internal sealed record BattleTrialOutcome(
-    bool Won,
-    int HpLeft,
-    int MaxHp,
-    double HpLeftPercent,
-    int Pulses,
-    BattleTelemetryCollector Telemetry);
 
 /// <summary>
 /// Deterministic tactical simulation bot capable of playing all 141 cards across all 6 Commanders

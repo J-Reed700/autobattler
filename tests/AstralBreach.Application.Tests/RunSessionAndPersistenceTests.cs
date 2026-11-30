@@ -3,14 +3,11 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
 
@@ -70,7 +67,7 @@ public sealed class RunSessionAndPersistenceTests
                 snap.ReachableNodeIds,
                 nodeId => Assert.Equal(0, snap.Map.GetNode(nodeId).Floor));
 
-            Assert.True(repository.HasSavedRun());
+            Assert.True(repository.Load().IsLoaded);
             Assert.True(File.Exists(savePath));
         }
         finally
@@ -117,10 +114,10 @@ public sealed class RunSessionAndPersistenceTests
                 .ToList();
 
             var reloadRepository = new JsonRunRepository(savePath);
-            RunSession? loadedSession = RunSession.LoadSavedRun(
+            RunSession? loadedSession = SavedRunResumer.Resume(
                 catalog,
                 new BattleFactory(catalog),
-                reloadRepository);
+                reloadRepository).Value;
 
             Assert.NotNull(loadedSession);
             Assert.NotNull(loadedSession!.ActiveBattle);
@@ -186,12 +183,12 @@ public sealed class RunSessionAndPersistenceTests
                 NextRunCardId = customDeck.Count + 1,
                 Deck = customDeck
             };
-            repository.Save(craftedMemento);
+            repository.Save(new SavedRun(craftedMemento, baseSession.Run.Map));
 
-            RunSession? loadedSession = RunSession.LoadSavedRun(
+            RunSession? loadedSession = SavedRunResumer.Resume(
                 catalog,
                 battleFactory,
-                new JsonRunRepository(savePath));
+                new JsonRunRepository(savePath)).Value;
 
             Assert.NotNull(loadedSession);
             Assert.Equal(6, loadedSession!.Run.Deck.Count);
@@ -346,7 +343,7 @@ public sealed class RunSessionAndPersistenceTests
                 finalPhase is RunPhase.Victory or RunPhase.Defeat,
                 $"Expected terminal run phase Victory or Defeat, got {finalPhase}.");
 
-            Assert.False(repository.HasSavedRun());
+            Assert.Equal(SaveLoadStatus.NotFound, repository.Load().Status);
             Assert.False(File.Exists(savePath));
         }
         finally
@@ -494,9 +491,9 @@ public sealed class RunSessionAndPersistenceTests
                 ItemStash = [aegisCoreId, manaPrismId, thornsCarapaceId],
                 CommanderEquippedItemIds = []
             };
-            repository.Save(seededMemento);
+            repository.Save(new SavedRun(seededMemento, baseSession.Run.Map));
 
-            RunSession session = RunSession.LoadSavedRun(catalog, battleFactory, repository)!;
+            RunSession session = SavedRunResumer.Resume(catalog, battleFactory, repository).Value!;
             Assert.NotNull(session);
 
             // Equip Aegis Core on Commander and Mana Prism + Thorns Carapace on every Bulwark card? No, on the first card
@@ -578,8 +575,8 @@ public sealed class RunSessionAndPersistenceTests
 
             // Give ample Salvage so we can purchase any shop item offer cleanly.
             RunMemento wealthyMemento = original.Run.ToMemento() with { Salvage = 500 };
-            repository.Save(wealthyMemento);
-            original = RunSession.LoadSavedRun(catalog, battleFactory, repository, fixedMapGenerator)!;
+            repository.Save(new SavedRun(wealthyMemento, original.Run.Map));
+            original = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
 
             ItemDefId starterItem = Assert.Single(original.Run.ItemStash);
             int unitCardId = original.GetSnapshot().Deck.First(c => c.CardType == CardType.Unit).RunCardId;
@@ -615,11 +612,11 @@ public sealed class RunSessionAndPersistenceTests
 
             // Reload from disk via JsonRunRepository and assert full equivalence across ItemStash,
             // CommanderEquippedItemIds, RunCardEntry.EquippedItemIds, and ActiveShop.Items.
-            RunSession? reloaded = RunSession.LoadSavedRun(
+            RunSession? reloaded = SavedRunResumer.Resume(
                 catalog,
                 battleFactory,
                 new JsonRunRepository(savePath),
-                fixedMapGenerator);
+                fixedMapGenerator).Value;
 
             Assert.NotNull(reloaded);
             RunSnapshot actualSnap = reloaded!.GetSnapshot();
@@ -674,14 +671,14 @@ public sealed class RunSessionAndPersistenceTests
             Assert.Equal(10, transitionSnap.PendingActTransition.MaxHpBonus);
             Assert.NotEmpty(transitionSnap.PendingActTransition.RelicChoices);
             Assert.Null(transitionSnap.PendingActTransition.ClaimedRelicId);
-            Assert.True(repository.HasSavedRun());
+            Assert.True(repository.Load().IsLoaded);
 
             // Save/reload during ActTransition before claiming relic.
-            RunSession reloadedTransition = RunSession.LoadSavedRun(
+            RunSession reloadedTransition = SavedRunResumer.Resume(
                 catalog,
                 battleFactory,
                 new JsonRunRepository(savePath),
-                bossOnlyMapGenerator)!;
+                bossOnlyMapGenerator).Value!;
             Assert.NotNull(reloadedTransition);
             AssertRunSnapshotsEquivalent(transitionSnap, reloadedTransition.GetSnapshot());
 
@@ -705,11 +702,11 @@ public sealed class RunSessionAndPersistenceTests
             Assert.Null(act2Snap.PendingActTransition);
             Assert.NotEmpty(act2Snap.ReachableNodeIds);
 
-            RunSession reloadedAct2 = RunSession.LoadSavedRun(
+            RunSession reloadedAct2 = SavedRunResumer.Resume(
                 catalog,
                 battleFactory,
                 new JsonRunRepository(savePath),
-                bossOnlyMapGenerator)!;
+                bossOnlyMapGenerator).Value!;
             Assert.NotNull(reloadedAct2);
             AssertRunSnapshotsEquivalent(act2Snap, reloadedAct2.GetSnapshot());
         }
@@ -1198,18 +1195,13 @@ public sealed class RunSessionAndPersistenceTests
             string metaPath = Path.Combine(tempDir, "meta_profile.json");
             var repository = new JsonMetaRepository(metaPath);
 
-            // Missing file -> MetaProfile.Empty
-            MetaProfile missing = repository.Load();
-            Assert.Equal(-1, missing.HighestBreachDepthCleared);
-            Assert.Equal(0, missing.TotalRuns);
-            Assert.Empty(missing.RecentRuns);
+            Assert.Equal(SaveLoadStatus.NotFound, repository.Load().Status);
 
-            // Empty / corrupt file -> MetaProfile.Empty
             File.WriteAllText(metaPath, string.Empty);
-            Assert.Equal(-1, repository.Load().HighestBreachDepthCleared);
+            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load().Status);
 
             File.WriteAllText(metaPath, "{ invalid json !!!");
-            Assert.Equal(-1, repository.Load().HighestBreachDepthCleared);
+            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load().Status);
 
             // Save & reload round-trip
             var completedAt = new DateTimeOffset(2026, 11, 29, 6, 30, 0, TimeSpan.Zero);
@@ -1241,7 +1233,7 @@ public sealed class RunSessionAndPersistenceTests
 
             repository.Save(profile);
 
-            var reloaded = new JsonMetaRepository(metaPath).Load();
+            MetaProfile reloaded = new JsonMetaRepository(metaPath).Load().Value!;
             Assert.Equal(profile.HighestBreachDepthCleared, reloaded.HighestBreachDepthCleared);
             Assert.Equal(profile.TotalRuns, reloaded.TotalRuns);
             Assert.Equal(profile.TotalVictories, reloaded.TotalVictories);
@@ -1369,8 +1361,8 @@ public sealed class RunSessionAndPersistenceTests
                 repository: repository);
 
             RunMemento wealthyMemento = session.Run.ToMemento() with { Salvage = 400 };
-            repository.Save(wealthyMemento);
-            session = RunSession.LoadSavedRun(catalog, battleFactory, repository, fixedMapGenerator)!;
+            repository.Save(new SavedRun(wealthyMemento, session.Run.Map));
+            session = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
 
             MapNodeId marketNode = session.GetSnapshot().ReachableNodeIds[0];
             Assert.True(session.SelectMapNode(marketNode).Success);
@@ -1395,11 +1387,11 @@ public sealed class RunSessionAndPersistenceTests
             Assert.Equal(RunAggregate.DefaultShopRerollBasePrice + RunAggregate.DefaultShopRerollIncrement, rerolledShop.RerollPrice);
             Assert.NotEqual(firstOfferIds, rerolledShop.Cards.Select(static c => c.CardDefId).ToList());
 
-            RunSession? reloaded = RunSession.LoadSavedRun(
+            RunSession? reloaded = SavedRunResumer.Resume(
                 catalog,
                 battleFactory,
                 new JsonRunRepository(savePath),
-                fixedMapGenerator);
+                fixedMapGenerator).Value;
             Assert.NotNull(reloaded);
 
             ShopState reloadedShop = reloaded!.GetSnapshot().ActiveShop!;

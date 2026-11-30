@@ -1,35 +1,17 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Items;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Application.Services;
-
-public sealed record BattleSetupConfig(
-    EncounterDefId EncounterId,
-    UnitDefId CommanderUnitId,
-    int CommanderCurrentHp,
-    IReadOnlyList<CardDefId> DeckCardIds,
-    ulong Seed,
-    BattleModeKind Mode = BattleModeKind.TacticalClash,
-    IReadOnlyList<RelicDefId>? RelicIds = null,
-    int PulseDurationTicks = BattleAggregate.DefaultPulseDurationTicks,
-    IReadOnlyList<RunCardEntry>? RunDeckCards = null,
-    int? CommanderMaxHpOverride = null,
-    IReadOnlyList<ItemDefId>? CommanderEquippedItemIds = null,
-    int BreachDepth = 0,
-    int ActNumber = 1,
-    int FloorIndex = 0,
-    SectorModifier SectorModifier = SectorModifier.None);
 
 /// <summary>
 /// Composition Root helper assembling a complete BattleSession with all SOLID domain policies wired cleanly.
