@@ -1,4 +1,5 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
 
@@ -18,7 +19,7 @@ internal sealed class EncounterTrialRunner(IContentCatalog catalog)
         var trials = ParallelTrials.Run(
             conditions.Trials,
             seed => EncounterTally.Of(
-                SmartBattleBot.RunBattle(
+                BotBattleRunner.Run(
                     catalog,
                     profile.RequestFor(
                         TrialEncounters.AtTierFloor(encounter, conditions.Depth),

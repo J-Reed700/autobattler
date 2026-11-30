@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Simulation;
@@ -72,7 +73,7 @@ public sealed class GauntletRunnerTests
 
             List<BattleTrialOutcome> outcomes =
             [
-                .. Enumerable.Range(1, trials).Select(seed => SmartBattleBot.RunBattle(
+                .. Enumerable.Range(1, trials).Select(seed => BotBattleRunner.Run(
                     ShippedCatalog.Instance,
                     profile.RequestFor(TrialEncounters.AtTierFloor(encounter, RealBattle.Depth), RealBattle.Vaelis.UnitDefId, RealBattle.Mode, (ulong)seed)))
             ];

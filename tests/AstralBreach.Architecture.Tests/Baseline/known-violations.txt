@@ -32,10 +32,6 @@ Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspe
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildCardOfferTile(3) | 16
 Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 39
-Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 48
-Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyHexTarget(5) | 20
-Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAugmentTarget(5) | 28
-Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 18
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1159
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
@@ -60,7 +56,6 @@ FileLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | (file) | 418
 FileLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | (file) | 489
 FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | (file) | 832
 FileLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | (file) | 1138
-FileLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | (file) | 1210
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildGlobalTheme(0) | 100
@@ -209,17 +204,6 @@ MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Miles
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.PrismaticLensRefundsOneEnergyAndDrawsOneCardOnFirstAugmentOnly(0) | 46
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.SwarmTierOneSummonsBoneDroneOnNonDroneAllyDeathUpToCapTwoPerPulse(0) | 61
 MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.ThornsCarapaceReflectsFluxDamageWithoutInfiniteRecursionWhenBothUnitsHaveThorns(0) | 48
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 176
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyEnemyTarget(7) | 104
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyHexTarget(5) | 108
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAugmentTarget(5) | 84
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseNoTargetOrder(6) | 58
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseOrderTarget(6) | 73
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseUnitTarget(5) | 41
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 48
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.PlaySmartCommandPhase(3) | 52
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.RunBattle(2) | 50
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ScoreDashCandidate(4) | 45
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 ParameterCount | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 10
@@ -259,6 +243,3 @@ StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs |
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderDefaultFactions
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderSpeakerTags
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.FallbackBossTaunts
-StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.BacklineColPreference
-StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.FrontlineColPreference
-StaticMutableState | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.MiddleFirstRows

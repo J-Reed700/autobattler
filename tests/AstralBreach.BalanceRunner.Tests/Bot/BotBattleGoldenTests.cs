@@ -1,3 +1,4 @@
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.TestSupport;
 
@@ -18,7 +19,7 @@ public sealed class BotBattleGoldenTests
             .. BotBattleMatrix.Cases(ShippedCatalog.Instance)
                 .AsParallel()
                 .AsOrdered()
-                .SelectMany(battle => BattleOutcomeLines.Of(battle, SmartBattleBot.RunBattle(ShippedCatalog.Instance, battle.Request)))
+                .SelectMany(battle => BattleOutcomeLines.Of(battle, BotBattleRunner.Run(ShippedCatalog.Instance, battle.Request)))
         ];
 
         GoldenFile.AssertMatches("AstralBreach.BalanceRunner.Tests", "bot-battles", lines);

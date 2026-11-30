@@ -1,3 +1,4 @@
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
@@ -47,7 +48,7 @@ internal static class RealBattle
 
     /// <summary>The battle the commander fights against <paramref name="encounter"/> with its first act's deck.</summary>
     public static BattleTrialOutcome Fight(EncounterDefinition encounter, ulong seed) =>
-        SmartBattleBot.RunBattle(
+        BotBattleRunner.Run(
             ShippedCatalog.Instance,
             Profiles.Build(Commander, actNumber: 1).RequestFor(TrialEncounters.AtTierFloor(encounter, Depth), Commander.UnitDefId, Mode, seed));
 }
