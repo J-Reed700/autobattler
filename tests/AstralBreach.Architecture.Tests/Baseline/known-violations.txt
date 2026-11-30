@@ -35,7 +35,6 @@ Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.DealDamage(6) | 38
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.KnockbackUnit(7) | 29
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 25
-Complexity | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveOrderCard(6) | 20
 Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 39
 Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.CarveRandomWalkGraph(1) | 23
 Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RollConstrainedNodeType(3) | 29
@@ -209,9 +208,6 @@ MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggrega
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.KnockbackUnit(7) | 84
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.SpawnUnitInternal(6) | 41
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 90
-MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.PlayCard(3) | 42
-MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveOrderCard(6) | 89
-MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveUnitCard(5) | 50
 MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.ExecuteBasicAttack(3) | 43
 MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 163
 MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | SectorScalingPolicy.Compute(5) | 69

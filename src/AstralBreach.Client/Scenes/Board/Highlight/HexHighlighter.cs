@@ -50,7 +50,7 @@ internal sealed class HexHighlighter
             return HexHighlightKind.None;
         }
 
-        return ForCard(_rules, _selectedCard, _snapshot.Battlefield.UnitAt(hex), hex);
+        return ForCard(_rules, _selectedCard, hex);
     }
 
     private static HexHighlightKind ForPickup(IBoardRules rules, BattleSnapshot snapshot, UnitId pickedUp, HexCoord hex)
@@ -65,25 +65,15 @@ internal sealed class HexHighlighter
             : HexHighlightKind.Reposition;
     }
 
-    private static HexHighlightKind ForCard(IBoardRules rules, CardSnapshot card, UnitSnapshot? occupant, HexCoord hex) =>
-        card.Profile.TargetRule switch
+    // The battle judges where the card may be played; the board shows a promotion apart from any other target.
+    private static HexHighlightKind ForCard(IBoardRules rules, CardSnapshot card, HexCoord hex)
+    {
+        CardTargetSnapshot target = rules.JudgeCardTarget(card.Profile.Targeting, hex);
+        if (!target.IsAllowed)
         {
-            CardTargetRule.DeployOrPromoteHex => ForDeployOrPromote(rules, card, occupant, hex),
-            CardTargetRule.EmptyDeployHex => ValidWhen(rules.IsValidPlayerDeployHex(hex)),
-            CardTargetRule.AnyAlly => ValidWhen(occupant is not null && occupant.Faction == Faction.Player),
-            CardTargetRule.AnyEnemy => ValidWhen(occupant is not null && occupant.Faction == Faction.Enemy),
-            CardTargetRule.AnyUnit => ValidWhen(occupant is not null),
-            CardTargetRule.AnyHex => HexHighlightKind.ValidTarget,
-            CardTargetRule.None => HexHighlightKind.ValidTarget,
-            CardTargetRule.OpenHexForCommander => ValidWhen(occupant is null),
-            _ => throw new ArgumentOutOfRangeException(nameof(card), card.Profile.TargetRule, "The card targets by a rule the board doesn't know.")
-        };
+            return HexHighlightKind.None;
+        }
 
-    // Deploying onto a copy of the same unit promotes it instead.
-    private static HexHighlightKind ForDeployOrPromote(IBoardRules rules, CardSnapshot card, UnitSnapshot? occupant, HexCoord hex) =>
-        occupant is not null && occupant.Faction == Faction.Player && occupant.Profile.DefId == card.Payload.DeployUnitDefId
-            ? HexHighlightKind.Promote
-            : ValidWhen(rules.IsValidPlayerDeployHex(hex));
-
-    private static HexHighlightKind ValidWhen(bool valid) => valid ? HexHighlightKind.ValidTarget : HexHighlightKind.None;
+        return target.Promotes ? HexHighlightKind.Promote : HexHighlightKind.ValidTarget;
+    }
 }

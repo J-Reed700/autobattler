@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Parts;
 using AstralBreach.Domain.Primitives;
 
@@ -23,6 +24,14 @@ public sealed record CardDefinition(
 {
     /// <summary>Every part of the card's order effects, nested parts included, depth first; none without them.</summary>
     public IEnumerable<EffectPart> OrderEffectParts() => (OrderEffects ?? []).SelectMany(step => step.Flatten());
+
+    /// <summary>What the battle reads of the card to judge where it may be played.</summary>
+    public CardTargeting Targeting() => new(
+        CardType,
+        TargetRule,
+        DeployUnitDefId,
+        CarriesAugment: AugmentDefId.HasValue,
+        SacrificesTarget: OrderEffectParts().OfType<SacrificeAction>().Any());
 
     /// <summary>
     /// The most Commander health the card's order effects can pay, counting steps nested in other steps. A polarity

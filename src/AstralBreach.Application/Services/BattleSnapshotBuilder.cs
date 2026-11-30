@@ -137,9 +137,8 @@ internal sealed class BattleSnapshotBuilder
             Profile: new CardProfileSnapshot(
                 Name: c.Definition.Name,
                 Description: c.Definition.Description,
-                CardType: c.Definition.CardType,
                 Rarity: c.Definition.Rarity,
-                TargetRule: c.Definition.TargetRule),
+                Targeting: c.Definition.Targeting()),
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),
                 StarCost: c.Definition.StarCost,

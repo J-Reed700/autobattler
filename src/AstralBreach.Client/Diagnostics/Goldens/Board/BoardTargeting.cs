@@ -6,7 +6,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// <summary>
 /// A selected card of every type and target rule, with the pointer over a hex it can and can't target: the
 /// highlights, the action cue and the targeting arc each draws. The hand holds only some kinds, so the rest are a hand
-/// card with its type and rule changed, which is all the board reads of a card.
+/// card aimed as another kind: its type, target rule and augment changed, which the battle judges its targets by.
 /// </summary>
 internal sealed class BoardTargeting
 {
@@ -59,7 +59,10 @@ internal sealed class BoardTargeting
     private static CardSnapshot As(CardSnapshot card, CardType type, CardTargetRule rule, string? augmentSlot) =>
         card with
         {
-            Profile = card.Profile with { CardType = type, TargetRule = rule },
+            Profile = card.Profile with
+            {
+                Targeting = card.Profile.Targeting with { CardType = type, TargetRule = rule, CarriesAugment = augmentSlot is not null },
+            },
             Payload = card.Payload with { AugmentSlotCategory = augmentSlot },
         };
 }

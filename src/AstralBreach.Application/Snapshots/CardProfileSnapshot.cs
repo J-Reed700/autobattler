@@ -1,11 +1,16 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
-/// <summary>What a card is and how it targets, as printed on it.</summary>
+/// <summary>A card's name, text and rarity, and the facts the battle judges where it may be played by.</summary>
 public sealed record CardProfileSnapshot(
     string Name,
     string Description,
-    CardType CardType,
     CardRarity Rarity,
-    CardTargetRule TargetRule);
+    CardTargeting Targeting)
+{
+    public CardType CardType => Targeting.CardType;
+
+    public CardTargetRule TargetRule => Targeting.TargetRule;
+}

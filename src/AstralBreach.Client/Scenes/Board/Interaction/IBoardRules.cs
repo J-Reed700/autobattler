@@ -1,3 +1,5 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.Board.Interaction;
@@ -9,5 +11,6 @@ internal interface IBoardRules
 
     bool CanMoveCommanderTo(HexCoord hex);
 
-    bool IsValidPlayerDeployHex(HexCoord hex);
+    /// <summary>Whether a card aimed as <paramref name="card"/> may be played at <paramref name="hex"/>, and how it lands there.</summary>
+    CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex);
 }

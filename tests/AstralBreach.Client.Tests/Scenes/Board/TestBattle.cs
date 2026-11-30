@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.Board;
@@ -37,12 +38,12 @@ internal static class TestBattle
     public static UnitSnapshot AsDefinition(this UnitSnapshot unit, string defId) =>
         unit with { Profile = unit.Profile with { DefId = new UnitDefId(defId) } };
 
-    /// <summary>A card of <paramref name="cardType"/> that targets by <paramref name="targetRule"/> and deploys no unit.</summary>
+    /// <summary>A card of <paramref name="cardType"/> that targets by <paramref name="targetRule"/>, deploys no unit and carries no augment.</summary>
     public static CardSnapshot Card(CardType cardType, CardTargetRule targetRule) => new(
         new CardInstanceId(1),
         new CardDefId("card_test"),
         IsFractured: false,
-        new CardProfileSnapshot("Test Card", "A test card.", cardType, CardRarity.Common, targetRule),
+        new CardProfileSnapshot("Test Card", "A test card.", CardRarity.Common, new CardTargeting(cardType, targetRule, DeployUnitDefId: null, CarriesAugment: false, SacrificesTarget: false)),
         new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), StarCost: 0, HasEnoughEnergy: true, HasEnoughStars: true),
         new CardPayloadSnapshot(DeployUnitDefId: null, IsLegendaryHero: false, IsReforming: false, AugmentSlotCategory: null, StarsGranted: 0),
         new CardLoadoutSnapshot(UpgradeLevel: 0, EnchantmentId: null, EnchantmentName: null, EquippedItemIds: []));

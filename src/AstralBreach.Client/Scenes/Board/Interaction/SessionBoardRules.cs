@@ -1,4 +1,6 @@
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.Board.Interaction;
@@ -18,5 +20,5 @@ internal sealed class SessionBoardRules : IBoardRules
 
     public bool CanMoveCommanderTo(HexCoord hex) => _session.CanMoveCommanderTo(hex);
 
-    public bool IsValidPlayerDeployHex(HexCoord hex) => _session.IsValidPlayerDeployHex(hex);
+    public CardTargetSnapshot JudgeCardTarget(CardTargeting card, HexCoord hex) => _session.JudgeCardTarget(card, hex);
 }
