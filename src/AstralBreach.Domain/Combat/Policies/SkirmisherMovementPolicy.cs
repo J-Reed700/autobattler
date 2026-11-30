@@ -7,24 +7,18 @@ namespace AstralBreach.Domain.Combat.Policies;
 /// <summary>
 /// Skirmishers fight at range and sidestep 1 hex away if an enemy enters melee distance (1) when dash is off cooldown.
 /// </summary>
-public sealed class SkirmisherMovementPolicy : IMovementPolicy
+public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMovementPolicy
 {
-    public MovementArchetype Archetype => MovementArchetype.Skirmisher;
-
-    public MovementDecision DecideMove(
-        Unit actor,
-        HexCoord actorPos,
-        Unit target,
-        HexCoord targetPos,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies,
-        IHexGridReadOnly grid,
-        IHexPathfinder pathfinder,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)>? allies = null)
+    public MovementDecision DecideMove(MovementSituation situation)
     {
-        bool threatenedInMelee = enemies.Any(e => actorPos.DistanceTo(e.Pos) == 1);
-        if (threatenedInMelee && actor.SkirmishDashCooldownTicks <= 0)
+        PositionedUnit actor = situation.Actor;
+        IReadOnlyList<PositionedUnit> enemies = situation.Enemies;
+        IHexGridReadOnly grid = situation.Grid;
+
+        bool threatenedInMelee = enemies.Any(e => actor.Pos.DistanceTo(e.Pos) == 1);
+        if (threatenedInMelee && actor.Unit.SkirmishDashCooldownTicks <= 0)
         {
-            HexCoord? retreatHex = grid.GetValidNeighbors(actorPos)
+            HexCoord? retreatHex = grid.GetValidNeighbors(actor.Pos)
                 .Where(h => !grid.IsOccupied(h))
                 .OrderByDescending(h => enemies.Min(e => h.DistanceTo(e.Pos)))
                 .ThenBy(h => h)
@@ -37,12 +31,6 @@ public sealed class SkirmisherMovementPolicy : IMovementPolicy
             }
         }
 
-        if (actorPos.DistanceTo(targetPos) <= actor.Stats.Range)
-        {
-            return MovementDecision.Stay;
-        }
-
-        HexCoord? next = pathfinder.FindNextStep(grid, actorPos, targetPos, actor.Stats.Range);
-        return next.HasValue ? MovementDecision.StepTo(next.Value) : MovementDecision.Stay;
+        return approach.DecideMove(situation);
     }
 }

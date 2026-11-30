@@ -1,57 +1,54 @@
-using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Combat.Policies;
 
-public sealed class MovementPolicyResolver : IMovementPolicyResolver
+/// <summary>
+/// Picks the policy that decides a unit's move from its class and movement archetype. It also owns the rule that
+/// an immobile or frozen unit stays put, so no individual policy needs to check for it.
+/// </summary>
+public sealed class MovementPolicyResolver : IMovementPolicy
 {
-    private readonly IHexPathfinder _pathfinder;
-    private readonly Dictionary<MovementArchetype, IMovementPolicy> _policies;
-    private readonly IMovementPolicy _fallback = new VanguardMovementPolicy();
-    private readonly CommanderBacklineMovementPolicy _commanderPolicy = new();
+    private readonly CommanderBacklineMovementPolicy _commander;
+    private readonly ApproachTargetMovementPolicy _approach;
+    private readonly PhaseStalkerMovementPolicy _phaseStalker;
+    private readonly SkirmisherMovementPolicy _skirmisher;
 
-    public MovementPolicyResolver(IHexPathfinder pathfinder, IEnumerable<IMovementPolicy>? policies = null)
+    public MovementPolicyResolver(IHexPathfinder pathfinder)
     {
-        _pathfinder = pathfinder ?? throw new ArgumentNullException(nameof(pathfinder));
+        ArgumentNullException.ThrowIfNull(pathfinder);
 
-        IEnumerable<IMovementPolicy> source = policies ??
-        [
-            new VanguardMovementPolicy(),
-            new BulwarkMovementPolicy(),
-            new SwarmMovementPolicy(),
-            new AnchorMovementPolicy(),
-            new PhaseStalkerMovementPolicy(),
-            new SkirmisherMovementPolicy()
-        ];
-
-        _policies = source.ToDictionary(p => p.Archetype);
+        _commander = new CommanderBacklineMovementPolicy(pathfinder);
+        _approach = new ApproachTargetMovementPolicy(pathfinder);
+        _phaseStalker = new PhaseStalkerMovementPolicy(_approach);
+        _skirmisher = new SkirmisherMovementPolicy(_approach);
     }
 
-    public MovementDecision DecideMove(
-        Unit actor,
-        HexCoord actorPos,
-        Unit target,
-        HexCoord targetPos,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies,
-        IHexGridReadOnly grid,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)>? allies = null)
+    public MovementDecision DecideMove(MovementSituation situation)
     {
-        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(situation);
+
+        var actor = situation.Actor.Unit;
         if (actor.IsImmobile || actor.Statuses.IsFrozen)
         {
             return MovementDecision.Stay;
         }
 
-        if (actor.IsCommander)
-        {
-            return _commanderPolicy.DecideMove(actor, actorPos, target, targetPos, enemies, grid, _pathfinder, allies);
-        }
-
-        IMovementPolicy policy = _policies.TryGetValue(actor.Definition.MovementArchetype, out IMovementPolicy? found)
-            ? found
-            : _fallback;
-
-        return policy.DecideMove(actor, actorPos, target, targetPos, enemies, grid, _pathfinder, allies);
+        return actor.IsCommander
+            ? _commander.DecideMove(situation)
+            : PolicyFor(actor.Definition.MovementArchetype).DecideMove(situation);
     }
+
+    private IMovementPolicy PolicyFor(MovementArchetype archetype) => archetype switch
+    {
+        MovementArchetype.Vanguard => _approach,
+        MovementArchetype.Bulwark => _approach,
+        MovementArchetype.Swarm => _approach,
+        MovementArchetype.PhaseStalker => _phaseStalker,
+        MovementArchetype.Skirmisher => _skirmisher,
+        // An Anchor is immobile, so DecideMove returns before it asks for a policy.
+        MovementArchetype.Anchor => throw new InvalidOperationException(
+            $"{archetype} units are immobile and never reach a movement policy."),
+        _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "No movement policy is mapped for this archetype.")
+    };
 }

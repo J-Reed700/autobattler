@@ -38,12 +38,12 @@ public sealed class PolicyTests
         Unit commander = NewUnit(4, Faction.Enemy).OfClass(UnitClass.Commander).WithHp(maxHp: 200, startingHp: 200).Build();
         HexCoord cmdPos = HexCoord.FromOffset(4, 2); // dist 3
 
-        IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies =
+        IReadOnlyList<PositionedUnit> enemies =
         [
-            (nearFull, nearPos),
-            (midLowHp, midPos),
-            (farHighMana, farPos),
-            (commander, cmdPos)
+            new PositionedUnit(nearFull, nearPos),
+            new PositionedUnit(midLowHp, midPos),
+            new PositionedUnit(farHighMana, farPos),
+            new PositionedUnit(commander, cmdPos)
         ];
 
         var resolver = new TargetingPolicyResolver();
@@ -54,11 +54,11 @@ public sealed class PolicyTests
         Unit highestManaActor = NewUnit(13, Faction.Player).Targeting(TargetingPriority.HighestMana).Build();
         Unit hunterActor = NewUnit(14, Faction.Player).Targeting(TargetingPriority.CommanderHunter).Build();
 
-        Assert.Equal(nearFull.Id, resolver.SelectTarget(nearestActor, actorPos, enemies)?.Id);
-        Assert.Equal(midLowHp.Id, resolver.SelectTarget(lowestHpActor, actorPos, enemies)?.Id);
-        Assert.Equal(farHighMana.Id, resolver.SelectTarget(furthestActor, actorPos, enemies)?.Id);
-        Assert.Equal(farHighMana.Id, resolver.SelectTarget(highestManaActor, actorPos, enemies)?.Id);
-        Assert.Equal(commander.Id, resolver.SelectTarget(hunterActor, actorPos, enemies)?.Id);
+        Assert.Equal(nearFull.Id, resolver.SelectTarget(new PositionedUnit(nearestActor, actorPos), enemies)?.Unit.Id);
+        Assert.Equal(midLowHp.Id, resolver.SelectTarget(new PositionedUnit(lowestHpActor, actorPos), enemies)?.Unit.Id);
+        Assert.Equal(farHighMana.Id, resolver.SelectTarget(new PositionedUnit(furthestActor, actorPos), enemies)?.Unit.Id);
+        Assert.Equal(farHighMana.Id, resolver.SelectTarget(new PositionedUnit(highestManaActor, actorPos), enemies)?.Unit.Id);
+        Assert.Equal(commander.Id, resolver.SelectTarget(new PositionedUnit(hunterActor, actorPos), enemies)?.Unit.Id);
     }
 
     [Fact]
@@ -74,22 +74,20 @@ public sealed class PolicyTests
         Unit bulwarkAt2 = NewUnit(2, Faction.Enemy).Moving(MovementArchetype.Bulwark).Build();
         HexCoord bulwarkAt2Pos = HexCoord.FromOffset(3, 2); // distance 2
 
-        Unit? selectedWithin2 = resolver.SelectTarget(
-            furthestHunter,
-            actorPos,
-            [(backlineTarget, backlinePos), (bulwarkAt2, bulwarkAt2Pos)]);
+        PositionedUnit? selectedWithin2 = resolver.SelectTarget(
+            new PositionedUnit(furthestHunter, actorPos),
+            [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt2, bulwarkAt2Pos)]);
 
-        Assert.Equal(bulwarkAt2.Id, selectedWithin2?.Id);
+        Assert.Equal(bulwarkAt2.Id, selectedWithin2?.Unit.Id);
 
         Unit bulwarkAt3 = NewUnit(3, Faction.Enemy).Moving(MovementArchetype.Bulwark).Build();
         HexCoord bulwarkAt3Pos = HexCoord.FromOffset(4, 2); // distance 3
 
-        Unit? selectedAt3 = resolver.SelectTarget(
-            furthestHunter,
-            actorPos,
-            [(backlineTarget, backlinePos), (bulwarkAt3, bulwarkAt3Pos)]);
+        PositionedUnit? selectedAt3 = resolver.SelectTarget(
+            new PositionedUnit(furthestHunter, actorPos),
+            [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt3, bulwarkAt3Pos)]);
 
-        Assert.Equal(backlineTarget.Id, selectedAt3?.Id);
+        Assert.Equal(backlineTarget.Id, selectedAt3?.Unit.Id);
     }
 
     [Fact]
@@ -127,7 +125,7 @@ public sealed class PolicyTests
         var frontline = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(3, 2));
         var backliner = board.Place(NewUnit(3, Faction.Enemy).Build(), backlinerPos);
 
-        IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies = [frontline, backliner];
+        IReadOnlyList<PositionedUnit> enemies = [frontline, backliner];
         MovementDecision blink = board.DecideAmong(stalker, frontline, enemies, allies: []);
 
         Assert.Equal(MovementActionType.Blink, blink.Action);
@@ -182,12 +180,12 @@ public sealed class PolicyTests
             HexCoord.FromOffset(0, 1));
         var enemy = board.Place(NewUnit(4, Faction.Enemy).Build(), enemyPos);
 
-        MovementDecision holdWithFrontline = board.Decide(commander, enemy, allies: [commander, ally, banner]);
+        MovementDecision holdWithFrontline = board.Decide(commander, enemy, allies: [ally, banner]);
 
         Assert.Equal(MovementActionType.Stay, holdWithFrontline.Action);
 
         // Banners alone do not count as allied frontline, so Commander may cautiously edge into range.
-        MovementDecision stepWithOnlyBanner = board.Decide(commander, enemy, allies: [commander, banner]);
+        MovementDecision stepWithOnlyBanner = board.Decide(commander, enemy, allies: [banner]);
 
         HexCoord stepHex = AssertStepDestination(stepWithOnlyBanner);
         Assert.True(stepHex.DistanceTo(enemyPos) >= commander.Unit.Stats.Range);
@@ -200,7 +198,7 @@ public sealed class PolicyTests
         MovementDecision stepWithOnlyFallenAlly = board.Decide(
             commander,
             enemy,
-            allies: [commander, banner, (fallenUnit, HexCoord.FromOffset(2, 1))]);
+            allies: [banner, new PositionedUnit(fallenUnit, HexCoord.FromOffset(2, 1))]);
 
         AssertStepDestination(stepWithOnlyFallenAlly);
     }
@@ -219,7 +217,7 @@ public sealed class PolicyTests
         var fullHpCommander = meleeBoard.Place(fullHpUnit, commanderPos);
         var meleeEnemy = meleeBoard.Place(enemyUnit, meleeEnemyPos);
 
-        MovementDecision meleeRetreat = meleeBoard.Decide(fullHpCommander, meleeEnemy, allies: [fullHpCommander]);
+        MovementDecision meleeRetreat = meleeBoard.Decide(fullHpCommander, meleeEnemy, allies: []);
 
         HexCoord meleeRetreatHex = AssertStepDestination(meleeRetreat);
         Assert.True(meleeRetreatHex.DistanceTo(meleeEnemyPos) > 1);
@@ -230,7 +228,7 @@ public sealed class PolicyTests
         var fullHpAtRange = midRangeBoard.Place(fullHpUnit, commanderPos);
         var midEnemy = midRangeBoard.Place(enemyUnit, midEnemyPos);
 
-        MovementDecision holdAtFullHp = midRangeBoard.Decide(fullHpAtRange, midEnemy, allies: [fullHpAtRange]);
+        MovementDecision holdAtFullHp = midRangeBoard.Decide(fullHpAtRange, midEnemy, allies: []);
 
         Assert.Equal(MovementActionType.Stay, holdAtFullHp.Action);
 
@@ -240,7 +238,7 @@ public sealed class PolicyTests
         var woundedCommander = woundedBoard.Place(woundedUnit, commanderPos);
         var enemyNearWounded = woundedBoard.Place(enemyUnit, midEnemyPos);
 
-        MovementDecision retreatWhenWounded = woundedBoard.Decide(woundedCommander, enemyNearWounded, allies: [woundedCommander]);
+        MovementDecision retreatWhenWounded = woundedBoard.Decide(woundedCommander, enemyNearWounded, allies: []);
 
         HexCoord woundedRetreatHex = AssertStepDestination(retreatWhenWounded);
         Assert.True(woundedRetreatHex.DistanceTo(midEnemyPos) > 2);
@@ -256,7 +254,7 @@ public sealed class PolicyTests
         var commander = board.Place(NewSkirmisherCommander(1, range: 3).Build(), HexCoord.FromOffset(1, 3));
         var enemy = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(2, 3));
 
-        MovementDecision retreat = board.Decide(commander, enemy, allies: [commander]);
+        MovementDecision retreat = board.Decide(commander, enemy, allies: []);
 
         HexCoord retreatHex = AssertStepDestination(retreat);
         Assert.True(retreatHex.DistanceTo(enemy.Pos) > 1);
@@ -270,7 +268,7 @@ public sealed class PolicyTests
         var commander = board.Place(NewSkirmisherCommander(1, range: 3).Build(), HexCoord.FromOffset(0, 2));
         var enemy = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(4, 2)); // distance 4 = range + 1
 
-        MovementDecision advance = board.Decide(commander, enemy, allies: [commander]);
+        MovementDecision advance = board.Decide(commander, enemy, allies: []);
 
         HexCoord advanceHex = AssertStepDestination(advance);
         Assert.Equal(commander.Unit.Stats.Range, advanceHex.DistanceTo(enemy.Pos));
@@ -288,7 +286,7 @@ public sealed class PolicyTests
         var commander = approachBoard.Place(commanderUnit, commanderPos);
         var farEnemy = approachBoard.Place(farEnemyUnit, farEnemyPos);
 
-        MovementDecision advance = approachBoard.Decide(commander, farEnemy, allies: [commander]);
+        MovementDecision advance = approachBoard.Decide(commander, farEnemy, allies: []);
 
         HexCoord advanceHex = AssertStepDestination(advance);
         Assert.True(advanceHex.DistanceTo(farEnemyPos) >= commanderUnit.Stats.Range);
@@ -298,7 +296,7 @@ public sealed class PolicyTests
         var commanderAtRange = atRangeBoard.Place(commanderUnit, HexCoord.FromOffset(3, 2));
         var enemyInRange = atRangeBoard.Place(farEnemyUnit, farEnemyPos);
 
-        MovementDecision holdAtMaxRange = atRangeBoard.Decide(commanderAtRange, enemyInRange, allies: [commanderAtRange]);
+        MovementDecision holdAtMaxRange = atRangeBoard.Decide(commanderAtRange, enemyInRange, allies: []);
 
         Assert.Equal(MovementActionType.Stay, holdAtMaxRange.Action);
 
@@ -308,7 +306,7 @@ public sealed class PolicyTests
         // Distance 2 from (0,2), distance 1 from (1,2).
         var enemyAtTwo = meleeGuardBoard.Place(farEnemyUnit, HexCoord.FromOffset(2, 2));
 
-        MovementDecision refuseMeleeStep = meleeGuardBoard.Decide(shortRangeCommander, enemyAtTwo, allies: [shortRangeCommander]);
+        MovementDecision refuseMeleeStep = meleeGuardBoard.Decide(shortRangeCommander, enemyAtTwo, allies: []);
 
         Assert.Equal(MovementActionType.Stay, refuseMeleeStep.Action);
     }

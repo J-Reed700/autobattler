@@ -6,54 +6,43 @@ namespace AstralBreach.Domain.Combat.Policies;
 /// <summary>
 /// Resolves unit targeting while enforcing Bulwark Taunt within 2 hexes.
 /// </summary>
-public sealed class TargetingPolicyResolver : ITargetingPolicyResolver
+public sealed class TargetingPolicyResolver : ITargetingPolicy
 {
     public const int BulwarkTauntRadius = 2;
 
-    private readonly Dictionary<TargetingPriority, ITargetingPolicy> _policies;
-    private readonly ITargetingPolicy _fallback = new NearestTargetingPolicy();
+    private readonly NearestTargetingPolicy _nearest = new();
+    private readonly LowestHpTargetingPolicy _lowestHp = new();
+    private readonly FurthestTargetingPolicy _furthest = new();
+    private readonly HighestManaTargetingPolicy _highestMana = new();
+    private readonly CommanderHunterTargetingPolicy _commanderHunter = new();
 
-    public TargetingPolicyResolver(IEnumerable<ITargetingPolicy>? policies = null)
+    public PositionedUnit? SelectTarget(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
-        IEnumerable<ITargetingPolicy> source = policies ??
-        [
-            new NearestTargetingPolicy(),
-            new LowestHpTargetingPolicy(),
-            new FurthestTargetingPolicy(),
-            new HighestManaTargetingPolicy(),
-            new CommanderHunterTargetingPolicy()
-        ];
-
-        _policies = source.ToDictionary(p => p.Priority);
-    }
-
-    public Unit? SelectTarget(Unit actor, HexCoord actorPos, IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies)
-    {
-        ArgumentNullException.ThrowIfNull(actor);
         ArgumentNullException.ThrowIfNull(enemies);
-
-        if (enemies.Count == 0)
-        {
-            return null;
-        }
 
         // Bulwark units project Taunt within 2 hexes, overriding non-taunt targeting.
         var nearbyBulwarks = enemies
             .Where(e => e.Unit.Definition.MovementArchetype == MovementArchetype.Bulwark &&
-                        actorPos.DistanceTo(e.Pos) <= BulwarkTauntRadius)
-            .OrderBy(e => actorPos.DistanceTo(e.Pos))
+                        actor.Pos.DistanceTo(e.Pos) <= BulwarkTauntRadius)
+            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
             .ThenBy(e => e.Unit.Id)
             .ToList();
 
         if (nearbyBulwarks.Count > 0)
         {
-            return nearbyBulwarks[0].Unit;
+            return nearbyBulwarks[0];
         }
 
-        ITargetingPolicy policy = _policies.TryGetValue(actor.Definition.TargetingPriority, out ITargetingPolicy? found)
-            ? found
-            : _fallback;
-
-        return policy.SelectTarget(actor, actorPos, enemies);
+        return PolicyFor(actor.Unit.Definition.TargetingPriority).SelectTarget(actor, enemies);
     }
+
+    private ITargetingPolicy PolicyFor(TargetingPriority priority) => priority switch
+    {
+        TargetingPriority.Nearest => _nearest,
+        TargetingPriority.LowestHp => _lowestHp,
+        TargetingPriority.Furthest => _furthest,
+        TargetingPriority.HighestMana => _highestMana,
+        TargetingPriority.CommanderHunter => _commanderHunter,
+        _ => throw new ArgumentOutOfRangeException(nameof(priority), priority, "No targeting policy is mapped for this priority.")
+    };
 }

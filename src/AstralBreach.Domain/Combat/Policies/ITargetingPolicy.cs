@@ -1,10 +1,12 @@
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Policies;
 
 public interface ITargetingPolicy
 {
-    TargetingPriority Priority { get; }
-    Unit? SelectTarget(Unit actor, HexCoord actorPos, IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies);
+    /// <summary>
+    /// Picks one of <paramref name="enemies"/> for <paramref name="actor"/> to act on, or null when none qualifies.
+    /// The returned value is the element from <paramref name="enemies"/>, position included.
+    /// </summary>
+    PositionedUnit? SelectTarget(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies);
 }

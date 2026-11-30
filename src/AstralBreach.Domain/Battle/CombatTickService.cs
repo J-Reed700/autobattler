@@ -16,13 +16,13 @@ public sealed class CombatTickService : ICombatTickService
     public const int SkirmishDashCooldownTicks = 80; // 4.0 seconds at 20Hz
     public const double ManaGainPerBasicAttack = 10.0;
 
-    private readonly ITargetingPolicyResolver _targeting;
-    private readonly IMovementPolicyResolver _movement;
+    private readonly ITargetingPolicy _targeting;
+    private readonly IMovementPolicy _movement;
     private readonly IAbilityEffectRegistry _effects;
 
     public CombatTickService(
-        ITargetingPolicyResolver targeting,
-        IMovementPolicyResolver movement,
+        ITargetingPolicy targeting,
+        IMovementPolicy movement,
         IAbilityEffectRegistry effects)
     {
         _targeting = targeting ?? throw new ArgumentNullException(nameof(targeting));
@@ -131,14 +131,8 @@ public sealed class CombatTickService : ICombatTickService
                 continue;
             }
 
-            Unit? target = _targeting.SelectTarget(unit, unitPos.Value, enemies);
-            if (target is null)
-            {
-                continue;
-            }
-
-            HexCoord? targetPos = battle.Grid.GetUnitPosition(target.Id);
-            if (!targetPos.HasValue)
+            var actor = new PositionedUnit(unit, unitPos.Value);
+            if (_targeting.SelectTarget(actor, enemies) is not { } target)
             {
                 continue;
             }
@@ -146,7 +140,7 @@ public sealed class CombatTickService : ICombatTickService
             // Cast active Mana ability if ready!
             if (unit.CanCastAbility && unit.Definition.ActiveAbility is not null)
             {
-                ExecuteAbilityCast(battle, unit, target, targetPos.Value);
+                ExecuteAbilityCast(battle, unit, target.Unit, target.Pos);
                 battle.EventBus.Flush();
                 continue;
             }
@@ -154,8 +148,7 @@ public sealed class CombatTickService : ICombatTickService
             // Movement / Opening Blink / Skirmish Dash
             if (unit.MoveCooldownTicks <= 0)
             {
-                var allies = GetPositionedAliveUnits(battle, unit.Faction);
-                MovementDecision decision = _movement.DecideMove(unit, unitPos.Value, target, targetPos.Value, enemies, battle.Grid, allies);
+                MovementDecision decision = _movement.DecideMove(MovementSituationFor(battle, actor, target, enemies));
                 if (decision.Action == MovementActionType.Blink && decision.Destination.HasValue)
                 {
                     if (battle.BlinkUnit(unit.Id, decision.Destination.Value))
@@ -190,12 +183,11 @@ public sealed class CombatTickService : ICombatTickService
             // Basic Attack if target is within range and attack cooldown ready.
             if (unit.Stats.Attack > 0 && unit.Stats.Range > 0 && unit.AttackCooldownTicks <= 0.0)
             {
-                HexCoord? refreshedPos = battle.Grid.GetUnitPosition(unit.Id);
-                HexCoord? refreshedTargetPos = battle.Grid.GetUnitPosition(target.Id);
-                if (refreshedPos.HasValue && refreshedTargetPos.HasValue &&
-                    refreshedPos.Value.DistanceTo(refreshedTargetPos.Value) <= unit.Stats.Range)
+                // Every branch that moves the unit or casts has already continued, so the positions read
+                // at the top of this iteration still hold.
+                if (actor.Pos.DistanceTo(target.Pos) <= unit.Stats.Range)
                 {
-                    ExecuteBasicAttack(battle, unit, target);
+                    ExecuteBasicAttack(battle, unit, target.Unit);
                     battle.EventBus.Flush();
                 }
             }
@@ -270,11 +262,23 @@ public sealed class CombatTickService : ICombatTickService
             dmg.WasCritical));
     }
 
-    private static List<(Unit Unit, HexCoord Pos)> GetPositionedAliveUnits(BattleAggregate battle, Faction faction) =>
+    private static MovementSituation MovementSituationFor(
+        BattleAggregate battle,
+        PositionedUnit actor,
+        PositionedUnit target,
+        IReadOnlyList<PositionedUnit> enemies) =>
+        new(
+            actor,
+            target,
+            enemies,
+            GetPositionedAliveUnits(battle, actor.Unit.Faction).Where(a => a.Unit.Id != actor.Unit.Id).ToList(),
+            battle.Grid);
+
+    private static List<PositionedUnit> GetPositionedAliveUnits(BattleAggregate battle, Faction faction) =>
         battle.GetAliveUnits(faction)
             .Select(u => (Unit: u, Pos: battle.Grid.GetUnitPosition(u.Id)))
             .Where(pair => pair.Pos.HasValue)
-            .Select(pair => (Unit: pair.Unit, Pos: pair.Pos!.Value))
+            .Select(pair => new PositionedUnit(pair.Unit, pair.Pos!.Value))
             .ToList();
 
     private static bool HasTrait(Unit unit, UnitTrait trait)

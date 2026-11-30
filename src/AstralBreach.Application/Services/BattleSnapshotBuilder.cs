@@ -18,18 +18,18 @@ internal sealed class BattleSnapshotBuilder
     private const double AbilityImminentManaFraction = 0.70;
 
     private readonly BattleAggregate _battle;
-    private readonly ITargetingPolicyResolver _targetingResolver;
+    private readonly ITargetingPolicy _targeting;
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
     private readonly IReadOnlyDictionary<AugmentDefId, TriggerDefinition> _augmentCatalog;
 
     public BattleSnapshotBuilder(
         BattleAggregate battle,
-        ITargetingPolicyResolver targetingResolver,
+        ITargetingPolicy targeting,
         IReadOnlyDictionary<UnitDefId, UnitDefinition> unitCatalog,
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augmentCatalog)
     {
         _battle = battle ?? throw new ArgumentNullException(nameof(battle));
-        _targetingResolver = targetingResolver ?? throw new ArgumentNullException(nameof(targetingResolver));
+        _targeting = targeting ?? throw new ArgumentNullException(nameof(targeting));
         _unitCatalog = unitCatalog ?? throw new ArgumentNullException(nameof(unitCatalog));
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
     }
@@ -178,24 +178,23 @@ internal sealed class BattleSnapshotBuilder
 
     private List<EnemyIntentSnapshot> BuildEnemyIntents()
     {
-        List<(Unit Unit, HexCoord Pos)> playerTargets =
-            _battle.GetAliveUnits(Faction.Player).Select(u => (u, PositionOf(u))).ToList();
+        List<PositionedUnit> playerTargets =
+            _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
 
         var intents = new List<EnemyIntentSnapshot>();
         foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
         {
             HexCoord enemyPos = PositionOf(enemy);
-            Unit? target = playerTargets.Count > 0
-                ? _targetingResolver.SelectTarget(enemy, enemyPos, playerTargets)
+            PositionedUnit? target = playerTargets.Count > 0
+                ? _targeting.SelectTarget(new PositionedUnit(enemy, enemyPos), playerTargets)
                 : null;
-            HexCoord? targetPos = target is not null ? PositionOf(target) : null;
             bool willCastAbilitySoon = enemy.Stats.MaxMana > 0 && enemy.Mana >= enemy.Stats.MaxMana * AbilityImminentManaFraction;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,
                 EnemyPosition: enemyPos,
-                TargetUnitId: target?.Id,
-                TargetPosition: targetPos,
+                TargetUnitId: target?.Unit.Id,
+                TargetPosition: target?.Pos,
                 PredictedDamage: enemy.EffectiveAttack,
                 WillCastAbilitySoon: willCastAbilitySoon));
         }
