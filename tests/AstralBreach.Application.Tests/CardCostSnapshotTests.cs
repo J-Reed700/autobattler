@@ -21,8 +21,8 @@ public sealed class CardCostSnapshotTests
     private readonly InMemoryRunRepository _repository = new();
 
     [Theory]
-    [InlineData("card_railgunner", false, 3, 2, 0)]
-    [InlineData("card_phase_step", false, 0, 0, 0)]
+    [InlineData("card_arc_sentinel", false, 3, 2, 0)]
+    [InlineData("card_aether_surge", false, 0, 0, 0)]
     [InlineData("card_astral_nova", true, 0, 0, 1)]
     public void TheDeckAndEveryOfferShowWhatACardCostsAtItsUpgradeLevel(
         string cardId, bool isXCost, int cost, int upgradedCost, int upgradedXBonus)
@@ -30,32 +30,26 @@ public sealed class CardCostSnapshotTests
         var card = new CardDefId(cardId);
         var unupgraded = new EnergyCostSnapshot(cost, isXCost, XBonus: 0);
         var upgraded = new EnergyCostSnapshot(upgradedCost, isXCost, upgradedXBonus);
-        StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with
-        {
-            Deck = [.. m.Deck, new RunCardEntry(m.NextRunCardId, card), new RunCardEntry(m.NextRunCardId + 1, card, UpgradeLevel: 1)],
-            NextRunCardId = m.NextRunCardId + 2,
-            PendingReward = new BattleRewardState(10, [card, card], null, false, false, CardUpgradeLevels: [0, 1]),
-            ActiveShop = new ShopState([new ShopCardOffer(0, card, 50, false), new ShopCardOffer(1, card, 50, false, UpgradeLevel: 1)], [], 60, false),
-            ActiveArmory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1)
-        });
 
-        RunSnapshot snapshot = Resume().GetSnapshot();
+        RunSnapshot deck = ResumedWithBothLevelsInTheDeck(card);
+        RunSnapshot reward = ResumedOnARewardOfferingBothLevels(card);
+        RunSnapshot shop = ResumedInAVoidMarketOfferingBothLevels(card);
+        RunSnapshot armory = ResumedInAnArmoryRequisitioningTheUpgrade(card);
 
-        Assert.Equal(unupgraded, snapshot.Inventory.Deck[^2].Cost);
-        Assert.Equal(new CardUpgradeSnapshot(CardInstance.UpgradedLevel, upgraded), snapshot.Inventory.Deck[^2].Upgrade);
-        Assert.Equal(upgraded, snapshot.Inventory.Deck[^1].Cost);
-        Assert.Null(snapshot.Inventory.Deck[^1].Upgrade);
-        Assert.Equal([unupgraded, upgraded], snapshot.PhaseState.PendingReward!.CardChoices.Select(c => c.Cost));
-        Assert.Equal([unupgraded, upgraded], snapshot.PhaseState.ActiveShop!.Cards.Select(c => c.Cost));
-        Assert.Equal(upgraded, Assert.Single(snapshot.PhaseState.ActiveArmory!.RequisitionCards).Cost);
+        Assert.Equal(unupgraded, deck.Inventory.Deck[^2].Cost);
+        Assert.Equal(new CardUpgradeSnapshot(CardInstance.UpgradedLevel, upgraded), deck.Inventory.Deck[^2].Upgrade);
+        Assert.Equal(upgraded, deck.Inventory.Deck[^1].Cost);
+        Assert.Null(deck.Inventory.Deck[^1].Upgrade);
+        Assert.Equal([unupgraded, upgraded], reward.PhaseState.PendingReward!.CardChoices.Select(c => c.Cost));
+        Assert.Equal([unupgraded, upgraded], shop.PhaseState.ActiveShop!.Cards.Select(c => c.Cost));
+        Assert.Equal(upgraded, Assert.Single(armory.PhaseState.ActiveArmory!.RequisitionCards).Cost);
     }
 
     [Fact]
     public void AnUpgradedCardShowsNoUpgradeBecauseTheForgeRefusesIt()
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with
+        TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
             Phase = RunPhase.ForgeCamp,
             Deck = [m.Deck[0] with { UpgradeLevel = CardInstance.UpgradedLevel }, .. m.Deck.Skip(1)]
@@ -92,6 +86,69 @@ public sealed class CardCostSnapshotTests
             Assert.True(card.Cost.Energy.IsXCost);
             Assert.Equal(card.Loadout.UpgradeLevel, card.Cost.Energy.XBonus);
         });
+    }
+
+    // Each room's offers are only held while the run is in that room, so each is resumed from a run of its own.
+    private RunSnapshot ResumedWithBothLevelsInTheDeck(CardDefId card)
+    {
+        StartRun();
+        TestHelpers.SaveEditedRun(_repository, m => m with
+        {
+            Deck = [.. m.Deck, RunCardEntry.Joining(m.NextRunCardId, card, upgradeLevel: 0), RunCardEntry.Joining(m.NextRunCardId + 1, card, upgradeLevel: 1)],
+            NextRunCardId = m.NextRunCardId + 2
+        });
+        return Resume().GetSnapshot();
+    }
+
+    private RunSnapshot ResumedOnARewardOfferingBothLevels(CardDefId card)
+    {
+        StartRun();
+        TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.Skirmish, (m, room) => m with
+        {
+            Phase = RunPhase.BattleReward,
+            PendingReward = new BattleRewardState(
+                10,
+                [card, card],
+                RelicReward: null,
+                CardClaimed: false,
+                RelicClaimed: false,
+                ItemReward: null,
+                ItemClaimed: false,
+                CardUpgradeLevels: [0, 1],
+                AllowBothMajorSpoils: room.IsApex,
+                CosmeticReward: null,
+                CosmeticClaimed: false)
+        });
+        return Resume().GetSnapshot();
+    }
+
+    private RunSnapshot ResumedInAVoidMarketOfferingBothLevels(CardDefId card)
+    {
+        StartRun();
+        TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.VoidMarket, (m, _) => m with
+        {
+            Phase = RunPhase.VoidMarket,
+            ActiveShop = new ShopState(
+                [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1)],
+                [],
+                RunAggregate.DefaultShopCardRemovalPrice,
+                CardRemovalUsed: false,
+                [],
+                RunAggregate.DefaultShopRerollBasePrice,
+                RerollCount: 0)
+        });
+        return Resume().GetSnapshot();
+    }
+
+    private RunSnapshot ResumedInAnArmoryRequisitioningTheUpgrade(CardDefId card)
+    {
+        StartRun();
+        TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ArmoryRelay, (m, _) => m with
+        {
+            Phase = RunPhase.ArmoryRelay,
+            ActiveArmory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1)
+        });
+        return Resume().GetSnapshot();
     }
 
     private CardDefinition XCostCard() =>

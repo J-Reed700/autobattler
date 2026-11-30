@@ -14,22 +14,26 @@ public sealed class MetaSaveMappingTests : IDisposable
     public void Dispose() => _directory.Dispose();
 
     /// <summary>
-    /// Slot names are case-insensitive in the profile, so slots that differ only in case can't both be kept;
-    /// a file can still hold them (the JSON is case-sensitive), and it is a damaged file, not a crash.
+    /// The profile writes each cosmetic slot by its exact name, so a key in another case, or one naming no slot, is a
+    /// damaged file, not a crash and not a slot quietly dropped.
     /// </summary>
-    [Fact]
-    public void CosmeticSlotsDifferingOnlyInCaseAreCorrupt()
+    [Theory]
+    [InlineData("crown")]
+    [InlineData("Helm")]
+    [InlineData("0")]
+    public void ACosmeticSlotNotNamedExactlyIsCorrupt(string slotName)
     {
         string path = _directory.PathFor(MetaFileName);
-        File.WriteAllText(path, """
-            { "schemaVersion": 1, "profile": { "highestBreachDepthCleared": 0, "highestDepthByCommander": {}, "totalRuns": 0,
-              "totalVictories": 0, "recentRuns": [], "unlockedCosmeticIds": [],
-              "equippedCosmeticsByCommander": { "vaelis": { "Crown": "a", "crown": "b" } } } }
+        File.WriteAllText(path, $$"""
+            { "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": 0,
+              "totalVictories": 0, "recentRuns": [], "unlockedCosmeticIds": ["a"],
+              "equippedCosmeticsByCommander": { "vaelis": { "{{slotName}}": "a" } } } }
             """);
 
-        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load();
+        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load(TestHelpers.LoadRealCatalog());
 
         Assert.Equal(SaveLoadStatus.Corrupt, result.Status);
         Assert.Contains("vaelis", result.Diagnostic, StringComparison.Ordinal);
+        Assert.Contains(slotName, result.Diagnostic, StringComparison.Ordinal);
     }
 }

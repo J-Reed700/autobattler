@@ -50,7 +50,7 @@ public sealed class ActDensityBudgetRule : IActMapRule
                     break;
                 case MapNodeType.Elite:
                     eliteCount++;
-                    if (node.Modifier == SectorModifier.Overclocked)
+                    if (node.IsApex)
                     {
                         apexEliteCount++;
                     }

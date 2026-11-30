@@ -17,7 +17,7 @@ internal sealed class IntIdConverter<T>(ConstructorInfo constructor, PropertyInf
             throw new JsonException($"Expected an integer for {typeof(T).Name}.");
         }
 
-        return (T)constructor.Invoke([value]);
+        return IdConstruction.Invoke<T>(constructor, value);
     }
 
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)

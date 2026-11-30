@@ -9,5 +9,5 @@ public sealed record ActTransitionState(
     int HpRestored,
     int MaxHpBonus,
     IReadOnlyList<RelicDefId> RelicChoices,
-    RelicDefId? ClaimedRelicId = null,
-    CosmeticDefId? CosmeticReward = null);
+    RelicDefId? ClaimedRelicId,
+    CosmeticDefId? CosmeticReward);

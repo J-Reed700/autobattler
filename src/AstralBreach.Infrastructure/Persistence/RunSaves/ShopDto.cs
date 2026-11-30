@@ -24,7 +24,7 @@ internal sealed class ShopDto
             Relics = [.. shop.Relics.Select(ShopRelicOfferDto.FromDomain)],
             CardRemovalPrice = shop.CardRemovalPrice,
             CardRemovalUsed = shop.CardRemovalUsed,
-            Items = [.. (shop.Items ?? []).Select(ShopItemOfferDto.FromDomain)],
+            Items = [.. shop.Items.Select(ShopItemOfferDto.FromDomain)],
             RerollPrice = shop.RerollPrice,
             RerollCount = shop.RerollCount
         };

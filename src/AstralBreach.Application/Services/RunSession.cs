@@ -44,7 +44,7 @@ public sealed class RunSession
     public IContentCatalog Catalog { get; }
 
     public static RunSession StartNewRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
-        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator());
+        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()));
 
     /// <summary>Starts a run whose acts come from <paramref name="mapGenerator"/>, so tests can pin the map.</summary>
     internal static RunSession StartNewRun(
@@ -79,7 +79,12 @@ public sealed class RunSession
         return session;
     }
 
-    /// <summary>Rebuilds a session from a save that <see cref="SavedRunResumer"/> has already checked.</summary>
+    /// <summary>
+    /// Rebuilds a session from a save, starting the battle when it was saved mid-battle, exactly as
+    /// <see cref="SavedRunResumer"/> both inspects and resumes it.
+    /// </summary>
+    /// <exception cref="UnreachableStateException">The save holds a state no run can reach.</exception>
+    /// <exception cref="UnknownContentException">The save refers to content <paramref name="catalog"/> doesn't define.</exception>
     internal static RunSession Restore(
         SavedRun savedRun,
         IContentCatalog catalog,
@@ -87,8 +92,7 @@ public sealed class RunSession
         IActMapGenerator mapGenerator,
         IRunRepository repository)
     {
-        RunMemento memento = savedRun.Memento;
-        RunAggregate run = RunAggregate.FromMemento(memento, catalog.GetCommander(memento.CommanderId), savedRun.Map);
+        RunAggregate run = RunAggregate.FromMemento(savedRun.Memento, savedRun.Map, catalog);
         var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         if (run.Phase == RunPhase.InBattle)
         {
@@ -309,7 +313,7 @@ public sealed class RunSession
     }
 
     /// <summary>The run as a save holds it, whatever its phase; <see cref="Save"/> writes it only while the run goes on.</summary>
-    internal SavedRun ToSavedRun() => new(Run.ToMemento(), Run.Map);
+    private SavedRun ToSavedRun() => new(Run.ToMemento(), Run.Map);
 
     private RunOperationResult ExecuteAndPersist(Func<RunOperationError> action)
     {
@@ -347,7 +351,7 @@ public sealed class RunSession
                 Run.BreachDepth,
                 currentNode.Modifier),
             Commander: new BattleCommanderSetup(Run.Commander.UnitDefId, Run.CurrentHp, Run.MaxHp, Run.CommanderEquippedItemIds),
-            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds ?? [])).ToList(),
+            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds)).ToList(),
             RelicIds: Run.Relics,
             Mode: Run.Mode,
             PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,

@@ -7,20 +7,27 @@ public sealed class ActMapRuleValidator
 {
     private readonly IReadOnlyList<IActMapRule> _rules;
 
-    public ActMapRuleValidator(IReadOnlyList<IActMapRule>? rules = null)
+    public ActMapRuleValidator(IReadOnlyList<IActMapRule> rules)
     {
-        _rules = rules ?? CreateDefaultRules();
+        ArgumentNullException.ThrowIfNull(rules);
+        _rules = rules;
     }
 
-    public static IReadOnlyList<IActMapRule> CreateDefaultRules() =>
+    /// <summary>
+    /// The rules every map a run is played on keeps: <see cref="ActMapGenerator"/> only returns a map that passes them,
+    /// and a saved run's map must still pass them to be restored.
+    /// </summary>
+    public static ActMapRuleValidator ForPlayableMaps() => new(
     [
         new TopologicalIntegrityRule(),
+        new MapNodePlacementRule(),
         new FloorRoleConstraintRule(),
         new NoConsecutiveSpecialNodesRule(),
         new SiblingBranchDiversityRule(),
         new ActDensityBudgetRule(),
-        new PathPacingConstraintRule()
-    ];
+        new PathPacingConstraintRule(),
+        new MapContentAssignmentRule()
+    ]);
 
     public ActMapValidationResult Validate(ActMap map)
     {

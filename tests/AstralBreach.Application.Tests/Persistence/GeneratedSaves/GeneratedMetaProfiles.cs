@@ -1,14 +1,16 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 
 namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 
 /// <summary>
 /// The meta profiles whose saves are generated, built only through <see cref="MetaProfile"/>'s own operations so each is
-/// a state the game can reach: a new profile, one run, and a long-played profile with a full run history,
-/// unlocked cosmetics and cosmetics equipped on several commanders.
+/// a state the game can reach: a new profile, one run, a run lost in its first fight, a victory shallower than the
+/// commander's best, and a long-played profile with a full run history, unlocked cosmetics and cosmetics equipped on
+/// several commanders.
 /// </summary>
 internal static class GeneratedMetaProfiles
 {
@@ -23,6 +25,11 @@ internal static class GeneratedMetaProfiles
         [
             ("empty", MetaProfile.Empty),
             ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders))),
+            ("firstFightLoss", MetaProfile.Empty.RecordRun(
+                HistoryEntry(0, commanders) with { Victory = false, ActReached = 1, BattlesWon = 0, ElitesDefeated = 0 })),
+            ("shallowerVictory", MetaProfile.Empty
+                .RecordRun(HistoryEntry(0, commanders) with { BreachDepth = 4 })
+                .RecordRun(HistoryEntry(commanders.Length, commanders) with { BreachDepth = 2 })),
             ("fullHistory", Equip(Unlock(FullHistory(commanders), catalog), commanders, catalog))
         ];
     }
@@ -53,7 +60,7 @@ internal static class GeneratedMetaProfiles
             foreach (IGrouping<CosmeticSlot, HeroCosmeticDefinition> slot in cosmetics.GroupBy(static d => d.Slot).Skip(c))
             {
                 HeroCosmeticDefinition[] options = [.. slot];
-                profile = profile.EquipCosmetic(commanders[c].Id, slot.Key, options[c % options.Length].Id);
+                profile = profile.EquipCosmetic(commanders[c].Id, options[c % options.Length]);
             }
         }
 
@@ -63,17 +70,19 @@ internal static class GeneratedMetaProfiles
     private static RunHistoryEntry HistoryEntry(int index, CommanderDefinition[] commanders)
     {
         CommanderDefinition commander = commanders[index % commanders.Length];
+        ulong seed = 0xF1C5_0000UL + (ulong)index;
+        bool victory = index % 3 == 0;
         // One entry carries a non-UTC offset so the round trip covers how offsets are written.
         TimeSpan offset = index == 1 ? TimeSpan.FromHours(2) : TimeSpan.Zero;
         return new RunHistoryEntry(
-            RunId: $"generated-run-{index:D2}",
-            Seed: 0xF1C5_0000UL + (ulong)index,
+            RunId: RunIds.For(seed, commander.Id),
+            Seed: seed,
             CommanderId: commander.Id,
             CommanderName: commander.Name,
             Mode: index % 2 == 0 ? BattleModeKind.TacticalClash : BattleModeKind.RealtimeBlitz,
             BreachDepth: index % 6,
-            Victory: index % 3 == 0,
-            ActReached: 1 + (index % 3),
+            Victory: victory,
+            ActReached: victory ? RunAggregate.TotalActs : 1 + (index % 2),
             BattlesWon: 3 + index,
             ElitesDefeated: index % 4,
             CompletedAtUtc: new DateTimeOffset(FirstRunCompletedAt.DateTime.AddHours(index * 7), offset));

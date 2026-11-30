@@ -1,14 +1,15 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 
 /// <summary>
-/// Save-file shape of the meta-progression profile (<see cref="MetaProfile"/>), members in file order.
+/// Save-file shape of the meta-progression profile (<see cref="MetaProfile"/>), members in file order. JSON object keys
+/// are strings, so commanders are keyed by their ID's value and cosmetic slots by their name.
 /// </summary>
 internal sealed class MetaProfileDto
 {
-    public required int HighestBreachDepthCleared { get; init; }
     public required IReadOnlyDictionary<string, int> HighestDepthByCommander { get; init; }
     public required int TotalRuns { get; init; }
     public required int TotalVictories { get; init; }
@@ -21,64 +22,56 @@ internal sealed class MetaProfileDto
         ArgumentNullException.ThrowIfNull(profile);
         return new MetaProfileDto
         {
-            HighestBreachDepthCleared = profile.HighestBreachDepthCleared,
-            HighestDepthByCommander = profile.HighestDepthByCommander,
+            HighestDepthByCommander = profile.HighestDepthByCommander.ToDictionary(static byCommander => byCommander.Key.Value, static byCommander => byCommander.Value),
             TotalRuns = profile.TotalRuns,
             TotalVictories = profile.TotalVictories,
             RecentRuns = [.. profile.RecentRuns.Select(RunHistoryEntryDto.FromDomain)],
-            UnlockedCosmeticIds = profile.SafeUnlockedCosmeticIds,
-            EquippedCosmeticsByCommander = profile.SafeEquippedCosmeticsByCommander
+            UnlockedCosmeticIds = profile.UnlockedCosmeticIds,
+            EquippedCosmeticsByCommander = profile.EquippedCosmeticsByCommander.ToDictionary(
+                static byCommander => byCommander.Key.Value,
+                static byCommander => (IReadOnlyDictionary<string, CosmeticDefId>)byCommander.Value.ToDictionary(
+                    static bySlot => bySlot.Key.ToString(),
+                    static bySlot => bySlot.Value))
         };
     }
 
-    /// <summary>
-    /// Rebuilds the profile. JSON dictionaries deserialize with the default comparer, so the comparers
-    /// <see cref="MetaProfile.Empty"/> uses are restored and lookups behave the same before and after a reload
-    /// (cosmetic slots are case-insensitive).
-    /// </summary>
+    /// <summary>Rebuilds the profile through <see cref="MetaProfile.Restore"/>.</summary>
     /// <exception cref="InvalidDataException">
-    /// The history or a commander's cosmetic slots are null entries, or a commander has two slots whose names
-    /// differ only in case.
+    /// The history holds a null entry, or a commander's cosmetic slots are null or name something that isn't a slot.
     /// </exception>
-    public MetaProfile ToDomain() => new(
-        HighestBreachDepthCleared,
-        new Dictionary<string, int>(HighestDepthByCommander, StringComparer.Ordinal),
+    /// <exception cref="InvalidIdException">A commander key is blank.</exception>
+    /// <exception cref="UnreachableStateException">The profile is not one the game can produce.</exception>
+    /// <exception cref="UnknownContentException">The profile refers to content <paramref name="content"/> doesn't define.</exception>
+    public MetaProfile ToDomain(IContentDefinitions content) => MetaProfile.Restore(
+        HighestDepthByCommander.ToDictionary(static byCommander => new CommanderDefId(byCommander.Key), static byCommander => byCommander.Value),
         TotalRuns,
         TotalVictories,
         SaveDtoLists.ToDomain(RecentRuns, static entry => entry.ToDomain(), "run history"),
         UnlockedCosmeticIds,
-        WithSlotComparers(EquippedCosmeticsByCommander));
+        EquippedByCommander(EquippedCosmeticsByCommander),
+        content);
 
-    private static Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> WithSlotComparers(
+    private static Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> EquippedByCommander(
         IReadOnlyDictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> equippedByCommander)
     {
-        var restored = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
+        var restored = new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>();
         // The serializer's null checks stop at members, so a null slot map can still arrive here.
         foreach ((string commanderKey, IReadOnlyDictionary<string, CosmeticDefId>? slots) in
                  equippedByCommander)
         {
-            restored[commanderKey] = slots is null
+            restored[new CommanderDefId(commanderKey)] = slots is null
                 ? throw new InvalidDataException($"Meta profile has null cosmetic slots for '{commanderKey}'.")
-                : CaseInsensitiveSlots(commanderKey, slots);
+                : slots.ToDictionary(bySlot => Slot(commanderKey, bySlot.Key), static bySlot => bySlot.Value);
         }
 
         return restored;
     }
 
-    /// <summary>JSON keys are case-sensitive, so a file can name one slot twice in different case.</summary>
-    private static Dictionary<string, CosmeticDefId> CaseInsensitiveSlots(
-        string commanderKey,
-        IReadOnlyDictionary<string, CosmeticDefId> slots)
-    {
-        var caseInsensitive = new Dictionary<string, CosmeticDefId>(slots.Count, StringComparer.OrdinalIgnoreCase);
-        foreach ((string slot, CosmeticDefId cosmeticId) in slots)
-        {
-            if (!caseInsensitive.TryAdd(slot, cosmeticId))
-            {
-                throw new InvalidDataException($"Meta profile names cosmetic slot '{slot}' twice for '{commanderKey}'.");
-            }
-        }
-
-        return caseInsensitive;
-    }
+    /// <summary>
+    /// The profile writes each slot by its exact name, so any other key (another case, a number) is damage, not a slot.
+    /// </summary>
+    private static CosmeticSlot Slot(string commanderKey, string slotName) =>
+        Enum.GetNames<CosmeticSlot>().Contains(slotName, StringComparer.Ordinal)
+            ? Enum.Parse<CosmeticSlot>(slotName)
+            : throw new InvalidDataException($"Meta profile has '{commanderKey}' wearing a cosmetic in '{slotName}', which is not a cosmetic slot.");
 }

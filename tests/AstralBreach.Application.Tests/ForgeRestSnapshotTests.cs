@@ -21,7 +21,7 @@ public sealed class ForgeRestSnapshotTests
     public void TheSnapshotShowsTheRepairTheRestMakes(int missingHp)
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with
+        TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
             Phase = RunPhase.ForgeCamp,
             CurrentHp = Math.Max(1, m.MaxHp - missingHp)

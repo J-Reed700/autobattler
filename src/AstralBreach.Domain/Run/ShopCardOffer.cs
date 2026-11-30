@@ -7,5 +7,5 @@ public sealed record ShopCardOffer(
     CardDefId CardDefId,
     int Price,
     bool IsPurchased,
-    bool IsExotic = false,
-    int UpgradeLevel = 0);
+    bool IsExotic,
+    int UpgradeLevel);

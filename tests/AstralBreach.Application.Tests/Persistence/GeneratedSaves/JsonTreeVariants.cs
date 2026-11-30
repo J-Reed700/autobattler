@@ -105,9 +105,13 @@ internal static class JsonTreeVariants
 
                 break;
             default:
-                foreach (string replacement in Replacements.Keys)
+                // A replacement equal to the leaf, such as true on a flag already set, would leave the file as it is.
+                foreach ((string replacement, Func<JsonNode> value) in Replacements)
                 {
-                    Add(variants, replacement, pointer, shape);
+                    if (!JsonNode.DeepEquals(node, value()))
+                    {
+                        Add(variants, replacement, pointer, shape);
+                    }
                 }
 
                 break;
@@ -115,7 +119,10 @@ internal static class JsonTreeVariants
     }
 
     private static void Add(List<JsonTreeVariant> variants, string operation, string pointer, string shape) =>
-        variants.Add(new JsonTreeVariant(operation + OperationSeparator + pointer, operation + OperationSeparator + shape));
+        variants.Add(new JsonTreeVariant(
+            operation + OperationSeparator + pointer,
+            operation + OperationSeparator + shape,
+            ReplacesValue: Replacements.ContainsKey(operation)));
 
     private static void Replace(JsonNode parent, string segment, JsonNode value, string name)
     {

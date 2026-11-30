@@ -22,6 +22,8 @@ public sealed class RunAggregate
     public const int BossSalvageReward = 120;
     public const int InitialRarePityOffset = -5;
     public const int MaxRarePityOffset = 40;
+    public const int MinimumMaxHp = 20;
+    public const int MinimumShopPrice = 10;
 
     private readonly List<RunCardEntry> _deck;
     private readonly List<RelicDefId> _relics;
@@ -61,8 +63,7 @@ public sealed class RunAggregate
         int rarePityOffset,
         VaultCacheState? activeVault,
         ArmoryRelayState? activeArmory,
-        List<CardDefId> recentlyOfferedCardIds,
-        CosmeticDefId? victoryCosmeticReward)
+        List<CardDefId> recentlyOfferedCardIds)
     {
         RunId = runId;
         Seed = seed;
@@ -90,11 +91,10 @@ public sealed class RunAggregate
         LastEventSummary = lastEventSummary;
         PendingActTransition = pendingActTransition;
         BreachDepth = breachDepth;
-        RarePityOffset = Math.Clamp(rarePityOffset, InitialRarePityOffset, MaxRarePityOffset);
+        RarePityOffset = rarePityOffset;
         ActiveVault = activeVault;
         ActiveArmory = activeArmory;
         _recentlyOfferedCardIds = recentlyOfferedCardIds;
-        VictoryCosmeticReward = victoryCosmeticReward;
     }
 
     public string RunId { get; }
@@ -147,28 +147,20 @@ public sealed class RunAggregate
         int clampedDepth = Math.Clamp(breachDepth, BreachDepthModifiers.MinBreachDepth, BreachDepthModifiers.MaxBreachDepth);
         BreachDepthModifiers mods = BreachDepthModifiers.ForDepth(clampedDepth);
 
-        int maxHp = Math.Max(20, commanderUnit.BaseStats.MaxHp + mods.StartingCommanderMaxHpDelta);
+        int maxHp = Math.Max(MinimumMaxHp, commanderUnit.BaseStats.MaxHp + mods.StartingCommanderMaxHpDelta);
         int adjustedSalvage = Math.Max(0, startingSalvage + mods.StartingSalvageDelta);
-        int nextRunCardId = 1;
+        int nextRunCardId = RunCardEntry.FirstRunCardId;
 
         var deck = new List<RunCardEntry>(commander.StarterDeckCardIds.Count);
         for (int i = 0; i < commander.StarterDeckCardIds.Count; i++)
         {
-            deck.Add(new RunCardEntry(nextRunCardId++, commander.StarterDeckCardIds[i]));
-        }
-
-        var relics = new List<RelicDefId>();
-        if (!string.IsNullOrWhiteSpace(commander.StartingRelicId.Value))
-        {
-            relics.Add(commander.StartingRelicId);
+            deck.Add(RunCardEntry.Joining(nextRunCardId++, commander.StarterDeckCardIds[i], upgradeLevel: 0));
         }
 
         List<ItemDefId> itemStash = StartingStash.Roll(seed, itemPool);
 
-        string runId = $"run-{seed:X16}-{commander.Id.Value}";
-
         return new RunAggregate(
-            runId: runId,
+            runId: RunIds.For(seed, commander.Id),
             seed: seed,
             commander: commander,
             mode: mode,
@@ -185,7 +177,7 @@ public sealed class RunAggregate
             visitedNodeIds: [],
             phase: RunPhase.MapNavigation,
             deck: deck,
-            relics: relics,
+            relics: [commander.StartingRelicId],
             itemStash: itemStash,
             commanderEquippedItemIds: [],
             pendingReward: null,
@@ -197,68 +189,46 @@ public sealed class RunAggregate
             rarePityOffset: InitialRarePityOffset,
             activeVault: null,
             activeArmory: null,
-            recentlyOfferedCardIds: [],
-            victoryCosmeticReward: null);
+            recentlyOfferedCardIds: []);
     }
 
-    public static RunAggregate FromMemento(
-        RunMemento memento,
-        CommanderDefinition commander,
-        ActMap map)
+    /// <summary>Restores the run a memento holds, on the map it is played on.</summary>
+    /// <exception cref="UnreachableStateException">The memento holds a state no run can reach.</exception>
+    /// <exception cref="UnknownContentException">The memento refers to content <paramref name="content"/> doesn't define.</exception>
+    public static RunAggregate FromMemento(RunMemento memento, ActMap map, IContentDefinitions content)
     {
-        ArgumentNullException.ThrowIfNull(memento);
-        ArgumentNullException.ThrowIfNull(commander);
-        ArgumentNullException.ThrowIfNull(map);
-
-        if (memento.CommanderId != commander.Id)
-        {
-            throw new ArgumentException(
-                $"Memento commander '{memento.CommanderId}' does not match '{commander.Id}'.",
-                nameof(commander));
-        }
-
-        int maxHp = Math.Max(1, memento.MaxHp);
-        int currentHp = Math.Clamp(memento.CurrentHp, 0, maxHp);
-
-        var run = new RunAggregate(
+        RunRestoreRules.Check(memento, map, content);
+        return new RunAggregate(
             runId: memento.RunId,
             seed: memento.Seed,
-            commander: commander,
+            commander: content.Commanders[memento.CommanderId],
             mode: memento.Mode,
             actNumber: memento.ActNumber,
-            currentHp: currentHp,
-            maxHp: maxHp,
-            salvage: Math.Max(0, memento.Salvage),
-            nextRunCardId: Math.Max(1, memento.NextRunCardId),
-            stepCounter: Math.Max(0, memento.StepCounter),
-            battlesWon: Math.Max(0, memento.BattlesWon),
-            elitesDefeated: Math.Max(0, memento.ElitesDefeated),
+            currentHp: memento.CurrentHp,
+            maxHp: memento.MaxHp,
+            salvage: memento.Salvage,
+            nextRunCardId: memento.NextRunCardId,
+            stepCounter: memento.StepCounter,
+            battlesWon: memento.BattlesWon,
+            elitesDefeated: memento.ElitesDefeated,
             map: map,
             currentNodeId: memento.CurrentNodeId,
             visitedNodeIds: [.. memento.VisitedNodeIds],
             phase: memento.Phase,
             deck: [.. memento.Deck],
             relics: [.. memento.Relics],
-            itemStash: memento.ItemStash is { Count: > 0 } ? [.. memento.ItemStash] : [],
-            commanderEquippedItemIds: memento.CommanderEquippedItemIds is { Count: > 0 } ? [.. memento.CommanderEquippedItemIds] : [],
+            itemStash: [.. memento.ItemStash],
+            commanderEquippedItemIds: [.. memento.CommanderEquippedItemIds],
             pendingReward: memento.PendingReward,
             activeShop: memento.ActiveShop,
             activeEventId: memento.ActiveEventId,
             lastEventSummary: memento.LastEventSummary,
             pendingActTransition: memento.PendingActTransition,
-            breachDepth: Math.Clamp(memento.BreachDepth, BreachDepthModifiers.MinBreachDepth, BreachDepthModifiers.MaxBreachDepth),
+            breachDepth: memento.BreachDepth,
             rarePityOffset: memento.RarePityOffset,
             activeVault: memento.ActiveVault,
             activeArmory: memento.ActiveArmory,
-            recentlyOfferedCardIds: [],
-            victoryCosmeticReward: memento.VictoryCosmeticReward);
-
-        if (memento.RecentlyOfferedCardIds is { Count: > 0 })
-        {
-            run.RecordOfferedCards(memento.RecentlyOfferedCardIds);
-        }
-
-        return run;
+            recentlyOfferedCardIds: [.. memento.RecentlyOfferedCardIds]);
     }
 
     public RunMemento ToMemento()
@@ -295,8 +265,7 @@ public sealed class RunAggregate
             RarePityOffset: RarePityOffset,
             ActiveVault: ActiveVault,
             ActiveArmory: ActiveArmory,
-            RecentlyOfferedCardIds: [.. _recentlyOfferedCardIds],
-            VictoryCosmeticReward: VictoryCosmeticReward);
+            RecentlyOfferedCardIds: [.. _recentlyOfferedCardIds]);
     }
 
     public ulong DeriveStepSeed(ulong salt)
@@ -339,7 +308,7 @@ public sealed class RunAggregate
             return RunOperationError.UnknownCard;
         }
 
-        if (cardDef.CardType is not (CardType.Unit or CardType.Banner))
+        if (!RunCardKinds.CanCarryItems(cardDef))
         {
             return RunOperationError.CardCannotEquipItems;
         }
@@ -350,19 +319,13 @@ public sealed class RunAggregate
             return RunOperationError.ItemNotInStash;
         }
 
-        int equippedCount = entry.EquippedItemIds?.Count ?? 0;
-        if (equippedCount >= MaxItemsPerUnit)
+        if (entry.EquippedItemIds.Count >= MaxItemsPerUnit)
         {
             return RunOperationError.ItemSlotsFull;
         }
 
         _itemStash.RemoveAt(stashIndex);
-        var updatedEquipped = entry.EquippedItemIds is { Count: > 0 }
-            ? new List<ItemDefId>(entry.EquippedItemIds)
-            : new List<ItemDefId>(1);
-        updatedEquipped.Add(itemId);
-
-        _deck[deckIndex] = entry with { EquippedItemIds = updatedEquipped };
+        _deck[deckIndex] = entry with { EquippedItemIds = [.. entry.EquippedItemIds, itemId] };
         return RunOperationError.None;
     }
 
@@ -380,11 +343,6 @@ public sealed class RunAggregate
         }
 
         RunCardEntry entry = _deck[deckIndex];
-        if (entry.EquippedItemIds is null || entry.EquippedItemIds.Count == 0)
-        {
-            return RunOperationError.ItemNotEquipped;
-        }
-
         int equippedIndex = -1;
         for (int i = 0; i < entry.EquippedItemIds.Count; i++)
         {
@@ -513,42 +471,30 @@ public sealed class RunAggregate
         _visitedNodeIds.Add(nodeId);
         LastEventSummary = null;
 
-        switch (targetNode.NodeType)
+        RunPhase? entered = MapNodePhases.Entered(targetNode.NodeType);
+        switch (entered)
         {
-            case MapNodeType.Skirmish:
-            case MapNodeType.Elite:
-            case MapNodeType.Boss:
-                Phase = RunPhase.InBattle;
-                break;
-
-            case MapNodeType.ForgeCamp:
-                Phase = RunPhase.ForgeCamp;
-                break;
-
-            case MapNodeType.VoidMarket:
+            case RunPhase.VoidMarket:
                 ActiveShop = GenerateShopState(cardPool, relicPool, itemPool);
-                Phase = RunPhase.VoidMarket;
                 break;
 
-            case MapNodeType.AnomalyShrine:
+            case RunPhase.AnomalyShrine:
                 ActiveEventId = targetNode.EventId;
-                Phase = RunPhase.AnomalyShrine;
                 break;
 
-            case MapNodeType.TreasureVault:
+            case RunPhase.TreasureVault:
                 ActiveVault = GenerateVaultCache(relicPool, itemPool);
-                Phase = RunPhase.TreasureVault;
                 break;
 
-            case MapNodeType.ArmoryRelay:
+            case RunPhase.ArmoryRelay:
                 ActiveArmory = GenerateArmoryRelay(cardPool, itemPool);
-                Phase = RunPhase.ArmoryRelay;
                 break;
 
-            default:
+            case null:
                 return RunOperationError.UnsupportedNodeType;
         }
 
+        Phase = entered.Value;
         return RunOperationError.None;
     }
 
@@ -630,7 +576,7 @@ public sealed class RunAggregate
                     RelicChoices: relicChoiceIds,
                     ClaimedRelicId: null,
                     CosmeticReward: bossCosmeticReward);
-                Phase = RunPhase.ActTransition;
+                Phase = MapNodePhases.AfterBattleWon(nodeType);
                 return RunOperationError.None;
             }
 
@@ -647,7 +593,7 @@ public sealed class RunAggregate
         Salvage += salvageReward;
 
         var rng = new DeterministicRng(DeriveStepSeed(0x243F6A8885A308D3UL));
-        bool isApex = nodeModifier == SectorModifier.Overclocked;
+        bool isApex = currentNode is { IsApex: true };
         List<CardDefinition> chosenCards = PickScaledRewardCards(
             cardPool,
             count: 3,
@@ -718,7 +664,7 @@ public sealed class RunAggregate
             CosmeticReward: cosmeticReward,
             CosmeticClaimed: false);
 
-        Phase = RunPhase.BattleReward;
+        Phase = MapNodePhases.AfterBattleWon(nodeType);
         return RunOperationError.None;
     }
 
@@ -755,7 +701,7 @@ public sealed class RunAggregate
         int droppedUpgrade = PendingReward.CardUpgradeLevel(choiceIndex);
         int relicAutoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? CardInstance.UpgradedLevel : 0;
         int upgradeLevel = Math.Max(droppedUpgrade, relicAutoUpgrade);
-        _deck.Add(new RunCardEntry(_nextRunCardId++, cardId, UpgradeLevel: upgradeLevel));
+        _deck.Add(RunCardEntry.Joining(_nextRunCardId++, cardId, upgradeLevel));
         PendingReward = PendingReward with { CardClaimed = true };
         return RunOperationError.None;
     }
@@ -999,7 +945,7 @@ public sealed class RunAggregate
 
         int autoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? CardInstance.UpgradedLevel : 0;
         int upgradeLevel = Math.Max(ActiveArmory.RequisitionUpgradeLevel, autoUpgrade);
-        _deck.Add(new RunCardEntry(_nextRunCardId++, cardId, UpgradeLevel: upgradeLevel));
+        _deck.Add(RunCardEntry.Joining(_nextRunCardId++, cardId, upgradeLevel));
         LastEventSummary = "Drafted high-tier tactical schematic at Armory Relay.";
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
@@ -1025,7 +971,7 @@ public sealed class RunAggregate
             CardDefId: source.CardDefId,
             UpgradeLevel: source.UpgradeLevel,
             EnchantmentId: source.EnchantmentId,
-            EquippedItemIds: null));
+            EquippedItemIds: []));
         LastEventSummary = "Replicated a combat schematic at the Armory Relay.";
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
@@ -1104,7 +1050,7 @@ public sealed class RunAggregate
             return RunOperationError.UnknownCard;
         }
 
-        if (cardDef.CardType is not (CardType.Unit or CardType.Banner))
+        if (!RunCardKinds.CanTakeEnchantment(cardDef))
         {
             return RunOperationError.CardCannotBeEnchanted;
         }
@@ -1145,7 +1091,7 @@ public sealed class RunAggregate
         int upgradeLevel = Math.Max(
             offer.UpgradeLevel,
             ShouldAutoUpgradeDraftedCard(offer.CardDefId, relicPool, cards) ? CardInstance.UpgradedLevel : 0);
-        _deck.Add(new RunCardEntry(_nextRunCardId++, offer.CardDefId, UpgradeLevel: upgradeLevel));
+        _deck.Add(RunCardEntry.Joining(_nextRunCardId++, offer.CardDefId, upgradeLevel));
 
         var updatedOffers = new List<ShopCardOffer>(ActiveShop.Cards);
         updatedOffers[listIndex] = offer with { IsPurchased = true };
@@ -1239,12 +1185,7 @@ public sealed class RunAggregate
             return RunOperationError.NoActiveShop;
         }
 
-        IReadOnlyList<ShopItemOffer>? items = ActiveShop.Items;
-        if (items is null || items.Count == 0)
-        {
-            return RunOperationError.InvalidOfferIndex;
-        }
-
+        IReadOnlyList<ShopItemOffer> items = ActiveShop.Items;
         int listIndex = FindOfferIndex(items, offerIndex, static o => o.OfferIndex);
         if (listIndex < 0)
         {
@@ -1357,7 +1298,7 @@ public sealed class RunAggregate
         if (choice.MaxHpDelta != 0)
         {
             int previousMaxHp = MaxHp;
-            MaxHp = Math.Max(20, MaxHp + choice.MaxHpDelta);
+            MaxHp = Math.Max(MinimumMaxHp, MaxHp + choice.MaxHpDelta);
             if (choice.MaxHpDelta > 0 && choice.HpDelta == 0)
             {
                 CurrentHp = Math.Min(MaxHp, CurrentHp + (MaxHp - previousMaxHp));
@@ -1393,7 +1334,7 @@ public sealed class RunAggregate
             List<CardDefinition> cards = PickFactionWeightedCards(cardPool, count: 1, rng);
             if (cards.Count > 0)
             {
-                _deck.Add(new RunCardEntry(_nextRunCardId++, cards[0].Id));
+                _deck.Add(RunCardEntry.Joining(_nextRunCardId++, cards[0].Id, upgradeLevel: 0));
             }
         }
 
@@ -1529,8 +1470,8 @@ public sealed class RunAggregate
             {
                 0 or 1 => (factionUnits, false),
                 2 or 3 => (factionOrders, false),
-                4 => (factionSupport, false),
-                _ => (exoticNonStarter, true)
+                ShopState.ExoticCardSlot => (exoticNonStarter, true),
+                _ => (factionSupport, false)
             };
 
             CardDefinition? picked = PickShopCardFromCandidates(pool, pickedIds, rarityProfile, rng);
@@ -1830,7 +1771,7 @@ public sealed class RunAggregate
     }
 
     private static int ApplyShopPrice(int basePrice, double shopDiscount, double priceMultiplier) =>
-        (int)Math.Max(10, Math.Round(basePrice * priceMultiplier * (1.0 - shopDiscount)));
+        (int)Math.Max(MinimumShopPrice, Math.Round(basePrice * priceMultiplier * (1.0 - shopDiscount)));
 
     private static List<ShopItemOffer> PickShopItemOffers(
         IReadOnlyList<ItemDefinition>? itemPool,
@@ -2003,7 +1944,7 @@ public sealed class RunAggregate
         for (int i = 0; i < cardPool.Count; i++)
         {
             CardDefinition card = cardPool[i];
-            if (card.Rarity != CardRarity.Starter && IsFactionCompatible(card.FactionTag))
+            if (RunCardKinds.IsOfferedAsSpoil(card) && IsFactionCompatible(card.FactionTag))
             {
                 candidates.Add(card);
             }
@@ -2011,10 +1952,10 @@ public sealed class RunAggregate
 
         if (candidates.Count < count)
         {
-            AddMissingCandidates(candidates, cardPool, static c => c.Rarity != CardRarity.Starter);
+            AddMissingCandidates(candidates, cardPool, RunCardKinds.IsOfferedAsSpoil);
         }
 
-        if (candidates.Count == 0)
+        if (!RunCardKinds.ContentOffersSpoils(cardPool))
         {
             AddMissingCandidates(candidates, cardPool, static _ => true);
         }
@@ -2419,13 +2360,7 @@ public sealed class RunAggregate
         _deck[deckIndex] = _deck[deckIndex] with { UpgradeLevel = CardInstance.UpgradedLevel };
     }
 
-    private void ReturnEquippedItemsToStash(RunCardEntry entry)
-    {
-        if (entry.EquippedItemIds is { Count: > 0 })
-        {
-            _itemStash.AddRange(entry.EquippedItemIds);
-        }
-    }
+    private void ReturnEquippedItemsToStash(RunCardEntry entry) => _itemStash.AddRange(entry.EquippedItemIds);
 
     private bool IsFactionCompatible(string factionTag)
     {

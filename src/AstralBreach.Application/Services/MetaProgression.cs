@@ -12,31 +12,29 @@ namespace AstralBreach.Application.Services;
 public sealed class MetaProgression
 {
     private readonly IMetaRepository _repository;
+    private readonly IContentCatalog _catalog;
     private MetaProfile _profile;
     private MetaSnapshot _snapshot;
 
-    private MetaProgression(IMetaRepository repository, MetaProfile profile)
+    private MetaProgression(IMetaRepository repository, IContentCatalog catalog, MetaProfile profile)
     {
         _repository = repository;
+        _catalog = catalog;
         _profile = profile;
         _snapshot = MetaSnapshotBuilder.Build(profile);
     }
 
     /// <summary>
-    /// Loads the player's saved progress. A save that exists but can't be used is moved aside rather than overwritten,
-    /// and the player starts afresh.
+    /// Loads the player's saved progress, checked against <paramref name="catalog"/>. When the save exists but can't be
+    /// used the player starts afresh, and their first change replaces it.
     /// </summary>
-    public static MetaProgressionLoad Load(IMetaRepository repository)
+    public static MetaProgressionLoad Load(IMetaRepository repository, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(repository);
-        SaveLoadResult<MetaProfile> saved = repository.Load();
-        if (saved.IsUnusable)
-        {
-            repository.PreserveUnreadableSave();
-        }
-
-        var progression = new MetaProgression(repository, saved.Value ?? MetaProfile.Empty);
-        return new MetaProgressionLoad(progression, saved.Status, SaveWasSetAside: saved.IsUnusable, saved.Diagnostic);
+        ArgumentNullException.ThrowIfNull(catalog);
+        SaveLoadResult<MetaProfile> saved = repository.Load(catalog);
+        var progression = new MetaProgression(repository, catalog, saved.Value ?? MetaProfile.Empty);
+        return new MetaProgressionLoad(progression, saved.Status, saved.Diagnostic);
     }
 
     public MetaSnapshot GetSnapshot() => _snapshot;
@@ -45,12 +43,17 @@ public sealed class MetaProgression
     public void UnlockCosmetic(CosmeticDefId cosmeticId) => Apply(_profile.UnlockCosmetic(cosmeticId));
 
     /// <summary>
-    /// Dresses the commander in the cosmetic for its slot, or empties the slot when the cosmetic is null. Putting on what
-    /// the slot already holds changes nothing.
+    /// Dresses the commander in the cosmetic, in the slot the catalog says it is made for. Putting on what the commander
+    /// wears already changes nothing.
     /// </summary>
+    /// <exception cref="KeyNotFoundException">The catalog doesn't define the cosmetic.</exception>
     /// <exception cref="InvalidOperationException">The player hasn't unlocked the cosmetic.</exception>
-    public void EquipCosmetic(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId) =>
-        Apply(_profile.EquipCosmetic(commanderId, slot, cosmeticId));
+    public void EquipCosmetic(CommanderDefId commanderId, CosmeticDefId cosmeticId) =>
+        Apply(_profile.EquipCosmetic(commanderId, _catalog.GetCosmetic(cosmeticId)));
+
+    /// <summary>Empties the commander's slot; an empty slot changes nothing.</summary>
+    public void ClearCosmetic(CommanderDefId commanderId, CosmeticSlot slot) =>
+        Apply(_profile.ClearCosmetic(commanderId, slot));
 
     /// <summary>
     /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history and records, and

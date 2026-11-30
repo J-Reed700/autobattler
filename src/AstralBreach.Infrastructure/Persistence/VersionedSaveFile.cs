@@ -25,9 +25,6 @@ internal sealed class VersionedSaveFile
         _currentSchemaVersion = currentSchemaVersion;
     }
 
-    /// <summary>Where <see cref="MoveAside"/> puts an unusable save.</summary>
-    public string UnreadablePath => _filePath + ".unreadable";
-
     /// <summary>Reads and deserializes the envelope. Never throws for a missing or bad file.</summary>
     public SaveLoadResult<TEnvelope> Read<TEnvelope>()
         where TEnvelope : class
@@ -89,15 +86,6 @@ internal sealed class VersionedSaveFile
         if (File.Exists(_filePath))
         {
             File.Delete(_filePath);
-        }
-    }
-
-    /// <summary>Renames the save to <c>&lt;file&gt;.unreadable</c>, replacing an older one, so it survives the next write.</summary>
-    public void MoveAside()
-    {
-        if (File.Exists(_filePath))
-        {
-            File.Move(_filePath, UnreadablePath, overwrite: true);
         }
     }
 

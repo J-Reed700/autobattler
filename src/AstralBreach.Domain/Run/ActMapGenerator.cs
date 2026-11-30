@@ -30,13 +30,11 @@ public sealed class ActMapGenerator : IActMapGenerator
 
     private readonly ActMapRuleValidator _validator;
 
-    public ActMapGenerator() : this(null)
+    /// <summary>Generates maps that pass <paramref name="validator"/>; the game's maps pass <see cref="ActMapRuleValidator.ForPlayableMaps"/>.</summary>
+    public ActMapGenerator(ActMapRuleValidator validator)
     {
-    }
-
-    public ActMapGenerator(ActMapRuleValidator? validator)
-    {
-        _validator = validator ?? new ActMapRuleValidator();
+        ArgumentNullException.ThrowIfNull(validator);
+        _validator = validator;
     }
 
     private sealed class MutableNode
@@ -256,8 +254,8 @@ public sealed class ActMapGenerator : IActMapGenerator
                     continue;
                 }
 
-                float jx = (float)((rng.NextDouble() * 2.0 - 1.0) * 0.22);
-                float jy = (float)((rng.NextDouble() * 2.0 - 1.0) * 0.24);
+                float jx = (float)((rng.NextDouble() * 2.0 - 1.0) * MapNodeJitter.MaxX);
+                float jy = (float)((rng.NextDouble() * 2.0 - 1.0) * MapNodeJitter.MaxY);
                 var node = new MutableNode(new MapNodeId(nextId++), f, l, jx, jy);
                 grid[f, l] = node;
                 list.Add(node);

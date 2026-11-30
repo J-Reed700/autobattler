@@ -99,6 +99,15 @@ internal sealed class ContentChecks
         }
     }
 
+    public void AtLeast(string location, int count, int minimum)
+    {
+        if (count < minimum)
+        {
+            Report(ContentProblemKind.TooFewEntries, location,
+                string.Create(CultureInfo.InvariantCulture, $"{count}, under the minimum of {minimum}"));
+        }
+    }
+
     public void NotNegativeCost(string location, int cost)
     {
         if (cost < 0)

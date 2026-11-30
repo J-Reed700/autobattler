@@ -1,0 +1,115 @@
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
+
+namespace AstralBreach.Domain.Tests.Run.Restore;
+
+/// <summary>
+/// The content <see cref="RestoreFixture"/>'s runs are played with and restored against: a commander with a full
+/// starter deck of units, orders and banners, its faction's cards of each kind and rarity, another faction's cards for
+/// the Void Market's exotic offer, relics of every rarity, items, an enchantment, cosmetics, and the encounters and
+/// events the maps are generated from.
+/// </summary>
+internal static class RestoreContent
+{
+    public const string Faction = "vanguard";
+
+    public static readonly CardDefId StarterUnit = new("card_trooper");
+    public static readonly CardDefId StarterOrder = new("card_strike");
+    public static readonly CardDefId StarterBanner = new("card_rally");
+    public static readonly CardDefId FactionUnit = new("card_lancer");
+    public static readonly CardDefId ExoticCard = new("card_hexer");
+    public static readonly RelicDefId StartingRelic = new("relic_starter");
+    public static readonly ItemDefId Item = new("item_plating");
+    public static readonly EnchantmentDefId Enchantment = new("ench_reactive");
+
+    public static readonly CommanderDefinition Commander = new(
+        new CommanderDefId("cmd_vanguard"), new UnitDefId("unit_cmd_vanguard"), "Kael", "Breach Captain", Faction, "Test commander.",
+        StartingRelic,
+        [.. Enumerable.Repeat(StarterUnit, 4), .. Enumerable.Repeat(StarterOrder, 4), .. Enumerable.Repeat(StarterBanner, 4)]);
+
+    public static readonly UnitDefinition CommanderUnit = new(
+        Commander.UnitDefId, "Kael", UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest,
+        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12), Reforming: false);
+
+    public static IReadOnlyList<CardDefinition> Cards { get; } =
+    [
+        CardOf(StarterUnit, CardType.Unit, CardRarity.Starter),
+        CardOf(StarterOrder, CardType.Order, CardRarity.Starter),
+        CardOf(StarterBanner, CardType.Banner, CardRarity.Starter),
+        CardOf(FactionUnit, CardType.Unit, CardRarity.Common),
+        CardOf(new CardDefId("card_sentinel"), CardType.Unit, CardRarity.Rare),
+        CardOf(new CardDefId("card_warlord"), CardType.Unit, CardRarity.Heroic),
+        CardOf(new CardDefId("card_volley"), CardType.Order, CardRarity.Common),
+        CardOf(new CardDefId("card_bulwark"), CardType.Order, CardRarity.Rare),
+        CardOf(new CardDefId("card_standard"), CardType.Banner, CardRarity.Common),
+        CardOf(ExoticCard, CardType.Unit, CardRarity.Common) with { FactionTag = "aegis" },
+        CardOf(new CardDefId("card_ward"), CardType.Order, CardRarity.Rare) with { FactionTag = "aegis" }
+    ];
+
+    public static IReadOnlyList<RelicDefinition> Relics { get; } =
+    [
+        RelicOf(StartingRelic, RelicRarity.Starter),
+        RelicOf(new RelicDefId("relic_found"), RelicRarity.Common),
+        RelicOf(new RelicDefId("relic_other"), RelicRarity.Common),
+        RelicOf(new RelicDefId("relic_rare"), RelicRarity.Rare),
+        RelicOf(new RelicDefId("relic_boss_a"), RelicRarity.Boss),
+        RelicOf(new RelicDefId("relic_boss_b"), RelicRarity.Boss),
+        RelicOf(new RelicDefId("relic_boss_c"), RelicRarity.Boss)
+    ];
+
+    public static IReadOnlyList<ItemDefinition> Items { get; } =
+    [
+        new(Item, "Plating", "Armor.", ItemRarity.Common, BonusMaxHp: 10),
+        new(new ItemDefId("item_scope"), "Scope", "Aim.", ItemRarity.Common, BonusAttack: 2),
+        new(new ItemDefId("item_core"), "Core", "Flux.", ItemRarity.Rare, BonusFlux: 3),
+        new(new ItemDefId("item_halo"), "Halo", "Armor.", ItemRarity.Mythic, BonusArmor: 4)
+    ];
+
+    public static IReadOnlyList<HeroCosmeticDefinition> Cosmetics { get; } =
+    [
+        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000"),
+        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, "test", "#FFFFFF", "#000000")
+    ];
+
+    /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>
+    public static IReadOnlyList<EncounterDefinition> Encounters { get; } =
+    [
+        .. Enumerable.Range(1, RunAggregate.TotalActs).SelectMany(static act => new EncounterDefinition[]
+        {
+            new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", false, [], EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", false, [], EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_elite"), "Elite", false, [], EncounterTier.Elite, act),
+            new(new EncounterDefId($"enc_a{act}_boss"), "Boss", true, [], EncounterTier.Boss, act)
+        })
+    ];
+
+    /// <summary>Events whose only choice changes nothing, so passing a shrine leaves the run as it was.</summary>
+    public static IReadOnlyList<AnomalyEventDefinition> Events { get; } =
+    [
+        new(new AnomalyEventDefId("evt_altar"), "Altar", "An altar.", [new AnomalyChoiceDefinition("Leave", "You move on.")]),
+        new(new AnomalyEventDefId("evt_obelisk"), "Obelisk", "An obelisk.", [new AnomalyChoiceDefinition("Leave", "You move on.")])
+    ];
+
+    public static IReadOnlyDictionary<CardDefId, CardDefinition> CardsById { get; } = Cards.ToDictionary(static card => card.Id);
+
+    /// <summary>The content above, with <paramref name="maps"/> naming the encounters and events.</summary>
+    public static TestContent For(params ActMap[] maps) => Holding(Cards, maps);
+
+    /// <summary>The content above with only <paramref name="cards"/> for its cards, and <paramref name="maps"/> naming the encounters and events.</summary>
+    public static TestContent Holding(IEnumerable<CardDefinition> cards, params ActMap[] maps) => new(Commander, maps)
+    {
+        Cards = cards.ToDictionary(static card => card.Id),
+        Relics = Relics.ToDictionary(static relic => relic.Id),
+        Items = Items.ToDictionary(static item => item.Id),
+        Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [Enchantment] = new(Enchantment, "Reactive", "Test.") },
+        Cosmetics = Cosmetics.ToDictionary(static cosmetic => cosmetic.Id)
+    };
+
+    private static CardDefinition CardOf(CardDefId id, CardType type, CardRarity rarity) =>
+        new(id, id.Value, "Test card.", type, 1, type == CardType.Order ? CardTargetRule.AnyEnemy : CardTargetRule.EmptyDeployHex,
+            FactionTag: Faction, Rarity: rarity);
+
+    private static RelicDefinition RelicOf(RelicDefId id, RelicRarity rarity) =>
+        new(id, id.Value, "Relic.", Trigger: null, rarity, Faction);
+}

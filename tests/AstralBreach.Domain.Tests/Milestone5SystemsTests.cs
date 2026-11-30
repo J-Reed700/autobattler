@@ -11,6 +11,7 @@ using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
+using AstralBreach.Domain.Tests.Run.Restore;
 
 namespace AstralBreach.Domain.Tests;
 
@@ -575,15 +576,11 @@ public sealed class Milestone5SystemsTests
             [new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [])],
             new MapNodeId(1));
 
-        RunAggregate baseRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
-        RunAggregate fullPriceRun = RunAggregate.FromMemento(
-            baseRun.ToMemento() with { Relics = [starterRelic.Id, dummyOwnedRelic.Id] },
-            commander,
-            map);
-        RunAggregate discountedRun = RunAggregate.FromMemento(
-            baseRun.ToMemento() with { Relics = [starterRelic.Id, cipher.Id] },
-            commander,
-            map);
+        // Each run owns only the relic it starts with: the full-price run one with no discount, the other the cipher.
+        RunAggregate fullPriceRun = RunAggregate.StartNew(
+            commander with { StartingRelicId = dummyOwnedRelic.Id }, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
+        RunAggregate discountedRun = RunAggregate.StartNew(
+            commander with { StartingRelicId = cipher.Id }, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
 
         Assert.Equal(RunOperationError.None, fullPriceRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
         Assert.Equal(RunOperationError.None, discountedRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
@@ -835,34 +832,17 @@ public sealed class Milestone5SystemsTests
     [Fact]
     public void RunAggregateEnforcesMaxTwoItemsPerTargetAndReturnsItemsToStashOnShopRemoval()
     {
-        var item1 = new ItemDefId("item_aegis_core");
-        var item2 = new ItemDefId("item_thorns_carapace");
-        var item3 = new ItemDefId("item_mana_prism");
+        ItemDefId item1 = RestoreContent.Items[0].Id;
+        ItemDefId item2 = RestoreContent.Items[1].Id;
+        ItemDefId item3 = RestoreContent.Items[2].Id;
+        IReadOnlyDictionary<CardDefId, CardDefinition> cardMap = RestoreContent.CardsById;
 
-        var unitCard = new CardDefinition(new CardDefId("c_unit"), "Unit", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId);
-        var orderCard = new CardDefinition(new CardDefId("c_order"), "Order", "Desc", CardType.Order, 1, CardTargetRule.None);
-        IReadOnlyList<CardDefinition> cardPool = [unitCard, orderCard];
-        Dictionary<CardDefId, CardDefinition> cardMap = cardPool.ToDictionary(c => c.Id);
-        IReadOnlyList<RelicDefinition> relicPool = [new RelicDefinition(new RelicDefId("r_start"), "Start", "Desc", Rarity: RelicRarity.Starter)];
+        // A run played to the Void Market, holding a stash to equip from.
+        RunMemento atShop = RestoreFixture.AtShop() with { ItemStash = [item1, item2, item3, item1, item2, item3] };
+        RunAggregate run = RestoreFixture.Restore(atShop, RestoreFixture.Map);
 
-        var commander = new CommanderDefinition(
-            new CommanderDefId("cmd_test"),
-            CommanderUnitId,
-            "Vaelis",
-            "Commander",
-            "aegis",
-            "Desc",
-            relicPool[0].Id,
-            [unitCard.Id, unitCard.Id, unitCard.Id, orderCard.Id, orderCard.Id]);
-
-        var map = new ActMap(1, 1, 1, [new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [])], new MapNodeId(1));
-
-        RunAggregate baseRun = RunAggregate.StartNew(commander, CreateUnitDef(CommanderUnitId, UnitClass.Commander), BattleModeKind.TacticalClash, 123UL, map, itemPool: [], startingSalvage: 300);
-        RunMemento seededMemento = baseRun.ToMemento() with { ItemStash = [item1, item2, item3, item1, item2, item3] };
-        RunAggregate run = RunAggregate.FromMemento(seededMemento, commander, map);
-
-        int unitRunCardId = run.Deck[0].RunCardId;
-        int orderRunCardId = run.Deck[3].RunCardId;
+        int unitRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
+        int orderRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
 
         // Order cards cannot equip items.
         Assert.Equal(RunOperationError.CardCannotEquipItems, run.EquipItemOnCard(orderRunCardId, item1, cardMap));
@@ -871,7 +851,7 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item1, cardMap));
         Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item2, cardMap));
         Assert.Equal(RunOperationError.ItemSlotsFull, run.EquipItemOnCard(unitRunCardId, item3, cardMap));
-        Assert.Equal(2, run.Deck[0].EquippedItemIds!.Count);
+        Assert.Equal(2, run.Deck.Single(card => card.RunCardId == unitRunCardId).EquippedItemIds.Count);
 
         // Commander also enforces MaxItemsPerUnit (2), rejects 3rd.
         Assert.Equal(RunOperationError.None, run.EquipItemOnCommander(item1));
@@ -881,7 +861,6 @@ public sealed class Milestone5SystemsTests
 
         // Removing the equipped Unit card at VoidMarket returns both its items to ItemStash!
         int stashBeforeRemoval = run.ItemStash.Count;
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cardPool, relicPool));
         Assert.Equal(RunOperationError.None, run.RemoveCardAtShop(unitRunCardId));
         Assert.Equal(stashBeforeRemoval + 2, run.ItemStash.Count);
         Assert.Contains(item1, run.ItemStash);

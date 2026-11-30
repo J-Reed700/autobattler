@@ -28,7 +28,7 @@ public sealed class GeneratedSaveRoundTripTests : IDisposable
         string resaved = _directory.PathFor(ResavedFileName);
         File.WriteAllText(path, save.Json);
 
-        Assert.Equal(SaveLoadStatus.Loaded, SaveRoundTrip.Resave(save.Kind, path, resaved));
+        Assert.Equal(SaveLoadStatus.Loaded, SaveRoundTrip.Resave(save.Kind, path, resaved, GeneratedSaveSet.Catalog));
 
         byte[] expected = File.ReadAllBytes(path);
         byte[] actual = File.ReadAllBytes(resaved);

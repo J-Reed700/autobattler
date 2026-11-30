@@ -55,10 +55,10 @@ public sealed partial class GameApp : Control
         _runRepository = new JsonRunRepository(savePath);
 
         string metaPath = ProjectSettings.GlobalizePath("user://astral_breach_meta_profile.json");
-        MetaProgressionLoad meta = MetaProgression.Load(new JsonMetaRepository(metaPath));
-        if (meta.SaveWasSetAside)
+        MetaProgressionLoad meta = MetaProgression.Load(new JsonMetaRepository(metaPath), _catalog);
+        if (meta.SaveStatus is SaveLoadStatus.Incompatible or SaveLoadStatus.Corrupt)
         {
-            GD.PushWarning($"Meta profile unusable ({meta.SaveStatus}), moved aside and starting fresh: {meta.Diagnostic}");
+            GD.PushWarning($"Meta profile unusable ({meta.SaveStatus}), starting fresh: {meta.Diagnostic}");
         }
 
         _metaProgression = meta.Progression;
@@ -340,7 +340,7 @@ public sealed partial class GameApp : Control
 
     private bool HasLoadableSavedRun()
     {
-        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _runRepository);
+        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _battleFactory, _runRepository);
         if (inspection.IsUnusable)
         {
             GD.PushWarning($"Saved run can't be continued ({inspection.Status}): {inspection.Diagnostic}");
@@ -420,7 +420,7 @@ public sealed partial class GameApp : Control
 
     private void OnEquipCosmeticRequested(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId)
     {
-        ChangeMetaProgress(meta => meta.EquipCosmetic(commanderId, slot, cosmeticId));
+        ChangeMetaProgress(meta => CosmeticRequest.Apply(meta, _catalog, commanderId, slot, cosmeticId));
         _sfx.PlayUiClick();
     }
 

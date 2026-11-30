@@ -21,7 +21,7 @@ internal static class RunPhaseStateMapper
         [.. shop.Cards.Select(o => new ShopCardOfferSnapshot(
             o.OfferIndex, o.CardDefId, o.Price, o.IsPurchased, o.IsExotic, o.UpgradeLevel, CostAt(o.CardDefId, o.UpgradeLevel, catalog)))],
         [.. shop.Relics.Select(o => new ShopRelicOfferSnapshot(o.OfferIndex, o.RelicDefId, o.Price, o.IsPurchased))],
-        [.. (shop.Items ?? []).Select(o => new ShopItemOfferSnapshot(o.OfferIndex, o.ItemDefId, o.Price, o.IsPurchased))],
+        [.. shop.Items.Select(o => new ShopItemOfferSnapshot(o.OfferIndex, o.ItemDefId, o.Price, o.IsPurchased))],
         shop.CardRemovalPrice,
         shop.CardRemovalUsed,
         shop.RerollPrice,
