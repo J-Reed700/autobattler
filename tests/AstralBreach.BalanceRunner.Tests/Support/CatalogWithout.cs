@@ -1,0 +1,81 @@
+using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.BalanceRunner.Tests.Support;
+
+/// <summary>
+/// A catalog that serves everything the wrapped one does except the content ids it was told to drop. The ids are gone from
+/// every dictionary as well as from the lookups, so code that quietly filters on <c>ContainsKey</c> cannot still see them.
+/// Commanders can also be replaced by others of the same id.
+/// </summary>
+internal sealed class CatalogWithout : IContentCatalog
+{
+    public CatalogWithout(IContentCatalog inner, params string[] missingIds)
+        : this(inner, missingIds, replacedCommanders: [])
+    {
+    }
+
+    public CatalogWithout(IContentCatalog inner, IReadOnlyCollection<string> missingIds, IReadOnlyCollection<CommanderDefinition> replacedCommanders)
+    {
+        Augments = Drop(inner.Augments, missingIds, id => id.Value);
+        Units = Drop(inner.Units, missingIds, id => id.Value);
+        Cards = Drop(inner.Cards, missingIds, id => id.Value);
+        Relics = Drop(inner.Relics, missingIds, id => id.Value);
+        Encounters = Drop(inner.Encounters, missingIds, id => id.Value);
+        Enchantments = Drop(inner.Enchantments, missingIds, id => id.Value);
+        AnomalyEvents = Drop(inner.AnomalyEvents, missingIds, id => id.Value);
+        Items = Drop(inner.Items, missingIds, id => id.Value);
+        Cosmetics = Drop(inner.Cosmetics, missingIds, id => id.Value);
+
+        Dictionary<CommanderDefId, CommanderDefinition> commanders = Drop(inner.Commanders, missingIds, id => id.Value);
+        foreach (CommanderDefinition replacement in replacedCommanders)
+        {
+            commanders[replacement.Id] = replacement;
+        }
+
+        Commanders = commanders;
+    }
+
+    public IReadOnlyDictionary<AugmentDefId, TriggerDefinition> Augments { get; }
+    public IReadOnlyDictionary<UnitDefId, UnitDefinition> Units { get; }
+    public IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; }
+    public IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics { get; }
+    public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters { get; }
+    public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders { get; }
+    public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments { get; }
+    public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; }
+    public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; }
+    public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; }
+
+    public UnitDefinition GetUnit(UnitDefId id) => Find(Units, id, "unit", id.Value);
+
+    public CardDefinition GetCard(CardDefId id) => Find(Cards, id, "card", id.Value);
+
+    public TriggerDefinition GetAugment(AugmentDefId id) => Find(Augments, id, "augment", id.Value);
+
+    public RelicDefinition GetRelic(RelicDefId id) => Find(Relics, id, "relic", id.Value);
+
+    public EncounterDefinition GetEncounter(EncounterDefId id) => Find(Encounters, id, "encounter", id.Value);
+
+    public CommanderDefinition GetCommander(CommanderDefId id) => Find(Commanders, id, "commander", id.Value);
+
+    public CardEnchantmentDefinition GetEnchantment(EnchantmentDefId id) => Find(Enchantments, id, "enchantment", id.Value);
+
+    public AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id) => Find(AnomalyEvents, id, "anomaly event", id.Value);
+
+    public ItemDefinition GetItem(ItemDefId id) => Find(Items, id, "item", id.Value);
+
+    public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => Find(Cosmetics, id, "cosmetic", id.Value);
+
+    private static Dictionary<TKey, TValue> Drop<TKey, TValue>(
+        IReadOnlyDictionary<TKey, TValue> source,
+        IReadOnlyCollection<string> missingIds,
+        Func<TKey, string> idOf)
+        where TKey : notnull =>
+        source.Where(pair => !missingIds.Contains(idOf(pair.Key))).ToDictionary(pair => pair.Key, pair => pair.Value);
+
+    private static TValue Find<TKey, TValue>(IReadOnlyDictionary<TKey, TValue> dictionary, TKey id, string kind, string text)
+        where TKey : notnull =>
+        dictionary.TryGetValue(id, out TValue? value) ? value : throw new KeyNotFoundException($"Unknown {kind} '{text}'.");
+}

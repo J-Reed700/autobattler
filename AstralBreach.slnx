@@ -10,6 +10,7 @@
     <Project Path="tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj" />
     <Project Path="tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj" />
     <Project Path="tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj" />
+    <Project Path="tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj" />
     <Project Path="tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj" />
     <Project Path="tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj" />
     <Project Path="tests/AstralBreach.TestSupport/AstralBreach.TestSupport.csproj" />
