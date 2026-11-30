@@ -4,7 +4,7 @@ namespace AstralBreach.Domain.Battle;
 
 /// <summary>
 /// What the player's Stars pay for, decided once for card play, the aggregate's spending and the battle snapshot.
-/// A card's star cost below zero asks for none.
+/// Content validation rejects a negative star cost, so a card spends the Stars it prints.
 /// </summary>
 public static class StarAffordability
 {
@@ -15,7 +15,7 @@ public static class StarAffordability
     public static int CostToPlay(CardInstance card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return Math.Max(0, card.Definition.StarCost);
+        return card.Definition.StarCost;
     }
 
     /// <summary>Whether <paramref name="stars"/> pays for playing <paramref name="card"/>.</summary>

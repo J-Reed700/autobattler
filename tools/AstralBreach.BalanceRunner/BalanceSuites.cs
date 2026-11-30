@@ -3,6 +3,7 @@ using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner;
@@ -981,7 +982,7 @@ internal static class BalanceSuites
         List<BattleDeckCard> deck = new(cardIds.Count);
         for (int i = 0; i < cardIds.Count; i++)
         {
-            int upgradeLevel = i < upgradeCount ? 1 : 0;
+            int upgradeLevel = i < upgradeCount ? CardInstance.UpgradedLevel : 0;
             deck.Add(new BattleDeckCard(cardIds[i], upgradeLevel, EnchantmentId: null, EquippedItemIds: []));
         }
 
@@ -1206,14 +1207,8 @@ internal static class BalanceSuites
 
     private static void UpgradeRandomCard(List<BattleDeckCard> deck, DeterministicRng rng)
     {
-        List<int> eligibleIndices = [];
-        for (int i = 0; i < deck.Count; i++)
-        {
-            if (deck[i].UpgradeLevel == 0)
-            {
-                eligibleIndices.Add(i);
-            }
-        }
+        List<int> eligibleIndices =
+            [.. Enumerable.Range(0, deck.Count).Where(i => CardInstance.CanBeUpgradedFrom(deck[i].UpgradeLevel))];
 
         if (eligibleIndices.Count == 0)
         {
@@ -1221,7 +1216,7 @@ internal static class BalanceSuites
         }
 
         int chosenIndex = eligibleIndices[rng.NextInt(eligibleIndices.Count)];
-        deck[chosenIndex] = deck[chosenIndex] with { UpgradeLevel = deck[chosenIndex].UpgradeLevel + 1 };
+        deck[chosenIndex] = deck[chosenIndex] with { UpgradeLevel = CardInstance.UpgradedLevel };
     }
 
     private static bool TryResolveItem(

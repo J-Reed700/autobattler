@@ -24,7 +24,7 @@ public sealed class EnergyGrantingCardTests
 
         BattleSnapshot before = session.GetSnapshot();
         CardSnapshot card = before.Deck.Hand.First(c => c.DefId.Value == cardId);
-        Assert.Equal(0, card.Cost.EffectiveCost);
+        Assert.Equal(0, card.Cost.Energy.EffectiveCost);
 
         CommandResult result = session.Execute(new PlayCardCommand(card.InstanceId, null));
 

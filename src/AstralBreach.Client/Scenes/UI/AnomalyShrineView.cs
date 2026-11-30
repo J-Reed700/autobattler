@@ -174,18 +174,18 @@ public sealed partial class AnomalyShrineView : Control
     {
         if (_hpLabel is not null)
         {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
+            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
             Color hpColor = lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen;
-            _hpLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
+            _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpLabel.AddThemeColorOverride("font_color", hpColor);
         }
 
         if (_salvageLabel is not null)
         {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
-        AnomalyEventDefinition? evt = snapshot.ActiveEvent;
+        AnomalyEventDefinition? evt = snapshot.PhaseState.ActiveEvent;
         if (_titleLabel is not null)
         {
             _titleLabel.Text = evt?.Title ?? "Dormant Shrine";
@@ -213,7 +213,7 @@ public sealed partial class AnomalyShrineView : Control
         {
             AnomalyChoiceDefinition choice = evt.Choices[i];
             int choiceIndex = i;
-            bool insufficientSalvage = choice.SalvageDelta < 0 && snapshot.Salvage < -choice.SalvageDelta;
+            bool insufficientSalvage = choice.SalvageDelta < 0 && snapshot.Inventory.Salvage < -choice.SalvageDelta;
 
             _choicesCol.AddChild(BuildChoiceCard(choice, choiceIndex, insufficientSalvage));
         }

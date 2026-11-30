@@ -45,7 +45,7 @@ public sealed class BattleStep
             () => _ctx.Screens.Battle.SmokeRewardModalOpen || _ctx.Screens.Current != PrimaryScreen.Battle,
             "the finished battle to show its reward or hand over to the next screen");
         RunSnapshot run = _ctx.Probe.Run;
-        _ctx.Step($"battle over after {cardsPlayed} cards played: run phase {run.Phase}, commander HP {run.CurrentHp}/{run.MaxHp}");
+        _ctx.Step($"battle over after {cardsPlayed} cards played: run phase {run.Phase}, commander HP {run.Commander.CurrentHp}/{run.Commander.MaxHp}");
         await CompleteRewardAsync();
     }
 

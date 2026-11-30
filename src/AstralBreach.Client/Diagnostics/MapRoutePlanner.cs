@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Diagnostics;
 
@@ -42,9 +41,9 @@ public sealed class MapRoutePlanner
     public MapNodeId ChooseForCoverage(RunSnapshot run)
     {
         ArgumentNullException.ThrowIfNull(run);
-        SmokeContext.Require(run.ReachableNodeIds.Count > 0, $"act {run.ActNumber} map offers no reachable node");
+        SmokeContext.Require(run.Map.Route.ReachableNodeIds.Count > 0, $"act {run.Progress.ActNumber} map offers no reachable node");
         var memo = new Dictionary<(MapNodeId, int), int>();
-        return run.ReachableNodeIds.MaxBy(id => BestPathScore(run.Map, id, _visitedTypesMask, memo));
+        return run.Map.Route.ReachableNodeIds.MaxBy(id => BestPathScore(run.Map, id, _visitedTypesMask, memo));
     }
 
     /// <summary>A reachable battle node, easiest kind first; falls back to coverage when no battle is reachable.</summary>
@@ -53,7 +52,7 @@ public sealed class MapRoutePlanner
         ArgumentNullException.ThrowIfNull(run);
         foreach (MapNodeType battleType in BattleTypesByPreference)
         {
-            foreach (MapNodeId id in run.ReachableNodeIds)
+            foreach (MapNodeId id in run.Map.Route.ReachableNodeIds)
             {
                 if (run.Map.GetNode(id).NodeType == battleType)
                 {
@@ -65,14 +64,14 @@ public sealed class MapRoutePlanner
         return ChooseForCoverage(run);
     }
 
-    private static int BestPathScore(ActMap map, MapNodeId nodeId, int seenMask, Dictionary<(MapNodeId, int), int> memo)
+    private static int BestPathScore(ActMapSnapshot map, MapNodeId nodeId, int seenMask, Dictionary<(MapNodeId, int), int> memo)
     {
         if (memo.TryGetValue((nodeId, seenMask), out int cached))
         {
             return cached;
         }
 
-        MapNode node = map.GetNode(nodeId);
+        MapNodeSnapshot node = map.GetNode(nodeId);
         int bit = CoverageBit(node.NodeType);
         int score = bit != 0 && (seenMask & bit) == 0 ? NewNodeTypeScore : 0;
         if (node.NodeType == MapNodeType.Elite)

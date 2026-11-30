@@ -93,6 +93,8 @@ public sealed class ContentValidator
             string at = Location(nameof(catalog.Cards), card.Id.Value);
             string deployAt = $"{at}.DeployUnitDefId";
             string augmentAt = $"{at}.AugmentDefId";
+            checks.NotNegativeCost($"{at}.EnergyCost", card.EnergyCost);
+            checks.NotNegativeCost($"{at}.StarCost", card.StarCost);
 
             // Unit and Banner cards deploy their unit and Augment cards attach their augment; without the
             // reference the card can never be played.

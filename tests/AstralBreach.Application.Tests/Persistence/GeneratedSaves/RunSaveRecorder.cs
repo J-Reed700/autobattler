@@ -1,10 +1,8 @@
 using System.Text.Json.Nodes;
-using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
 
@@ -55,14 +53,14 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
     /// </summary>
     private static bool TryEnterApexElite(RunSession session, RunSnapshot snapshot)
     {
-        if (snapshot.Phase != RunPhase.MapNavigation || (snapshot.ItemStash ?? []).Count > 0)
+        if (snapshot.Phase != RunPhase.MapNavigation || snapshot.Inventory.ItemStash.Count > 0)
         {
             return false;
         }
 
-        MapNode? apex = snapshot.ReachableNodeIds
+        MapNodeSnapshot? apex = snapshot.Map.Route.ReachableNodeIds
             .Select(snapshot.Map.GetNode)
-            .FirstOrDefault(static node => node.Modifier == SectorModifier.Overclocked);
+            .FirstOrDefault(static node => node.Threat.Modifier == SectorModifier.Overclocked);
         if (apex is null)
         {
             return false;
@@ -92,9 +90,8 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
     }
 
     /// <summary>
-    /// Saves through the repository directly rather than through the session, because the session deletes
-    /// the save once a run ends and the ended phases need saves too.
+    /// Saves the session's run through the repository directly rather than through <see cref="RunSession.Save"/>,
+    /// because the session deletes the save once a run ends and the ended phases need saves too.
     /// </summary>
-    private static void Save(RunSession session, string path) =>
-        new JsonRunRepository(path).Save(new SavedRun(session.Run.ToMemento(), session.Run.Map));
+    private static void Save(RunSession session, string path) => new JsonRunRepository(path).Save(session.ToSavedRun());
 }

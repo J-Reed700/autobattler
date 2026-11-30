@@ -30,10 +30,10 @@ public sealed class RoomResolver
             switch (screen)
             {
                 case PrimaryScreen.ActMap:
-                    return _ctx.Probe.Run.ActNumber > actNumber ? NodeOutcome.NextAct : NodeOutcome.BackOnMap;
+                    return _ctx.Probe.Run.Progress.ActNumber > actNumber ? NodeOutcome.NextAct : NodeOutcome.BackOnMap;
                 case PrimaryScreen.RunEnd:
                     await _ctx.ReachAsync(SmokeCheckpoint.RunEnd, "run-end");
-                    _ctx.Step($"run summary shown: {_ctx.Probe.Run.Phase} in act {_ctx.Probe.Run.ActNumber}");
+                    _ctx.Step($"run summary shown: {_ctx.Probe.Run.Phase} in act {_ctx.Probe.Run.Progress.ActNumber}");
                     return NodeOutcome.RunEnded;
                 case PrimaryScreen.Battle:
                     await _battle.RunAsync();
@@ -74,7 +74,7 @@ public sealed class RoomResolver
     private async Task ResolveShrineAsync()
     {
         await _ctx.ReachAsync(SmokeCheckpoint.AnomalyShrine, ScreenshotLabel(SmokeCheckpoint.AnomalyShrine));
-        int choiceCount = _ctx.Probe.Run.ActiveEvent?.Choices.Count
+        int choiceCount = _ctx.Probe.Run.PhaseState.ActiveEvent?.Choices.Count
             ?? throw new SmokeTestFailure("the anomaly shrine is showing without an active event");
 
         // Choices the run cannot afford are refused by the run and leave the shrine open, so try them in order.
@@ -95,18 +95,18 @@ public sealed class RoomResolver
     {
         await _ctx.ReachAsync(SmokeCheckpoint.ActTransition, ScreenshotLabel(SmokeCheckpoint.ActTransition));
         RunSnapshot run = _ctx.Probe.Run;
-        IReadOnlyList<RelicDefId> relics = run.PendingActTransition?.RelicChoices
+        IReadOnlyList<RelicDefId> relics = run.PhaseState.PendingActTransition?.RelicChoices
             ?? throw new SmokeTestFailure("the act transition screen is showing without a pending transition");
         if (relics.Count > 0)
         {
             _ctx.Step($"act transition: claim relic {relics[0]}");
             _ctx.Screens.ActTransition.SmokeClaimRelic(relics[0]);
             SmokeContext.Require(
-                _ctx.Probe.Run.PendingActTransition?.ClaimedRelicId == relics[0],
+                _ctx.Probe.Run.PhaseState.PendingActTransition?.ClaimedRelicId == relics[0],
                 $"claiming relic {relics[0]} on the act transition screen had no effect");
         }
 
-        _ctx.Step($"act transition: proceed to act {run.ActNumber + 1}");
+        _ctx.Step($"act transition: proceed to act {run.Progress.ActNumber + 1}");
         _ctx.Screens.ActTransition.SmokeProceed();
         await _ctx.WaitForScreenAsync(PrimaryScreen.ActMap);
     }

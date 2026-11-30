@@ -3,7 +3,6 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Tests.GoldenMaster;
 
@@ -43,11 +42,11 @@ internal sealed class RunPolicy
         {
             RunPhase.MapNavigation => EquipOrTravel(session, snapshot),
             RunPhase.InBattle => FightBattle(session),
-            RunPhase.BattleReward => TakeReward(session, RunPhaseState.Require(snapshot.PendingReward, snapshot.Phase)),
+            RunPhase.BattleReward => TakeReward(session, RunPhaseState.Require(snapshot.PhaseState.PendingReward, snapshot.Phase)),
             RunPhase.ForgeCamp => UseForge(session, snapshot),
             RunPhase.VoidMarket => _shop.Act(session, snapshot),
             RunPhase.AnomalyShrine => ResolveAnomaly(session, snapshot),
-            RunPhase.TreasureVault => OpenVault(session, RunPhaseState.Require(snapshot.ActiveVault, snapshot.Phase)),
+            RunPhase.TreasureVault => OpenVault(session, RunPhaseState.Require(snapshot.PhaseState.ActiveVault, snapshot.Phase)),
             RunPhase.ArmoryRelay => VisitArmory(session, snapshot),
             RunPhase.ActTransition => AdvanceAct(session, snapshot),
             _ => throw new InvalidOperationException($"The run policy has no action for phase {snapshot.Phase}.")
@@ -56,14 +55,14 @@ internal sealed class RunPolicy
 
     private string EquipOrTravel(RunSession session, RunSnapshot snapshot)
     {
-        IReadOnlyList<ItemDefId> stash = snapshot.ItemStash ?? [];
+        IReadOnlyList<ItemDefId> stash = snapshot.Inventory.ItemStash;
         if (stash.Count > 0 && TryEquip(session, snapshot, stash[0]) is { } equipped)
         {
             return equipped;
         }
 
         // Least-visited node type first spreads a run across every kind of node; ties go to the lowest id.
-        MapNode next = snapshot.ReachableNodeIds
+        MapNodeSnapshot next = snapshot.Map.Route.ReachableNodeIds
             .Select(snapshot.Map.GetNode)
             .OrderBy(n => _nodeTypeVisits.GetValueOrDefault(n.NodeType))
             .ThenBy(n => n.Id.Value)
@@ -74,14 +73,14 @@ internal sealed class RunPolicy
 
     private static string? TryEquip(RunSession session, RunSnapshot snapshot, ItemDefId item)
     {
-        if ((snapshot.CommanderEquippedItemIds ?? []).Count < RunAggregate.MaxItemsPerUnit)
+        if (snapshot.Commander.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit)
         {
             return Do(session.EquipItemOnCommander(item), $"equip {item} on commander");
         }
 
-        RunCardSnapshot? holder = snapshot.Deck.FirstOrDefault(c =>
-            c.CardType is CardType.Unit or CardType.Banner &&
-            (c.EquippedItemIds ?? []).Count < RunAggregate.MaxItemsPerUnit);
+        RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c =>
+            c.Definition.CardType is CardType.Unit or CardType.Banner &&
+            c.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
         return holder is null
             ? null
             : Do(session.EquipItemOnCard(holder.RunCardId, item), Describe($"equip {item} on card {holder.RunCardId}"));
@@ -92,14 +91,15 @@ internal sealed class RunPolicy
         BattleSession battle = session.ActiveBattle
             ?? throw new InvalidOperationException("Run is in battle but has no active battle session.");
         BattleRecord record = BattleAutopilot.Play(battle);
-        return Do(session.CompleteActiveBattle(), "battle " + record.Describe());
+        // The golden run has no meta profile, so it owns no cosmetics.
+        return Do(session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics), "battle " + record.Describe());
     }
 
-    private string TakeReward(RunSession session, BattleRewardState reward)
+    private string TakeReward(RunSession session, BattleRewardSnapshot reward)
     {
         if (!reward.CardClaimed && reward.CardChoices.Count > 0)
         {
-            CardDefId card = reward.CardChoices[_rewardsFinished % reward.CardChoices.Count];
+            CardDefId card = reward.CardChoices[_rewardsFinished % reward.CardChoices.Count].CardDefId;
             return Do(session.ClaimRewardCard(card), $"claim card {card}");
         }
 
@@ -108,9 +108,9 @@ internal sealed class RunPolicy
             return claimed;
         }
 
-        if (reward.CosmeticReward.HasValue && !reward.CosmeticClaimed)
+        if (reward.Cosmetic is { Claimed: false } cosmetic)
         {
-            return Do(session.ClaimRewardCosmetic(), $"claim cosmetic {reward.CosmeticReward}");
+            return Do(session.ClaimRewardCosmetic(), $"claim cosmetic {cosmetic.Id}");
         }
 
         _rewardsFinished++;
@@ -118,26 +118,26 @@ internal sealed class RunPolicy
     }
 
     // Relic and item are usually exclusive; alternate which one is preferred so runs take both kinds.
-    private string? TryClaimMajorSpoil(RunSession session, BattleRewardState reward)
+    private string? TryClaimMajorSpoil(RunSession session, BattleRewardSnapshot reward)
     {
-        bool relicOpen = reward.RelicReward.HasValue && !reward.RelicClaimed && (!reward.ItemClaimed || reward.AllowBothMajorSpoils);
-        bool itemOpen = reward.ItemReward.HasValue && !reward.ItemClaimed && (!reward.RelicClaimed || reward.AllowBothMajorSpoils);
+        bool relicOpen = reward.Relic is { Claimed: false } && (reward.Item is not { Claimed: true } || reward.AllowBothMajorSpoils);
+        bool itemOpen = reward.Item is { Claimed: false } && (reward.Relic is not { Claimed: true } || reward.AllowBothMajorSpoils);
         bool preferRelic = _rewardsFinished % 2 == 0;
         if (relicOpen && (preferRelic || !itemOpen))
         {
-            return Do(session.ClaimRewardRelic(), $"claim relic {reward.RelicReward}");
+            return Do(session.ClaimRewardRelic(), $"claim relic {reward.Relic?.Id}");
         }
 
-        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {reward.ItemReward}") : null;
+        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {reward.Item?.Id}") : null;
     }
 
     private string UseForge(RunSession session, RunSnapshot snapshot)
     {
         const int forgeOptions = 3;
         int option = _forgeVisits++ % forgeOptions;
-        RunCardSnapshot? unupgraded = snapshot.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
-        RunCardSnapshot? enchantable = snapshot.Deck.FirstOrDefault(c =>
-            c.CardType is CardType.Unit or CardType.Banner && !c.EnchantmentId.HasValue);
+        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
+        RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
+            c.Definition.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
 
         if (option == 1 && unupgraded is not null)
         {
@@ -160,13 +160,13 @@ internal sealed class RunPolicy
 
     private string ResolveAnomaly(RunSession session, RunSnapshot snapshot)
     {
-        AnomalyEventDefinition anomaly = RunPhaseState.Require(snapshot.ActiveEvent, snapshot.Phase);
+        AnomalyEventDefinition anomaly = RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase);
         IReadOnlyList<AnomalyChoiceDefinition> choices = anomaly.Choices;
         int start = _anomalyVisits++ % choices.Count;
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (choices[index].SalvageDelta >= 0 || snapshot.Salvage >= -choices[index].SalvageDelta)
+            if (choices[index].SalvageDelta >= 0 || snapshot.Inventory.Salvage >= -choices[index].SalvageDelta)
             {
                 return Do(session.ResolveAnomalyChoice(index), Describe($"anomaly choice {index}"));
             }
@@ -175,7 +175,7 @@ internal sealed class RunPolicy
         throw new InvalidOperationException($"No affordable choice in anomaly event {anomaly.Id}.");
     }
 
-    private string OpenVault(RunSession session, VaultCacheState vault)
+    private string OpenVault(RunSession session, VaultCacheSnapshot vault)
     {
         const int vaultOptions = 3;
         int option = _vaultVisits++ % vaultOptions;
@@ -195,7 +195,7 @@ internal sealed class RunPolicy
     private string VisitArmory(RunSession session, RunSnapshot snapshot)
     {
         const int armoryOptions = 4;
-        ArmoryRelayState armory = RunPhaseState.Require(snapshot.ActiveArmory, snapshot.Phase);
+        ArmoryRelaySnapshot armory = RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase);
         int option = _armoryVisits++ % armoryOptions;
         if (option == 0 && armory.GearChoices.Count > 0)
         {
@@ -204,12 +204,13 @@ internal sealed class RunPolicy
 
         if (option == 1 && armory.RequisitionCards.Count > 0)
         {
-            return Do(session.ClaimArmoryCard(armory.RequisitionCards[0]), $"armory card {armory.RequisitionCards[0]}");
+            CardDefId card = armory.RequisitionCards[0].CardDefId;
+            return Do(session.ClaimArmoryCard(card), $"armory card {card}");
         }
 
-        if (option == 2 && snapshot.Deck.Count > 0)
+        if (option == 2 && snapshot.Inventory.Deck.Count > 0)
         {
-            int runCardId = snapshot.Deck[0].RunCardId;
+            int runCardId = snapshot.Inventory.Deck[0].RunCardId;
             return Do(session.ReplicateDeckCardAtArmory(runCardId), Describe($"armory replicate card {runCardId}"));
         }
 
@@ -218,10 +219,10 @@ internal sealed class RunPolicy
 
     private static string AdvanceAct(RunSession session, RunSnapshot snapshot)
     {
-        ActTransitionState transition = RunPhaseState.Require(snapshot.PendingActTransition, snapshot.Phase);
+        ActTransitionSnapshot transition = RunPhaseState.Require(snapshot.PhaseState.PendingActTransition, snapshot.Phase);
         if (!transition.ClaimedRelicId.HasValue && transition.RelicChoices.Count > 0)
         {
-            RelicDefId relic = transition.RelicChoices[(snapshot.ActNumber - 1) % transition.RelicChoices.Count];
+            RelicDefId relic = transition.RelicChoices[(snapshot.Progress.ActNumber - 1) % transition.RelicChoices.Count];
             return Do(session.ClaimActTransitionRelic(relic), $"claim act relic {relic}");
         }
 
@@ -230,9 +231,9 @@ internal sealed class RunPolicy
 
     internal static string Do(RunOperationResult result, string action)
     {
-        if (!result.Success)
+        if (!result.Succeeded)
         {
-            throw new InvalidOperationException($"Run policy action '{action}' was rejected: {result.Message}");
+            throw new InvalidOperationException($"Run policy action '{action}' was rejected: {result.Error}");
         }
 
         return action;

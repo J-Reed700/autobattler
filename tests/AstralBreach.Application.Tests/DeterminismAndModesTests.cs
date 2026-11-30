@@ -96,7 +96,7 @@ public sealed class DeterminismAndModesTests
         Assert.False(session.Execute(new StartClashPulseCommand()).Succeeded);
 
         // Instant mid-combat card play while in ClashPulse (play 2 cards so hand drops below BaseHandDrawCount=5 for auto-draw).
-        List<CardSnapshot> deployCards = initial.Deck.Hand.Where(c => c.Profile.CardType == CardType.Unit && c.Cost.EffectiveCost <= 2).Take(2).ToList();
+        List<CardSnapshot> deployCards = initial.Deck.Hand.Where(c => c.Profile.CardType == CardType.Unit && c.Cost.Energy.EffectiveCost <= 2).Take(2).ToList();
         Assert.Equal(2, deployCards.Count);
         Assert.True(session.Execute(new PlayCardCommand(deployCards[0].InstanceId, HexCoord.FromOffset(2, 2))).Succeeded);
         Assert.True(session.Execute(new PlayCardCommand(deployCards[1].InstanceId, HexCoord.FromOffset(2, 1))).Succeeded);

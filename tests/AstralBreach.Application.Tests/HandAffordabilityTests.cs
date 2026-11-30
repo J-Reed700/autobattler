@@ -46,7 +46,7 @@ public sealed class HandAffordabilityTests
             after = session.GetSnapshot();
         }
 
-        Assert.Equal(RailgunnerCost, InHand(before, RailgunnerId).Cost.EffectiveCost);
+        Assert.Equal(RailgunnerCost, InHand(before, RailgunnerId).Cost.Energy.EffectiveCost);
         Assert.InRange(before.Resources.Energy, RailgunnerCost - EnergyPerTick, RailgunnerCost);
         Assert.False(InHand(before, RailgunnerId).Cost.HasEnoughEnergy);
         Assert.Equal(RailgunnerCost - 1, before.Resources.WholeEnergy);
@@ -132,7 +132,7 @@ public sealed class HandAffordabilityTests
             Commander = new BattleCommanderSetup(TestHelpers.CommanderVaelisId, UnfallingCommanderHp, UnfallingCommanderHp, EquippedItemIds: [])
         };
         BattleSession session = TestHelpers.CreateBattle(TestHelpers.LoadRealCatalog(), setup);
-        int bulwarkCost = InHand(session.GetSnapshot(), BulwarkId).Cost.EffectiveCost;
+        int bulwarkCost = InHand(session.GetSnapshot(), BulwarkId).Cost.Energy.EffectiveCost;
         Assert.True(bulwarkCost == BulwarkCost, $"Aegis Bulwark costs {bulwarkCost}; these deploy ticks are timed for a cost of {BulwarkCost}.");
         int[] deployTicks = [0, 40, 200, 340, 380];
         int tick = 0;

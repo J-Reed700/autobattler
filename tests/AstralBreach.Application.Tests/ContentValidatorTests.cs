@@ -43,6 +43,25 @@ public sealed class ContentValidatorTests
     }
 
     [Fact]
+    public void ANegativePrintedEnergyOrStarCostIsReported()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        catalog.Put(new CardDefinition(new CardDefId("zz_negative_energy"), "Energy Refund", string.Empty,
+            CardType.Order, EnergyCost: -1, CardTargetRule.None));
+        catalog.Put(new CardDefinition(new CardDefId("zz_negative_stars"), "Star Refund", string.Empty,
+            CardType.Order, CardCost, CardTargetRule.None, StarCost: -2));
+
+        ContentValidationReport report = ContentValidator.CreateDefault().Validate(catalog);
+
+        ContentProblem[] expected =
+        [
+            new(ContentProblemKind.NegativeCost, "Cards[zz_negative_energy].EnergyCost", "-1"),
+            new(ContentProblemKind.NegativeCost, "Cards[zz_negative_stars].StarCost", "-2")
+        ];
+        Assert.Equal(expected, report.Problems);
+    }
+
+    [Fact]
     public void ThrowIfInvalidListsEveryProblemInTheMessage()
     {
         ContentValidationReport report = ContentValidator.CreateDefault().Validate(BuildBrokenCatalog(out _));

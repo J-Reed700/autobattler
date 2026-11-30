@@ -2,9 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -18,7 +16,7 @@ public sealed partial class ActTransitionScreen : Control
 {
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private string? _currentBackdropKey;
     private bool _uiBuilt;
 
@@ -28,12 +26,13 @@ public sealed partial class ActTransitionScreen : Control
     private Label? _subtitleLabel;
     private Label? _vaultStatusLabel;
     private HBoxContainer? _relicColumns;
-    private VBoxContainer? _cosmeticTrophyHost;
+    private CosmeticTrophyShowcase? _cosmeticTrophy;
     private HBoxContainer? _readinessStrip;
     private Control? _proceedButtonHost;
 
     public event Action<RelicDefId>? RelicSelected;
     public event Action? ProceedToNextActRequested;
+    /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
     public override void _Ready()
@@ -46,19 +45,29 @@ public sealed partial class ActTransitionScreen : Control
     }
 
     /// <summary>
-    /// Refreshes the transition screen with the latest run snapshot, content catalog, and optional meta profile.
+    /// Refreshes the transition screen with the latest run snapshot, content catalog, and the Hero cosmetics the player
+    /// owns and wears.
     /// </summary>
-    public void Refresh(RunSnapshot snapshot, IContentCatalog catalog, MetaProfile? metaProfile = null)
+    public void Refresh(RunSnapshot snapshot, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(cosmetics);
 
         _snapshot = snapshot;
         _catalog = catalog;
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
+        _cosmetics = cosmetics;
 
         BuildUiIfNeeded();
         ApplySnapshot(snapshot, catalog);
+    }
+
+    /// <summary>Redraws the boss trophy as the commander now wears it.</summary>
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _cosmetics = cosmetics;
+        _cosmeticTrophy?.RefreshHeroCosmetics(cosmetics);
     }
 
     private void BuildUiIfNeeded()
@@ -170,14 +179,9 @@ public sealed partial class ActTransitionScreen : Control
         _relicColumns.AddThemeConstantOverride("separation", 16);
         vaultSection.AddChild(_relicColumns);
 
-        _cosmeticTrophyHost = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Pass,
-            Visible = false
-        };
-        _cosmeticTrophyHost.AddThemeConstantOverride("separation", 8);
-        rootCol.AddChild(_cosmeticTrophyHost);
+        _cosmeticTrophy = new CosmeticTrophyShowcase { HeaderLabel = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)" };
+        _cosmeticTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic);
+        rootCol.AddChild(_cosmeticTrophy);
 
         // Compact Act Readiness Strip
         var readinessTray = new PanelContainer
@@ -217,13 +221,8 @@ public sealed partial class ActTransitionScreen : Control
 
     private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
-        ActTransitionState transition = snapshot.PendingActTransition ?? new ActTransitionState(
-            CompletedActNumber: snapshot.ActNumber,
-            NextActNumber: Math.Min(snapshot.TotalActs, snapshot.ActNumber + 1),
-            SalvageAwarded: 0,
-            HpRestored: 0,
-            MaxHpBonus: 0,
-            RelicChoices: []);
+        ActTransitionSnapshot transition = snapshot.PhaseState.PendingActTransition ?? throw new InvalidOperationException(
+            $"The act transition screen needs a pending act transition, but the run is in {snapshot.Phase}.");
 
         ActMapScreen.ActThemeInfo nextTheme = ActMapScreen.GetActTheme(transition.NextActNumber);
         UpdateBackdrop(nextTheme.BackdropKey);
@@ -241,50 +240,17 @@ public sealed partial class ActTransitionScreen : Control
         if (_subtitleLabel is not null)
         {
             _subtitleLabel.Text =
-                $"Act {transition.NextActNumber} of {snapshot.TotalActs} — {nextTheme.Subtitle}. " +
+                $"Act {transition.NextActNumber} of {snapshot.Progress.TotalActs} — {nextTheme.Subtitle}. " +
                 "Systems repaired and tactical manifest synchronized for descent.";
         }
 
         PopulateRelicVault(transition, catalog);
-        PopulateCosmeticTrophy(snapshot, transition, catalog);
+        _cosmeticTrophy?.ShowTrophy(transition.CosmeticReward, snapshot.Commander.Definition.Id, catalog, _cosmetics);
         PopulateReadinessStrip(snapshot, transition);
         RebuildProceedButton();
     }
 
-    private void PopulateCosmeticTrophy(RunSnapshot snapshot, ActTransitionState transition, IContentCatalog catalog)
-    {
-        if (_cosmeticTrophyHost is null)
-        {
-            return;
-        }
-
-        ClearChildren(_cosmeticTrophyHost);
-        if (!transition.CosmeticReward.HasValue ||
-            !catalog.Cosmetics.TryGetValue(transition.CosmeticReward.Value, out HeroCosmeticDefinition? cosmetic))
-        {
-            _cosmeticTrophyHost.Visible = false;
-            return;
-        }
-
-        _cosmeticTrophyHost.Visible = true;
-        _metaProfile = _metaProfile.UnlockCosmetic(cosmetic.Id);
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _metaProfile.GetEquippedCosmetics(snapshot.CommanderId);
-        bool isEquipped = equipped.TryGetValue(cosmetic.Slot, out CosmeticDefId eqId) && eqId == cosmetic.Id;
-
-        _cosmeticTrophyHost.AddChild(AstralUiKit.BuildCosmeticDropShowcase(
-            cosmetic: cosmetic,
-            isEquipped: isEquipped,
-            headerLabel: "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)",
-            onToggleEquip: () =>
-            {
-                CosmeticDefId? nextVal = isEquipped ? null : cosmetic.Id;
-                _metaProfile = _metaProfile.EquipCosmetic(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                EquipCosmeticRequested?.Invoke(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                PopulateCosmeticTrophy(snapshot, transition, catalog);
-            }));
-    }
-
-    private void PopulateReadinessStrip(RunSnapshot snapshot, ActTransitionState transition)
+    private void PopulateReadinessStrip(RunSnapshot snapshot, ActTransitionSnapshot transition)
     {
         if (_readinessStrip is null)
         {
@@ -293,30 +259,30 @@ public sealed partial class ActTransitionScreen : Control
 
         ClearChildren(_readinessStrip);
 
-        string hpDetail = transition.MaxHpBonus > 0
-            ? $"{snapshot.CurrentHp}/{snapshot.MaxHp}  (+{transition.HpRestored} HP, +{transition.MaxHpBonus} MAX)"
-            : $"{snapshot.CurrentHp}/{snapshot.MaxHp}  (+{transition.HpRestored} REPAIRED)";
-        Color hpColor = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f
+        string hpDetail = transition.Awards.MaxHpBonus > 0
+            ? $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  (+{transition.Awards.HpRestored} HP, +{transition.Awards.MaxHpBonus} MAX)"
+            : $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  (+{transition.Awards.HpRestored} REPAIRED)";
+        Color hpColor = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f
             ? AstralPalette.EnemyAccent
             : AstralPalette.HpGreen;
 
         _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("COMMANDER HP", hpDetail, out _, hpColor, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        string salvageText = transition.SalvageAwarded > 0
-            ? $"{snapshot.Salvage}  (+{transition.SalvageAwarded})"
-            : snapshot.Salvage.ToString();
+        string salvageText = transition.Awards.SalvageAwarded > 0
+            ? $"{snapshot.Inventory.Salvage}  (+{transition.Awards.SalvageAwarded})"
+            : snapshot.Inventory.Salvage.ToString();
         _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", salvageText, out _, AstralPalette.AccentBrass, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("DECK SIZE", $"{snapshot.Deck.Count} CARDS", out _, AstralPalette.TextPrimary, valueFontSize: 13));
+        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("DECK SIZE", $"{snapshot.Inventory.Deck.Count} CARDS", out _, AstralPalette.TextPrimary, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.BreachDepth);
-        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("BREACH DEPTH", $"D{snapshot.BreachDepth} · {depthMods.Title.ToUpperInvariant()}", out _, AstralPalette.TextSecondary, valueFontSize: 13));
+        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.Settings.BreachDepth);
+        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("BREACH DEPTH", $"D{snapshot.Settings.BreachDepth} · {depthMods.Title.ToUpperInvariant()}", out _, AstralPalette.TextSecondary, valueFontSize: 13));
     }
 
-    private void PopulateRelicVault(ActTransitionState transition, IContentCatalog catalog)
+    private void PopulateRelicVault(ActTransitionSnapshot transition, IContentCatalog catalog)
     {
         bool anyClaimed = transition.ClaimedRelicId.HasValue;
 

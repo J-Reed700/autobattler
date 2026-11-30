@@ -86,13 +86,13 @@ public sealed class BattleCardPlayer
     }
 
     private static IEnumerable<CardSnapshot> PlayOrder(IReadOnlyList<CardSnapshot> hand) =>
-        hand.OrderBy(PlayPriority).ThenByDescending(c => c.Profile.Rarity).ThenByDescending(c => c.Cost.EffectiveCost);
+        hand.OrderBy(PlayPriority).ThenByDescending(c => c.Profile.Rarity).ThenByDescending(c => c.Cost.Energy.EffectiveCost);
 
     // Free orders first (they tend to grant energy, stars or cards), then units, because bodies on the board carry
     // the fight through the clash, then augments for those units, then everything else.
     private static int PlayPriority(CardSnapshot card) => card.Profile.CardType switch
     {
-        CardType.Order when card.Cost.EffectiveCost == 0 && !card.Cost.IsXCost => 0,
+        CardType.Order when card.Cost.Energy.EffectiveCost == 0 && !card.Cost.Energy.IsXCost => 0,
         CardType.Unit or CardType.Banner => 1,
         CardType.Augment => 2,
         _ => 3

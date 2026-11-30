@@ -8,8 +8,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
-/// Forge Camp screen offering 3 distinct actions: Repair Hull (+30% Max HP),
-/// Upgrade Schematic (-1 Energy cost / X+1 for X-Cost), and Enchant Chassis (bind a Forge Enchantment to a Unit/Banner card).
+/// Forge Camp screen offering 3 actions: Repair Hull (worded by <see cref="ForgeCampText"/>), Upgrade Schematic (each
+/// card's cost change, worded by <see cref="CardUpgradeText"/>), and Enchant Chassis (bind an Enchantment to a Unit/Banner).
 /// </summary>
 public sealed partial class ForgeCampView : Control
 {
@@ -183,11 +183,11 @@ public sealed partial class ForgeCampView : Control
         tabRow.AddThemeConstantOverride("separation", 6);
         rootCol.AddChild(tabRow);
 
-        _restTabBtn = CreateTabButton("REPAIR HULL", "Restore +30% Max HP");
+        _restTabBtn = CreateTabButton("REPAIR HULL", tooltip: string.Empty);
         _restTabBtn.Pressed += () => SwitchTab(ForgeTab.Rest);
         tabRow.AddChild(_restTabBtn);
 
-        _upgradeTabBtn = CreateTabButton("UPGRADE SCHEMATIC", "Reduce card Energy cost by 1");
+        _upgradeTabBtn = CreateTabButton("UPGRADE SCHEMATIC", "Upgrade one unupgraded schematic");
         _upgradeTabBtn.Pressed += () => SwitchTab(ForgeTab.Upgrade);
         tabRow.AddChild(_upgradeTabBtn);
 
@@ -298,7 +298,7 @@ public sealed partial class ForgeCampView : Control
 
         var hdr = new Label
         {
-            Text = "SELECT AN UNUPGRADED SCHEMATIC TO UPGRADE (-1 ENERGY COST)",
+            Text = "SELECT AN UNUPGRADED SCHEMATIC TO UPGRADE",
             HorizontalAlignment = HorizontalAlignment.Left
         };
         AstralUiKit.StyleEyebrowLabel(hdr, AstralPalette.TextSecondary, 10);
@@ -456,27 +456,26 @@ public sealed partial class ForgeCampView : Control
     {
         if (_hpStatusLabel is not null)
         {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
+            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
             Color hpColor = lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen;
-            _hpStatusLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
+            _hpStatusLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpStatusLabel.AddThemeColorOverride("font_color", hpColor);
         }
 
         if (_salvageStatusLabel is not null)
         {
-            _salvageStatusLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageStatusLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
         // 1. Rest Tab
-        int healAmount = Math.Max(15, (int)Math.Round(snapshot.MaxHp * 0.30));
-        int afterHp = Math.Min(snapshot.MaxHp, snapshot.CurrentHp + healAmount);
-        int actualGain = Math.Max(0, afterHp - snapshot.CurrentHp);
+        if (_restTabBtn is not null)
+        {
+            _restTabBtn.TooltipText = ForgeCampText.RestTooltip(snapshot.Commander.ForgeRest);
+        }
 
         if (_restDetailLabel is not null)
         {
-            _restDetailLabel.Text =
-                $"Forge drones mend your Commander's hull for +30% Max HP (+{healAmount} HP).\n" +
-                $"Projected Hull: {snapshot.CurrentHp} → {afterHp} / {snapshot.MaxHp} (+{actualGain} HP)";
+            _restDetailLabel.Text = ForgeCampText.RestDetail(snapshot.Commander);
         }
 
         // 2. Upgrade Tab
@@ -486,10 +485,10 @@ public sealed partial class ForgeCampView : Control
             _upgradeCardPanels.Clear();
             _upgradeCardSelectBtns.Clear();
 
-            List<RunCardSnapshot> unupgraded = snapshot.Deck.Where(c => c.UpgradeLevel == 0).ToList();
-            _upgradeEmptyLabel.Visible = unupgraded.Count == 0;
+            List<RunCardSnapshot> upgradable = snapshot.Inventory.Deck.Where(c => c.Upgrade is not null).ToList();
+            _upgradeEmptyLabel.Visible = upgradable.Count == 0;
 
-            foreach (RunCardSnapshot card in unupgraded)
+            foreach (RunCardSnapshot card in upgradable)
             {
                 _upgradeGrid.AddChild(BuildUpgradeCardTile(card, catalog));
             }
@@ -504,8 +503,8 @@ public sealed partial class ForgeCampView : Control
 
     private PanelContainer BuildUpgradeCardTile(RunCardSnapshot card, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.CardType);
-        Color rarityColor = AstralUiKit.ForCardRarity(card.Rarity);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
         int runCardId = card.RunCardId;
 
         var panel = new PanelContainer
@@ -545,19 +544,17 @@ public sealed partial class ForgeCampView : Control
         topRow.AddThemeConstantOverride("separation", 6);
         col.AddChild(topRow);
 
-        int upgradedCost = Math.Max(0, card.EffectiveCost - 1);
-        string costPreview = card.IsXCost ? "X → X+1 ⚡" : $"{card.EffectiveCost} → {upgradedCost} ⚡";
-        topRow.AddChild(AstralUiKit.CreateBadge(costPreview, AstralPalette.AccentBrass, 10));
+        topRow.AddChild(AstralUiKit.CreateBadge(CardUpgradeText.CostPreview(card), AstralPalette.AccentBrass, 10));
 
         var spacer = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);
 
         topRow.AddChild(AstralUiKit.CreateBadge(
-            card.CardType.ToString().ToUpperInvariant(),
+            card.Definition.CardType.ToString().ToUpperInvariant(),
             typeColor,
             9));
 
-        AddFramedCardPortraitIfAvailable(col, card.CardDefId, catalog, 58f, expandHorizontal: true);
+        AddFramedCardPortraitIfAvailable(col, card.Definition.Id, catalog, 58f, expandHorizontal: true);
 
         var nameRow = new HBoxContainer();
         nameRow.AddThemeConstantOverride("separation", 6);
@@ -565,16 +562,16 @@ public sealed partial class ForgeCampView : Control
 
         var nameLbl = new Label
         {
-            Text = $"{card.Name} +1",
+            Text = CardUpgradeText.UpgradedName(card),
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         nameRow.AddChild(nameLbl);
 
-        if (card.Rarity != CardRarity.Starter)
+        if (card.Definition.Rarity != CardRarity.Starter)
         {
-            nameRow.AddChild(AstralUiKit.CreateBadge(card.Rarity.ToString().ToUpperInvariant(), rarityColor, 9));
+            nameRow.AddChild(AstralUiKit.CreateBadge(card.Definition.Rarity.ToString().ToUpperInvariant(), rarityColor, 9));
         }
 
         var descRich = new GlossaryRichText
@@ -582,12 +579,12 @@ public sealed partial class ForgeCampView : Control
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
-        descRich.SetGlossaryText(card.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
+        descRich.SetGlossaryText(card.Definition.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         col.AddChild(descRich);
 
-        if (!string.IsNullOrEmpty(card.EnchantmentName))
+        if (!string.IsNullOrEmpty(card.Enchantment?.Name))
         {
-            col.AddChild(AstralUiKit.CreateBadge($"✦ {card.EnchantmentName}", AstralPalette.FluxViolet, 9));
+            col.AddChild(AstralUiKit.CreateBadge($"✦ {card.Enchantment.Name}", AstralPalette.FluxViolet, 9));
         }
 
         Button selectBtn = AstralUiKit.CreateSecondaryButton("SELECT", minHeight: 32f, fontSize: 11);
@@ -632,10 +629,10 @@ public sealed partial class ForgeCampView : Control
         {
             if (ready)
             {
-                RunCardSnapshot? card = _snapshot.Deck.FirstOrDefault(c => c.RunCardId == _selectedUpgradeCardId!.Value);
-                string cardName = card?.Name ?? "Card";
-                string effect = card?.IsXCost == true ? "X+1 ⚡" : "-1 ⚡";
-                _upgradeSummaryLabel.Text = $"Ready: Upgrade [{cardName}] ({effect}).";
+                int selectedId = _selectedUpgradeCardId!.Value;
+                RunCardSnapshot card = _snapshot.Inventory.Deck.FirstOrDefault(c => c.RunCardId == selectedId)
+                    ?? throw new InvalidOperationException($"The card selected to upgrade ({selectedId}) is not in the deck.");
+                _upgradeSummaryLabel.Text = $"Ready: Upgrade [{card.Definition.Name}] ({CardUpgradeText.CostChange(card)}).";
                 _upgradeSummaryLabel.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
             }
             else
@@ -668,8 +665,8 @@ public sealed partial class ForgeCampView : Control
         _enchantmentPanels.Clear();
         _enchantmentSelectBtns.Clear();
 
-        List<RunCardSnapshot> eligible = snapshot.Deck
-            .Where(c => c.CardType is CardType.Unit or CardType.Banner)
+        List<RunCardSnapshot> eligible = snapshot.Inventory.Deck
+            .Where(c => c.Definition.CardType is CardType.Unit or CardType.Banner)
             .ToList();
 
         if (eligible.Count == 0)
@@ -698,7 +695,7 @@ public sealed partial class ForgeCampView : Control
 
     private PanelContainer BuildEnchantCardRow(RunCardSnapshot card, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
         var panel = new PanelContainer { CustomMinimumSize = new Vector2(0f, 76f) };
         int cardId = card.RunCardId;
 
@@ -713,7 +710,7 @@ public sealed partial class ForgeCampView : Control
         row.AddThemeConstantOverride("separation", 12);
         margin.AddChild(row);
 
-        AddFramedCardPortraitIfAvailable(row, card.CardDefId, catalog, 48f, expandHorizontal: false);
+        AddFramedCardPortraitIfAvailable(row, card.Definition.Id, catalog, 48f, expandHorizontal: false);
 
         var textCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         textCol.AddThemeConstantOverride("separation", 4);
@@ -723,30 +720,29 @@ public sealed partial class ForgeCampView : Control
         hdrRow.AddThemeConstantOverride("separation", 6);
         textCol.AddChild(hdrRow);
 
-        string costStr = card.IsXCost ? "X" : card.EffectiveCost.ToString();
-        string nameSuffix = card.UpgradeLevel > 0 ? $" +{card.UpgradeLevel}" : "";
+        string costStr = CardCostText.For(card.Cost);
         var nameLbl = new Label
         {
-            Text = $"[{costStr}⚡] {card.Name}{nameSuffix}",
+            Text = $"[{costStr}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel)}",
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         hdrRow.AddChild(nameLbl);
 
-        hdrRow.AddChild(AstralUiKit.CreateBadge(card.CardType.ToString().ToUpperInvariant(), typeColor, 9));
+        hdrRow.AddChild(AstralUiKit.CreateBadge(card.Definition.CardType.ToString().ToUpperInvariant(), typeColor, 9));
 
-        if (!string.IsNullOrEmpty(card.EnchantmentName))
+        if (!string.IsNullOrEmpty(card.Enchantment?.Name))
         {
             hdrRow.AddChild(AstralUiKit.CreateBadge(
-                $"✦ {card.EnchantmentName}",
+                $"✦ {card.Enchantment.Name}",
                 AstralPalette.FluxViolet,
                 9,
                 "Applying a new Forge Enchantment will overwrite the current enchantment."));
         }
 
         var descRich = new GlossaryRichText { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-        descRich.SetGlossaryText(card.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
+        descRich.SetGlossaryText(card.Definition.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         textCol.AddChild(descRich);
 
         Button selectBtn = AstralUiKit.CreateSecondaryButton("SELECT", minHeight: 34f, fontSize: 11);
@@ -853,7 +849,7 @@ public sealed partial class ForgeCampView : Control
         {
             if (ready)
             {
-                string cardName = _snapshot.Deck.FirstOrDefault(c => c.RunCardId == _selectedEnchantCardId!.Value)?.Name ?? "Card";
+                string cardName = _snapshot.Inventory.Deck.FirstOrDefault(c => c.RunCardId == _selectedEnchantCardId!.Value)?.Definition.Name ?? "Card";
                 string enchName = _catalog.Enchantments.TryGetValue(_selectedEnchantmentId!.Value, out CardEnchantmentDefinition? e)
                     ? e.Name
                     : _selectedEnchantmentId.Value.Value;

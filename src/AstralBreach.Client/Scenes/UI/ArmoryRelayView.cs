@@ -3,7 +3,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -386,34 +385,34 @@ public sealed partial class ArmoryRelayView : Control
     {
         if (_actLabel is not null)
         {
-            _actLabel.Text = $"{snapshot.ActNumber}/{snapshot.TotalActs}";
+            _actLabel.Text = $"{snapshot.Progress.ActNumber}/{snapshot.Progress.TotalActs}";
         }
 
         if (_hpLabel is not null)
         {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
-            _hpLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
+            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
+            _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpLabel.AddThemeColorOverride("font_color", lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen);
         }
 
         if (_salvageLabel is not null)
         {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
         if (_deckCountLabel is not null)
         {
-            _deckCountLabel.Text = snapshot.Deck.Count.ToString();
+            _deckCountLabel.Text = snapshot.Inventory.Deck.Count.ToString();
         }
 
-        ArmoryRelayState? armory = snapshot.ActiveArmory;
+        ArmoryRelaySnapshot? armory = snapshot.PhaseState.ActiveArmory;
 
         PopulateGearTab(armory, catalog);
         PopulateRequisitionTab(armory, catalog);
         PopulateReplicateTab(snapshot, armory is not null);
     }
 
-    private void PopulateGearTab(ArmoryRelayState? armory, IContentCatalog catalog)
+    private void PopulateGearTab(ArmoryRelaySnapshot? armory, IContentCatalog catalog)
     {
         if (_gearRow is null || _gearEmptyLabel is null)
         {
@@ -497,7 +496,7 @@ public sealed partial class ArmoryRelayView : Control
         return card;
     }
 
-    private void PopulateRequisitionTab(ArmoryRelayState? armory, IContentCatalog catalog)
+    private void PopulateRequisitionTab(ArmoryRelaySnapshot? armory, IContentCatalog catalog)
     {
         if (_cardsRow is null || _cardsEmptyLabel is null)
         {
@@ -506,19 +505,20 @@ public sealed partial class ArmoryRelayView : Control
 
         ClearChildren(_cardsRow);
 
-        IReadOnlyList<CardDefId> cards = armory?.RequisitionCards ?? [];
-        int upgradeLevel = armory?.RequisitionUpgradeLevel ?? 0;
+        IReadOnlyList<OfferedCardSnapshot> cards = armory?.RequisitionCards ?? [];
         int count = Math.Min(cards.Count, 3);
         _cardsEmptyLabel.Visible = count == 0;
 
         for (int i = 0; i < count; i++)
         {
-            _cardsRow.AddChild(BuildRequisitionCardTile(cards[i], upgradeLevel, catalog));
+            _cardsRow.AddChild(BuildRequisitionCardTile(cards[i], catalog));
         }
     }
 
-    private PanelContainer BuildRequisitionCardTile(CardDefId cardId, int upgradeLevel, IContentCatalog catalog)
+    private PanelContainer BuildRequisitionCardTile(OfferedCardSnapshot offer, IContentCatalog catalog)
     {
+        CardDefId cardId = offer.CardDefId;
+        int upgradeLevel = offer.UpgradeLevel;
         CardDefinition? cardDef = catalog.Cards.TryGetValue(cardId, out CardDefinition? found) ? found : null;
         CardType cardType = cardDef?.CardType ?? CardType.Unit;
         CardRarity rarity = cardDef?.Rarity ?? CardRarity.Common;
@@ -529,12 +529,7 @@ public sealed partial class ArmoryRelayView : Control
         string displayName = upgradeLevel > 0 ? $"{baseName} +{upgradeLevel}" : baseName;
         string desc = cardDef?.Description ?? string.Empty;
 
-        bool isXCost = cardDef?.IsXCost == true;
-        int rawCost = cardDef?.EnergyCost ?? 0;
-        int effectiveCost = isXCost ? 0 : Math.Max(0, rawCost - (upgradeLevel > 0 ? 1 : 0));
-        string costText = isXCost
-            ? (upgradeLevel > 0 ? $"X+{upgradeLevel}" : "X")
-            : effectiveCost.ToString();
+        string costText = CardCostText.For(offer.Cost);
 
         PanelContainer card = CreateCardShell(
             typeColor,
@@ -607,9 +602,9 @@ public sealed partial class ArmoryRelayView : Control
         }
 
         ClearChildren(_replicateGrid);
-        _replicateEmptyLabel.Visible = snapshot.Deck.Count == 0;
+        _replicateEmptyLabel.Visible = snapshot.Inventory.Deck.Count == 0;
 
-        foreach (RunCardSnapshot card in snapshot.Deck)
+        foreach (RunCardSnapshot card in snapshot.Inventory.Deck)
         {
             _replicateGrid.AddChild(BuildReplicateDeckTile(card, hasActiveArmory));
         }
@@ -617,16 +612,12 @@ public sealed partial class ArmoryRelayView : Control
 
     private PanelContainer BuildReplicateDeckTile(RunCardSnapshot card, bool enabled)
     {
-        Color typeColor = AstralPalette.ForCardType(card.CardType);
-        Color rarityColor = AstralUiKit.ForCardRarity(card.Rarity);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
         int runCardId = card.RunCardId;
 
-        string displayName = card.UpgradeLevel > 0
-            ? $"{card.Name} +{card.UpgradeLevel}"
-            : card.Name;
-        string costText = card.IsXCost
-            ? (card.UpgradeLevel > 0 ? $"X+{card.UpgradeLevel}" : "X")
-            : card.EffectiveCost.ToString();
+        string displayName = CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel);
+        string costText = CardCostText.For(card.Cost);
 
         PanelContainer tile = CreateCardShell(
             typeColor,
@@ -643,10 +634,10 @@ public sealed partial class ArmoryRelayView : Control
         var spacer = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);
 
-        topRow.AddChild(AstralUiKit.CreateBadge(card.CardType.ToString().ToUpperInvariant(), typeColor, 9));
-        if (card.Rarity != CardRarity.Starter)
+        topRow.AddChild(AstralUiKit.CreateBadge(card.Definition.CardType.ToString().ToUpperInvariant(), typeColor, 9));
+        if (card.Definition.Rarity != CardRarity.Starter)
         {
-            topRow.AddChild(AstralUiKit.CreateBadge(card.Rarity.ToString().ToUpperInvariant(), rarityColor, 9));
+            topRow.AddChild(AstralUiKit.CreateBadge(card.Definition.Rarity.ToString().ToUpperInvariant(), rarityColor, 9));
         }
 
         var nameLbl = new Label
@@ -657,11 +648,11 @@ public sealed partial class ArmoryRelayView : Control
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
-        if (!string.IsNullOrEmpty(card.EnchantmentName))
+        if (!string.IsNullOrEmpty(card.Enchantment?.Name))
         {
             var enchRow = new HBoxContainer();
             content.AddChild(enchRow);
-            enchRow.AddChild(AstralUiKit.CreateBadge($"✦ {card.EnchantmentName}", AstralPalette.FluxViolet, 9));
+            enchRow.AddChild(AstralUiKit.CreateBadge($"✦ {card.Enchantment.Name}", AstralPalette.FluxViolet, 9));
         }
 
         var descRich = new GlossaryRichText
@@ -669,7 +660,7 @@ public sealed partial class ArmoryRelayView : Control
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
-        descRich.SetGlossaryText(card.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
+        descRich.SetGlossaryText(card.Definition.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         content.AddChild(descRich);
 
         Button replicateBtn = AstralUiKit.CreateSecondaryButton("REPLICATE", minHeight: 34f, fontSize: 11);

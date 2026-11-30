@@ -2,7 +2,6 @@ using System.Globalization;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Tests.GoldenMaster;
 
@@ -19,40 +18,40 @@ internal static class RunStepFormatter
         ArgumentNullException.ThrowIfNull(snapshot);
         return string.Create(
             CultureInfo.InvariantCulture,
-            $"{step:D3} | act {snapshot.ActNumber} | {snapshot.Phase} | node {DescribeNode(snapshot)} | " +
-            $"hp {snapshot.CurrentHp}/{snapshot.MaxHp} | salvage {snapshot.Salvage} | " +
-            $"deck {snapshot.Deck.Count} #{DeckHash(snapshot.Deck):X16} | relics [{Join(snapshot.Relics.Select(r => r.Id))}] | " +
-            $"stash [{Join(snapshot.ItemStash ?? [])}] | equipped [{Join(snapshot.CommanderEquippedItemIds ?? [])}] | " +
+            $"{step:D3} | act {snapshot.Progress.ActNumber} | {snapshot.Phase} | node {DescribeNode(snapshot)} | " +
+            $"hp {snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp} | salvage {snapshot.Inventory.Salvage} | " +
+            $"deck {snapshot.Inventory.Deck.Count} #{DeckHash(snapshot.Inventory.Deck):X16} | relics [{Join(snapshot.Inventory.Relics.Select(r => r.Id))}] | " +
+            $"stash [{Join(snapshot.Inventory.ItemStash)}] | equipped [{Join(snapshot.Commander.EquippedItemIds)}] | " +
             $"offers {DescribeOffers(snapshot)} | -> {action}");
     }
 
     private static string DescribeNode(RunSnapshot snapshot)
     {
-        if (!snapshot.CurrentNodeId.HasValue)
+        if (!snapshot.Map.Route.CurrentNodeId.HasValue)
         {
             return Nothing;
         }
 
-        MapNode node = snapshot.Map.GetNode(snapshot.CurrentNodeId.Value);
+        MapNodeSnapshot node = snapshot.Map.GetNode(snapshot.Map.Route.CurrentNodeId.Value);
         return string.Create(CultureInfo.InvariantCulture, $"{node.Id.Value}:{node.NodeType}");
     }
 
     private static string DescribeOffers(RunSnapshot snapshot) => snapshot.Phase switch
     {
-        RunPhase.MapNavigation => "reach " + Join(snapshot.ReachableNodeIds.Select(id => DescribeMapNode(snapshot.Map.GetNode(id)))),
+        RunPhase.MapNavigation => "reach " + Join(snapshot.Map.Route.ReachableNodeIds.Select(id => DescribeMapNode(snapshot.Map.GetNode(id)))),
         RunPhase.InBattle => DescribeEncounter(snapshot),
-        RunPhase.BattleReward => DescribeReward(RunPhaseState.Require(snapshot.PendingReward, snapshot.Phase)),
-        RunPhase.VoidMarket => DescribeShop(RunPhaseState.Require(snapshot.ActiveShop, snapshot.Phase)),
-        RunPhase.AnomalyShrine => DescribeEvent(RunPhaseState.Require(snapshot.ActiveEvent, snapshot.Phase)),
-        RunPhase.TreasureVault => DescribeVault(RunPhaseState.Require(snapshot.ActiveVault, snapshot.Phase)),
-        RunPhase.ArmoryRelay => DescribeArmory(RunPhaseState.Require(snapshot.ActiveArmory, snapshot.Phase)),
-        RunPhase.ActTransition => DescribeActTransition(RunPhaseState.Require(snapshot.PendingActTransition, snapshot.Phase)),
+        RunPhase.BattleReward => DescribeReward(RunPhaseState.Require(snapshot.PhaseState.PendingReward, snapshot.Phase)),
+        RunPhase.VoidMarket => DescribeShop(RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase)),
+        RunPhase.AnomalyShrine => DescribeEvent(RunPhaseState.Require(snapshot.PhaseState.ActiveEvent, snapshot.Phase)),
+        RunPhase.TreasureVault => DescribeVault(RunPhaseState.Require(snapshot.PhaseState.ActiveVault, snapshot.Phase)),
+        RunPhase.ArmoryRelay => DescribeArmory(RunPhaseState.Require(snapshot.PhaseState.ActiveArmory, snapshot.Phase)),
+        RunPhase.ActTransition => DescribeActTransition(RunPhaseState.Require(snapshot.PhaseState.PendingActTransition, snapshot.Phase)),
         _ => Nothing
     };
 
     private static string DescribeEncounter(RunSnapshot snapshot)
     {
-        MapNodeId node = snapshot.CurrentNodeId
+        MapNodeId node = snapshot.Map.Route.CurrentNodeId
             ?? throw new InvalidOperationException($"Run is in phase {snapshot.Phase} but has no current node.");
         return "encounter " + snapshot.Map.GetNode(node).EncounterId;
     }
@@ -60,31 +59,32 @@ internal static class RunStepFormatter
     private static string DescribeEvent(AnomalyEventDefinition anomaly) =>
         string.Create(CultureInfo.InvariantCulture, $"event {anomaly.Id} choices {anomaly.Choices.Count}");
 
-    private static string DescribeVault(VaultCacheState vault) => string.Create(
+    private static string DescribeVault(VaultCacheSnapshot vault) => string.Create(
         CultureInfo.InvariantCulture,
         $"item {OrNothing(vault.OfferedItemId)} relic {OrNothing(vault.OfferedRelicId)} salvage {vault.SalvageOffer}");
 
-    private static string DescribeArmory(ArmoryRelayState armory) => string.Create(
+    private static string DescribeArmory(ArmoryRelaySnapshot armory) => string.Create(
         CultureInfo.InvariantCulture,
-        $"gear {Join(armory.GearChoices)} cards {Join(armory.RequisitionCards)} upgrade {armory.RequisitionUpgradeLevel}");
+        $"gear {Join(armory.GearChoices)} cards {Join(armory.RequisitionCards.Select(c => c.CardDefId))} upgrade {Join(armory.RequisitionCards.Select(c => c.UpgradeLevel).Distinct())}");
 
-    private static string DescribeActTransition(ActTransitionState transition) =>
+    private static string DescribeActTransition(ActTransitionSnapshot transition) =>
         $"relics {Join(transition.RelicChoices)} claimed {OrNothing(transition.ClaimedRelicId)}";
 
-    private static string DescribeMapNode(MapNode node) =>
-        string.Create(CultureInfo.InvariantCulture, $"{node.Id.Value}:{node.NodeType}:{node.Modifier}");
+    private static string DescribeMapNode(MapNodeSnapshot node) =>
+        string.Create(CultureInfo.InvariantCulture, $"{node.Id.Value}:{node.NodeType}:{node.Threat.Modifier}");
 
-    private static string DescribeReward(BattleRewardState reward) => string.Create(
+    private static string DescribeReward(BattleRewardSnapshot reward) => string.Create(
         CultureInfo.InvariantCulture,
-        $"salvage {reward.SalvageReward} cards {Join(reward.CardChoices)} upgrades {Join(reward.CardUpgradeLevels ?? [])} " +
-        $"relic {OrNothing(reward.RelicReward)} item {OrNothing(reward.ItemReward)} " +
-        $"cosmetic {OrNothing(reward.CosmeticReward)} both {reward.AllowBothMajorSpoils}");
+        $"salvage {reward.SalvageReward} cards {Join(reward.CardChoices.Select(c => c.CardDefId))} " +
+        $"upgrades {Join(reward.CardChoices.Select(c => c.UpgradeLevel))} " +
+        $"relic {OrNothing(reward.Relic?.Id)} item {OrNothing(reward.Item?.Id)} " +
+        $"cosmetic {OrNothing(reward.Cosmetic?.Id)} both {reward.AllowBothMajorSpoils}");
 
-    private static string DescribeShop(ShopState shop) => string.Create(
+    private static string DescribeShop(ShopSnapshot shop) => string.Create(
         CultureInfo.InvariantCulture,
         $"cards {Join(shop.Cards.Select(o => Offer(o.CardDefId.Value, o.Price, o.IsPurchased)))} " +
         $"relics {Join(shop.Relics.Select(o => Offer(o.RelicDefId.Value, o.Price, o.IsPurchased)))} " +
-        $"items {Join((shop.Items ?? []).Select(o => Offer(o.ItemDefId.Value, o.Price, o.IsPurchased)))} " +
+        $"items {Join(shop.Items.Select(o => Offer(o.ItemDefId.Value, o.Price, o.IsPurchased)))} " +
         $"removal {shop.CardRemovalPrice}{(shop.CardRemovalUsed ? "*" : string.Empty)} reroll {shop.RerollPrice}x{shop.RerollCount}");
 
     // A trailing '*' marks an offer already bought.
@@ -98,7 +98,7 @@ internal static class RunStepFormatter
         {
             hash.Add(string.Create(
                 CultureInfo.InvariantCulture,
-                $"{card.RunCardId}:{card.CardDefId}:{card.UpgradeLevel}:{card.EnchantmentId}:{Join(card.EquippedItemIds ?? [])}"));
+                $"{card.RunCardId}:{card.Definition.Id}:{card.UpgradeLevel}:{card.Enchantment?.Id}:{Join(card.EquippedItemIds)}"));
         }
 
         return hash.Value;

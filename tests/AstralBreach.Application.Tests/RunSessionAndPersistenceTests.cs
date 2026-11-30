@@ -32,39 +32,37 @@ public sealed class RunSessionAndPersistenceTests
             var battleFactory = new BattleFactory(catalog);
 
             RunSession session = RunSession.StartNewRun(
-                commanderId,
-                BattleModeKind.TacticalClash,
-                seed: 20260101UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                repository: repository);
+                new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 20260101UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository);
 
             RunSnapshot snap = session.GetSnapshot();
 
-            Assert.Equal(commanderId, snap.CommanderId);
-            Assert.Equal(commanderDef.Name, snap.CommanderName);
-            Assert.Equal(commanderDef.Title, snap.CommanderTitle);
-            Assert.Equal(commanderDef.FactionTag, snap.FactionTag);
-            Assert.Equal(BattleModeKind.TacticalClash, snap.Mode);
-            Assert.Equal(1, snap.ActNumber);
-            Assert.Equal(commanderUnit.BaseStats.MaxHp, snap.MaxHp);
-            Assert.Equal(snap.MaxHp, snap.CurrentHp);
+            Assert.Equal(commanderId, snap.Commander.Definition.Id);
+            Assert.Equal(commanderDef.Name, snap.Commander.Definition.Name);
+            Assert.Equal(commanderDef.Title, snap.Commander.Definition.Title);
+            Assert.Equal(commanderDef.FactionTag, snap.Commander.Definition.FactionTag);
+            Assert.Equal(BattleModeKind.TacticalClash, snap.Settings.Mode);
+            Assert.Equal(1, snap.Progress.ActNumber);
+            Assert.Equal(commanderUnit.BaseStats.MaxHp, snap.Commander.MaxHp);
+            Assert.Equal(snap.Commander.MaxHp, snap.Commander.CurrentHp);
             Assert.Equal(RunPhase.MapNavigation, snap.Phase);
-            Assert.Null(snap.CurrentNodeId);
-            Assert.Empty(snap.VisitedNodeIds);
-            Assert.Equal(commanderDef.StarterDeckCardIds.Count, snap.Deck.Count);
+            Assert.Null(snap.Map.Route.CurrentNodeId);
+            Assert.Empty(snap.Map.Route.VisitedNodeIds);
+            Assert.Equal(commanderDef.StarterDeckCardIds.Count, snap.Inventory.Deck.Count);
             Assert.Equal(
                 commanderDef.StarterDeckCardIds,
-                snap.Deck.Select(c => c.CardDefId).ToList());
+                snap.Inventory.Deck.Select(c => c.Definition.Id).ToList());
 
-            RelicDefinition relic = Assert.Single(snap.Relics);
+            RelicDefinition relic = Assert.Single(snap.Inventory.Relics);
             Assert.Equal(commanderDef.StartingRelicId, relic.Id);
 
             Assert.Equal(ActMapGenerator.DefaultTotalFloors, snap.Map.TotalFloors);
-            Assert.InRange(snap.ReachableNodeIds.Count, 3, 4);
+            Assert.InRange(snap.Map.Route.ReachableNodeIds.Count, 3, 4);
             Assert.All(
-                snap.ReachableNodeIds,
-                nodeId => Assert.Equal(0, snap.Map.GetNode(nodeId).Floor));
+                snap.Map.Route.ReachableNodeIds,
+                nodeId => Assert.Equal(0, snap.Map.GetNode(nodeId).Placement.Floor));
 
             Assert.True(repository.Load().IsLoaded);
             Assert.True(File.Exists(savePath));
@@ -87,16 +85,14 @@ public sealed class RunSessionAndPersistenceTests
             var battleFactory = new BattleFactory(catalog);
 
             RunSession originalSession = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: 987654321UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                repository: repository);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 987654321UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository);
 
-            MapNodeId floor0Node = originalSession.GetSnapshot().ReachableNodeIds[0];
+            MapNodeId floor0Node = originalSession.GetSnapshot().Map.Route.ReachableNodeIds[0];
             RunOperationResult selectResult = originalSession.SelectMapNode(floor0Node);
-            Assert.True(selectResult.Success);
+            Assert.Equal(RunOperationError.None, selectResult.Error);
             Assert.NotNull(originalSession.ActiveBattle);
 
             RunSnapshot originalRunSnap = originalSession.GetSnapshot();
@@ -159,12 +155,10 @@ public sealed class RunSessionAndPersistenceTests
 
             var commanderId = new CommanderDefId("vaelis");
             RunSession baseSession = RunSession.StartNewRun(
-                commanderId,
-                BattleModeKind.TacticalClash,
-                seed: 55555UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                repository: repository);
+                new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 55555UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository);
 
             var bulwarkCardId = new CardDefId("card_aegis_bulwark");
             var bastionEnchantId = new EnchantmentDefId("ench_bastion");
@@ -177,12 +171,7 @@ public sealed class RunSessionAndPersistenceTests
                     EnchantmentId: bastionEnchantId))
                 .ToList();
 
-            RunMemento craftedMemento = baseSession.Run.ToMemento() with
-            {
-                NextRunCardId = customDeck.Count + 1,
-                Deck = customDeck
-            };
-            repository.Save(new SavedRun(craftedMemento, baseSession.Run.Map));
+            TestHelpers.SaveEditedRun(repository, m => m with { NextRunCardId = customDeck.Count + 1, Deck = customDeck });
 
             RunSession? loadedSession = SavedRunResumer.Resume(
                 catalog,
@@ -190,20 +179,18 @@ public sealed class RunSessionAndPersistenceTests
                 new JsonRunRepository(savePath)).Value;
 
             Assert.NotNull(loadedSession);
-            Assert.Equal(6, loadedSession!.Run.Deck.Count);
-            Assert.All(loadedSession.Run.Deck, card =>
-            {
-                Assert.Equal(bulwarkCardId, card.CardDefId);
-                Assert.Equal(1, card.UpgradeLevel);
-                Assert.Equal(bastionEnchantId, card.EnchantmentId);
-            });
+            RunSnapshot loaded = loadedSession!.GetSnapshot();
+            Assert.Equal(
+                customDeck.Select(c => (c.RunCardId, c.CardDefId, c.UpgradeLevel, c.EnchantmentId)),
+                loaded.Inventory.Deck.Select(c => (c.RunCardId, c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id)));
+            Assert.All(loaded.Inventory.Deck, card => Assert.Empty(card.EquippedItemIds));
 
             CommanderDefinition commanderDef = catalog.GetCommander(commanderId);
             var battleConfig = new BattleSetupConfig(
                 Encounter: TestHelpers.FirstFloorOfActOne(TestHelpers.SkirmishEncounterId),
-                Commander: new BattleCommanderSetup(commanderDef.UnitDefId, loadedSession.Run.CurrentHp, loadedSession.Run.MaxHp, EquippedItemIds: []),
-                Deck: loadedSession.Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds ?? [])).ToList(),
-                RelicIds: loadedSession.Run.Relics,
+                Commander: new BattleCommanderSetup(commanderDef.UnitDefId, loaded.Commander.CurrentHp, loaded.Commander.MaxHp, EquippedItemIds: []),
+                Deck: [.. loaded.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id, c.EquippedItemIds))],
+                RelicIds: [.. loaded.Inventory.Relics.Select(r => r.Id)],
                 Mode: BattleModeKind.TacticalClash,
                 PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
                 Seed: 1234UL);
@@ -215,7 +202,7 @@ public sealed class RunSessionAndPersistenceTests
             Assert.Equal(bulwarkCardId, cardInHand.DefId);
             Assert.Equal(1, cardInHand.Loadout.UpgradeLevel);
             Assert.Equal(bastionEnchantId, cardInHand.Loadout.EnchantmentId);
-            Assert.Equal(2, cardInHand.Cost.EffectiveCost); // Base cost 3 reduced by 1 from upgrade
+            Assert.Equal(2, cardInHand.Cost.Energy.EffectiveCost); // Base cost 3 reduced by 1 from upgrade
 
             HexCoord deployHex = HexCoord.FromOffset(2, 2);
             CommandResult playResult = battleSession.Execute(new PlayCardCommand(cardInHand.InstanceId, deployHex));
@@ -294,12 +281,10 @@ public sealed class RunSessionAndPersistenceTests
             List<MapNodeId> plannedPath = [];
             ulong seed = FindSeedForFullRun(catalog, battleFactory, out plannedPath);
             RunSession session = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: seed,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                repository: repository);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: seed, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository);
 
             Assert.NotEmpty(plannedPath);
 
@@ -310,20 +295,20 @@ public sealed class RunSessionAndPersistenceTests
 
             PlayPath(session, catalog, plannedPath, ref visitedBattleReward, ref visitedForge, ref visitedMarket, ref visitedShrine);
 
-            while (session.Run.Phase == RunPhase.ActTransition)
+            while (session.GetSnapshot().Phase == RunPhase.ActTransition)
             {
                 RunSnapshot transitionSnap = session.GetSnapshot();
-                Assert.NotNull(transitionSnap.PendingActTransition);
-                if (transitionSnap.PendingActTransition!.RelicChoices.Count > 0 &&
-                    !transitionSnap.PendingActTransition.ClaimedRelicId.HasValue)
+                Assert.NotNull(transitionSnap.PhaseState.PendingActTransition);
+                if (transitionSnap.PhaseState.PendingActTransition!.RelicChoices.Count > 0 &&
+                    !transitionSnap.PhaseState.PendingActTransition.ClaimedRelicId.HasValue)
                 {
-                    Assert.True(session.ClaimActTransitionRelic(transitionSnap.PendingActTransition.RelicChoices[0]).Success);
+                    Assert.Equal(RunOperationError.None, session.ClaimActTransitionRelic(transitionSnap.PhaseState.PendingActTransition.RelicChoices[0]).Error);
                 }
 
-                Assert.True(session.ProceedToNextAct().Success);
+                Assert.Equal(RunOperationError.None, session.ProceedToNextAct().Error);
                 Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
 
-                List<MapNodeId> nextActPath = FindAnyPathToBoss(session.Run.Map);
+                List<MapNodeId> nextActPath = FindAnyPathToBoss(session.GetSnapshot().Map);
                 Assert.NotEmpty(nextActPath);
                 PlayPath(session, catalog, nextActPath, ref visitedBattleReward, ref visitedForge, ref visitedMarket, ref visitedShrine);
             }
@@ -349,68 +334,66 @@ public sealed class RunSessionAndPersistenceTests
 
     private static void AssertRunSnapshotsEquivalent(RunSnapshot expected, RunSnapshot actual)
     {
-        Assert.Equal(expected.RunId, actual.RunId);
-        Assert.Equal(expected.Seed, actual.Seed);
-        Assert.Equal(expected.CommanderId, actual.CommanderId);
-        Assert.Equal(expected.CommanderName, actual.CommanderName);
-        Assert.Equal(expected.CommanderTitle, actual.CommanderTitle);
-        Assert.Equal(expected.FactionTag, actual.FactionTag);
-        Assert.Equal(expected.Mode, actual.Mode);
-        Assert.Equal(expected.ActNumber, actual.ActNumber);
-        Assert.Equal(expected.CurrentHp, actual.CurrentHp);
-        Assert.Equal(expected.MaxHp, actual.MaxHp);
-        Assert.Equal(expected.Salvage, actual.Salvage);
+        Assert.Equal(expected.Settings.RunId, actual.Settings.RunId);
+        Assert.Equal(expected.Settings.Seed, actual.Settings.Seed);
+        Assert.Equal(expected.Commander.Definition.Id, actual.Commander.Definition.Id);
+        Assert.Equal(expected.Commander.Definition.Name, actual.Commander.Definition.Name);
+        Assert.Equal(expected.Commander.Definition.Title, actual.Commander.Definition.Title);
+        Assert.Equal(expected.Commander.Definition.FactionTag, actual.Commander.Definition.FactionTag);
+        Assert.Equal(expected.Settings.Mode, actual.Settings.Mode);
+        Assert.Equal(expected.Progress.ActNumber, actual.Progress.ActNumber);
+        Assert.Equal(expected.Commander.CurrentHp, actual.Commander.CurrentHp);
+        Assert.Equal(expected.Commander.MaxHp, actual.Commander.MaxHp);
+        Assert.Equal(expected.Inventory.Salvage, actual.Inventory.Salvage);
         Assert.Equal(expected.Phase, actual.Phase);
-        Assert.Equal(expected.CurrentNodeId, actual.CurrentNodeId);
-        Assert.Equal(expected.VisitedNodeIds, actual.VisitedNodeIds);
-        Assert.Equal(expected.ReachableNodeIds, actual.ReachableNodeIds);
-        Assert.Equal(expected.Deck.Count, actual.Deck.Count);
-        for (int i = 0; i < expected.Deck.Count; i++)
+        Assert.Equal(expected.Map.Route.CurrentNodeId, actual.Map.Route.CurrentNodeId);
+        Assert.Equal(expected.Map.Route.VisitedNodeIds, actual.Map.Route.VisitedNodeIds);
+        Assert.Equal(expected.Map.Route.ReachableNodeIds, actual.Map.Route.ReachableNodeIds);
+        Assert.Equal(expected.Inventory.Deck.Count, actual.Inventory.Deck.Count);
+        for (int i = 0; i < expected.Inventory.Deck.Count; i++)
         {
-            RunCardSnapshot expCard = expected.Deck[i];
-            RunCardSnapshot actCard = actual.Deck[i];
-            Assert.Equal(expCard with { EquippedItemIds = null }, actCard with { EquippedItemIds = null });
+            RunCardSnapshot expCard = expected.Inventory.Deck[i];
+            RunCardSnapshot actCard = actual.Inventory.Deck[i];
+            Assert.Equal(expCard, actCard with { EquippedItemIds = expCard.EquippedItemIds });
             Assert.Equal(expCard.EquippedItemIds, actCard.EquippedItemIds);
         }
-        Assert.Equal(expected.Relics, actual.Relics);
-        Assert.Equal(expected.PendingReward is null, actual.PendingReward is null);
-        if (expected.PendingReward is not null && actual.PendingReward is not null)
+        Assert.Equal(expected.Inventory.Relics, actual.Inventory.Relics);
+        Assert.Equal(expected.PhaseState.PendingReward is null, actual.PhaseState.PendingReward is null);
+        if (expected.PhaseState.PendingReward is not null && actual.PhaseState.PendingReward is not null)
         {
-            Assert.Equal(expected.PendingReward.SalvageReward, actual.PendingReward.SalvageReward);
-            Assert.Equal(expected.PendingReward.CardChoices, actual.PendingReward.CardChoices);
-            Assert.Equal(expected.PendingReward.RelicReward, actual.PendingReward.RelicReward);
-            Assert.Equal(expected.PendingReward.CardClaimed, actual.PendingReward.CardClaimed);
-            Assert.Equal(expected.PendingReward.RelicClaimed, actual.PendingReward.RelicClaimed);
-            Assert.Equal(expected.PendingReward.ItemReward, actual.PendingReward.ItemReward);
-            Assert.Equal(expected.PendingReward.ItemClaimed, actual.PendingReward.ItemClaimed);
+            Assert.Equal(expected.PhaseState.PendingReward.SalvageReward, actual.PhaseState.PendingReward.SalvageReward);
+            Assert.Equal(expected.PhaseState.PendingReward.CardChoices, actual.PhaseState.PendingReward.CardChoices);
+            Assert.Equal(expected.PhaseState.PendingReward.Relic, actual.PhaseState.PendingReward.Relic);
+            Assert.Equal(expected.PhaseState.PendingReward.CardClaimed, actual.PhaseState.PendingReward.CardClaimed);
+            Assert.Equal(expected.PhaseState.PendingReward.Item, actual.PhaseState.PendingReward.Item);
         }
 
-        Assert.Equal(expected.ActiveShop is null, actual.ActiveShop is null);
-        if (expected.ActiveShop is not null && actual.ActiveShop is not null)
+        Assert.Equal(expected.PhaseState.ActiveShop is null, actual.PhaseState.ActiveShop is null);
+        if (expected.PhaseState.ActiveShop is not null && actual.PhaseState.ActiveShop is not null)
         {
-            Assert.Equal(expected.ActiveShop.Cards, actual.ActiveShop.Cards);
-            Assert.Equal(expected.ActiveShop.Relics, actual.ActiveShop.Relics);
-            Assert.Equal(expected.ActiveShop.Items, actual.ActiveShop.Items);
-            Assert.Equal(expected.ActiveShop.CardRemovalPrice, actual.ActiveShop.CardRemovalPrice);
-            Assert.Equal(expected.ActiveShop.CardRemovalUsed, actual.ActiveShop.CardRemovalUsed);
+            Assert.Equal(expected.PhaseState.ActiveShop.Cards, actual.PhaseState.ActiveShop.Cards);
+            Assert.Equal(expected.PhaseState.ActiveShop.Relics, actual.PhaseState.ActiveShop.Relics);
+            Assert.Equal(expected.PhaseState.ActiveShop.Items, actual.PhaseState.ActiveShop.Items);
+            Assert.Equal(expected.PhaseState.ActiveShop.CardRemovalPrice, actual.PhaseState.ActiveShop.CardRemovalPrice);
+            Assert.Equal(expected.PhaseState.ActiveShop.CardRemovalUsed, actual.PhaseState.ActiveShop.CardRemovalUsed);
         }
-        Assert.Equal(expected.ActiveEvent, actual.ActiveEvent);
-        Assert.Equal(expected.LastEventSummary, actual.LastEventSummary);
-        Assert.Equal(expected.BattlesWon, actual.BattlesWon);
-        Assert.Equal(expected.ElitesDefeated, actual.ElitesDefeated);
-        Assert.Equal(expected.ItemStash, actual.ItemStash);
-        Assert.Equal(expected.CommanderEquippedItemIds, actual.CommanderEquippedItemIds);
-        Assert.Equal(expected.TotalActs, actual.TotalActs);
-        Assert.Equal(expected.PendingActTransition is null, actual.PendingActTransition is null);
-        if (expected.PendingActTransition is not null && actual.PendingActTransition is not null)
+        Assert.Equal(expected.PhaseState.ActiveEvent, actual.PhaseState.ActiveEvent);
+        Assert.Equal(expected.Progress.LastEventSummary, actual.Progress.LastEventSummary);
+        Assert.Equal(expected.Progress.BattlesWon, actual.Progress.BattlesWon);
+        Assert.Equal(expected.Progress.ElitesDefeated, actual.Progress.ElitesDefeated);
+        Assert.Equal(expected.Inventory.ItemStash, actual.Inventory.ItemStash);
+        Assert.Equal(expected.Commander.EquippedItemIds, actual.Commander.EquippedItemIds);
+        Assert.Equal(expected.Progress.TotalActs, actual.Progress.TotalActs);
+        Assert.Equal(expected.PhaseState.PendingActTransition is null, actual.PhaseState.PendingActTransition is null);
+        if (expected.PhaseState.PendingActTransition is not null && actual.PhaseState.PendingActTransition is not null)
         {
-            Assert.Equal(expected.PendingActTransition.CompletedActNumber, actual.PendingActTransition.CompletedActNumber);
-            Assert.Equal(expected.PendingActTransition.NextActNumber, actual.PendingActTransition.NextActNumber);
-            Assert.Equal(expected.PendingActTransition.SalvageAwarded, actual.PendingActTransition.SalvageAwarded);
-            Assert.Equal(expected.PendingActTransition.HpRestored, actual.PendingActTransition.HpRestored);
-            Assert.Equal(expected.PendingActTransition.MaxHpBonus, actual.PendingActTransition.MaxHpBonus);
-            Assert.Equal(expected.PendingActTransition.RelicChoices, actual.PendingActTransition.RelicChoices);
-            Assert.Equal(expected.PendingActTransition.ClaimedRelicId, actual.PendingActTransition.ClaimedRelicId);
+            Assert.Equal(expected.PhaseState.PendingActTransition.CompletedActNumber, actual.PhaseState.PendingActTransition.CompletedActNumber);
+            Assert.Equal(expected.PhaseState.PendingActTransition.NextActNumber, actual.PhaseState.PendingActTransition.NextActNumber);
+            Assert.Equal(expected.PhaseState.PendingActTransition.Awards.SalvageAwarded, actual.PhaseState.PendingActTransition.Awards.SalvageAwarded);
+            Assert.Equal(expected.PhaseState.PendingActTransition.Awards.HpRestored, actual.PhaseState.PendingActTransition.Awards.HpRestored);
+            Assert.Equal(expected.PhaseState.PendingActTransition.Awards.MaxHpBonus, actual.PhaseState.PendingActTransition.Awards.MaxHpBonus);
+            Assert.Equal(expected.PhaseState.PendingActTransition.RelicChoices, actual.PhaseState.PendingActTransition.RelicChoices);
+            Assert.Equal(expected.PhaseState.PendingActTransition.ClaimedRelicId, actual.PhaseState.PendingActTransition.ClaimedRelicId);
         }
 
         Assert.Equal(expected.Map.BossNodeId, actual.Map.BossNodeId);
@@ -425,25 +408,22 @@ public sealed class RunSessionAndPersistenceTests
         var battleFactory = new BattleFactory(catalog);
 
         RunSession sessionA = RunSession.StartNewRun(
-            new CommanderDefId("vaelis"),
-            BattleModeKind.TacticalClash,
-            seed: 424242UL,
-            catalog: catalog,
-            battleFactory: battleFactory);
+            new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 424242UL, BreachDepth: 0),
+            catalog,
+            battleFactory,
+            new InMemoryRunRepository());
 
         RunSession sessionB = RunSession.StartNewRun(
-            new CommanderDefId("vaelis"),
-            BattleModeKind.TacticalClash,
-            seed: 424242UL,
-            catalog: catalog,
-            battleFactory: battleFactory);
+            new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 424242UL, BreachDepth: 0),
+            catalog,
+            battleFactory,
+            new InMemoryRunRepository());
 
         RunSnapshot snapA = sessionA.GetSnapshot();
         RunSnapshot snapB = sessionB.GetSnapshot();
 
-        Assert.NotNull(snapA.ItemStash);
-        ItemDefId starterItemId = Assert.Single(snapA.ItemStash!);
-        Assert.Equal(snapA.ItemStash, snapB.ItemStash);
+        ItemDefId starterItemId = Assert.Single(snapA.Inventory.ItemStash);
+        Assert.Equal(snapA.Inventory.ItemStash, snapB.Inventory.ItemStash);
 
         ItemDefinition starterItem = catalog.GetItem(starterItemId);
         Assert.Equal(ItemRarity.Common, starterItem.Rarity);
@@ -462,12 +442,10 @@ public sealed class RunSessionAndPersistenceTests
 
             var commanderId = new CommanderDefId("vaelis");
             RunSession baseSession = RunSession.StartNewRun(
-                commanderId,
-                BattleModeKind.TacticalClash,
-                seed: 314159UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                repository: repository);
+                new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 314159UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository);
 
             var aegisCoreId = new ItemDefId("item_aegis_core");          // +25 MaxHp, 25 StartingShield
             var manaPrismId = new ItemDefId("item_mana_prism");          // +5.0 ManaRegen, 50% StartingMana
@@ -479,14 +457,13 @@ public sealed class RunSessionAndPersistenceTests
                 .Select(i => new RunCardEntry(i, bulwarkCardId))
                 .ToList();
 
-            RunMemento seededMemento = baseSession.Run.ToMemento() with
+            TestHelpers.SaveEditedRun(repository, m => m with
             {
                 NextRunCardId = customDeck.Count + 1,
                 Deck = customDeck,
                 ItemStash = [aegisCoreId, manaPrismId, thornsCarapaceId],
                 CommanderEquippedItemIds = []
-            };
-            repository.Save(new SavedRun(seededMemento, baseSession.Run.Map));
+            });
 
             RunSession session = SavedRunResumer.Resume(catalog, battleFactory, repository).Value!;
             Assert.NotNull(session);
@@ -494,13 +471,13 @@ public sealed class RunSessionAndPersistenceTests
             // Equip Aegis Core on Commander and Mana Prism + Thorns Carapace on every Bulwark card? No, on the first card
             // (or equip on the first card and assert on that exact card, or equip on all? Let's equip on card #1 and find it in hand,
             // or equip on card #1 and verify via RunCardId/hand). To guarantee card #1 is drawn in 6-card opening hand, 6 cards = full deck!
-            Assert.True(session.EquipItemOnCommander(aegisCoreId).Success);
-            Assert.True(session.EquipItemOnCard(customDeck[0].RunCardId, manaPrismId).Success);
-            Assert.True(session.EquipItemOnCard(customDeck[0].RunCardId, thornsCarapaceId).Success);
-            Assert.Empty(session.Run.ItemStash);
+            Assert.Equal(RunOperationError.None, session.EquipItemOnCommander(aegisCoreId).Error);
+            Assert.Equal(RunOperationError.None, session.EquipItemOnCard(customDeck[0].RunCardId, manaPrismId).Error);
+            Assert.Equal(RunOperationError.None, session.EquipItemOnCard(customDeck[0].RunCardId, thornsCarapaceId).Error);
+            Assert.Empty(session.GetSnapshot().Inventory.ItemStash);
 
-            MapNodeId floor0Node = session.GetSnapshot().ReachableNodeIds[0];
-            Assert.True(session.SelectMapNode(floor0Node).Success);
+            MapNodeId floor0Node = session.GetSnapshot().Map.Route.ReachableNodeIds[0];
+            Assert.Equal(RunOperationError.None, session.SelectMapNode(floor0Node).Error);
             Assert.NotNull(session.ActiveBattle);
 
             BattleSession battle = session.ActiveBattle!;
@@ -559,50 +536,46 @@ public sealed class RunSessionAndPersistenceTests
             var fixedMapGenerator = new VoidMarketFirstMapGenerator();
 
             RunSession original = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: 777888UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                mapGenerator: fixedMapGenerator,
-                repository: repository);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 777888UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository,
+                fixedMapGenerator);
 
             // Give ample Salvage so we can purchase any shop item offer cleanly.
-            RunMemento wealthyMemento = original.Run.ToMemento() with { Salvage = 500 };
-            repository.Save(new SavedRun(wealthyMemento, original.Run.Map));
+            TestHelpers.SaveEditedRun(repository, m => m with { Salvage = 500 });
             original = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
 
-            ItemDefId starterItem = Assert.Single(original.Run.ItemStash);
-            int unitCardId = original.GetSnapshot().Deck.First(c => c.CardType == CardType.Unit).RunCardId;
+            ItemDefId starterItem = Assert.Single(original.GetSnapshot().Inventory.ItemStash);
+            int unitCardId = original.GetSnapshot().Inventory.Deck.First(c => c.Definition.CardType == CardType.Unit).RunCardId;
 
             // Equip starter item onto a Unit card, then enter VoidMarket and purchase a shop item.
-            Assert.True(original.EquipItemOnCard(unitCardId, starterItem).Success);
+            Assert.Equal(RunOperationError.None, original.EquipItemOnCard(unitCardId, starterItem).Error);
 
-            MapNodeId marketNode = original.GetSnapshot().ReachableNodeIds[0];
-            Assert.True(original.SelectMapNode(marketNode).Success);
+            MapNodeId marketNode = original.GetSnapshot().Map.Route.ReachableNodeIds[0];
+            Assert.Equal(RunOperationError.None, original.SelectMapNode(marketNode).Error);
             Assert.Equal(RunPhase.VoidMarket, original.GetSnapshot().Phase);
 
-            ShopState shop = original.GetSnapshot().ActiveShop!;
-            Assert.NotNull(shop.Items);
-            Assert.NotEmpty(shop.Items!);
+            ShopSnapshot shop = original.GetSnapshot().PhaseState.ActiveShop!;
+            Assert.NotEmpty(shop.Items);
 
-            ShopItemOffer itemOffer = shop.Items![0];
-            int salvageBeforeBuy = original.Run.Salvage;
-            Assert.True(original.BuyShopItem(itemOffer.OfferIndex).Success);
-            Assert.Equal(salvageBeforeBuy - itemOffer.Price, original.Run.Salvage);
-            Assert.Contains(itemOffer.ItemDefId, original.Run.ItemStash);
+            ShopItemOfferSnapshot itemOffer = shop.Items[0];
+            int salvageBeforeBuy = original.GetSnapshot().Inventory.Salvage;
+            Assert.Equal(RunOperationError.None, original.BuyShopItem(itemOffer.OfferIndex).Error);
+            Assert.Equal(salvageBeforeBuy - itemOffer.Price, original.GetSnapshot().Inventory.Salvage);
+            Assert.Contains(itemOffer.ItemDefId, original.GetSnapshot().Inventory.ItemStash);
 
             // Also equip a second bought item (if available) onto Commander, or equip the purchased item on Commander
             // and keep a second item in stash so all 3 item collections are non-empty on round-trip!
-            ShopItemOffer secondOffer = shop.Items[1];
-            Assert.True(original.BuyShopItem(secondOffer.OfferIndex).Success);
-            Assert.True(original.EquipItemOnCommander(itemOffer.ItemDefId).Success);
+            ShopItemOfferSnapshot secondOffer = shop.Items[1];
+            Assert.Equal(RunOperationError.None, original.BuyShopItem(secondOffer.OfferIndex).Error);
+            Assert.Equal(RunOperationError.None, original.EquipItemOnCommander(itemOffer.ItemDefId).Error);
 
             RunSnapshot expectedSnap = original.GetSnapshot();
-            Assert.Single(expectedSnap.ItemStash!);
-            Assert.Equal(secondOffer.ItemDefId, expectedSnap.ItemStash![0]);
-            Assert.Equal([itemOffer.ItemDefId], expectedSnap.CommanderEquippedItemIds);
-            Assert.Equal([starterItem], expectedSnap.Deck.First(c => c.RunCardId == unitCardId).EquippedItemIds);
+            Assert.Single(expectedSnap.Inventory.ItemStash);
+            Assert.Equal(secondOffer.ItemDefId, expectedSnap.Inventory.ItemStash[0]);
+            Assert.Equal([itemOffer.ItemDefId], expectedSnap.Commander.EquippedItemIds);
+            Assert.Equal([starterItem], expectedSnap.Inventory.Deck.First(c => c.RunCardId == unitCardId).EquippedItemIds);
 
             // Reload from disk via JsonRunRepository and assert full equivalence across ItemStash,
             // CommanderEquippedItemIds, RunCardEntry.EquippedItemIds, and ActiveShop.Items.
@@ -615,8 +588,8 @@ public sealed class RunSessionAndPersistenceTests
             Assert.NotNull(reloaded);
             RunSnapshot actualSnap = reloaded!.GetSnapshot();
             AssertRunSnapshotsEquivalent(expectedSnap, actualSnap);
-            Assert.NotNull(actualSnap.ActiveShop?.Items);
-            Assert.All(actualSnap.ActiveShop!.Items!, o => Assert.True(o.IsPurchased));
+            Assert.NotNull(actualSnap.PhaseState.ActiveShop);
+            Assert.All(actualSnap.PhaseState.ActiveShop.Items, o => Assert.True(o.IsPurchased));
         }
         finally
         {
@@ -637,34 +610,32 @@ public sealed class RunSessionAndPersistenceTests
             var bossOnlyMapGenerator = new BossOnlyActMapGenerator();
 
             RunSession session = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: 889977UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                mapGenerator: bossOnlyMapGenerator,
-                repository: repository);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 889977UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository,
+                bossOnlyMapGenerator);
 
             // Enter Act 1 Boss and win.
-            MapNodeId act1Boss = Assert.Single(session.GetSnapshot().ReachableNodeIds);
-            Assert.True(session.SelectMapNode(act1Boss).Success);
+            MapNodeId act1Boss = Assert.Single(session.GetSnapshot().Map.Route.ReachableNodeIds);
+            Assert.Equal(RunOperationError.None, session.SelectMapNode(act1Boss).Error);
             Assert.NotNull(session.ActiveBattle);
             SimulateBattleToCompletion(session.ActiveBattle!, catalog);
             Assert.Equal(BattleOutcome.Victory, session.ActiveBattle!.GetSnapshot().Flow.Outcome);
 
-            RunOperationResult completeRes = session.CompleteActiveBattle();
-            Assert.True(completeRes.Success, completeRes.Message);
+            RunOperationResult completeRes = session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics);
+            Assert.Equal(RunOperationError.None, completeRes.Error);
 
             RunSnapshot transitionSnap = session.GetSnapshot();
             Assert.Equal(RunPhase.ActTransition, transitionSnap.Phase);
-            Assert.Equal(1, transitionSnap.ActNumber);
-            Assert.Equal(RunAggregate.TotalActs, transitionSnap.TotalActs);
-            Assert.NotNull(transitionSnap.PendingActTransition);
-            Assert.Equal(1, transitionSnap.PendingActTransition!.CompletedActNumber);
-            Assert.Equal(2, transitionSnap.PendingActTransition.NextActNumber);
-            Assert.Equal(10, transitionSnap.PendingActTransition.MaxHpBonus);
-            Assert.NotEmpty(transitionSnap.PendingActTransition.RelicChoices);
-            Assert.Null(transitionSnap.PendingActTransition.ClaimedRelicId);
+            Assert.Equal(1, transitionSnap.Progress.ActNumber);
+            Assert.Equal(RunAggregate.TotalActs, transitionSnap.Progress.TotalActs);
+            Assert.NotNull(transitionSnap.PhaseState.PendingActTransition);
+            Assert.Equal(1, transitionSnap.PhaseState.PendingActTransition!.CompletedActNumber);
+            Assert.Equal(2, transitionSnap.PhaseState.PendingActTransition.NextActNumber);
+            Assert.Equal(10, transitionSnap.PhaseState.PendingActTransition.Awards.MaxHpBonus);
+            Assert.NotEmpty(transitionSnap.PhaseState.PendingActTransition.RelicChoices);
+            Assert.Null(transitionSnap.PhaseState.PendingActTransition.ClaimedRelicId);
             Assert.True(repository.Load().IsLoaded);
 
             // Save/reload during ActTransition before claiming relic.
@@ -677,24 +648,24 @@ public sealed class RunSessionAndPersistenceTests
             AssertRunSnapshotsEquivalent(transitionSnap, reloadedTransition.GetSnapshot());
 
             // Claim first offered Boss/transition relic and reload again.
-            RelicDefId offeredRelic = transitionSnap.PendingActTransition.RelicChoices[0];
-            Assert.True(reloadedTransition.ClaimActTransitionRelic(offeredRelic).Success);
+            RelicDefId offeredRelic = transitionSnap.PhaseState.PendingActTransition.RelicChoices[0];
+            Assert.Equal(RunOperationError.None, reloadedTransition.ClaimActTransitionRelic(offeredRelic).Error);
             RunSnapshot claimedSnap = reloadedTransition.GetSnapshot();
-            Assert.Equal(offeredRelic, claimedSnap.PendingActTransition!.ClaimedRelicId);
-            Assert.Contains(claimedSnap.Relics, r => r.Id == offeredRelic);
+            Assert.Equal(offeredRelic, claimedSnap.PhaseState.PendingActTransition!.ClaimedRelicId);
+            Assert.Contains(claimedSnap.Inventory.Relics, r => r.Id == offeredRelic);
 
             // Proceed to Act 2 and verify state + save/reload in Act 2.
             RunOperationResult proceedRes = reloadedTransition.ProceedToNextAct();
-            Assert.True(proceedRes.Success, proceedRes.Message);
+            Assert.Equal(RunOperationError.None, proceedRes.Error);
 
             RunSnapshot act2Snap = reloadedTransition.GetSnapshot();
-            Assert.Equal(2, act2Snap.ActNumber);
+            Assert.Equal(2, act2Snap.Progress.ActNumber);
             Assert.Equal(2, act2Snap.Map.ActNumber);
             Assert.Equal(RunPhase.MapNavigation, act2Snap.Phase);
-            Assert.Null(act2Snap.CurrentNodeId);
-            Assert.Empty(act2Snap.VisitedNodeIds);
-            Assert.Null(act2Snap.PendingActTransition);
-            Assert.NotEmpty(act2Snap.ReachableNodeIds);
+            Assert.Null(act2Snap.Map.Route.CurrentNodeId);
+            Assert.Empty(act2Snap.Map.Route.VisitedNodeIds);
+            Assert.Null(act2Snap.PhaseState.PendingActTransition);
+            Assert.NotEmpty(act2Snap.Map.Route.ReachableNodeIds);
 
             RunSession reloadedAct2 = SavedRunResumer.Resume(
                 catalog,
@@ -757,12 +728,11 @@ public sealed class RunSessionAndPersistenceTests
             }
 
             RunSession probe = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: seed,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                mapGenerator: generator);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: seed, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                new InMemoryRunRepository(),
+                generator);
 
             bool visitedBattleReward = false;
             bool visitedForge = false;
@@ -771,21 +741,21 @@ public sealed class RunSessionAndPersistenceTests
 
             PlayPath(probe, catalog, path, ref visitedBattleReward, ref visitedForge, ref visitedMarket, ref visitedShrine);
 
-            while (probe.Run.Phase == RunPhase.ActTransition)
+            while (probe.GetSnapshot().Phase == RunPhase.ActTransition)
             {
                 RunSnapshot transitionSnap = probe.GetSnapshot();
-                if (transitionSnap.PendingActTransition?.RelicChoices.Count > 0 &&
-                    !transitionSnap.PendingActTransition.ClaimedRelicId.HasValue)
+                if (transitionSnap.PhaseState.PendingActTransition?.RelicChoices.Count > 0 &&
+                    !transitionSnap.PhaseState.PendingActTransition.ClaimedRelicId.HasValue)
                 {
-                    probe.ClaimActTransitionRelic(transitionSnap.PendingActTransition.RelicChoices[0]);
+                    probe.ClaimActTransitionRelic(transitionSnap.PhaseState.PendingActTransition.RelicChoices[0]);
                 }
 
-                if (!probe.ProceedToNextAct().Success)
+                if (!probe.ProceedToNextAct().Succeeded)
                 {
                     break;
                 }
 
-                List<MapNodeId> nextActPath = FindAnyPathToBoss(probe.Run.Map);
+                List<MapNodeId> nextActPath = FindAnyPathToBoss(probe.GetSnapshot().Map);
                 if (nextActPath.Count == 0)
                 {
                     break;
@@ -795,7 +765,7 @@ public sealed class RunSessionAndPersistenceTests
             }
 
             if (visitedBattleReward && visitedForge && visitedMarket && visitedShrine &&
-                probe.Run.Phase is RunPhase.Victory or RunPhase.Defeat)
+                probe.GetSnapshot().Phase is RunPhase.Victory or RunPhase.Defeat)
             {
                 winningPath = path;
                 return seed;
@@ -816,39 +786,39 @@ public sealed class RunSessionAndPersistenceTests
     {
         foreach (MapNodeId nodeId in path)
         {
-            if (session.Run.Phase is RunPhase.Victory or RunPhase.Defeat or RunPhase.ActTransition)
+            if (session.GetSnapshot().Phase is RunPhase.Victory or RunPhase.Defeat or RunPhase.ActTransition)
             {
                 break;
             }
 
             Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
             RunOperationResult selectRes = session.SelectMapNode(nodeId);
-            Assert.True(selectRes.Success, selectRes.Message);
+            Assert.Equal(RunOperationError.None, selectRes.Error);
 
             RunSnapshot snap = session.GetSnapshot();
             switch (snap.Phase)
             {
                 case RunPhase.InBattle:
                     SimulateBattleToCompletion(session.ActiveBattle!, catalog);
-                    RunOperationResult completeRes = session.CompleteActiveBattle();
-                    Assert.True(completeRes.Success, completeRes.Message);
+                    RunOperationResult completeRes = session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics);
+                    Assert.Equal(RunOperationError.None, completeRes.Error);
 
                     RunSnapshot afterBattle = session.GetSnapshot();
                     if (afterBattle.Phase == RunPhase.BattleReward)
                     {
                         visitedBattleReward = true;
-                        Assert.NotNull(afterBattle.PendingReward);
-                        if (afterBattle.PendingReward!.CardChoices.Count > 0)
+                        Assert.NotNull(afterBattle.PhaseState.PendingReward);
+                        if (afterBattle.PhaseState.PendingReward!.CardChoices.Count > 0)
                         {
-                            Assert.True(session.ClaimRewardCard(afterBattle.PendingReward.CardChoices[0]).Success);
+                            Assert.Equal(RunOperationError.None, session.ClaimRewardCard(afterBattle.PhaseState.PendingReward.CardChoices[0].CardDefId).Error);
                         }
 
-                        if (afterBattle.PendingReward.RelicReward.HasValue)
+                        if (afterBattle.PhaseState.PendingReward.Relic is not null)
                         {
-                            Assert.True(session.ClaimRewardRelic().Success);
+                            Assert.Equal(RunOperationError.None, session.ClaimRewardRelic().Error);
                         }
 
-                        Assert.True(session.FinishReward().Success);
+                        Assert.Equal(RunOperationError.None, session.FinishReward().Error);
                         Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
                     }
 
@@ -856,14 +826,14 @@ public sealed class RunSessionAndPersistenceTests
 
                 case RunPhase.ForgeCamp:
                     visitedForge = true;
-                    RunCardSnapshot? upgradable = snap.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
+                    RunCardSnapshot? upgradable = snap.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
                     if (upgradable is not null)
                     {
-                        Assert.True(session.UseForgeUpgrade(upgradable.RunCardId).Success);
+                        Assert.Equal(RunOperationError.None, session.UseForgeUpgrade(upgradable.RunCardId).Error);
                     }
                     else
                     {
-                        Assert.True(session.UseForgeRest().Success);
+                        Assert.Equal(RunOperationError.None, session.UseForgeRest().Error);
                     }
 
                     Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
@@ -871,40 +841,40 @@ public sealed class RunSessionAndPersistenceTests
 
                 case RunPhase.VoidMarket:
                     visitedMarket = true;
-                    Assert.NotNull(snap.ActiveShop);
-                    ShopCardOffer? affordable = snap.ActiveShop!.Cards
-                        .FirstOrDefault(o => !o.IsPurchased && o.Price <= snap.Salvage);
+                    Assert.NotNull(snap.PhaseState.ActiveShop);
+                    ShopCardOfferSnapshot? affordable = snap.PhaseState.ActiveShop!.Cards
+                        .FirstOrDefault(o => !o.IsPurchased && o.Price <= snap.Inventory.Salvage);
                     if (affordable is not null)
                     {
-                        Assert.True(session.BuyShopCard(affordable.OfferIndex).Success);
+                        Assert.Equal(RunOperationError.None, session.BuyShopCard(affordable.OfferIndex).Error);
                     }
 
-                    Assert.True(session.LeaveShop().Success);
+                    Assert.Equal(RunOperationError.None, session.LeaveShop().Error);
                     Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
                     break;
 
                 case RunPhase.AnomalyShrine:
                     visitedShrine = true;
-                    Assert.NotNull(snap.ActiveEvent);
-                    int choice = PickSafeAnomalyChoiceIndex(snap.ActiveEvent!, snap.Salvage);
-                    Assert.True(session.ResolveAnomalyChoice(choice).Success);
+                    Assert.NotNull(snap.PhaseState.ActiveEvent);
+                    int choice = PickSafeAnomalyChoiceIndex(snap.PhaseState.ActiveEvent!, snap.Inventory.Salvage);
+                    Assert.Equal(RunOperationError.None, session.ResolveAnomalyChoice(choice).Error);
                     break;
 
                 case RunPhase.TreasureVault:
-                    Assert.NotNull(snap.ActiveVault);
-                    Assert.True(session.ClaimVaultSalvageCache().Success);
+                    Assert.NotNull(snap.PhaseState.ActiveVault);
+                    Assert.Equal(RunOperationError.None, session.ClaimVaultSalvageCache().Error);
                     Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
                     break;
 
                 case RunPhase.ArmoryRelay:
-                    Assert.NotNull(snap.ActiveArmory);
-                    if (snap.ActiveArmory!.GearChoices.Count > 0)
+                    Assert.NotNull(snap.PhaseState.ActiveArmory);
+                    if (snap.PhaseState.ActiveArmory!.GearChoices.Count > 0)
                     {
-                        Assert.True(session.ClaimArmoryGear(snap.ActiveArmory.GearChoices[0]).Success);
+                        Assert.Equal(RunOperationError.None, session.ClaimArmoryGear(snap.PhaseState.ActiveArmory.GearChoices[0]).Error);
                     }
                     else
                     {
-                        Assert.True(session.LeaveArmoryRelay().Success);
+                        Assert.Equal(RunOperationError.None, session.LeaveArmoryRelay().Error);
                     }
 
                     Assert.Equal(RunPhase.MapNavigation, session.GetSnapshot().Phase);
@@ -913,10 +883,10 @@ public sealed class RunSessionAndPersistenceTests
         }
     }
 
-    private static List<MapNodeId> FindAnyPathToBoss(ActMap map)
+    private static List<MapNodeId> FindAnyPathToBoss(ActMapSnapshot map)
     {
         var queue = new Queue<(MapNodeId NodeId, List<MapNodeId> Path)>();
-        foreach (MapNode start in map.GetStartingNodes())
+        foreach (MapNodeSnapshot start in map.Nodes.Where(static n => n.Placement.Floor == 0))
         {
             queue.Enqueue((start.Id, [start.Id]));
         }
@@ -924,7 +894,7 @@ public sealed class RunSessionAndPersistenceTests
         while (queue.Count > 0)
         {
             (MapNodeId nodeId, List<MapNodeId> path) = queue.Dequeue();
-            MapNode node = map.GetNode(nodeId);
+            MapNodeSnapshot node = map.GetNode(nodeId);
             if (node.NodeType == MapNodeType.Boss)
             {
                 return path;
@@ -1045,7 +1015,7 @@ public sealed class RunSessionAndPersistenceTests
                     CardType.Augment => 1,
                     _ => 2
                 })
-                .ThenBy(c => c.Cost.EffectiveCost)
+                .ThenBy(c => c.Cost.Energy.EffectiveCost)
                 .FirstOrDefault();
 
             if (cardToPlay is null)
@@ -1253,36 +1223,32 @@ public sealed class RunSessionAndPersistenceTests
 
         // 1. RunSession with breachDepth: 5 propagates to snapshot and active battle.
         RunSession depth0Run = RunSession.StartNewRun(
-            commanderId,
-            BattleModeKind.TacticalClash,
-            seed: 424242UL,
-            catalog: catalog,
-            battleFactory: battleFactory,
-            breachDepth: 0);
+            new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 424242UL, BreachDepth: 0),
+            catalog,
+            battleFactory,
+            new InMemoryRunRepository());
         RunSession depth5Run = RunSession.StartNewRun(
-            commanderId,
-            BattleModeKind.TacticalClash,
-            seed: 424242UL,
-            catalog: catalog,
-            battleFactory: battleFactory,
-            breachDepth: 5);
+            new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 424242UL, BreachDepth: 5),
+            catalog,
+            battleFactory,
+            new InMemoryRunRepository());
 
         RunSnapshot snap0 = depth0Run.GetSnapshot();
         RunSnapshot snap5 = depth5Run.GetSnapshot();
-        Assert.Equal(0, snap0.BreachDepth);
-        Assert.Equal(5, snap5.BreachDepth);
-        Assert.Equal(commanderUnit.BaseStats.MaxHp - 10, snap5.MaxHp);
-        Assert.Equal(snap0.Salvage - 15, snap5.Salvage);
+        Assert.Equal(0, snap0.Settings.BreachDepth);
+        Assert.Equal(5, snap5.Settings.BreachDepth);
+        Assert.Equal(commanderUnit.BaseStats.MaxHp - 10, snap5.Commander.MaxHp);
+        Assert.Equal(snap0.Inventory.Salvage - 15, snap5.Inventory.Salvage);
 
-        MapNodeId firstNodeId = snap5.ReachableNodeIds[0];
-        Assert.True(depth0Run.SelectMapNode(firstNodeId).Success);
-        Assert.True(depth5Run.SelectMapNode(firstNodeId).Success);
+        MapNodeId firstNodeId = snap5.Map.Route.ReachableNodeIds[0];
+        Assert.Equal(RunOperationError.None, depth0Run.SelectMapNode(firstNodeId).Error);
+        Assert.Equal(RunOperationError.None, depth5Run.SelectMapNode(firstNodeId).Error);
         Assert.NotNull(depth0Run.ActiveBattle);
         Assert.NotNull(depth5Run.ActiveBattle);
         // Depth 5 reaches the battle: on this floor its enemies gain exactly the depth's +12% Max HP and Attack.
         Assert.Equal((0, 0), EnemyBonusPercents(depth0Run.ActiveBattle!.GetSnapshot().Encounter));
         Assert.Equal((12, 12), EnemyBonusPercents(depth5Run.ActiveBattle!.GetSnapshot().Encounter));
-        Assert.Equal(snap5.MaxHp, depth5Run.ActiveBattle.GetSnapshot().Commander.MaxHp);
+        Assert.Equal(snap5.Commander.MaxHp, depth5Run.ActiveBattle.GetSnapshot().Commander.MaxHp);
 
         // 2. Verify Elite/Boss encounter scaling (+12% * +15% HP, +12% Attack, faster attack speed, and Pulse 3+ -> Pulse 2).
         EncounterDefinition eliteOrBoss = catalog.Encounters.Values
@@ -1343,53 +1309,48 @@ public sealed class RunSessionAndPersistenceTests
             var fixedMapGenerator = new VoidMarketFirstMapGenerator();
 
             RunSession session = RunSession.StartNewRun(
-                new CommanderDefId("vaelis"),
-                BattleModeKind.TacticalClash,
-                seed: 20261129UL,
-                catalog: catalog,
-                battleFactory: battleFactory,
-                mapGenerator: fixedMapGenerator,
-                repository: repository);
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 20261129UL, BreachDepth: 0),
+                catalog,
+                battleFactory,
+                repository,
+                fixedMapGenerator);
 
-            RunMemento wealthyMemento = session.Run.ToMemento() with { Salvage = 400 };
-            repository.Save(new SavedRun(wealthyMemento, session.Run.Map));
+            TestHelpers.SaveEditedRun(repository, m => m with { Salvage = 400 });
             session = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
 
-            MapNodeId marketNode = session.GetSnapshot().ReachableNodeIds[0];
-            Assert.True(session.SelectMapNode(marketNode).Success);
+            MapNodeId marketNode = session.GetSnapshot().Map.Route.ReachableNodeIds[0];
+            Assert.Equal(RunOperationError.None, session.SelectMapNode(marketNode).Error);
 
-            ShopState initialShop = session.GetSnapshot().ActiveShop!;
+            ShopSnapshot initialShop = session.GetSnapshot().PhaseState.ActiveShop!;
             Assert.Equal(6, initialShop.Cards.Count);
             Assert.Equal(RunAggregate.DefaultShopRerollBasePrice, initialShop.RerollPrice);
             Assert.Equal(0, initialShop.RerollCount);
             Assert.True(initialShop.Cards[5].IsExotic);
             CardDefinition exoticDef = catalog.GetCard(initialShop.Cards[5].CardDefId);
             Assert.NotEqual("vaelis_unused", exoticDef.FactionTag);
-            Assert.False(string.Equals(exoticDef.FactionTag, session.Run.Commander.FactionTag, StringComparison.OrdinalIgnoreCase));
+            Assert.False(string.Equals(exoticDef.FactionTag, session.GetSnapshot().Commander.Definition.FactionTag, StringComparison.OrdinalIgnoreCase));
             Assert.False(string.Equals(exoticDef.FactionTag, "neutral", StringComparison.OrdinalIgnoreCase));
 
             List<CardDefId> firstOfferIds = initialShop.Cards.Select(static c => c.CardDefId).ToList();
-            Assert.Equal(6, session.Run.RecentlyOfferedCardIds.Count);
+            Assert.Equal(6, TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds?.Count);
 
-            Assert.True(session.RerollShop().Success);
-            ShopState rerolledShop = session.GetSnapshot().ActiveShop!;
+            Assert.Equal(RunOperationError.None, session.RerollShop().Error);
+            ShopSnapshot rerolledShop = session.GetSnapshot().PhaseState.ActiveShop!;
             Assert.Equal(6, rerolledShop.Cards.Count);
             Assert.Equal(1, rerolledShop.RerollCount);
             Assert.Equal(RunAggregate.DefaultShopRerollBasePrice + RunAggregate.DefaultShopRerollIncrement, rerolledShop.RerollPrice);
             Assert.NotEqual(firstOfferIds, rerolledShop.Cards.Select(static c => c.CardDefId).ToList());
+            IReadOnlyList<CardDefId>? recentOffersBeforeReload = TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds;
 
-            RunSession? reloaded = SavedRunResumer.Resume(
-                catalog,
-                battleFactory,
-                new JsonRunRepository(savePath),
-                fixedMapGenerator).Value;
+            RunSession? reloaded = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath), fixedMapGenerator).Value;
             Assert.NotNull(reloaded);
 
-            ShopState reloadedShop = reloaded!.GetSnapshot().ActiveShop!;
+            ShopSnapshot reloadedShop = reloaded!.GetSnapshot().PhaseState.ActiveShop!;
             Assert.Equal(rerolledShop.RerollCount, reloadedShop.RerollCount);
             Assert.Equal(rerolledShop.RerollPrice, reloadedShop.RerollPrice);
             Assert.Equal(rerolledShop.Cards, reloadedShop.Cards);
-            Assert.Equal(session.Run.RecentlyOfferedCardIds, reloaded.Run.RecentlyOfferedCardIds);
+            reloaded.Save();
+            Assert.Equal(recentOffersBeforeReload, TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds);
         }
         finally
         {
@@ -1412,22 +1373,21 @@ public sealed class RunSessionAndPersistenceTests
         var battleFactory = new BattleFactory(catalog);
 
         RunSession session = RunSession.StartNewRun(
-            commanderId,
-            BattleModeKind.TacticalClash,
-            seed: 20261129UL,
-            catalog: catalog,
-            battleFactory: battleFactory);
+            new NewRunRequest(commanderId, BattleModeKind.TacticalClash, Seed: 20261129UL, BreachDepth: 0),
+            catalog,
+            battleFactory,
+            new InMemoryRunRepository());
 
         RunSnapshot runSnap = session.GetSnapshot();
-        Assert.Equal(commanderId, runSnap.CommanderId);
-        Assert.Equal(12, runSnap.Deck.Count);
-        Assert.Single(runSnap.Relics, r => r.Id == commanderDef.StartingRelicId);
-        Assert.NotEmpty(runSnap.ReachableNodeIds);
+        Assert.Equal(commanderId, runSnap.Commander.Definition.Id);
+        Assert.Equal(12, runSnap.Inventory.Deck.Count);
+        Assert.Single(runSnap.Inventory.Relics, r => r.Id == commanderDef.StartingRelicId);
+        Assert.NotEmpty(runSnap.Map.Route.ReachableNodeIds);
 
         // Floor 0 node enters the opening battle.
-        MapNodeId openingNode = runSnap.ReachableNodeIds[0];
+        MapNodeId openingNode = runSnap.Map.Route.ReachableNodeIds[0];
         RunOperationResult enterRes = session.SelectMapNode(openingNode);
-        Assert.True(enterRes.Success, enterRes.Message);
+        Assert.Equal(RunOperationError.None, enterRes.Error);
         Assert.NotNull(session.ActiveBattle);
 
         BattleSession battle = session.ActiveBattle!;

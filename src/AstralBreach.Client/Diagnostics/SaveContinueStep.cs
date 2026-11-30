@@ -32,29 +32,29 @@ public sealed class SaveContinueStep
         RequireSamePosition(before, after);
         RequireSameState(before, after);
 
-        _ctx.Step($"act map restored from the save: act {after.ActNumber}, {after.VisitedNodeIds.Count} nodes visited, " +
-                  $"HP {after.CurrentHp}, {after.Salvage} salvage, {after.Relics.Count} relics");
+        _ctx.Step($"act map restored from the save: act {after.Progress.ActNumber}, {after.Map.Route.VisitedNodeIds.Count} nodes visited, " +
+                  $"HP {after.Commander.CurrentHp}, {after.Inventory.Salvage} salvage, {after.Inventory.Relics.Count} relics");
         _ctx.Coverage.Mark(SmokeCheckpoint.SaveAndContinue);
     }
 
     private static void RequireSamePosition(RunSnapshot before, RunSnapshot after)
     {
-        SmokeContext.Require(after.RunId == before.RunId, $"continued run {after.RunId}, expected {before.RunId}");
+        SmokeContext.Require(after.Settings.RunId == before.Settings.RunId, $"continued run {after.Settings.RunId}, expected {before.Settings.RunId}");
         SmokeContext.Require(
-            after.CurrentNodeId == before.CurrentNodeId,
-            $"continued run is at node {after.CurrentNodeId}, expected {before.CurrentNodeId}");
+            after.Map.Route.CurrentNodeId == before.Map.Route.CurrentNodeId,
+            $"continued run is at node {after.Map.Route.CurrentNodeId}, expected {before.Map.Route.CurrentNodeId}");
         SmokeContext.Require(
-            after.VisitedNodeIds.SequenceEqual(before.VisitedNodeIds),
-            $"continued run visited [{string.Join(", ", after.VisitedNodeIds)}], " +
-            $"expected [{string.Join(", ", before.VisitedNodeIds)}]");
+            after.Map.Route.VisitedNodeIds.SequenceEqual(before.Map.Route.VisitedNodeIds),
+            $"continued run visited [{string.Join(", ", after.Map.Route.VisitedNodeIds)}], " +
+            $"expected [{string.Join(", ", before.Map.Route.VisitedNodeIds)}]");
     }
 
     // Cheap checks that catch a save restoring the right position with the wrong run state.
     private static void RequireSameState(RunSnapshot before, RunSnapshot after)
     {
-        SmokeContext.Require(after.CurrentHp == before.CurrentHp, $"continued run has {after.CurrentHp} HP, expected {before.CurrentHp}");
-        SmokeContext.Require(after.Salvage == before.Salvage, $"continued run has {after.Salvage} salvage, expected {before.Salvage}");
-        SmokeContext.Require(after.Relics.Count == before.Relics.Count, $"continued run has {after.Relics.Count} relics, expected {before.Relics.Count}");
-        SmokeContext.Require(after.Deck.Count == before.Deck.Count, $"continued deck has {after.Deck.Count} cards, expected {before.Deck.Count}");
+        SmokeContext.Require(after.Commander.CurrentHp == before.Commander.CurrentHp, $"continued run has {after.Commander.CurrentHp} HP, expected {before.Commander.CurrentHp}");
+        SmokeContext.Require(after.Inventory.Salvage == before.Inventory.Salvage, $"continued run has {after.Inventory.Salvage} salvage, expected {before.Inventory.Salvage}");
+        SmokeContext.Require(after.Inventory.Relics.Count == before.Inventory.Relics.Count, $"continued run has {after.Inventory.Relics.Count} relics, expected {before.Inventory.Relics.Count}");
+        SmokeContext.Require(after.Inventory.Deck.Count == before.Inventory.Deck.Count, $"continued deck has {after.Inventory.Deck.Count} cards, expected {before.Inventory.Deck.Count}");
     }
 }

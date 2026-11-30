@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 
@@ -95,6 +96,14 @@ internal sealed class ContentChecks
         if (!isPresent)
         {
             Report(ContentProblemKind.MissingReference, location, string.Empty);
+        }
+    }
+
+    public void NotNegativeCost(string location, int cost)
+    {
+        if (cost < 0)
+        {
+            Report(ContentProblemKind.NegativeCost, location, cost.ToString(CultureInfo.InvariantCulture));
         }
     }
 

@@ -3,7 +3,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -193,19 +192,19 @@ public sealed partial class ReliquaryVaultView : Control
     {
         if (_actLabel is not null)
         {
-            _actLabel.Text = $"{snapshot.ActNumber}/{snapshot.TotalActs}";
+            _actLabel.Text = $"{snapshot.Progress.ActNumber}/{snapshot.Progress.TotalActs}";
         }
 
         if (_hpLabel is not null)
         {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
-            _hpLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
+            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
+            _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpLabel.AddThemeColorOverride("font_color", lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen);
         }
 
         if (_salvageLabel is not null)
         {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
         if (_columnsRow is null)
@@ -215,13 +214,13 @@ public sealed partial class ReliquaryVaultView : Control
 
         ClearChildren(_columnsRow);
 
-        VaultCacheState? vault = snapshot.ActiveVault;
+        VaultCacheSnapshot? vault = snapshot.PhaseState.ActiveVault;
         _columnsRow.AddChild(BuildGearColumn(vault, catalog));
         _columnsRow.AddChild(BuildRelicColumn(vault, catalog));
-        _columnsRow.AddChild(BuildSalvageCacheColumn(vault));
+        _columnsRow.AddChild(BuildSalvageCacheColumn(vault, snapshot.Inventory.Deck));
     }
 
-    private PanelContainer BuildGearColumn(VaultCacheState? vault, IContentCatalog catalog)
+    private PanelContainer BuildGearColumn(VaultCacheSnapshot? vault, IContentCatalog catalog)
     {
         if (vault?.OfferedItemId is not ItemDefId itemId)
         {
@@ -289,7 +288,7 @@ public sealed partial class ReliquaryVaultView : Control
         return card;
     }
 
-    private PanelContainer BuildRelicColumn(VaultCacheState? vault, IContentCatalog catalog)
+    private PanelContainer BuildRelicColumn(VaultCacheSnapshot? vault, IContentCatalog catalog)
     {
         if (vault?.OfferedRelicId is not RelicDefId relicId)
         {
@@ -345,12 +344,12 @@ public sealed partial class ReliquaryVaultView : Control
         return card;
     }
 
-    private PanelContainer BuildSalvageCacheColumn(VaultCacheState? vault)
+    private PanelContainer BuildSalvageCacheColumn(VaultCacheSnapshot? vault, IReadOnlyList<RunCardSnapshot> deck)
     {
         if (vault is null)
         {
             return BuildUnavailableColumn(
-                eyebrow: "SALVAGE & CALIBRATION",
+                eyebrow: SalvageCacheText.Eyebrow(deck),
                 badgeText: "UNAVAILABLE",
                 title: "VAULT SEALED",
                 description: "No active Reliquary Cache is currently unlocked.",
@@ -366,7 +365,7 @@ public sealed partial class ReliquaryVaultView : Control
 
         var eyebrow = new Label
         {
-            Text = "SALVAGE & CALIBRATION",
+            Text = SalvageCacheText.Eyebrow(deck),
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -377,15 +376,13 @@ public sealed partial class ReliquaryVaultView : Control
 
         var headlineLbl = new Label
         {
-            Text = $"+{salvageOffer} ◈ SALVAGE + UPGRADE 1 RANDOM CARD",
+            Text = SalvageCacheText.Headline(salvageOffer, deck),
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleDisplayLabel(headlineLbl, 17, AstralPalette.AccentBrassBright, bold: true);
         content.AddChild(headlineLbl);
 
-        string desc =
-            $"Inject +{salvageOffer} Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck (-1 Energy cost or X+1).";
-        content.AddChild(BuildDescriptionTray(desc));
+        content.AddChild(BuildDescriptionTray(SalvageCacheText.Description(salvageOffer, deck)));
 
         var spacer = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
         content.AddChild(spacer);

@@ -17,4 +17,9 @@
     <Using Remove="System.Net.Http.Json" />
   </ItemGroup>
 
+  <!-- Tests pin the act map through the internal StartNewRun/Resume overloads that take an IActMapGenerator. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.Application.Tests" />
+  </ItemGroup>
+
 </Project>

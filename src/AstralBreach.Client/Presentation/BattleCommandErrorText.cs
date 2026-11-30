@@ -25,7 +25,7 @@ public static class BattleCommandErrorText
         BattleCommandError.CardsOnlyInCommandPhase => "Cards can only be played during Command Phase in Tactical Clash mode.",
         BattleCommandError.CardNotInHand => $"Card {command.CardId} is not in hand.",
         BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
-        BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.EffectiveCost}, have {resources.ShownEnergy:F1}).",
+        BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
         BattleCommandError.NotEnoughStars => $"Not enough Stars (need {cost.StarCost}, have {resources.Stars}).",
         BattleCommandError.InsufficientEnergyOrStars => "Insufficient Energy or Stars.",
         BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",

@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -17,9 +16,9 @@ public sealed partial class RunEndScreen : Control
 {
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private string? _fatalSummary;
-    private IReadOnlyList<string>? _fatalLog;
+    private IReadOnlyList<string> _fatalLog = [];
     private string? _currentBackdropKey;
     private bool _uiBuilt;
 
@@ -39,12 +38,13 @@ public sealed partial class RunEndScreen : Control
     private Label? _debriefHeaderLabel;
     private GlossaryRichText? _debriefSummaryRich;
     private GlossaryRichText? _debriefEventsRich;
-    private VBoxContainer? _victoryCosmeticHost;
+    private CosmeticTrophyShowcase? _victoryTrophy;
     private Label? _relicsCountLabel;
     private HBoxContainer? _relicsRow;
 
     public event Action? PlayAgainRequested;
     public event Action? ReturnToTitleRequested;
+    /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
     public override void _Ready()
@@ -58,27 +58,39 @@ public sealed partial class RunEndScreen : Control
     }
 
     /// <summary>
-    /// Populates the debrief screen with final run telemetry, optional fatal combat log, and optional meta profile.
+    /// Populates the debrief screen with final run telemetry and the Hero cosmetics the player owns and wears. For a lost
+    /// run, the post-mortem shows <paramref name="fatalSummary"/> (null when no killing blow was recorded) and the last
+    /// entries of <paramref name="fatalLog"/>.
     /// </summary>
     public void ShowSummary(
         RunSnapshot snapshot,
         IContentCatalog catalog,
-        string? fatalSummary = null,
-        IReadOnlyList<string>? fatalLog = null,
-        MetaProfile? metaProfile = null)
+        HeroCosmeticsSnapshot cosmetics,
+        string? fatalSummary,
+        IReadOnlyList<string> fatalLog)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        ArgumentNullException.ThrowIfNull(fatalLog);
 
         _snapshot = snapshot;
         _catalog = catalog;
+        _cosmetics = cosmetics;
         _fatalSummary = fatalSummary;
         _fatalLog = fatalLog;
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
 
         BuildUiIfNeeded();
         RefreshBackdrop();
         ApplySummary(snapshot, catalog);
+    }
+
+    /// <summary>Redraws the victory trophy as the commander now wears it.</summary>
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _cosmetics = cosmetics;
+        _victoryTrophy?.RefreshHeroCosmetics(cosmetics);
     }
 
     private void BuildUiIfNeeded()
@@ -318,13 +330,9 @@ public sealed partial class RunEndScreen : Control
         _debriefEventsRich = new GlossaryRichText { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         debriefCol.AddChild(_debriefEventsRich);
 
-        _victoryCosmeticHost = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            Visible = false
-        };
-        _victoryCosmeticHost.AddThemeConstantOverride("separation", 8);
-        rootCol.AddChild(_victoryCosmeticHost);
+        _victoryTrophy = new CosmeticTrophyShowcase { HeaderLabel = "FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)" };
+        _victoryTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic);
+        rootCol.AddChild(_victoryTrophy);
 
         // Relics Recovered Strip
         var relicsBox = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
@@ -407,7 +415,7 @@ public sealed partial class RunEndScreen : Control
             return "bg_title_citadel";
         }
 
-        return snapshot.ActNumber switch
+        return snapshot.Progress.ActNumber switch
         {
             >= 3 => "bg_act3_singularity",
             2 => "bg_act2_forge_spire",
@@ -419,8 +427,8 @@ public sealed partial class RunEndScreen : Control
     {
         bool isVictory = snapshot.Phase == RunPhase.Victory;
         Color outcomeAccent = isVictory ? AstralPalette.AccentBrass : AstralPalette.EnemyAccent;
-        string modeLabel = snapshot.Mode == BattleModeKind.TacticalClash ? "TACTICAL CLASH" : "REAL-TIME BLITZ";
-        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.BreachDepth);
+        string modeLabel = snapshot.Settings.Mode == BattleModeKind.TacticalClash ? "TACTICAL CLASH" : "REAL-TIME BLITZ";
+        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.Settings.BreachDepth);
 
         if (_topAccentBar is not null)
         {
@@ -430,7 +438,7 @@ public sealed partial class RunEndScreen : Control
         if (_outcomeEyebrowLabel is not null)
         {
             _outcomeEyebrowLabel.Text =
-                $"{snapshot.CommanderName.ToUpperInvariant()}  ·  DEPTH {snapshot.BreachDepth}  ·  {modeLabel}  ·  SEED {snapshot.Seed}";
+                $"{snapshot.Commander.Definition.Name.ToUpperInvariant()}  ·  DEPTH {snapshot.Settings.BreachDepth}  ·  {modeLabel}  ·  SEED {snapshot.Settings.Seed}";
         }
 
         if (_outcomeTitleLabel is not null)
@@ -442,8 +450,8 @@ public sealed partial class RunEndScreen : Control
         if (_outcomeSubtitleLabel is not null)
         {
             _outcomeSubtitleLabel.Text = isVictory
-                ? $"Act {snapshot.ActNumber} of {snapshot.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command."
-                : $"Expedition signal lost in Act {snapshot.ActNumber} of {snapshot.TotalActs}. Telemetry archive sealed.";
+                ? $"Act {snapshot.Progress.ActNumber} of {snapshot.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command."
+                : $"Expedition signal lost in Act {snapshot.Progress.ActNumber} of {snapshot.Progress.TotalActs}. Telemetry archive sealed.";
         }
 
         if (_headerDividerHost is not null)
@@ -454,55 +462,53 @@ public sealed partial class RunEndScreen : Control
 
         if (_commanderPortrait is not null && _commanderInitialLabel is not null)
         {
-            Texture2D? portrait = catalog.Commanders.TryGetValue(snapshot.CommanderId, out CommanderDefinition? cmd)
-                ? ArtRegistry.GetUnitPortrait(cmd.UnitDefId)
-                : null;
+            Texture2D? portrait = ArtRegistry.GetUnitPortrait(snapshot.Commander.Definition.UnitDefId);
 
             _commanderPortrait.Texture = portrait;
             _commanderPortrait.Visible = portrait is not null;
             _commanderInitialLabel.Visible = portrait is null;
-            _commanderInitialLabel.Text = snapshot.CommanderName.Length > 0
-                ? snapshot.CommanderName[0].ToString()
+            _commanderInitialLabel.Text = snapshot.Commander.Definition.Name.Length > 0
+                ? snapshot.Commander.Definition.Name[0].ToString()
                 : "?";
         }
 
         if (_commanderNameLabel is not null)
         {
-            _commanderNameLabel.Text = $"{snapshot.CommanderName}  —  {snapshot.CommanderTitle}";
+            _commanderNameLabel.Text = $"{snapshot.Commander.Definition.Name}  —  {snapshot.Commander.Definition.Title}";
         }
 
         if (_commanderMetaLabel is not null)
         {
-            string faction = AstralPalette.FormatFactionLabel(snapshot.FactionTag);
+            string faction = AstralPalette.FormatFactionLabel(snapshot.Commander.Definition.FactionTag);
             _commanderMetaLabel.Text =
-                $"{faction}  ·  HP {snapshot.CurrentHp}/{snapshot.MaxHp}  ·  D{snapshot.BreachDepth} {depthMods.Title.ToUpperInvariant()}  ·  {snapshot.ElitesDefeated} ELITES SLAIN";
+                $"{faction}  ·  HP {snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  ·  D{snapshot.Settings.BreachDepth} {depthMods.Title.ToUpperInvariant()}  ·  {snapshot.Progress.ElitesDefeated} ELITES SLAIN";
         }
 
         if (_statsGrid is not null)
         {
             ClearChildren(_statsGrid);
-            int floorsCleared = ((Math.Max(1, snapshot.ActNumber) - 1) * snapshot.Map.TotalFloors) + snapshot.VisitedNodeIds.Count;
+            int floorsCleared = ((Math.Max(1, snapshot.Progress.ActNumber) - 1) * snapshot.Map.TotalFloors) + snapshot.Map.Route.VisitedNodeIds.Count;
 
-            AddStatTray(_statsGrid, "ACT REACHED", $"{snapshot.ActNumber} / {snapshot.TotalActs}", outcomeAccent);
+            AddStatTray(_statsGrid, "ACT REACHED", $"{snapshot.Progress.ActNumber} / {snapshot.Progress.TotalActs}", outcomeAccent);
             AddStatTray(_statsGrid, "FLOORS CLEARED", floorsCleared.ToString(), AstralPalette.TextPrimary);
-            AddStatTray(_statsGrid, "ENCOUNTERS WON", snapshot.BattlesWon.ToString(), AstralPalette.TextPrimary);
-            AddStatTray(_statsGrid, "FINAL SALVAGE", snapshot.Salvage.ToString(), AstralPalette.AccentBrass);
-            AddStatTray(_statsGrid, "DECK SIZE", snapshot.Deck.Count.ToString(), AstralPalette.TextPrimary);
-            AddStatTray(_statsGrid, "RELICS", snapshot.Relics.Count.ToString(), AstralPalette.TextPrimary);
+            AddStatTray(_statsGrid, "ENCOUNTERS WON", snapshot.Progress.BattlesWon.ToString(), AstralPalette.TextPrimary);
+            AddStatTray(_statsGrid, "FINAL SALVAGE", snapshot.Inventory.Salvage.ToString(), AstralPalette.AccentBrass);
+            AddStatTray(_statsGrid, "DECK SIZE", snapshot.Inventory.Deck.Count.ToString(), AstralPalette.TextPrimary);
+            AddStatTray(_statsGrid, "RELICS", snapshot.Inventory.Relics.Count.ToString(), AstralPalette.TextPrimary);
         }
 
         ApplyDebriefBlock(snapshot, isVictory, outcomeAccent, depthMods);
-        PopulateVictoryCosmetic(snapshot, catalog);
+        _victoryTrophy?.ShowTrophy(snapshot.PhaseState.VictoryCosmeticReward, snapshot.Commander.Definition.Id, catalog, _cosmetics);
 
         if (_relicsCountLabel is not null)
         {
-            _relicsCountLabel.Text = snapshot.Relics.Count == 1 ? "1 RELIC" : $"{snapshot.Relics.Count} RELICS";
+            _relicsCountLabel.Text = snapshot.Inventory.Relics.Count == 1 ? "1 RELIC" : $"{snapshot.Inventory.Relics.Count} RELICS";
         }
 
         if (_relicsRow is not null)
         {
             ClearChildren(_relicsRow);
-            if (snapshot.Relics.Count == 0)
+            if (snapshot.Inventory.Relics.Count == 0)
             {
                 var emptyTray = new PanelContainer
                 {
@@ -531,7 +537,7 @@ public sealed partial class RunEndScreen : Control
             }
             else
             {
-                foreach (RelicDefinition relic in snapshot.Relics)
+                foreach (RelicDefinition relic in snapshot.Inventory.Relics)
                 {
                     _relicsRow.AddChild(BuildRelicCard(relic));
                 }
@@ -566,8 +572,8 @@ public sealed partial class RunEndScreen : Control
         {
             _debriefHeaderLabel.Text = "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE";
             string commendation =
-                $"Commander {snapshot.CommanderName} completed all {snapshot.TotalActs} sectors at Breach Depth {snapshot.BreachDepth} ({depthMods.Title}), " +
-                $"surviving with {snapshot.CurrentHp}/{snapshot.MaxHp} HP across {snapshot.BattlesWon} engagements and {snapshot.ElitesDefeated} elite eliminations.";
+                $"Commander {snapshot.Commander.Definition.Name} completed all {snapshot.Progress.TotalActs} sectors at Breach Depth {snapshot.Settings.BreachDepth} ({depthMods.Title}), " +
+                $"surviving with {snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp} HP across {snapshot.Progress.BattlesWon} engagements and {snapshot.Progress.ElitesDefeated} elite eliminations.";
             _debriefSummaryRich.SetGlossaryText(commendation, fontSize: 13, baseColor: AstralPalette.TextPrimary);
 
             if (depthMods.ActiveRuleSummaries.Count > 0)
@@ -588,10 +594,10 @@ public sealed partial class RunEndScreen : Control
             _debriefHeaderLabel.Text = "POST-MORTEM DEBRIEF  ·  FINAL COMBAT LOG";
             string summaryText = !string.IsNullOrWhiteSpace(_fatalSummary)
                 ? _fatalSummary
-                : $"Commander fell during Act {snapshot.ActNumber} of {snapshot.TotalActs}. Telemetry archive sealed.";
+                : $"Commander fell during Act {snapshot.Progress.ActNumber} of {snapshot.Progress.TotalActs}. Telemetry archive sealed.";
             _debriefSummaryRich.SetGlossaryText(summaryText, fontSize: 13, baseColor: AstralPalette.TextPrimary);
 
-            string eventsText = _fatalLog is { Count: > 0 }
+            string eventsText = _fatalLog.Count > 0
                 ? string.Join("\n", _fatalLog.TakeLast(6).Select(e => $"— {e}"))
                 : string.Empty;
             _debriefEventsRich.Visible = !string.IsNullOrEmpty(eventsText);
@@ -726,39 +732,6 @@ public sealed partial class RunEndScreen : Control
             container.RemoveChild(child);
             child.QueueFree();
         }
-    }
-
-    private void PopulateVictoryCosmetic(RunSnapshot snapshot, IContentCatalog catalog)
-    {
-        if (_victoryCosmeticHost is null)
-        {
-            return;
-        }
-
-        ClearChildren(_victoryCosmeticHost);
-        if (!snapshot.VictoryCosmeticReward.HasValue ||
-            !catalog.Cosmetics.TryGetValue(snapshot.VictoryCosmeticReward.Value, out HeroCosmeticDefinition? cosmetic))
-        {
-            _victoryCosmeticHost.Visible = false;
-            return;
-        }
-
-        _victoryCosmeticHost.Visible = true;
-        _metaProfile = _metaProfile.UnlockCosmetic(cosmetic.Id);
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _metaProfile.GetEquippedCosmetics(snapshot.CommanderId);
-        bool isEquipped = equipped.TryGetValue(cosmetic.Slot, out CosmeticDefId eqId) && eqId == cosmetic.Id;
-
-        _victoryCosmeticHost.AddChild(AstralUiKit.BuildCosmeticDropShowcase(
-            cosmetic: cosmetic,
-            isEquipped: isEquipped,
-            headerLabel: "FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)",
-            onToggleEquip: () =>
-            {
-                CosmeticDefId? nextVal = isEquipped ? null : cosmetic.Id;
-                _metaProfile = _metaProfile.EquipCosmetic(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                EquipCosmeticRequested?.Invoke(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                PopulateVictoryCosmetic(snapshot, catalog);
-            }));
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
