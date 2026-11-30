@@ -1,3 +1,5 @@
+using AstralBreach.Application.Ports;
+
 namespace AstralBreach.Application.Validation;
 
 public sealed class ContentValidationReport

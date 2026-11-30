@@ -6,6 +6,7 @@ using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -36,7 +37,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     private readonly Dictionary<UnitId, int> _shiftBuffsThisPulse = [];
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
     private readonly IReadOnlyDictionary<AugmentDefId, TriggerDefinition> _augmentCatalog;
-    private readonly IAbilityEffectRegistry _effectRegistry;
+    private readonly IEffectExecutor _effectExecutor;
     private readonly CommanderStep _commanderStep = new();
     private readonly List<EnemySpawnSpec> _pendingWaveSpawns = [];
     private IReadOnlyList<ActiveTraitSynergy> _activePlayerTraits = [];
@@ -51,7 +52,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         DeckAggregate deck,
         IDomainEventBus eventBus,
         IRandomNumberGenerator rng,
-        IAbilityEffectRegistry effectRegistry,
+        IEffectExecutor effectExecutor,
         IReadOnlyList<IStatusEffectHandler> statusHandlers,
         IReadOnlyDictionary<UnitDefId, UnitDefinition> unitCatalog,
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augmentCatalog,
@@ -70,7 +71,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         Deck = deck ?? throw new ArgumentNullException(nameof(deck));
         EventBus = eventBus ?? throw new ArgumentNullException(nameof(eventBus));
         Rng = rng ?? throw new ArgumentNullException(nameof(rng));
-        _effectRegistry = effectRegistry ?? throw new ArgumentNullException(nameof(effectRegistry));
+        _effectExecutor = effectExecutor ?? throw new ArgumentNullException(nameof(effectExecutor));
         StatusHandlers = statusHandlers ?? throw new ArgumentNullException(nameof(statusHandlers));
         _unitCatalog = unitCatalog ?? throw new ArgumentNullException(nameof(unitCatalog));
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
@@ -94,7 +95,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             {
                 if (relic.Trigger is not null)
                 {
-                    EventBus.RegisterListener(new DomainTriggerListener(this, _effectRegistry, relic.Trigger, null, Faction.Player));
+                    EventBus.RegisterListener(new DomainTriggerListener(this, _effectExecutor, relic.Trigger, null, Faction.Player));
                 }
 
                 if (relic.Modifiers is not null)
@@ -708,14 +709,9 @@ public sealed class BattleAggregate : IBattleCombatContext
         }
 
         if (target.IsAlive && source is not null && source.Faction != target.Faction &&
-            source.ExecuteThresholdPercent > 0.0 && target.Stats.MaxHp > 0)
+            source.ExecuteThresholdPercent > 0.0 && ExecuteRule.Executes(target, source.ExecuteThresholdPercent))
         {
-            double threshold = target.IsBoss ? source.ExecuteThresholdPercent * 0.5 : source.ExecuteThresholdPercent;
-            if ((double)target.CurrentHp / target.Stats.MaxHp <= threshold)
-            {
-                int lethal = target.CurrentHp + target.Shield + 10;
-                DealDamage(source.Id, target.Id, lethal, DamageType.True, isAbilityDamage: true);
-            }
+            DealDamage(source.Id, target.Id, LethalDamage.For(target), DamageType.True, isAbilityDamage: true);
         }
 
         if (result.KilledTarget)
@@ -810,13 +806,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         EventBus.Publish(new StatusAppliedEvent(CurrentTick, sourceId, targetId, status, stacks, triggeredFreeze));
     }
 
-    public void BuffUnitStats(
-        UnitId targetId,
-        int bonusAttack = 0,
-        int bonusFlux = 0,
-        int bonusArmor = 0,
-        double bonusHaste = 0.0,
-        int bonusMaxHp = 0)
+    public void BuffUnitStats(UnitId targetId, StatModifier modifier)
     {
         Unit? target = GetUnit(targetId);
         if (target is null || !target.IsAlive)
@@ -824,7 +814,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             return;
         }
 
-        target.ApplyCombatBuff(bonusAttack, bonusFlux, bonusArmor, bonusHaste, bonusMaxHp);
+        target.ApplyStatModifier(modifier);
     }
 
     public int StripShield(UnitId targetId, int maxAmount = 0)
@@ -878,7 +868,7 @@ public sealed class BattleAggregate : IBattleCombatContext
 
         if (!string.IsNullOrWhiteSpace(trigger.EventKind) && trigger.Effects.Count > 0)
         {
-            EventBus.RegisterListener(new DomainTriggerListener(this, _effectRegistry, trigger, target.Id, target.Faction));
+            EventBus.RegisterListener(new DomainTriggerListener(this, _effectExecutor, trigger, target.Id, target.Faction));
         }
 
         if (trigger.GrantShieldOnAttach > 0)
@@ -1215,7 +1205,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             return summoned;
         }
 
-        BuffUnitStats(existing.Id, bonusAttack: Math.Max(0, attackBonus), bonusMaxHp: Math.Max(0, hpBonus));
+        BuffUnitStats(existing.Id, new StatModifier { Attack = Math.Max(0, attackBonus), MaxHp = Math.Max(0, hpBonus) });
         if (totalShield > 0)
         {
             GrantShield(PlayerCommanderId, existing.Id, totalShield);
@@ -1351,7 +1341,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         {
             foreach (TriggerDefinition innate in def.InnateTriggers)
             {
-                EventBus.RegisterListener(new DomainTriggerListener(this, _effectRegistry, innate, unit.Id, faction));
+                EventBus.RegisterListener(new DomainTriggerListener(this, _effectExecutor, innate, unit.Id, faction));
             }
         }
 
@@ -1624,7 +1614,7 @@ public sealed class BattleAggregate : IBattleCombatContext
 
         if (shiftAtk > 0)
         {
-            BuffUnitStats(unit.Id, bonusAttack: shiftAtk);
+            BuffUnitStats(unit.Id, new StatModifier { Attack = shiftAtk });
         }
     }
 
@@ -1647,7 +1637,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         unit.ApplyEquipmentTriggerStats(trigger);
         if (!string.IsNullOrWhiteSpace(trigger.EventKind) && trigger.Effects.Count > 0)
         {
-            EventBus.RegisterListener(new DomainTriggerListener(this, _effectRegistry, trigger, unit.Id, unit.Faction));
+            EventBus.RegisterListener(new DomainTriggerListener(this, _effectExecutor, trigger, unit.Id, unit.Faction));
         }
     }
 

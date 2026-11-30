@@ -1,5 +1,5 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
@@ -26,7 +26,7 @@ public sealed class EnergySpendTests
         Assert.True(battle.Energy < OrderCost, $"Energy {battle.Energy:R} is not short of {OrderCost}.");
         Assert.True(OrderCost - battle.Energy < 1e-12, $"Energy {battle.Energy:R} is more than a rounding error short of {OrderCost}.");
 
-        CardPlayOutcome outcome = new CardPlayService(new AbilityEffectRegistry()).PlayCard(battle, OrderId, null);
+        CardPlayOutcome outcome = new CardPlayService(new EffectExecutor()).PlayCard(battle, OrderId, null);
 
         Assert.True(outcome.Succeeded, $"The play failed with {outcome.Error}.");
         Assert.Equal(0.0, battle.Energy);
@@ -40,7 +40,7 @@ public sealed class EnergySpendTests
         battle.EnterRealtimeMode(OrderCost - 1);
         Assert.Equal(OrderCost - 1, battle.Energy);
 
-        CardPlayOutcome outcome = new CardPlayService(new AbilityEffectRegistry()).PlayCard(battle, OrderId, null);
+        CardPlayOutcome outcome = new CardPlayService(new EffectExecutor()).PlayCard(battle, OrderId, null);
 
         Assert.Equal(BattleCommandError.NotEnoughEnergy, outcome.Error);
         Assert.Equal(OrderCost - 1, battle.Energy);

@@ -1,6 +1,9 @@
 using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Effects.Parts;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Validation;
 
@@ -11,33 +14,74 @@ namespace AstralBreach.Application.Validation;
 internal sealed class ContentChecks
 {
     private readonly IContentCatalog _catalog;
-    private readonly IReadOnlySet<string> _registeredEffectKeys;
+    private readonly IReadOnlyDictionary<string, string> _sources;
+    private readonly IReadOnlySet<Type> _supportedEffectKinds;
     private readonly IReadOnlySet<string> _knownEventKinds;
+    private readonly List<ContentProblem> _loadProblems = [];
     private readonly List<ContentProblem> _problems = [];
 
-    public ContentChecks(IContentCatalog catalog, IReadOnlySet<string> registeredEffectKeys, IReadOnlySet<string> knownEventKinds)
+    public ContentChecks(
+        IContentCatalog catalog,
+        IReadOnlyDictionary<string, string> sources,
+        IReadOnlySet<Type> supportedEffectKinds,
+        IReadOnlySet<string> knownEventKinds)
     {
         _catalog = catalog;
-        _registeredEffectKeys = registeredEffectKeys;
+        _sources = sources;
+        _supportedEffectKinds = supportedEffectKinds;
         _knownEventKinds = knownEventKinds;
     }
 
-    public ContentValidationReport ToReport() => new([.. _problems]);
+    /// <summary>
+    /// The load problems, then every problem the checks found, so a problem at or under the place of a load
+    /// problem is never hidden. One defect is still one problem: a check that would see the loader's own defect
+    /// again from the catalog stays quiet itself (see <see cref="OrderEffects"/>).
+    /// </summary>
+    // Not a collection expression: spreading a List compiles to CollectionsMarshal, and Application may not
+    // reference System.Runtime.InteropServices (PureLayerAssemblyTests).
+    public ContentValidationReport ToReport() => new(_loadProblems.Concat(_problems).ToList());
 
-    public void Effects(string location, IReadOnlyList<EffectSpec> effects)
+    /// <summary>The location of definition <paramref name="id"/> in <paramref name="section"/>, naming the file it came from.</summary>
+    /// <exception cref="KeyNotFoundException">The loaded content does not say where the section came from.</exception>
+    public string Owner(string section, string id) => ContentLocation.Of(_sources[section], section, id);
+
+    public void Loaded(IReadOnlyList<ContentProblem> loadProblems) => _loadProblems.AddRange(loadProblems);
+
+    /// <summary>Checks every part of the steps, naming each problem by the path of the part and the field at fault.</summary>
+    public void Effects(string location, IReadOnlyList<EffectStep> steps)
     {
-        for (int i = 0; i < effects.Count; i++)
+        foreach ((string at, EffectPart part) in steps.SelectMany((step, i) => step.FlattenAt($"{location}[{i}]")))
         {
-            EffectSpec effect = effects[i];
-            string at = $"{location}[{i}]";
-            if (!_registeredEffectKeys.Contains(effect.EffectKey))
+            if (!_supportedEffectKinds.Contains(part.GetType()))
             {
-                Report(ContentProblemKind.UnknownEffectKey, $"{at}.EffectKey", effect.EffectKey);
+                Report(ContentProblemKind.UnsupportedEffectKind, at, part.GetType().Name);
             }
 
-            OptionalReference($"{at}.SummonUnitDefId", effect.SummonUnitDefId, _catalog.Units);
-            OptionalReference($"{at}.AugmentDefId", effect.AugmentDefId, _catalog.Augments);
+            foreach ((string field, UnitDefId unit) in part.UnitsNamed)
+            {
+                Reference($"{at}.{field}", unit, _catalog.Units);
+            }
         }
+    }
+
+    /// <summary>
+    /// An order card is played for its order effects and no other card type runs them, so an order card must
+    /// have them and any other card must not. An order card whose order effects the loader found missing or could
+    /// not read is without them for that one defect, which the loader has reported where it lies.
+    /// </summary>
+    public void OrderEffects(string location, CardDefinition card)
+    {
+        bool isOrder = card.CardType == CardType.Order;
+        if (isOrder && card.OrderEffects is null && !LoaderFoundMissingOrUnreadable(location))
+        {
+            Report(ContentProblemKind.MissingEffectField, location, string.Empty);
+        }
+        else if (!isOrder && card.OrderEffects is not null)
+        {
+            Report(ContentProblemKind.OrderEffectsOnNonOrderCard, location, card.CardType.ToString());
+        }
+
+        Effects(location, card.OrderEffects ?? []);
     }
 
     public void EventKind(string location, TriggerDefinition trigger)
@@ -45,8 +89,9 @@ internal sealed class ContentChecks
         string at = $"{location}.EventKind";
         if (string.IsNullOrWhiteSpace(trigger.EventKind))
         {
-            // Stat-only equipment augments legitimately have no event kind; effects without one never fire.
-            if (trigger.Effects.Count > 0)
+            // Stat-only equipment augments legitimately have no event kind; effects without one never fire. A list
+            // with a step the loader could not read loads no steps, so a problem in a step says the file has some.
+            if (trigger.Effects.Count > 0 || LoaderReportedInStepOf($"{location}.Effects"))
             {
                 Report(ContentProblemKind.MissingEventKind, at, string.Empty);
             }
@@ -91,20 +136,11 @@ internal sealed class ContentChecks
         }
     }
 
-    public void Required(string location, bool isPresent)
-    {
-        if (!isPresent)
-        {
-            Report(ContentProblemKind.MissingReference, location, string.Empty);
-        }
-    }
-
     public void AtLeast(string location, int count, int minimum)
     {
         if (count < minimum)
         {
-            Report(ContentProblemKind.TooFewEntries, location,
-                string.Create(CultureInfo.InvariantCulture, $"{count}, under the minimum of {minimum}"));
+            _problems.Add(ContentProblem.TooFewEntries(location, count, minimum));
         }
     }
 
@@ -124,11 +160,20 @@ internal sealed class ContentChecks
             TId definitionId = idOf(entry.Value);
             if (!EqualityComparer<TId>.Default.Equals(entry.Key, definitionId))
             {
-                Report(ContentProblemKind.KeyMismatch, $"{section}[{entry.Key}]", definitionId.ToString() ?? string.Empty);
+                Report(ContentProblemKind.KeyMismatch, Owner(section, entry.Key.ToString() ?? string.Empty), definitionId.ToString() ?? string.Empty);
             }
         }
     }
 
     private void Report(ContentProblemKind kind, string location, string value) =>
         _problems.Add(new ContentProblem(kind, location, value));
+
+    // Only these say the field itself is absent or unreadable. An unknown key reported at the same location is
+    // another key whose name differs only in case, so it says nothing about this one.
+    private bool LoaderFoundMissingOrUnreadable(string location) =>
+        _loadProblems.Any(loaded => loaded.Location == location
+            && loaded.Kind is ContentProblemKind.MissingEffectField or ContentProblemKind.WrongEffectFieldType);
+
+    private bool LoaderReportedInStepOf(string listLocation) =>
+        _loadProblems.Any(loaded => loaded.Location.StartsWith($"{listLocation}[", StringComparison.Ordinal));
 }

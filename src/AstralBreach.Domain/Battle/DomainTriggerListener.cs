@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
@@ -13,7 +14,7 @@ namespace AstralBreach.Domain.Battle;
 public sealed class DomainTriggerListener : IDomainEventListener
 {
     private readonly IBattleCombatContext _battle;
-    private readonly IAbilityEffectRegistry _effects;
+    private readonly IEffectExecutor _effects;
     private readonly TriggerDefinition _definition;
     private readonly UnitId? _ownerUnitId;
     private readonly Faction _ownerFaction;
@@ -22,7 +23,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
     public DomainTriggerListener(
         IBattleCombatContext battle,
-        IAbilityEffectRegistry effects,
+        IEffectExecutor effects,
         TriggerDefinition definition,
         UnitId? ownerUnitId,
         Faction ownerFaction)
@@ -84,16 +85,16 @@ public sealed class DomainTriggerListener : IDomainEventListener
             ? died.LastPosition
             : source is not null ? _battle.Grid.GetUnitPosition(source.Id) : null;
 
-        var ctx = new EffectExecutionContext(
+        var context = new EffectContext(
             Battle: _battle,
             SourceUnit: source,
             SourceFaction: _ownerFaction,
             PrimaryTarget: ResolveEventTarget(domainEvent),
             TargetHex: sourceHex,
-            IsAbilityEffect: true,
-            SourceHex: sourceHex);
+            SourceHex: sourceHex,
+            XValue: 0);
 
-        _effects.ExecuteEffects(_definition.Effects, ctx);
+        _effects.Execute(_definition.Effects, context);
     }
 
     private bool MatchesFilter(IDomainEvent domainEvent)

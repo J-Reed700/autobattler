@@ -14,10 +14,6 @@ internal static class GameContent
     /// <summary>Loads the content catalog from the game's data folder and validates it.</summary>
     /// <exception cref="DirectoryNotFoundException">No data folder holds the game's content.</exception>
     /// <exception cref="ContentValidationException">The content breaks a validation rule.</exception>
-    public static IContentCatalog Load()
-    {
-        IContentCatalog catalog = JsonContentCatalog.LoadFromDirectory(ContentDataDirectory.Locate());
-        ContentValidator.CreateDefault().Validate(catalog).ThrowIfInvalid();
-        return catalog;
-    }
+    public static IContentCatalog Load() =>
+        ContentValidator.CreateDefault().ValidCatalog(JsonContentCatalog.LoadFromDirectory(ContentDataDirectory.Locate()));
 }

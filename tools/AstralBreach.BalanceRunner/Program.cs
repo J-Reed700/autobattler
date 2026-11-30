@@ -16,8 +16,8 @@ internal static class Program
             return 1;
         }
 
-        JsonContentCatalog catalog = JsonContentCatalog.LoadFromDirectory(DataDirectoryLocator.Locate());
-        ContentValidator.CreateDefault().Validate(catalog).ThrowIfInvalid();
+        JsonContentCatalog catalog =
+            ContentValidator.CreateDefault().ValidCatalog(JsonContentCatalog.LoadFromDirectory(DataDirectoryLocator.Locate()));
 
         BalanceSuites.Execute(catalog, parsed.Value);
         return 0;

@@ -2,7 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
@@ -44,14 +44,14 @@ public sealed class BattleFactory
         // Registered before the aggregate exists so the setup events its constructor flushes are recorded too.
         var eventRecorder = new BattleEventRecorder();
         eventBus.RegisterListener(eventRecorder);
-        var effectRegistry = new AbilityEffectRegistry();
+        var effectExecutor = new EffectExecutor();
 
         var battle = new BattleAggregate(
             grid: grid,
             deck: new DeckAggregate(BuildCardInstances(config.Deck), rng),
             eventBus: eventBus,
             rng: rng,
-            effectRegistry: effectRegistry,
+            effectExecutor: effectExecutor,
             statusHandlers: CreateStatusHandlers(),
             unitCatalog: _catalog.Units,
             augmentCatalog: _catalog.Augments,
@@ -67,7 +67,7 @@ public sealed class BattleFactory
             sectorModifier: config.Encounter.SectorModifier);
 
         var targetingResolver = new TargetingPolicyResolver();
-        IBattleModeController modeController = CreateModeController(config, effectRegistry, targetingResolver, pathfinder);
+        IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, pathfinder);
 
         var snapshotBuilder = new BattleSnapshotBuilder(battle, targetingResolver, _catalog.Units, _catalog.Augments);
         return new BattleSession(battle, modeController, snapshotBuilder, eventRecorder);
@@ -88,13 +88,13 @@ public sealed class BattleFactory
 
     private static IBattleModeController CreateModeController(
         BattleSetupConfig config,
-        AbilityEffectRegistry effectRegistry,
+        IEffectExecutor effectExecutor,
         TargetingPolicyResolver targetingResolver,
         AStarHexPathfinder pathfinder)
     {
-        var cardPlayService = new CardPlayService(effectRegistry);
+        var cardPlayService = new CardPlayService(effectExecutor);
         var movementResolver = new MovementPolicyResolver(pathfinder);
-        var tickService = new CombatTickService(targetingResolver, movementResolver, effectRegistry);
+        var tickService = new CombatTickService(targetingResolver, movementResolver, effectExecutor);
 
         return config.Mode switch
         {

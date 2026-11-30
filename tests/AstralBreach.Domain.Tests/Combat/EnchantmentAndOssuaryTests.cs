@@ -1,5 +1,5 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
@@ -61,7 +61,7 @@ public sealed class EnchantmentAndOssuaryTests
             TriggerPriority.Augment,
             OwnerOnly: true,
             AlliedOnly: false,
-            Effects: [new EffectSpec("damage_adjacent_enemies", Amount: 20, Radius: 1, DamageType: DamageType.Flux)]),
+            Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)]),
         [PulseBarrierId] = new TriggerDefinition(
             PulseBarrierId,
             "Pulse Barrier",
@@ -70,7 +70,7 @@ public sealed class EnchantmentAndOssuaryTests
             TriggerPriority.Augment,
             OwnerOnly: false,
             AlliedOnly: false,
-            Effects: [new EffectSpec("grant_shield_self", Amount: 12)])
+            Effects: [TestSteps.ShieldSelf(12)])
     };
 
     // Registered before the battle is built so construction-time events are recorded too.
@@ -87,7 +87,7 @@ public sealed class EnchantmentAndOssuaryTests
         var deck = new DeckAggregate(cards, rng);
         var bus = new SynchronousDomainEventBus();
         bus.RegisterListener(_recordedEvents);
-        var registry = new AbilityEffectRegistry();
+        var executor = new EffectExecutor();
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units = unitCatalog ?? CreateUnitCatalog();
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments = augmentCatalog ?? CreateAugmentCatalog();
         EncounterDefinition enc = encounter ?? new EncounterDefinition(
@@ -101,7 +101,7 @@ public sealed class EnchantmentAndOssuaryTests
             deck,
             bus,
             rng,
-            registry,
+            executor,
             CreateDefaultStatusHandlers(),
             units,
             augments,
@@ -282,7 +282,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [new EffectSpec("detonate_blight_target", Amount: 6, Radius: 1, DamageType: DamageType.Flux)]);
+            OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)]);
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateCardDef);
         BattleAggregate battle = CreateBattle([detonateCard], encounter);
@@ -297,7 +297,7 @@ public sealed class EnchantmentAndOssuaryTests
         int adjacentHpBefore = adjacent.CurrentHp; // 160
         int distantHpBefore = distant.CurrentHp; // 160
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, detonateCard.Id, HexCoord.FromOffset(4, 2));
 
         Assert.True(outcome.Succeeded);
@@ -329,7 +329,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             1,
             CardTargetRule.None,
-            OrderEffects: [new EffectSpec("detonate_blight_all_enemies", Amount: 5, DamageType: DamageType.Flux)]);
+            OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)]);
 
         var plagueCard = new CardInstance(new CardInstanceId(1), plagueCardDef);
         BattleAggregate battle = CreateBattle([plagueCard], encounter);
@@ -344,7 +344,7 @@ public sealed class EnchantmentAndOssuaryTests
 
         int cleanHpBefore = enemyClean.CurrentHp;
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, plagueCard.Id, null);
 
         Assert.True(outcome.Succeeded);
@@ -388,13 +388,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardTargetRule.AnyAlly,
             OrderEffects:
             [
-                new EffectSpec(
-                    "sacrifice_ally_for_burst",
-                    Amount: 25,
-                    Range: 12,
-                    DamageType: DamageType.Flux,
-                    Status: StatusType.Blight,
-                    StatusStacks: 2)
+                TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
             ]);
 
         var swarmCard = new CardInstance(new CardInstanceId(1), swarmCardDef);
@@ -408,7 +402,7 @@ public sealed class EnchantmentAndOssuaryTests
         battle.EventBus.Flush();
         Assert.Equal(100, battle.PlayerCommander.CurrentHp);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
 
         // Deploy reforming Swarm ally.
         HexCoord allyHex = HexCoord.FromOffset(1, 3);
@@ -461,7 +455,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             2,
             CardTargetRule.AnyHex,
-            OrderEffects: [new EffectSpec("summon_unit", Amount: 2, SummonUnitDefId: SwarmDefId)]);
+            OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]);
 
         var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = CreateBattle([boneTideCard]);
@@ -471,7 +465,7 @@ public sealed class EnchantmentAndOssuaryTests
         HexCoord clickedTargetHex = HexCoord.FromOffset(5, 2);
         Assert.True(commanderPos.DistanceTo(clickedTargetHex) >= 4);
 
-        var cardPlay = new CardPlayService(new AbilityEffectRegistry());
+        var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, boneTideCard.Id, clickedTargetHex);
 
         Assert.True(outcome.Succeeded);

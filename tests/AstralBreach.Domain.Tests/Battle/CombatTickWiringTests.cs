@@ -1,5 +1,5 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Content;
@@ -56,7 +56,7 @@ public sealed class CombatTickWiringTests
             new AbilityDefId("wiring_pull"),
             "Pull",
             "Pulls every enemy one hex toward the target's hex.",
-            [new EffectSpec("pull_all_enemies_to_center", Range: 1)]);
+            [TestSteps.PullEnemiesToCenter(damage: 0, distance: 1)]);
         BattleAggregate battle = ClashPulseBattle(CommanderWith(pullEnemiesToTheTarget), [(6, 3), (2, 2)]);
         List<UnitId> enemies = EnemyIds(battle);
         HexCoord casterPos = PositionOf(battle, battle.PlayerCommanderId);
@@ -142,7 +142,7 @@ public sealed class CombatTickWiringTests
             new DeckAggregate([], rng),
             new SynchronousDomainEventBus(),
             rng,
-            new AbilityEffectRegistry(),
+            new EffectExecutor(),
             [],
             units,
             new Dictionary<AugmentDefId, TriggerDefinition>(),
@@ -161,7 +161,7 @@ public sealed class CombatTickWiringTests
     }
 
     private static void TickOnce(BattleAggregate battle) =>
-        new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new AbilityEffectRegistry())
+        new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new EffectExecutor())
             .StepTick(battle);
 
     private static List<UnitId> EnemyIds(BattleAggregate battle) =>

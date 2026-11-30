@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Entities;
@@ -121,18 +122,7 @@ public sealed class Unit
     public void ApplyEquipmentTriggerStats(TriggerDefinition trigger)
     {
         ArgumentNullException.ThrowIfNull(trigger);
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithEquipmentTrigger(trigger);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
-        else if (CurrentHp > Stats.MaxHp)
-        {
-            CurrentHp = Stats.MaxHp;
-        }
-
+        ChangeStats(Stats.WithEquipmentTrigger(trigger));
         if (trigger.BonusThorns > 0)
         {
             ThornsDamage += trigger.BonusThorns;
@@ -272,22 +262,22 @@ public sealed class Unit
         }
     }
 
-    public void ApplyCombatBuff(
-        int bonusAttack = 0,
-        int bonusFlux = 0,
-        int bonusArmor = 0,
-        double bonusHaste = 0.0,
-        int bonusMaxHp = 0)
+    /// <summary>A combat buff lasts the rest of the battle; a dead unit's stats no longer change.</summary>
+    public void ApplyStatModifier(StatModifier modifier)
     {
-        if (!IsAlive)
+        ArgumentNullException.ThrowIfNull(modifier);
+        if (IsAlive)
         {
-            return;
+            ChangeStats(Stats.With(modifier));
         }
+    }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithCombatBuff(bonusAttack, bonusFlux, bonusArmor, bonusHaste, bonusMaxHp);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (bonusMaxHp > 0 && hpGain > 0)
+    // A living unit gains the health its maximum gained; a lower maximum only caps current health.
+    private void ChangeStats(UnitStats changed)
+    {
+        int hpGain = Math.Max(0, changed.MaxHp - Stats.MaxHp);
+        Stats = changed;
+        if (IsAlive && hpGain > 0)
         {
             CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
         }

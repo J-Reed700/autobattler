@@ -1,10 +1,11 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
-using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -43,7 +44,7 @@ internal static class EffectSeam
             deck: deck,
             eventBus: new SynchronousDomainEventBus(),
             rng: rng,
-            effectRegistry: NewExecutor(),
+            effectExecutor: NewExecutor(),
             statusHandlers: [new PlasmaBurnHandler(), new RiftBleedHandler(), new StasisHandler(), new OverloadHandler(), new BlightHandler()],
             unitCatalog: catalog.Units,
             augmentCatalog: catalog.Augments,
@@ -93,22 +94,21 @@ internal static class EffectSeam
     public static void Execute(IContentCatalog catalog, EffectAddress address, EffectInvocation invocation)
     {
         HarnessFaultException.ThrowIfNull(invocation);
-        var context = new EffectExecutionContext(
+        var context = new EffectContext(
             Battle: invocation.Battle,
             SourceUnit: invocation.Source,
             SourceFaction: invocation.SourceFaction,
             PrimaryTarget: invocation.PrimaryTarget,
             TargetHex: invocation.TargetHex,
-            IsAbilityEffect: true,
             SourceHex: invocation.SourceHex,
             XValue: invocation.XValue);
-        NewExecutor().ExecuteEffects([Find(catalog, address)], context);
+        NewExecutor().Execute([Find(catalog, address)], context);
     }
 
     // The executor the battle factory builds, for a battle's triggers, the tick service and the card play service.
-    private static AbilityEffectRegistry NewExecutor() => new();
+    private static EffectExecutor NewExecutor() => new();
 
-    private static EffectSpec Find(IContentCatalog catalog, EffectAddress address) => address.Owner switch
+    private static EffectStep Find(IContentCatalog catalog, EffectAddress address) => address.Owner switch
     {
         EffectOwner.Augment => catalog.GetAugment(new AugmentDefId(address.OwnerId)).Effects[address.Index],
         EffectOwner.Unit => catalog.GetUnit(new UnitDefId(address.OwnerId)).ActiveAbility!.Effects[address.Index],

@@ -30,28 +30,53 @@
       "description": "Shield nearby allies within radius 1 and blast adjacent enemies with Flux energy.",
       "effects": [
         {
-          "effectKey": "grant_shield_self_cluster",
-          "amount": 12,
-          "fluxScaling": 0.4,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 10,
-          "fluxScaling": 0.5,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         }
       ]
     },
@@ -89,28 +114,45 @@
       "description": "Fortify self with 30 Shield and discharge a 14 Flux shockwave at adjacent enemies.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 30,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 30,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 14,
-          "fluxScaling": 0.3,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         }
       ]
     },
@@ -147,28 +189,47 @@
       "description": "Recharge adjacent allies with 25 Mana and shock the target for 6 Flux damage with Overload.",
       "effects": [
         {
-          "effectKey": "grant_mana_adjacent_allies",
-          "amount": 25,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 25
+            }
+          ]
         },
         {
-          "effectKey": "damage_target",
-          "amount": 6,
-          "fluxScaling": 0.3,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 6,
+                "fluxRatio": 0.3
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
         }
       ]
     },
@@ -205,16 +266,29 @@
       "description": "Fire a piercing 26 Flux beam along a hex line, inflicting 2 Plasma Burn.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 26,
-          "fluxScaling": 0.8,
-          "radius": 0,
-          "range": 4,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.8
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -251,16 +325,28 @@
       "description": "Strike the target with Kinetic blades and inflict 3 stacks of Rift Bleed.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 20,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 3,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
         }
       ]
     },
@@ -378,16 +464,21 @@
       "description": "Deliver a heavy Kinetic strike to the primary target.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -420,16 +511,28 @@
       "description": "Fire a superheated Flux bolt that inflicts 2 stacks of Plasma Burn.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 18,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -462,16 +565,28 @@
       "description": "Ambushes high-value targets with Kinetic blades and Rift Bleed.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -504,28 +619,40 @@
       "description": "Unleash a Flux beam that inflicts Overload and summon a Breach Trooper reinforcement.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 22,
-          "fluxScaling": 0.6,
-          "radius": 0,
-          "range": 3,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.6
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
         },
         {
-          "effectKey": "summon_unit",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "breach_trooper",
-          "augmentDefId": null
+          "kind": "summon",
+          "unit": "breach_trooper",
+          "count": 1,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
         }
       ]
     },
@@ -562,28 +689,50 @@
       "description": "Blast adjacent enemies with Flux damage and 2 Blight, then detonate Blight across all living enemies.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 10,
-          "fluxScaling": 0.45,
-          "radius": 1,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "detonate_blight_all_enemies",
-          "amount": 3,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "burstBlight",
+              "damagePerStack": 3,
+              "damageType": "Flux"
+            }
+          ]
         }
       ]
     },
@@ -622,16 +771,28 @@
       "description": "Strike the target with Kinetic claws for 13 damage and inflict 2 Blight.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 13,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 13,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -668,28 +829,52 @@
       "description": "Blast adjacent enemies for 12 Flux damage and 2 Blight, and fortify self with 28 Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 12,
-          "fluxScaling": 0.35,
-          "radius": 1,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.35
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 28,
-          "fluxScaling": 0.45,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 28,
+                "fluxRatio": 0.45
+              }
+            }
+          ]
         }
       ]
     },
@@ -726,16 +911,28 @@
       "description": "Hurl a corrosive Flux bolt dealing 11 damage and applying 3 Blight.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 11,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 11,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 3
+            }
+          ]
         }
       ]
     },
@@ -772,40 +969,66 @@
       "description": "Smash adjacent enemies for 18 Flux damage and 2 Blight, detonate Blight on the primary target, and gain 30 Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 18,
-          "fluxScaling": 0.45,
-          "radius": 1,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "detonate_blight_target",
-          "amount": 6,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "detonateBlight",
+              "damagePerStack": 6,
+              "damageType": "Flux",
+              "splashRadius": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 30,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 30,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         }
       ]
     },
@@ -842,28 +1065,34 @@
       "description": "Inflict 2 Blight on the target and deal 5 Flux damage.",
       "effects": [
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "damage_target",
-          "amount": 5,
-          "fluxScaling": 0.3,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 5,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         }
       ]
     },
@@ -930,28 +1159,52 @@
       "description": "Blast adjacent enemies for 12 Flux damage and 6 Stasis while granting self 16 Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 12,
-          "fluxScaling": 0.4,
-          "radius": 1,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 6,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Stasis",
+              "stacks": 6
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 16,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         }
       ]
     },
@@ -988,28 +1241,47 @@
       "description": "Deal 18 Flux damage and 2 Overload to the target, then grant 20 Mana to adjacent allies.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 18,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "grant_mana_adjacent_allies",
-          "amount": 20,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 20
+            }
+          ]
         }
       ]
     },
@@ -1066,28 +1338,41 @@
       "description": "Grant self 24 Shield and afflict adjacent enemies with 3 Blight.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 24,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_adjacent_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Blight",
+              "stacks": 3
+            }
+          ]
         }
       ]
     },
@@ -1120,16 +1405,29 @@
       "description": "Fire a piercing Flux beam along a hex line dealing 20 damage and applying 2 Overload.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 20,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 4,
-          "status": "Overload",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -1162,40 +1460,54 @@
       "description": "Blast the lowest-HP enemy with 26 Flux damage and 2 Overload, inflict 4 Stasis on all enemies, and summon a Rift Hound.",
       "effects": [
         {
-          "effectKey": "damage_lowest_hp_enemy",
-          "amount": 26,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_all_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 4,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 4
+            }
+          ]
         },
         {
-          "effectKey": "summon_unit",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "rift_hound",
-          "augmentDefId": null
+          "kind": "summon",
+          "unit": "rift_hound",
+          "count": 1,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
         }
       ]
     },
@@ -1234,28 +1546,60 @@
       "description": "Grant 18 Shield to allies within radius 2 and sear adjacent enemies for 15 Flux damage and 2 Plasma Burn.",
       "effects": [
         {
-          "effectKey": "grant_shield_self_cluster",
-          "amount": 18,
-          "fluxScaling": 0.4,
-          "radius": 2,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 15,
-          "fluxScaling": 0.5,
-          "radius": 1,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 15,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -1296,28 +1640,40 @@
       "description": "Strike the target for 26 Kinetic damage with 3 Rift Bleed, then execute enemies below 22% HP.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 26,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 3,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "execute_low_hp_target",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "True",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "execute",
+              "healthThreshold": 0.22
+            }
+          ]
         }
       ]
     },
@@ -1358,28 +1714,29 @@
       "description": "Detonate Blight on all living enemies for 5 Flux damage per stack and summon 2 Spore Skitterers.",
       "effects": [
         {
-          "effectKey": "detonate_blight_all_enemies",
-          "amount": 5,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "burstBlight",
+              "damagePerStack": 5,
+              "damageType": "Flux"
+            }
+          ]
         },
         {
-          "effectKey": "summon_unit",
-          "amount": 2,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "bone_drone",
-          "augmentDefId": null
+          "kind": "summon",
+          "unit": "bone_drone",
+          "count": 2,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
         }
       ]
     },
@@ -1420,40 +1777,47 @@
       "description": "Inflict 2 Stasis on all enemies, blast enemies within radius 2 for 12 Flux damage, and bank 1 Energy.",
       "effects": [
         {
-          "effectKey": "apply_status_all_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 12,
-          "fluxScaling": 0.4,
-          "radius": 2,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "bank_energy_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "bankEnergy",
+          "energy": 1
         }
       ]
     },
@@ -1526,28 +1890,47 @@
       "description": "Deal 14 Flux damage with 1 Overload to the target and grant 20 Mana to adjacent allies.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 14,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_mana_adjacent_allies",
-          "amount": 20,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 20
+            }
+          ]
         }
       ]
     },
@@ -1588,16 +1971,28 @@
       "description": "Drain the target for 20 Flux damage and inflict 3 Blight.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 20,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 3
+            }
+          ]
         }
       ]
     },
@@ -1632,28 +2027,52 @@
       "description": "Blast adjacent enemies for 18 Flux damage with 3 Plasma Burn and fortify self with 22 Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 18,
-          "fluxScaling": 0.4,
-          "radius": 1,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 22,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         }
       ]
     },
@@ -1686,28 +2105,42 @@
       "description": "Strike the target for 22 Flux damage and 3 Overload, then surge 1 Overload across all enemies.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 22,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_all_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
         }
       ]
     },
@@ -1740,40 +2173,63 @@
       "description": "Erupt with molten Flux within radius 2 for 14 damage and 2 Plasma Burn, gain 20 Shield, and summon a Breach Trooper.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 14,
-          "fluxScaling": 0.4,
-          "radius": 2,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 20,
-          "fluxScaling": 0.3,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         },
         {
-          "effectKey": "summon_unit",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "breach_trooper",
-          "augmentDefId": null
+          "kind": "summon",
+          "unit": "breach_trooper",
+          "count": 1,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
         }
       ]
     },
@@ -1806,28 +2262,44 @@
       "description": "Slice the target for 24 True damage and 4 Rift Bleed while shrouding self with 18 Shield.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 24,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 4,
-          "damageType": "True",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "True",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 4
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -1864,28 +2336,41 @@
       "description": "Strike the lowest-HP enemy with Flux damage and 2 Rift Bleed, then execute targets below 30% HP.",
       "effects": [
         {
-          "effectKey": "damage_lowest_hp_enemy",
-          "amount": 16,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "execute_low_hp_target",
-          "amount": 30,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "True",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "execute",
+              "healthThreshold": 0.3
+            }
+          ]
         }
       ]
     },
@@ -1924,40 +2409,46 @@
       "description": "Slash the target for 15 Kinetic damage, apply 3 Rift Bleed, and execute enemies below 25% HP.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 15,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 15,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "execute_low_hp_target",
-          "amount": 25,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "True",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "execute",
+              "healthThreshold": 0.25
+            }
+          ]
         }
       ]
     },
@@ -1994,28 +2485,35 @@
       "description": "Fire a piercing Flux beam along a hex line for 14 Flux damage and apply 2 Stasis to the target.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 14,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 3,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -2082,16 +2580,36 @@
       "description": "Lob a solar shell at the furthest enemy, dealing 16 (+60% Flux) Flux damage and applying 3 Plasma Burn within radius 1.",
       "effects": [
         {
-          "effectKey": "damage_cluster_enemies",
-          "amount": 16,
-          "fluxScaling": 0.6,
-          "radius": 1,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.6
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 3
+            }
+          ]
         }
       ]
     },
@@ -2128,28 +2646,60 @@
       "description": "Grant 24 (+50% Flux) Shield to allies within radius 1 and deal 18 (+60% Flux) Flux damage and 2 Overload to adjacent enemies.",
       "effects": [
         {
-          "effectKey": "grant_shield_self_cluster",
-          "amount": 24,
-          "fluxScaling": 0.5,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 18,
-          "fluxScaling": 0.6,
-          "radius": 1,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.6
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -2216,28 +2766,32 @@
       "description": "Summon 2 Spore Skitterers nearby and heal all living allies for 18 (+40% Flux) HP.",
       "effects": [
         {
-          "effectKey": "summon_unit",
-          "amount": 2,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "bone_drone",
-          "augmentDefId": null
+          "kind": "summon",
+          "unit": "bone_drone",
+          "count": 2,
+          "at": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
         },
         {
-          "effectKey": "heal_all_allies",
-          "amount": 18,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         }
       ]
     },
@@ -2275,28 +2829,41 @@
       "description": "Rend the target for 12 (+40% Flux) Flux damage, applying 2 Blight and 2 Rift Bleed.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 12,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -2362,28 +2929,41 @@
       "description": "Fire a paradox bolt dealing 24 (+60% Flux) Flux damage, 3 Overload, and 4 Stasis to the highest-Mana enemy.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 24,
-          "fluxScaling": 0.6,
-          "radius": 0,
-          "range": 0,
-          "status": "Overload",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.6
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 4,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 4
+            }
+          ]
         }
       ]
     },
@@ -2420,28 +3000,41 @@
       "description": "Gain 26 (+40% Flux) Shield and apply 5 Stasis to adjacent enemies.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 26,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 26,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_adjacent_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 5,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 5
+            }
+          ]
         }
       ]
     },
@@ -2478,40 +3071,63 @@
       "description": "Grant 28 Mana to adjacent allies, +0.08 Haste to all allies, and deal 14 (+50% Flux) Flux damage + 2 Rift Bleed to the lowest-HP enemy.",
       "effects": [
         {
-          "effectKey": "grant_mana_adjacent_allies",
-          "amount": 28,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 28
+            }
+          ]
         },
         {
-          "effectKey": "buff_all_allies_haste",
-          "amount": 8,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "haste": 0.08
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_lowest_hp_enemy",
-          "amount": 14,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.5
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -2550,40 +3166,69 @@
       "description": "Slash adjacent enemies for 20 (+60% Flux) Flux damage, 3 Rift Bleed, and 3 Stasis, then execute the primary target if below 30% HP.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 20,
-          "fluxScaling": 0.6,
-          "radius": 1,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.6
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "RiftBleed",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_adjacent_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 3,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "Stasis",
+              "stacks": 3
+            }
+          ]
         },
         {
-          "effectKey": "execute_low_hp_target",
-          "amount": 30,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "True",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "execute",
+              "healthThreshold": 0.3
+            }
+          ]
         }
       ]
     },
@@ -2621,28 +3266,52 @@
       "description": "Gain 22 Shield and scorch adjacent enemies for 16 (+40% Flux) Flux damage and 2 Plasma Burn.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 16,
-          "fluxScaling": 0.4,
-          "radius": 1,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.4
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -2709,40 +3378,38 @@
       "description": "Forge Sovereign Colossus (+4 Attack, +8 HP, 18 Shield), gain 1 Star, and grant 14 (+35% Flux) Shield to adjacent allies.",
       "effects": [
         {
-          "effectKey": "forge_construct",
-          "amount": 2,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 10,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": "forge_colossus_construct",
-          "augmentDefId": null
+          "kind": "forgeConstruct",
+          "construct": "forge_colossus_construct",
+          "attackBonus": 2,
+          "maxHpBonus": 4,
+          "shieldBonus": 10
         },
         {
-          "effectKey": "gain_stars_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainStars",
+          "stars": 1
         },
         {
-          "effectKey": "grant_shield_adjacent_allies",
-          "amount": 10,
-          "fluxScaling": 0.35,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
         }
       ]
     },
@@ -2779,28 +3446,45 @@
       "description": "Blast adjacent enemies for 16 (+45% Flux) Flux damage and fortify self with 28 (+40% Flux) Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 11,
-          "fluxScaling": 0.3,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 11,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 14,
-          "fluxScaling": 0.3,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         }
       ]
     },
@@ -2837,40 +3521,52 @@
       "description": "Gain 1 Star and grant adjacent allies 16 (+35% Flux) Shield and +2 Attack.",
       "effects": [
         {
-          "effectKey": "gain_stars_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainStars",
+          "stars": 1
         },
         {
-          "effectKey": "grant_shield_adjacent_allies",
-          "amount": 10,
-          "fluxScaling": 0.35,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
         },
         {
-          "effectKey": "buff_adjacent_allies_stats",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "attack": 1
+              }
+            }
+          ]
         }
       ]
     },
@@ -2937,28 +3633,49 @@
       "description": "Gain 22 Shield (+6 per Star) and blast adjacent enemies for 12 (+35% Flux) Flux damage.",
       "effects": [
         {
-          "effectKey": "grant_shield_scaled_by_stars",
-          "amount": 14,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 4,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerStar",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.0
+                },
+                "bonusPerStar": 4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 9,
-          "fluxScaling": 0.35,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 9,
+                "fluxRatio": 0.35
+              }
+            }
+          ]
         }
       ]
     },
@@ -2995,28 +3712,26 @@
       "description": "Fire a piercing 22 (+55% Flux) Flux beam along a hex line and gain 1 Star.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 16,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 4,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "gain_stars_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainStars",
+          "stars": 1
         }
       ]
     },
@@ -3084,40 +3799,46 @@
       "description": "Deal 12 (+4 per Star) Flux damage to ALL enemies without consuming Stars, gain 32 Shield, and gain 1 Star.",
       "effects": [
         {
-          "effectKey": "damage_all_enemies_per_star",
-          "amount": 8,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 3,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerStar",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.0
+                },
+                "bonusPerStar": 3
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "gain_stars_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainStars",
+          "stars": 1
         }
       ]
     },
@@ -3154,28 +3875,65 @@
       "description": "Shift Polarity (+3 Conduit), then unleash an Eclipse Nova (10 + Conduit): Solar burns all enemies (+2 Plasma Burn); Umbral shields all allies (+14 Mana).",
       "effects": [
         {
-          "effectKey": "shift_polarity",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "shiftPolarity",
+          "bonusConduit": 1
         },
         {
-          "effectKey": "eclipse_polarity_nova",
-          "amount": 6,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 8,
-          "status": "PlasmaBurn",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 6,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 1
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 6,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              },
+              {
+                "kind": "grantMana",
+                "mana": 8
+              }
+            ]
+          }
         }
       ]
     },
@@ -3212,16 +3970,61 @@
       "description": "Channel Polarity (14 + Conduit, radius 1): Solar blasts enemies (+2 Plasma Burn); Umbral shields allies (+16 Mana).",
       "effects": [
         {
-          "effectKey": "eclipse_polarity_strike",
-          "amount": 10,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 10,
-          "status": "PlasmaBurn",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 10,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 1
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 10,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              },
+              {
+                "kind": "grantMana",
+                "mana": 10
+              }
+            ]
+          }
         }
       ]
     },
@@ -3258,28 +4061,77 @@
       "description": "Gain 28 (+40% Flux) Shield and channel Polarity (10 + Conduit, radius 1): Solar deals Flux + 2 Plasma Burn; Umbral shields allies + 12 Mana.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 18,
-          "fluxScaling": 0.3,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.3
+              }
+            }
+          ]
         },
         {
-          "effectKey": "eclipse_polarity_strike",
-          "amount": 6,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 12,
-          "status": "PlasmaBurn",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 6,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 1
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 6,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              },
+              {
+                "kind": "grantMana",
+                "mana": 12
+              }
+            ]
+          }
         }
       ]
     },
@@ -3346,28 +4198,34 @@
       "description": "Detonate Plasma Burn on the target for 6 (+50% Conduit) Flux damage per stack with radius 1 splash, then apply 2 Plasma Burn.",
       "effects": [
         {
-          "effectKey": "detonate_plasma_burn",
-          "amount": 4,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrMostStacks",
+            "side": "Enemies",
+            "status": "PlasmaBurn"
+          },
+          "actions": [
+            {
+              "kind": "detonatePlasmaBurn",
+              "damagePerStack": 4,
+              "conduitPerBonusDamage": 2,
+              "damageType": "Flux",
+              "splashRadius": 1
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_target",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "PlasmaBurn",
+              "stacks": 1
+            }
+          ]
         }
       ]
     },
@@ -3435,40 +4293,122 @@
       "description": "Unleash an Eclipse Nova (16 + Conduit), Shift Polarity (+3 Conduit), and unleash a second Eclipse Nova (12 + Conduit) to trigger both Solar and Umbral effects.",
       "effects": [
         {
-          "effectKey": "eclipse_polarity_nova",
-          "amount": 9,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 16,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 9,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 2
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 9,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              },
+              {
+                "kind": "grantMana",
+                "mana": 16
+              }
+            ]
+          }
         },
         {
-          "effectKey": "shift_polarity",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "shiftPolarity",
+          "bonusConduit": 1
         },
         {
-          "effectKey": "eclipse_polarity_nova",
-          "amount": 7,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 14,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 7,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 2
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 7,
+                    "fluxRatio": 0.0
+                  },
+                  "bonusPerConduit": 1
+                }
+              },
+              {
+                "kind": "grantMana",
+                "mana": 14
+              }
+            ]
+          }
         }
       ]
     },
@@ -3505,28 +4445,40 @@
       "description": "Dash up to 2 hexes toward the nearest enemy, cleave adjacent foes for 16 Kinetic damage with knockback, and gain 20 Shield.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 13,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 13,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3563,28 +4515,40 @@
       "description": "Dash up to 2 hexes into combat, cleave adjacent enemies for 14 Kinetic damage with knockback, and gain 16 Shield.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 9,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 9,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 10,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3621,16 +4585,42 @@
       "description": "Pull the target enemy 2 hexes closer, deal 16 Kinetic damage, and inflict 2 Overload.",
       "effects": [
         {
-          "effectKey": "pull_enemy_and_expose",
-          "amount": 10,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "SourceHex",
+                  "Commander"
+                ],
+                "fallback": {
+                  "col": 1,
+                  "row": 2
+                }
+              },
+              "distance": 2
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 1
+            }
+          ]
         }
       ]
     },
@@ -3667,28 +4657,68 @@
       "description": "Knock back adjacent enemies for 18 collision damage and 2 Stasis, and fortify self with 28 Shield.",
       "effects": [
         {
-          "effectKey": "knockback_adjacent_enemies",
-          "amount": 14,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 1,
-          "status": "Stasis",
-          "statusStacks": 1,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "TargetHex",
+                  "SourceHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.0
+              },
+              "collisionStatus": {
+                "status": "Stasis",
+                "stacks": 1
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "half",
+                "of": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.0
+                },
+                "atLeast": 6
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 24,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3755,40 +4785,88 @@
       "description": "Dash up to 3 hexes and cleave for 24 Kinetic damage, shockwave adjacent enemies for 22 collision damage + 2 Stasis, and gain 26 Shield.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 3,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 3,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "knockback_adjacent_enemies",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 1,
-          "status": "Stasis",
-          "statusStacks": 2,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "TargetHex",
+                  "SourceHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              },
+              "collisionStatus": {
+                "status": "Stasis",
+                "stacks": 2
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "half",
+                "of": {
+                  "kind": "fluxScaled",
+                  "base": 16,
+                  "fluxRatio": 0.0
+                },
+                "atLeast": 6
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3855,28 +4933,40 @@
       "description": "Dash toward the nearest foe, slam for 16 Kinetic damage, and gain 14 Shield.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 14,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3915,28 +5005,34 @@
       "description": "Slams with shield force for 16 Kinetic damage and grants 18 Shield to self.",
       "effects": [
         {
-          "effectKey": "damage_target_per_shield",
-          "amount": 12,
-          "fluxScaling": 0.45,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "shieldBash",
+              "baseDamage": 12,
+              "shieldRatio": 0.45,
+              "damageType": "Kinetic"
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -3977,28 +5073,45 @@
       "description": "Bombards adjacent enemies for 16 Kinetic damage and reinforces self with 22 Shield.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4039,28 +5152,45 @@
       "description": "Strikes all enemies for 15 Flux damage + 2 Plasma Burn and heals self for 18.",
       "effects": [
         {
-          "effectKey": "damage_all_enemies",
-          "amount": 15,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 15,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "heal_target",
-          "amount": 18,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 18,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4101,28 +5231,68 @@
       "description": "Cleave adjacent enemies for 24 Kinetic + 2 Rift Bleed, slam them back, and gain 34 Shield.",
       "effects": [
         {
-          "effectKey": "knockback_adjacent_enemies",
-          "amount": 24,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 1,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "TargetHex",
+                  "SourceHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.0
+              },
+              "collisionStatus": {
+                "status": "RiftBleed",
+                "stacks": 2
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "half",
+                "of": {
+                  "kind": "fluxScaled",
+                  "base": 24,
+                  "fluxRatio": 0.0
+                },
+                "atLeast": 6
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 34,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 34,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4163,40 +5333,41 @@
       "description": "Cleave for 14 Kinetic + Flux damage, generate +1 \u2605 Star, and gain 12 Shield.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 14,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         },
         {
-          "effectKey": "gain_stars_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainStars",
+          "stars": 1
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 12,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4237,28 +5408,36 @@
       "description": "Blast lowest HP enemy for 16 Flux + 2 Plasma Burn and Forge (+3/+8/+8).",
       "effects": [
         {
-          "effectKey": "damage_lowest_hp_enemy",
-          "amount": 16,
-          "fluxScaling": 0.65,
-          "radius": 0,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.65
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "forge_construct",
-          "amount": 3,
-          "fluxScaling": 0.0,
-          "radius": 8,
-          "range": 8,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "forgeConstruct",
+          "construct": "forge_colossus_construct",
+          "attackBonus": 3,
+          "maxHpBonus": 6,
+          "shieldBonus": 8
         }
       ]
     },
@@ -4299,28 +5478,32 @@
       "description": "Shield all allies scaled by total Forges (8 + 3 per Forge) and Forge (+2/+10/+10).",
       "effects": [
         {
-          "effectKey": "shield_all_allies_per_forge",
-          "amount": 8,
-          "fluxScaling": 0.0,
-          "radius": 3,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerForge",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.0
+                },
+                "bonusPerForge": 3
+              }
+            }
+          ]
         },
         {
-          "effectKey": "forge_construct",
-          "amount": 2,
-          "fluxScaling": 0.0,
-          "radius": 10,
-          "range": 10,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "forgeConstruct",
+          "construct": "forge_colossus_construct",
+          "attackBonus": 2,
+          "maxHpBonus": 4,
+          "shieldBonus": 10
         }
       ]
     },
@@ -4361,40 +5544,49 @@
       "description": "Meteor-blast enemies for 12 + 4/Star Flux, Forge (+6/+16/+16), and shield self 28.",
       "effects": [
         {
-          "effectKey": "damage_all_enemies_per_star",
-          "amount": 12,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 4,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerStar",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.5
+                },
+                "bonusPerStar": 4
+              }
+            }
+          ]
         },
         {
-          "effectKey": "forge_construct",
-          "amount": 6,
-          "fluxScaling": 0.0,
-          "radius": 16,
-          "range": 16,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "forgeConstruct",
+          "construct": "forge_colossus_construct",
+          "attackBonus": 6,
+          "maxHpBonus": 12,
+          "shieldBonus": 16
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 28,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 28,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4498,16 +5690,57 @@
       "description": "Eclipse Polarity Strike (16 dmg + phase bonus) and apply 2 Rift Bleed.",
       "effects": [
         {
-          "effectKey": "eclipse_polarity_strike",
-          "amount": 16,
-          "fluxScaling": 0.6,
-          "radius": 0,
-          "range": 0,
-          "status": "RiftBleed",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "polarity",
+          "solar": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 16,
+                    "fluxRatio": 0.6
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "RiftBleed",
+                "stacks": 2
+              }
+            ]
+          },
+          "umbral": {
+            "kind": "targeted",
+            "targets": {
+              "kind": "targetOrLowestHealth",
+              "side": "Allies"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "plusPerConduit",
+                  "base": {
+                    "kind": "fluxScaled",
+                    "base": 16,
+                    "fluxRatio": 0.6
+                  },
+                  "bonusPerConduit": 1
+                }
+              }
+            ]
+          }
         }
       ]
     },
@@ -4548,40 +5781,28 @@
       "description": "Grant 22 Shield to self, gain +2 Conduit, and shift Polarity.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "gain_conduit",
-          "amount": 2,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "gainConduit",
+          "conduit": 2
         },
         {
-          "effectKey": "shift_polarity",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "shiftPolarity",
+          "bonusConduit": 0
         }
       ]
     },
@@ -4622,28 +5843,42 @@
       "description": "Detonate Plasma Burn (6/stack + Conduit/2) and apply 2 Plasma Burn to adjacent foes.",
       "effects": [
         {
-          "effectKey": "detonate_plasma_burn",
-          "amount": 6,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrMostStacks",
+            "side": "Enemies",
+            "status": "PlasmaBurn"
+          },
+          "actions": [
+            {
+              "kind": "detonatePlasmaBurn",
+              "damagePerStack": 6,
+              "conduitPerBonusDamage": 2,
+              "damageType": "Flux",
+              "splashRadius": 1
+            }
+          ]
         },
         {
-          "effectKey": "apply_status_adjacent_enemies",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "applyStatus",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -4684,16 +5919,37 @@
       "description": "Unleash a Conduit Surge across all enemies (14 + 3/Conduit), ignite 2 Plasma Burn, and shift Polarity.",
       "effects": [
         {
-          "effectKey": "conduit_surge_damage_all",
-          "amount": 14,
-          "fluxScaling": 0.75,
-          "radius": 3,
-          "range": 0,
-          "status": "PlasmaBurn",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.75
+                },
+                "bonusPerConduit": 3
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            },
+            {
+              "kind": "shiftPolarityAfter",
+              "bonusConduit": 0
+            }
+          ]
         }
       ]
     },
@@ -4796,28 +6052,40 @@
       "description": "Dash 2 hexes toward nearest foe, cleave for 16 Kinetic, and shield self 12.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 12,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 2,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 8,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4858,28 +6126,71 @@
       "description": "Drag all enemies 1 hex inward for 11 Kinetic damage + 1 Stasis and gain 18 Shield.",
       "effects": [
         {
-          "effectKey": "pull_all_enemies_to_center",
-          "amount": 8,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 1,
-          "status": "Stasis",
-          "statusStacks": 1,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "nearestFirst",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex",
+                "Commander"
+              ],
+              "fallback": {
+                "col": 3,
+                "row": 2
+              }
+            }
+          },
+          "actions": [
+            {
+              "kind": "pull",
+              "toward": {
+                "firstOf": [
+                  "TargetHex",
+                  "SourceHex",
+                  "Commander"
+                ],
+                "fallback": {
+                  "col": 3,
+                  "row": 2
+                }
+              },
+              "distance": 1
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.0
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Stasis",
+              "stacks": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 12,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -4919,16 +6230,48 @@
       "description": "Slam target backward for 18 collision damage + 1 Overload.",
       "effects": [
         {
-          "effectKey": "knockback_target",
-          "amount": 12,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 2,
-          "status": "Overload",
-          "statusStacks": 1,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "SourceHex",
+                  "Commander"
+                ],
+                "fallback": {
+                  "col": 0,
+                  "row": 2
+                }
+              },
+              "distance": 2,
+              "collisionDamage": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.0
+              },
+              "collisionStatus": {
+                "status": "Overload",
+                "stacks": 1
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "half",
+                "of": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.0
+                },
+                "atLeast": 6
+              }
+            }
+          ]
         }
       ]
     },
@@ -4969,40 +6312,88 @@
       "description": "Dash 3 hexes, cleave for 22 Kinetic, launch adjacent enemies with 20 collision dmg + 2 Stasis, and gain 24 Shield.",
       "effects": [
         {
-          "effectKey": "dash_and_cleave",
-          "amount": 22,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 3,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetAllyOrSelf"
+          },
+          "actions": [
+            {
+              "kind": "dashAndCleave",
+              "dashDistance": 3,
+              "cleaveRadius": 1,
+              "damageType": "Kinetic",
+              "damage": {
+                "kind": "fluxScaled",
+                "base": 22,
+                "fluxRatio": 0.0
+              },
+              "knockbackDistance": 1
+            }
+          ]
         },
         {
-          "effectKey": "knockback_adjacent_enemies",
-          "amount": 20,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 1,
-          "status": "Stasis",
-          "statusStacks": 2,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "knockback",
+              "awayFrom": {
+                "firstOf": [
+                  "TargetHex",
+                  "SourceHex"
+                ]
+              },
+              "distance": 1,
+              "collisionDamage": {
+                "kind": "fluxScaled",
+                "base": 20,
+                "fluxRatio": 0.0
+              },
+              "collisionStatus": {
+                "status": "Stasis",
+                "stacks": 2
+              }
+            },
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "half",
+                "of": {
+                  "kind": "fluxScaled",
+                  "base": 20,
+                  "fluxRatio": 0.0
+                },
+                "atLeast": 6
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 24,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -5107,28 +6498,47 @@
       "description": "Slice target for 16 Kinetic + 1 Stasis and grant adjacent allies 12 Mana.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 16,
-          "fluxScaling": 0.45,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 1,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Stasis",
+              "stacks": 1
+            }
+          ]
         },
         {
-          "effectKey": "grant_mana_adjacent_allies",
-          "amount": 12,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantMana",
+              "mana": 12
+            }
+          ]
         }
       ]
     },
@@ -5169,28 +6579,48 @@
       "description": "Blast all enemies for 14 Flux + 1 Stasis and accelerate all allies (+0.12 Haste & +20 Mana).",
       "effects": [
         {
-          "effectKey": "damage_all_enemies",
-          "amount": 14,
-          "fluxScaling": 0.65,
-          "radius": 0,
-          "range": 0,
-          "status": "Stasis",
-          "statusStacks": 1,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.65
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Stasis",
+              "stacks": 1
+            }
+          ]
         },
         {
-          "effectKey": "haste_and_mana_all_allies",
-          "amount": 20,
-          "fluxScaling": 0.12,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "buff",
+              "modifier": {
+                "haste": 0.12
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 20
+            }
+          ]
         }
       ]
     },
@@ -5262,16 +6692,36 @@
       "description": "Splash adjacent enemies for 10 Flux + 2 Blight.",
       "effects": [
         {
-          "effectKey": "damage_adjacent_enemies",
-          "amount": 10,
-          "fluxScaling": 0.45,
-          "radius": 1,
-          "range": 0,
-          "status": "Blight",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.45
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Blight",
+              "stacks": 2
+            }
+          ]
         }
       ]
     },
@@ -5312,28 +6762,43 @@
       "description": "Cleave all enemies scaled by Blight stacks (8 + 2 per Blight) and heal self 14.",
       "effects": [
         {
-          "effectKey": "damage_all_enemies_per_blight",
-          "amount": 8,
-          "fluxScaling": 0.35,
-          "radius": 2,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerTargetStatus",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.35
+                },
+                "status": "Blight",
+                "bonusPerStack": 2
+              }
+            }
+          ]
         },
         {
-          "effectKey": "heal_target",
-          "amount": 14,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "heal",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -5405,28 +6870,34 @@
       "description": "Gain 24 Shield then slam target for 8 + 65% Shield damage.",
       "effects": [
         {
-          "effectKey": "grant_shield_self",
-          "amount": 24,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 24,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_target_per_shield",
-          "amount": 8,
-          "fluxScaling": 0.65,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "shieldBash",
+              "baseDamage": 8,
+              "shieldRatio": 0.65,
+              "damageType": "Kinetic"
+            }
+          ]
         }
       ]
     },
@@ -5467,28 +6938,45 @@
       "description": "Fire a 2-hex Flux line for 16 damage + 2 Overload and shield self 16.",
       "effects": [
         {
-          "effectKey": "damage_hex_line",
-          "amount": 16,
-          "fluxScaling": 0.55,
-          "radius": 0,
-          "range": 2,
-          "status": "Overload",
-          "statusStacks": 2,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "hexLine",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.55
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "Overload",
+              "stacks": 2
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -5560,28 +7048,37 @@
       "description": "Slam target for 16 Kinetic damage and gain 16 Shield.",
       "effects": [
         {
-          "effectKey": "damage_target",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Kinetic",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "grant_shield_self",
-          "amount": 16,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "self"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 16,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         }
       ]
     },
@@ -5621,28 +7118,45 @@
       "description": "Shield adjacent allies for 14 and zap lowest HP foe for 12 Flux.",
       "effects": [
         {
-          "effectKey": "grant_shield_adjacent_allies",
-          "amount": 14,
-          "fluxScaling": 0.0,
-          "radius": 1,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "adjacent",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            }
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.0
+              }
+            }
+          ]
         },
         {
-          "effectKey": "damage_lowest_hp_enemy",
-          "amount": 12,
-          "fluxScaling": 0.5,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "lowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 12,
+                "fluxRatio": 0.5
+              }
+            }
+          ]
         }
       ]
     },
@@ -5683,40 +7197,38 @@
       "description": "Cleanse self, execute low-HP foe for 24 True+Kinetic pressure, and draw 1 card.",
       "effects": [
         {
-          "effectKey": "cleanse_target_ally",
-          "amount": 0,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "cleanse"
+            }
+          ]
         },
         {
-          "effectKey": "execute_low_hp_target",
-          "amount": 24,
-          "fluxScaling": 0.4,
-          "radius": 0,
-          "range": 22,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Kinetic",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "targeted",
+          "targets": {
+            "kind": "primaryTarget"
+          },
+          "actions": [
+            {
+              "kind": "execute",
+              "healthThreshold": 0.24
+            }
+          ],
+          "riders": [
+            {
+              "kind": "rewardOnKill",
+              "energy": 22,
+              "cards": 0
+            }
+          ]
         },
         {
-          "effectKey": "draw_cards_player",
-          "amount": 1,
-          "fluxScaling": 0.0,
-          "radius": 0,
-          "range": 0,
-          "status": null,
-          "statusStacks": 0,
-          "damageType": "Flux",
-          "summonUnitDefId": null,
-          "augmentDefId": null
+          "kind": "drawCards",
+          "cards": 1
         }
       ]
     },

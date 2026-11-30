@@ -4,6 +4,9 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
+using AstralBreach.Domain.Content.Effects.Actions;
+using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -19,6 +22,9 @@ internal static class SmartBattleBot
     private const int MaxTacticalPulses = 12;
     private const int MaxBlitzTicks = 1680;
     private const int BlitzStepTicks = 20;
+
+    // An Eclipse strike hits one unit; in Solar the bot still favours a target with enemies beside it.
+    private const int EclipseStrikeClusterRadius = 1;
 
     private static readonly UnitDefId ForgeColossusId = new("forge_colossus_construct");
     private static readonly int[] MiddleFirstRows = [2, 3, 1, 4, 0, 5];
@@ -159,13 +165,13 @@ internal static class SmartBattleBot
             if (!card.Cost.Energy.IsXCost &&
                 card.Cost.Energy.EffectiveCost == 0 &&
                 card.Profile.TargetRule != CardTargetRule.OpenHexForCommander &&
-                (card.Payload.StarsGranted > 0 || HasAnyEffect(def, "grant_energy_player", "draw_cards_player", "damage_target_kill_refund")))
+                (card.Payload.StarsGranted > 0 || CardEffects.GrantsResources(def)))
             {
                 return 0;
             }
 
             // Flip polarity first when we are NOT in our desired polarity so subsequent Eclipse cards fire optimally.
-            if (HasAnyEffect(def, "shift_polarity") && !HasAnyEffect(def, "promote_and_shield_ally"))
+            if (CardEffects.Has<ShiftPolarityStep>(def) && !CardEffects.Has<PromoteAction>(def))
             {
                 List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
                 List<UnitSnapshot> enemies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
@@ -174,20 +180,20 @@ internal static class SmartBattleBot
             }
 
             // Deploy Forge Colossus via Forge orders before units so duplicate Colossus cards can immediately promote it!
-            if (HasAnyEffect(def, "forge_construct"))
+            if (CardEffects.Has<ForgeConstructStep>(def))
             {
                 bool hasColossus = snap.Battlefield.Units.Any(u => u.Faction == Faction.Player && u.Profile.DefId == ForgeColossusId);
                 return !hasColossus && card.Cost.StarCost == 0 ? 0 : 2;
             }
 
             // Build Conduit before Eclipse damage/shield/detonate payoffs.
-            if (HasAnyEffect(def, "gain_conduit"))
+            if (CardEffects.Has<GainConduitStep>(def))
             {
                 return 2;
             }
 
             // Promote Champions after deploying them.
-            if (HasAnyEffect(def, "promote_and_shield_ally", "promote_target_ally"))
+            if (CardEffects.Has<PromoteAction>(def))
             {
                 return 2;
             }
@@ -425,7 +431,7 @@ internal static class SmartBattleBot
     {
         shouldPlay = false;
 
-        int selfDamage = GetTotalEffectAmount(cardDef, "damage_commander_self");
+        int selfDamage = cardDef.CommanderHealthCost();
         if (selfDamage > 0 && !ShouldPlaySelfDamageCard(snap, card, cardDef, selfDamage))
         {
             return null;
@@ -514,16 +520,15 @@ internal static class SmartBattleBot
         }
 
         // Starfall Barrage: fire when Stars >= 3 and multiple enemies alive, or when lethal on remaining enemies.
-        if (HasAnyEffect(cardDef, "damage_all_enemies_per_star"))
+        if (CardEffects.DamagePerStar(cardDef) is { } starHit)
         {
             if (enemies.Count == 0)
             {
                 return null;
             }
 
-            EffectSpec? starSpec = FindEffect(cardDef, "damage_all_enemies_per_star");
-            int baseDmg = starSpec?.Amount ?? 14;
-            int perStar = starSpec?.Range ?? 6;
+            int baseDmg = starHit.Base;
+            int perStar = starHit.PerStar;
             int starsAfterCost = Math.Max(0, snap.Resources.Stars - card.Cost.StarCost);
             int projectedDamage = baseDmg + (perStar * starsAfterCost);
             bool isLethalAll = enemies.All(e => e.Condition.CurrentHp + e.Condition.Shield <= projectedDamage);
@@ -538,7 +543,7 @@ internal static class SmartBattleBot
         }
 
         // Phase Shift: shift polarity smartly into desired polarity (or double-flip if holding 2+ copies).
-        if (HasAnyEffect(cardDef, "shift_polarity"))
+        if (CardEffects.Has<ShiftPolarityStep>(cardDef))
         {
             BattlePolarity desired = DetermineDesiredPolarity(snap, allies, enemies);
             int copiesInHand = snap.Deck.Hand.Count(c => c.DefId == card.DefId);
@@ -552,7 +557,7 @@ internal static class SmartBattleBot
         }
 
         // Eclipse Convergence: play whenever its current polarity produces value.
-        if (HasAnyEffect(cardDef, "eclipse_polarity_nova"))
+        if (CardEffects.HasPolarityStrikeWith<AllSelector>(cardDef))
         {
             if (snap.Flow.Polarity == BattlePolarity.Solar && enemies.Count == 0)
             {
@@ -582,7 +587,7 @@ internal static class SmartBattleBot
             return null;
         }
 
-        if (HasAnyEffect(cardDef, "detonate_blight_target"))
+        if (CardEffects.Aims<PrimaryTargetSelector, DetonateBlightAction>(cardDef))
         {
             UnitSnapshot blightTarget = enemies
                 .OrderByDescending(u => u.Condition.Statuses.GetValueOrDefault(StatusType.Blight, 0))
@@ -600,11 +605,10 @@ internal static class SmartBattleBot
         }
 
         // Corona Detonation: detonate PlasmaBurn when target has >= 4 stacks or detonation is lethal.
-        if (HasAnyEffect(cardDef, "detonate_plasma_burn"))
+        if (CardEffects.First<DetonatePlasmaBurnAction>(cardDef) is { } detonation)
         {
-            EffectSpec? detSpec = FindEffect(cardDef, "detonate_plasma_burn");
-            int radius = Math.Max(1, detSpec?.Radius ?? 1);
-            int perStack = Math.Max(1, (detSpec?.Amount ?? 6) + (snap.Resources.Conduit / 2));
+            int radius = Math.Max(1, detonation.SplashRadius);
+            int perStack = Math.Max(1, detonation.DamagePerStack + (snap.Resources.Conduit / detonation.ConduitPerBonusDamage));
 
             UnitSnapshot burnTarget = enemies
                 .OrderByDescending(u => u.Condition.Statuses.GetValueOrDefault(StatusType.PlasmaBurn, 0))
@@ -625,13 +629,11 @@ internal static class SmartBattleBot
         }
 
         // Solar Flare / Eclipse Polarity Strike: cluster enemies in Solar, any enemy in Umbral.
-        if (HasAnyEffect(cardDef, "eclipse_polarity_strike"))
+        if (CardEffects.HasPolarityStrikeWith<TargetOrLowestHealthSelector>(cardDef))
         {
-            EffectSpec? strikeSpec = FindEffect(cardDef, "eclipse_polarity_strike");
-            int radius = Math.Max(1, strikeSpec?.Radius ?? 1);
             UnitSnapshot eclipseTarget = snap.Flow.Polarity == BattlePolarity.Solar
                 ? enemies
-                    .OrderByDescending(u => enemies.Count(other => u.Position.DistanceTo(other.Position) <= radius))
+                    .OrderByDescending(u => enemies.Count(other => u.Position.DistanceTo(other.Position) <= EclipseStrikeClusterRadius))
                     .ThenBy(u => u.Condition.CurrentHp + u.Condition.Shield)
                     .ThenBy(u => u.Id.Value)
                     .First()
@@ -645,10 +647,9 @@ internal static class SmartBattleBot
         }
 
         // Shockwave Pulse / Knockback Target: prioritize knocking enemies into walls or other enemies!
-        if (HasAnyEffect(cardDef, "knockback_target"))
+        if (CardEffects.FirstAimed<PrimaryTargetSelector, KnockbackAction>(cardDef) is { } knockback)
         {
-            EffectSpec? kbSpec = FindEffect(cardDef, "knockback_target");
-            int pushDistance = Math.Max(1, kbSpec?.Range ?? 2);
+            int pushDistance = Math.Max(1, knockback.Action.Distance);
             UnitSnapshot? commander = allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
             HexCoord awayFrom = commander?.Position ?? HexCoord.FromOffset(0, 3);
 
@@ -664,7 +665,7 @@ internal static class SmartBattleBot
         }
 
         // Gravity Hook: pull high-value backline / ranged enemies forward into melee range.
-        if (HasAnyEffect(cardDef, "pull_enemy_and_expose"))
+        if (CardEffects.Aims<PrimaryTargetSelector, PullAction>(cardDef))
         {
             UnitSnapshot pullTarget = enemies
                 .OrderByDescending(e => e.Position.ToOffset().Col)
@@ -701,7 +702,7 @@ internal static class SmartBattleBot
             return null;
         }
 
-        if (HasAnyEffect(cardDef, "sacrifice_ally_for_burst"))
+        if (CardEffects.Has<SacrificeAction>(cardDef))
         {
             UnitSnapshot? sacrifice = allies
                 .Where(u => u.Profile.UnitClass != UnitClass.Commander)
@@ -720,7 +721,7 @@ internal static class SmartBattleBot
         }
 
         // Promotion orders: target highest-cost living Tier 1 Champion (then Tier 2 Champion, then Swarm).
-        if (HasAnyEffect(cardDef, "promote_and_shield_ally", "promote_target_ally"))
+        if (CardEffects.Has<PromoteAction>(cardDef))
         {
             UnitSnapshot? promoteTarget = allies
                 .Where(u => u.Profile.UnitClass != UnitClass.Commander && u.Profile.UnitClass != UnitClass.Banner)
@@ -743,7 +744,7 @@ internal static class SmartBattleBot
         }
 
         // Conduit Surge: pick ally surrounded by the most mana-using allies.
-        if (HasAnyEffect(cardDef, "gain_conduit") && HasAnyEffect(cardDef, "grant_mana_adjacent_allies"))
+        if (CardEffects.Has<GainConduitStep>(cardDef) && CardEffects.Aims<AdjacentSelector, GrantManaAction>(cardDef))
         {
             UnitSnapshot surgeTarget = allies
                 .OrderByDescending(u => allies.Count(other => other.Id != u.Id && other.Stats.MaxMana > 0 && u.Position.DistanceTo(other.Position) <= 1))
@@ -757,7 +758,7 @@ internal static class SmartBattleBot
         }
 
         // Vector Swap: swap a frontliner/champion with Commander for Shield + ATK + Shift triggers + draw.
-        if (HasAnyEffect(cardDef, "swap_allies_and_buff"))
+        if (CardEffects.Has<SwapAction>(cardDef))
         {
             if (allies.Count < 2)
             {
@@ -800,15 +801,14 @@ internal static class SmartBattleBot
         }
 
         // Kinetic Ram: dash a melee frontliner into the densest enemy cluster!
-        if (HasAnyEffect(cardDef, "dash_and_cleave"))
+        if (CardEffects.First<DashAndCleaveAction>(cardDef) is { } dash)
         {
             if (enemies.Count == 0)
             {
                 return null;
             }
 
-            EffectSpec? dashSpec = FindEffect(cardDef, "dash_and_cleave");
-            int maxSteps = Math.Max(1, dashSpec?.Range ?? 2);
+            int maxSteps = Math.Max(1, dash.DashDistance);
             List<UnitSnapshot> dashPool = allies
                 .Where(u => u.Profile.UnitClass != UnitClass.Banner)
                 .ToList();
@@ -829,14 +829,9 @@ internal static class SmartBattleBot
             return dashTarget.Position;
         }
 
-        bool isHeal = HasAnyEffect(cardDef, "heal_target");
-        bool isCleanse = HasAnyEffect(cardDef, "cleanse_target_ally");
-        bool alsoBuffsOrShields = HasAnyEffect(
-            cardDef,
-            "grant_shield_target",
-            "buff_target_ally_stats",
-            "buff_target_ally_haste",
-            "fill_mana_target_ally");
+        bool isHeal = CardEffects.Aims<PrimaryTargetSelector, HealAction>(cardDef);
+        bool isCleanse = CardEffects.Aims<PrimaryTargetSelector, CleanseAction>(cardDef);
+        bool alsoBuffsOrShields = CardEffects.SupportsTargetAlly(cardDef);
         if (isHeal || isCleanse)
         {
             UnitSnapshot? patient = allies
@@ -859,7 +854,7 @@ internal static class SmartBattleBot
             }
         }
 
-        bool isFillMana = HasAnyEffect(cardDef, "fill_mana_target_ally");
+        bool isFillMana = CardEffects.Has<FillManaAction>(cardDef);
 
         UnitSnapshot? buffTarget = allies
             .Where(u => u.Profile.UnitClass != UnitClass.Banner)
@@ -888,7 +883,7 @@ internal static class SmartBattleBot
     {
         shouldPlay = false;
 
-        if (HasAnyEffect(cardDef, "summon_unit"))
+        if (CardEffects.Has<SummonStep>(cardDef))
         {
             HexCoord frontHex = FindBestDeployHex(session, FrontlineColPreference)
                                 ?? HexCoord.FromOffset(2, 2);
@@ -897,16 +892,15 @@ internal static class SmartBattleBot
         }
 
         // Orbital Impact: pick the hex that maximizes AoE knockback hits + collision damage!
-        if (HasAnyEffect(cardDef, "knockback_adjacent_enemies"))
+        if (CardEffects.FirstAimed<WithinRadiusSelector, KnockbackAction>(cardDef) is { } impact)
         {
             if (enemies.Count == 0)
             {
                 return null;
             }
 
-            EffectSpec? impactSpec = FindEffect(cardDef, "knockback_adjacent_enemies");
-            int impactRadius = Math.Max(1, impactSpec?.Radius ?? 2);
-            int pushDistance = Math.Max(1, impactSpec?.Range ?? 1);
+            int impactRadius = Math.Max(1, impact.Selector.Radius);
+            int pushDistance = Math.Max(1, impact.Action.Distance);
 
             HexCoord bestImpactHex = enemies[0].Position;
             int bestScore = int.MinValue;
@@ -940,8 +934,8 @@ internal static class SmartBattleBot
             return bestImpactHex;
         }
 
-        int radius = GetClusterRadius(cardDef);
-        bool isOffensive = HasAnyEffect(cardDef, "damage_cluster_enemies", "apply_status_cluster_enemies");
+        int radius = CardEffects.AreaRadius(cardDef);
+        bool isOffensive = CardEffects.HitsEnemyArea(cardDef);
 
         if (isOffensive)
         {
@@ -1155,46 +1149,6 @@ internal static class SmartBattleBot
         return null;
     }
 
-    private static EffectSpec? FindEffect(CardDefinition cardDef, string effectKey)
-    {
-        if (cardDef.OrderEffects is null)
-        {
-            return null;
-        }
-
-        for (int i = 0; i < cardDef.OrderEffects.Count; i++)
-        {
-            if (string.Equals(cardDef.OrderEffects[i].EffectKey, effectKey, StringComparison.OrdinalIgnoreCase))
-            {
-                return cardDef.OrderEffects[i];
-            }
-        }
-
-        return null;
-    }
-
-    private static bool HasAnyEffect(CardDefinition cardDef, params string[] effectKeys)
-    {
-        if (cardDef.OrderEffects is null || cardDef.OrderEffects.Count == 0)
-        {
-            return false;
-        }
-
-        for (int i = 0; i < cardDef.OrderEffects.Count; i++)
-        {
-            string key = cardDef.OrderEffects[i].EffectKey;
-            for (int j = 0; j < effectKeys.Length; j++)
-            {
-                if (string.Equals(key, effectKeys[j], StringComparison.OrdinalIgnoreCase))
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
-    }
-
     private static bool ShouldPlaySelfDamageCard(
         BattleSnapshot snap,
         CardSnapshot card,
@@ -1206,49 +1160,11 @@ internal static class SmartBattleBot
             return false;
         }
 
-        int grantedEnergy = GetTotalEffectAmount(cardDef, "grant_energy_player");
+        int grantedEnergy = CardEffects.EnergyGranted(cardDef);
         double energyAfterGain = snap.Resources.Energy + Math.Max(1, grantedEnergy);
         return snap.Deck.Hand.Any(other =>
             other.InstanceId != card.InstanceId &&
             (other.Cost.Energy.IsXCost || other.Cost.Energy.EffectiveCost >= 2 || CanAffordCard(other, energyAfterGain, snap.Resources.Stars)));
-    }
-
-    private static int GetTotalEffectAmount(CardDefinition cardDef, string effectKey)
-    {
-        if (cardDef.OrderEffects is null)
-        {
-            return 0;
-        }
-
-        int total = 0;
-        for (int i = 0; i < cardDef.OrderEffects.Count; i++)
-        {
-            EffectSpec eff = cardDef.OrderEffects[i];
-            if (string.Equals(eff.EffectKey, effectKey, StringComparison.OrdinalIgnoreCase) && eff.Amount > 0)
-            {
-                total += eff.Amount;
-            }
-        }
-
-        return total;
-    }
-
-    private static int GetClusterRadius(CardDefinition cardDef)
-    {
-        if (cardDef.OrderEffects is null)
-        {
-            return 1;
-        }
-
-        for (int i = 0; i < cardDef.OrderEffects.Count; i++)
-        {
-            if (cardDef.OrderEffects[i].Radius > 0)
-            {
-                return cardDef.OrderEffects[i].Radius;
-            }
-        }
-
-        return 1;
     }
 
     private static bool HasNegativeStatus(UnitSnapshot unit)
