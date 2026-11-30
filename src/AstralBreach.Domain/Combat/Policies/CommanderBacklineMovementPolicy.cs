@@ -8,73 +8,70 @@ namespace AstralBreach.Domain.Combat.Policies;
 /// Commanders anchor in the backline while allies survive, kite away from nearby threats,
 /// and cautiously edge into max attack range only when no allied frontline remains.
 /// </summary>
-public sealed class CommanderBacklineMovementPolicy : IMovementPolicy
+public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) : IMovementPolicy
 {
-    public MovementArchetype Archetype => MovementArchetype.Skirmisher;
+    private const int WoundedHpPercent = 60;
+    private const int WoundedDangerRadius = 2;
+    private const int HealthyDangerRadius = 1;
+    private const int MinEdgeDistanceFromEnemies = 2;
 
-    public MovementDecision DecideMove(
-        Unit actor,
-        HexCoord actorPos,
-        Unit target,
-        HexCoord targetPos,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)> enemies,
-        IHexGridReadOnly grid,
-        IHexPathfinder pathfinder,
-        IReadOnlyList<(Unit Unit, HexCoord Pos)>? allies = null)
+    public MovementDecision DecideMove(MovementSituation situation)
     {
-        ArgumentNullException.ThrowIfNull(actor);
-        ArgumentNullException.ThrowIfNull(target);
-        ArgumentNullException.ThrowIfNull(enemies);
-        ArgumentNullException.ThrowIfNull(grid);
-        ArgumentNullException.ThrowIfNull(pathfinder);
+        PositionedUnit actor = situation.Actor;
 
-        if (enemies.Count == 0)
-        {
-            return MovementDecision.Stay;
-        }
-
-        int nearestEnemyDist = enemies.Min(e => actorPos.DistanceTo(e.Pos));
+        int nearestEnemyDist = situation.Enemies.Min(e => actor.Pos.DistanceTo(e.Pos));
 
         // Step 1 — Self-Preservation Kiting (Threatened)
-        int dangerRadius = (actor.CurrentHp * 100 <= actor.Stats.MaxHp * 60) ? 2 : 1;
-        if (nearestEnemyDist <= dangerRadius)
+        bool wounded = actor.Unit.CurrentHp * 100 <= actor.Unit.Stats.MaxHp * WoundedHpPercent;
+        int dangerRadius = wounded ? WoundedDangerRadius : HealthyDangerRadius;
+        if (nearestEnemyDist <= dangerRadius && KiteStep(situation, nearestEnemyDist) is { } kite)
         {
-            var openNeighbors = grid.GetValidNeighbors(actorPos)
-                .Where(h => !grid.IsOccupied(h))
-                .Select(h => (Hex: h, MinDist: enemies.Min(e => h.DistanceTo(e.Pos))))
-                .OrderByDescending(candidate => candidate.MinDist)
-                .ThenByDescending(candidate => actor.Faction == Faction.Player ? -candidate.Hex.ToOffset().Col : candidate.Hex.ToOffset().Col)
-                .ThenBy(candidate => candidate.Hex)
-                .ToList();
-
-            if (openNeighbors.Count > 0 && openNeighbors[0].MinDist > nearestEnemyDist)
-            {
-                return MovementDecision.StepTo(openNeighbors[0].Hex);
-            }
+            return kite;
         }
 
-        // Step 2 — Hold Position When Already In Attack Range
-        if (actorPos.DistanceTo(targetPos) <= actor.Stats.Range)
+        // Step 2 — NEVER Charge Ahead of Surviving Allies / Stay in Backline
+        if (HasAlliedFrontline(situation))
         {
             return MovementDecision.Stay;
         }
 
-        // Step 3 — NEVER Charge Ahead of Surviving Allies / Stay in Backline
-        bool hasAlliedFrontline = allies is { Count: > 0 } &&
-            allies.Any(a => a.Unit.Id != actor.Id && a.Unit.IsAlive && a.Unit.Definition.UnitClass != UnitClass.Banner);
+        // Without a frontline, edge toward the target until some enemy is within our own attack range, then hold.
+        return nearestEnemyDist > actor.Unit.Stats.Range ? EdgeTowardTarget(situation) : MovementDecision.Stay;
+    }
 
-        if (hasAlliedFrontline)
+    private static MovementDecision? KiteStep(MovementSituation situation, int nearestEnemyDist)
+    {
+        PositionedUnit actor = situation.Actor;
+        IHexGridReadOnly grid = situation.Grid;
+
+        var openNeighbors = grid.GetValidNeighbors(actor.Pos)
+            .Where(h => !grid.IsOccupied(h))
+            .Select(h => (Hex: h, MinDist: situation.Enemies.Min(e => h.DistanceTo(e.Pos))))
+            .OrderByDescending(candidate => candidate.MinDist)
+            .ThenByDescending(candidate => actor.Unit.Faction == Faction.Player ? -candidate.Hex.ToOffset().Col : candidate.Hex.ToOffset().Col)
+            .ThenBy(candidate => candidate.Hex)
+            .ToList();
+
+        if (openNeighbors.Count > 0 && openNeighbors[0].MinDist > nearestEnemyDist)
         {
-            return MovementDecision.Stay;
+            return MovementDecision.StepTo(openNeighbors[0].Hex);
         }
 
-        if (nearestEnemyDist > actor.Stats.Range)
+        return null;
+    }
+
+    private static bool HasAlliedFrontline(MovementSituation situation) =>
+        situation.Allies.Any(a => a.Unit.IsAlive && a.Unit.Definition.UnitClass != UnitClass.Banner);
+
+    private MovementDecision EdgeTowardTarget(MovementSituation situation)
+    {
+        PositionedUnit actor = situation.Actor;
+        int range = actor.Unit.Stats.Range;
+
+        HexCoord? next = pathfinder.FindNextStep(situation.Grid, actor.Pos, situation.Target.Pos, range);
+        if (next.HasValue && situation.Enemies.Min(e => next.Value.DistanceTo(e.Pos)) >= Math.Max(MinEdgeDistanceFromEnemies, range))
         {
-            HexCoord? next = pathfinder.FindNextStep(grid, actorPos, targetPos, actor.Stats.Range);
-            if (next.HasValue && enemies.Min(e => next.Value.DistanceTo(e.Pos)) >= Math.Max(2, actor.Stats.Range))
-            {
-                return MovementDecision.StepTo(next.Value);
-            }
+            return MovementDecision.StepTo(next.Value);
         }
 
         return MovementDecision.Stay;
