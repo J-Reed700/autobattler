@@ -34,88 +34,22 @@ public sealed record BreachDepthModifiers(
         ? Presets[depth]
         : throw new ArgumentOutOfRangeException(nameof(depth), depth, $"{depth} is not a breach depth; {PlayedRange}.");
 
+    /// <summary>The standard breach, then each depth as the one before it with the next rule applied.</summary>
     private static ImmutableArray<BreachDepthModifiers> BuildPresets()
     {
-        const string rule1 = "Enemies gain +12% Max HP.";
-        const string rule2 = "Enemies gain +12% Attack Damage.";
-        const string rule3 = "Void Market prices +15%; start with -15 Salvage.";
-        const string rule4 = "Reinforcement waves (Pulse 3+) arrive 1 Pulse sooner.";
-        const string rule5 = "Elites & Bosses gain +15% HP & Attack Speed; Commander -10 Max HP.";
+        ImmutableArray<BreachDepthModifiers>.Builder presets =
+            ImmutableArray.CreateBuilder<BreachDepthModifiers>(MaxBreachDepth - MinBreachDepth + 1);
+        ImmutableArray<string> activeRuleSummaries = [];
+        BreachDepthModifiers preset = BreachDepthRules.Standard;
+        presets.Add(preset);
+        foreach (BreachDepthRule rule in BreachDepthRules.Deeper)
+        {
+            activeRuleSummaries = activeRuleSummaries.Add(rule.Summary);
+            preset = rule.ApplyTo(preset, activeRuleSummaries);
+            presets.Add(preset);
+        }
 
-        return
-        [
-            new BreachDepthModifiers(
-                Depth: 0,
-                Title: "Standard Breach",
-                EnemyHpMultiplier: 1.0,
-                EnemyDamageMultiplier: 1.0,
-                ShopPriceMultiplier: 1.0,
-                StartingSalvageDelta: 0,
-                WavePulseReduction: 0,
-                EliteBossHpBonusMultiplier: 1.0,
-                EliteBossCooldownMultiplier: 1.0,
-                StartingCommanderMaxHpDelta: 0,
-                ActiveRuleSummaries: ["Standard campaign rules across Acts 1–3."]),
-            new BreachDepthModifiers(
-                Depth: 1,
-                Title: "Reinforced Vanguard",
-                EnemyHpMultiplier: 1.12,
-                EnemyDamageMultiplier: 1.0,
-                ShopPriceMultiplier: 1.0,
-                StartingSalvageDelta: 0,
-                WavePulseReduction: 0,
-                EliteBossHpBonusMultiplier: 1.0,
-                EliteBossCooldownMultiplier: 1.0,
-                StartingCommanderMaxHpDelta: 0,
-                ActiveRuleSummaries: [rule1]),
-            new BreachDepthModifiers(
-                Depth: 2,
-                Title: "Hardened Ordnance",
-                EnemyHpMultiplier: 1.12,
-                EnemyDamageMultiplier: 1.12,
-                ShopPriceMultiplier: 1.0,
-                StartingSalvageDelta: 0,
-                WavePulseReduction: 0,
-                EliteBossHpBonusMultiplier: 1.0,
-                EliteBossCooldownMultiplier: 1.0,
-                StartingCommanderMaxHpDelta: 0,
-                ActiveRuleSummaries: [rule1, rule2]),
-            new BreachDepthModifiers(
-                Depth: 3,
-                Title: "Volatile Economy",
-                EnemyHpMultiplier: 1.12,
-                EnemyDamageMultiplier: 1.12,
-                ShopPriceMultiplier: 1.15,
-                StartingSalvageDelta: -15,
-                WavePulseReduction: 0,
-                EliteBossHpBonusMultiplier: 1.0,
-                EliteBossCooldownMultiplier: 1.0,
-                StartingCommanderMaxHpDelta: 0,
-                ActiveRuleSummaries: [rule1, rule2, rule3]),
-            new BreachDepthModifiers(
-                Depth: 4,
-                Title: "Accelerated Waves",
-                EnemyHpMultiplier: 1.12,
-                EnemyDamageMultiplier: 1.12,
-                ShopPriceMultiplier: 1.15,
-                StartingSalvageDelta: -15,
-                WavePulseReduction: 1,
-                EliteBossHpBonusMultiplier: 1.0,
-                EliteBossCooldownMultiplier: 1.0,
-                StartingCommanderMaxHpDelta: 0,
-                ActiveRuleSummaries: [rule1, rule2, rule3, rule4]),
-            new BreachDepthModifiers(
-                Depth: 5,
-                Title: "Astral Singularity",
-                EnemyHpMultiplier: 1.12,
-                EnemyDamageMultiplier: 1.12,
-                ShopPriceMultiplier: 1.15,
-                StartingSalvageDelta: -15,
-                WavePulseReduction: 1,
-                EliteBossHpBonusMultiplier: 1.15,
-                EliteBossCooldownMultiplier: 0.85,
-                StartingCommanderMaxHpDelta: -10,
-                ActiveRuleSummaries: [rule1, rule2, rule3, rule4, rule5])
-        ];
+        // MoveToImmutable throws unless there is exactly one preset per depth from MinBreachDepth to MaxBreachDepth.
+        return presets.MoveToImmutable();
     }
 }
