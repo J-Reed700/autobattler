@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
@@ -174,18 +175,14 @@ public sealed class ExpansionMechanicsTests
             [new EnemySpawnSpec(EnemyDummyDefId, 6, 3)]);
 
         return new BattleAggregate(
-            grid,
-            deck,
-            bus,
-            rng,
-            executor,
-            CreateStatusHandlers(),
-            units,
-            augments,
-            enc,
-            units[CommanderDefId],
-            units[CommanderDefId].BaseStats.MaxHp,
-            relics: relics);
+            new BattleServices(grid, deck, bus, rng, executor, CreateStatusHandlers()),
+            new BattleSetup(
+                enc,
+                new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+                new BattleCommander(units[CommanderDefId], units[CommanderDefId].BaseStats.MaxHp, MaxHpOverride: null, Items: []),
+                relics ?? [],
+                units,
+                augments));
     }
 
     // -------------------------------------------------------------------------

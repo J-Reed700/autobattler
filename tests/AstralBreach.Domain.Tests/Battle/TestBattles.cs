@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
@@ -34,18 +35,14 @@ internal static class TestBattles
             tier);
 
         return new BattleAggregate(
-            new BattlefieldGrid(),
-            new DeckAggregate(deck, rng),
-            new SynchronousDomainEventBus(),
-            rng,
-            new EffectExecutor(),
-            [],
-            units,
-            new Dictionary<AugmentDefId, TriggerDefinition>(),
-            encounter,
-            units[CommanderId],
-            commanderStartingHp: commanderStartingHp,
-            breachDepth: breachDepth);
+            new BattleServices(new BattlefieldGrid(), new DeckAggregate(deck, rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleSetup(
+                encounter,
+                new BattleSector(ActNumber: 1, FloorIndex: 0, breachDepth, SectorModifier.None),
+                new BattleCommander(units[CommanderId], commanderStartingHp, MaxHpOverride: null, Items: []),
+                Relics: [],
+                units,
+                new Dictionary<AugmentDefId, TriggerDefinition>()));
     }
 
     private static UnitDefinition Definition(UnitDefId id, UnitClass unitClass) =>

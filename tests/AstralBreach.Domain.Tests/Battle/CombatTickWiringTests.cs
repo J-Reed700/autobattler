@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -138,17 +139,14 @@ public sealed class CombatTickWiringTests
             enemies.Select(e => new EnemySpawnSpec(EnemyDef, e.Col, e.Row)).ToList(),
             EncounterTier.Skirmish);
         var battle = new BattleAggregate(
-            new BattlefieldGrid(),
-            new DeckAggregate([], rng),
-            new SynchronousDomainEventBus(),
-            rng,
-            new EffectExecutor(),
-            [],
-            units,
-            new Dictionary<AugmentDefId, TriggerDefinition>(),
-            encounter,
-            commander,
-            commanderStartingHp: 100);
+            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleSetup(
+                encounter,
+                new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+                new BattleCommander(commander, StartingHp: 100, MaxHpOverride: null, Items: []),
+                Relics: [],
+                units,
+                new Dictionary<AugmentDefId, TriggerDefinition>()));
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.PlayerCommander.MoveCooldownTicks = 0;

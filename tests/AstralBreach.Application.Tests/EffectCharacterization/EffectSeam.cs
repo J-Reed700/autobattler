@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Policies;
@@ -40,24 +41,20 @@ internal static class EffectSeam
     {
         ArgumentNullException.ThrowIfNull(catalog);
         return new BattleAggregate(
-            grid: new BattlefieldGrid(),
-            deck: deck,
-            eventBus: new SynchronousDomainEventBus(),
-            rng: rng,
-            effectExecutor: NewExecutor(),
-            statusHandlers: [new PlasmaBurnHandler(), new RiftBleedHandler(), new StasisHandler(), new OverloadHandler(), new BlightHandler()],
-            unitCatalog: catalog.Units,
-            augmentCatalog: catalog.Augments,
-            encounter: catalog.GetEncounter(ArenaUnits.EncounterId),
-            commanderDef: catalog.GetUnit(ArenaUnits.Commander),
-            commanderStartingHp: commanderHp,
-            relics: relics,
-            commanderMaxHpOverride: null,
-            commanderItems: commanderItems,
-            breachDepth: 0,
-            actNumber: 1,
-            floorIndex: 0,
-            sectorModifier: SectorModifier.None);
+            new BattleServices(
+                new BattlefieldGrid(),
+                deck,
+                new SynchronousDomainEventBus(),
+                rng,
+                NewExecutor(),
+                [new PlasmaBurnHandler(), new RiftBleedHandler(), new StasisHandler(), new OverloadHandler(), new BlightHandler()]),
+            new BattleSetup(
+                catalog.GetEncounter(ArenaUnits.EncounterId),
+                new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+                new BattleCommander(catalog.GetUnit(ArenaUnits.Commander), commanderHp, MaxHpOverride: null, commanderItems),
+                relics,
+                catalog.Units,
+                catalog.Augments));
     }
 
     /// <summary>Plays a card from the hand through the card play service, as the battle screen and the bot do.</summary>

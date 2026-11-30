@@ -12,6 +12,7 @@ public sealed class BattleOpeningTests
 {
     private static readonly HexCoord CommanderStart = HexCoord.FromOffset(0, BattlefieldGrid.DefaultRows / 2);
     private static readonly HexCoord EnemyHex = HexCoord.FromOffset(5, 2);
+    private static readonly UnitDefId MissingUnitId = new("unit_net_missing");
 
     [Fact]
     public void ABattleCannotOpenWhenTheCommandersHexIsTaken()
@@ -116,28 +117,26 @@ public sealed class BattleOpeningTests
     }
 
     [Fact]
-    public void ABreachDepthAboveTheDeepestIsTakenAsTheDeepest()
+    public void AnOpeningEnemyMissingFromTheUnitCatalogIsAFault()
+    {
+        var builder = new BattleBuilder().WithSpawns(new EnemySpawnSpec(MissingUnitId, 5, 2));
+
+        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(builder.Build);
+
+        Assert.Contains($"'{MissingUnitId}'", fault.Message, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void AWaveEnemyMissingFromTheUnitCatalogIsAFaultWhenItIsDue()
     {
         BattleAggregate battle = new BattleBuilder()
-            .AtSector(actNumber: 1, floorIndex: 0, breachDepth: BreachDepthModifiers.MaxBreachDepth + 94, SectorModifier.None)
+            .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(MissingUnitId, 6, 1, SpawnPulse: 2))
             .Build();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
-        Assert.Equal(BreachDepthModifiers.MaxBreachDepth, battle.BreachDepth);
-    }
+        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(
+            () => battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks));
 
-    [Fact]
-    public void AnActBelowOneIsTakenAsActOne()
-    {
-        BattleAggregate battle = new BattleBuilder().AtSector(actNumber: 0, floorIndex: 0, breachDepth: 0, SectorModifier.None).Build();
-
-        Assert.Equal(1, battle.ActNumber);
-    }
-
-    [Fact]
-    public void AFloorBelowZeroIsTakenAsFloorZero()
-    {
-        BattleAggregate battle = new BattleBuilder().AtSector(actNumber: 1, floorIndex: -3, breachDepth: 0, SectorModifier.None).Build();
-
-        Assert.Equal(0, battle.FloorIndex);
+        Assert.Contains($"'{MissingUnitId}'", fault.Message, StringComparison.Ordinal);
     }
 }

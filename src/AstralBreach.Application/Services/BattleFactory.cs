@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
@@ -9,6 +10,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Application.Services;
@@ -47,24 +49,8 @@ public sealed class BattleFactory
         var effectExecutor = new EffectExecutor();
 
         var battle = new BattleAggregate(
-            grid: grid,
-            deck: new DeckAggregate(BuildCardInstances(config.Deck), rng),
-            eventBus: eventBus,
-            rng: rng,
-            effectExecutor: effectExecutor,
-            statusHandlers: CreateStatusHandlers(),
-            unitCatalog: _catalog.Units,
-            augmentCatalog: _catalog.Augments,
-            encounter: _catalog.GetEncounter(config.Encounter.EncounterId),
-            commanderDef: _catalog.GetUnit(config.Commander.UnitId),
-            commanderStartingHp: config.Commander.CurrentHp,
-            relics: config.RelicIds.Select(_catalog.GetRelic).ToList(),
-            commanderMaxHpOverride: config.Commander.MaxHpOverride,
-            commanderItems: ResolveItems(config.Commander.EquippedItemIds),
-            breachDepth: config.Encounter.BreachDepth,
-            actNumber: config.Encounter.ActNumber,
-            floorIndex: config.Encounter.FloorIndex,
-            sectorModifier: config.Encounter.SectorModifier);
+            new BattleServices(grid, new DeckAggregate(BuildCardInstances(config.Deck), rng), eventBus, rng, effectExecutor, CreateStatusHandlers()),
+            CreateSetup(config));
 
         var targetingResolver = new TargetingPolicyResolver();
         IBattleModeController modeController = CreateModeController(config, effectExecutor, targetingResolver, pathfinder);
@@ -74,6 +60,25 @@ public sealed class BattleFactory
     }
 
     private static BattlefieldGrid CreateGrid() => new();
+
+    private BattleSetup CreateSetup(BattleSetupConfig config) => new(
+        _catalog.GetEncounter(config.Encounter.EncounterId),
+        SectorOf(config.Encounter),
+        new BattleCommander(
+            _catalog.GetUnit(config.Commander.UnitId),
+            config.Commander.CurrentHp,
+            config.Commander.MaxHpOverride,
+            ResolveItems(config.Commander.EquippedItemIds)),
+        config.RelicIds.Select(_catalog.GetRelic).ToList(),
+        _catalog.Units,
+        _catalog.Augments);
+
+    /// <summary>A battle is fought in one of the run's acts, which the sector's scaling is set for.</summary>
+    private static BattleSector SectorOf(BattleEncounterSetup encounter) =>
+        RunActs.IsAct(encounter.ActNumber)
+            ? new BattleSector(encounter.ActNumber, encounter.FloorIndex, encounter.BreachDepth, encounter.SectorModifier)
+            : throw new ArgumentOutOfRangeException(
+                nameof(encounter), encounter.ActNumber, $"{encounter.ActNumber} is not an act; {RunActs.PlayedRange}.");
 
     private List<ItemDefinition> ResolveItems(IReadOnlyList<ItemDefId> itemIds) => itemIds.Select(_catalog.GetItem).ToList();
 
