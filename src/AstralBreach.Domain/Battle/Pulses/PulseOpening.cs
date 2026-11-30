@@ -8,14 +8,15 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Pulses;
 
 /// <summary>
-/// What happens to the units on the board as a pulse opens: the Spire's escalation of the enemy, the player's
+/// What happens to the units on the board as a pulse opens: the Spire's escalation of the enemy, each side's
 /// synergies, and the sector's modifiers.
 /// </summary>
 internal sealed class PulseOpening(
     bool isBossEncounter,
     SectorCombatScaling sectorScaling,
     BattleRoster roster,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
+    FoeReaches reaches,
     UnitEffects effects,
     BattleTimeline timeline)
 {
@@ -26,16 +27,15 @@ internal sealed class PulseOpening(
 
     private const double EscalationPerPulse = 0.15;
 
-    /// <summary>The sector's opening stasis holds the units in the middle columns, where the lines first meet.</summary>
-    private const int FrontlineFirstColumn = 2;
-
-    private const int FrontlineLastColumn = 4;
-
-    /// <summary>Applies the pulse's openings in the name of <paramref name="commanderId"/>.</summary>
+    /// <summary>
+    /// Applies the pulse's openings: the player's synergies in the name of <paramref name="commanderId"/>, the
+    /// enemy's in its leader's.
+    /// </summary>
     public void Apply(UnitId commanderId)
     {
         EscalateEnemies();
-        ApplySynergies(commanderId);
+        ApplySynergies(Faction.Player, commanderId);
+        ApplySynergies(Faction.Enemy, roster.EnemyLeader()?.Id);
         ApplySectorModifiers();
     }
 
@@ -75,19 +75,22 @@ internal sealed class PulseOpening(
         }
     }
 
-    /// <summary>The player's synergies shield the player's units and hold the enemy's in stasis.</summary>
-    private void ApplySynergies(UnitId commanderId)
+    /// <summary>
+    /// A side's synergies shield its units, its Forge units the more, and hold the foes its Chrono synergy reaches in
+    /// stasis.
+    /// </summary>
+    private void ApplySynergies(Faction side, UnitId? sourceId)
     {
-        int teamShield = TraitSynergyService.GetPulseStartTeamShield(synergies.Active);
-        foreach (Unit ally in roster.GetAlive(Faction.Player))
+        TraitSynergies bonuses = synergies.For(side);
+        foreach (Unit ally in roster.GetAlive(side))
         {
-            effects.GrantShield(commanderId, ally.Id, teamShield);
+            int forgeShield = ally.Definition.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
+            effects.GrantShield(sourceId, ally.Id, bonuses.PulseTeamShield + forgeShield);
         }
 
-        int enemyStasis = TraitSynergyService.GetChronoPulseStartEnemyStasis(synergies.Active);
-        foreach (Unit enemy in roster.GetAlive(Faction.Enemy))
+        foreach (Unit foe in reaches.Of(side, bonuses.PulseStasisReach))
         {
-            effects.ApplyStatus(commanderId, enemy.Id, StatusType.Stasis, enemyStasis);
+            effects.ApplyStatus(sourceId, foe.Id, StatusType.Stasis, bonuses.PulseFoeStasis);
         }
     }
 
@@ -104,13 +107,10 @@ internal sealed class PulseOpening(
 
         if (timeline.PulseNumber == 1 && sectorScaling.OpeningFrontlineStasis > 0)
         {
-            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => !unit.IsCommander && IsOnFrontline(unit)))
+            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => !unit.IsCommander && roster.IsOnFrontline(unit)))
             {
                 effects.ApplyStatus(unit.Id, unit.Id, StatusType.Stasis, sectorScaling.OpeningFrontlineStasis);
             }
         }
     }
-
-    private bool IsOnFrontline(Unit unit) =>
-        roster.PositionOf(unit.Id) is HexCoord hex && hex.ToOffset().Col is >= FrontlineFirstColumn and <= FrontlineLastColumn;
 }

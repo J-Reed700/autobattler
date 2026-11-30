@@ -237,6 +237,7 @@
     "id": "enc_elite_iron_phalanx",
     "name": "Iron Phalanx",
     "actNumber": 1,
+    "doctrineId": "doctrine_shield_wall",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -256,7 +257,8 @@
         "unitDefId": "void_inquisitor",
         "col": 6,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "void_assassin",
@@ -282,6 +284,7 @@
     "id": "enc_elite_rift_stalkers",
     "name": "Rift Stalker Hunt",
     "actNumber": 1,
+    "doctrineId": "doctrine_vengeance_protocol",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -295,7 +298,8 @@
         "unitDefId": "void_assassin",
         "col": 5,
         "row": 5,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "rift_hound",
@@ -546,6 +550,7 @@
     "id": "enc_act2_elite_storm_conclave",
     "name": "Storm Conclave",
     "actNumber": 2,
+    "doctrineId": "doctrine_feedback_loop",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -559,7 +564,8 @@
         "unitDefId": "arc_conductor",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "arc_conductor",
@@ -804,6 +810,7 @@
     "id": "enc_act3_elite_eclipse_order",
     "name": "Order of the Eclipse",
     "actNumber": 3,
+    "doctrineId": "doctrine_umbral_mark",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -817,7 +824,8 @@
         "unitDefId": "horizon_wraith",
         "col": 5,
         "row": 0,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "horizon_wraith",
@@ -1035,6 +1043,7 @@
     "id": "enc_elite_void_inquisition",
     "name": "Void Inquisition",
     "actNumber": 1,
+    "doctrineId": "doctrine_field_triage",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1054,7 +1063,8 @@
         "unitDefId": "void_inquisitor",
         "col": 6,
         "row": 4,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "breach_trooper",
@@ -1413,6 +1423,7 @@
     "id": "enc_act2_boss_eclipse_archon",
     "name": "Spire of the Twin-Phase Archon",
     "actNumber": 2,
+    "doctrineId": "doctrine_eclipse_liturgy",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -1432,7 +1443,8 @@
         "unitDefId": "arc_conductor",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "void_assassin",

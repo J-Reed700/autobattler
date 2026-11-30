@@ -19,6 +19,7 @@ internal sealed class SelectorJson
             ["all"] = fields => new AllSelector(Side(fields)),
             ["hexLine"] = fields => new HexLineSelector(Side(fields)),
             ["lowestHealth"] = fields => new LowestHealthSelector(Side(fields)),
+            ["lowestHealthRatio"] = fields => new LowestHealthRatioSelector(Side(fields)),
             ["targetOrLowestHealth"] = fields => new TargetOrLowestHealthSelector(Side(fields)),
             ["targetOrMostStacks"] = fields =>
                 new TargetOrMostStacksSelector(Side(fields), fields.Named<StatusType>("status")),

@@ -137,6 +137,76 @@ internal sealed class ContentChecks
         }
     }
 
+    /// <summary>
+    /// A doctrine carries at least one trigger, and only doctrine triggers. One whose triggers the loader left out,
+    /// as each named nothing, has that defect reported there and not again here.
+    /// </summary>
+    public void DoctrineTriggers(string location, IReadOnlyList<TriggerDefinition> triggers)
+    {
+        if (!LoaderReportedInStepOf(location))
+        {
+            AtLeast(location, triggers.Count, minimum: 1);
+        }
+
+        foreach (TriggerDefinition trigger in triggers.Where(trigger => trigger.Priority != TriggerPriority.Doctrine))
+        {
+            Report(ContentProblemKind.NotADoctrineTrigger, location, trigger.Id.Value);
+        }
+    }
+
+    /// <summary>What the player can be given never names a doctrine trigger: only an encounter's bearer carries one.</summary>
+    public void NotOffered(string location, TriggerDefinition? trigger)
+    {
+        if (trigger?.Priority == TriggerPriority.Doctrine)
+        {
+            Report(ContentProblemKind.DoctrineTriggerOffered, location, trigger.Id.Value);
+        }
+    }
+
+    /// <summary>As <see cref="NotOffered(string, TriggerDefinition?)"/>, for a trigger named by ID; one naming nothing is reported elsewhere.</summary>
+    public void NotOffered(string location, AugmentDefId? id)
+    {
+        if (id is AugmentDefId named && _catalog.Augments.TryGetValue(named, out TriggerDefinition? trigger))
+        {
+            NotOffered(location, trigger);
+        }
+    }
+
+    /// <summary>
+    /// An encounter that names a doctrine marks exactly one spawn its bearer, and one that names none marks none.
+    /// Each surplus or unwanted mark is reported at its spawn.
+    /// </summary>
+    public void DoctrineBearers(string location, EncounterDefinition encounter)
+    {
+        int? bearer = null;
+        for (int i = 0; i < encounter.Spawns.Count; i++)
+        {
+            string at = $"{location}.Spawns[{i}].IsDoctrineBearer";
+            if (!encounter.Spawns[i].IsDoctrineBearer)
+            {
+                continue;
+            }
+
+            if (encounter.DoctrineId is null)
+            {
+                Report(ContentProblemKind.BearerWithoutDoctrine, at, string.Empty);
+            }
+            else if (bearer is int first)
+            {
+                Report(ContentProblemKind.DuplicateDoctrineBearer, at, $"Spawns[{first.ToString(CultureInfo.InvariantCulture)}]");
+            }
+            else
+            {
+                bearer = i;
+            }
+        }
+
+        if (encounter.DoctrineId is DoctrineDefId doctrine && bearer is null)
+        {
+            Report(ContentProblemKind.MissingDoctrineBearer, $"{location}.Spawns", doctrine.Value);
+        }
+    }
+
     public void AtLeast(string location, int count, int minimum)
     {
         if (count < minimum)

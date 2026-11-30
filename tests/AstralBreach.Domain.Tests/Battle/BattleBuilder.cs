@@ -13,8 +13,8 @@ namespace AstralBreach.Domain.Tests.Battle;
 
 /// <summary>
 /// Builds a battle from hand-made definitions. Everything a test does not set keeps the default below: a Commander
-/// against one Champion at (5,2) in a Skirmish, in Act 1 on floor 0 at Breach Depth 0 with no sector modifier, no
-/// relics, items, cards or status handlers, and seed 7. The grid and the bus are exposed so a test can occupy a hex or
+/// against one Champion at (5,2) in a Skirmish with no doctrine, in Act 1 on floor 0 at Breach Depth 0 with no sector
+/// modifier, no relics, items, cards or status handlers, and seed 7. The grid and the bus are exposed so a test can occupy a hex or
 /// record events before the battle opens.
 /// </summary>
 internal sealed class BattleBuilder
@@ -43,6 +43,7 @@ internal sealed class BattleBuilder
     private int? _commanderMaxHp;
     private IReadOnlyList<IStatusEffectHandler> _statusHandlers = [];
     private IRandomNumberGenerator? _rng;
+    private DoctrineDefinition? _doctrine;
 
     public BattlefieldGrid Grid { get; } = new();
 
@@ -126,10 +127,18 @@ internal sealed class BattleBuilder
         return this;
     }
 
+    /// <summary>Has the encounter name <paramref name="doctrine"/>, which the spawn marked its bearer carries.</summary>
+    public BattleBuilder WithDoctrine(DoctrineDefinition doctrine)
+    {
+        _doctrine = doctrine;
+        return this;
+    }
+
     public BattleAggregate Build()
     {
         IRandomNumberGenerator rng = _rng ?? new DeterministicRng(7UL);
-        var encounter = new EncounterDefinition(new EncounterDefId("enc_net"), "Net Encounter", _isBossEncounter, _spawns, _tier);
+        var encounter = new EncounterDefinition(
+            new EncounterDefId("enc_net"), "Net Encounter", _isBossEncounter, _spawns, _tier, DoctrineId: _doctrine?.Id);
         return new BattleAggregate(
             new BattleServices(Grid, new DeckAggregate(_cards, rng), Bus, rng, new EffectExecutor(), _statusHandlers),
             new BattleSetup(
@@ -138,6 +147,7 @@ internal sealed class BattleBuilder
                 new BattleCommander(_units[CommanderId], _commanderHp, _commanderMaxHp, _commanderItems),
                 _relics,
                 _units,
-                _augments));
+                _augments,
+                _doctrine));
     }
 }

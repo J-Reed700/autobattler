@@ -27,6 +27,7 @@ internal sealed class CatalogWithout : IContentCatalog
         AnomalyEvents = Drop(inner.AnomalyEvents, missingIds, id => id.Value);
         Items = Drop(inner.Items, missingIds, id => id.Value);
         Cosmetics = Drop(inner.Cosmetics, missingIds, id => id.Value);
+        Doctrines = Drop(inner.Doctrines, missingIds, id => id.Value);
 
         Dictionary<CommanderDefId, CommanderDefinition> commanders = Drop(inner.Commanders, missingIds, id => id.Value);
         foreach (CommanderDefinition replacement in replacedCommanders)
@@ -47,6 +48,7 @@ internal sealed class CatalogWithout : IContentCatalog
     public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; }
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; }
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; }
+    public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines { get; }
 
     public UnitDefinition GetUnit(UnitDefId id) => Find(Units, id, "unit", id.Value);
 
@@ -67,6 +69,8 @@ internal sealed class CatalogWithout : IContentCatalog
     public ItemDefinition GetItem(ItemDefId id) => Find(Items, id, "item", id.Value);
 
     public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => Find(Cosmetics, id, "cosmetic", id.Value);
+
+    public DoctrineDefinition GetDoctrine(DoctrineDefId id) => Find(Doctrines, id, "doctrine", id.Value);
 
     private static Dictionary<TKey, TValue> Drop<TKey, TValue>(
         IReadOnlyDictionary<TKey, TValue> source,

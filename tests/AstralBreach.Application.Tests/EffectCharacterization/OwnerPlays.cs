@@ -102,7 +102,8 @@ internal sealed class OwnerPlays
         }
     }
 
-    // A relic's listener comes with the battle; an innate one with its unit; an augment through attaching it.
+    // A relic's listener comes with the battle; an innate one with its unit; a doctrine's or an augment's through
+    // attaching it, which registers a doctrine's trigger to its bearer as the bearer's arrival does.
     private static Unit? Attach(ArenaRoster arena, TriggerHome home, AugmentDefId trigger)
     {
         if (home.Relic.HasValue)
@@ -115,10 +116,17 @@ internal sealed class OwnerPlays
             return Summon(arena, unit, home.Faction);
         }
 
-        // An item's trigger rides on the commander who carries the item. Any other augment goes on the caster, or
-        // on the commander in a layout where the commander stands alone.
-        Unit bearer = home.OnCommander || arena.Caster is null ? arena.Commander : arena.Caster;
-        arena.Battle.AttachAugment(bearer.Id, trigger);
+        // An item's trigger rides on the commander who carries the item, and a doctrine's on the enemy caster, its
+        // bearer; a layout without one has no bearer. Any other augment goes on the caster, or on the commander in a
+        // layout where the commander stands alone.
+        Unit? bearer = home.Faction == Faction.Enemy ? arena.CasterEnemy
+            : home.OnCommander || arena.Caster is null ? arena.Commander
+            : arena.Caster;
+        if (bearer is not null)
+        {
+            arena.Battle.AttachAugment(bearer.Id, trigger);
+        }
+
         return bearer;
     }
 

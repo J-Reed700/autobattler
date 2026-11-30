@@ -12,7 +12,9 @@ namespace AstralBreach.Application.Validation;
 /// for every kind of effect part, every trigger listens for a real event kind, every ID reference resolves, and
 /// every list holds what its owner needs to work. A definition that holds another definition rather than its ID,
 /// such as a unit's innate triggers, had that reference resolved by the loader, which reports one that names
-/// nothing. All problems come back in one report so a single failed start lists everything that needs fixing.
+/// nothing. Doctrine triggers stay with doctrines: each encounter's doctrine has its one bearer, and nothing the
+/// player can be given names a doctrine trigger. All problems come back in one report so a single failed start lists
+/// everything that needs fixing.
 /// </summary>
 public sealed class ContentValidator
 {
@@ -67,6 +69,8 @@ public sealed class ContentValidator
         CheckCommanders(catalog, checks);
         CheckGrantedAugments(catalog, checks);
         CheckAnomalyEvents(catalog, checks);
+        CheckDoctrines(catalog, checks);
+        CheckRelics(catalog, checks);
         return checks.ToReport();
     }
 
@@ -82,6 +86,7 @@ public sealed class ContentValidator
         checks.KeysMatchIds(nameof(catalog.AnomalyEvents), catalog.AnomalyEvents, d => d.Id);
         checks.KeysMatchIds(nameof(catalog.Items), catalog.Items, d => d.Id);
         checks.KeysMatchIds(nameof(catalog.Cosmetics), catalog.Cosmetics, d => d.Id);
+        checks.KeysMatchIds(nameof(catalog.Doctrines), catalog.Doctrines, d => d.Id);
     }
 
     private static void CheckAugments(IContentCatalog catalog, ContentChecks checks)
@@ -109,6 +114,11 @@ public sealed class ContentValidator
             }
 
             checks.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId, catalog.Augments);
+            checks.NotOffered($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId);
+            foreach (TriggerDefinition innate in unit.InnateTriggers)
+            {
+                checks.NotOffered($"{at}.InnateTriggerIds", innate);
+            }
         }
     }
 
@@ -142,6 +152,8 @@ public sealed class ContentValidator
                 checks.OptionalReference(augmentAt, card.AugmentDefId, catalog.Augments);
             }
 
+            checks.NotOffered(augmentAt, card.AugmentDefId);
+
             checks.OrderEffects($"{at}.OrderEffects", card);
         }
     }
@@ -153,6 +165,8 @@ public sealed class ContentValidator
             string at = checks.Owner(nameof(catalog.Encounters), encounter.Id.Value);
             checks.InRange($"{at}.ActNumber", RunActs.IsAct(encounter.ActNumber), encounter.ActNumber);
             checks.AtLeast($"{at}.Spawns", encounter.Spawns.Count, LeastSpawns);
+            checks.OptionalReference($"{at}.DoctrineId", encounter.DoctrineId, catalog.Doctrines);
+            checks.DoctrineBearers(at, encounter);
             for (int i = 0; i < encounter.Spawns.Count; i++)
             {
                 EnemySpawnSpec spawn = encounter.Spawns[i];
@@ -187,12 +201,14 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.Enchantments), enchantment.Id.Value);
             checks.OptionalReference($"{at}.GrantedAugmentId", enchantment.GrantedAugmentId, catalog.Augments);
+            checks.NotOffered($"{at}.GrantedAugmentId", enchantment.GrantedAugmentId);
         }
 
         foreach (ItemDefinition item in Ordered(catalog.Items.Values, i => i.Id.Value))
         {
             string at = checks.Owner(nameof(catalog.Items), item.Id.Value);
             checks.OptionalReference($"{at}.GrantedAugmentId", item.GrantedAugmentId, catalog.Augments);
+            checks.NotOffered($"{at}.GrantedAugmentId", item.GrantedAugmentId);
         }
     }
 
@@ -202,6 +218,24 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.AnomalyEvents), anomalyEvent.Id.Value);
             checks.AtLeast($"{at}.Choices", anomalyEvent.Choices.Count, LeastEventChoices);
+        }
+    }
+
+    private static void CheckDoctrines(IContentCatalog catalog, ContentChecks checks)
+    {
+        foreach (DoctrineDefinition doctrine in Ordered(catalog.Doctrines.Values, d => d.Id.Value))
+        {
+            string at = checks.Owner(nameof(catalog.Doctrines), doctrine.Id.Value);
+            checks.DoctrineTriggers($"{at}.TriggerIds", doctrine.Triggers);
+        }
+    }
+
+    // A relic's trigger stands for the player the whole battle, so it must not be a doctrine's.
+    private static void CheckRelics(IContentCatalog catalog, ContentChecks checks)
+    {
+        foreach (RelicDefinition relic in Ordered(catalog.Relics.Values, r => r.Id.Value))
+        {
+            checks.NotOffered($"{checks.Owner(nameof(catalog.Relics), relic.Id.Value)}.TriggerId", relic.Trigger);
         }
     }
 

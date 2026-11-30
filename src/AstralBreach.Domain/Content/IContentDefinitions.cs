@@ -19,4 +19,5 @@ public interface IContentDefinitions
     IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; }
     IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; }
     IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; }
+    IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines { get; }
 }

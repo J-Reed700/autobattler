@@ -57,9 +57,7 @@ internal sealed class BattleSnapshotBuilder
                 MaxHp: _battle.PlayerCommander.Stats.MaxHp,
                 StepAvailable: _battle.CommanderStepAvailable),
             Deck: BuildDeck(),
-            Battlefield: new BattlefieldSnapshot(
-                Units: _battle.GetAliveUnits().OrderBy(u => u.Id).Select(BuildUnit).ToList(),
-                ActiveTraits: BuildActiveTraits()),
+            Battlefield: BuildBattlefield(),
             Forecast: new EnemyForecastSnapshot(
                 EnemyIntents: BuildEnemyIntents(),
                 UpcomingBreaches: BuildUpcomingBreaches(),
@@ -67,13 +65,23 @@ internal sealed class BattleSnapshotBuilder
                 CurrentWave: _battle.CurrentWave,
                 NextWavePulse: _battle.NextWavePulse,
                 NextWaveCount: _battle.NextWaveCount),
-            Encounter: new EncounterSnapshot(
-                Name: _battle.Encounter.Name,
-                Tier: _battle.Encounter.Tier,
-                IsBossEncounter: _battle.Encounter.IsBossEncounter,
-                SectorModifier: _battle.SectorModifier,
-                EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyHpMultiplier - 1.0) * 100.0),
-                EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyDamageMultiplier - 1.0) * 100.0)));
+            Encounter: BuildEncounter());
+
+    private BattlefieldSnapshot BuildBattlefield() =>
+        new(
+            Units: _battle.GetAliveUnits().OrderBy(u => u.Id).Select(BuildUnit).ToList(),
+            ActiveTraits: BuildActiveTraits(Faction.Player),
+            EnemyActiveTraits: BuildActiveTraits(Faction.Enemy));
+
+    private EncounterSnapshot BuildEncounter() =>
+        new(
+            Name: _battle.Encounter.Name,
+            Tier: _battle.Encounter.Tier,
+            IsBossEncounter: _battle.Encounter.IsBossEncounter,
+            SectorModifier: _battle.SectorModifier,
+            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyHpMultiplier - 1.0) * 100.0),
+            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyDamageMultiplier - 1.0) * 100.0),
+            Doctrine: BuildDoctrine());
 
     private DeckSnapshot BuildDeck() =>
         new(
@@ -165,8 +173,8 @@ internal sealed class BattleSnapshotBuilder
                 s.SpawnPulse))
             .ToList();
 
-    private List<TraitSynergySnapshot> BuildActiveTraits() =>
-        _battle.ActivePlayerTraits
+    private List<TraitSynergySnapshot> BuildActiveTraits(Faction side) =>
+        _battle.SynergiesOf(side).Active
             .Select(t => new TraitSynergySnapshot(
                 t.Trait,
                 t.UniqueUnitCount,
@@ -174,6 +182,15 @@ internal sealed class BattleSnapshotBuilder
                 t.NextThreshold,
                 t.ActiveBonusSummary))
             .ToList();
+
+    private DoctrineSnapshot? BuildDoctrine() =>
+        _battle.Doctrine is DoctrineDefinition doctrine
+            ? new DoctrineSnapshot(
+                doctrine.Name,
+                doctrine.Description,
+                _battle.DoctrineBearerId,
+                IsInForce: _battle.DoctrineBearerId is UnitId bearer && _battle.GetUnit(bearer) is { IsAlive: true })
+            : null;
 
     private List<EnemyIntentSnapshot> BuildEnemyIntents()
     {

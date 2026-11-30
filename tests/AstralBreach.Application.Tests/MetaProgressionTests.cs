@@ -225,10 +225,10 @@ public sealed class MetaProgressionTests
         Assert.Equal(0, repository.SaveCount);
     }
 
-    /// <summary>Vaelis's Tactical Clash run from the run golden master, which wins all three acts.</summary>
+    /// <summary>A Vaelis Tactical Clash run on the run golden master's seed, at another rotation, which wins all three acts.</summary>
     private static RunSession PlayWonRun()
     {
-        RunSession session = PlayToTheEnd(BattleModeKind.TacticalClash, 0x5EED1001UL, rotationOffset: 6, breachDepth: 0);
+        RunSession session = PlayToTheEnd(BattleModeKind.TacticalClash, 0x5EED1001UL, rotationOffset: 1, breachDepth: 0);
         Assert.Equal(RunPhase.Victory, session.GetSnapshot().Phase);
         return session;
     }

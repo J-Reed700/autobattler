@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
@@ -12,12 +11,12 @@ public sealed class ForgeArmamentTests
 {
     private static readonly AugmentDefId PlainId = new("aug_net_plain");
 
-    /// <summary>The armament is the player's synergy, so an augment fitted to an enemy brings that enemy no shield.</summary>
+    /// <summary>An enemy reads only its own side's Forge, which shields no armament, so the player's Forge squad brings it none.</summary>
     [Fact]
     public void AnAugmentFittedToAnEnemyBringsItNoArmament()
     {
         BattleAggregate battle = BesideAForgeSquad();
-        Assert.True(TraitSynergyService.GetForgeArmamentShield(battle.ActivePlayerTraits) > 0);
+        Assert.True(battle.SynergiesOf(Faction.Player).ForgeArmamentShield > 0);
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
         Assert.True(battle.AttachAugment(enemy.Id, PlainId));

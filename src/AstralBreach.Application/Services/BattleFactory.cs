@@ -61,17 +61,22 @@ public sealed class BattleFactory
 
     private static BattlefieldGrid CreateGrid() => new();
 
-    private BattleSetup CreateSetup(BattleSetupConfig config) => new(
-        _catalog.GetEncounter(config.Encounter.EncounterId),
-        SectorOf(config.Encounter),
-        new BattleCommander(
-            _catalog.GetUnit(config.Commander.UnitId),
-            config.Commander.CurrentHp,
-            config.Commander.MaxHpOverride,
-            ResolveItems(config.Commander.EquippedItemIds)),
-        config.RelicIds.Select(_catalog.GetRelic).ToList(),
-        _catalog.Units,
-        _catalog.Augments);
+    private BattleSetup CreateSetup(BattleSetupConfig config)
+    {
+        EncounterDefinition encounter = _catalog.GetEncounter(config.Encounter.EncounterId);
+        return new(
+            encounter,
+            SectorOf(config.Encounter),
+            new BattleCommander(
+                _catalog.GetUnit(config.Commander.UnitId),
+                config.Commander.CurrentHp,
+                config.Commander.MaxHpOverride,
+                ResolveItems(config.Commander.EquippedItemIds)),
+            config.RelicIds.Select(_catalog.GetRelic).ToList(),
+            _catalog.Units,
+            _catalog.Augments,
+            encounter.DoctrineId is DoctrineDefId doctrine ? _catalog.GetDoctrine(doctrine) : null);
+    }
 
     /// <summary>A battle is fought in one of the run's acts, which the sector's scaling is set for.</summary>
     private static BattleSector SectorOf(BattleEncounterSetup encounter) =>

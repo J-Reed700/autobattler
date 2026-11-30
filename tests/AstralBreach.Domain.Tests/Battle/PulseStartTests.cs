@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
@@ -60,7 +59,7 @@ public sealed class PulseStartTests
             .Build();
         Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
         int stars = battle.Stars;
-        int pulseStars = TraitSynergyService.GetForgePulseStars(battle.ActivePlayerTraits);
+        int pulseStars = battle.SynergiesOf(Faction.Player).ForgePulseStars;
         Assert.True(pulseStars > 0);
 
         battle.EnterRealtimeMode();

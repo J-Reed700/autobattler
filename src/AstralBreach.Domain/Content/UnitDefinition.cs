@@ -40,4 +40,8 @@ public sealed record UnitDefinition(
     int CommandPhaseEnergyBonus = 0,
     AugmentDefId? Tier2UnlockTriggerId = null,
     string? Tier2BonusSummary = null,
-    string? Tier3BonusSummary = null);
+    string? Tier3BonusSummary = null)
+{
+    /// <summary>Whether the unit carries <paramref name="trait"/>.</summary>
+    public bool HasTrait(UnitTrait trait) => Traits is not null && Traits.Contains(trait);
+}

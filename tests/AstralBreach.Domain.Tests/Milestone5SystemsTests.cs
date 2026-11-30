@@ -866,14 +866,14 @@ public sealed class Milestone5SystemsTests
         var vaelis = new Unit(new UnitId(3), vaelisDef, Faction.Player);
 
         // Two identical Aegis Bulwark units => count 1, NOT 2 (Tier 0).
-        IReadOnlyList<ActiveTraitSynergy> duplicateOnly = TraitSynergyService.ComputeActiveTraits([bulwark1, bulwark2]);
+        IReadOnlyList<ActiveTraitSynergy> duplicateOnly = TraitSynergyService.ComputeActiveTraits(Faction.Player, [bulwark1, bulwark2]);
         ActiveTraitSynergy aegisDup = Assert.Single(duplicateOnly, t => t.Trait == UnitTrait.Aegis);
         Assert.Equal(1, aegisDup.UniqueUnitCount);
         Assert.Equal(0, aegisDup.ActiveTier);
         Assert.Equal(0, TraitSynergyService.GetTier(duplicateOnly, UnitTrait.Aegis));
 
         // Commander Vaelis + Aegis Bulwark (+ duplicate) => count 2, Aegis Tier 1!
-        IReadOnlyList<ActiveTraitSynergy> withVaelis = TraitSynergyService.ComputeActiveTraits([vaelis, bulwark1, bulwark2]);
+        IReadOnlyList<ActiveTraitSynergy> withVaelis = TraitSynergyService.ComputeActiveTraits(Faction.Player, [vaelis, bulwark1, bulwark2]);
         ActiveTraitSynergy aegisActive = Assert.Single(withVaelis, t => t.Trait == UnitTrait.Aegis);
         Assert.Equal(2, aegisActive.UniqueUnitCount);
         Assert.Equal(1, aegisActive.ActiveTier);
@@ -896,7 +896,7 @@ public sealed class Milestone5SystemsTests
         battle.BeginCommandPhase();
 
         // Before deploying Bulwark: Aegis Tier 0 (only Commander Vaelis) -> 20 Shield grants 20.
-        Assert.Equal(0, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Aegis));
+        Assert.Equal(0, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Aegis));
         int shieldBefore = battle.GrantShield(battle.PlayerCommanderId, battle.PlayerCommanderId, 20);
         Assert.Equal(20, shieldBefore);
 
@@ -904,7 +904,7 @@ public sealed class Milestone5SystemsTests
         var cardPlay = new CardPlayService(new EffectExecutor());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(1, 2));
         Assert.True(deployed.Succeeded);
-        Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Aegis));
+        Assert.Equal(1, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Aegis));
 
         int shieldWithTier1 = battle.GrantShield(battle.PlayerCommanderId, deployed.AffectedUnitId!.Value, 20);
         Assert.Equal(25, shieldWithTier1);
@@ -940,8 +940,8 @@ public sealed class Milestone5SystemsTests
         UnitId u1 = cardPlay.PlayCard(battle, cardOne.Id, HexCoord.FromOffset(1, 2)).AffectedUnitId!.Value;
         UnitId u2 = cardPlay.PlayCard(battle, cardTwo.Id, HexCoord.FromOffset(1, 3)).AffectedUnitId!.Value;
 
-        Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Chrono));
-        Assert.Equal(1.15, TraitSynergyService.GetHasteMultiplier(battle.ActivePlayerTraits), precision: 6);
+        Assert.Equal(1, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Chrono));
+        Assert.Equal(1.15, battle.SynergiesOf(Faction.Player).HasteMultiplier, precision: 6);
 
         // Keep Commander out of attack range so only chrono units attack.
         Unit attacker = battle.GetUnit(u1)!;
@@ -995,8 +995,8 @@ public sealed class Milestone5SystemsTests
         cardPlay.PlayCard(battle, battle.Deck.Hand.First(c => c.Definition.Id == c1.Id).Id, HexCoord.FromOffset(1, 2));
         cardPlay.PlayCard(battle, battle.Deck.Hand.First(c => c.Definition.Id == c2.Id).Id, HexCoord.FromOffset(1, 3));
 
-        Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Blight));
-        Assert.Equal(3, TraitSynergyService.GetBlightDotPerStack(battle.ActivePlayerTraits));
+        Assert.Equal(1, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Blight));
+        Assert.Equal(3, battle.SynergiesOf(Faction.Player).BlightDotPerStack);
 
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         battle.ApplyStatus(battle.PlayerCommanderId, enemy.Id, StatusType.Blight, 4);
@@ -1062,8 +1062,8 @@ public sealed class Milestone5SystemsTests
             disposableAllies.Add(cardPlay.PlayCard(battle, allyCard.Id, slots[i]).AffectedUnitId!.Value);
         }
 
-        Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Swarm));
-        Assert.Equal(2, TraitSynergyService.GetSwarmDeathDroneCapPerPulse(battle.ActivePlayerTraits));
+        Assert.Equal(1, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Swarm));
+        Assert.Equal(2, battle.SynergiesOf(Faction.Player).SwarmDeathSummonsPerPulse);
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "doctrine_shield_wall",
+    "name": "Shield Wall",
+    "description": "The phalanx locks shields: at the start of each Clash Pulse, every enemy gains Shield. Kill the bearer to break the wall.",
+    "triggerIds": [
+      "doctrine_shield_wall_pulse"
+    ]
+  },
+  {
+    "id": "doctrine_vengeance_protocol",
+    "name": "Vengeance Protocol",
+    "description": "Each fallen stalker drives the pack faster: when an enemy falls, the survivors gain Haste for the rest of the battle.",
+    "triggerIds": [
+      "doctrine_vengeance_protocol_fall"
+    ]
+  },
+  {
+    "id": "doctrine_field_triage",
+    "name": "Field Triage",
+    "description": "The inquisition tends its wounded: whenever an enemy casts an ability, the most hurt enemy heals.",
+    "triggerIds": [
+      "doctrine_field_triage_cast"
+    ]
+  },
+  {
+    "id": "doctrine_feedback_loop",
+    "name": "Feedback Loop",
+    "description": "The conductor drinks the storm: every hit it takes gives it Mana, so a wounded conductor casts sooner.",
+    "triggerIds": [
+      "doctrine_feedback_loop_hit"
+    ]
+  },
+  {
+    "id": "doctrine_eclipse_liturgy",
+    "name": "Eclipse Liturgy",
+    "description": "The archon's choir answers the tide: whenever the polarity shifts, the most hurt enemy gains Shield.",
+    "triggerIds": [
+      "doctrine_eclipse_liturgy_shift"
+    ]
+  },
+  {
+    "id": "doctrine_umbral_mark",
+    "name": "Umbral Mark",
+    "description": "The order's champion marks its prey: each of its attacks inflicts Rift Bleed on its target.",
+    "triggerIds": [
+      "doctrine_umbral_mark_attack"
+    ]
+  }
+]

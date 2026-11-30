@@ -6,7 +6,7 @@ namespace AstralBreach.Application.Tests.EffectCharacterization;
 
 /// <summary>
 /// The only harness code that reads how content defines triggers: the event each one waits for, whose acts it
-/// answers, and the relics, units and items that carry it. With <see cref="EffectSeam"/>, it is all a rewrite of
+/// answers, and the relics, units, items and doctrines that carry it. With <see cref="EffectSeam"/>, it is all a rewrite of
 /// the effect and trigger model adapts; the arena, the plays and the golden stay as they are.
 /// </summary>
 internal static class TriggerSeam
@@ -42,6 +42,13 @@ internal static class TriggerSeam
     {
         ArgumentNullException.ThrowIfNull(content);
         return content.Items.Values.Select(item => item.GrantedAugmentId).OfType<AugmentDefId>();
+    }
+
+    /// <summary>The triggers that doctrines attach to the enemy that bears them.</summary>
+    public static IEnumerable<AugmentDefId> DoctrineTriggers(IContentCatalog content)
+    {
+        ArgumentNullException.ThrowIfNull(content);
+        return content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).Select(trigger => trigger.Id);
     }
 
     // A passive trigger names no event. Content names events as the battle's events do, in any case.

@@ -3,7 +3,6 @@ using AstralBreach.Domain.Battle.Polarity;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Pulses;
@@ -17,7 +16,7 @@ internal sealed class PulseStart(
     IReadOnlyList<IPulseAllowance> allowances,
     PolarityTide tide,
     CommandEconomy economy,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     EnemyWaves waves,
     PulseOpening opening,
     BattleTimeline timeline)
@@ -54,6 +53,6 @@ internal sealed class PulseStart(
         }
     }
 
-    /// <summary>The Forge synergy grants Stars as a pulse starts: none below its first tier.</summary>
-    private void GrantForgeStars() => economy.AddStars(TraitSynergyService.GetForgePulseStars(synergies.Active));
+    /// <summary>The player's Forge synergy grants Stars as a pulse starts: none below its first tier.</summary>
+    private void GrantForgeStars() => economy.AddStars(synergies.For(Faction.Player).ForgePulseStars);
 }

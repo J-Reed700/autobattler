@@ -2,7 +2,6 @@ using AstralBreach.Domain.Battle.Augments;
 using AstralBreach.Domain.Battle.Deployment;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
@@ -19,7 +18,7 @@ internal sealed class ForgeConstructs(
     PlayerDeployZone zone,
     UnitSpawner spawner,
     UnitEffects effects,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     UnitPromotions promotions)
 {
     public const int ReforgesPerPromotion = 2;
@@ -34,7 +33,7 @@ internal sealed class ForgeConstructs(
             .Where(unit => unit.Definition.Id == constructDefId)
             .OrderBy(unit => unit.Id)
             .FirstOrDefault();
-        int shield = Math.Max(0, shieldBonus) + TraitSynergyService.GetForgeArmamentShield(synergies.Active);
+        int shield = Math.Max(0, shieldBonus) + synergies.For(Faction.Player).ForgeArmamentShield;
         if (existing is null)
         {
             return Build(constructDefId, shield, commanderId);

@@ -66,12 +66,7 @@ public sealed class CombatTickService : ICombatTickService
 
             if (unit.EffectiveManaRegen > 0.0)
             {
-                double manaRegen = unit.EffectiveManaRegen;
-                if (unit.Faction == Faction.Player)
-                {
-                    manaRegen *= TraitSynergyService.GetManaRegenMultiplier(battle.ActivePlayerTraits);
-                }
-
+                double manaRegen = unit.EffectiveManaRegen * battle.SynergiesOf(unit.Faction).ManaRegenMultiplier;
                 battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
             }
 
@@ -93,19 +88,8 @@ public sealed class CombatTickService : ICombatTickService
 
         if (tick % BattleAggregate.TicksPerSecond == 0)
         {
-            int blightDot = TraitSynergyService.GetBlightDotPerStack(battle.ActivePlayerTraits);
-            if (blightDot > 0)
-            {
-                foreach (Unit enemy in battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
-                {
-                    int stacks = enemy.Statuses.GetStacks(StatusType.Blight);
-                    if (stacks > 0)
-                    {
-                        battle.DealDamage(sourceId: null, enemy.Id, stacks * blightDot, DamageType.Flux, isAbilityDamage: false);
-                        enemy.Statuses.ConsumeStacks(StatusType.Blight, 1);
-                    }
-                }
-            }
+            BurnBlight(battle, Faction.Enemy);
+            BurnBlight(battle, Faction.Player);
         }
 
         battle.EventBus.Flush();
@@ -219,19 +203,17 @@ public sealed class CombatTickService : ICombatTickService
 
     private static void ExecuteBasicAttack(BattleAggregate battle, Unit attacker, Unit target)
     {
+        TraitSynergies synergies = battle.SynergiesOf(attacker.Faction);
         int attackDamage = attacker.EffectiveAttack;
-        if (attacker.Faction == Faction.Player && HasTrait(attacker, UnitTrait.Swarm))
+        if (attacker.Definition.HasTrait(UnitTrait.Swarm))
         {
-            attackDamage += TraitSynergyService.GetSwarmAttackBonus(battle.ActivePlayerTraits);
+            attackDamage += synergies.SwarmAttackBonus;
         }
 
-        if (attacker.Faction == Faction.Player && attacker.Tier >= 2)
+        double forgeMult = synergies.ForgeOffenseFor(attacker);
+        if (forgeMult > 1.0)
         {
-            double forgeMult = TraitSynergyService.GetForgeTier2OffenseMultiplier(battle.ActivePlayerTraits);
-            if (forgeMult > 1.0)
-            {
-                attackDamage = (int)Math.Round(attackDamage * forgeMult);
-            }
+            attackDamage = (int)Math.Round(attackDamage * forgeMult);
         }
 
         var dmg = battle.DealDamage(
@@ -242,12 +224,7 @@ public sealed class CombatTickService : ICombatTickService
             isAbilityDamage: false,
             allowCrit: true);
 
-        double haste = attacker.EffectiveHaste;
-        if (attacker.Faction == Faction.Player)
-        {
-            haste *= TraitSynergyService.GetHasteMultiplier(battle.ActivePlayerTraits);
-        }
-
+        double haste = attacker.EffectiveHaste * synergies.HasteMultiplier;
         double ticksPerAttack = BattleAggregate.TicksPerSecond / Math.Max(0.1, haste);
         attacker.AttackCooldownTicks = ticksPerAttack;
 
@@ -262,6 +239,29 @@ public sealed class CombatTickService : ICombatTickService
             target.Id,
             dmg.FinalAmount,
             dmg.WasCritical));
+    }
+
+    /// <summary>
+    /// Once a second, each of <paramref name="burning"/>'s units with Blight takes the opposing side's Blight synergy
+    /// damage per stack and sheds a stack; a side without the synergy burns nothing.
+    /// </summary>
+    private static void BurnBlight(BattleAggregate battle, Faction burning)
+    {
+        int blightDot = battle.SynergiesOf(burning.Opposing()).BlightDotPerStack;
+        if (blightDot <= 0)
+        {
+            return;
+        }
+
+        foreach (Unit unit in battle.GetAliveUnits(burning).OrderBy(u => u.Id))
+        {
+            int stacks = unit.Statuses.GetStacks(StatusType.Blight);
+            if (stacks > 0)
+            {
+                battle.DealDamage(sourceId: null, unit.Id, stacks * blightDot, DamageType.Flux, isAbilityDamage: false);
+                unit.Statuses.ConsumeStacks(StatusType.Blight, 1);
+            }
+        }
     }
 
     private static MovementSituation MovementSituationFor(
@@ -282,23 +282,4 @@ public sealed class CombatTickService : ICombatTickService
             .Where(pair => pair.Pos.HasValue)
             .Select(pair => new PositionedUnit(pair.Unit, pair.Pos!.Value))
             .ToList();
-
-    private static bool HasTrait(Unit unit, UnitTrait trait)
-    {
-        IReadOnlyList<UnitTrait>? traits = unit.Definition.Traits;
-        if (traits is null)
-        {
-            return false;
-        }
-
-        for (int i = 0; i < traits.Count; i++)
-        {
-            if (traits[i] == trait)
-            {
-                return true;
-            }
-        }
-
-        return false;
-    }
 }

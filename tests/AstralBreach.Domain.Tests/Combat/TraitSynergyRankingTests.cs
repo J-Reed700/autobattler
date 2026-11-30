@@ -16,7 +16,7 @@ public sealed class TraitSynergyRankingTests
     [Fact]
     public void SynergiesAreRankedByTierThenUniqueUnitsThenTrait()
     {
-        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(
+        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(Faction.Player,
         [
             .. Carrying(5, UnitTrait.Flux),
             .. Carrying(4, UnitTrait.Aegis),
@@ -43,7 +43,7 @@ public sealed class TraitSynergyRankingTests
     [Fact]
     public void EachSynergyCarriesTheBonusTextOfItsTier()
     {
-        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(
+        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(Faction.Player,
             [.. Carrying(4, UnitTrait.Flux), .. Carrying(2, UnitTrait.Aegis), .. Carrying(1, UnitTrait.Reaper)]);
 
         Assert.Equal(
@@ -62,7 +62,7 @@ public sealed class TraitSynergyRankingTests
         var fallen = new Unit(new UnitId(_nextUnitId++), Definition(UnitTrait.Aegis), Faction.Player);
         fallen.ApplyDamage(fallen.CurrentHp * 10, DamageType.True);
 
-        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(
+        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(Faction.Player,
         [
             new Unit(new UnitId(_nextUnitId++), aegis, Faction.Player),
             new Unit(new UnitId(_nextUnitId++), aegis, Faction.Player),
