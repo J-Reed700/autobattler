@@ -64,23 +64,23 @@ public sealed class BaselineRatchetTests
     {
         Assert.Equal("MethodLength | src/X/S.cs | S.Long(0) | 61", BaselineEntry.Format(LongMethod(61)));
         Assert.Equal(
-            "LayerIo | src/X/S.cs | System.IO",
-            BaselineEntry.Format(new Violation(RuleNames.LayerIo, FilePath, "System.IO", "detail", Line: 3)));
+            "ClientDependency | src/X/S.cs | AstralBreach.Domain.Run",
+            BaselineEntry.Format(new Violation(RuleNames.ClientDependency, FilePath, "AstralBreach.Domain.Run", "detail", Line: 3)));
     }
 
     [Theory]
     [InlineData("MethodLength | src/X/S.cs | S.Long(0) | 60")]
     [InlineData("FileLength | src/X/S.cs | (file) | 0")]
-    [InlineData("LayerIo | src/X/S.cs | System.IO")]
+    [InlineData("ClientDependency | src/X/S.cs | AstralBreach.Domain.Run")]
     public void WellFormedEntriesAreAccepted(string line) => Assert.True(BaselineEntry.Parse(line).IsWellFormed);
 
     [Theory]
-    [InlineData("LayerIo | src/X/S.cs | System.IO | 3")]
+    [InlineData("ClientDependency | src/X/S.cs | AstralBreach.Domain.Run | 3")]
     [InlineData("MethodLength | src/X/S.cs | S.Long(0)")]
     [InlineData("MethodLength | src/X/S.cs | S.Long(0) | -1")]
     [InlineData("MethodLength | src/X/S.cs | S.Long(0) | sixty")]
     [InlineData("MethodLength | src/X/S.cs | S.Long(0) | 60 | 2")]
     [InlineData("Unknown | src/X/S.cs | S.Long(0)")]
-    [InlineData("LayerIo | src/X/S.cs")]
+    [InlineData("ClientDependency | src/X/S.cs")]
     public void MalformedEntriesAreRejected(string line) => Assert.False(BaselineEntry.Parse(line).IsWellFormed);
 }

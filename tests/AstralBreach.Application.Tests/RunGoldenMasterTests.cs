@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -38,6 +39,6 @@ public sealed class RunGoldenMasterTests
             }
         }
 
-        GoldenFile.AssertMatches("runs", lines);
+        GoldenFile.AssertMatches("AstralBreach.Application.Tests", "runs", lines);
     }
 }

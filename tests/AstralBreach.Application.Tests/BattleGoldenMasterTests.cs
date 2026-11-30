@@ -4,6 +4,7 @@ using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -36,7 +37,7 @@ public sealed class BattleGoldenMasterTests
             }
         }
 
-        GoldenFile.AssertMatches($"battles-{mode}", lines);
+        GoldenFile.AssertMatches("AstralBreach.Application.Tests", $"battles-{mode}", lines);
     }
 
     private static BattleSetupConfig Setup(

@@ -29,7 +29,7 @@ public sealed class RuleTests
             ("src/AstralBreach.Client/B.cs", "using R = AstralBreach.Domain.Run.RunAggregate;\nnamespace AstralBreach.Client;\npublic class B { }"),
             ("src/AstralBreach.Client/C.cs", "namespace AstralBreach.Client;\npublic class C { global::AstralBreach.Domain.Run.RunAggregate? _r; }"),
             ("src/AstralBreach.Client/D.cs", "namespace AstralBreach.Client;\npublic class D { Domain.Run.RunAggregate? _r; }"),
-            ("src/AstralBreach.Client/E.cs", "using AstralBreach.Infrastructure.Catalogs;\nusing AstralBreach.Domain.Primitives;\nnamespace AstralBreach.Client;\npublic class E { }"),
+            ("src/AstralBreach.Client/E.cs", "using AstralBreach.Infrastructure.Catalogs;\nusing AstralBreach.Domain.Primitives;\nusing AstralBreach.Audio.Cues;\nnamespace AstralBreach.Client;\npublic class E { }"),
             ("src/AstralBreach.Client/Scenes/UI/GameApp.cs", "using AstralBreach.Infrastructure.Catalogs;\nnamespace AstralBreach.Client.Scenes.UI;\npublic class GameApp { }"),
             ("src/AstralBreach.Client/F.cs", "namespace AstralBreach.Client;\npublic class F { void M() { var s = \"AstralBreach.Domain.Run.RunAggregate\"; Run.Start(); } }"),
         ]);
@@ -42,26 +42,6 @@ public sealed class RuleTests
                 "ClientDependency | src/AstralBreach.Client/E.cs | AstralBreach.Infrastructure.Catalogs",
             ],
             Keys(LayerRules.ClientDependency(tree)));
-    }
-
-    [Fact]
-    public void LayerIoCatchesGodotAndSystemIoDirectivesAndQualifiedNames()
-    {
-        var tree = SourceTree.FromSources(
-        [
-            ("src/AstralBreach.Domain/A.cs", "using Godot;\nnamespace AstralBreach.Domain;\npublic class A { }"),
-            ("src/AstralBreach.Domain/B.cs", "using static System.IO.File;\nnamespace AstralBreach.Domain;\npublic class B { string M() => ReadAllText(\"x\"); }"),
-            ("src/AstralBreach.Application/C.cs", "namespace AstralBreach.Application;\npublic class C { void M() { System.IO.Directory.CreateDirectory(\"x\"); } }"),
-            ("src/AstralBreach.Domain/D.cs", "namespace AstralBreach.Domain;\npublic class D { public string Path { get; } = \"\"; int M() => this.Path.Length + other.File; }"),
-            ("src/AstralBreach.Infrastructure/E.cs", "namespace AstralBreach.Infrastructure;\npublic class E { string M() => File.ReadAllText(\"x\"); }"),
-        ]);
-        Assert.Equal(
-            [
-                "LayerIo | src/AstralBreach.Application/C.cs | System.IO",
-                "LayerIo | src/AstralBreach.Domain/A.cs | Godot",
-                "LayerIo | src/AstralBreach.Domain/B.cs | System.IO",
-            ],
-            Keys(LayerRules.LayerIo(tree)));
     }
 
     [Fact]

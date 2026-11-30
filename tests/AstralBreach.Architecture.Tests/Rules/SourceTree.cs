@@ -14,6 +14,7 @@ internal sealed class SourceTree
 {
     public const string DomainRoot = "src/AstralBreach.Domain/";
     public const string ApplicationRoot = "src/AstralBreach.Application/";
+    public const string AudioRoot = "src/AstralBreach.Audio/";
     public const string ClientRoot = "src/AstralBreach.Client/";
     public const string CompositionRoot = "src/AstralBreach.Client/Scenes/UI/GameApp.cs";
     public const string TestsRoot = "tests/";
@@ -60,20 +61,6 @@ internal sealed class SourceTree
     /// <summary>Builds a tree from in-memory files (used by the rule unit tests).</summary>
     public static SourceTree FromSources(IEnumerable<(string Path, string Text)> sources) =>
         new([.. sources.Select(s => CSharpFileParser.Parse(s.Path, s.Text))]);
-
-    /// <summary>The repository root: the nearest ancestor of the test binaries that contains AstralBreach.slnx.</summary>
-    public static string FindRepositoryRoot()
-    {
-        for (DirectoryInfo? dir = new(AppContext.BaseDirectory); dir is not null; dir = dir.Parent)
-        {
-            if (File.Exists(Path.Combine(dir.FullName, "AstralBreach.slnx")))
-            {
-                return dir.FullName;
-            }
-        }
-
-        throw new InvalidOperationException($"No AstralBreach.slnx above '{AppContext.BaseDirectory}'.");
-    }
 
     private static IEnumerable<string> EnumerateSources(string directory)
     {

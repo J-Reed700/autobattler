@@ -3,7 +3,11 @@ using AstralBreach.Architecture.Tests.Scanning.Model;
 
 namespace AstralBreach.Architecture.Tests.Rules;
 
-/// <summary>Layer boundaries checked from source text: Domain/Application purity and Client references.</summary>
+/// <summary>
+/// The Client's references, checked from source text: only the composition root may reference Infrastructure, and a
+/// built assembly does not record which file a reference came from. The pure layers are checked in their built
+/// assemblies instead (<see cref="PureLayerAssemblyTests"/>).
+/// </summary>
 internal static class LayerRules
 {
     private static readonly ImmutableArray<string> ClientAllowed =
@@ -12,42 +16,14 @@ internal static class LayerRules
         "AstralBreach.Domain.Primitives",
         "AstralBreach.Domain.Content",
         "AstralBreach.Domain.Events",
+        "AstralBreach.Audio",
         "AstralBreach.Client",
     ];
 
     private const string Infrastructure = "AstralBreach.Infrastructure";
 
     /// <summary>
-    /// Domain and Application must not reference Godot or System.IO through using directives or qualified
-    /// names. Unqualified System.IO types are not looked for: both projects remove the implicit
-    /// <c>System.IO</c> (and <c>System.Net.Http</c>) global using in their csproj, so such a name only
-    /// compiles with a using directive, which this rule sees.
-    /// </summary>
-    public static IEnumerable<Violation> LayerIo(SourceTree tree)
-    {
-        ArgumentNullException.ThrowIfNull(tree);
-        IEnumerable<ParsedSourceFile> files = tree.FilesUnder(SourceTree.DomainRoot).Concat(tree.FilesUnder(SourceTree.ApplicationRoot));
-        foreach (ParsedSourceFile file in files)
-        {
-            var found = new SortedDictionary<string, int>(StringComparer.Ordinal);
-            foreach ((string name, int line) in ReferencedNames(file))
-            {
-                string? forbidden = ForbiddenIoNamespace(name);
-                if (forbidden is not null)
-                {
-                    found.TryAdd(forbidden, line);
-                }
-            }
-
-            foreach ((string what, int line) in found)
-            {
-                yield return new Violation(RuleNames.LayerIo, file.RelativePath, what, $"{what} referenced from a pure layer", line);
-            }
-        }
-    }
-
-    /// <summary>
-    /// The Client may reference the Application layer, the published-language Domain namespaces and itself;
+    /// The Client may reference the Application layer, the published-language Domain namespaces, Audio and itself;
     /// <c>AstralBreach.Infrastructure</c> only from the composition root. Using directives (including
     /// <c>global</c>, <c>static</c> and aliases) and dotted names in code (absolute, <c>global::</c>, or
     /// partially qualified such as <c>Domain.Run.RunAggregate</c>) are checked. One violation per file and
@@ -59,27 +35,38 @@ internal static class LayerRules
         foreach (ParsedSourceFile file in tree.FilesUnder(SourceTree.ClientRoot))
         {
             bool isCompositionRoot = string.Equals(file.RelativePath, SourceTree.CompositionRoot, StringComparison.Ordinal);
-            string fileNamespace = file.Namespaces.FirstOrDefault() ?? string.Empty;
             var found = new SortedDictionary<string, int>(StringComparer.Ordinal);
-            foreach (UsingDirective directive in file.Usings)
+            foreach ((string target, int line) in ResolvedReferences(tree, file))
             {
-                string target = tree.Namespaces.ResolveAbsolute(directive.Target) ?? directive.Target;
-                AddIfForbidden(found, target, directive.Line, isCompositionRoot);
-            }
-
-            foreach (QualifiedReference reference in file.QualifiedReferences)
-            {
-                string? target = tree.Namespaces.ResolveInCode(reference.Name, fileNamespace) ??
-                                 UndeclaredAstralBreachNamespace(reference.Name);
-                if (target is not null)
-                {
-                    AddIfForbidden(found, target, reference.Line, isCompositionRoot);
-                }
+                AddIfForbidden(found, target, line, isCompositionRoot);
             }
 
             foreach ((string ns, int line) in found)
             {
                 yield return new Violation(RuleNames.ClientDependency, file.RelativePath, ns, $"Client references {ns}", line);
+            }
+        }
+    }
+
+    /// <summary>
+    /// The namespaces <paramref name="file"/> names: each using directive's target (resolved to the longest
+    /// declared namespace it starts with) and each dotted name in code that resolves to a namespace.
+    /// </summary>
+    private static IEnumerable<(string Target, int Line)> ResolvedReferences(SourceTree tree, ParsedSourceFile file)
+    {
+        string fileNamespace = file.Namespaces.FirstOrDefault() ?? string.Empty;
+        foreach (UsingDirective directive in file.Usings)
+        {
+            yield return (tree.Namespaces.ResolveAbsolute(directive.Target) ?? directive.Target, directive.Line);
+        }
+
+        foreach (QualifiedReference reference in file.QualifiedReferences)
+        {
+            string? target = tree.Namespaces.ResolveInCode(reference.Name, fileNamespace) ??
+                             UndeclaredAstralBreachNamespace(reference.Name);
+            if (target is not null)
+            {
+                yield return (target, reference.Line);
             }
         }
     }
@@ -106,18 +93,5 @@ internal static class LayerRules
 
         string[] segments = name.Split('.');
         return string.Join('.', segments.Take(Math.Min(3, segments.Length)));
-    }
-
-    private static IEnumerable<(string Name, int Line)> ReferencedNames(ParsedSourceFile file) =>
-        file.Usings.Select(u => (u.Target, u.Line)).Concat(file.QualifiedReferences.Select(r => (r.Name, r.Line)));
-
-    private static string? ForbiddenIoNamespace(string name)
-    {
-        if (NamespaceIndex.IsSameOrChild(name, "Godot"))
-        {
-            return "Godot";
-        }
-
-        return NamespaceIndex.IsSameOrChild(name, "System.IO") ? "System.IO" : null;
     }
 }

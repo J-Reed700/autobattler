@@ -6,26 +6,27 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
 ## 1. Layers
 
 ```
-            ┌──────────────────────────────────────────┐
-            │ Client (Godot)  — presentation only       │
-            └───────┬───────────────────────┬──────────┘
+            ┌──────────────────────────────────────────┐      ┌────────────────┐
+            │ Client (Godot)  — presentation only      ├─────►│     Audio      │  sound synthesis, BCL only
+            └───────┬───────────────────────┬──────────┘ uses └────────────────┘
                     │ uses                  │ composition root only
             ┌───────▼────────┐      ┌───────▼────────┐
             │  Application   │◄─────┤ Infrastructure │  implements Application ports
             └───────┬────────┘      └───────┬────────┘
                     │ uses                  │
             ┌───────▼───────────────────────▼────────┐
-            │  Domain  — pure, deterministic C#       │
-            └─────────────────────────────────────────┘
+            │  Domain  — pure, deterministic C#      │
+            └────────────────────────────────────────┘
 ```
 
 | Layer | Owns | Must never |
 |---|---|---|
-| **Domain** | Game rules: battle simulation, run progression, content model | Reference Godot, files, clocks, `System.Random`, UI text |
-| **Application** | Use cases (`RunSession`, `BattleSession`), commands, snapshots, ports | Reference Godot or the file system; expose aggregates |
+| **Domain** | Game rules: battle simulation, run progression, content model | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; use clocks, `System.Random` or UI text |
+| **Application** | Use cases (`RunSession`, `BattleSession`), commands, snapshots, ports | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; expose aggregates |
 | **Infrastructure** | JSON content loading, persistence (implements ports) | Contain game rules |
-| **Client** | Rendering, input, audio, screen flow | Contain game rules; touch aggregates; reference Infrastructure outside the composition root |
-| **Tools / Tests** | Balance runner, test suites | — (may reference any layer) |
+| **Audio** | Sound-effect synthesis: DSP primitives, one recipe per cue, the cue table; renders 16-bit PCM bytes plus their format | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; reference any package or any other layer (the BCL only) |
+| **Client** | Rendering, input, audio playback, screen flow | Contain game rules; touch aggregates; reference Infrastructure outside the composition root |
+| **Tools / Tests** | Balance runner, test suites, shared test support | — (may reference any layer; only test projects may use `AstralBreach.TestSupport` or xunit) |
 
 ### 1.1 Published language
 
@@ -37,8 +38,15 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `EffectSpec`), and the Breach Depth difficulty presets |
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
-- The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces and its own code.
-  `GameApp` (the composition root) may additionally reference `AstralBreach.Infrastructure.*`.
+- The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`
+  and its own code. `GameApp` (the composition root) may additionally reference `AstralBreach.Infrastructure.*`.
+- **Audio** references only the BCL and its own namespaces: no type from `Godot`, `System.IO` or `System.Net`, no
+  native call, no game layer. Its built assembly references only `System.Runtime`, `System.Collections`,
+  `System.Collections.Immutable` and `System.Memory`, and its project file declares no project, package or framework
+  reference. It hands the Client PCM bytes and their format, which the Client wraps in Godot streams. Every
+  playback decision (muting, headless, starting and a failed start, cooldown, voice, volume, pitch, override paths,
+  stream layout) lives in `Client/Presentation/Audio` in code that needs no running engine, and is tested by
+  `AstralBreach.Client.Tests`; `SfxManager` and the Godot-facing classes there only apply those decisions.
 - The **Application public API** (public members of public types) may expose only Application types,
   published-language types and BCL types. Sessions never expose `RunAggregate`, `BattleAggregate`,
   mode controllers, grids, RNGs or event buses.
@@ -109,7 +117,8 @@ shrink is locked in by regenerating the baseline. New code must not add entries.
 | Cyclomatic complexity per method | ≤ 15 |
 | Parameters per method, constructor or record | ≤ 7 (group related values into a record) |
 | Static mutable state | none: no non-readonly static fields, no static events, no static readonly arrays or mutable collections (use `ImmutableArray`, `Frozen*` or `IReadOnly*` types) |
-| Domain/Application I/O | no `Godot`, no `System.IO` |
+| Domain/Application/Audio assemblies, types and native calls | checked in each built assembly's metadata, in every configuration it is built in, whatever brought a reference in (a global using, a root build file, a package, a fully qualified name). Each references exactly the assemblies on its allowlist: Domain `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and, of `System.Runtime.InteropServices`, only `CollectionsMarshal` (which the compiler calls to fill collection expressions); Application the same without `System.Runtime.InteropServices`, plus `AstralBreach.Domain`; Audio `System.Runtime`, `System.Collections`, `System.Collections.Immutable` and `System.Memory`. No type from `Godot`, `System.IO` or `System.Net`, or a namespace inside one, and neither `System.Runtime.ProfileOptimization` nor `System.Resources.ResourceManager`, which write or read files by path. No native call that leaves a mark in metadata: no P/Invoke (`DllImport` or `LibraryImport`), no reference to `System.Runtime.InteropServices.Marshal` or `.NativeLibrary` or to any type in `System.Reflection.Emit`, no `[ComImport]` type, and not compiled with unsafe code allowed (`AllowUnsafeBlocks`). Not seen: what is reached by reflection, which leaves only references to reflection types in `System.Runtime` (`Type.GetType("System.IO.File")` and an invoke, or `NativeLibrary` found by its name). The rule checks assemblies and the types listed here, not every member of an allowed assembly that can reach outside the process |
+| Audio project file | `src/AstralBreach.Audio/AstralBreach.Audio.csproj` holds only an allowlist of elements (the plain SDK; target framework, exactly `net11.0`; nullable; implicit usings; `Using`), so it declares no project, package or framework reference and no import itself. The test reads that one file, not the root build files that also apply to the project |
 
 Rules the tests can't measure, which reviewers enforce:
 
@@ -139,15 +148,59 @@ $DOTNET build src/AstralBreach.Client/AstralBreach.Client.csproj          # clie
 $DOTNET build tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj
 $DOTNET test tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj
 $DOTNET test tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj
-$DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj
-$DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that uses no Godot types
+for c in Debug Release ExportDebug ExportRelease; do                      # architecture tests, once per configuration
+  $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c $c
+done
+$DOTNET test tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj
+$DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that needs no running engine
+$DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
 tools/smoke.sh                                                            # headless end-to-end client run
+tools/sfx-golden.sh                                                       # Godot bakes and plays every cue as the sound golden records
 ```
 
+- **Architecture tests in every configuration.** The rules that read built assemblies (the pure layers, test
+  support) see only what one configuration compiled, so code under `#if DEBUG`, `#if RELEASE` or
+  `#if EXPORTRELEASE`, or a reference or item a build file adds for some configurations, is checked only in those.
+  The architecture tests therefore run once in each configuration the projects are built in: Debug (editor play,
+  and `dotnet test` with no `-c`), Release, ExportDebug and ExportRelease (Godot's exported games).
 - **Golden master.** The battle and run characterization traces in the Application tests must stay
   byte-identical through refactors. An intentional behavior change gets its own commit that updates the
   golden files and explains why.
+- **Sound golden.** `tests/AstralBreach.Audio.Tests/Golden/sfx-cues.golden.txt` records every cue's PCM bytes
+  (SHA-256), sample count, format, volume and cooldown. The Audio tests are its only writer: a deliberate
+  change to a sound updates it in the same commit. `tools/sfx-golden.sh` bakes every cue inside Godot,
+  through the stream path the game plays, and must agree with it line for line; it never writes the file.
+  The same run (`Diagnostics/SfxEngineCheck`) plays every cue through a real `SfxManager` with a fixed pitch
+  seed and clock and checks the voices (their number, each planned voice's stream, volume and pitch, reuse of
+  an idle voice, muting). It plays through a manager started as the game starts it, checking the cooldown on
+  the system clock and that each pitch stays inside its cue's jitter, and through one started by the game's
+  `SfxPlayback.Start` with a bake that throws a `NotSupportedException`: the bake must be attempted once, leave
+  no voice behind, and be logged as the run's only `ERROR`. It also loads override stand-ins (an `.ogg` and a
+  `.wav` for one cue, a lone `.wav` for another) through Godot's `ResourceLoader` from a resource pack it writes
+  to a temporary folder and mounts, so nothing is written into the project; the stand-ins are ready-made
+  resources, so Godot's audio importers are not checked. Not run there: `SfxManager`'s parameterless constructor
+  (the check names a stand-in display that can play), the argument guards, an override that exists but fails to
+  load, and a stream for a cue the bank never resolved.
+- **Updating a golden.** Every golden goes through `GoldenFile`: a mismatch writes `*.actual.txt` next to
+  the golden (git-ignored) for diffing, and rerunning the test project with `ASTRAL_UPDATE_GOLDEN=1`
+  rewrites the golden. Only exactly `1` updates; any other value, or none, compares (`GoldenFolder.ModeFrom`,
+  tested). Review the diff before committing it.
+- **Test support.** `tests/AstralBreach.TestSupport` is a plain library for helpers the test projects share:
+  `GoldenFile` (over `GoldenFolder`) and `RepositoryRoot`, the one place a test finds the checkout.
+  `AstralBreach.TestSupport.Tests` tests it. It is not a test project: its own project file names no
+  `Microsoft.NET.Test.Sdk` and sets `IsTestProject` to false. Only test projects may use it or xunit: no assembly
+  built from `src/` or `tools/`, nor any assembly one of them references, may reference `AstralBreach.TestSupport`
+  or an `xunit` assembly or define a type in the `AstralBreach.TestSupport` namespace. The projects checked must
+  match the project files under `src/` and `tools/`, compared by name, and each must be a C# project. The check
+  loads each referenced assembly as the architecture test project resolves it, so a package version that differs
+  between projects is not seen. Nor is a reference nothing uses (the build still copies the library beside the
+  assembly), test code copied in as text under another namespace, or an assembly loaded by path at run time.
 - Build the test projects individually. The `.slnx` includes the Godot client.
+- `AstralBreach.Architecture.Tests` runs with no coverage collector. It switches off `Microsoft.CodeCoverage`, the
+  "Code Coverage" collector that `Microsoft.NET.Test.Sdk` brings in, and does not reference coverlet, the "XPlat
+  Code Coverage" one. It reads the metadata of the assemblies it references, and a collector rewrites those copies
+  with references of its own. Asked for either collector, a run reports that it found none and runs the tests
+  uninstrumented.
 
 ## 5. Working conventions
 

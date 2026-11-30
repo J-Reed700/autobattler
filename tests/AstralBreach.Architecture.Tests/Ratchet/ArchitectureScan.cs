@@ -1,11 +1,12 @@
 using AstralBreach.Architecture.Tests.Rules;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Architecture.Tests.Ratchet;
 
 /// <summary>
 /// One full evaluation of every rule against the repository plus the baseline it is judged by. Built once
-/// per test run (see <see cref="ArchitectureScanFixture"/>). When <see cref="BaselineFile.UpdateRequested"/>
-/// the baseline is rewritten from the current violations before it is read back.
+/// per test run (see <see cref="ArchitectureScanFixture"/>). When <see cref="BaselineFile.Mode"/> is
+/// <see cref="GoldenMode.Update"/> the baseline is rewritten from the current violations before it is read back.
 /// </summary>
 internal sealed class ArchitectureScan
 {
@@ -43,7 +44,7 @@ internal sealed class ArchitectureScan
     {
         SourceTree tree = SourceTree.Load(repositoryRoot);
         List<Violation> violations = [.. Evaluate(tree), .. ApplicationApiRule.Check(ApplicationApiRule.LoadApplicationAssembly())];
-        if (BaselineFile.UpdateRequested)
+        if (BaselineFile.Mode == GoldenMode.Update)
         {
             BaselineFile.Write(repositoryRoot, violations.Select(BaselineEntry.Format));
         }
@@ -59,7 +60,6 @@ internal sealed class ArchitectureScan
             .Concat(MemberRules.Complexity(tree))
             .Concat(MemberRules.ParameterCount(tree))
             .Concat(MemberRules.StaticMutableState(tree))
-            .Concat(LayerRules.LayerIo(tree))
             .Concat(LayerRules.ClientDependency(tree))
             .Concat(CycleRules.DomainNamespaceCycles(tree))
             .Concat(DomainModuleRules.DomainModuleOrder(tree));
