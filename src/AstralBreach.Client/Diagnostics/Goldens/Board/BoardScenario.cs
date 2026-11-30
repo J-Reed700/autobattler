@@ -20,5 +20,10 @@ internal sealed class BoardScenario
             .Concat(new BoardThemes(_stage).Play())
             .Concat(new BoardPulses(_stage).Play())
             .Concat(new BoardSecondBoard(_stage).Play())
-            .Concat(new BoardSacrifice(_stage).Play());
+            .Concat(new BoardSacrifice(_stage).Play())
+            .Concat(new BoardCosmetics(_stage).Play())
+            .Concat(new BoardRimColors(_stage).Play())
+            .Concat(new BoardStandeeChanges(_stage).Play())
+            .Concat(new BoardStandeeMoves(_stage).Play())
+            .Concat(new BoardCloseCalls(_stage).Play());
 }

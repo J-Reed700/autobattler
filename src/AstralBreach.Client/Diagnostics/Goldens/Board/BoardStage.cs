@@ -78,6 +78,13 @@ internal sealed class BoardStage
         ApplyInteraction();
     }
 
+    /// <summary>Binds a snapshot the scenario made with a reset, the way the refresh that starts a battle binds a real one.</summary>
+    public void BindAfresh(BattleSnapshot snapshot)
+    {
+        Board.BindSession(Session, snapshot, resetActors: true);
+        ApplyInteraction();
+    }
+
     /// <summary>Binds a snapshot the scenario made and shows events it made, the way a refresh shows real ones.</summary>
     public void Show(BattleSnapshot snapshot, IReadOnlyList<IDomainEvent> events)
     {

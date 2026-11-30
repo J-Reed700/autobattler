@@ -1,0 +1,49 @@
+using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Client.Diagnostics.Goldens.Board;
+
+/// <summary>
+/// Stands units the scenario made on a battle's open hexes, in the board's hex order, so the board shows units the
+/// battle never fields. Units given the same first id stand where the last ones did and keep their standees.
+/// </summary>
+internal sealed class BoardGallery
+{
+    private const int CurrentHp = 60;
+    private const int MaxMana = 40;
+    private const double Mana = 20.0;
+    private const int Attack = 10;
+
+    private readonly BattleSnapshot _battle;
+    private readonly List<HexCoord> _open;
+
+    public BoardGallery(BattleSnapshot battle)
+    {
+        _battle = battle;
+        _open = [.. BattleFactory.Board.Hexes.Where(hex => BoardHexes.IsEmpty(battle, hex))];
+    }
+
+    /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>.</summary>
+    /// <exception cref="InvalidOperationException">The battle has too few open hexes, so the scenario lost its way.</exception>
+    public BattleSnapshot With(int firstId, IReadOnlyList<BoardGalleryUnit> units)
+    {
+        if (units.Count > _open.Count)
+        {
+            throw new InvalidOperationException($"The board has {_open.Count} open hexes for {units.Count} gallery units.");
+        }
+
+        IEnumerable<UnitSnapshot> made = units.Select((unit, i) => Snapshot(new UnitId(firstId + i), _open[i], unit));
+        return _battle with { Battlefield = _battle.Battlefield with { Units = [.. _battle.Battlefield.Units, .. made] } };
+    }
+
+    private static UnitSnapshot Snapshot(UnitId id, HexCoord hex, BoardGalleryUnit unit) =>
+        new(
+            id,
+            unit.Faction,
+            hex,
+            new UnitProfileSnapshot(new UnitDefId(unit.DefId), unit.DefId, unit.Class, MovementArchetype.Vanguard, TargetingPriority.Nearest, unit.Traits, unit.IsHero),
+            new UnitConditionSnapshot(CurrentHp, unit.Shield, Mana, IsFrozen: false, unit.Statuses, CanReposition: false),
+            new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0),
+            new UnitLoadoutSnapshot(unit.Tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: []));
+}
