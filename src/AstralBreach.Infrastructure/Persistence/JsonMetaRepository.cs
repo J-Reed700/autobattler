@@ -1,5 +1,7 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Persistence.MetaSaves;
 
 namespace AstralBreach.Infrastructure.Persistence;
@@ -22,8 +24,9 @@ public sealed class JsonMetaRepository : IMetaRepository
         _file = new VersionedSaveFile(metaFilePath, CurrentSchemaVersion);
     }
 
-    public SaveLoadResult<MetaProfile> Load()
+    public SaveLoadResult<MetaProfile> Load(IContentDefinitions content)
     {
+        ArgumentNullException.ThrowIfNull(content);
         SaveLoadResult<MetaSaveEnvelope> read = _file.Read<MetaSaveEnvelope>();
         if (!read.IsLoaded)
         {
@@ -32,11 +35,23 @@ public sealed class JsonMetaRepository : IMetaRepository
 
         try
         {
-            return SaveLoadResult.Loaded(read.Value.Profile.ToDomain());
+            return SaveLoadResult.Loaded(read.Value.Profile.ToDomain(content));
         }
         catch (InvalidDataException ex)
         {
             return SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Corrupt, ex.Message);
+        }
+        catch (InvalidIdException ex)
+        {
+            return SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Corrupt, ex.Message);
+        }
+        catch (UnreachableStateException ex)
+        {
+            return SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Corrupt, ex.Message);
+        }
+        catch (UnknownContentException ex)
+        {
+            return SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Incompatible, ex.Message);
         }
     }
 
@@ -45,6 +60,4 @@ public sealed class JsonMetaRepository : IMetaRepository
         ArgumentNullException.ThrowIfNull(profile);
         _file.Write(new MetaSaveEnvelope { SchemaVersion = CurrentSchemaVersion, Profile = MetaProfileDto.FromDomain(profile) });
     }
-
-    public void PreserveUnreadableSave() => _file.MoveAside();
 }

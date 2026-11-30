@@ -10,8 +10,8 @@ namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 
 /// <summary>
 /// Plays runs step by step with the golden master's <see cref="RunPolicy"/> and keeps a save of every state
-/// that covers something no earlier save did (see <see cref="SaveCoverage"/>). Saves are written by
-/// <see cref="JsonRunRepository"/>, so they are exactly what this build writes.
+/// that covers something no earlier save did (see <see cref="SaveCoverage"/>). Saves are written by the session
+/// through <see cref="JsonRunRepository"/>, so they are exactly what this build writes; an ended run has none.
 /// </summary>
 internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
 {
@@ -27,18 +27,19 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
     public void Record(RecordedRun run, JsonContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(run);
-        RunSession session = run.Start(catalog);
+        string candidate = scratch.PathFor(CandidateFileName);
+        RunSession session = run.Start(catalog, new JsonRunRepository(candidate));
         var policy = new RunPolicy(run.RotationOffset);
         for (int step = 0; step <= MaxSteps; step++)
         {
             RunSnapshot snapshot = session.GetSnapshot();
-            KeepIfNew(session);
+            KeepIfNew(session, candidate);
             if (snapshot.Phase is RunPhase.Victory or RunPhase.Defeat)
             {
                 return;
             }
 
-            if (!(run.SeeksApexElites && TryEnterApexElite(session, snapshot)))
+            if (!run.SeeksApexElites || ApexEliteSeeker.TryEnter(session, snapshot) is null)
             {
                 policy.Act(session, snapshot);
             }
@@ -47,33 +48,14 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
         throw new InvalidOperationException($"Run {run} did not end within {MaxSteps} steps.");
     }
 
-    /// <summary>
-    /// Only Overclocked (apex) elites grant a reward that allows both major spoils, and the policy's node choice
-    /// rarely reaches one, so the recorder travels to any it can reach once the policy has nothing to equip.
-    /// </summary>
-    private static bool TryEnterApexElite(RunSession session, RunSnapshot snapshot)
+    private void KeepIfNew(RunSession session, string candidate)
     {
-        if (snapshot.Phase != RunPhase.MapNavigation || snapshot.Inventory.ItemStash.Count > 0)
+        session.Save();
+        if (!File.Exists(candidate))
         {
-            return false;
+            return;
         }
 
-        MapNodeSnapshot? apex = snapshot.Map.Route.ReachableNodeIds
-            .Select(snapshot.Map.GetNode)
-            .FirstOrDefault(static node => node.Threat.Modifier == SectorModifier.Overclocked);
-        if (apex is null)
-        {
-            return false;
-        }
-
-        RunPolicy.Do(session.SelectMapNode(apex.Id), "travel to apex elite");
-        return true;
-    }
-
-    private void KeepIfNew(RunSession session)
-    {
-        string candidate = scratch.PathFor(CandidateFileName);
-        Save(session, candidate);
         string json = File.ReadAllText(candidate);
         JsonObject root = JsonNode.Parse(json)!.AsObject();
         bool coversSomethingNew = false;
@@ -88,10 +70,4 @@ internal sealed class RunSaveRecorder(TempSaveDirectory scratch)
             _saves.Add(new GeneratedSave($"run_{_saves.Count + 1:D2}_{phase}", SaveFileKind.Run, json));
         }
     }
-
-    /// <summary>
-    /// Saves the session's run through the repository directly rather than through <see cref="RunSession.Save"/>,
-    /// because the session deletes the save once a run ends and the ended phases need saves too.
-    /// </summary>
-    private static void Save(RunSession session, string path) => new JsonRunRepository(path).Save(session.ToSavedRun());
 }

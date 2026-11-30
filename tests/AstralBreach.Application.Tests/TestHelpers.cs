@@ -37,6 +37,46 @@ internal static class TestHelpers
         repository.Save(saved with { Memento = edit(saved.Memento) });
     }
 
+    /// <summary>
+    /// Rewrites the run <paramref name="repository"/> holds as if the player had just entered the first map node of
+    /// <paramref name="nodeType"/>, by a route of linked nodes from floor 0; <paramref name="enter"/> gives the run the
+    /// phase and state that room opens with.
+    /// </summary>
+    public static void SaveRunEnteringRoom(IRunRepository repository, MapNodeType nodeType, Func<RunMemento, MapNode, RunMemento> enter)
+    {
+        SavedRun saved = LoadSavedRun(repository);
+        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType);
+        RunMemento entered = saved.Memento with { CurrentNodeId = room.Id, VisitedNodeIds = RouteTo(saved.Map, room) };
+        repository.Save(saved with { Memento = enter(entered, room) });
+    }
+
+    /// <summary>
+    /// Rewrites the run <paramref name="repository"/> holds as if the player stood on the map one step from the first map
+    /// node of <paramref name="nodeType"/>, by a route of linked nodes from floor 0, and returns that node.
+    /// </summary>
+    public static MapNodeId SaveRunNextToRoom(IRunRepository repository, MapNodeType nodeType)
+    {
+        SavedRun saved = LoadSavedRun(repository);
+        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType && node.Floor > 0);
+        MapNode parent = saved.Map.Nodes.First(node => node.NextNodeIds.Contains(room.Id));
+        RunMemento beside = saved.Memento with { CurrentNodeId = parent.Id, VisitedNodeIds = RouteTo(saved.Map, parent) };
+        repository.Save(saved with { Memento = beside });
+        return room.Id;
+    }
+
+    /// <summary>A route to <paramref name="room"/>: one node a floor from floor 0, each linking to the next.</summary>
+    private static List<MapNodeId> RouteTo(ActMap map, MapNode room)
+    {
+        var route = new List<MapNodeId> { room.Id };
+        for (MapNode node = room; node.Floor > 0;)
+        {
+            node = map.Nodes.First(parent => parent.NextNodeIds.Contains(node.Id));
+            route.Insert(0, node.Id);
+        }
+
+        return route;
+    }
+
     public static string ResolveDataDirectory() => Path.Combine(RepositoryRoot.Find(), "data");
 
     public static JsonContentCatalog LoadRealCatalog()

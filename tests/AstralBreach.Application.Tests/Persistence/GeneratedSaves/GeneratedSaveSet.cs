@@ -19,7 +19,7 @@ internal static class GeneratedSaveSet
     /// A campaign victory, an early defeat in the other mode, a run on a raised Breach Depth, and a run that seeks
     /// out apex elites. Seeds and rotation offsets are the golden master's for the same commanders.
     /// </summary>
-    private static readonly ImmutableArray<RecordedRun> Runs =
+    public static readonly ImmutableArray<RecordedRun> Runs =
     [
         new(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 6, SeeksApexElites: false),
         new(new CommanderDefId("kaelen"), BattleModeKind.RealtimeBlitz, 0x5EED2002UL, BreachDepth: 0, RotationOffset: 1, SeeksApexElites: false),
@@ -27,7 +27,12 @@ internal static class GeneratedSaveSet
         new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 4, SeeksApexElites: true)
     ];
 
+    private static readonly Lazy<JsonContentCatalog> LoadedCatalog = new(TestHelpers.LoadRealCatalog);
+
     private static readonly Lazy<IReadOnlyList<GeneratedSave>> Saves = new(Generate);
+
+    /// <summary>The game's content, which the saves are generated with and load against.</summary>
+    public static JsonContentCatalog Catalog => LoadedCatalog.Value;
 
     public static IReadOnlyList<GeneratedSave> All => Saves.Value;
 
@@ -38,7 +43,7 @@ internal static class GeneratedSaveSet
 
     private static List<GeneratedSave> Generate()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = Catalog;
         using var scratch = new TempSaveDirectory();
         var recorder = new RunSaveRecorder(scratch);
         foreach (RecordedRun run in Runs)

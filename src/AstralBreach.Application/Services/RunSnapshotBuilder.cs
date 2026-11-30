@@ -52,7 +52,7 @@ internal static class RunSnapshotBuilder
             Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
             UpgradeLevel: entry.UpgradeLevel,
             Enchantment: enchantment,
-            EquippedItemIds: entry.EquippedItemIds is { Count: > 0 } ? [.. entry.EquippedItemIds] : []);
+            EquippedItemIds: [.. entry.EquippedItemIds]);
     }
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(

@@ -21,5 +21,8 @@ public enum ContentProblemKind
     KeyMismatch = 5,
 
     /// <summary>A card prints a negative Energy or Star cost, which the cost floor in play would otherwise hide.</summary>
-    NegativeCost = 6
+    NegativeCost = 6,
+
+    /// <summary>A list holds fewer entries than the rules that use it need (e.g. a starter deck smaller than a run's least deck).</summary>
+    TooFewEntries = 7
 }

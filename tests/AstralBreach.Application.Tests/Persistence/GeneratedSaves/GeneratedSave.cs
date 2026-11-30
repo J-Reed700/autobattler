@@ -9,4 +9,10 @@ namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 internal sealed record GeneratedSave(string Name, SaveFileKind Kind, string Json)
 {
     public JsonObject Root() => JsonNode.Parse(Json)!.AsObject();
+
+    /// <summary>
+    /// The first variant of each damage shape: the same damage on every element of a list exercises the same code, while
+    /// what the damage meets still differs from save to save.
+    /// </summary>
+    public IEnumerable<JsonTreeVariant> VariantsOnePerShape() => JsonTreeVariants.All(Root()).DistinctBy(static variant => variant.Shape);
 }

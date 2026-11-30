@@ -12,7 +12,7 @@ internal sealed class RunCardDto
     public required CardDefId CardDefId { get; init; }
     public required int UpgradeLevel { get; init; }
     public required EnchantmentDefId? EnchantmentId { get; init; }
-    public required IReadOnlyList<ItemDefId>? EquippedItemIds { get; init; }
+    public required IReadOnlyList<ItemDefId> EquippedItemIds { get; init; }
 
     public static RunCardDto FromDomain(RunCardEntry card)
     {

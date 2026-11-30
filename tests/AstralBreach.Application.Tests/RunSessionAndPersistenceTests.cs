@@ -2,6 +2,7 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
@@ -164,11 +165,7 @@ public sealed class RunSessionAndPersistenceTests
             var bastionEnchantId = new EnchantmentDefId("ench_bastion");
 
             List<RunCardEntry> customDeck = Enumerable.Range(1, 6)
-                .Select(i => new RunCardEntry(
-                    RunCardId: i,
-                    CardDefId: bulwarkCardId,
-                    UpgradeLevel: 1,
-                    EnchantmentId: bastionEnchantId))
+                .Select(i => RunCardEntry.Joining(i, bulwarkCardId, upgradeLevel: 1) with { EnchantmentId = bastionEnchantId })
                 .ToList();
 
             TestHelpers.SaveEditedRun(repository, m => m with { NextRunCardId = customDeck.Count + 1, Deck = customDeck });
@@ -454,7 +451,7 @@ public sealed class RunSessionAndPersistenceTests
             // Deterministic deck of Aegis Bulwark so the opening hand always contains the equipped card.
             var bulwarkCardId = new CardDefId("card_aegis_bulwark");
             List<RunCardEntry> customDeck = Enumerable.Range(1, 6)
-                .Select(i => new RunCardEntry(i, bulwarkCardId))
+                .Select(i => RunCardEntry.Joining(i, bulwarkCardId, upgradeLevel: 0))
                 .ToList();
 
             TestHelpers.SaveEditedRun(repository, m => m with
@@ -533,18 +530,17 @@ public sealed class RunSessionAndPersistenceTests
             string savePath = Path.Combine(tempDir, "run_save.json");
             var repository = new JsonRunRepository(savePath);
             var battleFactory = new BattleFactory(catalog);
-            var fixedMapGenerator = new VoidMarketFirstMapGenerator();
 
-            RunSession original = RunSession.StartNewRun(
+            RunSession.StartNewRun(
                 new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 777888UL, BreachDepth: 0),
                 catalog,
                 battleFactory,
-                repository,
-                fixedMapGenerator);
+                repository);
 
-            // Give ample Salvage so we can purchase any shop item offer cleanly.
+            // Give ample Salvage so we can purchase any shop item offer cleanly, and stand next to a Void Market.
             TestHelpers.SaveEditedRun(repository, m => m with { Salvage = 500 });
-            original = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
+            MapNodeId marketNode = TestHelpers.SaveRunNextToRoom(repository, MapNodeType.VoidMarket);
+            RunSession original = SavedRunResumer.Resume(catalog, battleFactory, repository).Value!;
 
             ItemDefId starterItem = Assert.Single(original.GetSnapshot().Inventory.ItemStash);
             int unitCardId = original.GetSnapshot().Inventory.Deck.First(c => c.Definition.CardType == CardType.Unit).RunCardId;
@@ -552,7 +548,6 @@ public sealed class RunSessionAndPersistenceTests
             // Equip starter item onto a Unit card, then enter VoidMarket and purchase a shop item.
             Assert.Equal(RunOperationError.None, original.EquipItemOnCard(unitCardId, starterItem).Error);
 
-            MapNodeId marketNode = original.GetSnapshot().Map.Route.ReachableNodeIds[0];
             Assert.Equal(RunOperationError.None, original.SelectMapNode(marketNode).Error);
             Assert.Equal(RunPhase.VoidMarket, original.GetSnapshot().Phase);
 
@@ -579,11 +574,7 @@ public sealed class RunSessionAndPersistenceTests
 
             // Reload from disk via JsonRunRepository and assert full equivalence across ItemStash,
             // CommanderEquippedItemIds, RunCardEntry.EquippedItemIds, and ActiveShop.Items.
-            RunSession? reloaded = SavedRunResumer.Resume(
-                catalog,
-                battleFactory,
-                new JsonRunRepository(savePath),
-                fixedMapGenerator).Value;
+            RunSession? reloaded = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath)).Value;
 
             Assert.NotNull(reloaded);
             RunSnapshot actualSnap = reloaded!.GetSnapshot();
@@ -607,24 +598,19 @@ public sealed class RunSessionAndPersistenceTests
             string savePath = Path.Combine(tempDir, "run_save.json");
             var repository = new JsonRunRepository(savePath);
             var battleFactory = new BattleFactory(catalog);
-            var bossOnlyMapGenerator = new BossOnlyActMapGenerator();
 
+            // The golden master's run from this start beats every act's boss; play it until it beats Act 1's.
             RunSession session = RunSession.StartNewRun(
-                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 889977UL, BreachDepth: 0),
+                new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 0x5EED1001UL, BreachDepth: 0),
                 catalog,
                 battleFactory,
-                repository,
-                bossOnlyMapGenerator);
-
-            // Enter Act 1 Boss and win.
-            MapNodeId act1Boss = Assert.Single(session.GetSnapshot().Map.Route.ReachableNodeIds);
-            Assert.Equal(RunOperationError.None, session.SelectMapNode(act1Boss).Error);
-            Assert.NotNull(session.ActiveBattle);
-            SimulateBattleToCompletion(session.ActiveBattle!, catalog);
-            Assert.Equal(BattleOutcome.Victory, session.ActiveBattle!.GetSnapshot().Flow.Outcome);
-
-            RunOperationResult completeRes = session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics);
-            Assert.Equal(RunOperationError.None, completeRes.Error);
+                repository);
+            var policy = new RunPolicy(rotationOffset: 6);
+            for (RunSnapshot snapshot = session.GetSnapshot(); snapshot.Phase != RunPhase.ActTransition; snapshot = session.GetSnapshot())
+            {
+                Assert.NotEqual(RunPhase.Defeat, snapshot.Phase);
+                policy.Act(session, snapshot);
+            }
 
             RunSnapshot transitionSnap = session.GetSnapshot();
             Assert.Equal(RunPhase.ActTransition, transitionSnap.Phase);
@@ -639,11 +625,7 @@ public sealed class RunSessionAndPersistenceTests
             Assert.True(repository.Load().IsLoaded);
 
             // Save/reload during ActTransition before claiming relic.
-            RunSession reloadedTransition = SavedRunResumer.Resume(
-                catalog,
-                battleFactory,
-                new JsonRunRepository(savePath),
-                bossOnlyMapGenerator).Value!;
+            RunSession reloadedTransition = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath)).Value!;
             Assert.NotNull(reloadedTransition);
             AssertRunSnapshotsEquivalent(transitionSnap, reloadedTransition.GetSnapshot());
 
@@ -667,11 +649,7 @@ public sealed class RunSessionAndPersistenceTests
             Assert.Null(act2Snap.PhaseState.PendingActTransition);
             Assert.NotEmpty(act2Snap.Map.Route.ReachableNodeIds);
 
-            RunSession reloadedAct2 = SavedRunResumer.Resume(
-                catalog,
-                battleFactory,
-                new JsonRunRepository(savePath),
-                bossOnlyMapGenerator).Value!;
+            RunSession reloadedAct2 = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath)).Value!;
             Assert.NotNull(reloadedAct2);
             AssertRunSnapshotsEquivalent(act2Snap, reloadedAct2.GetSnapshot());
         }
@@ -681,40 +659,12 @@ public sealed class RunSessionAndPersistenceTests
         }
     }
 
-    private sealed class BossOnlyActMapGenerator : IActMapGenerator
-    {
-        public ActMap Generate(
-            int actNumber,
-            ulong seed,
-            IReadOnlyList<EncounterDefinition> encounters,
-            IReadOnlyList<AnomalyEventDefinition> events)
-        {
-            EncounterDefinition skirmish = encounters.FirstOrDefault(e => !e.IsBossEncounter) ?? encounters[0];
-            var boss = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Boss, skirmish.Id, null, []);
-            return new ActMap(actNumber, 1, 1, [boss], new MapNodeId(1));
-        }
-    }
-
-    private sealed class VoidMarketFirstMapGenerator : IActMapGenerator
-    {
-        public ActMap Generate(
-            int actNumber,
-            ulong seed,
-            IReadOnlyList<EncounterDefinition> encounters,
-            IReadOnlyList<AnomalyEventDefinition> events)
-        {
-            var market = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [new MapNodeId(2)]);
-            var boss = new MapNode(new MapNodeId(2), 1, 0, MapNodeType.Boss, encounters[0].Id, null, []);
-            return new ActMap(actNumber, 2, 1, [market, boss], new MapNodeId(2));
-        }
-    }
-
     private static ulong FindSeedForFullRun(
         JsonContentCatalog catalog,
         BattleFactory battleFactory,
         out List<MapNodeId> winningPath)
     {
-        var generator = new ActMapGenerator();
+        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
         var encounters = catalog.Encounters.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
         var events = catalog.AnomalyEvents.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
 
@@ -1158,20 +1108,20 @@ public sealed class RunSessionAndPersistenceTests
         {
             string metaPath = Path.Combine(tempDir, "meta_profile.json");
             var repository = new JsonMetaRepository(metaPath);
-
-            Assert.Equal(SaveLoadStatus.NotFound, repository.Load().Status);
+            JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+            Assert.Equal(SaveLoadStatus.NotFound, repository.Load(catalog).Status);
 
             File.WriteAllText(metaPath, string.Empty);
-            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load().Status);
+            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load(catalog).Status);
 
             File.WriteAllText(metaPath, "{ invalid json !!!");
-            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load().Status);
+            Assert.Equal(SaveLoadStatus.Corrupt, repository.Load(catalog).Status);
 
             // Save & reload round-trip
             var completedAt = new DateTimeOffset(2026, 11, 29, 6, 30, 0, TimeSpan.Zero);
             MetaProfile profile = MetaProfile.Empty
                 .RecordRun(new RunHistoryEntry(
-                    RunId: "run-meta-1",
+                    RunId: RunIds.For(123456UL, new CommanderDefId("vaelis")),
                     Seed: 123456UL,
                     CommanderId: new CommanderDefId("vaelis"),
                     CommanderName: "Vaelis",
@@ -1183,7 +1133,7 @@ public sealed class RunSessionAndPersistenceTests
                     ElitesDefeated: 2,
                     CompletedAtUtc: completedAt))
                 .RecordRun(new RunHistoryEntry(
-                    RunId: "run-meta-2",
+                    RunId: RunIds.For(789012UL, new CommanderDefId("kaelen")),
                     Seed: 789012UL,
                     CommanderId: new CommanderDefId("kaelen"),
                     CommanderName: "Kaelen",
@@ -1197,11 +1147,11 @@ public sealed class RunSessionAndPersistenceTests
 
             repository.Save(profile);
 
-            MetaProfile reloaded = new JsonMetaRepository(metaPath).Load().Value!;
+            MetaProfile reloaded = new JsonMetaRepository(metaPath).Load(catalog).Value!;
             Assert.Equal(profile.HighestBreachDepthCleared, reloaded.HighestBreachDepthCleared);
             Assert.Equal(profile.TotalRuns, reloaded.TotalRuns);
             Assert.Equal(profile.TotalVictories, reloaded.TotalVictories);
-            Assert.Equal(3, reloaded.HighestDepthByCommander["vaelis"]);
+            Assert.Equal(3, reloaded.HighestDepthByCommander[new CommanderDefId("vaelis")]);
             Assert.Equal(2, reloaded.RecentRuns.Count);
             Assert.Equal(profile.RecentRuns[0], reloaded.RecentRuns[0]);
             Assert.Equal(profile.RecentRuns[1], reloaded.RecentRuns[1]);
@@ -1306,19 +1256,17 @@ public sealed class RunSessionAndPersistenceTests
             string savePath = Path.Combine(tempDir, "run_save.json");
             var repository = new JsonRunRepository(savePath);
             var battleFactory = new BattleFactory(catalog);
-            var fixedMapGenerator = new VoidMarketFirstMapGenerator();
 
-            RunSession session = RunSession.StartNewRun(
+            RunSession.StartNewRun(
                 new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: 20261129UL, BreachDepth: 0),
                 catalog,
                 battleFactory,
-                repository,
-                fixedMapGenerator);
+                repository);
 
             TestHelpers.SaveEditedRun(repository, m => m with { Salvage = 400 });
-            session = SavedRunResumer.Resume(catalog, battleFactory, repository, fixedMapGenerator).Value!;
+            MapNodeId marketNode = TestHelpers.SaveRunNextToRoom(repository, MapNodeType.VoidMarket);
+            RunSession session = SavedRunResumer.Resume(catalog, battleFactory, repository).Value!;
 
-            MapNodeId marketNode = session.GetSnapshot().Map.Route.ReachableNodeIds[0];
             Assert.Equal(RunOperationError.None, session.SelectMapNode(marketNode).Error);
 
             ShopSnapshot initialShop = session.GetSnapshot().PhaseState.ActiveShop!;
@@ -1342,7 +1290,7 @@ public sealed class RunSessionAndPersistenceTests
             Assert.NotEqual(firstOfferIds, rerolledShop.Cards.Select(static c => c.CardDefId).ToList());
             IReadOnlyList<CardDefId>? recentOffersBeforeReload = TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds;
 
-            RunSession? reloaded = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath), fixedMapGenerator).Value;
+            RunSession? reloaded = SavedRunResumer.Resume(catalog, battleFactory, new JsonRunRepository(savePath)).Value;
             Assert.NotNull(reloaded);
 
             ShopSnapshot reloadedShop = reloaded!.GetSnapshot().PhaseState.ActiveShop!;

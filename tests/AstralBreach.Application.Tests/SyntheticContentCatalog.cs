@@ -52,6 +52,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void PutUnderKey(UnitDefId key, UnitDefinition unit) => _units[key] = unit;
     public void Put(CardDefinition card) => _cards[card.Id] = card;
     public void Put(EncounterDefinition encounter) => _encounters[encounter.Id] = encounter;
+    public void Put(CommanderDefinition commander) => _commanders[commander.Id] = commander;
 
     public UnitDefinition GetUnit(UnitDefId id) => _units[id];
     public CardDefinition GetCard(CardDefId id) => _cards[id];

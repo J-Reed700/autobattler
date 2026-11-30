@@ -17,21 +17,23 @@ public sealed class SavedRunResumerTests : IDisposable
     private const ulong Seed = 4242UL;
     private const string MissingId = "content_removed_in_patch";
 
-    /// <summary>One case per kind of content reference a memento can hold, each pointing at removed content.</summary>
-    private static readonly ImmutableArray<MissingReferenceCase> MissingReferenceMutations =
+    /// <summary>
+    /// One case per kind of content reference a run save can hold. Each points the first such reference in a save at
+    /// removed content, keeping the rest of the state one the run can reach, and says whether the save held one.
+    /// </summary>
+    private static readonly ImmutableArray<SaveEditCase> MissingReferenceEdits =
     [
-        new("relic", static m => m with { Relics = [.. m.Relics, new RelicDefId(MissingId)] }),
-        new("stash item", static m => m with { ItemStash = [new ItemDefId(MissingId)] }),
-        new("commander item", static m => m with { CommanderEquippedItemIds = [new ItemDefId(MissingId)] }),
-        new("deck enchantment", static m => m with { Deck = [m.Deck[0] with { EnchantmentId = new EnchantmentDefId(MissingId) }, .. m.Deck.Skip(1)] }),
-        new("deck card item", static m => m with { Deck = [m.Deck[0] with { EquippedItemIds = [new ItemDefId(MissingId)] }, .. m.Deck.Skip(1)] }),
-        new("active event", static m => m with { ActiveEventId = new AnomalyEventDefId(MissingId) }),
-        new("victory cosmetic", static m => m with { VictoryCosmeticReward = new CosmeticDefId(MissingId) }),
-        new("reward card", static m => m with { PendingReward = new BattleRewardState(10, [new CardDefId(MissingId)], null, false, false) }),
-        new("shop item", static m => m with { ActiveShop = new ShopState([], [], 60, false, [new ShopItemOffer(0, new ItemDefId(MissingId), 10, false)]) }),
-        new("act transition relic", static m => m with { PendingActTransition = new ActTransitionState(1, 2, 0, 0, 0, [new RelicDefId(MissingId)]) }),
-        new("vault relic", static m => m with { ActiveVault = new VaultCacheState(null, new RelicDefId(MissingId), 0) }),
-        new("armory card", static m => m with { ActiveArmory = new ArmoryRelayState([], [new CardDefId(MissingId)]) })
+        new("relic", static root => Append(Run(root)["relics"], MissingId)),
+        new("stash item", static root => Append(Run(root)["itemStash"], MissingId)),
+        new("commander item", static root => SetMember(Run(root), "commanderEquippedItemIds", new JsonArray(MissingId))),
+        new("deck enchantment", static root => SetFirst(Run(root)["deck"], cards => cards[0]!["enchantmentId"] = MissingId)),
+        new("deck card item", static root => SetFirst(Run(root)["deck"], cards => cards[0]!["equippedItemIds"] = new JsonArray(MissingId))),
+        new("active event", SetShrineEvent),
+        new("reward card choice", static root => SetFirst(Run(root)["pendingReward"]?["cardChoices"], choices => choices[0] = MissingId)),
+        new("shop item", static root => SetFirst(Run(root)["activeShop"]?["items"], offers => offers[0]!["itemDefId"] = MissingId)),
+        new("act transition relic choice", SetUnclaimedTransitionRelic),
+        new("vault relic", static root => SetMember(Run(root)["activeVault"], "offeredRelicId", MissingId)),
+        new("armory card", static root => SetFirst(Run(root)["activeArmory"]?["requisitionCards"], cards => cards[0] = MissingId))
     ];
 
     /// <summary>
@@ -43,16 +45,7 @@ public sealed class SavedRunResumerTests : IDisposable
         new("deck card", static (run, level) => SetFirst(run["deck"], cards => cards[0]!["upgradeLevel"] = level)),
         new("reward card", static (run, level) => SetFirst(run["pendingReward"]?["cardUpgradeLevels"], levels => levels[0] = level)),
         new("shop card", static (run, level) => SetFirst(run["activeShop"]?["cards"], offers => offers[0]!["upgradeLevel"] = level)),
-        new("armory card", static (run, level) =>
-        {
-            if (run["activeArmory"] is not JsonObject armory)
-            {
-                return false;
-            }
-
-            armory["requisitionUpgradeLevel"] = level;
-            return true;
-        })
+        new("armory card", static (run, level) => SetMember(run["activeArmory"], "requisitionUpgradeLevel", level))
     ];
 
     private readonly TempSaveDirectory _directory = new();
@@ -103,8 +96,9 @@ public sealed class SavedRunResumerTests : IDisposable
     [Fact]
     public void UnknownCommanderIsIncompatible()
     {
+        var removed = new CommanderDefId("commander_removed_from_content");
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = new CommanderDefId("commander_removed_from_content") });
+        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = removed, RunId = RunIds.For(m.Seed, removed) });
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -137,6 +131,19 @@ public sealed class SavedRunResumerTests : IDisposable
     }
 
     [Fact]
+    public void MapWithDanglingEdgeIsCorrupt()
+    {
+        StartRun();
+        JsonNode root = JsonNode.Parse(File.ReadAllText(_savePath))!;
+        root["map"]!["nodes"]![0]!["nextNodeIds"] = new JsonArray(JsonValue.Create(int.MaxValue));
+        File.WriteAllText(_savePath, root.ToJsonString());
+
+        string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
+
+        Assert.Contains($"references missing child {new MapNodeId(int.MaxValue)}.", diagnostic, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void NullDeckEntryIsCorrupt()
     {
         StartRun();
@@ -150,18 +157,44 @@ public sealed class SavedRunResumerTests : IDisposable
     [Fact]
     public void AnActTransitionSaveWithoutItsPendingTransitionIsCorrupt()
     {
-        JsonObject root = GeneratedSaveSet.OfKind(SaveFileKind.Run)
-            .Select(static save => save.Root())
-            .First(static run => run["run"]!["phase"]!.GetValue<string>() == "actTransition");
-        File.WriteAllText(_savePath, root.ToJsonString());
-        AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
-
+        JsonObject root = FirstRunSaveInPhase("actTransition");
         root["run"]!["pendingActTransition"] = null;
         File.WriteAllText(_savePath, root.ToJsonString());
 
         Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
         Assert.Contains("pending transition", diagnostic, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Starting a battle needs the run's current node. Inspect once passed this save and the Continue click then threw.
+    /// </summary>
+    [Fact]
+    public void AnInBattleSaveOnNoMapNodeIsCorrupt()
+    {
+        JsonObject root = FirstRunSaveInPhase("inBattle");
+        root["run"]!["currentNodeId"] = null;
+        File.WriteAllText(_savePath, root.ToJsonString());
+
+        Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
+        string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
+        Assert.Contains("current node", diagnostic, StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// Starting a battle needs the current node's encounter. Inspect once passed this save and the Continue click then
+    /// threw.
+    /// </summary>
+    [Fact]
+    public void AnInBattleSaveOnANodeWithNoEncounterIsCorrupt()
+    {
+        JsonObject root = FirstRunSaveInPhase("inBattle");
+        CurrentNode(root)["encounterId"] = null;
+        File.WriteAllText(_savePath, root.ToJsonString());
+
+        Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
+        string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
+        Assert.Contains("has no encounter", diagnostic, StringComparison.Ordinal);
     }
 
     public static TheoryData<string, int> UpgradeLevelOutOfRangeCases()
@@ -181,27 +214,20 @@ public sealed class SavedRunResumerTests : IDisposable
     public void ACardAtAnUpgradeLevelTheCardRulesDoNotHaveIsCorrupt(string holderName, int level)
     {
         UpgradeLevelCase holder = UpgradeLevelHolders.Single(c => c.Name == holderName);
-        (GeneratedSave save, JsonObject edited) = GeneratedSaveSet.OfKind(SaveFileKind.Run)
-            .Select(static save => (save, edited: save.Root()))
-            .First(pair => holder.TrySet(pair.edited["run"]!.AsObject(), level));
-        File.WriteAllText(_savePath, save.Json);
-        AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
-
-        File.WriteAllText(_savePath, edited.ToJsonString());
+        WriteFirstRunSaveEdited(root => holder.TrySet(Run(root), level));
 
         Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
         Assert.Contains($"at upgrade level {level};", diagnostic, StringComparison.Ordinal);
     }
 
-    public static TheoryData<string> MissingReferenceCases() => new(MissingReferenceMutations.Select(static c => c.Name));
+    public static TheoryData<string> MissingReferenceCases() => new(MissingReferenceEdits.Select(static c => c.Name));
 
     [Theory]
     [MemberData(nameof(MissingReferenceCases))]
-    public void MissingReferenceAnywhereInTheMementoIsIncompatible(string caseName)
+    public void MissingReferenceAnywhereInTheSaveIsIncompatible(string caseName)
     {
-        StartRun();
-        TestHelpers.SaveEditedRun(_repository, MissingReferenceMutations.Single(c => c.Name == caseName).Mutate);
+        WriteFirstRunSaveEdited(MissingReferenceEdits.Single(c => c.Name == caseName).TryEdit);
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -217,26 +243,56 @@ public sealed class SavedRunResumerTests : IDisposable
         AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
     }
 
-    private RunSession StartRun() => RunSession.StartNewRun(
-        new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
-        _catalog,
-        new BattleFactory(_catalog),
-        _repository);
+    private static JsonObject Run(JsonObject root) => root["run"]!.AsObject();
 
-    /// <summary>
-    /// The title screen enables Continue from Inspect and the click goes through Resume, so they must never disagree.
-    /// </summary>
-    /// <returns>The shared diagnostic.</returns>
-    private string? AssertInspectAndResumeAgree(SaveLoadStatus expected)
+    private static JsonObject FirstRunSaveInPhase(string phase) =>
+        GeneratedSaveSet.OfKind(SaveFileKind.Run)
+            .Select(static save => save.Root())
+            .First(root => Run(root)["phase"]!.GetValue<string>() == phase);
+
+    private static JsonObject CurrentNode(JsonObject root)
     {
-        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _repository);
-        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _repository);
+        int currentNodeId = Run(root)["currentNodeId"]!.GetValue<int>();
+        return root["map"]!["nodes"]!.AsArray().Single(node => node!["id"]!.GetValue<int>() == currentNodeId)!.AsObject();
+    }
 
-        Assert.Equal(expected, inspection.Status);
-        Assert.Equal(expected, resume.Status);
-        Assert.Equal(inspection.Diagnostic, resume.Diagnostic);
-        Assert.Equal(expected == SaveLoadStatus.Loaded, resume.Value is not null);
-        return resume.Diagnostic;
+    /// <summary>A shrine's active event is the event on its node, so both point at the removed event.</summary>
+    private static bool SetShrineEvent(JsonObject root)
+    {
+        if (Run(root)["phase"]!.GetValue<string>() != "anomalyShrine")
+        {
+            return false;
+        }
+
+        Run(root)["activeEventId"] = MissingId;
+        CurrentNode(root)["eventId"] = MissingId;
+        return true;
+    }
+
+    /// <summary>A transition's claimed relic is one of its choices, so the edit takes a choice that wasn't claimed.</summary>
+    private static bool SetUnclaimedTransitionRelic(JsonObject root)
+    {
+        if (Run(root)["pendingActTransition"] is not JsonObject transition)
+        {
+            return false;
+        }
+
+        string? claimed = transition["claimedRelicId"]?.GetValue<string>();
+        JsonArray choices = transition["relicChoices"]!.AsArray();
+        int unclaimed = choices.Select(choice => choice!.GetValue<string>()).ToList().FindIndex(choice => choice != claimed);
+        if (unclaimed < 0)
+        {
+            return false;
+        }
+
+        choices[unclaimed] = MissingId;
+        return true;
+    }
+
+    private static bool Append(JsonNode? array, string value)
+    {
+        array!.AsArray().Add(value);
+        return true;
     }
 
     private static bool SetFirst(JsonNode? array, Action<JsonArray> set)
@@ -250,7 +306,55 @@ public sealed class SavedRunResumerTests : IDisposable
         return true;
     }
 
-    private sealed record MissingReferenceCase(string Name, Func<RunMemento, RunMemento> Mutate);
+    private static bool SetMember(JsonNode? owner, string member, JsonNode value)
+    {
+        if (owner is not JsonObject state)
+        {
+            return false;
+        }
+
+        state[member] = value;
+        return true;
+    }
+
+    private RunSession StartRun() => RunSession.StartNewRun(
+        new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
+        _catalog,
+        new BattleFactory(_catalog),
+        _repository);
+
+    /// <summary>
+    /// Writes the first generated run save <paramref name="tryEdit"/> applies to, edited, after checking the save
+    /// resumes unedited, so the edit alone decides the outcome.
+    /// </summary>
+    private void WriteFirstRunSaveEdited(Func<JsonObject, bool> tryEdit)
+    {
+        (GeneratedSave save, JsonObject edited) = GeneratedSaveSet.OfKind(SaveFileKind.Run)
+            .Select(static save => (save, edited: save.Root()))
+            .First(pair => tryEdit(pair.edited));
+        File.WriteAllText(_savePath, save.Json);
+        AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
+
+        File.WriteAllText(_savePath, edited.ToJsonString());
+    }
+
+    /// <summary>
+    /// The title screen enables Continue from Inspect and the click goes through Resume, so they must never disagree.
+    /// </summary>
+    /// <returns>The shared diagnostic.</returns>
+    private string? AssertInspectAndResumeAgree(SaveLoadStatus expected)
+    {
+        SaveLoadResult<ResumableRun> inspection = RunSaveRestore.Inspect(_catalog, _savePath);
+        SaveLoadResult<RunSession> resume = RunSaveRestore.Resume(_catalog, _savePath);
+
+        Assert.Equal(expected, inspection.Status);
+        Assert.Equal(expected, resume.Status);
+        Assert.Equal(inspection.Diagnostic, resume.Diagnostic);
+        Assert.Equal(expected == SaveLoadStatus.Loaded, resume.Value is not null);
+        return resume.Diagnostic;
+    }
+
+    private sealed record SaveEditCase(string Name, Func<JsonObject, bool> TryEdit);
 
     private sealed record UpgradeLevelCase(string Name, Func<JsonObject, int, bool> TrySet);
 

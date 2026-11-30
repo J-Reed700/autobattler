@@ -19,7 +19,7 @@ internal sealed class StringIdConverter<T>(ConstructorInfo constructor, Property
 
         string value = reader.GetString()
             ?? throw new JsonException($"Unexpected null string for {typeof(T).Name}.");
-        return (T)constructor.Invoke([value]);
+        return IdConstruction.Invoke<T>(constructor, value);
     }
 
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)

@@ -32,7 +32,7 @@ internal sealed class BattleRewardDto
             RelicClaimed = reward.RelicClaimed,
             ItemReward = reward.ItemReward,
             ItemClaimed = reward.ItemClaimed,
-            CardUpgradeLevels = reward.CardUpgradeLevels ?? [],
+            CardUpgradeLevels = reward.CardUpgradeLevels,
             AllowBothMajorSpoils = reward.AllowBothMajorSpoils,
             CosmeticReward = reward.CosmeticReward,
             CosmeticClaimed = reward.CosmeticClaimed

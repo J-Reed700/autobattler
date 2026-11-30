@@ -466,17 +466,7 @@ public sealed class JsonContentCatalog : IContentCatalog
         List<T> dtos = JsonSerializer.Deserialize<List<T>>(json, JsonOptions)
             ?? throw new InvalidDataException($"Failed to deserialize JSON array in {path}.");
 
-        // Mapping into dictionaries would silently keep only the last entry for a repeated ID.
-        var seenIds = new HashSet<string>(StringComparer.Ordinal);
-        foreach (T dto in dtos)
-        {
-            string id = idOf(dto);
-            if (!seenIds.Add(id))
-            {
-                throw new InvalidDataException($"Duplicate id '{id}' in content file {path}.");
-            }
-        }
-
+        ContentFileIds.Check(path, dtos.Select(idOf));
         return dtos;
     }
 

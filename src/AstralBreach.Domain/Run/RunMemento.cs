@@ -2,6 +2,10 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
+/// <summary>
+/// Everything a run holds between steps, for a save. An empty list means none; a null member means the run has no
+/// such state in its phase (no current node yet, no reward pending, no open shop).
+/// </summary>
 public sealed record RunMemento(
     string RunId,
     ulong Seed,
@@ -24,12 +28,11 @@ public sealed record RunMemento(
     ShopState? ActiveShop,
     AnomalyEventDefId? ActiveEventId,
     string? LastEventSummary,
-    IReadOnlyList<ItemDefId>? ItemStash = null,
-    IReadOnlyList<ItemDefId>? CommanderEquippedItemIds = null,
-    ActTransitionState? PendingActTransition = null,
-    int BreachDepth = 0,
-    int RarePityOffset = -5,
-    VaultCacheState? ActiveVault = null,
-    ArmoryRelayState? ActiveArmory = null,
-    IReadOnlyList<CardDefId>? RecentlyOfferedCardIds = null,
-    CosmeticDefId? VictoryCosmeticReward = null);
+    IReadOnlyList<ItemDefId> ItemStash,
+    IReadOnlyList<ItemDefId> CommanderEquippedItemIds,
+    ActTransitionState? PendingActTransition,
+    int BreachDepth,
+    int RarePityOffset,
+    VaultCacheState? ActiveVault,
+    ArmoryRelayState? ActiveArmory,
+    IReadOnlyList<CardDefId> RecentlyOfferedCardIds);

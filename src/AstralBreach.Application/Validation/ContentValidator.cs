@@ -3,6 +3,7 @@ using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Validation;
 
@@ -148,7 +149,9 @@ public sealed class ContentValidator
             string at = Location(nameof(catalog.Commanders), commander.Id.Value);
             checks.Reference($"{at}.UnitDefId", commander.UnitDefId, catalog.Units);
             checks.Reference($"{at}.StartingRelicId", commander.StartingRelicId, catalog.Relics);
-            checks.Required($"{at}.StarterDeckCardIds", commander.StarterDeckCardIds.Count > 0);
+            // A run's deck never drops below the minimum and restore refuses a save that does, so a smaller
+            // starter deck would start runs whose first save cannot be loaded.
+            checks.AtLeast($"{at}.StarterDeckCardIds", commander.StarterDeckCardIds.Count, RunAggregate.MinimumDeckSize);
             for (int i = 0; i < commander.StarterDeckCardIds.Count; i++)
             {
                 checks.Reference($"{at}.StarterDeckCardIds[{i}]", commander.StarterDeckCardIds[i], catalog.Cards);

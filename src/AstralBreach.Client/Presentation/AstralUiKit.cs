@@ -1037,28 +1037,16 @@ public static class AstralUiKit
         return fallback;
     }
 
+    /// <summary>
+    /// What the commander wears. Loading the player's progress refuses a profile that wears a cosmetic the content
+    /// doesn't define, so every one resolves.
+    /// </summary>
+    /// <exception cref="KeyNotFoundException">The commander wears a cosmetic the catalog doesn't define.</exception>
     public static IReadOnlyList<HeroCosmeticDefinition> ResolveEquippedCosmeticList(
         HeroCosmeticsSnapshot cosmetics,
         CommanderDefId commanderId,
-        IContentCatalog catalog)
-    {
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = cosmetics.EquippedFor(commanderId);
-        if (equipped.Count == 0)
-        {
-            return [];
-        }
-
-        var result = new List<HeroCosmeticDefinition>(equipped.Count);
-        foreach ((_, CosmeticDefId cosId) in equipped)
-        {
-            if (catalog.Cosmetics.TryGetValue(cosId, out HeroCosmeticDefinition? def))
-            {
-                result.Add(def);
-            }
-        }
-
-        return result;
-    }
+        IContentCatalog catalog) =>
+        [.. cosmetics.EquippedFor(commanderId).Values.Select(catalog.GetCosmetic)];
 
     public static PanelContainer BuildCosmeticDropShowcase(
         HeroCosmeticDefinition cosmetic,

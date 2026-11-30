@@ -33,7 +33,7 @@ public sealed class ActMapGeneratorTests
     [Fact]
     public void GenerateIsDeterministicForSameActAndSeed()
     {
-        var generator = new ActMapGenerator();
+        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
         ActMap mapA = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents);
         ActMap mapB = generator.Generate(1, 0xCAFEBABE_12345678UL, TestEncounters, TestEvents);
@@ -65,7 +65,7 @@ public sealed class ActMapGeneratorTests
     [Fact]
     public void GenerateProducesDifferentMapsForDifferentSeedsOrActs()
     {
-        var generator = new ActMapGenerator();
+        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
         ActMap seed1Act1 = generator.Generate(1, 1001UL, TestEncounters, TestEvents);
         ActMap seed2Act1 = generator.Generate(1, 2002UL, TestEncounters, TestEvents);
@@ -78,7 +78,7 @@ public sealed class ActMapGeneratorTests
     [Fact]
     public void StructuralInvariantsHoldAcrossTwentyFiveSeeds()
     {
-        var generator = new ActMapGenerator();
+        var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
         for (ulong seed = 1; seed <= 25; seed++)
         {
@@ -205,9 +205,9 @@ public sealed class ActMapGeneratorTests
     }
 
     [Fact]
-    public void AllSixRulesHoldAcrossTwoHundredSeeds()
+    public void AllRulesHoldAcrossTwoHundredSeeds()
     {
-        var validator = new ActMapRuleValidator();
+        ActMapRuleValidator validator = ActMapRuleValidator.ForPlayableMaps();
         var generator = new ActMapGenerator(validator);
 
         for (ulong seed = 1; seed <= 200; seed++)
@@ -225,7 +225,7 @@ public sealed class ActMapGeneratorTests
     [Fact]
     public void BaselineCraftedMapPassesAllRules()
     {
-        var validator = new ActMapRuleValidator();
+        ActMapRuleValidator validator = ActMapRuleValidator.ForPlayableMaps();
         ActMap map = BuildCraftedMap();
 
         ActMapValidationResult result = validator.Validate(map);
@@ -324,9 +324,9 @@ public sealed class ActMapGeneratorTests
     }
 
     [Fact]
-    public void GenerateIsolatesEncountersByActNumberAndSatisfiesAllSixRulesAcrossActs()
+    public void GenerateIsolatesEncountersByActNumberAndSatisfiesAllRulesAcrossActs()
     {
-        var validator = new ActMapRuleValidator();
+        ActMapRuleValidator validator = ActMapRuleValidator.ForPlayableMaps();
         var generator = new ActMapGenerator(validator);
 
         IReadOnlyList<EncounterDefinition> multiActEncounters =

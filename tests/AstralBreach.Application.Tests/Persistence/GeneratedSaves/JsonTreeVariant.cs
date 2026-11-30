@@ -6,4 +6,8 @@ namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 /// The same damage on the generic path, with array indices as <c>[]</c> (<c>null:/RecentRuns/[]/RunId</c>), so a
 /// caller can keep one variant per kind of damage instead of one per list element.
 /// </param>
-internal sealed record JsonTreeVariant(string Name, string Shape);
+/// <param name="ReplacesValue">
+/// Whether it is value damage: a leaf replaced by a value of the wrong type or range, rather than a member or element
+/// missing, null or added.
+/// </param>
+internal sealed record JsonTreeVariant(string Name, string Shape, bool ReplacesValue);

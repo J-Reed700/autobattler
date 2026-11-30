@@ -2,6 +2,8 @@ using System.Text.Json.Nodes;
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Persistence;
@@ -9,6 +11,10 @@ namespace AstralBreach.Application.Tests.Persistence;
 public sealed class JsonMetaRepositoryTests : IDisposable
 {
     private const string MetaFileName = "meta_profile.json";
+
+    private static readonly CommanderDefId Vaelis = new("vaelis");
+
+    private static readonly JsonContentCatalog Catalog = TestHelpers.LoadRealCatalog();
 
     private readonly TempSaveDirectory _directory = new();
 
@@ -18,18 +24,14 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     public void SaveWritesVersionedEnvelopeAndRoundTrips()
     {
         string path = _directory.PathFor(MetaFileName);
-        var cosmetic = new CosmeticDefId("cosmetic_sample");
-        MetaProfile profile = MetaProfile.Empty.RecordRun(SampleRun()) with
-        {
-            UnlockedCosmeticIds = [cosmetic],
-            EquippedCosmeticsByCommander = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>
-            {
-                ["vaelis"] = new Dictionary<string, CosmeticDefId> { ["Helm"] = cosmetic }
-            }
-        };
+        var cosmetic = new CosmeticDefId("cos_crown_scrapyard_halo");
+        MetaProfile profile = MetaProfile.Empty
+            .RecordRun(SampleRun())
+            .UnlockCosmetic(cosmetic)
+            .EquipCosmetic(Vaelis, Catalog.GetCosmetic(cosmetic));
 
         new JsonMetaRepository(path).Save(profile);
-        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load();
+        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load(Catalog);
 
         Assert.True(result.IsLoaded, result.Diagnostic);
         MetaProfile reloaded = result.Value;
@@ -38,14 +40,15 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         Assert.Equal(profile.TotalRuns, reloaded.TotalRuns);
         Assert.Equal(profile.HighestBreachDepthCleared, reloaded.HighestBreachDepthCleared);
         Assert.Equal(profile.RecentRuns, reloaded.RecentRuns);
-        Assert.Equal([cosmetic], reloaded.SafeUnlockedCosmeticIds);
-        Assert.Equal(cosmetic, reloaded.SafeEquippedCosmeticsByCommander["vaelis"]["helm"]);
+        Assert.Equal(profile.HighestDepthByCommander, reloaded.HighestDepthByCommander);
+        Assert.Equal([cosmetic], reloaded.UnlockedCosmeticIds);
+        Assert.Equal(cosmetic, reloaded.GetEquippedCosmetics(Vaelis)[CosmeticSlot.Crown]);
     }
 
     [Fact]
     public void MissingFileIsNotFound()
     {
-        Assert.Equal(SaveLoadStatus.NotFound, new JsonMetaRepository(_directory.PathFor(MetaFileName)).Load().Status);
+        Assert.Equal(SaveLoadStatus.NotFound, new JsonMetaRepository(_directory.PathFor(MetaFileName)).Load(Catalog).Status);
     }
 
     [Theory]
@@ -54,13 +57,15 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     [InlineData("""{ "unrelated": true }""", SaveLoadStatus.Incompatible)]
     [InlineData("{ not json", SaveLoadStatus.Corrupt)]
     [InlineData("""{ "schemaVersion": 1, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 1, "profile": { "highestBreachDepthCleared": 0, "highestDepthByCommander": {}, "totalRuns": 0, "totalVictories": 0, "recentRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": 0, "totalVictories": 0, "recentRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": -1, "totalVictories": 0, "recentRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": { "": 0 }, "totalRuns": 1, "totalVictories": 1, "recentRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
     public void UnusableFileIsReportedAndLeftUntouched(string json, SaveLoadStatus expected)
     {
         string path = _directory.PathFor(MetaFileName);
         File.WriteAllText(path, json);
 
-        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load();
+        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load(Catalog);
 
         Assert.Equal(expected, result.Status);
         Assert.Null(result.Value);
@@ -68,36 +73,25 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         Assert.Equal(json, File.ReadAllText(path));
     }
 
+    /// <summary>An unusable profile stays where it is, untouched, until a save replaces it; no copy is kept aside.</summary>
     [Fact]
-    public void PreserveUnreadableSaveMovesFileAsideReplacingOlderCopy()
+    public void SavingOverAnUnusableFileReplacesItInPlace()
     {
         string path = _directory.PathFor(MetaFileName);
-        string preservedPath = path + ".unreadable";
-        File.WriteAllText(preservedPath, "older unreadable copy");
         File.WriteAllText(path, "{ damaged");
         var repository = new JsonMetaRepository(path);
+        Assert.Equal(SaveLoadStatus.Corrupt, repository.Load(Catalog).Status);
 
-        repository.PreserveUnreadableSave();
         repository.Save(MetaProfile.Empty.RecordRun(SampleRun()));
 
-        Assert.Equal("{ damaged", File.ReadAllText(preservedPath));
-        Assert.Equal(1, repository.Load().Value?.TotalRuns);
-    }
-
-    [Fact]
-    public void PreserveUnreadableSaveWithNoFileDoesNothing()
-    {
-        string path = _directory.PathFor(MetaFileName);
-
-        new JsonMetaRepository(path).PreserveUnreadableSave();
-
-        Assert.False(File.Exists(path + ".unreadable"));
+        Assert.Equal(1, repository.Load(Catalog).Value?.TotalRuns);
+        Assert.Equal([MetaFileName], Directory.GetFiles(Path.GetDirectoryName(path)!).Select(Path.GetFileName));
     }
 
     private static RunHistoryEntry SampleRun() => new(
-        RunId: "run-meta-sample",
+        RunId: RunIds.For(99UL, Vaelis),
         Seed: 99UL,
-        CommanderId: new CommanderDefId("vaelis"),
+        CommanderId: Vaelis,
         CommanderName: "Vaelis",
         Mode: BattleModeKind.TacticalClash,
         BreachDepth: 2,

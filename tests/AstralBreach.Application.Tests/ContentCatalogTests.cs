@@ -72,19 +72,20 @@ public sealed class ContentCatalogTests
         var cmdId = new CommanderDefId("vaelis");
         var crownId = new CosmeticDefId("cos_crown_scrapyard_halo");
         var auraId = new CosmeticDefId("cos_aura_solar_corona");
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         MetaProfile profile = MetaProfile.Empty
             .UnlockCosmetic(crownId)
             .UnlockCosmetic(auraId)
-            .EquipCosmetic(cmdId, CosmeticSlot.Crown, crownId)
-            .EquipCosmetic(cmdId, CosmeticSlot.Aura, auraId);
+            .EquipCosmetic(cmdId, catalog.GetCosmetic(crownId))
+            .EquipCosmetic(cmdId, catalog.GetCosmetic(auraId));
 
         string tempPath = Path.Combine(Path.GetTempPath(), $"astral_meta_cosmetic_{Guid.NewGuid():N}.json");
         try
         {
             var repo = new AstralBreach.Infrastructure.Persistence.JsonMetaRepository(tempPath);
             repo.Save(profile);
-            MetaProfile loaded = repo.Load().Value!;
+            MetaProfile loaded = repo.Load(catalog).Value!;
 
             Assert.True(loaded.IsCosmeticUnlocked(crownId));
             Assert.True(loaded.IsCosmeticUnlocked(auraId));

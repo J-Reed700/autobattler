@@ -38,7 +38,6 @@ internal sealed class RunDto
     public required VaultCacheDto? ActiveVault { get; init; }
     public required ArmoryRelayDto? ActiveArmory { get; init; }
     public required IReadOnlyList<CardDefId> RecentlyOfferedCardIds { get; init; }
-    public required CosmeticDefId? VictoryCosmeticReward { get; init; }
 
     public static RunDto FromDomain(RunMemento memento)
     {
@@ -66,15 +65,14 @@ internal sealed class RunDto
             ActiveShop = memento.ActiveShop is null ? null : ShopDto.FromDomain(memento.ActiveShop),
             ActiveEventId = memento.ActiveEventId,
             LastEventSummary = memento.LastEventSummary,
-            ItemStash = memento.ItemStash ?? [],
-            CommanderEquippedItemIds = memento.CommanderEquippedItemIds ?? [],
+            ItemStash = memento.ItemStash,
+            CommanderEquippedItemIds = memento.CommanderEquippedItemIds,
             PendingActTransition = memento.PendingActTransition is null ? null : ActTransitionDto.FromDomain(memento.PendingActTransition),
             BreachDepth = memento.BreachDepth,
             RarePityOffset = memento.RarePityOffset,
             ActiveVault = memento.ActiveVault is null ? null : VaultCacheDto.FromDomain(memento.ActiveVault),
             ActiveArmory = memento.ActiveArmory is null ? null : ArmoryRelayDto.FromDomain(memento.ActiveArmory),
-            RecentlyOfferedCardIds = memento.RecentlyOfferedCardIds ?? [],
-            VictoryCosmeticReward = memento.VictoryCosmeticReward
+            RecentlyOfferedCardIds = memento.RecentlyOfferedCardIds
         };
     }
 
@@ -108,6 +106,5 @@ internal sealed class RunDto
         RarePityOffset,
         ActiveVault?.ToDomain(),
         ActiveArmory?.ToDomain(),
-        RecentlyOfferedCardIds,
-        VictoryCosmeticReward);
+        RecentlyOfferedCardIds);
 }
