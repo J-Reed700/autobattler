@@ -1,18 +1,18 @@
+using AstralBreach.Domain.Primitives;
+
 namespace AstralBreach.Application.Tests.GoldenMaster;
 
 /// <summary>
-/// 64-bit FNV-1a accumulator. Golden output needs a hash that is stable across processes and machines,
-/// which <see cref="HashCode"/> and <see cref="string.GetHashCode()"/> deliberately are not.
+/// Byte-wise 64-bit FNV-1a accumulator over <see cref="Fnv1a"/>. Golden output needs a hash that is stable across
+/// processes and machines, which <see cref="HashCode"/> and <see cref="string.GetHashCode()"/> deliberately are not.
 /// </summary>
 internal sealed class Fnv1aHash
 {
-    private const ulong OffsetBasis = 14695981039346656037UL;
-    private const ulong Prime = 1099511628211UL;
     private const int BitsPerByte = 8;
     private const int BytesPerUlong = sizeof(ulong);
     private const int BytesPerChar = sizeof(char);
 
-    public ulong Value { get; private set; } = OffsetBasis;
+    public ulong Value { get; private set; } = Fnv1a.OffsetBasis;
 
     public void Add(ulong value) => AddBytes(value, BytesPerUlong);
 
@@ -32,7 +32,7 @@ internal sealed class Fnv1aHash
     {
         for (int i = 0; i < byteCount; i++)
         {
-            Value = (Value ^ (byte)(value >> (i * BitsPerByte))) * Prime;
+            Value = Fnv1a.Step(Value, (byte)(value >> (i * BitsPerByte)));
         }
     }
 }
