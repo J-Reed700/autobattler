@@ -218,7 +218,6 @@ MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickS
 MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | SectorScalingPolicy.Compute(5) | 69
 MethodLength | src/AstralBreach.Domain/Battle/StateHasher.cs | StateHasher.ComputeHash(1) | 41
 MethodLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | Unit.Promote(0) | 66
-MethodLength | src/AstralBreach.Domain/Content/BreachDepthModifiers.cs | BreachDepthModifiers.BuildPresets(0) | 81
 MethodLength | src/AstralBreach.Domain/Run/ActDensityBudgetRule.cs | ActDensityBudgetRule.Validate(2) | 52
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignEncountersAndEvents(5) | 56
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignNodeTypes(2) | 71
