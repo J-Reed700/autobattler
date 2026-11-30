@@ -14,7 +14,7 @@ public sealed class ActMapRuleValidator
     }
 
     /// <summary>
-    /// The rules every map a run is played on keeps: <see cref="ActMapGenerator"/> only returns a map that passes them,
+    /// The rules every map a run is played on keeps: <see cref="MapGeneration.ActMapGenerator"/> only returns a map that passes them,
     /// and a saved run's map must still pass them to be restored.
     /// </summary>
     public static ActMapRuleValidator ForPlayableMaps() => new(

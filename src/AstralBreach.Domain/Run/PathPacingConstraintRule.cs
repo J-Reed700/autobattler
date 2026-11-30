@@ -11,14 +11,6 @@ public sealed class PathPacingConstraintRule : IActMapRule
     public const int MaxVoidMarketsPerPath = 3;
     public const int MaxAnomalyShrinesPerPath = 3;
 
-    private struct PathAggregate
-    {
-        public bool Reachable;
-        public int MinCombats;
-        public int MaxMarkets;
-        public int MaxShrines;
-    }
-
     public string Name => "PathPacingConstraint";
 
     public void Validate(ActMap map, List<ActMapRuleViolation> violations)
@@ -26,80 +18,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        var orderedNodes = new List<MapNode>(map.Nodes);
-        orderedNodes.Sort(static (a, b) =>
-        {
-            int floorCmp = a.Floor.CompareTo(b.Floor);
-            return floorCmp != 0 ? floorCmp : a.Lane.CompareTo(b.Lane);
-        });
-
-        var dp = new Dictionary<MapNodeId, PathAggregate>(orderedNodes.Count);
-        for (int i = 0; i < orderedNodes.Count; i++)
-        {
-            MapNode node = orderedNodes[i];
-            if (node.Floor == 0)
-            {
-                dp[node.Id] = new PathAggregate
-                {
-                    Reachable = true,
-                    MinCombats = ActMapNodeClassification.IsCombatEncounter(node.NodeType) ? 1 : 0,
-                    MaxMarkets = node.NodeType == MapNodeType.VoidMarket ? 1 : 0,
-                    MaxShrines = node.NodeType == MapNodeType.AnomalyShrine ? 1 : 0
-                };
-            }
-            else
-            {
-                dp[node.Id] = default;
-            }
-        }
-
-        for (int i = 0; i < orderedNodes.Count; i++)
-        {
-            MapNode u = orderedNodes[i];
-            PathAggregate uState = dp[u.Id];
-            if (!uState.Reachable)
-            {
-                continue;
-            }
-
-            for (int c = 0; c < u.NextNodeIds.Count; c++)
-            {
-                MapNode? v = map.TryGetNode(u.NextNodeIds[c]);
-                if (v is null || v.Floor <= u.Floor)
-                {
-                    continue;
-                }
-
-                int nextCombats = uState.MinCombats + (ActMapNodeClassification.IsCombatEncounter(v.NodeType) ? 1 : 0);
-                int nextMarkets = uState.MaxMarkets + (v.NodeType == MapNodeType.VoidMarket ? 1 : 0);
-                int nextShrines = uState.MaxShrines + (v.NodeType == MapNodeType.AnomalyShrine ? 1 : 0);
-
-                PathAggregate vState = dp[v.Id];
-                if (!vState.Reachable)
-                {
-                    dp[v.Id] = new PathAggregate
-                    {
-                        Reachable = true,
-                        MinCombats = nextCombats,
-                        MaxMarkets = nextMarkets,
-                        MaxShrines = nextShrines
-                    };
-                }
-                else
-                {
-                    dp[v.Id] = new PathAggregate
-                    {
-                        Reachable = true,
-                        MinCombats = Math.Min(vState.MinCombats, nextCombats),
-                        MaxMarkets = Math.Max(vState.MaxMarkets, nextMarkets),
-                        MaxShrines = Math.Max(vState.MaxShrines, nextShrines)
-                    };
-                }
-            }
-        }
-
-        PathAggregate bossState = dp[map.BossNodeId];
-        if (!bossState.Reachable)
+        if (!TallyPaths(map).TryGetValue(map.BossNodeId, out PathTally boss))
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
@@ -107,25 +26,71 @@ public sealed class PathPacingConstraintRule : IActMapRule
             return;
         }
 
-        if (bossState.MinCombats < MinCombatsPerPath)
+        CheckBossPaths(boss, violations);
+    }
+
+    /// <summary>
+    /// The tally of every node a path from floor 0 reaches, following only links that climb. A node's tally is final
+    /// before its links are followed, because every link into it starts on a lower floor, which comes first.
+    /// </summary>
+    private static Dictionary<MapNodeId, PathTally> TallyPaths(ActMap map)
+    {
+        var reached = new Dictionary<MapNodeId, PathTally>(map.Nodes.Count);
+        foreach (MapNode start in map.Nodes.Where(static node => node.Floor == 0))
         {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Path to Boss exists with only {bossState.MinCombats} combat encounters (Skirmish/Elite); minimum required is {MinCombatsPerPath}."));
+            reached[start.Id] = default(PathTally).Counting(start.NodeType);
         }
 
-        if (bossState.MaxMarkets > MaxVoidMarketsPerPath)
+        foreach (MapNode from in InFloorOrder(map))
         {
-            violations.Add(new ActMapRuleViolation(
-                Name,
-                $"Path to Boss exists with {bossState.MaxMarkets} VoidMarkets; maximum allowed is {MaxVoidMarketsPerPath}."));
+            if (reached.TryGetValue(from.Id, out PathTally pathsToFrom))
+            {
+                FollowLinks(map, from, pathsToFrom, reached);
+            }
         }
 
-        if (bossState.MaxShrines > MaxAnomalyShrinesPerPath)
+        return reached;
+    }
+
+    private static void FollowLinks(ActMap map, MapNode from, PathTally pathsToFrom, Dictionary<MapNodeId, PathTally> reached)
+    {
+        foreach (MapNodeId childId in from.NextNodeIds)
+        {
+            MapNode? to = map.TryGetNode(childId);
+            if (to is null || to.Floor <= from.Floor)
+            {
+                continue;
+            }
+
+            PathTally through = pathsToFrom.Counting(to.NodeType);
+            reached[to.Id] = reached.TryGetValue(to.Id, out PathTally earlier) ? earlier.Or(through) : through;
+        }
+    }
+
+    /// <summary>The nodes floor by floor. Within a floor any order gives the same tallies, as joining two is order-free.</summary>
+    private static IEnumerable<MapNode> InFloorOrder(ActMap map) => map.Nodes.OrderBy(static node => node.Floor);
+
+    private void CheckBossPaths(PathTally boss, List<ActMapRuleViolation> violations)
+    {
+        if (boss.HasTooFewCombats)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Path to Boss exists with {bossState.MaxShrines} AnomalyShrines; maximum allowed is {MaxAnomalyShrinesPerPath}."));
+                $"Path to Boss exists with only {boss.MinCombats} combat encounters (Skirmish/Elite); minimum required is {MinCombatsPerPath}."));
+        }
+
+        if (boss.HasTooManyMarkets)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Path to Boss exists with {boss.MaxMarkets} VoidMarkets; maximum allowed is {MaxVoidMarketsPerPath}."));
+        }
+
+        if (boss.HasTooManyShrines)
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Path to Boss exists with {boss.MaxShrines} AnomalyShrines; maximum allowed is {MaxAnomalyShrinesPerPath}."));
         }
     }
 }

@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Domain.Tests.Run.Restore;
 

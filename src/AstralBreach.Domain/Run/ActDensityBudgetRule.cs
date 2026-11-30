@@ -17,6 +17,7 @@ public sealed class ActDensityBudgetRule : IActMapRule
     public const int MaxAnomalyShrines = 6;
     public const int MinArmoryRelays = 2;
     public const int MaxArmoryRelays = 4;
+    public const int MinApexElites = 1;
 
     public string Name => "ActDensityBudget";
 
@@ -25,56 +26,26 @@ public sealed class ActDensityBudgetRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        int marketCount = 0;
-        int forgeCount = 0;
-        int eliteCount = 0;
-        int shrineCount = 0;
-        int armoryCount = 0;
-        int apexEliteCount = 0;
+        ValidateBudget(violations, "VoidMarket", Count(map, MapNodeType.VoidMarket), MinVoidMarkets, MaxVoidMarkets);
+        ValidateBudget(violations, "Non-PreBoss ForgeCamp", Count(map, MapNodeType.ForgeCamp), MinForgeCamps, MaxForgeCamps);
+        ValidateBudget(violations, "Elite", Count(map, MapNodeType.Elite), MinElites, MaxElites);
+        ValidateBudget(violations, "AnomalyShrine", Count(map, MapNodeType.AnomalyShrine), MinAnomalyShrines, MaxAnomalyShrines);
+        ValidateBudget(violations, "ArmoryRelay", Count(map, MapNodeType.ArmoryRelay), MinArmoryRelays, MaxArmoryRelays);
 
-        for (int i = 0; i < map.Nodes.Count; i++)
+        if (ApexEliteCount(map) < MinApexElites)
         {
-            MapNode node = map.Nodes[i];
-            if (node.Floor == ActMapGenerator.BossFloor)
-            {
-                continue;
-            }
-
-            switch (node.NodeType)
-            {
-                case MapNodeType.VoidMarket:
-                    marketCount++;
-                    break;
-                case MapNodeType.ForgeCamp when node.Floor != ActMapGenerator.PreBossForgeFloor:
-                    forgeCount++;
-                    break;
-                case MapNodeType.Elite:
-                    eliteCount++;
-                    if (node.IsApex)
-                    {
-                        apexEliteCount++;
-                    }
-                    break;
-                case MapNodeType.AnomalyShrine:
-                    shrineCount++;
-                    break;
-                case MapNodeType.ArmoryRelay:
-                    armoryCount++;
-                    break;
-            }
-        }
-
-        ValidateBudget(violations, "VoidMarket", marketCount, MinVoidMarkets, MaxVoidMarkets);
-        ValidateBudget(violations, "Non-PreBoss ForgeCamp", forgeCount, MinForgeCamps, MaxForgeCamps);
-        ValidateBudget(violations, "Elite", eliteCount, MinElites, MaxElites);
-        ValidateBudget(violations, "AnomalyShrine", shrineCount, MinAnomalyShrines, MaxAnomalyShrines);
-        ValidateBudget(violations, "ArmoryRelay", armoryCount, MinArmoryRelays, MaxArmoryRelays);
-
-        if (apexEliteCount < 1)
-        {
-            violations.Add(new ActMapRuleViolation(Name, "Act must contain at least 1 Overclocked Apex Elite."));
+            violations.Add(new ActMapRuleViolation(Name, $"Act must contain at least {MinApexElites} Overclocked Apex Elite."));
         }
     }
+
+    /// <summary>The boss floor's node is no budgeted room, and neither are the pre-boss floor's forges, which every path passes.</summary>
+    private static IEnumerable<MapNode> BudgetedNodes(ActMap map) =>
+        map.Nodes.Where(static node => node.Floor != ActMapLayout.BossFloor
+            && !(node.NodeType == MapNodeType.ForgeCamp && node.Floor == ActMapLayout.PreBossForgeFloor));
+
+    private static int Count(ActMap map, MapNodeType type) => BudgetedNodes(map).Count(node => node.NodeType == type);
+
+    private static int ApexEliteCount(ActMap map) => BudgetedNodes(map).Count(static node => node.NodeType == MapNodeType.Elite && node.IsApex);
 
     private void ValidateBudget(
         List<ActMapRuleViolation> violations,

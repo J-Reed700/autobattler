@@ -35,6 +35,8 @@ public sealed class TopologicalIntegrityRuleTests
             $"Node {Id(0, 0)} on floor 0 references missing child {OffTheMap}.",
             $"Non-Floor-0 node {Id(1, 0)} on floor 1 has no incoming parent edges."
         ]),
+        new("node no link reaches", static () => CraftedActMap.Standard().WithNext(0, 2, Id(1, 1)).Build(),
+            [$"Non-Floor-0 node {Id(1, 2)} on floor 1 has no incoming parent edges."]),
         new("link that skips a floor", static () => CraftedActMap.Standard().WithNext(0, 0, Id(2, 0)).Build(),
         [
             $"Edge {Id(0, 0)} (floor 0) -> {Id(2, 0)} (floor 2) must advance exactly one floor.",

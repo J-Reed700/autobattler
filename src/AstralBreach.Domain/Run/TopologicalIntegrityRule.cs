@@ -14,172 +14,139 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(violations);
 
-        if (map.TotalFloors != ActMapGenerator.DefaultTotalFloors)
+        CheckFloorCount(map, violations);
+        foreach (MapNode node in map.Nodes)
+        {
+            CheckLinksOut(map, node, violations);
+        }
+
+        CheckLinksIn(map, violations);
+        CheckBossFloor(map, violations);
+        CheckPreBossLinks(map, violations);
+        for (int floor = 0; floor < map.TotalFloors - 1; floor++)
+        {
+            CheckFloorLanes(map, floor, violations);
+        }
+    }
+
+    private void CheckFloorCount(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        if (map.TotalFloors != ActMapLayout.TotalFloors)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Act map must have {ActMapGenerator.DefaultTotalFloors} floors, found {map.TotalFloors}."));
+                $"Act map must have {ActMapLayout.TotalFloors} floors, found {map.TotalFloors}."));
+        }
+    }
+
+    /// <summary>The boss leads nowhere, every other node leads somewhere, and each link climbs one floor to a node of the map.</summary>
+    private void CheckLinksOut(ActMap map, MapNode node, List<ActMapRuleViolation> violations)
+    {
+        if (node.Id == map.BossNodeId && node.NextNodeIds.Count > 0)
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Boss node {node.Id} must not have outgoing edges."));
+        }
+        else if (node.Id != map.BossNodeId && node.NextNodeIds.Count == 0)
+        {
+            violations.Add(new ActMapRuleViolation(Name, $"Non-Boss node {node.Id} on floor {node.Floor} has no outgoing edges."));
         }
 
-        int bossFloor = ActMapGenerator.BossFloor;
-        int preBossFloor = ActMapGenerator.PreBossForgeFloor;
-
-        var parentCounts = new Dictionary<MapNodeId, int>(map.Nodes.Count);
-        for (int i = 0; i < map.Nodes.Count; i++)
+        foreach (MapNodeId childId in node.NextNodeIds)
         {
-            parentCounts[map.Nodes[i].Id] = 0;
-        }
-
-        for (int i = 0; i < map.Nodes.Count; i++)
-        {
-            MapNode node = map.Nodes[i];
-
-            if (node.Id == map.BossNodeId)
-            {
-                if (node.NextNodeIds.Count > 0)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Boss node {node.Id} must not have outgoing edges."));
-                }
-            }
-            else if (node.NextNodeIds.Count == 0)
+            MapNode? child = map.TryGetNode(childId);
+            if (child is null)
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Non-Boss node {node.Id} on floor {node.Floor} has no outgoing edges."));
+                    $"Node {node.Id} on floor {node.Floor} references missing child {childId}."));
             }
-
-            for (int c = 0; c < node.NextNodeIds.Count; c++)
+            else if (child.Floor != node.Floor + 1)
             {
-                MapNodeId childId = node.NextNodeIds[c];
-                MapNode? child = map.TryGetNode(childId);
-                if (child is null)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Node {node.Id} on floor {node.Floor} references missing child {childId}."));
-                    continue;
-                }
-
-                if (child.Floor != node.Floor + 1)
-                {
-                    violations.Add(new ActMapRuleViolation(
-                        Name,
-                        $"Edge {node.Id} (floor {node.Floor}) -> {child.Id} (floor {child.Floor}) must advance exactly one floor."));
-                }
-
-                parentCounts[childId]++;
+                violations.Add(new ActMapRuleViolation(
+                    Name,
+                    $"Edge {node.Id} (floor {node.Floor}) -> {child.Id} (floor {child.Floor}) must advance exactly one floor."));
             }
         }
+    }
 
-        for (int i = 0; i < map.Nodes.Count; i++)
+    private void CheckLinksIn(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        var linked = map.Nodes.SelectMany(static node => node.NextNodeIds).ToHashSet();
+        foreach (MapNode node in map.Nodes)
         {
-            MapNode node = map.Nodes[i];
-            if (node.Floor > 0 && parentCounts[node.Id] == 0)
+            if (node.Floor > 0 && !linked.Contains(node.Id))
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
                     $"Non-Floor-0 node {node.Id} on floor {node.Floor} has no incoming parent edges."));
             }
         }
+    }
 
+    private void CheckBossFloor(ActMap map, List<ActMapRuleViolation> violations)
+    {
         MapNode bossNode = map.GetNode(map.BossNodeId);
-        if (bossNode.Floor != bossFloor)
+        if (bossNode.Floor != ActMapLayout.BossFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Boss node {bossNode.Id} must reside on floor {bossFloor}, found floor {bossNode.Floor}."));
+                $"Boss node {bossNode.Id} must reside on floor {ActMapLayout.BossFloor}, found floor {bossNode.Floor}."));
         }
+    }
 
-        IReadOnlyList<MapNode> preBossNodes = map.GetFloorNodes(preBossFloor);
-        for (int i = 0; i < preBossNodes.Count; i++)
+    private void CheckPreBossLinks(ActMap map, List<ActMapRuleViolation> violations)
+    {
+        foreach (MapNode preNode in map.GetFloorNodes(ActMapLayout.PreBossForgeFloor))
         {
-            MapNode preNode = preBossNodes[i];
-            bool connectsToBoss = false;
-            for (int c = 0; c < preNode.NextNodeIds.Count; c++)
-            {
-                if (preNode.NextNodeIds[c] == map.BossNodeId)
-                {
-                    connectsToBoss = true;
-                    break;
-                }
-            }
-
-            if (!connectsToBoss)
+            if (!preNode.NextNodeIds.Contains(map.BossNodeId))
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Floor {preBossFloor} node {preNode.Id} does not connect to Boss node {map.BossNodeId}."));
-            }
-        }
-
-        for (int f = 0; f < map.TotalFloors - 1; f++)
-        {
-            IReadOnlyList<MapNode> floorNodes = map.GetFloorNodes(f);
-            for (int i = 0; i < floorNodes.Count; i++)
-            {
-                for (int j = i + 1; j < floorNodes.Count; j++)
-                {
-                    MapNode u1 = floorNodes[i];
-                    MapNode u2 = floorNodes[j];
-
-                    if (u1.Lane == u2.Lane)
-                    {
-                        violations.Add(new ActMapRuleViolation(
-                            Name,
-                            $"Duplicate lane {u1.Lane} on floor {f} ({u1.Id} and {u2.Id})."));
-                        continue;
-                    }
-
-                    if (!TryGetMaxChildLane(map, u1, f + 1, out int maxLane1) ||
-                        !TryGetMinChildLane(map, u2, f + 1, out int minLane2))
-                    {
-                        continue;
-                    }
-
-                    if (maxLane1 > minLane2)
-                    {
-                        violations.Add(new ActMapRuleViolation(
-                            Name,
-                            $"Crossing edges on floor {f}: lane {u1.Lane} ({u1.Id}) connects to lane {maxLane1} while lane {u2.Lane} ({u2.Id}) connects to lane {minLane2}."));
-                    }
-                }
+                    $"Floor {ActMapLayout.PreBossForgeFloor} node {preNode.Id} does not connect to Boss node {map.BossNodeId}."));
             }
         }
     }
 
-    private static bool TryGetMaxChildLane(ActMap map, MapNode node, int expectedChildFloor, out int maxLane)
+    /// <summary>No two nodes of a floor share a lane, and the links of a node never pass under those of a node to its right.</summary>
+    private void CheckFloorLanes(ActMap map, int floor, List<ActMapRuleViolation> violations)
     {
-        maxLane = int.MinValue;
-        bool found = false;
-        for (int i = 0; i < node.NextNodeIds.Count; i++)
+        IReadOnlyList<MapNode> floorNodes = map.GetFloorNodes(floor);
+        for (int i = 0; i < floorNodes.Count; i++)
         {
-            MapNode? child = map.TryGetNode(node.NextNodeIds[i]);
-            if (child is not null && child.Floor == expectedChildFloor)
+            for (int j = i + 1; j < floorNodes.Count; j++)
             {
-                maxLane = Math.Max(maxLane, child.Lane);
-                found = true;
+                CheckPair(map, floor, floorNodes[i], floorNodes[j], violations);
             }
         }
-
-        return found;
     }
 
-    private static bool TryGetMinChildLane(ActMap map, MapNode node, int expectedChildFloor, out int minLane)
+    private void CheckPair(ActMap map, int floor, MapNode left, MapNode right, List<ActMapRuleViolation> violations)
     {
-        minLane = int.MaxValue;
-        bool found = false;
-        for (int i = 0; i < node.NextNodeIds.Count; i++)
+        if (left.Lane == right.Lane)
         {
-            MapNode? child = map.TryGetNode(node.NextNodeIds[i]);
-            if (child is not null && child.Floor == expectedChildFloor)
-            {
-                minLane = Math.Min(minLane, child.Lane);
-                found = true;
-            }
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Duplicate lane {left.Lane} on floor {floor} ({left.Id} and {right.Id})."));
+            return;
         }
 
-        return found;
+        List<int> leftLanes = ChildLanes(map, left, floor + 1);
+        List<int> rightLanes = ChildLanes(map, right, floor + 1);
+        if (leftLanes.Count > 0 && rightLanes.Count > 0 && leftLanes.Max() > rightLanes.Min())
+        {
+            violations.Add(new ActMapRuleViolation(
+                Name,
+                $"Crossing edges on floor {floor}: lane {left.Lane} ({left.Id}) connects to lane {leftLanes.Max()} while lane {right.Lane} ({right.Id}) connects to lane {rightLanes.Min()}."));
+        }
     }
+
+    /// <summary>The lanes of <paramref name="node"/>'s links that land on <paramref name="childFloor"/>.</summary>
+    private static List<int> ChildLanes(ActMap map, MapNode node, int childFloor) =>
+    [
+        .. node.NextNodeIds
+            .Select(map.TryGetNode)
+            .OfType<MapNode>()
+            .Where(child => child.Floor == childFloor)
+            .Select(static child => child.Lane)
+    ];
 }

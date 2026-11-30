@@ -1,6 +1,7 @@
 using System.Globalization;
 using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.MapGeneration;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.MapGeneration;
