@@ -1,19 +1,32 @@
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Art.Backdrops;
+using AstralBreach.Art.Props.Banners;
+using AstralBreach.Art.Props.Emblems;
+using AstralBreach.Art.Units;
 using Godot;
+using PixelForge.Scenery;
 
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// Thread-safe static cache for unit portraits, backdrops, custom .gdshader resources,
-/// and bundled SIL OFL tactical typography fonts.
-/// Loads files directly from disk before falling back to <see cref="ResourceLoader"/>
-/// so newly added assets work immediately under godot-mono without .import metadata.
+/// Thread-safe cache for generated art (PixelForge unit portraits, map emblems, card banners, backdrops), .gdshader
+/// resources and the bundled SIL OFL fonts. No raster art is loaded from disk.
 /// </summary>
 public static class ArtRegistry
 {
-    private const string TokenPortraitDir = "res://Assets/Tokens";
-    private const string BackdropDir = "res://Assets/Backgrounds";
     private const string FontDir = "res://Assets/Fonts";
+
+    /// <summary>PixelForge portraits are 80 px; two-times nearest-neighbour keeps them crisp at card and token sizes.</summary>
+    private const int PortraitUpscale = 2;
+
+    /// <summary>Map emblems are 64 px; three-times gives the 192 px medallion texture the star chart expects.</summary>
+    private const int EmblemUpscale = 3;
+
+    /// <summary>Card banners are 160×80; two-times gives a 320×160 banner (and 640×100 strips).</summary>
+    private const int BannerUpscale = 2;
+
+    /// <summary>Texture metadata: the wide strip render of a portrait or diorama, for banners much wider than 2:1.</summary>
+    private const string StripMeta = "pixelforge_strip";
 
     private static readonly object CacheLock = new();
     private static readonly Dictionary<string, Texture2D?> TextureCache = new(StringComparer.Ordinal);
@@ -28,50 +41,100 @@ public static class ArtRegistry
     public static Font? MonoFont => LoadFontSafe("IBMPlexMono-Medium.ttf");
     public static Font? MonoBoldFont => LoadFontSafe("IBMPlexMono-SemiBold.ttf");
 
+    /// <summary>Returns the cached PixelForge portrait for a domain <see cref="UnitDefId"/>.</summary>
+    public static Texture2D? GetUnitPortrait(UnitDefId unitDefId) =>
+        string.IsNullOrWhiteSpace(unitDefId.Value) ? null : GetUnitPortrait(unitDefId.Value);
+
     /// <summary>
-    /// Returns the cached portrait texture for a domain <see cref="UnitDefId"/>, or <c>null</c> if unavailable.
+    /// Returns the cached PixelForge portrait for a raw unit definition id: the unit's 3D recipe raymarched and
+    /// shaded as 2.5D pixel art on its faction backdrop.
     /// </summary>
-    public static Texture2D? GetUnitPortrait(UnitDefId unitDefId)
-    {
-        return string.IsNullOrWhiteSpace(unitDefId.Value)
+    public static Texture2D? GetUnitPortrait(string unitDefId) =>
+        string.IsNullOrWhiteSpace(unitDefId)
             ? null
-            : GetUnitPortrait(unitDefId.Value);
-    }
+            : GetOrGenerateTexture($"pixelforge:unit:{unitDefId.Trim()}", () => Portrait(unitDefId.Trim()));
 
     /// <summary>
-    /// Returns the cached portrait texture for a raw unit definition id, or <c>null</c> if unavailable.
+    /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers. The layers stay at
+    /// native resolution; <see cref="ProceduralBackdropLibrary"/> draws them with nearest filtering.
     /// </summary>
-    public static Texture2D? GetUnitPortrait(string unitDefId)
+    public static BackdropTextures GetBackdrop(string key)
     {
-        if (string.IsNullOrWhiteSpace(unitDefId))
+        string prefix = $"pixelforge:backdrop:{key}:";
+        lock (CacheLock)
         {
-            return null;
+            if (TextureCache.TryGetValue(prefix + "sky", out Texture2D? sky) && sky is not null)
+            {
+                return new BackdropTextures(sky, TextureCache[prefix + "far"]!, TextureCache[prefix + "near"]!);
+            }
         }
 
-        string trimmed = unitDefId.Trim();
-        string fileName = trimmed.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
-            ? trimmed
-            : $"{trimmed}.png";
+        PixelBackdrop backdrop = BackdropRenderer.Render(key);
+        var textures = new BackdropTextures(PixelArtTexture.From(backdrop.Sky, 1), PixelArtTexture.From(backdrop.Far, 1), PixelArtTexture.From(backdrop.Near, 1));
+        lock (CacheLock)
+        {
+            TextureCache[prefix + "sky"] = textures.Sky;
+            TextureCache[prefix + "far"] = textures.Far;
+            TextureCache[prefix + "near"] = textures.Near;
+        }
 
-        return LoadTextureSafe($"{TokenPortraitDir}/{fileName}");
+        return textures;
     }
 
-    /// <summary>
-    /// Returns a cached backdrop texture from <c>res://Assets/Backgrounds/{name}.png</c>.
-    /// </summary>
-    public static Texture2D? GetBackdrop(string name)
+    /// <summary>Returns the cached PixelForge medallion for a map node icon key: the node's 3D emblem on a coin face.</summary>
+    public static Texture2D? GetMapIcon(string name) =>
+        string.IsNullOrWhiteSpace(name)
+            ? null
+            : GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => PixelArtTexture.From(MapEmblemRenderer.Render(name.Trim()), EmblemUpscale));
+
+    /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key.</summary>
+    public static Texture2D? GetCardArt(string name) =>
+        string.IsNullOrWhiteSpace(name)
+            ? null
+            : GetOrGenerateTexture($"pixelforge:card:{name.Trim()}", () => CardArt(name.Trim()));
+
+    /// <summary>The texture a wide banner should show: the art's strip render if it has one, else the texture itself.</summary>
+    public static Texture2D WideVariant(Texture2D texture)
     {
-        if (string.IsNullOrWhiteSpace(name))
+        ArgumentNullException.ThrowIfNull(texture);
+        return texture.HasMeta(StripMeta) ? texture.GetMeta(StripMeta).As<Texture2D>() : texture;
+    }
+
+    private static Texture2D Portrait(string unitDefId)
+    {
+        ImageTexture texture = PixelArtTexture.From(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
+        texture.SetMeta(StripMeta, PixelArtTexture.From(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
+        return texture;
+    }
+
+    private static Texture2D CardArt(string key)
+    {
+        ImageTexture texture = PixelArtTexture.From(CardArtRenderer.Render(key), BannerUpscale);
+        texture.SetMeta(StripMeta, PixelArtTexture.From(CardArtRenderer.Render(key, CardArtFormat.Strip), BannerUpscale));
+        return texture;
+    }
+
+    private static Texture2D? GetOrGenerateTexture(string key, Func<Texture2D> factory)
+    {
+        lock (CacheLock)
         {
-            return null;
+            if (TextureCache.TryGetValue(key, out Texture2D? cached))
+            {
+                return cached;
+            }
         }
 
-        string trimmed = name.Trim();
-        string fileName = trimmed.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
-            ? trimmed
-            : $"{trimmed}.png";
+        Texture2D created = factory();
+        lock (CacheLock)
+        {
+            if (TextureCache.TryGetValue(key, out Texture2D? existing))
+            {
+                return existing;
+            }
 
-        return LoadTextureSafe($"{BackdropDir}/{fileName}");
+            TextureCache[key] = created;
+            return created;
+        }
     }
 
     /// <summary>

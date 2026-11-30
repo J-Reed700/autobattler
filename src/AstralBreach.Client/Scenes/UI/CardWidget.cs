@@ -20,8 +20,6 @@ public partial class CardWidget : PanelContainer
     private const float SelectedLiftY = -20.0f;
     private const float InterpSpeed = 14.0f;
 
-    private static readonly Color UnaffordableBadgeBg = new(0.227f, 0.094f, 0.118f, 1.0f); // #3A181E
-
     private ColorRect? _topStrip;
     private PanelContainer? _costBadge;
     private Label? _costLabel;
@@ -194,49 +192,30 @@ public partial class CardWidget : PanelContainer
 
         _uiBuilt = true;
 
-        var outerVBox = new VBoxContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
+        var outerVBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         outerVBox.AddThemeConstantOverride("separation", 0);
         AddChild(outerVBox);
 
         _topStrip = AstralUiKit.CreateAccentStrip(AstralPalette.Hairline, thickness: 2.0f);
         outerVBox.AddChild(_topStrip);
 
-        var margin = new MarginContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        margin.AddThemeConstantOverride("margin_left", 9);
-        margin.AddThemeConstantOverride("margin_right", 9);
-        margin.AddThemeConstantOverride("margin_top", 6);
-        margin.AddThemeConstantOverride("margin_bottom", 7);
+        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
+        margin.AddThemeConstantOverride("margin_left", 9); margin.AddThemeConstantOverride("margin_right", 9);
+        margin.AddThemeConstantOverride("margin_top", 6); margin.AddThemeConstantOverride("margin_bottom", 7);
         outerVBox.AddChild(margin);
 
-        var rootVBox = new VBoxContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var rootVBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         rootVBox.AddThemeConstantOverride("separation", 5);
         margin.AddChild(rootVBox);
 
-        // Header row: Sharp 2px geometric Energy badge + optional ★ Star cost pill (top-left) + compact mono CardType tag (top-right)
-        var headerRow = new HBoxContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var headerRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         headerRow.AddThemeConstantOverride("separation", 4);
         rootVBox.AddChild(headerRow);
 
         _costBadge = new PanelContainer
         {
             MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(24, 24),
+            CustomMinimumSize = new Vector2(28, 28),
             SizeFlagsVertical = SizeFlags.ShrinkCenter
         };
         headerRow.AddChild(_costBadge);
@@ -295,26 +274,27 @@ public partial class CardWidget : PanelContainer
         AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
         rootVBox.AddChild(_nameLabel);
 
-        // Inset portrait window with crisp 1px hairline border
+        // Inset art banner with crisp 1px hairline border + ClipChildren
         _portraitFrame = new PanelContainer
         {
             MouseFilter = MouseFilterEnum.Ignore,
+            ClipChildren = ClipChildrenMode.AndDraw,
             Visible = false
         };
         StyleBoxFlat portraitStyle = AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2);
-        portraitStyle.ContentMarginLeft = 1.0f;
-        portraitStyle.ContentMarginRight = 1.0f;
-        portraitStyle.ContentMarginTop = 1.0f;
-        portraitStyle.ContentMarginBottom = 1.0f;
+        portraitStyle.ContentMarginLeft = 0.0f;
+        portraitStyle.ContentMarginRight = 0.0f;
+        portraitStyle.ContentMarginTop = 0.0f;
+        portraitStyle.ContentMarginBottom = 0.0f;
         _portraitFrame.AddThemeStyleboxOverride("panel", portraitStyle);
         rootVBox.AddChild(_portraitFrame);
 
         _portraitRect = new TextureRect
         {
             MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(0, 46),
+            CustomMinimumSize = new Vector2(0, 56),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered
         };
         _portraitFrame.AddChild(_portraitRect);
 
@@ -436,50 +416,18 @@ public partial class CardWidget : PanelContainer
         Color bodyBg = _isSelected
             ? AstralPalette.SurfaceElevated
             : _card.Cost.IsAffordable
-                ? (_isHovered ? AstralPalette.SurfaceElevated : AstralPalette.SurfaceBase)
+                ? (_isHovered ? AstralPalette.SurfaceElevated : new Color(0.068f, 0.080f, 0.104f, 0.98f))
                 : AstralPalette.SurfaceInset;
+        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(typeColor, _isSelected, _isHovered, _card.Cost.IsAffordable, isHero));
 
-        Color borderColor = _isSelected
-            ? AstralPalette.AccentBrass
-            : _isHovered
-                ? AstralPalette.HairlineStrong
-                : AstralPalette.Hairline;
-
-        int shadowSize = _isSelected ? 14 : _isHovered ? 10 : 6;
-        StyleBoxFlat panelStyle = AstralUiKit.MakeTacticalPanel(
-            bodyBg,
-            borderColor,
-            cornerRadius: 3,
-            borderWidth: 1,
-            shadowSize: shadowSize);
-        panelStyle.ContentMarginLeft = 1.0f;
-        panelStyle.ContentMarginRight = 1.0f;
-        panelStyle.ContentMarginTop = 1.0f;
-        panelStyle.ContentMarginBottom = 1.0f;
-        AddThemeStyleboxOverride("panel", panelStyle);
-
-        // Sharp 2px geometric Energy Cost badge (24x24)
+        // Circular beveled Energy Gem (28x28)
         if (_costBadge is not null && _costLabel is not null)
         {
             string costText = CardCostText.For(_card.Cost.Energy);
             bool wideCost = costText.Length > 1;
-            _costBadge.CustomMinimumSize = wideCost ? new Vector2(34, 24) : new Vector2(24, 24);
-
-            Color badgeBg = _card.Cost.HasEnoughEnergy ? AstralPalette.AccentBrass : UnaffordableBadgeBg;
+            _costBadge.CustomMinimumSize = wideCost ? new Vector2(36, 28) : new Vector2(28, 28);
             Color badgeText = _card.Cost.HasEnoughEnergy ? AstralPalette.TextOnBrass : AstralPalette.EnemyAccent;
-
-            StyleBoxFlat badgeStyle = AstralUiKit.MakeTacticalPanel(
-                badgeBg,
-                badgeBg,
-                cornerRadius: 2,
-                borderWidth: 0,
-                shadowSize: 0);
-            badgeStyle.ContentMarginLeft = 2.0f;
-            badgeStyle.ContentMarginRight = 2.0f;
-            badgeStyle.ContentMarginTop = 0.0f;
-            badgeStyle.ContentMarginBottom = 0.0f;
-            _costBadge.AddThemeStyleboxOverride("panel", badgeStyle);
-
+            _costBadge.AddThemeStyleboxOverride("panel", CardFrameStyler.CreateEnergyGemStyle(_card.Cost.HasEnoughEnergy));
             AstralUiKit.StyleMonoLabel(_costLabel, wideCost ? 11 : 13, badgeText, bold: true);
             _costLabel.Text = costText;
         }
@@ -493,7 +441,7 @@ public partial class CardWidget : PanelContainer
             {
                 Color starAccent = _card.Cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent;
                 StyleBoxFlat starStyle = AstralUiKit.MakeTacticalPanel(
-                    _card.Cost.HasEnoughStars ? new Color(0.18f, 0.13f, 0.04f, 0.96f) : UnaffordableBadgeBg,
+                    _card.Cost.HasEnoughStars ? new Color(0.18f, 0.13f, 0.04f, 0.96f) : new Color(0.20f, 0.08f, 0.10f, 0.96f),
                     starAccent,
                     cornerRadius: 2,
                     borderWidth: 1,
@@ -530,14 +478,7 @@ public partial class CardWidget : PanelContainer
             AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
         }
 
-        if (_portraitFrame is not null && _portraitRect is not null)
-        {
-            Texture2D? tex = _card.Payload.DeployUnitDefId.HasValue
-                ? ArtRegistry.GetUnitPortrait(_card.Payload.DeployUnitDefId.Value)
-                : null;
-            _portraitRect.Texture = tex;
-            _portraitFrame.Visible = tex is not null;
-        }
+        CardFrameStyler.ApplyCardArt(_portraitFrame, _portraitRect, _card, typeColor, _card.Cost.IsAffordable, bodyBg);
 
         if (_enchantBadge is not null)
         {

@@ -3,7 +3,6 @@ using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
-using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -56,24 +55,6 @@ public sealed class ContentCatalogTests
             Assert.Contains(actEncounters, e => e.Tier == EncounterTier.Skirmish);
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Elite) >= 4, $"Act {act} needs >=4 Elites.");
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Boss || e.IsBossEncounter) >= 2, $"Act {act} needs >=2 Bosses.");
-        }
-
-        AssertEveryPlayerUnitHasAToken(catalog);
-    }
-
-    /// <summary>A token PNG is owed by every unit a player can field. Enemy-only units get theirs from the art pipeline.</summary>
-    private static void AssertEveryPlayerUnitHasAToken(JsonContentCatalog catalog)
-    {
-        string tokensDir = Path.Combine(RepositoryRoot.Find(), "src", "AstralBreach.Client", "Assets", "Tokens");
-        HashSet<UnitDefId> playerUnits =
-        [
-            .. catalog.Cards.Values.Where(static c => c.DeployUnitDefId is not null).Select(static c => c.DeployUnitDefId!.Value),
-            .. catalog.Commanders.Values.Select(static c => c.UnitDefId),
-        ];
-        foreach (UnitDefId unitId in playerUnits)
-        {
-            string pngPath = Path.Combine(tokensDir, $"{unitId.Value}.png");
-            Assert.True(File.Exists(pngPath), $"Missing token portrait PNG for unit '{unitId.Value}': {pngPath}");
         }
     }
 

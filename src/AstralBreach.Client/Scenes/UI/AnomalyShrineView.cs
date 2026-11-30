@@ -57,7 +57,7 @@ public sealed partial class AnomalyShrineView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.80f);
+            scrimAlpha: 0.44f);
         AddChild(backdrop);
 
         var scroll = new ScrollContainer
@@ -92,7 +92,7 @@ public sealed partial class AnomalyShrineView : Control
         };
         shrinePanel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 18));
+            AstralUiKit.MakeTacticalPanel(new Color(0.059f, 0.068f, 0.088f, 0.88f), AstralPalette.HairlineStrong, 3, 1, 18));
         center.AddChild(shrinePanel);
 
         var shellCol = new VBoxContainer();
@@ -118,13 +118,8 @@ public sealed partial class AnomalyShrineView : Control
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 12);
         rootCol.AddChild(topRow);
-
-        var eyebrowLbl = new Label
-        {
-            Text = "SECTOR ANOMALY // SIGNAL INTERCEPT",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_shrine"), shrineAccent, 36f));
+        var eyebrowLbl = new Label { Text = "SECTOR ANOMALY // SIGNAL INTERCEPT", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrowLbl, shrineAccent, 10);
         topRow.AddChild(eyebrowLbl);
 

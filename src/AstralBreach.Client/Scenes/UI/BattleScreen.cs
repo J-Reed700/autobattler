@@ -84,10 +84,8 @@ public sealed partial class BattleScreen : Control
     private Label _waveLabel = null!;
     private Label _waveSuffixLabel = null!;
     private HBoxContainer _relicStrip = null!;
-    private Label _energyLabel = null!;
-    private Label _energyMetaLabel = null!;
-    private Label _pilesReadoutLabel = null!;
-    private Label _toastLabel = null!;
+    private BattleEnergyCoreWidget _energyCoreWidget = null!;
+    private ColorRect _commanderHpBarFill = null!;
     private Button _clashButton = null!;
     private Button _stepButton = null!;
     private Button _speedButton = null!;
@@ -299,8 +297,8 @@ public sealed partial class BattleScreen : Control
                 0.96f),
             BorderColor = AstralPalette.Hairline,
             BorderWidthBottom = 1,
-            ContentMarginLeft = 14.0f,
-            ContentMarginRight = 14.0f,
+            ContentMarginLeft = 10.0f,
+            ContentMarginRight = 10.0f,
             ContentMarginTop = 6.0f,
             ContentMarginBottom = 6.0f
         };
@@ -308,7 +306,7 @@ public sealed partial class BattleScreen : Control
         rootVBox.AddChild(topBar);
 
         var topRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Pass };
-        topRow.AddThemeConstantOverride("separation", 12);
+        topRow.AddThemeConstantOverride("separation", 7);
         topBar.AddChild(topRow);
 
         // Crisp 36x36 framed Commander avatar square
@@ -353,26 +351,15 @@ public sealed partial class BattleScreen : Control
         encounterBox.AddChild(_encounterTierBadge);
 
         var tierMargin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        tierMargin.AddThemeConstantOverride("margin_left", 6);
-        tierMargin.AddThemeConstantOverride("margin_right", 6);
-        tierMargin.AddThemeConstantOverride("margin_top", 1);
-        tierMargin.AddThemeConstantOverride("margin_bottom", 1);
+        tierMargin.AddThemeConstantOverride("margin_left", 6); tierMargin.AddThemeConstantOverride("margin_right", 6);
+        tierMargin.AddThemeConstantOverride("margin_top", 1); tierMargin.AddThemeConstantOverride("margin_bottom", 1);
         _encounterTierBadge.AddChild(tierMargin);
 
-        _encounterTierLabel = new Label
-        {
-            Text = "BOSS",
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        _encounterTierLabel = new Label { Text = "BOSS", MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(_encounterTierLabel, 9, AstralPalette.EnemyAccent, bold: true, letterSpacing: 1);
         tierMargin.AddChild(_encounterTierLabel);
 
-        _encounterLabel = new Label
-        {
-            Text = "Encounter",
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        _encounterLabel = new Label { Text = "Encounter", CustomMinimumSize = new Vector2(100f, 0f), MaxLinesVisible = 1, TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(_encounterLabel, 14, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
         encounterBox.AddChild(_encounterLabel);
 
@@ -412,7 +399,14 @@ public sealed partial class BattleScreen : Control
         topRow.AddChild(_depthCell);
 
         topRow.AddChild(AstralUiKit.CreateVerticalRule(26f));
-        topRow.AddChild(AstralUiKit.CreateTelemetryCell("HP", "80/80", out _commanderHpLabel, AstralPalette.HpGreen, 13));
+        VBoxContainer hpCell = AstralUiKit.CreateTelemetryCell("HP", "80/80", out _commanderHpLabel, AstralPalette.HpGreen, 13);
+        var hpTrack = new PanelContainer { CustomMinimumSize = new Vector2(58f, 4f), MouseFilter = MouseFilterEnum.Ignore };
+        hpTrack.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 1));
+        _commanderHpBarFill = new ColorRect { Color = AstralPalette.HpGreen, MouseFilter = MouseFilterEnum.Ignore };
+        _commanderHpBarFill.SetAnchorsPreset(LayoutPreset.FullRect);
+        hpTrack.AddChild(_commanderHpBarFill);
+        hpCell.AddChild(hpTrack);
+        topRow.AddChild(hpCell);
 
         topRow.AddChild(AstralUiKit.CreateVerticalRule(26f));
         topRow.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", "80", out _salvageLabel, AstralPalette.AccentBrass, 13));
@@ -543,14 +537,14 @@ public sealed partial class BattleScreen : Control
 
         var traitPanel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(184, 0),
+            CustomMinimumSize = new Vector2(172, 0),
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
         var traitBg = new Color(
             AstralPalette.SurfaceBase.R,
             AstralPalette.SurfaceBase.G,
             AstralPalette.SurfaceBase.B,
-            0.92f);
+            0.84f);
         traitPanel.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
@@ -628,10 +622,10 @@ public sealed partial class BattleScreen : Control
 
         rightDock.AddChild(_combatLogPanel);
 
-        // 3. BOTTOM COMMAND DOCK (Matte obsidian dock with crisp 1px top hairline)
+        // 3. BOTTOM COMMAND DOCK (Frosted obsidian dock with crisp top hairline)
         var bottomPanel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(0, 232)
+            CustomMinimumSize = new Vector2(0, 244)
         };
         var bottomStyle = new StyleBoxFlat
         {
@@ -639,8 +633,8 @@ public sealed partial class BattleScreen : Control
                 AstralPalette.SurfaceBase.R,
                 AstralPalette.SurfaceBase.G,
                 AstralPalette.SurfaceBase.B,
-                0.96f),
-            BorderColor = AstralPalette.Hairline,
+                0.90f),
+            BorderColor = AstralPalette.HairlineStrong,
             BorderWidthTop = 1
         };
         bottomPanel.AddThemeStyleboxOverride("panel", bottomStyle);
@@ -650,96 +644,14 @@ public sealed partial class BattleScreen : Control
         bottomHBox.AddThemeConstantOverride("separation", 12);
         bottomPanel.AddChild(bottomHBox);
 
-        // Left Command Telemetry: Energy Counter + Compact Mono Pile Readout + Crisp Toast Pill
         var leftMargin = new MarginContainer();
         leftMargin.AddThemeConstantOverride("margin_left", 16);
-        leftMargin.AddThemeConstantOverride("margin_top", 14);
-        leftMargin.AddThemeConstantOverride("margin_bottom", 14);
+        leftMargin.AddThemeConstantOverride("margin_top", 12);
+        leftMargin.AddThemeConstantOverride("margin_bottom", 12);
         bottomHBox.AddChild(leftMargin);
 
-        var leftCol = new VBoxContainer
-        {
-            CustomMinimumSize = new Vector2(244, 0)
-        };
-        leftCol.AddThemeConstantOverride("separation", 10);
-        leftMargin.AddChild(leftCol);
-
-        var energyHeaderCol = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        energyHeaderCol.AddThemeConstantOverride("separation", 2);
-        leftCol.AddChild(energyHeaderCol);
-
-        var energyEyebrow = new Label { Text = "ENERGY", MouseFilter = MouseFilterEnum.Ignore };
-        AstralUiKit.StyleMonoLabel(energyEyebrow, 9, AstralPalette.TextDim, bold: true, letterSpacing: 2);
-        energyHeaderCol.AddChild(energyEyebrow);
-
-        var energyRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        energyRow.AddThemeConstantOverride("separation", 10);
-        energyHeaderCol.AddChild(energyRow);
-
-        _energyLabel = new Label
-        {
-            Text = "3/6",
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(_energyLabel, 20, AstralPalette.AccentBrass, bold: true);
-        energyRow.AddChild(_energyLabel);
-
-        _energyMetaLabel = new Label
-        {
-            Text = string.Empty,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore,
-            Visible = false
-        };
-        AstralUiKit.StyleMonoLabel(_energyMetaLabel, 10, AstralPalette.TextSecondary, bold: true);
-        energyRow.AddChild(_energyMetaLabel);
-
-        leftCol.AddChild(new ColorRect
-        {
-            Color = AstralPalette.Hairline,
-            CustomMinimumSize = new Vector2(0.0f, 1.0f),
-            MouseFilter = MouseFilterEnum.Ignore
-        });
-
-        _pilesReadoutLabel = new Label
-        {
-            Text = "DRAW 0  ·  DISC 0  ·  FIELD 0  ·  EXILE 0",
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(_pilesReadoutLabel, 11, AstralPalette.TextSecondary, bold: false);
-        leftCol.AddChild(_pilesReadoutLabel);
-
-        // Understated dark matte toast pill
-        var toastPanel = new PanelContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ShrinkEnd
-        };
-        toastPanel.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceInset,
-                AstralPalette.Hairline,
-                cornerRadius: 3,
-                borderWidth: 1,
-                shadowSize: 4));
-        leftCol.AddChild(toastPanel);
-
-        var toastMargin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        toastMargin.AddThemeConstantOverride("margin_left", 10);
-        toastMargin.AddThemeConstantOverride("margin_right", 10);
-        toastMargin.AddThemeConstantOverride("margin_top", 6);
-        toastMargin.AddThemeConstantOverride("margin_bottom", 6);
-        toastPanel.AddChild(toastMargin);
-
-        _toastLabel = new Label
-        {
-            Text = "Select a card & click a hex.",
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
-        AstralUiKit.StyleBodyLabel(_toastLabel, 11, AstralPalette.TextSecondary);
-        toastMargin.AddChild(_toastLabel);
+        _energyCoreWidget = new BattleEnergyCoreWidget();
+        leftMargin.AddChild(_energyCoreWidget);
 
         // Center: Fanned Card Hand
         _handView = new CardHandView
@@ -930,6 +842,10 @@ public sealed partial class BattleScreen : Control
         Color hpColor = hpHealthy ? AstralPalette.HpGreen : AstralPalette.EnemyAccent;
         _commanderHpLabel.Text = $"{snap.Commander.CurrentHp}/{snap.Commander.MaxHp}";
         _commanderHpLabel.AddThemeColorOverride("font_color", hpColor);
+        _commanderHpBarFill.Color = hpColor;
+        _commanderHpBarFill.AnchorRight = snap.Commander.MaxHp > 0
+            ? Mathf.Clamp(snap.Commander.CurrentHp / (float)snap.Commander.MaxHp, 0.0f, 1.0f)
+            : 0.0f;
 
         _salvageLabel.Text = runSnap.Inventory.Salvage.ToString();
         int stashCount = runSnap.Inventory.ItemStash.Count;
@@ -958,25 +874,17 @@ public sealed partial class BattleScreen : Control
 
         _modeButton.Text = snap.Flow.Mode == BattleModeKind.TacticalClash ? "MODE: TACTICAL" : "MODE: BLITZ";
 
-        string energyVal = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
-            ? $"{snap.Resources.ShownEnergy:F1}"
-            : $"{snap.Resources.WholeEnergy}";
-        _energyLabel.Text = $"{energyVal}/{snap.Resources.MaxEnergy}";
-        _energyLabel.AddThemeColorOverride("font_color", snap.Resources.ShownEnergy > 0 ? AstralPalette.AccentBrass : AstralPalette.TextDim);
-
-        List<string> metaParts = [];
-        if (snap.Resources.BankedEnergy > 0)
-        {
-            metaParts.Add($"+{snap.Resources.BankedEnergy} BANKED");
-        }
-        if (snap.Resources.PreserveUnspentEnergy)
-        {
-            metaParts.Add("CARRY");
-        }
-        _energyMetaLabel.Visible = metaParts.Count > 0;
-        _energyMetaLabel.Text = string.Join(" · ", metaParts);
-
-        _pilesReadoutLabel.Text = $"DRAW {snap.Deck.DrawPileCount}  ·  DISC {snap.Deck.DiscardPileCount}  ·  FIELD {snap.Deck.DeployedPileCount}  ·  EXILE {snap.Deck.FracturedPileCount}";
+        _energyCoreWidget.UpdateEnergy(
+            snap.Resources.ShownEnergy,
+            snap.Resources.MaxEnergy,
+            snap.Flow.Mode == BattleModeKind.RealtimeBlitz,
+            snap.Resources.BankedEnergy,
+            snap.Resources.PreserveUnspentEnergy);
+        _energyCoreWidget.UpdatePiles(
+            snap.Deck.DrawPileCount,
+            snap.Deck.DiscardPileCount,
+            snap.Deck.DeployedPileCount,
+            snap.Deck.FracturedPileCount);
 
         bool isCommand = snap.Flow.Phase == BattlePhase.Command && snap.Flow.Outcome == BattleOutcome.InProgress;
         _clashButton.Disabled = !isCommand;
@@ -2182,30 +2090,10 @@ public sealed partial class BattleScreen : Control
                 letterSpacing: 1);
             badgeRow.AddChild(typeLbl);
 
-            // Optional unit portrait thumbnail inside 1px inset frame
-            if (def.DeployUnitDefId.HasValue)
+            // Full-bleed banner artwork for every reward card (Units, Orders & Augments)
+            if (CardArtResolver.ResolveCardArtwork(def.CardType, def.DeployUnitDefId, null, def.Name, def.Description) is { } cardArt)
             {
-                Texture2D? portrait = ArtRegistry.GetUnitPortrait(def.DeployUnitDefId.Value);
-                if (portrait is not null)
-                {
-                    var pFrame = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore };
-                    StyleBoxFlat pStyle = AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2);
-                    pStyle.ContentMarginLeft = 1.0f;
-                    pStyle.ContentMarginRight = 1.0f;
-                    pStyle.ContentMarginTop = 1.0f;
-                    pStyle.ContentMarginBottom = 1.0f;
-                    pFrame.AddThemeStyleboxOverride("panel", pStyle);
-                    cardCol.AddChild(pFrame);
-
-                    pFrame.AddChild(new TextureRect
-                    {
-                        Texture = portrait,
-                        CustomMinimumSize = new Vector2(0, 54),
-                        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                        StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                        MouseFilter = MouseFilterEnum.Ignore
-                    });
-                }
+                cardCol.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, height: 60f, dimmed: reward.CardClaimed, fadeColor: AstralPalette.SurfaceElevated));
             }
 
             // Card Name
@@ -2292,45 +2180,29 @@ public sealed partial class BattleScreen : Control
         bool locked,
         Action onClaim)
     {
-        var panel = new PanelContainer
-        {
-            MouseFilter = Control.MouseFilterEnum.Pass,
-            Modulate = forfeited ? new Color(0.60f, 0.62f, 0.68f, 0.72f) : Colors.White
-        };
+        var panel = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Pass, Modulate = forfeited ? new Color(0.60f, 0.62f, 0.68f, 0.72f) : Colors.White };
 
-        StyleBoxFlat normalStyle = AstralUiKit.MakeTacticalPanel(
-            AstralPalette.SurfaceElevated,
-            claimed ? AstralPalette.AccentBrass : AstralPalette.Hairline,
-            cornerRadius: 3,
-            borderWidth: 1,
-            shadowSize: forfeited ? 0 : 8);
+        StyleBoxFlat normalStyle = AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceElevated, claimed ? AstralPalette.AccentBrass : AstralPalette.Hairline, 3, 1, forfeited ? 0 : 8);
         StyleBoxFlat hoverStyle = (StyleBoxFlat)normalStyle.Duplicate();
         hoverStyle.BorderColor = AstralPalette.HairlineStrong;
         hoverStyle.BgColor = AstralPalette.SurfaceHover;
 
         panel.AddThemeStyleboxOverride("panel", normalStyle);
-        if (!locked)
-        {
-            panel.MouseEntered += () => panel.AddThemeStyleboxOverride("panel", hoverStyle);
-            panel.MouseExited += () => panel.AddThemeStyleboxOverride("panel", normalStyle);
-        }
+        if (!locked) { panel.MouseEntered += () => panel.AddThemeStyleboxOverride("panel", hoverStyle); panel.MouseExited += () => panel.AddThemeStyleboxOverride("panel", normalStyle); }
 
         var margin = new MarginContainer { MouseFilter = Control.MouseFilterEnum.Pass };
-        margin.AddThemeConstantOverride("margin_left", 14);
-        margin.AddThemeConstantOverride("margin_right", 14);
-        margin.AddThemeConstantOverride("margin_top", 10);
-        margin.AddThemeConstantOverride("margin_bottom", 10);
+        margin.AddThemeConstantOverride("margin_left", 14); margin.AddThemeConstantOverride("margin_right", 14);
+        margin.AddThemeConstantOverride("margin_top", 10); margin.AddThemeConstantOverride("margin_bottom", 10);
         panel.AddChild(margin);
 
         var hbox = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Pass };
         hbox.AddThemeConstantOverride("separation", 14);
         margin.AddChild(hbox);
 
-        var infoCol = new VBoxContainer
-        {
-            MouseFilter = Control.MouseFilterEnum.Pass,
-            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill
-        };
+        string spoilArtKey = CardArtResolver.ResolveSpoilKey(eyebrow, title, description);
+        hbox.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(spoilArtKey), rarityColor, size: 44f));
+
+        var infoCol = new VBoxContainer { MouseFilter = Control.MouseFilterEnum.Pass, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         infoCol.AddThemeConstantOverride("separation", 4);
         hbox.AddChild(infoCol);
 
@@ -2397,10 +2269,7 @@ public sealed partial class BattleScreen : Control
 
     private void ShowToast(string message)
     {
-        if (_toastLabel is not null)
-        {
-            _toastLabel.Text = message;
-        }
+        _energyCoreWidget?.SetToast(message);
     }
 
     /// <summary>

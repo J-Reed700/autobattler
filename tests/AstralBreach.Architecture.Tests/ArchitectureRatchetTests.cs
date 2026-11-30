@@ -108,6 +108,7 @@ public sealed class ArchitectureRatchetTests : IClassFixture<ArchitectureScanFix
         Assert.NotEmpty(tree.FilesUnder(SourceTree.DomainRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.ApplicationRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.AudioRoot));
+        Assert.NotEmpty(tree.FilesUnder(SourceTree.ArtRoot));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.ClientRoot));
         Assert.NotEmpty(tree.FilesUnder("tools/"));
         Assert.NotEmpty(tree.FilesUnder(SourceTree.TestsRoot));

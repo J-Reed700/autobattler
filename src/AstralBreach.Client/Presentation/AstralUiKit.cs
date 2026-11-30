@@ -819,70 +819,16 @@ public static class AstralUiKit
     /// Builds a full-rect layered backdrop with strong desaturated atmospheric scrim
     /// so illustrated environments add mood without competing with foreground UI legibility.
     /// </summary>
-    public static Control CreateBackdropLayer(string backdropKey, Color fallbackColor, float scrimAlpha = 0.74f)
+    public static Control CreateBackdropLayer(string backdropKey, Color fallbackColor, float scrimAlpha = 0.54f)
     {
-        // Enforce minimum dark scrim so busy illustrations never overpower foreground typography.
-        float clampedScrim = Math.Clamp(Math.Max(scrimAlpha, 0.68f), 0.68f, 0.94f);
-
-        var root = new Control
-        {
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
+        var root = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 
-        var fallback = new ColorRect
-        {
-            Color = fallbackColor,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
+        var fallback = new ColorRect { Color = fallbackColor, MouseFilter = Control.MouseFilterEnum.Ignore };
         fallback.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         root.AddChild(fallback);
 
-        Texture2D? texture = ArtRegistry.GetBackdrop(backdropKey ?? string.Empty);
-        var artwork = new TextureRect
-        {
-            Texture = texture,
-            Visible = texture is not null,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-            Modulate = new Color(0.62f, 0.66f, 0.72f, 1.0f), // Desaturate backdrop luminance subtly
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        artwork.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        root.AddChild(artwork);
-
-        var scrim = new ColorRect
-        {
-            Color = new Color(BackdropScrimTint.R, BackdropScrimTint.G, BackdropScrimTint.B, clampedScrim),
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        scrim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        root.AddChild(scrim);
-
-        var vignetteGradient = new Gradient();
-        vignetteGradient.SetColor(0, new Color(BackdropScrimTint.R, BackdropScrimTint.G, BackdropScrimTint.B, 0.0f));
-        vignetteGradient.SetColor(1, new Color(0.015f, 0.018f, 0.026f, 0.72f));
-
-        var vignetteTex = new GradientTexture2D
-        {
-            Width = 256,
-            Height = 256,
-            Fill = GradientTexture2D.FillEnum.Radial,
-            FillFrom = new Vector2(0.5f, 0.42f),
-            FillTo = new Vector2(1.0f, 1.0f),
-            Gradient = vignetteGradient
-        };
-
-        var vignette = new TextureRect
-        {
-            Texture = vignetteTex,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.Scale,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        vignette.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        root.AddChild(vignette);
-
+        root.AddChild(ProceduralBackdropLibrary.CreateBackdropNode(backdropKey, scrimAlpha));
         return root;
     }
 

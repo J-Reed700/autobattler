@@ -9,8 +9,9 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
-/// Act Star-Chart navigation screen with matte obsidian Top Run HUD, Relic Strip,
-/// dismissible tactical event toast, orbital Star-Chart DAG canvas, and hover dossier.
+/// Act Star-Chart navigation screen with matte tactical Top Run HUD, Relic Strip,
+/// atmospheric painted Act backdrop shader, illuminated Celestial Astrolabe star-lanes,
+/// bespoke beveled node medallions, Commander Pin, and Enemy Squad Sector Dossier.
 /// </summary>
 public sealed partial class ActMapScreen : Control
 {
@@ -19,6 +20,12 @@ public sealed partial class ActMapScreen : Control
         string Subtitle,
         string BackdropKey,
         Color Accent);
+
+    internal static ActThemeInfo GetActTheme(int actNumber) => new(
+        StarChartTheme.GetActTitle(actNumber),
+        StarChartTheme.GetActSubtitle(actNumber),
+        StarChartTheme.GetActBackdropKey(actNumber),
+        StarChartTheme.GetActAccent(actNumber));
 
     private IContentCatalog? _catalog;
     private RunSnapshot? _snapshot;
@@ -44,17 +51,25 @@ public sealed partial class ActMapScreen : Control
     private HBoxContainer? _relicStrip;
     private Button? _deckButton;
 
+    private Control? _mapArea;
+    private StarChartFolioSurface? _folioSurface;
+    private StarChartLanesCanvas? _lanesCanvas;
+    private Control? _nodeLayer;
+    private StarChartSketchCanvas? _sketchCanvas;
+    private StarChartCommanderPin? _commanderPin;
+    private StarChartLegendBar? _legendBar;
+    private StarChartDossierPanel? _dossierPanel;
     private PanelContainer? _toastBanner;
     private Label? _toastLabel;
 
-    private StarChartCanvas? _chartCanvas;
-
-    private PanelContainer? _tooltipPanel;
-    private ColorRect? _tooltipAccentStrip;
-    private HBoxContainer? _tooltipBadgeSlot;
-    private Label? _tooltipTitleLabel;
-    private GlossaryRichText? _tooltipDetailText;
-    private Label? _tooltipStatusLabel;
+    private IReadOnlyList<StarChartNodeView> _nodeViews = [];
+    private IReadOnlyList<StarChartEdgeView> _edgeViews = [];
+    private Dictionary<MapNodeId, Vector2> _nodePositions = [];
+    private readonly List<StarChartNodeWidget> _nodeWidgets = [];
+    private HashSet<MapNodeId> _previewNodes = [];
+    private MapNodeType? _filterType;
+    private bool _filterHazard;
+    private int _lastActNumber;
 
     public event Action<MapNodeId>? NodeSelected;
     public event Action? ViewDeckRequested;
@@ -66,7 +81,7 @@ public sealed partial class ActMapScreen : Control
         BuildUiIfNeeded();
         if (_snapshot is not null && _catalog is not null)
         {
-            ApplySnapshot(_snapshot);
+            ApplySnapshot(_snapshot, _catalog);
         }
     }
 
@@ -79,7 +94,7 @@ public sealed partial class ActMapScreen : Control
         _catalog = catalog;
 
         BuildUiIfNeeded();
-        ApplySnapshot(snapshot);
+        ApplySnapshot(snapshot, catalog);
     }
 
     private void BuildUiIfNeeded()
@@ -93,7 +108,7 @@ public sealed partial class ActMapScreen : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.78f);
+        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.62f);
         AddChild(_backdrop.Host);
         _backdrop.Show("bg_act_map");
 
@@ -103,28 +118,73 @@ public sealed partial class ActMapScreen : Control
         AddChild(rootCol);
 
         BuildTopHudBar(rootCol);
+        BuildMapStage(rootCol);
+    }
 
-        var mapArea = new Control
+    private void BuildMapStage(VBoxContainer rootCol)
+    {
+        _mapArea = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Pass };
+        _mapArea.Resized += RelayoutNodesAndLanes;
+        rootCol.AddChild(_mapArea);
+
+        _folioSurface = new StarChartFolioSurface();
+        _mapArea.AddChild(_folioSurface);
+
+        _lanesCanvas = new StarChartLanesCanvas();
+        _lanesCanvas.SetAnchorsPreset(LayoutPreset.FullRect);
+        _mapArea.AddChild(_lanesCanvas);
+
+        _nodeLayer = new Control { MouseFilter = MouseFilterEnum.Pass };
+        _nodeLayer.SetAnchorsPreset(LayoutPreset.FullRect);
+        _mapArea.AddChild(_nodeLayer);
+
+        _commanderPin = new StarChartCommanderPin();
+        _nodeLayer.AddChild(_commanderPin);
+
+        _sketchCanvas = new StarChartSketchCanvas();
+        _mapArea.AddChild(_sketchCanvas);
+
+        AttachLegendAndDossier(_mapArea);
+        BuildToastBanner(_mapArea);
+    }
+
+    private void AttachLegendAndDossier(Control mapArea)
+    {
+        var legendHost = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore, GrowHorizontal = GrowDirection.End, GrowVertical = GrowDirection.Begin };
+        legendHost.SetAnchorsPreset(LayoutPreset.BottomLeft);
+        legendHost.AddThemeConstantOverride("margin_left", 28);
+        legendHost.AddThemeConstantOverride("margin_bottom", 22);
+        _legendBar = new StarChartLegendBar();
+        WireLegendAndSketch(_legendBar);
+        legendHost.AddChild(_legendBar);
+        mapArea.AddChild(legendHost);
+
+        var dossierHost = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore, GrowHorizontal = GrowDirection.Begin, GrowVertical = GrowDirection.Begin };
+        dossierHost.SetAnchorsPreset(LayoutPreset.BottomRight);
+        dossierHost.AddThemeConstantOverride("margin_right", 30);
+        dossierHost.AddThemeConstantOverride("margin_bottom", 22);
+        _dossierPanel = new StarChartDossierPanel();
+        dossierHost.AddChild(_dossierPanel);
+        mapArea.AddChild(dossierHost);
+    }
+
+    private void WireLegendAndSketch(StarChartLegendBar legendBar)
+    {
+        legendBar.FilterChanged += (type, hazard) =>
         {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Pass
+            _filterType = type;
+            _filterHazard = hazard;
+            _lanesCanvas?.SetFilterState(type, hazard);
+            RefreshNodeVisualFocus();
         };
-        rootCol.AddChild(mapArea);
-
-        _chartCanvas = new StarChartCanvas
+        legendBar.SketchModeToggled += enabled => _sketchCanvas?.SetSketchMode(enabled);
+        legendBar.InkColorSelected += idx => _sketchCanvas?.SetInkColorIndex(idx);
+        legendBar.UndoSketchRequested += () => _sketchCanvas?.UndoStroke();
+        legendBar.ClearSketchRequested += () => _sketchCanvas?.ClearStrokes();
+        if (_sketchCanvas is not null)
         {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        _chartCanvas.SetAnchorsPreset(LayoutPreset.FullRect);
-        _chartCanvas.NodeClicked += OnCanvasNodeClicked;
-        _chartCanvas.NodeHovered += OnCanvasNodeHovered;
-        mapArea.AddChild(_chartCanvas);
-
-        BuildMapLegend(mapArea);
-        BuildToastBanner(mapArea);
-        BuildFloatingTooltip(mapArea);
+            _sketchCanvas.StrokeCountChanged += count => legendBar.UpdateStrokeCount(count);
+        }
     }
 
     private void BuildTopHudBar(VBoxContainer rootCol)
@@ -156,7 +216,6 @@ public sealed partial class ActMapScreen : Control
         row.AddThemeConstantOverride("separation", 12);
         margin.AddChild(row);
 
-        // Act Title / Subtitle
         var actHeaderCol = new VBoxContainer
         {
             SizeFlagsVertical = SizeFlags.ShrinkCenter,
@@ -165,25 +224,16 @@ public sealed partial class ActMapScreen : Control
         actHeaderCol.AddThemeConstantOverride("separation", 1);
         row.AddChild(actHeaderCol);
 
-        _actEyebrowLabel = new Label
-        {
-            Text = "OUTER CITADEL BREACH",
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        _actEyebrowLabel = new Label { Text = "OUTER CITADEL BREACH", MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleEyebrowLabel(_actEyebrowLabel, AstralPalette.TextSecondary, 9);
         actHeaderCol.AddChild(_actEyebrowLabel);
 
-        _actTitleLabel = new Label
-        {
-            Text = "ACT 1 / 3 — THE ASTRAL PERIMETER",
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        _actTitleLabel = new Label { Text = "ACT 1 / 3 — THE ASTRAL PERIMETER", MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(_actTitleLabel, 14, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
         actHeaderCol.AddChild(_actTitleLabel);
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // Commander Portrait (34x34 crisp square) + Name
         var portraitFrame = new PanelContainer
         {
             CustomMinimumSize = new Vector2(34f, 34f),
@@ -225,54 +275,30 @@ public sealed partial class ActMapScreen : Control
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // HP Telemetry
-        VBoxContainer hpCell = AstralUiKit.CreateTelemetryCell(
-            "HULL HP",
-            "75/75",
-            out _hpLabel,
-            AstralPalette.HpGreen,
-            valueFontSize: 14);
+        VBoxContainer hpCell = AstralUiKit.CreateTelemetryCell("HULL HP", "75/75", out _hpLabel, AstralPalette.HpGreen, valueFontSize: 14);
         hpCell.MouseFilter = MouseFilterEnum.Stop;
         hpCell.TooltipText = "Commander Hull Integrity (HP)";
         row.AddChild(hpCell);
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // Salvage Telemetry
-        VBoxContainer salvageCell = AstralUiKit.CreateTelemetryCell(
-            "SALVAGE",
-            "80 ◈",
-            out _salvageLabel,
-            AstralPalette.AccentBrass,
-            valueFontSize: 14);
+        VBoxContainer salvageCell = AstralUiKit.CreateTelemetryCell("SALVAGE", "80 ◈", out _salvageLabel, AstralPalette.AccentBrass, valueFontSize: 14);
         salvageCell.MouseFilter = MouseFilterEnum.Stop;
         salvageCell.TooltipText = "Salvage Currency";
         row.AddChild(salvageCell);
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // Floor Progress Telemetry
-        VBoxContainer floorCell = AstralUiKit.CreateTelemetryCell(
-            "SECTOR",
-            "FLOOR 0 / 12",
-            out _floorLabel,
-            AstralPalette.TextPrimary,
-            valueFontSize: 14);
+        VBoxContainer floorCell = AstralUiKit.CreateTelemetryCell("SECTOR", "FLOOR 0 / 12", out _floorLabel, AstralPalette.TextPrimary, valueFontSize: 14);
         floorCell.MouseFilter = MouseFilterEnum.Stop;
         floorCell.TooltipText = "Current Act & Sector Floor Progress";
         row.AddChild(floorCell);
 
-        // Breach Depth Telemetry (visible when > 0)
         _depthDivider = AstralUiKit.CreateVerticalRule(26f);
         _depthDivider.Visible = false;
         row.AddChild(_depthDivider);
 
-        VBoxContainer depthCell = AstralUiKit.CreateTelemetryCell(
-            "BREACH",
-            "DEPTH 0",
-            out _depthLabel,
-            AstralPalette.AccentBrass,
-            valueFontSize: 14);
+        VBoxContainer depthCell = AstralUiKit.CreateTelemetryCell("BREACH", "DEPTH 0", out _depthLabel, AstralPalette.AccentBrass, valueFontSize: 14);
         depthCell.MouseFilter = MouseFilterEnum.Stop;
         depthCell.TooltipText = "Breach Depth Modifiers";
         depthCell.Visible = false;
@@ -281,7 +307,6 @@ public sealed partial class ActMapScreen : Control
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // Relic Icons Strip (scrollable horizontally)
         var relicScroll = new ScrollContainer
         {
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
@@ -291,22 +316,13 @@ public sealed partial class ActMapScreen : Control
         };
         row.AddChild(relicScroll);
 
-        _relicStrip = new HBoxContainer
-        {
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            MouseFilter = MouseFilterEnum.Pass
-        };
+        _relicStrip = new HBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Pass };
         _relicStrip.AddThemeConstantOverride("separation", 6);
         relicScroll.AddChild(_relicStrip);
 
         row.AddChild(AstralUiKit.CreateVerticalRule(26f));
 
-        // Right-aligned Utility Buttons
-        var utilityGroup = new HBoxContainer
-        {
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            MouseFilter = MouseFilterEnum.Pass
-        };
+        var utilityGroup = new HBoxContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter, MouseFilter = MouseFilterEnum.Pass };
         utilityGroup.AddThemeConstantOverride("separation", 6);
         row.AddChild(utilityGroup);
 
@@ -325,100 +341,9 @@ public sealed partial class ActMapScreen : Control
         utilityGroup.AddChild(menuBtn);
     }
 
-    private static void BuildMapLegend(Control mapArea)
-    {
-        var bottomLeft = new MarginContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        bottomLeft.SetAnchorsPreset(LayoutPreset.BottomLeft);
-        bottomLeft.AddThemeConstantOverride("margin_left", 16);
-        bottomLeft.AddThemeConstantOverride("margin_bottom", 14);
-        mapArea.AddChild(bottomLeft);
-
-        var legendPanel = new PanelContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        legendPanel.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
-                AstralPalette.Hairline,
-                cornerRadius: 3,
-                borderWidth: 1,
-                shadowSize: 10));
-        bottomLeft.AddChild(legendPanel);
-
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 12);
-        margin.AddThemeConstantOverride("margin_right", 12);
-        margin.AddThemeConstantOverride("margin_top", 7);
-        margin.AddThemeConstantOverride("margin_bottom", 7);
-        legendPanel.AddChild(margin);
-
-        var legendStack = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        legendStack.AddThemeConstantOverride("separation", 5);
-        margin.AddChild(legendStack);
-
-        var grid = new GridContainer
-        {
-            Columns = 4,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        grid.AddThemeConstantOverride("h_separation", 14);
-        grid.AddThemeConstantOverride("v_separation", 4);
-        legendStack.AddChild(grid);
-
-        AddLegendItem(grid, "◆", "SKIRMISH", GetNodeColor(MapNodeType.Skirmish));
-        AddLegendItem(grid, "★", "ELITE", GetNodeColor(MapNodeType.Elite));
-        AddLegendItem(grid, "▲", "FORGE", GetNodeColor(MapNodeType.ForgeCamp));
-        AddLegendItem(grid, "◈", "MARKET", GetNodeColor(MapNodeType.VoidMarket));
-        AddLegendItem(grid, "?", "SHRINE", GetNodeColor(MapNodeType.AnomalyShrine));
-        AddLegendItem(grid, "⬡", "VAULT", GetNodeColor(MapNodeType.TreasureVault));
-        AddLegendItem(grid, "⟪", "ARMORY", GetNodeColor(MapNodeType.ArmoryRelay));
-        AddLegendItem(grid, "♛", "BOSS", GetNodeColor(MapNodeType.Boss));
-
-        var footnote = new Label
-        {
-            Text = "◇ APEX / HAZARD SECTORS YIELD BONUS SPOILS",
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(footnote, 9, AstralPalette.TextDim, bold: false, letterSpacing: 1);
-        legendStack.AddChild(footnote);
-    }
-
-    private static void AddLegendItem(GridContainer grid, string glyph, string label, Color color)
-    {
-        var itemRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        itemRow.AddThemeConstantOverride("separation", 5);
-
-        var dotLabel = new Label
-        {
-            Text = glyph,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(dotLabel, 10, color.Lerp(AstralPalette.TextSecondary, 0.25f), bold: true);
-        itemRow.AddChild(dotLabel);
-
-        var textLabel = new Label
-        {
-            Text = label,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(textLabel, 10, AstralPalette.TextMuted, bold: false, letterSpacing: 1);
-        itemRow.AddChild(textLabel);
-
-        grid.AddChild(itemRow);
-    }
-
     private void BuildToastBanner(Control mapArea)
     {
-        var topCenter = new MarginContainer
-        {
-            Visible = true,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var topCenter = new MarginContainer { Visible = true, MouseFilter = MouseFilterEnum.Ignore };
         topCenter.SetAnchorsPreset(LayoutPreset.TopWide);
         topCenter.AddThemeConstantOverride("margin_left", 160);
         topCenter.AddThemeConstantOverride("margin_right", 160);
@@ -433,12 +358,7 @@ public sealed partial class ActMapScreen : Control
         };
         _toastBanner.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
-                AstralPalette.HairlineStrong,
-                cornerRadius: 3,
-                borderWidth: 1,
-                shadowSize: 12));
+            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.HairlineStrong, cornerRadius: 3, borderWidth: 1, shadowSize: 12));
         topCenter.AddChild(_toastBanner);
 
         var toastStack = new VBoxContainer { MouseFilter = MouseFilterEnum.Pass };
@@ -457,18 +377,13 @@ public sealed partial class ActMapScreen : Control
         row.AddThemeConstantOverride("separation", 10);
         margin.AddChild(row);
 
-        var starIcon = new Label
-        {
-            Text = "◈",
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var starIcon = new Label { Text = "◈", VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(starIcon, 12, AstralPalette.AccentBrass, bold: true);
         row.AddChild(starIcon);
 
         _toastLabel = new Label
         {
-            Text = "",
+            Text = string.Empty,
             AutowrapMode = TextServer.AutowrapMode.WordSmart,
             CustomMinimumSize = new Vector2(220f, 0f)
         };
@@ -481,116 +396,42 @@ public sealed partial class ActMapScreen : Control
         row.AddChild(dismissBtn);
     }
 
-    private void BuildFloatingTooltip(Control mapArea)
+    private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
-        var bottomMargin = new MarginContainer
+        if (_lastActNumber != 0 && _lastActNumber != snapshot.Progress.ActNumber)
         {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        bottomMargin.SetAnchorsPreset(LayoutPreset.BottomWide);
-        bottomMargin.AddThemeConstantOverride("margin_left", 356);
-        bottomMargin.AddThemeConstantOverride("margin_right", 36);
-        bottomMargin.AddThemeConstantOverride("margin_bottom", 14);
-        mapArea.AddChild(bottomMargin);
+            _sketchCanvas?.ClearStrokes();
+        }
 
-        _tooltipPanel = new PanelContainer
-        {
-            Visible = false,
-            SizeFlagsHorizontal = SizeFlags.ShrinkCenter,
-            CustomMinimumSize = new Vector2(460f, 0f),
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        _tooltipPanel.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
-                AstralPalette.Hairline,
-                cornerRadius: 3,
-                borderWidth: 1,
-                shadowSize: 14));
-        bottomMargin.AddChild(_tooltipPanel);
-
-        var stack = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        stack.AddThemeConstantOverride("separation", 0);
-        _tooltipPanel.AddChild(stack);
-
-        _tooltipAccentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, 2f);
-        stack.AddChild(_tooltipAccentStrip);
-
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 16);
-        margin.AddThemeConstantOverride("margin_right", 16);
-        margin.AddThemeConstantOverride("margin_top", 10);
-        margin.AddThemeConstantOverride("margin_bottom", 10);
-        stack.AddChild(margin);
-
-        var row = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        row.AddThemeConstantOverride("separation", 16);
-        margin.AddChild(row);
-
-        var textCol = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        textCol.AddThemeConstantOverride("separation", 4);
-        row.AddChild(textCol);
-
-        var headerRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        headerRow.AddThemeConstantOverride("separation", 10);
-        textCol.AddChild(headerRow);
-
-        _tooltipBadgeSlot = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        _tooltipBadgeSlot.AddThemeConstantOverride("separation", 6);
-        headerRow.AddChild(_tooltipBadgeSlot);
-
-        _tooltipTitleLabel = new Label
-        {
-            Text = "",
-            VerticalAlignment = VerticalAlignment.Center,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleDisplayLabel(_tooltipTitleLabel, 14, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
-        headerRow.AddChild(_tooltipTitleLabel);
-
-        _tooltipDetailText = new GlossaryRichText
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        textCol.AddChild(_tooltipDetailText);
-
-        _tooltipStatusLabel = new Label
-        {
-            Text = "",
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(_tooltipStatusLabel, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
-        row.AddChild(_tooltipStatusLabel);
-    }
-
-    private void ApplySnapshot(RunSnapshot snapshot)
-    {
-        ActThemeInfo theme = GetActTheme(snapshot.Progress.ActNumber);
-        _backdrop?.Show(theme.BackdropKey);
-        ApplyHeaderAccent(theme.Accent);
+        _lastActNumber = snapshot.Progress.ActNumber;
+        Color actAccent = StarChartTheme.GetActAccent(snapshot.Progress.ActNumber);
+        _backdrop?.Show(StarChartTheme.GetActBackdropKey(snapshot.Progress.ActNumber));
+        ApplyHeaderAccent(actAccent);
 
         if (_actEyebrowLabel is not null)
         {
-            _actEyebrowLabel.Text = theme.Subtitle.ToUpperInvariant();
-            _actEyebrowLabel.AddThemeColorOverride("font_color", theme.Accent.Lerp(AstralPalette.TextSecondary, 0.35f));
+            _actEyebrowLabel.Text = StarChartTheme.GetActSubtitle(snapshot.Progress.ActNumber).ToUpperInvariant();
+            _actEyebrowLabel.AddThemeColorOverride("font_color", actAccent.Lerp(AstralPalette.TextSecondary, 0.35f));
         }
 
         if (_actTitleLabel is not null)
         {
-            _actTitleLabel.Text = $"ACT {snapshot.Progress.ActNumber} / {snapshot.Progress.TotalActs} — {theme.Title}";
+            _actTitleLabel.Text = $"ACT {snapshot.Progress.ActNumber} / {snapshot.Progress.TotalActs} — {StarChartTheme.GetActTitle(snapshot.Progress.ActNumber)}";
         }
 
+        ApplyCommanderHeader(snapshot);
+        ApplyTelemetryReadouts(snapshot);
+        PopulateRelicStrip(snapshot);
+        RefreshToast(snapshot.Progress.LastEventSummary);
+        RebuildStarChart(snapshot, catalog);
+        _dossierPanel?.ShowNode(null);
+    }
+
+    private void ApplyCommanderHeader(RunSnapshot snapshot)
+    {
         if (_commanderPortrait is not null && _commanderInitialLabel is not null)
         {
             Texture2D? portrait = ArtRegistry.GetUnitPortrait(snapshot.Commander.Definition.UnitDefId);
-
             _commanderPortrait.Texture = portrait;
             _commanderPortrait.Visible = portrait is not null;
             _commanderInitialLabel.Visible = portrait is null;
@@ -604,12 +445,14 @@ public sealed partial class ActMapScreen : Control
                 ? snapshot.Commander.Definition.Name
                 : $"{snapshot.Commander.Definition.Name} — {snapshot.Commander.Definition.Title}";
         }
+    }
 
+    private void ApplyTelemetryReadouts(RunSnapshot snapshot)
+    {
         if (_hpLabel is not null)
         {
             _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
-            Color hpColor = HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp);
-            _hpLabel.AddThemeColorOverride("font_color", hpColor);
+            _hpLabel.AddThemeColorOverride("font_color", HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp));
         }
 
         if (_salvageLabel is not null)
@@ -619,67 +462,340 @@ public sealed partial class ActMapScreen : Control
 
         if (_floorLabel is not null)
         {
-            int currentFloor = 0;
-            if (snapshot.Map.Route.CurrentNodeId.HasValue)
-            {
-                MapNodeSnapshot? curNode = snapshot.Map.TryGetNode(snapshot.Map.Route.CurrentNodeId.Value);
-                if (curNode is not null)
-                {
-                    currentFloor = curNode.Placement.Floor + 1;
-                }
-            }
-
-            _floorLabel.Text = $"FLOOR {currentFloor} / {snapshot.Map.TotalFloors}";
+            int curFloor = snapshot.Map.Route.CurrentNodeId.HasValue && snapshot.Map.TryGetNode(snapshot.Map.Route.CurrentNodeId.Value) is { } cn ? cn.Placement.Floor + 1 : 0;
+            _floorLabel.Text = $"FLOOR {curFloor} / {snapshot.Map.TotalFloors}";
         }
 
-        if (_depthCell is not null && _depthDivider is not null && _depthLabel is not null)
+        ApplyDepthTelemetry(snapshot);
+        ApplyModeAndDeckButtons(snapshot);
+    }
+
+    private void ApplyDepthTelemetry(RunSnapshot snapshot)
+    {
+        if (_depthCell is null || _depthDivider is null || _depthLabel is null)
         {
-            bool showDepth = snapshot.Settings.BreachDepth > 0;
-            _depthCell.Visible = showDepth;
-            _depthDivider.Visible = showDepth;
-            if (showDepth)
-            {
-                BreachDepthModifiers mods = BreachDepthModifiers.ForDepth(snapshot.Settings.BreachDepth);
-                Color depthColor = snapshot.Settings.BreachDepth >= 3 ? AstralPalette.EnemyAccent : AstralPalette.AccentBrass;
-                _depthLabel.Text = $"DEPTH {snapshot.Settings.BreachDepth}";
-                _depthLabel.AddThemeColorOverride("font_color", depthColor);
-                _depthCell.TooltipText = $"{mods.Title}: {string.Join(" ", mods.ActiveRuleSummaries)}";
-            }
+            return;
         }
 
+        bool showDepth = snapshot.Settings.BreachDepth > 0;
+        _depthCell.Visible = showDepth;
+        _depthDivider.Visible = showDepth;
+        if (!showDepth)
+        {
+            return;
+        }
+
+        BreachDepthModifiers mods = BreachDepthModifiers.ForDepth(snapshot.Settings.BreachDepth);
+        _depthLabel.Text = $"DEPTH {snapshot.Settings.BreachDepth}";
+        _depthLabel.AddThemeColorOverride("font_color", snapshot.Settings.BreachDepth >= 3 ? AstralPalette.EnemyAccent : AstralPalette.AccentBrass);
+        _depthCell.TooltipText = $"{mods.Title}: {string.Join(" ", mods.ActiveRuleSummaries)}";
+    }
+
+    private void ApplyModeAndDeckButtons(RunSnapshot snapshot)
+    {
         if (_modePillButton is not null)
         {
-            bool tactical = snapshot.Settings.Mode == BattleModeKind.TacticalClash;
-            _modePillButton.Text = tactical ? "MODE: CLASH" : "MODE: BLITZ";
+            _modePillButton.Text = snapshot.Settings.Mode == BattleModeKind.TacticalClash ? "MODE: CLASH" : "MODE: BLITZ";
         }
 
         if (_deckButton is not null)
         {
             int stashCount = snapshot.Inventory.ItemStash.Count;
-            _deckButton.Text = stashCount > 0
-                ? $"DECK ({snapshot.Inventory.Deck.Count} · {stashCount} GEAR)"
-                : $"DECK ({snapshot.Inventory.Deck.Count})";
-
-            if (stashCount > 0)
-            {
-                _deckButton.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
-                _deckButton.TooltipText = $"Open Command Deck & Cybernetic Armory ({stashCount} unequipped gear item(s) in stash!)";
-            }
-            else
-            {
-                _deckButton.AddThemeColorOverride("font_color", AstralPalette.TextSecondary);
-                _deckButton.TooltipText = "Open Command Deck & Cybernetic Armory";
-            }
+            _deckButton.Text = stashCount > 0 ? $"DECK ({snapshot.Inventory.Deck.Count} · {stashCount} GEAR)" : $"DECK ({snapshot.Inventory.Deck.Count})";
+            _deckButton.AddThemeColorOverride("font_color", stashCount > 0 ? AstralPalette.AccentBrass : AstralPalette.TextSecondary);
+            _deckButton.TooltipText = stashCount > 0
+                ? $"Open Command Deck & Cybernetic Armory ({stashCount} unequipped gear item(s) in stash!)"
+                : "Open Command Deck & Cybernetic Armory";
         }
+    }
 
-        PopulateRelicStrip(snapshot);
-        RefreshToast(snapshot.Progress.LastEventSummary);
-
-        _chartCanvas?.SetData(snapshot);
-        if (_tooltipPanel is not null)
+    private void RebuildStarChart(RunSnapshot snapshot, IContentCatalog catalog)
+    {
+        if (_nodeLayer is null || _lanesCanvas is null || _commanderPin is null)
         {
-            _tooltipPanel.Visible = false;
+            return;
         }
+
+        HashSet<MapNodeId> visited = [.. snapshot.Map.Route.VisitedNodeIds];
+        HashSet<MapNodeId> reachable = [.. snapshot.Map.Route.ReachableNodeIds];
+        HashSet<MapNodeId> liveSubgraph = ComputeLiveSubgraph(snapshot.Map, snapshot.Map.Route.CurrentNodeId, reachable);
+
+        _nodeViews = BuildNodeViews(snapshot, catalog, visited, reachable, liveSubgraph);
+        _edgeViews = BuildEdgeViews(snapshot, visited, reachable, liveSubgraph);
+
+        RebuildNodeWidgets();
+        RelayoutNodesAndLanes();
+    }
+
+    private static HashSet<MapNodeId> ComputeLiveSubgraph(ActMapSnapshot map, MapNodeId? currentId, HashSet<MapNodeId> reachable)
+    {
+        var live = new HashSet<MapNodeId>();
+        var queue = new Queue<MapNodeId>();
+        if (currentId.HasValue)
+        {
+            live.Add(currentId.Value);
+        }
+
+        foreach (MapNodeId id in reachable)
+        {
+            if (live.Add(id))
+            {
+                queue.Enqueue(id);
+            }
+        }
+
+        while (queue.Count > 0)
+        {
+            MapNodeSnapshot? node = map.TryGetNode(queue.Dequeue());
+            if (node is null)
+            {
+                continue;
+            }
+
+            foreach (MapNodeId next in node.NextNodeIds)
+            {
+                if (live.Add(next))
+                {
+                    queue.Enqueue(next);
+                }
+            }
+        }
+
+        return live;
+    }
+
+    private static List<StarChartNodeView> BuildNodeViews(
+        RunSnapshot snapshot, IContentCatalog catalog, HashSet<MapNodeId> visited, HashSet<MapNodeId> reachable, HashSet<MapNodeId> liveSubgraph)
+    {
+        var list = new List<StarChartNodeView>(snapshot.Map.Nodes.Count);
+        foreach (MapNodeSnapshot node in snapshot.Map.Nodes)
+        {
+            bool isCurrent = snapshot.Map.Route.CurrentNodeId == node.Id;
+            bool isReachable = reachable.Contains(node.Id);
+            bool isVisited = visited.Contains(node.Id);
+            (string headline, string detail) = ResolveNodePreview(node, catalog, snapshot);
+            (string? bossName, UnitDefId? bossUnitId, List<UnitDefId> squad) = ResolveSquadMeta(node, catalog);
+            (string statusText, Color statusColor) = ResolveStatusLabel(isReachable, isCurrent, isVisited);
+
+            list.Add(new StarChartNodeView
+            {
+                Id = node.Id, Floor = node.Placement.Floor, Lane = node.Placement.Lane, NodeType = node.NodeType, Modifier = node.Threat.Modifier,
+                JitterX = node.Placement.JitterX, JitterY = node.Placement.JitterY, IsVisited = isVisited, IsCurrent = isCurrent,
+                IsReachable = isReachable, IsInLiveSubgraph = liveSubgraph.Contains(node.Id), NextNodeIds = node.NextNodeIds,
+                Headline = headline, Detail = detail, StatusText = statusText, StatusColor = statusColor,
+                BossDisplayName = bossName, BossUnitDefId = bossUnitId, SquadUnitDefIds = squad
+            });
+        }
+
+        return list;
+    }
+
+    private static (string? BossName, UnitDefId? BossUnitId, List<UnitDefId> Squad) ResolveSquadMeta(MapNodeSnapshot node, IContentCatalog catalog)
+    {
+        if (!node.EncounterId.HasValue || !catalog.Encounters.TryGetValue(node.EncounterId.Value, out EncounterDefinition? enc))
+        {
+            return (null, null, []);
+        }
+
+        UnitDefId? bossId = null;
+        string? bossName = null;
+        var seen = new HashSet<UnitDefId>();
+        var squad = new List<UnitDefId>();
+
+        foreach (EnemySpawnSpec spawn in enc.Spawns)
+        {
+            if (seen.Add(spawn.UnitDefId))
+            {
+                squad.Add(spawn.UnitDefId);
+            }
+
+            if (!bossId.HasValue && catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? def) && def.UnitClass == UnitClass.Boss)
+            {
+                bossId = spawn.UnitDefId;
+                bossName = def.Name;
+            }
+        }
+
+        if (node.NodeType == MapNodeType.Boss && !bossId.HasValue && squad.Count > 0)
+        {
+            bossId = squad[0];
+            bossName = catalog.Units.TryGetValue(bossId.Value, out UnitDefinition? lead) ? lead.Name : enc.Name;
+        }
+
+        return (bossName, bossId, squad);
+    }
+
+    private static (string Text, Color Color) ResolveStatusLabel(bool isReachable, bool isCurrent, bool isVisited) =>
+        isReachable ? ("ENTER SECTOR →", AstralPalette.AccentBrass)
+        : isCurrent ? ("CURRENT POSITION", AstralPalette.TextPrimary)
+        : isVisited ? ("CLEARED ✓", AstralPalette.HpGreen)
+        : ("LOCKED", AstralPalette.TextDim);
+
+    private static List<StarChartEdgeView> BuildEdgeViews(
+        RunSnapshot snapshot,
+        HashSet<MapNodeId> visited,
+        HashSet<MapNodeId> reachable,
+        HashSet<MapNodeId> liveSubgraph)
+    {
+        var edges = new List<StarChartEdgeView>();
+        foreach (MapNodeSnapshot node in snapshot.Map.Nodes)
+        {
+            foreach (MapNodeId nextId in node.NextNodeIds)
+            {
+                edges.Add(new StarChartEdgeView
+                {
+                    FromId = node.Id,
+                    ToId = nextId,
+                    IsTraversed = visited.Contains(node.Id) && visited.Contains(nextId),
+                    IsImmediateReachable = snapshot.Map.Route.CurrentNodeId == node.Id && reachable.Contains(nextId),
+                    IsInLiveSubgraph = liveSubgraph.Contains(node.Id) && liveSubgraph.Contains(nextId)
+                });
+            }
+        }
+
+        return edges;
+    }
+
+    private void RebuildNodeWidgets()
+    {
+        if (_nodeLayer is null) { return; }
+        for (int i = 0; i < _nodeWidgets.Count; i++) { _nodeLayer.RemoveChild(_nodeWidgets[i]); _nodeWidgets[i].QueueFree(); }
+        _nodeWidgets.Clear();
+
+        for (int i = 0; i < _nodeViews.Count; i++)
+        {
+            var widget = new StarChartNodeWidget(_nodeViews[i]);
+            widget.Clicked += OnNodeWidgetClicked;
+            widget.HoveredChanged += OnNodeWidgetHovered;
+            _nodeLayer.AddChild(widget);
+            _nodeWidgets.Add(widget);
+        }
+    }
+
+    private void RelayoutNodesAndLanes()
+    {
+        if (_snapshot is null || _mapArea is null || _lanesCanvas is null || _commanderPin is null || _catalog is null)
+        {
+            return;
+        }
+
+        Vector2 size = _mapArea.Size;
+        if (size.X <= 20f || size.Y <= 20f)
+        {
+            return;
+        }
+
+        _nodePositions = StarChartLayoutSolver.ComputePositions(_nodeViews, _snapshot.Map.TotalFloors, _snapshot.Map.LanesPerFloor, size);
+        for (int i = 0; i < _nodeWidgets.Count; i++)
+        {
+            if (_nodePositions.TryGetValue(_nodeWidgets[i].NodeId, out Vector2 center))
+            {
+                _nodeWidgets[i].SetCenterPosition(center);
+            }
+        }
+
+        int currentFloor = _snapshot.Map.Route.CurrentNodeId.HasValue && _snapshot.Map.TryGetNode(_snapshot.Map.Route.CurrentNodeId.Value) is { } cn ? cn.Placement.Floor : -1;
+        HashSet<int> reachableFloors = [];
+        foreach (MapNodeId rId in _snapshot.Map.Route.ReachableNodeIds)
+        {
+            if (_snapshot.Map.TryGetNode(rId) is { } rNode)
+            {
+                reachableFloors.Add(rNode.Placement.Floor);
+            }
+        }
+
+        _folioSurface?.SetChartState(_snapshot.Progress.ActNumber, _snapshot.Map.TotalFloors, currentFloor, reachableFloors, unchecked((int)(_snapshot.Settings.Seed & 0x7FFFFFFFUL)));
+        _sketchCanvas?.SetBounds(StarChartLayoutSolver.GetFolioRect(size));
+        _lanesCanvas.SetGraph(_snapshot.Progress.ActNumber, _snapshot.Map.TotalFloors, currentFloor, _nodeViews, _edgeViews, _nodePositions, reachableFloors);
+        UpdateCommanderPinPosition(size);
+    }
+
+    private void UpdateCommanderPinPosition(Vector2 mapSize)
+    {
+        if (_snapshot is null || _commanderPin is null)
+        {
+            return;
+        }
+
+        Vector2 anchor = _snapshot.Map.Route.CurrentNodeId.HasValue && _nodePositions.TryGetValue(_snapshot.Map.Route.CurrentNodeId.Value, out Vector2 curPos)
+            ? curPos - new Vector2(0f, 34f)
+            : StarChartLayoutSolver.GetEmbarkationAnchor(mapSize) - new Vector2(0f, 16f);
+
+        _commanderPin.UpdatePin(_snapshot.Commander.Definition.UnitDefId, anchor);
+    }
+
+    private void OnNodeWidgetClicked(MapNodeId nodeId)
+    {
+        NodeSelected?.Invoke(nodeId);
+    }
+
+    private void OnNodeWidgetHovered(StarChartNodeView? node)
+    {
+        _dossierPanel?.ShowNode(node);
+        if (_lanesCanvas is null || _snapshot is null)
+        {
+            return;
+        }
+
+        if (node is null)
+        {
+            _previewNodes = [];
+            _lanesCanvas.SetHoverPreview(null, [], []);
+            RefreshNodeVisualFocus();
+            return;
+        }
+
+        (HashSet<MapNodeId> pNodes, HashSet<(MapNodeId, MapNodeId)> pEdges) = BuildHoverTrajectory(node);
+        _previewNodes = pNodes;
+        _lanesCanvas.SetHoverPreview(node.Id, pNodes, pEdges);
+        RefreshNodeVisualFocus();
+    }
+
+    private void RefreshNodeVisualFocus()
+    {
+        bool hasHover = _previewNodes.Count > 0;
+        bool hasFilter = _filterType.HasValue || _filterHazard;
+        for (int i = 0; i < _nodeWidgets.Count; i++)
+        {
+            StarChartNodeWidget w = _nodeWidgets[i];
+            StarChartNodeView v = w.NodeView;
+            bool matchFilter = (_filterType.HasValue && v.NodeType == _filterType.Value) || (_filterHazard && v.Modifier != SectorModifier.None);
+            bool dimmed = (hasHover && !_previewNodes.Contains(v.Id)) || (!hasHover && hasFilter && !matchFilter);
+            w.SetVisualFocus(dimmed, spotlighted: hasFilter && matchFilter);
+        }
+    }
+
+    private (HashSet<MapNodeId> Nodes, HashSet<(MapNodeId, MapNodeId)> Edges) BuildHoverTrajectory(StarChartNodeView hovered)
+    {
+        var pNodes = new HashSet<MapNodeId> { hovered.Id };
+        var pEdges = new HashSet<(MapNodeId, MapNodeId)>();
+        var queue = new Queue<MapNodeId>();
+        queue.Enqueue(hovered.Id);
+
+        if (_snapshot?.Map.Route.CurrentNodeId is { } curId && hovered.IsReachable)
+        {
+            pEdges.Add((curId, hovered.Id));
+        }
+
+        while (queue.Count > 0 && _snapshot is not null)
+        {
+            MapNodeSnapshot? cur = _snapshot.Map.TryGetNode(queue.Dequeue());
+            if (cur is null)
+            {
+                continue;
+            }
+
+            foreach (MapNodeId next in cur.NextNodeIds)
+            {
+                pEdges.Add((cur.Id, next));
+                if (pNodes.Add(next))
+                {
+                    queue.Enqueue(next);
+                }
+            }
+        }
+
+        return (pNodes, pEdges);
     }
 
     private void PopulateRelicStrip(RunSnapshot snapshot)
@@ -722,11 +838,7 @@ public sealed partial class ActMapScreen : Control
             margin.AddThemeConstantOverride("margin_bottom", 3);
             chipRow.AddChild(margin);
 
-            var lbl = new Label
-            {
-                Text = relic.Name,
-                MouseFilter = MouseFilterEnum.Ignore
-            };
+            var lbl = new Label { Text = relic.Name, MouseFilter = MouseFilterEnum.Ignore };
             AstralUiKit.StyleMonoLabel(lbl, 10, AstralPalette.TextSecondary, bold: true);
             margin.AddChild(lbl);
 
@@ -760,119 +872,35 @@ public sealed partial class ActMapScreen : Control
         }
     }
 
-    private void OnCanvasNodeClicked(MapNodeId nodeId)
-    {
-        NodeSelected?.Invoke(nodeId);
-    }
-
-    private void OnCanvasNodeHovered(MapNodeSnapshot? node)
-    {
-        if (_tooltipPanel is null
-            || _tooltipAccentStrip is null
-            || _tooltipBadgeSlot is null
-            || _tooltipTitleLabel is null
-            || _tooltipDetailText is null
-            || _tooltipStatusLabel is null)
-        {
-            return;
-        }
-
-        if (node is null || _snapshot is null || _catalog is null)
-        {
-            _tooltipPanel.Visible = false;
-            return;
-        }
-
-        bool isCurrent = _snapshot.Map.Route.CurrentNodeId == node.Id;
-        bool isReachable = _snapshot.Map.Route.ReachableNodeIds.Contains(node.Id);
-        bool isVisited = _snapshot.Map.Route.VisitedNodeIds.Contains(node.Id);
-
-        Color typeColor = GetNodeColor(node.NodeType);
-        _tooltipAccentStrip.Color = isReachable ? AstralPalette.AccentBrass : typeColor;
-
-        string typeName = FormatNodeType(node.NodeType);
-        NodeChildren.Clear(_tooltipBadgeSlot);
-        PanelContainer badge = AstralUiKit.CreateBadge($"FLOOR {node.Placement.Floor + 1:00} • {typeName}", typeColor, 10);
-        badge.MouseFilter = MouseFilterEnum.Ignore;
-        _tooltipBadgeSlot.AddChild(badge);
-
-        if (node.Threat.Modifier != SectorModifier.None)
-        {
-            SectorModifierInfo modInfo = SectorModifierInfo.For(node.Threat.Modifier);
-            Color modColor = GetModifierAccentColor(node.Threat.Modifier);
-            PanelContainer modBadge = AstralUiKit.CreateBadge(modInfo.Title, modColor, 10);
-            modBadge.MouseFilter = MouseFilterEnum.Ignore;
-            _tooltipBadgeSlot.AddChild(modBadge);
-        }
-
-        (string headline, string detail) = ResolveNodePreview(node, _catalog, _snapshot);
-        _tooltipTitleLabel.Text = headline;
-
-        _tooltipDetailText.SetGlossaryText(detail, fontSize: 13, baseColor: AstralPalette.TextSecondary);
-
-        if (isReachable)
-        {
-            _tooltipStatusLabel.Text = "ENTER SECTOR →";
-            _tooltipStatusLabel.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
-        }
-        else if (isCurrent)
-        {
-            _tooltipStatusLabel.Text = "CURRENT POSITION";
-            _tooltipStatusLabel.AddThemeColorOverride("font_color", AstralPalette.TextPrimary);
-        }
-        else if (isVisited)
-        {
-            _tooltipStatusLabel.Text = "CLEARED ✓";
-            _tooltipStatusLabel.AddThemeColorOverride("font_color", AstralPalette.HpGreen);
-        }
-        else
-        {
-            _tooltipStatusLabel.Text = "LOCKED";
-            _tooltipStatusLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
-        }
-
-        _tooltipPanel.Visible = true;
-    }
-
-    private static (string Headline, string Detail) ResolveNodePreview(
-        MapNodeSnapshot node, IContentCatalog catalog, RunSnapshot run)
+    private static (string Headline, string Detail) ResolveNodePreview(MapNodeSnapshot node, IContentCatalog catalog, RunSnapshot run)
     {
         bool isCombatNode = node.NodeType is MapNodeType.Skirmish or MapNodeType.Elite or MapNodeType.Boss;
 
         if (node.EncounterId.HasValue && catalog.Encounters.TryGetValue(node.EncounterId.Value, out EncounterDefinition? enc))
         {
-            int waveCount = enc.Spawns.Count > 0
-                ? Math.Max(1, enc.Spawns.Max(static s => s.SpawnPulse))
-                : 0;
-            string waveTag = waveCount > 0
-                ? $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}"
-                : string.Empty;
-            string headline = $"{enc.Name}{waveTag}";
+            int waveCount = enc.Spawns.Count > 0 ? Math.Max(1, enc.Spawns.Max(static s => s.SpawnPulse)) : 0;
+            string waveTag = waveCount > 0 ? $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}" : string.Empty;
             string hostileLabel = $"{enc.Spawns.Count} {(enc.Spawns.Count == 1 ? "Hostile" : "Hostiles")}";
             string threatSummary = BuildCombatThreatSummary(node);
             string modSuffix = BuildModifierDossierSuffix(node.Threat.Modifier);
-            return (headline, $"{hostileLabel} • {threatSummary}{modSuffix}");
+            return ($"{enc.Name}{waveTag}", $"{hostileLabel} • {threatSummary}{modSuffix}");
         }
 
         if (node.EventId.HasValue && catalog.AnomalyEvents.TryGetValue(node.EventId.Value, out AnomalyEventDefinition? evt))
         {
-            string detail = string.IsNullOrWhiteSpace(evt.Description)
-                ? "Unresolved Astral Anomaly signal."
-                : evt.Description;
+            string detail = string.IsNullOrWhiteSpace(evt.Description) ? "Unresolved Astral Anomaly signal." : evt.Description;
             return (evt.Title, detail);
         }
 
         if (isCombatNode)
         {
-            string threatSummary = BuildCombatThreatSummary(node);
-            string modSuffix = BuildModifierDossierSuffix(node.Threat.Modifier);
             string fallbackHeadline = node.NodeType switch
             {
                 MapNodeType.Boss => "Sanctum Breach Boss",
                 MapNodeType.Elite => "Elite Sector Engagement",
                 _ => "Hostile Skirmish Sector"
             };
-            return (fallbackHeadline, $"{threatSummary}{modSuffix}");
+            return (fallbackHeadline, $"{BuildCombatThreatSummary(node)}{BuildModifierDossierSuffix(node.Threat.Modifier)}");
         }
 
         return DescribeNonCombatNode(node.NodeType, run);
@@ -892,9 +920,7 @@ public sealed partial class ActMapScreen : Control
     {
         int hpPct = (int)Math.Round((node.Threat.EnemyHpMultiplier - 1.0) * 100.0);
         int atkPct = (int)Math.Round((node.Threat.EnemyDamageMultiplier - 1.0) * 100.0);
-        string hpSign = hpPct >= 0 ? "+" : string.Empty;
-        string atkSign = atkPct >= 0 ? "+" : string.Empty;
-        return $"Threat {hpSign}{hpPct}% HP / {atkSign}{atkPct}% ATK";
+        return $"Threat {(hpPct >= 0 ? "+" : string.Empty)}{hpPct}% HP / {(atkPct >= 0 ? "+" : string.Empty)}{atkPct}% ATK";
     }
 
     private static string BuildModifierDossierSuffix(SectorModifier modifier)
@@ -908,1048 +934,23 @@ public sealed partial class ActMapScreen : Control
         return $" — {modInfo.Title}: {modInfo.CombatRule} Reward: {modInfo.RewardBonus}";
     }
 
-    private static string FormatNodeType(MapNodeType type) => type switch
+    private static StyleBoxFlat CreateCommandBarStyle() => new()
     {
-        MapNodeType.Skirmish => "SKIRMISH",
-        MapNodeType.Elite => "ELITE",
-        MapNodeType.ForgeCamp => "FORGE",
-        MapNodeType.VoidMarket => "MARKET",
-        MapNodeType.AnomalyShrine => "SHRINE",
-        MapNodeType.TreasureVault => "VAULT",
-        MapNodeType.ArmoryRelay => "ARMORY",
-        MapNodeType.Boss => "BOSS",
-        _ => type.ToString().ToUpperInvariant()
-    };
-
-    private static Color GetNodeColor(MapNodeType type) => type switch
-    {
-        MapNodeType.Skirmish => AstralPalette.PlayerAccent,
-        MapNodeType.Elite => AstralPalette.FluxViolet,
-        MapNodeType.ForgeCamp => AstralPalette.AccentBrass,
-        MapNodeType.VoidMarket => AstralPalette.ChronoEmerald,
-        MapNodeType.AnomalyShrine => AstralPalette.ReefOrchid,
-        MapNodeType.TreasureVault => AstralPalette.AccentBrassBright,
-        MapNodeType.ArmoryRelay => AstralPalette.ShieldCyan,
-        MapNodeType.Boss => AstralPalette.EnemyAccent,
-        _ => AstralPalette.TextSecondary
-    };
-
-    private static Color GetModifierAccentColor(SectorModifier modifier) => modifier switch
-    {
-        SectorModifier.Overclocked => AstralPalette.EnemyAccent,
-        SectorModifier.BountySignal or SectorModifier.FluxSurge => AstralPalette.AccentBrass,
-        _ => AstralPalette.PlayerAccent
-    };
-
-    private static StyleBoxFlat CreateCommandBarStyle()
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = AstralPalette.SurfaceBase,
-            BorderColor = AstralPalette.Hairline,
-            BorderWidthBottom = 1,
-            ShadowColor = new Color(0.0f, 0.0f, 0.0f, 0.50f),
-            ShadowSize = 8,
-            ShadowOffset = new Vector2(0.0f, 2.0f),
-            AntiAliasing = true,
-            AntiAliasingSize = 1.0f
-        };
-    }
-
-    internal static ActThemeInfo GetActTheme(int actNumber) => actNumber switch
-    {
-        2 => new ActThemeInfo("THE SUNKEN FORGE-SPIRE", "Molten Obsidian Reactor", "bg_act2_forge_spire", AstralPalette.AccentBrass),
-        3 => new ActThemeInfo("THE SINGULARITY SANCTUM", "Event Horizon Throne", "bg_act3_singularity", AstralPalette.FluxViolet),
-        _ => new ActThemeInfo("THE ASTRAL PERIMETER", "Outer Citadel Breach", "bg_act_map", AstralPalette.PlayerAccent)
+        BgColor = AstralPalette.SurfaceBase, BorderColor = AstralPalette.Hairline, BorderWidthBottom = 1,
+        ShadowColor = new Color(0f, 0f, 0f, 0.50f), ShadowSize = 8, ShadowOffset = new Vector2(0f, 2f),
+        AntiAliasing = true, AntiAliasingSize = 1.0f
     };
 
     private void ApplyHeaderAccent(Color accent)
     {
-        if (_hudAccentStrip is null || _currentHeaderAccent == accent)
-        {
-            return;
-        }
-
+        if (_hudAccentStrip is null || _currentHeaderAccent == accent) { return; }
         _currentHeaderAccent = accent;
         _hudAccentStrip.Color = accent;
     }
 
-    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
-    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
-
-    /// <summary>Clicks the star-chart node <paramref name="nodeId"/>.</summary>
-    internal void SmokeSelectNode(MapNodeId nodeId) => OnCanvasNodeClicked(nodeId);
-
-    /// <summary>Presses the MODE pill.</summary>
+    // Smoke-test seams (Diagnostics/SmokeTestDriver): keep working when refactoring.
+    internal void SmokeSelectNode(MapNodeId nodeId) => OnNodeWidgetClicked(nodeId);
     internal void SmokeToggleMode() => ToggleModeRequested?.Invoke();
-
-    /// <summary>Presses DECK.</summary>
     internal void SmokeOpenDeck() => ViewDeckRequested?.Invoke();
-
-    /// <summary>Presses MENU (save and return to title).</summary>
     internal void SmokeSaveAndReturnToTitle() => SaveAndReturnToTitleRequested?.Invoke();
-
-    /// <summary>
-    /// Custom-drawn interactive 12-floor left-to-right tactical orbital navigation table.
-    /// </summary>
-    private sealed partial class StarChartCanvas : Control
-    {
-        private readonly record struct StarSpec(
-            float Nx,
-            float Ny,
-            float Radius,
-            float BaseAlpha);
-
-        private readonly record struct SectorSpan(
-            string Title,
-            int StartFloor,
-            int EndFloor);
-
-        private static readonly SectorSpan[] Act1Sectors =
-        [
-            new("PERIMETER", 0, 2),
-            new("OUTER BREACH", 3, 5),
-            new("VAULT", 6, 6),
-            new("CITADEL APPROACH", 7, 9),
-            new("FORGE", 10, 10),
-            new("SANCTUM", 11, 11)
-        ];
-
-        private static readonly SectorSpan[] Act2Sectors =
-        [
-            new("SLAG INTAKE", 0, 2),
-            new("CONDUIT RING", 3, 5),
-            new("VAULT", 6, 6),
-            new("REACTOR CORE", 7, 9),
-            new("FORGE", 10, 10),
-            new("CRUCIBLE", 11, 11)
-        ];
-
-        private static readonly SectorSpan[] Act3Sectors =
-        [
-            new("HORIZON EDGE", 0, 2),
-            new("RIFT DRIFT", 3, 5),
-            new("VAULT", 6, 6),
-            new("COLLAPSE FRONT", 7, 9),
-            new("FORGE", 10, 10),
-            new("SINGULARITY", 11, 11)
-        ];
-
-        private static readonly Color InactiveEdgeColor = new(0.22f, 0.26f, 0.34f, 0.45f);
-        private static readonly Color DimmedInactiveEdgeColor = new(0.22f, 0.26f, 0.34f, 0.20f);
-        private static readonly Color TraversedEdgeColor = new(0.55f, 0.62f, 0.74f, 0.65f);
-        private static readonly Color PreviewEdgeColor = new(0.94f, 0.82f, 0.56f, 0.94f);
-
-        private readonly StarSpec[] _stars = BuildDeterministicStars(72);
-        private readonly Dictionary<MapNodeId, Vector2> _nodePositions = [];
-        private readonly HashSet<MapNodeId> _visited = [];
-        private readonly HashSet<MapNodeId> _reachable = [];
-        private readonly HashSet<MapNodeId> _previewNodes = [];
-        private readonly HashSet<(MapNodeId From, MapNodeId To)> _previewEdges = [];
-
-        private RunSnapshot? _snapshot;
-        private MapNodeSnapshot? _hoveredNode;
-        private float _pulseTime;
-
-        public event Action<MapNodeId>? NodeClicked;
-        public event Action<MapNodeSnapshot?>? NodeHovered;
-
-        public void SetData(RunSnapshot snapshot)
-        {
-            _snapshot = snapshot;
-            _visited.Clear();
-            foreach (MapNodeId id in snapshot.Map.Route.VisitedNodeIds)
-            {
-                _visited.Add(id);
-            }
-
-            _reachable.Clear();
-            foreach (MapNodeId id in snapshot.Map.Route.ReachableNodeIds)
-            {
-                _reachable.Add(id);
-            }
-
-            _hoveredNode = null;
-            RebuildHoverPreview();
-            QueueRedraw();
-        }
-
-        public override void _Process(double delta)
-        {
-            if (!IsVisibleInTree() || _snapshot is null)
-            {
-                return;
-            }
-
-            _pulseTime += (float)delta;
-            QueueRedraw();
-        }
-
-        public override void _GuiInput(InputEvent @event)
-        {
-            if (_snapshot is null)
-            {
-                return;
-            }
-
-            if (@event is InputEventMouseMotion motion)
-            {
-                MapNodeSnapshot? hit = HitTestNode(motion.Position);
-                if (hit?.Id != _hoveredNode?.Id)
-                {
-                    _hoveredNode = hit;
-                    RebuildHoverPreview();
-                    MouseDefaultCursorShape = hit is not null && _reachable.Contains(hit.Id)
-                        ? CursorShape.PointingHand
-                        : CursorShape.Arrow;
-                    NodeHovered?.Invoke(hit);
-                    QueueRedraw();
-                }
-            }
-            else if (@event is InputEventMouseButton mb && mb.ButtonIndex == MouseButton.Left && mb.Pressed)
-            {
-                MapNodeSnapshot? hit = HitTestNode(mb.Position);
-                if (hit is not null && _reachable.Contains(hit.Id))
-                {
-                    NodeClicked?.Invoke(hit.Id);
-                    AcceptEvent();
-                }
-            }
-        }
-
-        private void RebuildHoverPreview()
-        {
-            _previewNodes.Clear();
-            _previewEdges.Clear();
-
-            if (_hoveredNode is null || _snapshot is null)
-            {
-                return;
-            }
-
-            ActMapSnapshot map = _snapshot.Map;
-            var queue = new Queue<MapNodeId>();
-
-            _previewNodes.Add(_hoveredNode.Id);
-            queue.Enqueue(_hoveredNode.Id);
-
-            if (_snapshot.Map.Route.CurrentNodeId is { } currentId && _reachable.Contains(_hoveredNode.Id))
-            {
-                _previewEdges.Add((currentId, _hoveredNode.Id));
-            }
-
-            while (queue.Count > 0)
-            {
-                MapNodeId curId = queue.Dequeue();
-                MapNodeSnapshot? curNode = map.TryGetNode(curId);
-                if (curNode is null)
-                {
-                    continue;
-                }
-
-                foreach (MapNodeId nextId in curNode.NextNodeIds)
-                {
-                    _previewEdges.Add((curId, nextId));
-                    if (_previewNodes.Add(nextId))
-                    {
-                        queue.Enqueue(nextId);
-                    }
-                }
-            }
-        }
-
-        private static SectorSpan[] GetSectorsForAct(int actNumber) => actNumber switch
-        {
-            2 => Act2Sectors,
-            3 => Act3Sectors,
-            _ => Act1Sectors
-        };
-
-        public override void _Draw()
-        {
-            if (_snapshot is null || Size.X <= 10f || Size.Y <= 10f)
-            {
-                return;
-            }
-
-            ActMapSnapshot map = _snapshot.Map;
-            ComputePositions(map);
-            Font font = ArtRegistry.MonoBoldFont ?? GetThemeDefaultFont();
-            Font labelFont = ArtRegistry.MonoFont ?? font;
-
-            DrawNavigationGrid();
-            DrawStarfield();
-            DrawOrbitalReferenceArcs();
-            DrawSectorRuler(map, font);
-            DrawEdges(map);
-            DrawNodes(map, labelFont);
-        }
-
-        private void DrawNavigationGrid()
-        {
-            Color gridColor = new(0.16f, 0.20f, 0.27f, 0.14f);
-            const float step = 96f;
-
-            for (float x = step; x < Size.X; x += step)
-            {
-                DrawLine(new Vector2(x, 0f), new Vector2(x, Size.Y), gridColor, 1.0f);
-            }
-
-            for (float y = step; y < Size.Y; y += step)
-            {
-                DrawLine(new Vector2(0f, y), new Vector2(Size.X, y), gridColor, 1.0f);
-            }
-        }
-
-        private void DrawStarfield()
-        {
-            foreach (StarSpec star in _stars)
-            {
-                Vector2 p = new(star.Nx * Size.X, star.Ny * Size.Y);
-                DrawCircle(
-                    p,
-                    star.Radius,
-                    new Color(0.75f, 0.80f, 0.88f, star.BaseAlpha),
-                    true,
-                    -1f,
-                    true);
-            }
-        }
-
-        private void DrawOrbitalReferenceArcs()
-        {
-            Vector2 center = new(Size.X * 0.50f, Size.Y * 0.52f);
-            float minDim = Mathf.Min(Size.X, Size.Y);
-            float[] radii = [minDim * 0.28f, minDim * 0.46f, minDim * 0.66f];
-            Color ringColor = new(0.24f, 0.28f, 0.36f, 0.13f);
-            Color tickColor = new(0.32f, 0.37f, 0.46f, 0.18f);
-
-            for (int i = 0; i < radii.Length; i++)
-            {
-                float r = radii[i];
-                DrawArc(center, r, 0f, Mathf.Tau, 72, ringColor, 1.0f, true);
-
-                int ticks = 12 + i * 4;
-                for (int t = 0; t < ticks; t++)
-                {
-                    float angle = t * (Mathf.Tau / ticks);
-                    Vector2 dir = new(Mathf.Cos(angle), Mathf.Sin(angle));
-                    DrawLine(center + dir * (r - 3f), center + dir * (r + 3f), tickColor, 1.0f, true);
-                }
-            }
-        }
-
-        private void DrawSectorRuler(ActMapSnapshot map, Font font)
-        {
-            int totalFloors = Math.Max(1, map.TotalFloors);
-            float padX = GetPadX();
-            float usableW = Math.Max(1f, Size.X - padX * 2f);
-
-            int currentFloor = -1;
-            if (_snapshot?.Map.Route.CurrentNodeId is { } curId && map.TryGetNode(curId) is { } curNode)
-            {
-                currentFloor = curNode.Placement.Floor;
-            }
-
-            var reachableFloors = new HashSet<int>();
-            foreach (MapNodeId rId in _reachable)
-            {
-                if (map.TryGetNode(rId) is { } rNode)
-                {
-                    reachableFloors.Add(rNode.Placement.Floor);
-                }
-            }
-
-            // Sector brackets across floor spans
-            Color bracketColor = new(0.24f, 0.28f, 0.36f, 0.42f);
-            SectorSpan[] sectors = GetSectorsForAct(_snapshot?.Progress.ActNumber ?? 1);
-            foreach (SectorSpan sector in sectors)
-            {
-                if (sector.StartFloor >= totalFloors)
-                {
-                    continue;
-                }
-
-                int endFloor = Math.Min(sector.EndFloor, totalFloors - 1);
-                float x1 = GetFloorX(sector.StartFloor, totalFloors, padX, usableW) - 22f;
-                float x2 = GetFloorX(endFloor, totalFloors, padX, usableW) + 22f;
-                const float bracketY = 20f;
-
-                DrawLine(new Vector2(x1, bracketY), new Vector2(x2, bracketY), bracketColor, 1.0f, true);
-                DrawLine(new Vector2(x1, bracketY), new Vector2(x1, bracketY + 4f), bracketColor, 1.0f, true);
-                DrawLine(new Vector2(x2, bracketY), new Vector2(x2, bracketY + 4f), bracketColor, 1.0f, true);
-
-                float spanW = Math.Max(40f, x2 - x1);
-                float textW = Math.Max(spanW, 76f);
-                float textX = (x1 + x2) * 0.5f - textW * 0.5f;
-                DrawString(
-                    font,
-                    new Vector2(textX, 14f),
-                    sector.Title,
-                    HorizontalAlignment.Center,
-                    textW,
-                    9,
-                    AstralPalette.TextDim);
-            }
-
-            // Vertical floor guide rails + clean mono column markers (01..12)
-            for (int f = 0; f < totalFloors; f++)
-            {
-                float x = GetFloorX(f, totalFloors, padX, usableW);
-                bool isCurrentFloor = f == currentFloor;
-                bool isReachableFloor = reachableFloors.Contains(f);
-                bool isBossFloor = f == totalFloors - 1;
-
-                Color railColor = isReachableFloor
-                    ? new Color(AstralPalette.AccentBrass.R, AstralPalette.AccentBrass.G, AstralPalette.AccentBrass.B, 0.24f)
-                    : isCurrentFloor
-                        ? new Color(0.55f, 0.62f, 0.74f, 0.22f)
-                        : new Color(0.20f, 0.24f, 0.31f, 0.16f);
-
-                DrawLine(new Vector2(x, 46f), new Vector2(x, Size.Y - 78f), railColor, 1.0f, true);
-
-                string markerText = isBossFloor ? $"{f + 1:00} BOSS" : $"{f + 1:00}";
-                float markerW = isBossFloor ? 64f : 32f;
-
-                Color markerColor = isReachableFloor
-                    ? AstralPalette.AccentBrass
-                    : isCurrentFloor
-                        ? AstralPalette.TextSecondary
-                        : isBossFloor
-                            ? AstralPalette.EnemyAccent.Lerp(AstralPalette.TextDim, 0.45f)
-                            : AstralPalette.TextDim;
-
-                DrawString(
-                    font,
-                    new Vector2(x - markerW * 0.5f, 38f),
-                    markerText,
-                    HorizontalAlignment.Center,
-                    markerW,
-                    11,
-                    markerColor);
-            }
-        }
-
-        private void DrawEdges(ActMapSnapshot map)
-        {
-            bool hasHoverPreview = _hoveredNode is not null && _previewNodes.Count > 0;
-
-            foreach (MapNodeSnapshot node in map.Nodes)
-            {
-                if (!_nodePositions.TryGetValue(node.Id, out Vector2 fromPos))
-                {
-                    continue;
-                }
-
-                foreach (MapNodeId nextId in node.NextNodeIds)
-                {
-                    if (!_nodePositions.TryGetValue(nextId, out Vector2 toPos))
-                    {
-                        continue;
-                    }
-
-                    bool bothVisited = _visited.Contains(node.Id) && _visited.Contains(nextId);
-                    bool isReachableEdge = _snapshot?.Map.Route.CurrentNodeId == node.Id && _reachable.Contains(nextId);
-                    bool isPreviewEdge = hasHoverPreview && _previewEdges.Contains((node.Id, nextId));
-
-                    if (isPreviewEdge)
-                    {
-                        DrawCurvedEdge(fromPos, toPos, PreviewEdgeColor, 2.3f);
-                        if (isReachableEdge)
-                        {
-                            DrawEdgePulses(fromPos, toPos);
-                        }
-                    }
-                    else if (bothVisited)
-                    {
-                        Color traversedColor = hasHoverPreview
-                            ? new Color(TraversedEdgeColor.R, TraversedEdgeColor.G, TraversedEdgeColor.B, 0.35f)
-                            : TraversedEdgeColor;
-                        DrawCurvedEdge(fromPos, toPos, traversedColor, 2.2f);
-                    }
-                    else if (isReachableEdge)
-                    {
-                        Color reachableColor = hasHoverPreview
-                            ? new Color(AstralPalette.AccentBrass.R, AstralPalette.AccentBrass.G, AstralPalette.AccentBrass.B, 0.42f)
-                            : AstralPalette.AccentBrass;
-                        DrawCurvedEdge(fromPos, toPos, reachableColor, hasHoverPreview ? 1.8f : 2.4f);
-                        if (!hasHoverPreview)
-                        {
-                            DrawEdgePulses(fromPos, toPos);
-                        }
-                    }
-                    else
-                    {
-                        DrawCurvedEdge(fromPos, toPos, hasHoverPreview ? DimmedInactiveEdgeColor : InactiveEdgeColor, 1.4f);
-                    }
-                }
-            }
-        }
-
-        private void DrawEdgePulses(Vector2 from, Vector2 to)
-        {
-            (Vector2 c1, Vector2 c2) = GetBezierControls(from, to);
-            float t = (_pulseTime * 0.40f) % 1.0f;
-            Vector2 pos = EvaluateCubicBezier(from, c1, c2, to, t);
-            float envelope = Mathf.Sin(t * Mathf.Pi);
-
-            Color pipColor = new(
-                AstralPalette.AccentBrassBright.R,
-                AstralPalette.AccentBrassBright.G,
-                AstralPalette.AccentBrassBright.B,
-                0.85f * envelope);
-
-            DrawCircle(pos, 2.6f, pipColor, true, -1f, true);
-        }
-
-        private void DrawNodes(ActMapSnapshot map, Font font)
-        {
-            foreach (MapNodeSnapshot node in map.Nodes)
-            {
-                if (!_nodePositions.TryGetValue(node.Id, out Vector2 pos))
-                {
-                    continue;
-                }
-
-                DrawMapNode(node, pos, font);
-            }
-        }
-
-        private void ComputePositions(ActMapSnapshot map)
-        {
-            _nodePositions.Clear();
-            int totalFloors = Math.Max(1, map.TotalFloors);
-            int maxLanes = Math.Max(2, map.LanesPerFloor);
-
-            float padX = GetPadX();
-            const float topPad = 86f;
-            const float bottomPad = 104f;
-            float usableW = Math.Max(1f, Size.X - padX * 2f);
-            float usableH = Math.Max(1f, Size.Y - topPad - bottomPad);
-            float floorStep = usableW / Math.Max(1, totalFloors - 1);
-            float laneStep = usableH / Math.Max(1, maxLanes - 1);
-
-            float minX = padX - 10f;
-            float maxX = Math.Max(minX, Size.X - padX + 10f);
-            float minY = topPad - 10f;
-            float maxY = Math.Max(minY, Size.Y - bottomPad + 10f);
-
-            foreach (MapNodeSnapshot node in map.Nodes)
-            {
-                float x = GetFloorX(node.Placement.Floor, totalFloors, padX, usableW);
-
-                float y;
-                if (node.NodeType == MapNodeType.Boss || node.Placement.Floor == totalFloors - 1)
-                {
-                    y = topPad + usableH * 0.5f;
-                }
-                else
-                {
-                    float laneT = node.Placement.Lane / (float)(maxLanes - 1);
-                    y = topPad + laneT * usableH;
-
-                    x = Math.Clamp(x + node.Placement.JitterX * floorStep * 0.42f, minX, maxX);
-                    y = Math.Clamp(y + node.Placement.JitterY * laneStep * 0.45f, minY, maxY);
-                }
-
-                _nodePositions[node.Id] = new Vector2(x, y);
-            }
-        }
-
-        private float GetPadX() => Math.Clamp(Size.X * 0.08f, 68f, 120f);
-
-        private float GetFloorX(int floor, int totalFloors, float padX, float usableW)
-        {
-            return totalFloors == 1
-                ? Size.X * 0.5f
-                : padX + (floor / (float)(totalFloors - 1)) * usableW;
-        }
-
-        private MapNodeSnapshot? HitTestNode(Vector2 mousePos)
-        {
-            if (_snapshot is null)
-            {
-                return null;
-            }
-
-            MapNodeSnapshot? best = null;
-            float bestDistSq = float.MaxValue;
-
-            foreach (MapNodeSnapshot node in _snapshot.Map.Nodes)
-            {
-                if (!_nodePositions.TryGetValue(node.Id, out Vector2 pos))
-                {
-                    continue;
-                }
-
-                float radius = node.NodeType == MapNodeType.Boss ? 36f : 24f;
-                float distSq = pos.DistanceSquaredTo(mousePos);
-                if (distSq <= radius * radius && distSq < bestDistSq)
-                {
-                    bestDistSq = distSq;
-                    best = node;
-                }
-            }
-
-            return best;
-        }
-
-        private void DrawCurvedEdge(Vector2 from, Vector2 to, Color color, float width)
-        {
-            const int segments = 20;
-            (Vector2 c1, Vector2 c2) = GetBezierControls(from, to);
-
-            var points = new Vector2[segments + 1];
-            for (int i = 0; i <= segments; i++)
-            {
-                points[i] = EvaluateCubicBezier(from, c1, c2, to, i / (float)segments);
-            }
-
-            DrawPolyline(points, color, width, true);
-        }
-
-        private static (Vector2 C1, Vector2 C2) GetBezierControls(Vector2 from, Vector2 to)
-        {
-            float dx = (to.X - from.X) * 0.45f;
-            return (new Vector2(from.X + dx, from.Y), new Vector2(to.X - dx, to.Y));
-        }
-
-        private static Vector2 EvaluateCubicBezier(Vector2 p0, Vector2 p1, Vector2 p2, Vector2 p3, float t)
-        {
-            float u = 1.0f - t;
-            return
-                (u * u * u) * p0 +
-                (3f * u * u * t) * p1 +
-                (3f * u * t * t) * p2 +
-                (t * t * t) * p3;
-        }
-
-        private void DrawMapNode(MapNodeSnapshot node, Vector2 pos, Font font)
-        {
-            bool isBoss = node.NodeType == MapNodeType.Boss;
-            bool isReachable = _reachable.Contains(node.Id);
-            bool isVisited = _visited.Contains(node.Id);
-            bool isCurrent = _snapshot?.Map.Route.CurrentNodeId == node.Id;
-            bool isHovered = _hoveredNode?.Id == node.Id;
-            bool isPreviewNode = _hoveredNode is not null && _previewNodes.Contains(node.Id);
-            bool isPreviewDimmed = _hoveredNode is not null && !isHovered && !isCurrent && !isVisited && !isPreviewNode;
-            float dimFactor = isPreviewDimmed ? 0.34f : 1.0f;
-
-            bool hasModifier = node.Threat.Modifier != SectorModifier.None;
-            bool isOverclocked = node.Threat.Modifier == SectorModifier.Overclocked;
-
-            float baseRadius = isBoss ? 28f : 17.5f;
-            float radius = isHovered ? baseRadius * 1.08f : baseRadius;
-
-            Color typeColor = GetNodeColor(node.NodeType);
-            Color fillColor = isVisited && !isCurrent
-                ? AstralPalette.SurfaceBase
-                : AstralPalette.SurfaceElevated;
-            if (isPreviewDimmed)
-            {
-                fillColor.A *= 0.62f;
-            }
-
-            // Overclocked Apex Elite: pulsing jagged 8-point crimson-brass diamond crown outer halo
-            if (isOverclocked)
-            {
-                float apexPulse = 0.5f + 0.5f * Mathf.Sin(_pulseTime * 3.1f);
-                float outerR = radius + 7.5f + apexPulse * 2.4f;
-                float innerR = radius + 2.8f + apexPulse * 1.0f;
-                Vector2[] crownHalo = BuildStarPolygon(pos, outerR, innerR, 8);
-                Color apexColor = AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrassBright, 0.38f);
-                apexColor.A = (0.58f + 0.30f * apexPulse) * dimFactor;
-                DrawClosedPolyline(crownHalo, apexColor, 1.5f);
-            }
-
-            // Calm brushed brass outer ring + subtle pulse for reachable next floor
-            if (isReachable)
-            {
-                float pulse = 0.5f + 0.5f * Mathf.Sin(_pulseTime * 2.6f);
-                float pulseRadius = radius + 4.5f + pulse * 3.5f;
-                Color pulseColor = new(
-                    AstralPalette.AccentBrass.R,
-                    AstralPalette.AccentBrass.G,
-                    AstralPalette.AccentBrass.B,
-                    (0.22f + 0.34f * (1f - pulse)) * dimFactor);
-
-                if (isBoss)
-                {
-                    Vector2[] pulseOct = BuildRegularPolygon(pos, pulseRadius, 8, Mathf.Pi / 8f);
-                    DrawClosedPolyline(pulseOct, pulseColor, 1.5f);
-                }
-                else
-                {
-                    DrawArc(pos, pulseRadius, 0f, Mathf.Tau, 36, pulseColor, 1.5f, true);
-                }
-            }
-
-            // Crisp current-position marker ring
-            if (isCurrent)
-            {
-                if (isBoss)
-                {
-                    Vector2[] curOct = BuildRegularPolygon(pos, radius + 5f, 8, Mathf.Pi / 8f);
-                    DrawClosedPolyline(curOct, AstralPalette.TextSecondary, 1.6f);
-                }
-                else
-                {
-                    DrawArc(pos, radius + 5f, 0f, Mathf.Tau, 36, AstralPalette.TextSecondary, 1.6f, true);
-                }
-            }
-
-            // Hover highlight outline
-            if (isHovered)
-            {
-                float hoverR = radius + 3.5f;
-                Color hoverColor = isReachable ? AstralPalette.AccentBrassBright : AstralPalette.HoverOutline;
-                if (isBoss)
-                {
-                    Vector2[] hoverOct = BuildRegularPolygon(pos, hoverR, 8, Mathf.Pi / 8f);
-                    DrawClosedPolyline(hoverOct, hoverColor, 1.5f);
-                }
-                else
-                {
-                    DrawArc(pos, hoverR, 0f, Mathf.Tau, 36, hoverColor, 1.5f, true);
-                }
-            }
-
-            if (isBoss)
-            {
-                // Dignified octagonal seal with muted crimson-brass rim
-                Vector2[] oct = BuildRegularPolygon(pos, radius, 8, Mathf.Pi / 8f);
-                DrawPolygon(oct, [fillColor]);
-
-                Color bossOuterRim = isReachable || isPreviewNode
-                    ? AstralPalette.AccentBrass
-                    : AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrass, 0.35f);
-                bossOuterRim.A *= dimFactor;
-                DrawClosedPolyline(oct, bossOuterRim, isReachable ? 2.0f : 1.5f);
-
-                Vector2[] innerDiamond =
-                [
-                    pos + new Vector2(0f, -(radius - 4.5f)),
-                    pos + new Vector2(radius - 4.5f, 0f),
-                    pos + new Vector2(0f, radius - 4.5f),
-                    pos + new Vector2(-(radius - 4.5f), 0f)
-                ];
-                DrawClosedPolyline(
-                    innerDiamond,
-                    new Color(AstralPalette.AccentBrass.R, AstralPalette.AccentBrass.G, AstralPalette.AccentBrass.B, 0.55f * dimFactor),
-                    1.0f);
-
-                Color bossGlyphColor = isVisited && !isCurrent
-                    ? AstralPalette.TextDim
-                    : AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrass, 0.35f);
-                bossGlyphColor.A *= dimFactor;
-                DrawNodeGlyph(node.NodeType, pos, radius * 0.60f, bossGlyphColor, font);
-            }
-            else
-            {
-                DrawCircle(pos, radius, fillColor, true, -1f, true);
-
-                Color borderColor;
-                float borderWidth;
-                if (isReachable)
-                {
-                    borderColor = AstralPalette.AccentBrass;
-                    borderWidth = 2.0f;
-                }
-                else if (isCurrent)
-                {
-                    borderColor = AstralPalette.AccentBrass;
-                    borderWidth = 1.6f;
-                }
-                else if (isPreviewNode && !isVisited)
-                {
-                    borderColor = AstralPalette.AccentBrass.Lerp(AstralPalette.TextPrimary, 0.25f);
-                    borderWidth = 1.6f;
-                }
-                else if (isVisited)
-                {
-                    borderColor = new Color(0.24f, 0.28f, 0.36f, 0.75f);
-                    borderWidth = 1.0f;
-                }
-                else
-                {
-                    borderColor = AstralPalette.HairlineStrong;
-                    borderWidth = 1.0f;
-                }
-
-                borderColor.A *= dimFactor;
-                DrawArc(pos, radius, 0f, Mathf.Tau, 36, borderColor, borderWidth, true);
-
-                Color glyphColor = isVisited && !isCurrent
-                    ? new Color(0.38f, 0.43f, 0.52f, 0.72f)
-                    : isReachable || isPreviewNode
-                        ? typeColor.Lerp(AstralPalette.AccentBrassBright, 0.25f)
-                        : typeColor.Lerp(AstralPalette.TextSecondary, 0.45f);
-                glyphColor.A *= dimFactor;
-
-                DrawNodeGlyph(node.NodeType, pos, radius * 0.62f, glyphColor, font);
-            }
-
-            // Quiet visited indicator
-            if (isVisited && !isCurrent)
-            {
-                Vector2 ck = pos + new Vector2(radius * 0.66f, -radius * 0.66f);
-                DrawCircle(ck, 6.0f, AstralPalette.SurfaceBase, true, -1f, true);
-                DrawArc(ck, 6.0f, 0f, Mathf.Tau, 16, AstralPalette.HairlineStrong, 1.0f, true);
-                DrawPolyline([
-                    ck + new Vector2(-2.6f, 0.2f),
-                    ck + new Vector2(-0.6f, 2.2f),
-                    ck + new Vector2(2.8f, -2.2f)
-                ], AstralPalette.HpGreen.Lerp(AstralPalette.TextSecondary, 0.25f), 1.4f, true);
-            }
-            else if (hasModifier)
-            {
-                // Miniature modifier diamond pip at top-right of the node
-                Vector2 pipCenter = pos + new Vector2(radius * 0.76f, -radius * 0.76f);
-                const float d = 4.6f;
-                Vector2[] diamond =
-                [
-                    pipCenter + new Vector2(0f, -d),
-                    pipCenter + new Vector2(d, 0f),
-                    pipCenter + new Vector2(0f, d),
-                    pipCenter + new Vector2(-d, 0f)
-                ];
-
-                Color pipBg = AstralPalette.SurfaceBase;
-                pipBg.A *= dimFactor;
-                Color pipAccent = GetModifierAccentColor(node.Threat.Modifier);
-                pipAccent.A *= dimFactor;
-
-                DrawPolygon(diamond, [pipBg]);
-                DrawClosedPolyline(diamond, pipAccent, 1.2f);
-                DrawCircle(pipCenter, 1.4f, pipAccent, true, -1f, true);
-            }
-
-            // Crisp tiny "APEX" tag pill above Overclocked Apex Elite nodes
-            if (isOverclocked)
-            {
-                const float tagW = 34f;
-                const float tagH = 12f;
-                float tagY = pos.Y - radius - 16f;
-                var tagRect = new Rect2(pos.X - tagW * 0.5f, tagY, tagW, tagH);
-
-                Color tagBg = AstralPalette.SurfaceBase;
-                tagBg.A *= dimFactor;
-                Color tagBorder = AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrass, 0.40f);
-                tagBorder.A *= dimFactor;
-                Color tagText = AstralPalette.AccentBrassBright;
-                tagText.A *= dimFactor;
-
-                DrawRect(tagRect, tagBg, true);
-                DrawRect(tagRect, tagBorder, false, 1.0f);
-                DrawString(
-                    font,
-                    new Vector2(pos.X - tagW * 0.5f, tagY + 9.5f),
-                    "APEX",
-                    HorizontalAlignment.Center,
-                    tagW,
-                    8,
-                    tagText);
-            }
-
-            // Crisp tactical caption on hovered or reachable nodes
-            if (isHovered || isReachable)
-            {
-                string typeLabel = FormatNodeType(node.NodeType);
-                string modShortTag = hasModifier
-                    ? SectorModifierInfo.For(node.Threat.Modifier).ShortTag
-                    : string.Empty;
-                string caption = string.IsNullOrEmpty(modShortTag)
-                    ? typeLabel
-                    : $"{typeLabel} · {modShortTag}";
-
-                float capW = string.IsNullOrEmpty(modShortTag)
-                    ? 64f
-                    : Math.Max(78f, caption.Length * 6.0f + 12f);
-                float capH = 15f;
-                float capY = pos.Y + radius + 7f;
-                var capRect = new Rect2(pos.X - capW * 0.5f, capY, capW, capH);
-
-                DrawRect(capRect, AstralPalette.SurfaceBase, true);
-                DrawRect(capRect, isReachable ? AstralPalette.AccentBrass : AstralPalette.HairlineStrong, false, 1.0f);
-                DrawString(
-                    font,
-                    new Vector2(pos.X - capW * 0.5f, capY + 11f),
-                    caption,
-                    HorizontalAlignment.Center,
-                    capW,
-                    9,
-                    isReachable ? AstralPalette.AccentBrass : AstralPalette.TextSecondary);
-            }
-        }
-
-        private void DrawNodeGlyph(MapNodeType type, Vector2 c, float r, Color accent, Font font)
-        {
-            switch (type)
-            {
-                case MapNodeType.Skirmish:
-                {
-                    float b = r * 0.72f;
-                    DrawLine(c + new Vector2(-b, b), c + new Vector2(b, -b), accent, 1.8f, true);
-                    DrawLine(c + new Vector2(b, b), c + new Vector2(-b, -b), accent, 1.8f, true);
-                    DrawCircle(c, r * 0.16f, AstralPalette.SurfaceElevated, true, -1f, true);
-                    break;
-                }
-                case MapNodeType.Elite:
-                {
-                    Vector2[] star = BuildStarPolygon(c, r * 0.92f, r * 0.44f, 6);
-                    DrawClosedPolyline(star, accent, 1.6f);
-                    DrawCircle(c, r * 0.22f, accent, true, -1f, true);
-                    break;
-                }
-                case MapNodeType.ForgeCamp:
-                {
-                    Vector2[] hex = BuildRegularPolygon(c, r * 0.88f, 6, -Mathf.Pi / 6f);
-                    DrawClosedPolyline(hex, accent, 1.5f);
-                    Vector2[] triangle =
-                    [
-                        c + new Vector2(0f, -r * 0.45f),
-                        c + new Vector2(r * 0.42f, r * 0.34f),
-                        c + new Vector2(-r * 0.42f, r * 0.34f)
-                    ];
-                    DrawPolygon(triangle, [accent]);
-                    break;
-                }
-                case MapNodeType.VoidMarket:
-                {
-                    Vector2[] diamond =
-                    [
-                        c + new Vector2(0f, -r * 0.82f),
-                        c + new Vector2(r * 0.64f, 0f),
-                        c + new Vector2(0f, r * 0.82f),
-                        c + new Vector2(-r * 0.64f, 0f)
-                    ];
-                    DrawClosedPolyline(diamond, accent, 1.6f);
-                    DrawCircle(c, r * 0.20f, accent, true, -1f, true);
-                    break;
-                }
-                case MapNodeType.AnomalyShrine:
-                {
-                    DrawArc(c, r * 0.84f, 0.2f, Mathf.Tau - 0.3f, 24, accent, 1.4f, true);
-                    DrawString(font, c + new Vector2(-12f, 5f), "?", HorizontalAlignment.Center, 24f, 14, accent);
-                    break;
-                }
-                case MapNodeType.TreasureVault:
-                {
-                    Vector2[] hex = BuildRegularPolygon(c, r * 0.90f, 6, 0f);
-                    DrawClosedPolyline(hex, accent, 1.5f);
-                    Vector2[] keyDiamond =
-                    [
-                        c + new Vector2(0f, -r * 0.48f),
-                        c + new Vector2(r * 0.42f, 0f),
-                        c + new Vector2(0f, r * 0.48f),
-                        c + new Vector2(-r * 0.42f, 0f)
-                    ];
-                    DrawPolygon(keyDiamond, [accent]);
-                    DrawCircle(c, r * 0.14f, AstralPalette.SurfaceElevated, true, -1f, true);
-                    break;
-                }
-                case MapNodeType.ArmoryRelay:
-                {
-                    float w = r * 0.76f;
-                    float h = r * 0.62f;
-                    DrawPolyline([
-                        c + new Vector2(-w * 0.16f, -h),
-                        c + new Vector2(-w * 0.86f, 0f),
-                        c + new Vector2(-w * 0.16f, h)
-                    ], accent, 1.7f, true);
-                    DrawPolyline([
-                        c + new Vector2(w * 0.16f, -h),
-                        c + new Vector2(w * 0.86f, 0f),
-                        c + new Vector2(w * 0.16f, h)
-                    ], accent, 1.7f, true);
-                    DrawLine(c + new Vector2(-w * 0.36f, 0f), c + new Vector2(w * 0.36f, 0f), accent, 1.8f, true);
-                    break;
-                }
-                case MapNodeType.Boss:
-                {
-                    Vector2[] crown =
-                    [
-                        c + new Vector2(-r * 0.60f, r * 0.40f),
-                        c + new Vector2(-r * 0.68f, -r * 0.32f),
-                        c + new Vector2(-r * 0.26f, -r * 0.04f),
-                        c + new Vector2(0f, -r * 0.56f),
-                        c + new Vector2(r * 0.26f, -r * 0.04f),
-                        c + new Vector2(r * 0.68f, -r * 0.32f),
-                        c + new Vector2(r * 0.60f, r * 0.40f)
-                    ];
-                    DrawPolygon(crown, [accent]);
-                    Color trimColor = new(
-                        AstralPalette.AccentBrass.R,
-                        AstralPalette.AccentBrass.G,
-                        AstralPalette.AccentBrass.B,
-                        AstralPalette.AccentBrass.A * accent.A);
-                    DrawClosedPolyline(crown, trimColor, 1.3f);
-                    break;
-                }
-            }
-        }
-
-        private static StarSpec[] BuildDeterministicStars(int count)
-        {
-            var stars = new StarSpec[count];
-            uint state = 0x5A17C0DEu;
-
-            for (int i = 0; i < count; i++)
-            {
-                float nx = NextFloat(ref state);
-                float ny = NextFloat(ref state);
-                float radius = 0.7f + NextFloat(ref state) * 0.9f;
-                float baseAlpha = 0.08f + NextFloat(ref state) * 0.16f;
-                stars[i] = new StarSpec(nx, ny, radius, baseAlpha);
-            }
-
-            return stars;
-        }
-
-        private static float NextFloat(ref uint state)
-        {
-            state ^= state << 13;
-            state ^= state >> 17;
-            state ^= state << 5;
-            return (state & 0x00FFFFFFu) / (float)0x01000000u;
-        }
-
-        private static Vector2[] BuildRegularPolygon(Vector2 center, float radius, int sides, float startAngle)
-        {
-            var pts = new Vector2[sides];
-            for (int i = 0; i < sides; i++)
-            {
-                float a = startAngle + i * (Mathf.Tau / sides);
-                pts[i] = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius;
-            }
-
-            return pts;
-        }
-
-        private static Vector2[] BuildStarPolygon(Vector2 center, float outerR, float innerR, int points)
-        {
-            var pts = new Vector2[points * 2];
-            for (int i = 0; i < pts.Length; i++)
-            {
-                float a = -Mathf.Pi * 0.5f + i * (Mathf.Pi / points);
-                float rad = (i % 2 == 0) ? outerR : innerR;
-                pts[i] = center + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * rad;
-            }
-
-            return pts;
-        }
-
-        private void DrawClosedPolyline(Vector2[] pts, Color color, float width)
-        {
-            if (pts.Length < 2)
-            {
-                return;
-            }
-
-            var closed = new Vector2[pts.Length + 1];
-            Array.Copy(pts, closed, pts.Length);
-            closed[^1] = pts[0];
-            DrawPolyline(closed, color, width, true);
-        }
-    }
 }

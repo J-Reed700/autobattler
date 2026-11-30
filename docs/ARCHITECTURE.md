@@ -8,7 +8,9 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
 ```
             ┌──────────────────────────────────────────┐      ┌────────────────┐
             │ Client (Godot)  — presentation only      ├─────►│     Audio      │  sound synthesis, BCL only
-            └───────┬───────────────────────┬──────────┘ uses └────────────────┘
+            │                                          │ uses └────────────────┘
+            │                                          ├──────► Art ──► PixelForge  (engine, git submodule)
+            └───────┬───────────────────────┬──────────┘
                     │ uses                  │ composition roots only
             ┌───────▼────────┐      ┌───────▼────────┐
             │  Application   │◄─────┤ Infrastructure │  implements Application ports
@@ -26,6 +28,7 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
 | **Infrastructure** | JSON content loading, persistence (implements ports) | Contain game rules |
 | **Audio** | Sound-effect synthesis: DSP primitives, one recipe per cue, the cue table; renders 16-bit PCM bytes plus their format | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; reference any package or any other layer (the BCL only) |
 | **Client** | Rendering, input, audio playback, screen flow | Contain game rules; touch aggregates; reference Infrastructure outside a composition root |
+| **Art** | The game's art recipes (unit portraits, map emblems, card banners, backdrops) keyed by content id strings, rendered by the PixelForge engine | Reference any other `AstralBreach.*` layer, a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code |
 | **Tools / Tests** | Balance runner, test suites, shared test support | — (may reference any layer; only test projects may use `AstralBreach.TestSupport` or xunit) |
 
 ### 1.1 Published language
@@ -38,10 +41,11 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), and the Breach Depth difficulty presets |
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
-- The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`
-  and its own code. The composition roots may additionally reference `AstralBreach.Infrastructure.*`: `GameApp`,
-  the game's, and `Startup/GameContent`, which loads and validates the content for both `GameApp` and the client
-  goldens, so a golden scene drives its view with exactly the content the game plays.
+- The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`,
+  `AstralBreach.Art.*`, the `PixelForge.*` engine and its own code. The composition roots may additionally reference
+  `AstralBreach.Infrastructure.*`: `GameApp`, the game's, and `Startup/GameContent`, which loads and validates the
+  content for both `GameApp` and the client goldens, so a golden scene drives its view with exactly the content the
+  game plays.
 - **Audio** references only the BCL and its own namespaces: no type from `Godot`, `System.IO` or `System.Net`, no
   native call, no game layer. Its built assembly references only `System.Runtime`, `System.Collections`,
   `System.Collections.Immutable` and `System.Memory`, and its project file declares no project, package or framework
@@ -130,7 +134,8 @@ shrink is locked in by regenerating the baseline. New code must not add entries.
 | Cyclomatic complexity per method | ≤ 15 |
 | Parameters per method, constructor or record | ≤ 7 (group related values into a record) |
 | Static mutable state | none: no non-readonly static fields, no static events, no static readonly arrays or mutable collections (use `ImmutableArray`, `Frozen*` or `IReadOnly*` types) |
-| Domain/Application/Audio assemblies, types and native calls | checked in each built assembly's metadata, in every configuration it is built in, whatever brought a reference in (a global using, a root build file, a package, a fully qualified name). Each references exactly the assemblies on its allowlist: Domain `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and, of `System.Runtime.InteropServices`, only `CollectionsMarshal` (which the compiler calls to fill collection expressions); Application the same without `System.Runtime.InteropServices`, plus `AstralBreach.Domain`; Audio `System.Runtime`, `System.Collections`, `System.Collections.Immutable` and `System.Memory`. No type from `Godot`, `System.IO` or `System.Net`, or a namespace inside one, and neither `System.Runtime.ProfileOptimization` nor `System.Resources.ResourceManager`, which write or read files by path. No native call that leaves a mark in metadata: no P/Invoke (`DllImport` or `LibraryImport`), no reference to `System.Runtime.InteropServices.Marshal` or `.NativeLibrary` or to any type in `System.Reflection.Emit`, no `[ComImport]` type, and not compiled with unsafe code allowed (`AllowUnsafeBlocks`). Not seen: what is reached by reflection, which leaves only references to reflection types in `System.Runtime` (`Type.GetType("System.IO.File")` and an invoke, or `NativeLibrary` found by its name). The rule checks assemblies and the types listed here, not every member of an allowed assembly that can reach outside the process |
+| Domain/Application/Audio/Art assemblies, types and native calls | checked in each built assembly's metadata, in every configuration it is built in, whatever brought a reference in (a global using, a root build file, a package, a fully qualified name). Each references exactly the assemblies on its allowlist: Domain `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and, of `System.Runtime.InteropServices`, only `CollectionsMarshal` (which the compiler calls to fill collection expressions); Application the same without `System.Runtime.InteropServices`, plus `AstralBreach.Domain`; Audio `System.Runtime`, `System.Collections`, `System.Collections.Immutable` and `System.Memory`; Art the `PixelForge` engine, `System.Runtime`, `System.Collections`, `System.Collections.Immutable`, `System.Linq` and `System.Numerics.Vectors`. No type from `Godot`, `System.IO` or `System.Net`, or a namespace inside one, and neither `System.Runtime.ProfileOptimization` nor `System.Resources.ResourceManager`, which write or read files by path. No native call that leaves a mark in metadata: no P/Invoke (`DllImport` or `LibraryImport`), no reference to `System.Runtime.InteropServices.Marshal` or `.NativeLibrary` or to any type in `System.Reflection.Emit`, no `[ComImport]` type, and not compiled with unsafe code allowed (`AllowUnsafeBlocks`). Not seen: what is reached by reflection, which leaves only references to reflection types in `System.Runtime` (`Type.GetType("System.IO.File")` and an invoke, or `NativeLibrary` found by its name). The rule checks assemblies and the types listed here, not every member of an allowed assembly that can reach outside the process |
+| Art dependencies | only `AstralBreach.Art.*`, the `PixelForge.*` engine and the BCL; it returns pixels, and the Client turns them into textures |
 | Audio project file | `src/AstralBreach.Audio/AstralBreach.Audio.csproj` holds only an allowlist of elements (the plain SDK; target framework, exactly `net11.0`; nullable; implicit usings; `Using`), so it declares no project, package or framework reference and no import itself. The test reads that one file, not the root build files that also apply to the project |
 
 Rules the tests can't measure, which reviewers enforce:
@@ -166,6 +171,7 @@ for c in Debug Release ExportDebug ExportRelease; do                      # arch
   $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj -c $c
 done
 $DOTNET test tests/AstralBreach.Audio.Tests/AstralBreach.Audio.Tests.csproj
+$DOTNET test tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj
 $DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that needs no running engine
 $DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj
 $DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj   # the balance runner's option parser, statistics and scenario lookups
@@ -246,3 +252,11 @@ tools/client-goldens.sh                                                   # clie
 - Small, focused commits whose messages explain the why.
 - Never mix a behavior change with a refactor in one commit.
 - Keep `data/*.json` the single source of truth for content. Engine code never names specific content IDs.
+
+## PixelForge engine
+
+The renderer is its own repository, [J-Reed700/PixelForge](https://github.com/J-Reed700/PixelForge), checked out
+as a git submodule at `external/PixelForge`. `AstralBreach.Art` references its project directly, so the engine
+builds with the game. Clone with `git clone --recurse-submodules`, or run `git submodule update --init` in an
+existing clone. Engine changes are made and committed in that repository; this repo then commits the new
+submodule pointer.

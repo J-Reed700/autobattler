@@ -31,17 +31,19 @@
   <ItemGroup>
     <!--
       Every project under src/ and tools/ is referenced so its assembly is built fresh, in this run's configuration,
-      and read: all of them by the TestSupport boundary rule; Domain, Application and Audio also by the pure-layer
-      rules, and Application by the published-language rule. The TestSupport rule loads each assembly they reference
+      and read: all of them by the TestSupport boundary rule; Domain, Application, Audio and Art also by the
+      pure-layer rules, and Application by the published-language rule. The TestSupport rule loads each assembly they reference
       as this project resolves it, so a package version that differs between projects is not seen. The client is
       referenced as Client.Tests references it. The rules in Rules/ read source text instead, every *.cs under src/,
       tools/ and tests/.
     -->
     <ProjectReference Include="..\..\src\AstralBreach.Application\AstralBreach.Application.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Art\AstralBreach.Art.csproj" />
     <ProjectReference Include="..\..\src\AstralBreach.Audio\AstralBreach.Audio.csproj" />
     <ProjectReference Include="..\..\src\AstralBreach.Client\AstralBreach.Client.csproj" />
     <ProjectReference Include="..\..\src\AstralBreach.Domain\AstralBreach.Domain.csproj" />
     <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\tools\AstralBreach.Art.Sheet\AstralBreach.Art.Sheet.csproj" />
     <ProjectReference Include="..\..\tools\AstralBreach.BalanceRunner\AstralBreach.BalanceRunner.csproj" />
     <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
   </ItemGroup>

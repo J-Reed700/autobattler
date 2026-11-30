@@ -79,7 +79,7 @@ public sealed partial class ArmoryRelayView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_forge_camp",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.78f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
         var outerCol = new VBoxContainer
@@ -112,7 +112,7 @@ public sealed partial class ArmoryRelayView : Control
         };
         dossierPanel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 18));
+            AstralUiKit.MakeTacticalPanel(new Color(0.059f, 0.068f, 0.088f, 0.86f), AstralPalette.HairlineStrong, 3, 1, 18));
         bodyMargin.AddChild(dossierPanel);
 
         var shellCol = new VBoxContainer
@@ -393,12 +393,11 @@ public sealed partial class ArmoryRelayView : Control
         topRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(topRow);
 
-        var eyebrow = new Label
-        {
-            Text = "CYBERNETIC GEAR",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(
+            ArtRegistry.GetMapIcon("map_icon_armory"),
+            rarityColor,
+            34f));
+        var eyebrow = new Label { Text = "CYBERNETIC GEAR", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         topRow.AddChild(eyebrow);
 
@@ -504,28 +503,14 @@ public sealed partial class ArmoryRelayView : Control
             upgradeRow.AddChild(AstralUiKit.CreateBadge($"+{upgradeLevel} UPGRADED", AstralPalette.AccentBrass, 9));
         }
 
-        if (cardDef?.DeployUnitDefId is UnitDefId unitId)
-        {
-            Texture2D? portrait = ArtRegistry.GetUnitPortrait(unitId);
-            if (portrait is not null)
-            {
-                content.AddChild(FramedPortrait.Create(portrait, new Vector2(0f, 64f), SizeFlags.ExpandFill, SizeFlags.Fill));
-            }
-        }
+        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.DeployUnitDefId, null, displayName, desc);
+        content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, fadeColor: AstralPalette.SurfaceElevated));
 
-        var nameLbl = new Label
-        {
-            Text = displayName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = displayName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 16, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
-        var descRich = new GlossaryRichText
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
+        var descRich = new GlossaryRichText { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         descRich.SetGlossaryText(desc, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         content.AddChild(descRich);
 

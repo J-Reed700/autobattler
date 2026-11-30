@@ -63,6 +63,7 @@ internal sealed class ArchitectureScan
             .Concat(MemberRules.ParameterCount(tree))
             .Concat(MemberRules.StaticMutableState(tree))
             .Concat(LayerRules.ClientDependency(tree))
+            .Concat(LayerRules.ArtDependency(tree))
             .Concat(CycleRules.DomainNamespaceCycles(tree))
             .Concat(DomainModuleRules.DomainModuleOrder(tree));
 

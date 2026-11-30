@@ -129,7 +129,7 @@ public sealed partial class TitleScreen : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_title_citadel",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.74f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
         var scroll = new ScrollContainer
@@ -529,7 +529,7 @@ public sealed partial class TitleScreen : Control
             {
                 Texture = portrait,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
                 MouseFilter = MouseFilterEnum.Ignore
             };
             portraitFrame.AddChild(texRect);

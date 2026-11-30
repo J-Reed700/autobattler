@@ -17,7 +17,6 @@ internal static class BoardPalette
     public static readonly Color StarlightKey = new(0.84f, 0.90f, 1.0f, 1.0f);
     public static readonly Color EnemyCrimsonRim = new(0.94f, 0.26f, 0.58f, 1.0f);
     public static readonly Color VoidPlaneFallback = new(0.03f, 0.04f, 0.09f, 1.0f);
-    public static readonly Color HorizonTint = new(0.45f, 0.48f, 0.70f, 0.42f);
     public static readonly Color EmberGlow = new(0.48f, 0.86f, 1.0f, 0.72f);
     public static readonly Color EmberSprite = new(0.58f, 0.90f, 1.0f, 0.65f);
     public static readonly Color MonolithBody = new(0.045f, 0.055f, 0.095f, 1.0f);

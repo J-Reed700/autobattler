@@ -81,7 +81,7 @@ public sealed partial class ActTransitionScreen : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.80f);
+        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.46f);
         AddChild(_backdrop.Host);
         _backdrop.Show("bg_act2_forge_spire");
 
@@ -357,8 +357,8 @@ public sealed partial class ActTransitionScreen : Control
         bool isDimmed)
     {
         StyleBoxFlat normalStyle = AstralUiKit.MakeTacticalPanel(
-            isThisClaimed ? AstralPalette.SurfaceElevated : AstralPalette.SurfaceBase,
-            isThisClaimed ? AstralPalette.AccentBrass : AstralPalette.Hairline,
+            isThisClaimed ? AstralPalette.SurfaceElevated : new Color(0.059f, 0.068f, 0.088f, 0.86f),
+            isThisClaimed ? AstralPalette.AccentBrass : AstralPalette.HairlineStrong,
             cornerRadius: 3,
             borderWidth: 1,
             shadowSize: isDimmed ? 4 : 14);
@@ -422,13 +422,8 @@ public sealed partial class ActTransitionScreen : Control
         var headerRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         headerRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(headerRow);
-
-        var rarityLbl = new Label
-        {
-            Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), AstralPalette.AccentBrass, 34f));
+        var rarityLbl = new Label { Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);
         headerRow.AddChild(rarityLbl);
 

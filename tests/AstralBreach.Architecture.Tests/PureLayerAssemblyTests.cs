@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Services;
 using AstralBreach.Architecture.Tests.Compiled;
+using AstralBreach.Art.Units;
 using AstralBreach.Audio.Cues;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
+using PixelForge.Sky;
 
 namespace AstralBreach.Architecture.Tests;
 
@@ -22,6 +24,8 @@ public sealed class PureLayerAssemblyTests
     [InlineData(typeof(UnitDefId))]
     [InlineData(typeof(BattleSession))]
     [InlineData(typeof(SfxCueTable))]
+    [InlineData(typeof(UnitPortraitRenderer))]
+    [InlineData(typeof(SkyPainter))]
     public void PureLayersReferenceNoForbiddenType(Type layerType)
     {
         string[] used = [.. PureLayerRules.ForbiddenTypes(CompiledAssembly.Of(layerType.Assembly))];
@@ -34,6 +38,8 @@ public sealed class PureLayerAssemblyTests
     [InlineData(typeof(UnitDefId))]
     [InlineData(typeof(BattleSession))]
     [InlineData(typeof(SfxCueTable))]
+    [InlineData(typeof(UnitPortraitRenderer))]
+    [InlineData(typeof(SkyPainter))]
     public void PureLayersMakeNoNativeCall(Type layerType)
     {
         string[] calls = [.. PureLayerRules.NativeCalls(CompiledAssembly.Of(layerType.Assembly))];
@@ -50,6 +56,8 @@ public sealed class PureLayerAssemblyTests
     [InlineData(typeof(UnitDefId), "System.Collections System.Collections.Immutable System.Linq System.Runtime System.Runtime.InteropServices")]
     [InlineData(typeof(BattleSession), "AstralBreach.Domain System.Collections System.Collections.Immutable System.Linq System.Runtime")]
     [InlineData(typeof(SfxCueTable), "System.Collections System.Collections.Immutable System.Memory System.Runtime")]
+    [InlineData(typeof(UnitPortraitRenderer), "PixelForge System.Collections System.Collections.Immutable System.Linq System.Numerics.Vectors System.Runtime")]
+    [InlineData(typeof(SkyPainter), "System.Collections System.Collections.Immutable System.Numerics.Vectors System.Runtime System.Threading System.Threading.Tasks.Parallel")]
     public void PureLayersReferenceExactlyTheirAllowedAssemblies(Type layerType, string allowed)
     {
         CompiledAssembly layer = CompiledAssembly.Of(layerType.Assembly);

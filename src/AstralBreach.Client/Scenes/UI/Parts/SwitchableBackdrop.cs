@@ -29,7 +29,7 @@ public sealed class SwitchableBackdrop
     /// <summary>Shows the art <paramref name="requestedKey"/> names, or the fallback when that art isn't loaded.</summary>
     public void Show(string requestedKey)
     {
-        string resolvedKey = ArtRegistry.GetBackdrop(requestedKey) is not null
+        string resolvedKey = ProceduralBackdropLibrary.IsKnownKey(requestedKey)
             ? requestedKey
             : _fallbackKey;
 

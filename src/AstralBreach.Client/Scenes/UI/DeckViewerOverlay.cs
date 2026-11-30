@@ -132,7 +132,7 @@ public sealed partial class DeckViewerOverlay : Control
         modalPanel.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
+                new Color(0.059f, 0.068f, 0.088f, 0.90f),
                 AstralPalette.HairlineStrong,
                 cornerRadius: 3,
                 borderWidth: 1,
@@ -1115,7 +1115,8 @@ public sealed partial class DeckViewerOverlay : Control
             topRow.AddChild(upgLbl);
         }
 
-        // Framed Portrait + Unit Stats Strip for Units / Banners
+        // Framed Portrait + Unit Stats Strip for Units / Banners, or bespoke Banner for Orders / Augments
+        AddNonUnitDeckCardBanner(col, card, typeColor);
         if (card.Definition.DeployUnitDefId is UnitDefId deployUnitId)
         {
             Texture2D? portrait = ArtRegistry.GetUnitPortrait(deployUnitId);
@@ -1123,14 +1124,8 @@ public sealed partial class DeckViewerOverlay : Control
 
             if (portrait is not null || unitDef is not null)
             {
-                var unitInset = new PanelContainer
-                {
-                    MouseFilter = MouseFilterEnum.Ignore,
-                    SizeFlagsHorizontal = SizeFlags.ExpandFill
-                };
-                unitInset.AddThemeStyleboxOverride(
-                    "panel",
-                    AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
+                var unitInset = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+                unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
                 col.AddChild(unitInset);
 
                 var unitPad = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
@@ -1345,30 +1340,17 @@ public sealed partial class DeckViewerOverlay : Control
         var topRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         topRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(topRow);
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), rarityColor, 34f));
 
-        var rarityLbl = new Label
-        {
-            Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var rarityLbl = new Label { Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, rarityColor, bold: true, letterSpacing: 1);
         topRow.AddChild(rarityLbl);
 
-        var factionLbl = new Label
-        {
-            Text = AstralPalette.FormatFactionLabel(relic.FactionTag),
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var factionLbl = new Label { Text = AstralPalette.FormatFactionLabel(relic.FactionTag), VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(factionLbl, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         topRow.AddChild(factionLbl);
 
-        var nameLbl = new Label
-        {
-            Text = relic.Name,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var nameLbl = new Label { Text = relic.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(nameLbl, 15, AstralPalette.TextPrimary, bold: true);
         col.AddChild(nameLbl);
 
@@ -1381,6 +1363,22 @@ public sealed partial class DeckViewerOverlay : Control
         col.AddChild(descRich);
 
         return panel;
+    }
+
+    private static void AddNonUnitDeckCardBanner(VBoxContainer col, RunCardSnapshot card, Color typeColor)
+    {
+        if (card.Definition.DeployUnitDefId.HasValue)
+        {
+            return;
+        }
+
+        Texture2D? art = CardArtResolver.ResolveCardArtwork(
+            card.Definition.CardType,
+            null,
+            null,
+            card.Definition.Name,
+            card.Definition.Description);
+        col.AddChild(CardBannerBuilder.CreateArtBanner(art, typeColor, height: 54f, fadeColor: AstralPalette.SurfaceElevated));
     }
 
     private static PanelContainer BuildEmptyTray(string message)

@@ -142,7 +142,7 @@ public sealed partial class RunEndScreen : Control
         summaryPanel.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
+                new Color(0.059f, 0.068f, 0.088f, 0.86f),
                 AstralPalette.HairlineStrong,
                 cornerRadius: 3,
                 borderWidth: 1,
@@ -390,7 +390,7 @@ public sealed partial class RunEndScreen : Control
         }
 
         string desiredKey = ResolveBackdropKey(_snapshot);
-        string resolvedKey = ArtRegistry.GetBackdrop(desiredKey) is not null
+        string resolvedKey = ProceduralBackdropLibrary.IsKnownKey(desiredKey)
             ? desiredKey
             : "bg_astral_breach";
 
@@ -401,7 +401,7 @@ public sealed partial class RunEndScreen : Control
 
         _currentBackdropKey = resolvedKey;
         NodeChildren.Clear(_backdropHost);
-        _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.84f));
+        _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.46f));
     }
 
     private static string ResolveBackdropKey(RunSnapshot? snapshot)

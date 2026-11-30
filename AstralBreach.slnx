@@ -5,6 +5,7 @@
     <Project Path="src/AstralBreach.Client/AstralBreach.Client.csproj" />
     <Project Path="src/AstralBreach.Domain/AstralBreach.Domain.csproj" />
     <Project Path="src/AstralBreach.Infrastructure/AstralBreach.Infrastructure.csproj" />
+    <Project Path="src/AstralBreach.Art/AstralBreach.Art.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj" />
@@ -15,8 +16,10 @@
     <Project Path="tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj" />
     <Project Path="tests/AstralBreach.TestSupport/AstralBreach.TestSupport.csproj" />
     <Project Path="tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj" />
+    <Project Path="tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj" />
+    <Project Path="tools/AstralBreach.Art.Sheet/AstralBreach.Art.Sheet.csproj" />
   </Folder>
 </Solution>

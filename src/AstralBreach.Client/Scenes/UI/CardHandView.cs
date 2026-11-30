@@ -10,14 +10,14 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public partial class CardHandView : Control
 {
-    private const float MaxSpread = 760.0f;
-    private const float CardSlotSpacing = 128.0f;
-    private const float MaxFanAngleDeg = 8.0f;
-    private const float ArcDropPx = 28.0f;
-    private const float BottomPadding = 14.0f;
-    private const float HoverLiftPx = 26.0f;
-    private const float SelectedLiftPx = 38.0f;
-    private const float NeighborPartPx = 14.0f;
+    private const float MaxSpread = 860.0f;
+    private const float CardSlotSpacing = 144.0f;
+    private const float MaxFanAngleDeg = 4.8f;
+    private const float ArcDropPx = 12.0f;
+    private const float BottomPadding = 22.0f;
+    private const float HoverLiftPx = 36.0f;
+    private const float SelectedLiftPx = 46.0f;
+    private const float NeighborPartPx = 24.0f;
     private const float LayoutInterpSpeed = 14.0f;
 
     private const float RestScale = 1.00f;
