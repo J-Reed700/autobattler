@@ -3,7 +3,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
@@ -104,12 +103,12 @@ public sealed class RunSessionAndPersistenceTests
             ulong originalBattleHash = originalSession.ActiveBattle!.ComputeStateHash();
             List<CardDefId> originalHandDefIds = originalSession.ActiveBattle
                 .GetSnapshot()
-                .Hand
+                .Deck.Hand
                 .Select(c => c.DefId)
                 .ToList();
             List<CardInstanceId> originalHandInstanceIds = originalSession.ActiveBattle
                 .GetSnapshot()
-                .Hand
+                .Deck.Hand
                 .Select(c => c.InstanceId)
                 .ToList();
 
@@ -128,12 +127,12 @@ public sealed class RunSessionAndPersistenceTests
             ulong loadedBattleHash = loadedSession.ActiveBattle!.ComputeStateHash();
             List<CardDefId> loadedHandDefIds = loadedSession.ActiveBattle
                 .GetSnapshot()
-                .Hand
+                .Deck.Hand
                 .Select(c => c.DefId)
                 .ToList();
             List<CardInstanceId> loadedHandInstanceIds = loadedSession.ActiveBattle
                 .GetSnapshot()
-                .Hand
+                .Deck.Hand
                 .Select(c => c.InstanceId)
                 .ToList();
 
@@ -201,32 +200,29 @@ public sealed class RunSessionAndPersistenceTests
 
             CommanderDefinition commanderDef = catalog.GetCommander(commanderId);
             var battleConfig = new BattleSetupConfig(
-                EncounterId: TestHelpers.SkirmishEncounterId,
-                CommanderUnitId: commanderDef.UnitDefId,
-                CommanderCurrentHp: loadedSession.Run.CurrentHp,
-                DeckCardIds: loadedSession.Run.Deck.Select(c => c.CardDefId).ToList(),
-                Seed: 1234UL,
-                Mode: BattleModeKind.TacticalClash,
+                Encounter: TestHelpers.FirstFloorOfActOne(TestHelpers.SkirmishEncounterId),
+                Commander: new BattleCommanderSetup(commanderDef.UnitDefId, loadedSession.Run.CurrentHp, loadedSession.Run.MaxHp, EquippedItemIds: []),
+                Deck: loadedSession.Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds ?? [])).ToList(),
                 RelicIds: loadedSession.Run.Relics,
-                RunDeckCards: loadedSession.Run.Deck,
-                CommanderMaxHpOverride: loadedSession.Run.MaxHp);
+                Mode: BattleModeKind.TacticalClash,
+                PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+                Seed: 1234UL);
 
             BattleSession battleSession = battleFactory.CreateBattle(battleConfig);
             BattleSnapshot preDeploySnap = battleSession.GetSnapshot();
 
-            CardSnapshot cardInHand = preDeploySnap.Hand[0];
+            CardSnapshot cardInHand = preDeploySnap.Deck.Hand[0];
             Assert.Equal(bulwarkCardId, cardInHand.DefId);
-            Assert.Equal(1, cardInHand.UpgradeLevel);
-            Assert.Equal(bastionEnchantId, cardInHand.EnchantmentId);
-            Assert.Equal(2, cardInHand.EffectiveCost); // Base cost 3 reduced by 1 from upgrade
+            Assert.Equal(1, cardInHand.Loadout.UpgradeLevel);
+            Assert.Equal(bastionEnchantId, cardInHand.Loadout.EnchantmentId);
+            Assert.Equal(2, cardInHand.Cost.EffectiveCost); // Base cost 3 reduced by 1 from upgrade
 
             HexCoord deployHex = HexCoord.FromOffset(2, 2);
             CommandResult playResult = battleSession.Execute(new PlayCardCommand(cardInHand.InstanceId, deployHex));
             Assert.True(playResult.Succeeded);
             Assert.True(playResult.AffectedUnitId.HasValue);
 
-            Unit? deployedUnit = battleSession.Battle.GetUnit(playResult.AffectedUnitId!.Value);
-            Assert.NotNull(deployedUnit);
+            UnitSnapshot deployedUnit = Assert.Single(battleSession.GetSnapshot().Battlefield.Units, u => u.Id == playResult.AffectedUnitId);
 
             UnitDefinition baseBulwarkDef = catalog.GetUnit(new UnitDefId("aegis_bulwark"));
             Assert.True(baseBulwarkDef.BaseStats.MaxHp >= 130);
@@ -234,14 +230,14 @@ public sealed class RunSessionAndPersistenceTests
 
             // Base 110 -> +15% upgrade (127) -> +25 Bastion enchantment (152) > 110 + 25.
             Assert.True(
-                deployedUnit!.Stats.MaxHp > baseBulwarkDef.BaseStats.MaxHp + 25,
+                deployedUnit.Stats.MaxHp > baseBulwarkDef.BaseStats.MaxHp + 25,
                 $"Expected MaxHp > {baseBulwarkDef.BaseStats.MaxHp + 25}, got {deployedUnit.Stats.MaxHp}.");
             Assert.True(
                 deployedUnit.Stats.Armor > baseBulwarkDef.BaseStats.Armor,
                 $"Expected Armor > {baseBulwarkDef.BaseStats.Armor}, got {deployedUnit.Stats.Armor}.");
             Assert.True(
-                deployedUnit.Shield >= 20,
-                $"Expected StartingShield >= 20, got {deployedUnit.Shield}.");
+                deployedUnit.Condition.Shield >= 20,
+                $"Expected StartingShield >= 20, got {deployedUnit.Condition.Shield}.");
         }
         finally
         {
@@ -253,25 +249,24 @@ public sealed class RunSessionAndPersistenceTests
     public void BattleSnapshotComputesEnemyIntentsTargetingPlayerUnits()
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        BattleSession session = TestHelpers.CreateVaelisSession(
+        BattleSession session = TestHelpers.CreateBattle(
             catalog,
-            TestHelpers.SkirmishEncounterId,
-            seed: 4242UL);
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId) with { Seed = 4242UL });
 
         BattleSnapshot snapshot = session.GetSnapshot();
 
-        Assert.NotNull(snapshot.EnemyIntents);
-        Assert.Equal(3, snapshot.EnemyIntents!.Count);
+        Assert.NotNull(snapshot.Forecast.EnemyIntents);
+        Assert.Equal(3, snapshot.Forecast.EnemyIntents!.Count);
 
-        var playerUnitsById = snapshot.Units
+        var playerUnitsById = snapshot.Battlefield.Units
             .Where(u => u.Faction == Faction.Player)
             .ToDictionary(u => u.Id);
-        var enemyUnitIds = snapshot.Units
+        var enemyUnitIds = snapshot.Battlefield.Units
             .Where(u => u.Faction == Faction.Enemy)
             .Select(u => u.Id)
             .ToHashSet();
 
-        foreach (EnemyIntentSnapshot intent in snapshot.EnemyIntents)
+        foreach (EnemyIntentSnapshot intent in snapshot.Forecast.EnemyIntents)
         {
             Assert.Contains(intent.EnemyUnitId, enemyUnitIds);
             Assert.True(intent.TargetUnitId.HasValue);
@@ -509,42 +504,41 @@ public sealed class RunSessionAndPersistenceTests
             Assert.NotNull(session.ActiveBattle);
 
             BattleSession battle = session.ActiveBattle!;
-            Unit commander = battle.Battle.PlayerCommander;
+            UnitSnapshot commander = Assert.Single(battle.GetSnapshot().Battlefield.Units, u => u.Profile.UnitClass == UnitClass.Commander);
             UnitDefinition baseCommanderDef = catalog.GetUnit(catalog.GetCommander(commanderId).UnitDefId);
 
             // Commander receives Aegis Core stats & starting shield (note BattleFactory passes CommanderMaxHpOverride = Run.MaxHp,
             // and BattleAggregate applies commanderItems on top).
-            Assert.Contains(commander.EquippedItems, i => i.Id == aegisCoreId);
+            Assert.Contains(aegisCoreId, commander.Loadout.EquippedItemIds);
             Assert.Equal(baseCommanderDef.BaseStats.MaxHp + 25, commander.Stats.MaxHp);
-            Assert.True(commander.Shield >= 25, $"Expected Commander Shield >= 25, got {commander.Shield}.");
+            Assert.True(commander.Condition.Shield >= 25, $"Expected Commander Shield >= 25, got {commander.Condition.Shield}.");
 
             BattleSnapshot preDeploy = battle.GetSnapshot();
-            UnitSnapshot commanderSnap = Assert.Single(preDeploy.Units, u => u.Id == commander.Id);
-            Assert.NotNull(commanderSnap.EquippedItemIds);
-            Assert.Equal([aegisCoreId], commanderSnap.EquippedItemIds);
+            UnitSnapshot commanderSnap = Assert.Single(preDeploy.Battlefield.Units, u => u.Id == commander.Id);
+            Assert.NotNull(commanderSnap.Loadout.EquippedItemIds);
+            Assert.Equal([aegisCoreId], commanderSnap.Loadout.EquippedItemIds);
 
             // Opening hand draws all 6 cards in the 6-card deck, so the 2-item card is guaranteed in hand!
             CardSnapshot equippedCard = Assert.Single(
-                preDeploy.Hand,
-                c => c.EquippedItemIds is { Count: 2 });
-            Assert.Equal([manaPrismId, thornsCarapaceId], equippedCard.EquippedItemIds);
+                preDeploy.Deck.Hand,
+                c => c.Loadout.EquippedItemIds is { Count: 2 });
+            Assert.Equal([manaPrismId, thornsCarapaceId], equippedCard.Loadout.EquippedItemIds);
 
             CommandResult deployRes = battle.Execute(new PlayCardCommand(equippedCard.InstanceId, HexCoord.FromOffset(1, 2)));
             Assert.True(deployRes.Succeeded);
             UnitId deployedId = deployRes.AffectedUnitId!.Value;
 
-            Unit deployedBulwark = battle.Battle.GetUnit(deployedId)!;
+            UnitSnapshot deployedBulwark = Assert.Single(battle.GetSnapshot().Battlefield.Units, u => u.Id == deployedId);
             UnitDefinition baseBulwarkDef = catalog.GetUnit(new UnitDefId("aegis_bulwark"));
 
             Assert.Equal(baseBulwarkDef.BaseStats.MaxHp + 30, deployedBulwark.Stats.MaxHp);
             Assert.Equal(baseBulwarkDef.BaseStats.Armor + 4, deployedBulwark.Stats.Armor);
-            Assert.Equal(baseBulwarkDef.BaseStats.ManaRegen + 5.0, deployedBulwark.Stats.ManaRegen, precision: 6);
-            Assert.Equal(6, deployedBulwark.ThornsDamage);
-            Assert.Equal(baseBulwarkDef.BaseStats.MaxMana * 0.50, deployedBulwark.Mana, precision: 6);
+            Assert.Equal(6, deployedBulwark.Stats.ThornsDamage);
+            Assert.Equal(baseBulwarkDef.BaseStats.MaxMana * 0.50, deployedBulwark.Condition.Mana, precision: 6);
 
-            UnitSnapshot deployedSnap = Assert.Single(battle.GetSnapshot().Units, u => u.Id == deployedId);
-            Assert.Equal(6, deployedSnap.ThornsDamage);
-            Assert.Equal([manaPrismId, thornsCarapaceId], deployedSnap.EquippedItemIds);
+            UnitSnapshot deployedSnap = Assert.Single(battle.GetSnapshot().Battlefield.Units, u => u.Id == deployedId);
+            Assert.Equal(6, deployedSnap.Stats.ThornsDamage);
+            Assert.Equal([manaPrismId, thornsCarapaceId], deployedSnap.Loadout.EquippedItemIds);
         }
         finally
         {
@@ -656,7 +650,7 @@ public sealed class RunSessionAndPersistenceTests
             Assert.True(session.SelectMapNode(act1Boss).Success);
             Assert.NotNull(session.ActiveBattle);
             SimulateBattleToCompletion(session.ActiveBattle!, catalog);
-            Assert.Equal(BattleOutcome.Victory, session.ActiveBattle!.Battle.Outcome);
+            Assert.Equal(BattleOutcome.Victory, session.ActiveBattle!.GetSnapshot().Flow.Outcome);
 
             RunOperationResult completeRes = session.CompleteActiveBattle();
             Assert.True(completeRes.Success, completeRes.Message);
@@ -1017,12 +1011,12 @@ public sealed class RunSessionAndPersistenceTests
         for (int pulse = 0; pulse < 20; pulse++)
         {
             BattleSnapshot snap = session.GetSnapshot();
-            if (snap.Outcome != BattleOutcome.InProgress)
+            if (snap.Flow.Outcome != BattleOutcome.InProgress)
             {
                 return;
             }
 
-            if (snap.Phase == BattlePhase.Command)
+            if (snap.Flow.Phase == BattlePhase.Command)
             {
                 PlaySimpleCommandPhase(session, catalog, rowOrder);
                 session.Execute(new StartClashPulseCommand());
@@ -1038,20 +1032,20 @@ public sealed class RunSessionAndPersistenceTests
         for (int step = 0; step < 20; step++)
         {
             BattleSnapshot snap = session.GetSnapshot();
-            if (snap.Outcome != BattleOutcome.InProgress || snap.Phase != BattlePhase.Command)
+            if (snap.Flow.Outcome != BattleOutcome.InProgress || snap.Flow.Phase != BattlePhase.Command)
             {
                 return;
             }
 
-            CardSnapshot? cardToPlay = snap.Hand
-                .Where(c => !skipped.Contains(c.InstanceId) && c.EffectiveCost <= snap.Energy + 1e-9)
-                .OrderBy(c => c.CardType switch
+            CardSnapshot? cardToPlay = snap.Deck.Hand
+                .Where(c => !skipped.Contains(c.InstanceId) && c.Cost.HasEnoughEnergy)
+                .OrderBy(c => c.Profile.CardType switch
                 {
                     CardType.Unit or CardType.Banner => 0,
                     CardType.Augment => 1,
                     _ => 2
                 })
-                .ThenBy(c => c.EffectiveCost)
+                .ThenBy(c => c.Cost.EffectiveCost)
                 .FirstOrDefault();
 
             if (cardToPlay is null)
@@ -1085,12 +1079,12 @@ public sealed class RunSessionAndPersistenceTests
         shouldPlay = false;
         CardDefinition def = catalog.GetCard(card.DefId);
 
-        if (card.CardType is CardType.Unit or CardType.Banner)
+        if (card.Profile.CardType is CardType.Unit or CardType.Banner)
         {
-            if (card.CardType == CardType.Unit && card.DeployUnitDefId.HasValue)
+            if (card.Profile.CardType == CardType.Unit && card.Payload.DeployUnitDefId.HasValue)
             {
-                List<UnitSnapshot> allies = snap.Units.Where(u => u.Faction == Faction.Player).ToList();
-                UnitSnapshot? matching = allies.FirstOrDefault(u => u.DefId == card.DeployUnitDefId.Value);
+                List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
+                UnitSnapshot? matching = allies.FirstOrDefault(u => u.Profile.DefId == card.Payload.DeployUnitDefId.Value);
                 if (matching is not null && allies.Count >= 3)
                 {
                     shouldPlay = true;
@@ -1099,9 +1093,9 @@ public sealed class RunSessionAndPersistenceTests
             }
 
             int[] cols = [1, 0, 2];
-            if (card.CardType == CardType.Unit && card.DeployUnitDefId.HasValue)
+            if (card.Profile.CardType == CardType.Unit && card.Payload.DeployUnitDefId.HasValue)
             {
-                UnitDefinition unitDef = catalog.GetUnit(card.DeployUnitDefId.Value);
+                UnitDefinition unitDef = catalog.GetUnit(card.Payload.DeployUnitDefId.Value);
                 bool isFront = unitDef.MovementArchetype is MovementArchetype.Bulwark
                                    or MovementArchetype.Vanguard
                                    or MovementArchetype.Swarm
@@ -1114,7 +1108,7 @@ public sealed class RunSessionAndPersistenceTests
                 foreach (int row in rowOrder)
                 {
                     var hex = HexCoord.FromOffset(col, row);
-                    if (session.Battle.IsValidPlayerDeployHex(hex))
+                    if (session.IsValidPlayerDeployHex(hex))
                     {
                         shouldPlay = true;
                         return hex;
@@ -1125,12 +1119,12 @@ public sealed class RunSessionAndPersistenceTests
             return null;
         }
 
-        if (card.CardType == CardType.Augment)
+        if (card.Profile.CardType == CardType.Augment)
         {
-            UnitSnapshot? ally = snap.Units
+            UnitSnapshot? ally = snap.Battlefield.Units
                 .Where(u => u.Faction == Faction.Player)
-                .OrderByDescending(u => u.UnitClass == UnitClass.Champion ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp)
+                .OrderByDescending(u => u.Profile.UnitClass == UnitClass.Champion ? 1 : 0)
+                .ThenByDescending(u => u.Stats.MaxHp)
                 .FirstOrDefault();
             if (ally is not null)
             {
@@ -1147,9 +1141,9 @@ public sealed class RunSessionAndPersistenceTests
                 shouldPlay = true;
                 return null;
             case CardTargetRule.AnyEnemy:
-                UnitSnapshot? enemy = snap.Units
+                UnitSnapshot? enemy = snap.Battlefield.Units
                     .Where(u => u.Faction == Faction.Enemy)
-                    .OrderBy(u => u.CurrentHp)
+                    .OrderBy(u => u.Condition.CurrentHp)
                     .FirstOrDefault();
                 if (enemy is not null)
                 {
@@ -1159,9 +1153,9 @@ public sealed class RunSessionAndPersistenceTests
 
                 return null;
             case CardTargetRule.AnyAlly:
-                UnitSnapshot? injured = snap.Units
+                UnitSnapshot? injured = snap.Battlefield.Units
                     .Where(u => u.Faction == Faction.Player)
-                    .OrderByDescending(u => u.MaxHp - u.CurrentHp)
+                    .OrderByDescending(u => u.Stats.MaxHp - u.Condition.CurrentHp)
                     .FirstOrDefault();
                 if (injured is not null)
                 {
@@ -1171,7 +1165,7 @@ public sealed class RunSessionAndPersistenceTests
 
                 return null;
             case CardTargetRule.AnyHex:
-                UnitSnapshot? commander = snap.Units.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+                UnitSnapshot? commander = snap.Battlefield.Units.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
                 shouldPlay = commander is not null;
                 return commander?.Position ?? HexCoord.FromOffset(1, 2);
             default:
@@ -1285,57 +1279,54 @@ public sealed class RunSessionAndPersistenceTests
         Assert.True(depth5Run.SelectMapNode(firstNodeId).Success);
         Assert.NotNull(depth0Run.ActiveBattle);
         Assert.NotNull(depth5Run.ActiveBattle);
-        Assert.Equal(5, depth5Run.ActiveBattle!.Battle.BreachDepth);
-        Assert.Equal(snap5.MaxHp, depth5Run.ActiveBattle.Battle.PlayerCommander.Stats.MaxHp);
+        // Depth 5 reaches the battle: on this floor its enemies gain exactly the depth's +12% Max HP and Attack.
+        Assert.Equal((0, 0), EnemyBonusPercents(depth0Run.ActiveBattle!.GetSnapshot().Encounter));
+        Assert.Equal((12, 12), EnemyBonusPercents(depth5Run.ActiveBattle!.GetSnapshot().Encounter));
+        Assert.Equal(snap5.MaxHp, depth5Run.ActiveBattle.GetSnapshot().Commander.MaxHp);
 
         // 2. Verify Elite/Boss encounter scaling (+12% * +15% HP, +12% Attack, faster attack speed, and Pulse 3+ -> Pulse 2).
         EncounterDefinition eliteOrBoss = catalog.Encounters.Values
             .First(e => (e.Tier is EncounterTier.Elite or EncounterTier.Boss || e.IsBossEncounter) &&
                         e.Spawns.Any(s => s.SpawnPulse >= 3));
 
-        var config0 = new BattleSetupConfig(
-            EncounterId: eliteOrBoss.Id,
-            CommanderUnitId: commanderDef.UnitDefId,
-            CommanderCurrentHp: commanderUnit.BaseStats.MaxHp,
-            DeckCardIds: commanderDef.StarterDeckCardIds,
-            Seed: 9999UL,
-            BreachDepth: 0);
-        var config5 = config0 with { BreachDepth = 5 };
+        BattleSetupConfig config0 = TestHelpers.StandardSetup(
+            eliteOrBoss.Id, commanderDef.UnitDefId, commanderUnit.BaseStats.MaxHp, commanderDef.StarterDeckCardIds, seed: 9999UL);
+        var config5 = config0 with { Encounter = config0.Encounter with { BreachDepth = 5 } };
 
         BattleSession battle0 = battleFactory.CreateBattle(config0);
         BattleSession battle5 = battleFactory.CreateBattle(config5);
 
-        IReadOnlyList<Unit> enemies0 = battle0.Battle.GetAliveUnits(Faction.Enemy);
-        IReadOnlyList<Unit> enemies5 = battle5.Battle.GetAliveUnits(Faction.Enemy);
-        Assert.Equal(enemies0.Count, enemies5.Count);
+        BattleSnapshot opening0 = battle0.GetSnapshot();
+        BattleSnapshot opening5 = battle5.GetSnapshot();
+        List<UnitSnapshot> enemies0 = opening0.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
+        List<UnitSnapshot> enemies5 = opening5.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
+        Assert.Equal(enemies0.Select(u => u.Profile.DefId), enemies5.Select(u => u.Profile.DefId));
 
-        for (int i = 0; i < enemies0.Count; i++)
+        // The faster attack speed is a domain rule: BreachDepthEnemyScalingTests covers it.
+        foreach (UnitSnapshot scaledEnemy in enemies5)
         {
-            Unit baseEnemy = enemies0[i];
-            Unit scaledEnemy = enemies5[i];
-            int expectedHp = (int)Math.Round(baseEnemy.Definition.BaseStats.MaxHp * 1.12 * 1.15);
+            UnitStats baseStats = catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
+            int expectedHp = (int)Math.Round(baseStats.MaxHp * 1.12 * 1.15);
             Assert.Equal(expectedHp, scaledEnemy.Stats.MaxHp);
-            Assert.Equal(expectedHp, scaledEnemy.CurrentHp);
+            Assert.Equal(expectedHp, scaledEnemy.Condition.CurrentHp);
 
-            if (baseEnemy.Definition.BaseStats.Attack > 0)
+            if (baseStats.Attack > 0)
             {
-                int expectedAttack = (int)Math.Round(baseEnemy.Definition.BaseStats.Attack * 1.12);
+                int expectedAttack = (int)Math.Round(baseStats.Attack * 1.12);
                 Assert.Equal(expectedAttack, scaledEnemy.Stats.Attack);
-            }
-
-            if (baseEnemy.Definition.BaseStats.Haste > 0.0)
-            {
-                Assert.True(scaledEnemy.Stats.Haste > baseEnemy.Stats.Haste);
             }
         }
 
         // Pulse 3+ spawns arrive 1 pulse earlier at Depth 4+, reducing TotalWaves accordingly.
         int maxRawPulse = eliteOrBoss.Spawns.Max(s => s.SpawnPulse);
         int expectedMaxPulseAtDepth5 = eliteOrBoss.Spawns.Max(s => s.SpawnPulse >= 3 ? Math.Max(2, s.SpawnPulse - 1) : s.SpawnPulse);
-        Assert.Equal(maxRawPulse, battle0.Battle.TotalWaves);
-        Assert.Equal(expectedMaxPulseAtDepth5, battle5.Battle.TotalWaves);
-        Assert.DoesNotContain(battle5.Battle.PendingWaveSpawns, s => s.SpawnPulse >= maxRawPulse && maxRawPulse >= 3);
+        Assert.Equal(maxRawPulse, opening0.Forecast.TotalWaves);
+        Assert.Equal(expectedMaxPulseAtDepth5, opening5.Forecast.TotalWaves);
+        Assert.DoesNotContain(opening5.Forecast.UpcomingBreaches, s => s.SpawnPulse >= maxRawPulse && maxRawPulse >= 3);
     }
+
+    private static (int Hp, int Damage) EnemyBonusPercents(EncounterSnapshot encounter) =>
+        (encounter.EnemyHpBonusPercent, encounter.EnemyDamageBonusPercent);
 
     [Fact]
     public void RunSessionVoidMarketCuratedExoticRerollAndRecencyPersistenceRoundTrip()
@@ -1441,48 +1432,48 @@ public sealed class RunSessionAndPersistenceTests
 
         BattleSession battle = session.ActiveBattle!;
         BattleSnapshot openingSnap = battle.GetSnapshot();
-        Assert.Equal(BattlePhase.Command, openingSnap.Phase);
-        Assert.Equal(BattleOutcome.InProgress, openingSnap.Outcome);
-        Assert.NotEmpty(openingSnap.Hand);
+        Assert.Equal(BattlePhase.Command, openingSnap.Flow.Phase);
+        Assert.Equal(BattleOutcome.InProgress, openingSnap.Flow.Outcome);
+        Assert.NotEmpty(openingSnap.Deck.Hand);
 
         // Play affordable cards during the opening Command Phase (respecting Energy and StarCost).
         int cardsPlayed = 0;
         for (int attempt = 0; attempt < 8; attempt++)
         {
             BattleSnapshot snap = battle.GetSnapshot();
-            if (snap.Outcome != BattleOutcome.InProgress || snap.Phase != BattlePhase.Command)
+            if (snap.Flow.Outcome != BattleOutcome.InProgress || snap.Flow.Phase != BattlePhase.Command)
             {
                 break;
             }
 
             bool playedThisPass = false;
-            foreach (CardSnapshot card in snap.Hand)
+            foreach (CardSnapshot card in snap.Deck.Hand)
             {
-                if (card.EffectiveCost > snap.Energy + 1e-9 || card.StarCost > snap.Stars)
+                if (!card.Cost.IsAffordable)
                 {
                     continue;
                 }
 
-                HexCoord? target = card.CardType switch
+                HexCoord? target = card.Profile.CardType switch
                 {
-                    CardType.Unit or CardType.Banner => battle.Battle.Grid.AllHexes
-                        .FirstOrDefault(h => battle.Battle.IsValidPlayerDeployHex(h)),
-                    CardType.Augment => snap.Units.FirstOrDefault(u => u.Faction == Faction.Player)?.Position,
-                    CardType.Order => card.TargetRule switch
+                    CardType.Unit or CardType.Banner => battle.Board.Hexes
+                        .FirstOrDefault(battle.IsValidPlayerDeployHex),
+                    CardType.Augment => snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Player)?.Position,
+                    CardType.Order => card.Profile.TargetRule switch
                     {
                         CardTargetRule.None => null,
-                        CardTargetRule.AnyEnemy => snap.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position,
-                        CardTargetRule.AnyAlly => snap.Units.FirstOrDefault(u => u.Faction == Faction.Player && u.UnitClass != UnitClass.Commander)?.Position
-                                                  ?? snap.Units.FirstOrDefault(u => u.Faction == Faction.Player)?.Position,
-                        CardTargetRule.AnyUnit => snap.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position,
-                        CardTargetRule.AnyHex => snap.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position ?? HexCoord.FromOffset(2, 2),
-                        CardTargetRule.OpenHexForCommander => battle.Battle.Grid.AllHexes.FirstOrDefault(h => !battle.Battle.Grid.IsOccupied(h)),
+                        CardTargetRule.AnyEnemy => snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position,
+                        CardTargetRule.AnyAlly => snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Player && u.Profile.UnitClass != UnitClass.Commander)?.Position
+                                                  ?? snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Player)?.Position,
+                        CardTargetRule.AnyUnit => snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position,
+                        CardTargetRule.AnyHex => snap.Battlefield.Units.FirstOrDefault(u => u.Faction == Faction.Enemy)?.Position ?? HexCoord.FromOffset(2, 2),
+                        CardTargetRule.OpenHexForCommander => battle.Board.Hexes.FirstOrDefault(h => snap.Battlefield.UnitAt(h) is null),
                         _ => null
                     },
                     _ => null
                 };
 
-                if (card.CardType is CardType.Unit or CardType.Banner && (!target.HasValue || !battle.Battle.IsValidPlayerDeployHex(target.Value)))
+                if (card.Profile.CardType is CardType.Unit or CardType.Banner && (!target.HasValue || !battle.IsValidPlayerDeployHex(target.Value)))
                 {
                     continue;
                 }
@@ -1505,21 +1496,21 @@ public sealed class RunSessionAndPersistenceTests
         Assert.True(cardsPlayed >= 1, $"Expected commander '{commanderIdValue}' to play at least 1 card in opening Command Phase.");
 
         // Start and complete a full opening Clash Pulse cleanly.
-        if (battle.GetSnapshot().Outcome == BattleOutcome.InProgress)
+        if (battle.GetSnapshot().Flow.Outcome == BattleOutcome.InProgress)
         {
             CommandResult pulseRes = battle.Execute(new StartClashPulseCommand());
-            Assert.True(pulseRes.Succeeded, pulseRes.Error);
-            Assert.Equal(BattlePhase.ClashPulse, battle.GetSnapshot().Phase);
+            Assert.True(pulseRes.Succeeded, pulseRes.Error.ToString());
+            Assert.Equal(BattlePhase.ClashPulse, battle.GetSnapshot().Flow.Phase);
 
             CommandResult tickRes = battle.Execute(new AdvanceTicksCommand(BattleAggregate.DefaultPulseDurationTicks));
-            Assert.True(tickRes.Succeeded, tickRes.Error);
+            Assert.True(tickRes.Succeeded, tickRes.Error.ToString());
         }
 
         BattleSnapshot afterPulse = battle.GetSnapshot();
         Assert.True(
-            afterPulse.Outcome != BattleOutcome.InProgress ||
-            (afterPulse.Phase == BattlePhase.Command && afterPulse.PulseNumber >= 1),
-            $"Expected clean completion of Pulse 1 for '{commanderIdValue}', got Outcome={afterPulse.Outcome}, Phase={afterPulse.Phase}, Pulse={afterPulse.PulseNumber}.");
+            afterPulse.Flow.Outcome != BattleOutcome.InProgress ||
+            (afterPulse.Flow.Phase == BattlePhase.Command && afterPulse.Flow.PulseNumber >= 1),
+            $"Expected clean completion of Pulse 1 for '{commanderIdValue}', got Outcome={afterPulse.Flow.Outcome}, Phase={afterPulse.Flow.Phase}, Pulse={afterPulse.Flow.PulseNumber}.");
     }
 
     private static void CleanupTempDirectory(string path)

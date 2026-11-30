@@ -57,11 +57,7 @@ public partial class CardHandView : Control
         RecalculateTargets();
     }
 
-    public void SetHand(
-        IReadOnlyList<CardSnapshot> hand,
-        double currentEnergy,
-        CardInstanceId? selectedCardId,
-        int currentStars = 0)
+    public void SetHand(IReadOnlyList<CardSnapshot> hand, CardInstanceId? selectedCardId)
     {
         ArgumentNullException.ThrowIfNull(hand);
 
@@ -75,44 +71,55 @@ public partial class CardHandView : Control
             CardSnapshot card = hand[i];
             incomingIds.Add(card.InstanceId);
 
-            bool hasEnergy = card.IsXCost
-                ? (int)Math.Floor(currentEnergy + 1e-9) + card.UpgradeLevel > 0
-                : currentEnergy + 1e-9 >= card.EffectiveCost;
-            bool hasStars = currentStars >= card.StarCost;
-            bool affordable = hasEnergy && hasStars;
             bool selected = _selectedCardId.HasValue && _selectedCardId.Value == card.InstanceId;
 
             if (!_widgetsById.TryGetValue(card.InstanceId, out CardWidget? widget))
             {
-                widget = new CardWidget();
-                widget.CardSelected += OnCardWidgetSelected;
-                widget.CardHoverChanged += OnCardWidgetHoverChanged;
-                AddChild(widget);
-
-                // CardHandView owns position, rotation, and elastic scale spring directly for conflict-free motion.
-                widget.SetProcess(false);
-                widget.PivotOffset = new Vector2(CardWidget.CardWidth * 0.5f, CardWidget.CardHeight * 0.5f);
-
-                // Spawn newly drawn cards slightly below the hand so they glide up and spring into the arc.
-                float spawnX = Size.X > 0 ? (Size.X - CardWidget.CardWidth) * 0.5f : 0.0f;
-                float spawnY = Size.Y > 0 ? Size.Y - CardWidget.CardHeight + 48.0f : 48.0f;
-                widget.Position = new Vector2(spawnX, spawnY);
-                widget.Scale = new Vector2(0.88f, 0.88f);
-
-                _widgetsById[card.InstanceId] = widget;
-                _motionStates[card.InstanceId] = new CardMotionState
-                {
-                    CurrentScale = 0.88f,
-                    ScaleVelocity = 0.65f,
-                    TargetScale = RestScale
-                };
+                widget = AddWidget(card.InstanceId);
             }
 
-            widget.SetCard(card, affordable, selected);
+            widget.SetCard(card, selected);
             nextOrdered.Add(widget);
         }
 
-        // Remove cards no longer in hand.
+        RemoveWidgetsNotIn(incomingIds);
+
+        _orderedWidgets.Clear();
+        _orderedWidgets.AddRange(nextOrdered);
+
+        RecalculateTargets();
+    }
+
+    private CardWidget AddWidget(CardInstanceId cardId)
+    {
+        var widget = new CardWidget();
+        widget.CardSelected += OnCardWidgetSelected;
+        widget.CardHoverChanged += OnCardWidgetHoverChanged;
+        AddChild(widget);
+
+        // CardHandView owns position, rotation, and elastic scale spring directly for conflict-free motion.
+        widget.SetProcess(false);
+        widget.PivotOffset = new Vector2(CardWidget.CardWidth * 0.5f, CardWidget.CardHeight * 0.5f);
+
+        // Spawn newly drawn cards slightly below the hand so they glide up and spring into the arc.
+        float spawnX = Size.X > 0 ? (Size.X - CardWidget.CardWidth) * 0.5f : 0.0f;
+        float spawnY = Size.Y > 0 ? Size.Y - CardWidget.CardHeight + 48.0f : 48.0f;
+        widget.Position = new Vector2(spawnX, spawnY);
+        widget.Scale = new Vector2(0.88f, 0.88f);
+
+        _widgetsById[cardId] = widget;
+        _motionStates[cardId] = new CardMotionState
+        {
+            CurrentScale = 0.88f,
+            ScaleVelocity = 0.65f,
+            TargetScale = RestScale
+        };
+        return widget;
+    }
+
+    // Remove cards no longer in hand.
+    private void RemoveWidgetsNotIn(HashSet<CardInstanceId> incomingIds)
+    {
         var removedIds = _widgetsById.Keys.Where(id => !incomingIds.Contains(id)).ToList();
         foreach (CardInstanceId removedId in removedIds)
         {
@@ -129,11 +136,6 @@ public partial class CardHandView : Control
                 CardHovered?.Invoke(null);
             }
         }
-
-        _orderedWidgets.Clear();
-        _orderedWidgets.AddRange(nextOrdered);
-
-        RecalculateTargets();
     }
 
     /// <summary>

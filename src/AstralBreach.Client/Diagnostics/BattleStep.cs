@@ -33,9 +33,9 @@ public sealed class BattleStep
         await _ctx.WaitUntilAsync(() => _ctx.Probe.Battle is not null, "the battle to start");
         BattleSnapshot opening = _ctx.Probe.Battle
             ?? throw new SmokeTestFailure("the battle ended before the driver saw it start");
-        int enemies = opening.Units.Count(u => u.Faction == Faction.Enemy);
-        _ctx.Step($"battle started: {opening.Mode}, {enemies} enemies, {opening.Hand.Count} cards in hand");
-        bool isTactical = opening.Mode == BattleModeKind.TacticalClash;
+        int enemies = opening.Battlefield.Units.Count(u => u.Faction == Faction.Enemy);
+        _ctx.Step($"battle started: {opening.Flow.Mode}, {enemies} enemies, {opening.Deck.Hand.Count} cards in hand");
+        bool isTactical = opening.Flow.Mode == BattleModeKind.TacticalClash;
         await _ctx.ReachAsync(
             isTactical ? SmokeCheckpoint.TacticalBattle : SmokeCheckpoint.BlitzBattle,
             isTactical ? "battle-tactical" : "battle-blitz");
@@ -56,13 +56,13 @@ public sealed class BattleStep
         int commandPhases = 0;
         while (TryGetBattleInProgress(out BattleSnapshot? battle))
         {
-            if (battle.Phase == BattlePhase.Command)
+            if (battle.Flow.Phase == BattlePhase.Command)
             {
                 SmokeContext.Require(++commandPhases <= MaxCommandPhases, $"battle still running after {MaxCommandPhases} command phases");
                 cardsPlayed += _cards.PlayWhatIsAffordable();
                 _ctx.Screens.Battle.SmokeStartClash();
                 SmokeContext.Require(
-                    !TryGetBattleInProgress(out BattleSnapshot? after) || after.Phase != BattlePhase.Command,
+                    !TryGetBattleInProgress(out BattleSnapshot? after) || after.Flow.Phase != BattlePhase.Command,
                     "START CLASH did not start a clash pulse");
             }
 
@@ -109,6 +109,6 @@ public sealed class BattleStep
     private bool TryGetBattleInProgress([NotNullWhen(true)] out BattleSnapshot? battle)
     {
         battle = _ctx.Probe.Battle;
-        return battle is not null && battle.Outcome == BattleOutcome.InProgress;
+        return battle is not null && battle.Flow.Outcome == BattleOutcome.InProgress;
     }
 }

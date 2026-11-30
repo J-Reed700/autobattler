@@ -24,43 +24,28 @@ public sealed class CardPlayService : ICardPlayService
 
         if (battle.Outcome != BattleOutcome.InProgress)
         {
-            return CardPlayOutcome.Fail("Battle has already ended.");
+            return CardPlayOutcome.Fail(BattleCommandError.BattleEnded);
         }
 
         CardInstance? card = battle.Deck.FindInHand(cardId);
         if (card is null)
         {
-            return CardPlayOutcome.Fail($"Card {cardId} is not in hand.");
+            return CardPlayOutcome.Fail(BattleCommandError.CardNotInHand);
         }
 
-        int cost;
-        int xValue = 0;
-        if (card.Definition.IsXCost)
+        if (!EnergyAffordability.CanPayFor(battle.Energy, card))
         {
-            int spentX = (int)Math.Floor(battle.Energy + 1e-9);
-            int effectiveX = spentX + card.UpgradeLevel;
-            if (effectiveX <= 0)
-            {
-                return CardPlayOutcome.Fail("X-Cost card requires at least 1 Energy.");
-            }
-
-            cost = spentX;
-            xValue = effectiveX;
-        }
-        else
-        {
-            cost = card.EffectiveCost;
-            if (battle.Energy + 1e-9 < cost)
-            {
-                return CardPlayOutcome.Fail($"Not enough Energy (need {cost}, have {battle.Energy:F1}).");
-            }
+            return CardPlayOutcome.Fail(card.Definition.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
         }
 
-        int starCost = Math.Max(0, card.Definition.StarCost);
-        if (starCost > battle.Stars)
+        if (!StarAffordability.CanPayFor(battle.Stars, card))
         {
-            return CardPlayOutcome.Fail($"Not enough Stars (need {starCost}, have {battle.Stars}).");
+            return CardPlayOutcome.Fail(BattleCommandError.NotEnoughStars);
         }
+
+        int cost = EnergyAffordability.CostToPlay(battle.Energy, card);
+        int xValue = EnergyAffordability.XValue(battle.Energy, card);
+        int starCost = StarAffordability.CostToPlay(card);
 
         CardPlayOutcome outcome = card.Definition.CardType switch
         {
@@ -68,10 +53,10 @@ public sealed class CardPlayService : ICardPlayService
             CardType.Banner => ResolveBannerCard(battle, card, targetHex, cost, starCost),
             CardType.Augment => ResolveAugmentCard(battle, card, targetHex, cost, starCost),
             CardType.Order => ResolveOrderCard(battle, card, targetHex, cost, starCost, xValue),
-            _ => CardPlayOutcome.Fail($"Unsupported card type: {card.Definition.CardType}.")
+            _ => throw new InvalidOperationException($"Card {card.Definition.Id} has an unknown card type: {card.Definition.CardType}.")
         };
 
-        if (outcome.Success && card.Definition.StarsGranted > 0)
+        if (outcome.Succeeded && card.Definition.StarsGranted > 0)
         {
             battle.AddStars(card.Definition.StarsGranted);
         }
@@ -81,7 +66,7 @@ public sealed class CardPlayService : ICardPlayService
 
     private static bool TrySpendCardCosts(BattleAggregate battle, int energyCost, int starCost)
     {
-        if (energyCost < 0 || battle.Energy + 1e-9 < energyCost || starCost < 0 || battle.Stars < starCost)
+        if (energyCost < 0 || !EnergyAffordability.Covers(battle.Energy, energyCost) || starCost < 0 || !StarAffordability.Covers(battle.Stars, starCost))
         {
             return false;
         }
@@ -104,7 +89,7 @@ public sealed class CardPlayService : ICardPlayService
     {
         if (!card.Definition.DeployUnitDefId.HasValue || !targetHex.HasValue)
         {
-            return CardPlayOutcome.Fail("Unit card requires a target hex and unit definition.");
+            return CardPlayOutcome.Fail(BattleCommandError.UnitCardNeedsTargetHex);
         }
 
         HexCoord hex = targetHex.Value;
@@ -122,25 +107,25 @@ public sealed class CardPlayService : ICardPlayService
             {
                 if (!TrySpendCardCosts(battle, cost, starCost))
                 {
-                    return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
+                    return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
                 }
 
                 battle.PromoteUnit(existing.Id);
                 battle.Deck.MoveFromHandToExhausted(card.Id);
-                return CardPlayOutcome.Ok(existing.Id, wasPromotion: true);
+                return CardPlayOutcome.Promoted(existing.Id);
             }
 
-            return CardPlayOutcome.Fail("Target hex is occupied by a non-matching unit.");
+            return CardPlayOutcome.Fail(BattleCommandError.HexHeldByOtherUnit);
         }
 
         if (!battle.IsValidPlayerDeployHex(hex))
         {
-            return CardPlayOutcome.Fail($"Hex {hex} is outside your valid deployment zone.");
+            return CardPlayOutcome.Fail(BattleCommandError.HexOutsideDeployZone);
         }
 
         if (!TrySpendCardCosts(battle, cost, starCost))
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
+            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
         }
 
         Unit? deployed = battle.DeployUnitFromCard(
@@ -153,7 +138,7 @@ public sealed class CardPlayService : ICardPlayService
             card.EquippedItems);
         if (deployed is null)
         {
-            return CardPlayOutcome.Fail("Failed to deploy unit on hex.");
+            return CardPlayOutcome.Fail(BattleCommandError.UnitDeployFailed);
         }
 
         battle.Deck.MoveFromHandToDeployed(card.Id, deployed.Id);
@@ -164,18 +149,18 @@ public sealed class CardPlayService : ICardPlayService
     {
         if (!card.Definition.DeployUnitDefId.HasValue || !targetHex.HasValue)
         {
-            return CardPlayOutcome.Fail("Banner card requires an open target hex.");
+            return CardPlayOutcome.Fail(BattleCommandError.BannerNeedsTargetHex);
         }
 
         HexCoord hex = targetHex.Value;
         if (!battle.IsValidPlayerDeployHex(hex))
         {
-            return CardPlayOutcome.Fail($"Hex {hex} is not a valid open deployment hex.");
+            return CardPlayOutcome.Fail(BattleCommandError.HexNotOpenDeployHex);
         }
 
         if (!TrySpendCardCosts(battle, cost, starCost))
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
+            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
         }
 
         Unit? banner = battle.DeployUnitFromCard(
@@ -188,7 +173,7 @@ public sealed class CardPlayService : ICardPlayService
             card.EquippedItems);
         if (banner is null)
         {
-            return CardPlayOutcome.Fail("Failed to deploy banner.");
+            return CardPlayOutcome.Fail(BattleCommandError.BannerDeployFailed);
         }
 
         battle.Deck.MoveFromHandToDeployed(card.Id, banner.Id);
@@ -199,24 +184,24 @@ public sealed class CardPlayService : ICardPlayService
     {
         if (!card.Definition.AugmentDefId.HasValue || !targetHex.HasValue)
         {
-            return CardPlayOutcome.Fail("Augment card requires a target allied unit.");
+            return CardPlayOutcome.Fail(BattleCommandError.AugmentNeedsTarget);
         }
 
         UnitId? occ = battle.Grid.GetOccupant(targetHex.Value);
         Unit? target = occ.HasValue ? battle.GetUnit(occ.Value) : null;
         if (target is null || !target.IsAlive || target.Faction != Faction.Player)
         {
-            return CardPlayOutcome.Fail("Augment must target a living allied unit.");
+            return CardPlayOutcome.Fail(BattleCommandError.AugmentNeedsLivingAlly);
         }
 
         if (!TrySpendCardCosts(battle, cost, starCost))
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
+            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
         }
 
         if (!battle.AttachAugment(target.Id, card.Definition.AugmentDefId.Value))
         {
-            return CardPlayOutcome.Fail("Failed to attach augment.");
+            return CardPlayOutcome.Fail(BattleCommandError.AugmentAttachFailed);
         }
 
         battle.EventBus.Flush();
@@ -235,14 +220,14 @@ public sealed class CardPlayService : ICardPlayService
                 targetUnit = ResolveTargetUnit(battle, targetHex, Faction.Player);
                 if (targetUnit is null)
                 {
-                    return CardPlayOutcome.Fail("Order requires a living allied unit target.");
+                    return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsLivingAlly);
                 }
 
                 if (targetUnit.IsCommander &&
                     card.Definition.OrderEffects is not null &&
                     card.Definition.OrderEffects.Any(e => string.Equals(e.EffectKey, "sacrifice_ally_for_burst", StringComparison.OrdinalIgnoreCase)))
                 {
-                    return CardPlayOutcome.Fail("Cannot sacrifice your Commander.");
+                    return CardPlayOutcome.Fail(BattleCommandError.CannotSacrificeCommander);
                 }
 
                 break;
@@ -251,7 +236,7 @@ public sealed class CardPlayService : ICardPlayService
                 targetUnit = ResolveTargetUnit(battle, targetHex, Faction.Enemy);
                 if (targetUnit is null)
                 {
-                    return CardPlayOutcome.Fail("Order requires a living enemy unit target.");
+                    return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsLivingEnemy);
                 }
 
                 break;
@@ -260,7 +245,7 @@ public sealed class CardPlayService : ICardPlayService
                 targetUnit = ResolveTargetUnit(battle, targetHex, null);
                 if (targetUnit is null)
                 {
-                    return CardPlayOutcome.Fail("Order requires a living unit target.");
+                    return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsLivingUnit);
                 }
 
                 break;
@@ -268,7 +253,7 @@ public sealed class CardPlayService : ICardPlayService
             case CardTargetRule.AnyHex:
                 if (!targetHex.HasValue || !battle.Grid.IsInBounds(targetHex.Value))
                 {
-                    return CardPlayOutcome.Fail("Order requires a valid hex on the board.");
+                    return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsBoardHex);
                 }
 
                 break;
@@ -276,7 +261,7 @@ public sealed class CardPlayService : ICardPlayService
             case CardTargetRule.OpenHexForCommander:
                 if (!targetHex.HasValue || !battle.Grid.IsInBounds(targetHex.Value) || battle.Grid.IsOccupied(targetHex.Value))
                 {
-                    return CardPlayOutcome.Fail("Order requires an open hex to blink the Commander.");
+                    return CardPlayOutcome.Fail(BattleCommandError.OrderNeedsOpenHexForCommander);
                 }
 
                 targetUnit = battle.PlayerCommander;
@@ -297,13 +282,13 @@ public sealed class CardPlayService : ICardPlayService
 
             if (selfDamage >= battle.PlayerCommander.CurrentHp)
             {
-                return CardPlayOutcome.Fail("Commander HP too low to pay self-damage cost.");
+                return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
             }
         }
 
         if (!TrySpendCardCosts(battle, cost, starCost))
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
+            return CardPlayOutcome.Fail(BattleCommandError.InsufficientEnergyOrStars);
         }
 
         if (card.Definition.OrderEffects is not null)

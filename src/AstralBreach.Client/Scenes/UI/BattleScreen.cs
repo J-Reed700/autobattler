@@ -4,7 +4,6 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
-using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Meta;
@@ -20,7 +19,6 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public sealed partial class BattleScreen : Control
 {
-    private const double FixedTickInterval = 1.0 / BattleAggregate.TicksPerSecond; // 0.05s (20Hz)
     private const float MomentCalloutDuration = 1.15f;
 
     private IContentCatalog _catalog = null!;
@@ -35,7 +33,7 @@ public sealed partial class BattleScreen : Control
     private CardSnapshot? _hoveredCard;
     private bool _commanderStepMode;
     private UnitId? _pickedUpUnitId;
-    private double _tickAccumulator;
+    private readonly BattleClock _clock = new();
     private float _hitstopRemaining;
     private float _speedMultiplier = 1.0f;
     private bool _battleCompletionHandled;
@@ -129,7 +127,7 @@ public sealed partial class BattleScreen : Control
         _hoveredCard = null;
         _commanderStepMode = false;
         _pickedUpUnitId = null;
-        _tickAccumulator = 0.0;
+        _clock.Reset();
         _hitstopRemaining = 0.0f;
         _pulseEnemyKills = 0;
         _lastKillStreakCalloutTier = 0;
@@ -150,16 +148,16 @@ public sealed partial class BattleScreen : Control
             BattleSnapshot initialSnap = _session.GetSnapshot();
             _combatLogPanel.ResetForBattle(catalog, initialSnap);
 
-            UnitSnapshot? bossUnit = initialSnap.Units.FirstOrDefault(
-                u => u.Faction == Faction.Enemy && u.UnitClass == UnitClass.Boss);
-            bool isBossFight = _session.Battle.Encounter.IsBossEncounter || bossUnit is not null;
+            UnitSnapshot? bossUnit = initialSnap.Battlefield.Units.FirstOrDefault(
+                u => u.Faction == Faction.Enemy && u.Profile.UnitClass == UnitClass.Boss);
+            bool isBossFight = initialSnap.Encounter.IsBossEncounter || bossUnit is not null;
 
             if (isBossFight)
             {
                 _sfx?.PlayWaveHorn();
             }
 
-            ShowToast($"Entered {_session.Battle.Encounter.Name}.");
+            ShowToast($"Entered {initialSnap.Encounter.Name}.");
             RefreshAll(resetActors: true);
 
             CommanderDefinition commander = runSession.Run.Commander;
@@ -175,7 +173,7 @@ public sealed partial class BattleScreen : Control
 
                 if (bossUnit is not null)
                 {
-                    _barkOverlay.ShowBossEntranceTaunt(bossUnit.DefId, bossUnit.Name, delaySeconds: 0.45f);
+                    _barkOverlay.ShowBossEntranceTaunt(bossUnit.Profile.DefId, bossUnit.Profile.Name, delaySeconds: 0.45f);
                 }
             }
             else
@@ -208,7 +206,7 @@ public sealed partial class BattleScreen : Control
         }
 
         BattleSnapshot snap = _session.GetSnapshot();
-        if (snap.Outcome != BattleOutcome.InProgress)
+        if (snap.Flow.Outcome != BattleOutcome.InProgress)
         {
             if (!_battleCompletionHandled)
             {
@@ -225,20 +223,12 @@ public sealed partial class BattleScreen : Control
             return;
         }
 
-        if (snap.Phase == BattlePhase.ClashPulse)
+        if (snap.Flow.Phase == BattlePhase.ClashPulse)
         {
-            // Mode 2 Bullet-Time: hovering or selecting a card slows real-time combat to 0.2x!
-            float bulletTimeFactor = snap.Mode == BattleModeKind.RealtimeBlitz &&
-                                     (_selectedCard is not null || _hoveredCard is not null)
-                ? 0.2f
-                : 1.0f;
-
-            _tickAccumulator += delta * _speedMultiplier * bulletTimeFactor;
-            int ticksToRun = (int)(_tickAccumulator / FixedTickInterval);
+            bool cardFocused = _selectedCard is not null || _hoveredCard is not null;
+            int ticksToRun = _clock.Advance(delta, _speedMultiplier, snap.Flow.Mode, cardFocused);
             if (ticksToRun > 0)
             {
-                ticksToRun = Math.Min(ticksToRun, 6);
-                _tickAccumulator -= ticksToRun * FixedTickInterval;
                 _session.Execute(new AdvanceTicksCommand(ticksToRun));
                 RefreshAll(resetActors: false);
             }
@@ -864,31 +854,30 @@ public sealed partial class BattleScreen : Control
             ProcessCombatJuiceAndSfx(snap, visualEvents);
         }
 
-        if (_selectedCard is not null && !snap.Hand.Any(c => c.InstanceId == _selectedCard.InstanceId))
+        if (_selectedCard is not null && !snap.Deck.Hand.Any(c => c.InstanceId == _selectedCard.InstanceId))
         {
             _selectedCard = null;
         }
 
-        if (!snap.CommanderStepAvailable)
+        if (!snap.Commander.StepAvailable)
         {
             _commanderStepMode = false;
         }
 
         if (_pickedUpUnitId.HasValue &&
-            !snap.Units.Any(u => u.Id == _pickedUpUnitId.Value && u.CanReposition))
+            !snap.Battlefield.Units.Any(u => u.Id == _pickedUpUnitId.Value && u.Condition.CanReposition))
         {
             _pickedUpUnitId = null;
         }
 
-        _handView.SetHand(snap.Hand, snap.Energy, _selectedCard?.InstanceId, snap.Stars);
-        SyncHandAffordability(snap);
+        _handView.SetHand(snap.Deck.Hand, _selectedCard?.InstanceId);
         _boardView.SetInteractionState(_selectedCard, _commanderStepMode, _handView.GetSelectedCardScreenOrigin(), _pickedUpUnitId);
 
         _commanderAvatar.Texture = ArtRegistry.GetUnitPortrait(_runSession.Run.Commander.UnitDefId);
         UpdateActReadout(runSnap.ActNumber, runSnap.TotalActs);
         UpdateDepthBadge(runSnap.BreachDepth);
 
-        EncounterTier tier = _session.Battle.Encounter.Tier;
+        EncounterTier tier = snap.Encounter.Tier;
         if (tier == EncounterTier.Boss)
         {
             _encounterTierBadge.Visible = true;
@@ -908,21 +897,21 @@ public sealed partial class BattleScreen : Control
             _encounterTierBadge.Visible = false;
         }
 
-        _encounterLabel.Text = _session.Battle.Encounter.Name;
+        _encounterLabel.Text = snap.Encounter.Name;
 
-        bool hasSectorMod = snap.SectorModifier != SectorModifier.None;
-        bool hasThreatScale = snap.EnemyHpBonusPercent > 0 || snap.EnemyDamageBonusPercent > 0;
+        bool hasSectorMod = snap.Encounter.SectorModifier != SectorModifier.None;
+        bool hasThreatScale = snap.Encounter.EnemyHpBonusPercent > 0 || snap.Encounter.EnemyDamageBonusPercent > 0;
         if (hasSectorMod || hasThreatScale)
         {
-            SectorModifierInfo modInfo = SectorModifierInfo.For(snap.SectorModifier);
-            bool isApex = snap.SectorModifier == SectorModifier.Overclocked;
+            SectorModifierInfo modInfo = SectorModifierInfo.For(snap.Encounter.SectorModifier);
+            bool isApex = snap.Encounter.SectorModifier == SectorModifier.Overclocked;
             Color modColor = isApex
                 ? AstralPalette.EnemyAccent
                 : hasSectorMod
                     ? AstralPalette.AccentBrass
                     : AstralPalette.TextSecondary;
 
-            string threatPart = hasThreatScale ? $"+{snap.EnemyHpBonusPercent}% HP" : string.Empty;
+            string threatPart = hasThreatScale ? $"+{snap.Encounter.EnemyHpBonusPercent}% HP" : string.Empty;
             string badgeText = hasSectorMod
                 ? (string.IsNullOrEmpty(threatPart) ? modInfo.ShortTag : $"{modInfo.ShortTag} · {threatPart}")
                 : $"THREAT {threatPart}";
@@ -932,17 +921,17 @@ public sealed partial class BattleScreen : Control
             _sectorModLabel.Text = badgeText;
             _sectorModLabel.AddThemeColorOverride("font_color", modColor);
             _sectorModBadge.TooltipText = hasSectorMod
-                ? $"{modInfo.Title}\n{modInfo.CombatRule}\nBonus: {modInfo.RewardBonus}\nHostile Scaling: +{snap.EnemyHpBonusPercent}% HP, +{snap.EnemyDamageBonusPercent}% ATK"
-                : $"Sector Hostile Scaling: +{snap.EnemyHpBonusPercent}% HP, +{snap.EnemyDamageBonusPercent}% ATK";
+                ? $"{modInfo.Title}\n{modInfo.CombatRule}\nBonus: {modInfo.RewardBonus}\nHostile Scaling: +{snap.Encounter.EnemyHpBonusPercent}% HP, +{snap.Encounter.EnemyDamageBonusPercent}% ATK"
+                : $"Sector Hostile Scaling: +{snap.Encounter.EnemyHpBonusPercent}% HP, +{snap.Encounter.EnemyDamageBonusPercent}% ATK";
         }
         else
         {
             _sectorModBadge.Visible = false;
         }
 
-        bool hpHealthy = snap.CommanderHp > snap.CommanderMaxHp * 0.4;
+        bool hpHealthy = snap.Commander.CurrentHp > snap.Commander.MaxHp * 0.4;
         Color hpColor = hpHealthy ? AstralPalette.HpGreen : AstralPalette.EnemyAccent;
-        _commanderHpLabel.Text = $"{snap.CommanderHp}/{snap.CommanderMaxHp}";
+        _commanderHpLabel.Text = $"{snap.Commander.CurrentHp}/{snap.Commander.MaxHp}";
         _commanderHpLabel.AddThemeColorOverride("font_color", hpColor);
 
         _salvageLabel.Text = runSnap.Salvage.ToString();
@@ -952,16 +941,16 @@ public sealed partial class BattleScreen : Control
             : $"DECK ({runSnap.Deck.Count})";
 
         RebuildRelicStrip(runSnap.Relics);
-        RebuildTraitTracker(snap.ActiveTraits);
+        RebuildTraitTracker(snap.Battlefield.ActiveTraits);
 
-        string phaseText = snap.Mode == BattleModeKind.RealtimeBlitz
-            ? $"BLITZ · W{snap.PulseNumber}"
-            : snap.Phase == BattlePhase.Command
-                ? $"COMMAND · P{snap.PulseNumber + 1}"
-                : $"CLASH {snap.PulseNumber} · {snap.PulseTicksRemaining / 20.0f:F1}s";
-        Color phaseColor = snap.Mode == BattleModeKind.RealtimeBlitz
+        string phaseText = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
+            ? $"BLITZ · W{snap.Flow.PulseNumber}"
+            : snap.Flow.Phase == BattlePhase.Command
+                ? $"COMMAND · P{snap.Flow.PulseNumber + 1}"
+                : $"CLASH {snap.Flow.PulseNumber} · {BattleTime.CountdownSeconds(snap.Flow.PulseTicksRemaining):F1}s";
+        Color phaseColor = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
             ? AstralPalette.FluxViolet
-            : snap.Phase == BattlePhase.Command
+            : snap.Flow.Phase == BattlePhase.Command
                 ? AstralPalette.PlayerAccent
                 : AstralPalette.AccentBrass;
         _phaseLabel.Text = phaseText;
@@ -970,43 +959,43 @@ public sealed partial class BattleScreen : Control
         UpdateTacticalResourcePills(snap);
         UpdateWaveReadout(snap);
 
-        _modeButton.Text = snap.Mode == BattleModeKind.TacticalClash ? "MODE: TACTICAL" : "MODE: BLITZ";
+        _modeButton.Text = snap.Flow.Mode == BattleModeKind.TacticalClash ? "MODE: TACTICAL" : "MODE: BLITZ";
 
-        string energyVal = snap.Mode == BattleModeKind.RealtimeBlitz
-            ? $"{snap.Energy:F1}"
-            : $"{(int)Math.Floor(snap.Energy + 1e-9)}";
-        _energyLabel.Text = $"{energyVal}/{snap.MaxEnergy}";
-        _energyLabel.AddThemeColorOverride("font_color", snap.Energy > 0.001 ? AstralPalette.AccentBrass : AstralPalette.TextDim);
+        string energyVal = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
+            ? $"{snap.Resources.ShownEnergy:F1}"
+            : $"{snap.Resources.WholeEnergy}";
+        _energyLabel.Text = $"{energyVal}/{snap.Resources.MaxEnergy}";
+        _energyLabel.AddThemeColorOverride("font_color", snap.Resources.Energy > 0.001 ? AstralPalette.AccentBrass : AstralPalette.TextDim);
 
         List<string> metaParts = [];
-        if (snap.BankedEnergy > 0)
+        if (snap.Resources.BankedEnergy > 0)
         {
-            metaParts.Add($"+{snap.BankedEnergy} BANKED");
+            metaParts.Add($"+{snap.Resources.BankedEnergy} BANKED");
         }
-        if (snap.PreserveUnspentEnergy)
+        if (snap.Resources.PreserveUnspentEnergy)
         {
             metaParts.Add("CARRY");
         }
         _energyMetaLabel.Visible = metaParts.Count > 0;
         _energyMetaLabel.Text = string.Join(" · ", metaParts);
 
-        _pilesReadoutLabel.Text = $"DRAW {snap.DrawPileCount}  ·  DISC {snap.DiscardPileCount}  ·  FIELD {snap.DeployedPileCount}  ·  EXILE {snap.FracturedPileCount}";
+        _pilesReadoutLabel.Text = $"DRAW {snap.Deck.DrawPileCount}  ·  DISC {snap.Deck.DiscardPileCount}  ·  FIELD {snap.Deck.DeployedPileCount}  ·  EXILE {snap.Deck.FracturedPileCount}";
 
-        bool isCommand = snap.Phase == BattlePhase.Command && snap.Outcome == BattleOutcome.InProgress;
+        bool isCommand = snap.Flow.Phase == BattlePhase.Command && snap.Flow.Outcome == BattleOutcome.InProgress;
         _clashButton.Disabled = !isCommand;
-        _clashButton.Text = snap.Mode == BattleModeKind.RealtimeBlitz ? "BLITZ LIVE" : "START CLASH";
+        _clashButton.Text = snap.Flow.Mode == BattleModeKind.RealtimeBlitz ? "BLITZ LIVE" : "START CLASH";
 
-        _stepButton.Disabled = !snap.CommanderStepAvailable;
+        _stepButton.Disabled = !snap.Commander.StepAvailable;
         _stepButton.Text = _commanderStepMode ? "PICK ADJACENT HEX" : "STEP COMMANDER (M)";
         AstralUiKit.ApplySegmentedState(_stepButton, _commanderStepMode, AstralPalette.AccentBrass);
     }
 
     private void UpdateWaveReadout(BattleSnapshot snap)
     {
-        _waveLabel.Text = $"{snap.CurrentWave}/{snap.TotalWaves}";
-        if (snap.NextWavePulse.HasValue)
+        _waveLabel.Text = $"{snap.Forecast.CurrentWave}/{snap.Forecast.TotalWaves}";
+        if (snap.Forecast.NextWavePulse.HasValue)
         {
-            _waveSuffixLabel.Text = $" · P{snap.NextWavePulse} (+{snap.NextWaveCount})";
+            _waveSuffixLabel.Text = $" · P{snap.Forecast.NextWavePulse} (+{snap.Forecast.NextWaveCount})";
             _waveSuffixLabel.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
         }
         else
@@ -1168,42 +1157,42 @@ public sealed partial class BattleScreen : Control
     {
         bool hasForgeTrait = HasPlayerTrait(snap, UnitTrait.Forge);
         bool handUsesStars = false;
-        for (int i = 0; i < snap.Hand.Count; i++)
+        for (int i = 0; i < snap.Deck.Hand.Count; i++)
         {
-            CardSnapshot card = snap.Hand[i];
-            if (card.StarCost > 0 || card.StarsGranted > 0)
+            CardSnapshot card = snap.Deck.Hand[i];
+            if (card.Cost.StarCost > 0 || card.Payload.StarsGranted > 0)
             {
                 handUsesStars = true;
                 break;
             }
         }
 
-        bool showStars = snap.Stars > 0 || handUsesStars || hasForgeTrait;
+        bool showStars = snap.Resources.Stars > 0 || handUsesStars || hasForgeTrait;
         _starsPill.Visible = showStars;
         if (showStars)
         {
-            _starsLabel.Text = $"★ {snap.Stars} STARS";
+            _starsLabel.Text = $"★ {snap.Resources.Stars} STARS";
             _starsLabel.AddThemeColorOverride("font_color", AstralPalette.ForgeMoltenGold);
             _starsPill.AddThemeStyleboxOverride("panel", AstralUiKit.MakePillStyle(AstralPalette.ForgeMoltenGold, 0.20f, 2));
             _starsPill.TooltipText =
-                $"Persistent Stars: {snap.Stars}\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex.";
+                $"Persistent Stars: {snap.Resources.Stars}\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex.";
         }
 
         bool hasEclipseTrait = HasPlayerTrait(snap, UnitTrait.Eclipse);
-        bool showPolarity = snap.Conduit > 0 || hasEclipseTrait;
+        bool showPolarity = snap.Resources.Conduit > 0 || hasEclipseTrait;
         _polarityPill.Visible = showPolarity;
         if (showPolarity)
         {
-            bool isSolar = snap.Polarity == BattlePolarity.Solar;
+            bool isSolar = snap.Flow.Polarity == BattlePolarity.Solar;
             Color polColor = isSolar ? AstralPalette.SolarAmber : AstralPalette.UmbralViolet;
             _polarityPill.AddThemeStyleboxOverride("panel", AstralUiKit.MakePillStyle(polColor, 0.20f, 2));
             _polarityLabel.Text = isSolar
-                ? $"☀ SOLAR · CONDUIT +{snap.Conduit}"
-                : $"☾ UMBRAL · CONDUIT +{snap.Conduit}";
+                ? $"☀ SOLAR · CONDUIT +{snap.Resources.Conduit}"
+                : $"☾ UMBRAL · CONDUIT +{snap.Resources.Conduit}";
             _polarityLabel.AddThemeColorOverride("font_color", polColor);
             _polarityPill.TooltipText = isSolar
-                ? $"Polarity: SOLAR · Conduit +{snap.Conduit}\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex."
-                : $"Polarity: UMBRAL · Conduit +{snap.Conduit}\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex.";
+                ? $"Polarity: SOLAR · Conduit +{snap.Resources.Conduit}\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex."
+                : $"Polarity: UMBRAL · Conduit +{snap.Resources.Conduit}\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex.";
         }
 
         bool anyVisible = showStars || showPolarity;
@@ -1213,48 +1202,24 @@ public sealed partial class BattleScreen : Control
 
     private static bool HasPlayerTrait(BattleSnapshot snap, UnitTrait trait)
     {
-        if (snap.ActiveTraits is not null)
+        for (int i = 0; i < snap.Battlefield.ActiveTraits.Count; i++)
         {
-            for (int i = 0; i < snap.ActiveTraits.Count; i++)
+            if (snap.Battlefield.ActiveTraits[i].Trait == trait && snap.Battlefield.ActiveTraits[i].UniqueUnitCount > 0)
             {
-                if (snap.ActiveTraits[i].Trait == trait && snap.ActiveTraits[i].UniqueUnitCount > 0)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 
-        for (int i = 0; i < snap.Units.Count; i++)
+        for (int i = 0; i < snap.Battlefield.Units.Count; i++)
         {
-            UnitSnapshot u = snap.Units[i];
-            if (u.Faction == Faction.Player && u.Traits is not null && u.Traits.Contains(trait))
+            UnitSnapshot u = snap.Battlefield.Units[i];
+            if (u.Faction == Faction.Player && u.Profile.Traits is not null && u.Profile.Traits.Contains(trait))
             {
                 return true;
             }
         }
 
         return false;
-    }
-
-    private static bool HasEnoughEnergy(CardSnapshot card, double currentEnergy) =>
-        card.IsXCost
-            ? (int)Math.Floor(currentEnergy + 1e-9) + card.UpgradeLevel > 0
-            : currentEnergy + 1e-9 >= card.EffectiveCost;
-
-    private static bool IsCardAffordable(CardSnapshot card, double currentEnergy, int currentStars) =>
-        HasEnoughEnergy(card, currentEnergy) && currentStars >= card.StarCost;
-
-    private void SyncHandAffordability(BattleSnapshot snap)
-    {
-        foreach (Node child in _handView.GetChildren())
-        {
-            if (child is CardWidget widget && widget.Card is not null)
-            {
-                bool hasEnergy = HasEnoughEnergy(widget.Card, snap.Energy);
-                bool hasStars = snap.Stars >= widget.Card.StarCost;
-                widget.SetAffordability(hasEnergy, hasStars);
-            }
-        }
     }
 
     private void RebuildRelicStrip(IReadOnlyList<RelicDefinition> relics)
@@ -1534,18 +1499,18 @@ public sealed partial class BattleScreen : Control
 
     private static bool IsTargetShieldDepleted(BattleSnapshot snap, UnitId targetId)
     {
-        for (int i = 0; i < snap.Units.Count; i++)
+        for (int i = 0; i < snap.Battlefield.Units.Count; i++)
         {
-            if (snap.Units[i].Id == targetId)
+            if (snap.Battlefield.Units[i].Id == targetId)
             {
-                return snap.Units[i].Shield == 0;
+                return snap.Battlefield.Units[i].Condition.Shield == 0;
             }
         }
 
         return true;
     }
 
-    private void OnCardClicked(CardSnapshot card)
+    private void OnCardClicked(CardSnapshot clicked)
     {
         if (_session is null)
         {
@@ -1553,35 +1518,36 @@ public sealed partial class BattleScreen : Control
         }
 
         BattleSnapshot snap = _session.GetSnapshot();
-        if (snap.Outcome != BattleOutcome.InProgress)
+        CardSnapshot? card = snap.Deck.Hand.FirstOrDefault(c => c.InstanceId == clicked.InstanceId);
+        if (card is null || snap.Flow.Outcome != BattleOutcome.InProgress)
         {
             return;
         }
 
-        if (snap.Mode == BattleModeKind.TacticalClash && snap.Phase != BattlePhase.Command)
+        if (snap.Flow.Mode == BattleModeKind.TacticalClash && snap.Flow.Phase != BattlePhase.Command)
         {
             ShowToast("Wait for the Clash Pulse to pause before playing cards.");
             return;
         }
 
-        if (!IsCardAffordable(card, snap.Energy, snap.Stars))
+        if (!card.Cost.IsAffordable)
         {
-            if (!HasEnoughEnergy(card, snap.Energy))
+            if (!card.Cost.HasEnoughEnergy)
             {
-                ShowToast(card.IsXCost
-                    ? $"Need at least 1 Energy to cast {card.Name}."
-                    : $"Need {card.EffectiveCost} Energy for {card.Name}.");
+                ShowToast(card.Cost.IsXCost
+                    ? $"Need at least 1 Energy to cast {card.Profile.Name}."
+                    : $"Need {card.Cost.EffectiveCost} Energy for {card.Profile.Name}.");
             }
             else
             {
-                ShowToast($"Need ★{card.StarCost} Stars for {card.Name} (have ★{snap.Stars}).");
+                ShowToast($"Need ★{card.Cost.StarCost} Stars for {card.Profile.Name} (have ★{snap.Resources.Stars}).");
             }
 
             return;
         }
 
         // Clicking an already-selected non-targeted card (TargetRule.None) immediately casts it!
-        if (_selectedCard?.InstanceId == card.InstanceId && card.TargetRule == CardTargetRule.None)
+        if (_selectedCard?.InstanceId == card.InstanceId && card.Profile.TargetRule == CardTargetRule.None)
         {
             PlaySelectedCardOnHex(null);
             return;
@@ -1591,16 +1557,15 @@ public sealed partial class BattleScreen : Control
         _commanderStepMode = false;
         _pickedUpUnitId = null;
         _selectedCard = _selectedCard?.InstanceId == card.InstanceId ? null : card;
-        _handView.SetHand(snap.Hand, snap.Energy, _selectedCard?.InstanceId, snap.Stars);
-        SyncHandAffordability(snap);
+        _handView.SetHand(snap.Deck.Hand, _selectedCard?.InstanceId);
         _boardView.SetInteractionState(_selectedCard, _commanderStepMode, _handView.GetSelectedCardScreenOrigin(), _pickedUpUnitId);
 
         if (_selectedCard is not null)
         {
             _inspectorPanel.ShowCard(_selectedCard);
-            ShowToast(_selectedCard.TargetRule == CardTargetRule.None
-                ? $"Click any hex (or click {_selectedCard.Name} again) to cast."
-                : $"Select target hex for {_selectedCard.Name}.");
+            ShowToast(_selectedCard.Profile.TargetRule == CardTargetRule.None
+                ? $"Click any hex (or click {_selectedCard.Profile.Name} again) to cast."
+                : $"Select target hex for {_selectedCard.Profile.Name}.");
         }
     }
 
@@ -1621,10 +1586,10 @@ public sealed partial class BattleScreen : Control
         }
 
         BattleSnapshot snap = _session.GetSnapshot();
-        UnitSnapshot? unit = snap.Units.FirstOrDefault(u => u.Position == hex.Value);
+        UnitSnapshot? unit = snap.Battlefield.Units.FirstOrDefault(u => u.Position == hex.Value);
         if (unit is not null)
         {
-            _inspectorPanel.ShowUnit(unit, _catalog.GetUnit(unit.DefId));
+            _inspectorPanel.ShowUnit(unit, _catalog.GetUnit(unit.Profile.DefId));
         }
     }
 
@@ -1636,14 +1601,14 @@ public sealed partial class BattleScreen : Control
         }
 
         BattleSnapshot snap = _session.GetSnapshot();
-        if (snap.Outcome != BattleOutcome.InProgress)
+        if (snap.Flow.Outcome != BattleOutcome.InProgress)
         {
             return;
         }
 
         if (_pickedUpUnitId.HasValue)
         {
-            UnitSnapshot? pickedUnit = snap.Units.FirstOrDefault(u => u.Id == _pickedUpUnitId.Value);
+            UnitSnapshot? pickedUnit = snap.Battlefield.Units.FirstOrDefault(u => u.Id == _pickedUpUnitId.Value);
             if (pickedUnit is null || pickedUnit.Position == hex)
             {
                 ClearSelection();
@@ -1658,7 +1623,7 @@ public sealed partial class BattleScreen : Control
         if (_commanderStepMode)
         {
             CommandResult moveRes = _session.Execute(new MoveCommanderCommand(hex));
-            ShowToast(moveRes.Succeeded ? "Commander repositioned." : (moveRes.Error ?? "Invalid Commander step."));
+            ShowToast(moveRes.Succeeded ? "Commander repositioned." : BattleCommandErrorText.ForCommanderStep(moveRes.Error));
             if (moveRes.Succeeded)
             {
                 _sfx?.PlayDeploy();
@@ -1670,22 +1635,22 @@ public sealed partial class BattleScreen : Control
 
         if (_selectedCard is not null)
         {
-            PlaySelectedCardOnHex(_selectedCard.TargetRule == CardTargetRule.None ? null : hex);
+            PlaySelectedCardOnHex(_selectedCard.Profile.TargetRule == CardTargetRule.None ? null : hex);
             return;
         }
 
-        UnitSnapshot? clickedUnit = snap.Units.FirstOrDefault(u => u.Position == hex);
-        if (clickedUnit is not null && clickedUnit.CanReposition)
+        UnitSnapshot? clickedUnit = snap.Battlefield.Units.FirstOrDefault(u => u.Position == hex);
+        if (clickedUnit is not null && clickedUnit.Condition.CanReposition)
         {
             _sfx?.PlayCardSelect();
             _pickedUpUnitId = clickedUnit.Id;
-            _inspectorPanel.ShowUnit(clickedUnit, _catalog.GetUnit(clickedUnit.DefId));
+            _inspectorPanel.ShowUnit(clickedUnit, _catalog.GetUnit(clickedUnit.Profile.DefId));
             _boardView.SetInteractionState(_selectedCard, _commanderStepMode, _handView.GetSelectedCardScreenOrigin(), _pickedUpUnitId);
-            ShowToast($"Picked up {clickedUnit.Name} — click a highlighted hex to move or swap (Right-click / ESC to cancel).");
+            ShowToast($"Picked up {clickedUnit.Profile.Name} — click a highlighted hex to move or swap (Right-click / ESC to cancel).");
             return;
         }
 
-        if (clickedUnit is not null && clickedUnit.UnitClass == UnitClass.Commander && snap.CommanderStepAvailable)
+        if (clickedUnit is not null && clickedUnit.Profile.UnitClass == UnitClass.Commander && snap.Commander.StepAvailable)
         {
             OnToggleCommanderStep();
         }
@@ -1698,11 +1663,11 @@ public sealed partial class BattleScreen : Control
         {
             _sfx?.PlayCardSelect();
             BattleSnapshot snap = _session.GetSnapshot();
-            UnitSnapshot? unit = snap.Units.FirstOrDefault(u => u.Id == unitId.Value);
+            UnitSnapshot? unit = snap.Battlefield.Units.FirstOrDefault(u => u.Id == unitId.Value);
             if (unit is not null)
             {
-                _inspectorPanel.ShowUnit(unit, _catalog.GetUnit(unit.DefId));
-                ShowToast($"Moving {unit.Name} — drop on any highlighted deploy hex or swap with another placed unit.");
+                _inspectorPanel.ShowUnit(unit, _catalog.GetUnit(unit.Profile.DefId));
+                ShowToast($"Moving {unit.Profile.Name} — drop on any highlighted deploy hex or swap with another placed unit.");
             }
         }
     }
@@ -1725,7 +1690,7 @@ public sealed partial class BattleScreen : Control
         else
         {
             _pickedUpUnitId = null;
-            ShowToast(moveRes.Error ?? "Cannot move unit to that hex.");
+            ShowToast(BattleCommandErrorText.ForReposition(moveRes.Error));
             RefreshAll(resetActors: false);
         }
     }
@@ -1737,22 +1702,21 @@ public sealed partial class BattleScreen : Control
             return;
         }
 
-        string cardName = _selectedCard.Name;
-        CardType cardType = _selectedCard.CardType;
-        bool isHeroCard = _selectedCard.IsLegendaryHero;
-        CommandResult playRes = _session.Execute(new PlayCardCommand(_selectedCard.InstanceId, targetHex));
+        CardSnapshot card = _selectedCard;
+        var play = new PlayCardCommand(card.InstanceId, targetHex);
+        CommandResult playRes = _session.Execute(play);
         if (playRes.Succeeded)
         {
             if (playRes.WasPromotion)
             {
                 _sfx?.PlayPromote();
-                ShowToast($"{cardName} PROMOTED!");
+                ShowToast($"{card.Profile.Name} PROMOTED!");
             }
             else
             {
-                if (cardType is CardType.Unit or CardType.Banner)
+                if (card.Profile.CardType is CardType.Unit or CardType.Banner)
                 {
-                    if (!isHeroCard)
+                    if (!card.Payload.IsLegendaryHero)
                     {
                         _sfx?.PlayDeploy();
                     }
@@ -1762,7 +1726,7 @@ public sealed partial class BattleScreen : Control
                     _sfx?.PlayAbilityCast();
                 }
 
-                ShowToast($"Played {cardName}.");
+                ShowToast($"Played {card.Profile.Name}.");
             }
 
             _selectedCard = null;
@@ -1770,7 +1734,7 @@ public sealed partial class BattleScreen : Control
         }
         else
         {
-            ShowToast(playRes.Error ?? "Cannot play card there.");
+            ShowToast(BattleCommandErrorText.ForCardPlay(playRes.Error, play, card.Cost, _session.GetSnapshot().Resources));
         }
     }
 
@@ -1782,7 +1746,7 @@ public sealed partial class BattleScreen : Control
         }
 
         BattleSnapshot snap = _session.GetSnapshot();
-        if (!snap.CommanderStepAvailable)
+        if (!snap.Commander.StepAvailable)
         {
             return;
         }
@@ -1805,7 +1769,7 @@ public sealed partial class BattleScreen : Control
         _selectedCard = null;
         _commanderStepMode = false;
         _pickedUpUnitId = null;
-        _tickAccumulator = 0.0;
+        _clock.Reset();
         _pulseEnemyKills = 0;
         _lastKillStreakCalloutTier = 0;
         CommandResult res = _session.Execute(new StartClashPulseCommand());
@@ -1910,7 +1874,7 @@ public sealed partial class BattleScreen : Control
         }
 
         RunPhase phase = _runSession.Run.Phase;
-        if (snap.Outcome == BattleOutcome.Victory)
+        if (snap.Flow.Outcome == BattleOutcome.Victory)
         {
             CommanderDefinition commander = _runSession.Run.Commander;
             _barkOverlay.TryTriggerCommanderBark(
@@ -2622,11 +2586,11 @@ public sealed partial class BattleScreen : Control
 
     private static bool IsPlayerUnit(BattleSnapshot snap, UnitId unitId)
     {
-        for (int i = 0; i < snap.Units.Count; i++)
+        for (int i = 0; i < snap.Battlefield.Units.Count; i++)
         {
-            if (snap.Units[i].Id == unitId)
+            if (snap.Battlefield.Units[i].Id == unitId)
             {
-                return snap.Units[i].Faction == Faction.Player;
+                return snap.Battlefield.Units[i].Faction == Faction.Player;
             }
         }
 

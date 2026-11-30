@@ -1,9 +1,9 @@
 using System.Diagnostics;
 using System.Globalization;
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Services;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner;
 
@@ -203,15 +203,14 @@ internal static class BalanceSuites
                 BattleTrialOutcome trial = SmartBattleBot.RunBattle(
                     catalog,
                     new BattleRunRequest(
-                        Encounter: encounter,
+                        Encounter: TrialEncounters.AtTierFloor(encounter, depth),
                         CommanderUnitId: commander.UnitDefId,
                         CommanderStartingHp: profile.CommanderMaxHp,
                         CommanderMaxHpOverride: profile.CommanderMaxHp,
-                        RunDeckCards: profile.RunDeckCards,
+                        Deck: profile.Deck,
                         RelicIds: profile.RelicIds,
                         CommanderEquippedItemIds: profile.CommanderEquippedItemIds,
                         Mode: mode,
-                        BreachDepth: depth,
                         Seed: (ulong)seed));
 
                 return (
@@ -392,20 +391,19 @@ internal static class BalanceSuites
                                     (ulong)encounter.ActNumber * 37UL);
 
                                 var rng = new DeterministicRng(runSeed);
-                                List<RunCardEntry> deck = BuildMultiDraftDeck(baseProfile.RunDeckCards, card.Id, draftPool, rng);
+                                List<BattleDeckCard> deck = BuildMultiDraftDeck(baseProfile.Deck, card.Id, draftPool, rng);
 
                                 BattleTrialOutcome outcome = SmartBattleBot.RunBattle(
                                     catalog,
                                     new BattleRunRequest(
-                                        Encounter: encounter,
+                                        Encounter: TrialEncounters.AtTierFloor(encounter, options.Depth),
                                         CommanderUnitId: commander.UnitDefId,
                                         CommanderStartingHp: baseProfile.CommanderMaxHp,
                                         CommanderMaxHpOverride: baseProfile.CommanderMaxHp,
-                                        RunDeckCards: deck,
+                                        Deck: deck,
                                         RelicIds: baseProfile.RelicIds,
                                         CommanderEquippedItemIds: baseProfile.CommanderEquippedItemIds,
                                         Mode: mode,
-                                        BreachDepth: options.Depth,
                                         Seed: (ulong)seed));
 
                                 foreach (KeyValuePair<UnitDefId, UnitBattleTelemetry> kv in outcome.Telemetry.UnitTelemetry)
@@ -657,15 +655,14 @@ internal static class BalanceSuites
                     BattleTrialOutcome outcome = SmartBattleBot.RunBattle(
                         catalog,
                         new BattleRunRequest(
-                            Encounter: encounter,
+                            Encounter: TrialEncounters.AtTierFloor(encounter, depth),
                             CommanderUnitId: commander.UnitDefId,
                             CommanderStartingHp: profile.CommanderMaxHp,
                             CommanderMaxHpOverride: profile.CommanderMaxHp,
-                            RunDeckCards: profile.RunDeckCards,
+                            Deck: profile.Deck,
                             RelicIds: profile.RelicIds,
                             CommanderEquippedItemIds: profile.CommanderEquippedItemIds,
                             Mode: mode,
-                            BreachDepth: depth,
                             Seed: (ulong)seed));
 
                     int played = injectedCardId.HasValue && outcome.Telemetry.GetCardPlays(injectedCardId.Value) > 0
@@ -863,11 +860,10 @@ internal static class BalanceSuites
         ulong runRngSeed = unchecked((seed * 0x9E3779B97F4A7C15UL) + ((ulong)(commanderIdx + 1) * 1013UL));
         var rng = new DeterministicRng(runRngSeed);
 
-        List<RunCardEntry> runDeck = commander.StarterDeckCardIds
+        List<BattleDeckCard> runDeck = commander.StarterDeckCardIds
             .Where(catalog.Cards.ContainsKey)
-            .Select((cardId, idx) => new RunCardEntry(idx + 1, cardId, UpgradeLevel: 0))
+            .Select(BattleDeckCard.Unmodified)
             .ToList();
-        int nextRunCardId = runDeck.Count + 1;
 
         List<RelicDefId> relics = [];
         if (!string.IsNullOrWhiteSpace(commander.StartingRelicId.Value) &&
@@ -897,17 +893,15 @@ internal static class BalanceSuites
             BattleTrialOutcome outcome = SmartBattleBot.RunBattle(
                 catalog,
                 new BattleRunRequest(
-                    Encounter: encounter,
+                    Encounter: BattleEncounterSetup.AtFloor(encounter, floorIndex, depth),
                     CommanderUnitId: commander.UnitDefId,
                     CommanderStartingHp: currentHp,
                     CommanderMaxHpOverride: maxHp,
-                    RunDeckCards: runDeck,
+                    Deck: runDeck,
                     RelicIds: relics,
                     CommanderEquippedItemIds: [],
                     Mode: mode,
-                    BreachDepth: depth,
-                    Seed: battleSeed,
-                    FloorIndexOverride: floorIndex));
+                    Seed: battleSeed));
 
             fightsSimulated++;
             totalDot += outcome.Telemetry.UnattributedStatusDamage;
@@ -928,7 +922,7 @@ internal static class BalanceSuites
                                      catalog.GetCard(drafted).CardType is CardType.Unit or CardType.Banner
                     ? 1
                     : 0;
-                runDeck.Add(new RunCardEntry(nextRunCardId++, drafted, UpgradeLevel: draftedUpgrade));
+                runDeck.Add(new BattleDeckCard(drafted, draftedUpgrade, EnchantmentId: null, EquippedItemIds: []));
             }
 
             bool isActTransitionBoss = fightIdx is 2 or 5;
@@ -984,11 +978,11 @@ internal static class BalanceSuites
         }
 
         int upgradeCount = actNumber >= 3 ? 6 : actNumber == 2 ? 3 : 0;
-        List<RunCardEntry> runDeckCards = new(cardIds.Count);
+        List<BattleDeckCard> deck = new(cardIds.Count);
         for (int i = 0; i < cardIds.Count; i++)
         {
             int upgradeLevel = i < upgradeCount ? 1 : 0;
-            runDeckCards.Add(new RunCardEntry(i + 1, cardIds[i], UpgradeLevel: upgradeLevel));
+            deck.Add(new BattleDeckCard(cardIds[i], upgradeLevel, EnchantmentId: null, EquippedItemIds: []));
         }
 
         List<RelicDefId> relics = [];
@@ -1031,7 +1025,7 @@ internal static class BalanceSuites
         int commanderMaxHp = commanderUnit.BaseStats.MaxHp + maxHpBonus;
 
         return new ProgressionProfile(
-            RunDeckCards: runDeckCards,
+            Deck: deck,
             RelicIds: relics,
             CommanderMaxHp: commanderMaxHp,
             CommanderEquippedItemIds: equippedItems);
@@ -1089,25 +1083,24 @@ internal static class BalanceSuites
         return result;
     }
 
-    private static List<RunCardEntry> BuildMultiDraftDeck(
-        IReadOnlyList<RunCardEntry> baseDeck,
+    private static List<BattleDeckCard> BuildMultiDraftDeck(
+        IReadOnlyList<BattleDeckCard> baseDeck,
         CardDefId targetCardId,
         List<CardDefId> draftPool,
         DeterministicRng rng)
     {
-        List<RunCardEntry> deck = new(baseDeck.Count + 4);
+        List<BattleDeckCard> deck = new(baseDeck.Count + 4);
         deck.AddRange(baseDeck);
 
-        int nextId = deck.Count + 1;
-        deck.Add(new RunCardEntry(nextId++, targetCardId, UpgradeLevel: 0));
-        deck.Add(new RunCardEntry(nextId++, targetCardId, UpgradeLevel: 0));
+        deck.Add(BattleDeckCard.Unmodified(targetCardId));
+        deck.Add(BattleDeckCard.Unmodified(targetCardId));
 
         if (draftPool.Count > 0)
         {
             for (int i = 0; i < 2; i++)
             {
                 CardDefId extra = draftPool[rng.NextInt(draftPool.Count)];
-                deck.Add(new RunCardEntry(nextId++, extra, UpgradeLevel: 0));
+                deck.Add(BattleDeckCard.Unmodified(extra));
             }
         }
 
@@ -1119,16 +1112,15 @@ internal static class BalanceSuites
         CardDefId cardId,
         int copies)
     {
-        List<RunCardEntry> deck = new(profile.RunDeckCards.Count + copies);
-        deck.AddRange(profile.RunDeckCards);
+        List<BattleDeckCard> deck = new(profile.Deck.Count + copies);
+        deck.AddRange(profile.Deck);
 
-        int nextId = deck.Count + 1;
         for (int i = 0; i < copies; i++)
         {
-            deck.Add(new RunCardEntry(nextId++, cardId, UpgradeLevel: 0));
+            deck.Add(BattleDeckCard.Unmodified(cardId));
         }
 
-        return profile with { RunDeckCards = deck };
+        return profile with { Deck = deck };
     }
 
     private static List<CommanderDefId> ResolveCommandersForFaction(
@@ -1212,7 +1204,7 @@ internal static class BalanceSuites
         return available.Count > 0 ? available[rng.NextInt(available.Count)] : null;
     }
 
-    private static void UpgradeRandomCard(List<RunCardEntry> deck, DeterministicRng rng)
+    private static void UpgradeRandomCard(List<BattleDeckCard> deck, DeterministicRng rng)
     {
         List<int> eligibleIndices = [];
         for (int i = 0; i < deck.Count; i++)
@@ -1288,7 +1280,7 @@ internal static class BalanceSuites
         CardDefId[] Act3Cards);
 
     internal sealed record ProgressionProfile(
-        IReadOnlyList<RunCardEntry> RunDeckCards,
+        IReadOnlyList<BattleDeckCard> Deck,
         IReadOnlyList<RelicDefId> RelicIds,
         int CommanderMaxHp,
         IReadOnlyList<ItemDefId> CommanderEquippedItemIds);

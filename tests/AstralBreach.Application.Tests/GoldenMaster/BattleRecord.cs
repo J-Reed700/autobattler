@@ -20,10 +20,10 @@ internal sealed record BattleRecord(
         ArgumentNullException.ThrowIfNull(session);
         BattleSnapshot snapshot = session.GetSnapshot();
         return new BattleRecord(
-            snapshot.Outcome,
-            snapshot.CurrentTick,
-            snapshot.PulseNumber,
-            snapshot.CommanderHp,
+            snapshot.Flow.Outcome,
+            snapshot.Flow.CurrentTick,
+            snapshot.Flow.PulseNumber,
+            snapshot.Commander.CurrentHp,
             Survivors.Count(snapshot),
             session.ComputeStateHash(),
             pulseBoundaryHash);

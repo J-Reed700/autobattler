@@ -84,10 +84,10 @@ public sealed partial class UnitStandee3D : Node3D
     public UnitSnapshot? Snapshot => _snapshot;
 
     /// <summary>True for Commanders and Bosses, which render at larger hero scale with aura light.</summary>
-    public bool IsLarge => _snapshot?.UnitClass is UnitClass.Commander or UnitClass.Boss;
+    public bool IsLarge => _snapshot?.Profile.UnitClass is UnitClass.Commander or UnitClass.Boss;
 
     /// <summary>True for Legendary Champion heroes with golden heroic treatment.</summary>
-    public bool IsHero => _snapshot?.IsLegendaryHero == true;
+    public bool IsHero => _snapshot?.Profile.IsLegendaryHero == true;
 
     /// <summary>World-space anchor above the standee's head for projected 2D telemetry.</summary>
     public Vector3 HeadWorldPosition => GlobalPosition + new Vector3(0.0f, IsLarge ? 1.65f : IsHero ? 1.52f : 1.38f, 0.0f);
@@ -711,8 +711,8 @@ public sealed partial class UnitStandee3D : Node3D
     private void RefreshVisualMaterials(UnitSnapshot snapshot)
     {
         bool large = IsLarge;
-        bool hero = snapshot.IsLegendaryHero;
-        bool isApex = snapshot.Tier >= 3;
+        bool hero = snapshot.Profile.IsLegendaryHero;
+        bool isApex = snapshot.Loadout.Tier >= 3;
         int sizeTier = large ? 3 : hero ? 2 : isApex ? 1 : 0;
         if (sizeTier != _lastSizeTier)
         {
@@ -735,15 +735,15 @@ public sealed partial class UnitStandee3D : Node3D
             }
         }
 
-        if (_cachedPortrait is null || _cachedPortraitDefId != snapshot.DefId)
+        if (_cachedPortrait is null || _cachedPortraitDefId != snapshot.Profile.DefId)
         {
-            _cachedPortraitDefId = snapshot.DefId;
-            _cachedPortrait = ArtRegistry.GetUnitPortrait(snapshot.DefId);
+            _cachedPortraitDefId = snapshot.Profile.DefId;
+            _cachedPortrait = ArtRegistry.GetUnitPortrait(snapshot.Profile.DefId);
         }
 
         _currentRimColor = ResolveRimColor(snapshot);
         if (_frameCosmetic is not null &&
-            snapshot.UnitClass == UnitClass.Commander &&
+            snapshot.Profile.UnitClass == UnitClass.Commander &&
             snapshot.Faction == Faction.Player)
         {
             _currentRimColor = ParseHexColor(_frameCosmetic.PrimaryColorHex, _currentRimColor);
@@ -756,7 +756,7 @@ public sealed partial class UnitStandee3D : Node3D
                 : _currentRimColor;
             _pedestalRimMat.AlbedoColor = rimColor.Darkened(0.35f);
             _pedestalRimMat.Emission = rimColor;
-            _pedestalRimMat.EmissionEnergyMultiplier = _frameCosmetic is not null ? 2.55f : isApex ? 2.60f : snapshot.Tier >= 2 ? 2.15f : 1.85f;
+            _pedestalRimMat.EmissionEnergyMultiplier = _frameCosmetic is not null ? 2.55f : isApex ? 2.60f : snapshot.Loadout.Tier >= 2 ? 2.15f : 1.85f;
         }
 
         if (_apexHaloRing is not null)
@@ -775,27 +775,27 @@ public sealed partial class UnitStandee3D : Node3D
             _auraLight.LightEnergy = isApex && !large ? 1.80f : hero && !large ? 1.65f : 1.4f;
         }
 
-        float blightStacks = snapshot.Statuses.TryGetValue(StatusType.Blight, out int blight) ? blight : 0.0f;
+        float blightStacks = snapshot.Condition.Statuses.TryGetValue(StatusType.Blight, out int blight) ? blight : 0.0f;
         float blightAmount = Mathf.Clamp(blightStacks / 5.0f, 0.0f, 1.0f);
-        float burnStacks = snapshot.Statuses.TryGetValue(StatusType.PlasmaBurn, out int burn) ? burn : 0.0f;
+        float burnStacks = snapshot.Condition.Statuses.TryGetValue(StatusType.PlasmaBurn, out int burn) ? burn : 0.0f;
         float burnAmount = Mathf.Clamp(burnStacks / 5.0f, 0.0f, 1.0f);
-        float bleedStacks = snapshot.Statuses.TryGetValue(StatusType.RiftBleed, out int bleed) ? bleed : 0.0f;
+        float bleedStacks = snapshot.Condition.Statuses.TryGetValue(StatusType.RiftBleed, out int bleed) ? bleed : 0.0f;
         float bleedAmount = Mathf.Clamp(bleedStacks / 5.0f, 0.0f, 1.0f);
-        float overloadStacks = snapshot.Statuses.TryGetValue(StatusType.Overload, out int overload) ? overload : 0.0f;
+        float overloadStacks = snapshot.Condition.Statuses.TryGetValue(StatusType.Overload, out int overload) ? overload : 0.0f;
         float overloadAmount = Mathf.Clamp(overloadStacks / 4.0f, 0.0f, 1.0f);
-        float frozenAmount = snapshot.IsFrozen ? 1.0f : 0.0f;
-        float tierGlow = snapshot.Tier >= 3
+        float frozenAmount = snapshot.Condition.IsFrozen ? 1.0f : 0.0f;
+        float tierGlow = snapshot.Loadout.Tier >= 3
             ? 1.0f
-            : snapshot.Tier == 2
+            : snapshot.Loadout.Tier == 2
                 ? 0.58f
                 : 0.0f;
-        if (hero || (_frameCosmetic is not null && snapshot.UnitClass == UnitClass.Commander && snapshot.Faction == Faction.Player))
+        if (hero || (_frameCosmetic is not null && snapshot.Profile.UnitClass == UnitClass.Commander && snapshot.Faction == Faction.Player))
         {
             // Drive golden/prismatic foil shimmer in token_standee.gdshader
             tierGlow = Mathf.Max(tierGlow, 0.90f);
         }
-        float shieldAmount = snapshot.MaxHp > 0
-            ? Mathf.Clamp((float)snapshot.Shield / snapshot.MaxHp, 0.0f, 1.0f)
+        float shieldAmount = snapshot.Stats.MaxHp > 0
+            ? Mathf.Clamp((float)snapshot.Condition.Shield / snapshot.Stats.MaxHp, 0.0f, 1.0f)
             : 0.0f;
 
         if (_standeeShaderMat is not null)
@@ -822,7 +822,7 @@ public sealed partial class UnitStandee3D : Node3D
         else if (_standeeFallbackMat is not null)
         {
             _standeeFallbackMat.AlbedoTexture = _cachedPortrait;
-            _standeeFallbackMat.AlbedoColor = snapshot.IsFrozen
+            _standeeFallbackMat.AlbedoColor = snapshot.Condition.IsFrozen
                 ? new Color(0.65f, 0.92f, 1.0f, 1.0f)
                 : blightAmount > 0.0f
                     ? Colors.White.Lerp(new Color(0.65f, 0.95f, 0.45f, 1.0f), blightAmount * 0.4f)
@@ -850,12 +850,12 @@ public sealed partial class UnitStandee3D : Node3D
 
     private static Color ResolveRimColor(UnitSnapshot snap)
     {
-        if (snap.UnitClass == UnitClass.Boss)
+        if (snap.Profile.UnitClass == UnitClass.Boss)
         {
             return AstralPalette.FluxViolet;
         }
 
-        if (snap.UnitClass == UnitClass.Commander)
+        if (snap.Profile.UnitClass == UnitClass.Commander)
         {
             return AstralPalette.Gold;
         }
@@ -865,16 +865,16 @@ public sealed partial class UnitStandee3D : Node3D
             return AstralPalette.EnemyAccent;
         }
 
-        if (snap.IsLegendaryHero)
+        if (snap.Profile.IsLegendaryHero)
         {
             return AstralPalette.Gold;
         }
 
-        if (snap.Traits is { Count: > 0 })
+        if (snap.Profile.Traits is { Count: > 0 })
         {
-            for (int i = 0; i < snap.Traits.Count; i++)
+            for (int i = 0; i < snap.Profile.Traits.Count; i++)
             {
-                switch (snap.Traits[i])
+                switch (snap.Profile.Traits[i])
                 {
                     case UnitTrait.Forge:
                         return AstralPalette.ForgeMoltenGold;
@@ -891,48 +891,48 @@ public sealed partial class UnitStandee3D : Node3D
             }
         }
 
-        if (snap.DefId.Value.Contains("forge", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("solarius", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("starforged", StringComparison.OrdinalIgnoreCase))
+        if (snap.Profile.DefId.Value.Contains("forge", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("solarius", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("starforged", StringComparison.OrdinalIgnoreCase))
         {
             return AstralPalette.ForgeMoltenGold;
         }
 
-        if (snap.DefId.Value.Contains("eclipse", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("selene", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("solar", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("umbral", StringComparison.OrdinalIgnoreCase))
+        if (snap.Profile.DefId.Value.Contains("eclipse", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("selene", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("solar", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("umbral", StringComparison.OrdinalIgnoreCase))
         {
             return AstralPalette.EclipseViolet;
         }
 
-        if (snap.DefId.Value.Contains("kinetic", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("varek", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("vector", StringComparison.OrdinalIgnoreCase))
+        if (snap.Profile.DefId.Value.Contains("kinetic", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("varek", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("vector", StringComparison.OrdinalIgnoreCase))
         {
             return AstralPalette.KineticCrimson;
         }
 
-        if (snap.DefId.Value.Contains("chrono", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("vexia", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("temporal", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("rift_obelisk", StringComparison.OrdinalIgnoreCase))
+        if (snap.Profile.DefId.Value.Contains("chrono", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("vexia", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("temporal", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("rift_obelisk", StringComparison.OrdinalIgnoreCase))
         {
             return AstralPalette.ChronoEmerald;
         }
 
-        if (snap.UnitClass == UnitClass.Swarm ||
-            snap.DefId.Value.Contains("ossuary", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("blight", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("plague", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("chitin", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("void_leech", StringComparison.OrdinalIgnoreCase) ||
-            snap.DefId.Value.Contains("nanite", StringComparison.OrdinalIgnoreCase))
+        if (snap.Profile.UnitClass == UnitClass.Swarm ||
+            snap.Profile.DefId.Value.Contains("ossuary", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("blight", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("plague", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("chitin", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("void_leech", StringComparison.OrdinalIgnoreCase) ||
+            snap.Profile.DefId.Value.Contains("nanite", StringComparison.OrdinalIgnoreCase))
         {
             return AstralPalette.ReefOrchid;
         }
 
-        if (snap.UnitClass == UnitClass.Banner)
+        if (snap.Profile.UnitClass == UnitClass.Banner)
         {
             return AstralPalette.ForCardType(CardType.Banner);
         }

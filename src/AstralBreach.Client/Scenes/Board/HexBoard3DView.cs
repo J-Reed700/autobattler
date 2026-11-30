@@ -4,7 +4,6 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board;
@@ -38,16 +37,12 @@ public sealed partial class HexBoard3DView : Control
     private static readonly Vector3 CameraLookTarget = new(0.0f, -0.3f, 0.35f);
     private const float BaseCameraFov = 38.0f;
 
+    // The scene is laid out once, before any battle exists, centred on the board the factory builds every battle on.
     static HexBoard3DView()
     {
-        HexCoord minHex = HexCoord.FromOffset(0, 0);
-        HexCoord maxHex = HexCoord.FromOffset(BattlefieldGrid.DefaultColumns - 1, BattlefieldGrid.DefaultRows - 1);
-        float minX = HexRadius3D * Sqrt3 * (minHex.Q + (minHex.R * 0.5f));
-        float maxX = HexRadius3D * Sqrt3 * (maxHex.Q + (maxHex.R * 0.5f));
-        float minZ = HexRadius3D * 1.5f * minHex.R;
-        float maxZ = HexRadius3D * 1.5f * maxHex.R;
-        BoardOffsetX = (minX + maxX) * 0.5f;
-        BoardOffsetZ = (minZ + maxZ) * 0.5f;
+        IReadOnlyList<HexCoord> hexes = BattleFactory.Board.Hexes;
+        BoardOffsetX = (hexes.Min(UncentredX) + hexes.Max(UncentredX)) * 0.5f;
+        BoardOffsetZ = (hexes.Min(UncentredZ) + hexes.Max(UncentredZ)) * 0.5f;
     }
 
     private sealed class HexTileVisual
@@ -201,12 +196,12 @@ public sealed partial class HexBoard3DView : Control
     public event Action<UnitId, HexCoord>? UnitRepositionRequested;
 
     /// <summary>Converts axial hex coordinates to centered 3D XZ world coordinates (y = 0).</summary>
-    public static Vector3 HexToWorld3D(HexCoord hex)
-    {
-        float rawX = HexRadius3D * Sqrt3 * (hex.Q + (hex.R * 0.5f));
-        float rawZ = HexRadius3D * 1.5f * hex.R;
-        return new Vector3(rawX - BoardOffsetX, 0.0f, rawZ - BoardOffsetZ);
-    }
+    public static Vector3 HexToWorld3D(HexCoord hex) =>
+        new(UncentredX(hex) - BoardOffsetX, 0.0f, UncentredZ(hex) - BoardOffsetZ);
+
+    private static float UncentredX(HexCoord hex) => HexRadius3D * Sqrt3 * (hex.Q + (hex.R * 0.5f));
+
+    private static float UncentredZ(HexCoord hex) => HexRadius3D * 1.5f * hex.R;
 
     /// <summary>Inverse cube-rounding projection from 3D XZ plane to axial <see cref="HexCoord"/>.</summary>
     public static HexCoord World3DToHex(Vector3 worldPos)
@@ -247,6 +242,11 @@ public sealed partial class HexBoard3DView : Control
     public void BindSession(BattleSession session, BattleSnapshot snapshot, bool resetActors = false)
     {
         EnsureSceneBuilt();
+        if (!session.Board.Hexes.ToHashSet().SetEquals(BattleFactory.Board.Hexes))
+        {
+            throw new ArgumentException("The battle's board is not the board this view is laid out for.", nameof(session));
+        }
+
         _session = session;
         _snapshot = snapshot;
 
@@ -258,8 +258,8 @@ public sealed partial class HexBoard3DView : Control
             _cameraPunch = 0.0f;
         }
 
-        bool polarityActive = snapshot.Conduit > 0 || HasEclipsePlayerUnit(snapshot);
-        SetPolarityTheme(snapshot.Polarity, polarityActive, instant: resetActors);
+        bool polarityActive = snapshot.Resources.Conduit > 0 || HasEclipsePlayerUnit(snapshot);
+        SetPolarityTheme(snapshot.Flow.Polarity, polarityActive, instant: resetActors);
 
         SyncStandees(snapshot, instant: resetActors);
         UpdateHexTileMaterials();
@@ -288,7 +288,7 @@ public sealed partial class HexBoard3DView : Control
 
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot?.UnitClass == UnitClass.Boss)
+            if (standee.Snapshot?.Profile.UnitClass == UnitClass.Boss)
             {
                 Vector3 bossPos = standee.Position;
                 SpawnRing3D(bossPos + new Vector3(0.0f, 0.10f, 0.0f), AstralPalette.BossAccent, 0.55f, 2.25f, 0.62f);
@@ -370,7 +370,7 @@ public sealed partial class HexBoard3DView : Control
                     {
                         depStandee.TriggerSpawnDrop();
                         Vector3 depFloor = HexToWorld3D(dep.Position) + new Vector3(0.0f, HexTopY, 0.0f);
-                        if (depStandee.Snapshot?.UnitClass == UnitClass.Boss)
+                        if (depStandee.Snapshot?.Profile.UnitClass == UnitClass.Boss)
                         {
                             SpawnRing3D(depFloor + new Vector3(0.0f, 0.10f, 0.0f), AstralPalette.BossAccent, 0.55f, 2.25f, 0.62f);
                             SpawnSparkBurst3D(depFloor + new Vector3(0.0f, 0.85f, 0.0f), AstralPalette.BossAccent, 14, speedScale: 1.35f);
@@ -449,16 +449,16 @@ public sealed partial class HexBoard3DView : Control
                         }
                     }
 
-                    UnitSnapshot? victimSnap = _snapshot?.Units.FirstOrDefault(u => u.Id == dmg.TargetId);
+                    UnitSnapshot? victimSnap = _snapshot?.Battlefield.Units.FirstOrDefault(u => u.Id == dmg.TargetId);
                     UnitSnapshot? sourceSnap = dmg.SourceId.HasValue
                         ? (_standees.TryGetValue(dmg.SourceId.Value, out UnitStandee3D? srcStandee)
                             ? srcStandee.Snapshot
-                            : _snapshot?.Units.FirstOrDefault(u => u.Id == dmg.SourceId.Value))
+                            : _snapshot?.Battlefield.Units.FirstOrDefault(u => u.Id == dmg.SourceId.Value))
                         : null;
                     WeaponVfxProfile srcProfile = ResolveWeaponVfxProfile(sourceSnap);
                     bool isBioHit = srcProfile.ImpactBurstStyle > 0.5f ||
                         (dmg.DamageType == DamageType.Flux &&
-                         (!dmg.SourceId.HasValue && victimSnap?.Statuses.ContainsKey(StatusType.Blight) == true));
+                         (!dmg.SourceId.HasValue && victimSnap?.Condition.Statuses.ContainsKey(StatusType.Blight) == true));
 
                     Color dmgCol = isCritical
                         ? AstralPalette.Gold
@@ -492,7 +492,7 @@ public sealed partial class HexBoard3DView : Control
                         heavyOrCrit ? 10 : 4,
                         speedScale: heavyOrCrit ? 1.2f : 0.9f);
 
-                    if (dmg.ShieldAbsorbed > 0 && (victimSnap is null || victimSnap.Shield <= 0) && shieldBrokenThisBatch.Add(dmg.TargetId))
+                    if (dmg.ShieldAbsorbed > 0 && (victimSnap is null || victimSnap.Condition.Shield <= 0) && shieldBrokenThisBatch.Add(dmg.TargetId))
                     {
                         SpawnRing3D(hitWorld - new Vector3(0.0f, 0.65f, 0.0f), AstralPalette.ShieldCyan, 0.40f, 1.35f, 0.34f);
                         SpawnImpactBurst25D(hitWorld, AstralPalette.ShieldCyan, style: 2.0f, scale: 1.65f, duration: 0.30f);
@@ -537,7 +537,7 @@ public sealed partial class HexBoard3DView : Control
                     {
                         caster.TriggerAbilityCast();
                         WeaponVfxProfile castProfile = ResolveWeaponVfxProfile(caster.Snapshot);
-                        bool isBoss = caster.Snapshot?.UnitClass == UnitClass.Boss;
+                        bool isBoss = caster.Snapshot?.Profile.UnitClass == UnitClass.Boss;
                         Color castCol = isBoss
                             ? AstralPalette.BossAccent
                             : (castProfile.ImpactBurstStyle > 0.5f ? castProfile.PrimaryColor : AstralPalette.FluxViolet);
@@ -723,8 +723,8 @@ public sealed partial class HexBoard3DView : Control
                     // Start a drag/click candidate when pressing on a repositionable unit placed this round.
                     if (_selectedCard is null && !_commanderStepMode && !_pickedUpUnitId.HasValue && _snapshot is not null)
                     {
-                        UnitSnapshot? candidate = _snapshot.Units.FirstOrDefault(u => u.Position == _hoveredHex.Value);
-                        if (candidate is not null && candidate.CanReposition)
+                        UnitSnapshot? candidate = _snapshot.Battlefield.Units.FirstOrDefault(u => u.Position == _hoveredHex.Value);
+                        if (candidate is not null && candidate.Condition.CanReposition)
                         {
                             _dragCandidateUnitId = candidate.Id;
                             _dragOriginHex = _hoveredHex.Value;
@@ -1089,49 +1089,46 @@ public sealed partial class HexBoard3DView : Control
         ArrayMesh hexPrismMesh = CreateBeveledHexPrismMesh(HexSlabOuterRadius, HexSlabTopRadius, HexSlabHeight);
         Shader? hexShader = ArtRegistry.LoadShaderSafe(HexTileShaderPath);
 
-        for (int row = 0; row < BattlefieldGrid.DefaultRows; row++)
+        foreach (HexCoord coord in BattleFactory.Board.Hexes)
         {
-            for (int col = 0; col < BattlefieldGrid.DefaultColumns; col++)
+            (int col, int row) = coord.ToOffset();
+            Vector3 pos = HexToWorld3D(coord);
+
+            ShaderMaterial? sm = null;
+            StandardMaterial3D? fb = null;
+            Material mat;
+            if (hexShader is not null)
             {
-                HexCoord coord = HexCoord.FromOffset(col, row);
-                Vector3 pos = HexToWorld3D(coord);
-
-                ShaderMaterial? sm = null;
-                StandardMaterial3D? fb = null;
-                Material mat;
-                if (hexShader is not null)
-                {
-                    sm = new ShaderMaterial { Shader = hexShader };
-                    mat = sm;
-                }
-                else
-                {
-                    fb = new StandardMaterial3D
-                    {
-                        Metallic = 0.35f,
-                        Roughness = 0.35f,
-                        EmissionEnabled = true
-                    };
-                    mat = fb;
-                }
-
-                var slab = new MeshInstance3D
-                {
-                    Name = $"Hex_{col}_{row}",
-                    Mesh = hexPrismMesh,
-                    MaterialOverride = mat,
-                    Position = pos
-                };
-                _boardRoot.AddChild(slab);
-
-                _hexTiles[coord] = new HexTileVisual
-                {
-                    Coord = coord,
-                    Mesh = slab,
-                    ShaderMat = sm,
-                    FallbackMat = fb
-                };
+                sm = new ShaderMaterial { Shader = hexShader };
+                mat = sm;
             }
+            else
+            {
+                fb = new StandardMaterial3D
+                {
+                    Metallic = 0.35f,
+                    Roughness = 0.35f,
+                    EmissionEnabled = true
+                };
+                mat = fb;
+            }
+
+            var slab = new MeshInstance3D
+            {
+                Name = $"Hex_{col}_{row}",
+                Mesh = hexPrismMesh,
+                MaterialOverride = mat,
+                Position = pos
+            };
+            _boardRoot.AddChild(slab);
+
+            _hexTiles[coord] = new HexTileVisual
+            {
+                Coord = coord,
+                Mesh = slab,
+                ShaderMat = sm,
+                FallbackMat = fb
+            };
         }
 
         UpdateHexTileMaterials();
@@ -1205,7 +1202,7 @@ public sealed partial class HexBoard3DView : Control
     private void SyncStandees(BattleSnapshot snapshot, bool instant)
     {
         var aliveIds = new HashSet<UnitId>();
-        foreach (UnitSnapshot unit in snapshot.Units)
+        foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
             aliveIds.Add(unit.Id);
             bool isNew = !_standees.TryGetValue(unit.Id, out UnitStandee3D? standee);
@@ -1218,7 +1215,7 @@ public sealed partial class HexBoard3DView : Control
 
             Vector3 targetPos = HexToWorld3D(unit.Position) + new Vector3(0.0f, HexTopY, 0.0f);
             standee.SyncState(unit, targetPos, instant || isNew);
-            if (unit.UnitClass == UnitClass.Commander && unit.Faction == Faction.Player)
+            if (unit.Profile.UnitClass == UnitClass.Commander && unit.Faction == Faction.Player)
             {
                 standee.ApplyHeroCosmetics(_playerCommanderCosmetics);
             }
@@ -1246,7 +1243,7 @@ public sealed partial class HexBoard3DView : Control
         _playerCommanderCosmetics = cosmetics ?? [];
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot is { UnitClass: UnitClass.Commander, Faction: Faction.Player })
+            if (standee.Snapshot is { Profile.UnitClass: UnitClass.Commander, Faction: Faction.Player })
             {
                 standee.ApplyHeroCosmetics(_playerCommanderCosmetics);
             }
@@ -1258,7 +1255,7 @@ public sealed partial class HexBoard3DView : Control
         Vector3? dragPreviewWorldPos = null;
         if (_pickedUpUnitId.HasValue && _isDraggingUnit && _hoveredHex.HasValue && _session is not null)
         {
-            if (_session.Battle.IsValidRepositionDestination(_pickedUpUnitId.Value, _hoveredHex.Value))
+            if (_session.IsValidRepositionDestination(_pickedUpUnitId.Value, _hoveredHex.Value))
             {
                 dragPreviewWorldPos = HexToWorld3D(_hoveredHex.Value) + new Vector3(0.0f, HexTopY, 0.0f);
             }
@@ -1273,7 +1270,7 @@ public sealed partial class HexBoard3DView : Control
 
     private void UpdateHexTileMaterials()
     {
-        UnitSnapshot? commander = _snapshot?.Units.FirstOrDefault(u => u.UnitClass == UnitClass.Commander && u.Faction == Faction.Player);
+        UnitSnapshot? commander = _snapshot?.Battlefield.Units.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander && u.Faction == Faction.Player);
 
         foreach (HexTileVisual tile in _hexTiles.Values)
         {
@@ -1290,7 +1287,7 @@ public sealed partial class HexBoard3DView : Control
             };
             float highlightStrength = highlight != HexHighlightKind.None ? 0.88f : 0.0f;
             float hoverStrength = _hoveredHex.HasValue && _hoveredHex.Value == tile.Coord ? 1.0f : 0.0f;
-            float breachStrength = _snapshot is not null && _snapshot.UpcomingBreaches.Any(b => b.Position == tile.Coord) ? 1.0f : 0.0f;
+            float breachStrength = _snapshot is not null && _snapshot.Forecast.UpcomingBreaches.Any(b => b.Position == tile.Coord) ? 1.0f : 0.0f;
 
             if (tile.ShaderMat is not null)
             {
@@ -1332,28 +1329,12 @@ public sealed partial class HexBoard3DView : Control
 
     private (Color BaseColor, Color EdgeColor) GetZoneColors3D(HexCoord coord)
     {
-        if (_session is not null)
-        {
-            if (_session.Battle.Grid.IsInStartingZone(Faction.Player, coord))
-            {
-                return (new Color(0.06f, 0.11f, 0.20f, 1.0f), new Color(0.18f, 0.56f, 0.82f, 1.0f));
-            }
-
-            if (_session.Battle.Grid.IsInStartingZone(Faction.Enemy, coord))
-            {
-                return (new Color(0.16f, 0.06f, 0.11f, 1.0f), new Color(0.68f, 0.22f, 0.36f, 1.0f));
-            }
-
-            return (new Color(0.08f, 0.08f, 0.14f, 1.0f), new Color(0.36f, 0.30f, 0.56f, 1.0f));
-        }
-
-        (int col, _) = coord.ToOffset();
-        if (col <= 2)
+        if (BattleFactory.Board.IsInStartingZone(Faction.Player, coord))
         {
             return (new Color(0.06f, 0.11f, 0.20f, 1.0f), new Color(0.18f, 0.56f, 0.82f, 1.0f));
         }
 
-        if (col >= 4)
+        if (BattleFactory.Board.IsInStartingZone(Faction.Enemy, coord))
         {
             return (new Color(0.16f, 0.06f, 0.11f, 1.0f), new Color(0.68f, 0.22f, 0.36f, 1.0f));
         }
@@ -1383,7 +1364,7 @@ public sealed partial class HexBoard3DView : Control
             {
                 Vector3 hit = rayOrigin + (rayDir * t);
                 HexCoord candidate = World3DToHex(hit);
-                if (_session.Battle.Grid.IsInBounds(candidate))
+                if (BattleFactory.Board.IsInBounds(candidate))
                 {
                     resolved = candidate;
                 }
@@ -1493,22 +1474,19 @@ public sealed partial class HexBoard3DView : Control
 
     private static bool HasEclipsePlayerUnit(BattleSnapshot snapshot)
     {
-        if (snapshot.ActiveTraits is not null)
+        for (int i = 0; i < snapshot.Battlefield.ActiveTraits.Count; i++)
         {
-            for (int i = 0; i < snapshot.ActiveTraits.Count; i++)
+            if (snapshot.Battlefield.ActiveTraits[i].Trait == UnitTrait.Eclipse &&
+                snapshot.Battlefield.ActiveTraits[i].UniqueUnitCount > 0)
             {
-                if (snapshot.ActiveTraits[i].Trait == UnitTrait.Eclipse &&
-                    snapshot.ActiveTraits[i].UniqueUnitCount > 0)
-                {
-                    return true;
-                }
+                return true;
             }
         }
 
-        for (int i = 0; i < snapshot.Units.Count; i++)
+        for (int i = 0; i < snapshot.Battlefield.Units.Count; i++)
         {
-            UnitSnapshot u = snapshot.Units[i];
-            if (u.Faction == Faction.Player && u.Traits is not null && u.Traits.Contains(UnitTrait.Eclipse))
+            UnitSnapshot u = snapshot.Battlefield.Units[i];
+            if (u.Faction == Faction.Player && u.Profile.Traits is not null && u.Profile.Traits.Contains(UnitTrait.Eclipse))
             {
                 return true;
             }
@@ -1857,14 +1835,14 @@ public sealed partial class HexBoard3DView : Control
             return new WeaponVfxProfile(AstralPalette.PlayerAccent, AstralPalette.Gold, UsesDirectionalBolt: false, ImpactBurstStyle: 0.0f);
         }
 
-        string id = snap.DefId.Value.ToLowerInvariant();
+        string id = snap.Profile.DefId.Value.ToLowerInvariant();
         Color bioLime = new(0.55f, 1.0f, 0.35f, 1.0f);
 
-        if (snap.Traits is { Count: > 0 })
+        if (snap.Profile.Traits is { Count: > 0 })
         {
-            for (int i = 0; i < snap.Traits.Count; i++)
+            for (int i = 0; i < snap.Profile.Traits.Count; i++)
             {
-                switch (snap.Traits[i])
+                switch (snap.Profile.Traits[i])
                 {
                     case UnitTrait.Forge:
                         return new WeaponVfxProfile(AstralPalette.ForgeMoltenGold, AstralPalette.TierApexGold, UsesDirectionalBolt: false, ImpactBurstStyle: 0.0f);
@@ -1907,8 +1885,8 @@ public sealed partial class HexBoard3DView : Control
 
         if (snap.Faction == Faction.Enemy)
         {
-            Color enemyColor = snap.UnitClass == UnitClass.Boss ? AstralPalette.BossAccent : AstralPalette.EnemyAccent;
-            bool isNeedleBolt = snap.UnitClass == UnitClass.Swarm || ContainsAny(id, "wraith", "stalker", "hound", "drone", "wisp");
+            Color enemyColor = snap.Profile.UnitClass == UnitClass.Boss ? AstralPalette.BossAccent : AstralPalette.EnemyAccent;
+            bool isNeedleBolt = snap.Profile.UnitClass == UnitClass.Swarm || ContainsAny(id, "wraith", "stalker", "hound", "drone", "wisp");
             return new WeaponVfxProfile(enemyColor, AstralPalette.Gold, UsesDirectionalBolt: isNeedleBolt, ImpactBurstStyle: 0.0f);
         }
 
@@ -2291,7 +2269,7 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        foreach (PendingBreachSnapshot breach in _snapshot.UpcomingBreaches)
+        foreach (PendingBreachSnapshot breach in _snapshot.Forecast.UpcomingBreaches)
         {
             Vector3 world = HexToWorld3D(breach.Position) + new Vector3(0.0f, HexTopY + 0.08f, 0.0f);
             if (!TryProject(world, out Vector2 pt))
@@ -2311,12 +2289,12 @@ public sealed partial class HexBoard3DView : Control
 
     private void DrawEnemyIntents(Font font)
     {
-        if (_snapshot is null || _snapshot.Phase != BattlePhase.Command || _snapshot.EnemyIntents is null)
+        if (_snapshot is null || _snapshot.Flow.Phase != BattlePhase.Command)
         {
             return;
         }
 
-        foreach (EnemyIntentSnapshot intent in _snapshot.EnemyIntents)
+        foreach (EnemyIntentSnapshot intent in _snapshot.Forecast.EnemyIntents)
         {
             if (!intent.TargetPosition.HasValue)
             {
@@ -2366,7 +2344,7 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        foreach (UnitSnapshot snap in _snapshot.Units)
+        foreach (UnitSnapshot snap in _snapshot.Battlefield.Units)
         {
             if (!_standees.TryGetValue(snap.Id, out UnitStandee3D? standee))
             {
@@ -2376,10 +2354,10 @@ public sealed partial class HexBoard3DView : Control
             // Tier stars & Status chips above standee head
             if (TryProject(standee.HeadWorldPosition + new Vector3(0.0f, 0.10f, 0.0f), out Vector2 headPx))
             {
-                if (snap.Tier >= 2)
+                if (snap.Loadout.Tier >= 2)
                 {
-                    bool isApex = snap.Tier >= 3;
-                    string stars = new('★', Math.Min(snap.Tier, 4));
+                    bool isApex = snap.Loadout.Tier >= 3;
+                    string stars = new('★', Math.Min(snap.Loadout.Tier, 4));
                     Color starColor = isApex ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
                     float pillW = isApex ? 48.0f : 34.0f;
                     float pillH = 16.0f;
@@ -2395,7 +2373,7 @@ public sealed partial class HexBoard3DView : Control
                     _overlay.DrawString(font, headPx + new Vector2(-pillW * 0.5f, -13.0f), stars, HorizontalAlignment.Center, pillW, isApex ? 14 : 13, starColor);
                 }
 
-                DrawStatusChips2D(headPx + new Vector2(0.0f, snap.Tier >= 2 ? -32.0f : -12.0f), snap, font);
+                DrawStatusChips2D(headPx + new Vector2(0.0f, snap.Loadout.Tier >= 2 ? -32.0f : -12.0f), snap, font);
             }
 
             // HP / Shield / Mana bars anchored at base of pedestal
@@ -2411,32 +2389,32 @@ public sealed partial class HexBoard3DView : Control
             Vector2 origin = barPx + new Vector2(-w * 0.5f, -4.0f);
 
             // Backdrop plate
-            _overlay.DrawRect(new Rect2(origin + new Vector2(-2.0f, -3.0f), new Vector2(w + 4.0f, snap.MaxMana > 0 ? 20.0f : 14.0f)), new Color(0.03f, 0.04f, 0.08f, 0.84f));
+            _overlay.DrawRect(new Rect2(origin + new Vector2(-2.0f, -3.0f), new Vector2(w + 4.0f, snap.Stats.MaxMana > 0 ? 20.0f : 14.0f)), new Color(0.03f, 0.04f, 0.08f, 0.84f));
 
             // HP Track + Fill
             _overlay.DrawRect(new Rect2(origin, new Vector2(w, hpH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
-            float hpRatio = snap.MaxHp > 0 ? Mathf.Clamp((float)snap.CurrentHp / snap.MaxHp, 0.0f, 1.0f) : 0.0f;
+            float hpRatio = snap.Stats.MaxHp > 0 ? Mathf.Clamp((float)snap.Condition.CurrentHp / snap.Stats.MaxHp, 0.0f, 1.0f) : 0.0f;
             Color hpColor = snap.Faction == Faction.Player ? AstralPalette.HpGreen : AstralPalette.HpRed;
             _overlay.DrawRect(new Rect2(origin, new Vector2(w * hpRatio, hpH)), hpColor);
 
             // Shield cyan overlay strip
-            if (snap.Shield > 0 && snap.MaxHp > 0)
+            if (snap.Condition.Shield > 0 && snap.Stats.MaxHp > 0)
             {
-                float shieldRatio = Mathf.Clamp((float)snap.Shield / snap.MaxHp, 0.0f, 1.0f);
+                float shieldRatio = Mathf.Clamp((float)snap.Condition.Shield / snap.Stats.MaxHp, 0.0f, 1.0f);
                 _overlay.DrawRect(new Rect2(origin + new Vector2(0.0f, -2.5f), new Vector2(w * shieldRatio, 2.5f)), AstralPalette.ShieldCyan);
             }
 
             // Crisp numeric HP
-            string hpLabel = snap.Shield > 0 ? $"{snap.CurrentHp}+{snap.Shield}" : $"{snap.CurrentHp}";
+            string hpLabel = snap.Condition.Shield > 0 ? $"{snap.Condition.CurrentHp}+{snap.Condition.Shield}" : $"{snap.Condition.CurrentHp}";
             _overlay.DrawString(font, origin + new Vector2(1.0f, -3.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.Black);
             _overlay.DrawString(font, origin + new Vector2(0.0f, -4.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.White);
 
             // Mana Track + Fill
-            if (snap.MaxMana > 0)
+            if (snap.Stats.MaxMana > 0)
             {
                 Vector2 manaOrigin = origin + new Vector2(0.0f, hpH + 2.0f);
                 _overlay.DrawRect(new Rect2(manaOrigin, new Vector2(w, manaH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
-                float manaRatio = Mathf.Clamp((float)(snap.Mana / snap.MaxMana), 0.0f, 1.0f);
+                float manaRatio = Mathf.Clamp((float)(snap.Condition.Mana / snap.Stats.MaxMana), 0.0f, 1.0f);
                 _overlay.DrawRect(new Rect2(manaOrigin, new Vector2(w * manaRatio, manaH)), AstralPalette.ManaBlue);
             }
         }
@@ -2444,18 +2422,18 @@ public sealed partial class HexBoard3DView : Control
 
     private void DrawStatusChips2D(Vector2 center, UnitSnapshot snap, Font font)
     {
-        if (snap.Statuses.Count == 0 && !snap.IsFrozen)
+        if (snap.Condition.Statuses.Count == 0 && !snap.Condition.IsFrozen)
         {
             return;
         }
 
         var chips = new List<(string Text, Color Color)>();
-        if (snap.IsFrozen)
+        if (snap.Condition.IsFrozen)
         {
             chips.Add(("FRZ", AstralPalette.ShieldCyan));
         }
 
-        foreach ((StatusType status, int stacks) in snap.Statuses)
+        foreach ((StatusType status, int stacks) in snap.Condition.Statuses)
         {
             if (stacks > 0)
             {
@@ -2491,7 +2469,7 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        UnitSnapshot? commander = _snapshot.Units.FirstOrDefault(u => u.UnitClass == UnitClass.Commander && u.Faction == Faction.Player);
+        UnitSnapshot? commander = _snapshot.Battlefield.Units.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander && u.Faction == Faction.Player);
         HexHighlightKind highlight = ClassifyHighlight(_hoveredHex.Value, commander);
 
         string cue;
@@ -2504,12 +2482,12 @@ public sealed partial class HexBoard3DView : Control
                 HexHighlightKind.CommanderStep => "STEP HERE",
                 HexHighlightKind.Reposition => "MOVE HERE",
                 HexHighlightKind.RepositionSwap => "SWAP",
-                _ => _selectedCard?.CardType switch
+                _ => _selectedCard?.Profile.CardType switch
                 {
                     CardType.Unit => "DEPLOY",
                     CardType.Banner => "ANCHOR",
-                    CardType.Augment => !string.IsNullOrWhiteSpace(_selectedCard.AugmentSlotCategory)
-                        ? $"EQUIP {_selectedCard.AugmentSlotCategory.Trim().ToUpperInvariant()}"
+                    CardType.Augment => !string.IsNullOrWhiteSpace(_selectedCard.Payload.AugmentSlotCategory)
+                        ? $"EQUIP {_selectedCard.Payload.AugmentSlotCategory.Trim().ToUpperInvariant()}"
                         : "AUGMENT",
                     _ => "CAST"
                 }
@@ -2525,8 +2503,8 @@ public sealed partial class HexBoard3DView : Control
         }
         else if (_selectedCard is null && !_commanderStepMode && !_pickedUpUnitId.HasValue)
         {
-            UnitSnapshot? hoveredUnit = _snapshot.Units.FirstOrDefault(u => u.Position == _hoveredHex.Value);
-            if (hoveredUnit is null || !hoveredUnit.CanReposition)
+            UnitSnapshot? hoveredUnit = _snapshot.Battlefield.Units.FirstOrDefault(u => u.Position == _hoveredHex.Value);
+            if (hoveredUnit is null || !hoveredUnit.Condition.CanReposition)
             {
                 return;
             }
@@ -2572,7 +2550,7 @@ public sealed partial class HexBoard3DView : Control
     {
         if (_pickedUpUnitId.HasValue && _snapshot is not null)
         {
-            UnitSnapshot? pickedUnit = _snapshot.Units.FirstOrDefault(u => u.Id == _pickedUpUnitId.Value);
+            UnitSnapshot? pickedUnit = _snapshot.Battlefield.Units.FirstOrDefault(u => u.Id == _pickedUpUnitId.Value);
             if (pickedUnit is not null)
             {
                 Vector3 originWorld = HexToWorld3D(pickedUnit.Position) + new Vector3(0.0f, HexTopY + 0.35f, 0.0f);
@@ -2580,7 +2558,7 @@ public sealed partial class HexBoard3DView : Control
                 {
                     Vector2 targetScreen = _mousePos;
                     if (_hoveredHex.HasValue && _session is not null &&
-                        _session.Battle.IsValidRepositionDestination(_pickedUpUnitId.Value, _hoveredHex.Value))
+                        _session.IsValidRepositionDestination(_pickedUpUnitId.Value, _hoveredHex.Value))
                     {
                         Vector3 destWorld = HexToWorld3D(_hoveredHex.Value) + new Vector3(0.0f, HexTopY + 0.12f, 0.0f);
                         if (TryProject(destWorld, out Vector2 snappedScreen))
@@ -2606,7 +2584,7 @@ public sealed partial class HexBoard3DView : Control
 
         Vector2 localOrigin = _cardOriginGlobal.Value - GlobalPosition;
         Vector2 mid = ((localOrigin + _mousePos) * 0.5f) + new Vector2(0.0f, -65.0f);
-        Color arcColor = AstralPalette.ForCardType(_selectedCard.CardType);
+        Color arcColor = AstralPalette.ForCardType(_selectedCard.Profile.CardType);
 
         const int segments = 24;
         var pts = new Vector2[segments + 1];
@@ -2658,21 +2636,19 @@ public sealed partial class HexBoard3DView : Control
 
         if (_pickedUpUnitId.HasValue)
         {
-            if (!_session.Battle.IsValidRepositionDestination(_pickedUpUnitId.Value, hex))
+            if (!_session.IsValidRepositionDestination(_pickedUpUnitId.Value, hex))
             {
                 return HexHighlightKind.None;
             }
 
-            return _session.Battle.Grid.IsOccupied(hex)
+            return _snapshot.Battlefield.UnitAt(hex) is not null
                 ? HexHighlightKind.RepositionSwap
                 : HexHighlightKind.Reposition;
         }
 
-        if (_commanderStepMode && commander is not null && _snapshot.CommanderStepAvailable)
+        if (_commanderStepMode && commander is not null && _snapshot.Commander.StepAvailable)
         {
-            return commander.Position.DistanceTo(hex) == 1 && !_session.Battle.Grid.IsOccupied(hex)
-                ? HexHighlightKind.CommanderStep
-                : HexHighlightKind.None;
+            return _session.CanMoveCommanderTo(hex) ? HexHighlightKind.CommanderStep : HexHighlightKind.None;
         }
 
         if (_selectedCard is null)
@@ -2680,18 +2656,18 @@ public sealed partial class HexBoard3DView : Control
             return HexHighlightKind.None;
         }
 
-        UnitSnapshot? occ = _snapshot.Units.FirstOrDefault(u => u.Position == hex);
-        return _selectedCard.TargetRule switch
+        UnitSnapshot? occ = _snapshot.Battlefield.UnitAt(hex);
+        return _selectedCard.Profile.TargetRule switch
         {
             CardTargetRule.DeployOrPromoteHex =>
-                occ is not null && occ.Faction == Faction.Player && occ.DefId == _selectedCard.DeployUnitDefId
+                occ is not null && occ.Faction == Faction.Player && occ.Profile.DefId == _selectedCard.Payload.DeployUnitDefId
                     ? HexHighlightKind.Promote
-                    : _session.Battle.IsValidPlayerDeployHex(hex)
+                    : _session.IsValidPlayerDeployHex(hex)
                         ? HexHighlightKind.ValidTarget
                         : HexHighlightKind.None,
 
             CardTargetRule.EmptyDeployHex =>
-                _session.Battle.IsValidPlayerDeployHex(hex) ? HexHighlightKind.ValidTarget : HexHighlightKind.None,
+                _session.IsValidPlayerDeployHex(hex) ? HexHighlightKind.ValidTarget : HexHighlightKind.None,
 
             CardTargetRule.AnyAlly =>
                 occ is not null && occ.Faction == Faction.Player ? HexHighlightKind.ValidTarget : HexHighlightKind.None,

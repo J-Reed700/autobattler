@@ -3,13 +3,6 @@
 # Size rules (FileLength, MethodLength, Complexity, ParameterCount) add | measure: the exact current
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
-ApplicationApi | AstralBreach.Application.Services.BattleSession | Battle -> AstralBreach.Domain.Battle.BattleAggregate
-ApplicationApi | AstralBreach.Application.Services.BattleSession | ModeController -> AstralBreach.Domain.Battle.Modes.IBattleModeController
-ApplicationApi | AstralBreach.Application.Services.BattleSession | ctor(5) -> AstralBreach.Domain.Battle.BattleAggregate
-ApplicationApi | AstralBreach.Application.Services.BattleSession | ctor(5) -> AstralBreach.Domain.Battle.Modes.IBattleModeController
-ApplicationApi | AstralBreach.Application.Services.BattleSession | ctor(5) -> AstralBreach.Domain.Combat.Policies.ITargetingPolicyResolver
-ApplicationApi | AstralBreach.Application.Services.BattleSetupConfig | RunDeckCards -> AstralBreach.Domain.Run.RunCardEntry
-ApplicationApi | AstralBreach.Application.Services.BattleSetupConfig | ctor(15) -> AstralBreach.Domain.Run.RunCardEntry
 ApplicationApi | AstralBreach.Application.Services.RunSession | BuyShopCard(1) -> AstralBreach.Domain.Run.RunOperationResult
 ApplicationApi | AstralBreach.Application.Services.RunSession | BuyShopItem(1) -> AstralBreach.Domain.Run.RunOperationResult
 ApplicationApi | AstralBreach.Application.Services.RunSession | BuyShopRelic(1) -> AstralBreach.Domain.Run.RunOperationResult
@@ -59,13 +52,11 @@ ApplicationApi | AstralBreach.Application.Snapshots.RunSnapshot | ctor(32) -> As
 ClientDependency | src/AstralBreach.Client/Diagnostics/MapRoutePlanner.cs | AstralBreach.Domain.Run
 ClientDependency | src/AstralBreach.Client/Diagnostics/MapWalker.cs | AstralBreach.Domain.Run
 ClientDependency | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralBreach.Domain.Meta
-ClientDependency | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | AstralBreach.Domain.Spatial
 ClientDependency | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | AstralBreach.Domain.Battle.Scaling
 ClientDependency | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | AstralBreach.Domain.Run
 ClientDependency | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | AstralBreach.Domain.Meta
 ClientDependency | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | AstralBreach.Domain.Run
 ClientDependency | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | AstralBreach.Domain.Run
-ClientDependency | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | AstralBreach.Domain.Battle
 ClientDependency | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | AstralBreach.Domain.Meta
 ClientDependency | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | AstralBreach.Domain.Run
 ClientDependency | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | AstralBreach.Domain.Meta
@@ -78,7 +69,7 @@ ClientDependency | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | AstralBrea
 ClientDependency | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | AstralBreach.Domain.Run
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
 Complexity | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.GetSnakeCaseName(1) | 21
-Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 31
+Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 30
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 23
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawUnitTelemetry(1) | 20
 Complexity | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ProcessVisualEvents(1) | 99
@@ -95,13 +86,13 @@ Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.St
 Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.StarChartCanvas.DrawMapNode(3) | 46
 Complexity | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.StarChartCanvas.DrawSectorRuler(2) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildOutcomeTokens(2) | 16
-Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 17
+Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ProcessCombatJuiceAndSfx(2) | 62
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RebuildTraitTracker(1) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 37
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 56
 Complexity | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.RecalculateTargets(0) | 33
-Complexity | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 61
+Complexity | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 60
 Complexity | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | CombatLogPanel.FormatEvent(4) | 31
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.BuildDeckCardTile(2) | 25
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.PopulateWardrobeTab(2) | 20
@@ -114,7 +105,7 @@ Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspe
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 42
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildCardOfferTile(3) | 20
-Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ComputeUnitSpawnStatsOverride(2) | 17
+Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ComputeUnitSpawnStatsOverride(2) | 16
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.DealDamage(6) | 40
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.KnockbackUnit(7) | 29
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 25
@@ -137,10 +128,10 @@ Complexity | src/AstralBreach.Domain/Run/RunAggregate.cs | RunAggregate.ResolveA
 Complexity | src/AstralBreach.Domain/Run/TopologicalIntegrityRule.cs | TopologicalIntegrityRule.Validate(2) | 25
 Complexity | src/AstralBreach.Domain/Spatial/AStarHexPathfinder.cs | AStarHexPathfinder.FindNextStep(4) | 17
 Complexity | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.LoadFromDirectory(1) | 70
-Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 27
+Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 26
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindTargetForCard(6) | 22
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.PlayPath(7) | 16
-Complexity | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.BossEncounterEndsInImmediateVictoryWhenObsidianWardenDiesWithMinionsRemaining(0) | 32
+Complexity | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.BossEncounterEndsInImmediateVictoryWhenObsidianWardenDiesWithMinionsRemaining(0) | 30
 Complexity | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | ActMapGeneratorTests.StructuralInvariantsHoldAcrossTwentyFiveSeeds(0) | 21
 Complexity | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.BuildProgressionProfileForAct(3) | 23
 Complexity | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunUnitsSuite(2) | 26
@@ -152,18 +143,18 @@ Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAugmentTarget(5) | 28
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseNoTargetOrder(6) | 17
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 18
-FileLength | src/AstralBreach.Application/Services/RunSession.cs | (file) | 445
+FileLength | src/AstralBreach.Application/Services/RunSession.cs | (file) | 442
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1176
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Presentation/SfxManager.cs | (file) | 1550
-FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2715
+FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2691
 FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 2005
 FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 583
 FileLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | (file) | 420
 FileLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | (file) | 862
-FileLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | (file) | 2667
-FileLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | (file) | 689
+FileLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | (file) | 2631
+FileLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | (file) | 653
 FileLength | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | (file) | 507
 FileLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | (file) | 757
 FileLength | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | (file) | 1690
@@ -175,23 +166,21 @@ FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 769
 FileLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | (file) | 1515
 FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1163
 FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 907
-FileLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | (file) | 1757
+FileLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | (file) | 1745
 FileLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | (file) | 428
 FileLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | (file) | 1115
 FileLength | src/AstralBreach.Domain/Run/RunAggregate.cs | (file) | 2597
 FileLength | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | (file) | 698
-FileLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | (file) | 1532
-FileLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | (file) | 444
-FileLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | (file) | 455
+FileLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | (file) | 1523
+FileLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | (file) | 433
+FileLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | (file) | 439
 FileLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | (file) | 497
 FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | (file) | 838
 FileLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | (file) | 1175
 FileLength | tests/AstralBreach.Domain.Tests/Run/ActMapGeneratorTests.cs | (file) | 456
 FileLength | tests/AstralBreach.Domain.Tests/Run/RunAggregateTests.cs | (file) | 1334
-FileLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | (file) | 1356
-FileLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | (file) | 1323
-MethodLength | src/AstralBreach.Application/Services/BattleFactory.cs | BattleFactory.CreateBattle(1) | 89
-MethodLength | src/AstralBreach.Application/Services/BattleSession.cs | BattleSession.GetSnapshot(0) | 124
+FileLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | (file) | 1348
+FileLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | (file) | 1297
 MethodLength | src/AstralBreach.Application/Services/RunSession.cs | RunSession.GetSnapshot(0) | 70
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
@@ -221,9 +210,9 @@ MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.B
 MethodLength | src/AstralBreach.Client/Presentation/SfxManager.cs | SfxManager.RenderMonoWav(2) | 43
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ApplyActTheme(1) | 74
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildAtmosphericBackdrop(0) | 93
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildHexBoardSlabs(0) | 52
+MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildHexBoardSlabs(0) | 49
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildPerimeterMonoliths(0) | 59
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 60
+MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 58
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.CreateBeveledHexPrismMesh(3) | 52
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawEnemyIntents(1) | 46
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 63
@@ -278,13 +267,11 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 59
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ProcessCombatJuiceAndSfx(2) | 253
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RebuildTraitTracker(1) | 101
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 152
+MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 151
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 374
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.UpdateMomentCallout(1) | 48
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.UpdateTacticalResourcePills(1) | 43
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen._Process(1) | 48
 MethodLength | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.RecalculateTargets(0) | 105
-MethodLength | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.SetHand(4) | 71
 MethodLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.BuildUiIfNeeded(0) | 225
 MethodLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 212
 MethodLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget._Process(1) | 45
@@ -349,14 +336,14 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketV
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildItemOfferTile(3) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildRelicOfferTile(3) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildUiIfNeeded(0) | 264
-MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.BeginClashPulse(1) | 45
+MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.BeginClashPulse(1) | 42
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ComputeUnitSpawnStatsOverride(2) | 57
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.DealDamage(6) | 109
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ForgeConstruct(4) | 52
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.KnockbackUnit(7) | 84
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.SpawnUnitInternal(6) | 41
 MethodLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 90
-MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.PlayCard(3) | 57
+MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.PlayCard(3) | 42
 MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveOrderCard(6) | 107
 MethodLength | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveUnitCard(5) | 56
 MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.ExecuteBasicAttack(3) | 43
@@ -377,7 +364,7 @@ MethodLength | src/AstralBreach.Domain/Content/BreachDepthModifiers.cs | BreachD
 MethodLength | src/AstralBreach.Domain/Run/ActDensityBudgetRule.cs | ActDensityBudgetRule.Validate(2) | 52
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignEncountersAndEvents(5) | 56
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignNodeTypes(2) | 71
-MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignSectorModifiers(3) | 61
+MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignSectorModifiers(3) | 60
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.CarveRandomWalkGraph(1) | 127
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RepairMinimumBudgets(3) | 50
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RollConstrainedNodeType(3) | 81
@@ -403,12 +390,12 @@ MethodLength | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | 
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 77
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 52
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 48
-MethodLength | tests/AstralBreach.Application.Tests/DeterminismAndModesTests.cs | DeterminismAndModesTests.RealtimeBlitzStartsInClashPulseRegeneratesEnergyAllowsMidCombatPlayAndAutoDraws(0) | 53
+MethodLength | tests/AstralBreach.Application.Tests/DeterminismAndModesTests.cs | DeterminismAndModesTests.RealtimeBlitzStartsInClashPulseRegeneratesEnergyAllowsMidCombatPlayAndAutoDraws(0) | 51
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.ActTransitionAndProceedToNextActPersistAcrossSaveAndReload(0) | 81
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 105
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AssertRunSnapshotsEquivalent(2) | 67
-MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.BreachDepthFiveScalesEnemyStatsAndAcceleratesWaveTimingInBattle(0) | 84
-MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.EquippedItemsOnCommanderAndUnitCardCarryStatsShieldAndManaIntoBattleSession(0) | 93
+MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.BreachDepthFiveScalesEnemyStatsAndAcceleratesWaveTimingInBattle(0) | 78
+MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.EquippedItemsOnCommanderAndUnitCardCarryStatsShieldAndManaIntoBattleSession(0) | 92
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindSeedForFullRun(3) | 60
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindTargetForCard(6) | 95
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FullRunNodeTransitionsAcrossBattleRewardForgeMarketAndShrine(0) | 62
@@ -417,15 +404,14 @@ MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTest
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.RunSessionVoidMarketCuratedExoticRerollAndRecencyPersistenceRoundTrip(0) | 64
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.SaveAndLoadRunRoundTripPreservesStateAndDeterministicBattleSeed(0) | 66
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.StartNewRunForBothCommandersInitializesStarterDeckRelicsAndMap(1) | 54
-MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.UpgradedAndEnchantedCardsCarryBonusesIntoBattle(0) | 97
+MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.UpgradedAndEnchantedCardsCarryBonusesIntoBattle(0) | 94
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.VoidMarketItemPurchaseAndSaveReloadPreservesItemStashCommanderItemsAndCardItems(0) | 73
-MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.BossEncounterEndsInImmediateVictoryWhenObsidianWardenDiesWithMinionsRemaining(0) | 156
-MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.FluxBatteryCapacitorSurgeFeedsManaToAdjacentAllies(0) | 57
-MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.VaelisBulwarkHardlightLinkAndShieldReflectSynergyChainTriggersOnAbilityCast(0) | 121
-MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.ChampionDeathFracturesCard(0) | 43
-MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.FullClashPulseFreezesBoardReturnsToCommandPhaseRefillsEnergyDrawsHandAndSpawnsPulseTwoReinforcements(0) | 62
-MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.UnitsDeployedInPreviousRoundLockPositionOnceClashPulseStarts(0) | 46
-MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.UnitsDeployedThisCommandPhaseCanBeMovedAndSwappedBeforeClashStarts(0) | 61
+MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.BossEncounterEndsInImmediateVictoryWhenObsidianWardenDiesWithMinionsRemaining(0) | 154
+MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.FluxBatteryCapacitorSurgeFeedsManaToAdjacentAllies(0) | 55
+MethodLength | tests/AstralBreach.Application.Tests/SynergyChainTests.cs | SynergyChainTests.VaelisBulwarkHardlightLinkAndShieldReflectSynergyChainTriggersOnAbilityCast(0) | 116
+MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.FullClashPulseFreezesBoardReturnsToCommandPhaseRefillsEnergyDrawsHandAndSpawnsPulseTwoReinforcements(0) | 60
+MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.UnitsDeployedInPreviousRoundLockPositionOnceClashPulseStarts(0) | 44
+MethodLength | tests/AstralBreach.Application.Tests/TacticalClashFlowTests.cs | TacticalClashFlowTests.UnitsDeployedThisCommandPhaseCanBeMovedAndSwappedBeforeClashStarts(0) | 59
 MethodLength | tests/AstralBreach.Domain.Tests/Combat/AbilityEffectTests.cs | AbilityEffectTests.ArmyBuffPromoteShieldStripCleanseAndKillRefundPrimitivesWorkDeterministically(0) | 70
 MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.DetonateBlightAllEnemiesDamagesAfflictedEnemiesAndHalvesStacks(0) | 44
 MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.DetonateBlightTargetConsumesStacksDealsScaledFluxAndSplashesHalfToAdjacentEnemies(0) | 42
@@ -471,12 +457,11 @@ MethodLength | tests/AstralBreach.Domain.Tests/Spatial/BattlefieldGridAndPathfin
 MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.BuildProgressionProfileForAct(3) | 69
 MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunCardsSuite(2) | 99
 MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunDraftsSuite(2) | 127
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunEncounterTrials(7) | 72
+MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunEncounterTrials(7) | 71
 MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunEncountersSuite(2) | 67
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunGauntletForCardAudit(7) | 67
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunUnitsSuite(2) | 168
-MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 96
-MethodLength | tools/AstralBreach.BalanceRunner/BattleTelemetryCollector.cs | BattleTelemetryCollector.OnEvent(1) | 44
+MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunGauntletForCardAudit(7) | 66
+MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.RunUnitsSuite(2) | 167
+MethodLength | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 93
 MethodLength | tools/AstralBreach.BalanceRunner/Program.cs | Program.TryParseArgs(3) | 132
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyAllyTarget(7) | 182
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseAnyEnemyTarget(7) | 108
@@ -487,15 +472,11 @@ MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleB
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ChooseUnitTarget(5) | 41
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 48
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.PlaySmartCommandPhase(3) | 52
-MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.RunBattle(2) | 64
+MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.RunBattle(2) | 50
 MethodLength | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.ScoreDashCandidate(4) | 45
-ParameterCount | src/AstralBreach.Application/Services/BattleSetupConfig.cs | BattleSetupConfig.ctor(primary) | 15
 ParameterCount | src/AstralBreach.Application/Services/RunSession.cs | RunSession.StartNewRun(8) | 8
-ParameterCount | src/AstralBreach.Application/Snapshots/BattleSnapshot.cs | BattleSnapshot.ctor(primary) | 33
-ParameterCount | src/AstralBreach.Application/Snapshots/CardSnapshot.cs | CardSnapshot.ctor(primary) | 20
 ParameterCount | src/AstralBreach.Application/Snapshots/RunCardSnapshot.cs | RunCardSnapshot.ctor(primary) | 13
 ParameterCount | src/AstralBreach.Application/Snapshots/RunSnapshot.cs | RunSnapshot.ctor(primary) | 32
-ParameterCount | src/AstralBreach.Application/Snapshots/UnitSnapshot.cs | UnitSnapshot.ctor(primary) | 26
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 ParameterCount | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.AddShaderVfx(9) | 9
@@ -553,7 +534,7 @@ ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuit
 ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.EncounterAggregateRow.ctor(primary) | 11
 ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.SimulateSingleDraftRun(11) | 11
 ParameterCount | tools/AstralBreach.BalanceRunner/BalanceSuites.cs | BalanceSuites.UnitTelemetryRow.ctor(primary) | 12
-ParameterCount | tools/AstralBreach.BalanceRunner/BattleRunRequest.cs | BattleRunRequest.ctor(primary) | 11
+ParameterCount | tools/AstralBreach.BalanceRunner/BattleRunRequest.cs | BattleRunRequest.ctor(primary) | 9
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.ShaderCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.TextureCache

@@ -1,22 +1,16 @@
-using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
+/// <summary>
+/// Everything a battle starts from: the fight and where the run stands, the commander and the deck and relics the
+/// player brings, the mode with its pulse length, and the seed every random roll in the battle derives from.
+/// </summary>
 public sealed record BattleSetupConfig(
-    EncounterDefId EncounterId,
-    UnitDefId CommanderUnitId,
-    int CommanderCurrentHp,
-    IReadOnlyList<CardDefId> DeckCardIds,
-    ulong Seed,
-    BattleModeKind Mode = BattleModeKind.TacticalClash,
-    IReadOnlyList<RelicDefId>? RelicIds = null,
-    int PulseDurationTicks = BattleAggregate.DefaultPulseDurationTicks,
-    IReadOnlyList<RunCardEntry>? RunDeckCards = null,
-    int? CommanderMaxHpOverride = null,
-    IReadOnlyList<ItemDefId>? CommanderEquippedItemIds = null,
-    int BreachDepth = 0,
-    int ActNumber = 1,
-    int FloorIndex = 0,
-    SectorModifier SectorModifier = SectorModifier.None);
+    BattleEncounterSetup Encounter,
+    BattleCommanderSetup Commander,
+    IReadOnlyList<BattleDeckCard> Deck,
+    IReadOnlyList<RelicDefId> RelicIds,
+    BattleModeKind Mode,
+    int PulseDurationTicks,
+    ulong Seed);

@@ -209,7 +209,7 @@ public sealed class EnchantmentAndOssuaryTests
         Assert.Contains(_recordedEvents.Events, e => e is AugmentAttachedEvent ae && ae.TargetUnitId == unit.Id && ae.AugmentId == PulseBarrierId);
 
         // Trigger PulseStarted -> attached Pulse Barrier augment executes and adds +12 shield.
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         Assert.Equal(30, unit.Shield);
     }
 
@@ -300,7 +300,7 @@ public sealed class EnchantmentAndOssuaryTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, detonateCard.Id, HexCoord.FromOffset(4, 2));
 
-        Assert.True(outcome.Success);
+        Assert.True(outcome.Succeeded);
         Assert.Equal(0, primary.Statuses.GetStacks(StatusType.Blight));
 
         // 5 stacks * Amount 6 = 30 Flux damage to primary; half (15) splashed to adjacent.
@@ -347,7 +347,7 @@ public sealed class EnchantmentAndOssuaryTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, plagueCard.Id, null);
 
-        Assert.True(outcome.Success);
+        Assert.True(outcome.Succeeded);
         Assert.Equal(160 - 20, enemyEven.CurrentHp);
         Assert.Equal(2, enemyEven.Statuses.GetStacks(StatusType.Blight));
 
@@ -413,7 +413,7 @@ public sealed class EnchantmentAndOssuaryTests
         // Deploy reforming Swarm ally.
         HexCoord allyHex = HexCoord.FromOffset(1, 3);
         CardPlayOutcome deployOutcome = cardPlay.PlayCard(battle, swarmCard.Id, allyHex);
-        Assert.True(deployOutcome.Success);
+        Assert.True(deployOutcome.Succeeded);
         Unit deployedAlly = battle.GetUnit(deployOutcome.AffectedUnitId!.Value)!;
         Assert.Contains(swarmCard, battle.Deck.DeployedPile);
 
@@ -421,7 +421,7 @@ public sealed class EnchantmentAndOssuaryTests
         HexCoord commanderHex = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         double energyBeforeReject = battle.Energy;
         CardPlayOutcome rejected = cardPlay.PlayCard(battle, sacrificeCard.Id, commanderHex);
-        Assert.False(rejected.Success);
+        Assert.False(rejected.Succeeded);
         Assert.Equal(energyBeforeReject, battle.Energy, precision: 6);
         Assert.True(battle.PlayerCommander.IsAlive);
         Assert.Contains(sacrificeCard, battle.Deck.Hand);
@@ -431,7 +431,7 @@ public sealed class EnchantmentAndOssuaryTests
         Unit highEnemy = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(6, 4))!.Value)!;
 
         CardPlayOutcome sacOutcome = cardPlay.PlayCard(battle, sacrificeCard.Id, allyHex);
-        Assert.True(sacOutcome.Success);
+        Assert.True(sacOutcome.Succeeded);
 
         // Ally died, removed from grid, UnitDiedEvent emitted, and Reforming card recycled to DiscardPile.
         Assert.False(deployedAlly.IsAlive);
@@ -474,7 +474,7 @@ public sealed class EnchantmentAndOssuaryTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome outcome = cardPlay.PlayCard(battle, boneTideCard.Id, clickedTargetHex);
 
-        Assert.True(outcome.Success);
+        Assert.True(outcome.Succeeded);
 
         List<Unit> summoned = battle.GetAliveUnits(Faction.Player)
             .Where(u => u.Definition.Id == SwarmDefId)

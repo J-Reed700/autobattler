@@ -15,6 +15,7 @@ public sealed class ActMapGenerator : IActMapGenerator
     public const int MidActVaultFloor = 6;
     public const int PreBossForgeFloor = 10;
     public const int BossFloor = 11;
+    public const int LateActFloor = 7; // Combats lean toward Elites from here, and these late Elites are Overclocked first, for tense path choices.
     public const int RandomWalkPathCount = 6;
     public const int MaxGenerationAttempts = 96;
 
@@ -481,7 +482,7 @@ public sealed class ActMapGenerator : IActMapGenerator
 
         var candidates = new List<WeightedCandidate>(6)
         {
-            new(MapNodeType.Skirmish, floor >= 7 ? 34.0 : 40.0)
+            new(MapNodeType.Skirmish, floor >= LateActFloor ? 34.0 : 40.0)
         };
 
         if (floor >= 3
@@ -489,7 +490,7 @@ public sealed class ActMapGenerator : IActMapGenerator
             && !HasParentOfType(node, MapNodeType.Elite)
             && !ViolatesSiblingDiversity(node, MapNodeType.Elite))
         {
-            double eliteWeight = floor >= 7 ? 24.0 : 18.0;
+            double eliteWeight = floor >= LateActFloor ? 24.0 : 18.0;
             candidates.Add(new WeightedCandidate(MapNodeType.Elite, eliteWeight));
         }
 
@@ -714,9 +715,8 @@ public sealed class ActMapGenerator : IActMapGenerator
         if (elites.Count > 0)
         {
             int targetApexCount = actNumber >= 3 && elites.Count >= 3 ? 2 : 1;
-            // Prioritize late-act elites (floors 7..9) for high-tension pathing dilemmas.
-            var lateElites = elites.Where(static e => e.Floor >= 7).ToList();
-            var earlyElites = elites.Where(static e => e.Floor < 7).ToList();
+            var lateElites = elites.Where(static e => e.Floor >= LateActFloor).ToList();
+            var earlyElites = elites.Where(static e => e.Floor < LateActFloor).ToList();
             rng.Shuffle(lateElites);
             rng.Shuffle(earlyElites);
 

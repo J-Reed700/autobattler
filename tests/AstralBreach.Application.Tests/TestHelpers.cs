@@ -53,25 +53,41 @@ internal static class TestHelpers
         new("card_phase_step")
     ];
 
-    public static BattleSession CreateVaelisSession(
-        JsonContentCatalog catalog,
-        EncounterDefId encounterId,
-        IReadOnlyList<CardDefId>? deckCardIds = null,
-        ulong seed = 12345UL,
-        BattleModeKind mode = BattleModeKind.TacticalClash,
-        int commanderStartingHp = 80,
-        IReadOnlyList<RelicDefId>? relicIds = null)
-    {
-        var factory = new BattleFactory(catalog);
-        var config = new BattleSetupConfig(
-            EncounterId: encounterId,
-            CommanderUnitId: CommanderVaelisId,
-            CommanderCurrentHp: commanderStartingHp,
-            DeckCardIds: deckCardIds ?? BuildVaelisStarterDeck(),
-            Seed: seed,
-            Mode: mode,
-            RelicIds: relicIds);
+    public static BattleSession CreateBattle(JsonContentCatalog catalog, BattleSetupConfig setup) =>
+        new BattleFactory(catalog).CreateBattle(setup);
 
-        return factory.CreateBattle(config);
-    }
+    /// <summary>
+    /// The battle most tests start from: Vaelis at 80 HP with the starter deck, in a <see cref="StandardSetup"/> for
+    /// <paramref name="encounterId"/> with seed 12345. A test states what it changes with <c>with</c> or
+    /// <see cref="WithDeck"/>.
+    /// </summary>
+    public static BattleSetupConfig VaelisSetup(EncounterDefId encounterId) =>
+        StandardSetup(encounterId, CommanderVaelisId, commanderHp: 80, BuildVaelisStarterDeck(), seed: 12345UL);
+
+    /// <summary><paramref name="setup"/> with an unmodified deck of <paramref name="cardIds"/> in that order.</summary>
+    public static BattleSetupConfig WithDeck(this BattleSetupConfig setup, IEnumerable<CardDefId> cardIds) =>
+        setup with { Deck = cardIds.Select(BattleDeckCard.Unmodified).ToList() };
+
+    /// <summary>
+    /// A Tactical Clash battle at standard pace, fought where a run starts, with an unmodified deck, no relics and a
+    /// commander that carries no items and keeps its unit's Max HP.
+    /// </summary>
+    public static BattleSetupConfig StandardSetup(
+        EncounterDefId encounterId,
+        UnitDefId commanderUnitId,
+        int commanderHp,
+        IEnumerable<CardDefId> deckCardIds,
+        ulong seed) =>
+        new(
+            Encounter: FirstFloorOfActOne(encounterId),
+            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, MaxHpOverride: null, EquippedItemIds: []),
+            Deck: deckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
+            RelicIds: [],
+            Mode: BattleModeKind.TacticalClash,
+            PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+            Seed: seed);
+
+    /// <summary><paramref name="encounterId"/> fought where a run starts: act 1, floor 0, Breach Depth 0, no sector modifier.</summary>
+    public static BattleEncounterSetup FirstFloorOfActOne(EncounterDefId encounterId) =>
+        new(encounterId, ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None);
 }
