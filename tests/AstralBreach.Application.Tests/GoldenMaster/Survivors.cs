@@ -10,7 +10,7 @@ internal sealed record Survivors(int Player, int Enemy)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         return new Survivors(
-            snapshot.Units.Count(u => u.Faction == Faction.Player),
-            snapshot.Units.Count(u => u.Faction == Faction.Enemy));
+            snapshot.Battlefield.Units.Count(u => u.Faction == Faction.Player),
+            snapshot.Battlefield.Units.Count(u => u.Faction == Faction.Enemy));
     }
 }

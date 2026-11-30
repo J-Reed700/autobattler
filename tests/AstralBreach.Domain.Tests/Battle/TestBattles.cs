@@ -1,0 +1,69 @@
+using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Spatial;
+
+namespace AstralBreach.Domain.Tests.Battle;
+
+/// <summary>Battles of a test commander against one test enemy, built from hand-made definitions instead of game data.</summary>
+internal static class TestBattles
+{
+    private static readonly UnitDefId CommanderId = new("unit_test_commander");
+    private static readonly UnitDefId EnemyId = new("unit_test_enemy");
+
+    /// <summary>A battle against one enemy of an encounter of <paramref name="tier"/>, with <paramref name="deck"/> to draw from.</summary>
+    public static BattleAggregate AgainstOneEnemy(EncounterTier tier, IEnumerable<CardInstance> deck, int breachDepth = 0)
+    {
+        var rng = new DeterministicRng(7UL);
+        var units = new Dictionary<UnitDefId, UnitDefinition>
+        {
+            [CommanderId] = Definition(CommanderId, UnitClass.Commander),
+            [EnemyId] = Definition(EnemyId, UnitClass.Champion)
+        };
+        var encounter = new EncounterDefinition(
+            new EncounterDefId("enc_test"),
+            "Test Encounter",
+            IsBossEncounter: false,
+            [new EnemySpawnSpec(EnemyId, 5, 2)],
+            tier);
+
+        return new BattleAggregate(
+            new BattlefieldGrid(),
+            new DeckAggregate(deck, rng),
+            new SynchronousDomainEventBus(),
+            rng,
+            new AbilityEffectRegistry(),
+            [],
+            units,
+            new Dictionary<AugmentDefId, TriggerDefinition>(),
+            encounter,
+            units[CommanderId],
+            commanderStartingHp: 100,
+            breachDepth: breachDepth);
+    }
+
+    private static UnitDefinition Definition(UnitDefId id, UnitClass unitClass) =>
+        new(
+            id,
+            id.Value,
+            unitClass,
+            MovementArchetype.Vanguard,
+            TargetingPriority.Nearest,
+            new UnitStats(
+                MaxHp: 100,
+                Attack: 10,
+                Flux: 10,
+                Haste: 1.0,
+                Armor: 0,
+                MaxMana: 100,
+                ManaRegen: 5.0,
+                CritChance: 0.0,
+                CritMultiplier: 1.5,
+                Leech: 0.0,
+                Range: 1,
+                MoveTicks: 10),
+            Reforming: false);
+}

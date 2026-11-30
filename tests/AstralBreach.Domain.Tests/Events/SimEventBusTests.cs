@@ -169,28 +169,4 @@ public sealed class SimEventBusTests
 
         Assert.Equal(budget, recorded.Events.Count);
     }
-
-    [Fact]
-    public void DrainPendingVisualEventsReturnsEachFlushedEventOnce()
-    {
-        var bus = new SynchronousDomainEventBus();
-
-        bus.Publish(new PulseStartedEvent(0, 1));
-        bus.Publish(new ShieldGainedEvent(1, null, new UnitId(1), 15));
-        bus.Flush();
-
-        IReadOnlyList<IDomainEvent> firstDrain = bus.DrainPendingVisualEvents();
-        Assert.Equal(2, firstDrain.Count);
-        Assert.IsType<PulseStartedEvent>(firstDrain[0]);
-        Assert.IsType<ShieldGainedEvent>(firstDrain[1]);
-
-        Assert.Empty(bus.DrainPendingVisualEvents());
-
-        bus.Publish(new PulseEndedEvent(20, 1));
-        bus.Flush();
-
-        IReadOnlyList<IDomainEvent> secondDrain = bus.DrainPendingVisualEvents();
-        IDomainEvent single = Assert.Single(secondDrain);
-        Assert.IsType<PulseEndedEvent>(single);
-    }
 }

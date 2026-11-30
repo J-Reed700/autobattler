@@ -26,20 +26,15 @@ public sealed class SynergyChainTests
         // Use 60-tick pulses in Skirmish so Pulse 1 establishes frontline engagement before Bulwark's
         // first cast, and Pulse 2 attaches Shield Reflect while Vaelis stands adjacent to Bulwark.
         var factory = new BattleFactory(catalog);
-        var session = factory.CreateBattle(new BattleSetupConfig(
-            EncounterId: TestHelpers.SkirmishEncounterId,
-            CommanderUnitId: TestHelpers.CommanderVaelisId,
-            CommanderCurrentHp: 80,
-            DeckCardIds: deck,
-            Seed: 2026UL,
-            Mode: BattleModeKind.TacticalClash,
-            PulseDurationTicks: 60));
+        var session = factory.CreateBattle(
+            TestHelpers.StandardSetup(TestHelpers.SkirmishEncounterId, TestHelpers.CommanderVaelisId, commanderHp: 80, deck, seed: 2026UL)
+                with { PulseDurationTicks = 60 });
 
         // Pulse 1 Command Phase (3 Energy): deploy Aegis Bulwark (2) at (2,2), attach Hardlight Link (1),
         // and step Vaelis to (1,2).
         BattleSnapshot snap1 = session.GetSnapshot();
-        CardSnapshot bulwarkCard = snap1.Hand.First(c => c.DefId == new CardDefId("card_aegis_bulwark"));
-        CardSnapshot hardlightLinkCard = snap1.Hand.First(c => c.DefId == new CardDefId("card_hardlight_link"));
+        CardSnapshot bulwarkCard = snap1.Deck.Hand.First(c => c.DefId == new CardDefId("card_aegis_bulwark"));
+        CardSnapshot hardlightLinkCard = snap1.Deck.Hand.First(c => c.DefId == new CardDefId("card_hardlight_link"));
 
         HexCoord bulwarkDeployHex = HexCoord.FromOffset(2, 2);
         CommandResult deployResult = session.Execute(new PlayCardCommand(bulwarkCard.InstanceId, bulwarkDeployHex));
@@ -55,27 +50,27 @@ public sealed class SynergyChainTests
         // Pulse 2 Command Phase (3 Energy): attach Shield Reflect (2) to Bulwark and Phase Step (1) Vaelis
         // adjacent to Bulwark if not already adjacent.
         BattleSnapshot snap2 = session.GetSnapshot();
-        Assert.Equal(BattlePhase.Command, snap2.Phase);
-        UnitSnapshot bulwarkAfterPulse1 = Assert.Single(snap2.Units, u => u.Id == bulwarkId);
+        Assert.Equal(BattlePhase.Command, snap2.Flow.Phase);
+        UnitSnapshot bulwarkAfterPulse1 = Assert.Single(snap2.Battlefield.Units, u => u.Id == bulwarkId);
 
-        CardSnapshot shieldReflectCard = snap2.Hand.First(c => c.DefId == new CardDefId("card_shield_reflect"));
+        CardSnapshot shieldReflectCard = snap2.Deck.Hand.First(c => c.DefId == new CardDefId("card_shield_reflect"));
         Assert.True(
             session.Execute(new PlayCardCommand(shieldReflectCard.InstanceId, bulwarkAfterPulse1.Position)).Succeeded);
 
-        UnitSnapshot vaelis = Assert.Single(snap2.Units, u => u.DefId == TestHelpers.CommanderVaelisId);
+        UnitSnapshot vaelis = Assert.Single(snap2.Battlefield.Units, u => u.Profile.DefId == TestHelpers.CommanderVaelisId);
         if (vaelis.Position.DistanceTo(bulwarkAfterPulse1.Position) != 1)
         {
-            List<UnitSnapshot> enemies = snap2.Units.Where(u => u.Faction == Faction.Enemy).ToList();
-            HexCoord? openAdjacent = session.Battle.Grid
-                .GetValidNeighbors(bulwarkAfterPulse1.Position)
-                .Where(h => !session.Battle.Grid.IsOccupied(h))
+            List<UnitSnapshot> enemies = snap2.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
+            HexCoord? openAdjacent = bulwarkAfterPulse1.Position.GetNeighbors()
+                .Where(session.Board.IsInBounds)
+                .Where(h => snap2.Battlefield.UnitAt(h) is null)
                 .OrderBy(h => enemies.Min(e => h.DistanceTo(e.Position)))
                 .Cast<HexCoord?>()
                 .FirstOrDefault();
 
             if (openAdjacent.HasValue)
             {
-                CardSnapshot phaseStepCard = snap2.Hand.First(c => c.DefId == new CardDefId("card_phase_step"));
+                CardSnapshot phaseStepCard = snap2.Deck.Hand.First(c => c.DefId == new CardDefId("card_phase_step"));
                 Assert.True(session.Execute(new PlayCardCommand(phaseStepCard.InstanceId, openAdjacent.Value)).Succeeded);
             }
         }
@@ -85,7 +80,7 @@ public sealed class SynergyChainTests
         bool chainObserved = false;
         for (int pulse = 0; pulse < 3 && !chainObserved; pulse++)
         {
-            if (session.GetSnapshot().Phase == BattlePhase.Command)
+            if (session.GetSnapshot().Flow.Phase == BattlePhase.Command)
             {
                 Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
             }
@@ -126,7 +121,7 @@ public sealed class SynergyChainTests
                     break;
                 }
 
-                if (session.GetSnapshot().Phase != BattlePhase.ClashPulse)
+                if (session.GetSnapshot().Flow.Phase != BattlePhase.ClashPulse)
                 {
                     break;
                 }
@@ -142,29 +137,28 @@ public sealed class SynergyChainTests
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         var deck = Enumerable.Repeat(new CardDefId("card_stasis_bolt"), 8).ToList();
 
-        BattleSession session = TestHelpers.CreateVaelisSession(
+        BattleSession session = TestHelpers.CreateBattle(
             catalog,
-            TestHelpers.SkirmishEncounterId,
-            deckCardIds: deck);
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck));
 
         BattleSnapshot before = session.GetSnapshot();
-        CardSnapshot stasisCard = before.Hand[0];
-        UnitSnapshot targetEnemy = before.Units.First(u => u.Faction == Faction.Enemy);
+        CardSnapshot stasisCard = before.Deck.Hand[0];
+        UnitSnapshot targetEnemy = before.Battlefield.Units.First(u => u.Faction == Faction.Enemy);
         _ = session.DrainVisualEvents();
 
-        int expectedDamage = 24 + (int)Math.Round(session.Battle.PlayerCommander.EffectiveFlux * 0.6);
+        int expectedDamage = 24 + (int)Math.Round(before.Battlefield.Units.Single(u => u.Profile.UnitClass == UnitClass.Commander).Stats.Flux * 0.6);
 
         CommandResult result = session.Execute(new PlayCardCommand(stasisCard.InstanceId, targetEnemy.Position));
         Assert.True(result.Succeeded);
         Assert.Equal(targetEnemy.Id, result.AffectedUnitId);
 
         BattleSnapshot afterCast = session.GetSnapshot();
-        UnitSnapshot frozenEnemy = Assert.Single(afterCast.Units, u => u.Id == targetEnemy.Id);
-        Assert.True(frozenEnemy.IsFrozen);
-        Assert.Equal(targetEnemy.CurrentHp - expectedDamage, frozenEnemy.CurrentHp);
+        UnitSnapshot frozenEnemy = Assert.Single(afterCast.Battlefield.Units, u => u.Id == targetEnemy.Id);
+        Assert.True(frozenEnemy.Condition.IsFrozen);
+        Assert.Equal(targetEnemy.Condition.CurrentHp - expectedDamage, frozenEnemy.Condition.CurrentHp);
         // Stasis Bolt now costs 1 Energy and cycles by drawing 1 card.
-        Assert.Equal(before.Energy - 1.0, afterCast.Energy, precision: 6);
-        Assert.Equal(before.Hand.Count, afterCast.Hand.Count);
+        Assert.Equal(before.Resources.Energy - 1.0, afterCast.Resources.Energy, precision: 6);
+        Assert.Equal(before.Deck.Hand.Count, afterCast.Deck.Hand.Count);
 
         IReadOnlyList<IDomainEvent> events = session.DrainVisualEvents();
         StatusAppliedEvent statusEvent = Assert.Single(events.OfType<StatusAppliedEvent>());
@@ -176,8 +170,8 @@ public sealed class SynergyChainTests
         Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
         Assert.True(session.Execute(new AdvanceTicksCommand(10)).Succeeded);
 
-        UnitSnapshot afterTicks = Assert.Single(session.GetSnapshot().Units, u => u.Id == targetEnemy.Id);
-        Assert.True(afterTicks.IsFrozen);
+        UnitSnapshot afterTicks = Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == targetEnemy.Id);
+        Assert.True(afterTicks.Condition.IsFrozen);
         Assert.Equal(targetEnemy.Position, afterTicks.Position);
     }
 
@@ -187,15 +181,14 @@ public sealed class SynergyChainTests
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         var deck = Enumerable.Repeat(new CardDefId("card_phase_step"), 6).ToList();
 
-        BattleSession session = TestHelpers.CreateVaelisSession(
+        BattleSession session = TestHelpers.CreateBattle(
             catalog,
-            TestHelpers.SkirmishEncounterId,
-            deckCardIds: deck);
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck));
 
         BattleSnapshot before = session.GetSnapshot();
-        CardSnapshot phaseStepCard = before.Hand[0];
-        UnitSnapshot commanderBefore = Assert.Single(before.Units, u => u.DefId == TestHelpers.CommanderVaelisId);
-        UnitSnapshot occupiedEnemy = before.Units.First(u => u.Faction == Faction.Enemy);
+        CardSnapshot phaseStepCard = before.Deck.Hand[0];
+        UnitSnapshot commanderBefore = Assert.Single(before.Battlefield.Units, u => u.Profile.DefId == TestHelpers.CommanderVaelisId);
+        UnitSnapshot occupiedEnemy = before.Battlefield.Units.First(u => u.Faction == Faction.Enemy);
 
         // Cannot blink onto an occupied hex.
         Assert.False(session.Execute(new PlayCardCommand(phaseStepCard.InstanceId, occupiedEnemy.Position)).Succeeded);
@@ -209,8 +202,8 @@ public sealed class SynergyChainTests
         Assert.True(result.Succeeded);
 
         UnitSnapshot commanderAfter = Assert.Single(
-            session.GetSnapshot().Units,
-            u => u.DefId == TestHelpers.CommanderVaelisId);
+            session.GetSnapshot().Battlefield.Units,
+            u => u.Profile.DefId == TestHelpers.CommanderVaelisId);
         Assert.Equal(destination, commanderAfter.Position);
 
         UnitBlinkedEvent blinkEvent = Assert.Single(session.DrainVisualEvents().OfType<UnitBlinkedEvent>());
@@ -237,12 +230,10 @@ public sealed class SynergyChainTests
             new("card_orbital_lance")
         };
 
-        BattleSession session = TestHelpers.CreateVaelisSession(
+        BattleSession session = TestHelpers.CreateBattle(
             catalog,
-            TestHelpers.BossEncounterId,
-            deckCardIds: deck,
-            seed: 101UL,
-            relicIds: [new("vanguard_core"), new("astral_capacitor"), new("void_reaper")]);
+            TestHelpers.VaelisSetup(TestHelpers.BossEncounterId).WithDeck(deck)
+                with { Seed = 101UL, RelicIds = [new("vanguard_core"), new("astral_capacitor"), new("void_reaper")] });
 
         var bossDefId = new UnitDefId("obsidian_warden");
         var bulwarkDefId = new UnitDefId("aegis_bulwark");
@@ -259,21 +250,21 @@ public sealed class SynergyChainTests
         for (int pulse = 0; pulse < 12; pulse++)
         {
             BattleSnapshot snap = session.GetSnapshot();
-            if (snap.Outcome != BattleOutcome.InProgress)
+            if (snap.Flow.Outcome != BattleOutcome.InProgress)
             {
                 break;
             }
 
-            if (snap.Phase == BattlePhase.Command)
+            if (snap.Flow.Phase == BattlePhase.Command)
             {
                 // 1. Deploy/promote Bulwark so one guards Vaelis against Void Assassin and frontline holds.
-                CardSnapshot? bulwarkCard = snap.Hand.FirstOrDefault(c => c.DeployUnitDefId == bulwarkDefId);
-                if (bulwarkCard is not null && snap.Energy >= bulwarkCard.EffectiveCost)
+                CardSnapshot? bulwarkCard = snap.Deck.Hand.FirstOrDefault(c => c.Payload.DeployUnitDefId == bulwarkDefId);
+                if (bulwarkCard is not null && bulwarkCard.Cost.HasEnoughEnergy)
                 {
-                    List<UnitSnapshot> bulwarks = snap.Units
-                        .Where(u => u.Faction == Faction.Player && u.DefId == bulwarkDefId)
+                    List<UnitSnapshot> bulwarks = snap.Battlefield.Units
+                        .Where(u => u.Faction == Faction.Player && u.Profile.DefId == bulwarkDefId)
                         .ToList();
-                    UnitSnapshot vaelisNow = snap.Units.First(u => u.DefId == TestHelpers.CommanderVaelisId);
+                    UnitSnapshot vaelisNow = snap.Battlefield.Units.First(u => u.Profile.DefId == TestHelpers.CommanderVaelisId);
 
                     if (bulwarks.Count == 0)
                     {
@@ -281,8 +272,8 @@ public sealed class SynergyChainTests
                     }
                     else if (bulwarks.Count == 1)
                     {
-                        HexCoord? guardHex = session.Battle.Grid.GetValidNeighbors(vaelisNow.Position)
-                            .Where(h => !session.Battle.Grid.IsOccupied(h) && session.Battle.IsValidPlayerDeployHex(h))
+                        HexCoord? guardHex = vaelisNow.Position.GetNeighbors()
+                            .Where(session.IsValidPlayerDeployHex)
                             .Cast<HexCoord?>()
                             .FirstOrDefault();
                         if (guardHex.HasValue)
@@ -302,13 +293,13 @@ public sealed class SynergyChainTests
 
                 // 2. Deploy Pylon or Flux Battery adjacent to Vaelis.
                 snap = session.GetSnapshot();
-                CardSnapshot? supportCard = snap.Hand.FirstOrDefault(
-                    c => c.DeployUnitDefId == pylonDefId || c.DeployUnitDefId == batteryDefId);
-                if (supportCard is not null && snap.Energy >= supportCard.EffectiveCost)
+                CardSnapshot? supportCard = snap.Deck.Hand.FirstOrDefault(
+                    c => c.Payload.DeployUnitDefId == pylonDefId || c.Payload.DeployUnitDefId == batteryDefId);
+                if (supportCard is not null && supportCard.Cost.HasEnoughEnergy)
                 {
-                    HexCoord vaelisPos = snap.Units.First(u => u.DefId == TestHelpers.CommanderVaelisId).Position;
-                    HexCoord? openAdj = session.Battle.Grid.GetValidNeighbors(vaelisPos)
-                        .Where(h => !session.Battle.Grid.IsOccupied(h) && session.Battle.IsValidPlayerDeployHex(h))
+                    HexCoord vaelisPos = snap.Battlefield.Units.First(u => u.Profile.DefId == TestHelpers.CommanderVaelisId).Position;
+                    HexCoord? openAdj = vaelisPos.GetNeighbors()
+                        .Where(session.IsValidPlayerDeployHex)
                         .Cast<HexCoord?>()
                         .FirstOrDefault();
                     if (openAdj.HasValue)
@@ -319,42 +310,42 @@ public sealed class SynergyChainTests
 
                 // 3. Shield Vaelis with Aegis Dome if hurt; siphon Boss mana if available.
                 snap = session.GetSnapshot();
-                UnitSnapshot vaelis = snap.Units.First(u => u.DefId == TestHelpers.CommanderVaelisId);
-                if (vaelis.CurrentHp < 65)
+                UnitSnapshot vaelis = snap.Battlefield.Units.First(u => u.Profile.DefId == TestHelpers.CommanderVaelisId);
+                if (vaelis.Condition.CurrentHp < 65)
                 {
-                    CardSnapshot? dome = snap.Hand.FirstOrDefault(c => c.DefId == domeDefId);
-                    if (dome is not null && snap.Energy >= dome.EffectiveCost)
+                    CardSnapshot? dome = snap.Deck.Hand.FirstOrDefault(c => c.DefId == domeDefId);
+                    if (dome is not null && dome.Cost.HasEnoughEnergy)
                     {
                         session.Execute(new PlayCardCommand(dome.InstanceId, vaelis.Position));
                     }
                 }
 
                 snap = session.GetSnapshot();
-                UnitSnapshot? boss = snap.Units.FirstOrDefault(u => u.DefId == bossDefId);
-                CardSnapshot? siphon = snap.Hand.FirstOrDefault(c => c.DefId == siphonDefId);
-                if (boss is not null && siphon is not null && snap.Energy >= siphon.EffectiveCost)
+                UnitSnapshot? boss = snap.Battlefield.Units.FirstOrDefault(u => u.Profile.DefId == bossDefId);
+                CardSnapshot? siphon = snap.Deck.Hand.FirstOrDefault(c => c.DefId == siphonDefId);
+                if (boss is not null && siphon is not null && siphon.Cost.HasEnoughEnergy)
                 {
                     session.Execute(new PlayCardCommand(siphon.InstanceId, boss.Position));
                 }
 
                 // 4. Fire Orbital Lance / Stasis Bolt directly at Obsidian Warden.
                 snap = session.GetSnapshot();
-                boss = snap.Units.FirstOrDefault(u => u.DefId == bossDefId);
-                CardSnapshot? lance = snap.Hand.FirstOrDefault(c => c.DefId == lanceDefId);
-                if (boss is not null && lance is not null && snap.Energy >= lance.EffectiveCost)
+                boss = snap.Battlefield.Units.FirstOrDefault(u => u.Profile.DefId == bossDefId);
+                CardSnapshot? lance = snap.Deck.Hand.FirstOrDefault(c => c.DefId == lanceDefId);
+                if (boss is not null && lance is not null && lance.Cost.HasEnoughEnergy)
                 {
                     session.Execute(new PlayCardCommand(lance.InstanceId, boss.Position));
                 }
                 else
                 {
-                    CardSnapshot? stasis = snap.Hand.FirstOrDefault(c => c.DefId == stasisDefId);
-                    if (boss is not null && stasis is not null && snap.Energy >= stasis.EffectiveCost)
+                    CardSnapshot? stasis = snap.Deck.Hand.FirstOrDefault(c => c.DefId == stasisDefId);
+                    if (boss is not null && stasis is not null && stasis.Cost.HasEnoughEnergy)
                     {
                         session.Execute(new PlayCardCommand(stasis.InstanceId, boss.Position));
                     }
                 }
 
-                if (session.GetSnapshot().Outcome != BattleOutcome.InProgress)
+                if (session.GetSnapshot().Flow.Outcome != BattleOutcome.InProgress)
                 {
                     break;
                 }
@@ -365,8 +356,8 @@ public sealed class SynergyChainTests
             for (int tick = 0; tick < BattleAggregate.DefaultPulseDurationTicks; tick++)
             {
                 session.Execute(new AdvanceTicksCommand(1));
-                if (session.GetSnapshot().Outcome != BattleOutcome.InProgress ||
-                    session.GetSnapshot().Phase != BattlePhase.ClashPulse)
+                if (session.GetSnapshot().Flow.Outcome != BattleOutcome.InProgress ||
+                    session.GetSnapshot().Flow.Phase != BattlePhase.ClashPulse)
                 {
                     break;
                 }
@@ -374,10 +365,10 @@ public sealed class SynergyChainTests
         }
 
         BattleSnapshot finalSnap = session.GetSnapshot();
-        Assert.Equal(BattleOutcome.Victory, finalSnap.Outcome);
-        Assert.Equal(BattlePhase.Ended, finalSnap.Phase);
-        Assert.DoesNotContain(finalSnap.Units, u => u.DefId == bossDefId);
-        Assert.Contains(finalSnap.Units, u => u.Faction == Faction.Enemy);
+        Assert.Equal(BattleOutcome.Victory, finalSnap.Flow.Outcome);
+        Assert.Equal(BattlePhase.Ended, finalSnap.Flow.Phase);
+        Assert.DoesNotContain(finalSnap.Battlefield.Units, u => u.Profile.DefId == bossDefId);
+        Assert.Contains(finalSnap.Battlefield.Units, u => u.Faction == Faction.Enemy);
     }
 
     [Fact]
@@ -393,15 +384,13 @@ public sealed class SynergyChainTests
             new("card_hardlight_pylon")
         };
 
-        BattleSession session = TestHelpers.CreateVaelisSession(
+        BattleSession session = TestHelpers.CreateBattle(
             catalog,
-            TestHelpers.SkirmishEncounterId,
-            deckCardIds: deck,
-            seed: 404UL);
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 404UL });
 
         BattleSnapshot snap = session.GetSnapshot();
-        CardSnapshot batteryCard = snap.Hand.First(c => c.DefId == new CardDefId("card_flux_battery"));
-        CardSnapshot railCard = snap.Hand.First(c => c.DefId == new CardDefId("card_railgunner"));
+        CardSnapshot batteryCard = snap.Deck.Hand.First(c => c.DefId == new CardDefId("card_flux_battery"));
+        CardSnapshot railCard = snap.Deck.Hand.First(c => c.DefId == new CardDefId("card_railgunner"));
 
         // Deploy Flux Battery at (2, 2) and Railgunner adjacent at (1, 2) so Railgunner stays adjacent as it advances.
         CommandResult batRes = session.Execute(new PlayCardCommand(batteryCard.InstanceId, HexCoord.FromOffset(2, 2)));
@@ -417,7 +406,7 @@ public sealed class SynergyChainTests
         bool manaFedToRailgunner = false;
         for (int pulse = 0; pulse < 2 && !manaFedToRailgunner; pulse++)
         {
-            if (session.GetSnapshot().Phase == BattlePhase.Command)
+            if (session.GetSnapshot().Flow.Phase == BattlePhase.Command)
             {
                 Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
             }
@@ -432,7 +421,7 @@ public sealed class SynergyChainTests
                     break;
                 }
 
-                if (session.GetSnapshot().Phase != BattlePhase.ClashPulse)
+                if (session.GetSnapshot().Flow.Phase != BattlePhase.ClashPulse)
                 {
                     break;
                 }

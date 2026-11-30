@@ -18,15 +18,17 @@ public sealed class EnergyGrantingCardTests
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         IReadOnlyList<CardDefId> deck = Enumerable.Repeat(new CardDefId(cardId), DeckCopies).ToList();
-        BattleSession session = TestHelpers.CreateVaelisSession(catalog, TestHelpers.SkirmishEncounterId, deck);
+        BattleSession session = TestHelpers.CreateBattle(
+            catalog,
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck));
 
         BattleSnapshot before = session.GetSnapshot();
-        CardSnapshot card = before.Hand.First(c => c.DefId.Value == cardId);
-        Assert.Equal(0, card.EffectiveCost);
+        CardSnapshot card = before.Deck.Hand.First(c => c.DefId.Value == cardId);
+        Assert.Equal(0, card.Cost.EffectiveCost);
 
         CommandResult result = session.Execute(new PlayCardCommand(card.InstanceId, null));
 
-        Assert.True(result.Succeeded, result.Error);
-        Assert.Equal(before.Energy + 1, session.GetSnapshot().Energy, Precision);
+        Assert.True(result.Succeeded, result.Error.ToString());
+        Assert.Equal(before.Resources.Energy + 1, session.GetSnapshot().Resources.Energy, Precision);
     }
 }

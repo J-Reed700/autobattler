@@ -64,7 +64,7 @@ public sealed partial class CombatLogPanel : PanelContainer
         _killingBlowSummary = null;
 
         IndexUnits(initialSnapshot);
-        AppendRaw($"[color={HexBrass}]── BATTLE ENGAGED · WAVE {initialSnapshot.CurrentWave}/{initialSnapshot.TotalWaves} ──[/color]", isCommanderFocus: true);
+        AppendRaw($"[color={HexBrass}]── BATTLE ENGAGED · WAVE {initialSnapshot.Forecast.CurrentWave}/{initialSnapshot.Forecast.TotalWaves} ──[/color]", isCommanderFocus: true);
         RefreshDisplay();
     }
 
@@ -121,10 +121,10 @@ public sealed partial class CombatLogPanel : PanelContainer
 
     private void IndexUnits(BattleSnapshot snap)
     {
-        for (int i = 0; i < snap.Units.Count; i++)
+        for (int i = 0; i < snap.Battlefield.Units.Count; i++)
         {
-            UnitSnapshot u = snap.Units[i];
-            _knownUnits[u.Id] = (u.Name, u.Faction);
+            UnitSnapshot u = snap.Battlefield.Units[i];
+            _knownUnits[u.Id] = (u.Profile.Name, u.Faction);
         }
     }
 
@@ -133,7 +133,7 @@ public sealed partial class CombatLogPanel : PanelContainer
         isCommanderHighlight = false;
         isCommanderFocus = false;
         plainSummary = null;
-        string timeTag = $"[color={HexDim}][{evt.Tick / 20.0:0.0}s][/color]";
+        string timeTag = $"[color={HexDim}][{BattleTime.SecondsAt(evt.Tick):0.0}s][/color]";
 
         switch (evt)
         {
@@ -197,7 +197,7 @@ public sealed partial class CombatLogPanel : PanelContainer
                     isCommanderHighlight = true;
                     isCommanderFocus = true;
                     string plainBreakdown = FormatDamageBreakdownPlain(dmg);
-                    plainSummary = $"[{evt.Tick / 20.0:0.0}s] {sourceName} hit {targetName} for {plainBreakdown} ({dmg.DamageType})";
+                    plainSummary = $"[{BattleTime.SecondsAt(evt.Tick):0.0}s] {sourceName} hit {targetName} for {plainBreakdown} ({dmg.DamageType})";
                     return $"{timeTag} [b][color={HexDamage}]WARN[/color][/b] [color={HexActor}]{EscapeBb(sourceName)}[/color] [color={HexDim}]→[/color] [color={HexActor}]{EscapeBb(targetName)}[/color]: {amountBb}";
                 }
 
@@ -215,7 +215,7 @@ public sealed partial class CombatLogPanel : PanelContainer
                 string cmdName = ResolveUnitName(cd.CommanderId);
                 isCommanderHighlight = true;
                 isCommanderFocus = true;
-                plainSummary = $"[{evt.Tick / 20.0:0.0}s] {cmdName} took {cd.HpDamage} HP damage (Remaining HP: {cd.RemainingHp})";
+                plainSummary = $"[{BattleTime.SecondsAt(evt.Tick):0.0}s] {cmdName} took {cd.HpDamage} HP damage (Remaining HP: {cd.RemainingHp})";
                 if (cd.RemainingHp <= 0)
                 {
                     _killingBlowSummary ??= plainSummary;
@@ -233,7 +233,7 @@ public sealed partial class CombatLogPanel : PanelContainer
                 if (isCommander)
                 {
                     isCommanderHighlight = true;
-                    plainSummary = $"[{evt.Tick / 20.0:0.0}s] FATAL BLOW: {victim} was slain by {killer}!";
+                    plainSummary = $"[{BattleTime.SecondsAt(evt.Tick):0.0}s] FATAL BLOW: {victim} was slain by {killer}!";
                     _killingBlowSummary = plainSummary;
                     return $"{timeTag} [b][color={HexDamage}]FATAL[/color][/b] [color={HexActor}]{EscapeBb(victim)}[/color] [color={HexDamage}]slain by[/color] [color={HexActor}]{EscapeBb(killer)}[/color]";
                 }

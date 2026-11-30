@@ -74,7 +74,7 @@ public partial class UnitInspectorPanel : PanelContainer
         titleRow.AddThemeConstantOverride("separation", 10);
         _contentBox.AddChild(titleRow);
 
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.DefId);
+        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.Profile.DefId);
         if (portrait is not null)
         {
             var portraitFrame = new PanelContainer
@@ -109,22 +109,22 @@ public partial class UnitInspectorPanel : PanelContainer
         headerCol.AddThemeConstantOverride("separation", 2);
         titleRow.AddChild(headerCol);
 
-        string factionTag = unit.UnitClass == UnitClass.Boss
+        string factionTag = unit.Profile.UnitClass == UnitClass.Boss
             ? "BOSS"
             : unit.Faction == Faction.Player ? "ALLY" : "HOSTILE";
-        string tierRoman = unit.Tier switch
+        string tierRoman = unit.Loadout.Tier switch
         {
             1 => "T1",
             2 => "T2",
             3 => "T3",
             4 => "T4",
-            _ => $"T{unit.Tier}"
+            _ => $"T{unit.Loadout.Tier}"
         };
-        string eyebrowText = $"{factionTag} · {tierRoman} · {FormatArchetype(unit.MovementArchetype).ToUpperInvariant()}";
+        string eyebrowText = $"{factionTag} · {tierRoman} · {FormatArchetype(unit.Profile.MovementArchetype).ToUpperInvariant()}";
         var eyebrowLabel = MakeMonoLabel(eyebrowText, 9, teamStripColor.Lerp(AstralPalette.TextSecondary, 0.35f), bold: true, letterSpacing: 1);
         headerCol.AddChild(eyebrowLabel);
 
-        var nameLabel = MakeDisplayLabel(unit.Name, 15, AstralPalette.TextPrimary, bold: false);
+        var nameLabel = MakeDisplayLabel(unit.Profile.Name, 15, AstralPalette.TextPrimary, bold: false);
         nameLabel.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         nameLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         headerCol.AddChild(nameLabel);
@@ -135,12 +135,12 @@ public partial class UnitInspectorPanel : PanelContainer
         tagRow.AddThemeConstantOverride("v_separation", 4);
         _contentBox.AddChild(tagRow);
 
-        if (unit.IsLegendaryHero)
+        if (unit.Profile.IsLegendaryHero)
         {
             tagRow.AddChild(MakeClickableKeywordBadge("HERO", AstralPalette.AccentBrass, "legendary_hero"));
         }
 
-        (string tierBadgeText, Color tierBadgeColor) = unit.Tier switch
+        (string tierBadgeText, Color tierBadgeColor) = unit.Loadout.Tier switch
         {
             >= 3 => ("★★★ APEX", AstralPalette.TierApexGold),
             2 => ("★★ VETERAN", AstralPalette.ForgeMoltenGold),
@@ -148,31 +148,31 @@ public partial class UnitInspectorPanel : PanelContainer
         };
         tagRow.AddChild(MakeClickableKeywordBadge(tierBadgeText, tierBadgeColor, "ascension"));
 
-        tagRow.AddChild(MakeMicroTag(unit.UnitClass.ToString().ToUpperInvariant(), AstralPalette.TextMuted));
+        tagRow.AddChild(MakeMicroTag(unit.Profile.UnitClass.ToString().ToUpperInvariant(), AstralPalette.TextMuted));
         tagRow.AddChild(MakeClickableKeywordBadge(
-            FormatArchetype(unit.MovementArchetype).ToUpperInvariant(),
+            FormatArchetype(unit.Profile.MovementArchetype).ToUpperInvariant(),
             AstralPalette.PlayerAccent,
-            ResolveArchetypeGlossaryId(unit.MovementArchetype)));
+            ResolveArchetypeGlossaryId(unit.Profile.MovementArchetype)));
 
         if (def.Reforming)
         {
             tagRow.AddChild(MakeClickableKeywordBadge("REFORMING", AstralPalette.HpGreen, "reforming"));
         }
 
-        if (unit.ThornsDamage > 0)
+        if (unit.Stats.ThornsDamage > 0)
         {
-            tagRow.AddChild(MakeClickableKeywordBadge($"THORNS {unit.ThornsDamage}", AstralPalette.FluxViolet, "thorns"));
+            tagRow.AddChild(MakeClickableKeywordBadge($"THORNS {unit.Stats.ThornsDamage}", AstralPalette.FluxViolet, "thorns"));
         }
 
-        if (unit.IsFrozen)
+        if (unit.Condition.IsFrozen)
         {
             tagRow.AddChild(MakeClickableKeywordBadge("FROZEN", AstralPalette.ShieldCyan, "freeze"));
         }
 
-        AddTraitBadges(unit.Traits);
+        AddTraitBadges(unit.Profile.Traits);
 
         var targetLabel = MakeMonoLabel(
-            $"TARGET: {FormatTargeting(unit.TargetingPriority).ToUpperInvariant()}",
+            $"TARGET: {FormatTargeting(unit.Profile.TargetingPriority).ToUpperInvariant()}",
             10,
             AstralPalette.TextDim,
             bold: false);
@@ -181,16 +181,16 @@ public partial class UnitInspectorPanel : PanelContainer
         _contentBox.AddChild(MakeHairlineRule());
 
         // Vitals: restrained sage HP, frosted steel Shield, slate cobalt Mana
-        _contentBox.AddChild(MakeVitalBar("HP", $"{unit.CurrentHp} / {unit.MaxHp}", unit.CurrentHp, Math.Max(1, unit.MaxHp), AstralPalette.HpGreen));
+        _contentBox.AddChild(MakeVitalBar("HP", $"{unit.Condition.CurrentHp} / {unit.Stats.MaxHp}", unit.Condition.CurrentHp, Math.Max(1, unit.Stats.MaxHp), AstralPalette.HpGreen));
 
-        if (unit.Shield > 0)
+        if (unit.Condition.Shield > 0)
         {
-            _contentBox.AddChild(MakeVitalBar("SHD", $"{unit.Shield}", unit.Shield, Math.Max(unit.MaxHp, unit.Shield), AstralPalette.ShieldCyan));
+            _contentBox.AddChild(MakeVitalBar("SHD", $"{unit.Condition.Shield}", unit.Condition.Shield, Math.Max(unit.Stats.MaxHp, unit.Condition.Shield), AstralPalette.ShieldCyan));
         }
 
-        if (unit.MaxMana > 0)
+        if (unit.Stats.MaxMana > 0)
         {
-            _contentBox.AddChild(MakeVitalBar("MANA", $"{(int)Math.Floor(unit.Mana)} / {unit.MaxMana}", unit.Mana, unit.MaxMana, AstralPalette.ManaBlue));
+            _contentBox.AddChild(MakeVitalBar("MANA", $"{(int)Math.Floor(unit.Condition.Mana)} / {unit.Stats.MaxMana}", unit.Condition.Mana, unit.Stats.MaxMana, AstralPalette.ManaBlue));
         }
         else
         {
@@ -199,17 +199,17 @@ public partial class UnitInspectorPanel : PanelContainer
 
         // Tabular IBM Plex Mono Stat Grid inside recessed AstralUiKit.MakeInsetTrayStyle() cells
         // Uses live ATK, FLX, ARM from UnitSnapshot so Armament/Forge/Kinetic buffs show immediately.
-        UnitStats baselineStats = ComputeTierStats(def.BaseStats, unit.Tier);
-        int liveAtk = unit.Attack;
-        int liveFlx = unit.Flux;
-        int liveArm = unit.Armor;
+        UnitStats baselineStats = ComputeTierStats(def.BaseStats, unit.Loadout.Tier);
+        int liveAtk = unit.Stats.Attack;
+        int liveFlx = unit.Stats.Flux;
+        int liveArm = unit.Stats.Armor;
         int liveRng = baselineStats.Range;
         double liveHst = baselineStats.Haste;
-        if (_catalog is not null && unit.AttachedAugments.Count > 0)
+        if (_catalog is not null && unit.Loadout.AttachedAugments.Count > 0)
         {
-            for (int i = 0; i < unit.AttachedAugments.Count; i++)
+            for (int i = 0; i < unit.Loadout.AttachedAugments.Count; i++)
             {
-                if (_catalog.Augments.TryGetValue(unit.AttachedAugments[i], out TriggerDefinition? aug))
+                if (_catalog.Augments.TryGetValue(unit.Loadout.AttachedAugments[i], out TriggerDefinition? aug))
                 {
                     liveRng = Math.Max(0, liveRng + aug.BonusRange);
                     if (liveHst > 0.0 && Math.Abs(aug.BonusHaste) > 1e-6)
@@ -230,8 +230,8 @@ public partial class UnitInspectorPanel : PanelContainer
         statsGrid.AddThemeConstantOverride("v_separation", 4);
         _contentBox.AddChild(statsGrid);
 
-        statsGrid.AddChild(MakeStatCell("HP", unit.CurrentHp.ToString(CultureInfo.InvariantCulture), AstralPalette.HpGreen));
-        statsGrid.AddChild(MakeStatCell("SHD", unit.Shield.ToString(CultureInfo.InvariantCulture), unit.Shield > 0 ? AstralPalette.ShieldCyan : AstralPalette.TextDim));
+        statsGrid.AddChild(MakeStatCell("HP", unit.Condition.CurrentHp.ToString(CultureInfo.InvariantCulture), AstralPalette.HpGreen));
+        statsGrid.AddChild(MakeStatCell("SHD", unit.Condition.Shield.ToString(CultureInfo.InvariantCulture), unit.Condition.Shield > 0 ? AstralPalette.ShieldCyan : AstralPalette.TextDim));
         statsGrid.AddChild(MakeStatCell(
             "ATK",
             liveAtk.ToString(CultureInfo.InvariantCulture),
@@ -279,7 +279,7 @@ public partial class UnitInspectorPanel : PanelContainer
         }
 
         // Active Statuses
-        if (unit.Statuses.Count > 0)
+        if (unit.Condition.Statuses.Count > 0)
         {
             var statusHeader = MakeMonoLabel("STATUSES", 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
             _contentBox.AddChild(statusHeader);
@@ -289,7 +289,7 @@ public partial class UnitInspectorPanel : PanelContainer
             statusFlow.AddThemeConstantOverride("v_separation", 4);
             _contentBox.AddChild(statusFlow);
 
-            foreach (KeyValuePair<StatusType, int> kv in unit.Statuses.OrderBy(k => k.Key))
+            foreach (KeyValuePair<StatusType, int> kv in unit.Condition.Statuses.OrderBy(k => k.Key))
             {
                 if (kv.Value <= 0)
                 {
@@ -305,12 +305,12 @@ public partial class UnitInspectorPanel : PanelContainer
         }
 
         // Attached Armaments & Augments
-        if (unit.AttachedAugments.Count > 0)
+        if (unit.Loadout.AttachedAugments.Count > 0)
         {
             _contentBox.AddChild(MakeMonoLabel("ARMAMENTS & AUGMENTS", 9, AstralPalette.TextDim, bold: true, letterSpacing: 1));
-            for (int i = 0; i < unit.AttachedAugments.Count; i++)
+            for (int i = 0; i < unit.Loadout.AttachedAugments.Count; i++)
             {
-                AugmentDefId augId = unit.AttachedAugments[i];
+                AugmentDefId augId = unit.Loadout.AttachedAugments[i];
                 if (_catalog is not null && _catalog.Augments.TryGetValue(augId, out TriggerDefinition? augDef))
                 {
                     string slotCategory = string.IsNullOrWhiteSpace(augDef.SlotCategory)
@@ -333,7 +333,7 @@ public partial class UnitInspectorPanel : PanelContainer
         }
 
         // Equipped Cybernetic Gear
-        AddEquippedGearSection(unit.EquippedItemIds);
+        AddEquippedGearSection(unit.Loadout.EquippedItemIds);
     }
 
     public void ShowCard(CardSnapshot card)
@@ -350,9 +350,9 @@ public partial class UnitInspectorPanel : PanelContainer
 
         ClearContentBox();
 
-        bool hasArmamentCategory = card.CardType == CardType.Augment &&
-                                   !string.IsNullOrWhiteSpace(card.AugmentSlotCategory);
-        Color typeColor = AstralPalette.ForCardType(card.CardType, card.AugmentSlotCategory);
+        bool hasArmamentCategory = card.Profile.CardType == CardType.Augment &&
+                                   !string.IsNullOrWhiteSpace(card.Payload.AugmentSlotCategory);
+        Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, card.Payload.AugmentSlotCategory);
         ApplyDossierChrome(typeColor);
 
         // Header: Cost square + optional ★ Star cost + Mono eyebrow + Chakra Petch name
@@ -374,15 +374,15 @@ public partial class UnitInspectorPanel : PanelContainer
         costPanel.AddThemeStyleboxOverride("panel", costStyle);
         titleRow.AddChild(costPanel);
 
-        string costText = card.IsXCost
-            ? (card.UpgradeLevel > 0 ? $"X+{card.UpgradeLevel}" : "X")
-            : card.EffectiveCost.ToString(CultureInfo.InvariantCulture);
+        string costText = card.Cost.IsXCost
+            ? (card.Loadout.UpgradeLevel > 0 ? $"X+{card.Loadout.UpgradeLevel}" : "X")
+            : card.Cost.EffectiveCost.ToString(CultureInfo.InvariantCulture);
         var costLbl = MakeMonoLabel(costText, 13, AstralPalette.TextOnBrass, bold: true);
         costLbl.HorizontalAlignment = HorizontalAlignment.Center;
         costLbl.VerticalAlignment = VerticalAlignment.Center;
         costPanel.AddChild(costLbl);
 
-        if (card.StarCost > 0)
+        if (card.Cost.StarCost > 0)
         {
             var starPanel = new PanelContainer
             {
@@ -403,7 +403,7 @@ public partial class UnitInspectorPanel : PanelContainer
             starPanel.AddThemeStyleboxOverride("panel", starStyle);
             titleRow.AddChild(starPanel);
 
-            var starLbl = MakeMonoLabel($"★{card.StarCost}", 11, AstralPalette.ForgeMoltenGold, bold: true);
+            var starLbl = MakeMonoLabel($"★{card.Cost.StarCost}", 11, AstralPalette.ForgeMoltenGold, bold: true);
             starLbl.HorizontalAlignment = HorizontalAlignment.Center;
             starLbl.VerticalAlignment = VerticalAlignment.Center;
             starPanel.AddChild(starLbl);
@@ -419,15 +419,15 @@ public partial class UnitInspectorPanel : PanelContainer
         titleRow.AddChild(titleCol);
 
         string baseTypeLabel = hasArmamentCategory
-            ? $"ARMAMENT · {card.AugmentSlotCategory!.Trim().ToUpperInvariant()}"
-            : card.CardType.ToString().ToUpperInvariant();
-        string eyebrow = card.IsLegendaryHero
+            ? $"ARMAMENT · {card.Payload.AugmentSlotCategory!.Trim().ToUpperInvariant()}"
+            : card.Profile.CardType.ToString().ToUpperInvariant();
+        string eyebrow = card.Payload.IsLegendaryHero
             ? $"{baseTypeLabel} · HERO"
             : baseTypeLabel;
         titleCol.AddChild(MakeMonoLabel(eyebrow, 9, typeColor.Lerp(AstralPalette.TextSecondary, 0.25f), bold: true, letterSpacing: 1));
 
         var nameLabel = MakeDisplayLabel(
-            card.UpgradeLevel > 0 ? $"{card.Name} +{card.UpgradeLevel}" : card.Name,
+            card.Loadout.UpgradeLevel > 0 ? $"{card.Profile.Name} +{card.Loadout.UpgradeLevel}" : card.Profile.Name,
             15,
             AstralPalette.TextPrimary,
             bold: false);
@@ -435,9 +435,9 @@ public partial class UnitInspectorPanel : PanelContainer
         nameLabel.AutowrapMode = TextServer.AutowrapMode.WordSmart;
         titleCol.AddChild(nameLabel);
 
-        if (card.DeployUnitDefId.HasValue)
+        if (card.Payload.DeployUnitDefId.HasValue)
         {
-            Texture2D? cardPortrait = ArtRegistry.GetUnitPortrait(card.DeployUnitDefId.Value);
+            Texture2D? cardPortrait = ArtRegistry.GetUnitPortrait(card.Payload.DeployUnitDefId.Value);
             if (cardPortrait is not null)
             {
                 var portraitFrame = new PanelContainer
@@ -469,44 +469,44 @@ public partial class UnitInspectorPanel : PanelContainer
         tagRow.AddThemeConstantOverride("v_separation", 4);
         _contentBox.AddChild(tagRow);
 
-        if (card.IsLegendaryHero)
+        if (card.Payload.IsLegendaryHero)
         {
             tagRow.AddChild(MakeClickableKeywordBadge("HERO · ONCE", AstralPalette.AccentBrass, "legendary_hero"));
         }
 
         if (hasArmamentCategory)
         {
-            string slotTag = card.AugmentSlotCategory!.Trim().ToUpperInvariant();
-            string slotGlossary = ResolveArmamentSlotGlossaryId(card.AugmentSlotCategory);
+            string slotTag = card.Payload.AugmentSlotCategory!.Trim().ToUpperInvariant();
+            string slotGlossary = ResolveArmamentSlotGlossaryId(card.Payload.AugmentSlotCategory);
             tagRow.AddChild(MakeClickableKeywordBadge(slotTag, typeColor, slotGlossary));
         }
 
-        if (card.StarsGranted > 0)
+        if (card.Payload.StarsGranted > 0)
         {
-            tagRow.AddChild(MakeClickableKeywordBadge($"+★{card.StarsGranted} STARS", AstralPalette.ForgeMoltenGold, "stars"));
+            tagRow.AddChild(MakeClickableKeywordBadge($"+★{card.Payload.StarsGranted} STARS", AstralPalette.ForgeMoltenGold, "stars"));
         }
 
-        tagRow.AddChild(MakeMicroTag(FormatTargetRule(card.TargetRule).ToUpperInvariant(), AstralPalette.TextMuted));
+        tagRow.AddChild(MakeMicroTag(FormatTargetRule(card.Profile.TargetRule).ToUpperInvariant(), AstralPalette.TextMuted));
         if (card.IsFractured)
         {
             tagRow.AddChild(MakeClickableKeywordBadge("FRACTURED", AstralPalette.EnemyAccent, "fracture"));
         }
 
-        if (card.DeployUnitDefId.HasValue &&
+        if (card.Payload.DeployUnitDefId.HasValue &&
             _catalog is not null &&
-            _catalog.Units.TryGetValue(card.DeployUnitDefId.Value, out UnitDefinition? uDef) &&
+            _catalog.Units.TryGetValue(card.Payload.DeployUnitDefId.Value, out UnitDefinition? uDef) &&
             uDef.Traits is { Count: > 0 })
         {
             AddTraitBadges(uDef.Traits);
         }
 
-        if (!string.IsNullOrWhiteSpace(card.EnchantmentName))
+        if (!string.IsNullOrWhiteSpace(card.Loadout.EnchantmentName))
         {
-            string enchDesc = card.EnchantmentId.HasValue && _catalog is not null &&
-                              _catalog.Enchantments.TryGetValue(card.EnchantmentId.Value, out var enchDef)
+            string enchDesc = card.Loadout.EnchantmentId.HasValue && _catalog is not null &&
+                              _catalog.Enchantments.TryGetValue(card.Loadout.EnchantmentId.Value, out var enchDef)
                 ? enchDef.Description
                 : "Forge-enchanted unit chassis.";
-            _contentBox.AddChild(MakeSubCard($"ENCHANT · {card.EnchantmentName}", enchDesc, AstralPalette.FluxViolet));
+            _contentBox.AddChild(MakeSubCard($"ENCHANT · {card.Loadout.EnchantmentName}", enchDesc, AstralPalette.FluxViolet));
         }
 
         _contentBox.AddChild(MakeHairlineRule());
@@ -516,16 +516,16 @@ public partial class UnitInspectorPanel : PanelContainer
         {
             SizeFlagsHorizontal = SizeFlags.ExpandFill
         };
-        descRich.SetGlossaryText(card.Description, 12, AstralPalette.TextSecondary);
+        descRich.SetGlossaryText(card.Profile.Description, 12, AstralPalette.TextSecondary);
         _contentBox.AddChild(descRich);
 
         // Equipped Cybernetic Gear
-        AddEquippedGearSection(card.EquippedItemIds);
+        AddEquippedGearSection(card.Loadout.EquippedItemIds);
 
         // Understated Clickable Keyword Micro-Tags
         string keywordSource = card.IsFractured
-            ? $"{card.Name}\n{card.Description}\nFractured"
-            : $"{card.Name}\n{card.Description}";
+            ? $"{card.Profile.Name}\n{card.Profile.Description}\nFractured"
+            : $"{card.Profile.Name}\n{card.Profile.Description}";
         IReadOnlyList<(string Keyword, string Explanation)> keywords = KeywordGlossary.ExtractKeywords(keywordSource);
 
         if (keywords.Count > 0)
@@ -684,9 +684,9 @@ public partial class UnitInspectorPanel : PanelContainer
         }
     }
 
-    private void AddEquippedGearSection(IReadOnlyList<ItemDefId>? itemIds)
+    private void AddEquippedGearSection(IReadOnlyList<ItemDefId> itemIds)
     {
-        if (_contentBox is null || itemIds is null || itemIds.Count == 0)
+        if (_contentBox is null || itemIds.Count == 0)
         {
             return;
         }
@@ -832,25 +832,25 @@ public partial class UnitInspectorPanel : PanelContainer
             return;
         }
 
-        if (unit.Tier >= 2)
+        if (unit.Loadout.Tier >= 2)
         {
-            string? unlocked = !string.IsNullOrWhiteSpace(unit.UnlockedTierSummary)
-                ? unit.UnlockedTierSummary
-                : unit.Tier >= 3 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
+            string? unlocked = !string.IsNullOrWhiteSpace(unit.Loadout.UnlockedTierSummary)
+                ? unit.Loadout.UnlockedTierSummary
+                : unit.Loadout.Tier >= 3 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
                     ? def.Tier3BonusSummary
                     : def.Tier2BonusSummary;
 
-            string title = unit.Tier >= 3 ? "★★★ APEX ASCENSION" : "★★ VETERAN ASCENSION";
-            Color accent = unit.Tier >= 3 ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
+            string title = unit.Loadout.Tier >= 3 ? "★★★ APEX ASCENSION" : "★★ VETERAN ASCENSION";
+            Color accent = unit.Loadout.Tier >= 3 ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
 
             if (!string.IsNullOrWhiteSpace(unlocked))
             {
-                string body = unit.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
+                string body = unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
                     ? $"{unlocked}\nNext (★★★ Apex): {def.Tier3BonusSummary}"
                     : unlocked;
                 _contentBox.AddChild(MakeSubCard(title, body, accent));
             }
-            else if (unit.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary))
+            else if (unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary))
             {
                 _contentBox.AddChild(MakeSubCard("NEXT ASCENSION · ★★★ APEX", def.Tier3BonusSummary, AstralPalette.TierApexGold));
             }

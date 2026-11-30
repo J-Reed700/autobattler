@@ -37,12 +37,12 @@ public sealed class BattleCardPlayer
     private bool TryPlayOneCard()
     {
         BattleSnapshot? battle = _probe.Battle;
-        if (battle is null || battle.Outcome != BattleOutcome.InProgress)
+        if (battle is null || battle.Flow.Outcome != BattleOutcome.InProgress)
         {
             return false;
         }
 
-        foreach (CardSnapshot card in PlayOrder(battle.Hand))
+        foreach (CardSnapshot card in PlayOrder(battle.Deck.Hand))
         {
             if (TryPlay(card, battle))
             {
@@ -80,19 +80,19 @@ public sealed class BattleCardPlayer
     {
         BattleSnapshot? now = _probe.Battle;
         return now is null
-            || now.Outcome != BattleOutcome.InProgress
-            || !now.Energy.Equals(before.Energy)
-            || now.Hand.All(c => c.InstanceId != card.InstanceId);
+            || now.Flow.Outcome != BattleOutcome.InProgress
+            || !now.Resources.Energy.Equals(before.Resources.Energy)
+            || now.Deck.Hand.All(c => c.InstanceId != card.InstanceId);
     }
 
     private static IEnumerable<CardSnapshot> PlayOrder(IReadOnlyList<CardSnapshot> hand) =>
-        hand.OrderBy(PlayPriority).ThenByDescending(c => c.Rarity).ThenByDescending(c => c.EffectiveCost);
+        hand.OrderBy(PlayPriority).ThenByDescending(c => c.Profile.Rarity).ThenByDescending(c => c.Cost.EffectiveCost);
 
     // Free orders first (they tend to grant energy, stars or cards), then units, because bodies on the board carry
     // the fight through the clash, then augments for those units, then everything else.
-    private static int PlayPriority(CardSnapshot card) => card.CardType switch
+    private static int PlayPriority(CardSnapshot card) => card.Profile.CardType switch
     {
-        CardType.Order when card.EffectiveCost == 0 && !card.IsXCost => 0,
+        CardType.Order when card.Cost.EffectiveCost == 0 && !card.Cost.IsXCost => 0,
         CardType.Unit or CardType.Banner => 1,
         CardType.Augment => 2,
         _ => 3

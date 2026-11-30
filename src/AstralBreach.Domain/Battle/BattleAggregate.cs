@@ -20,7 +20,7 @@ namespace AstralBreach.Domain.Battle;
 public sealed class BattleAggregate : IBattleCombatContext
 {
     public const int TicksPerSecond = 20;
-    public const int DefaultPulseDurationTicks = 100; // 5.0 seconds at 20Hz
+    public const int DefaultPulseDurationTicks = 100; // The standard length of a Clash Pulse, in battle ticks.
     public const int OpeningCommandEnergy = 5;
     public const int OpeningHandDrawCount = 6;
     public const int BaseCommandEnergy = 4;
@@ -37,6 +37,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
     private readonly IReadOnlyDictionary<AugmentDefId, TriggerDefinition> _augmentCatalog;
     private readonly IAbilityEffectRegistry _effectRegistry;
+    private readonly CommanderStep _commanderStep = new();
     private readonly List<EnemySpawnSpec> _pendingWaveSpawns = [];
     private IReadOnlyList<ActiveTraitSynergy> _activePlayerTraits = [];
     private int _nextUnitIdValue = 1;
@@ -192,7 +193,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int CurrentWave => Math.Max(1, Math.Min(TotalWaves, Math.Max(1, PulseNumber)));
     public int? NextWavePulse => _pendingWaveSpawns.Count > 0 ? _pendingWaveSpawns.Min(s => s.SpawnPulse) : null;
     public int NextWaveCount => NextWavePulse is int next ? _pendingWaveSpawns.Count(s => s.SpawnPulse == next) : 0;
-    public bool CommanderStepUsedThisPhase { get; private set; }
+    public bool CommanderStepAvailable => _commanderStep.IsAvailable(this);
     public BattlePhase Phase { get; private set; } = BattlePhase.Command;
     public BattleOutcome Outcome { get; private set; } = BattleOutcome.InProgress;
     public IReadOnlyList<EnemySpawnSpec> PendingWaveSpawns => _pendingWaveSpawns;
@@ -359,14 +360,16 @@ public sealed class BattleAggregate : IBattleCombatContext
         double carried = PreserveUnspentEnergy ? Energy : 0.0;
         Energy = Math.Clamp(carried + baseEnergy + BonusEnergyPerPhase + BankedEnergyForNextPhase + unitEnergyBonus, 0.0, MaxEnergy);
         BankedEnergyForNextPhase = 0;
-        CommanderStepUsedThisPhase = false;
+        _commanderStep.Refresh();
         _deployedThisCommandPhase.Clear();
         Deck.DiscardHand();
         Deck.Draw(baseDraw + BonusDrawPerPhase, Rng);
     }
 
-    public void BeginClashPulse(int pulseDurationTicks = DefaultPulseDurationTicks)
+    public void BeginClashPulse(int pulseDurationTicks)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pulseDurationTicks);
+
         if (Outcome != BattleOutcome.InProgress)
         {
             return;
@@ -385,12 +388,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             ShiftPolarity();
         }
 
-        int forgePulseStars = TraitSynergyService.GetForgePulseStars(_activePlayerTraits);
-        if (forgePulseStars > 0)
-        {
-            AddStars(forgePulseStars);
-        }
-
+        AddStars(TraitSynergyService.GetForgePulseStars(_activePlayerTraits)); // Adds nothing below Forge's first tier.
         SpawnScheduledReinforcements(PulseNumber);
         ApplySpireEscalation();
         ApplyPulseStartTraitEffects();
@@ -484,36 +482,26 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public bool TrySpendEnergy(int cost)
     {
-        if (cost < 0 || Energy + 1e-9 < cost)
+        if (cost < 0 || !EnergyAffordability.Covers(Energy, cost))
         {
             return false;
         }
 
-        Energy -= cost;
+        Energy = Math.Max(0.0, Energy - cost);
         return true;
     }
 
+    /// <summary>The commander's one step per Command Phase, while the battle is on: onto an open hex next to it.</summary>
+    public bool CanMoveCommanderTo(HexCoord destination) => _commanderStep.CanStepTo(this, destination);
+
     public bool TryMoveCommanderOneHex(HexCoord destination)
     {
-        if (Outcome != BattleOutcome.InProgress || Phase != BattlePhase.Command || CommanderStepUsedThisPhase)
+        if (!_commanderStep.TryTake(this, destination, out HexCoord origin))
         {
             return false;
         }
 
-        Unit commander = PlayerCommander;
-        HexCoord? origin = GridMutable.GetUnitPosition(commander.Id);
-        if (!origin.HasValue || origin.Value.DistanceTo(destination) != 1)
-        {
-            return false;
-        }
-
-        if (!GridMutable.TryMove(commander.Id, destination))
-        {
-            return false;
-        }
-
-        CommanderStepUsedThisPhase = true;
-        EventBus.Publish(new UnitMovedEvent(CurrentTick, commander.Id, origin.Value, destination));
+        EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin, destination));
         EventBus.Flush();
         return true;
     }
@@ -934,7 +922,7 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public bool TrySpendStars(int amount)
     {
-        if (amount < 0 || Stars < amount)
+        if (amount < 0 || !StarAffordability.Covers(Stars, amount))
         {
             return false;
         }
@@ -1439,7 +1427,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         int scaledArmor = s.Armor + scaling.EnemyBonusArmor;
 
         double scaledHaste = s.Haste + scaling.EnemyBonusHaste;
-        if (isEliteOrBoss && scaling.EliteBossCooldownMultiplier is > 0.0 and < 1.0 && scaledHaste > 0.0)
+        if (scaling.EliteBossCooldownMultiplier is > 0.0 and < 1.0 && scaledHaste > 0.0)
         {
             double baseTicks = TicksPerSecond / scaledHaste;
             double targetTicks = Math.Max(6.0, baseTicks * scaling.EliteBossCooldownMultiplier);

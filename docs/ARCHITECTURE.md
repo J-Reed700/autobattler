@@ -140,6 +140,7 @@ $DOTNET build tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj
 $DOTNET test tests/AstralBreach.Domain.Tests/AstralBreach.Domain.Tests.csproj
 $DOTNET test tests/AstralBreach.Application.Tests/AstralBreach.Application.Tests.csproj
 $DOTNET test tests/AstralBreach.Architecture.Tests/AstralBreach.Architecture.Tests.csproj
+$DOTNET test tests/AstralBreach.Client.Tests/AstralBreach.Client.Tests.csproj   # client presentation code that uses no Godot types
 tools/smoke.sh                                                            # headless end-to-end client run
 ```
 

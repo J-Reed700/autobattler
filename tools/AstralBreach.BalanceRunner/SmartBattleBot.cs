@@ -24,77 +24,56 @@ internal static class SmartBattleBot
     private static readonly int[] FrontlineColPreference = [2, 1, 0];
     private static readonly int[] BacklineColPreference = [1, 0, 2];
 
-    public static int GetDefaultFloorIndex(EncounterTier tier) => tier switch
-    {
-        EncounterTier.Boss => 11,
-        EncounterTier.Elite => 7,
-        _ => 4
-    };
-
     public static BattleTrialOutcome RunBattle(IContentCatalog catalog, BattleRunRequest request)
     {
-        var factory = new BattleFactory(catalog);
-        int floorIndex = request.FloorIndexOverride ?? GetDefaultFloorIndex(request.Encounter.Tier);
+        BattleSession session = new BattleFactory(catalog).CreateBattle(request.ToBattleSetup());
 
-        var config = new BattleSetupConfig(
-            EncounterId: request.Encounter.Id,
-            CommanderUnitId: request.CommanderUnitId,
-            CommanderCurrentHp: request.CommanderStartingHp,
-            DeckCardIds: request.RunDeckCards.Select(c => c.CardDefId).ToList(),
-            Seed: request.Seed,
-            Mode: request.Mode,
-            RelicIds: request.RelicIds,
-            RunDeckCards: request.RunDeckCards,
-            CommanderMaxHpOverride: request.CommanderMaxHpOverride,
-            CommanderEquippedItemIds: request.CommanderEquippedItemIds,
-            BreachDepth: request.BreachDepth,
-            ActNumber: request.Encounter.ActNumber,
-            FloorIndex: floorIndex);
-
-        BattleSession session = factory.CreateBattle(config);
-        var collector = new BattleTelemetryCollector(session.Battle);
+        // The collector starts from the opening board, so the setup's own events are not its to count.
+        _ = session.DrainVisualEvents();
+        var collector = new BattleTelemetryCollector(session.GetSnapshot());
 
         if (request.Mode == BattleModeKind.TacticalClash)
         {
             for (int pulse = 0; pulse < MaxTacticalPulses; pulse++)
             {
                 BattleSnapshot snap = session.GetSnapshot();
-                if (snap.Outcome != BattleOutcome.InProgress)
+                if (snap.Flow.Outcome != BattleOutcome.InProgress)
                 {
                     break;
                 }
 
-                if (snap.Phase == BattlePhase.Command)
+                if (snap.Flow.Phase == BattlePhase.Command)
                 {
                     PlaySmartCommandPhase(session, catalog, collector);
                     session.Execute(new StartClashPulseCommand());
                 }
 
-                session.Execute(new AdvanceTicksCommand(BattleAggregate.DefaultPulseDurationTicks));
+                session.Execute(new AdvanceTicksCommand(BattlePacing.StandardPulseDurationTicks));
             }
         }
         else
         {
             PlaySmartCommandPhase(session, catalog, collector);
 
-            while (session.Battle.Outcome == BattleOutcome.InProgress &&
-                   session.Battle.CurrentTick < MaxBlitzTicks)
+            for (BattleFlowSnapshot flow = session.GetSnapshot().Flow;
+                 flow.Outcome == BattleOutcome.InProgress && flow.CurrentTick < MaxBlitzTicks;
+                 flow = session.GetSnapshot().Flow)
             {
                 session.Execute(new AdvanceTicksCommand(BlitzStepTicks));
-                if (session.Battle.Outcome == BattleOutcome.InProgress &&
-                    session.Battle.Energy >= 1.0 - 1e-9)
+                if (session.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress, Resources.WholeEnergy: >= 1 })
                 {
                     PlaySmartCommandPhase(session, catalog, collector);
                 }
             }
         }
 
+        collector.Observe(session.DrainVisualEvents());
         BattleSnapshot finalSnap = session.GetSnapshot();
-        bool won = finalSnap.Outcome == BattleOutcome.Victory;
-        int hpLeft = won ? finalSnap.CommanderHp : 0;
-        int maxHp = Math.Max(1, finalSnap.CommanderMaxHp);
+        bool won = finalSnap.Flow.Outcome == BattleOutcome.Victory;
+        int hpLeft = won ? finalSnap.Commander.CurrentHp : 0;
+        int maxHp = Math.Max(1, finalSnap.Commander.MaxHp);
         double hpLeftPct = won ? (hpLeft * 100.0) / maxHp : 0.0;
-        int pulses = Math.Max(1, finalSnap.PulseNumber);
+        int pulses = Math.Max(1, finalSnap.Flow.PulseNumber);
 
         return new BattleTrialOutcome(won, hpLeft, maxHp, hpLeftPct, pulses, collector);
     }
@@ -102,25 +81,25 @@ internal static class SmartBattleBot
     public static void PlaySmartCommandPhase(
         BattleSession session,
         IContentCatalog catalog,
-        BattleTelemetryCollector? collector = null)
+        BattleTelemetryCollector collector)
     {
         var unplayableThisPass = new HashSet<CardInstanceId>();
 
         for (int plays = 0; plays < 24; plays++)
         {
             BattleSnapshot snap = session.GetSnapshot();
-            if (snap.Outcome != BattleOutcome.InProgress)
+            if (snap.Flow.Outcome != BattleOutcome.InProgress)
             {
                 return;
             }
 
-            List<CardSnapshot> candidates = snap.Hand
-                .Where(c => !unplayableThisPass.Contains(c.InstanceId) && CanAffordCard(c, snap.Energy, session.Battle.Stars))
+            List<CardSnapshot> candidates = snap.Deck.Hand
+                .Where(c => !unplayableThisPass.Contains(c.InstanceId) && c.Cost.IsAffordable)
                 .OrderBy(c => GetCardSortTier(c, snap, catalog))
-                .ThenByDescending(c => c.CardType is CardType.Unit or CardType.Banner && c.IsLegendaryHero ? 1 : 0)
-                .ThenByDescending(c => c.CardType is CardType.Unit or CardType.Banner ? (int)c.Rarity : 0)
-                .ThenBy(c => c.IsXCost ? 1 : 0)
-                .ThenBy(c => c.EffectiveCost)
+                .ThenByDescending(c => c.Profile.CardType is CardType.Unit or CardType.Banner && c.Payload.IsLegendaryHero ? 1 : 0)
+                .ThenByDescending(c => c.Profile.CardType is CardType.Unit or CardType.Banner ? (int)c.Profile.Rarity : 0)
+                .ThenBy(c => c.Cost.IsXCost ? 1 : 0)
+                .ThenBy(c => c.Cost.EffectiveCost)
                 .ThenBy(c => c.InstanceId.Value)
                 .ToList();
 
@@ -142,7 +121,7 @@ internal static class SmartBattleBot
                 CommandResult res = session.Execute(new PlayCardCommand(card.InstanceId, target));
                 if (res.Succeeded)
                 {
-                    collector?.RecordCardPlayed(card.DefId);
+                    collector.RecordCardPlayed(card.DefId);
                     playedAny = true;
                     unplayableThisPass.Clear();
                     break;
@@ -160,30 +139,30 @@ internal static class SmartBattleBot
 
     private static bool CanAffordCard(CardSnapshot card, double availableEnergy, int availableStars)
     {
-        if (card.StarCost > availableStars)
+        if (!StarAffordability.Covers(availableStars, card.Cost.StarCost))
         {
             return false;
         }
 
-        if (card.IsXCost)
+        if (card.Cost.IsXCost)
         {
-            return (int)Math.Floor(availableEnergy + 1e-9) + card.UpgradeLevel > 0;
+            return EnergyAffordability.WholeEnergy(availableEnergy) + card.Loadout.UpgradeLevel > 0;
         }
 
-        return card.EffectiveCost <= availableEnergy + 1e-9;
+        return EnergyAffordability.Covers(availableEnergy, card.Cost.EffectiveCost);
     }
 
     private static int GetCardSortTier(CardSnapshot card, BattleSnapshot snap, IContentCatalog catalog)
     {
-        if (card.CardType == CardType.Order)
+        if (card.Profile.CardType == CardType.Order)
         {
             CardDefinition def = catalog.GetCard(card.DefId);
 
             // 0-cost economy, star hoarders, and draw orders always play first.
-            if (!card.IsXCost &&
-                card.EffectiveCost == 0 &&
-                card.TargetRule != CardTargetRule.OpenHexForCommander &&
-                (card.StarsGranted > 0 || HasAnyEffect(def, "grant_energy_player", "draw_cards_player", "damage_target_kill_refund")))
+            if (!card.Cost.IsXCost &&
+                card.Cost.EffectiveCost == 0 &&
+                card.Profile.TargetRule != CardTargetRule.OpenHexForCommander &&
+                (card.Payload.StarsGranted > 0 || HasAnyEffect(def, "grant_energy_player", "draw_cards_player", "damage_target_kill_refund")))
             {
                 return 0;
             }
@@ -191,17 +170,17 @@ internal static class SmartBattleBot
             // Flip polarity first when we are NOT in our desired polarity so subsequent Eclipse cards fire optimally.
             if (HasAnyEffect(def, "shift_polarity") && !HasAnyEffect(def, "promote_and_shield_ally"))
             {
-                List<UnitSnapshot> allies = snap.Units.Where(u => u.Faction == Faction.Player).ToList();
-                List<UnitSnapshot> enemies = snap.Units.Where(u => u.Faction == Faction.Enemy).ToList();
+                List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
+                List<UnitSnapshot> enemies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
                 BattlePolarity desired = DetermineDesiredPolarity(snap, allies, enemies);
-                return snap.Polarity != desired ? 0 : 4;
+                return snap.Flow.Polarity != desired ? 0 : 4;
             }
 
             // Deploy Forge Colossus via Forge orders before units so duplicate Colossus cards can immediately promote it!
             if (HasAnyEffect(def, "forge_construct"))
             {
-                bool hasColossus = snap.Units.Any(u => u.Faction == Faction.Player && u.DefId == ForgeColossusId);
-                return !hasColossus && card.StarCost == 0 ? 0 : 2;
+                bool hasColossus = snap.Battlefield.Units.Any(u => u.Faction == Faction.Player && u.Profile.DefId == ForgeColossusId);
+                return !hasColossus && card.Cost.StarCost == 0 ? 0 : 2;
             }
 
             // Build Conduit before Eclipse damage/shield/detonate payoffs.
@@ -217,7 +196,7 @@ internal static class SmartBattleBot
             }
         }
 
-        return card.CardType switch
+        return card.Profile.CardType switch
         {
             CardType.Unit or CardType.Banner => 1,
             CardType.Augment => 2,
@@ -235,12 +214,7 @@ internal static class SmartBattleBot
         shouldPlay = false;
         CardDefinition cardDef = catalog.GetCard(card.DefId);
 
-        if (cardDef.StarCost > session.Battle.Stars)
-        {
-            return null;
-        }
-
-        switch (card.CardType)
+        switch (card.Profile.CardType)
         {
             case CardType.Unit:
                 return ChooseUnitTarget(session, snap, catalog, card, out shouldPlay);
@@ -267,14 +241,14 @@ internal static class SmartBattleBot
         out bool shouldPlay)
     {
         shouldPlay = false;
-        if (!card.DeployUnitDefId.HasValue)
+        if (!card.Payload.DeployUnitDefId.HasValue)
         {
             return null;
         }
 
-        UnitDefId unitDefId = card.DeployUnitDefId.Value;
+        UnitDefId unitDefId = card.Payload.DeployUnitDefId.Value;
         UnitDefinition unitDef = catalog.GetUnit(unitDefId);
-        List<UnitSnapshot> allies = snap.Units.Where(u => u.Faction == Faction.Player).ToList();
+        List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
 
         if (allies.Count >= 3 || unitDefId == ForgeColossusId)
         {
@@ -292,7 +266,7 @@ internal static class SmartBattleBot
                             && unitDef.BaseStats.Range < 3;
 
         int[] colPreference = isFrontliner ? FrontlineColPreference : BacklineColPreference;
-        HexCoord? openHex = FindBestDeployHex(session.Battle, colPreference);
+        HexCoord? openHex = FindBestDeployHex(session, colPreference);
         if (openHex.HasValue)
         {
             shouldPlay = true;
@@ -311,9 +285,9 @@ internal static class SmartBattleBot
 
     private static UnitSnapshot? FindBestPromotionCandidate(IReadOnlyList<UnitSnapshot> allies, UnitDefId unitDefId) =>
         allies
-            .Where(u => u.DefId == unitDefId)
-            .OrderByDescending(u => u.Tier)
-            .ThenByDescending(u => u.CurrentHp)
+            .Where(u => u.Profile.DefId == unitDefId)
+            .OrderByDescending(u => u.Loadout.Tier)
+            .ThenByDescending(u => u.Condition.CurrentHp)
             .ThenBy(u => u.Id.Value)
             .FirstOrDefault();
 
@@ -323,12 +297,12 @@ internal static class SmartBattleBot
         out bool shouldPlay)
     {
         shouldPlay = false;
-        UnitSnapshot? commander = snap.Units.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+        UnitSnapshot? commander = snap.Battlefield.Units.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
         if (commander is not null)
         {
-            HexCoord? adjacentToCommander = session.Battle.Grid
-                .GetValidNeighbors(commander.Position)
-                .Where(session.Battle.IsValidPlayerDeployHex)
+            HexCoord? adjacentToCommander = commander.Position
+                .GetNeighbors()
+                .Where(h => session.Board.IsInBounds(h) && session.IsValidPlayerDeployHex(h))
                 .OrderByDescending(h => h.ToOffset().Col)
                 .ThenBy(h => Array.IndexOf(MiddleFirstRows, h.ToOffset().Row))
                 .Select(static h => (HexCoord?)h)
@@ -341,7 +315,7 @@ internal static class SmartBattleBot
             }
         }
 
-        HexCoord? fallback = FindBestDeployHex(session.Battle, BacklineColPreference);
+        HexCoord? fallback = FindBestDeployHex(session, BacklineColPreference);
         if (fallback.HasValue)
         {
             shouldPlay = true;
@@ -358,7 +332,7 @@ internal static class SmartBattleBot
         CardDefinition cardDef,
         out bool shouldPlay)
     {
-        List<UnitSnapshot> allies = snap.Units.Where(u => u.Faction == Faction.Player).ToList();
+        List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
         if (allies.Count == 0)
         {
             shouldPlay = false;
@@ -369,10 +343,10 @@ internal static class SmartBattleBot
             catalog.Augments.TryGetValue(cardDef.AugmentDefId.Value, out TriggerDefinition? found)
                 ? found
                 : null;
-        string slotCategory = card.AugmentSlotCategory ?? augDef?.SlotCategory ?? "Augment";
+        string slotCategory = card.Payload.AugmentSlotCategory ?? augDef?.SlotCategory ?? "Augment";
 
-        List<UnitSnapshot> nonBanners = allies.Where(u => u.UnitClass != UnitClass.Banner).ToList();
-        List<UnitSnapshot> champions = nonBanners.Where(u => u.UnitClass == UnitClass.Champion).ToList();
+        List<UnitSnapshot> nonBanners = allies.Where(u => u.Profile.UnitClass != UnitClass.Banner).ToList();
+        List<UnitSnapshot> champions = nonBanners.Where(u => u.Profile.UnitClass == UnitClass.Champion).ToList();
         UnitSnapshot? target;
 
         if (string.Equals(slotCategory, "Weapon", StringComparison.OrdinalIgnoreCase))
@@ -382,16 +356,16 @@ internal static class SmartBattleBot
             IEnumerable<UnitSnapshot> pool = champions.Count > 0 ? champions : (nonBanners.Count > 0 ? nonBanners : allies);
             target = prefersFlux
                 ? pool
-                    .OrderByDescending(u => u.MaxMana > 0 ? 1 : 0)
-                    .ThenByDescending(u => u.Flux > 0 ? u.Flux : GetBaseFlux(catalog, u.DefId))
-                    .ThenByDescending(u => u.Attack > 0 ? u.Attack : GetBaseAttack(catalog, u.DefId))
-                    .ThenByDescending(u => u.Tier)
+                    .OrderByDescending(u => u.Stats.MaxMana > 0 ? 1 : 0)
+                    .ThenByDescending(u => u.Stats.Flux > 0 ? u.Stats.Flux : GetBaseFlux(catalog, u.Profile.DefId))
+                    .ThenByDescending(u => u.Stats.Attack > 0 ? u.Stats.Attack : GetBaseAttack(catalog, u.Profile.DefId))
+                    .ThenByDescending(u => u.Loadout.Tier)
                     .ThenBy(u => u.Id.Value)
                     .FirstOrDefault()
                 : pool
-                    .OrderByDescending(u => u.Attack > 0 ? u.Attack : GetBaseAttack(catalog, u.DefId))
-                    .ThenByDescending(u => u.Tier)
-                    .ThenByDescending(u => u.MaxHp)
+                    .OrderByDescending(u => u.Stats.Attack > 0 ? u.Stats.Attack : GetBaseAttack(catalog, u.Profile.DefId))
+                    .ThenByDescending(u => u.Loadout.Tier)
+                    .ThenByDescending(u => u.Stats.MaxHp)
                     .ThenBy(u => u.Id.Value)
                     .FirstOrDefault();
         }
@@ -400,12 +374,12 @@ internal static class SmartBattleBot
             // Armor goes onto Bulwark/frontliner or Commander.
             IEnumerable<UnitSnapshot> pool = nonBanners.Count > 0 ? nonBanners : allies;
             target = pool
-                .OrderByDescending(u => u.MovementArchetype == MovementArchetype.Bulwark ? 3
-                    : u.MovementArchetype == MovementArchetype.Vanguard ? 2
-                    : u.UnitClass == UnitClass.Commander ? 1
+                .OrderByDescending(u => u.Profile.MovementArchetype == MovementArchetype.Bulwark ? 3
+                    : u.Profile.MovementArchetype == MovementArchetype.Vanguard ? 2
+                    : u.Profile.UnitClass == UnitClass.Commander ? 1
                     : 0)
                 .ThenByDescending(u => u.Position.ToOffset().Col)
-                .ThenByDescending(u => u.MaxHp)
+                .ThenByDescending(u => u.Stats.MaxHp)
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault();
         }
@@ -415,21 +389,21 @@ internal static class SmartBattleBot
             target = allies
                 .OrderByDescending(u => allies.Count(other => other.Id != u.Id && u.Position.DistanceTo(other.Position) <= 1))
                 .ThenByDescending(u => allies.Count(other => other.Id != u.Id && u.Position.DistanceTo(other.Position) <= 2))
-                .ThenByDescending(u => u.UnitClass is UnitClass.Champion or UnitClass.Commander ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp)
+                .ThenByDescending(u => u.Profile.UnitClass is UnitClass.Champion or UnitClass.Commander ? 1 : 0)
+                .ThenByDescending(u => u.Stats.MaxHp)
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault();
         }
         else
         {
             target = nonBanners
-                .OrderByDescending(u => u.UnitClass == UnitClass.Champion ? 2 : u.UnitClass == UnitClass.Commander ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp)
-                .ThenByDescending(u => GetBaseAttack(catalog, u.DefId))
+                .OrderByDescending(u => u.Profile.UnitClass == UnitClass.Champion ? 2 : u.Profile.UnitClass == UnitClass.Commander ? 1 : 0)
+                .ThenByDescending(u => u.Stats.MaxHp)
+                .ThenByDescending(u => GetBaseAttack(catalog, u.Profile.DefId))
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault()
                 ?? allies
-                    .OrderByDescending(u => u.MaxHp)
+                    .OrderByDescending(u => u.Stats.MaxHp)
                     .ThenBy(u => u.Id.Value)
                     .FirstOrDefault();
         }
@@ -460,8 +434,8 @@ internal static class SmartBattleBot
             return null;
         }
 
-        List<UnitSnapshot> enemies = snap.Units.Where(u => u.Faction == Faction.Enemy).ToList();
-        List<UnitSnapshot> allies = snap.Units.Where(u => u.Faction == Faction.Player).ToList();
+        List<UnitSnapshot> enemies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Enemy).ToList();
+        List<UnitSnapshot> allies = snap.Battlefield.Units.Where(u => u.Faction == Faction.Player).ToList();
 
         switch (cardDef.TargetRule)
         {
@@ -479,7 +453,7 @@ internal static class SmartBattleBot
 
             case CardTargetRule.OpenHexForCommander:
             {
-                UnitSnapshot? commander = allies.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+                UnitSnapshot? commander = allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
                 if (commander is null || enemies.Count == 0)
                 {
                     return null;
@@ -491,8 +465,8 @@ internal static class SmartBattleBot
                     return null;
                 }
 
-                HexCoord? escapeHex = session.Battle.Grid.AllHexes
-                    .Where(h => !session.Battle.Grid.IsOccupied(h) && h.ToOffset().Col <= 2)
+                HexCoord? escapeHex = session.Board.Hexes
+                    .Where(h => snap.Battlefield.UnitAt(h) is null && h.ToOffset().Col <= 2)
                     .OrderByDescending(h => enemies.Min(e => h.DistanceTo(e.Position)))
                     .ThenBy(h => h.ToOffset().Col)
                     .Select(static h => (HexCoord?)h)
@@ -510,7 +484,7 @@ internal static class SmartBattleBot
             case CardTargetRule.AnyUnit:
             {
                 UnitSnapshot? anyEnemy = enemies
-                    .OrderBy(u => u.CurrentHp)
+                    .OrderBy(u => u.Condition.CurrentHp)
                     .ThenBy(u => u.Id.Value)
                     .FirstOrDefault();
                 if (anyEnemy is not null)
@@ -537,7 +511,7 @@ internal static class SmartBattleBot
     {
         shouldPlay = false;
 
-        if (cardDef.IsXCost && (int)Math.Floor(snap.Energy + 1e-9) + card.UpgradeLevel <= 0)
+        if (cardDef.IsXCost && !card.Cost.HasEnoughEnergy)
         {
             return null;
         }
@@ -553,11 +527,11 @@ internal static class SmartBattleBot
             EffectSpec? starSpec = FindEffect(cardDef, "damage_all_enemies_per_star");
             int baseDmg = starSpec?.Amount ?? 14;
             int perStar = starSpec?.Range ?? 6;
-            int starsAfterCost = Math.Max(0, snap.Stars - card.StarCost);
+            int starsAfterCost = Math.Max(0, snap.Resources.Stars - card.Cost.StarCost);
             int projectedDamage = baseDmg + (perStar * starsAfterCost);
-            bool isLethalAll = enemies.All(e => e.CurrentHp + e.Shield <= projectedDamage);
+            bool isLethalAll = enemies.All(e => e.Condition.CurrentHp + e.Condition.Shield <= projectedDamage);
 
-            if ((snap.Stars >= 3 && enemies.Count >= 2) || isLethalAll || snap.Stars >= 5)
+            if ((snap.Resources.Stars >= 3 && enemies.Count >= 2) || isLethalAll || snap.Resources.Stars >= 5)
             {
                 shouldPlay = true;
                 return null;
@@ -570,8 +544,8 @@ internal static class SmartBattleBot
         if (HasAnyEffect(cardDef, "shift_polarity"))
         {
             BattlePolarity desired = DetermineDesiredPolarity(snap, allies, enemies);
-            int copiesInHand = snap.Hand.Count(c => c.DefId == card.DefId);
-            if (snap.Polarity != desired || copiesInHand >= 2)
+            int copiesInHand = snap.Deck.Hand.Count(c => c.DefId == card.DefId);
+            if (snap.Flow.Polarity != desired || copiesInHand >= 2)
             {
                 shouldPlay = true;
                 return null;
@@ -583,7 +557,7 @@ internal static class SmartBattleBot
         // Eclipse Convergence: play whenever its current polarity produces value.
         if (HasAnyEffect(cardDef, "eclipse_polarity_nova"))
         {
-            if (snap.Polarity == BattlePolarity.Solar && enemies.Count == 0)
+            if (snap.Flow.Polarity == BattlePolarity.Solar && enemies.Count == 0)
             {
                 return null;
             }
@@ -614,12 +588,12 @@ internal static class SmartBattleBot
         if (HasAnyEffect(cardDef, "detonate_blight_target"))
         {
             UnitSnapshot blightTarget = enemies
-                .OrderByDescending(u => u.Statuses.GetValueOrDefault(StatusType.Blight, 0))
-                .ThenBy(u => u.CurrentHp)
+                .OrderByDescending(u => u.Condition.Statuses.GetValueOrDefault(StatusType.Blight, 0))
+                .ThenBy(u => u.Condition.CurrentHp)
                 .ThenBy(u => u.Id.Value)
                 .First();
 
-            if (blightTarget.Statuses.GetValueOrDefault(StatusType.Blight, 0) < 2)
+            if (blightTarget.Condition.Statuses.GetValueOrDefault(StatusType.Blight, 0) < 2)
             {
                 return null;
             }
@@ -633,17 +607,17 @@ internal static class SmartBattleBot
         {
             EffectSpec? detSpec = FindEffect(cardDef, "detonate_plasma_burn");
             int radius = Math.Max(1, detSpec?.Radius ?? 1);
-            int perStack = Math.Max(1, (detSpec?.Amount ?? 6) + (snap.Conduit / 2));
+            int perStack = Math.Max(1, (detSpec?.Amount ?? 6) + (snap.Resources.Conduit / 2));
 
             UnitSnapshot burnTarget = enemies
-                .OrderByDescending(u => u.Statuses.GetValueOrDefault(StatusType.PlasmaBurn, 0))
+                .OrderByDescending(u => u.Condition.Statuses.GetValueOrDefault(StatusType.PlasmaBurn, 0))
                 .ThenByDescending(u => enemies.Count(other => other.Id != u.Id && u.Position.DistanceTo(other.Position) <= radius))
-                .ThenBy(u => u.CurrentHp)
+                .ThenBy(u => u.Condition.CurrentHp)
                 .ThenBy(u => u.Id.Value)
                 .First();
 
-            int stacks = burnTarget.Statuses.GetValueOrDefault(StatusType.PlasmaBurn, 0);
-            bool lethal = stacks > 0 && (stacks * perStack >= burnTarget.CurrentHp + burnTarget.Shield);
+            int stacks = burnTarget.Condition.Statuses.GetValueOrDefault(StatusType.PlasmaBurn, 0);
+            bool lethal = stacks > 0 && (stacks * perStack >= burnTarget.Condition.CurrentHp + burnTarget.Condition.Shield);
             if (stacks < 4 && !lethal)
             {
                 return null;
@@ -658,14 +632,14 @@ internal static class SmartBattleBot
         {
             EffectSpec? strikeSpec = FindEffect(cardDef, "eclipse_polarity_strike");
             int radius = Math.Max(1, strikeSpec?.Radius ?? 1);
-            UnitSnapshot eclipseTarget = snap.Polarity == BattlePolarity.Solar
+            UnitSnapshot eclipseTarget = snap.Flow.Polarity == BattlePolarity.Solar
                 ? enemies
                     .OrderByDescending(u => enemies.Count(other => u.Position.DistanceTo(other.Position) <= radius))
-                    .ThenBy(u => u.CurrentHp + u.Shield)
+                    .ThenBy(u => u.Condition.CurrentHp + u.Condition.Shield)
                     .ThenBy(u => u.Id.Value)
                     .First()
                 : enemies
-                    .OrderBy(u => u.CurrentHp + u.Shield)
+                    .OrderBy(u => u.Condition.CurrentHp + u.Condition.Shield)
                     .ThenBy(u => u.Id.Value)
                     .First();
 
@@ -678,12 +652,12 @@ internal static class SmartBattleBot
         {
             EffectSpec? kbSpec = FindEffect(cardDef, "knockback_target");
             int pushDistance = Math.Max(1, kbSpec?.Range ?? 2);
-            UnitSnapshot? commander = allies.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+            UnitSnapshot? commander = allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
             HexCoord awayFrom = commander?.Position ?? HexCoord.FromOffset(0, 3);
 
             UnitSnapshot kbTarget = enemies
-                .OrderByDescending(e => EvaluateKnockbackScore(session.Battle, e, awayFrom, pushDistance))
-                .ThenBy(e => e.CurrentHp + e.Shield)
+                .OrderByDescending(e => EvaluateKnockbackScore(session.Board, allies, enemies, e, awayFrom, pushDistance))
+                .ThenBy(e => e.Condition.CurrentHp + e.Condition.Shield)
                 .ThenBy(e => e.Position.DistanceTo(awayFrom))
                 .ThenBy(e => e.Id.Value)
                 .First();
@@ -697,8 +671,8 @@ internal static class SmartBattleBot
         {
             UnitSnapshot pullTarget = enemies
                 .OrderByDescending(e => e.Position.ToOffset().Col)
-                .ThenByDescending(e => GetBaseRange(catalog, e.DefId))
-                .ThenBy(e => e.CurrentHp + e.Shield)
+                .ThenByDescending(e => GetBaseRange(catalog, e.Profile.DefId))
+                .ThenBy(e => e.Condition.CurrentHp + e.Condition.Shield)
                 .ThenBy(e => e.Id.Value)
                 .First();
 
@@ -707,7 +681,7 @@ internal static class SmartBattleBot
         }
 
         UnitSnapshot target = enemies
-            .OrderBy(u => u.CurrentHp)
+            .OrderBy(u => u.Condition.CurrentHp)
             .ThenBy(u => u.Id.Value)
             .First();
 
@@ -733,9 +707,9 @@ internal static class SmartBattleBot
         if (HasAnyEffect(cardDef, "sacrifice_ally_for_burst"))
         {
             UnitSnapshot? sacrifice = allies
-                .Where(u => u.UnitClass != UnitClass.Commander)
-                .OrderBy(u => u.UnitClass == UnitClass.Swarm ? 0 : 1)
-                .ThenBy(u => u.CurrentHp)
+                .Where(u => u.Profile.UnitClass != UnitClass.Commander)
+                .OrderBy(u => u.Profile.UnitClass == UnitClass.Swarm ? 0 : 1)
+                .ThenBy(u => u.Condition.CurrentHp)
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault();
 
@@ -752,13 +726,13 @@ internal static class SmartBattleBot
         if (HasAnyEffect(cardDef, "promote_and_shield_ally", "promote_target_ally"))
         {
             UnitSnapshot? promoteTarget = allies
-                .Where(u => u.UnitClass != UnitClass.Commander && u.UnitClass != UnitClass.Banner)
-                .OrderByDescending(u => u.UnitClass == UnitClass.Champion && u.Tier == 1 ? 3
-                    : u.UnitClass == UnitClass.Champion && u.Tier == 2 ? 2
-                    : u.Tier == 1 ? 1
+                .Where(u => u.Profile.UnitClass != UnitClass.Commander && u.Profile.UnitClass != UnitClass.Banner)
+                .OrderByDescending(u => u.Profile.UnitClass == UnitClass.Champion && u.Loadout.Tier == 1 ? 3
+                    : u.Profile.UnitClass == UnitClass.Champion && u.Loadout.Tier == 2 ? 2
+                    : u.Loadout.Tier == 1 ? 1
                     : 0)
-                .ThenByDescending(u => GetUnitCardEnergyCost(catalog, u.DefId))
-                .ThenByDescending(u => u.MaxHp + (u.Attack * 4))
+                .ThenByDescending(u => GetUnitCardEnergyCost(catalog, u.Profile.DefId))
+                .ThenByDescending(u => u.Stats.MaxHp + (u.Stats.Attack * 4))
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault();
 
@@ -775,9 +749,9 @@ internal static class SmartBattleBot
         if (HasAnyEffect(cardDef, "gain_conduit") && HasAnyEffect(cardDef, "grant_mana_adjacent_allies"))
         {
             UnitSnapshot surgeTarget = allies
-                .OrderByDescending(u => allies.Count(other => other.Id != u.Id && other.MaxMana > 0 && u.Position.DistanceTo(other.Position) <= 1))
-                .ThenByDescending(u => u.MaxMana > 0 ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp)
+                .OrderByDescending(u => allies.Count(other => other.Id != u.Id && other.Stats.MaxMana > 0 && u.Position.DistanceTo(other.Position) <= 1))
+                .ThenByDescending(u => u.Stats.MaxMana > 0 ? 1 : 0)
+                .ThenByDescending(u => u.Stats.MaxHp)
                 .ThenBy(u => u.Id.Value)
                 .First();
 
@@ -793,17 +767,17 @@ internal static class SmartBattleBot
                 return null;
             }
 
-            UnitSnapshot? commander = allies.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+            UnitSnapshot? commander = allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
             bool commanderHurtAndPressured = commander is not null &&
-                snap.CommanderHp < snap.CommanderMaxHp * 0.55 &&
+                snap.Commander.CurrentHp < snap.Commander.MaxHp * 0.55 &&
                 enemies.Any(e => commander.Position.DistanceTo(e.Position) <= 1);
 
             List<UnitSnapshot> partners = allies
-                .Where(u => u.UnitClass != UnitClass.Commander && u.UnitClass != UnitClass.Banner)
+                .Where(u => u.Profile.UnitClass != UnitClass.Commander && u.Profile.UnitClass != UnitClass.Banner)
                 .ToList();
             if (partners.Count == 0)
             {
-                partners = allies.Where(u => u.UnitClass != UnitClass.Commander).ToList();
+                partners = allies.Where(u => u.Profile.UnitClass != UnitClass.Commander).ToList();
             }
 
             if (partners.Count == 0)
@@ -819,8 +793,8 @@ internal static class SmartBattleBot
                     .First()
                 : partners
                     .OrderBy(u => enemies.Count(e => u.Position.DistanceTo(e.Position) <= 1) >= 3 ? 1 : 0)
-                    .ThenByDescending(u => u.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 2 : 1)
-                    .ThenByDescending(u => u.MaxHp)
+                    .ThenByDescending(u => u.Profile.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 2 : 1)
+                    .ThenByDescending(u => u.Stats.MaxHp)
                     .ThenBy(u => u.Id.Value)
                     .First();
 
@@ -839,7 +813,7 @@ internal static class SmartBattleBot
             EffectSpec? dashSpec = FindEffect(cardDef, "dash_and_cleave");
             int maxSteps = Math.Max(1, dashSpec?.Range ?? 2);
             List<UnitSnapshot> dashPool = allies
-                .Where(u => u.UnitClass != UnitClass.Banner)
+                .Where(u => u.Profile.UnitClass != UnitClass.Banner)
                 .ToList();
 
             if (dashPool.Count == 0)
@@ -848,9 +822,9 @@ internal static class SmartBattleBot
             }
 
             UnitSnapshot dashTarget = dashPool
-                .OrderByDescending(u => ScoreDashCandidate(session.Battle, u, enemies, maxSteps))
-                .ThenByDescending(u => u.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 2 : u.UnitClass == UnitClass.Commander ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp)
+                .OrderByDescending(u => ScoreDashCandidate(session.Board, snap.Battlefield, u, maxSteps))
+                .ThenByDescending(u => u.Profile.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 2 : u.Profile.UnitClass == UnitClass.Commander ? 1 : 0)
+                .ThenByDescending(u => u.Stats.MaxHp)
                 .ThenBy(u => u.Id.Value)
                 .First();
 
@@ -869,10 +843,10 @@ internal static class SmartBattleBot
         if (isHeal || isCleanse)
         {
             UnitSnapshot? patient = allies
-                .Where(u => u.CurrentHp < u.MaxHp || (isCleanse && HasNegativeStatus(u)))
+                .Where(u => u.Condition.CurrentHp < u.Stats.MaxHp || (isCleanse && HasNegativeStatus(u)))
                 .OrderByDescending(u => isCleanse && HasNegativeStatus(u) ? 1 : 0)
-                .ThenByDescending(u => u.MaxHp - u.CurrentHp)
-                .ThenBy(u => u.CurrentHp)
+                .ThenByDescending(u => u.Stats.MaxHp - u.Condition.CurrentHp)
+                .ThenBy(u => u.Condition.CurrentHp)
                 .ThenBy(u => u.Id.Value)
                 .FirstOrDefault();
 
@@ -891,11 +865,11 @@ internal static class SmartBattleBot
         bool isFillMana = HasAnyEffect(cardDef, "fill_mana_target_ally");
 
         UnitSnapshot? buffTarget = allies
-            .Where(u => u.UnitClass != UnitClass.Banner)
-            .OrderByDescending(u => isFillMana && u.MaxMana > 0 && u.Mana < u.MaxMana ? 1 : 0)
-            .ThenByDescending(u => u.UnitClass == UnitClass.Champion ? 2 : u.UnitClass == UnitClass.Swarm ? 1 : 0)
-            .ThenByDescending(u => u.MaxHp)
-            .ThenByDescending(u => GetBaseAttack(catalog, u.DefId))
+            .Where(u => u.Profile.UnitClass != UnitClass.Banner)
+            .OrderByDescending(u => isFillMana && u.Stats.MaxMana > 0 && u.Condition.Mana < u.Stats.MaxMana ? 1 : 0)
+            .ThenByDescending(u => u.Profile.UnitClass == UnitClass.Champion ? 2 : u.Profile.UnitClass == UnitClass.Swarm ? 1 : 0)
+            .ThenByDescending(u => u.Stats.MaxHp)
+            .ThenByDescending(u => GetBaseAttack(catalog, u.Profile.DefId))
             .ThenBy(u => u.Id.Value)
             .FirstOrDefault();
 
@@ -919,7 +893,7 @@ internal static class SmartBattleBot
 
         if (HasAnyEffect(cardDef, "summon_unit"))
         {
-            HexCoord frontHex = FindBestDeployHex(session.Battle, FrontlineColPreference)
+            HexCoord frontHex = FindBestDeployHex(session, FrontlineColPreference)
                                 ?? HexCoord.FromOffset(2, 2);
             shouldPlay = true;
             return frontHex;
@@ -939,7 +913,7 @@ internal static class SmartBattleBot
 
             HexCoord bestImpactHex = enemies[0].Position;
             int bestScore = int.MinValue;
-            foreach (HexCoord hex in session.Battle.Grid.AllHexes)
+            foreach (HexCoord hex in session.Board.Hexes)
             {
                 int score = 0;
                 int hitCount = 0;
@@ -949,7 +923,7 @@ internal static class SmartBattleBot
                     if (hex.DistanceTo(enemy.Position) <= impactRadius)
                     {
                         hitCount++;
-                        score += 30 + EvaluateKnockbackScore(session.Battle, enemy, hex, pushDistance);
+                        score += 30 + EvaluateKnockbackScore(session.Board, allies, enemies, enemy, hex, pushDistance);
                     }
                 }
 
@@ -981,7 +955,7 @@ internal static class SmartBattleBot
 
             HexCoord bestEnemyHex = HexCoord.FromOffset(4, 2);
             int bestEnemyCount = -1;
-            foreach (HexCoord hex in session.Battle.Grid.AllHexes)
+            foreach (HexCoord hex in session.Board.Hexes)
             {
                 int nearbyEnemies = enemies.Count(u => hex.DistanceTo(u.Position) <= radius);
                 if (nearbyEnemies > bestEnemyCount)
@@ -1007,7 +981,7 @@ internal static class SmartBattleBot
 
         HexCoord bestAllyHex = HexCoord.FromOffset(1, 2);
         int bestAllyCount = -1;
-        foreach (HexCoord hex in session.Battle.Grid.AllHexes)
+        foreach (HexCoord hex in session.Board.Hexes)
         {
             int nearbyAllies = allies.Count(u => hex.DistanceTo(u.Position) <= radius);
             if (nearbyAllies > bestAllyCount)
@@ -1031,19 +1005,21 @@ internal static class SmartBattleBot
         List<UnitSnapshot> allies,
         List<UnitSnapshot> enemies)
     {
-        double commanderHpRatio = snap.CommanderHp / (double)Math.Max(1, snap.CommanderMaxHp);
-        UnitSnapshot? commander = allies.FirstOrDefault(u => u.UnitClass == UnitClass.Commander);
+        double commanderHpRatio = snap.Commander.CurrentHp / (double)Math.Max(1, snap.Commander.MaxHp);
+        UnitSnapshot? commander = allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander);
         bool commanderThreatened = commander is not null &&
             enemies.Any(e => commander.Position.DistanceTo(e.Position) <= 1) &&
-            commander.Shield < 18;
-        int totalMissingAllyHp = allies.Sum(u => Math.Max(0, u.MaxHp - u.CurrentHp));
+            commander.Condition.Shield < 18;
+        int totalMissingAllyHp = allies.Sum(u => Math.Max(0, u.Stats.MaxHp - u.Condition.CurrentHp));
 
         bool needsShields = commanderHpRatio < 0.72 || commanderThreatened || totalMissingAllyHp >= 40;
         return needsShields ? BattlePolarity.Umbral : BattlePolarity.Solar;
     }
 
     private static int EvaluateKnockbackScore(
-        BattleAggregate battle,
+        BattleBoardSnapshot board,
+        List<UnitSnapshot> allies,
+        List<UnitSnapshot> enemies,
         UnitSnapshot enemy,
         HexCoord awayFromHex,
         int distance)
@@ -1054,23 +1030,21 @@ internal static class SmartBattleBot
         for (int step = 0; step < distance; step++)
         {
             HexCoord nextHex = current.Add(pushDir);
-            if (!battle.Grid.IsInBounds(nextHex))
+            if (!board.IsInBounds(nextHex))
             {
                 // Board-edge collision damage!
                 return 100;
             }
 
-            UnitId? occ = battle.Grid.GetOccupant(nextHex);
-            if (occ.HasValue)
+            // Slamming into another enemy damages BOTH; avoid slamming into allies.
+            if (enemies.Any(e => e.Position == nextHex))
             {
-                var blocker = battle.GetUnit(occ.Value);
-                if (blocker is not null && blocker.IsAlive)
-                {
-                    // Slamming into another enemy damages BOTH; avoid slamming into allies.
-                    return blocker.Faction == Faction.Enemy ? 150 : -80;
-                }
+                return 150;
+            }
 
-                return 80;
+            if (allies.Any(a => a.Position == nextHex))
+            {
+                return -80;
             }
 
             current = nextHex;
@@ -1080,12 +1054,12 @@ internal static class SmartBattleBot
     }
 
     private static int ScoreDashCandidate(
-        BattleAggregate battle,
+        BattleBoardSnapshot board,
+        BattlefieldSnapshot field,
         UnitSnapshot ally,
-        List<UnitSnapshot> enemies,
         int maxSteps)
     {
-        UnitSnapshot nearestEnemy = enemies
+        UnitSnapshot nearestEnemy = field.Units.Where(e => e.Faction == Faction.Enemy)
             .OrderBy(e => ally.Position.DistanceTo(e.Position))
             .ThenBy(e => e.Id.Value)
             .First();
@@ -1101,9 +1075,9 @@ internal static class SmartBattleBot
 
             HexCoord? bestNext = null;
             int bestDist = curDist;
-            foreach (HexCoord neighbor in battle.Grid.GetValidNeighbors(simulated))
+            foreach (HexCoord neighbor in simulated.GetNeighbors().Where(board.IsInBounds))
             {
-                if (battle.Grid.IsOccupied(neighbor))
+                if (field.UnitAt(neighbor) is not null)
                 {
                     continue;
                 }
@@ -1124,9 +1098,9 @@ internal static class SmartBattleBot
             simulated = bestNext.Value;
         }
 
-        int adjacentEnemies = enemies.Count(e => simulated.DistanceTo(e.Position) <= 1);
-        int frontlinerBonus = ally.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 25
-            : ally.UnitClass == UnitClass.Commander ? 10
+        int adjacentEnemies = field.Units.Count(e => e.Faction == Faction.Enemy && simulated.DistanceTo(e.Position) <= 1);
+        int frontlinerBonus = ally.Profile.MovementArchetype is MovementArchetype.Vanguard or MovementArchetype.Bulwark ? 25
+            : ally.Profile.UnitClass == UnitClass.Commander ? 10
             : 0;
         int shiftedBonus = simulated != ally.Position ? 15 : 0;
         return (adjacentEnemies * 40) + frontlinerBonus + shiftedBonus;
@@ -1159,23 +1133,23 @@ internal static class SmartBattleBot
         return bestDir;
     }
 
-    private static HexCoord? FindBestDeployHex(BattleAggregate battle, int[] colPreference)
+    private static HexCoord? FindBestDeployHex(BattleSession session, int[] colPreference)
     {
         foreach (int col in colPreference)
         {
             foreach (int row in MiddleFirstRows)
             {
                 var hex = HexCoord.FromOffset(col, row);
-                if (battle.IsValidPlayerDeployHex(hex))
+                if (session.IsValidPlayerDeployHex(hex))
                 {
                     return hex;
                 }
             }
         }
 
-        foreach (HexCoord hex in battle.Grid.AllHexes)
+        foreach (HexCoord hex in session.Board.Hexes)
         {
-            if (battle.IsValidPlayerDeployHex(hex))
+            if (session.IsValidPlayerDeployHex(hex))
             {
                 return hex;
             }
@@ -1230,16 +1204,16 @@ internal static class SmartBattleBot
         CardDefinition cardDef,
         int selfDamage)
     {
-        if (snap.CommanderHp <= 25 || selfDamage >= snap.CommanderHp)
+        if (snap.Commander.CurrentHp <= 25 || selfDamage >= snap.Commander.CurrentHp)
         {
             return false;
         }
 
         int grantedEnergy = GetTotalEffectAmount(cardDef, "grant_energy_player");
-        double energyAfterGain = snap.Energy + Math.Max(1, grantedEnergy);
-        return snap.Hand.Any(other =>
+        double energyAfterGain = snap.Resources.Energy + Math.Max(1, grantedEnergy);
+        return snap.Deck.Hand.Any(other =>
             other.InstanceId != card.InstanceId &&
-            (other.IsXCost || other.EffectiveCost >= 2 || CanAffordCard(other, energyAfterGain, snap.Stars)));
+            (other.Cost.IsXCost || other.Cost.EffectiveCost >= 2 || CanAffordCard(other, energyAfterGain, snap.Resources.Stars)));
     }
 
     private static int GetTotalEffectAmount(CardDefinition cardDef, string effectKey)
@@ -1282,7 +1256,7 @@ internal static class SmartBattleBot
 
     private static bool HasNegativeStatus(UnitSnapshot unit)
     {
-        foreach (KeyValuePair<StatusType, int> kv in unit.Statuses)
+        foreach (KeyValuePair<StatusType, int> kv in unit.Condition.Statuses)
         {
             if (kv.Value > 0)
             {

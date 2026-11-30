@@ -1,18 +1,27 @@
-using AstralBreach.Domain.Content;
+using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner;
 
 internal sealed record BattleRunRequest(
-    EncounterDefinition Encounter,
+    BattleEncounterSetup Encounter,
     UnitDefId CommanderUnitId,
     int CommanderStartingHp,
     int? CommanderMaxHpOverride,
-    IReadOnlyList<RunCardEntry> RunDeckCards,
+    IReadOnlyList<BattleDeckCard> Deck,
     IReadOnlyList<RelicDefId> RelicIds,
     IReadOnlyList<ItemDefId> CommanderEquippedItemIds,
     BattleModeKind Mode,
-    int BreachDepth,
-    ulong Seed,
-    int? FloorIndexOverride = null);
+    ulong Seed)
+{
+    /// <summary>The battle this request describes.</summary>
+    public BattleSetupConfig ToBattleSetup() =>
+        new(
+            Encounter: Encounter,
+            Commander: new BattleCommanderSetup(CommanderUnitId, CommanderStartingHp, CommanderMaxHpOverride, CommanderEquippedItemIds),
+            Deck: Deck,
+            RelicIds: RelicIds,
+            Mode: Mode,
+            PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+            Seed: Seed);
+}

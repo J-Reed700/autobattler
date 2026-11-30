@@ -4,20 +4,23 @@ namespace AstralBreach.Domain.Battle.Modes;
 
 /// <summary>
 /// Mode 2 (Instant Deploy / Real-Time Blitz): Continuous ticks, smooth Energy regeneration,
-/// instant card play at current tick, and automatic hand refill.
+/// instant card play at current tick, automatic hand refill, and a wave pulse every pulse length.
 /// </summary>
 public sealed class RealtimeBlitzModeController : IBattleModeController
 {
     public const double EnergyPerSecond = 0.65;
-    public const int HandRefillIntervalTicks = 60; // Auto-draw 1 card every 3.0s if below max hand refill threshold
+    public const int HandRefillIntervalTicks = 60; // Ticks between auto-draws of one card while the hand is below its draw size.
 
     private readonly ICardPlayService _cardPlay;
     private readonly ICombatTickService _tickService;
+    private readonly int _pulseDurationTicks;
 
-    public RealtimeBlitzModeController(ICardPlayService cardPlay, ICombatTickService tickService)
+    public RealtimeBlitzModeController(ICardPlayService cardPlay, ICombatTickService tickService, int pulseDurationTicks)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pulseDurationTicks);
         _cardPlay = cardPlay ?? throw new ArgumentNullException(nameof(cardPlay));
         _tickService = tickService ?? throw new ArgumentNullException(nameof(tickService));
+        _pulseDurationTicks = pulseDurationTicks;
     }
 
     public BattleModeKind ModeKind => BattleModeKind.RealtimeBlitz;
@@ -33,13 +36,18 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
         ArgumentNullException.ThrowIfNull(battle);
         if (battle.Outcome != BattleOutcome.InProgress)
         {
-            return CardPlayOutcome.Fail("Battle has already ended.");
+            return CardPlayOutcome.Fail(BattleCommandError.BattleEnded);
         }
 
         return _cardPlay.PlayCard(battle, cardId, targetHex);
     }
 
+    // Blitz has no Command Phase, so the commander never steps and placed units never move.
+    public bool CanMoveCommanderTo(BattleAggregate battle, HexCoord destination) => false;
+
     public bool TryMoveCommander(BattleAggregate battle, HexCoord destination) => false;
+
+    public bool CanRepositionUnitTo(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
 
     public bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
 
@@ -66,7 +74,7 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
 
             if (battle.Outcome == BattleOutcome.InProgress &&
                 battle.CurrentTick > 0 &&
-                battle.CurrentTick % BattleAggregate.DefaultPulseDurationTicks == 0)
+                battle.CurrentTick % _pulseDurationTicks == 0)
             {
                 battle.AdvanceRealtimeWavePulse();
             }

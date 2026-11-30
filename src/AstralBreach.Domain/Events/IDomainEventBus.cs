@@ -7,5 +7,4 @@ public interface IDomainEventBus
     void UnregisterListener(IDomainEventListener listener);
     void Publish(IDomainEvent domainEvent);
     void Flush();
-    IReadOnlyList<IDomainEvent> DrainPendingVisualEvents();
 }

@@ -218,15 +218,15 @@ public sealed class RunSession
             return RunOperationResult.Fail("There is no active battle to complete.");
         }
 
-        if (ActiveBattle.Battle.Outcome == BattleOutcome.InProgress)
+        BattleSnapshot battleEnd = ActiveBattle.GetSnapshot();
+        if (battleEnd.Flow.Outcome == BattleOutcome.InProgress)
         {
             return RunOperationResult.Fail("Cannot complete battle while it is still in progress.");
         }
 
-        int remainingHp = ActiveBattle.Battle.PlayerCommander.CurrentHp;
         RunOperationResult result = Run.CompleteBattle(
-            ActiveBattle.Battle.Outcome,
-            remainingHp,
+            battleEnd.Flow.Outcome,
+            battleEnd.Commander.CurrentHp,
             _cardPool,
             _relicPool,
             _itemPool,
@@ -416,22 +416,19 @@ public sealed class RunSession
                            ((ulong)Run.ActNumber * 0x9E3779B97F4A7C15UL) ^
                            ((ulong)currentNode.Id.Value * BattleSeedSalt);
 
-        var deckCardIds = Run.Deck.Select(e => e.CardDefId).ToList();
         var config = new BattleSetupConfig(
-            EncounterId: currentNode.EncounterId.Value,
-            CommanderUnitId: Run.Commander.UnitDefId,
-            CommanderCurrentHp: Run.CurrentHp,
-            DeckCardIds: deckCardIds,
-            Seed: battleSeed,
-            Mode: Run.Mode,
+            Encounter: new BattleEncounterSetup(
+                currentNode.EncounterId.Value,
+                Run.ActNumber,
+                currentNode.Floor,
+                Run.BreachDepth,
+                currentNode.Modifier),
+            Commander: new BattleCommanderSetup(Run.Commander.UnitDefId, Run.CurrentHp, Run.MaxHp, Run.CommanderEquippedItemIds),
+            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds ?? [])).ToList(),
             RelicIds: Run.Relics,
-            RunDeckCards: Run.Deck,
-            CommanderMaxHpOverride: Run.MaxHp,
-            CommanderEquippedItemIds: Run.CommanderEquippedItemIds,
-            BreachDepth: Run.BreachDepth,
-            ActNumber: Run.ActNumber,
-            FloorIndex: currentNode.Floor,
-            SectorModifier: currentNode.Modifier);
+            Mode: Run.Mode,
+            PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+            Seed: battleSeed);
 
         ActiveBattle = _battleFactory.CreateBattle(config);
     }

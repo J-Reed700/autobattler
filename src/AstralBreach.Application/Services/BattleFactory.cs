@@ -1,4 +1,5 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Abilities.Effects;
@@ -8,13 +9,14 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Application.Services;
 
 /// <summary>
-/// Composition Root helper assembling a complete BattleSession with all SOLID domain policies wired cleanly.
+/// Builds battle sessions from a setup. It resolves the setup's content from the catalog, creates the aggregate on
+/// the standard board with its mode controller and the policies they share, and records the battle's events from
+/// the first one.
 /// </summary>
 public sealed class BattleFactory
 {
@@ -25,96 +27,90 @@ public sealed class BattleFactory
         _catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
     }
 
+    /// <summary>
+    /// The board every battle is fought on, laid out from the grid each battle is built on, so a client can lay out
+    /// its scene before a battle exists.
+    /// </summary>
+    public static BattleBoardSnapshot Board { get; } = BattleBoardSnapshot.Of(CreateGrid());
+
     public BattleSession CreateBattle(BattleSetupConfig config)
     {
         ArgumentNullException.ThrowIfNull(config);
 
         var rng = new DeterministicRng(config.Seed);
-        var grid = new BattlefieldGrid();
+        BattlefieldGrid grid = CreateGrid();
         var pathfinder = new AStarHexPathfinder();
         var eventBus = new SynchronousDomainEventBus();
+        // Registered before the aggregate exists so the setup events its constructor flushes are recorded too.
+        var eventRecorder = new BattleEventRecorder();
+        eventBus.RegisterListener(eventRecorder);
         var effectRegistry = new AbilityEffectRegistry();
-
-        IReadOnlyList<IStatusEffectHandler> statusHandlers =
-        [
-            new PlasmaBurnHandler(),
-            new RiftBleedHandler(),
-            new StasisHandler(),
-            new OverloadHandler(),
-            new BlightHandler()
-        ];
-
-        List<CardInstance> cardInstances;
-        if (config.RunDeckCards is { Count: > 0 } runDeckCards)
-        {
-            cardInstances = new List<CardInstance>(runDeckCards.Count);
-            for (int i = 0; i < runDeckCards.Count; i++)
-            {
-                RunCardEntry entry = runDeckCards[i];
-                CardDefinition cardDef = _catalog.GetCard(entry.CardDefId);
-                CardEnchantmentDefinition? enchantment = entry.EnchantmentId.HasValue
-                    ? _catalog.GetEnchantment(entry.EnchantmentId.Value)
-                    : null;
-                IReadOnlyList<ItemDefinition>? equippedItems = entry.EquippedItemIds is { Count: > 0 }
-                    ? entry.EquippedItemIds.Select(_catalog.GetItem).ToList()
-                    : null;
-                cardInstances.Add(new CardInstance(new CardInstanceId(i + 1), cardDef, entry.UpgradeLevel, enchantment, equippedItems));
-            }
-        }
-        else
-        {
-            cardInstances = new List<CardInstance>(config.DeckCardIds.Count);
-            for (int i = 0; i < config.DeckCardIds.Count; i++)
-            {
-                CardDefinition cardDef = _catalog.GetCard(config.DeckCardIds[i]);
-                cardInstances.Add(new CardInstance(new CardInstanceId(i + 1), cardDef));
-            }
-        }
-
-        var deck = new DeckAggregate(cardInstances, rng);
-        EncounterDefinition encounter = _catalog.GetEncounter(config.EncounterId);
-        UnitDefinition commanderDef = _catalog.GetUnit(config.CommanderUnitId);
-
-        List<RelicDefinition>? relics = config.RelicIds?
-            .Select(_catalog.GetRelic)
-            .ToList();
-
-        List<ItemDefinition>? commanderItems = config.CommanderEquippedItemIds is { Count: > 0 }
-            ? config.CommanderEquippedItemIds.Select(_catalog.GetItem).ToList()
-            : null;
 
         var battle = new BattleAggregate(
             grid: grid,
-            deck: deck,
+            deck: new DeckAggregate(BuildCardInstances(config.Deck), rng),
             eventBus: eventBus,
             rng: rng,
             effectRegistry: effectRegistry,
-            statusHandlers: statusHandlers,
+            statusHandlers: CreateStatusHandlers(),
             unitCatalog: _catalog.Units,
             augmentCatalog: _catalog.Augments,
-            encounter: encounter,
-            commanderDef: commanderDef,
-            commanderStartingHp: config.CommanderCurrentHp,
-            relics: relics,
-            commanderMaxHpOverride: config.CommanderMaxHpOverride,
-            commanderItems: commanderItems,
-            breachDepth: config.BreachDepth,
-            actNumber: config.ActNumber,
-            floorIndex: config.FloorIndex,
-            sectorModifier: config.SectorModifier);
+            encounter: _catalog.GetEncounter(config.Encounter.EncounterId),
+            commanderDef: _catalog.GetUnit(config.Commander.UnitId),
+            commanderStartingHp: config.Commander.CurrentHp,
+            relics: config.RelicIds.Select(_catalog.GetRelic).ToList(),
+            commanderMaxHpOverride: config.Commander.MaxHpOverride,
+            commanderItems: ResolveItems(config.Commander.EquippedItemIds),
+            breachDepth: config.Encounter.BreachDepth,
+            actNumber: config.Encounter.ActNumber,
+            floorIndex: config.Encounter.FloorIndex,
+            sectorModifier: config.Encounter.SectorModifier);
 
-        var cardPlayService = new CardPlayService(effectRegistry);
         var targetingResolver = new TargetingPolicyResolver();
+        IBattleModeController modeController = CreateModeController(config, effectRegistry, targetingResolver, pathfinder);
+
+        var snapshotBuilder = new BattleSnapshotBuilder(battle, targetingResolver, _catalog.Units, _catalog.Augments);
+        return new BattleSession(battle, modeController, snapshotBuilder, eventRecorder);
+    }
+
+    private static BattlefieldGrid CreateGrid() => new();
+
+    private List<ItemDefinition> ResolveItems(IReadOnlyList<ItemDefId> itemIds) => itemIds.Select(_catalog.GetItem).ToList();
+
+    private static IReadOnlyList<IStatusEffectHandler> CreateStatusHandlers() =>
+    [
+        new PlasmaBurnHandler(),
+        new RiftBleedHandler(),
+        new StasisHandler(),
+        new OverloadHandler(),
+        new BlightHandler()
+    ];
+
+    private static IBattleModeController CreateModeController(
+        BattleSetupConfig config,
+        AbilityEffectRegistry effectRegistry,
+        TargetingPolicyResolver targetingResolver,
+        AStarHexPathfinder pathfinder)
+    {
+        var cardPlayService = new CardPlayService(effectRegistry);
         var movementResolver = new MovementPolicyResolver(pathfinder);
         var tickService = new CombatTickService(targetingResolver, movementResolver, effectRegistry);
 
-        IBattleModeController modeController = config.Mode switch
+        return config.Mode switch
         {
             BattleModeKind.TacticalClash => new TacticalPulseModeController(cardPlayService, tickService, config.PulseDurationTicks),
-            BattleModeKind.RealtimeBlitz => new RealtimeBlitzModeController(cardPlayService, tickService),
+            BattleModeKind.RealtimeBlitz => new RealtimeBlitzModeController(cardPlayService, tickService, config.PulseDurationTicks),
             _ => throw new ArgumentOutOfRangeException(nameof(config), $"Unsupported BattleModeKind: {config.Mode}")
         };
-
-        return new BattleSession(battle, modeController, targetingResolver, _catalog.Units, _catalog.Augments);
     }
+
+    // Card instances are numbered from 1 in deck order, so a deck always deals the same ids.
+    private List<CardInstance> BuildCardInstances(IReadOnlyList<BattleDeckCard> deck) =>
+        deck.Select((card, index) => new CardInstance(
+                new CardInstanceId(index + 1),
+                _catalog.GetCard(card.CardId),
+                card.UpgradeLevel,
+                card.EnchantmentId.HasValue ? _catalog.GetEnchantment(card.EnchantmentId.Value) : null,
+                ResolveItems(card.EquippedItemIds)))
+            .ToList();
 }

@@ -11,7 +11,6 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
 
     private readonly List<ListenerRegistration> _listeners = [];
     private readonly Queue<IDomainEvent> _queue = new();
-    private readonly List<IDomainEvent> _visualBuffer = [];
     private long _nextSequence;
     private bool _isFlushing;
 
@@ -71,8 +70,6 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
                 IDomainEvent current = _queue.Dequeue();
                 processedCount++;
 
-                _visualBuffer.Add(current);
-
                 // Snapshot active listeners to safely tolerate mid-flush registrations/removals.
                 var snapshot = _listeners.ToArray();
                 for (int i = 0; i < snapshot.Length; i++)
@@ -88,18 +85,6 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
         {
             _isFlushing = false;
         }
-    }
-
-    public IReadOnlyList<IDomainEvent> DrainPendingVisualEvents()
-    {
-        if (_visualBuffer.Count == 0)
-        {
-            return [];
-        }
-
-        IDomainEvent[] drained = _visualBuffer.ToArray();
-        _visualBuffer.Clear();
-        return drained;
     }
 
     // Pending events stay queued: dropping them would silently skip game effects.

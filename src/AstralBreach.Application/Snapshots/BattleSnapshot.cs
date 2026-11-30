@@ -1,38 +1,15 @@
-using AstralBreach.Domain.Primitives;
-
 namespace AstralBreach.Application.Snapshots;
 
+/// <summary>
+/// Everything a client shows about a battle at one moment, grouped by concern: where the battle is in its
+/// pulse cycle, the player's resources, the commander, the deck, the units on the board, what the enemy
+/// will do next, and the encounter being fought.
+/// </summary>
 public sealed record BattleSnapshot(
-    BattleModeKind Mode,
-    BattlePhase Phase,
-    BattleOutcome Outcome,
-    int CurrentTick,
-    int PulseNumber,
-    int PulseTicksRemaining,
-    double Energy,
-    int MaxEnergy,
-    bool CommanderStepAvailable,
-    int CommanderHp,
-    int CommanderMaxHp,
-    int DrawPileCount,
-    int DiscardPileCount,
-    int DeployedPileCount,
-    int FracturedPileCount,
-    int ExhaustedPileCount,
-    IReadOnlyList<CardSnapshot> Hand,
-    IReadOnlyList<UnitSnapshot> Units,
-    IReadOnlyList<PendingBreachSnapshot> UpcomingBreaches,
-    IReadOnlyList<EnemyIntentSnapshot>? EnemyIntents = null,
-    int BankedEnergy = 0,
-    bool PreserveUnspentEnergy = false,
-    int TotalWaves = 1,
-    int CurrentWave = 1,
-    int? NextWavePulse = null,
-    int NextWaveCount = 0,
-    IReadOnlyList<TraitSynergySnapshot>? ActiveTraits = null,
-    SectorModifier SectorModifier = SectorModifier.None,
-    int EnemyHpBonusPercent = 0,
-    int EnemyDamageBonusPercent = 0,
-    int Stars = 0,
-    BattlePolarity Polarity = BattlePolarity.Solar,
-    int Conduit = 0);
+    BattleFlowSnapshot Flow,
+    PlayerResourcesSnapshot Resources,
+    CommanderStatusSnapshot Commander,
+    DeckSnapshot Deck,
+    BattlefieldSnapshot Battlefield,
+    EnemyForecastSnapshot Forecast,
+    EncounterSnapshot Encounter);

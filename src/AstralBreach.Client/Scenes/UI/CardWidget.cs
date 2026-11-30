@@ -39,9 +39,6 @@ public partial class CardWidget : PanelContainer
     private Label? _starsGrantedLabel;
 
     private CardSnapshot? _card;
-    private bool _isAffordable = true;
-    private bool _hasEnoughEnergy = true;
-    private bool _hasEnoughStars = true;
     private bool _isSelected;
     private bool _isHovered;
     private bool _uiBuilt;
@@ -50,37 +47,6 @@ public partial class CardWidget : PanelContainer
     private float _appliedLiftY;
 
     public CardSnapshot? Card => _card;
-
-    public bool IsAffordable
-    {
-        get => _isAffordable;
-        set
-        {
-            if (_isAffordable == value && _hasEnoughEnergy == value && _hasEnoughStars == value)
-            {
-                return;
-            }
-
-            _isAffordable = value;
-            _hasEnoughEnergy = value;
-            _hasEnoughStars = value;
-            RefreshVisuals();
-        }
-    }
-
-    public void SetAffordability(bool hasEnergy, bool hasStars)
-    {
-        bool affordable = hasEnergy && hasStars;
-        if (_isAffordable == affordable && _hasEnoughEnergy == hasEnergy && _hasEnoughStars == hasStars)
-        {
-            return;
-        }
-
-        _hasEnoughEnergy = hasEnergy;
-        _hasEnoughStars = hasStars;
-        _isAffordable = affordable;
-        RefreshVisuals();
-    }
 
     public bool IsSelected
     {
@@ -129,13 +95,11 @@ public partial class CardWidget : PanelContainer
         RefreshVisuals();
     }
 
-    public void SetCard(CardSnapshot card, bool isAffordable = true, bool isSelected = false)
+    /// <summary>Shows <paramref name="card"/>, payable or not as its snapshot says, and whether it is selected.</summary>
+    public void SetCard(CardSnapshot card, bool isSelected)
     {
         ArgumentNullException.ThrowIfNull(card);
         _card = card;
-        _isAffordable = isAffordable;
-        _hasEnoughEnergy = isAffordable;
-        _hasEnoughStars = isAffordable;
         _isSelected = isSelected;
         RefreshVisuals();
     }
@@ -457,21 +421,21 @@ public partial class CardWidget : PanelContainer
             return;
         }
 
-        bool hasArmamentCategory = _card.CardType == CardType.Augment &&
-                                   !string.IsNullOrWhiteSpace(_card.AugmentSlotCategory);
-        Color typeColor = AstralPalette.ForCardType(_card.CardType, _card.AugmentSlotCategory);
-        bool isHero = _card.IsLegendaryHero || _card.Rarity == CardRarity.Heroic;
+        bool hasArmamentCategory = _card.Profile.CardType == CardType.Augment &&
+                                   !string.IsNullOrWhiteSpace(_card.Payload.AugmentSlotCategory);
+        Color typeColor = AstralPalette.ForCardType(_card.Profile.CardType, _card.Payload.AugmentSlotCategory);
+        bool isHero = _card.Payload.IsLegendaryHero || _card.Profile.Rarity == CardRarity.Heroic;
 
         if (_topStrip is not null)
         {
-            _topStrip.Color = _isAffordable
+            _topStrip.Color = _card.Cost.IsAffordable
                 ? typeColor
                 : typeColor.Darkened(0.45f);
         }
 
         Color bodyBg = _isSelected
             ? AstralPalette.SurfaceElevated
-            : _isAffordable
+            : _card.Cost.IsAffordable
                 ? (_isHovered ? AstralPalette.SurfaceElevated : AstralPalette.SurfaceBase)
                 : AstralPalette.SurfaceInset;
 
@@ -497,11 +461,11 @@ public partial class CardWidget : PanelContainer
         // Sharp 2px geometric Energy Cost badge (24x24)
         if (_costBadge is not null && _costLabel is not null)
         {
-            bool wideXCost = _card.IsXCost && _card.UpgradeLevel > 0;
+            bool wideXCost = _card.Cost.IsXCost && _card.Loadout.UpgradeLevel > 0;
             _costBadge.CustomMinimumSize = wideXCost ? new Vector2(34, 24) : new Vector2(24, 24);
 
-            Color badgeBg = _hasEnoughEnergy ? AstralPalette.AccentBrass : UnaffordableBadgeBg;
-            Color badgeText = _hasEnoughEnergy ? AstralPalette.TextOnBrass : AstralPalette.EnemyAccent;
+            Color badgeBg = _card.Cost.HasEnoughEnergy ? AstralPalette.AccentBrass : UnaffordableBadgeBg;
+            Color badgeText = _card.Cost.HasEnoughEnergy ? AstralPalette.TextOnBrass : AstralPalette.EnemyAccent;
 
             StyleBoxFlat badgeStyle = AstralUiKit.MakeTacticalPanel(
                 badgeBg,
@@ -516,21 +480,21 @@ public partial class CardWidget : PanelContainer
             _costBadge.AddThemeStyleboxOverride("panel", badgeStyle);
 
             AstralUiKit.StyleMonoLabel(_costLabel, wideXCost ? 11 : 13, badgeText, bold: true);
-            _costLabel.Text = _card.IsXCost
-                ? (_card.UpgradeLevel > 0 ? $"X+{_card.UpgradeLevel}" : "X")
-                : _card.EffectiveCost.ToString();
+            _costLabel.Text = _card.Cost.IsXCost
+                ? (_card.Loadout.UpgradeLevel > 0 ? $"X+{_card.Loadout.UpgradeLevel}" : "X")
+                : _card.Cost.EffectiveCost.ToString();
         }
 
         // Optional golden ★N Star Cost pill right next to the Energy badge
         if (_starCostBadge is not null && _starCostLabel is not null)
         {
-            bool hasStarCost = _card.StarCost > 0;
+            bool hasStarCost = _card.Cost.StarCost > 0;
             _starCostBadge.Visible = hasStarCost;
             if (hasStarCost)
             {
-                Color starAccent = _hasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent;
+                Color starAccent = _card.Cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent;
                 StyleBoxFlat starStyle = AstralUiKit.MakeTacticalPanel(
-                    _hasEnoughStars ? new Color(0.18f, 0.13f, 0.04f, 0.96f) : UnaffordableBadgeBg,
+                    _card.Cost.HasEnoughStars ? new Color(0.18f, 0.13f, 0.04f, 0.96f) : UnaffordableBadgeBg,
                     starAccent,
                     cornerRadius: 2,
                     borderWidth: 1,
@@ -542,7 +506,7 @@ public partial class CardWidget : PanelContainer
                 _starCostBadge.AddThemeStyleboxOverride("panel", starStyle);
 
                 AstralUiKit.StyleMonoLabel(_starCostLabel, 11, starAccent, bold: true);
-                _starCostLabel.Text = $"★{_card.StarCost}";
+                _starCostLabel.Text = $"★{_card.Cost.StarCost}";
             }
         }
 
@@ -550,8 +514,8 @@ public partial class CardWidget : PanelContainer
         if (_typeTagLabel is not null)
         {
             string baseTag = hasArmamentCategory
-                ? _card.AugmentSlotCategory!.Trim().ToUpperInvariant()
-                : FormatCardTypeTag(_card.CardType);
+                ? _card.Payload.AugmentSlotCategory!.Trim().ToUpperInvariant()
+                : FormatCardTypeTag(_card.Profile.CardType);
             _typeTagLabel.Text = isHero ? $"{baseTag} · HERO" : baseTag;
             Color tagColor = isHero
                 ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
@@ -563,14 +527,14 @@ public partial class CardWidget : PanelContainer
 
         if (_nameLabel is not null)
         {
-            _nameLabel.Text = _card.UpgradeLevel > 0 ? $"{_card.Name} +{_card.UpgradeLevel}" : _card.Name;
+            _nameLabel.Text = _card.Loadout.UpgradeLevel > 0 ? $"{_card.Profile.Name} +{_card.Loadout.UpgradeLevel}" : _card.Profile.Name;
             AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
         }
 
         if (_portraitFrame is not null && _portraitRect is not null)
         {
-            Texture2D? tex = _card.DeployUnitDefId.HasValue
-                ? ArtRegistry.GetUnitPortrait(_card.DeployUnitDefId.Value)
+            Texture2D? tex = _card.Payload.DeployUnitDefId.HasValue
+                ? ArtRegistry.GetUnitPortrait(_card.Payload.DeployUnitDefId.Value)
                 : null;
             _portraitRect.Texture = tex;
             _portraitFrame.Visible = tex is not null;
@@ -578,13 +542,13 @@ public partial class CardWidget : PanelContainer
 
         if (_enchantBadge is not null)
         {
-            bool hasEnchant = !string.IsNullOrWhiteSpace(_card.EnchantmentName);
-            int gearCount = _card.EquippedItemIds?.Count ?? 0;
+            bool hasEnchant = !string.IsNullOrWhiteSpace(_card.Loadout.EnchantmentName);
+            int gearCount = _card.Loadout.EquippedItemIds.Count;
             bool hasGear = gearCount > 0;
             _enchantBadge.Visible = hasEnchant || hasGear;
             if (hasGear && hasEnchant)
             {
-                _enchantBadge.Text = $"GEAR ×{gearCount} · {_card.EnchantmentName}".ToUpperInvariant();
+                _enchantBadge.Text = $"GEAR ×{gearCount} · {_card.Loadout.EnchantmentName}".ToUpperInvariant();
                 _enchantBadge.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
             }
             else if (hasGear)
@@ -594,7 +558,7 @@ public partial class CardWidget : PanelContainer
             }
             else if (hasEnchant)
             {
-                _enchantBadge.Text = _card.EnchantmentName!.ToUpperInvariant();
+                _enchantBadge.Text = _card.Loadout.EnchantmentName!.ToUpperInvariant();
                 _enchantBadge.AddThemeColorOverride("font_color", AstralPalette.FluxViolet);
             }
         }
@@ -608,8 +572,8 @@ public partial class CardWidget : PanelContainer
         {
             _descriptionLabel.AddThemeColorOverride(
                 "default_color",
-                _isAffordable ? AstralPalette.TextSecondary : AstralPalette.TextDim);
-            _descriptionLabel.Text = KeywordGlossary.ToClickableBbCode(_card.Description);
+                _card.Cost.IsAffordable ? AstralPalette.TextSecondary : AstralPalette.TextDim);
+            _descriptionLabel.Text = KeywordGlossary.ToClickableBbCode(_card.Profile.Description);
         }
 
         if (_footerLabel is not null)
@@ -619,49 +583,49 @@ public partial class CardWidget : PanelContainer
                 _footerLabel.Text = "FRACTURES";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.EnemyAccent);
             }
-            else if (!_isAffordable)
+            else if (!_card.Cost.IsAffordable)
             {
-                _footerLabel.Text = !_hasEnoughEnergy ? "NO ENERGY" : "NEED ★";
+                _footerLabel.Text = !_card.Cost.HasEnoughEnergy ? "NO ENERGY" : "NEED ★";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.EnemyAccent);
             }
-            else if (_card.IsLegendaryHero)
+            else if (_card.Payload.IsLegendaryHero)
             {
                 _footerLabel.Text = "HERO · ONCE";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
             }
-            else if (_card.CardType == CardType.Unit && _card.IsReforming)
+            else if (_card.Profile.CardType == CardType.Unit && _card.Payload.IsReforming)
             {
                 _footerLabel.Text = "REFORMING";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.HpGreen);
             }
-            else if (_card.CardType == CardType.Unit)
+            else if (_card.Profile.CardType == CardType.Unit)
             {
                 _footerLabel.Text = "PROMOTE / DEPLOY";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
             }
-            else if (_card.CardType == CardType.Banner)
+            else if (_card.Profile.CardType == CardType.Banner)
             {
                 _footerLabel.Text = "BANNER · ONCE";
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
             }
             else
             {
-                _footerLabel.Text = FormatTargetRuleHint(_card.TargetRule);
+                _footerLabel.Text = FormatTargetRuleHint(_card.Profile.TargetRule);
                 _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
             }
         }
 
         if (_starsGrantedBadge is not null && _starsGrantedLabel is not null)
         {
-            bool grantsStars = _card.StarsGranted > 0;
+            bool grantsStars = _card.Payload.StarsGranted > 0;
             _starsGrantedBadge.Visible = grantsStars;
             if (grantsStars)
             {
-                _starsGrantedLabel.Text = $"+★{_card.StarsGranted}";
+                _starsGrantedLabel.Text = $"+★{_card.Payload.StarsGranted}";
             }
         }
 
-        Modulate = _isAffordable
+        Modulate = _card.Cost.IsAffordable
             ? Colors.White
             : new Color(0.76f, 0.78f, 0.84f, 0.90f);
     }

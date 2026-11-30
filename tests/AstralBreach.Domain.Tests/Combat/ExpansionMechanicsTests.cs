@@ -228,8 +228,8 @@ public sealed class ExpansionMechanicsTests
         // Insufficient Stars (need 2, have 0) -> play is blocked and Energy/Hand remain intact.
         double energyBeforeReject = battle.Energy;
         CardPlayOutcome rejected = cardPlay.PlayCard(battle, spendCard.Id, enemyHex);
-        Assert.False(rejected.Success);
-        Assert.Contains("Stars", rejected.ErrorMessage, StringComparison.OrdinalIgnoreCase);
+        Assert.False(rejected.Succeeded);
+        Assert.Equal(BattleCommandError.NotEnoughStars, rejected.Error);
         Assert.Equal(0, battle.Stars);
         Assert.Equal(energyBeforeReject, battle.Energy, precision: 6);
         Assert.Contains(spendCard, battle.Deck.Hand);
@@ -237,11 +237,11 @@ public sealed class ExpansionMechanicsTests
 
         // Play StarsGranted card -> awards +2 Stars.
         CardPlayOutcome hoardRes = cardPlay.PlayCard(battle, hoardCard.Id, null);
-        Assert.True(hoardRes.Success);
+        Assert.True(hoardRes.Succeeded);
         Assert.Equal(2, battle.Stars);
 
         // Transition through Clash Pulse into next Command Phase -> Stars MUST persist (while Energy resets).
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(BattlePhase.Command, battle.Phase);
         Assert.Equal(2, battle.Stars);
@@ -252,7 +252,7 @@ public sealed class ExpansionMechanicsTests
 
         // Playing spendCard succeeds, deducts 2 Stars, and deals 25 Flux damage.
         CardPlayOutcome spendRes = cardPlay.PlayCard(battle, spendCard.Id, enemyHex);
-        Assert.True(spendRes.Success);
+        Assert.True(spendRes.Succeeded);
         Assert.Equal(0, battle.Stars);
         Assert.Equal(enemyHpBefore - 25, enemy.CurrentHp);
     }
@@ -280,7 +280,7 @@ public sealed class ExpansionMechanicsTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
 
         // 1st play (Colossus absent): deploys forge_colossus_construct with 18 Shield, Tier 1, ForgeCount == 0.
-        Assert.True(cardPlay.PlayCard(battle, forge1.Id, null).Success);
+        Assert.True(cardPlay.PlayCard(battle, forge1.Id, null).Succeeded);
         Assert.Equal(1, battle.Stars);
 
         Unit colossus = Assert.Single(battle.GetAliveUnits(Faction.Player), u => u.Definition.Id == ForgeColossusDefId);
@@ -291,7 +291,7 @@ public sealed class ExpansionMechanicsTests
         int baseMaxHp = colossus.Stats.MaxHp;
 
         // 2nd play (1st forge on existing): buffs +5 ATK, +10 MaxHP, +18 Shield, ForgeCount == 1, still Tier 1.
-        Assert.True(cardPlay.PlayCard(battle, forge2.Id, null).Success);
+        Assert.True(cardPlay.PlayCard(battle, forge2.Id, null).Succeeded);
         Assert.Equal(2, battle.Stars);
         Assert.Equal(1, colossus.Tier);
         Assert.Equal(1, colossus.ForgeCount);
@@ -300,7 +300,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(36, colossus.Shield);
 
         // 3rd play (2nd forge on existing): buffs and auto-promotes Colossus to Tier 2!
-        Assert.True(cardPlay.PlayCard(battle, forge3.Id, null).Success);
+        Assert.True(cardPlay.PlayCard(battle, forge3.Id, null).Succeeded);
         Assert.Equal(3, battle.Stars);
         Assert.Equal(2, colossus.ForgeCount);
         Assert.Equal(2, colossus.Tier);
@@ -321,14 +321,14 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
 
         // Pulse 1 remains Solar and does not emit a polarity shift.
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         Assert.Equal(1, battle.PulseNumber);
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
         Assert.DoesNotContain(_recordedEvents.Events, e => e is PolarityShiftedEvent);
 
         // Pulse 2 auto-flips to Umbral and emits PolarityShiftedEvent.
         battle.EndClashPulse();
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         Assert.Equal(2, battle.PulseNumber);
         Assert.Equal(BattlePolarity.Umbral, battle.Polarity);
         PolarityShiftedEvent shifted = Assert.Single(_recordedEvents.Events.OfType<PolarityShiftedEvent>());
@@ -358,11 +358,11 @@ public sealed class ExpansionMechanicsTests
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
 
-        Assert.True(cardPlay.PlayCard(battle, shift1.Id, null).Success);
+        Assert.True(cardPlay.PlayCard(battle, shift1.Id, null).Succeeded);
         Assert.Equal(BattlePolarity.Umbral, battle.Polarity);
         Assert.Equal(3, battle.Conduit);
 
-        Assert.True(cardPlay.PlayCard(battle, shift2.Id, null).Success);
+        Assert.True(cardPlay.PlayCard(battle, shift2.Id, null).Succeeded);
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
         Assert.Equal(6, battle.Conduit);
 
@@ -410,7 +410,7 @@ public sealed class ExpansionMechanicsTests
 
         // In Solar: deals Amount (16) + Conduit (5) = 21 Flux damage + 3 PlasmaBurn.
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
-        Assert.True(cardPlay.PlayCard(battle, strike1.Id, enemyHex).Success);
+        Assert.True(cardPlay.PlayCard(battle, strike1.Id, enemyHex).Succeeded);
         Assert.Equal(enemyHpBefore - 21, enemy.CurrentHp);
         Assert.Equal(3, enemy.Statuses.GetStacks(StatusType.PlasmaBurn));
 
@@ -425,7 +425,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(0.0, commander.Mana, precision: 6);
 
         // In Umbral: grants Amount (16) + Conduit (9) = 25 Shield + Range (18) Mana to lowest-HP ally.
-        Assert.True(cardPlay.PlayCard(battle, strike2.Id, enemyHex).Success);
+        Assert.True(cardPlay.PlayCard(battle, strike2.Id, enemyHex).Succeeded);
         Assert.Equal(25, commander.Shield);
         Assert.Equal(18.0, commander.Mana, precision: 6);
     }
@@ -464,7 +464,7 @@ public sealed class ExpansionMechanicsTests
         battle.ApplyStatus(battle.PlayerCommanderId, primary.Id, StatusType.PlasmaBurn, 5);
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
-        Assert.True(cardPlay.PlayCard(battle, detonateCard.Id, HexCoord.FromOffset(4, 2)).Success);
+        Assert.True(cardPlay.PlayCard(battle, detonateCard.Id, HexCoord.FromOffset(4, 2)).Succeeded);
 
         // 5 stacks * (6 + 4/2) = 40 primary Flux damage; 40 / 2 = 20 splash to adjacent; 0 to distant.
         Assert.Equal(0, primary.Statuses.GetStacks(StatusType.PlasmaBurn));
@@ -501,7 +501,7 @@ public sealed class ExpansionMechanicsTests
         int allyAtkBefore = ally.Stats.Attack;
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
-        Assert.True(cardPlay.PlayCard(battle, swapCard.Id, allyStart).Success);
+        Assert.True(cardPlay.PlayCard(battle, swapCard.Id, allyStart).Succeeded);
 
         // Positions swapped.
         Assert.Equal(allyStart, battle.Grid.GetUnitPosition(battle.PlayerCommanderId));
@@ -554,12 +554,12 @@ public sealed class ExpansionMechanicsTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
 
         // Case 1: Board edge collision -> 20 collision damage + 10 base kinetic damage = 30 total.
-        Assert.True(cardPlay.PlayCard(battle, knockEdge.Id, HexCoord.FromOffset(6, 3)).Success);
+        Assert.True(cardPlay.PlayCard(battle, knockEdge.Id, HexCoord.FromOffset(6, 3)).Succeeded);
         Assert.Equal(200 - 30, edgeEnemy.CurrentHp);
 
         // Case 2: Slamming frontEnemy at (4, 3) East into blockerEnemy at (5, 3).
         // frontEnemy takes 20 collision + 10 base = 30; blockerEnemy takes 20 collision!
-        Assert.True(cardPlay.PlayCard(battle, knockSlam.Id, HexCoord.FromOffset(4, 3)).Success);
+        Assert.True(cardPlay.PlayCard(battle, knockSlam.Id, HexCoord.FromOffset(4, 3)).Succeeded);
         Assert.Equal(200 - 30, frontEnemy.CurrentHp);
         Assert.Equal(200 - 20, blockerEnemy.CurrentHp);
     }
@@ -574,7 +574,7 @@ public sealed class ExpansionMechanicsTests
         Unit kineticA = battle.DeployUnitFromCard(AllyKineticADefId, Faction.Player, HexCoord.FromOffset(1, 2), new CardInstanceId(10))!;
         _ = battle.DeployUnitFromCard(AllyKineticBDefId, Faction.Player, HexCoord.FromOffset(1, 4), new CardInstanceId(11))!;
 
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         int atkStart = kineticA.Stats.Attack;
         int shieldStart = kineticA.Shield;
@@ -594,7 +594,7 @@ public sealed class ExpansionMechanicsTests
 
         // Next pulse resets the per-pulse cap so shifting grants buffs again.
         battle.EndClashPulse();
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         int atkPulse2Start = kineticA.Stats.Attack;
         int shieldPulse2Start = kineticA.Shield;
@@ -637,7 +637,7 @@ public sealed class ExpansionMechanicsTests
 
         // Passive trigger actually fires on PulseStarted -> grants 15 Shield.
         Assert.Equal(0, bulwark.Shield);
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         Assert.Equal(15, bulwark.Shield);
 
         // Verify Veteran archetype bonuses across the remaining movement archetypes directly.

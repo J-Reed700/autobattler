@@ -1,0 +1,34 @@
+using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat.Abilities.Effects;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Tests.Battle;
+
+public sealed class EnergySpendTests
+{
+    private const int OrderCost = 3;
+    private static readonly CardInstanceId OrderId = new(1);
+
+    [Fact]
+    public void ACardEnergyRegeneratedToARoundingErrorShortOfItsCostPlaysAndSpendsItAll()
+    {
+        var order = new CardDefinition(new CardDefId("card_test_order"), "Test Order", "Test card", CardType.Order, OrderCost, CardTargetRule.None);
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [new CardInstance(OrderId, order)]);
+        battle.EnterRealtimeMode(0);
+        // Sixty twentieths fall a rounding error short of three: regeneration's fractions do not sum to whole numbers.
+        for (int i = 0; i < 60; i++)
+        {
+            battle.AddEnergy(0.05);
+        }
+
+        Assert.True(battle.Energy < OrderCost, $"Energy {battle.Energy:R} is not short of {OrderCost}.");
+        Assert.True(OrderCost - battle.Energy < 1e-12, $"Energy {battle.Energy:R} is more than a rounding error short of {OrderCost}.");
+
+        CardPlayOutcome outcome = new CardPlayService(new AbilityEffectRegistry()).PlayCard(battle, OrderId, null);
+
+        Assert.True(outcome.Succeeded, $"The play failed with {outcome.Error}.");
+        Assert.Equal(0.0, battle.Energy);
+    }
+}

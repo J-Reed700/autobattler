@@ -151,7 +151,7 @@ public sealed class Milestone5SystemsTests
     public void OpeningCommandPhaseStartsWithFiveEnergySixCardsAndPulseTwoRefillsToFourEnergyFiveCards()
     {
         BattleAggregate battle = CreateBattle();
-        var mode = new TacticalPulseModeController(new CardPlayService(new AbilityEffectRegistry()), CreateTickService());
+        var mode = new TacticalPulseModeController(new CardPlayService(new AbilityEffectRegistry()), CreateTickService(), BattleAggregate.DefaultPulseDurationTicks);
 
         mode.Initialize(battle);
 
@@ -183,7 +183,7 @@ public sealed class Milestone5SystemsTests
     {
         BattleAggregate battle = CreateBattle();
         battle.BeginCommandPhase();
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         battle.BankPlayerEnergy(2);
         Assert.Equal(2, battle.BankedEnergyForNextPhase);
@@ -196,7 +196,7 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(0, battle.BankedEnergyForNextPhase);
 
         // Subsequent pulse without banking refills to BaseCommandEnergy (4).
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal((double)BattleAggregate.BaseCommandEnergy, battle.Energy);
     }
@@ -222,17 +222,17 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(4.0, battle.Energy);
 
         // Pulse 2 Command: 4 carried + 4 base = 8 Energy.
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(8.0, battle.Energy);
 
         // Pulse 3 Command: 8 carried + 4 base = 12 Energy (at cap).
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(12.0, battle.Energy);
 
         // Pulse 4 Command: 12 carried + 4 base = 16 -> clamped to MaxEnergy (12).
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(12.0, battle.Energy);
     }
@@ -259,11 +259,11 @@ public sealed class Milestone5SystemsTests
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome deploy = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(1, 2));
-        Assert.True(deploy.Success);
+        Assert.True(deploy.Succeeded);
         UnitId extractorId = deploy.AffectedUnitId!.Value;
 
         // Pulse 2 Command Phase: Aether Extractor alive -> 4 base + 1 bonus = 5 Energy.
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(5.0, battle.Energy);
 
@@ -272,7 +272,7 @@ public sealed class Milestone5SystemsTests
         battle.DealDamage(null, extractorId, extractor.CurrentHp + 50, DamageType.True, isAbilityDamage: true);
         Assert.False(extractor.IsAlive);
 
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.EndClashPulse();
         Assert.Equal(4.0, battle.Energy);
     }
@@ -330,7 +330,7 @@ public sealed class Milestone5SystemsTests
 
         // Base Astral Nova spends all 3 Energy and deals 12 * 3 = 36 Flux damage + 2 Plasma Burn to all enemies.
         CardPlayOutcome cast1 = cardPlay.PlayCard(battle, baseNovaA.Id, null);
-        Assert.True(cast1.Success);
+        Assert.True(cast1.Succeeded);
         Assert.Equal(0.0, battle.Energy);
 
         List<Unit> enemies = battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).ToList();
@@ -343,11 +343,11 @@ public sealed class Milestone5SystemsTests
 
         // Unupgraded Astral Nova at 0 Energy must be rejected.
         CardPlayOutcome rejected = cardPlay.PlayCard(battle, baseNovaB.Id, null);
-        Assert.False(rejected.Success);
+        Assert.False(rejected.Succeeded);
 
         // Upgraded Astral Nova (UpgradeLevel = 1) succeeds even at 0 Energy with X = 0 + 1 = 1 (12 * 1 = 12 damage).
         CardPlayOutcome castUpgraded = cardPlay.PlayCard(battle, upgradedNova.Id, null);
-        Assert.True(castUpgraded.Success);
+        Assert.True(castUpgraded.Succeeded);
         Assert.Equal(0.0, battle.Energy);
         Assert.All(enemies, e => Assert.Equal(100 - 36 - 12, e.CurrentHp));
     }
@@ -379,7 +379,7 @@ public sealed class Milestone5SystemsTests
         BattleAggregate battleAt5 = CreateBattle(cards: cards, commanderStartingHp: 5);
         battleAt5.BeginCommandPhase();
         CardPlayOutcome at5Result = cardPlay.PlayCard(battleAt5, battleAt5.Deck.Hand[0].Id, null);
-        Assert.False(at5Result.Success);
+        Assert.False(at5Result.Succeeded);
         Assert.Equal(5, battleAt5.PlayerCommander.CurrentHp);
         Assert.True(battleAt5.PlayerCommander.IsAlive);
         Assert.Equal(5.0, battleAt5.Energy);
@@ -387,14 +387,14 @@ public sealed class Milestone5SystemsTests
         // Commander at 3 HP (< self-damage 5) -> rejected.
         BattleAggregate battleAt3 = CreateBattle(cards: cards, commanderStartingHp: 3);
         battleAt3.BeginCommandPhase();
-        Assert.False(cardPlay.PlayCard(battleAt3, battleAt3.Deck.Hand[0].Id, null).Success);
+        Assert.False(cardPlay.PlayCard(battleAt3, battleAt3.Deck.Hand[0].Id, null).Succeeded);
         Assert.Equal(3, battleAt3.PlayerCommander.CurrentHp);
 
         // Commander at 6 HP (> self-damage 5) -> succeeds, leaves Commander at 1 HP, gains +2 Energy.
         BattleAggregate battleAt6 = CreateBattle(cards: cards, commanderStartingHp: 6);
         battleAt6.BeginCommandPhase();
         CardPlayOutcome at6Result = cardPlay.PlayCard(battleAt6, battleAt6.Deck.Hand[0].Id, null);
-        Assert.True(at6Result.Success);
+        Assert.True(at6Result.Succeeded);
         Assert.Equal(1, battleAt6.PlayerCommander.CurrentHp);
         Assert.Equal(7.0, battleAt6.Energy);
     }
@@ -425,7 +425,7 @@ public sealed class Milestone5SystemsTests
 
         BattleAggregate battle = CreateBattle(encounter: encounter, relics: [dynamo]);
         battle.BeginCommandPhase();
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         List<Unit> enemies = battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).ToList();
 
@@ -443,7 +443,7 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(0, battle.BankedEnergyForNextPhase);
 
         // Start Pulse 2 -> first kill in Pulse 2 banks +1 Energy again.
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         battle.DealDamage(battle.PlayerCommanderId, enemies[2].Id, 500, DamageType.True);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
     }
@@ -487,14 +487,14 @@ public sealed class Milestone5SystemsTests
 
         // First Augment (cost 2): spends 2 (3 left), refunds +1 (4 left), draws +1 card (6 - 1 + 1 = 6 in hand).
         CardPlayOutcome first = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, commanderPos);
-        Assert.True(first.Success);
+        Assert.True(first.Succeeded);
         Assert.True(battle.FirstAugmentRefundUsed);
         Assert.Equal(4.0, battle.Energy);
         Assert.Equal(6, battle.Deck.Hand.Count);
 
         // Second Augment (cost 2): spends 2 (2 left), NO refund, NO draw (6 - 1 = 5 in hand).
         CardPlayOutcome second = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, commanderPos);
-        Assert.True(second.Success);
+        Assert.True(second.Succeeded);
         Assert.Equal(2.0, battle.Energy);
         Assert.Equal(5, battle.Deck.Hand.Count);
     }
@@ -723,7 +723,7 @@ public sealed class Milestone5SystemsTests
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(2, 2));
-        Assert.True(deployed.Success);
+        Assert.True(deployed.Succeeded);
 
         Unit playerBulwark = battle.GetUnit(deployed.AffectedUnitId!.Value)!;
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
@@ -825,7 +825,7 @@ public sealed class Milestone5SystemsTests
 
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(2, 2));
-        Assert.True(deployed.Success);
+        Assert.True(deployed.Succeeded);
 
         Unit bulwark = battle.GetUnit(deployed.AffectedUnitId!.Value)!;
         Assert.Equal(40.0, bulwark.Mana, precision: 6); // 50% of 80 MaxMana
@@ -940,7 +940,7 @@ public sealed class Milestone5SystemsTests
         // Deploy Aegis Bulwark -> Aegis Tier 1 (+25%) -> 20 Shield grants 25!
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
         CardPlayOutcome deployed = cardPlay.PlayCard(battle, battle.Deck.Hand[0].Id, HexCoord.FromOffset(1, 2));
-        Assert.True(deployed.Success);
+        Assert.True(deployed.Succeeded);
         Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Aegis));
 
         int shieldWithTier1 = battle.GrantShield(battle.PlayerCommanderId, deployed.AffectedUnitId!.Value, 20);
@@ -983,7 +983,7 @@ public sealed class Milestone5SystemsTests
         // Keep Commander out of attack range so only chrono units attack.
         Unit attacker = battle.GetUnit(u1)!;
         RecordingEventListener recorded = RecordingEventListener.AttachTo(battle.EventBus);
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         CombatTickService tickService = CreateTickService();
         int firstAttackTick = 0;
@@ -1037,7 +1037,7 @@ public sealed class Milestone5SystemsTests
 
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         battle.ApplyStatus(battle.PlayerCommanderId, enemy.Id, StatusType.Blight, 4);
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         CombatTickService tickService = CreateTickService();
         for (int t = 1; t <= 19; t++)
@@ -1102,7 +1102,7 @@ public sealed class Milestone5SystemsTests
         Assert.Equal(1, TraitSynergyService.GetTier(battle.ActivePlayerTraits, UnitTrait.Swarm));
         Assert.Equal(2, TraitSynergyService.GetSwarmDeathDroneCapPerPulse(battle.ActivePlayerTraits));
 
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         // 1st non-drone ally death -> summons Bone Drone #1.
         battle.DealDamage(null, disposableAllies[0], 500, DamageType.True);
@@ -1118,7 +1118,7 @@ public sealed class Milestone5SystemsTests
 
         // Next pulse resets the per-pulse cap, AND dying Bone Drone itself must NEVER summon another Bone Drone.
         battle.EndClashPulse();
-        battle.BeginClashPulse();
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         Unit existingDrone = battle.GetAliveUnits(Faction.Player).First(u => u.Definition.Id == BoneDroneId);
         battle.DealDamage(null, existingDrone.Id, 500, DamageType.True);
@@ -1161,13 +1161,13 @@ public sealed class Milestone5SystemsTests
         var cardPlay = new CardPlayService(new AbilityEffectRegistry());
 
         CardPlayOutcome exhaustOutcome = cardPlay.PlayCard(battle, exhaustingCard.Id, enemyPos);
-        Assert.True(exhaustOutcome.Success);
+        Assert.True(exhaustOutcome.Succeeded);
         Assert.Single(battle.Deck.ExhaustedPile);
         Assert.Equal(exhaustingCard.Id, battle.Deck.ExhaustedPile[0].Id);
         Assert.Empty(battle.Deck.DiscardPile);
 
         CardPlayOutcome normalOutcome = cardPlay.PlayCard(battle, normalCard.Id, enemyPos);
-        Assert.True(normalOutcome.Success);
+        Assert.True(normalOutcome.Succeeded);
         Assert.Single(battle.Deck.ExhaustedPile);
         Assert.Single(battle.Deck.DiscardPile);
         Assert.Equal(normalCard.Id, battle.Deck.DiscardPile[0].Id);

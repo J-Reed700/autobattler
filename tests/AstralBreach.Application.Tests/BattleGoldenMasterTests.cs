@@ -45,12 +45,15 @@ public sealed class BattleGoldenMasterTests
         CommanderDefinition commander,
         BattleModeKind mode) =>
         new(
-            EncounterId: encounter.Id,
-            CommanderUnitId: commander.UnitDefId,
-            CommanderCurrentHp: catalog.GetUnit(commander.UnitDefId).BaseStats.MaxHp,
-            DeckCardIds: commander.StarterDeckCardIds,
-            Seed: Seed,
-            Mode: mode,
+            Encounter: new BattleEncounterSetup(encounter.Id, encounter.ActNumber, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
+            Commander: new BattleCommanderSetup(
+                commander.UnitDefId,
+                catalog.GetUnit(commander.UnitDefId).BaseStats.MaxHp,
+                MaxHpOverride: null,
+                EquippedItemIds: []),
+            Deck: commander.StarterDeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             RelicIds: [commander.StartingRelicId],
-            ActNumber: encounter.ActNumber);
+            Mode: mode,
+            PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+            Seed: Seed);
 }

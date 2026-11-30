@@ -17,21 +17,21 @@ public static class TargetCandidates
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(battle);
-        UnitSnapshot commander = battle.Units.FirstOrDefault(
-                u => u.Faction == Faction.Player && u.UnitClass == UnitClass.Commander)
+        UnitSnapshot commander = battle.Battlefield.Units.FirstOrDefault(
+                u => u.Faction == Faction.Player && u.Profile.UnitClass == UnitClass.Commander)
             ?? throw new SmokeTestFailure("the battle snapshot has no player commander");
 
         // Weakest enemies first so damage cards finish units off; the commander last so buffs land on the board.
-        List<UnitSnapshot> enemies = battle.Units
+        List<UnitSnapshot> enemies = battle.Battlefield.Units
             .Where(u => u.Faction == Faction.Enemy)
-            .OrderBy(u => u.CurrentHp + u.Shield)
+            .OrderBy(u => u.Condition.CurrentHp + u.Condition.Shield)
             .ToList();
-        List<UnitSnapshot> allies = battle.Units
+        List<UnitSnapshot> allies = battle.Battlefield.Units
             .Where(u => u.Faction == Faction.Player)
-            .OrderBy(u => u.UnitClass == UnitClass.Commander)
+            .OrderBy(u => u.Profile.UnitClass == UnitClass.Commander)
             .ToList();
 
-        return card.TargetRule switch
+        return card.Profile.TargetRule switch
         {
             CardTargetRule.None => [commander.Position],
             CardTargetRule.AnyEnemy => Positions(enemies),
@@ -39,9 +39,9 @@ public static class TargetCandidates
             CardTargetRule.AnyUnit => Positions(enemies.Concat(allies)),
             CardTargetRule.AnyHex => [.. Positions(enemies), .. OpenHexesAround(commander.Position, battle)],
             CardTargetRule.DeployOrPromoteHex =>
-                [.. Positions(allies.Where(u => u.DefId == card.DeployUnitDefId)), .. OpenHexesAround(commander.Position, battle)],
+                [.. Positions(allies.Where(u => u.Profile.DefId == card.Payload.DeployUnitDefId)), .. OpenHexesAround(commander.Position, battle)],
             CardTargetRule.EmptyDeployHex or CardTargetRule.OpenHexForCommander => OpenHexesAround(commander.Position, battle),
-            _ => throw new SmokeTestFailure($"no targeting strategy for card target rule {card.TargetRule}")
+            _ => throw new SmokeTestFailure($"no targeting strategy for card target rule {card.Profile.TargetRule}")
         };
     }
 
@@ -50,7 +50,7 @@ public static class TargetCandidates
     /// <summary>Unoccupied hexes in rings around <paramref name="origin"/>, nearest ring first.</summary>
     private static List<HexCoord> OpenHexesAround(HexCoord origin, BattleSnapshot battle)
     {
-        HashSet<HexCoord> occupied = battle.Units.Select(u => u.Position).ToHashSet();
+        HashSet<HexCoord> occupied = battle.Battlefield.Units.Select(u => u.Position).ToHashSet();
         var seen = new HashSet<HexCoord> { origin };
         var ring = new List<HexCoord> { origin };
         var open = new List<HexCoord>();
