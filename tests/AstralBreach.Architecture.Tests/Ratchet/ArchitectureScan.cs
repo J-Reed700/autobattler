@@ -56,6 +56,8 @@ internal sealed class ArchitectureScan
     public static IEnumerable<Violation> Evaluate(SourceTree tree) =>
         FileRules.FileLength(tree)
             .Concat(FileRules.TypesPerFile(tree))
+            .Concat(FileRules.FolderNamespace(tree))
+            .Concat(NamespaceRules.NamespaceTypeNames(tree))
             .Concat(MemberRules.MethodLength(tree))
             .Concat(MemberRules.Complexity(tree))
             .Concat(MemberRules.ParameterCount(tree))

@@ -7,6 +7,8 @@ internal static class RuleNames
 {
     public const string FileLength = "FileLength";
     public const string TypesPerFile = "TypesPerFile";
+    public const string FolderNamespace = "FolderNamespace";
+    public const string NamespaceTypeName = "NamespaceTypeName";
     public const string MethodLength = "MethodLength";
     public const string Complexity = "Complexity";
     public const string ParameterCount = "ParameterCount";
@@ -18,8 +20,8 @@ internal static class RuleNames
 
     public static IReadOnlyList<string> All { get; } =
     [
-        FileLength, TypesPerFile, MethodLength, Complexity, ParameterCount, StaticMutableState,
-        ClientDependency, DomainNamespaceCycle, DomainModuleOrder, ApplicationApi,
+        FileLength, TypesPerFile, FolderNamespace, NamespaceTypeName, MethodLength, Complexity, ParameterCount,
+        StaticMutableState, ClientDependency, DomainNamespaceCycle, DomainModuleOrder, ApplicationApi,
     ];
 
     /// <summary>

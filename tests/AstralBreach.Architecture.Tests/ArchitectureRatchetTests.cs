@@ -124,7 +124,7 @@ public sealed class ArchitectureRatchetTests : IClassFixture<ArchitectureScanFix
         string[] own =
         [
             .. Scan.Violations
-                .Where(v => v.Path.StartsWith(SourceTree.ArchitectureTestsRoot, StringComparison.Ordinal))
+                .Where(v => v.IsIn(SourceTree.ArchitectureTestsRoot))
                 .Select(v => $"{v.Key} ({v.Detail})"),
         ];
         Assert.True(own.Length == 0, "Architecture.Tests violates its own rules:\n" + string.Join("\n", own));
