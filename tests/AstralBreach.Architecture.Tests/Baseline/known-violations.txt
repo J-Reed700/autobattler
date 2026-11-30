@@ -37,7 +37,6 @@ Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate
 Complexity | src/AstralBreach.Domain/Battle/BattleAggregate.cs | BattleAggregate.ctor(18) | 25
 Complexity | src/AstralBreach.Domain/Battle/CardPlayService.cs | CardPlayService.ResolveOrderCard(6) | 20
 Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 39
-Complexity | src/AstralBreach.Domain/Combat/Traits/TraitSynergyService.cs | TraitSynergyService.DescribeTraitBonus(2) | 28
 Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.CarveRandomWalkGraph(1) | 23
 Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.RollConstrainedNodeType(3) | 29
 Complexity | src/AstralBreach.Domain/Run/FloorRoleConstraintRule.cs | FloorRoleConstraintRule.Validate(2) | 22
@@ -219,7 +218,6 @@ MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickS
 MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | SectorScalingPolicy.Compute(5) | 69
 MethodLength | src/AstralBreach.Domain/Battle/StateHasher.cs | StateHasher.ComputeHash(1) | 41
 MethodLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | Unit.Promote(0) | 66
-MethodLength | src/AstralBreach.Domain/Combat/Traits/TraitSynergyService.cs | TraitSynergyService.ComputeActiveTraits(1) | 51
 MethodLength | src/AstralBreach.Domain/Content/BreachDepthModifiers.cs | BreachDepthModifiers.BuildPresets(0) | 81
 MethodLength | src/AstralBreach.Domain/Run/ActDensityBudgetRule.cs | ActDensityBudgetRule.Validate(2) | 52
 MethodLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.AssignEncountersAndEvents(5) | 56
