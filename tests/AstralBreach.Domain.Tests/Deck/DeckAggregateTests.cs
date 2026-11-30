@@ -13,7 +13,7 @@ public sealed class DeckAggregateTests
             "Test card",
             cardType,
             cost,
-            cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly);
+            cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
 
     private static List<CardInstance> CreateSampleCards(int count, CardType type = CardType.Order)
     {

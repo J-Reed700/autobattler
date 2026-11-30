@@ -41,7 +41,6 @@ Complexity | src/AstralBreach.Domain/Run/ActMapGenerator.cs | ActMapGenerator.Ro
 Complexity | src/AstralBreach.Domain/Run/FloorRoleConstraintRule.cs | FloorRoleConstraintRule.Validate(2) | 22
 Complexity | src/AstralBreach.Domain/Run/PathPacingConstraintRule.cs | PathPacingConstraintRule.Validate(2) | 20
 Complexity | src/AstralBreach.Domain/Run/TopologicalIntegrityRule.cs | TopologicalIntegrityRule.Validate(2) | 25
-Complexity | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.LoadFromDirectory(1) | 65
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 26
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.FindTargetForCard(6) | 22
 Complexity | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.PlayPath(7) | 16
@@ -73,7 +72,6 @@ FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 791
 FileLength | src/AstralBreach.Domain/Battle/BattleAggregate.cs | (file) | 1730
 FileLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | (file) | 418
 FileLength | src/AstralBreach.Domain/Run/ActMapGenerator.cs | (file) | 1113
-FileLength | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | (file) | 665
 FileLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | (file) | 1431
 FileLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | (file) | 491
 FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | (file) | 835
@@ -225,10 +223,9 @@ MethodLength | src/AstralBreach.Domain/Run/FloorRoleConstraintRule.cs | FloorRol
 MethodLength | src/AstralBreach.Domain/Run/PathPacingConstraintRule.cs | PathPacingConstraintRule.Validate(2) | 104
 MethodLength | src/AstralBreach.Domain/Run/SiblingBranchDiversityRule.cs | SiblingBranchDiversityRule.Validate(2) | 48
 MethodLength | src/AstralBreach.Domain/Run/TopologicalIntegrityRule.cs | TopologicalIntegrityRule.Validate(2) | 136
-MethodLength | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.LoadFromDirectory(1) | 342
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 77
+MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 74
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 52
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 48
+MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 47
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.ActTransitionAndProceedToNextActPersistAcrossSaveAndReload(0) | 66
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AllSixCommandersStartNewRunAndCompleteOpeningCommandPhaseAndClashPulseCleanly(1) | 104
 MethodLength | tests/AstralBreach.Application.Tests/RunSessionAndPersistenceTests.cs | RunSessionAndPersistenceTests.AssertRunSnapshotsEquivalent(2) | 65
@@ -306,17 +303,6 @@ ParameterCount | src/AstralBreach.Domain/Run/ActTransitionState.cs | ActTransiti
 ParameterCount | src/AstralBreach.Domain/Run/BattleRewardState.cs | BattleRewardState.ctor(primary) | 11
 ParameterCount | src/AstralBreach.Domain/Run/MapNode.cs | MapNode.ctor(primary) | 10
 ParameterCount | src/AstralBreach.Domain/Run/RunMemento.cs | RunMemento.ctor(primary) | 29
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.AnomalyChoiceDto.ctor(primary) | 10
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.CardDto.ctor(primary) | 15
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.CommanderDto.ctor(primary) | 8
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.CosmeticDto.ctor(primary) | 9
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.EnchantmentDto.ctor(primary) | 11
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.ItemDto.ctor(primary) | 17
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.RelicPassiveModifiersDto.ctor(primary) | 12
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.TriggerDto.ctor(primary) | 19
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.UnitDto.ctor(primary) | 15
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.UnitStatsDto.ctor(primary) | 12
-ParameterCount | src/AstralBreach.Infrastructure/Catalogs/JsonContentCatalog.cs | JsonContentCatalog.ctor(10) | 10
 ParameterCount | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.CreateStats(8) | 8
 ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateBattle(8) | 8
 ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateStats(9) | 9

@@ -39,7 +39,7 @@ public sealed class StatusHandlerTests
                 MovementArchetype.Vanguard,
                 TargetingPriority.Nearest,
                 new UnitStats(maxHp, 15, 10, 1.0, armor, 100, 5.0, 0.0, 1.5, 0.0, 1, 10),
-                Reforming: false);
+                Reforming: false, InnateTriggers: []);
 
             var unit = new Unit(new UnitId(id), def, faction);
             _units[unit.Id] = unit;

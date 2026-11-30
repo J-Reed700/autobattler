@@ -30,7 +30,7 @@ internal static class RestoreContent
 
     public static readonly UnitDefinition CommanderUnit = new(
         Commander.UnitDefId, "Kael", UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest,
-        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12), Reforming: false);
+        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12), Reforming: false, InnateTriggers: []);
 
     public static IReadOnlyList<CardDefinition> Cards { get; } =
     [
@@ -68,8 +68,8 @@ internal static class RestoreContent
 
     public static IReadOnlyList<HeroCosmeticDefinition> Cosmetics { get; } =
     [
-        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000"),
-        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, "test", "#FFFFFF", "#000000")
+        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000", "Elite & Boss Trophy Drop"),
+        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, "test", "#FFFFFF", "#000000", "Elite & Boss Trophy Drop")
     ];
 
     /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>
@@ -109,5 +109,5 @@ internal static class RestoreContent
             FactionTag: Faction, Rarity: rarity);
 
     private static RelicDefinition RelicOf(RelicDefId id, RelicRarity rarity) =>
-        new(id, id.Value, "Relic.", Trigger: null, rarity, Faction);
+        new(id, id.Value, "Relic.", Faction, Trigger: null, rarity);
 }

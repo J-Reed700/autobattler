@@ -98,8 +98,10 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 - **Events are matched by type.** Triggers and presentation code subscribe to event types. There are
   no string comparisons against event names.
 - **Content is validated at startup.** Every key and ID reference in `data/*.json` is checked when
-  content loads. Unknown effect kinds, unknown event kinds, dangling references and duplicate IDs stop
-  startup with a complete error list. A load hands its catalog only to the validator, and
+  content loads. Unknown keys, effect kinds and event kinds, missing keys and dangling references stop
+  startup with a complete error list. Only an entry that cannot be read at all, such as one whose ID is
+  missing or repeated, stops the load at once, with an error naming the file and the entry's JSON path
+  ([CONTENT-PROBLEMS.md](CONTENT-PROBLEMS.md)). A load hands its catalog only to the validator, and
   `ContentValidator.ValidCatalog` returns it once it is clean, so nothing runs on content with a problem.
 - **Saves are versioned DTOs.** Persistence writes a versioned envelope of Infrastructure DTOs. It never
   serializes Domain types directly. A save that can't be loaded is reported, never thrown at the player.

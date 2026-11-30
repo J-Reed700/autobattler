@@ -19,9 +19,6 @@ namespace AstralBreach.Infrastructure.Catalogs.Effects;
 /// </remarks>
 internal sealed class JsonFields
 {
-    // The stand-in for a name that could not be read; the step holding it is left out, so it never loads.
-    private const string UnloadedName = "unloaded";
-
     private readonly JsonElement _element;
     private readonly List<ContentProblem> _problems;
     private readonly HashSet<string> _read = new(StringComparer.Ordinal);
@@ -110,7 +107,7 @@ internal sealed class JsonFields
     public UnitDefId UnitId(string name)
     {
         string text = Text(name);
-        return new UnitDefId(string.IsNullOrWhiteSpace(text) ? UnloadedName : text);
+        return new UnitDefId(string.IsNullOrWhiteSpace(text) ? EntryFields.UnloadedName : text);
     }
 
     /// <summary>An enum field, spelled exactly as one of the enum's names; numbers are not accepted.</summary>

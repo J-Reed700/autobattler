@@ -1277,7 +1277,7 @@ public sealed class RunSessionAndPersistenceTests
             CardDefinition exoticDef = catalog.GetCard(initialShop.Cards[5].CardDefId);
             Assert.NotEqual("vaelis_unused", exoticDef.FactionTag);
             Assert.False(string.Equals(exoticDef.FactionTag, session.GetSnapshot().Commander.Definition.FactionTag, StringComparison.OrdinalIgnoreCase));
-            Assert.False(string.Equals(exoticDef.FactionTag, "neutral", StringComparison.OrdinalIgnoreCase));
+            Assert.False(FactionTags.IsNeutral(exoticDef.FactionTag));
 
             List<CardDefId> firstOfferIds = initialShop.Cards.Select(static c => c.CardDefId).ToList();
             Assert.Equal(6, TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds?.Count);

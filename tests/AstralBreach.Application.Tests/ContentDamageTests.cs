@@ -3,10 +3,12 @@ using AstralBreach.Application.Validation;
 namespace AstralBreach.Application.Tests;
 
 /// <summary>
-/// Damage written into copies of the real content files, as an author might make it. Each effect defect, and each
-/// key a unit, ability, card or augment does not have, must come back as a problem naming the file, the owning
-/// entry and the field, never as an exception and never loading quietly. The defects noted at D12 still stop the
-/// load by throwing, naming the file; none of them loads quietly either.
+/// Damage written into copies of the real content files, as an author might make it. Each effect defect, each key
+/// an entry does not have, and each defect in an entry's references and lists (a reference that is blank or names
+/// nothing, a list left out, a rule about the entry's shape) must come back as a problem naming the file, the
+/// owning entry and the field, never as an exception and never loading quietly. <see cref="ContentEntryDamageTests"/>
+/// damages the rest of an entry's fields. A key repeated outside effect JSON (D12) still stops the load, naming the
+/// file and the JSON path; it never loads quietly either.
 /// </summary>
 public sealed class ContentDamageTests
 {
@@ -22,6 +24,16 @@ public sealed class ContentDamageTests
     private const string WardenAt = "units.json: Units[kinetic_impact_warden].ActiveAbility.Effects[0]";
     private const string Drop = "augments.json innate_boss_scrap_turret_drop";
     private const string DropAt = "augments.json: Augments[innate_boss_scrap_turret_drop]";
+    private const string Pylon = "units.json hardlight_pylon";
+    private const string PylonAt = "units.json: Units[hardlight_pylon]";
+    private const string Core = "relics.json vanguard_core";
+    private const string CoreAt = "relics.json: Relics[vanguard_core]";
+    private const string Skirmish = "encounters.json enc_01_skirmish";
+    private const string SkirmishAt = "encounters.json: Encounters[enc_01_skirmish]";
+    private const string Vaelis = "commanders.json vaelis";
+    private const string VaelisAt = "commanders.json: Commanders[vaelis]";
+    private const string Monolith = "events.json evt_fractured_monolith";
+    private const string MonolithAt = "events.json: AnomalyEvents[evt_fractured_monolith]";
     private const string Step = "{ \"kind\": \"drawCards\", \"cards\": 1 }";
     private const string NoneOfOne = ": '0, under the minimum of 1'";
 
@@ -48,10 +60,8 @@ public sealed class ContentDamageTests
     [InlineData(Hook + " set /orderEffects/0/riders/0/status \"Frozen\"", "WrongEffectFieldType at " + HookAt + "[0].Riders[0].Status: '\"Frozen\"'")]
     // D11 an unknown unit summoned
     [InlineData(Drop + " set /effects/0/unit \"no_such_unit\"", "DanglingReference at " + DropAt + ".Effects[0].Unit: 'no_such_unit'")]
-    // D12, an unknown innate trigger ID, still throws while loading; it is outside the effect format. So do a key
-    // repeated on an entry outside its effect JSON, a unit's activeAbility key left out or misspelled, and a key an
-    // entry other than a unit, ability, card or augment does not have, such as a relic's (the tests below). They
-    // become problems with the catalog mappers.
+    // D12, an unknown innate trigger ID, is a problem at its field (F01 below). Still thrown while loading, naming
+    // the file and the JSON path: a key repeated on an entry outside its effect JSON (the test below).
     // D13 a summon count of 0
     [InlineData(Drop + " set /effects/0/count 0", "EffectValueOutOfRange at " + DropAt + ".Effects[0].Count: '0'")]
     // D14 a negative radius
@@ -137,9 +147,10 @@ public sealed class ContentDamageTests
     // D48 a field given twice in an ability's effects, and D49 in an augment's: each effect list keeps its repeats
     [InlineData(Warden + " text \"radius\": 1 => \"radius\": 1, \"radius\": 2", "DuplicateEffectField at " + WardenAt + ".Targets.Radius: 'radius'")]
     [InlineData(Drop + " text \"count\": 1 => \"count\": 1, \"count\": 2", "DuplicateEffectField at " + DropAt + ".Effects[0].Count: 'count'")]
-    // E27 a unit's innateTriggerIds key misspelled, which would otherwise load as no innate triggers
-    [InlineData("units.json hardlight_pylon rename /innateTriggerIds innateTriggerId",
-        "UnknownField at units.json: Units[hardlight_pylon].InnateTriggerId: 'innateTriggerId'")]
+    // E27 a unit's innateTriggerIds key misspelled, which would otherwise load as no innate triggers: the list it
+    // was meant to be is then missing too
+    [InlineData(Pylon + " rename /innateTriggerIds innateTriggerId",
+        "UnknownField at " + PylonAt + ".InnateTriggerId: 'innateTriggerId'", "MissingField at " + PylonAt + ".InnateTriggerIds")]
     // E12 a key in the wrong case: keys match only as spelled, so the card has no order effects
     [InlineData(Hook + " rename /orderEffects OrderEffects", "UnknownField at " + HookAt + ": 'OrderEffects'", "MissingEffectField at " + HookAt)]
     // E14 a broken step loads none of its list, so the validator does not check the step after it
@@ -170,6 +181,66 @@ public sealed class ContentDamageTests
     // are only the loader's problem
     [InlineData("augments.json aug_arm_gilded_plate set /effects null",
         "WrongEffectFieldType at augments.json: Augments[aug_arm_gilded_plate].Effects: 'null'")]
+    // F01 an unknown innate trigger (D12), F02 a blank one, and F03 the list as null: the loader resolves these
+    [InlineData(Pylon + " set /innateTriggerIds/0 \"no_such_trigger\"", "DanglingReference at " + PylonAt + ".InnateTriggerIds[0]: 'no_such_trigger'")]
+    [InlineData(Pylon + " set /innateTriggerIds/0 \"\"", "MissingReference at " + PylonAt + ".InnateTriggerIds[0]")]
+    [InlineData(Pylon + " set /innateTriggerIds null", "MissingField at " + PylonAt + ".InnateTriggerIds")]
+    // F04 an unknown tier-2 unlock trigger, which threw, and F05 a blank one, which loaded as none
+    [InlineData(Lancer + " set /tier2UnlockTriggerId \"no_such_trigger\"",
+        "DanglingReference at units.json: Units[kinetic_grav_lancer].Tier2UnlockTriggerId: 'no_such_trigger'")]
+    [InlineData(Lancer + " set /tier2UnlockTriggerId \" \"", "MissingReference at units.json: Units[kinetic_grav_lancer].Tier2UnlockTriggerId")]
+    // F06 a blank ability ID, which threw without naming the file
+    [InlineData(Lancer + " set /activeAbility/id \"\"", "MissingField at " + LancerAt + ".Id")]
+    // F07 an unknown unit on a unit card, which threw, and F08 a blank one, which the card needs: reported once
+    [InlineData(Railgunner + " set /deployUnitDefId \"no_such_unit\"", "DanglingReference at " + RailgunnerAt + ".DeployUnitDefId: 'no_such_unit'")]
+    [InlineData(Railgunner + " set /deployUnitDefId \"\"", "MissingReference at " + RailgunnerAt + ".DeployUnitDefId")]
+    // F09 an unknown augment on a card, which threw, and F10 a blank one, which loaded as none
+    [InlineData(Hook + " set /augmentDefId \"no_such_augment\"", "DanglingReference at cards.json: Cards[card_gravity_hook].AugmentDefId: 'no_such_augment'")]
+    [InlineData(Hook + " set /augmentDefId \"\"", "MissingReference at cards.json: Cards[card_gravity_hook].AugmentDefId")]
+    // F11 a card's faction tag blank, and F12 left out, each of which loaded as neutral
+    [InlineData(Hook + " set /factionTag \"\"", "MissingField at cards.json: Cards[card_gravity_hook].FactionTag")]
+    [InlineData(Hook + " remove /factionTag", "MissingField at cards.json: Cards[card_gravity_hook].FactionTag")]
+    // F13 an unknown relic trigger, which threw, and F14 a blank one beside modifiers, which loaded as none
+    [InlineData(Core + " set /triggerId \"no_such_trigger\"", "DanglingReference at " + CoreAt + ".TriggerId: 'no_such_trigger'")]
+    [InlineData("relics.json astral_reactor set /triggerId \"\"", "MissingReference at relics.json: Relics[astral_reactor].TriggerId")]
+    // F15 a relic with neither a trigger nor modifiers, which threw
+    [InlineData(Core + " set /triggerId null", "RelicWithoutEffect at " + CoreAt)]
+    // F16 a relic's faction tag left out, which loaded as neutral
+    [InlineData(Core + " remove /factionTag", "MissingField at " + CoreAt + ".FactionTag")]
+    // F17 an unknown enemy unit, which threw, and F18 one left out, which threw without naming the file
+    [InlineData(Skirmish + " set /spawns/0/unitDefId \"no_such_unit\"", "DanglingReference at " + SkirmishAt + ".Spawns[0].UnitDefId: 'no_such_unit'")]
+    [InlineData(Skirmish + " remove /spawns/0/unitDefId", "MissingReference at " + SkirmishAt + ".Spawns[0].UnitDefId")]
+    // F19 a spawn one column past the board, and F20 one row before it, which threw
+    [InlineData(Skirmish + " set /spawns/0/col 7", "SpawnOffBoard at " + SkirmishAt + ".Spawns[0]: '7, 1'")]
+    [InlineData(Skirmish + " set /spawns/1/row -1", "SpawnOffBoard at " + SkirmishAt + ".Spawns[1]: '4, -1'")]
+    // F21 an encounter's spawns left out, which failed the load without naming the file: reported once, by the
+    // load, not again as too few
+    [InlineData(Skirmish + " remove /spawns", "MissingField at " + SkirmishAt + ".Spawns")]
+    // F22 a commander's unknown unit, F23 relic and F24 starter card, which threw
+    [InlineData(Vaelis + " set /unitDefId \"no_such_unit\"", "DanglingReference at " + VaelisAt + ".UnitDefId: 'no_such_unit'")]
+    [InlineData(Vaelis + " set /startingRelicId \"no_such_relic\"", "DanglingReference at " + VaelisAt + ".StartingRelicId: 'no_such_relic'")]
+    [InlineData(Vaelis + " set /starterDeckCardIds/0 \"no_such_card\"", "DanglingReference at " + VaelisAt + ".StarterDeckCardIds[0]: 'no_such_card'")]
+    // F25 a commander's blank unit, F26 relic and F27 starter card, which threw without naming the file: each is
+    // reported once, by the load, not again as naming nothing
+    [InlineData(Vaelis + " set /unitDefId \"\"", "MissingReference at " + VaelisAt + ".UnitDefId")]
+    [InlineData(Vaelis + " set /startingRelicId \"\"", "MissingReference at " + VaelisAt + ".StartingRelicId")]
+    [InlineData(Vaelis + " set /starterDeckCardIds/0 \" \"", "MissingReference at " + VaelisAt + ".StarterDeckCardIds[0]")]
+    // F28 an empty starter deck, which threw, and F29 one left out, reported once, by the load, not again as too short
+    [InlineData(Vaelis + " set /starterDeckCardIds []", "TooFewEntries at " + VaelisAt + ".StarterDeckCardIds: '0, under the minimum of 4'")]
+    [InlineData(Vaelis + " remove /starterDeckCardIds", "MissingField at " + VaelisAt + ".StarterDeckCardIds")]
+    // F30 a commander's faction tag blank, which loaded as neutral
+    [InlineData(Vaelis + " set /factionTag \" \"", "MissingField at " + VaelisAt + ".FactionTag")]
+    // F31 an enchantment's and F32 an item's unknown augment, which threw, and F33 a blank one, which loaded as none
+    [InlineData("enchantments.json ench_volatile set /grantedAugmentId \"no_such_augment\"",
+        "DanglingReference at enchantments.json: Enchantments[ench_volatile].GrantedAugmentId: 'no_such_augment'")]
+    [InlineData("items.json item_blight_reactor set /grantedAugmentId \"no_such_augment\"",
+        "DanglingReference at items.json: Items[item_blight_reactor].GrantedAugmentId: 'no_such_augment'")]
+    [InlineData("items.json item_blight_reactor set /grantedAugmentId \"\"", "MissingReference at items.json: Items[item_blight_reactor].GrantedAugmentId")]
+    // F34 an event with no choices, which threw, and F35 its choices left out, reported once, by the load
+    [InlineData(Monolith + " set /choices []", "TooFewEntries at " + MonolithAt + ".Choices" + NoneOfOne)]
+    [InlineData(Monolith + " remove /choices", "MissingField at " + MonolithAt + ".Choices")]
+    // F36 an augment's event kind left out, which loaded as empty: reported once, by the load, not again as unknown
+    [InlineData("augments.json vaelis_pulse_aegis remove /eventKind", "MissingField at augments.json: Augments[vaelis_pulse_aegis].EventKind")]
     public void EachDefectIsReportedAtItsFileOwnerAndField(string edits, params string[] expected)
     {
         ContentValidationReport report = ContentEdits.ValidateEdited(edits);
@@ -185,38 +256,5 @@ public sealed class ContentDamageTests
 
         Assert.Contains("cards.json at $[", error.Message, StringComparison.Ordinal);
         Assert.Contains("].orderEffects, line ", error.Message, StringComparison.Ordinal);
-    }
-
-    /// <summary>E01: a unit must state its activeAbility, null for none, so a misspelled key cannot load as no ability.</summary>
-    [Theory]
-    [InlineData("rename /activeAbility activeAbilty")]
-    [InlineData("remove /activeAbility")]
-    public void AUnitWithoutItsActiveAbilityKeyStopsTheLoadNamingTheFileAndTheKey(string edit)
-    {
-        var error = Assert.Throws<InvalidDataException>(() => ContentEdits.ValidateEdited(Lancer + " " + edit));
-
-        Assert.Contains("units.json at $[", error.Message, StringComparison.Ordinal);
-        // The edited file is written on one line, and lines count from 1 as an editor shows them.
-        Assert.Contains("], line 1: ", error.Message, StringComparison.Ordinal);
-        Assert.Contains("'activeAbility'", error.Message, StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// A key an entry does not have, on an entry that does not report its unknown keys as problems, would otherwise
-    /// load as the default of the key it was meant to be: a relic with no trigger (E28 with modifiers), a spawn on
-    /// pulse 1, a unit with 0 health.
-    /// </summary>
-    [Theory]
-    [InlineData("relics.json astral_reactor rename /triggerId triggerID", "relics.json", "'triggerID'")]
-    [InlineData("encounters.json enc_01_skirmish rename /spawns/3/spawnPulse spawnPulses", "encounters.json", "'spawnPulses'")]
-    [InlineData(Lancer + " rename /baseStats/maxHp MaxHp", "units.json", "'MaxHp'")]
-    [InlineData("relics.json vanguard_core rename /triggerId triggerID", "relics.json", "'triggerID'")]
-    [InlineData("encounters.json enc_03_obsidian_warden rename /isBossEncounter IsBossEncounter", "encounters.json", "'IsBossEncounter'")]
-    public void AKeyAnEntryDoesNotHaveStopsTheLoadNamingTheFileAndTheKey(string edit, string file, string key)
-    {
-        var error = Assert.Throws<InvalidDataException>(() => ContentEdits.ValidateEdited(edit));
-
-        Assert.Contains(file + " at $[", error.Message, StringComparison.Ordinal);
-        Assert.Contains(key, error.Message, StringComparison.Ordinal);
     }
 }

@@ -11,8 +11,6 @@ namespace AstralBreach.BalanceRunner.Scenarios;
 /// </summary>
 internal sealed class CommanderRoster
 {
-    private const string NeutralFactionTag = "neutral";
-
     // A balance choice: a neutral card has no commander of its own, so the card audit puts it in this one's deck. It is on the roster, so a roster that resolves always has it.
     private static readonly CommanderDefId NeutralAuditCommanderId = new("vaelis");
 
@@ -56,8 +54,7 @@ internal sealed class CommanderRoster
     }
 
     /// <summary>Whether <paramref name="factionTag"/> names no faction: its cards are shared by every commander.</summary>
-    public static bool IsNeutral(string factionTag) =>
-        string.Equals(factionTag, NeutralFactionTag, StringComparison.OrdinalIgnoreCase);
+    public static bool IsNeutral(string factionTag) => FactionTags.IsNeutral(factionTag);
 
     /// <summary>The commanders that play a card of <paramref name="factionTag"/>: all of them for a neutral card, else the faction's own.</summary>
     public ImmutableArray<CommanderDefinition> ForCardFaction(string factionTag) =>

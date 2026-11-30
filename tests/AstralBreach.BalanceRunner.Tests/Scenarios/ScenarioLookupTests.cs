@@ -27,7 +27,7 @@ public sealed class ScenarioLookupTests
         CommanderRoster roster = CommanderRoster.Resolve(Catalog);
 
         Assert.Equal(6, roster.ForCardFaction("Neutral").Length);
-        Assert.Equal("vaelis", roster.AuditCommanderFor("neutral").Id.Value);
+        Assert.Equal("vaelis", roster.AuditCommanderFor(FactionTags.Neutral).Id.Value);
     }
 
     [Fact]

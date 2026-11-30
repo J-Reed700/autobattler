@@ -12,7 +12,7 @@ public sealed record TriggerDefinition(
     bool OwnerOnly,           // True if only fires when event actor == owner unit
     bool AlliedOnly,          // True if fires for any allied unit
     IReadOnlyList<EffectStep> Effects,
-    string SlotCategory = "Augment",
+    string SlotCategory = TriggerDefinition.DefaultSlotCategory,
     int BonusMaxHp = 0,
     int BonusAttack = 0,
     int BonusFlux = 0,
@@ -22,4 +22,8 @@ public sealed record TriggerDefinition(
     int BonusRange = 0,
     int BonusThorns = 0,
     int GrantShieldOnAttach = 0,
-    bool PromotesTargetOnAttach = false);
+    bool PromotesTargetOnAttach = false)
+{
+    /// <summary>The slot category of an augment that names none.</summary>
+    public const string DefaultSlotCategory = "Augment";
+}

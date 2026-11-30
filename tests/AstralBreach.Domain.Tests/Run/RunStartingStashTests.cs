@@ -51,10 +51,10 @@ public sealed class RunStartingStashTests
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
             new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
         var starterCard = new CardDefinition(
-            commander.StarterDeckCardIds[0], "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, Rarity: CardRarity.Starter);
-        var startingRelic = new RelicDefinition(commander.StartingRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter);
+            commander.StarterDeckCardIds[0], "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, Rarity: CardRarity.Starter, FactionTag: FactionTags.Neutral);
+        var startingRelic = new RelicDefinition(commander.StartingRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
         var node = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.ForgeCamp, null, null, []);
         var map = new ActMap(1, 1, 1, [node], node.Id);
         TestContent content = TestContent.ForRun(commander, commanderUnit, [starterCard], [startingRelic], map) with

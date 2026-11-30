@@ -34,7 +34,7 @@ internal static class TriggerSeam
         ArgumentNullException.ThrowIfNull(content);
         return content.Units.Values
             .OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)
-            .SelectMany(unit => (unit.InnateTriggers ?? []).Select(innate => (innate.Id, unit.Id)));
+            .SelectMany(unit => unit.InnateTriggers.Select(innate => (innate.Id, unit.Id)));
     }
 
     /// <summary>The triggers that items grant to the commander who carries them.</summary>

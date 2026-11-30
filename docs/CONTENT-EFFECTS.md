@@ -14,18 +14,16 @@ no effects. For the same reason every entry in every content file may hold only 
 misspelled key never loads as the default of the key it was meant to be. Keys match only as spelled, in
 camelCase: `OrderEffects` is not `orderEffects`.
 
-- **A misspelled key** is a key its object does not have.
-  - On a unit, an ability, a card or an augment, and inside an effect, it is an `UnknownField` problem naming
-    the key. The key it was meant to be is then missing too, a second problem when that key is required
-    (`MissingEffectField` for an effect list or a required field). It is reported beside any other problem of
-    its object, except in an effect object whose kind is missing, not text, blank or unknown: none of that
-    object's fields is known, so the kind's problem is the only one.
-  - On any other entry or object, such as a relic, an encounter's spawn or a unit's `baseStats`, the load stops
-    at once with an error naming the file, the JSON path, the line and the key.
+- **A misspelled key** is a key its object does not have. On any entry, on any object an entry holds, such as an
+  ability or a spawn, and inside an effect, it is an `UnknownField` problem naming the key. The key it was meant
+  to be is then missing too, a second problem when that key is required (`MissingEffectField` for an effect list
+  or a required field inside an effect, `MissingField` for any other key an entry must state). It is reported
+  beside any other problem of its object, except in an effect object whose kind is missing, not text, blank or
+  unknown: none of that object's fields is known, so the kind's problem is the only one.
 - **A missing key** that is required is `MissingEffectField` at the key: an effect list, `orderEffects` on any
   card (`null` when it is not an order), or a required field inside an effect.
 - **A unit's `activeAbility`** must be stated, `null` for a unit with none. A unit without the key, misspelled
-  or left out, stops the load at once with an error naming the file, the JSON path of the unit and the line.
+  or left out, is a `MissingField` at its `ActiveAbility`.
 
 ## How an effect runs
 
@@ -59,7 +57,7 @@ with a problem in any of its steps loads no steps at all.
 | Problem | Value reported |
 |---|---|
 | `UnknownEffectKind`: a kind that isn't listed here | the kind |
-| `UnknownField`: a field the kind does not have, or a key the unit, ability, card or augment does not have | the key, as spelled |
+| `UnknownField`: a field the kind does not have, or a key the entry or the object it is in does not have | the key, as spelled |
 | `MissingEffectField`: a required field or effect list is absent, or an order card's order effects are `null` | (empty) |
 | `DuplicateEffectField`: a field given twice in one object | the field name |
 | `WrongEffectFieldType`: wrong JSON type, an unknown enum name, a step that isn't an object, or an effect list that isn't a list | the raw JSON |
@@ -81,9 +79,9 @@ key it resembles is, so a stray `EnergyCost` beside `"energyCost": -1` gives an 
 `NegativeCost` at the same location. Each defect is still reported once: order effects that are missing or given
 as text are reported by the load, not also as missing by validation.
 
-A key repeated outside effect JSON, such as `orderEffects` given twice on one card, and a key that an entry other
-than a unit, ability, card or augment does not have are not content problems yet: the load stops at once with an
-error naming the file, the JSON path and the line.
+A key repeated outside effect JSON, such as `orderEffects` given twice on one card, is not a content problem: the
+load stops at once with an error naming the file, the JSON path and the line. [CONTENT-PROBLEMS.md](CONTENT-PROBLEMS.md)
+lists the problems of the rest of an entry, and what else stops the load.
 
 ## Shared values
 

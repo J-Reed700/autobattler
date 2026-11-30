@@ -39,10 +39,11 @@ internal static class ContentFiles
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     // Keys match only as the files spell them, in camelCase, so a key in another case is unknown rather than read as
-    // if spelled right. An unknown key stops the read, so it never loads as the default of the key it was meant to
-    // be; the entries that report their unknown keys as problems collect them as extension data first. A repeated
-    // key would otherwise load as its last value, silently dropping the first; the effect lists keep their repeats,
-    // through EffectJsonConverter, so their reader can report each at its field.
+    // if spelled right. Every content object collects its unknown keys as extension data (KeyCheckedObject), for its
+    // mapper to report; Disallow is the guard for an object that forgets to, whose unknown key then stops the read
+    // rather than loading as the default of the key it was meant to be. A repeated key would otherwise load as its
+    // last value, silently dropping the first, so it stops the read; the effect lists keep their repeats, through
+    // EffectJsonConverter, so their reader can report each at its field.
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
@@ -59,10 +60,12 @@ internal static class ContentFiles
     /// <summary>The entries of the JSON array in <paramref name="path"/>, after checking their IDs.</summary>
     /// <exception cref="FileNotFoundException">The file is missing.</exception>
     /// <exception cref="InvalidDataException">
-    /// The file is not a JSON array of entries, an entry repeats a key, has one it does not define (unless it collects
-    /// them to report) or lacks one it must state, or an ID is blank or repeated; the message names the file.
+    /// The file is not a JSON array of entries; an entry repeats a key outside its effect lists; a value is of a type
+    /// its key does not take, or names a value its enum does not have; or an entry's ID is left out, blank or
+    /// repeated. The message names the file and the JSON path.
     /// </exception>
-    public static List<T> ReadList<T>(string path, Func<T, string> idOf)
+    public static List<T> ReadList<T>(string path)
+        where T : ContentEntry
     {
         if (!File.Exists(path))
         {
@@ -72,12 +75,12 @@ internal static class ContentFiles
         List<T> dtos = Deserialize<T>(path, File.ReadAllText(path))
             ?? throw new InvalidDataException($"Failed to deserialize JSON array in {path}.");
 
-        ContentFileIds.Check(path, dtos.Select(idOf));
+        ContentFileIds.Check(path, dtos.ConvertAll(dto => dto.Id));
         return dtos;
     }
 
     // The serializer's exception carries the JSON path and the line, counted from 0, as properties. Only some of its
-    // messages repeat them (a repeated or a missing key's do not), and none names the file, which the author needs
+    // messages repeat them (a repeated or a left-out ID's do not), and none names the file, which the author needs
     // first.
     private static List<T>? Deserialize<T>(string path, string json)
     {

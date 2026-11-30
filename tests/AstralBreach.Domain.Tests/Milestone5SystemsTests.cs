@@ -54,7 +54,7 @@ public sealed class Milestone5SystemsTests
             stats ?? CreateStats(),
             Reforming: reforming,
             Traits: traits,
-            CommandPhaseEnergyBonus: commandPhaseEnergyBonus);
+            CommandPhaseEnergyBonus: commandPhaseEnergyBonus, InnateTriggers: []);
 
     private static IReadOnlyList<IStatusEffectHandler> CreateDefaultStatusHandlers() =>
     [
@@ -114,7 +114,7 @@ public sealed class Milestone5SystemsTests
         List<CardInstance> deckCards = cards?.ToList() ?? Enumerable.Range(1, 12)
             .Select(i => new CardInstance(
                 new CardInstanceId(i),
-                new CardDefinition(new CardDefId($"card_filler_{i}"), $"Filler {i}", "Order", CardType.Order, 1, CardTargetRule.None)))
+                new CardDefinition(new CardDefId($"card_filler_{i}"), $"Filler {i}", "Order", CardType.Order, 1, CardTargetRule.None, FactionTag: FactionTags.Neutral)))
             .ToList();
         var deck = new DeckAggregate(deckCards, rng);
         var eventBus = new SynchronousDomainEventBus();
@@ -211,7 +211,7 @@ public sealed class Milestone5SystemsTests
             new RelicDefId("cryo_capacitor"),
             "Cryo-Capacitor",
             "Carry unspent Energy and +2 Max Energy.",
-            Modifiers: new RelicPassiveModifiers(PreserveUnspentEnergy: true, BonusMaxEnergy: 2));
+            Modifiers: new RelicPassiveModifiers(PreserveUnspentEnergy: true, BonusMaxEnergy: 2), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = CreateBattle(relics: [cryoRelic]);
 
@@ -250,7 +250,7 @@ public sealed class Milestone5SystemsTests
             CardType.Banner,
             EnergyCost: 2,
             CardTargetRule.EmptyDeployHex,
-            DeployUnitDefId: AetherExtractorId);
+            DeployUnitDefId: AetherExtractorId, FactionTag: FactionTags.Neutral);
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
             .Select(i => new CardInstance(new CardInstanceId(i), extractorCardDef))
@@ -298,7 +298,7 @@ public sealed class Milestone5SystemsTests
             [
                 TestSteps.DamageAllEnemiesPerX(12, fluxRatio: 0.4, plasmaBurn: 2)
             ],
-            IsXCost: true);
+            IsXCost: true, FactionTag: FactionTags.Neutral);
 
         var cards = new List<CardInstance>
         {
@@ -364,7 +364,7 @@ public sealed class Milestone5SystemsTests
                 new PayCommanderHealthStep(5),
                 new GrantEnergyStep(2),
                 new DrawCardsStep(2)
-            ]);
+            ], FactionTag: FactionTags.Neutral);
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
             .Select(i => new CardInstance(new CardInstanceId(i), darkPactDef))
@@ -407,7 +407,7 @@ public sealed class Milestone5SystemsTests
             new RelicDefId("execution_dynamo"),
             "Execution Dynamo",
             "First enemy kill each Clash Pulse banks +1 Energy.",
-            Modifiers: new RelicPassiveModifiers(FirstKillEnergyBankPerPulse: 1));
+            Modifiers: new RelicPassiveModifiers(FirstKillEnergyBankPerPulse: 1), FactionTag: FactionTags.Neutral);
 
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_three_dummies"),
@@ -452,7 +452,7 @@ public sealed class Milestone5SystemsTests
             new RelicDefId("prismatic_lens"),
             "Prismatic Lens",
             "First Augment played each battle refunds 1 Energy and draws 1 card.",
-            Modifiers: new RelicPassiveModifiers(RefundFirstAugmentPerBattle: true));
+            Modifiers: new RelicPassiveModifiers(RefundFirstAugmentPerBattle: true), FactionTag: FactionTags.Neutral);
 
         var augId = new AugmentDefId("aug_test_shell");
         var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", "PulseStarted", TriggerPriority.Augment, true, false, []);
@@ -463,7 +463,7 @@ public sealed class Milestone5SystemsTests
             CardType.Augment,
             EnergyCost: 2,
             CardTargetRule.AnyAlly,
-            AugmentDefId: augId);
+            AugmentDefId: augId, FactionTag: FactionTags.Neutral);
 
         List<CardInstance> cards = Enumerable.Range(1, 10)
             .Select(i => new CardInstance(new CardInstanceId(i), augCardDef))
@@ -503,7 +503,7 @@ public sealed class Milestone5SystemsTests
             new RelicDefId("aegis_aether_cell"),
             "Aegis Aether-Cell",
             "Commander starts battle with 20 Shield.",
-            Modifiers: new RelicPassiveModifiers(StartingCommanderShield: 20));
+            Modifiers: new RelicPassiveModifiers(StartingCommanderShield: 20), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = CreateBattle(relics: [aetherCell]);
 
@@ -519,21 +519,21 @@ public sealed class Milestone5SystemsTests
             "Merchant's Cipher",
             "25% Void Market discount.",
             Rarity: RelicRarity.Common,
-            Modifiers: new RelicPassiveModifiers(ShopDiscountPercent: 0.25));
+            Modifiers: new RelicPassiveModifiers(ShopDiscountPercent: 0.25), FactionTag: FactionTags.Neutral);
 
         var starterRelic = new RelicDefinition(
             new RelicDefId("vanguard_core"),
             "Starter",
             "Starter",
-            Rarity: RelicRarity.Starter);
+            Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
         var dummyOwnedRelic = new RelicDefinition(
             new RelicDefId("dummy_owned"),
             "Dummy Owned",
             "No discount.",
-            Rarity: RelicRarity.Common);
+            Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
 
-        var poolRelic1 = new RelicDefinition(new RelicDefId("r_pool_1"), "Pool 1", "Pool 1", Rarity: RelicRarity.Common);
-        var poolRelic2 = new RelicDefinition(new RelicDefId("r_pool_2"), "Pool 2", "Pool 2", Rarity: RelicRarity.Rare);
+        var poolRelic1 = new RelicDefinition(new RelicDefId("r_pool_1"), "Pool 1", "Pool 1", Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
+        var poolRelic2 = new RelicDefinition(new RelicDefId("r_pool_2"), "Pool 2", "Pool 2", Rarity: RelicRarity.Rare, FactionTag: FactionTags.Neutral);
 
         IReadOnlyList<RelicDefinition> relicPool = [starterRelic, dummyOwnedRelic, cipher, poolRelic1, poolRelic2];
 
@@ -545,7 +545,7 @@ public sealed class Milestone5SystemsTests
                 CardType.Order,
                 1,
                 CardTargetRule.None,
-                Rarity: i % 2 == 0 ? CardRarity.Rare : CardRarity.Common))
+                Rarity: i % 2 == 0 ? CardRarity.Rare : CardRarity.Common, FactionTag: FactionTags.Neutral))
             .ToList();
 
         IReadOnlyList<ItemDefinition> itemPool =
@@ -623,11 +623,11 @@ public sealed class Milestone5SystemsTests
             "Forge Hammer",
             "Auto-upgrades newly drafted Unit and Banner cards.",
             Rarity: RelicRarity.Rare,
-            Modifiers: new RelicPassiveModifiers(UpgradeDraftedUnits: true));
+            Modifiers: new RelicPassiveModifiers(UpgradeDraftedUnits: true), FactionTag: FactionTags.Neutral);
 
-        var unitCard = new CardDefinition(new CardDefId("c_unit"), "Unit", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId, Rarity: CardRarity.Common);
-        var bannerCard = new CardDefinition(new CardDefId("c_banner"), "Banner", "Desc", CardType.Banner, 2, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId, Rarity: CardRarity.Common);
-        var orderCard = new CardDefinition(new CardDefId("c_order"), "Order", "Desc", CardType.Order, 1, CardTargetRule.None, Rarity: CardRarity.Common);
+        var unitCard = new CardDefinition(new CardDefId("c_unit"), "Unit", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
+        var bannerCard = new CardDefinition(new CardDefId("c_banner"), "Banner", "Desc", CardType.Banner, 2, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
+        var orderCard = new CardDefinition(new CardDefId("c_order"), "Order", "Desc", CardType.Order, 1, CardTargetRule.None, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
 
         IReadOnlyList<CardDefinition> cardPool = [unitCard, bannerCard, orderCard];
         Dictionary<CardDefId, CardDefinition> cardMap = cardPool.ToDictionary(c => c.Id);
@@ -697,7 +697,7 @@ public sealed class Milestone5SystemsTests
             CardType.Unit,
             1,
             CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: AegisBulwarkId);
+            DeployUnitDefId: AegisBulwarkId, FactionTag: FactionTags.Neutral);
 
         var cards = new List<CardInstance>
         {
@@ -793,7 +793,7 @@ public sealed class Milestone5SystemsTests
             CardType.Unit,
             1,
             CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: AegisBulwarkId);
+            DeployUnitDefId: AegisBulwarkId, FactionTag: FactionTags.Neutral);
 
         Dictionary<UnitDefId, UnitDefinition> units = CreateBaseUnitCatalog();
         units[AegisBulwarkId] = units[AegisBulwarkId] with
@@ -894,7 +894,7 @@ public sealed class Milestone5SystemsTests
             CardType.Unit,
             1,
             CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: AegisBulwarkId);
+            DeployUnitDefId: AegisBulwarkId, FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = CreateBattle(cards: [new CardInstance(new CardInstanceId(1), bulwarkCardDef)]);
         battle.BeginCommandPhase();
@@ -931,8 +931,8 @@ public sealed class Milestone5SystemsTests
             CreateStats(maxHp: 100, attack: 10, haste: 1.0, maxMana: 0, range: 6, moveTicks: 0),
             traits: [UnitTrait.Chrono]);
 
-        var c1 = new CardDefinition(new CardDefId("c_chrono_1"), "Chrono 1", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: chronoUnit1Id);
-        var c2 = new CardDefinition(new CardDefId("c_chrono_2"), "Chrono 2", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: chronoUnit2Id);
+        var c1 = new CardDefinition(new CardDefId("c_chrono_1"), "Chrono 1", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: chronoUnit1Id, FactionTag: FactionTags.Neutral);
+        var c2 = new CardDefinition(new CardDefId("c_chrono_2"), "Chrono 2", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: chronoUnit2Id, FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = CreateBattle(cards: [new CardInstance(new CardInstanceId(1), c1), new CardInstance(new CardInstanceId(2), c2)], unitCatalog: units);
         battle.BeginCommandPhase();
@@ -989,8 +989,8 @@ public sealed class Milestone5SystemsTests
         units[blight1Id] = CreateUnitDef(blight1Id, UnitClass.Champion, CreateStats(maxHp: 100, attack: 0, maxMana: 0, range: 0), traits: [UnitTrait.Blight]);
         units[blight2Id] = CreateUnitDef(blight2Id, UnitClass.Champion, CreateStats(maxHp: 100, attack: 0, maxMana: 0, range: 0), traits: [UnitTrait.Blight]);
 
-        var c1 = new CardDefinition(new CardDefId("c_b1"), "B1", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: blight1Id);
-        var c2 = new CardDefinition(new CardDefId("c_b2"), "B2", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: blight2Id);
+        var c1 = new CardDefinition(new CardDefId("c_b1"), "B1", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: blight1Id, FactionTag: FactionTags.Neutral);
+        var c2 = new CardDefinition(new CardDefId("c_b2"), "B2", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: blight2Id, FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = CreateBattle(cards: [new CardInstance(new CardInstanceId(1), c1), new CardInstance(new CardInstanceId(2), c2)], unitCatalog: units);
         battle.BeginCommandPhase();
@@ -1040,8 +1040,8 @@ public sealed class Milestone5SystemsTests
         units[swarmHeroId] = CreateUnitDef(swarmHeroId, UnitClass.Champion, CreateStats(maxHp: 100), traits: [UnitTrait.Swarm]);
         units[allyUnitId] = CreateUnitDef(allyUnitId, UnitClass.Champion, CreateStats(maxHp: 50), traits: null);
 
-        var cSwarm = new CardDefinition(new CardDefId("c_swarm"), "Swarm", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: swarmHeroId);
-        var cAlly = new CardDefinition(new CardDefId("c_ally"), "Ally", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: allyUnitId);
+        var cSwarm = new CardDefinition(new CardDefId("c_swarm"), "Swarm", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: swarmHeroId, FactionTag: FactionTags.Neutral);
+        var cAlly = new CardDefinition(new CardDefId("c_ally"), "Ally", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: allyUnitId, FactionTag: FactionTags.Neutral);
 
         var cards = new List<CardInstance>
         {
@@ -1107,7 +1107,7 @@ public sealed class Milestone5SystemsTests
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
             OrderEffects: [TestSteps.DamageTarget(10)],
-            ExhaustsOnPlay: true);
+            ExhaustsOnPlay: true, FactionTag: FactionTags.Neutral);
         var normalOrderDef = new CardDefinition(
             new CardDefId("c_normal_order"),
             "Pulse Ping",
@@ -1115,7 +1115,7 @@ public sealed class Milestone5SystemsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DamageTarget(5)]);
+            OrderEffects: [TestSteps.DamageTarget(5)], FactionTag: FactionTags.Neutral);
 
         var exhaustingCard = new CardInstance(new CardInstanceId(1), exhaustingOrderDef);
         var normalCard = new CardInstance(new CardInstanceId(2), normalOrderDef);

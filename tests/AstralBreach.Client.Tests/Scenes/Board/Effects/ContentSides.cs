@@ -64,7 +64,7 @@ internal sealed class ContentSides
     {
         UnitDefinition definition = _content.Units[unit];
         return (definition.ActiveAbility?.Effects ?? [])
-            .Concat((definition.InnateTriggers ?? []).SelectMany(trigger => trigger.Effects))
+            .Concat(definition.InnateTriggers.SelectMany(trigger => trigger.Effects))
             .Concat(AugmentEffects(definition.Tier2UnlockTriggerId));
     }
 

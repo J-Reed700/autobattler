@@ -31,7 +31,7 @@ public sealed class EnchantmentAndOssuaryTests
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
             stats,
-            reforming);
+            reforming, InnateTriggers: []);
 
     private static IReadOnlyList<IStatusEffectHandler> CreateDefaultStatusHandlers() =>
     [
@@ -282,7 +282,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)]);
+            OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)], FactionTag: FactionTags.Neutral);
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateCardDef);
         BattleAggregate battle = CreateBattle([detonateCard], encounter);
@@ -329,7 +329,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             1,
             CardTargetRule.None,
-            OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)]);
+            OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)], FactionTag: FactionTags.Neutral);
 
         var plagueCard = new CardInstance(new CardInstanceId(1), plagueCardDef);
         BattleAggregate battle = CreateBattle([plagueCard], encounter);
@@ -377,7 +377,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Unit,
             1,
             CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: SwarmDefId);
+            DeployUnitDefId: SwarmDefId, FactionTag: FactionTags.Neutral);
 
         var sacrificeCardDef = new CardDefinition(
             new CardDefId("card_dark_ritual"),
@@ -389,7 +389,7 @@ public sealed class EnchantmentAndOssuaryTests
             OrderEffects:
             [
                 TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
-            ]);
+            ], FactionTag: FactionTags.Neutral);
 
         var swarmCard = new CardInstance(new CardInstanceId(1), swarmCardDef);
         var sacrificeCard = new CardInstance(new CardInstanceId(2), sacrificeCardDef);
@@ -455,7 +455,7 @@ public sealed class EnchantmentAndOssuaryTests
             CardType.Order,
             2,
             CardTargetRule.AnyHex,
-            OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]);
+            OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)], FactionTag: FactionTags.Neutral);
 
         var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = CreateBattle([boneTideCard]);

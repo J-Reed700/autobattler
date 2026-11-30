@@ -6,20 +6,23 @@ namespace AstralBreach.Infrastructure.Catalogs.Effects;
 
 /// <summary>
 /// Maps the effect lists in the content files to typed effect steps, strictly: each unknown kind or field,
-/// missing field, value of the wrong type or value out of range is collected in Problems rather than thrown, and
-/// the list it sits in loads no steps. The format is described in docs/CONTENT-EFFECTS.md.
+/// missing field, value of the wrong type or value out of range is added to the load's problems rather than
+/// thrown, and the list it sits in loads no steps. The format is described in docs/CONTENT-EFFECTS.md.
 /// </summary>
 internal sealed class EffectJsonReader
 {
-    private readonly List<ContentProblem> _problems = [];
+    private readonly List<ContentProblem> _problems;
     private readonly StepJson _steps = new();
 
-    /// <summary>Every problem found by the reads so far, in the order they were found.</summary>
-    public IReadOnlyList<ContentProblem> Problems => _problems;
+    /// <param name="problems">The load's problems, which each read adds its own to, in the order found.</param>
+    public EffectJsonReader(List<ContentProblem> problems)
+    {
+        _problems = problems;
+    }
 
     /// <summary>
     /// Reads an effect list its owner must have, with at least <paramref name="minCount"/> steps, adding its
-    /// problems to Problems. <paramref name="list"/> is undefined when the owner left the key out. Location names
+    /// problems to the load's. <paramref name="list"/> is undefined when the owner left the key out. Location names
     /// the list, e.g. <c>cards.json: Cards[card_x].OrderEffects</c>, and prefixes each problem's location.
     /// </summary>
     /// <remarks>
@@ -71,18 +74,6 @@ internal sealed class EffectJsonReader
         }
 
         return null;
-    }
-
-    /// <summary>
-    /// Reports each key a checked entry, such as a unit, a card or an ability, holds that it does not have, under
-    /// the entry's <paramref name="location"/>; a misspelled key would otherwise load as if left out.
-    /// </summary>
-    public void ReportUnknownKeys(string location, IReadOnlyDictionary<string, JsonElement>? unknownKeys)
-    {
-        foreach (string key in unknownKeys?.Keys ?? Enumerable.Empty<string>())
-        {
-            _problems.Add(new ContentProblem(ContentProblemKind.UnknownField, JsonFields.PathOf(location, key), key));
-        }
     }
 
     // An undefined list is a key the owner left out; anything else that is not a list has the wrong type.

@@ -14,7 +14,10 @@ public enum ContentProblemKind
     /// <summary>An ID reference points at a definition that is not in the catalog.</summary>
     DanglingReference = 3,
 
-    /// <summary>A definition lacks a reference its type requires (e.g. a Unit card without a unit).</summary>
+    /// <summary>
+    /// A definition lacks a reference its type requires (e.g. a Unit card without a unit), or gives a reference as
+    /// blank text, which names nothing; the value is empty.
+    /// </summary>
     MissingReference = 4,
 
     /// <summary>A catalog entry is stored under a key that differs from its definition's own ID.</summary>
@@ -32,7 +35,7 @@ public enum ContentProblemKind
     /// <summary>An effect part in the content files names a kind the loader does not know.</summary>
     UnknownEffectKind = 8,
 
-    /// <summary>An effect part, or a unit, ability, card or augment, has a field it does not have.</summary>
+    /// <summary>An effect part, an entry, or an object an entry holds, such as a spawn, has a field it does not have.</summary>
     UnknownField = 9,
 
     /// <summary>
@@ -51,5 +54,25 @@ public enum ContentProblemKind
     DuplicateEffectField = 13,
 
     /// <summary>A card that is not an order card has order effects, which only an order card runs; the value is its card type.</summary>
-    OrderEffectsOnNonOrderCard = 14
+    OrderEffectsOnNonOrderCard = 14,
+
+    /// <summary>
+    /// An entry, or an object it holds, lacks a field it must state, other than an effect field or a blank
+    /// reference: the field is left out or null, such as a card's cost, a unit's base stats or a spawn in an
+    /// encounter's list, or is a text stated blank where it must name or show something, such as a card's faction
+    /// tag. The value is empty.
+    /// </summary>
+    MissingField = 15,
+
+    /// <summary>A relic has neither a trigger nor passive modifiers, so it does nothing; the value is empty.</summary>
+    RelicWithoutEffect = 16,
+
+    /// <summary>An encounter spawns an enemy on a hex outside the battle's board; the value is its column and row, e.g. <c>7, 2</c>.</summary>
+    SpawnOffBoard = 17,
+
+    /// <summary>
+    /// A number in an entry, other than an effect field, lies outside the range the rules that use it allow, such as
+    /// an encounter in an act no run is played in; the value is the number as stated.
+    /// </summary>
+    ValueOutOfRange = 18
 }

@@ -8,6 +8,7 @@ using AstralBreach.Domain.Content.Effects.Amounts;
 using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 
 namespace AstralBreach.Application.Tests;
@@ -58,9 +59,9 @@ public sealed class ContentValidatorTests
     {
         SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
         catalog.Put(new CardDefinition(new CardDefId("zz_negative_energy"), "Energy Refund", string.Empty,
-            CardType.Order, EnergyCost: -1, CardTargetRule.None, OrderEffects: [Strike()]));
+            CardType.Order, EnergyCost: -1, CardTargetRule.None, OrderEffects: [Strike()], FactionTag: FactionTags.Neutral));
         catalog.Put(new CardDefinition(new CardDefId("zz_negative_stars"), "Star Refund", string.Empty,
-            CardType.Order, CardCost, CardTargetRule.None, OrderEffects: [Strike()], StarCost: -2));
+            CardType.Order, CardCost, CardTargetRule.None, OrderEffects: [Strike()], StarCost: -2, FactionTag: FactionTags.Neutral));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -95,7 +96,8 @@ public sealed class ContentValidatorTests
 
     /// <summary>
     /// A load problem hides no check: what the checks find at the place the loader reported, or under it, is
-    /// reported after it. A check that would see the loader's own defect again stays quiet in the check itself.
+    /// reported after it. Only a check at a field the loader found missing, blank or unreadable stays quiet, since it
+    /// would see the loader's own defect again.
     /// </summary>
     [Theory]
     [InlineData("cards.json: Cards[zz_broken_order].OrderEffects")]
@@ -175,14 +177,30 @@ public sealed class ContentValidatorTests
         Assert.Contains("relics.json", error.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>A blank reference names no entry, so the ID type refuses it while the content loads.</summary>
-    [Fact]
-    public void LoadingABlankReferenceThrowsNamingTheIdType()
+    /// <summary>
+    /// A spawn lies on the board every battle is fought on: a hex one step past any edge is reported with its
+    /// column and row, and the board's corners are not.
+    /// </summary>
+    [Theory]
+    [InlineData(-1, 0, true)]
+    [InlineData(BattlefieldGrid.DefaultColumns, 0, true)]
+    [InlineData(0, -1, true)]
+    [InlineData(0, BattlefieldGrid.DefaultRows, true)]
+    [InlineData(0, 0, false)]
+    [InlineData(BattlefieldGrid.DefaultColumns - 1, BattlefieldGrid.DefaultRows - 1, false)]
+    public void ASpawnOffTheBoardIsReportedAtTheSpawn(int col, int row, bool offBoard)
     {
-        InvalidIdException error = Assert.Throws<InvalidIdException>(
-            () => LoadEditedContent("commanders.json", commanders => commanders[0]!["startingRelicId"] = string.Empty));
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        UnitDefId someUnit = catalog.Units.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", false,
+            [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
 
-        Assert.Contains(nameof(RelicDefId), error.Message, StringComparison.Ordinal);
+        ContentValidationReport report = Validate(catalog);
+
+        ContentProblem[] expected = offBoard
+            ? [new(ContentProblemKind.SpawnOffBoard, "encounters.json: Encounters[zz_edge_encounter].Spawns[1]", FormattableString.Invariant($"{col}, {row}"))]
+            : [];
+        Assert.Equal(expected, report.Problems);
     }
 
     // Validates the catalog as if the real files had loaded it, with the given load problems.
@@ -204,9 +222,9 @@ public sealed class ContentValidatorTests
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         catalog.Put(Order("zz_effectless_order", null));
         catalog.Put(new CardDefinition(new CardDefId("zz_unit_card"), "Unitless Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex));
+            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTag: FactionTags.Neutral));
         catalog.Put(new CardDefinition(new CardDefId("zz_unit_with_orders"), "Ordering Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, someUnit.Id, OrderEffects: [Strike()]));
+            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTags.Neutral, someUnit.Id, OrderEffects: [Strike()]));
         catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", false,
             [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
         return catalog;
@@ -229,7 +247,7 @@ public sealed class ContentValidatorTests
         new(new PrimaryTargetSelector(), [new DamageAction(DamageType.Flux, new FlatAmount(EffectAmount))], []);
 
     private static CardDefinition Order(string id, IReadOnlyList<EffectStep>? effects) =>
-        new(new CardDefId(id), id, string.Empty, CardType.Order, CardCost, CardTargetRule.None, OrderEffects: effects);
+        new(new CardDefId(id), id, string.Empty, CardType.Order, CardCost, CardTargetRule.None, OrderEffects: effects, FactionTag: FactionTags.Neutral);
 
     private static TriggerDefinition Trigger(string id, string eventKind, EffectStep effect) =>
         new(new AugmentDefId(id), id, string.Empty, eventKind, TriggerPriority.Augment,

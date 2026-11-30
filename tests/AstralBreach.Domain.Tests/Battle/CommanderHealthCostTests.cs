@@ -67,7 +67,7 @@ public sealed class CommanderHealthCostTests
         new(new PayCommanderHealthStep(solar), new PayCommanderHealthStep(umbral));
 
     private static CardDefinition Order(params EffectStep[] effects) =>
-        new(new CardDefId("card_test_pact"), "Test Pact", "Test card", CardType.Order, EnergyCost: 0, CardTargetRule.None, OrderEffects: effects);
+        new(new CardDefId("card_test_pact"), "Test Pact", "Test card", CardType.Order, EnergyCost: 0, CardTargetRule.None, OrderEffects: effects, FactionTag: FactionTags.Neutral);
 
     private static BattleAggregate BattleHolding(CardDefinition card, int commanderHp)
     {
