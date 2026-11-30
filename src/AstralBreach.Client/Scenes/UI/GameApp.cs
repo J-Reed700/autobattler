@@ -1,12 +1,10 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Application.Validation;
 using AstralBreach.Client.Diagnostics;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
 using Godot;
 
@@ -46,9 +44,7 @@ public sealed partial class GameApp : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         Theme = AstralUiKit.BuildGlobalTheme();
 
-        string dataDir = ContentDataDirectory.Locate();
-        _catalog = JsonContentCatalog.LoadFromDirectory(dataDir);
-        ContentValidator.CreateDefault().Validate(_catalog).ThrowIfInvalid();
+        _catalog = GameContent.Load();
         _battleFactory = new BattleFactory(_catalog);
 
         string savePath = ProjectSettings.GlobalizePath("user://astral_breach_run_save.json");

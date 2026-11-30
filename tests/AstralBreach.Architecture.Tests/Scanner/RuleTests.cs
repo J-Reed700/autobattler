@@ -29,6 +29,8 @@ public sealed class RuleTests
             ("src/AstralBreach.Client/D.cs", "namespace AstralBreach.Client;\npublic class D { Domain.Run.RunAggregate? _r; }"),
             ("src/AstralBreach.Client/E.cs", "using AstralBreach.Infrastructure.Catalogs;\nusing AstralBreach.Domain.Primitives;\nusing AstralBreach.Audio.Cues;\nnamespace AstralBreach.Client;\npublic class E { }"),
             ("src/AstralBreach.Client/Scenes/UI/GameApp.cs", "using AstralBreach.Infrastructure.Catalogs;\nnamespace AstralBreach.Client.Scenes.UI;\npublic class GameApp { }"),
+            ("src/AstralBreach.Client/Startup/GameContent.cs", "using AstralBreach.Infrastructure.Catalogs;\nnamespace AstralBreach.Client.Startup;\npublic static class GameContent { }"),
+            ("src/AstralBreach.Client/Diagnostics/Goldens/GoldenRecording.cs", "using AstralBreach.Infrastructure.Catalogs;\nnamespace AstralBreach.Client.Diagnostics.Goldens;\npublic class GoldenRecording { }"),
             ("src/AstralBreach.Client/F.cs", "namespace AstralBreach.Client;\npublic class F { void M() { var s = \"AstralBreach.Domain.Run.RunAggregate\"; Run.Start(); } }"),
         ], RuleTestProjects.All);
         Assert.Equal(
@@ -37,6 +39,7 @@ public sealed class RuleTests
                 "ClientDependency | src/AstralBreach.Client/B.cs | AstralBreach.Domain.Run",
                 "ClientDependency | src/AstralBreach.Client/C.cs | AstralBreach.Domain.Run",
                 "ClientDependency | src/AstralBreach.Client/D.cs | AstralBreach.Domain.Run",
+                "ClientDependency | src/AstralBreach.Client/Diagnostics/Goldens/GoldenRecording.cs | AstralBreach.Infrastructure.Catalogs",
                 "ClientDependency | src/AstralBreach.Client/E.cs | AstralBreach.Infrastructure.Catalogs",
             ],
             ViolationKeys.Of(LayerRules.ClientDependency(tree)));

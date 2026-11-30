@@ -1,0 +1,76 @@
+using System.Runtime;
+
+namespace AstralBreach.Client.Diagnostics.Goldens;
+
+/// <summary>
+/// Keeps .NET garbage collections out of the frames in which Godot's finalizers run. Two golden runs on a loaded
+/// machine crashed on the finalizer thread with "Disposable not registered", from Variant.Disposer.Finalize and from
+/// StringName.Finalize; the cause is not established. godotengine/godot#123707 reports that exception and suspects a
+/// double dispose, which this fence does not prevent. godotengine/godot#125385 suggests Godot hands native code
+/// unpinned pointers into the managed values it destroys, so a compacting collection during that call could corrupt
+/// the heap; this fence rules that out. A golden scene plays each frame inside a no-GC region: the one collection a
+/// frame gets runs as it starts, after every finalizer the last one queued has finished, and the finalizers it queues
+/// run while no collection can.
+/// </summary>
+internal sealed class CollectionFence
+{
+    // The most small objects a frame may allocate before a collection ends the fence: about three times the 40–45 MB
+    // the board golden's heaviest frame allocates.
+    private const long FrameBudgetBytes = 128L * 1024 * 1024;
+    private const long BytesPerMegabyte = 1024L * 1024;
+
+    private bool _holding;
+    private int _frame;
+
+    /// <summary>
+    /// Ends the last frame's fence, collects once, and holds collections off until the next frame starts. Call it
+    /// first thing in each frame.
+    /// </summary>
+    /// <param name="frame">The frame about to play, which an overrun found at the next call names.</param>
+    /// <exception cref="InvalidOperationException">
+    /// The last frame allocated more small objects than the budget, so a collection ran during it, or the runtime
+    /// can't set the budget aside.
+    /// </exception>
+    public void StartFrame(int frame)
+    {
+        Release();
+        if (!GC.TryStartNoGCRegion(FrameBudgetBytes))
+        {
+            throw new InvalidOperationException($"The runtime could not set aside {FrameBudgetBytes / BytesPerMegabyte} MB for a frame without collections.");
+        }
+
+        _holding = true;
+        _frame = frame;
+    }
+
+    /// <summary>
+    /// Ends the fence and lets every finalizer run while this thread waits, so the engine shuts down with nothing
+    /// left to finalize. Call it once, after the last frame.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The last frame allocated more small objects than the budget.</exception>
+    public void Stop()
+    {
+        Release();
+        GC.Collect();
+        GC.WaitForPendingFinalizers();
+    }
+
+    private void Release()
+    {
+        if (!_holding)
+        {
+            return;
+        }
+
+        GC.WaitForPendingFinalizers();
+        if (GCSettings.LatencyMode != GCLatencyMode.NoGCRegion)
+        {
+            throw new InvalidOperationException(
+                $"A collection ran during frame {_frame}: the frame allocated more small objects than the " +
+                $"{FrameBudgetBytes / BytesPerMegabyte} MB budget. Raise it in CollectionFence.");
+        }
+
+        GC.EndNoGCRegion();
+        _holding = false;
+    }
+}

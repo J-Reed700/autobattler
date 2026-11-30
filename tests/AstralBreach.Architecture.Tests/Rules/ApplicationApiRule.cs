@@ -14,7 +14,7 @@ namespace AstralBreach.Architecture.Tests.Rules;
 /// event itself is checked) and compiler-generated members such as a record's <c>&lt;Clone&gt;$</c> are ignored.
 /// <para>
 /// Exemption: types in <c>AstralBreach.Application.Ports</c> (and below). Ports are implemented only by
-/// Infrastructure, which may reference the Domain, and are wired only by the composition root, so a port
+/// Infrastructure, which may reference the Domain, and are wired only by a composition root, so a port
 /// may carry Domain types (e.g. <c>IRunRepository</c>/<c>SavedRun</c> carry <c>RunMemento</c> and <c>ActMap</c>).
 /// Members of other Application types that expose a port type are fine, since ports are Application types.
 /// </para>

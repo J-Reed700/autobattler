@@ -162,6 +162,8 @@ public sealed partial class HexBoard3DView : Control
     private Node3D _standeeLayer = null!;
     private Node3D _vfxLayer = null!;
     private Control _overlay = null!;
+    private readonly Func<CanvasItem, IBoardCanvas> _overlayCanvasFor;
+    private IBoardCanvas _canvas = null!;
 
     private BattleSession? _session;
     private IReadOnlyList<HeroCosmeticDefinition> _playerCommanderCosmetics = [];
@@ -194,6 +196,22 @@ public sealed partial class HexBoard3DView : Control
     public event Action<float>? HitstopRequested;
     public event Action<UnitId?>? UnitPickupChanged;
     public event Action<UnitId, HexCoord>? UnitRepositionRequested;
+
+    /// <summary>A board whose tactical overlay draws straight onto its own Control.</summary>
+    public HexBoard3DView()
+        : this(item => new ControlBoardCanvas(item))
+    {
+    }
+
+    /// <summary>
+    /// A board whose tactical overlay draws each time through the canvas <paramref name="overlayCanvasFor"/> makes
+    /// for the overlay Control: its own canvas in play, which the board golden wraps to record what is drawn.
+    /// </summary>
+    internal HexBoard3DView(Func<CanvasItem, IBoardCanvas> overlayCanvasFor)
+    {
+        ArgumentNullException.ThrowIfNull(overlayCanvasFor);
+        _overlayCanvasFor = overlayCanvasFor;
+    }
 
     /// <summary>Converts axial hex coordinates to centered 3D XZ world coordinates (y = 0).</summary>
     public static Vector3 HexToWorld3D(HexCoord hex) =>
@@ -1136,67 +1154,9 @@ public sealed partial class HexBoard3DView : Control
 
     private static ArrayMesh CreateBeveledHexPrismMesh(float outerRadius, float topRadius, float height)
     {
-        float topY = height * 0.5f;
-        float bevelY = topY - 0.06f;
-        float botY = -height * 0.5f;
-
-        var topRing = new Vector3[6];
-        var shoulderRing = new Vector3[6];
-        var bottomRing = new Vector3[6];
-
-        for (int i = 0; i < 6; i++)
-        {
-            float angle = Mathf.DegToRad((60.0f * i) - 30.0f);
-            float cos = Mathf.Cos(angle);
-            float sin = Mathf.Sin(angle);
-            topRing[i] = new Vector3(topRadius * cos, topY, topRadius * sin);
-            shoulderRing[i] = new Vector3(outerRadius * cos, bevelY, outerRadius * sin);
-            bottomRing[i] = new Vector3(outerRadius * cos, botY, outerRadius * sin);
-        }
-
-        var topCenter = new Vector3(0.0f, topY, 0.0f);
-        var botCenter = new Vector3(0.0f, botY, 0.0f);
-
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-
-        void EmitTri(Vector3 a, Vector3 b, Vector3 c)
-        {
-            EmitVertex(st, a, outerRadius);
-            EmitVertex(st, b, outerRadius);
-            EmitVertex(st, c, outerRadius);
-        }
-
-        for (int i = 0; i < 6; i++)
-        {
-            int next = (i + 1) % 6;
-
-            // Top face (+Y normal, Godot CW front-face winding)
-            EmitTri(topCenter, topRing[i], topRing[next]);
-
-            // Chamfered bevel skirt (outward + upward normal)
-            EmitTri(topRing[next], topRing[i], shoulderRing[i]);
-            EmitTri(topRing[next], shoulderRing[i], shoulderRing[next]);
-
-            // Vertical outer wall (outward normal)
-            EmitTri(shoulderRing[next], shoulderRing[i], bottomRing[i]);
-            EmitTri(shoulderRing[next], bottomRing[i], bottomRing[next]);
-
-            // Bottom cap (-Y normal)
-            EmitTri(botCenter, bottomRing[next], bottomRing[i]);
-        }
-
-        st.GenerateNormals();
-        return st.Commit();
-    }
-
-    private static void EmitVertex(SurfaceTool st, Vector3 pos, float outerRadius)
-    {
-        // Aligned with hex_tile.gdshader sdHexagon(UV - 0.5, 0.485)
-        float u = 0.5f + (0.485f * (pos.X / outerRadius));
-        float v = 0.5f + (0.485f * (pos.Z / outerRadius));
-        st.SetUV(new Vector2(u, v));
-        st.AddVertex(pos);
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, BeveledHexPrism.Arrays(outerRadius, topRadius, height));
+        return mesh;
     }
 
     private void SyncStandees(BattleSnapshot snapshot, bool instant)
@@ -2244,8 +2204,12 @@ public sealed partial class HexBoard3DView : Control
         return true;
     }
 
-    private void OnOverlayDraw()
+    private void OnOverlayDraw() => DrawOverlay(_overlayCanvasFor(_overlay));
+
+    // Draws the 2D tactical overlay onto the canvas made for this draw.
+    private void DrawOverlay(IBoardCanvas canvas)
     {
+        _canvas = canvas;
         if (_snapshot is null || !_camera.IsInsideTree() || _viewport.Size.X <= 1 || _viewport.Size.Y <= 1)
         {
             return;
@@ -2281,9 +2245,9 @@ public sealed partial class HexBoard3DView : Control
             Color bg = new(0.18f, 0.06f, 0.04f, 0.86f);
             Color fg = new(AstralPalette.BreachWarning.R, AstralPalette.BreachWarning.G, AstralPalette.BreachWarning.B, 0.72f + (0.28f * pulse));
             var badgeRect = new Rect2(pt + new Vector2(-38.0f, -10.0f), new Vector2(76.0f, 18.0f));
-            _overlay.DrawRect(badgeRect, bg);
-            _overlay.DrawRect(badgeRect, fg, false, 1.5f);
-            _overlay.DrawString(font, pt + new Vector2(-38.0f, 3.0f), text, HorizontalAlignment.Center, 76.0f, 10, fg);
+            _canvas.DrawRect(badgeRect, bg);
+            _canvas.DrawRect(badgeRect, fg, false, 1.5f);
+            _canvas.DrawString(font, pt + new Vector2(-38.0f, 3.0f), text, HorizontalAlignment.Center, 76.0f, 10, fg);
         }
     }
 
@@ -2325,15 +2289,15 @@ public sealed partial class HexBoard3DView : Control
                 toPx - (dir * 10.0f) + (perp * 5.0f),
                 toPx - (dir * 10.0f) - (perp * 5.0f)
             ];
-            _overlay.DrawColoredPolygon(arrow, arcCol);
+            _canvas.DrawColoredPolygon(arrow, arcCol);
 
             // Damage badge near curve apex
             Vector2 badgePos = (0.25f * fromPx) + (0.5f * mid) + (0.25f * toPx);
             string badgeText = $"{(intent.WillCastAbilitySoon ? "★" : "⚔")}{intent.PredictedDamage}";
             var pill = new Rect2(badgePos + new Vector2(-20.0f, -9.0f), new Vector2(40.0f, 16.0f));
-            _overlay.DrawRect(pill, new Color(0.10f, 0.04f, 0.06f, 0.90f));
-            _overlay.DrawRect(pill, arcCol, false, 1.2f);
-            _overlay.DrawString(font, badgePos + new Vector2(-20.0f, 3.0f), badgeText, HorizontalAlignment.Center, 40.0f, 10, Colors.White);
+            _canvas.DrawRect(pill, new Color(0.10f, 0.04f, 0.06f, 0.90f));
+            _canvas.DrawRect(pill, arcCol, false, 1.2f);
+            _canvas.DrawString(font, badgePos + new Vector2(-20.0f, 3.0f), badgeText, HorizontalAlignment.Center, 40.0f, 10, Colors.White);
         }
     }
 
@@ -2365,12 +2329,12 @@ public sealed partial class HexBoard3DView : Control
                     if (isApex)
                     {
                         float glowAlpha = 0.24f + (0.14f * Mathf.Sin(_animTime * 4.5f));
-                        _overlay.DrawRect(starRect.Grow(2.0f), new Color(starColor.R, starColor.G, starColor.B, glowAlpha));
+                        _canvas.DrawRect(starRect.Grow(2.0f), new Color(starColor.R, starColor.G, starColor.B, glowAlpha));
                     }
 
-                    _overlay.DrawRect(starRect, new Color(0.06f, 0.05f, 0.03f, 0.90f));
-                    _overlay.DrawRect(starRect, starColor, false, isApex ? 1.6f : 1.1f);
-                    _overlay.DrawString(font, headPx + new Vector2(-pillW * 0.5f, -13.0f), stars, HorizontalAlignment.Center, pillW, isApex ? 14 : 13, starColor);
+                    _canvas.DrawRect(starRect, new Color(0.06f, 0.05f, 0.03f, 0.90f));
+                    _canvas.DrawRect(starRect, starColor, false, isApex ? 1.6f : 1.1f);
+                    _canvas.DrawString(font, headPx + new Vector2(-pillW * 0.5f, -13.0f), stars, HorizontalAlignment.Center, pillW, isApex ? 14 : 13, starColor);
                 }
 
                 DrawStatusChips2D(headPx + new Vector2(0.0f, snap.Loadout.Tier >= 2 ? -32.0f : -12.0f), snap, font);
@@ -2389,33 +2353,33 @@ public sealed partial class HexBoard3DView : Control
             Vector2 origin = barPx + new Vector2(-w * 0.5f, -4.0f);
 
             // Backdrop plate
-            _overlay.DrawRect(new Rect2(origin + new Vector2(-2.0f, -3.0f), new Vector2(w + 4.0f, snap.Stats.MaxMana > 0 ? 20.0f : 14.0f)), new Color(0.03f, 0.04f, 0.08f, 0.84f));
+            _canvas.DrawRect(new Rect2(origin + new Vector2(-2.0f, -3.0f), new Vector2(w + 4.0f, snap.Stats.MaxMana > 0 ? 20.0f : 14.0f)), new Color(0.03f, 0.04f, 0.08f, 0.84f));
 
             // HP Track + Fill
-            _overlay.DrawRect(new Rect2(origin, new Vector2(w, hpH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
+            _canvas.DrawRect(new Rect2(origin, new Vector2(w, hpH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
             float hpRatio = snap.Stats.MaxHp > 0 ? Mathf.Clamp((float)snap.Condition.CurrentHp / snap.Stats.MaxHp, 0.0f, 1.0f) : 0.0f;
             Color hpColor = snap.Faction == Faction.Player ? AstralPalette.HpGreen : AstralPalette.HpRed;
-            _overlay.DrawRect(new Rect2(origin, new Vector2(w * hpRatio, hpH)), hpColor);
+            _canvas.DrawRect(new Rect2(origin, new Vector2(w * hpRatio, hpH)), hpColor);
 
             // Shield cyan overlay strip
             if (snap.Condition.Shield > 0 && snap.Stats.MaxHp > 0)
             {
                 float shieldRatio = Mathf.Clamp((float)snap.Condition.Shield / snap.Stats.MaxHp, 0.0f, 1.0f);
-                _overlay.DrawRect(new Rect2(origin + new Vector2(0.0f, -2.5f), new Vector2(w * shieldRatio, 2.5f)), AstralPalette.ShieldCyan);
+                _canvas.DrawRect(new Rect2(origin + new Vector2(0.0f, -2.5f), new Vector2(w * shieldRatio, 2.5f)), AstralPalette.ShieldCyan);
             }
 
             // Crisp numeric HP
             string hpLabel = snap.Condition.Shield > 0 ? $"{snap.Condition.CurrentHp}+{snap.Condition.Shield}" : $"{snap.Condition.CurrentHp}";
-            _overlay.DrawString(font, origin + new Vector2(1.0f, -3.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.Black);
-            _overlay.DrawString(font, origin + new Vector2(0.0f, -4.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.White);
+            _canvas.DrawString(font, origin + new Vector2(1.0f, -3.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.Black);
+            _canvas.DrawString(font, origin + new Vector2(0.0f, -4.0f), hpLabel, HorizontalAlignment.Center, w, 9, Colors.White);
 
             // Mana Track + Fill
             if (snap.Stats.MaxMana > 0)
             {
                 Vector2 manaOrigin = origin + new Vector2(0.0f, hpH + 2.0f);
-                _overlay.DrawRect(new Rect2(manaOrigin, new Vector2(w, manaH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
+                _canvas.DrawRect(new Rect2(manaOrigin, new Vector2(w, manaH)), new Color(0.08f, 0.09f, 0.14f, 0.95f));
                 float manaRatio = Mathf.Clamp((float)(snap.Condition.Mana / snap.Stats.MaxMana), 0.0f, 1.0f);
-                _overlay.DrawRect(new Rect2(manaOrigin, new Vector2(w * manaRatio, manaH)), AstralPalette.ManaBlue);
+                _canvas.DrawRect(new Rect2(manaOrigin, new Vector2(w * manaRatio, manaH)), AstralPalette.ManaBlue);
             }
         }
     }
@@ -2455,9 +2419,9 @@ public sealed partial class HexBoard3DView : Control
         foreach ((string text, Color col) in chips)
         {
             var rect = new Rect2(new Vector2(x, y - 11.0f), new Vector2(chipW, 13.0f));
-            _overlay.DrawRect(rect, new Color(col.R * 0.22f, col.G * 0.22f, col.B * 0.22f, 0.92f));
-            _overlay.DrawRect(rect, new Color(col.R, col.G, col.B, 0.7f), false, 1.0f);
-            _overlay.DrawString(font, new Vector2(x, y - 1.0f), text, HorizontalAlignment.Center, chipW, 9, col);
+            _canvas.DrawRect(rect, new Color(col.R * 0.22f, col.G * 0.22f, col.B * 0.22f, 0.92f));
+            _canvas.DrawRect(rect, new Color(col.R, col.G, col.B, 0.7f), false, 1.0f);
+            _canvas.DrawString(font, new Vector2(x, y - 1.0f), text, HorizontalAlignment.Center, chipW, 9, col);
             x += chipW + gap;
         }
     }
@@ -2524,9 +2488,9 @@ public sealed partial class HexBoard3DView : Control
         }
 
         var rect = new Rect2(pt + new Vector2(-46.0f, -12.0f), new Vector2(92.0f, 20.0f));
-        _overlay.DrawRect(rect, new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.94f));
-        _overlay.DrawRect(rect, cueCol, false, 1.0f);
-        _overlay.DrawString(font, pt + new Vector2(-46.0f, 2.0f), cue, HorizontalAlignment.Center, 92.0f, 10, cueCol);
+        _canvas.DrawRect(rect, new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.94f));
+        _canvas.DrawRect(rect, cueCol, false, 1.0f);
+        _canvas.DrawString(font, pt + new Vector2(-46.0f, 2.0f), cue, HorizontalAlignment.Center, 92.0f, 10, cueCol);
     }
 
     private void DrawFloatingTexts(Font font)
@@ -2541,8 +2505,8 @@ public sealed partial class HexBoard3DView : Control
             float alpha = Mathf.Clamp(ft.Lifetime / ft.MaxLifetime, 0.0f, 1.0f);
             Color shadow = new(0.0f, 0.0f, 0.0f, alpha * 0.9f);
             Color col = new(ft.Color.R, ft.Color.G, ft.Color.B, alpha);
-            _overlay.DrawString(font, px + new Vector2(-49.0f, 1.0f), ft.Text, HorizontalAlignment.Center, 100.0f, ft.FontSize, shadow);
-            _overlay.DrawString(font, px + new Vector2(-50.0f, 0.0f), ft.Text, HorizontalAlignment.Center, 100.0f, ft.FontSize, col);
+            _canvas.DrawString(font, px + new Vector2(-49.0f, 1.0f), ft.Text, HorizontalAlignment.Center, 100.0f, ft.FontSize, shadow);
+            _canvas.DrawString(font, px + new Vector2(-50.0f, 0.0f), ft.Text, HorizontalAlignment.Center, 100.0f, ft.FontSize, col);
         }
     }
 
@@ -2570,7 +2534,7 @@ public sealed partial class HexBoard3DView : Control
                     Vector2 arcMid = ((originScreen + targetScreen) * 0.5f) + new Vector2(0.0f, -48.0f);
                     Color arcCol = AstralPalette.AccentBrass;
                     DrawDashedQuadraticBezier(originScreen, arcMid, targetScreen, arcCol, 2.5f);
-                    _overlay.DrawCircle(targetScreen, 5.5f, arcCol);
+                    _canvas.DrawCircle(targetScreen, 5.5f, arcCol);
                 }
             }
 
@@ -2595,9 +2559,9 @@ public sealed partial class HexBoard3DView : Control
             pts[i] = (u * u * localOrigin) + (2.0f * u * t * mid) + (t * t * _mousePos);
         }
 
-        _overlay.DrawPolyline(pts, new Color(arcColor.R, arcColor.G, arcColor.B, 0.35f), 7.0f, true);
-        _overlay.DrawPolyline(pts, arcColor, 3.0f, true);
-        _overlay.DrawCircle(_mousePos, 6.5f, arcColor);
+        _canvas.DrawPolyline(pts, new Color(arcColor.R, arcColor.G, arcColor.B, 0.35f), 7.0f, true);
+        _canvas.DrawPolyline(pts, arcColor, 3.0f, true);
+        _canvas.DrawCircle(_mousePos, 6.5f, arcColor);
     }
 
     private void DrawDashedQuadraticBezier(Vector2 p0, Vector2 p1, Vector2 p2, Color color, float width)
@@ -2617,7 +2581,7 @@ public sealed partial class HexBoard3DView : Control
 
             Vector2 a = EvalQuadBezier(p0, p1, p2, s0);
             Vector2 b = EvalQuadBezier(p0, p1, p2, s1);
-            _overlay.DrawLine(a, b, color, width, true);
+            _canvas.DrawLine(a, b, color, width, true);
         }
     }
 
