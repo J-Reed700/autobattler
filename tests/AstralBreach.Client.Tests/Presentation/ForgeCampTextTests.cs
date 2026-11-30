@@ -64,7 +64,7 @@ public sealed class ForgeCampTextTests
         new UnitDefId("unit_test"),
         "Test Commander",
         "Tester",
-        "neutral",
+        FactionTags.Neutral,
         "A test commander.",
         new RelicDefId("relic_test"),
         StarterDeckCardIds: []);

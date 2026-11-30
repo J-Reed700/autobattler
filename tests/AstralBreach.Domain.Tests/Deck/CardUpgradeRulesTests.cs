@@ -87,5 +87,5 @@ public sealed class CardUpgradeRulesTests
     }
 
     private static CardDefinition MakeDef(string id, int cost) =>
-        new(new CardDefId(id), id, "Test card", CardType.Order, cost, CardTargetRule.AnyAlly);
+        new(new CardDefId(id), id, "Test card", CardType.Order, cost, CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
 }

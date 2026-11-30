@@ -9,11 +9,22 @@ namespace AstralBreach.Application.Validation;
 
 /// <summary>
 /// Checks a loaded catalog before anything runs on it: the source loaded cleanly, the effect executor has a rule
-/// for every kind of effect part, every trigger listens for a real event kind, and every ID reference resolves.
-/// All problems come back in one report so a single failed start lists everything that needs fixing.
+/// for every kind of effect part, every trigger listens for a real event kind, every ID reference resolves, and
+/// every list holds what its owner needs to work. A definition that holds another definition rather than its ID,
+/// such as a unit's innate triggers, had that reference resolved by the loader, which reports one that names
+/// nothing. All problems come back in one report so a single failed start lists everything that needs fixing.
 /// </summary>
 public sealed class ContentValidator
 {
+    // An event is left by picking one of its choices, so one with none could never be left.
+    private const int LeastEventChoices = 1;
+
+    // A battle is won once no enemy is left to fight, so an encounter with none would be won before it began.
+    private const int LeastSpawns = 1;
+
+    // Pulses are counted from the battle's first; an enemy due by then is on the board when the battle starts.
+    private const int FirstSpawnPulse = 1;
+
     private readonly IReadOnlySet<Type> _supportedEffectKinds;
     private readonly IReadOnlySet<string> _knownEventKinds;
 
@@ -52,10 +63,10 @@ public sealed class ContentValidator
         CheckAugments(catalog, checks);
         CheckUnits(catalog, checks);
         CheckCards(catalog, checks);
-        CheckRelics(catalog, checks);
         CheckEncounters(catalog, checks);
         CheckCommanders(catalog, checks);
         CheckGrantedAugments(catalog, checks);
+        CheckAnomalyEvents(catalog, checks);
         return checks.ToReport();
     }
 
@@ -88,15 +99,13 @@ public sealed class ContentValidator
         foreach (UnitDefinition unit in Ordered(catalog.Units.Values, u => u.Id.Value))
         {
             string at = checks.Owner(nameof(catalog.Units), unit.Id.Value);
+
+            // A critical hit multiplies the unit's damage by this, so it must be positive.
+            double critMultiplier = unit.BaseStats.CritMultiplier;
+            checks.InRange($"{at}.BaseStats.CritMultiplier", critMultiplier > 0, critMultiplier);
             if (unit.ActiveAbility is not null)
             {
                 checks.Effects($"{at}.ActiveAbility.Effects", unit.ActiveAbility.Effects);
-            }
-
-            IReadOnlyList<TriggerDefinition> innateTriggers = unit.InnateTriggers ?? [];
-            for (int i = 0; i < innateTriggers.Count; i++)
-            {
-                checks.Reference($"{at}.InnateTriggers[{i}]", innateTriggers[i].Id, catalog.Augments);
             }
 
             checks.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId, catalog.Augments);
@@ -137,23 +146,20 @@ public sealed class ContentValidator
         }
     }
 
-    private static void CheckRelics(IContentCatalog catalog, ContentChecks checks)
-    {
-        foreach (RelicDefinition relic in Ordered(catalog.Relics.Values, r => r.Id.Value))
-        {
-            string at = checks.Owner(nameof(catalog.Relics), relic.Id.Value);
-            checks.OptionalReference($"{at}.Trigger", relic.Trigger?.Id, catalog.Augments);
-        }
-    }
-
     private static void CheckEncounters(IContentCatalog catalog, ContentChecks checks)
     {
         foreach (EncounterDefinition encounter in Ordered(catalog.Encounters.Values, e => e.Id.Value))
         {
             string at = checks.Owner(nameof(catalog.Encounters), encounter.Id.Value);
+            checks.InRange($"{at}.ActNumber", RunActs.IsAct(encounter.ActNumber), encounter.ActNumber);
+            checks.AtLeast($"{at}.Spawns", encounter.Spawns.Count, LeastSpawns);
             for (int i = 0; i < encounter.Spawns.Count; i++)
             {
-                checks.Reference($"{at}.Spawns[{i}].UnitDefId", encounter.Spawns[i].UnitDefId, catalog.Units);
+                EnemySpawnSpec spawn = encounter.Spawns[i];
+                string spawnAt = $"{at}.Spawns[{i}]";
+                checks.Reference($"{spawnAt}.UnitDefId", spawn.UnitDefId, catalog.Units);
+                checks.OnBoard(spawnAt, spawn);
+                checks.InRange($"{spawnAt}.SpawnPulse", spawn.SpawnPulse >= FirstSpawnPulse, spawn.SpawnPulse);
             }
         }
     }
@@ -187,6 +193,15 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.Items), item.Id.Value);
             checks.OptionalReference($"{at}.GrantedAugmentId", item.GrantedAugmentId, catalog.Augments);
+        }
+    }
+
+    private static void CheckAnomalyEvents(IContentCatalog catalog, ContentChecks checks)
+    {
+        foreach (AnomalyEventDefinition anomalyEvent in Ordered(catalog.AnomalyEvents.Values, e => e.Id.Value))
+        {
+            string at = checks.Owner(nameof(catalog.AnomalyEvents), anomalyEvent.Id.Value);
+            checks.AtLeast($"{at}.Choices", anomalyEvent.Choices.Count, LeastEventChoices);
         }
     }
 

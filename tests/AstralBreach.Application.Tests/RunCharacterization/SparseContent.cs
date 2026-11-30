@@ -12,8 +12,6 @@ namespace AstralBreach.Application.Tests.RunCharacterization;
 /// </summary>
 internal static class SparseContent
 {
-    private const string Neutral = "neutral";
-
     // Over the run's 50% cap, so the shops record the clamp.
     private const double CutPriceDiscount = 0.6;
 
@@ -38,13 +36,13 @@ internal static class SparseContent
         string faction = commander.FactionTag;
         string foreign = full.Cards.Values
             .Select(static card => card.FactionTag)
-            .Where(tag => tag != faction && tag != Neutral)
+            .Where(tag => tag != faction && tag != FactionTags.Neutral)
             .Min(StringComparer.Ordinal)!;
         HashSet<CardDefId> cards =
         [
             .. commander.StarterDeckCardIds,
             FirstCard(full, faction, CardType.Unit),
-            FirstCard(full, Neutral, CardType.Order),
+            FirstCard(full, FactionTags.Neutral, CardType.Order),
             FirstCard(full, foreign, CardType.Unit),
             FirstCard(full, foreign, CardType.Order),
         ];

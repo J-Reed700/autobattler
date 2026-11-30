@@ -33,7 +33,7 @@ internal static class EdgeCaseRun
         MovementArchetype.Vanguard,
         TargetingPriority.Nearest,
         new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-        Reforming: false);
+        Reforming: false, InnateTriggers: []);
 
     /// <summary>The starter deck's two cards.</summary>
     public static IReadOnlyList<CardDefinition> Cards { get; } =

@@ -59,7 +59,7 @@ internal static class ArenaUnits
             TargetingPriority: TargetingPriority.Nearest,
             BaseStats: stats,
             Reforming: false,
-            Traits: traits.Length > 0 ? traits : null);
+            Traits: traits.Length > 0 ? traits : null, InnateTriggers: []);
         catalog.PutUnderKey(id, definition);
     }
 }

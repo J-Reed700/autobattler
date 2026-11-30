@@ -66,7 +66,7 @@ public sealed class ExpansionMechanicsTests
             MovementArchetype.Skirmisher,
             TargetingPriority.Nearest,
             CreateStats(maxHp: 100, attack: 12, flux: 16, range: 3),
-            Reforming: false),
+            Reforming: false, InnateTriggers: []),
         [ForgeColossusDefId] = new UnitDefinition(
             ForgeColossusDefId,
             "Forge Colossus",
@@ -75,7 +75,7 @@ public sealed class ExpansionMechanicsTests
             TargetingPriority.Nearest,
             CreateStats(maxHp: 140, attack: 14, flux: 10, armor: 4),
             Reforming: false,
-            Traits: [UnitTrait.Forge]),
+            Traits: [UnitTrait.Forge], InnateTriggers: []),
         [AllyBulwarkDefId] = new UnitDefinition(
             AllyBulwarkDefId,
             "Ally Bulwark",
@@ -83,7 +83,7 @@ public sealed class ExpansionMechanicsTests
             MovementArchetype.Bulwark,
             TargetingPriority.Nearest,
             CreateStats(maxHp: 120, attack: 12, flux: 10, armor: 2),
-            Reforming: false),
+            Reforming: false, InnateTriggers: []),
         [AllyKineticADefId] = new UnitDefinition(
             AllyKineticADefId,
             "Kinetic Rammer",
@@ -92,7 +92,7 @@ public sealed class ExpansionMechanicsTests
             TargetingPriority.Nearest,
             CreateStats(maxHp: 110, attack: 14, flux: 8),
             Reforming: false,
-            Traits: [UnitTrait.Kinetic]),
+            Traits: [UnitTrait.Kinetic], InnateTriggers: []),
         [AllyKineticBDefId] = new UnitDefinition(
             AllyKineticBDefId,
             "Kinetic Lancer",
@@ -101,7 +101,7 @@ public sealed class ExpansionMechanicsTests
             TargetingPriority.Nearest,
             CreateStats(maxHp: 90, attack: 12, flux: 8, range: 3),
             Reforming: false,
-            Traits: [UnitTrait.Kinetic]),
+            Traits: [UnitTrait.Kinetic], InnateTriggers: []),
         [EnemyDummyDefId] = new UnitDefinition(
             EnemyDummyDefId,
             "Enemy Dummy",
@@ -109,7 +109,7 @@ public sealed class ExpansionMechanicsTests
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
             CreateStats(maxHp: 200, attack: 10, flux: 0, armor: 0),
-            Reforming: false)
+            Reforming: false, InnateTriggers: [])
     };
 
     private static Dictionary<AugmentDefId, TriggerDefinition> CreateAugmentCatalog() => new()
@@ -202,7 +202,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 0,
             CardTargetRule.None,
-            StarsGranted: 2);
+            StarsGranted: 2, FactionTag: FactionTags.Neutral);
 
         var starSpendCardDef = new CardDefinition(
             new CardDefId("card_test_star_strike"),
@@ -212,7 +212,7 @@ public sealed class ExpansionMechanicsTests
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
             OrderEffects: [TestSteps.DamageTarget(25)],
-            StarCost: 2);
+            StarCost: 2, FactionTag: FactionTags.Neutral);
 
         var hoardCard = new CardInstance(new CardInstanceId(1), starGrantCardDef);
         var spendCard = new CardInstance(new CardInstanceId(2), starSpendCardDef);
@@ -270,7 +270,7 @@ public sealed class ExpansionMechanicsTests
             EnergyCost: 1,
             CardTargetRule.None,
             OrderEffects: [new ForgeConstructStep(new UnitDefId("forge_colossus_construct"), 5, 10, 18)],
-            StarsGranted: 1);
+            StarsGranted: 1, FactionTag: FactionTags.Neutral);
 
         var forge1 = new CardInstance(new CardInstanceId(1), forgeCardDef);
         var forge2 = new CardInstance(new CardInstanceId(2), forgeCardDef);
@@ -347,7 +347,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 0,
             CardTargetRule.None,
-            OrderEffects: [new ShiftPolarityStep(3)]);
+            OrderEffects: [new ShiftPolarityStep(3)], FactionTag: FactionTags.Neutral);
 
         var shift1 = new CardInstance(new CardInstanceId(1), shiftCardDef);
         var shift2 = new CardInstance(new CardInstanceId(2), shiftCardDef);
@@ -389,7 +389,7 @@ public sealed class ExpansionMechanicsTests
             OrderEffects:
             [
                 TestSteps.EclipseStrike(16, plasmaBurn: 3, mana: 18)
-            ]);
+            ], FactionTag: FactionTags.Neutral);
 
         var strike1 = new CardInstance(new CardInstanceId(1), strikeCardDef);
         var strike2 = new CardInstance(new CardInstanceId(2), strikeCardDef);
@@ -446,7 +446,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)]);
+            OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)], FactionTag: FactionTags.Neutral);
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateDef);
         BattleAggregate battle = CreateBattle([detonateCard], encounter);
@@ -483,7 +483,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyAlly,
-            OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)]);
+            OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)], FactionTag: FactionTags.Neutral);
 
         var swapCard = new CardInstance(new CardInstanceId(1), swapDef);
         BattleAggregate battle = CreateBattle([swapCard]);
@@ -535,7 +535,7 @@ public sealed class ExpansionMechanicsTests
             CardType.Order,
             EnergyCost: 1,
             CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)]);
+            OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)], FactionTag: FactionTags.Neutral);
 
         var knockEdge = new CardInstance(new CardInstanceId(1), knockbackDef);
         var knockSlam = new CardInstance(new CardInstanceId(2), knockbackDef);
@@ -831,5 +831,5 @@ public sealed class ExpansionMechanicsTests
             archetype,
             TargetingPriority.Nearest,
             CreateStats(maxHp: maxHp, haste: haste, range: range),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 }

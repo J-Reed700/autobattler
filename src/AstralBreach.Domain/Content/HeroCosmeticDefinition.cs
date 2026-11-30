@@ -15,4 +15,4 @@ public sealed record HeroCosmeticDefinition(
     string VisualStyleKey,
     string PrimaryColorHex,
     string SecondaryColorHex,
-    string SourceHint = "Elite & Boss Trophy Drop");
+    string SourceHint);

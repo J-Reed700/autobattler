@@ -114,7 +114,7 @@ public sealed class CardPlayRefusalTests
     };
 
     private static CardDefinition Card(CardType cardType, CardTargetRule targetRule) =>
-        new(new CardDefId("card_test"), "Test Card", "Test card", cardType, EnergyCost: 1, targetRule);
+        new(new CardDefId("card_test"), "Test Card", "Test card", cardType, EnergyCost: 1, targetRule, FactionTag: FactionTags.Neutral);
 
     private static BattleAggregate BattleHolding(CardDefinition card, int commanderHp = 100)
     {

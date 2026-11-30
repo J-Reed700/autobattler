@@ -51,18 +51,18 @@ public sealed class RunAggregateTests
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
             new UnitStats(maxHp, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 
     private static IReadOnlyList<CardDefinition> CreateCardPool() =>
     [
         new CardDefinition(UnitCardId, "Trooper", "Deploy trooper", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_trooper"), FactionTag: "vanguard", Rarity: CardRarity.Starter),
         new CardDefinition(BannerCardId, "Aegis Banner", "Deploy banner", CardType.Banner, 1, CardTargetRule.EmptyDeployHex, DeployUnitDefId: new UnitDefId("u_banner"), FactionTag: "vanguard", Rarity: CardRarity.Common),
         new CardDefinition(OrderCardId, "Tactical Strike", "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Starter),
-        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", CardType.Augment, 1, CardTargetRule.AnyAlly, AugmentDefId: new AugmentDefId("aug_shell"), FactionTag: "neutral", Rarity: CardRarity.Common),
+        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", CardType.Augment, 1, CardTargetRule.AnyAlly, AugmentDefId: new AugmentDefId("aug_shell"), FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
         new CardDefinition(ExtraCard1Id, "Skirmisher", "Deploy skirmisher", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_skirmisher"), FactionTag: "vanguard", Rarity: CardRarity.Common),
-        new CardDefinition(ExtraCard2Id, "Pulse Surge", "Order", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: "neutral", Rarity: CardRarity.Common),
+        new CardDefinition(ExtraCard2Id, "Pulse Surge", "Order", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
         new CardDefinition(ExtraCard3Id, "Solar Lance", "Rare Order", CardType.Order, 2, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Rare),
-        new CardDefinition(ExtraCard4Id, "Bulwark Guard", "Unit", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_guard"), FactionTag: "neutral", Rarity: CardRarity.Common),
+        new CardDefinition(ExtraCard4Id, "Bulwark Guard", "Unit", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_guard"), FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
         new CardDefinition(ExtraCard5Id, "Beacon Ward", "Banner", CardType.Banner, 1, CardTargetRule.EmptyDeployHex, DeployUnitDefId: new UnitDefId("u_ward"), FactionTag: "vanguard", Rarity: CardRarity.Common)
     ];
 
@@ -88,10 +88,10 @@ public sealed class RunAggregateTests
         TriggerDefinition dummyTrigger = CreateRelicTrigger();
         return
         [
-            new RelicDefinition(StartingRelicId, "Starter Core", "Starter", dummyTrigger, RelicRarity.Starter, "vanguard"),
-            new RelicDefinition(RelicPool1Id, "Alloy Plating", "Common", dummyTrigger, RelicRarity.Common, "vanguard"),
-            new RelicDefinition(RelicPool2Id, "Flux Capacitor", "Rare", dummyTrigger, RelicRarity.Rare, "neutral"),
-            new RelicDefinition(RelicPool3Id, "Void Lens", "Common", dummyTrigger, RelicRarity.Common, "neutral")
+            new RelicDefinition(StartingRelicId, "Starter Core", "Starter", "vanguard", dummyTrigger, RelicRarity.Starter),
+            new RelicDefinition(RelicPool1Id, "Alloy Plating", "Common", "vanguard", dummyTrigger, RelicRarity.Common),
+            new RelicDefinition(RelicPool2Id, "Flux Capacitor", "Rare", FactionTags.Neutral, dummyTrigger, RelicRarity.Rare),
+            new RelicDefinition(RelicPool3Id, "Void Lens", "Common", FactionTags.Neutral, dummyTrigger, RelicRarity.Common)
         ];
     }
 
@@ -110,9 +110,9 @@ public sealed class RunAggregateTests
         return
         [
             .. CreateRelicPool(),
-            new RelicDefinition(BossRelic1Id, "Boss Crown", "Boss", dummyTrigger, RelicRarity.Boss, "neutral"),
-            new RelicDefinition(BossRelic2Id, "Boss Reactor", "Boss", dummyTrigger, RelicRarity.Boss, "neutral"),
-            new RelicDefinition(new RelicDefId("relic_rare_extra"), "Rare Prism", "Rare", dummyTrigger, RelicRarity.Rare, "neutral")
+            new RelicDefinition(BossRelic1Id, "Boss Crown", "Boss", FactionTags.Neutral, dummyTrigger, RelicRarity.Boss),
+            new RelicDefinition(BossRelic2Id, "Boss Reactor", "Boss", FactionTags.Neutral, dummyTrigger, RelicRarity.Boss),
+            new RelicDefinition(new RelicDefId("relic_rare_extra"), "Rare Prism", "Rare", FactionTags.Neutral, dummyTrigger, RelicRarity.Rare)
         ];
     }
 
@@ -941,7 +941,7 @@ public sealed class RunAggregateTests
         Assert.True(exoticOffer.IsExotic);
         CardDefinition exoticCard = richMap[exoticOffer.CardDefId];
         Assert.False(string.Equals(exoticCard.FactionTag, commander.FactionTag, StringComparison.OrdinalIgnoreCase));
-        Assert.False(string.Equals(exoticCard.FactionTag, "neutral", StringComparison.OrdinalIgnoreCase));
+        Assert.False(FactionTags.IsNeutral(exoticCard.FactionTag));
 
         // Synthetic pool with no off-faction cards falls back gracefully with IsExotic = false.
         RunAggregate monoRun = Start(commander, map, 0xCAFE02UL, CreateContent(commander, map));

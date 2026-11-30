@@ -62,5 +62,5 @@ internal sealed record MetaProfileParts(
         HighestDepthByCommander, TotalRuns, TotalVictories, RecentRuns, UnlockedCosmeticIds, EquippedCosmeticsByCommander, Content);
 
     private static HeroCosmeticDefinition CosmeticOf(CosmeticDefId id, CosmeticSlot slot) =>
-        new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000");
+        new(id, id.Value, "Test cosmetic.", slot, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000", "Elite & Boss Trophy Drop");
 }

@@ -45,7 +45,7 @@ public sealed class ContentCatalogTests
             var draftable = catalog.Cards.Values
                 .Where(c => c.Rarity != CardRarity.Starter &&
                             (string.Equals(c.FactionTag, factionTag, StringComparison.OrdinalIgnoreCase) ||
-                             string.Equals(c.FactionTag, "neutral", StringComparison.OrdinalIgnoreCase)))
+                             FactionTags.IsNeutral(c.FactionTag)))
                 .ToList();
             Assert.True(draftable.Count >= 50, $"Faction '{factionTag}' combined draftable pool too small: {draftable.Count}");
         }
@@ -112,13 +112,10 @@ public sealed class ContentCatalogTests
             Assert.Same(unit, catalog.GetUnit(unitId));
             Assert.False(string.IsNullOrWhiteSpace(unit.Name));
 
-            if (unit.InnateTriggers is not null)
+            foreach (TriggerDefinition innate in unit.InnateTriggers)
             {
-                foreach (TriggerDefinition innate in unit.InnateTriggers)
-                {
-                    TriggerDefinition resolved = catalog.GetAugment(innate.Id);
-                    Assert.Equal(innate.Id, resolved.Id);
-                }
+                TriggerDefinition resolved = catalog.GetAugment(innate.Id);
+                Assert.Equal(innate.Id, resolved.Id);
             }
         }
 
@@ -226,7 +223,6 @@ public sealed class ContentCatalogTests
         Assert.Contains(UnitTrait.Chrono, commanderUnit.Traits);
         Assert.Contains(UnitTrait.Reaper, commanderUnit.Traits);
         Assert.NotNull(commanderUnit.ActiveAbility);
-        Assert.NotNull(commanderUnit.InnateTriggers);
         Assert.Contains(commanderUnit.InnateTriggers, t => t.Id == new AugmentDefId("vexia_pulse_chrono"));
 
         RelicDefinition startingRelic = catalog.GetRelic(vexia.StartingRelicId);

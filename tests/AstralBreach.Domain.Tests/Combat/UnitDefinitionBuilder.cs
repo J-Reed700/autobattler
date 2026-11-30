@@ -132,5 +132,5 @@ internal sealed class UnitDefinitionBuilder
         _targeting,
         _stats,
         Reforming: false,
-        ActiveAbility: _ability);
+        ActiveAbility: _ability, InnateTriggers: []);
 }

@@ -4,6 +4,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Parts;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Application.Validation;
 
@@ -34,8 +35,9 @@ internal sealed class ContentChecks
 
     /// <summary>
     /// The load problems, then every problem the checks found, so a problem at or under the place of a load
-    /// problem is never hidden. One defect is still one problem: a check that would see the loader's own defect
-    /// again from the catalog stays quiet itself (see <see cref="OrderEffects"/>).
+    /// problem is never hidden. One defect is still one problem: no check reports at or under a field the loader
+    /// found missing or unreadable, since the check would only see that defect again, through the stand-in or the
+    /// absence the loader left in its place.
     /// </summary>
     // Not a collection expression: spreading a List compiles to CollectionsMarshal, and Application may not
     // reference System.Runtime.InteropServices (PureLayerAssemblyTests).
@@ -66,13 +68,12 @@ internal sealed class ContentChecks
 
     /// <summary>
     /// An order card is played for its order effects and no other card type runs them, so an order card must
-    /// have them and any other card must not. An order card whose order effects the loader found missing or could
-    /// not read is without them for that one defect, which the loader has reported where it lies.
+    /// have them and any other card must not.
     /// </summary>
     public void OrderEffects(string location, CardDefinition card)
     {
         bool isOrder = card.CardType == CardType.Order;
-        if (isOrder && card.OrderEffects is null && !LoaderFoundMissingOrUnreadable(location))
+        if (isOrder && card.OrderEffects is null)
         {
             Report(ContentProblemKind.MissingEffectField, location, string.Empty);
         }
@@ -140,7 +141,27 @@ internal sealed class ContentChecks
     {
         if (count < minimum)
         {
-            _problems.Add(ContentProblem.TooFewEntries(location, count, minimum));
+            Report(ContentProblem.TooFewEntries(location, count, minimum));
+        }
+    }
+
+    /// <summary>An enemy spawns on a hex of the board every battle is fought on.</summary>
+    public void OnBoard(string location, EnemySpawnSpec spawn)
+    {
+        bool onBoard = spawn.Col is >= 0 and < BattlefieldGrid.DefaultColumns
+            && spawn.Row is >= 0 and < BattlefieldGrid.DefaultRows;
+        if (!onBoard)
+        {
+            Report(ContentProblemKind.SpawnOffBoard, location, string.Create(CultureInfo.InvariantCulture, $"{spawn.Col}, {spawn.Row}"));
+        }
+    }
+
+    /// <summary>A number lies in the range the rules that use it allow; one outside it is reported as stated.</summary>
+    public void InRange(string location, bool inRange, IFormattable value)
+    {
+        if (!inRange)
+        {
+            Report(ContentProblemKind.ValueOutOfRange, location, value.ToString(null, CultureInfo.InvariantCulture));
         }
     }
 
@@ -166,13 +187,28 @@ internal sealed class ContentChecks
     }
 
     private void Report(ContentProblemKind kind, string location, string value) =>
-        _problems.Add(new ContentProblem(kind, location, value));
+        Report(new ContentProblem(kind, location, value));
 
-    // Only these say the field itself is absent or unreadable. An unknown key reported at the same location is
-    // another key whose name differs only in case, so it says nothing about this one.
+    private void Report(ContentProblem problem)
+    {
+        if (!LoaderFoundMissingOrUnreadable(problem.Location))
+        {
+            _problems.Add(problem);
+        }
+    }
+
+    // Only these say the field itself is absent, blank or unreadable. An unknown key reported at the same location
+    // is another key whose name differs only in case, so it says nothing about this one. A field under one the
+    // loader found missing, such as a stat of a unit whose stats are left out, is the stand-in's.
     private bool LoaderFoundMissingOrUnreadable(string location) =>
-        _loadProblems.Any(loaded => loaded.Location == location
-            && loaded.Kind is ContentProblemKind.MissingEffectField or ContentProblemKind.WrongEffectFieldType);
+        _loadProblems.Any(loaded => IsAtOrUnder(location, loaded.Location)
+            && loaded.Kind is ContentProblemKind.MissingEffectField or ContentProblemKind.WrongEffectFieldType
+                or ContentProblemKind.MissingField or ContentProblemKind.MissingReference);
+
+    private static bool IsAtOrUnder(string location, string field) =>
+        location == field
+        || location.StartsWith($"{field}.", StringComparison.Ordinal)
+        || location.StartsWith($"{field}[", StringComparison.Ordinal);
 
     private bool LoaderReportedInStepOf(string listLocation) =>
         _loadProblems.Any(loaded => loaded.Location.StartsWith($"{listLocation}[", StringComparison.Ordinal));

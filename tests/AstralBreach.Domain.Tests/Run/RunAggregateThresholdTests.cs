@@ -134,7 +134,8 @@ public sealed class RunAggregateThresholdTests
     {
         // Seed 26's trophy roll lands just under 0.80 and seed 17's just over.
         var trophy = new HeroCosmeticDefinition(
-            new CosmeticDefId("cos_trophy"), "Trophy", "Trophy", CosmeticSlot.Crown, CosmeticRarity.Rare, "trophy", "#000000", "#FFFFFF");
+            new CosmeticDefId("cos_trophy"), "Trophy", "Trophy", CosmeticSlot.Crown, CosmeticRarity.Rare, "trophy", "#000000", "#FFFFFF",
+            "Elite & Boss Trophy Drop");
         ActMap map = MapOf(1, MapNodeType.Elite);
         TestContent content = ContentFor(map, RarityPool) with { Cosmetics = new Dictionary<CosmeticDefId, HeroCosmeticDefinition> { [trophy.Id] = trophy } };
         RunAggregate run = Start(map, content, seed);

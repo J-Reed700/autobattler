@@ -68,5 +68,5 @@ internal static class TestBattles
                 Leech: 0.0,
                 Range: 1,
                 MoveTicks: 10),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 }

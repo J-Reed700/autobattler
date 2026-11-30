@@ -14,8 +14,8 @@ public sealed class HeroCosmeticsTests
 
     private static IReadOnlyList<HeroCosmeticDefinition> CreateCosmeticPool() =>
     [
-        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "halo_torus", "#FF8C3B", "#B8C4D4"),
-        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, "corona_rings", "#FFB347", "#A66BFF")
+        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "halo_torus", "#FF8C3B", "#B8C4D4", "Elite & Boss Trophy Drop"),
+        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, "corona_rings", "#FFB347", "#A66BFF", "Elite & Boss Trophy Drop")
     ];
 
     private static CommanderDefinition CreateCommander() =>
@@ -37,21 +37,21 @@ public sealed class HeroCosmeticsTests
             MovementArchetype.Bulwark,
             TargetingPriority.Nearest,
             new UnitStats(120, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 15),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 
     private static IReadOnlyList<CardDefinition> CreateCardPool() =>
     [
         new(new CardDefId("card_starter"), "Strike", "Starter", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Starter),
         new(new CardDefId("card_c1"), "Guard", "Common", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: "aegis", Rarity: CardRarity.Common),
-        new(new CardDefId("card_c2"), "Pulse", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "neutral", Rarity: CardRarity.Common),
+        new(new CardDefId("card_c2"), "Pulse", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
         new(new CardDefId("card_c3"), "Wave", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Rare)
     ];
 
     private static IReadOnlyList<RelicDefinition> CreateRelicPool() =>
     [
-        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", Trigger: null, RelicRarity.Starter, "aegis", new RelicPassiveModifiers(StartingCommanderShield: 10)),
-        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", Trigger: null, RelicRarity.Common, "aegis", new RelicPassiveModifiers(BonusMaxEnergy: 1)),
-        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", Trigger: null, RelicRarity.Boss, "neutral", new RelicPassiveModifiers(BonusEnergyPerPhase: 1))
+        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", "aegis", Trigger: null, RelicRarity.Starter, new RelicPassiveModifiers(StartingCommanderShield: 10)),
+        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", "aegis", Trigger: null, RelicRarity.Common, new RelicPassiveModifiers(BonusMaxEnergy: 1)),
+        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss, new RelicPassiveModifiers(BonusEnergyPerPhase: 1))
     ];
 
     private static IReadOnlyList<ItemDefinition> CreateItemPool() =>

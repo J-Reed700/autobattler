@@ -51,7 +51,7 @@ internal sealed class MiniCombatContext : IBattleCombatContext
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
             new UnitStats(100, 10, 10, 1.0, 0, maxMana, 0, 0, 1.5, 0, 3, 10),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 
         var unit = new Unit(new UnitId(id), def, faction);
         _units[unit.Id] = unit;
