@@ -192,7 +192,7 @@ public sealed class MetaProgressionTests
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
-        RunSession session = PlayToTheEnd(BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
+        RunSession session = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
         RunSnapshot lost = session.GetSnapshot();
         Assert.Equal(RunPhase.Defeat, lost.Phase);
         Assert.InRange(lost.Progress.ActNumber, 1, RunActs.Total - 1);
@@ -228,15 +228,15 @@ public sealed class MetaProgressionTests
     /// <summary>A Vaelis Tactical Clash run on the run golden master's seed, at another rotation, which wins all three acts.</summary>
     private static RunSession PlayWonRun()
     {
-        RunSession session = PlayToTheEnd(BattleModeKind.TacticalClash, 0x5EED1001UL, rotationOffset: 1, breachDepth: 0);
+        // Against fights the autopilot always wins, so the run is won whatever the shipped fights' difficulty is.
+        RunSession session = PlayToTheEnd(PushoverContent.Load(), BattleModeKind.TacticalClash, 0x5EED1001UL, rotationOffset: 1, breachDepth: 0);
         Assert.Equal(RunPhase.Victory, session.GetSnapshot().Phase);
         return session;
     }
 
     /// <summary>Autopilots a Vaelis run at the Breach Depth until it ends, as the run golden master plays it.</summary>
-    private static RunSession PlayToTheEnd(BattleModeKind mode, ulong seed, int rotationOffset, int breachDepth)
+    private static RunSession PlayToTheEnd(JsonContentCatalog catalog, BattleModeKind mode, ulong seed, int rotationOffset, int breachDepth)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
         var request = new NewRunRequest(Vaelis, mode, seed, breachDepth);
         RunSession session = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), new InMemoryRunRepository());
         RunAutopilot.Play(session, rotationOffset);

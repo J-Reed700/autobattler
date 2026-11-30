@@ -4610,5 +4610,487 @@
         ]
       }
     ]
+  },
+  {
+    "id": "innate_boss_brood_feast",
+    "name": "Brood Feast",
+    "description": "Whenever an allied unit dies, the Brood Mother heals for 4.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_dreadnought_shell",
+    "name": "Siege Shelling",
+    "description": "Every Clash Pulse, shells the lowest-health enemy for 8 Kinetic damage.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_harvester_feast",
+    "name": "Harvest of Souls",
+    "description": "Whenever any unit dies, the Harvester heals for 6.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_slow_burn_pulse",
+    "name": "Slow Burn",
+    "description": "At the start of each Clash Pulse, apply 1 Plasma Burn to every enemy.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_martyrs_wake_fall",
+    "name": "Martyr's Wake",
+    "description": "When an ally falls, the bearer and every ally adjacent to it gain 10 Shield.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_blood_tithe_attack",
+    "name": "Blood Tithe",
+    "description": "Whenever an ally attacks, the lowest-health enemy takes 2 True damage.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "True",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_brood_call_pulse_end",
+    "name": "Brood Call",
+    "description": "At the end of each Clash Pulse, summon 1 Chitin Scuttler near the bearer.",
+    "eventKind": "PulseEnded",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "summon",
+        "unit": "enemy_chitin_scuttler",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "doctrine_temporal_backlash_shift",
+    "name": "Temporal Backlash",
+    "description": "Whenever the polarity shifts, apply 4 Stasis to the lowest-health enemy.",
+    "eventKind": "PolarityShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_static_surge_cast",
+    "name": "Static Surge",
+    "description": "Whenever an ally casts an ability, apply 1 Overload to every enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Overload",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_barbed_aegis_shield",
+    "name": "Barbed Aegis",
+    "description": "Whenever an ally gains Shield, the lowest-health enemy takes 4 Flux damage.",
+    "eventKind": "ShieldGained",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_last_stand_fall",
+    "name": "Last Stand",
+    "description": "When an ally falls, the bearer gains 8 Shield and +1 Attack for the rest of the battle.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_spiteful_hull_hit",
+    "name": "Spiteful Hull",
+    "description": "Whenever the bearer takes damage, the lowest-health enemy takes 3 Kinetic damage.",
+    "eventKind": "DamageDealt",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_skirmish_net_move",
+    "name": "Skirmish Net",
+    "description": "Whenever an ally moves to a new hex, apply 1 Stasis to the lowest-health enemy.",
+    "eventKind": "UnitShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_blood_in_the_water_wound",
+    "name": "Blood in the Water",
+    "description": "Whenever a commander loses health, every ally gains 0.02 Haste for the rest of the battle.",
+    "eventKind": "CommanderDamaged",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.02
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_cull_the_weak_pulse",
+    "name": "Cull the Weak",
+    "description": "At the start of each Clash Pulse, the lowest-health enemy takes 6 True damage.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "True",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_venom_lash_attack",
+    "name": "Venom Lash",
+    "description": "Whenever an ally attacks, apply 1 Blight to the lowest-health enemy.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_battle_hymn_cast",
+    "name": "Battle Hymn",
+    "description": "Whenever an ally casts an ability, every ally gains 6 Mana.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 6
+          }
+        ]
+      }
+    ]
   }
 ]

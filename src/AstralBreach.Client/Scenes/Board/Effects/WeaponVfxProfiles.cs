@@ -61,7 +61,12 @@ internal static class WeaponVfxProfiles
             "forge_crucible_engineer",
             "forge_hyperion_dreadnought",
             "forge_anvil_foundry_banner",
-            "forge_starlight_beacon"
+            "forge_starlight_beacon",
+            "enemy_scrap_golem",
+            "enemy_scrap_mender_drone",
+            "enemy_forge_tesla_pylon",
+            "enemy_slag_casting_furnace",
+            "enemy_slag_cinder_drone"
         ]),
         (WeaponVfxProfile.Eclipse,
         [
@@ -79,7 +84,9 @@ internal static class WeaponVfxProfiles
             "eclipse_ember_chantress",
             "eclipse_aphelion_archon",
             "eclipse_twin_moon_totem",
-            "eclipse_helios_prism"
+            "eclipse_helios_prism",
+            "enemy_eclipse_dawn_oracle",
+            "enemy_eclipse_penumbra_sentinel"
         ]),
         (WeaponVfxProfile.Kinetic,
         [
@@ -96,7 +103,10 @@ internal static class WeaponVfxProfiles
             "kinetic_recoil_gunner",
             "kinetic_mach9_juggernaut",
             "kinetic_repulsor_pylon",
-            "kinetic_slipstream_beacon"
+            "kinetic_slipstream_beacon",
+            "enemy_kinetic_mortar",
+            "enemy_kinetic_railgun_sniper",
+            "boss_kinetic_dreadnought"
         ]),
         (WeaponVfxProfile.OssuaryBio,
         [
@@ -110,7 +120,10 @@ internal static class WeaponVfxProfiles
             "ossuary_mire_totem",
             "ossuary_spore_carrier",
             "ossuary_blight_ravager",
-            "ossuary_brood_hive"
+            "ossuary_brood_hive",
+            "enemy_blight_hive_totem",
+            "enemy_chitin_scuttler",
+            "boss_chitin_brood_queen"
         ]),
         (WeaponVfxProfile.BlightBio,
         [
@@ -118,7 +131,9 @@ internal static class WeaponVfxProfiles
             "plague_harvester",
             "blight_spitter",
             "nanite_wisp",
-            "void_leech"
+            "void_leech",
+            "enemy_blight_spitter",
+            "enemy_plague_reaper"
         ]),
         (WeaponVfxProfile.Chrono,
         [
@@ -135,7 +150,10 @@ internal static class WeaponVfxProfiles
             "chrono_sovereign_valkyrie",
             "chrono_paradox_blade",
             "chrono_chronarch_weaver",
-            "chrono_dilation_spire"
+            "chrono_dilation_spire",
+            "enemy_chrono_stasis_weaver",
+            "enemy_chrono_temporal_acolyte",
+            "enemy_chrono_slip_stalker"
         ]),
         (WeaponVfxProfile.EnemyBeam,
         [
@@ -145,18 +163,27 @@ internal static class WeaponVfxProfiles
             "aegis_corruptor",
             "void_inquisitor",
             "slag_juggernaut",
-            "arc_conductor"
+            "arc_conductor",
+            "enemy_aegis_bastion_knight",
+            "enemy_hardlight_arc_sentinel",
+            "enemy_singularity_bulwark",
+            "enemy_horizon_gravity_obelisk",
+            "enemy_horizon_rift_weaver"
         ]),
         (WeaponVfxProfile.EnemyNeedle,
         [
             "rift_hound",
             "horizon_wraith",
-            "enemy_swarm_mite"
+            "enemy_swarm_mite",
+            "enemy_rift_phantom",
+            "enemy_rift_ravager",
+            "enemy_horizon_void_wisp"
         ]),
         (WeaponVfxProfile.BossBeam,
         [
             "obsidian_warden",
-            "singularity_core"
+            "singularity_core",
+            "boss_void_harvester"
         ])
     );
 

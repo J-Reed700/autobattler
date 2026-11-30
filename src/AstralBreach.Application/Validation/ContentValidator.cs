@@ -114,6 +114,7 @@ public sealed class ContentValidator
                 checks.Effects($"{at}.ActiveAbility.Effects", unit.ActiveAbility.Effects);
             }
 
+            checks.NoManaLoop($"{at}.ActiveAbility.Effects", unit);
             checks.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId, catalog.Augments);
             checks.NotOffered($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId);
             foreach (TriggerDefinition innate in unit.InnateTriggers)

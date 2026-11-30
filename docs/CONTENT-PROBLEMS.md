@@ -25,6 +25,7 @@ everything else in an entry.
 | `DuplicateDoctrineBearer` | An encounter marks a second spawn `isDoctrineBearer`; it lies at that spawn. | the first bearer's spawn, e.g. `Spawns[2]` |
 | `BearerWithoutDoctrine` | An encounter with no `doctrineId` marks a spawn `isDoctrineBearer`; it lies at that spawn. | (empty) |
 | `MissingSwarmSummon` | `units.json` has no entry for the unit a side's Swarm synergy leaves where one of the side's units falls: `bone_drone` for the player, `enemy_swarm_mite` for the enemy. It lies at the entry the file lacks, as in `units.json: Units[bone_drone]`. | the side, `Player` or `Enemy` |
+| `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana` or `grantMana` |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
