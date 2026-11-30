@@ -16,7 +16,6 @@ public enum BattleCommandError
     XCostNeedsEnergy,
     NotEnoughEnergy,
     NotEnoughStars,
-    InsufficientEnergyOrStars,
     CommanderHpTooLow,
 
     // Where a unit, banner or augment can go.

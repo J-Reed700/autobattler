@@ -40,6 +40,9 @@ public sealed class CardInstance
     /// <summary>What the card adds to the X it is cast with; see <see cref="XBonusAtUpgradeLevel"/>.</summary>
     public int XBonus => XBonusAtUpgradeLevel(Definition, UpgradeLevel);
 
+    /// <summary>The Energy the card costs to play at its upgrade level, which is what the Energy rules judge.</summary>
+    public CardEnergyCost EnergyCost => new(EffectiveCost, Definition.IsXCost, XBonus);
+
     /// <summary>Whether a card can be at <paramref name="upgradeLevel"/>: unupgraded (zero) or <see cref="UpgradedLevel"/>.</summary>
     public static bool IsUpgradeLevel(int upgradeLevel) => upgradeLevel is >= 0 and <= UpgradedLevel;
 

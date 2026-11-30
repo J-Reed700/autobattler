@@ -14,8 +14,11 @@ internal static class TestBattles
     private static readonly UnitDefId CommanderId = new("unit_test_commander");
     private static readonly UnitDefId EnemyId = new("unit_test_enemy");
 
-    /// <summary>A battle against one enemy of an encounter of <paramref name="tier"/>, with <paramref name="deck"/> to draw from.</summary>
-    public static BattleAggregate AgainstOneEnemy(EncounterTier tier, IEnumerable<CardInstance> deck, int breachDepth = 0)
+    /// <summary>
+    /// A battle at <paramref name="breachDepth"/> against one enemy of an encounter of <paramref name="tier"/>, with
+    /// <paramref name="deck"/> to draw from.
+    /// </summary>
+    public static BattleAggregate AgainstOneEnemy(EncounterTier tier, IEnumerable<CardInstance> deck, int breachDepth)
     {
         var rng = new DeterministicRng(7UL);
         var units = new Dictionary<UnitDefId, UnitDefinition>

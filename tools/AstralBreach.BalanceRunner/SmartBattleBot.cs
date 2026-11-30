@@ -4,6 +4,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner;
@@ -144,12 +145,8 @@ internal static class SmartBattleBot
             return false;
         }
 
-        if (card.Cost.Energy.IsXCost)
-        {
-            return EnergyAffordability.WholeEnergy(availableEnergy) + card.Cost.Energy.XBonus > 0;
-        }
-
-        return EnergyAffordability.Covers(availableEnergy, card.Cost.Energy.EffectiveCost);
+        EnergyCostSnapshot energy = card.Cost.Energy;
+        return EnergyAffordability.CanPayFor(availableEnergy, new CardEnergyCost(energy.EffectiveCost, energy.IsXCost, energy.XBonus));
     }
 
     private static int GetCardSortTier(CardSnapshot card, BattleSnapshot snap, IContentCatalog catalog)

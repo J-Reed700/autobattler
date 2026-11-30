@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
@@ -139,7 +140,7 @@ public sealed class StatusHandlerTests
 
         public bool TrySpendStars(int amount)
         {
-            if (amount < 0 || Stars < amount)
+            if (amount < 0 || !StarAffordability.Covers(Stars, amount))
             {
                 return false;
             }

@@ -27,7 +27,6 @@ public static class BattleCommandErrorText
         BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
         BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
         BattleCommandError.NotEnoughStars => $"Not enough Stars (need {cost.StarCost}, have {resources.Stars}).",
-        BattleCommandError.InsufficientEnergyOrStars => "Insufficient Energy or Stars.",
         BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",
         _ => PlacementText(error, command),
     };

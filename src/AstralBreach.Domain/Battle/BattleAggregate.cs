@@ -193,7 +193,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int CurrentWave => Math.Max(1, Math.Min(TotalWaves, Math.Max(1, PulseNumber)));
     public int? NextWavePulse => _pendingWaveSpawns.Count > 0 ? _pendingWaveSpawns.Min(s => s.SpawnPulse) : null;
     public int NextWaveCount => NextWavePulse is int next ? _pendingWaveSpawns.Count(s => s.SpawnPulse == next) : 0;
-    public bool CommanderStepAvailable => _commanderStep.IsAvailable(this);
+    public bool CommanderStepAvailable => _commanderStep.IsAvailable(Outcome, Phase);
     public BattlePhase Phase { get; private set; } = BattlePhase.Command;
     public BattleOutcome Outcome { get; private set; } = BattleOutcome.InProgress;
     public IReadOnlyList<EnemySpawnSpec> PendingWaveSpawns => _pendingWaveSpawns;
@@ -388,7 +388,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             ShiftPolarity();
         }
 
-        AddStars(TraitSynergyService.GetForgePulseStars(_activePlayerTraits)); // Adds nothing below Forge's first tier.
+        GrantForgePulseStars();
         SpawnScheduledReinforcements(PulseNumber);
         ApplySpireEscalation();
         ApplyPulseStartTraitEffects();
@@ -433,12 +433,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _firstKillEnergyBankedThisPulse = false;
         _swarmDronesSpawnedThisPulse = 0;
         _shiftBuffsThisPulse.Clear();
-        int forgePulseStars = TraitSynergyService.GetForgePulseStars(_activePlayerTraits);
-        if (forgePulseStars > 0)
-        {
-            AddStars(forgePulseStars);
-        }
-
+        GrantForgePulseStars();
         Energy = Math.Clamp(startingEnergy + BonusEnergyPerPhase, 0.0, MaxEnergy);
         Deck.Draw(OpeningHandDrawCount + BonusDrawPerPhase, Rng);
         EventBus.Publish(new PulseStartedEvent(CurrentTick, PulseNumber));
@@ -461,12 +456,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             ShiftPolarity();
         }
 
-        int forgePulseStars = TraitSynergyService.GetForgePulseStars(_activePlayerTraits);
-        if (forgePulseStars > 0)
-        {
-            AddStars(forgePulseStars);
-        }
-
+        GrantForgePulseStars();
         SpawnScheduledReinforcements(PulseNumber);
         ApplySpireEscalation();
         ApplyPulseStartTraitEffects();
@@ -492,16 +482,18 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     /// <summary>The commander's one step per Command Phase, while the battle is on: onto an open hex next to it.</summary>
-    public bool CanMoveCommanderTo(HexCoord destination) => _commanderStep.CanStepTo(this, destination);
+    public bool CanMoveCommanderTo(HexCoord destination) =>
+        _commanderStep.CanStepTo(Outcome, Phase, GridMutable, PlayerCommanderId, destination);
 
     public bool TryMoveCommanderOneHex(HexCoord destination)
     {
-        if (!_commanderStep.TryTake(this, destination, out HexCoord origin))
+        HexCoord? origin = _commanderStep.TryTake(Outcome, Phase, GridMutable, PlayerCommanderId, destination);
+        if (!origin.HasValue)
         {
             return false;
         }
 
-        EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin, destination));
+        EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin.Value, destination));
         EventBus.Flush();
         return true;
     }
@@ -919,6 +911,9 @@ public sealed class BattleAggregate : IBattleCombatContext
             Stars += amount;
         }
     }
+
+    /// <summary>Grants the Stars the player's Forge synergy gives as a pulse starts: none below its first tier.</summary>
+    private void GrantForgePulseStars() => AddStars(TraitSynergyService.GetForgePulseStars(_activePlayerTraits));
 
     public bool TrySpendStars(int amount)
     {

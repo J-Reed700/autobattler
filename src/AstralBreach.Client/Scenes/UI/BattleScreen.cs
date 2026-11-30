@@ -961,7 +961,7 @@ public sealed partial class BattleScreen : Control
             ? $"{snap.Resources.ShownEnergy:F1}"
             : $"{snap.Resources.WholeEnergy}";
         _energyLabel.Text = $"{energyVal}/{snap.Resources.MaxEnergy}";
-        _energyLabel.AddThemeColorOverride("font_color", snap.Resources.Energy > 0.001 ? AstralPalette.AccentBrass : AstralPalette.TextDim);
+        _energyLabel.AddThemeColorOverride("font_color", snap.Resources.ShownEnergy > 0 ? AstralPalette.AccentBrass : AstralPalette.TextDim);
 
         List<string> metaParts = [];
         if (snap.Resources.BankedEnergy > 0)
