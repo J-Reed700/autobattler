@@ -96,25 +96,25 @@ public sealed partial class ForgeCampView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_forge_camp",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.78f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
-        var panel = new HeaderedScreenPanel(horizontalMargin: 48, verticalMargin: 28);
+        var panel = new HeaderedScreenPanel(horizontalMargin: 48, verticalMargin: 28, fill: new Color(0.059f, 0.068f, 0.088f, 0.86f));
+        panel.Panel.CustomMinimumSize = new Vector2(960f, 0f);
+        panel.Panel.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
+        panel.Panel.SizeFlagsVertical = SizeFlags.ShrinkCenter;
         AddChild(panel.Root);
         VBoxContainer shellCol = panel.Column;
         HBoxContainer headerRow = panel.HeaderRow;
+        headerRow.AddThemeConstantOverride("separation", 14);
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_forge"), AstralPalette.AccentBrass, 42f));
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 3);
         headerRow.AddChild(titleCol);
-
         titleCol.AddChild(AstralUiKit.CreateSectionHeader("ORBITAL SMITHY", "ASTRAL FORGE CAMP", AstralPalette.AccentBrass));
 
-        var subtitleLbl = new Label
-        {
-            Text = "Choose one forge operation before charting your next sector jump.",
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var subtitleLbl = new Label { Text = "Choose one forge operation before charting your next sector jump.", AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleBodyLabel(subtitleLbl, 12, AstralPalette.TextMuted);
         titleCol.AddChild(subtitleLbl);
 
@@ -178,6 +178,7 @@ public sealed partial class ForgeCampView : Control
 
         var wsStack = new Control
         {
+            CustomMinimumSize = new Vector2(0f, 340f),
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
@@ -227,13 +228,13 @@ public sealed partial class ForgeCampView : Control
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.HpGreen, 10);
         box.AddChild(eyebrow);
 
-        var hdr = new Label
-        {
-            Text = "HULL REPAIR BAY",
-            HorizontalAlignment = HorizontalAlignment.Center
-        };
+        var hdrRow = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
+        hdrRow.AddThemeConstantOverride("separation", 10);
+        box.AddChild(hdrRow);
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_forge"), AstralPalette.HpGreen, 34f));
+        var hdr = new Label { Text = "HULL REPAIR BAY" };
         AstralUiKit.StyleDisplayLabel(hdr, 22, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
-        box.AddChild(hdr);
+        hdrRow.AddChild(hdr);
 
         box.AddChild(new HSeparator());
 
@@ -831,22 +832,28 @@ public sealed partial class ForgeCampView : Control
         float size,
         bool expandHorizontal)
     {
-        if (!catalog.Cards.TryGetValue(cardDefId, out CardDefinition? def) || !def.DeployUnitDefId.HasValue)
-        {
-            return;
-        }
-
-        Texture2D? tex = ArtRegistry.GetUnitPortrait(def.DeployUnitDefId.Value);
+        CardDefinition? def = catalog.Cards.TryGetValue(cardDefId, out CardDefinition? found) ? found : null;
+        CardType cardType = def?.CardType ?? CardType.Order;
+        Texture2D? tex = CardArtResolver.ResolveCardArtwork(
+            cardType,
+            def?.DeployUnitDefId,
+            null,
+            def?.Name,
+            def?.Description);
         if (tex is null)
         {
             return;
         }
 
-        parent.AddChild(FramedPortrait.Create(
-            tex,
-            expandHorizontal ? new Vector2(0f, size) : new Vector2(size, size),
-            SizeFlags.Fill,
-            SizeFlags.ShrinkCenter));
+        Color typeColor = AstralPalette.ForCardType(cardType);
+        PanelContainer banner = CardBannerBuilder.CreateArtBanner(tex, typeColor, size, fadeColor: AstralPalette.SurfaceElevated);
+        if (!expandHorizontal)
+        {
+            banner.CustomMinimumSize = new Vector2(size + 12f, size);
+            banner.SizeFlagsHorizontal = SizeFlags.ShrinkCenter;
+        }
+
+        parent.AddChild(banner);
     }
 
     private static void ApplySelectionButtonVisual(Button btn, bool selected)

@@ -46,6 +46,26 @@ public sealed class RuleTests
     }
 
     [Fact]
+    public void ArtMayReferenceOnlyItselfAndTheEngine()
+    {
+        var tree = SourceTree.FromSources(
+        [
+            ("src/AstralBreach.Domain/Run/RunAggregate.cs", RunAggregate),
+            ("src/AstralBreach.Art/A.cs", "using AstralBreach.Domain.Run;\nnamespace AstralBreach.Art;\npublic class A { }"),
+            ("src/AstralBreach.Art/B.cs", "namespace AstralBreach.Art.Units;\npublic class B { AstralBreach.Client.Thing? _t; }"),
+            ("src/AstralBreach.Art/C.cs", "using AstralBreach.Art.Units;\nusing PixelForge.Sdf;\nnamespace AstralBreach.Art;\npublic class C { }"),
+            ("src/AstralBreach.Client/D.cs", "using AstralBreach.Art.Units;\nnamespace AstralBreach.Client;\npublic class D { }"),
+        ], RuleTestProjects.All);
+        Assert.Equal(
+            [
+                "ArtDependency | src/AstralBreach.Art/A.cs | AstralBreach.Domain.Run",
+                "ArtDependency | src/AstralBreach.Art/B.cs | AstralBreach.Client",
+            ],
+            ViolationKeys.Of(LayerRules.ArtDependency(tree)));
+        Assert.Empty(LayerRules.ClientDependency(tree));
+    }
+
+    [Fact]
     public void DomainCyclesIncludeImplicitEnclosingNamespaceUsage()
     {
         var tree = SourceTree.FromSources(

@@ -24,8 +24,8 @@ public sealed class TestSupportBoundaryTests
     /// </summary>
     private static readonly ImmutableArray<string> ShippingAssemblies =
     [
-        "AstralBreach.Application", "AstralBreach.Audio", "AstralBreach.BalanceRunner", "AstralBreach.Client",
-        "AstralBreach.Domain", "AstralBreach.Infrastructure",
+        "AstralBreach.Application", "AstralBreach.Art", "AstralBreach.Art.Sheet", "AstralBreach.Audio",
+        "AstralBreach.BalanceRunner", "AstralBreach.Client", "AstralBreach.Domain", "AstralBreach.Infrastructure",
     ];
 
     private static readonly ImmutableArray<string> ShippingFolders = ["src", "tools"];

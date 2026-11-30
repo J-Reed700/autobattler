@@ -77,10 +77,10 @@ public sealed partial class VoidMarketView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_void_market",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.78f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
-        var panel = new HeaderedScreenPanel(horizontalMargin: 40, verticalMargin: 24);
+        var panel = new HeaderedScreenPanel(horizontalMargin: 40, verticalMargin: 24, fill: new Color(0.059f, 0.068f, 0.088f, 0.88f));
         AddChild(panel.Root);
         VBoxContainer shellCol = panel.Column;
         HBoxContainer headerRow = panel.HeaderRow;
@@ -442,31 +442,14 @@ public sealed partial class VoidMarketView : Control
         topRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
         topRow.AddChild(AstralUiKit.CreateBadge(cardType.ToString().ToUpperInvariant(), typeColor, 9));
 
-        Texture2D? portrait = cardDef?.DeployUnitDefId.HasValue == true
-            ? ArtRegistry.GetUnitPortrait(cardDef.DeployUnitDefId.Value)
-            : null;
-        if (portrait is not null)
-        {
-            col.AddChild(FramedPortrait.Create(portrait, new Vector2(0f, 64f), SizeFlags.Fill, SizeFlags.Fill));
-        }
+        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.DeployUnitDefId, null, baseName, desc);
+        col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, offer.IsPurchased, AstralPalette.SurfaceElevated));
 
-        var nameLbl = new Label
-        {
-            Text = displayName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
-        AstralUiKit.StyleDisplayLabel(
-            nameLbl,
-            14,
-            offer.UpgradeLevel > 0 ? AstralPalette.AccentBrassBright : AstralPalette.TextPrimary,
-            bold: true);
+        var nameLbl = new Label { Text = displayName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
+        AstralUiKit.StyleDisplayLabel(nameLbl, 14, offer.UpgradeLevel > 0 ? AstralPalette.AccentBrassBright : AstralPalette.TextPrimary, bold: true);
         col.AddChild(nameLbl);
 
-        var descRich = new GlossaryRichText
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
+        var descRich = new GlossaryRichText { SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         descRich.SetGlossaryText(desc, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         col.AddChild(descRich);
 
@@ -495,18 +478,13 @@ public sealed partial class VoidMarketView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(hdrRow);
-
-        hdrRow.AddChild(BuildFramedEmblem("⚙", rarityColor, 34f));
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveGearKey(name, desc)), rarityColor, 38f));
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 3);
         hdrRow.AddChild(titleCol);
 
-        var nameLbl = new Label
-        {
-            Text = name,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = name, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         titleCol.AddChild(nameLbl);
 
@@ -550,18 +528,13 @@ public sealed partial class VoidMarketView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(hdrRow);
-
-        hdrRow.AddChild(BuildFramedEmblem("◆", rarityColor, 34f));
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(name, desc)), rarityColor, 38f));
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 3);
         hdrRow.AddChild(titleCol);
 
-        var nameLbl = new Label
-        {
-            Text = name,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = name, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         titleCol.AddChild(nameLbl);
 
@@ -658,28 +631,6 @@ public sealed partial class VoidMarketView : Control
         footer.AddChild(buyBtn);
 
         return footer;
-    }
-
-    private static PanelContainer BuildFramedEmblem(string glyph, Color accent, float size)
-    {
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(size, size),
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        frame.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.HairlineStrong, 2));
-
-        var label = new Label
-        {
-            Text = glyph,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleMonoLabel(label, 15, accent, bold: true);
-        frame.AddChild(label);
-        return frame;
     }
 
     private static VBoxContainer CreateOfferSectionHeader(string title, Control? trailingAction = null)

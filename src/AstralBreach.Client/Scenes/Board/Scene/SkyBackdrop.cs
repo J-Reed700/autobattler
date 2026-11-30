@@ -6,7 +6,7 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 
 /// <summary>
 /// The sky around the board: an abyssal void plane beneath the floating hex platform, drawn with the drifting astral
-/// sky shader in the act's palette, and a softly tinted breach horizon in the distance when its art is present.
+/// sky shader in the act's palette.
 /// </summary>
 internal sealed class SkyBackdrop
 {
@@ -35,7 +35,6 @@ internal sealed class SkyBackdrop
             Position = new Vector3(0.0f, -1.6f, -1.0f)
         });
 
-        AddHorizon(viewport);
         return sky;
     }
 
@@ -71,31 +70,4 @@ internal sealed class SkyBackdrop
 
     private static void PaintFlat(StandardMaterial3D flat, SkyPalette palette) =>
         flat.AlbedoColor = new Color(palette.Indigo.X, palette.Indigo.Y, palette.Indigo.Z, 1.0f);
-
-    // Distant softly tinted astral breach horizon backdrop
-    private static void AddHorizon(SubViewport viewport)
-    {
-        Texture2D? backdropTex = ArtRegistry.GetBackdrop("bg_astral_breach");
-        if (backdropTex is null)
-        {
-            return;
-        }
-
-        var bgMat = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-            AlbedoTexture = backdropTex,
-            AlbedoColor = BoardPalette.HorizonTint,
-            CullMode = BaseMaterial3D.CullModeEnum.Disabled
-        };
-        viewport.AddChild(new MeshInstance3D
-        {
-            Name = "AstralHorizonBackdrop",
-            Mesh = new QuadMesh { Size = new Vector2(36.0f, 19.0f) },
-            MaterialOverride = bgMat,
-            Position = new Vector3(0.0f, 1.4f, -11.5f),
-            RotationDegrees = new Vector3(-18.0f, 0.0f, 0.0f)
-        });
-    }
 }

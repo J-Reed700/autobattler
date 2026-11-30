@@ -9,6 +9,7 @@ internal static class RuleTestProjects
     [
         new("src/AstralBreach.Domain/", "AstralBreach.Domain"),
         new("src/AstralBreach.Client/", "AstralBreach.Client"),
+        new("src/AstralBreach.Art/", "AstralBreach.Art"),
         new("src/AstralBreach.Infrastructure/", "AstralBreach.Infrastructure"),
         new("tests/AstralBreach.Domain.Tests/", "AstralBreach.Domain.Tests"),
         new("src/X/", "X"),

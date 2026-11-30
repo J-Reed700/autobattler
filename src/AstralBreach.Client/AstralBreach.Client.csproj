@@ -13,6 +13,7 @@
     <ProjectReference Include="..\AstralBreach.Application\AstralBreach.Application.csproj" />
     <ProjectReference Include="..\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
     <ProjectReference Include="..\AstralBreach.Audio\AstralBreach.Audio.csproj" />
+    <ProjectReference Include="..\AstralBreach.Art\AstralBreach.Art.csproj" />
   </ItemGroup>
 
   <ItemGroup>

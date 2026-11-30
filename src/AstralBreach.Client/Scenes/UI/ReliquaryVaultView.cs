@@ -60,7 +60,7 @@ public sealed partial class ReliquaryVaultView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.78f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
         var outerCol = new VBoxContainer
@@ -107,7 +107,7 @@ public sealed partial class ReliquaryVaultView : Control
         };
         dossierPanel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 18));
+            AstralUiKit.MakeTacticalPanel(new Color(0.059f, 0.068f, 0.088f, 0.86f), AstralPalette.HairlineStrong, 3, 1, 18));
         center.AddChild(dossierPanel);
 
         var shellCol = new VBoxContainer();
@@ -205,22 +205,14 @@ public sealed partial class ReliquaryVaultView : Control
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
 
-        var eyebrow = new Label
-        {
-            Text = "CYBERNETIC GEAR",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_armory"), rarityColor, 34f));
+        var eyebrow = new Label { Text = "CYBERNETIC GEAR", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
 
-        var nameLbl = new Label
-        {
-            Text = itemName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = itemName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 18, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
@@ -271,23 +263,14 @@ public sealed partial class ReliquaryVaultView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
-
-        var eyebrow = new Label
-        {
-            Text = "ANCIENT RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relicName, relicDesc)), rarityColor, 34f));
+        var eyebrow = new Label { Text = "ANCIENT RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
 
-        var nameLbl = new Label
-        {
-            Text = relicName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = relicName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 18, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
@@ -322,23 +305,14 @@ public sealed partial class ReliquaryVaultView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
-
-        var eyebrow = new Label
-        {
-            Text = SalvageCacheText.Eyebrow(deck),
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_vault"), AstralPalette.ShieldCyan, 34f));
+        var eyebrow = new Label { Text = SalvageCacheText.Eyebrow(deck), SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge("CACHE", AstralPalette.ShieldCyan, 9));
 
-        var headlineLbl = new Label
-        {
-            Text = SalvageCacheText.Headline(salvageOffer, deck),
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var headlineLbl = new Label { Text = SalvageCacheText.Headline(salvageOffer, deck), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(headlineLbl, 17, AstralPalette.AccentBrassBright, bold: true);
         content.AddChild(headlineLbl);
 

@@ -15,6 +15,7 @@ internal sealed class SourceTree
     public const string ApplicationRoot = "src/AstralBreach.Application/";
     public const string AudioRoot = "src/AstralBreach.Audio/";
     public const string ClientRoot = "src/AstralBreach.Client/";
+    public const string ArtRoot = "src/AstralBreach.Art/";
     public const string TestsRoot = "tests/";
     public const string ArchitectureTestsRoot = "tests/AstralBreach.Architecture.Tests/";
 

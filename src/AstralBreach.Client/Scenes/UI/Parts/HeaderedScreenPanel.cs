@@ -6,15 +6,16 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 /// <summary>
 /// The panel a full-screen run stop sits in, inset from the screen's edges: a brass strip along its top, then a matte
 /// header bar. The screen adds <see cref="Root"/> to itself, fills <see cref="HeaderRow"/> with its title and readouts
-/// and adds its body to <see cref="Column"/> under the bar.
+/// and adds its body to <see cref="Column"/> under the bar. The panel fills the margin unless the screen sizes
+/// <see cref="Panel"/>.
 /// </summary>
 public sealed class HeaderedScreenPanel
 {
     /// <summary>
-    /// Builds the panel, inset by <paramref name="horizontalMargin"/> and <paramref name="verticalMargin"/> from the
-    /// edges of whatever screen <see cref="Root"/> is added to.
+    /// Builds the panel, filled with <paramref name="fill"/> and inset by <paramref name="horizontalMargin"/> and
+    /// <paramref name="verticalMargin"/> from the edges of whatever screen <see cref="Root"/> is added to.
     /// </summary>
-    public HeaderedScreenPanel(int horizontalMargin, int verticalMargin)
+    public HeaderedScreenPanel(int horizontalMargin, int verticalMargin, Color fill)
     {
         Root = new MarginContainer();
         Root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -23,15 +24,15 @@ public sealed class HeaderedScreenPanel
         Root.AddThemeConstantOverride("margin_top", verticalMargin);
         Root.AddThemeConstantOverride("margin_bottom", verticalMargin);
 
-        var mainPanel = new PanelContainer
+        Panel = new PanelContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        mainPanel.AddThemeStyleboxOverride(
+        Panel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 16));
-        Root.AddChild(mainPanel);
+            AstralUiKit.MakeTacticalPanel(fill, AstralPalette.HairlineStrong, 3, 1, 18));
+        Root.AddChild(Panel);
 
         Column = new VBoxContainer
         {
@@ -39,7 +40,7 @@ public sealed class HeaderedScreenPanel
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
         Column.AddThemeConstantOverride("separation", 0);
-        mainPanel.AddChild(Column);
+        Panel.AddChild(Column);
 
         Column.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, 2f));
 
@@ -54,6 +55,9 @@ public sealed class HeaderedScreenPanel
 
     /// <summary>The full-rect margin holding the panel, for the screen to add to itself.</summary>
     public MarginContainer Root { get; }
+
+    /// <summary>The panel inside <see cref="Root"/>, which fills it unless the screen sizes the panel.</summary>
+    public PanelContainer Panel { get; }
 
     /// <summary>The panel's column: the strip and the header bar, then whatever body the screen adds.</summary>
     public VBoxContainer Column { get; }

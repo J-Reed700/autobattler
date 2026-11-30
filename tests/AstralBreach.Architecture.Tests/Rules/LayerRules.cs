@@ -4,8 +4,8 @@ using AstralBreach.Architecture.Tests.Scanning.Model;
 namespace AstralBreach.Architecture.Tests.Rules;
 
 /// <summary>
-/// The Client's references, checked from source text: only a composition root may reference Infrastructure, and a
-/// built assembly does not record which file a reference came from. The pure layers are checked in their built
+/// The Client's and Art's references, checked from source text: only a composition root may reference Infrastructure,
+/// and a built assembly does not record which file a reference came from. The pure layers are checked in their built
 /// assemblies instead (<see cref="PureLayerAssemblyTests"/>).
 /// </summary>
 internal static class LayerRules
@@ -18,12 +18,15 @@ internal static class LayerRules
         "AstralBreach.Domain.Events",
         "AstralBreach.Audio",
         "AstralBreach.Client",
+        "AstralBreach.Art",
     ];
+
+    private const string Art = "AstralBreach.Art";
 
     private const string Infrastructure = "AstralBreach.Infrastructure";
 
     /// <summary>
-    /// The Client may reference the Application layer, the published-language Domain namespaces, Audio and itself;
+    /// The Client may reference the Application layer, the published-language Domain namespaces, Audio, Art and itself;
     /// <c>AstralBreach.Infrastructure</c> only from a composition root. Using directives (including
     /// <c>global</c>, <c>static</c> and aliases) and dotted names in code (absolute, <c>global::</c>, or
     /// partially qualified such as <c>Domain.Run.RunAggregate</c>) are checked. One violation per file and
@@ -44,6 +47,32 @@ internal static class LayerRules
             foreach ((string ns, int line) in found)
             {
                 yield return new Violation(RuleNames.ClientDependency, file.RelativePath, ns, $"Client references {ns}", line);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Art holds the game's art recipes, rendered by the external PixelForge engine. It may reference only itself
+    /// (and the engine, which lives outside the AstralBreach namespace), never the game's layers, so art recipes
+    /// can't reach into game rules and stay testable on their own.
+    /// </summary>
+    public static IEnumerable<Violation> ArtDependency(SourceTree tree)
+    {
+        ArgumentNullException.ThrowIfNull(tree);
+        foreach (ParsedSourceFile file in tree.FilesUnder(SourceTree.ArtRoot))
+        {
+            var found = new SortedDictionary<string, int>(StringComparer.Ordinal);
+            foreach ((string target, int line) in ResolvedReferences(tree, file))
+            {
+                if (target.StartsWith("AstralBreach.", StringComparison.Ordinal) && !NamespaceIndex.IsSameOrChild(target, Art))
+                {
+                    found.TryAdd(target, line);
+                }
+            }
+
+            foreach ((string ns, int line) in found)
+            {
+                yield return new Violation(RuleNames.ArtDependency, file.RelativePath, ns, $"Art references {ns}", line);
             }
         }
     }
