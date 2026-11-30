@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -23,26 +24,18 @@ public sealed partial class ArmoryRelayView : Control
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
     private bool _uiBuilt;
-    private ArmoryTab _activeTab = ArmoryTab.DraftGear;
 
-    private Label? _actLabel;
-    private Label? _hpLabel;
-    private Label? _salvageLabel;
+    private RunTopBar? _topBar;
     private Label? _deckCountLabel;
 
-    private Button? _gearTabBtn;
-    private Button? _cardTabBtn;
-    private Button? _replicateTabBtn;
+    private readonly SegmentedTabs<ArmoryTab> _tabs = new();
 
-    private Control? _gearTabView;
     private HBoxContainer? _gearRow;
     private Label? _gearEmptyLabel;
 
-    private Control? _cardTabView;
     private HBoxContainer? _cardsRow;
     private Label? _cardsEmptyLabel;
 
-    private Control? _replicateTabView;
     private GridContainer? _replicateGrid;
     private Label? _replicateEmptyLabel;
 
@@ -179,17 +172,17 @@ public sealed partial class ArmoryRelayView : Control
         tabRow.AddThemeConstantOverride("separation", 6);
         rootCol.AddChild(tabRow);
 
-        _gearTabBtn = CreateTabButton("DRAFT GEAR", "Draft 1 Cybernetic Gear module into your Armory Stash");
-        _gearTabBtn.Pressed += () => SwitchTab(ArmoryTab.DraftGear);
-        tabRow.AddChild(_gearTabBtn);
+        Button gearTabBtn = TabButton.Create("DRAFT GEAR", "Draft 1 Cybernetic Gear module into your Armory Stash", 40f);
+        _tabs.AddButton(ArmoryTab.DraftGear, gearTabBtn);
+        tabRow.AddChild(gearTabBtn);
 
-        _cardTabBtn = CreateTabButton("REQUISITION CARD", "Draft 1 high-tier tactical schematic into your Deck");
-        _cardTabBtn.Pressed += () => SwitchTab(ArmoryTab.RequisitionCard);
-        tabRow.AddChild(_cardTabBtn);
+        Button cardTabBtn = TabButton.Create("REQUISITION CARD", "Draft 1 high-tier tactical schematic into your Deck", 40f);
+        _tabs.AddButton(ArmoryTab.RequisitionCard, cardTabBtn);
+        tabRow.AddChild(cardTabBtn);
 
-        _replicateTabBtn = CreateTabButton("REPLICATE CARD", "Duplicate an existing schematic from your Deck");
-        _replicateTabBtn.Pressed += () => SwitchTab(ArmoryTab.ReplicateCard);
-        tabRow.AddChild(_replicateTabBtn);
+        Button replicateTabBtn = TabButton.Create("REPLICATE CARD", "Duplicate an existing schematic from your Deck", 40f);
+        _tabs.AddButton(ArmoryTab.ReplicateCard, replicateTabBtn);
+        tabRow.AddChild(replicateTabBtn);
 
         var workspacePanel = new PanelContainer
         {
@@ -221,35 +214,13 @@ public sealed partial class ArmoryRelayView : Control
         BuildRequisitionCardTab(wsStack);
         BuildReplicateCardTab(wsStack);
 
-        SwitchTab(_activeTab);
+        _tabs.Select(ArmoryTab.DraftGear);
     }
 
     private PanelContainer BuildTopBar()
     {
-        var bar = new PanelContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill
-        };
-        bar.AddThemeStyleboxOverride("panel", CreateTopBarStyle());
-
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 14);
-        bar.AddChild(row);
-
-        var barTitle = new Label
-        {
-            Text = "ARMORY RELAY OUTPOST",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleDisplayLabel(barTitle, 17, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
-        row.AddChild(barTitle);
-
-        row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", "1/3", out _actLabel, AstralPalette.TextPrimary, 14));
-        row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        row.AddChild(AstralUiKit.CreateTelemetryCell("HULL HP", "75/75", out _hpLabel, AstralPalette.HpGreen, 14));
-        row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        row.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", "0 ◈", out _salvageLabel, AstralPalette.AccentBrass, 14));
+        _topBar = new RunTopBar("ARMORY RELAY OUTPOST");
+        HBoxContainer row = _topBar.Row;
         row.AddChild(AstralUiKit.CreateVerticalRule(24f));
         row.AddChild(AstralUiKit.CreateTelemetryCell("DECK", "0", out _deckCountLabel, AstralPalette.PlayerAccent, 14));
         row.AddChild(AstralUiKit.CreateVerticalRule(24f));
@@ -259,7 +230,7 @@ public sealed partial class ArmoryRelayView : Control
         leaveBtn.Pressed += () => LeaveRequested?.Invoke();
         row.AddChild(leaveBtn);
 
-        return bar;
+        return _topBar.Panel;
     }
 
     private void BuildDraftGearTab(Control parent)
@@ -268,7 +239,7 @@ public sealed partial class ArmoryRelayView : Control
         col.SetAnchorsPreset(LayoutPreset.FullRect);
         col.AddThemeConstantOverride("separation", 12);
         parent.AddChild(col);
-        _gearTabView = col;
+        _tabs.AddPage(ArmoryTab.DraftGear, col);
 
         var hdr = new Label { Text = "CYBERNETIC GEAR MODULES — CLAIM ONE TO STASH" };
         AstralUiKit.StyleEyebrowLabel(hdr, AstralPalette.TextSecondary, 10);
@@ -301,7 +272,7 @@ public sealed partial class ArmoryRelayView : Control
         col.SetAnchorsPreset(LayoutPreset.FullRect);
         col.AddThemeConstantOverride("separation", 12);
         parent.AddChild(col);
-        _cardTabView = col;
+        _tabs.AddPage(ArmoryTab.RequisitionCard, col);
 
         var hdr = new Label { Text = "HIGH-TIER SCHEMATICS — DRAFT ONE INTO YOUR DECK" };
         AstralUiKit.StyleEyebrowLabel(hdr, AstralPalette.TextSecondary, 10);
@@ -334,7 +305,7 @@ public sealed partial class ArmoryRelayView : Control
         col.SetAnchorsPreset(LayoutPreset.FullRect);
         col.AddThemeConstantOverride("separation", 12);
         parent.AddChild(col);
-        _replicateTabView = col;
+        _tabs.AddPage(ArmoryTab.ReplicateCard, col);
 
         var hdr = new Label { Text = "SELECT A SCHEMATIC IN YOUR DECK TO REPLICATE" };
         AstralUiKit.StyleEyebrowLabel(hdr, AstralPalette.TextSecondary, 10);
@@ -368,37 +339,9 @@ public sealed partial class ArmoryRelayView : Control
         scroll.AddChild(_replicateGrid);
     }
 
-    private void SwitchTab(ArmoryTab tab)
-    {
-        _activeTab = tab;
-
-        if (_gearTabView is not null) _gearTabView.Visible = tab == ArmoryTab.DraftGear;
-        if (_cardTabView is not null) _cardTabView.Visible = tab == ArmoryTab.RequisitionCard;
-        if (_replicateTabView is not null) _replicateTabView.Visible = tab == ArmoryTab.ReplicateCard;
-
-        if (_gearTabBtn is not null) AstralUiKit.ApplySegmentedState(_gearTabBtn, tab == ArmoryTab.DraftGear, AstralPalette.AccentBrass);
-        if (_cardTabBtn is not null) AstralUiKit.ApplySegmentedState(_cardTabBtn, tab == ArmoryTab.RequisitionCard, AstralPalette.AccentBrass);
-        if (_replicateTabBtn is not null) AstralUiKit.ApplySegmentedState(_replicateTabBtn, tab == ArmoryTab.ReplicateCard, AstralPalette.AccentBrass);
-    }
-
     private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
-        if (_actLabel is not null)
-        {
-            _actLabel.Text = $"{snapshot.Progress.ActNumber}/{snapshot.Progress.TotalActs}";
-        }
-
-        if (_hpLabel is not null)
-        {
-            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
-            _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
-            _hpLabel.AddThemeColorOverride("font_color", lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen);
-        }
-
-        if (_salvageLabel is not null)
-        {
-            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
-        }
+        _topBar?.Show(snapshot);
 
         if (_deckCountLabel is not null)
         {
@@ -419,7 +362,7 @@ public sealed partial class ArmoryRelayView : Control
             return;
         }
 
-        ClearChildren(_gearRow);
+        NodeChildren.Clear(_gearRow);
 
         IReadOnlyList<ItemDefId> choices = armory?.GearChoices ?? [];
         int count = Math.Min(choices.Count, 2);
@@ -433,12 +376,12 @@ public sealed partial class ArmoryRelayView : Control
 
     private PanelContainer BuildGearOfferCard(ItemDefId itemId, IContentCatalog catalog)
     {
-        ItemDefinition? item = catalog.Items.TryGetValue(itemId, out ItemDefinition? found) ? found : null;
-        ItemRarity rarity = item?.Rarity ?? ItemRarity.Common;
+        ItemDefinition item = catalog.GetItem(itemId);
+        ItemRarity rarity = item.Rarity;
         Color rarityColor = AstralUiKit.ForItemRarity(rarity);
-        string name = item?.Name ?? itemId.Value;
-        string desc = item?.Description ?? "Cybernetic gear module ready for loadout.";
-        string stats = BuildItemStatSummary(item);
+        string name = item.Name;
+        string desc = item.Description;
+        string stats = ItemStatSummaryText.For(item);
 
         PanelContainer card = CreateCardShell(
             rarityColor,
@@ -503,7 +446,7 @@ public sealed partial class ArmoryRelayView : Control
             return;
         }
 
-        ClearChildren(_cardsRow);
+        NodeChildren.Clear(_cardsRow);
 
         IReadOnlyList<OfferedCardSnapshot> cards = armory?.RequisitionCards ?? [];
         int count = Math.Min(cards.Count, 3);
@@ -566,7 +509,7 @@ public sealed partial class ArmoryRelayView : Control
             Texture2D? portrait = ArtRegistry.GetUnitPortrait(unitId);
             if (portrait is not null)
             {
-                content.AddChild(BuildFramedPortrait(portrait, 64f));
+                content.AddChild(FramedPortrait.Create(portrait, new Vector2(0f, 64f), SizeFlags.ExpandFill, SizeFlags.Fill));
             }
         }
 
@@ -601,7 +544,7 @@ public sealed partial class ArmoryRelayView : Control
             return;
         }
 
-        ClearChildren(_replicateGrid);
+        NodeChildren.Clear(_replicateGrid);
         _replicateEmptyLabel.Visible = snapshot.Inventory.Deck.Count == 0;
 
         foreach (RunCardSnapshot card in snapshot.Inventory.Deck)
@@ -745,104 +688,6 @@ public sealed partial class ArmoryRelayView : Control
         square.AddChild(lbl);
 
         return square;
-    }
-
-    private static PanelContainer BuildFramedPortrait(Texture2D texture, float height)
-    {
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(0f, height),
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        frame.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2));
-
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 4);
-        margin.AddThemeConstantOverride("margin_right", 4);
-        margin.AddThemeConstantOverride("margin_top", 4);
-        margin.AddThemeConstantOverride("margin_bottom", 4);
-        frame.AddChild(margin);
-
-        var rect = new TextureRect
-        {
-            Texture = texture,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        margin.AddChild(rect);
-        return frame;
-    }
-
-    private static Button CreateTabButton(string text, string tooltip)
-    {
-        var btn = new Button
-        {
-            Text = text,
-            TooltipText = tooltip,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            CustomMinimumSize = new Vector2(0f, 40f),
-            FocusMode = FocusModeEnum.None,
-            MouseDefaultCursorShape = CursorShape.PointingHand
-        };
-        btn.AddThemeFontSizeOverride("font_size", 12);
-        Font? font = ArtRegistry.MonoBoldFont ?? ArtRegistry.DisplayFont;
-        if (font is not null)
-        {
-            btn.AddThemeFontOverride("font", new FontVariation { BaseFont = font, SpacingGlyph = 1 });
-        }
-
-        AstralUiKit.ApplySegmentedState(btn, false, AstralPalette.AccentBrass);
-        return btn;
-    }
-
-    private static StyleBoxFlat CreateTopBarStyle()
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = AstralPalette.SurfaceElevated,
-            BorderColor = AstralPalette.Hairline,
-            BorderWidthBottom = 1,
-            ContentMarginLeft = 24f,
-            ContentMarginRight = 24f,
-            ContentMarginTop = 10f,
-            ContentMarginBottom = 10f,
-            AntiAliasing = true,
-            AntiAliasingSize = 1.0f
-        };
-    }
-
-    private static string BuildItemStatSummary(ItemDefinition? item)
-    {
-        if (item is null)
-        {
-            return string.Empty;
-        }
-
-        var parts = new List<string>();
-        if (item.BonusMaxHp != 0) parts.Add($"+{item.BonusMaxHp} HP");
-        if (item.BonusAttack != 0) parts.Add($"+{item.BonusAttack} ATK");
-        if (item.BonusFlux != 0) parts.Add($"+{item.BonusFlux} FLX");
-        if (item.BonusArmor != 0) parts.Add($"+{item.BonusArmor} ARM");
-        if (item.StartingShield != 0) parts.Add($"+{item.StartingShield} SHD");
-        if (item.BonusHaste > 0.0) parts.Add($"+{item.BonusHaste:0.##} HST");
-        if (item.BonusCritChance > 0.0) parts.Add($"+{item.BonusCritChance * 100:0}% CRIT");
-        if (item.BonusLeech > 0.0) parts.Add($"+{item.BonusLeech * 100:0}% LCH");
-        if (item.BonusManaRegen > 0.0) parts.Add($"+{item.BonusManaRegen:0.##} MP/s");
-        if (item.StartingManaPercent > 0.0) parts.Add($"+{item.StartingManaPercent * 100:0}% START MP");
-        if (item.ThornsDamage != 0) parts.Add($"+{item.ThornsDamage} THRN");
-        if (item.ExecuteThresholdPercent > 0.0) parts.Add($"{item.ExecuteThresholdPercent * 100:0}% EXEC");
-        return string.Join(" · ", parts);
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

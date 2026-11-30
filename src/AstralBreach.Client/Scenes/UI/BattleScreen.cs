@@ -4,6 +4,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -1003,11 +1004,7 @@ public sealed partial class BattleScreen : Control
 
     private void RebuildTraitTracker(IReadOnlyList<TraitSynergySnapshot>? traits)
     {
-        foreach (Node child in _traitListBox.GetChildren())
-        {
-            _traitListBox.RemoveChild(child);
-            child.QueueFree();
-        }
+        NodeChildren.Clear(_traitListBox);
 
         if (traits is null || traits.Count == 0)
         {
@@ -1919,11 +1916,7 @@ public sealed partial class BattleScreen : Control
             return;
         }
 
-        foreach (Node child in _modalContent.GetChildren())
-        {
-            _modalContent.RemoveChild(child);
-            child.QueueFree();
-        }
+        NodeChildren.Clear(_modalContent);
 
         _modalTopStrip.Color = AstralPalette.AccentBrass;
 

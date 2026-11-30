@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -17,10 +18,9 @@ public sealed partial class ActTransitionScreen : Control
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
     private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
-    private string? _currentBackdropKey;
     private bool _uiBuilt;
 
-    private Control? _backdropHost;
+    private SwitchableBackdrop? _backdrop;
     private Label? _eyebrowLabel;
     private Label? _titleLabel;
     private Label? _subtitleLabel;
@@ -81,10 +81,9 @@ public sealed partial class ActTransitionScreen : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
 
-        _backdropHost = new Control { MouseFilter = MouseFilterEnum.Ignore };
-        _backdropHost.SetAnchorsPreset(LayoutPreset.FullRect);
-        AddChild(_backdropHost);
-        UpdateBackdrop("bg_act2_forge_spire");
+        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.80f);
+        AddChild(_backdrop.Host);
+        _backdrop.Show("bg_act2_forge_spire");
 
         var scroll = new ScrollContainer
         {
@@ -225,7 +224,7 @@ public sealed partial class ActTransitionScreen : Control
             $"The act transition screen needs a pending act transition, but the run is in {snapshot.Phase}.");
 
         ActMapScreen.ActThemeInfo nextTheme = ActMapScreen.GetActTheme(transition.NextActNumber);
-        UpdateBackdrop(nextTheme.BackdropKey);
+        _backdrop?.Show(nextTheme.BackdropKey);
 
         if (_eyebrowLabel is not null)
         {
@@ -257,7 +256,7 @@ public sealed partial class ActTransitionScreen : Control
             return;
         }
 
-        ClearChildren(_readinessStrip);
+        NodeChildren.Clear(_readinessStrip);
 
         string hpDetail = transition.Awards.MaxHpBonus > 0
             ? $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  (+{transition.Awards.HpRestored} HP, +{transition.Awards.MaxHpBonus} MAX)"
@@ -303,7 +302,7 @@ public sealed partial class ActTransitionScreen : Control
             return;
         }
 
-        ClearChildren(_relicColumns);
+        NodeChildren.Clear(_relicColumns);
 
         if (transition.RelicChoices.Count == 0)
         {
@@ -490,33 +489,12 @@ public sealed partial class ActTransitionScreen : Control
             return;
         }
 
-        ClearChildren(_proceedButtonHost);
+        NodeChildren.Clear(_proceedButtonHost);
 
         Button proceedBtn = AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15);
         proceedBtn.CustomMinimumSize = new Vector2(340f, 48f);
         proceedBtn.Pressed += () => ProceedToNextActRequested?.Invoke();
         _proceedButtonHost.AddChild(proceedBtn);
-    }
-
-    private void UpdateBackdrop(string requestedKey)
-    {
-        if (_backdropHost is null)
-        {
-            return;
-        }
-
-        string resolvedKey = ArtRegistry.GetBackdrop(requestedKey) is not null
-            ? requestedKey
-            : "bg_act_map";
-
-        if (string.Equals(_currentBackdropKey, resolvedKey, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        _currentBackdropKey = resolvedKey;
-        ClearChildren(_backdropHost);
-        _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.80f));
     }
 
     private static string ToRoman(int number) => number switch
@@ -528,15 +506,6 @@ public sealed partial class ActTransitionScreen : Control
         5 => "V",
         _ => number.ToString()
     };
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
-    }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
     // Keep them working when this screen is refactored; tools/smoke.sh depends on them.

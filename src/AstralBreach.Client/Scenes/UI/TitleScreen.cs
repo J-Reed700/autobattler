@@ -2,6 +2,7 @@ using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -440,7 +441,7 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        ClearChildren(_commandersRow);
+        NodeChildren.Clear(_commandersRow);
         _commanderPanels.Clear();
         _commanderSelectButtons.Clear();
         _commanderFactionColors.Clear();
@@ -537,7 +538,7 @@ public sealed partial class TitleScreen : Control
         {
             var fallbackLbl = new Label
             {
-                Text = cmd.Name.Length > 0 ? cmd.Name[0].ToString() : "?",
+                Text = NameInitialText.For(cmd.Name),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 MouseFilter = MouseFilterEnum.Ignore
@@ -1049,7 +1050,7 @@ public sealed partial class TitleScreen : Control
             ? $"DEPTH {bestDepth}"
             : "NONE";
 
-        ClearChildren(_codexRunsList);
+        NodeChildren.Clear(_codexRunsList);
 
         if (meta.RecentRuns.Count == 0)
         {
@@ -1379,7 +1380,7 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        ClearChildren(_wardrobeList);
+        NodeChildren.Clear(_wardrobeList);
         string cmdName = Catalog.Commanders.TryGetValue(_selectedCommanderId, out CommanderDefinition? cmd)
             ? cmd.Name
             : _selectedCommanderId.Value;
@@ -1471,15 +1472,6 @@ public sealed partial class TitleScreen : Control
                     r.AddChild(b);
                 }
             }
-        }
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
         }
     }
 

@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -46,11 +47,7 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
     public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(cosmetics);
-        foreach (Node child in GetChildren())
-        {
-            RemoveChild(child);
-            child.QueueFree();
-        }
+        NodeChildren.Clear(this);
 
         Visible = _trophy is not null;
         if (_trophy is null)

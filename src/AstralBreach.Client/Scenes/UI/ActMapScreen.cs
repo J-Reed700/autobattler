@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -22,11 +23,10 @@ public sealed partial class ActMapScreen : Control
     private IContentCatalog? _catalog;
     private RunSnapshot? _snapshot;
     private string? _dismissedSummary;
-    private string? _currentBackdropKey;
     private Color _currentHeaderAccent = Colors.Transparent;
     private bool _uiBuilt;
 
-    private Control? _backdropHost;
+    private SwitchableBackdrop? _backdrop;
     private PanelContainer? _hudBar;
     private ColorRect? _hudAccentStrip;
     private Label? _actEyebrowLabel;
@@ -93,13 +93,9 @@ public sealed partial class ActMapScreen : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
 
-        _backdropHost = new Control
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        _backdropHost.SetAnchorsPreset(LayoutPreset.FullRect);
-        AddChild(_backdropHost);
-        UpdateBackdrop("bg_act_map");
+        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.78f);
+        AddChild(_backdrop.Host);
+        _backdrop.Show("bg_act_map");
 
         var rootCol = new VBoxContainer { MouseFilter = MouseFilterEnum.Pass };
         rootCol.SetAnchorsPreset(LayoutPreset.FullRect);
@@ -577,7 +573,7 @@ public sealed partial class ActMapScreen : Control
     private void ApplySnapshot(RunSnapshot snapshot)
     {
         ActThemeInfo theme = GetActTheme(snapshot.Progress.ActNumber);
-        UpdateBackdrop(theme.BackdropKey);
+        _backdrop?.Show(theme.BackdropKey);
         ApplyHeaderAccent(theme.Accent);
 
         if (_actEyebrowLabel is not null)
@@ -598,9 +594,7 @@ public sealed partial class ActMapScreen : Control
             _commanderPortrait.Texture = portrait;
             _commanderPortrait.Visible = portrait is not null;
             _commanderInitialLabel.Visible = portrait is null;
-            _commanderInitialLabel.Text = snapshot.Commander.Definition.Name.Length > 0
-                ? snapshot.Commander.Definition.Name[0].ToString()
-                : "?";
+            _commanderInitialLabel.Text = NameInitialText.For(snapshot.Commander.Definition.Name);
         }
 
         if (_commanderNameLabel is not null)
@@ -614,7 +608,7 @@ public sealed partial class ActMapScreen : Control
         if (_hpLabel is not null)
         {
             _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
-            Color hpColor = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f ? AstralPalette.HpRed : AstralPalette.HpGreen;
+            Color hpColor = HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp);
             _hpLabel.AddThemeColorOverride("font_color", hpColor);
         }
 
@@ -695,7 +689,7 @@ public sealed partial class ActMapScreen : Control
             return;
         }
 
-        ClearChildren(_relicStrip);
+        NodeChildren.Clear(_relicStrip);
 
         foreach (RelicDefinition relic in snapshot.Inventory.Relics)
         {
@@ -797,7 +791,7 @@ public sealed partial class ActMapScreen : Control
         _tooltipAccentStrip.Color = isReachable ? AstralPalette.AccentBrass : typeColor;
 
         string typeName = FormatNodeType(node.NodeType);
-        ClearChildren(_tooltipBadgeSlot);
+        NodeChildren.Clear(_tooltipBadgeSlot);
         PanelContainer badge = AstralUiKit.CreateBadge($"FLOOR {node.Placement.Floor + 1:00} • {typeName}", typeColor, 10);
         badge.MouseFilter = MouseFilterEnum.Ignore;
         _tooltipBadgeSlot.AddChild(badge);
@@ -969,27 +963,6 @@ public sealed partial class ActMapScreen : Control
         _ => new ActThemeInfo("THE ASTRAL PERIMETER", "Outer Citadel Breach", "bg_act_map", AstralPalette.PlayerAccent)
     };
 
-    private void UpdateBackdrop(string requestedKey)
-    {
-        if (_backdropHost is null)
-        {
-            return;
-        }
-
-        string resolvedKey = ArtRegistry.GetBackdrop(requestedKey) is not null
-            ? requestedKey
-            : "bg_act_map";
-
-        if (string.Equals(_currentBackdropKey, resolvedKey, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        _currentBackdropKey = resolvedKey;
-        ClearChildren(_backdropHost);
-        _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.78f));
-    }
-
     private void ApplyHeaderAccent(Color accent)
     {
         if (_hudAccentStrip is null || _currentHeaderAccent == accent)
@@ -999,15 +972,6 @@ public sealed partial class ActMapScreen : Control
 
         _currentHeaderAccent = accent;
         _hudAccentStrip.Color = accent;
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

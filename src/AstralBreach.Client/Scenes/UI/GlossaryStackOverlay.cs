@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -270,20 +271,12 @@ public sealed partial class GlossaryStackOverlay : Control
 
         if (_cardsLayer is not null)
         {
-            foreach (Node child in _cardsLayer.GetChildren())
-            {
-                _cardsLayer.RemoveChild(child);
-                child.QueueFree();
-            }
+            NodeChildren.Clear(_cardsLayer);
         }
 
         if (_breadcrumbTrail is not null)
         {
-            foreach (Node child in _breadcrumbTrail.GetChildren())
-            {
-                _breadcrumbTrail.RemoveChild(child);
-                child.QueueFree();
-            }
+            NodeChildren.Clear(_breadcrumbTrail);
         }
 
         if (_breadcrumbBar is not null)

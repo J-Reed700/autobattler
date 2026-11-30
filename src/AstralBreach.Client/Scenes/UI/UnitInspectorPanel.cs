@@ -2,6 +2,7 @@ using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -627,11 +628,7 @@ public partial class UnitInspectorPanel : PanelContainer
             return;
         }
 
-        foreach (Node child in _contentBox.GetChildren())
-        {
-            _contentBox.RemoveChild(child);
-            child.QueueFree();
-        }
+        NodeChildren.Clear(_contentBox);
     }
 
     private void ApplyDossierChrome(Color topStripColor)
