@@ -95,7 +95,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _summons = new UnitSummons(_units, _roster, _spawner);
         var doctrine = new EncounterDoctrine(setup.Doctrine, setup.Encounter.Spawns);
         _waves = new EnemyWaves(setup.Encounter.Spawns, setup.Sector.DepthModifiers, doctrine, _units, _roster, _spawner);
-        var swarm = new SwarmSummons(_units, _synergies, _summons);
+        var swarm = new SwarmSummons(_synergies, _summons);
         var augments = new AugmentCatalog(setup.AugmentCatalog);
         var fitter = new AugmentFitter(triggers);
         _promotions = new UnitPromotions(augments, fitter, _roster, _timeline, bus);

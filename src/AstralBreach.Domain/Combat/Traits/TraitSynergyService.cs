@@ -48,6 +48,10 @@ public static class TraitSynergyService
     /// </exception>
     public static string DescribeTraitBonus(Faction side, UnitTrait trait, int tier) => TraitBonusTable.For(side).TextOf(trait).At(tier);
 
+    /// <summary>The unit <paramref name="side"/>'s Swarm synergy leaves where one of the side's units falls.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="side"/> is neither the player nor the enemy.</exception>
+    public static UnitDefId SwarmSummonOf(Faction side) => TraitBonusTable.For(side).Swarm.DeathSummon;
+
     /// <summary>Each trait the living allies carry, with the distinct unit definitions that carry it.</summary>
     private static Dictionary<UnitTrait, HashSet<UnitDefId>> UniqueUnitsByTrait(IReadOnlyList<Unit> aliveAllies)
     {

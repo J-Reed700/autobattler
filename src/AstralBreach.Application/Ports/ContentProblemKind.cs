@@ -98,5 +98,11 @@ public enum ContentProblemKind
     DuplicateDoctrineBearer = 22,
 
     /// <summary>An encounter that names no doctrine marks a spawn its bearer; the value is empty.</summary>
-    BearerWithoutDoctrine = 23
+    BearerWithoutDoctrine = 23,
+
+    /// <summary>
+    /// The units lack the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the entry
+    /// they lack, and the value is the side.
+    /// </summary>
+    MissingSwarmSummon = 24
 }
