@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using Godot;
 
@@ -174,8 +175,7 @@ public sealed partial class AnomalyShrineView : Control
     {
         if (_hpLabel is not null)
         {
-            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
-            Color hpColor = lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen;
+            Color hpColor = HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp);
             _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpLabel.AddThemeColorOverride("font_color", hpColor);
         }
@@ -202,7 +202,7 @@ public sealed partial class AnomalyShrineView : Control
             return;
         }
 
-        ClearChildren(_choicesCol);
+        NodeChildren.Clear(_choicesCol);
 
         if (evt is null)
         {
@@ -401,15 +401,6 @@ public sealed partial class AnomalyShrineView : Control
         }
 
         return tokens;
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

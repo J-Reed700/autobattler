@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -31,20 +32,16 @@ public sealed partial class ForgeCampView : Control
     private Label? _hpStatusLabel;
     private Label? _salvageStatusLabel;
     private Button? _restTabBtn;
-    private Button? _upgradeTabBtn;
-    private Button? _enchantTabBtn;
+    private readonly SegmentedTabs<ForgeTab> _tabs = new();
 
-    private Control? _restView;
     private Label? _restDetailLabel;
     private Button? _restActionBtn;
 
-    private Control? _upgradeView;
     private GridContainer? _upgradeGrid;
     private Label? _upgradeEmptyLabel;
     private Label? _upgradeSummaryLabel;
     private Button? _applyUpgradeBtn;
 
-    private Control? _enchantView;
     private VBoxContainer? _enchantCardsList;
     private VBoxContainer? _enchantmentsList;
     private Label? _enchantSummaryLabel;
@@ -102,42 +99,10 @@ public sealed partial class ForgeCampView : Control
             scrimAlpha: 0.78f);
         AddChild(backdrop);
 
-        var outerMargin = new MarginContainer();
-        outerMargin.SetAnchorsPreset(LayoutPreset.FullRect);
-        outerMargin.AddThemeConstantOverride("margin_left", 48);
-        outerMargin.AddThemeConstantOverride("margin_right", 48);
-        outerMargin.AddThemeConstantOverride("margin_top", 28);
-        outerMargin.AddThemeConstantOverride("margin_bottom", 28);
-        AddChild(outerMargin);
-
-        var mainPanel = new PanelContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        mainPanel.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 16));
-        outerMargin.AddChild(mainPanel);
-
-        var shellCol = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        shellCol.AddThemeConstantOverride("separation", 0);
-        mainPanel.AddChild(shellCol);
-
-        shellCol.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, 2f));
-
-        // Matte Header Bar
-        var headerBar = new PanelContainer();
-        headerBar.AddThemeStyleboxOverride("panel", CreateHeaderBarStyle());
-        shellCol.AddChild(headerBar);
-
-        var headerRow = new HBoxContainer();
-        headerRow.AddThemeConstantOverride("separation", 16);
-        headerBar.AddChild(headerRow);
+        var panel = new HeaderedScreenPanel(horizontalMargin: 48, verticalMargin: 28);
+        AddChild(panel.Root);
+        VBoxContainer shellCol = panel.Column;
+        HBoxContainer headerRow = panel.HeaderRow;
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 3);
@@ -154,9 +119,9 @@ public sealed partial class ForgeCampView : Control
         titleCol.AddChild(subtitleLbl);
 
         // Clean HP & Salvage Telemetry Cells
-        headerRow.AddChild(WrapTelemetryTray("HULL HP", "75/75", out _hpStatusLabel, AstralPalette.HpGreen));
+        headerRow.AddChild(TelemetryTray.Create("HULL HP", "75/75", out _hpStatusLabel, AstralPalette.HpGreen, 16));
         headerRow.AddChild(AstralUiKit.CreateVerticalRule(30f));
-        headerRow.AddChild(WrapTelemetryTray("SALVAGE", "80 ◈", out _salvageStatusLabel, AstralPalette.AccentBrass));
+        headerRow.AddChild(TelemetryTray.Create("SALVAGE", "80 ◈", out _salvageStatusLabel, AstralPalette.AccentBrass, 16));
 
         // Body Container
         var bodyMargin = new MarginContainer
@@ -183,17 +148,17 @@ public sealed partial class ForgeCampView : Control
         tabRow.AddThemeConstantOverride("separation", 6);
         rootCol.AddChild(tabRow);
 
-        _restTabBtn = CreateTabButton("REPAIR HULL", tooltip: string.Empty);
-        _restTabBtn.Pressed += () => SwitchTab(ForgeTab.Rest);
+        _restTabBtn = TabButton.Create("REPAIR HULL", tooltip: string.Empty, 42f);
+        _tabs.AddButton(ForgeTab.Rest, _restTabBtn);
         tabRow.AddChild(_restTabBtn);
 
-        _upgradeTabBtn = CreateTabButton("UPGRADE SCHEMATIC", "Upgrade one unupgraded schematic");
-        _upgradeTabBtn.Pressed += () => SwitchTab(ForgeTab.Upgrade);
-        tabRow.AddChild(_upgradeTabBtn);
+        Button upgradeTabBtn = TabButton.Create("UPGRADE SCHEMATIC", "Upgrade one unupgraded schematic", 42f);
+        _tabs.AddButton(ForgeTab.Upgrade, upgradeTabBtn);
+        tabRow.AddChild(upgradeTabBtn);
 
-        _enchantTabBtn = CreateTabButton("ENCHANT CHASSIS", "Bind a Forge Enchantment to a Unit/Banner");
-        _enchantTabBtn.Pressed += () => SwitchTab(ForgeTab.Enchant);
-        tabRow.AddChild(_enchantTabBtn);
+        Button enchantTabBtn = TabButton.Create("ENCHANT CHASSIS", "Bind a Forge Enchantment to a Unit/Banner", 42f);
+        _tabs.AddButton(ForgeTab.Enchant, enchantTabBtn);
+        tabRow.AddChild(enchantTabBtn);
 
         // Workspace inset container
         var workspacePanel = new PanelContainer
@@ -222,7 +187,7 @@ public sealed partial class ForgeCampView : Control
         BuildUpgradeTab(wsStack);
         BuildEnchantTab(wsStack);
 
-        SwitchTab(ForgeTab.Rest);
+        _tabs.Select(ForgeTab.Rest);
     }
 
     private void BuildRestTab(Control parent)
@@ -230,7 +195,7 @@ public sealed partial class ForgeCampView : Control
         var center = new CenterContainer();
         center.SetAnchorsPreset(LayoutPreset.FullRect);
         parent.AddChild(center);
-        _restView = center;
+        _tabs.AddPage(ForgeTab.Rest, center);
 
         var repairCard = new PanelContainer { CustomMinimumSize = new Vector2(560f, 0f) };
         repairCard.AddThemeStyleboxOverride(
@@ -294,7 +259,7 @@ public sealed partial class ForgeCampView : Control
         col.SetAnchorsPreset(LayoutPreset.FullRect);
         col.AddThemeConstantOverride("separation", 12);
         parent.AddChild(col);
-        _upgradeView = col;
+        _tabs.AddPage(ForgeTab.Upgrade, col);
 
         var hdr = new Label
         {
@@ -358,7 +323,7 @@ public sealed partial class ForgeCampView : Control
         col.SetAnchorsPreset(LayoutPreset.FullRect);
         col.AddThemeConstantOverride("separation", 12);
         parent.AddChild(col);
-        _enchantView = col;
+        _tabs.AddPage(ForgeTab.Enchant, col);
 
         var splitRow = new HBoxContainer
         {
@@ -441,23 +406,11 @@ public sealed partial class ForgeCampView : Control
         footerRow.AddChild(_applyEnchantBtn);
     }
 
-    private void SwitchTab(ForgeTab tab)
-    {
-        if (_restView is not null) _restView.Visible = tab == ForgeTab.Rest;
-        if (_upgradeView is not null) _upgradeView.Visible = tab == ForgeTab.Upgrade;
-        if (_enchantView is not null) _enchantView.Visible = tab == ForgeTab.Enchant;
-
-        if (_restTabBtn is not null) AstralUiKit.ApplySegmentedState(_restTabBtn, tab == ForgeTab.Rest, AstralPalette.AccentBrass);
-        if (_upgradeTabBtn is not null) AstralUiKit.ApplySegmentedState(_upgradeTabBtn, tab == ForgeTab.Upgrade, AstralPalette.AccentBrass);
-        if (_enchantTabBtn is not null) AstralUiKit.ApplySegmentedState(_enchantTabBtn, tab == ForgeTab.Enchant, AstralPalette.AccentBrass);
-    }
-
     private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
         if (_hpStatusLabel is not null)
         {
-            bool lowHp = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f;
-            Color hpColor = lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen;
+            Color hpColor = HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp);
             _hpStatusLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpStatusLabel.AddThemeColorOverride("font_color", hpColor);
         }
@@ -481,7 +434,7 @@ public sealed partial class ForgeCampView : Control
         // 2. Upgrade Tab
         if (_upgradeGrid is not null && _upgradeEmptyLabel is not null)
         {
-            ClearChildren(_upgradeGrid);
+            NodeChildren.Clear(_upgradeGrid);
             _upgradeCardPanels.Clear();
             _upgradeCardSelectBtns.Clear();
 
@@ -658,8 +611,8 @@ public sealed partial class ForgeCampView : Control
             return;
         }
 
-        ClearChildren(_enchantCardsList);
-        ClearChildren(_enchantmentsList);
+        NodeChildren.Clear(_enchantCardsList);
+        NodeChildren.Clear(_enchantmentsList);
         _enchantCardPanels.Clear();
         _enchantCardSelectBtns.Clear();
         _enchantmentPanels.Clear();
@@ -720,10 +673,9 @@ public sealed partial class ForgeCampView : Control
         hdrRow.AddThemeConstantOverride("separation", 6);
         textCol.AddChild(hdrRow);
 
-        string costStr = CardCostText.For(card.Cost);
         var nameLbl = new Label
         {
-            Text = $"[{costStr}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel)}",
+            Text = CostedCardNameText.For(card),
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
@@ -872,38 +824,6 @@ public sealed partial class ForgeCampView : Control
         }
     }
 
-    private static PanelContainer WrapTelemetryTray(string eyebrow, string initialValue, out Label valueLabel, Color valueColor)
-    {
-        var box = new PanelContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
-        box.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2));
-
-        var margin = new MarginContainer();
-        margin.AddThemeConstantOverride("margin_left", 14);
-        margin.AddThemeConstantOverride("margin_right", 14);
-        margin.AddThemeConstantOverride("margin_top", 6);
-        margin.AddThemeConstantOverride("margin_bottom", 6);
-        box.AddChild(margin);
-
-        margin.AddChild(AstralUiKit.CreateTelemetryCell(eyebrow, initialValue, out valueLabel, valueColor, 16));
-        return box;
-    }
-
-    private static StyleBoxFlat CreateHeaderBarStyle()
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = AstralPalette.SurfaceElevated,
-            BorderColor = AstralPalette.Hairline,
-            BorderWidthBottom = 1,
-            ContentMarginLeft = 24f,
-            ContentMarginRight = 24f,
-            ContentMarginTop = 14f,
-            ContentMarginBottom = 14f,
-            AntiAliasing = true,
-            AntiAliasingSize = 1.0f
-        };
-    }
-
     private static void AddFramedCardPortraitIfAvailable(
         Node parent,
         CardDefId cardDefId,
@@ -922,67 +842,17 @@ public sealed partial class ForgeCampView : Control
             return;
         }
 
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = expandHorizontal ? new Vector2(0f, size) : new Vector2(size, size),
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        frame.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2));
-
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 4);
-        margin.AddThemeConstantOverride("margin_right", 4);
-        margin.AddThemeConstantOverride("margin_top", 4);
-        margin.AddThemeConstantOverride("margin_bottom", 4);
-        frame.AddChild(margin);
-
-        var rect = new TextureRect
-        {
-            Texture = tex,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        margin.AddChild(rect);
-        parent.AddChild(frame);
+        parent.AddChild(FramedPortrait.Create(
+            tex,
+            expandHorizontal ? new Vector2(0f, size) : new Vector2(size, size),
+            SizeFlags.Fill,
+            SizeFlags.ShrinkCenter));
     }
 
     private static void ApplySelectionButtonVisual(Button btn, bool selected)
     {
         btn.Text = selected ? "SELECTED ✓" : "SELECT";
         btn.AddThemeColorOverride("font_color", selected ? AstralPalette.AccentBrass : AstralPalette.TextPrimary);
-    }
-
-    private static Button CreateTabButton(string text, string tooltip)
-    {
-        var btn = new Button
-        {
-            Text = text,
-            TooltipText = tooltip,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            CustomMinimumSize = new Vector2(0f, 42f),
-            FocusMode = FocusModeEnum.None,
-            MouseDefaultCursorShape = CursorShape.PointingHand
-        };
-        btn.AddThemeFontSizeOverride("font_size", 12);
-        Font? font = ArtRegistry.MonoBoldFont ?? ArtRegistry.DisplayFont;
-        if (font is not null)
-        {
-            btn.AddThemeFontOverride("font", new FontVariation { BaseFont = font, SpacingGlyph = 1 });
-        }
-
-        AstralUiKit.ApplySegmentedState(btn, false, AstralPalette.AccentBrass);
-        return btn;
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

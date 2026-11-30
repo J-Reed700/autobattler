@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -399,7 +400,7 @@ public sealed partial class RunEndScreen : Control
         }
 
         _currentBackdropKey = resolvedKey;
-        ClearChildren(_backdropHost);
+        NodeChildren.Clear(_backdropHost);
         _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.84f));
     }
 
@@ -456,7 +457,7 @@ public sealed partial class RunEndScreen : Control
 
         if (_headerDividerHost is not null)
         {
-            ClearChildren(_headerDividerHost);
+            NodeChildren.Clear(_headerDividerHost);
             _headerDividerHost.AddChild(AstralUiKit.CreateFiligreeDivider(outcomeAccent, 0.55f));
         }
 
@@ -467,9 +468,7 @@ public sealed partial class RunEndScreen : Control
             _commanderPortrait.Texture = portrait;
             _commanderPortrait.Visible = portrait is not null;
             _commanderInitialLabel.Visible = portrait is null;
-            _commanderInitialLabel.Text = snapshot.Commander.Definition.Name.Length > 0
-                ? snapshot.Commander.Definition.Name[0].ToString()
-                : "?";
+            _commanderInitialLabel.Text = NameInitialText.For(snapshot.Commander.Definition.Name);
         }
 
         if (_commanderNameLabel is not null)
@@ -486,7 +485,7 @@ public sealed partial class RunEndScreen : Control
 
         if (_statsGrid is not null)
         {
-            ClearChildren(_statsGrid);
+            NodeChildren.Clear(_statsGrid);
             int floorsCleared = ((Math.Max(1, snapshot.Progress.ActNumber) - 1) * snapshot.Map.TotalFloors) + snapshot.Map.Route.VisitedNodeIds.Count;
 
             AddStatTray(_statsGrid, "ACT REACHED", $"{snapshot.Progress.ActNumber} / {snapshot.Progress.TotalActs}", outcomeAccent);
@@ -507,7 +506,7 @@ public sealed partial class RunEndScreen : Control
 
         if (_relicsRow is not null)
         {
-            ClearChildren(_relicsRow);
+            NodeChildren.Clear(_relicsRow);
             if (snapshot.Inventory.Relics.Count == 0)
             {
                 var emptyTray = new PanelContainer
@@ -650,7 +649,7 @@ public sealed partial class RunEndScreen : Control
 
     private static PanelContainer BuildRelicCard(RelicDefinition relic)
     {
-        Color rarityColor = ForRelicRarity(relic.Rarity);
+        Color rarityColor = RelicRarityColor.For(relic.Rarity);
 
         var card = new PanelContainer
         {
@@ -714,24 +713,6 @@ public sealed partial class RunEndScreen : Control
         col.AddChild(descRich);
 
         return card;
-    }
-
-    private static Color ForRelicRarity(RelicRarity rarity) => rarity switch
-    {
-        RelicRarity.Starter => AstralPalette.TextDim,
-        RelicRarity.Common => AstralPalette.TextSecondary,
-        RelicRarity.Rare => AstralPalette.PlayerAccent,
-        RelicRarity.Boss => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
-    };
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

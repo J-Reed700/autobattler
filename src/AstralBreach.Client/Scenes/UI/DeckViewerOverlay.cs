@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -375,7 +376,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         if (_summaryStrip is not null)
         {
-            ClearChildren(_summaryStrip);
+            NodeChildren.Clear(_summaryStrip);
             AddSummaryCell(_summaryStrip, "DECK", snapshot.Inventory.Deck.Count.ToString(), AstralPalette.TextPrimary);
             _summaryStrip.AddChild(AstralUiKit.CreateVerticalRule(24f));
             AddSummaryCell(_summaryStrip, "UNITS", unitCount.ToString(), AstralPalette.TextSecondary);
@@ -425,7 +426,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_contentHost);
+        NodeChildren.Clear(_contentHost);
 
         switch (_activeTab)
         {
@@ -456,7 +457,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_filterBar);
+        NodeChildren.Clear(_filterBar);
         bool showFilters = _activeTab == ManifestTab.Deck;
         _filterBar.Visible = showFilters;
         if (!showFilters)
@@ -491,7 +492,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_armedItemBarContent);
+        NodeChildren.Clear(_armedItemBarContent);
 
         if (!_selectedStashItem.HasValue)
         {
@@ -755,7 +756,7 @@ public sealed partial class DeckViewerOverlay : Control
         {
             var initialLbl = new Label
             {
-                Text = snapshot.Commander.Definition.Name.Length > 0 ? snapshot.Commander.Definition.Name[0].ToString() : "?",
+                Text = NameInitialText.For(snapshot.Commander.Definition.Name),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -828,9 +829,9 @@ public sealed partial class DeckViewerOverlay : Control
         RunSnapshot snapshot,
         IContentCatalog catalog)
     {
-        ItemDefinition? item = catalog.Items.TryGetValue(itemId, out ItemDefinition? found) ? found : null;
-        string name = item?.Name ?? itemId.Value;
-        ItemRarity rarity = item?.Rarity ?? ItemRarity.Common;
+        ItemDefinition item = catalog.GetItem(itemId);
+        string name = item.Name;
+        ItemRarity rarity = item.Rarity;
         Color rarityColor = AstralUiKit.ForItemRarity(rarity);
         bool isSelected = _selectedStashItem == itemId && _selectedStashIndex == index;
 
@@ -905,12 +906,12 @@ public sealed partial class DeckViewerOverlay : Control
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
         descRich.SetGlossaryText(
-            item?.Description ?? "Cybernetic combat module.",
+            item.Description,
             fontSize: 12,
             baseColor: AstralPalette.TextSecondary);
         col.AddChild(descRich);
 
-        string statSummary = BuildItemStatSummary(item);
+        string statSummary = ItemStatSummaryText.For(item);
         if (!string.IsNullOrEmpty(statSummary))
         {
             var statsLbl = new Label
@@ -1302,7 +1303,7 @@ public sealed partial class DeckViewerOverlay : Control
 
     private static PanelContainer BuildRelicCard(RelicDefinition relic)
     {
-        Color rarityColor = ForRelicRarity(relic.Rarity);
+        Color rarityColor = RelicRarityColor.For(relic.Rarity);
 
         var panel = new PanelContainer
         {
@@ -1442,34 +1443,6 @@ public sealed partial class DeckViewerOverlay : Control
         strip.AddChild(cell);
     }
 
-    private static string BuildItemStatSummary(ItemDefinition? item)
-    {
-        if (item is null)
-        {
-            return string.Empty;
-        }
-
-        var parts = new List<string>();
-        if (item.BonusMaxHp != 0) parts.Add($"+{item.BonusMaxHp} HP");
-        if (item.BonusAttack != 0) parts.Add($"+{item.BonusAttack} ATK");
-        if (item.BonusFlux != 0) parts.Add($"+{item.BonusFlux} FLX");
-        if (item.BonusArmor != 0) parts.Add($"+{item.BonusArmor} ARM");
-        if (item.StartingShield != 0) parts.Add($"+{item.StartingShield} SHD");
-        if (item.BonusHaste > 0.0) parts.Add($"+{item.BonusHaste:0.##} HST");
-        if (item.BonusCritChance > 0.0) parts.Add($"+{item.BonusCritChance * 100:0}% CRIT");
-        if (item.BonusLeech > 0.0) parts.Add($"+{item.BonusLeech * 100:0}% LCH");
-        return string.Join(" · ", parts);
-    }
-
-    private static Color ForRelicRarity(RelicRarity rarity) => rarity switch
-    {
-        RelicRarity.Starter => AstralPalette.TextDim,
-        RelicRarity.Common => AstralPalette.TextSecondary,
-        RelicRarity.Rare => AstralPalette.PlayerAccent,
-        RelicRarity.Boss => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
-    };
-
     private void ReconcileSelectedStashItem(RunSnapshot snapshot)
     {
         if (!_selectedStashItem.HasValue)
@@ -1513,15 +1486,6 @@ public sealed partial class DeckViewerOverlay : Control
         {
             _selectedStashItem = null;
             _selectedStashIndex = null;
-        }
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
         }
     }
 

@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -79,42 +80,10 @@ public sealed partial class VoidMarketView : Control
             scrimAlpha: 0.78f);
         AddChild(backdrop);
 
-        var outerMargin = new MarginContainer();
-        outerMargin.SetAnchorsPreset(LayoutPreset.FullRect);
-        outerMargin.AddThemeConstantOverride("margin_left", 40);
-        outerMargin.AddThemeConstantOverride("margin_right", 40);
-        outerMargin.AddThemeConstantOverride("margin_top", 24);
-        outerMargin.AddThemeConstantOverride("margin_bottom", 24);
-        AddChild(outerMargin);
-
-        var mainPanel = new PanelContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        mainPanel.AddThemeStyleboxOverride(
-            "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 16));
-        outerMargin.AddChild(mainPanel);
-
-        var shellCol = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
-        shellCol.AddThemeConstantOverride("separation", 0);
-        mainPanel.AddChild(shellCol);
-
-        shellCol.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, 2f));
-
-        // Matte Header Bar
-        var headerBar = new PanelContainer();
-        headerBar.AddThemeStyleboxOverride("panel", CreateHeaderBarStyle());
-        shellCol.AddChild(headerBar);
-
-        var headerRow = new HBoxContainer();
-        headerRow.AddThemeConstantOverride("separation", 16);
-        headerBar.AddChild(headerRow);
+        var panel = new HeaderedScreenPanel(horizontalMargin: 40, verticalMargin: 24);
+        AddChild(panel.Root);
+        VBoxContainer shellCol = panel.Column;
+        HBoxContainer headerRow = panel.HeaderRow;
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 4);
@@ -143,24 +112,7 @@ public sealed partial class VoidMarketView : Control
         titleCol.AddChild(subtitleLbl);
 
         // Salvage Telemetry Cell
-        var salvageBox = new PanelContainer { SizeFlagsVertical = SizeFlags.ShrinkCenter };
-        salvageBox.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2));
-        headerRow.AddChild(salvageBox);
-
-        var salvageMargin = new MarginContainer();
-        salvageMargin.AddThemeConstantOverride("margin_left", 14);
-        salvageMargin.AddThemeConstantOverride("margin_right", 14);
-        salvageMargin.AddThemeConstantOverride("margin_top", 6);
-        salvageMargin.AddThemeConstantOverride("margin_bottom", 6);
-        salvageBox.AddChild(salvageMargin);
-
-        VBoxContainer salvageCell = AstralUiKit.CreateTelemetryCell(
-            "SALVAGE",
-            "0 ◈",
-            out _salvageLabel,
-            AstralPalette.AccentBrass,
-            valueFontSize: 20);
-        salvageMargin.AddChild(salvageCell);
+        headerRow.AddChild(TelemetryTray.Create("SALVAGE", "0 ◈", out _salvageLabel, AstralPalette.AccentBrass, valueFontSize: 20));
 
         headerRow.AddChild(AstralUiKit.CreateVerticalRule(34f));
 
@@ -360,7 +312,7 @@ public sealed partial class VoidMarketView : Control
 
         if (_cardsGrid is not null)
         {
-            ClearChildren(_cardsGrid);
+            NodeChildren.Clear(_cardsGrid);
             if (shop is not null)
             {
                 foreach (ShopCardOfferSnapshot offer in shop.Cards)
@@ -372,7 +324,7 @@ public sealed partial class VoidMarketView : Control
 
         if (_itemsRow is not null)
         {
-            ClearChildren(_itemsRow);
+            NodeChildren.Clear(_itemsRow);
             if (shop?.Items is { Count: > 0 } itemOffers)
             {
                 foreach (ShopItemOfferSnapshot offer in itemOffers)
@@ -390,7 +342,7 @@ public sealed partial class VoidMarketView : Control
 
         if (_relicsRow is not null)
         {
-            ClearChildren(_relicsRow);
+            NodeChildren.Clear(_relicsRow);
             if (shop is not null)
             {
                 foreach (ShopRelicOfferSnapshot offer in shop.Relics)
@@ -495,7 +447,7 @@ public sealed partial class VoidMarketView : Control
             : null;
         if (portrait is not null)
         {
-            col.AddChild(BuildFramedPortrait(portrait, 64f));
+            col.AddChild(FramedPortrait.Create(portrait, new Vector2(0f, 64f), SizeFlags.Fill, SizeFlags.Fill));
         }
 
         var nameLbl = new Label
@@ -585,7 +537,7 @@ public sealed partial class VoidMarketView : Control
         string name = relic?.Name ?? offer.RelicDefId.Value;
         string desc = relic?.Description ?? string.Empty;
         RelicRarity rarity = relic?.Rarity ?? RelicRarity.Common;
-        Color rarityColor = ForRelicRarity(rarity);
+        Color rarityColor = RelicRarityColor.For(rarity);
 
         bool affordable = !offer.IsPurchased && salvage >= offer.Price;
 
@@ -708,34 +660,6 @@ public sealed partial class VoidMarketView : Control
         return footer;
     }
 
-    private static PanelContainer BuildFramedPortrait(Texture2D portrait, float height)
-    {
-        var frame = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(0f, height),
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        frame.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, 2));
-
-        var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
-        margin.AddThemeConstantOverride("margin_left", 4);
-        margin.AddThemeConstantOverride("margin_right", 4);
-        margin.AddThemeConstantOverride("margin_top", 4);
-        margin.AddThemeConstantOverride("margin_bottom", 4);
-        frame.AddChild(margin);
-
-        var texRect = new TextureRect
-        {
-            Texture = portrait,
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        margin.AddChild(texRect);
-
-        return frame;
-    }
-
     private static PanelContainer BuildFramedEmblem(string glyph, Color accent, float size)
     {
         var frame = new PanelContainer
@@ -792,31 +716,6 @@ public sealed partial class VoidMarketView : Control
         return col;
     }
 
-    private static StyleBoxFlat CreateHeaderBarStyle()
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = AstralPalette.SurfaceElevated,
-            BorderColor = AstralPalette.Hairline,
-            BorderWidthBottom = 1,
-            ContentMarginLeft = 24f,
-            ContentMarginRight = 24f,
-            ContentMarginTop = 14f,
-            ContentMarginBottom = 14f,
-            AntiAliasing = true,
-            AntiAliasingSize = 1.0f
-        };
-    }
-
-    private static Color ForRelicRarity(RelicRarity rarity) => rarity switch
-    {
-        RelicRarity.Starter => AstralPalette.TextDim,
-        RelicRarity.Common => AstralPalette.TextSecondary,
-        RelicRarity.Rare => AstralPalette.PlayerAccent,
-        RelicRarity.Boss => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
-    };
-
     private void PopulatePurgeDeckGrid(RunSnapshot snapshot, IContentCatalog catalog)
     {
         if (_purgeDeckGrid is null)
@@ -824,15 +723,14 @@ public sealed partial class VoidMarketView : Control
             return;
         }
 
-        ClearChildren(_purgeDeckGrid);
+        NodeChildren.Clear(_purgeDeckGrid);
 
         foreach (RunCardSnapshot card in snapshot.Inventory.Deck)
         {
             string enchLine = !string.IsNullOrEmpty(card.Enchantment?.Name) ? $"\n✦ {card.Enchantment.Name}" : "";
 
-            string costLabel = CardCostText.For(card.Cost);
             Button btn = AstralUiKit.CreateSecondaryButton(
-                $"[{costLabel}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel)}\n({card.Definition.CardType}){enchLine}",
+                $"{CostedCardNameText.For(card)}\n({card.Definition.CardType}){enchLine}",
                 minHeight: 70f,
                 fontSize: 12);
             btn.SizeFlagsHorizontal = SizeFlags.ExpandFill;
@@ -883,15 +781,6 @@ public sealed partial class VoidMarketView : Control
     {
         _purgePickerOpen = false;
         LeaveShopRequested?.Invoke();
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
