@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -11,11 +10,11 @@ namespace AstralBreach.Domain.Battle.Units;
 /// What the battle's rules do to one living unit besides damage and movement: shield, heal, mana, statuses and stat
 /// changes, each with the event that reports it. A dead or unknown unit is left alone.
 /// </summary>
-internal sealed class UnitEffects(BattleRoster roster, PlayerSynergies synergies, BattleTimeline timeline, IDomainEventBus bus)
+internal sealed class UnitEffects(BattleRoster roster, BattleSynergies synergies, BattleTimeline timeline, IDomainEventBus bus)
 {
     /// <summary>
-    /// Shields a living unit by <paramref name="rawAmount"/>, scaled by the player's Aegis synergy for a player unit,
-    /// and returns how much it gained.
+    /// Shields a living unit by <paramref name="rawAmount"/>, scaled by its own side's Aegis synergy, and returns how
+    /// much it gained.
     /// </summary>
     public int GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount)
     {
@@ -25,9 +24,7 @@ internal sealed class UnitEffects(BattleRoster roster, PlayerSynergies synergies
             return 0;
         }
 
-        int scaledAmount = target.Faction == Faction.Player
-            ? (int)Math.Round(rawAmount * TraitSynergyService.GetShieldMultiplier(synergies.Active))
-            : rawAmount;
+        int scaledAmount = (int)Math.Round(rawAmount * synergies.For(target.Faction).ShieldMultiplier);
 
         int added = target.AddShield(scaledAmount);
         if (added > 0)

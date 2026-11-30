@@ -74,6 +74,7 @@ internal sealed record TestContent : IContentDefinitions
     public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; init; }
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; init; } = new Dictionary<ItemDefId, ItemDefinition>();
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; init; } = new Dictionary<CosmeticDefId, HeroCosmeticDefinition>();
+    public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines { get; init; } = new Dictionary<DoctrineDefId, DoctrineDefinition>();
 
     private static Dictionary<TId, TDefinition> Replacing<TId, TDefinition>(
         IReadOnlyDictionary<TId, TDefinition> standIns, IEnumerable<TDefinition> definitions, Func<TDefinition, TId> idOf)

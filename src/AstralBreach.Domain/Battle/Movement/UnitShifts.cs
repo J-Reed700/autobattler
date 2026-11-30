@@ -9,12 +9,12 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Movement;
 
 /// <summary>
-/// Reports a unit shifted by an ability or an effect rather than by its own move, and gives a player unit the Kinetic
-/// synergy's shield and attack for it, a few times each pulse.
+/// Reports a unit shifted by an ability or an effect rather than by its own move, and gives the unit its own side's
+/// Kinetic synergy shield and attack for it, a few times each pulse.
 /// </summary>
 internal sealed class UnitShifts(
     BattleRoster roster,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     UnitEffects effects,
     BattleTimeline timeline,
     IDomainEventBus bus) : IPulseAllowance
@@ -40,13 +40,14 @@ internal sealed class UnitShifts(
     private void GrantKineticBonus(UnitId unitId)
     {
         Unit? unit = roster.FindLiving(unitId);
-        if (unit is null || unit.Faction != Faction.Player)
+        if (unit is null)
         {
             return;
         }
 
-        int shield = TraitSynergyService.GetKineticShiftShield(synergies.Active);
-        int attack = TraitSynergyService.GetKineticShiftAttack(synergies.Active);
+        TraitSynergies kinetic = synergies.For(unit.Faction);
+        int shield = kinetic.KineticShiftShield;
+        int attack = kinetic.KineticShiftAttack;
         if (shield <= 0 && attack <= 0)
         {
             return;

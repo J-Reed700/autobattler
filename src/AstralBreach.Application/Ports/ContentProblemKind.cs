@@ -74,5 +74,29 @@ public enum ContentProblemKind
     /// A number in an entry, other than an effect field, lies outside the range the rules that use it allow, such as
     /// an encounter in an act no run is played in; the value is the number as stated.
     /// </summary>
-    ValueOutOfRange = 18
+    ValueOutOfRange = 18,
+
+    /// <summary>
+    /// A doctrine names a trigger that is not a doctrine trigger, whose priority is not <c>Doctrine</c>; the value is
+    /// the trigger's ID.
+    /// </summary>
+    NotADoctrineTrigger = 19,
+
+    /// <summary>
+    /// A card, item, enchantment, relic or unit names a doctrine trigger, which only an encounter's doctrine bearer
+    /// may carry, so the player could be offered it; the value is the trigger's ID.
+    /// </summary>
+    DoctrineTriggerOffered = 20,
+
+    /// <summary>An encounter names a doctrine but marks no spawn its bearer; the value is the doctrine's ID.</summary>
+    MissingDoctrineBearer = 21,
+
+    /// <summary>
+    /// An encounter marks a second spawn its doctrine's bearer, where one carries the doctrine; the value names the
+    /// first bearer's spawn, e.g. <c>Spawns[2]</c>.
+    /// </summary>
+    DuplicateDoctrineBearer = 22,
+
+    /// <summary>An encounter that names no doctrine marks a spawn its bearer; the value is empty.</summary>
+    BearerWithoutDoctrine = 23
 }

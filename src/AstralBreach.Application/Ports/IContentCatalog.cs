@@ -18,4 +18,5 @@ public interface IContentCatalog : IContentDefinitions
     AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id);
     ItemDefinition GetItem(ItemDefId id);
     HeroCosmeticDefinition GetCosmetic(CosmeticDefId id);
+    DoctrineDefinition GetDoctrine(DoctrineDefId id);
 }

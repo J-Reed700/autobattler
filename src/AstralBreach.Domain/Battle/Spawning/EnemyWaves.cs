@@ -6,19 +6,27 @@ namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
 /// The encounter's enemies: those on the board when the battle opens, and the waves still to come, each due at its
-/// pulse. A deep breach brings the later waves sooner.
+/// pulse. A deep breach brings the later waves sooner. The doctrine's bearer arrives with its triggers.
 /// </summary>
 internal sealed class EnemyWaves
 {
     private readonly IReadOnlyList<EnemySpawnSpec> _spawns;
+    private readonly EncounterDoctrine _doctrine;
     private readonly UnitCatalog _units;
     private readonly BattleRoster _roster;
     private readonly UnitSpawner _spawner;
     private readonly List<EnemySpawnSpec> _pending;
 
-    public EnemyWaves(IReadOnlyList<EnemySpawnSpec> spawns, BreachDepthModifiers depth, UnitCatalog units, BattleRoster roster, UnitSpawner spawner)
+    public EnemyWaves(
+        IReadOnlyList<EnemySpawnSpec> spawns,
+        BreachDepthModifiers depth,
+        EncounterDoctrine doctrine,
+        UnitCatalog units,
+        BattleRoster roster,
+        UnitSpawner spawner)
     {
         _spawns = spawns;
+        _doctrine = doctrine;
         _units = units;
         _roster = roster;
         _spawner = spawner;
@@ -39,6 +47,8 @@ internal sealed class EnemyWaves
 
     public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, 1, TotalWaves);
 
+    public UnitId? DoctrineBearerId => _doctrine.BearerId;
+
     /// <summary>
     /// Places the enemies of the first pulse. One whose hex is taken stands on the nearest open hex; when the board
     /// is full it is offered its own hex, which is refused, so it never arrives, though its unit id is spent.
@@ -47,10 +57,8 @@ internal sealed class EnemyWaves
     {
         foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !IsReinforcement(spawn)))
         {
-            UnitDefinition definition = _units.Get(spawn.UnitDefId);
             HexCoord hex = HexCoord.FromOffset(spawn.Col, spawn.Row);
-            HexCoord at = _roster.Grid.IsOccupied(hex) ? _roster.Grid.FindNearestOpenHex(hex) ?? hex : hex;
-            _spawner.TrySpawn(UnitArrival.Fresh(definition, Faction.Enemy, at));
+            Spawn(spawn, _roster.Grid.IsOccupied(hex) ? _roster.Grid.FindNearestOpenHex(hex) ?? hex : hex);
         }
     }
 
@@ -69,15 +77,17 @@ internal sealed class EnemyWaves
             }
 
             _pending.RemoveAt(i);
-            UnitDefinition definition = _units.Get(spawn.UnitDefId);
             HexCoord preferred = HexCoord.FromOffset(spawn.Col, spawn.Row);
             HexCoord? hex = _roster.Grid.IsOccupied(preferred) ? _roster.Grid.FindNearestOpenHex(preferred) : preferred;
             if (hex.HasValue)
             {
-                _spawner.TrySpawn(UnitArrival.Fresh(definition, Faction.Enemy, hex.Value));
+                Spawn(spawn, hex.Value);
             }
         }
     }
+
+    private void Spawn(EnemySpawnSpec spawn, HexCoord at) =>
+        _doctrine.Arrived(spawn, _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), at)));
 
     private static bool IsReinforcement(EnemySpawnSpec spawn) => spawn.SpawnPulse > 1;
 

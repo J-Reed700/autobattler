@@ -5,7 +5,7 @@ namespace AstralBreach.Domain.Battle.Units;
 
 /// <summary>
 /// A unit about to enter the battle: what it is, whose side it fights for and where it stands, the card it was played
-/// from, and the HP and Max HP it arrives with when they are not its definition's.
+/// from, the HP and Max HP it arrives with when they are not its definition's, and the doctrine triggers it bears.
 /// </summary>
 internal sealed record UnitArrival(
     UnitDefinition Definition,
@@ -15,6 +15,9 @@ internal sealed record UnitArrival(
     int? StartingHp,
     int? MaxHpOverride)
 {
+    /// <summary>The triggers of the encounter's doctrine, which only its bearer arrives with.</summary>
+    public IReadOnlyList<TriggerDefinition> DoctrineTriggers { get; init; } = [];
+
     /// <summary>A unit that enters at full health from no card: an enemy, a summon or a construct.</summary>
     public static UnitArrival Fresh(UnitDefinition definition, Faction faction, HexCoord position) =>
         new(definition, faction, position, SourceCardId: null, StartingHp: null, MaxHpOverride: null);

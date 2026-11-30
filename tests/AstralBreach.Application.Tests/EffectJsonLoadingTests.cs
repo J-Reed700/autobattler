@@ -67,6 +67,7 @@ public sealed class EffectJsonLoadingTests
 
         Assert.Equal("cards.json", sources[nameof(IContentCatalog.Cards)]);
         Assert.Equal("events.json", sources[nameof(IContentCatalog.AnomalyEvents)]);
-        Assert.Equal(10, sources.Count);
+        Assert.Equal("doctrines.json", sources[nameof(IContentCatalog.Doctrines)]);
+        Assert.Equal(11, sources.Count);
     }
 }

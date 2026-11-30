@@ -41,8 +41,8 @@ internal sealed class MiniCombatContext : IBattleCombatContext
     /// <summary>Runs after each hit lands, given the unit hit.</summary>
     public Action<Unit>? OnDamage { get; set; }
 
-    /// <summary>A plain unit with 100 health, 10 attack and 10 flux.</summary>
-    public Unit AddUnit(int id, Faction faction, HexCoord pos, int maxMana = 100)
+    /// <summary>A plain unit with 10 attack and 10 flux, and 100 health unless <paramref name="maxHp"/> says otherwise.</summary>
+    public Unit AddUnit(int id, Faction faction, HexCoord pos, int maxMana = 100, int maxHp = 100)
     {
         var def = new UnitDefinition(
             new UnitDefId($"u_{id}"),
@@ -50,7 +50,7 @@ internal sealed class MiniCombatContext : IBattleCombatContext
             UnitClass.Champion,
             MovementArchetype.Vanguard,
             TargetingPriority.Nearest,
-            new UnitStats(100, 10, 10, 1.0, 0, maxMana, 0, 0, 1.5, 0, 3, 10),
+            new UnitStats(maxHp, 10, 10, 1.0, 0, maxMana, 0, 0, 1.5, 0, 3, 10),
             Reforming: false, InnateTriggers: []);
 
         var unit = new Unit(new UnitId(id), def, faction);

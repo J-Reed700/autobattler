@@ -22,6 +22,7 @@ internal static class ContentFiles
     public const string Events = "events.json";
     public const string Items = "items.json";
     public const string Cosmetics = "cosmetics.json";
+    public const string Doctrines = "doctrines.json";
 
     /// <summary>Each file by the <see cref="IContentDefinitions"/> section it fills.</summary>
     public static readonly FrozenDictionary<string, string> BySection = new Dictionary<string, string>
@@ -35,7 +36,8 @@ internal static class ContentFiles
         [nameof(IContentDefinitions.Enchantments)] = Enchantments,
         [nameof(IContentDefinitions.AnomalyEvents)] = Events,
         [nameof(IContentDefinitions.Items)] = Items,
-        [nameof(IContentDefinitions.Cosmetics)] = Cosmetics
+        [nameof(IContentDefinitions.Cosmetics)] = Cosmetics,
+        [nameof(IContentDefinitions.Doctrines)] = Doctrines
     }.ToFrozenDictionary(StringComparer.Ordinal);
 
     // Keys match only as the files spell them, in camelCase, so a key in another case is unknown rather than read as

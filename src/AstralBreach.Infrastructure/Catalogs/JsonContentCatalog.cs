@@ -25,6 +25,7 @@ public sealed class JsonContentCatalog : IContentCatalog
     public required IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; init; }
     public required IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; init; }
     public required IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics { get; init; }
+    public required IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines { get; init; }
 
     public UnitDefinition GetUnit(UnitDefId id) =>
         Units.TryGetValue(id, out UnitDefinition? def) ? def : throw new KeyNotFoundException($"Unknown unit '{id}'.");
@@ -56,6 +57,9 @@ public sealed class JsonContentCatalog : IContentCatalog
     public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) =>
         Cosmetics.TryGetValue(id, out HeroCosmeticDefinition? def) ? def : throw new KeyNotFoundException($"Unknown cosmetic '{id}'.");
 
+    public DoctrineDefinition GetDoctrine(DoctrineDefId id) =>
+        Doctrines.TryGetValue(id, out DoctrineDefinition? def) ? def : throw new KeyNotFoundException($"Unknown doctrine '{id}'.");
+
     /// <summary>
     /// Loads every content file. A defect in a file's entries comes back as a problem with the catalog, for the
     /// content validator; only a file, or an entry in it, that cannot be read at all stops the load.
@@ -84,7 +88,8 @@ public sealed class JsonContentCatalog : IContentCatalog
             Enchantments = EnchantmentMapper.Map(load),
             AnomalyEvents = AnomalyEventMapper.Map(load),
             Items = ItemMapper.Map(load),
-            Cosmetics = CosmeticMapper.Map(load)
+            Cosmetics = CosmeticMapper.Map(load),
+            Doctrines = DoctrineMapper.Map(load, augments)
         };
         return new LoadedContent<JsonContentCatalog>(catalog, load.Problems, ContentFiles.BySection);
     }

@@ -15,7 +15,8 @@ namespace AstralBreach.Domain.Battle.Polarity;
 internal sealed class PolarityTide(
     RelicPassives relics,
     BattleRoster roster,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
+    FoeReaches reaches,
     UnitEffects effects,
     BattleTimeline timeline,
     IDomainEventBus bus)
@@ -34,44 +35,41 @@ internal sealed class PolarityTide(
 
     /// <summary>
     /// Turns the polarity. The player gains <paramref name="bonusConduit"/> and their relics' and Eclipse synergy's
-    /// Conduit; then the Eclipse synergy shields the player's units as the tide turns Umbral, or burns the enemy's as
-    /// it turns Solar, in the name of <paramref name="commanderId"/>.
+    /// Conduit; then each side's Eclipse synergy shields its units as the tide turns Umbral, or burns the foes it
+    /// reaches as it turns Solar: the player's in the name of <paramref name="commanderId"/>, the enemy's in its
+    /// leader's.
     /// </summary>
     public void Shift(int bonusConduit, UnitId commanderId)
     {
-        AddConduit(Math.Max(0, bonusConduit) + relics.ConduitOnPolarityShift + TraitSynergyService.GetEclipseShiftConduit(synergies.Active));
-        switch (Polarity)
+        AddConduit(Math.Max(0, bonusConduit) + relics.ConduitOnPolarityShift + synergies.For(Faction.Player).EclipseShiftConduit);
+        Polarity = Polarity switch
         {
-            case BattlePolarity.Solar:
-                Polarity = BattlePolarity.Umbral;
-                ShieldAllies(commanderId);
-                break;
-            case BattlePolarity.Umbral:
-                Polarity = BattlePolarity.Solar;
-                BurnEnemies(commanderId);
-                break;
-            default:
-                throw new InvalidOperationException($"The battle's polarity {Polarity} is neither Solar nor Umbral.");
-        }
+            BattlePolarity.Solar => BattlePolarity.Umbral,
+            BattlePolarity.Umbral => BattlePolarity.Solar,
+            _ => throw new InvalidOperationException($"The battle's polarity {Polarity} is neither Solar nor Umbral."),
+        };
 
+        TurnTide(Faction.Player, commanderId);
+        TurnTide(Faction.Enemy, roster.EnemyLeader()?.Id);
         bus.Publish(new PolarityShiftedEvent(timeline.CurrentTick, Polarity, Conduit));
     }
 
-    private void ShieldAllies(UnitId commanderId)
+    private void TurnTide(Faction side, UnitId? sourceId)
     {
-        int shield = TraitSynergyService.GetEclipseTier2UmbralShield(synergies.Active);
-        foreach (Unit ally in roster.GetAlive(Faction.Player).OrderBy(unit => unit.Id))
+        TraitSynergies eclipse = synergies.For(side);
+        if (Polarity == BattlePolarity.Umbral)
         {
-            effects.GrantShield(commanderId, ally.Id, shield);
-        }
-    }
+            foreach (Unit ally in roster.GetAlive(side))
+            {
+                effects.GrantShield(sourceId, ally.Id, eclipse.EclipseUmbralShield);
+            }
 
-    private void BurnEnemies(UnitId commanderId)
-    {
-        int burn = TraitSynergyService.GetEclipseTier2SolarBurn(synergies.Active);
-        foreach (Unit enemy in roster.GetAlive(Faction.Enemy).OrderBy(unit => unit.Id))
+            return;
+        }
+
+        foreach (Unit foe in reaches.Of(side, eclipse.SolarBurnReach))
         {
-            effects.ApplyStatus(commanderId, enemy.Id, StatusType.PlasmaBurn, burn);
+            effects.ApplyStatus(sourceId, foe.Id, StatusType.PlasmaBurn, eclipse.EclipseSolarBurn);
         }
     }
 }

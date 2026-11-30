@@ -55,15 +55,48 @@ public sealed class TraitBonusTextTests
     [InlineData(UnitTrait.Kinetic, 1, "+6 Shield & +1 ATK on Shift")]
     [InlineData(UnitTrait.Kinetic, 2, "+12 Shield & +2 ATK on Shift, +50% Collision DMG")]
     [InlineData(UnitTrait.Kinetic, 3, "+12 Shield & +2 ATK on Shift, +50% Collision DMG")]
-    public void EachTraitDescribesItsBonusAtEachTier(UnitTrait trait, int tier, string expected) =>
-        Assert.Equal(expected, TraitSynergyService.DescribeTraitBonus(trait, tier));
+    public void EachPlayerTraitDescribesItsBonusAtEachTier(UnitTrait trait, int tier, string expected) =>
+        Assert.Equal(expected, TraitSynergyService.DescribeTraitBonus(Faction.Player, trait, tier));
 
-    [Fact]
-    public void EveryTraitHasBonusText()
+    [Theory]
+    [InlineData(UnitTrait.Aegis, 0, "(2) +20% Shield  (4) +40% & +8 Pulse Shield")]
+    [InlineData(UnitTrait.Aegis, 1, "+20% Allied Shielding")]
+    [InlineData(UnitTrait.Aegis, 2, "+40% Shielding & +8 Team Shield/Pulse")]
+    [InlineData(UnitTrait.Flux, 0, "(2) +25% Mana/+12% Flux  (4) +50%/+25%")]
+    [InlineData(UnitTrait.Flux, 1, "+25% Mana Regen & +12% Flux Power")]
+    [InlineData(UnitTrait.Flux, 2, "+50% Mana Regen & +25% Flux Power")]
+    [InlineData(UnitTrait.Swarm, 0, "(2) +3 ATK & 1 Mite  (4) +6 ATK & 2 Mites")]
+    [InlineData(UnitTrait.Swarm, 1, "+3 Swarm ATK & 1 Mite Respawns/Pulse")]
+    [InlineData(UnitTrait.Swarm, 2, "+6 Swarm ATK & 2 Mite Respawns/Pulse")]
+    [InlineData(UnitTrait.Blight, 0, "(2) 3 Flux/stack DoT  (4) 5 Flux/stack DoT")]
+    [InlineData(UnitTrait.Blight, 1, "Blight burns 3 Flux/stack/s (decays 1/s)")]
+    [InlineData(UnitTrait.Blight, 2, "Blight burns 5 Flux/stack/s (decays 1/s)")]
+    [InlineData(UnitTrait.Chrono, 0, "(2) +12% Haste  (4) +24% Haste & 1 Stasis")]
+    [InlineData(UnitTrait.Chrono, 1, "+12% Team Haste")]
+    [InlineData(UnitTrait.Chrono, 2, "+24% Team Haste & 1 Frontline Stasis/Pulse")]
+    [InlineData(UnitTrait.Reaper, 0, "(2) +15% Crit/+20% DMG  (4) +30%/+35%")]
+    [InlineData(UnitTrait.Reaper, 1, "+15% Crit Chance & +20% Crit Damage")]
+    [InlineData(UnitTrait.Reaper, 2, "+30% Crit Chance & +35% Crit Damage")]
+    [InlineData(UnitTrait.Forge, 0, "(2) +5 Forge Unit Shield  (4) +8 Shield & +12% ATK/Flux")]
+    [InlineData(UnitTrait.Forge, 1, "+5 Shield/Pulse on Forge Units")]
+    [InlineData(UnitTrait.Forge, 2, "+8 Shield/Pulse on Forge Units & +12% ATK/Flux")]
+    [InlineData(UnitTrait.Eclipse, 0, "(2) +1 Burn / +6 Shield  (4) +2 Burn / +12 Shield")]
+    [InlineData(UnitTrait.Eclipse, 1, "+1 Solar Burn / +6 Umbral Shield on Shift")]
+    [InlineData(UnitTrait.Eclipse, 2, "+2 Solar Burn / +12 Umbral Shield on Shift")]
+    [InlineData(UnitTrait.Kinetic, 0, "(2) +5 Shield/+1 ATK on Shift  (4) +10/+2 & +30% Collision DMG")]
+    [InlineData(UnitTrait.Kinetic, 1, "+5 Shield & +1 ATK on Shift")]
+    [InlineData(UnitTrait.Kinetic, 2, "+10 Shield & +2 ATK on Shift, +30% Collision DMG")]
+    public void EachEnemyTraitDescribesItsOwnBonusAtEachTier(UnitTrait trait, int tier, string expected) =>
+        Assert.Equal(expected, TraitSynergyService.DescribeTraitBonus(Faction.Enemy, trait, tier));
+
+    [Theory]
+    [InlineData(Faction.Player)]
+    [InlineData(Faction.Enemy)]
+    public void EveryTraitHasBonusText(Faction side)
     {
         foreach (UnitTrait trait in Enum.GetValues<UnitTrait>())
         {
-            Assert.NotEmpty(TraitSynergyService.DescribeTraitBonus(trait, 0));
+            Assert.NotEmpty(TraitSynergyService.DescribeTraitBonus(side, trait, 0));
         }
     }
 
@@ -73,7 +106,7 @@ public sealed class TraitBonusTextTests
         const UnitTrait notATrait = (UnitTrait)99;
 
         ArgumentOutOfRangeException thrown =
-            Assert.Throws<ArgumentOutOfRangeException>(() => TraitSynergyService.DescribeTraitBonus(notATrait, 1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => TraitSynergyService.DescribeTraitBonus(Faction.Player, notATrait, 1));
 
         Assert.Equal(notATrait, thrown.ActualValue);
     }

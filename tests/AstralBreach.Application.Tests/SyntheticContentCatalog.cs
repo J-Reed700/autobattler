@@ -20,6 +20,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     private readonly Dictionary<AnomalyEventDefId, AnomalyEventDefinition> _anomalyEvents = [];
     private readonly Dictionary<ItemDefId, ItemDefinition> _items = [];
     private readonly Dictionary<CosmeticDefId, HeroCosmeticDefinition> _cosmetics = [];
+    private readonly Dictionary<DoctrineDefId, DoctrineDefinition> _doctrines = [];
 
     public IReadOnlyDictionary<AugmentDefId, TriggerDefinition> Augments => _augments;
     public IReadOnlyDictionary<UnitDefId, UnitDefinition> Units => _units;
@@ -31,6 +32,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents => _anomalyEvents;
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items => _items;
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics => _cosmetics;
+    public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines => _doctrines;
 
     /// <summary>Copies every table of <paramref name="source"/> so a test can replace single entries.</summary>
     public static SyntheticContentCatalog CopyOf(IContentCatalog source)
@@ -46,6 +48,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
         Copy(source.AnomalyEvents, copy._anomalyEvents);
         Copy(source.Items, copy._items);
         Copy(source.Cosmetics, copy._cosmetics);
+        Copy(source.Doctrines, copy._doctrines);
         return copy;
     }
 
@@ -55,6 +58,10 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void Put(EncounterDefinition encounter) => _encounters[encounter.Id] = encounter;
     public void Put(RelicDefinition relic) => _relics[relic.Id] = relic;
     public void Put(CommanderDefinition commander) => _commanders[commander.Id] = commander;
+    public void Put(DoctrineDefinition doctrine) => _doctrines[doctrine.Id] = doctrine;
+    public void Put(UnitDefinition unit) => _units[unit.Id] = unit;
+    public void Put(ItemDefinition item) => _items[item.Id] = item;
+    public void Put(CardEnchantmentDefinition enchantment) => _enchantments[enchantment.Id] = enchantment;
 
     public void RetainCards(Func<CardDefinition, bool> keep) => Retain(_cards, keep);
     public void RetainRelics(Func<RelicDefinition, bool> keep) => Retain(_relics, keep);
@@ -72,6 +79,7 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public AnomalyEventDefinition GetAnomalyEvent(AnomalyEventDefId id) => _anomalyEvents[id];
     public ItemDefinition GetItem(ItemDefId id) => _items[id];
     public HeroCosmeticDefinition GetCosmetic(CosmeticDefId id) => _cosmetics[id];
+    public DoctrineDefinition GetDoctrine(DoctrineDefId id) => _doctrines[id];
 
     private static void Retain<TKey, TValue>(Dictionary<TKey, TValue> table, Func<TValue, bool> keep)
         where TKey : notnull

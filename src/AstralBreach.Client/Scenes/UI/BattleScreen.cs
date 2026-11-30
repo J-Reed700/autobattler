@@ -894,7 +894,7 @@ public sealed partial class BattleScreen : Control
             _encounterTierBadge.Visible = false;
         }
 
-        _encounterLabel.Text = snap.Encounter.Name;
+        DoctrineBadge.ShowEncounter(_encounterLabel, snap);
 
         bool hasSectorMod = snap.Encounter.SectorModifier != SectorModifier.None;
         bool hasThreatScale = snap.Encounter.EnemyHpBonusPercent > 0 || snap.Encounter.EnemyDamageBonusPercent > 0;
@@ -938,7 +938,7 @@ public sealed partial class BattleScreen : Control
             : $"DECK ({runSnap.Inventory.Deck.Count})";
 
         RebuildRelicStrip(runSnap.Inventory.Relics);
-        RebuildTraitTracker(snap.Battlefield.ActiveTraits);
+        EnemySynergyDrawer.Rebuild(snap.Battlefield, _traitListBox, RebuildTraitTracker);
 
         string phaseText = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
             ? $"BLITZ · W{snap.Flow.PulseNumber}"

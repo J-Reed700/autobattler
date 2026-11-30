@@ -11,15 +11,15 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
-/// Brings a unit into the battle: places it with the sector's stats, puts its innate triggers into play, settles it
-/// on its side, and reports its arrival.
+/// Brings a unit into the battle: places it with the sector's stats, puts its innate triggers and any doctrine triggers
+/// it bears into play, settles it on its side, and reports its arrival.
 /// </summary>
 internal sealed class UnitSpawner(
     BattleRoster roster,
     SectorSpawnScaling scaling,
     IBattleTriggers triggers,
     Repositioning repositioning,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
@@ -32,9 +32,9 @@ internal sealed class UnitSpawner(
             return null;
         }
 
-        foreach (TriggerDefinition innate in arrival.Definition.InnateTriggers)
+        foreach (TriggerDefinition carried in arrival.Definition.InnateTriggers.Concat(arrival.DoctrineTriggers))
         {
-            triggers.Register(innate, unit.Id, arrival.Faction);
+            triggers.Register(carried, unit.Id, arrival.Faction);
         }
 
         Settle(unit);
@@ -47,14 +47,16 @@ internal sealed class UnitSpawner(
         TrySpawn(new UnitArrival(commander.Definition, Faction.Player, start, SourceCardId: null, commander.StartingHp, commander.MaxHpOverride))
         ?? throw new InvalidOperationException("Failed to place Player Commander.");
 
-    /// <summary>A player unit may be repositioned and joins the synergy count; an enemy takes the sector's starting shield.</summary>
+    /// <summary>
+    /// A player unit may be repositioned; an enemy takes the sector's starting shield; either joins its side's synergy
+    /// count.
+    /// </summary>
     private void Settle(Unit unit)
     {
         switch (unit.Faction)
         {
             case Faction.Player:
                 repositioning.Track(unit);
-                synergies.Recount();
                 break;
             case Faction.Enemy:
                 unit.AddShield(scaling.EnemyStartingShield(unit));
@@ -62,5 +64,7 @@ internal sealed class UnitSpawner(
             default:
                 throw new InvalidOperationException($"Unit {unit.Id.Value} fights for {unit.Faction}, neither the player nor the enemy.");
         }
+
+        synergies.Recount(unit.Faction);
     }
 }

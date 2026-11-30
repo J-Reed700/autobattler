@@ -3,7 +3,7 @@ using static AstralBreach.Domain.Content.WholeFigureText;
 
 namespace AstralBreach.Domain.Combat.Traits;
 
-/// <summary>Blight: each Blight stack on an enemy burns Flux damage.</summary>
+/// <summary>Blight: each Blight stack on a foe burns Flux damage.</summary>
 internal sealed class BlightBonuses(TieredBonus<int> damagePerStack)
 {
     public TieredBonus<int> DamagePerStack { get; } = damagePerStack;

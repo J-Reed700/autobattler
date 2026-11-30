@@ -33,4 +33,15 @@ internal static class UnitQueries
             .OrderBy(unit => unit.CurrentHp + unit.Shield)
             .ThenBy(unit => unit.Id)
             .FirstOrDefault();
+
+    /// <summary>
+    /// The faction's living unit with the lowest share of its Max HP left, shield aside; equal shares go to the lower
+    /// ID. A share is a quotient of whole numbers, which division rounds exactly enough that equal shares compare equal
+    /// and unequal ones keep their order.
+    /// </summary>
+    public static Unit? LowestHealthRatio(IBattleCombatContext battle, Faction faction) =>
+        battle.GetAliveUnits(faction)
+            .OrderBy(unit => unit.CurrentHp / (double)unit.Stats.MaxHp)
+            .ThenBy(unit => unit.Id)
+            .FirstOrDefault();
 }

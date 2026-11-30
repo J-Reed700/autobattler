@@ -4453,5 +4453,162 @@
         "stars": 1
       }
     ]
+  },
+  {
+    "id": "doctrine_shield_wall_pulse",
+    "name": "Shield Wall",
+    "description": "At the start of each Clash Pulse, every ally gains 6 Shield plus 25% of the bearer's Flux.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.25
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_vengeance_protocol_fall",
+    "name": "Vengeance Protocol",
+    "description": "When an ally falls, every surviving ally gains 0.08 Haste for the rest of the battle.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_field_triage_cast",
+    "name": "Field Triage",
+    "description": "Whenever an ally casts an ability, the most hurt ally heals for 8 plus 50% of the bearer's Flux.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealthRatio",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_feedback_loop_hit",
+    "name": "Feedback Loop",
+    "description": "Whenever the bearer takes damage, it gains 6 Mana.",
+    "eventKind": "DamageDealt",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_eclipse_liturgy_shift",
+    "name": "Eclipse Liturgy",
+    "description": "Whenever the polarity shifts, the most hurt ally gains 20 Shield plus 100% of the bearer's Flux.",
+    "eventKind": "PolarityShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealthRatio",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_umbral_mark_attack",
+    "name": "Umbral Mark",
+    "description": "The bearer's attacks mark their target with 2 Rift Bleed.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
+      }
+    ]
   }
 ]

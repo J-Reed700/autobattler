@@ -150,7 +150,8 @@ internal static class WeaponVfxProfiles
         (WeaponVfxProfile.EnemyNeedle,
         [
             "rift_hound",
-            "horizon_wraith"
+            "horizon_wraith",
+            "enemy_swarm_mite"
         ]),
         (WeaponVfxProfile.BossBeam,
         [

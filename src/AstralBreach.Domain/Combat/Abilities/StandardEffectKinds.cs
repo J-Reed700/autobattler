@@ -34,6 +34,7 @@ internal static class StandardEffectKinds
         new CommanderChooser(),
         new HexLineChooser(),
         new LowestHealthChooser(),
+        new LowestHealthRatioChooser(),
         new NearestFirstChooser(),
         new PrimaryTargetChooser(),
         new PrimaryTargetOrCommanderChooser(),

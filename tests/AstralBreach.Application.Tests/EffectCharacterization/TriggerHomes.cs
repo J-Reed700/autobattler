@@ -9,6 +9,7 @@ internal sealed class TriggerHomes
     private readonly Dictionary<AugmentDefId, RelicDefId> _relics = [];
     private readonly Dictionary<AugmentDefId, UnitDefId> _innates = [];
     private readonly HashSet<AugmentDefId> _items;
+    private readonly HashSet<AugmentDefId> _doctrines;
     private readonly UnitFactions _factions;
 
     public TriggerHomes(IContentCatalog content, UnitFactions factions)
@@ -28,6 +29,7 @@ internal sealed class TriggerHomes
         }
 
         _items = TriggerSeam.ItemTriggers(content).ToHashSet();
+        _doctrines = TriggerSeam.DoctrineTriggers(content).ToHashSet();
     }
 
     public TriggerHome For(AugmentDefId trigger)
@@ -42,6 +44,8 @@ internal sealed class TriggerHomes
             return new TriggerHome(null, unit, OnCommander: false, _factions.For(unit)[0]);
         }
 
-        return new TriggerHome(null, null, OnCommander: _items.Contains(trigger), Faction.Player);
+        return _doctrines.Contains(trigger)
+            ? new TriggerHome(null, null, OnCommander: false, Faction.Enemy)
+            : new TriggerHome(null, null, OnCommander: _items.Contains(trigger), Faction.Player);
     }
 }

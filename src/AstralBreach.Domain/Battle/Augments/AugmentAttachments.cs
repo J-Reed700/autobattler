@@ -1,7 +1,6 @@
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -16,7 +15,7 @@ internal sealed class AugmentAttachments(
     AugmentCatalog augments,
     AugmentFitter fitter,
     UnitEffects effects,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     UnitPromotions promotions,
     BattleTimeline timeline,
     IDomainEventBus bus)
@@ -34,10 +33,7 @@ internal sealed class AugmentAttachments(
 
         fitter.Fit(target, augment);
         effects.GrantShield(target.Id, target.Id, augment.GrantShieldOnAttach);
-        if (target.Faction == Faction.Player)
-        {
-            effects.GrantShield(target.Id, target.Id, TraitSynergyService.GetForgeArmamentShield(synergies.Active));
-        }
+        effects.GrantShield(target.Id, target.Id, synergies.For(target.Faction).ForgeArmamentShield);
 
         if (augment.PromotesTargetOnAttach)
         {

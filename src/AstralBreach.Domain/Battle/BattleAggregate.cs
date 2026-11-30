@@ -46,7 +46,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     private readonly BattleTimeline _timeline = new();
     private readonly CommanderStep _commanderStep = new();
     private readonly BattleRoster _roster;
-    private readonly PlayerSynergies _synergies;
+    private readonly BattleSynergies _synergies;
     private readonly UnitEffects _effects;
     private readonly RelicPassives _relics;
     private readonly CommandEconomy _economy;
@@ -79,11 +79,12 @@ public sealed class BattleAggregate : IBattleCombatContext
         _setup = setup ?? throw new ArgumentNullException(nameof(setup));
         IDomainEventBus bus = services.EventBus;
         _roster = new BattleRoster(services.Grid);
-        _synergies = new PlayerSynergies(_roster);
+        _synergies = new BattleSynergies(_roster);
+        var reaches = new FoeReaches(_roster);
         _effects = new UnitEffects(_roster, _synergies, _timeline, bus);
         _relics = RelicPassives.Of(setup.Relics, DefaultMaxEnergy);
         _economy = new CommandEconomy(_relics, _roster, _timeline, services.Deck, services.Rng);
-        _tide = new PolarityTide(_relics, _roster, _synergies, _effects, _timeline, bus);
+        _tide = new PolarityTide(_relics, _roster, _synergies, reaches, _effects, _timeline, bus);
         _zone = new PlayerDeployZone(_roster);
         _repositioning = new Repositioning(_roster, _zone, _timeline, bus);
         var scaling = new SectorSpawnScaling(setup.Sector, setup.IsEliteOrBossEncounter);
@@ -92,8 +93,9 @@ public sealed class BattleAggregate : IBattleCombatContext
         _spawner = new UnitSpawner(_roster, scaling, triggers, _repositioning, _synergies, _timeline, bus);
         _units = new UnitCatalog(setup.UnitCatalog);
         _summons = new UnitSummons(_units, _roster, _spawner);
-        _waves = new EnemyWaves(setup.Encounter.Spawns, setup.Sector.DepthModifiers, _units, _roster, _spawner);
-        var drones = new SwarmDrones(_units, _synergies, _summons);
+        var doctrine = new EncounterDoctrine(setup.Doctrine, setup.Encounter.Spawns);
+        _waves = new EnemyWaves(setup.Encounter.Spawns, setup.Sector.DepthModifiers, doctrine, _units, _roster, _spawner);
+        var swarm = new SwarmSummons(_units, _synergies, _summons);
         var augments = new AugmentCatalog(setup.AugmentCatalog);
         var fitter = new AugmentFitter(triggers);
         _promotions = new UnitPromotions(augments, fitter, _roster, _timeline, bus);
@@ -102,11 +104,11 @@ public sealed class BattleAggregate : IBattleCombatContext
         _forge = new ForgeConstructs(_units, _roster, _zone, _spawner, _effects, _synergies, _promotions);
         _shifts = new UnitShifts(_roster, _synergies, _effects, _timeline, bus);
         _movement = new UnitMovement(_roster, _shifts, _timeline, bus);
-        var deaths = new UnitDeaths(_roster, _repositioning, _economy, drones, _synergies, _timeline, bus);
+        var deaths = new UnitDeaths(_roster, _repositioning, _economy, swarm, _synergies, _timeline, bus);
         _damage = new DamageResolver(_roster, new DamageBonuses(_synergies, services.Rng), _effects, deaths, _timeline, bus);
         _knockback = new UnitKnockback(_roster, _synergies, _shifts, _effects, _damage);
-        _pulseOpening = new PulseOpening(setup.Encounter.IsBossEncounter, SectorScaling, _roster, _synergies, _effects, _timeline);
-        _pulseStart = new PulseStart([_economy, drones, _shifts], _tide, _economy, _synergies, _waves, _pulseOpening, _timeline);
+        _pulseOpening = new PulseOpening(setup.Encounter.IsBossEncounter, SectorScaling, _roster, _synergies, reaches, _effects, _timeline);
+        _pulseStart = new PulseStart([_economy, swarm, _shifts], _tide, _economy, _synergies, _waves, _pulseOpening, _timeline);
         _endConditions = new EndConditions(setup.Encounter.IsBossEncounter, _roster, _waves, _timeline, bus);
         triggers.RegisterStanding(services.StatusHandlers, setup.Relics);
         PlayerCommanderId = _spawner.DeployCommander(setup.Commander, _zone.CommanderStart).Id;
@@ -124,6 +126,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int FloorIndex => _setup.Sector.FloorIndex;
     public SectorModifier SectorModifier => _setup.Sector.Modifier;
     public SectorCombatScaling SectorScaling { get; }
+    public DoctrineDefinition? Doctrine => _setup.Doctrine;
     public UnitId PlayerCommanderId { get; }
 
     public int CurrentTick => _timeline.CurrentTick;
@@ -144,12 +147,13 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int BonusDrawPerPhase => _relics.BonusDrawPerPhase;
     public int FirstKillEnergyBankPerPulse => _relics.FirstKillEnergyBankPerPulse;
     public bool RefundFirstAugmentPerBattle => _relics.RefundFirstAugmentPerBattle;
-    public IReadOnlyList<ActiveTraitSynergy> ActivePlayerTraits => _synergies.Active;
+    public TraitSynergies SynergiesOf(Faction side) => _synergies.For(side);
     public int TotalWaves => _waves.TotalWaves;
     public int CurrentWave => _waves.CurrentWave(PulseNumber);
     public int? NextWavePulse => _waves.NextWavePulse;
     public int NextWaveCount => _waves.NextWaveCount;
     public IReadOnlyList<EnemySpawnSpec> PendingWaveSpawns => _waves.Pending;
+    public UnitId? DoctrineBearerId => _waves.DoctrineBearerId;
     public bool CommanderStepAvailable => _commanderStep.IsAvailable(Outcome, Phase);
 
     public Unit PlayerCommander => _roster.Get(PlayerCommanderId);
@@ -162,7 +166,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     public Unit? GetCommander(Faction faction) => faction switch
     {
         Faction.Player => PlayerCommander.IsAlive ? PlayerCommander : null,
-        Faction.Enemy => _roster.GetAlive(Faction.Enemy).FirstOrDefault(unit => unit.IsBoss || unit.IsCommander),
+        Faction.Enemy => _roster.EnemyLeader(),
         _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "A unit fights for the player or the enemy."),
     };
 
@@ -373,7 +377,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     /// <summary>
     /// Equips the commander and shields it with the relics', brings in the first pulse's enemies and delivers the
     /// opening's events. The commander's id is known by then, as listeners may ask for it. Every arrival and fall of
-    /// a player unit has counted the player's synergies already.
+    /// a unit has counted its side's synergies already.
     /// </summary>
     private void OpenBattle()
     {

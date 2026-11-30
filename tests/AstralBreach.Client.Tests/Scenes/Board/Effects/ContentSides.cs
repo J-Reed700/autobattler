@@ -7,19 +7,22 @@ namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
 /// <summary>
 /// The side each content unit fights on. A unit's side is fixed when it enters a battle: encounters spawn the enemy's
 /// units, the player fields the units cards deploy and the commanders, and a summon fights for its summoner, whether a
-/// unit or one of the player's cards, relics, items and enchantments.
+/// unit, an encounter's doctrine or one of the player's cards, relics, items and enchantments.
 /// </summary>
 internal sealed class ContentSides
 {
-    // The swarm trait raises a bone drone for the player when one of the player's units dies.
+    // The swarm trait raises a bone drone for the player when one of the player's units dies, and a mite for the enemy.
     private static readonly UnitDefId BoneDrone = new("bone_drone");
+    private static readonly UnitDefId SwarmMite = new("enemy_swarm_mite");
 
     private readonly IContentDefinitions _content;
 
     public ContentSides(IContentDefinitions content)
     {
         _content = content;
-        EnemyUnits = WithSummons(content.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId));
+        EnemyUnits = WithSummons(content.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId)
+            .Concat(content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).SelectMany(trigger => trigger.Effects).SelectMany(SummonsIn))
+            .Append(SwarmMite));
         PlayerUnits = WithSummons(content.Cards.Values.Select(card => card.DeployUnitDefId).OfType<UnitDefId>()
             .Concat(content.Commanders.Values.Select(commander => commander.UnitDefId))
             .Concat(PlayerEffects().SelectMany(SummonsIn))

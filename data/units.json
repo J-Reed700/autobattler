@@ -1312,6 +1312,33 @@
     "innateTriggerIds": []
   },
   {
+    "id": "enemy_swarm_mite",
+    "name": "Swarm Mite",
+    "unitClass": "Swarm",
+    "movementArchetype": "Swarm",
+    "targetingPriority": "Nearest",
+    "reforming": false,
+    "traits": [
+      "Swarm"
+    ],
+    "baseStats": {
+      "maxHp": 32,
+      "attack": 8,
+      "flux": 6,
+      "haste": 1.15,
+      "armor": 0,
+      "maxMana": 0,
+      "manaRegen": 0.0,
+      "critChance": 0.05,
+      "critMultiplier": 1.5,
+      "leech": 0.0,
+      "range": 1,
+      "moveTicks": 10
+    },
+    "activeAbility": null,
+    "innateTriggerIds": []
+  },
+  {
     "id": "aegis_corruptor",
     "name": "Aegis Corruptor",
     "unitClass": "Champion",

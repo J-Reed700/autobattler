@@ -10,15 +10,16 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Damage;
 
 /// <summary>
-/// Handles a unit's death: it leaves the board; a player unit's card goes back to the deck, it may leave a Swarm drone
-/// and the synergies are recounted; an enemy may bank first-kill energy; and the death is reported.
+/// Handles a unit's death: it leaves the board; a player unit's card goes back to the deck; an enemy may bank
+/// first-kill energy; either may leave its side's Swarm summon, and its side's synergies are recounted; and the death
+/// is reported.
 /// </summary>
 internal sealed class UnitDeaths(
     BattleRoster roster,
     Repositioning repositioning,
     CommandEconomy economy,
-    SwarmDrones drones,
-    PlayerSynergies synergies,
+    SwarmSummons swarm,
+    BattleSynergies synergies,
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
@@ -35,8 +36,6 @@ internal sealed class UnitDeaths(
                     economy.ReturnCardOf(dead);
                 }
 
-                drones.OnPlayerUnitDied(dead, lastHex);
-                synergies.Recount();
                 break;
             case Faction.Enemy:
                 economy.OnEnemyKilled();
@@ -44,6 +43,9 @@ internal sealed class UnitDeaths(
             default:
                 throw new InvalidOperationException($"Unit {dead.Id.Value} fights for {dead.Faction}, neither the player nor the enemy.");
         }
+
+        swarm.OnUnitDied(dead, lastHex);
+        synergies.Recount(dead.Faction);
 
         bus.Publish(new UnitDiedEvent(timeline.CurrentTick, dead.Id, killerId, dead.Faction, lastHex));
     }

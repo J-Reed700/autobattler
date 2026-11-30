@@ -8,7 +8,7 @@ namespace AstralBreach.Application.Tests.EffectCharacterization;
 
 /// <summary>
 /// Raises the event a trigger waits for, through the operation that raises it in a battle wherever one exists:
-/// a real death, shield, promotion, shift, deployment, pulse or polarity shift. Casts, attacks and attachments
+/// a real death, hit, shield, promotion, shift, deployment, pulse or polarity shift. Casts, attacks and attachments
 /// are published as the tick service and the battle publish them, without running what comes with them.
 /// The event's actor matches the trigger's filter: the owner for an owner-only trigger, another ally for an
 /// allied-only one, and an enemy of the owner otherwise.
@@ -75,6 +75,9 @@ internal static class TriggerEvents
         {
             case TriggerEvent.UnitDied:
                 ArenaPlacement.Kill(battle, actor);
+                break;
+            case TriggerEvent.DamageDealt:
+                battle.DealDamage(null, actor.Id, ProbeDamage, DamageType.Kinetic);
                 break;
             case TriggerEvent.ShieldGained:
                 battle.GrantShield(null, actor.Id, ProbeShield);

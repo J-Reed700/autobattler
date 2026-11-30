@@ -1,18 +1,17 @@
 using AstralBreach.Domain.Battle.Damage;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Movement;
 
 /// <summary>
 /// Knocks a unit back across the board until it has gone its distance or hits a wall or a unit. A collision hurts the
-/// knocked unit and the unit it hits, more under the player's Kinetic synergy when the player caused it.
+/// knocked unit and the unit it hits, more under the Kinetic synergy of the side that caused it.
 /// </summary>
 internal sealed class UnitKnockback(
     BattleRoster roster,
-    PlayerSynergies synergies,
+    BattleSynergies synergies,
     UnitShifts shifts,
     UnitEffects effects,
     DamageResolver damage)
@@ -82,14 +81,14 @@ internal sealed class UnitKnockback(
     }
 
     /// <summary>
-    /// The player's Kinetic synergy strengthens a collision the player caused: one by a player unit, or one with no
-    /// source that knocked an enemy.
+    /// The Kinetic synergy of the side that caused a collision strengthens it: the source's side, or with no source the
+    /// side the knocked unit fights against.
     /// </summary>
     private int CollisionDamage(UnitId? sourceId, Unit target, int collisionDamage)
     {
         Unit? source = sourceId.HasValue ? roster.Find(sourceId.Value) : null;
-        bool causedByPlayer = source is not null ? source.Faction == Faction.Player : target.Faction == Faction.Enemy;
-        double multiplier = causedByPlayer ? TraitSynergyService.GetKineticCollisionDamageMultiplier(synergies.Active) : 1.0;
+        Faction causedBy = source?.Faction ?? target.Faction.Opposing();
+        double multiplier = synergies.For(causedBy).KineticCollisionMultiplier;
         return collisionDamage > 0 ? (int)Math.Round(collisionDamage * multiplier) : 0;
     }
 
