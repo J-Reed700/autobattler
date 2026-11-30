@@ -4,7 +4,7 @@ using AstralBreach.Architecture.Tests.Scanning.Model;
 namespace AstralBreach.Architecture.Tests.Rules;
 
 /// <summary>
-/// The Client's references, checked from source text: only the composition root may reference Infrastructure, and a
+/// The Client's references, checked from source text: only a composition root may reference Infrastructure, and a
 /// built assembly does not record which file a reference came from. The pure layers are checked in their built
 /// assemblies instead (<see cref="PureLayerAssemblyTests"/>).
 /// </summary>
@@ -24,7 +24,7 @@ internal static class LayerRules
 
     /// <summary>
     /// The Client may reference the Application layer, the published-language Domain namespaces, Audio and itself;
-    /// <c>AstralBreach.Infrastructure</c> only from the composition root. Using directives (including
+    /// <c>AstralBreach.Infrastructure</c> only from a composition root. Using directives (including
     /// <c>global</c>, <c>static</c> and aliases) and dotted names in code (absolute, <c>global::</c>, or
     /// partially qualified such as <c>Domain.Run.RunAggregate</c>) are checked. One violation per file and
     /// referenced namespace.
@@ -34,7 +34,7 @@ internal static class LayerRules
         ArgumentNullException.ThrowIfNull(tree);
         foreach (ParsedSourceFile file in tree.FilesUnder(SourceTree.ClientRoot))
         {
-            bool isCompositionRoot = string.Equals(file.RelativePath, SourceTree.CompositionRoot, StringComparison.Ordinal);
+            bool isCompositionRoot = SourceTree.CompositionRoots.Contains(file.RelativePath);
             var found = new SortedDictionary<string, int>(StringComparer.Ordinal);
             foreach ((string target, int line) in ResolvedReferences(tree, file))
             {

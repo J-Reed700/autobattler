@@ -9,7 +9,7 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
             ┌──────────────────────────────────────────┐      ┌────────────────┐
             │ Client (Godot)  — presentation only      ├─────►│     Audio      │  sound synthesis, BCL only
             └───────┬───────────────────────┬──────────┘ uses └────────────────┘
-                    │ uses                  │ composition root only
+                    │ uses                  │ composition roots only
             ┌───────▼────────┐      ┌───────▼────────┐
             │  Application   │◄─────┤ Infrastructure │  implements Application ports
             └───────┬────────┘      └───────┬────────┘
@@ -25,7 +25,7 @@ and the architecture tests (`tests/AstralBreach.Architecture.Tests`) enforce the
 | **Application** | Use cases (`RunSession`, `BattleSession`), commands, snapshots, ports | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; expose aggregates |
 | **Infrastructure** | JSON content loading, persistence (implements ports) | Contain game rules |
 | **Audio** | Sound-effect synthesis: DSP primitives, one recipe per cue, the cue table; renders 16-bit PCM bytes plus their format | Reference a type from `Godot`, `System.IO` or `System.Net`, or an assembly off its allowlist (§3); call native code; reference any package or any other layer (the BCL only) |
-| **Client** | Rendering, input, audio playback, screen flow | Contain game rules; touch aggregates; reference Infrastructure outside the composition root |
+| **Client** | Rendering, input, audio playback, screen flow | Contain game rules; touch aggregates; reference Infrastructure outside a composition root |
 | **Tools / Tests** | Balance runner, test suites, shared test support | — (may reference any layer; only test projects may use `AstralBreach.TestSupport` or xunit) |
 
 ### 1.1 Published language
@@ -39,7 +39,9 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
 - The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`
-  and its own code. `GameApp` (the composition root) may additionally reference `AstralBreach.Infrastructure.*`.
+  and its own code. The composition roots may additionally reference `AstralBreach.Infrastructure.*`: `GameApp`,
+  the game's, and `Startup/GameContent`, which loads and validates the content for both `GameApp` and the client
+  goldens, so a golden scene drives its view with exactly the content the game plays.
 - **Audio** references only the BCL and its own namespaces: no type from `Godot`, `System.IO` or `System.Net`, no
   native call, no game layer. Its built assembly references only `System.Runtime`, `System.Collections`,
   `System.Collections.Immutable` and `System.Memory`, and its project file declares no project, package or framework
@@ -52,7 +54,7 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
   mode controllers, grids, RNGs or event buses.
 - **Ports** (`AstralBreach.Application.Ports`) are the exception: they may carry Domain types (for example
   `IRunRepository` persists `RunMemento` and `ActMap`), because only Infrastructure implements them and only
-  the composition root wires them. The Client never calls a port's members itself.
+  a composition root wires them. The Client never calls a port's members itself.
 
 ### 1.2 Domain modules
 
@@ -103,7 +105,7 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   phase. Each screen has a presenter that talks to the Application layer; views only build nodes and
   forward input. Board effects, audio and the combat log each register one handler per event type
   instead of using large type switches. Colors and fonts come from the palette and theme. Client
-  services (art cache, audio, glossary) are owned by the composition root and passed in. There are
+  services (art cache, audio, glossary) are owned by the game's composition root and passed in. There are
   no static mutable caches and no static event hubs.
 
 ## 3. Code rules
@@ -163,6 +165,7 @@ $DOTNET test tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests
 $DOTNET test tests/AstralBreach.BalanceRunner.Tests/AstralBreach.BalanceRunner.Tests.csproj   # the balance runner's option parser, statistics and scenario lookups
 tools/smoke.sh                                                            # headless end-to-end client run
 tools/sfx-golden.sh                                                       # Godot bakes and plays every cue as the sound golden records
+tools/client-goldens.sh                                                   # client views recorded headless, against their goldens
 ```
 
 - **Architecture tests in every configuration.** The rules that read built assemblies (the pure layers, test
@@ -191,10 +194,30 @@ tools/sfx-golden.sh                                                       # Godo
   resources, so Godot's audio importers are not checked. Not run there: `SfxManager`'s parameterless constructor
   (the check names a stand-in display that can play), the argument guards, an override that exists but fails to
   load, and a stream for a cue the bank never resolved.
-- **Updating a golden.** Every golden goes through `GoldenFile`: a mismatch writes `*.actual.txt` next to
-  the golden (git-ignored) for diffing, and rerunning the test project with `ASTRAL_UPDATE_GOLDEN=1`
-  rewrites the golden. Only exactly `1` updates; any other value, or none, compares (`GoldenFolder.ModeFrom`,
-  tested). Review the diff before committing it.
+- **Client goldens.** `tools/client-goldens.sh` plays every scene in `src/AstralBreach.Client/Diagnostics/Goldens/`
+  headless at a fixed 60 fps and compares what it records (the node tree, resources, draw calls and events at
+  each checkpoint) with `tools/client-goldens/<Scene>.golden.txt`; the golden master rule applies. The recording
+  comes from Godot, so the script compares and updates it as `GoldenFile` does: a mismatch keeps
+  `<Scene>.actual.txt` (git-ignored) next to the golden, and only `ASTRAL_UPDATE_GOLDEN=1` rewrites it. To cover
+  another view, add a scene beside `BoardGolden.tscn` whose root script hands a `GoldenSceneHost` a
+  `GoldenSceneRunner` (see `Board/BoardGoldenScene` and the script's header), then record its golden once with
+  `ASTRAL_UPDATE_GOLDEN=1 tools/client-goldens.sh <Scene>`. The host plays each frame inside a `CollectionFence`, a
+  no-GC region, so the .NET collector never runs while Godot's finalizers destroy native values. Two runs under CPU
+  load crashed on the finalizer thread with "Disposable not registered" (godotengine/godot#123707), cause unknown,
+  and the fence rules out one suspected cause (godotengine/godot#125385); and the host prints progress, so the
+  script fails a run that stalls within `CLIENT_GOLDENS_STALL_SECONDS`, naming its last line, however slow the
+  machine.
+  What a recording cannot see: state set straight on the RenderingServer through an object's RID rather than on the
+  node or resource (a camera's cull mask, a viewport's 3D switched off), a MultiMesh's instance buffer, which a
+  headless run reads back empty (the board uses none today), the rendered pixels, and whether the overlay's draw
+  calls reach the canvas: the board's overlay is recorded by a canvas wrapped round its own, which passes every call
+  on, so those calls run but only the recorder's copy is compared. A capture never walks a ShaderMaterial's property
+  list, which would drop a Vector3 set on a colour uniform, and the board golden checks that each capture leaves
+  every shader parameter as it found it.
+- **Updating a golden.** Every golden in the test projects goes through `GoldenFile`: a mismatch writes
+  `*.actual.txt` next to the golden (git-ignored) for diffing, and rerunning the test project with
+  `ASTRAL_UPDATE_GOLDEN=1` rewrites the golden. Only exactly `1` updates; any other value, or none, compares
+  (`GoldenFolder.ModeFrom`, tested). Review the diff before committing it.
 - **Test support.** `tests/AstralBreach.TestSupport` is a plain library for helpers the test projects share:
   `GoldenFile` (over `GoldenFolder`) and `RepositoryRoot`, the one place a test finds the checkout.
   `AstralBreach.TestSupport.Tests` tests it. It is not a test project: its own project file names no

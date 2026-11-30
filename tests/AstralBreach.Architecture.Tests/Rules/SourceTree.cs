@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using AstralBreach.Architecture.Tests.Scanning;
 using AstralBreach.Architecture.Tests.Scanning.Model;
 
@@ -14,9 +15,18 @@ internal sealed class SourceTree
     public const string ApplicationRoot = "src/AstralBreach.Application/";
     public const string AudioRoot = "src/AstralBreach.Audio/";
     public const string ClientRoot = "src/AstralBreach.Client/";
-    public const string CompositionRoot = "src/AstralBreach.Client/Scenes/UI/GameApp.cs";
     public const string TestsRoot = "tests/";
     public const string ArchitectureTestsRoot = "tests/AstralBreach.Architecture.Tests/";
+
+    /// <summary>
+    /// The client's composition roots, the only client files that may reference Infrastructure: the game's, and the
+    /// content loader it shares with the client goldens, so a golden scene drives its view with the game's own content.
+    /// </summary>
+    public static readonly FrozenSet<string> CompositionRoots = new[]
+    {
+        "src/AstralBreach.Client/Scenes/UI/GameApp.cs",
+        "src/AstralBreach.Client/Startup/GameContent.cs",
+    }.ToFrozenSet(StringComparer.Ordinal);
 
     /// <summary>Matched without regard to case, as MSBuild compiles a <c>.CS</c> file too.</summary>
     private const string SourceExtension = ".cs";

@@ -67,7 +67,7 @@ Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot
 Complexity | tools/AstralBreach.BalanceRunner/SmartBattleBot.cs | SmartBattleBot.GetCardSortTier(3) | 18
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1159
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
-FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2691
+FileLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | (file) | 2655
 FileLength | src/AstralBreach.Client/Scenes/Board/UnitStandee3D.cs | (file) | 1122
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 1955
 FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 518
@@ -79,7 +79,7 @@ FileLength | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | (file) | 507
 FileLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | (file) | 757
 FileLength | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | (file) | 1634
 FileLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | (file) | 863
-FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 547
+FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 543
 FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 794
 FileLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | (file) | 482
 FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 723
@@ -112,7 +112,6 @@ MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildHexBoardSlabs(0) | 49
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.BuildPerimeterMonoliths(0) | 59
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.ClassifyHighlight(2) | 58
-MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.CreateBeveledHexPrismMesh(3) | 52
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawEnemyIntents(1) | 46
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawHoveredActionCue(1) | 63
 MethodLength | src/AstralBreach.Client/Scenes/Board/HexBoard3DView.cs | HexBoard3DView.DrawTargetingArc(0) | 50
