@@ -424,7 +424,7 @@ public partial class UnitInspectorPanel : PanelContainer
         titleCol.AddChild(MakeMonoLabel(eyebrow, 9, typeColor.Lerp(AstralPalette.TextSecondary, 0.25f), bold: true, letterSpacing: 1));
 
         var nameLabel = MakeDisplayLabel(
-            card.Loadout.UpgradeLevel > 0 ? $"{card.Profile.Name} +{card.Loadout.UpgradeLevel}" : card.Profile.Name,
+            CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
             15,
             AstralPalette.TextPrimary,
             bold: false);

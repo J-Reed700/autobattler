@@ -44,7 +44,12 @@ public sealed class CardInstance
     public static bool IsUpgradeLevel(int upgradeLevel) => upgradeLevel is >= 0 and <= UpgradedLevel;
 
     /// <summary>Whether a card at <paramref name="upgradeLevel"/> can take an upgrade to <see cref="UpgradedLevel"/>.</summary>
-    public static bool CanBeUpgradedFrom(int upgradeLevel) => upgradeLevel < UpgradedLevel;
+    /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
+    public static bool CanBeUpgradedFrom(int upgradeLevel)
+    {
+        RequireUpgradeLevel(upgradeLevel);
+        return upgradeLevel < UpgradedLevel;
+    }
 
     /// <summary>
     /// The Energy the card costs to play at <paramref name="upgradeLevel"/>: each upgrade takes one off its cost, never

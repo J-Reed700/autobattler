@@ -526,7 +526,7 @@ public partial class CardWidget : PanelContainer
 
         if (_nameLabel is not null)
         {
-            _nameLabel.Text = _card.Loadout.UpgradeLevel > 0 ? $"{_card.Profile.Name} +{_card.Loadout.UpgradeLevel}" : _card.Profile.Name;
+            _nameLabel.Text = CardNameText.WithUpgrade(_card.Profile.Name, _card.Loadout.UpgradeLevel);
             AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
         }
 

@@ -7,6 +7,7 @@ public sealed class ForgeRestTests
     [Theory]
     [InlineData(100, 30)]
     [InlineData(70, 21)]
+    [InlineData(72, 22)]
     [InlineData(40, 15)]
     public void ARestRepairsThirtyPercentOfMaxHpAndAtLeastFifteen(int maxHp, int heal)
     {

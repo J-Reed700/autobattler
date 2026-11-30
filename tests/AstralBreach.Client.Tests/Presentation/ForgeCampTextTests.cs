@@ -14,6 +14,9 @@ public sealed class ForgeCampTextTests
 {
     private static readonly ForgeRestSnapshot QuarterRest = new(MaxHpPercent: 25, Heal: 25, HpAfter: 75);
 
+    /// <summary>A 25% rest on an 80 HP hull at 70 HP: it heals 20 but gains only 10, so every figure differs.</summary>
+    private static readonly ForgeRestSnapshot CappedQuarterRest = new(MaxHpPercent: 25, Heal: 20, HpAfter: 80);
+
     [Fact]
     public void TheTabTooltipStatesTheShareTheRestRepairs()
     {
@@ -27,6 +30,16 @@ public sealed class ForgeCampTextTests
 
         Assert.Equal(
             "Forge drones mend your Commander's hull for +25% Max HP (+25 HP).\nProjected Hull: 50 → 75 / 100 (+25 HP)",
+            ForgeCampText.RestDetail(commander));
+    }
+
+    [Fact]
+    public void TheRestDetailStatesTheFullRepairButOnlyTheHullGainedUpToMaxHp()
+    {
+        var commander = new RunCommanderSnapshot(Commander(), CurrentHp: 70, MaxHp: 80, EquippedItemIds: [], CappedQuarterRest);
+
+        Assert.Equal(
+            "Forge drones mend your Commander's hull for +25% Max HP (+20 HP).\nProjected Hull: 70 → 80 / 80 (+10 HP)",
             ForgeCampText.RestDetail(commander));
     }
 
