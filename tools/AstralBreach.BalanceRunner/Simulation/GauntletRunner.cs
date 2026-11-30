@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Ports;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -60,7 +61,7 @@ internal sealed class GauntletRunner(
             conditions.Trials,
             seed =>
             {
-                BattleTrialOutcome outcome = SmartBattleBot.RunBattle(
+                BattleTrialOutcome outcome = BotBattleRunner.Run(
                     catalog,
                     profile.RequestFor(
                         TrialEncounters.AtTierFloor(encounter, conditions.Depth),

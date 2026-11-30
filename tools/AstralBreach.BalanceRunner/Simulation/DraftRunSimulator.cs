@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
@@ -38,7 +39,7 @@ internal sealed class DraftRunSimulator(
             ImmutableArray<EncounterDefinition> candidates = world.EncountersFor(fight);
             EncounterDefinition encounter = candidates[rng.NextInt(candidates.Length)];
 
-            BattleTrialOutcome outcome = SmartBattleBot.RunBattle(catalog, RequestFor(entrant, run, encounter, fight, conditions, BattleSeed(seed, fightIndex, entrant)));
+            BattleTrialOutcome outcome = BotBattleRunner.Run(catalog, RequestFor(entrant, run, encounter, fight, conditions, BattleSeed(seed, fightIndex, entrant)));
             run.Record(outcome);
 
             if (!outcome.Won)

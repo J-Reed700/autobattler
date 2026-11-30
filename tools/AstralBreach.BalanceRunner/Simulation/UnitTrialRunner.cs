@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -41,7 +42,7 @@ internal sealed class UnitTrialRunner(IContentCatalog catalog)
                     conditions.Mode,
                     seed);
 
-                return SmartBattleBot.RunBattle(catalog, request).Telemetry.UnitTelemetry;
+                return BotBattleRunner.Run(catalog, request).Telemetry.UnitTelemetry;
             });
 
         return UnitTelemetryLedger.OfBattles(battles);
