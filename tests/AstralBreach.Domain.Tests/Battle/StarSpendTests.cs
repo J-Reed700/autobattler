@@ -16,4 +16,15 @@ public sealed class StarSpendTests
 
         Assert.Equal(1, battle.Stars);
     }
+
+    [Fact]
+    public void ANegativeStarCostIsRefused()
+    {
+        BattleAggregate battle = TestBattles.AgainstOneEnemy(EncounterTier.Skirmish, [], breachDepth: 0);
+        battle.AddStars(1);
+
+        Assert.False(battle.TrySpendStars(-1));
+
+        Assert.Equal(1, battle.Stars);
+    }
 }
