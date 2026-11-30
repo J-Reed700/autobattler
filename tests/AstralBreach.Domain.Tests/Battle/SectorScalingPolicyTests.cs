@@ -1,0 +1,46 @@
+using AstralBreach.Domain.Battle.Scaling;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Tests.Battle;
+
+/// <summary>How the enemy scaling of a sector escalates across acts, floors and the Overclocked apex modifier.</summary>
+public sealed class SectorScalingPolicyTests
+{
+    [Fact]
+    public void ActOneFloorZeroHasNoScaling()
+    {
+        SectorCombatScaling act1F0 = SectorScalingPolicy.Compute(1, 0, false, SectorModifier.None, 0);
+
+        Assert.Equal(1.0, act1F0.EnemyHpMultiplier);
+        Assert.Equal(1.0, act1F0.EnemyDamageMultiplier);
+    }
+
+    [Fact]
+    public void ALaterFloorOfActOneScalesEnemyHpUp()
+    {
+        SectorCombatScaling act1F0 = SectorScalingPolicy.Compute(1, 0, false, SectorModifier.None, 0);
+        SectorCombatScaling act1F8 = SectorScalingPolicy.Compute(1, 8, false, SectorModifier.None, 0);
+
+        Assert.True(act1F8.EnemyHpMultiplier > act1F0.EnemyHpMultiplier);
+    }
+
+    [Fact]
+    public void ActTwoScalesEnemyHpDamageAndArmor()
+    {
+        SectorCombatScaling act2F0 = SectorScalingPolicy.Compute(2, 0, false, SectorModifier.None, 0);
+
+        Assert.Equal(1.18, act2F0.EnemyHpMultiplier, precision: 4);
+        Assert.Equal(1.12, act2F0.EnemyDamageMultiplier, precision: 4);
+        Assert.Equal(1, act2F0.EnemyBonusArmor);
+    }
+
+    [Fact]
+    public void AnOverclockedActThreeApexScalesHardest()
+    {
+        SectorCombatScaling act3F6 = SectorScalingPolicy.Compute(3, 6, true, SectorModifier.Overclocked, 0);
+
+        Assert.True(act3F6.EnemyHpMultiplier > 1.70);
+        Assert.True(act3F6.EnemyStartingShieldFlat >= 25);
+        Assert.Equal(2, act3F6.EnemyBonusArmor);
+    }
+}
