@@ -1,0 +1,58 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using static AstralBreach.Client.Tests.Presentation.TestDeckCards;
+
+namespace AstralBreach.Client.Tests.Presentation;
+
+/// <summary>
+/// The forge's words come from the snapshot's forge-rest data: these use a 25% rest, which the rules don't have, so no
+/// line can be repeating the rule's own figure.
+/// </summary>
+public sealed class ForgeCampTextTests
+{
+    private static readonly ForgeRestSnapshot QuarterRest = new(MaxHpPercent: 25, Heal: 25, HpAfter: 75);
+
+    [Fact]
+    public void TheTabTooltipStatesTheShareTheRestRepairs()
+    {
+        Assert.Equal("Restore +25% Max HP", ForgeCampText.RestTooltip(QuarterRest));
+    }
+
+    [Fact]
+    public void TheRestDetailStatesTheRepairAndTheHullItLeaves()
+    {
+        var commander = new RunCommanderSnapshot(Commander(), CurrentHp: 50, MaxHp: 100, EquippedItemIds: [], QuarterRest);
+
+        Assert.Equal(
+            "Forge drones mend your Commander's hull for +25% Max HP (+25 HP).\nProjected Hull: 50 → 75 / 100 (+25 HP)",
+            ForgeCampText.RestDetail(commander));
+    }
+
+    [Fact]
+    public void TheMapPreviewOffersAnUpgradeWhileADeckCardCanTakeOne()
+    {
+        Assert.Equal(
+            "Repair Hull (+25% Max HP), Upgrade a Card, or Enchant a Unit/Banner.",
+            ForgeCampText.MapPreview(QuarterRest, [Upgraded, Costly]));
+    }
+
+    [Fact]
+    public void TheMapPreviewOffersNoUpgradeOnceNoDeckCardCanTakeOne()
+    {
+        Assert.Equal(
+            "Repair Hull (+25% Max HP) or Enchant a Unit/Banner.",
+            ForgeCampText.MapPreview(QuarterRest, [Upgraded, Upgraded with { RunCardId = 5 }]));
+    }
+
+    private static CommanderDefinition Commander() => new(
+        new CommanderDefId("commander_test"),
+        new UnitDefId("unit_test"),
+        "Test Commander",
+        "Tester",
+        "neutral",
+        "A test commander.",
+        new RelicDefId("relic_test"),
+        StarterDeckCardIds: []);
+}

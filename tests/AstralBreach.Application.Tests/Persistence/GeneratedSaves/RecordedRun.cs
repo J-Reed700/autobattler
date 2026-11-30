@@ -8,9 +8,9 @@ namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 internal sealed record RecordedRun(CommanderDefId Commander, BattleModeKind Mode, ulong Seed, int BreachDepth, int RotationOffset, bool SeeksApexElites)
 {
     /// <summary>
-    /// The generated saves' only call to <see cref="RunSession.StartNewRun"/>, so a change to its signature is a
-    /// one-line change here.
+    /// The generated saves' only run start, so a change to how a run starts is a one-line change here. The recorder
+    /// writes its own saves, so the session's go to memory.
     /// </summary>
     public RunSession Start(JsonContentCatalog catalog) =>
-        RunSession.StartNewRun(Commander, Mode, Seed, catalog, new BattleFactory(catalog), breachDepth: BreachDepth);
+        RunSession.StartNewRun(new NewRunRequest(Commander, Mode, Seed, BreachDepth), catalog, new BattleFactory(catalog), new InMemoryRunRepository());
 }

@@ -45,7 +45,7 @@ public sealed class BlitzBattleStep
         await _ctx.WaitForScreenAsync(PrimaryScreen.ActMap);
         _ctx.Step($"switch the run to {expected} with the act map mode pill");
         _ctx.Screens.ActMap.SmokeToggleMode();
-        BattleModeKind actual = _ctx.Probe.Run.Mode;
+        BattleModeKind actual = _ctx.Probe.Run.Settings.Mode;
         SmokeContext.Require(actual == expected, $"mode pill switched the run to {actual}, expected {expected}");
     }
 }

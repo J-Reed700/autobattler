@@ -26,11 +26,11 @@ public sealed class NewRunStep
         await _ctx.WaitForScreenAsync(PrimaryScreen.ActMap);
 
         RunSnapshot run = _ctx.Probe.Run;
-        SmokeContext.Require(run.Seed == _ctx.Seed, $"run started with seed {run.Seed}, expected {_ctx.Seed}");
+        SmokeContext.Require(run.Settings.Seed == _ctx.Seed, $"run started with seed {run.Settings.Seed}, expected {_ctx.Seed}");
         SmokeContext.Require(
-            run.Mode == BattleModeKind.TacticalClash,
-            $"new run started in {run.Mode}, expected the title's default Tactical Clash");
-        _ctx.Step($"act map shown: {run.CommanderName}, act {run.ActNumber}, {run.Mode}, {run.Deck.Count} cards");
+            run.Settings.Mode == BattleModeKind.TacticalClash,
+            $"new run started in {run.Settings.Mode}, expected the title's default Tactical Clash");
+        _ctx.Step($"act map shown: {run.Commander.Definition.Name}, act {run.Progress.ActNumber}, {run.Settings.Mode}, {run.Inventory.Deck.Count} cards");
         await _ctx.ReachAsync(SmokeCheckpoint.ActMap, "act-map");
     }
 }

@@ -98,8 +98,8 @@ internal static class SmartBattleBot
                 .OrderBy(c => GetCardSortTier(c, snap, catalog))
                 .ThenByDescending(c => c.Profile.CardType is CardType.Unit or CardType.Banner && c.Payload.IsLegendaryHero ? 1 : 0)
                 .ThenByDescending(c => c.Profile.CardType is CardType.Unit or CardType.Banner ? (int)c.Profile.Rarity : 0)
-                .ThenBy(c => c.Cost.IsXCost ? 1 : 0)
-                .ThenBy(c => c.Cost.EffectiveCost)
+                .ThenBy(c => c.Cost.Energy.IsXCost ? 1 : 0)
+                .ThenBy(c => c.Cost.Energy.EffectiveCost)
                 .ThenBy(c => c.InstanceId.Value)
                 .ToList();
 
@@ -144,12 +144,12 @@ internal static class SmartBattleBot
             return false;
         }
 
-        if (card.Cost.IsXCost)
+        if (card.Cost.Energy.IsXCost)
         {
-            return EnergyAffordability.WholeEnergy(availableEnergy) + card.Loadout.UpgradeLevel > 0;
+            return EnergyAffordability.WholeEnergy(availableEnergy) + card.Cost.Energy.XBonus > 0;
         }
 
-        return EnergyAffordability.Covers(availableEnergy, card.Cost.EffectiveCost);
+        return EnergyAffordability.Covers(availableEnergy, card.Cost.Energy.EffectiveCost);
     }
 
     private static int GetCardSortTier(CardSnapshot card, BattleSnapshot snap, IContentCatalog catalog)
@@ -159,8 +159,8 @@ internal static class SmartBattleBot
             CardDefinition def = catalog.GetCard(card.DefId);
 
             // 0-cost economy, star hoarders, and draw orders always play first.
-            if (!card.Cost.IsXCost &&
-                card.Cost.EffectiveCost == 0 &&
+            if (!card.Cost.Energy.IsXCost &&
+                card.Cost.Energy.EffectiveCost == 0 &&
                 card.Profile.TargetRule != CardTargetRule.OpenHexForCommander &&
                 (card.Payload.StarsGranted > 0 || HasAnyEffect(def, "grant_energy_player", "draw_cards_player", "damage_target_kill_refund")))
             {
@@ -1213,7 +1213,7 @@ internal static class SmartBattleBot
         double energyAfterGain = snap.Resources.Energy + Math.Max(1, grantedEnergy);
         return snap.Deck.Hand.Any(other =>
             other.InstanceId != card.InstanceId &&
-            (other.Cost.IsXCost || other.Cost.EffectiveCost >= 2 || CanAffordCard(other, energyAfterGain, snap.Resources.Stars)));
+            (other.Cost.Energy.IsXCost || other.Cost.Energy.EffectiveCost >= 2 || CanAffordCard(other, energyAfterGain, snap.Resources.Stars)));
     }
 
     private static int GetTotalEffectAmount(CardDefinition cardDef, string effectKey)

@@ -20,18 +20,21 @@ public sealed class JsonRunRepositoryTests : IDisposable
     [Fact]
     public void SaveThenLoadReturnsSameMementoAndMap()
     {
+        var started = new InMemoryRunRepository();
+        StartRun(started);
+        SavedRun saved = TestHelpers.LoadSavedRun(started);
         var repository = new JsonRunRepository(_directory.PathFor(SaveFileName));
-        RunSession session = StartRun(repository);
 
+        repository.Save(saved);
         SaveLoadResult<SavedRun> result = repository.Load();
 
         Assert.True(result.IsLoaded, result.Diagnostic);
         Assert.Null(result.Diagnostic);
-        Assert.Equal(session.Run.RunId, result.Value.Memento.RunId);
-        Assert.Equal(session.Run.Seed, result.Value.Memento.Seed);
-        Assert.Equal(session.Run.Commander.Id, result.Value.Memento.CommanderId);
-        Assert.Equal(session.Run.Deck, result.Value.Memento.Deck);
-        MapAssertions.Equal(session.Run.Map, result.Value.Map);
+        Assert.Equal(saved.Memento.RunId, result.Value.Memento.RunId);
+        Assert.Equal(saved.Memento.Seed, result.Value.Memento.Seed);
+        Assert.Equal(saved.Memento.CommanderId, result.Value.Memento.CommanderId);
+        Assert.Equal(saved.Memento.Deck, result.Value.Memento.Deck);
+        MapAssertions.Equal(saved.Map, result.Value.Map);
     }
 
     [Fact]
@@ -88,10 +91,8 @@ public sealed class JsonRunRepositoryTests : IDisposable
     }
 
     private RunSession StartRun(IRunRepository repository) => RunSession.StartNewRun(
-        new CommanderDefId("vaelis"),
-        BattleModeKind.TacticalClash,
-        Seed,
+        new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),
-        repository: repository);
+        repository);
 }

@@ -6,9 +6,7 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -24,7 +22,7 @@ public sealed partial class BattleScreen : Control
     private IContentCatalog _catalog = null!;
     private RunSession? _runSession;
     private BattleSession? _session;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private SfxManager? _sfx;
     private bool _uiBuilt;
 
@@ -45,7 +43,12 @@ public sealed partial class BattleScreen : Control
     private HexBoard3DView _boardView = null!;
     private CardHandView _handView = null!;
     private UnitInspectorPanel _inspectorPanel = null!;
-    private CombatLogPanel _combatLogPanel = null!;
+    private readonly CombatLogPanel _combatLogPanel = new()
+    {
+        CustomMinimumSize = new Vector2(304, 170),
+        SizeFlagsVertical = SizeFlags.ExpandFill,
+        SizeFlagsStretchRatio = 1.0f
+    };
     private CommanderBarkOverlay _barkOverlay = null!;
     private VBoxContainer _traitListBox = null!;
 
@@ -101,25 +104,26 @@ public sealed partial class BattleScreen : Control
     public event Action<CosmeticDefId>? CosmeticUnlockedInBattle;
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
-    public string? LastKillingBlowSummary => _combatLogPanel?.KillingBlowSummary;
-    public IReadOnlyList<string> LastCommanderDamageEvents => _combatLogPanel?.RecentCommanderEvents ?? [];
+    public string? LastKillingBlowSummary => _combatLogPanel.KillingBlowSummary;
+    public IReadOnlyList<string> LastCommanderDamageEvents => _combatLogPanel.RecentCommanderEvents;
 
     public override void _Ready()
     {
         EnsureUiBuilt();
     }
 
-    public void BindRunBattle(RunSession runSession, IContentCatalog catalog, SfxManager? sfx, MetaProfile? metaProfile = null)
+    public void BindRunBattle(RunSession runSession, IContentCatalog catalog, SfxManager? sfx, HeroCosmeticsSnapshot cosmetics)
     {
         EnsureUiBuilt();
         _runSession = runSession;
         _catalog = catalog;
         _sfx = sfx;
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
+        _cosmetics = cosmetics;
         _session = runSession.ActiveBattle;
+        RunSnapshot runSnap = runSession.GetSnapshot();
         _inspectorPanel.BindCatalog(catalog);
         _boardView.SetPlayerCommanderCosmetics(
-            AstralUiKit.ResolveEquippedCosmeticList(_metaProfile, runSession.Run.Commander.Id, catalog));
+            AstralUiKit.ResolveEquippedCosmeticList(_cosmetics, runSnap.Commander.Definition.Id, catalog));
 
         _modalOverlay.Visible = false;
         _battleCompletionHandled = false;
@@ -134,13 +138,12 @@ public sealed partial class BattleScreen : Control
         _momentCalloutElapsed = -1.0f;
         _momentCalloutHost.Visible = false;
 
-        ApplyCommanderTheme(runSession.Run.Commander.FactionTag);
+        ApplyCommanderTheme(runSnap.Commander.Definition.FactionTag);
         SyncMuteButtonVisuals();
         _barkOverlay.ResetForBattle();
 
-        _boardView.SetActTheme(runSession.Run.ActNumber);
-        UpdateActReadout(runSession.Run.ActNumber, RunAggregate.TotalActs);
-        UpdateDepthBadge(runSession.Run.BreachDepth);
+        _boardView.SetActTheme(runSnap.Progress.ActNumber);
+        UpdateRunReadouts(runSnap);
 
         if (_session is not null)
         {
@@ -160,7 +163,7 @@ public sealed partial class BattleScreen : Control
             ShowToast($"Entered {initialSnap.Encounter.Name}.");
             RefreshAll(resetActors: true);
 
-            CommanderDefinition commander = runSession.Run.Commander;
+            CommanderDefinition commander = runSnap.Commander.Definition;
             if (isBossFight)
             {
                 ShowMomentCallout("BOSS CONTACT", AstralPalette.EnemyAccent);
@@ -185,7 +188,7 @@ public sealed partial class BattleScreen : Control
                     force: true);
             }
         }
-        else if (_runSession.Run.Phase == RunPhase.BattleReward)
+        else if (runSnap.Phase == RunPhase.BattleReward)
         {
             ShowRunRewardModal();
         }
@@ -622,12 +625,6 @@ public sealed partial class BattleScreen : Control
         };
         rightDock.AddChild(_inspectorPanel);
 
-        _combatLogPanel = new CombatLogPanel
-        {
-            CustomMinimumSize = new Vector2(304, 170),
-            SizeFlagsVertical = SizeFlags.ExpandFill,
-            SizeFlagsStretchRatio = 1.0f
-        };
         rightDock.AddChild(_combatLogPanel);
 
         // 3. BOTTOM COMMAND DOCK (Matte obsidian dock with crisp 1px top hairline)
@@ -873,9 +870,8 @@ public sealed partial class BattleScreen : Control
         _handView.SetHand(snap.Deck.Hand, _selectedCard?.InstanceId);
         _boardView.SetInteractionState(_selectedCard, _commanderStepMode, _handView.GetSelectedCardScreenOrigin(), _pickedUpUnitId);
 
-        _commanderAvatar.Texture = ArtRegistry.GetUnitPortrait(_runSession.Run.Commander.UnitDefId);
-        UpdateActReadout(runSnap.ActNumber, runSnap.TotalActs);
-        UpdateDepthBadge(runSnap.BreachDepth);
+        _commanderAvatar.Texture = ArtRegistry.GetUnitPortrait(runSnap.Commander.Definition.UnitDefId);
+        UpdateRunReadouts(runSnap);
 
         EncounterTier tier = snap.Encounter.Tier;
         if (tier == EncounterTier.Boss)
@@ -934,13 +930,13 @@ public sealed partial class BattleScreen : Control
         _commanderHpLabel.Text = $"{snap.Commander.CurrentHp}/{snap.Commander.MaxHp}";
         _commanderHpLabel.AddThemeColorOverride("font_color", hpColor);
 
-        _salvageLabel.Text = runSnap.Salvage.ToString();
-        int stashCount = runSnap.ItemStash?.Count ?? 0;
+        _salvageLabel.Text = runSnap.Inventory.Salvage.ToString();
+        int stashCount = runSnap.Inventory.ItemStash.Count;
         _deckButton.Text = stashCount > 0
             ? $"DECK ({stashCount} GEAR)"
-            : $"DECK ({runSnap.Deck.Count})";
+            : $"DECK ({runSnap.Inventory.Deck.Count})";
 
-        RebuildRelicStrip(runSnap.Relics);
+        RebuildRelicStrip(runSnap.Inventory.Relics);
         RebuildTraitTracker(snap.Battlefield.ActiveTraits);
 
         string phaseText = snap.Flow.Mode == BattleModeKind.RealtimeBlitz
@@ -1412,7 +1408,7 @@ public sealed partial class BattleScreen : Control
         // Commander personality barks (cooldown-gated by CommanderBarkOverlay)
         if (_runSession is not null)
         {
-            CommanderDefinition commander = _runSession.Run.Commander;
+            CommanderDefinition commander = _runSession.GetSnapshot().Commander.Definition;
             if (hasCommanderDamaged)
             {
                 _barkOverlay.TryTriggerCommanderBark(
@@ -1534,9 +1530,9 @@ public sealed partial class BattleScreen : Control
         {
             if (!card.Cost.HasEnoughEnergy)
             {
-                ShowToast(card.Cost.IsXCost
+                ShowToast(card.Cost.Energy.IsXCost
                     ? $"Need at least 1 Energy to cast {card.Profile.Name}."
-                    : $"Need {card.Cost.EffectiveCost} Energy for {card.Profile.Name}.");
+                    : $"Need {card.Cost.Energy.EffectiveCost} Energy for {card.Profile.Name}.");
             }
             else
             {
@@ -1796,11 +1792,11 @@ public sealed partial class BattleScreen : Control
         }
 
         _sfx?.PlayUiClick();
-        BattleModeKind nextMode = _runSession.Run.Mode == BattleModeKind.TacticalClash
+        BattleModeKind nextMode = _runSession.GetSnapshot().Settings.Mode == BattleModeKind.TacticalClash
             ? BattleModeKind.RealtimeBlitz
             : BattleModeKind.TacticalClash;
         _runSession.SetMode(nextMode);
-        BindRunBattle(_runSession, _catalog, _sfx);
+        BindRunBattle(_runSession, _catalog, _sfx, _cosmetics);
     }
 
     private void OnToggleMute()
@@ -1843,15 +1839,19 @@ public sealed partial class BattleScreen : Control
         }
     }
 
-    public void RefreshHeroCosmetics(MetaProfile metaProfile)
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
     {
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
+        _cosmetics = cosmetics;
         if (_runSession is not null && _catalog is not null)
         {
             _boardView.SetPlayerCommanderCosmetics(
-                AstralUiKit.ResolveEquippedCosmeticList(_metaProfile, _runSession.Run.Commander.Id, _catalog));
+                AstralUiKit.ResolveEquippedCosmeticList(_cosmetics, _runSession.GetSnapshot().Commander.Definition.Id, _catalog));
         }
     }
+
+    /// <summary>The cosmetic the battle just dropped: the battle's spoils, the boss's act-transition drop, or the victory award.</summary>
+    private static CosmeticDefId? DroppedCosmetic(RunPhaseStateSnapshot phaseState) =>
+        phaseState.PendingReward?.Cosmetic?.Id ?? phaseState.PendingActTransition?.CosmeticReward ?? phaseState.VictoryCosmeticReward;
 
     private void HandleBattleEnded(BattleSnapshot snap)
     {
@@ -1860,23 +1860,20 @@ public sealed partial class BattleScreen : Control
             return;
         }
 
-        var ownedCosmetics = new HashSet<CosmeticDefId>(_metaProfile.SafeUnlockedCosmeticIds);
-        _runSession.CompleteActiveBattle(ownedCosmetics);
+        _runSession.CompleteActiveBattle(_cosmetics.UnlockedIds);
         _session = null;
 
-        CosmeticDefId? droppedCosmetic = _runSession.Run.PendingReward?.CosmeticReward
-            ?? _runSession.Run.PendingActTransition?.CosmeticReward
-            ?? _runSession.Run.VictoryCosmeticReward;
+        RunSnapshot afterBattle = _runSession.GetSnapshot();
+        CosmeticDefId? droppedCosmetic = DroppedCosmetic(afterBattle.PhaseState);
         if (droppedCosmetic.HasValue)
         {
-            _metaProfile = _metaProfile.UnlockCosmetic(droppedCosmetic.Value);
             CosmeticUnlockedInBattle?.Invoke(droppedCosmetic.Value);
         }
 
-        RunPhase phase = _runSession.Run.Phase;
+        RunPhase phase = afterBattle.Phase;
         if (snap.Flow.Outcome == BattleOutcome.Victory)
         {
-            CommanderDefinition commander = _runSession.Run.Commander;
+            CommanderDefinition commander = afterBattle.Commander.Definition;
             _barkOverlay.TryTriggerCommanderBark(
                 commander.UnitDefId,
                 commander.FactionTag,
@@ -1915,7 +1912,7 @@ public sealed partial class BattleScreen : Control
         }
 
         RunSnapshot runSnap = _runSession.GetSnapshot();
-        BattleRewardState? reward = runSnap.PendingReward;
+        BattleRewardSnapshot? reward = runSnap.PhaseState.PendingReward;
         if (reward is null)
         {
             ReturnToMapRequested?.Invoke();
@@ -1935,7 +1932,7 @@ public sealed partial class BattleScreen : Control
 
         var sub = new Label
         {
-            Text = $"Salvage +{reward.SalvageReward} (Total {runSnap.Salvage})  ·  Commander HP {runSnap.CurrentHp}/{runSnap.MaxHp}  ·  Fractured Champions repaired.",
+            Text = $"Salvage +{reward.SalvageReward} (Total {runSnap.Inventory.Salvage})  ·  Commander HP {runSnap.Commander.CurrentHp}/{runSnap.Commander.MaxHp}  ·  Fractured Champions repaired.",
             AutowrapMode = TextServer.AutowrapMode.WordSmart
         };
         AstralUiKit.StyleMonoLabel(sub, 11, AstralPalette.TextSecondary, bold: false);
@@ -1948,9 +1945,9 @@ public sealed partial class BattleScreen : Control
             MouseFilter = MouseFilterEnum.Ignore
         });
 
-        bool isDualSpoilChoice = reward.RelicReward.HasValue && reward.ItemReward.HasValue && !reward.AllowBothMajorSpoils;
-        bool isApexDualBonus = reward.RelicReward.HasValue && reward.ItemReward.HasValue && reward.AllowBothMajorSpoils;
-        bool majorSpoilChosen = reward.RelicClaimed || reward.ItemClaimed;
+        bool isDualSpoilChoice = reward.Relic is not null && reward.Item is not null && !reward.AllowBothMajorSpoils;
+        bool isApexDualBonus = reward.Relic is not null && reward.Item is not null && reward.AllowBothMajorSpoils;
+        bool majorSpoilChosen = reward.Relic is { Claimed: true } || reward.Item is { Claimed: true };
 
         if (isApexDualBonus)
         {
@@ -1974,13 +1971,13 @@ public sealed partial class BattleScreen : Control
         }
 
         // Optional Elite Relic Reward
-        if (reward.RelicReward.HasValue)
+        if (reward.Relic is { } relicReward)
         {
-            bool relicForfeited = isDualSpoilChoice && reward.ItemClaimed && !reward.RelicClaimed;
-            bool relicLocked = reward.RelicClaimed || relicForfeited;
-            RelicDefinition relicDef = _catalog.GetRelic(reward.RelicReward.Value);
+            bool relicForfeited = isDualSpoilChoice && reward.Item is { Claimed: true } && !relicReward.Claimed;
+            bool relicLocked = relicReward.Claimed || relicForfeited;
+            RelicDefinition relicDef = _catalog.GetRelic(relicReward.Id);
 
-            string relicBtnText = reward.RelicClaimed
+            string relicBtnText = relicReward.Claimed
                 ? "CLAIMED"
                 : relicForfeited
                     ? "FORFEITED"
@@ -1995,7 +1992,7 @@ public sealed partial class BattleScreen : Control
                 title: relicDef.Name,
                 description: relicDef.Description,
                 buttonText: relicBtnText,
-                claimed: reward.RelicClaimed,
+                claimed: relicReward.Claimed,
                 forfeited: relicForfeited,
                 locked: relicLocked,
                 onClaim: () =>
@@ -2008,19 +2005,19 @@ public sealed partial class BattleScreen : Control
         }
 
         // Optional Cybernetic Gear Loot Reward
-        if (reward.ItemReward.HasValue)
+        if (reward.Item is { } itemReward)
         {
-            bool gearForfeited = isDualSpoilChoice && reward.RelicClaimed && !reward.ItemClaimed;
-            bool gearLocked = reward.ItemClaimed || gearForfeited;
-            ItemDefinition? itemDef = _catalog.Items.TryGetValue(reward.ItemReward.Value, out ItemDefinition? foundItem)
+            bool gearForfeited = isDualSpoilChoice && reward.Relic is { Claimed: true } && !itemReward.Claimed;
+            bool gearLocked = itemReward.Claimed || gearForfeited;
+            ItemDefinition? itemDef = _catalog.Items.TryGetValue(itemReward.Id, out ItemDefinition? foundItem)
                 ? foundItem
                 : null;
-            string itemName = itemDef?.Name ?? reward.ItemReward.Value.Value;
+            string itemName = itemDef?.Name ?? itemReward.Id.Value;
             ItemRarity itemRarity = itemDef?.Rarity ?? ItemRarity.Common;
             string itemDesc = itemDef?.Description ?? "Cybernetic gear module.";
             Color rarityColor = AstralUiKit.ForItemRarity(itemRarity);
 
-            string gearBtnText = reward.ItemClaimed
+            string gearBtnText = itemReward.Claimed
                 ? "CLAIMED"
                 : gearForfeited
                     ? "FORFEITED"
@@ -2035,7 +2032,7 @@ public sealed partial class BattleScreen : Control
                 title: itemName,
                 description: itemDesc,
                 buttonText: gearBtnText,
-                claimed: reward.ItemClaimed,
+                claimed: itemReward.Claimed,
                 forfeited: gearForfeited,
                 locked: gearLocked,
                 onClaim: () =>
@@ -2047,11 +2044,10 @@ public sealed partial class BattleScreen : Control
             _modalContent.AddChild(gearCard);
         }
 
-        if (reward.CosmeticReward.HasValue &&
-            _catalog.Cosmetics.TryGetValue(reward.CosmeticReward.Value, out HeroCosmeticDefinition? cosmeticDef))
+        if (reward.Cosmetic is { } cosmeticReward &&
+            _catalog.Cosmetics.TryGetValue(cosmeticReward.Id, out HeroCosmeticDefinition? cosmeticDef))
         {
-            _metaProfile = _metaProfile.UnlockCosmetic(cosmeticDef.Id);
-            IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> cmdEquipped = _metaProfile.GetEquippedCosmetics(runSnap.CommanderId);
+            IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> cmdEquipped = _cosmetics.EquippedFor(runSnap.Commander.Definition.Id);
             bool isEquipped = cmdEquipped.TryGetValue(cosmeticDef.Slot, out CosmeticDefId eqId) && eqId == cosmeticDef.Id;
 
             PanelContainer cosCard = AstralUiKit.BuildCosmeticDropShowcase(
@@ -2062,9 +2058,8 @@ public sealed partial class BattleScreen : Control
                 {
                     _sfx?.PlayPromote();
                     CosmeticDefId? nextVal = isEquipped ? null : cosmeticDef.Id;
-                    _metaProfile = _metaProfile.EquipCosmetic(runSnap.CommanderId, cosmeticDef.Slot, nextVal);
-                    EquipCosmeticRequested?.Invoke(runSnap.CommanderId, cosmeticDef.Slot, nextVal);
-                    if (!reward.CosmeticClaimed)
+                    EquipCosmeticRequested?.Invoke(runSnap.Commander.Definition.Id, cosmeticDef.Slot, nextVal);
+                    if (!cosmeticReward.Claimed)
                     {
                         _runSession.ClaimRewardCosmetic();
                     }
@@ -2090,18 +2085,15 @@ public sealed partial class BattleScreen : Control
         rewardRow.AddThemeConstantOverride("separation", 14);
         _modalContent.AddChild(rewardRow);
 
-        for (int choiceIdx = 0; choiceIdx < reward.CardChoices.Count; choiceIdx++)
+        foreach (OfferedCardSnapshot choice in reward.CardChoices)
         {
-            CardDefId choiceId = reward.CardChoices[choiceIdx];
-            int dropUpgradeLevel = reward.CardUpgradeLevels is not null && choiceIdx < reward.CardUpgradeLevels.Count
-                ? reward.CardUpgradeLevels[choiceIdx]
-                : 0;
+            CardDefId choiceId = choice.CardDefId;
+            int dropUpgradeLevel = choice.UpgradeLevel;
             CardDefinition def = _catalog.GetCard(choiceId);
             bool isHero = def.Rarity == CardRarity.Heroic;
             bool isUpgradedDrop = dropUpgradeLevel > 0;
             Color typeColor = AstralPalette.ForCardType(def.CardType);
-            int displayCost = def.IsXCost ? 0 : Math.Max(0, def.EnergyCost - (isUpgradedDrop ? 1 : 0));
-            string costText = def.IsXCost ? "X" : displayCost.ToString();
+            string costText = CardCostText.For(choice.Cost);
 
             var cardPanel = new PanelContainer
             {
@@ -2226,7 +2218,7 @@ public sealed partial class BattleScreen : Control
             // Card Name
             var cardNameLbl = new Label
             {
-                Text = isUpgradedDrop ? $"{def.Name} +1" : def.Name,
+                Text = CardNameText.WithUpgrade(def.Name, dropUpgradeLevel),
                 AutowrapMode = TextServer.AutowrapMode.WordSmart,
                 MouseFilter = MouseFilterEnum.Ignore
             };
@@ -2257,9 +2249,9 @@ public sealed partial class BattleScreen : Control
                 _sfx?.PlayPurchase();
                 _runSession.ClaimRewardCard(picked);
                 bool majorSpoilsDone = isDualSpoilChoice
-                    ? (reward.RelicClaimed || reward.ItemClaimed)
-                    : ((!reward.RelicReward.HasValue || reward.RelicClaimed) &&
-                       (!reward.ItemReward.HasValue || reward.ItemClaimed));
+                    ? (reward.Relic is { Claimed: true } || reward.Item is { Claimed: true })
+                    : ((reward.Relic is null or { Claimed: true }) &&
+                       (reward.Item is null or { Claimed: true }));
                 if (majorSpoilsDone)
                 {
                     _runSession.FinishReward();
@@ -2387,15 +2379,14 @@ public sealed partial class BattleScreen : Control
         _hitstopRemaining = MathF.Max(_hitstopRemaining, Math.Clamp(duration, 0.02f, 0.11f));
     }
 
-    private void UpdateActReadout(int actNumber, int totalActs)
+    private void UpdateRunReadouts(RunSnapshot runSnap)
     {
-        _actLabel.Text = $"{actNumber}/{totalActs}";
+        int actNumber = runSnap.Progress.ActNumber;
+        _actLabel.Text = $"{actNumber}/{runSnap.Progress.TotalActs}";
         Color actColor = actNumber >= 3 ? AstralPalette.AccentBrass : AstralPalette.TextPrimary;
         _actLabel.AddThemeColorOverride("font_color", actColor);
-    }
 
-    private void UpdateDepthBadge(int breachDepth)
-    {
+        int breachDepth = runSnap.Settings.BreachDepth;
         bool showDepth = breachDepth > 0;
         _depthCell.Visible = showDepth;
         _depthRule.Visible = showDepth;

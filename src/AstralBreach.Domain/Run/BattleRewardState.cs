@@ -13,4 +13,9 @@ public sealed record BattleRewardState(
     IReadOnlyList<int>? CardUpgradeLevels = null,
     bool AllowBothMajorSpoils = false,
     CosmeticDefId? CosmeticReward = null,
-    bool CosmeticClaimed = false);
+    bool CosmeticClaimed = false)
+{
+    /// <summary>The upgrade level the card offered at <paramref name="choiceIndex"/> drops with; a reward without per-choice levels drops its cards unupgraded.</summary>
+    public int CardUpgradeLevel(int choiceIndex) =>
+        CardUpgradeLevels is not null && choiceIndex < CardUpgradeLevels.Count ? CardUpgradeLevels[choiceIndex] : 0;
+}

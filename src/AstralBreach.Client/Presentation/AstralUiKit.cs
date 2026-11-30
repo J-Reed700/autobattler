@@ -1,6 +1,6 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -1038,16 +1038,11 @@ public static class AstralUiKit
     }
 
     public static IReadOnlyList<HeroCosmeticDefinition> ResolveEquippedCosmeticList(
-        MetaProfile? profile,
+        HeroCosmeticsSnapshot cosmetics,
         CommanderDefId commanderId,
-        IContentCatalog? catalog)
+        IContentCatalog catalog)
     {
-        if (profile is null || catalog is null)
-        {
-            return [];
-        }
-
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = profile.GetEquippedCosmetics(commanderId);
+        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = cosmetics.EquippedFor(commanderId);
         if (equipped.Count == 0)
         {
             return [];

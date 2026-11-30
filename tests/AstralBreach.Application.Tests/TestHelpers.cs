@@ -1,6 +1,9 @@
+using System.Collections.Frozen;
+using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 
 namespace AstralBreach.Application.Tests;
@@ -11,6 +14,27 @@ internal static class TestHelpers
     public static readonly EncounterDefId SkirmishEncounterId = new("enc_01_skirmish");
     public static readonly EncounterDefId AmbushEncounterId = new("enc_02_ambush");
     public static readonly EncounterDefId BossEncounterId = new("enc_03_obsidian_warden");
+
+    /// <summary>For runs played without a meta profile: the player owns no cosmetics.</summary>
+    public static readonly IReadOnlySet<CosmeticDefId> NoOwnedCosmetics = FrozenSet<CosmeticDefId>.Empty;
+
+    /// <summary>
+    /// The run <paramref name="repository"/> holds. A session saves after every successful operation, so this is the
+    /// session's current run; tests edit its memento to craft a save.
+    /// </summary>
+    public static SavedRun LoadSavedRun(IRunRepository repository)
+    {
+        SaveLoadResult<SavedRun> result = repository.Load();
+        Assert.True(result.IsLoaded, $"Expected a saved run, but the repository reported {result.Status}.");
+        return result.Value;
+    }
+
+    /// <summary>Rewrites the run <paramref name="repository"/> holds with <paramref name="edit"/> applied to its memento, to craft a save.</summary>
+    public static void SaveEditedRun(IRunRepository repository, Func<RunMemento, RunMemento> edit)
+    {
+        SavedRun saved = LoadSavedRun(repository);
+        repository.Save(saved with { Memento = edit(saved.Memento) });
+    }
 
     public static string ResolveDataDirectory()
     {

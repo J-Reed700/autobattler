@@ -3,7 +3,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -54,7 +53,7 @@ public sealed partial class VoidMarketView : Control
         _snapshot = snapshot;
         _catalog = catalog;
 
-        if (snapshot.ActiveShop?.CardRemovalUsed == true)
+        if (snapshot.PhaseState.ActiveShop?.CardRemovalUsed == true)
         {
             _purgePickerOpen = false;
         }
@@ -335,15 +334,15 @@ public sealed partial class VoidMarketView : Control
     {
         if (_cipherBadge is not null)
         {
-            _cipherBadge.Visible = snapshot.Relics.Any(r => r.Id.Value == "merchants_cipher");
+            _cipherBadge.Visible = snapshot.Inventory.Relics.Any(r => r.Id.Value == "merchants_cipher");
         }
 
         if (_salvageLabel is not null)
         {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
-        ShopState? shop = snapshot.ActiveShop;
+        ShopSnapshot? shop = snapshot.PhaseState.ActiveShop;
         if (_rerollBtn is not null)
         {
             if (shop is null)
@@ -353,7 +352,7 @@ public sealed partial class VoidMarketView : Control
             }
             else
             {
-                bool canReroll = snapshot.Salvage >= shop.RerollPrice;
+                bool canReroll = snapshot.Inventory.Salvage >= shop.RerollPrice;
                 _rerollBtn.Text = $"RESTOCK — {shop.RerollPrice} ◈";
                 _rerollBtn.Disabled = !canReroll;
             }
@@ -364,9 +363,9 @@ public sealed partial class VoidMarketView : Control
             ClearChildren(_cardsGrid);
             if (shop is not null)
             {
-                foreach (ShopCardOffer offer in shop.Cards)
+                foreach (ShopCardOfferSnapshot offer in shop.Cards)
                 {
-                    _cardsGrid.AddChild(BuildCardOfferTile(offer, snapshot.Salvage, catalog));
+                    _cardsGrid.AddChild(BuildCardOfferTile(offer, snapshot.Inventory.Salvage, catalog));
                 }
             }
         }
@@ -376,9 +375,9 @@ public sealed partial class VoidMarketView : Control
             ClearChildren(_itemsRow);
             if (shop?.Items is { Count: > 0 } itemOffers)
             {
-                foreach (ShopItemOffer offer in itemOffers)
+                foreach (ShopItemOfferSnapshot offer in itemOffers)
                 {
-                    _itemsRow.AddChild(BuildItemOfferTile(offer, snapshot.Salvage, catalog));
+                    _itemsRow.AddChild(BuildItemOfferTile(offer, snapshot.Inventory.Salvage, catalog));
                 }
             }
             else
@@ -394,9 +393,9 @@ public sealed partial class VoidMarketView : Control
             ClearChildren(_relicsRow);
             if (shop is not null)
             {
-                foreach (ShopRelicOffer offer in shop.Relics)
+                foreach (ShopRelicOfferSnapshot offer in shop.Relics)
                 {
-                    _relicsRow.AddChild(BuildRelicOfferTile(offer, snapshot.Salvage, catalog));
+                    _relicsRow.AddChild(BuildRelicOfferTile(offer, snapshot.Inventory.Salvage, catalog));
                 }
             }
         }
@@ -415,16 +414,16 @@ public sealed partial class VoidMarketView : Control
                 _purgeToggleBtn.Text = "PURGE USED";
                 _purgeToggleBtn.Disabled = true;
             }
-            else if (snapshot.Deck.Count <= RunAggregate.MinimumDeckSize)
+            else if (snapshot.Inventory.Deck.Count <= snapshot.Inventory.MinimumDeckSize)
             {
-                _purgeStatusLabel.Text = $"Deck is at minimum size ({RunAggregate.MinimumDeckSize} cards). Cannot purge further.";
+                _purgeStatusLabel.Text = $"Deck is at minimum size ({snapshot.Inventory.MinimumDeckSize} cards). Cannot purge further.";
                 _purgeToggleBtn.Text = "DECK AT MINIMUM";
                 _purgeToggleBtn.Disabled = true;
             }
             else
             {
-                bool affordable = snapshot.Salvage >= shop.CardRemovalPrice;
-                _purgeStatusLabel.Text = $"Permanently purge 1 card from your deck.\nDeck: {snapshot.Deck.Count} cards (Min {RunAggregate.MinimumDeckSize}).";
+                bool affordable = snapshot.Inventory.Salvage >= shop.CardRemovalPrice;
+                _purgeStatusLabel.Text = $"Permanently purge 1 card from your deck.\nDeck: {snapshot.Inventory.Deck.Count} cards (Min {snapshot.Inventory.MinimumDeckSize}).";
                 _purgeToggleBtn.Text = affordable
                     ? $"PURGE CARD — {shop.CardRemovalPrice} ◈"
                     : $"NEED {shop.CardRemovalPrice} ◈";
@@ -436,17 +435,14 @@ public sealed partial class VoidMarketView : Control
         RefreshPurgePickerVisibility();
     }
 
-    private PanelContainer BuildCardOfferTile(ShopCardOffer offer, int salvage, IContentCatalog catalog)
+    private PanelContainer BuildCardOfferTile(ShopCardOfferSnapshot offer, int salvage, IContentCatalog catalog)
     {
         CardDefinition? cardDef = catalog.Cards.TryGetValue(offer.CardDefId, out CardDefinition? found) ? found : null;
         string baseName = cardDef?.Name ?? offer.CardDefId.Value;
-        string displayName = offer.UpgradeLevel > 0 ? $"{baseName} +{offer.UpgradeLevel}" : baseName;
+        string displayName = CardNameText.WithUpgrade(baseName, offer.UpgradeLevel);
         string desc = cardDef?.Description ?? string.Empty;
         CardType cardType = cardDef?.CardType ?? CardType.Unit;
         CardRarity rarity = cardDef?.Rarity ?? CardRarity.Common;
-        int cost = cardDef?.EnergyCost ?? 0;
-        int effectiveCost = offer.UpgradeLevel > 0 ? Math.Max(0, cost - offer.UpgradeLevel) : cost;
-        bool isXCost = cardDef?.IsXCost == true;
 
         Color typeColor = AstralPalette.ForCardType(cardType);
         Color rarityColor = AstralUiKit.ForCardRarity(rarity);
@@ -462,11 +458,11 @@ public sealed partial class VoidMarketView : Control
         topRow.AddThemeConstantOverride("separation", 6);
         col.AddChild(topRow);
 
-        Color costBadgeColor = offer.UpgradeLevel > 0 && !isXCost
+        Color costBadgeColor = cardDef is not null && offer.Cost.IsBelowPrintedCost(cardDef)
             ? AstralPalette.HpGreen
             : AstralPalette.ShieldCyan;
         topRow.AddChild(AstralUiKit.CreateBadge(
-            isXCost ? "X ⚡" : $"{effectiveCost} ⚡",
+            $"{CardCostText.For(offer.Cost)} ⚡",
             costBadgeColor,
             10));
 
@@ -528,7 +524,7 @@ public sealed partial class VoidMarketView : Control
         return panel;
     }
 
-    private PanelContainer BuildItemOfferTile(ShopItemOffer offer, int salvage, IContentCatalog catalog)
+    private PanelContainer BuildItemOfferTile(ShopItemOfferSnapshot offer, int salvage, IContentCatalog catalog)
     {
         ItemDefinition? item = catalog.Items.TryGetValue(offer.ItemDefId, out ItemDefinition? found) ? found : null;
         string name = item?.Name ?? offer.ItemDefId.Value;
@@ -583,7 +579,7 @@ public sealed partial class VoidMarketView : Control
         return panel;
     }
 
-    private PanelContainer BuildRelicOfferTile(ShopRelicOffer offer, int salvage, IContentCatalog catalog)
+    private PanelContainer BuildRelicOfferTile(ShopRelicOfferSnapshot offer, int salvage, IContentCatalog catalog)
     {
         RelicDefinition? relic = catalog.Relics.TryGetValue(offer.RelicDefId, out RelicDefinition? found) ? found : null;
         string name = relic?.Name ?? offer.RelicDefId.Value;
@@ -830,22 +826,21 @@ public sealed partial class VoidMarketView : Control
 
         ClearChildren(_purgeDeckGrid);
 
-        foreach (RunCardSnapshot card in snapshot.Deck)
+        foreach (RunCardSnapshot card in snapshot.Inventory.Deck)
         {
-            string suffix = card.UpgradeLevel > 0 ? $" +{card.UpgradeLevel}" : "";
-            string enchLine = !string.IsNullOrEmpty(card.EnchantmentName) ? $"\n✦ {card.EnchantmentName}" : "";
+            string enchLine = !string.IsNullOrEmpty(card.Enchantment?.Name) ? $"\n✦ {card.Enchantment.Name}" : "";
 
-            string costLabel = card.IsXCost ? "X" : card.EffectiveCost.ToString();
+            string costLabel = CardCostText.For(card.Cost);
             Button btn = AstralUiKit.CreateSecondaryButton(
-                $"[{costLabel}⚡] {card.Name}{suffix}\n({card.CardType}){enchLine}",
+                $"[{costLabel}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel)}\n({card.Definition.CardType}){enchLine}",
                 minHeight: 70f,
                 fontSize: 12);
             btn.SizeFlagsHorizontal = SizeFlags.ExpandFill;
-            btn.TooltipText = card.Description;
+            btn.TooltipText = card.Definition.Description;
 
-            if (catalog.Cards.TryGetValue(card.CardDefId, out CardDefinition? def) && def.DeployUnitDefId.HasValue)
+            if (card.Definition.DeployUnitDefId is UnitDefId deployUnitId)
             {
-                Texture2D? icon = ArtRegistry.GetUnitPortrait(def.DeployUnitDefId.Value);
+                Texture2D? icon = ArtRegistry.GetUnitPortrait(deployUnitId);
                 if (icon is not null)
                 {
                     btn.Icon = icon;
@@ -867,7 +862,7 @@ public sealed partial class VoidMarketView : Control
 
     private void OnTogglePurgePicker()
     {
-        if (_snapshot?.ActiveShop?.CardRemovalUsed == true)
+        if (_snapshot?.PhaseState.ActiveShop?.CardRemovalUsed == true)
         {
             return;
         }

@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class BattleCommandErrorTextTests
 {
     private static readonly PlayCardCommand PlayOnHex = new(new CardInstanceId(12), new HexCoord(2, 1));
-    private static readonly CardCostSnapshot Cost = new(EffectiveCost: 3, IsXCost: false, StarCost: 2, HasEnoughEnergy: false, HasEnoughStars: false);
+    private static readonly CardCostSnapshot Cost = new(new EnergyCostSnapshot(EffectiveCost: 3, IsXCost: false, XBonus: 0), StarCost: 2, HasEnoughEnergy: false, HasEnoughStars: false);
 
     // 1.56 Energy reads 1.5: the player is shown Energy floored to tenths, not rounded up.
     private static readonly PlayerResourcesSnapshot Resources = new(

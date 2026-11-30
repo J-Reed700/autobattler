@@ -143,8 +143,6 @@ public sealed class DeckAggregateTests
     {
         var rng = new DeterministicRng(23);
         var augment = new CardInstance(new CardInstanceId(1), MakeDef("aug", CardType.Augment, cost: 1));
-        augment.Upgrade();
-        Assert.Equal(0, augment.EffectiveCost);
 
         var deck = new DeckAggregate([augment], rng);
         deck.Draw(1, rng);

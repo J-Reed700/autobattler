@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -133,13 +134,14 @@ public sealed class RunAggregate
         BattleModeKind mode,
         ulong seed,
         ActMap map,
+        IReadOnlyList<ItemDefinition> itemPool,
         int startingSalvage = 80,
-        ItemDefId? startingItemId = null,
         int breachDepth = 0)
     {
         ArgumentNullException.ThrowIfNull(commander);
         ArgumentNullException.ThrowIfNull(commanderUnit);
         ArgumentNullException.ThrowIfNull(map);
+        ArgumentNullException.ThrowIfNull(itemPool);
         ArgumentOutOfRangeException.ThrowIfNegative(startingSalvage);
 
         int clampedDepth = Math.Clamp(breachDepth, BreachDepthModifiers.MinBreachDepth, BreachDepthModifiers.MaxBreachDepth);
@@ -161,11 +163,7 @@ public sealed class RunAggregate
             relics.Add(commander.StartingRelicId);
         }
 
-        var itemStash = new List<ItemDefId>();
-        if (startingItemId.HasValue)
-        {
-            itemStash.Add(startingItemId.Value);
-        }
+        List<ItemDefId> itemStash = StartingStash.Roll(seed, itemPool);
 
         string runId = $"run-{seed:X16}-{commander.Id.Value}";
 
@@ -306,18 +304,18 @@ public sealed class RunAggregate
         return Seed ^ ((ulong)(++StepCounter) * 0x517CC1B727220A95UL) ^ salt;
     }
 
-    public RunOperationResult SetMode(BattleModeKind mode)
+    public RunOperationError SetMode(BattleModeKind mode)
     {
         if (!Enum.IsDefined(mode))
         {
-            return RunOperationResult.Fail($"Unknown battle mode '{mode}'.");
+            return RunOperationError.UnknownBattleMode;
         }
 
         Mode = mode;
-        return RunOperationResult.Ok($"Battle mode switched to {mode}.");
+        return RunOperationError.None;
     }
 
-    public RunOperationResult EquipItemOnCard(
+    public RunOperationError EquipItemOnCard(
         int runCardId,
         ItemDefId itemId,
         IReadOnlyDictionary<CardDefId, CardDefinition> cards)
@@ -326,36 +324,36 @@ public sealed class RunAggregate
 
         if (Phase is RunPhase.Victory or RunPhase.Defeat)
         {
-            return RunOperationResult.Fail($"Cannot equip items during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         RunCardEntry entry = _deck[deckIndex];
         if (!cards.TryGetValue(entry.CardDefId, out CardDefinition? cardDef))
         {
-            return RunOperationResult.Fail($"Card definition '{entry.CardDefId}' was not found.");
+            return RunOperationError.UnknownCard;
         }
 
         if (cardDef.CardType is not (CardType.Unit or CardType.Banner))
         {
-            return RunOperationResult.Fail("Only Unit and Banner cards can equip items.");
+            return RunOperationError.CardCannotEquipItems;
         }
 
         int stashIndex = _itemStash.IndexOf(itemId);
         if (stashIndex < 0)
         {
-            return RunOperationResult.Fail($"Item '{itemId}' is not available in the stash.");
+            return RunOperationError.ItemNotInStash;
         }
 
         int equippedCount = entry.EquippedItemIds?.Count ?? 0;
         if (equippedCount >= MaxItemsPerUnit)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} already has the maximum of {MaxItemsPerUnit} equipped items.");
+            return RunOperationError.ItemSlotsFull;
         }
 
         _itemStash.RemoveAt(stashIndex);
@@ -365,26 +363,26 @@ public sealed class RunAggregate
         updatedEquipped.Add(itemId);
 
         _deck[deckIndex] = entry with { EquippedItemIds = updatedEquipped };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult UnequipItemFromCard(int runCardId, ItemDefId itemId)
+    public RunOperationError UnequipItemFromCard(int runCardId, ItemDefId itemId)
     {
         if (Phase is RunPhase.Victory or RunPhase.Defeat)
         {
-            return RunOperationResult.Fail($"Cannot unequip items during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         RunCardEntry entry = _deck[deckIndex];
         if (entry.EquippedItemIds is null || entry.EquippedItemIds.Count == 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} has no equipped items.");
+            return RunOperationError.ItemNotEquipped;
         }
 
         int equippedIndex = -1;
@@ -399,55 +397,55 @@ public sealed class RunAggregate
 
         if (equippedIndex < 0)
         {
-            return RunOperationResult.Fail($"Item '{itemId}' is not equipped on run card #{runCardId}.");
+            return RunOperationError.ItemNotEquipped;
         }
 
         var updatedEquipped = new List<ItemDefId>(entry.EquippedItemIds);
         updatedEquipped.RemoveAt(equippedIndex);
         _deck[deckIndex] = entry with { EquippedItemIds = updatedEquipped };
         _itemStash.Add(itemId);
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult EquipItemOnCommander(ItemDefId itemId)
+    public RunOperationError EquipItemOnCommander(ItemDefId itemId)
     {
         if (Phase is RunPhase.Victory or RunPhase.Defeat)
         {
-            return RunOperationResult.Fail($"Cannot equip items during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         if (_commanderEquippedItemIds.Count >= MaxItemsPerUnit)
         {
-            return RunOperationResult.Fail($"Commander already has the maximum of {MaxItemsPerUnit} equipped items.");
+            return RunOperationError.ItemSlotsFull;
         }
 
         int stashIndex = _itemStash.IndexOf(itemId);
         if (stashIndex < 0)
         {
-            return RunOperationResult.Fail($"Item '{itemId}' is not available in the stash.");
+            return RunOperationError.ItemNotInStash;
         }
 
         _itemStash.RemoveAt(stashIndex);
         _commanderEquippedItemIds.Add(itemId);
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult UnequipItemFromCommander(ItemDefId itemId)
+    public RunOperationError UnequipItemFromCommander(ItemDefId itemId)
     {
         if (Phase is RunPhase.Victory or RunPhase.Defeat)
         {
-            return RunOperationResult.Fail($"Cannot unequip items during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         int equippedIndex = _commanderEquippedItemIds.IndexOf(itemId);
         if (equippedIndex < 0)
         {
-            return RunOperationResult.Fail($"Item '{itemId}' is not equipped on the Commander.");
+            return RunOperationError.ItemNotEquipped;
         }
 
         _commanderEquippedItemIds.RemoveAt(equippedIndex);
         _itemStash.Add(itemId);
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
     public bool ShouldAutoUpgradeDraftedCard(
@@ -481,7 +479,7 @@ public sealed class RunAggregate
         return false;
     }
 
-    public RunOperationResult SelectNode(
+    public RunOperationError SelectNode(
         MapNodeId nodeId,
         IReadOnlyList<CardDefinition> cardPool,
         IReadOnlyList<RelicDefinition> relicPool,
@@ -492,7 +490,7 @@ public sealed class RunAggregate
 
         if (Phase != RunPhase.MapNavigation)
         {
-            return RunOperationResult.Fail($"Cannot select a map node during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         IReadOnlyList<MapNode> reachable = Map.GetReachableNodes(CurrentNodeId);
@@ -508,7 +506,7 @@ public sealed class RunAggregate
 
         if (targetNode is null)
         {
-            return RunOperationResult.Fail($"Node '{nodeId}' is not reachable from current position.");
+            return RunOperationError.NodeNotReachable;
         }
 
         CurrentNodeId = nodeId;
@@ -548,13 +546,13 @@ public sealed class RunAggregate
                 break;
 
             default:
-                return RunOperationResult.Fail($"Unsupported node type '{targetNode.NodeType}'.");
+                return RunOperationError.UnsupportedNodeType;
         }
 
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult CompleteBattle(
+    public RunOperationError CompleteBattle(
         BattleOutcome outcome,
         int remainingCommanderHp,
         IReadOnlyList<CardDefinition> cardPool,
@@ -568,12 +566,12 @@ public sealed class RunAggregate
 
         if (Phase != RunPhase.InBattle)
         {
-            return RunOperationResult.Fail($"Cannot complete battle during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         if (outcome == BattleOutcome.InProgress)
         {
-            return RunOperationResult.Fail("Cannot complete battle while outcome is still InProgress.");
+            return RunOperationError.BattleStillInProgress;
         }
 
         CurrentHp = Math.Clamp(remainingCommanderHp, 0, MaxHp);
@@ -581,7 +579,7 @@ public sealed class RunAggregate
         {
             CurrentHp = 0;
             Phase = RunPhase.Defeat;
-            return RunOperationResult.Ok("Commander defeated. Run ended.");
+            return RunOperationError.None;
         }
 
         BattlesWon++;
@@ -633,12 +631,12 @@ public sealed class RunAggregate
                     ClaimedRelicId: null,
                     CosmeticReward: bossCosmeticReward);
                 Phase = RunPhase.ActTransition;
-                return RunOperationResult.Ok($"Act {ActNumber} Boss defeated! Choose a Boss Relic and advance to Act {ActNumber + 1}.");
+                return RunOperationError.None;
             }
 
             VictoryCosmeticReward = bossCosmeticReward;
             Phase = RunPhase.Victory;
-            return RunOperationResult.Ok($"Final Boss defeated! Campaign Victory! Awarded {bossSalvage} Salvage.");
+            return RunOperationError.None;
         }
 
         int baseSalvage = nodeType == MapNodeType.Elite
@@ -665,8 +663,7 @@ public sealed class RunAggregate
         {
             cardChoices[i] = chosenCards[i].Id;
             cardUpgradeLevels[i] = preUpgradeChance >= 1.0 || (preUpgradeChance > 0.0 && rng.NextDouble() < preUpgradeChance)
-                ? 1
-                : 0;
+                ? CardInstance.UpgradedLevel : 0;
         }
 
         RelicDefId? relicReward = null;
@@ -722,22 +719,22 @@ public sealed class RunAggregate
             CosmeticClaimed: false);
 
         Phase = RunPhase.BattleReward;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimRewardCard(
+    public RunOperationError ClaimRewardCard(
         CardDefId cardId,
         IReadOnlyList<RelicDefinition>? relicPool = null,
         IReadOnlyDictionary<CardDefId, CardDefinition>? cards = null)
     {
         if (Phase != RunPhase.BattleReward || PendingReward is null)
         {
-            return RunOperationResult.Fail("No active battle reward to claim.");
+            return RunOperationError.NoPendingReward;
         }
 
         if (PendingReward.CardClaimed)
         {
-            return RunOperationResult.Fail("Battle reward card has already been claimed.");
+            return RunOperationError.CardAlreadyClaimed;
         }
 
         int choiceIndex = -1;
@@ -752,116 +749,114 @@ public sealed class RunAggregate
 
         if (choiceIndex < 0)
         {
-            return RunOperationResult.Fail($"Card '{cardId}' is not among the offered battle reward choices.");
+            return RunOperationError.CardNotOffered;
         }
 
-        int droppedUpgrade = PendingReward.CardUpgradeLevels is not null && choiceIndex < PendingReward.CardUpgradeLevels.Count
-            ? PendingReward.CardUpgradeLevels[choiceIndex]
-            : 0;
-        int relicAutoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? 1 : 0;
+        int droppedUpgrade = PendingReward.CardUpgradeLevel(choiceIndex);
+        int relicAutoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? CardInstance.UpgradedLevel : 0;
         int upgradeLevel = Math.Max(droppedUpgrade, relicAutoUpgrade);
         _deck.Add(new RunCardEntry(_nextRunCardId++, cardId, UpgradeLevel: upgradeLevel));
         PendingReward = PendingReward with { CardClaimed = true };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimRewardRelic()
+    public RunOperationError ClaimRewardRelic()
     {
         if (Phase != RunPhase.BattleReward || PendingReward is null)
         {
-            return RunOperationResult.Fail("No active battle reward to claim.");
+            return RunOperationError.NoPendingReward;
         }
 
         if (!PendingReward.RelicReward.HasValue)
         {
-            return RunOperationResult.Fail("No relic reward is available.");
+            return RunOperationError.RelicRewardUnavailable;
         }
 
         if (PendingReward.RelicClaimed)
         {
-            return RunOperationResult.Fail("Battle reward relic has already been claimed.");
+            return RunOperationError.RelicAlreadyClaimed;
         }
 
         if (PendingReward.ItemClaimed && !PendingReward.AllowBothMajorSpoils)
         {
-            return RunOperationResult.Fail("Already claimed the Cybernetic Gear reward from this encounter; you may only choose one major spoil.");
+            return RunOperationError.MajorSpoilAlreadyChosen;
         }
 
         AddRelicIfUnowned(PendingReward.RelicReward.Value);
         PendingReward = PendingReward with { RelicClaimed = true };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimRewardItem()
+    public RunOperationError ClaimRewardItem()
     {
         if (Phase != RunPhase.BattleReward || PendingReward is null)
         {
-            return RunOperationResult.Fail("No active battle reward to claim.");
+            return RunOperationError.NoPendingReward;
         }
 
         if (!PendingReward.ItemReward.HasValue)
         {
-            return RunOperationResult.Fail("No item reward is available.");
+            return RunOperationError.ItemRewardUnavailable;
         }
 
         if (PendingReward.ItemClaimed)
         {
-            return RunOperationResult.Fail("Battle reward item has already been claimed.");
+            return RunOperationError.ItemAlreadyClaimed;
         }
 
         if (PendingReward.RelicClaimed && !PendingReward.AllowBothMajorSpoils)
         {
-            return RunOperationResult.Fail("Already claimed the Elite Relic from this encounter; you may only choose one major spoil.");
+            return RunOperationError.MajorSpoilAlreadyChosen;
         }
 
         _itemStash.Add(PendingReward.ItemReward.Value);
         PendingReward = PendingReward with { ItemClaimed = true };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimRewardCosmetic()
+    public RunOperationError ClaimRewardCosmetic()
     {
         if (Phase != RunPhase.BattleReward || PendingReward is null)
         {
-            return RunOperationResult.Fail("No active battle reward to claim.");
+            return RunOperationError.NoPendingReward;
         }
 
         if (!PendingReward.CosmeticReward.HasValue)
         {
-            return RunOperationResult.Fail("No bonus cosmetic reward is available.");
+            return RunOperationError.CosmeticRewardUnavailable;
         }
 
         if (PendingReward.CosmeticClaimed)
         {
-            return RunOperationResult.Fail("Bonus cosmetic reward has already been claimed.");
+            return RunOperationError.CosmeticAlreadyClaimed;
         }
 
         PendingReward = PendingReward with { CosmeticClaimed = true };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult FinishRewardAndReturnToMap()
+    public RunOperationError FinishRewardAndReturnToMap()
     {
         if (Phase != RunPhase.BattleReward)
         {
-            return RunOperationResult.Fail($"Cannot finish battle reward during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         PendingReward = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimActTransitionRelic(RelicDefId relicId)
+    public RunOperationError ClaimActTransitionRelic(RelicDefId relicId)
     {
         if (Phase != RunPhase.ActTransition || PendingActTransition is null)
         {
-            return RunOperationResult.Fail("No active act transition to claim a relic from.");
+            return RunOperationError.NoActTransition;
         }
 
         if (PendingActTransition.ClaimedRelicId.HasValue)
         {
-            return RunOperationResult.Fail("Act transition relic has already been claimed.");
+            return RunOperationError.RelicAlreadyClaimed;
         }
 
         bool validChoice = false;
@@ -876,27 +871,26 @@ public sealed class RunAggregate
 
         if (!validChoice)
         {
-            return RunOperationResult.Fail($"Relic '{relicId}' is not among the offered act transition relic choices.");
+            return RunOperationError.RelicNotOffered;
         }
 
         AddRelicIfUnowned(relicId);
         PendingActTransition = PendingActTransition with { ClaimedRelicId = relicId };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult AdvanceToNextAct(ActMap nextActMap)
+    public RunOperationError AdvanceToNextAct(ActMap nextActMap)
     {
         ArgumentNullException.ThrowIfNull(nextActMap);
 
         if (Phase != RunPhase.ActTransition)
         {
-            return RunOperationResult.Fail($"Cannot advance to next act during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         if (ActNumber >= TotalActs || nextActMap.ActNumber != ActNumber + 1)
         {
-            return RunOperationResult.Fail(
-                $"Cannot advance from Act {ActNumber} to Act {nextActMap.ActNumber} (TotalActs={TotalActs}).");
+            return RunOperationError.InvalidNextAct;
         }
 
         ActNumber = nextActMap.ActNumber;
@@ -911,52 +905,52 @@ public sealed class RunAggregate
         ActiveArmory = null;
         LastEventSummary = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok($"Entered Act {ActNumber}.");
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimVaultItem()
+    public RunOperationError ClaimVaultItem()
     {
         if (Phase != RunPhase.TreasureVault || ActiveVault is null)
         {
-            return RunOperationResult.Fail("No active Reliquary Vault to claim from.");
+            return RunOperationError.NoActiveVault;
         }
 
         if (!ActiveVault.OfferedItemId.HasValue)
         {
-            return RunOperationResult.Fail("No Cybernetic Gear is available in this Reliquary Vault.");
+            return RunOperationError.VaultItemUnavailable;
         }
 
         _itemStash.Add(ActiveVault.OfferedItemId.Value);
         LastEventSummary = "Recovered Cybernetic Gear from the Reliquary Vault.";
         ActiveVault = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimVaultRelic()
+    public RunOperationError ClaimVaultRelic()
     {
         if (Phase != RunPhase.TreasureVault || ActiveVault is null)
         {
-            return RunOperationResult.Fail("No active Reliquary Vault to claim from.");
+            return RunOperationError.NoActiveVault;
         }
 
         if (!ActiveVault.OfferedRelicId.HasValue)
         {
-            return RunOperationResult.Fail("No Relic is available in this Reliquary Vault.");
+            return RunOperationError.VaultRelicUnavailable;
         }
 
         AddRelicIfUnowned(ActiveVault.OfferedRelicId.Value);
         LastEventSummary = "Secured an ancient Relic from the Reliquary Vault.";
         ActiveVault = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimVaultSalvageCache()
+    public RunOperationError ClaimVaultSalvageCache()
     {
         if (Phase != RunPhase.TreasureVault || ActiveVault is null)
         {
-            return RunOperationResult.Fail("No active Reliquary Vault to claim from.");
+            return RunOperationError.NoActiveVault;
         }
 
         int salvageGain = ActiveVault.SalvageOffer;
@@ -966,63 +960,63 @@ public sealed class RunAggregate
         LastEventSummary = $"Extracted +{salvageGain} Salvage & calibrated a random deck schematic.";
         ActiveVault = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimArmoryGear(ItemDefId itemId)
+    public RunOperationError ClaimArmoryGear(ItemDefId itemId)
     {
         if (Phase != RunPhase.ArmoryRelay || ActiveArmory is null)
         {
-            return RunOperationResult.Fail("No active Armory Relay session.");
+            return RunOperationError.NoActiveArmory;
         }
 
         if (!ActiveArmory.GearChoices.Contains(itemId))
         {
-            return RunOperationResult.Fail($"Item '{itemId}' is not offered at this Armory Relay.");
+            return RunOperationError.ItemNotOffered;
         }
 
         _itemStash.Add(itemId);
         LastEventSummary = "Requisitioned Cybernetic Gear module from Armory Relay.";
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ClaimArmoryCard(
+    public RunOperationError ClaimArmoryCard(
         CardDefId cardId,
         IReadOnlyList<RelicDefinition>? relicPool = null,
         IReadOnlyDictionary<CardDefId, CardDefinition>? cards = null)
     {
         if (Phase != RunPhase.ArmoryRelay || ActiveArmory is null)
         {
-            return RunOperationResult.Fail("No active Armory Relay session.");
+            return RunOperationError.NoActiveArmory;
         }
 
         if (!ActiveArmory.RequisitionCards.Contains(cardId))
         {
-            return RunOperationResult.Fail($"Card '{cardId}' is not offered at this Armory Relay.");
+            return RunOperationError.CardNotOffered;
         }
 
-        int autoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? 1 : 0;
+        int autoUpgrade = ShouldAutoUpgradeDraftedCard(cardId, relicPool, cards) ? CardInstance.UpgradedLevel : 0;
         int upgradeLevel = Math.Max(ActiveArmory.RequisitionUpgradeLevel, autoUpgrade);
         _deck.Add(new RunCardEntry(_nextRunCardId++, cardId, UpgradeLevel: upgradeLevel));
         LastEventSummary = "Drafted high-tier tactical schematic at Armory Relay.";
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ReplicateDeckCardAtArmory(int runCardId)
+    public RunOperationError ReplicateDeckCardAtArmory(int runCardId)
     {
         if (Phase != RunPhase.ArmoryRelay || ActiveArmory is null)
         {
-            return RunOperationResult.Fail("No active Armory Relay session.");
+            return RunOperationError.NoActiveArmory;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         RunCardEntry source = _deck[deckIndex];
@@ -1035,59 +1029,58 @@ public sealed class RunAggregate
         LastEventSummary = "Replicated a combat schematic at the Armory Relay.";
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok(LastEventSummary);
+        return RunOperationError.None;
     }
 
-    public RunOperationResult LeaveArmoryRelay()
+    public RunOperationError LeaveArmoryRelay()
     {
         if (Phase != RunPhase.ArmoryRelay)
         {
-            return RunOperationResult.Fail($"Cannot leave Armory Relay during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         ActiveArmory = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult UseForgeRest()
+    public RunOperationError UseForgeRest()
     {
         if (Phase != RunPhase.ForgeCamp)
         {
-            return RunOperationResult.Fail($"Cannot rest at Forge Camp during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
-        int healAmount = Math.Max(15, (int)Math.Round(MaxHp * 0.30));
-        CurrentHp = Math.Min(MaxHp, CurrentHp + healAmount);
+        CurrentHp = ForgeRest.HpAfter(CurrentHp, MaxHp);
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok($"Restored {healAmount} HP at the Forge Camp.");
+        return RunOperationError.None;
     }
 
-    public RunOperationResult UseForgeUpgrade(int runCardId)
+    public RunOperationError UseForgeUpgrade(int runCardId)
     {
         if (Phase != RunPhase.ForgeCamp)
         {
-            return RunOperationResult.Fail($"Cannot upgrade cards during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         RunCardEntry entry = _deck[deckIndex];
-        if (entry.UpgradeLevel > 0)
+        if (!entry.CanBeUpgraded)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} is already upgraded.");
+            return RunOperationError.CardAlreadyUpgraded;
         }
 
-        _deck[deckIndex] = entry with { UpgradeLevel = 1 };
+        _deck[deckIndex] = entry with { UpgradeLevel = CardInstance.UpgradedLevel };
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult UseForgeEnchant(
+    public RunOperationError UseForgeEnchant(
         int runCardId,
         EnchantmentDefId enchantmentId,
         IReadOnlyDictionary<CardDefId, CardDefinition> cards)
@@ -1096,71 +1089,71 @@ public sealed class RunAggregate
 
         if (Phase != RunPhase.ForgeCamp)
         {
-            return RunOperationResult.Fail($"Cannot enchant cards during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         RunCardEntry entry = _deck[deckIndex];
         if (!cards.TryGetValue(entry.CardDefId, out CardDefinition? cardDef))
         {
-            return RunOperationResult.Fail($"Card definition '{entry.CardDefId}' was not found.");
+            return RunOperationError.UnknownCard;
         }
 
         if (cardDef.CardType is not (CardType.Unit or CardType.Banner))
         {
-            return RunOperationResult.Fail("Only Unit and Banner cards can receive enchantments.");
+            return RunOperationError.CardCannotBeEnchanted;
         }
 
         _deck[deckIndex] = entry with { EnchantmentId = enchantmentId };
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult BuyShopCard(
+    public RunOperationError BuyShopCard(
         int offerIndex,
         IReadOnlyList<RelicDefinition>? relicPool = null,
         IReadOnlyDictionary<CardDefId, CardDefinition>? cards = null)
     {
         if (Phase != RunPhase.VoidMarket || ActiveShop is null)
         {
-            return RunOperationResult.Fail("No active Void Market session.");
+            return RunOperationError.NoActiveShop;
         }
 
         int listIndex = FindOfferIndex(ActiveShop.Cards, offerIndex, static o => o.OfferIndex);
         if (listIndex < 0)
         {
-            return RunOperationResult.Fail($"Invalid shop card offer index {offerIndex}.");
+            return RunOperationError.InvalidOfferIndex;
         }
 
         ShopCardOffer offer = ActiveShop.Cards[listIndex];
         if (offer.IsPurchased)
         {
-            return RunOperationResult.Fail($"Shop card offer {offerIndex} has already been purchased.");
+            return RunOperationError.OfferAlreadyPurchased;
         }
 
         if (Salvage < offer.Price)
         {
-            return RunOperationResult.Fail($"Insufficient Salvage: need {offer.Price}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         Salvage -= offer.Price;
         int upgradeLevel = Math.Max(
             offer.UpgradeLevel,
-            ShouldAutoUpgradeDraftedCard(offer.CardDefId, relicPool, cards) ? 1 : 0);
+            ShouldAutoUpgradeDraftedCard(offer.CardDefId, relicPool, cards) ? CardInstance.UpgradedLevel : 0);
         _deck.Add(new RunCardEntry(_nextRunCardId++, offer.CardDefId, UpgradeLevel: upgradeLevel));
 
         var updatedOffers = new List<ShopCardOffer>(ActiveShop.Cards);
         updatedOffers[listIndex] = offer with { IsPurchased = true };
         ActiveShop = ActiveShop with { Cards = updatedOffers };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult RerollShop(
+    public RunOperationError RerollShop(
         IReadOnlyList<CardDefinition> cardPool,
         IReadOnlyList<RelicDefinition> relicPool,
         IReadOnlyList<ItemDefinition>? itemPool = null)
@@ -1170,12 +1163,12 @@ public sealed class RunAggregate
 
         if (Phase != RunPhase.VoidMarket || ActiveShop is null)
         {
-            return RunOperationResult.Fail("No active Void Market session.");
+            return RunOperationError.NoActiveShop;
         }
 
         if (Salvage < ActiveShop.RerollPrice)
         {
-            return RunOperationResult.Fail($"Insufficient Salvage: need {ActiveShop.RerollPrice}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         Salvage -= ActiveShop.RerollPrice;
@@ -1203,31 +1196,31 @@ public sealed class RunAggregate
             RerollCount = nextRerollCount
         };
 
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult BuyShopRelic(int offerIndex)
+    public RunOperationError BuyShopRelic(int offerIndex)
     {
         if (Phase != RunPhase.VoidMarket || ActiveShop is null)
         {
-            return RunOperationResult.Fail("No active Void Market session.");
+            return RunOperationError.NoActiveShop;
         }
 
         int listIndex = FindOfferIndex(ActiveShop.Relics, offerIndex, static o => o.OfferIndex);
         if (listIndex < 0)
         {
-            return RunOperationResult.Fail($"Invalid shop relic offer index {offerIndex}.");
+            return RunOperationError.InvalidOfferIndex;
         }
 
         ShopRelicOffer offer = ActiveShop.Relics[listIndex];
         if (offer.IsPurchased)
         {
-            return RunOperationResult.Fail($"Shop relic offer {offerIndex} has already been purchased.");
+            return RunOperationError.OfferAlreadyPurchased;
         }
 
         if (Salvage < offer.Price)
         {
-            return RunOperationResult.Fail($"Insufficient Salvage: need {offer.Price}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         Salvage -= offer.Price;
@@ -1236,37 +1229,37 @@ public sealed class RunAggregate
         var updatedOffers = new List<ShopRelicOffer>(ActiveShop.Relics);
         updatedOffers[listIndex] = offer with { IsPurchased = true };
         ActiveShop = ActiveShop with { Relics = updatedOffers };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult BuyShopItem(int offerIndex)
+    public RunOperationError BuyShopItem(int offerIndex)
     {
         if (Phase != RunPhase.VoidMarket || ActiveShop is null)
         {
-            return RunOperationResult.Fail("No active Void Market session.");
+            return RunOperationError.NoActiveShop;
         }
 
         IReadOnlyList<ShopItemOffer>? items = ActiveShop.Items;
         if (items is null || items.Count == 0)
         {
-            return RunOperationResult.Fail($"Invalid shop item offer index {offerIndex}.");
+            return RunOperationError.InvalidOfferIndex;
         }
 
         int listIndex = FindOfferIndex(items, offerIndex, static o => o.OfferIndex);
         if (listIndex < 0)
         {
-            return RunOperationResult.Fail($"Invalid shop item offer index {offerIndex}.");
+            return RunOperationError.InvalidOfferIndex;
         }
 
         ShopItemOffer offer = items[listIndex];
         if (offer.IsPurchased)
         {
-            return RunOperationResult.Fail($"Shop item offer {offerIndex} has already been purchased.");
+            return RunOperationError.OfferAlreadyPurchased;
         }
 
         if (Salvage < offer.Price)
         {
-            return RunOperationResult.Fail($"Insufficient Salvage: need {offer.Price}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         Salvage -= offer.Price;
@@ -1275,58 +1268,57 @@ public sealed class RunAggregate
         var updatedOffers = new List<ShopItemOffer>(items);
         updatedOffers[listIndex] = offer with { IsPurchased = true };
         ActiveShop = ActiveShop with { Items = updatedOffers };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult RemoveCardAtShop(int runCardId)
+    public RunOperationError RemoveCardAtShop(int runCardId)
     {
         if (Phase != RunPhase.VoidMarket || ActiveShop is null)
         {
-            return RunOperationResult.Fail("No active Void Market session.");
+            return RunOperationError.NoActiveShop;
         }
 
         if (ActiveShop.CardRemovalUsed)
         {
-            return RunOperationResult.Fail("Card removal has already been used in this Void Market.");
+            return RunOperationError.CardRemovalAlreadyUsed;
         }
 
         if (_deck.Count <= MinimumDeckSize)
         {
-            return RunOperationResult.Fail($"Cannot remove card: deck size cannot drop below {MinimumDeckSize}.");
+            return RunOperationError.DeckAtMinimumSize;
         }
 
         if (Salvage < ActiveShop.CardRemovalPrice)
         {
-            return RunOperationResult.Fail(
-                $"Insufficient Salvage for card removal: need {ActiveShop.CardRemovalPrice}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         int deckIndex = FindDeckCardIndex(runCardId);
         if (deckIndex < 0)
         {
-            return RunOperationResult.Fail($"Run card #{runCardId} was not found in deck.");
+            return RunOperationError.RunCardNotFound;
         }
 
         Salvage -= ActiveShop.CardRemovalPrice;
         ReturnEquippedItemsToStash(_deck[deckIndex]);
         _deck.RemoveAt(deckIndex);
         ActiveShop = ActiveShop with { CardRemovalUsed = true };
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult LeaveShop()
+    public RunOperationError LeaveShop()
     {
         if (Phase != RunPhase.VoidMarket)
         {
-            return RunOperationResult.Fail($"Cannot leave Void Market during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         ActiveShop = null;
         Phase = RunPhase.MapNavigation;
-        return RunOperationResult.Ok();
+        return RunOperationError.None;
     }
 
-    public RunOperationResult ResolveAnomalyChoice(
+    public RunOperationError ResolveAnomalyChoice(
         int choiceIndex,
         AnomalyEventDefinition evt,
         IReadOnlyList<CardDefinition> cardPool,
@@ -1339,23 +1331,23 @@ public sealed class RunAggregate
 
         if (Phase != RunPhase.AnomalyShrine)
         {
-            return RunOperationResult.Fail($"Cannot resolve anomaly choice during phase '{Phase}'.");
+            return RunOperationError.WrongPhase;
         }
 
         if (ActiveEventId.HasValue && evt.Id != ActiveEventId.Value)
         {
-            return RunOperationResult.Fail($"Expected anomaly event '{ActiveEventId.Value}', got '{evt.Id}'.");
+            return RunOperationError.AnomalyEventMismatch;
         }
 
         if (choiceIndex < 0 || choiceIndex >= evt.Choices.Count)
         {
-            return RunOperationResult.Fail($"Anomaly choice index {choiceIndex} is out of range.");
+            return RunOperationError.InvalidChoiceIndex;
         }
 
         AnomalyChoiceDefinition choice = evt.Choices[choiceIndex];
         if (choice.SalvageDelta < 0 && Salvage < -choice.SalvageDelta)
         {
-            return RunOperationResult.Fail($"Insufficient Salvage: need {-choice.SalvageDelta}, have {Salvage}.");
+            return RunOperationError.InsufficientSalvage;
         }
 
         var rng = new DeterministicRng(DeriveStepSeed(0xA4093822299F31D0UL));
@@ -1430,7 +1422,7 @@ public sealed class RunAggregate
             Phase = RunPhase.MapNavigation;
         }
 
-        return RunOperationResult.Ok(choice.ResultText);
+        return RunOperationError.None;
     }
 
     private ShopState GenerateShopState(
@@ -1592,7 +1584,7 @@ public sealed class RunAggregate
                 _ => 45 + rng.NextInt(21)                  // 45..65
             };
 
-            int upgradeLevel = preUpgradeChance > 0.0 && rng.NextDouble() < preUpgradeChance ? 1 : 0;
+            int upgradeLevel = preUpgradeChance > 0.0 && rng.NextDouble() < preUpgradeChance ? CardInstance.UpgradedLevel : 0;
             if (upgradeLevel > 0)
             {
                 basePrice = (int)Math.Round(basePrice * 1.20);
@@ -1784,7 +1776,7 @@ public sealed class RunAggregate
             cardIds[i] = highTierCards[i].Id;
         }
 
-        int upgradeLevel = ActNumber >= 2 ? 1 : 0;
+        int upgradeLevel = ActNumber >= 2 ? CardInstance.UpgradedLevel : 0;
         return new ArmoryRelayState(gearChoices, cardIds, upgradeLevel);
     }
 
@@ -2412,7 +2404,7 @@ public sealed class RunAggregate
         var unupgradedIndices = new List<int>();
         for (int i = 0; i < _deck.Count; i++)
         {
-            if (_deck[i].UpgradeLevel == 0)
+            if (_deck[i].CanBeUpgraded)
             {
                 unupgradedIndices.Add(i);
             }
@@ -2424,7 +2416,7 @@ public sealed class RunAggregate
         }
 
         int deckIndex = unupgradedIndices[rng.NextInt(unupgradedIndices.Count)];
-        _deck[deckIndex] = _deck[deckIndex] with { UpgradeLevel = 1 };
+        _deck[deckIndex] = _deck[deckIndex] with { UpgradeLevel = CardInstance.UpgradedLevel };
     }
 
     private void ReturnEquippedItemsToStash(RunCardEntry entry)

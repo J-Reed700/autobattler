@@ -374,10 +374,7 @@ public partial class UnitInspectorPanel : PanelContainer
         costPanel.AddThemeStyleboxOverride("panel", costStyle);
         titleRow.AddChild(costPanel);
 
-        string costText = card.Cost.IsXCost
-            ? (card.Loadout.UpgradeLevel > 0 ? $"X+{card.Loadout.UpgradeLevel}" : "X")
-            : card.Cost.EffectiveCost.ToString(CultureInfo.InvariantCulture);
-        var costLbl = MakeMonoLabel(costText, 13, AstralPalette.TextOnBrass, bold: true);
+        var costLbl = MakeMonoLabel(CardCostText.For(card.Cost.Energy), 13, AstralPalette.TextOnBrass, bold: true);
         costLbl.HorizontalAlignment = HorizontalAlignment.Center;
         costLbl.VerticalAlignment = VerticalAlignment.Center;
         costPanel.AddChild(costLbl);

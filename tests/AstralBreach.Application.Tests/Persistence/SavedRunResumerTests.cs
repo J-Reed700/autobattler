@@ -2,7 +2,9 @@ using System.Collections.Immutable;
 using System.Text.Json.Nodes;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
@@ -32,6 +34,27 @@ public sealed class SavedRunResumerTests : IDisposable
         new("armory card", static m => m with { ActiveArmory = new ArmoryRelayState([], [new CardDefId(MissingId)]) })
     ];
 
+    /// <summary>
+    /// One case per place a run save holds a card's upgrade level. Each sets the first such level in a save's run and
+    /// says whether the save held one.
+    /// </summary>
+    private static readonly ImmutableArray<UpgradeLevelCase> UpgradeLevelHolders =
+    [
+        new("deck card", static (run, level) => SetFirst(run["deck"], cards => cards[0]!["upgradeLevel"] = level)),
+        new("reward card", static (run, level) => SetFirst(run["pendingReward"]?["cardUpgradeLevels"], levels => levels[0] = level)),
+        new("shop card", static (run, level) => SetFirst(run["activeShop"]?["cards"], offers => offers[0]!["upgradeLevel"] = level)),
+        new("armory card", static (run, level) =>
+        {
+            if (run["activeArmory"] is not JsonObject armory)
+            {
+                return false;
+            }
+
+            armory["requisitionUpgradeLevel"] = level;
+            return true;
+        })
+    ];
+
     private readonly TempSaveDirectory _directory = new();
     private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
     private readonly string _savePath;
@@ -49,8 +72,8 @@ public sealed class SavedRunResumerTests : IDisposable
     public void ResumeUsesThePersistedMapAndNeverRegenerates()
     {
         RunSession original = StartRun();
-        MapNodeId firstNode = original.GetSnapshot().ReachableNodeIds[0];
-        Assert.True(original.SelectMapNode(firstNode).Success);
+        MapNodeId firstNode = original.GetSnapshot().Map.Route.ReachableNodeIds[0];
+        Assert.Equal(RunOperationError.None, original.SelectMapNode(firstNode).Error);
 
         SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(
             _catalog,
@@ -59,8 +82,8 @@ public sealed class SavedRunResumerTests : IDisposable
             new ThrowingMapGenerator());
 
         Assert.True(resumed.IsLoaded, resumed.Diagnostic);
-        MapAssertions.Equal(original.Run.Map, resumed.Value.Run.Map);
-        Assert.Equal(firstNode, resumed.Value.Run.CurrentNodeId);
+        MapAssertions.Equal(original.GetSnapshot().Map, resumed.Value.GetSnapshot().Map);
+        Assert.Equal(firstNode, resumed.Value.GetSnapshot().Map.Route.CurrentNodeId);
     }
 
     [Fact]
@@ -80,9 +103,8 @@ public sealed class SavedRunResumerTests : IDisposable
     [Fact]
     public void UnknownCommanderIsIncompatible()
     {
-        RunSession session = StartRun();
-        RunMemento ghost = session.Run.ToMemento() with { CommanderId = new CommanderDefId("commander_removed_from_content") };
-        _repository.Save(new SavedRun(ghost, session.Run.Map));
+        StartRun();
+        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = new CommanderDefId("commander_removed_from_content") });
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -92,9 +114,8 @@ public sealed class SavedRunResumerTests : IDisposable
     [Fact]
     public void MapFromAnotherActIsCorrupt()
     {
-        RunSession session = StartRun();
-        RunMemento laterAct = session.Run.ToMemento() with { ActNumber = session.Run.ActNumber + 1 };
-        _repository.Save(new SavedRun(laterAct, session.Run.Map));
+        StartRun();
+        TestHelpers.SaveEditedRun(_repository, m => m with { ActNumber = m.ActNumber + 1 });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
     }
@@ -126,15 +147,61 @@ public sealed class SavedRunResumerTests : IDisposable
         AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
     }
 
+    [Fact]
+    public void AnActTransitionSaveWithoutItsPendingTransitionIsCorrupt()
+    {
+        JsonObject root = GeneratedSaveSet.OfKind(SaveFileKind.Run)
+            .Select(static save => save.Root())
+            .First(static run => run["run"]!["phase"]!.GetValue<string>() == "actTransition");
+        File.WriteAllText(_savePath, root.ToJsonString());
+        AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
+
+        root["run"]!["pendingActTransition"] = null;
+        File.WriteAllText(_savePath, root.ToJsonString());
+
+        Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
+        string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
+        Assert.Contains("pending transition", diagnostic, StringComparison.Ordinal);
+    }
+
+    public static TheoryData<string, int> UpgradeLevelOutOfRangeCases()
+    {
+        var cases = new TheoryData<string, int>();
+        foreach (UpgradeLevelCase holder in UpgradeLevelHolders)
+        {
+            cases.Add(holder.Name, -1);
+            cases.Add(holder.Name, CardInstance.UpgradedLevel + 1);
+        }
+
+        return cases;
+    }
+
+    [Theory]
+    [MemberData(nameof(UpgradeLevelOutOfRangeCases))]
+    public void ACardAtAnUpgradeLevelTheCardRulesDoNotHaveIsCorrupt(string holderName, int level)
+    {
+        UpgradeLevelCase holder = UpgradeLevelHolders.Single(c => c.Name == holderName);
+        (GeneratedSave save, JsonObject edited) = GeneratedSaveSet.OfKind(SaveFileKind.Run)
+            .Select(static save => (save, edited: save.Root()))
+            .First(pair => holder.TrySet(pair.edited["run"]!.AsObject(), level));
+        File.WriteAllText(_savePath, save.Json);
+        AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
+
+        File.WriteAllText(_savePath, edited.ToJsonString());
+
+        Assert.Equal(SaveLoadStatus.Loaded, _repository.Load().Status);
+        string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
+        Assert.Contains($"at upgrade level {level};", diagnostic, StringComparison.Ordinal);
+    }
+
     public static TheoryData<string> MissingReferenceCases() => new(MissingReferenceMutations.Select(static c => c.Name));
 
     [Theory]
     [MemberData(nameof(MissingReferenceCases))]
     public void MissingReferenceAnywhereInTheMementoIsIncompatible(string caseName)
     {
-        RunSession session = StartRun();
-        RunMemento drifted = MissingReferenceMutations.Single(c => c.Name == caseName).Mutate(session.Run.ToMemento());
-        _repository.Save(new SavedRun(drifted, session.Run.Map));
+        StartRun();
+        TestHelpers.SaveEditedRun(_repository, MissingReferenceMutations.Single(c => c.Name == caseName).Mutate);
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -144,20 +211,17 @@ public sealed class SavedRunResumerTests : IDisposable
     [Fact]
     public void RemovedCardInRecentOffersDoesNotBlockResume()
     {
-        RunSession session = StartRun();
-        RunMemento memento = session.Run.ToMemento() with { RecentlyOfferedCardIds = [new CardDefId(MissingId)] };
-        _repository.Save(new SavedRun(memento, session.Run.Map));
+        StartRun();
+        TestHelpers.SaveEditedRun(_repository, m => m with { RecentlyOfferedCardIds = [new CardDefId(MissingId)] });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
     }
 
     private RunSession StartRun() => RunSession.StartNewRun(
-        new CommanderDefId("vaelis"),
-        BattleModeKind.TacticalClash,
-        Seed,
+        new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),
-        repository: _repository);
+        _repository);
 
     /// <summary>
     /// The title screen enables Continue from Inspect and the click goes through Resume, so they must never disagree.
@@ -175,7 +239,20 @@ public sealed class SavedRunResumerTests : IDisposable
         return resume.Diagnostic;
     }
 
+    private static bool SetFirst(JsonNode? array, Action<JsonArray> set)
+    {
+        if (array is not JsonArray { Count: > 0 } elements)
+        {
+            return false;
+        }
+
+        set(elements);
+        return true;
+    }
+
     private sealed record MissingReferenceCase(string Name, Func<RunMemento, RunMemento> Mutate);
+
+    private sealed record UpgradeLevelCase(string Name, Func<JsonObject, int, bool> TrySet);
 
     private sealed class ThrowingMapGenerator : IActMapGenerator
     {

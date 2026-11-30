@@ -4,7 +4,7 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Application.Services;
 
 /// <summary>
-/// The single rule for whether a saved run can be continued. <see cref="Resume"/> goes through
+/// The single rule for whether a saved run can be continued. <see cref="Resume(IContentCatalog, BattleFactory, IRunRepository)"/> goes through
 /// <see cref="Inspect"/>, so a Continue button enabled by Inspect can't then fail on click.
 /// </summary>
 public static class SavedRunResumer
@@ -29,16 +29,21 @@ public static class SavedRunResumer
             : SaveLoadResult.Loaded(new ResumableRun(load.Value));
     }
 
+    /// <summary>Resumes the saved run on the map stored with it.</summary>
+    public static SaveLoadResult<RunSession> Resume(IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
+        Resume(catalog, battleFactory, repository, new ActMapGenerator());
+
     /// <summary>
     /// Resumes the saved run on the map stored with it; <paramref name="mapGenerator"/> only builds later acts.
     /// </summary>
-    public static SaveLoadResult<RunSession> Resume(
+    internal static SaveLoadResult<RunSession> Resume(
         IContentCatalog catalog,
         BattleFactory battleFactory,
         IRunRepository repository,
-        IActMapGenerator? mapGenerator = null)
+        IActMapGenerator mapGenerator)
     {
         ArgumentNullException.ThrowIfNull(battleFactory);
+        ArgumentNullException.ThrowIfNull(mapGenerator);
 
         SaveLoadResult<ResumableRun> inspection = Inspect(catalog, repository);
         if (!inspection.IsLoaded)
@@ -50,7 +55,7 @@ public static class SavedRunResumer
             inspection.Value.SavedRun,
             catalog,
             battleFactory,
-            mapGenerator ?? new ActMapGenerator(),
+            mapGenerator,
             repository);
         return SaveLoadResult.Loaded(session);
     }

@@ -461,8 +461,9 @@ public partial class CardWidget : PanelContainer
         // Sharp 2px geometric Energy Cost badge (24x24)
         if (_costBadge is not null && _costLabel is not null)
         {
-            bool wideXCost = _card.Cost.IsXCost && _card.Loadout.UpgradeLevel > 0;
-            _costBadge.CustomMinimumSize = wideXCost ? new Vector2(34, 24) : new Vector2(24, 24);
+            string costText = CardCostText.For(_card.Cost.Energy);
+            bool wideCost = costText.Length > 1;
+            _costBadge.CustomMinimumSize = wideCost ? new Vector2(34, 24) : new Vector2(24, 24);
 
             Color badgeBg = _card.Cost.HasEnoughEnergy ? AstralPalette.AccentBrass : UnaffordableBadgeBg;
             Color badgeText = _card.Cost.HasEnoughEnergy ? AstralPalette.TextOnBrass : AstralPalette.EnemyAccent;
@@ -479,10 +480,8 @@ public partial class CardWidget : PanelContainer
             badgeStyle.ContentMarginBottom = 0.0f;
             _costBadge.AddThemeStyleboxOverride("panel", badgeStyle);
 
-            AstralUiKit.StyleMonoLabel(_costLabel, wideXCost ? 11 : 13, badgeText, bold: true);
-            _costLabel.Text = _card.Cost.IsXCost
-                ? (_card.Loadout.UpgradeLevel > 0 ? $"X+{_card.Loadout.UpgradeLevel}" : "X")
-                : _card.Cost.EffectiveCost.ToString();
+            AstralUiKit.StyleMonoLabel(_costLabel, wideCost ? 11 : 13, badgeText, bold: true);
+            _costLabel.Text = costText;
         }
 
         // Optional golden ★N Star Cost pill right next to the Energy badge

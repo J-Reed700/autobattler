@@ -1,6 +1,5 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Diagnostics;
 
@@ -31,14 +30,14 @@ public sealed class MapWalker
         SmokeContext.Require(_ctx.Screens.Current == PrimaryScreen.ActMap, "map nodes are selected from the act map");
         RunSnapshot run = _ctx.Probe.Run;
         MapNodeId nodeId = choose(run);
-        MapNode node = run.Map.GetNode(nodeId);
+        MapNodeSnapshot node = run.Map.GetNode(nodeId);
         _planner.RecordVisit(node.NodeType);
 
-        _ctx.Step($"act {run.ActNumber} floor {node.Floor}: select {node.NodeType} node {nodeId}");
+        _ctx.Step($"act {run.Progress.ActNumber} floor {node.Placement.Floor}: select {node.NodeType} node {nodeId}");
         _ctx.Screens.ActMap.SmokeSelectNode(nodeId);
         await _ctx.WaitUntilAsync(
             () => _ctx.Screens.Current != PrimaryScreen.ActMap,
             $"the {node.NodeType} node to open its screen");
-        return await _rooms.ResolveUntilMapAsync(run.ActNumber);
+        return await _rooms.ResolveUntilMapAsync(run.Progress.ActNumber);
     }
 }

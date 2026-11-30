@@ -575,7 +575,7 @@ public sealed class Milestone5SystemsTests
             [new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [])],
             new MapNodeId(1));
 
-        RunAggregate baseRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map);
+        RunAggregate baseRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
         RunAggregate fullPriceRun = RunAggregate.FromMemento(
             baseRun.ToMemento() with { Relics = [starterRelic.Id, dummyOwnedRelic.Id] },
             commander,
@@ -585,8 +585,8 @@ public sealed class Milestone5SystemsTests
             commander,
             map);
 
-        Assert.True(fullPriceRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool).Success);
-        Assert.True(discountedRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool).Success);
+        Assert.Equal(RunOperationError.None, fullPriceRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
+        Assert.Equal(RunOperationError.None, discountedRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
 
         ShopState fullShop = fullPriceRun.ActiveShop!;
         ShopState discShop = discountedRun.ActiveShop!;
@@ -662,29 +662,29 @@ public sealed class Milestone5SystemsTests
             ],
             new MapNodeId(2));
 
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 777UL, map, startingSalvage: 500);
+        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 777UL, map, itemPool: [], startingSalvage: 500);
 
         Assert.True(run.ShouldAutoUpgradeDraftedCard(unitCard.Id, relicPool, cardMap));
         Assert.True(run.ShouldAutoUpgradeDraftedCard(bannerCard.Id, relicPool, cardMap));
         Assert.False(run.ShouldAutoUpgradeDraftedCard(orderCard.Id, relicPool, cardMap));
 
         // Claiming a Unit reward card enters deck with UpgradeLevel == 1.
-        Assert.True(run.SelectNode(new MapNodeId(1), cardPool, relicPool).Success);
-        Assert.True(run.CompleteBattle(BattleOutcome.Victory, 90, cardPool, relicPool).Success);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cardPool, relicPool));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, cardPool, relicPool));
         CardDefId unitRewardChoice = run.PendingReward!.CardChoices.First(id => cardMap[id].CardType == CardType.Unit);
-        Assert.True(run.ClaimRewardCard(unitRewardChoice, relicPool, cardMap).Success);
+        Assert.Equal(RunOperationError.None, run.ClaimRewardCard(unitRewardChoice, relicPool, cardMap));
         Assert.Equal(1, run.Deck[^1].UpgradeLevel);
-        Assert.True(run.FinishRewardAndReturnToMap().Success);
+        Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
 
         // Buying an Order card at VoidMarket leaves UpgradeLevel == 0, while Banner/Unit enters at 1.
-        Assert.True(run.SelectNode(new MapNodeId(2), cardPool, relicPool).Success);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cardPool, relicPool));
         ShopCardOffer orderOffer = run.ActiveShop!.Cards.First(o => cardMap[o.CardDefId].CardType == CardType.Order);
         ShopCardOffer bannerOffer = run.ActiveShop.Cards.First(o => cardMap[o.CardDefId].CardType == CardType.Banner);
 
-        Assert.True(run.BuyShopCard(orderOffer.OfferIndex, relicPool, cardMap).Success);
+        Assert.Equal(RunOperationError.None, run.BuyShopCard(orderOffer.OfferIndex, relicPool, cardMap));
         Assert.Equal(0, run.Deck[^1].UpgradeLevel);
 
-        Assert.True(run.BuyShopCard(bannerOffer.OfferIndex, relicPool, cardMap).Success);
+        Assert.Equal(RunOperationError.None, run.BuyShopCard(bannerOffer.OfferIndex, relicPool, cardMap));
         Assert.Equal(1, run.Deck[^1].UpgradeLevel);
     }
 
@@ -857,7 +857,7 @@ public sealed class Milestone5SystemsTests
 
         var map = new ActMap(1, 1, 1, [new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [])], new MapNodeId(1));
 
-        RunAggregate baseRun = RunAggregate.StartNew(commander, CreateUnitDef(CommanderUnitId, UnitClass.Commander), BattleModeKind.TacticalClash, 123UL, map, startingSalvage: 300);
+        RunAggregate baseRun = RunAggregate.StartNew(commander, CreateUnitDef(CommanderUnitId, UnitClass.Commander), BattleModeKind.TacticalClash, 123UL, map, itemPool: [], startingSalvage: 300);
         RunMemento seededMemento = baseRun.ToMemento() with { ItemStash = [item1, item2, item3, item1, item2, item3] };
         RunAggregate run = RunAggregate.FromMemento(seededMemento, commander, map);
 
@@ -865,24 +865,24 @@ public sealed class Milestone5SystemsTests
         int orderRunCardId = run.Deck[3].RunCardId;
 
         // Order cards cannot equip items.
-        Assert.False(run.EquipItemOnCard(orderRunCardId, item1, cardMap).Success);
+        Assert.Equal(RunOperationError.CardCannotEquipItems, run.EquipItemOnCard(orderRunCardId, item1, cardMap));
 
         // Unit card accepts up to MaxItemsPerUnit (2), rejects 3rd.
-        Assert.True(run.EquipItemOnCard(unitRunCardId, item1, cardMap).Success);
-        Assert.True(run.EquipItemOnCard(unitRunCardId, item2, cardMap).Success);
-        Assert.False(run.EquipItemOnCard(unitRunCardId, item3, cardMap).Success);
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item1, cardMap));
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item2, cardMap));
+        Assert.Equal(RunOperationError.ItemSlotsFull, run.EquipItemOnCard(unitRunCardId, item3, cardMap));
         Assert.Equal(2, run.Deck[0].EquippedItemIds!.Count);
 
         // Commander also enforces MaxItemsPerUnit (2), rejects 3rd.
-        Assert.True(run.EquipItemOnCommander(item1).Success);
-        Assert.True(run.EquipItemOnCommander(item2).Success);
-        Assert.False(run.EquipItemOnCommander(item3).Success);
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCommander(item1));
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCommander(item2));
+        Assert.Equal(RunOperationError.ItemSlotsFull, run.EquipItemOnCommander(item3));
         Assert.Equal(2, run.CommanderEquippedItemIds.Count);
 
         // Removing the equipped Unit card at VoidMarket returns both its items to ItemStash!
         int stashBeforeRemoval = run.ItemStash.Count;
-        Assert.True(run.SelectNode(new MapNodeId(1), cardPool, relicPool).Success);
-        Assert.True(run.RemoveCardAtShop(unitRunCardId).Success);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cardPool, relicPool));
+        Assert.Equal(RunOperationError.None, run.RemoveCardAtShop(unitRunCardId));
         Assert.Equal(stashBeforeRemoval + 2, run.ItemStash.Count);
         Assert.Contains(item1, run.ItemStash);
         Assert.Contains(item2, run.ItemStash);

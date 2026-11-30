@@ -62,19 +62,24 @@ public sealed record MetaProfile(
         };
     }
 
+    /// <summary>
+    /// Dresses the commander in the cosmetic for its slot, or empties the slot when the cosmetic is null. Returns this
+    /// profile when the slot already holds that.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The cosmetic hasn't been unlocked.</exception>
     public MetaProfile EquipCosmetic(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId)
     {
-        if (cosmeticId.HasValue && !IsCosmeticUnlocked(cosmeticId.Value))
+        if (cosmeticId is { } id && !IsCosmeticUnlocked(id))
+        {
+            throw new InvalidOperationException($"Cosmetic '{id.Value}' can't be equipped before it is unlocked.");
+        }
+
+        if (WornInSlot(commanderId, slot) == cosmeticId)
         {
             return this;
         }
 
-        var updatedAll = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
-        foreach ((string cmdKey, IReadOnlyDictionary<string, CosmeticDefId> slotMap) in SafeEquippedCosmeticsByCommander)
-        {
-            updatedAll[cmdKey] = new Dictionary<string, CosmeticDefId>(slotMap, StringComparer.OrdinalIgnoreCase);
-        }
-
+        Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> updatedAll = CopyEquippedCosmetics();
         string commanderKey = commanderId.Value;
         var commanderSlots = updatedAll.TryGetValue(commanderKey, out IReadOnlyDictionary<string, CosmeticDefId>? existing)
             ? new Dictionary<string, CosmeticDefId>(existing, StringComparer.OrdinalIgnoreCase)
@@ -166,4 +171,21 @@ public sealed record MetaProfile(
             RecentRuns = updatedRecent
         };
     }
+
+    private Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>> CopyEquippedCosmetics()
+    {
+        var copy = new Dictionary<string, IReadOnlyDictionary<string, CosmeticDefId>>(StringComparer.Ordinal);
+        foreach ((string cmdKey, IReadOnlyDictionary<string, CosmeticDefId> slotMap) in SafeEquippedCosmeticsByCommander)
+        {
+            copy[cmdKey] = new Dictionary<string, CosmeticDefId>(slotMap, StringComparer.OrdinalIgnoreCase);
+        }
+
+        return copy;
+    }
+
+    private CosmeticDefId? WornInSlot(CommanderDefId commanderId, CosmeticSlot slot) =>
+        SafeEquippedCosmeticsByCommander.TryGetValue(commanderId.Value, out IReadOnlyDictionary<string, CosmeticDefId>? slots) &&
+        slots.TryGetValue(slot.ToString(), out CosmeticDefId worn)
+            ? worn
+            : null;
 }

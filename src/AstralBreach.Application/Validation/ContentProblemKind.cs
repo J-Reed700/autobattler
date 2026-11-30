@@ -18,5 +18,8 @@ public enum ContentProblemKind
     MissingReference = 4,
 
     /// <summary>A catalog entry is stored under a key that differs from its definition's own ID.</summary>
-    KeyMismatch = 5
+    KeyMismatch = 5,
+
+    /// <summary>A card prints a negative Energy or Star cost, which the cost floor in play would otherwise hide.</summary>
+    NegativeCost = 6
 }

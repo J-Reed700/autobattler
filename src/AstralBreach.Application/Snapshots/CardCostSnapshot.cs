@@ -1,12 +1,12 @@
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
-/// What playing a card costs right now, after upgrades and enchantments, and whether the player can pay it now: in
-/// Energy an X-cost card needs an X above zero and any other card its effective cost, and every card needs its Stars.
+/// What playing a card costs, its <paramref name="Energy"/> at its upgrade level and its <paramref name="StarCost"/>,
+/// and whether the player can pay it now: in Energy an X-cost card needs an X above zero and any other card its
+/// effective cost, and every card needs its Stars.
 /// </summary>
 public sealed record CardCostSnapshot(
-    int EffectiveCost,
-    bool IsXCost,
+    EnergyCostSnapshot Energy,
     int StarCost,
     bool HasEnoughEnergy,
     bool HasEnoughStars)

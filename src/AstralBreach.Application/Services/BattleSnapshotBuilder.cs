@@ -141,8 +141,7 @@ internal sealed class BattleSnapshotBuilder
                 Rarity: c.Definition.Rarity,
                 TargetRule: c.Definition.TargetRule),
             Cost: new CardCostSnapshot(
-                EffectiveCost: c.EffectiveCost,
-                IsXCost: c.Definition.IsXCost,
+                Energy: EnergyCostMapper.Of(c),
                 StarCost: c.Definition.StarCost,
                 HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c),
                 HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c)),

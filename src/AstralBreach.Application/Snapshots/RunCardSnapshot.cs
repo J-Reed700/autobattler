@@ -1,18 +1,17 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
+/// <summary>
+/// A card in the run's deck: its content, what it costs to play now, what its upgrade would make it (null once it can
+/// take none), and its upgrade level, enchantment and gear.
+/// </summary>
 public sealed record RunCardSnapshot(
     int RunCardId,
-    CardDefId CardDefId,
-    string Name,
-    string Description,
-    CardType CardType,
-    int EffectiveCost,
+    CardDefinition Definition,
+    EnergyCostSnapshot Cost,
+    CardUpgradeSnapshot? Upgrade,
     int UpgradeLevel,
-    EnchantmentDefId? EnchantmentId,
-    string? EnchantmentName,
-    string? EnchantmentDescription,
-    IReadOnlyList<ItemDefId>? EquippedItemIds = null,
-    CardRarity Rarity = CardRarity.Common,
-    bool IsXCost = false);
+    CardEnchantmentDefinition? Enchantment,
+    IReadOnlyList<ItemDefId> EquippedItemIds);

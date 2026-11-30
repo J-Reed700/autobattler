@@ -41,10 +41,13 @@ public static class EnergyAffordability
         return card.Definition.IsXCost ? WholeEnergy(energy) : card.EffectiveCost;
     }
 
-    /// <summary>The X an X-cost card is cast with: the whole Energy it spends plus its upgrade level. Other cards have none.</summary>
+    /// <summary>
+    /// The X an X-cost card is cast with: the whole Energy it spends plus its <see cref="CardInstance.XBonus"/>. Other
+    /// cards have none.
+    /// </summary>
     public static int XValue(double energy, CardInstance card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.IsXCost ? WholeEnergy(energy) + card.UpgradeLevel : 0;
+        return card.Definition.IsXCost ? WholeEnergy(energy) + card.XBonus : 0;
     }
 }
