@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Run;
 
@@ -16,12 +17,12 @@ internal static class RunDeckRules
 
     /// <summary>
     /// Every commander starts with a full starter deck, and neither the Void Market nor a shrine removes a card from a
-    /// deck of <see cref="RunAggregate.MinimumDeckSize"/>.
+    /// deck of <see cref="RunDeck.MinimumSize"/>.
     /// </summary>
     private static void CheckDeckSize(RunMemento memento) =>
         UnreachableStateException.ThrowUnless(
-            memento.Deck.Count >= RunAggregate.MinimumDeckSize,
-            $"Saved deck holds {memento.Deck.Count} cards; a deck never drops below {RunAggregate.MinimumDeckSize}.");
+            memento.Deck.Count >= RunDeck.MinimumSize,
+            $"Saved deck holds {memento.Deck.Count} cards; a deck never drops below {RunDeck.MinimumSize}.");
 
     /// <summary>
     /// Each card joining the deck takes the next run-card ID, counting up from <see cref="RunCardEntry.FirstRunCardId"/>,
@@ -45,23 +46,23 @@ internal static class RunDeckRules
         }
     }
 
-    /// <summary>The commander and each card take at most <see cref="RunAggregate.MaxItemsPerUnit"/> items.</summary>
+    /// <summary>The commander and each card take at most <see cref="RunLoadout.MaxItemsPerUnit"/> items.</summary>
     private static void CheckItems(RunMemento memento)
     {
         UnreachableStateException.ThrowUnless(
-            memento.CommanderEquippedItemIds.Count <= RunAggregate.MaxItemsPerUnit,
-            $"Saved commander carries {memento.CommanderEquippedItemIds.Count} items; a unit carries at most {RunAggregate.MaxItemsPerUnit}.");
+            memento.CommanderEquippedItemIds.Count <= RunLoadout.MaxItemsPerUnit,
+            $"Saved commander carries {memento.CommanderEquippedItemIds.Count} items; a unit carries at most {RunLoadout.MaxItemsPerUnit}.");
         foreach (RunCardEntry card in memento.Deck)
         {
             UnreachableStateException.ThrowUnless(
-                card.EquippedItemIds.Count <= RunAggregate.MaxItemsPerUnit,
-                $"Saved deck card {card.RunCardId} carries {card.EquippedItemIds.Count} items; a unit carries at most {RunAggregate.MaxItemsPerUnit}.");
+                card.EquippedItemIds.Count <= RunLoadout.MaxItemsPerUnit,
+                $"Saved deck card {card.RunCardId} carries {card.EquippedItemIds.Count} items; a unit carries at most {RunLoadout.MaxItemsPerUnit}.");
         }
     }
 
     /// <summary>
     /// A relic is only added when it isn't owned yet. A card offered again moves to the end of the offer history, which
-    /// keeps only the latest <see cref="RunAggregate.MaxRecentOfferedCards"/>.
+    /// keeps only the latest <see cref="CardOfferHistory.MaxRecentlyOffered"/>.
     /// </summary>
     private static void CheckRelicsAndOffers(RunMemento memento)
     {
@@ -72,7 +73,7 @@ internal static class RunDeckRules
             memento.RecentlyOfferedCardIds.Distinct().Count() == memento.RecentlyOfferedCardIds.Count,
             "Saved offer history holds a card twice.");
         UnreachableStateException.ThrowUnless(
-            memento.RecentlyOfferedCardIds.Count <= RunAggregate.MaxRecentOfferedCards,
-            $"Saved offer history holds {memento.RecentlyOfferedCardIds.Count} cards; it keeps the latest {RunAggregate.MaxRecentOfferedCards}.");
+            memento.RecentlyOfferedCardIds.Count <= CardOfferHistory.MaxRecentlyOffered,
+            $"Saved offer history holds {memento.RecentlyOfferedCardIds.Count} cards; it keeps the latest {CardOfferHistory.MaxRecentlyOffered}.");
     }
 }

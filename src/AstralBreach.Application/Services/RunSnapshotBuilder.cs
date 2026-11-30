@@ -14,7 +14,7 @@ internal static class RunSnapshotBuilder
         Commander: Commander(run),
         Progress: new RunProgressSnapshot(
             ActNumber: run.ActNumber,
-            TotalActs: RunAggregate.TotalActs,
+            TotalActs: RunActs.Total,
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
             LastEventSummary: run.LastEventSummary),
@@ -35,8 +35,8 @@ internal static class RunSnapshotBuilder
         Deck: [.. run.Deck.Select(entry => ToSnapshot(entry, catalog))],
         Relics: [.. run.Relics.Select(catalog.GetRelic)],
         ItemStash: [.. run.ItemStash],
-        MinimumDeckSize: RunAggregate.MinimumDeckSize,
-        MaxItemsPerUnit: RunAggregate.MaxItemsPerUnit);
+        MinimumDeckSize: RunDeck.MinimumSize,
+        MaxItemsPerUnit: RunLoadout.MaxItemsPerUnit);
 
     private static RunCardSnapshot ToSnapshot(RunCardEntry entry, IContentCatalog catalog)
     {

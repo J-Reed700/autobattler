@@ -82,7 +82,7 @@ internal static class GeneratedMetaProfiles
             Mode: index % 2 == 0 ? BattleModeKind.TacticalClash : BattleModeKind.RealtimeBlitz,
             BreachDepth: index % 6,
             Victory: victory,
-            ActReached: victory ? RunAggregate.TotalActs : 1 + (index % 2),
+            ActReached: victory ? RunActs.Total : 1 + (index % 2),
             BattlesWon: 3 + index,
             ElitesDefeated: index % 4,
             CompletedAtUtc: new DateTimeOffset(FirstRunCompletedAt.DateTime.AddHours(index * 7), offset));

@@ -11,10 +11,8 @@ public enum RunOperationError
     /// <summary>The operation is not allowed in the run's current phase.</summary>
     WrongPhase,
     UnknownBattleMode,
-    UnknownCard,
     UnknownItem,
     UnknownEnchantment,
-    UnknownAnomalyEvent,
     RunCardNotFound,
     CardCannotEquipItems,
     CardCannotBeEnchanted,
@@ -23,7 +21,6 @@ public enum RunOperationError
     ItemSlotsFull,
     ItemNotEquipped,
     NodeNotReachable,
-    UnsupportedNodeType,
     NoActiveBattle,
     BattleStillInProgress,
     NoPendingReward,
@@ -54,8 +51,5 @@ public enum RunOperationError
     InsufficientSalvage,
     CardRemovalAlreadyUsed,
     DeckAtMinimumSize,
-
-    /// <summary>The anomaly event supplied is not the one the run is waiting on.</summary>
-    AnomalyEventMismatch,
     InvalidChoiceIndex,
 }

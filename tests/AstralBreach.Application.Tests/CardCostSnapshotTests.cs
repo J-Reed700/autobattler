@@ -131,10 +131,10 @@ public sealed class CardCostSnapshotTests
             ActiveShop = new ShopState(
                 [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1)],
                 [],
-                RunAggregate.DefaultShopCardRemovalPrice,
+                ShopPricing.CardRemovalBasePrice,
                 CardRemovalUsed: false,
                 [],
-                RunAggregate.DefaultShopRerollBasePrice,
+                ShopPricing.RerollBasePrice,
                 RerollCount: 0)
         });
         return Resume().GetSnapshot();

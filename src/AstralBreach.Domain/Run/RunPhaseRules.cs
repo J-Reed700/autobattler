@@ -4,17 +4,24 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// The rules tying a run's phase to the state its screen needs and to the node it is on; see
-/// <see cref="RunRestoreRules"/>. Runs after <see cref="RunMapRules"/>, so the current node is on the map.
+/// <see cref="RunRestoreRules"/>. Runs after <see cref="RunMapRules"/>, so the current node is on the map. The phase and
+/// its state are checked by mapping them to a room, in <see cref="RunRoomMapping"/>.
 /// </summary>
 internal static class RunPhaseRules
 {
+    /// <summary>The room the memento's phase and state make, once they fit each other and the current node.</summary>
     /// <exception cref="UnreachableStateException">The phase doesn't fit the state or the current node.</exception>
-    public static void Check(RunMemento memento, ActMap map)
+    public static RunRoom CheckedRoom(RunMemento memento, ActMap map)
     {
         MapNode? currentNode = memento.CurrentNodeId is { } currentNodeId ? map.GetNode(currentNodeId) : null;
         CheckCurrentNode(memento.Phase, currentNode);
-        CheckPhaseState(memento);
-        CheckEvent(memento, currentNode);
+        RunRoom room = RunRoomMapping.FromMemento(memento);
+        if (room is ShrineRoom shrine)
+        {
+            CheckShrineEvent(shrine, currentNode);
+        }
+
+        return room;
     }
 
     /// <summary>
@@ -42,49 +49,10 @@ internal static class RunPhaseRules
     }
 
     /// <summary>
-    /// Each room's state is created on entering its phase and cleared on the only ways out of it, so it is held exactly
-    /// while the run is in that phase. The last event summary is written on the way back to the map and cleared when the
-    /// next node is selected.
+    /// Entering a shrine opens the event on its node, and every shrine has one (<see cref="MapContentAssignmentRule"/>).
     /// </summary>
-    private static void CheckPhaseState(RunMemento memento)
-    {
-        RequireStateExactlyIn(memento.Phase, RunPhase.BattleReward, memento.PendingReward is not null, "pending reward");
-        RequireStateExactlyIn(memento.Phase, RunPhase.VoidMarket, memento.ActiveShop is not null, "open Void Market");
-        RequireStateExactlyIn(memento.Phase, RunPhase.TreasureVault, memento.ActiveVault is not null, "open vault");
-        RequireStateExactlyIn(memento.Phase, RunPhase.ArmoryRelay, memento.ActiveArmory is not null, "open armory");
-        RequireStateExactlyIn(memento.Phase, RunPhase.ActTransition, memento.PendingActTransition is not null, "pending transition");
+    private static void CheckShrineEvent(ShrineRoom shrine, MapNode? currentNode) =>
         UnreachableStateException.ThrowUnless(
-            memento.LastEventSummary is null || memento.Phase == RunPhase.MapNavigation,
-            $"Saved run is in the {memento.Phase} phase but holds the last event's summary, which only the map shows.");
-    }
-
-    /// <summary>
-    /// Entering a shrine opens the event on its node, and every shrine has one (<see cref="MapContentAssignmentRule"/>);
-    /// resolving the event clears it.
-    /// </summary>
-    private static void CheckEvent(RunMemento memento, MapNode? currentNode)
-    {
-        if (memento.Phase != RunPhase.AnomalyShrine)
-        {
-            UnreachableStateException.ThrowUnless(
-                memento.ActiveEventId is null,
-                $"Saved run is in the {memento.Phase} phase but holds an active event.");
-            return;
-        }
-
-        UnreachableStateException.ThrowUnless(memento.ActiveEventId is not null, "Saved run is at a shrine but holds no active event.");
-        UnreachableStateException.ThrowUnless(
-            memento.ActiveEventId == currentNode?.EventId,
-            $"Saved run's active event '{memento.ActiveEventId}' is not the event on its shrine node, '{currentNode?.EventId}'.");
-    }
-
-    private static void RequireStateExactlyIn(RunPhase phase, RunPhase statePhase, bool holdsState, string state)
-    {
-        UnreachableStateException.ThrowUnless(
-            holdsState || phase != statePhase,
-            $"Saved run is in the {phase} phase but holds no {state}.");
-        UnreachableStateException.ThrowUnless(
-            !holdsState || phase == statePhase,
-            $"Saved run is in the {phase} phase but holds the {statePhase} phase's {state}.");
-    }
+            shrine.EventId == currentNode?.EventId,
+            $"Saved run's active event '{shrine.EventId}' is not the event on its shrine node, '{currentNode?.EventId}'.");
 }

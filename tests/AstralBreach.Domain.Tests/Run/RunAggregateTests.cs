@@ -3,6 +3,9 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.Picking;
+using AstralBreach.Domain.Tests.Run.Restore;
+using static AstralBreach.Domain.Tests.Run.TestRuns;
 
 namespace AstralBreach.Domain.Tests.Run;
 
@@ -63,11 +66,22 @@ public sealed class RunAggregateTests
         new CardDefinition(ExtraCard5Id, "Beacon Ward", "Banner", CardType.Banner, 1, CardTargetRule.EmptyDeployHex, DeployUnitDefId: new UnitDefId("u_ward"), FactionTag: "vanguard", Rarity: CardRarity.Common)
     ];
 
+    /// <summary>The cards of <paramref name="commander"/>'s starter deck as starter cards, which are never offered, for a test with a pool of its own.</summary>
+    private static IEnumerable<CardDefinition> StarterDeckCards(CommanderDefinition commander) =>
+        CreateCardPool().Where(card => commander.StarterDeckCardIds.Contains(card.Id)).Select(static card => card with { Rarity = CardRarity.Starter });
+
     private static Dictionary<CardDefId, CardDefinition> CreateCardMap() =>
         CreateCardPool().ToDictionary(static c => c.Id);
 
     private static TriggerDefinition CreateRelicTrigger() =>
         new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", "PulseStarted", TriggerPriority.Relic, false, false, []);
+
+    /// <summary>Content of <paramref name="commander"/> with a unit of <paramref name="maxHp"/>, the card and relic pools, on <paramref name="map"/>.</summary>
+    private static TestContent CreateContent(CommanderDefinition commander, ActMap map, int maxHp = 100) =>
+        TestContent.ForRun(commander, CreateCommanderUnit(maxHp), CreateCardPool(), CreateRelicPool(), map) with
+        {
+            Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [TestEnchantmentId] = new(TestEnchantmentId, "Reactive", "Test.") }
+        };
 
     private static IReadOnlyList<RelicDefinition> CreateRelicPool()
     {
@@ -110,12 +124,16 @@ public sealed class RunAggregateTests
         _ => CreateLinearTestMap(3, (MapNodeType.Elite, new EncounterDefId("enc_elite_3"), null), (MapNodeType.Boss, new EncounterDefId("enc_boss_3"), null)),
     };
 
-    /// <summary>Starts the campaign with 50 Salvage and wins the Act 1 boss on 30 HP.</summary>
-    private static RunAggregate StartCampaignAtFirstTransition(IReadOnlyList<CardDefinition> cards, IReadOnlyList<RelicDefinition> relics)
+    /// <summary>Starts the campaign, with the campaign relic pool, and wins the Act 1 boss on 30 HP.</summary>
+    private static RunAggregate StartCampaignAtFirstTransition()
     {
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.TacticalClash, 0xFACE1234UL, CreateCampaignMap(1), itemPool: [], startingSalvage: 50);
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 30, cards, relics));
+        CommanderDefinition commander = CreateCommander();
+        ActMap act1Map = CreateCampaignMap(1);
+        TestContent content = TestContent.ForRun(
+            commander, CreateCommanderUnit(100), CreateCardPool(), CreateCampaignRelicPool(), act1Map, CreateCampaignMap(2), CreateCampaignMap(3));
+        RunAggregate run = Start(commander, act1Map, 0xFACE1234UL, content);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 30, NoCosmetics));
         return run;
     }
 
@@ -161,14 +179,13 @@ public sealed class RunAggregateTests
     public void StartNewInitializesHpDeckRelicsSalvageAndPhase()
     {
         CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 115);
         ActMap map = CreateBranchingFloor0TestMap();
 
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0x1234UL, map, itemPool: [], startingSalvage: 95);
+        RunAggregate run = Start(commander, map, 0x1234UL, CreateContent(commander, map, maxHp: 115));
 
         Assert.Equal(115, run.MaxHp);
         Assert.Equal(115, run.CurrentHp);
-        Assert.Equal(95, run.Salvage);
+        Assert.Equal(80, run.Salvage);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
         Assert.Equal(BattleModeKind.TacticalClash, run.Mode);
         Assert.Null(run.CurrentNodeId);
@@ -189,29 +206,27 @@ public sealed class RunAggregateTests
     public void SelectNodeRejectsUnreachableAndWrongPhaseAndAcceptsFloorZero()
     {
         ActMap map = CreateBranchingFloor0TestMap();
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(), BattleModeKind.TacticalClash, 42UL, map, itemPool: []);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
+        RunAggregate run = Start(CreateCommander(), map, 42UL, CreateContent(CreateCommander(), map));
 
         // Floor 1 node is unreachable before selecting a Floor 0 node.
-        RunOperationError unreachable = run.SelectNode(new MapNodeId(3), cards, relics);
+        RunOperationError unreachable = run.SelectNode(new MapNodeId(3));
         Assert.Equal(RunOperationError.NodeNotReachable, unreachable);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
         Assert.Null(run.CurrentNodeId);
 
         // Unknown node is rejected.
-        RunOperationError missing = run.SelectNode(new MapNodeId(999), cards, relics);
+        RunOperationError missing = run.SelectNode(new MapNodeId(999));
         Assert.Equal(RunOperationError.NodeNotReachable, missing);
 
         // Floor 0 node succeeds and transitions to InBattle.
-        RunOperationError ok = run.SelectNode(new MapNodeId(1), cards, relics);
+        RunOperationError ok = run.SelectNode(new MapNodeId(1));
         Assert.Equal(RunOperationError.None, ok);
         Assert.Equal(RunPhase.InBattle, run.Phase);
         Assert.Equal(new MapNodeId(1), run.CurrentNodeId);
         Assert.Contains(new MapNodeId(1), run.VisitedNodeIds);
 
         // Selecting while InBattle is rejected.
-        RunOperationError wrongPhase = run.SelectNode(new MapNodeId(3), cards, relics);
+        RunOperationError wrongPhase = run.SelectNode(new MapNodeId(3));
         Assert.Equal(RunOperationError.WrongPhase, wrongPhase);
     }
 
@@ -223,19 +238,17 @@ public sealed class RunAggregateTests
             (MapNodeType.Elite, new EncounterDefId("enc_elite"), null),
             (MapNodeType.Boss, new EncounterDefId("enc_boss"), null));
 
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.TacticalClash, 777UL, map, itemPool: [], startingSalvage: 50);
+        RunAggregate run = Start(CreateCommander(), map, 777UL, CreateContent(CreateCommander(), map));
 
         // 1. Skirmish battle
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.BattleStillInProgress, run.CompleteBattle(BattleOutcome.InProgress, 90, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.BattleStillInProgress, run.CompleteBattle(BattleOutcome.InProgress, 90, NoCosmetics));
 
-        RunOperationError skirmishWin = run.CompleteBattle(BattleOutcome.Victory, 85, cards, relics);
+        RunOperationError skirmishWin = run.CompleteBattle(BattleOutcome.Victory, 85, NoCosmetics);
         Assert.Equal(RunOperationError.None, skirmishWin);
         Assert.Equal(RunPhase.BattleReward, run.Phase);
         Assert.Equal(85, run.CurrentHp);
-        Assert.Equal(50 + RunAggregate.SkirmishSalvageReward, run.Salvage);
+        Assert.Equal(80 + BattleSalvage.SkirmishReward, run.Salvage);
         Assert.Equal(1, run.BattlesWon);
         Assert.Equal(0, run.ElitesDefeated);
 
@@ -264,11 +277,11 @@ public sealed class RunAggregateTests
         Assert.Equal(RunOperationError.WrongPhase, run.FinishRewardAndReturnToMap());
 
         // 2. Elite battle
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        RunOperationError eliteWin = run.CompleteBattle(BattleOutcome.Victory, 72, cards, relics);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        RunOperationError eliteWin = run.CompleteBattle(BattleOutcome.Victory, 72, NoCosmetics);
         Assert.Equal(RunOperationError.None, eliteWin);
         Assert.Equal(RunPhase.BattleReward, run.Phase);
-        Assert.Equal(50 + RunAggregate.SkirmishSalvageReward + RunAggregate.EliteSalvageReward, run.Salvage);
+        Assert.Equal(80 + BattleSalvage.SkirmishReward + BattleSalvage.EliteReward, run.Salvage);
         Assert.Equal(2, run.BattlesWon);
         Assert.Equal(1, run.ElitesDefeated);
 
@@ -292,23 +305,14 @@ public sealed class RunAggregateTests
     [Fact]
     public void EliteBattleSpoilsAreMutuallyExclusiveBetweenRelicAndGear()
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<ItemDefinition> items =
-        [
-            new ItemDefinition(
-                new ItemDefId("item_test_core"),
-                "Aegis Core",
-                "Grants +10 Max HP.",
-                ItemRarity.Rare,
-                BonusMaxHp: 10)
-        ];
+        var item = new ItemDefinition(new ItemDefId("item_test_core"), "Aegis Core", "Grants +10 Max HP.", ItemRarity.Rare, BonusMaxHp: 10);
+        var items = new Dictionary<ItemDefId, ItemDefinition> { [item.Id] = item };
 
         // Choosing Relic locks out Gear
         ActMap map1 = CreateLinearTestMap(1, (MapNodeType.Elite, new EncounterDefId("enc_elite_1"), null));
-        RunAggregate runChooseRelic = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(80), BattleModeKind.TacticalClash, 42UL, map1, itemPool: []);
-        Assert.Equal(RunOperationError.None, runChooseRelic.SelectNode(new MapNodeId(1), cards, relics, items));
-        Assert.Equal(RunOperationError.None, runChooseRelic.CompleteBattle(BattleOutcome.Victory, 70, cards, relics, items));
+        RunAggregate runChooseRelic = Start(CreateCommander(), map1, 42UL, CreateContent(CreateCommander(), map1, maxHp: 80) with { Items = items });
+        Assert.Equal(RunOperationError.None, runChooseRelic.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, runChooseRelic.CompleteBattle(BattleOutcome.Victory, 70, NoCosmetics));
         Assert.NotNull(runChooseRelic.PendingReward?.RelicReward);
         Assert.NotNull(runChooseRelic.PendingReward?.ItemReward);
 
@@ -318,9 +322,9 @@ public sealed class RunAggregateTests
 
         // Choosing Gear locks out Relic
         ActMap map2 = CreateLinearTestMap(1, (MapNodeType.Elite, new EncounterDefId("enc_elite_1"), null));
-        RunAggregate runChooseGear = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(80), BattleModeKind.TacticalClash, 42UL, map2, itemPool: []);
-        Assert.Equal(RunOperationError.None, runChooseGear.SelectNode(new MapNodeId(1), cards, relics, items));
-        Assert.Equal(RunOperationError.None, runChooseGear.CompleteBattle(BattleOutcome.Victory, 70, cards, relics, items));
+        RunAggregate runChooseGear = Start(CreateCommander(), map2, 42UL, CreateContent(CreateCommander(), map2, maxHp: 80) with { Items = items });
+        Assert.Equal(RunOperationError.None, runChooseGear.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, runChooseGear.CompleteBattle(BattleOutcome.Victory, 70, NoCosmetics));
 
         int relicsBefore = runChooseGear.Relics.Count;
         Assert.Equal(RunOperationError.None, runChooseGear.ClaimRewardItem());
@@ -332,46 +336,45 @@ public sealed class RunAggregateTests
     [Fact]
     public void CompleteBattleTransitionsToVictoryOnBossAndDefeatOnLossOrZeroHp()
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
+        CommanderDefinition commander = CreateCommander();
 
         // Act 1 Boss transitions to ActTransition (not immediate campaign Victory).
         ActMap act1BossMap = CreateLinearTestMap(1, (MapNodeType.Boss, new EncounterDefId("enc_boss_1"), null));
-        RunAggregate act1WinRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.RealtimeBlitz, 11UL, act1BossMap, itemPool: [], startingSalvage: 10);
-        Assert.Equal(RunOperationError.None, act1WinRun.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, act1WinRun.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
+        RunAggregate act1WinRun = RunAggregate.StartNew(commander, BattleModeKind.RealtimeBlitz, 11UL, breachDepth: 0, act1BossMap, CreateContent(commander, act1BossMap));
+        Assert.Equal(RunOperationError.None, act1WinRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, act1WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunPhase.ActTransition, act1WinRun.Phase);
         Assert.NotNull(act1WinRun.PendingActTransition);
         Assert.Equal(1, act1WinRun.PendingActTransition!.CompletedActNumber);
         Assert.Equal(2, act1WinRun.PendingActTransition.NextActNumber);
         Assert.Equal(110, act1WinRun.MaxHp);
         Assert.Equal(95, act1WinRun.CurrentHp); // 40 + 50% of 110 (55) = 95
-        Assert.Equal(10 + RunAggregate.BossSalvageReward, act1WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.BossReward, act1WinRun.Salvage);
         Assert.Equal(1, act1WinRun.BattlesWon);
 
         // Act 3 Boss transitions to campaign Victory with Act 3 scaled salvage (+80).
         ActMap act3BossMap = CreateLinearTestMap(3, (MapNodeType.Boss, new EncounterDefId("enc_boss_3"), null));
-        RunAggregate act3WinRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.RealtimeBlitz, 14UL, act3BossMap, itemPool: [], startingSalvage: 10);
-        Assert.Equal(RunOperationError.None, act3WinRun.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, act3WinRun.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
+        RunAggregate act3WinRun = RunAggregate.StartNew(commander, BattleModeKind.RealtimeBlitz, 14UL, breachDepth: 0, act3BossMap, CreateContent(commander, act3BossMap));
+        Assert.Equal(RunOperationError.None, act3WinRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, act3WinRun.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunPhase.Victory, act3WinRun.Phase);
         Assert.Null(act3WinRun.PendingActTransition);
         Assert.Equal(40, act3WinRun.CurrentHp);
-        Assert.Equal(10 + RunAggregate.BossSalvageReward + 90, act3WinRun.Salvage);
+        Assert.Equal(80 + BattleSalvage.BossReward + 90, act3WinRun.Salvage);
         Assert.Equal(1, act3WinRun.BattlesWon);
 
         // Explicit Defeat outcome even with positive remaining HP parameter.
         ActMap skirmishMap = CreateLinearTestMap((MapNodeType.Skirmish, new EncounterDefId("enc_1"), null));
-        RunAggregate defeatRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.TacticalClash, 12UL, skirmishMap, itemPool: []);
-        Assert.Equal(RunOperationError.None, defeatRun.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, defeatRun.CompleteBattle(BattleOutcome.Defeat, 25, cards, relics));
+        RunAggregate defeatRun = Start(commander, skirmishMap, 12UL, CreateContent(commander, skirmishMap));
+        Assert.Equal(RunOperationError.None, defeatRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, defeatRun.CompleteBattle(BattleOutcome.Defeat, 25, NoCosmetics));
         Assert.Equal(RunPhase.Defeat, defeatRun.Phase);
         Assert.Equal(0, defeatRun.CurrentHp);
 
         // 0 HP triggers Defeat even if outcome argument says Victory.
-        RunAggregate zeroHpRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(100), BattleModeKind.TacticalClash, 13UL, skirmishMap, itemPool: []);
-        Assert.Equal(RunOperationError.None, zeroHpRun.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, zeroHpRun.CompleteBattle(BattleOutcome.Victory, 0, cards, relics));
+        RunAggregate zeroHpRun = Start(commander, skirmishMap, 13UL, CreateContent(commander, skirmishMap));
+        Assert.Equal(RunOperationError.None, zeroHpRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, zeroHpRun.CompleteBattle(BattleOutcome.Victory, 0, NoCosmetics));
         Assert.Equal(RunPhase.Defeat, zeroHpRun.Phase);
         Assert.Equal(0, zeroHpRun.CurrentHp);
     }
@@ -379,20 +382,18 @@ public sealed class RunAggregateTests
     [Fact]
     public void BossVictoryOpensAnActTransitionWhoseRelicCanBeClaimedOnce()
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateCampaignRelicPool();
-        RunAggregate run = StartCampaignAtFirstTransition(cards, relics);
+        RunAggregate run = StartCampaignAtFirstTransition();
 
         Assert.Equal(RunPhase.ActTransition, run.Phase);
         Assert.Equal(110, run.MaxHp);
         Assert.Equal(85, run.CurrentHp); // 30 + 50% of 110 (55) = 85
-        Assert.Equal(50 + RunAggregate.BossSalvageReward, run.Salvage);
+        Assert.Equal(80 + BattleSalvage.BossReward, run.Salvage);
 
         ActTransitionState? transition1 = run.PendingActTransition;
         Assert.NotNull(transition1);
         Assert.Equal(1, transition1!.CompletedActNumber);
         Assert.Equal(2, transition1.NextActNumber);
-        Assert.Equal(RunAggregate.BossSalvageReward, transition1.SalvageAwarded);
+        Assert.Equal(BattleSalvage.BossReward, transition1.SalvageAwarded);
         Assert.Equal(55, transition1.HpRestored);
         Assert.Equal(10, transition1.MaxHpBonus);
         Assert.Equal(3, transition1.RelicChoices.Count);
@@ -417,9 +418,7 @@ public sealed class RunAggregateTests
     [Fact]
     public void ActTwoStartsFreshAndItsBossOpensTheTransitionToActThree()
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateCampaignRelicPool();
-        RunAggregate run = StartCampaignAtFirstTransition(cards, relics);
+        RunAggregate run = StartCampaignAtFirstTransition();
         Assert.Equal(RunOperationError.None, run.ClaimActTransitionRelic(run.PendingActTransition!.RelicChoices[0]));
         ActMap act2Map = CreateCampaignMap(2);
 
@@ -437,17 +436,17 @@ public sealed class RunAggregateTests
 
         // Act 2 Skirmish (+53 salvage) and Boss (+165 salvage, +10 MaxHp -> 120, heal >= 60).
         int salvageBeforeAct2 = run.Salvage;
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
-        Assert.Equal(salvageBeforeAct2 + RunAggregate.SkirmishSalvageReward + 18, run.Salvage);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
+        Assert.Equal(salvageBeforeAct2 + BattleSalvage.SkirmishReward + 18, run.Salvage);
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunPhase.ActTransition, run.Phase);
         Assert.Equal(120, run.MaxHp);
         Assert.Equal(100, run.CurrentHp); // 40 + 50% of 120 (60) = 100
-        Assert.Equal(salvageBeforeAct2 + (RunAggregate.SkirmishSalvageReward + 18) + (RunAggregate.BossSalvageReward + 45), run.Salvage);
+        Assert.Equal(salvageBeforeAct2 + (BattleSalvage.SkirmishReward + 18) + (BattleSalvage.BossReward + 45), run.Salvage);
         Assert.Equal(2, run.PendingActTransition!.CompletedActNumber);
         Assert.Equal(3, run.PendingActTransition.NextActNumber);
     }
@@ -455,16 +454,14 @@ public sealed class RunAggregateTests
     [Fact]
     public void ActThreeBossVictoryWinsTheRun()
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateCampaignRelicPool();
-        RunAggregate run = StartCampaignAtFirstTransition(cards, relics);
+        RunAggregate run = StartCampaignAtFirstTransition();
         Assert.Equal(RunOperationError.None, run.ClaimActTransitionRelic(run.PendingActTransition!.RelicChoices[0]));
         Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(CreateCampaignMap(2)));
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 40, NoCosmetics));
 
         // Advance to Act 3 without claiming a relic is allowed; test Act 3 Elite (+120) and Boss (+210 -> Victory).
         Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(CreateCampaignMap(3)));
@@ -472,16 +469,16 @@ public sealed class RunAggregateTests
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
 
         int salvageBeforeAct3 = run.Salvage;
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, cards, relics));
-        Assert.Equal(salvageBeforeAct3 + RunAggregate.EliteSalvageReward + 50, run.Salvage);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
+        Assert.Equal(salvageBeforeAct3 + BattleSalvage.EliteReward + 50, run.Salvage);
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 75, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 75, NoCosmetics));
         Assert.Equal(RunPhase.Victory, run.Phase);
         Assert.Null(run.PendingActTransition);
-        Assert.Equal(salvageBeforeAct3 + (RunAggregate.EliteSalvageReward + 50) + (RunAggregate.BossSalvageReward + 90), run.Salvage);
+        Assert.Equal(salvageBeforeAct3 + (BattleSalvage.EliteReward + 50) + (BattleSalvage.BossReward + 90), run.Salvage);
     }
 
     [Fact]
@@ -494,36 +491,28 @@ public sealed class RunAggregateTests
             (MapNodeType.ForgeCamp, null, null),
             (MapNodeType.ForgeCamp, null, null));
 
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyDictionary<CardDefId, CardDefinition> cardMap = CreateCardMap();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-
-        RunAggregate run = RunAggregate.StartNew(
-            CreateCommander([UnitCardId, BannerCardId, OrderCardId, AugmentCardId]),
-            CreateCommanderUnit(maxHp: 100),
-            BattleModeKind.TacticalClash,
-            99UL,
-            map, itemPool: []);
+        CommanderDefinition commander = CreateCommander([UnitCardId, BannerCardId, OrderCardId, AugmentCardId]);
+        RunAggregate run = Start(commander, map, 99UL, CreateContent(commander, map));
 
         // Take damage in Skirmish first: 100 -> 50 HP.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
 
         // Forge 1: Rest heals 30% of 100 (= 30) -> 80 HP.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
         Assert.Equal(RunPhase.ForgeCamp, run.Phase);
         Assert.Equal(RunOperationError.None, run.UseForgeRest());
         Assert.Equal(80, run.CurrentHp);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
 
         // Forge 2: Rest heals 30% of 100 (= 30), clamped to MaxHp (100).
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3), cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3)));
         Assert.Equal(RunOperationError.None, run.UseForgeRest());
         Assert.Equal(100, run.CurrentHp);
 
         // Forge 3: Upgrade once succeeds; double-upgrade is rejected; Order/Augment enchant rejected; Unit enchant succeeds.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(4), cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(4)));
         int unitRunCardId = run.Deck[0].RunCardId;
         int bannerRunCardId = run.Deck[1].RunCardId;
         int orderRunCardId = run.Deck[2].RunCardId;
@@ -534,19 +523,19 @@ public sealed class RunAggregateTests
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
 
         // Forge 4: Double-upgrade rejected, Order/Augment enchant rejected, Banner enchant succeeds.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(5), cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(5)));
         Assert.Equal(RunOperationError.CardAlreadyUpgraded, run.UseForgeUpgrade(unitRunCardId));
         Assert.Equal(RunPhase.ForgeCamp, run.Phase);
 
-        Assert.Equal(RunOperationError.CardCannotBeEnchanted, run.UseForgeEnchant(orderRunCardId, TestEnchantmentId, cardMap));
+        Assert.Equal(RunOperationError.CardCannotBeEnchanted, run.UseForgeEnchant(orderRunCardId, TestEnchantmentId));
         Assert.Null(run.Deck[2].EnchantmentId);
         Assert.Equal(RunPhase.ForgeCamp, run.Phase);
 
-        Assert.Equal(RunOperationError.CardCannotBeEnchanted, run.UseForgeEnchant(augmentRunCardId, TestEnchantmentId, cardMap));
+        Assert.Equal(RunOperationError.CardCannotBeEnchanted, run.UseForgeEnchant(augmentRunCardId, TestEnchantmentId));
         Assert.Null(run.Deck[3].EnchantmentId);
         Assert.Equal(RunPhase.ForgeCamp, run.Phase);
 
-        Assert.Equal(RunOperationError.None, run.UseForgeEnchant(bannerRunCardId, TestEnchantmentId, cardMap));
+        Assert.Equal(RunOperationError.None, run.UseForgeEnchant(bannerRunCardId, TestEnchantmentId));
         Assert.Equal(TestEnchantmentId, run.Deck[1].EnchantmentId);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
     }
@@ -555,23 +544,15 @@ public sealed class RunAggregateTests
     public void ForgeCampAllowsEnchantingUnitCardAndRejectsWrongPhase()
     {
         ActMap map = CreateLinearTestMap((MapNodeType.ForgeCamp, null, null));
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyDictionary<CardDefId, CardDefinition> cardMap = CreateCardMap();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-
-        RunAggregate run = RunAggregate.StartNew(
-            CreateCommander([UnitCardId, OrderCardId, UnitCardId, OrderCardId]),
-            CreateCommanderUnit(100),
-            BattleModeKind.TacticalClash,
-            55UL,
-            map, itemPool: []);
+        CommanderDefinition commander = CreateCommander([UnitCardId, OrderCardId, UnitCardId, OrderCardId]);
+        RunAggregate run = Start(commander, map, 55UL, CreateContent(commander, map));
 
         Assert.Equal(RunOperationError.WrongPhase, run.UseForgeRest());
         Assert.Equal(RunOperationError.WrongPhase, run.UseForgeUpgrade(run.Deck[0].RunCardId));
-        Assert.Equal(RunOperationError.WrongPhase, run.UseForgeEnchant(run.Deck[0].RunCardId, TestEnchantmentId, cardMap));
+        Assert.Equal(RunOperationError.WrongPhase, run.UseForgeEnchant(run.Deck[0].RunCardId, TestEnchantmentId));
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.UseForgeEnchant(run.Deck[0].RunCardId, TestEnchantmentId, cardMap));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.UseForgeEnchant(run.Deck[0].RunCardId, TestEnchantmentId));
         Assert.Equal(TestEnchantmentId, run.Deck[0].EnchantmentId);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
     }
@@ -579,25 +560,9 @@ public sealed class RunAggregateTests
     [Fact]
     public void VoidMarketPurchasesAndCardRemovalEnforceSalvageDoubleBuyAndMinimumDeckSize()
     {
-        ActMap map = CreateLinearTestMap(
-            (MapNodeType.VoidMarket, null, null),
-            (MapNodeType.VoidMarket, null, null),
-            (MapNodeType.VoidMarket, null, null));
-
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-
-        // Start with 5 cards (1 above MinimumDeckSize = 4) and 400 Salvage.
-        RunAggregate run = RunAggregate.StartNew(
-            CreateCommander([UnitCardId, BannerCardId, OrderCardId, AugmentCardId, UnitCardId]),
-            CreateCommanderUnit(100),
-            BattleModeKind.TacticalClash,
-            101UL,
-            map, itemPool: [],
-            startingSalvage: 400);
-
-        // Shop 1: Buy a card, buy a relic, remove a card down to 4.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
+        // Shop 1, reached with 400 Salvage: buy a card, buy a relic, remove a card.
+        RunMemento atShop = RestoreFixture.AtShop();
+        RunAggregate run = RestoreFixture.Restore(atShop with { Salvage = 400 }, RestoreFixture.Map);
         Assert.Equal(RunPhase.VoidMarket, run.Phase);
         Assert.NotNull(run.ActiveShop);
 
@@ -633,48 +598,37 @@ public sealed class RunAggregateTests
         Assert.Null(run.ActiveShop);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
 
-        // Shop 2: Remove one more card so Deck.Count == MinimumDeckSize (4), then verify Shop 3 rejects removal below 4.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        Assert.Equal(5, run.Deck.Count);
-        Assert.Equal(RunOperationError.None, run.RemoveCardAtShop(run.Deck[0].RunCardId));
-        Assert.Equal(RunAggregate.MinimumDeckSize, run.Deck.Count);
-        Assert.Equal(RunOperationError.None, run.LeaveShop());
+        // Shop 2, reached with one card above MinimumDeckSize (4): remove one more card so Deck.Count == MinimumDeckSize.
+        RunAggregate aboveMinimum = RestoreFixture.Restore(atShop with { Deck = [.. atShop.Deck.Take(RunDeck.MinimumSize + 1)] }, RestoreFixture.Map);
+        Assert.Equal(5, aboveMinimum.Deck.Count);
+        Assert.Equal(RunOperationError.None, aboveMinimum.RemoveCardAtShop(aboveMinimum.Deck[0].RunCardId));
+        Assert.Equal(RunDeck.MinimumSize, aboveMinimum.Deck.Count);
 
-        // Shop 3: Reject removing below MinimumDeckSize (4) AND reject insufficient Salvage.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3), cards, relics));
-        Assert.NotNull(run.ActiveShop);
-        Assert.Equal(RunOperationError.DeckAtMinimumSize, run.RemoveCardAtShop(run.Deck[0].RunCardId));
-        Assert.Equal(RunAggregate.MinimumDeckSize, run.Deck.Count);
+        // Shop 3, reached at MinimumDeckSize with 115 Salvage, enough for a removal: reject removing below
+        // MinimumDeckSize (4) AND reject insufficient Salvage.
+        RunAggregate atMinimum = RestoreFixture.Restore(
+            atShop with { Deck = [.. atShop.Deck.Take(RunDeck.MinimumSize)], Salvage = 115 }, RestoreFixture.Map);
+        Assert.NotNull(atMinimum.ActiveShop);
+        Assert.Equal(RunOperationError.DeckAtMinimumSize, atMinimum.RemoveCardAtShop(atMinimum.Deck[0].RunCardId));
+        Assert.Equal(RunDeck.MinimumSize, atMinimum.Deck.Count);
 
-        // Relic offer costs 120..180; after max 95 + 180 + 60 + 60 = 395 or min 45 + 120 + 60 + 60 = 285 spent, Salvage <= 115 < 120.
-        ShopRelicOffer unaffordableRelic = run.ActiveShop.Relics[0];
-        Assert.True(run.Salvage < unaffordableRelic.Price);
-        Assert.Equal(RunOperationError.InsufficientSalvage, run.BuyShopRelic(unaffordableRelic.OfferIndex));
+        // Relic offer costs 120..180, above the 115 Salvage.
+        ShopRelicOffer unaffordableRelic = atMinimum.ActiveShop.Relics[0];
+        Assert.True(atMinimum.Salvage < unaffordableRelic.Price);
+        Assert.Equal(RunOperationError.InsufficientSalvage, atMinimum.BuyShopRelic(unaffordableRelic.OfferIndex));
 
         // If Salvage is below a card offer price, BuyShopCard also fails.
-        ShopCardOffer? unaffordableCard = run.ActiveShop.Cards.FirstOrDefault(c => c.Price > run.Salvage);
+        ShopCardOffer? unaffordableCard = atMinimum.ActiveShop.Cards.FirstOrDefault(c => c.Price > atMinimum.Salvage);
         if (unaffordableCard is not null)
         {
-            Assert.NotEqual(RunOperationError.None, run.BuyShopCard(unaffordableCard.OfferIndex));
+            Assert.NotEqual(RunOperationError.None, atMinimum.BuyShopCard(unaffordableCard.OfferIndex));
         }
     }
 
     [Fact]
     public void VoidMarketRejectsInsufficientSalvageForCardAndRemoval()
     {
-        ActMap map = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-
-        RunAggregate poorRun = RunAggregate.StartNew(
-            CreateCommander(),
-            CreateCommanderUnit(100),
-            BattleModeKind.TacticalClash,
-            202UL,
-            map, itemPool: [],
-            startingSalvage: 10);
-
-        Assert.Equal(RunOperationError.None, poorRun.SelectNode(new MapNodeId(1), cards, relics));
+        RunAggregate poorRun = RestoreFixture.Restore(RestoreFixture.AtShop() with { Salvage = 10 }, RestoreFixture.Map);
         Assert.NotNull(poorRun.ActiveShop);
 
         Assert.Equal(RunOperationError.InsufficientSalvage, poorRun.BuyShopCard(poorRun.ActiveShop.Cards[0].OfferIndex));
@@ -695,7 +649,7 @@ public sealed class RunAggregateTests
             "Shattered Forge",
             "Choice test",
             [
-                new AnomalyChoiceDefinition("Pay 50 Salvage", "Paid", SalvageDelta: -50),
+                new AnomalyChoiceDefinition("Pay 150 Salvage", "Paid", SalvageDelta: -150),
                 new AnomalyChoiceDefinition("Gain +10 MaxHp & +5 Hp", "No double heal", HpDelta: 5, MaxHpDelta: 10)
             ]);
 
@@ -721,106 +675,42 @@ public sealed class RunAggregateTests
             (MapNodeType.AnomalyShrine, null, event2Id),
             (MapNodeType.AnomalyShrine, null, event3Id));
 
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
+        TestContent content = CreateContent(CreateCommander(), map) with
+        {
+            AnomalyEvents = new[] { evt1, evt2, evt3 }.ToDictionary(static evt => evt.Id),
+        };
+        RunAggregate run = Start(CreateCommander(), map, 303UL, content);
 
-        RunAggregate run = RunAggregate.StartNew(
-            CreateCommander(),
-            CreateCommanderUnit(maxHp: 100),
-            BattleModeKind.TacticalClash,
-            303UL,
-            map, itemPool: [],
-            startingSalvage: 0);
-
-        // Win Skirmish at 50 HP -> Salvage becomes 35 (< 50).
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, cards, relics));
+        // Win Skirmish at 50 HP -> Salvage becomes 115 (< 150).
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
-        Assert.Equal(35, run.Salvage);
+        Assert.Equal(115, run.Salvage);
         Assert.Equal(50, run.CurrentHp);
 
-        // Anomaly 1: Rejects -50 Salvage choice when player only has 35 Salvage.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
+        // Anomaly 1: Rejects -150 Salvage choice when player only has 115 Salvage.
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
         Assert.Equal(RunPhase.AnomalyShrine, run.Phase);
-        Assert.Equal(RunOperationError.InsufficientSalvage, run.ResolveAnomalyChoice(0, evt1, cards, relics));
+        Assert.Equal(RunOperationError.InsufficientSalvage, run.ResolveAnomalyChoice(0));
         Assert.Equal(RunPhase.AnomalyShrine, run.Phase);
-
-        // Rejects mismatched event definition.
-        Assert.Equal(RunOperationError.AnomalyEventMismatch, run.ResolveAnomalyChoice(0, evt2, cards, relics));
 
         // Choice 1: MaxHpDelta = +10 AND HpDelta = +5 -> must NOT double-heal (+10 + 5 = 65); only +5 (55).
-        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(1, evt1, cards, relics));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(1));
         Assert.Equal(110, run.MaxHp);
         Assert.Equal(55, run.CurrentHp);
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
 
         // Anomaly 2: MaxHpDelta = +10 with HpDelta = 0 -> increases both MaxHp and CurrentHp by +10 (55 -> 65).
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3), cards, relics));
-        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0, evt2, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3)));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
         Assert.Equal(120, run.MaxHp);
         Assert.Equal(65, run.CurrentHp);
 
         // Anomaly 3: Lethal HP loss transitions to Defeat with CurrentHp == 0.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(4), cards, relics));
-        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0, evt3, cards, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(4)));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
         Assert.Equal(0, run.CurrentHp);
         Assert.Equal(RunPhase.Defeat, run.Phase);
-    }
-
-    [Fact]
-    public void BreachDepthModifiersForDepthCoversZeroThroughFiveAndClampsOutOfRange()
-    {
-        BreachDepthModifiers clampedLow = BreachDepthModifiers.ForDepth(-5);
-        BreachDepthModifiers depth0 = BreachDepthModifiers.ForDepth(0);
-        Assert.Equal(0, clampedLow.Depth);
-        Assert.Equal(depth0, clampedLow);
-        Assert.Equal("Standard Breach", depth0.Title);
-        Assert.Equal(1.0, depth0.EnemyHpMultiplier);
-        Assert.Equal(1.0, depth0.EnemyDamageMultiplier);
-        Assert.Equal(1.0, depth0.ShopPriceMultiplier);
-        Assert.Equal(0, depth0.StartingSalvageDelta);
-        Assert.Equal(0, depth0.WavePulseReduction);
-        Assert.Equal(1.0, depth0.EliteBossHpBonusMultiplier);
-        Assert.Equal(1.0, depth0.EliteBossCooldownMultiplier);
-        Assert.Equal(0, depth0.StartingCommanderMaxHpDelta);
-        Assert.Single(depth0.ActiveRuleSummaries);
-
-        BreachDepthModifiers depth1 = BreachDepthModifiers.ForDepth(1);
-        Assert.Equal(1, depth1.Depth);
-        Assert.Equal("Reinforced Vanguard", depth1.Title);
-        Assert.Equal(1.12, depth1.EnemyHpMultiplier);
-        Assert.Equal(1.0, depth1.EnemyDamageMultiplier);
-        Assert.Single(depth1.ActiveRuleSummaries);
-
-        BreachDepthModifiers depth2 = BreachDepthModifiers.ForDepth(2);
-        Assert.Equal(2, depth2.Depth);
-        Assert.Equal("Hardened Ordnance", depth2.Title);
-        Assert.Equal(1.12, depth2.EnemyHpMultiplier);
-        Assert.Equal(1.12, depth2.EnemyDamageMultiplier);
-        Assert.Equal(2, depth2.ActiveRuleSummaries.Count);
-
-        BreachDepthModifiers depth3 = BreachDepthModifiers.ForDepth(3);
-        Assert.Equal(3, depth3.Depth);
-        Assert.Equal("Volatile Economy", depth3.Title);
-        Assert.Equal(1.15, depth3.ShopPriceMultiplier);
-        Assert.Equal(-15, depth3.StartingSalvageDelta);
-        Assert.Equal(3, depth3.ActiveRuleSummaries.Count);
-
-        BreachDepthModifiers depth4 = BreachDepthModifiers.ForDepth(4);
-        Assert.Equal(4, depth4.Depth);
-        Assert.Equal("Accelerated Waves", depth4.Title);
-        Assert.Equal(1, depth4.WavePulseReduction);
-        Assert.Equal(4, depth4.ActiveRuleSummaries.Count);
-
-        BreachDepthModifiers depth5 = BreachDepthModifiers.ForDepth(5);
-        BreachDepthModifiers clampedHigh = BreachDepthModifiers.ForDepth(99);
-        Assert.Equal(5, clampedHigh.Depth);
-        Assert.Equal(depth5, clampedHigh);
-        Assert.Equal("Astral Singularity", depth5.Title);
-        Assert.Equal(1.15, depth5.EliteBossHpBonusMultiplier);
-        Assert.Equal(0.85, depth5.EliteBossCooldownMultiplier);
-        Assert.Equal(-10, depth5.StartingCommanderMaxHpDelta);
-        Assert.Equal(5, depth5.ActiveRuleSummaries.Count);
     }
 
     [Fact]
@@ -884,17 +774,15 @@ public sealed class RunAggregateTests
     public void BreachDepthThreeAndFiveScaleEconomyMaxHpAndShopPrices()
     {
         CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
 
         ActMap map0 = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
         ActMap map3 = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
         ActMap map5 = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
+        TestContent content = CreateContent(commander, map0);
 
-        RunAggregate depth0 = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0xABCDUL, map0, itemPool: [], startingSalvage: 80, breachDepth: 0);
-        RunAggregate depth3 = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0xABCDUL, map3, itemPool: [], startingSalvage: 80, breachDepth: 3);
-        RunAggregate depth5 = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0xABCDUL, map5, itemPool: [], startingSalvage: 80, breachDepth: 5);
+        RunAggregate depth0 = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 0xABCDUL, breachDepth: 0, map0, content);
+        RunAggregate depth3 = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 0xABCDUL, breachDepth: 3, map3, content);
+        RunAggregate depth5 = RunAggregate.StartNew(commander, BattleModeKind.TacticalClash, 0xABCDUL, breachDepth: 5, map5, content);
 
         Assert.Equal(0, depth0.BreachDepth);
         Assert.Equal(100, depth0.MaxHp);
@@ -909,12 +797,12 @@ public sealed class RunAggregateTests
         Assert.Equal(90, depth5.CurrentHp);
         Assert.Equal(65, depth5.Salvage);
 
-        Assert.Equal(RunOperationError.None, depth0.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, depth3.SelectNode(new MapNodeId(1), cards, relics));
+        Assert.Equal(RunOperationError.None, depth0.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, depth3.SelectNode(new MapNodeId(1)));
 
         Assert.NotNull(depth0.ActiveShop);
         Assert.NotNull(depth3.ActiveShop);
-        Assert.Equal(RunAggregate.DefaultShopCardRemovalPrice, depth0.ActiveShop!.CardRemovalPrice);
+        Assert.Equal(ShopPricing.CardRemovalBasePrice, depth0.ActiveShop!.CardRemovalPrice);
         Assert.Equal(69, depth3.ActiveShop!.CardRemovalPrice); // 60 * 1.15 = 69
 
         for (int i = 0; i < depth0.ActiveShop.Cards.Count; i++)
@@ -948,9 +836,6 @@ public sealed class RunAggregateTests
     public void TreasureVaultAndArmoryRelaySupportAllChoices()
     {
         CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
         IReadOnlyList<ItemDefinition> items = CreateItemPool();
 
         ActMap map = CreateLinearTestMap(
@@ -959,10 +844,11 @@ public sealed class RunAggregateTests
             (MapNodeType.ArmoryRelay, null, null),
             (MapNodeType.Boss, new EncounterDefId("enc_boss"), null));
 
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0x998877UL, map, itemPool: [], startingSalvage: 50);
+        TestContent content = CreateContent(commander, map) with { Items = items.ToDictionary(static item => item.Id) };
+        RunAggregate run = Start(commander, map, 0x998877UL, content);
 
         // 1. Enter TreasureVault.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunPhase.TreasureVault, run.Phase);
         Assert.NotNull(run.ActiveVault);
         Assert.NotNull(run.ActiveVault!.OfferedItemId);
@@ -970,11 +856,11 @@ public sealed class RunAggregateTests
 
         Assert.Equal(RunOperationError.None, run.ClaimVaultSalvageCache());
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
-        Assert.True(run.Salvage > 50);
+        Assert.True(run.Salvage > 80);
         Assert.Contains(run.Deck, static c => c.UpgradeLevel > 0);
 
         // 2. Enter ArmoryRelay and replicate a deck card cleanly.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
         Assert.Equal(RunPhase.ArmoryRelay, run.Phase);
         Assert.NotNull(run.ActiveArmory);
         Assert.NotEmpty(run.ActiveArmory!.GearChoices);
@@ -993,24 +879,19 @@ public sealed class RunAggregateTests
     public void ApexOverclockedEliteAllowsBothSpoilsAndFluxSurgeDropsPreUpgradedCards()
     {
         CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<ItemDefinition> items =
-        [
-            new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, BonusAttack: 8)
-        ];
+        var item = new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, BonusAttack: 8);
 
         var apexNode = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [new MapNodeId(2)], SectorModifier.Overclocked);
         var surgeNode = new MapNode(new MapNodeId(2), 1, 0, MapNodeType.Skirmish, new EncounterDefId("enc_skirm"), null, [new MapNodeId(3)], SectorModifier.FluxSurge);
         var bossNode = new MapNode(new MapNodeId(3), 2, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         var map = new ActMap(2, 3, 1, [apexNode, surgeNode, bossNode], bossNode.Id);
 
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0x5151UL, map, itemPool: [], startingSalvage: 0);
+        TestContent content = CreateContent(commander, map) with { Items = new Dictionary<ItemDefId, ItemDefinition> { [item.Id] = item } };
+        RunAggregate run = Start(commander, map, 0x5151UL, content);
 
         // Apex Elite: allows claiming BOTH Relic and Gear + boosted salvage.
-        Assert.Equal(RunOperationError.None, run.SelectNode(apexNode.Id, cards, relics, items));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.SelectNode(apexNode.Id));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
         Assert.NotNull(run.PendingReward);
         Assert.True(run.PendingReward!.AllowBothMajorSpoils);
         Assert.Equal(RunOperationError.None, run.ClaimRewardRelic());
@@ -1018,8 +899,8 @@ public sealed class RunAggregateTests
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
 
         // Flux Surge: guarantees all reward cards drop pre-upgraded (+1) and enter deck upgraded.
-        Assert.Equal(RunOperationError.None, run.SelectNode(surgeNode.Id, cards, relics, items));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 85, cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.SelectNode(surgeNode.Id));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 85, NoCosmetics));
         Assert.NotNull(run.PendingReward?.CardUpgradeLevels);
         Assert.All(run.PendingReward!.CardUpgradeLevels!, static lvl => Assert.Equal(1, lvl));
 
@@ -1033,7 +914,6 @@ public sealed class RunAggregateTests
     {
         CommanderDefinition commander = CreateCommander();
         UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
 
         List<CardDefinition> richPool =
         [
@@ -1044,9 +924,9 @@ public sealed class RunAggregateTests
         Dictionary<CardDefId, CardDefinition> richMap = richPool.ToDictionary(static c => c.Id);
 
         ActMap map = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0xCAFE01UL, map, itemPool: [], startingSalvage: 500);
+        RunAggregate run = Start(commander, map, 0xCAFE01UL, TestContent.ForRun(commander, commanderUnit, richPool, CreateRelicPool(), map));
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), richPool, relics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
         ShopState shop = run.ActiveShop!;
 
         Assert.Equal(6, shop.Cards.Count);
@@ -1064,9 +944,8 @@ public sealed class RunAggregateTests
         Assert.False(string.Equals(exoticCard.FactionTag, "neutral", StringComparison.OrdinalIgnoreCase));
 
         // Synthetic pool with no off-faction cards falls back gracefully with IsExotic = false.
-        IReadOnlyList<CardDefinition> monoPool = CreateCardPool();
-        RunAggregate monoRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0xCAFE02UL, map, itemPool: [], startingSalvage: 500);
-        Assert.Equal(RunOperationError.None, monoRun.SelectNode(new MapNodeId(1), monoPool, relics));
+        RunAggregate monoRun = Start(commander, map, 0xCAFE02UL, CreateContent(commander, map));
+        Assert.Equal(RunOperationError.None, monoRun.SelectNode(new MapNodeId(1)));
         Assert.Equal(6, monoRun.ActiveShop!.Cards.Count);
         Assert.All(monoRun.ActiveShop.Cards, static offer => Assert.False(offer.IsExotic));
     }
@@ -1074,35 +953,10 @@ public sealed class RunAggregateTests
     [Fact]
     public void VoidMarketRerollRefreshesOffersEscalatesPriceAndPreservesPurchasedRelicsAndRemoval()
     {
-        CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<RelicDefinition> relics =
-        [
-            .. CreateRelicPool(),
-            new RelicDefinition(new RelicDefId("relic_pool_4"), "Chrono Gyro", "Extra", Rarity: RelicRarity.Rare, FactionTag: "neutral"),
-            new RelicDefinition(new RelicDefId("relic_pool_5"), "Aegis Sigil", "Extra", Rarity: RelicRarity.Common, FactionTag: "vanguard")
-        ];
-        List<CardDefinition> cards =
-        [
-            .. CreateCardPool(),
-            new CardDefinition(new CardDefId("card_u3"), "Vanguard Pikeman", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_pike"), FactionTag: "vanguard", Rarity: CardRarity.Common),
-            new CardDefinition(new CardDefId("card_o3"), "Aegis Volley", "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Common),
-            new CardDefinition(new CardDefId("card_exotic_1"), "Chrono Anchor", "Exotic", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_anchor"), FactionTag: "chrono", Rarity: CardRarity.Rare),
-            new CardDefinition(new CardDefId("card_exotic_2"), "Ossuary Husk", "Exotic", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "ossuary", Rarity: CardRarity.Rare)
-        ];
-        IReadOnlyList<ItemDefinition> items =
-        [
-            new(new ItemDefId("item_1"), "Arc Core", "Item 1", ItemRarity.Common, BonusAttack: 2),
-            new(new ItemDefId("item_2"), "Flux Plate", "Item 2", ItemRarity.Rare, BonusArmor: 3),
-            new(new ItemDefId("item_3"), "Void Coil", "Item 3", ItemRarity.Mythic, BonusFlux: 6)
-        ];
-
-        ActMap map = CreateLinearTestMap((MapNodeType.VoidMarket, null, null));
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0x7711UL, map, itemPool: [], startingSalvage: 500);
-
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics, items));
+        // A Void Market reached with 500 Salvage.
+        RunAggregate run = RestoreFixture.Restore(RestoreFixture.AtShop() with { Salvage = 500 }, RestoreFixture.Map);
         ShopState initialShop = run.ActiveShop!;
-        Assert.Equal(RunAggregate.DefaultShopRerollBasePrice, initialShop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice, initialShop.RerollPrice);
         Assert.Equal(0, initialShop.RerollCount);
 
         // Purchase relic slot 0 and use Card Removal before rerolling.
@@ -1113,13 +967,13 @@ public sealed class RunAggregateTests
         int stepBeforeReroll = run.StepCounter;
         RelicDefId unpurchasedRelicBefore = run.ActiveShop!.Relics[1].RelicDefId;
 
-        Assert.Equal(RunOperationError.None, run.RerollShop(cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.RerollShop());
         ShopState rerolled = run.ActiveShop!;
 
         Assert.Equal(salvageBeforeReroll - initialShop.RerollPrice, run.Salvage);
         Assert.True(run.StepCounter > stepBeforeReroll);
         Assert.Equal(1, rerolled.RerollCount);
-        Assert.Equal(RunAggregate.DefaultShopRerollBasePrice + RunAggregate.DefaultShopRerollIncrement, rerolled.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, rerolled.RerollPrice);
         Assert.True(rerolled.CardRemovalUsed);
         Assert.Equal(initialShop.CardRemovalPrice, rerolled.CardRemovalPrice);
 
@@ -1131,30 +985,27 @@ public sealed class RunAggregateTests
         Assert.Equal(6, rerolled.Cards.Count);
 
         // Second reroll escalates price again and rejects if Salvage is insufficient.
-        Assert.Equal(RunOperationError.None, run.RerollShop(cards, relics, items));
+        Assert.Equal(RunOperationError.None, run.RerollShop());
         Assert.Equal(2, run.ActiveShop!.RerollCount);
-        Assert.Equal(RunAggregate.DefaultShopRerollBasePrice + (2 * RunAggregate.DefaultShopRerollIncrement), run.ActiveShop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice + (2 * ShopPricing.RerollIncrement), run.ActiveShop.RerollPrice);
 
-        RunAggregate brokeRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 0x7712UL, map, itemPool: [], startingSalvage: 10);
-        Assert.Equal(RunOperationError.None, brokeRun.SelectNode(new MapNodeId(1), cards, relics, items));
-        Assert.Equal(RunOperationError.InsufficientSalvage, brokeRun.RerollShop(cards, relics, items));
+        RunAggregate brokeRun = RestoreFixture.Restore(RestoreFixture.AtShop() with { Salvage = 10 }, RestoreFixture.Map);
+        Assert.Equal(RunOperationError.InsufficientSalvage, brokeRun.RerollShop());
     }
 
     [Fact]
     public void ActThreeShopPreUpgradesCardsAndBuyShopCardPreservesUpgradeLevel()
     {
         CommanderDefinition commander = CreateCommander();
-        UnitDefinition commanderUnit = CreateCommanderUnit(maxHp: 100);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
         ActMap act3Map = CreateLinearTestMap(actNumber: 3, (MapNodeType.VoidMarket, null, null));
+        TestContent content = CreateContent(commander, act3Map);
 
         ShopCardOffer? upgradedOffer = null;
         RunAggregate? targetRun = null;
         for (ulong seed = 1; seed <= 30 && upgradedOffer is null; seed++)
         {
-            RunAggregate candidate = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, seed, act3Map, itemPool: [], startingSalvage: 500);
-            Assert.Equal(RunOperationError.None, candidate.SelectNode(new MapNodeId(1), cards, relics));
+            RunAggregate candidate = Start(commander, act3Map, seed, content);
+            Assert.Equal(RunOperationError.None, candidate.SelectNode(new MapNodeId(1)));
             upgradedOffer = candidate.ActiveShop!.Cards.FirstOrDefault(static o => o.UpgradeLevel > 0);
             if (upgradedOffer is not null)
             {
@@ -1192,11 +1043,12 @@ public sealed class RunAggregateTests
         diversePool.Add(new CardDefinition(new CardDefId("sole_unit"), "Sole Unit", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_sole"), FactionTag: "vanguard", Rarity: CardRarity.Common));
 
         // Even with 12 Orders vs 1 Unit, across seeds every 3-card reward contains >1 CardType when another exists.
+        ActMap map = CreateSkirmishRow();
         for (ulong seed = 10; seed <= 25; seed++)
         {
-            RunAggregate testRun = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, seed, CreateSkirmishRow(), itemPool: []);
-            Assert.Equal(RunOperationError.None, testRun.SelectNode(new MapNodeId(1), diversePool, relics));
-            Assert.Equal(RunOperationError.None, testRun.CompleteBattle(BattleOutcome.Victory, 90, diversePool, relics));
+            RunAggregate testRun = Start(commander, map, seed, TestContent.ForRun(commander, commanderUnit, [.. diversePool, .. StarterDeckCards(commander)], relics, map));
+            Assert.Equal(RunOperationError.None, testRun.SelectNode(new MapNodeId(1)));
+            Assert.Equal(RunOperationError.None, testRun.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
             Dictionary<CardDefId, CardDefinition> mapDict = diversePool.ToDictionary(static c => c.Id);
             int distinctTypes = testRun.PendingReward!.CardChoices.Select(id => mapDict[id].CardType).Distinct().Count();
             Assert.True(distinctTypes >= 2);
@@ -1221,16 +1073,18 @@ public sealed class RunAggregateTests
                 Rarity: CardRarity.Common));
         }
 
-        RunAggregate memoryRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(maxHp: 100), BattleModeKind.TacticalClash, 999UL, CreateSkirmishRow(), itemPool: []);
+        CommanderDefinition commander = CreateCommander();
+        ActMap map = CreateSkirmishRow();
+        RunAggregate memoryRun = Start(commander, map, 999UL, TestContent.ForRun(commander, CreateCommanderUnit(maxHp: 100), [.. bigPool, .. StarterDeckCards(commander)], relics, map));
         for (int floor = 1; floor <= 7; floor++)
         {
-            Assert.Equal(RunOperationError.None, memoryRun.SelectNode(new MapNodeId(floor), bigPool, relics));
-            Assert.Equal(RunOperationError.None, memoryRun.CompleteBattle(BattleOutcome.Victory, 90, bigPool, relics));
+            Assert.Equal(RunOperationError.None, memoryRun.SelectNode(new MapNodeId(floor)));
+            Assert.Equal(RunOperationError.None, memoryRun.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
             Assert.Equal(RunOperationError.None, memoryRun.FinishRewardAndReturnToMap());
         }
 
-        Assert.True(memoryRun.RecentlyOfferedCardIds.Count <= RunAggregate.MaxRecentOfferedCards);
-        Assert.Equal(RunAggregate.MaxRecentOfferedCards, memoryRun.RecentlyOfferedCardIds.Count);
+        Assert.True(memoryRun.RecentlyOfferedCardIds.Count <= CardOfferHistory.MaxRecentlyOffered);
+        Assert.Equal(CardOfferHistory.MaxRecentlyOffered, memoryRun.RecentlyOfferedCardIds.Count);
         Assert.Equal(memoryRun.RecentlyOfferedCardIds.Distinct().Count(), memoryRun.RecentlyOfferedCardIds.Count);
     }
 }

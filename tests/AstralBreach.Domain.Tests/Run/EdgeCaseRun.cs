@@ -48,8 +48,12 @@ internal static class EdgeCaseRun
         new(StarterRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: "vanguard"),
     ];
 
-    public static RunAggregate Start(ActMap map, ulong seed = 0x5EEDUL) =>
-        RunAggregate.StartNew(Commander, CommanderUnit, BattleModeKind.TacticalClash, seed, map, itemPool: []);
+    /// <summary>Content of the commander's unit, its relic and <paramref name="cards"/>, on <paramref name="map"/>.</summary>
+    public static TestContent ContentFor(ActMap map, IEnumerable<CardDefinition> cards) =>
+        TestContent.ForRun(Commander, CommanderUnit, cards, Relics, map);
+
+    public static RunAggregate Start(ActMap map, TestContent content, ulong seed = 0x5EEDUL) =>
+        TestRuns.Start(Commander, map, seed, content);
 
     public static CardDefinition UnitCard(string id, CardRarity rarity = CardRarity.Common) =>
         new(new CardDefId(id), id, "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_" + id), FactionTag: "vanguard", Rarity: rarity);

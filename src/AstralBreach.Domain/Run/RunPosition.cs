@@ -1,0 +1,54 @@
+using System.Collections.Immutable;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Run;
+
+/// <summary>
+/// Where the run stands: the act's map, the node it is on (none before the act's first selection), the nodes it has
+/// visited in this act, and the room it is in.
+/// </summary>
+internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, ImmutableSortedSet<MapNodeId> VisitedNodeIds, RunRoom Room)
+{
+    /// <summary>The start of an act: on its map, on no node yet.</summary>
+    public static RunPosition StartOf(ActMap map) => new(map, CurrentNodeId: null, [], MapRoom.Quiet);
+
+    public int ActNumber => Map.ActNumber;
+
+    /// <summary>The node the run is on; only the map before an act's first selection is on none.</summary>
+    /// <exception cref="InvalidOperationException">The run is on no node.</exception>
+    public MapNode CurrentNode => CurrentNodeId is { } nodeId
+        ? Map.GetNode(nodeId)
+        : throw new InvalidOperationException($"The run is in the {Room.Phase} phase on no map node.");
+
+    public RunPhase Phase => Room.Phase;
+
+    /// <summary>Whether the run has ended, won or lost; an ended run's loadout no longer changes.</summary>
+    public bool IsOver => Room is VictoryRoom or DefeatRoom;
+
+    public BattleRewardState? PendingReward => (Room as RewardRoom)?.Reward;
+
+    public ShopState? ActiveShop => (Room as ShopRoom)?.Shop;
+
+    public AnomalyEventDefId? ActiveEventId => (Room as ShrineRoom)?.EventId;
+
+    public VaultCacheState? ActiveVault => (Room as VaultRoom)?.Vault;
+
+    public ArmoryRelayState? ActiveArmory => (Room as ArmoryRoom)?.Armory;
+
+    public ActTransitionState? PendingActTransition => (Room as ActTransitionRoom)?.Transition;
+
+    public CosmeticDefId? VictoryCosmeticReward => (Room as VictoryRoom)?.CosmeticReward;
+
+    public string? LastEventSummary => Room switch
+    {
+        MapRoom map => map.LastEventSummary,
+        DefeatRoom defeat => defeat.LastEventSummary,
+        _ => null
+    };
+
+    /// <summary>The run moves onto <paramref name="node"/>, which counts as visited, and enters <paramref name="room"/>.</summary>
+    public RunPosition Entering(MapNode node, RunRoom room) =>
+        this with { CurrentNodeId = node.Id, VisitedNodeIds = VisitedNodeIds.Add(node.Id), Room = room };
+
+    public RunPosition In(RunRoom room) => this with { Room = room };
+}

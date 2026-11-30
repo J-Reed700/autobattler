@@ -151,7 +151,7 @@ public sealed class ContentValidator
             checks.Reference($"{at}.StartingRelicId", commander.StartingRelicId, catalog.Relics);
             // A run's deck never drops below the minimum and restore refuses a save that does, so a smaller
             // starter deck would start runs whose first save cannot be loaded.
-            checks.AtLeast($"{at}.StarterDeckCardIds", commander.StarterDeckCardIds.Count, RunAggregate.MinimumDeckSize);
+            checks.AtLeast($"{at}.StarterDeckCardIds", commander.StarterDeckCardIds.Count, RunDeck.MinimumSize);
             for (int i = 0; i < commander.StarterDeckCardIds.Count; i++)
             {
                 checks.Reference($"{at}.StarterDeckCardIds[{i}]", commander.StarterDeckCardIds[i], catalog.Cards);

@@ -52,8 +52,15 @@ public sealed class RunStartingStashTests
             TargetingPriority.Nearest,
             new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
             Reforming: false);
+        var starterCard = new CardDefinition(
+            commander.StarterDeckCardIds[0], "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, Rarity: CardRarity.Starter);
+        var startingRelic = new RelicDefinition(commander.StartingRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter);
         var node = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.ForgeCamp, null, null, []);
         var map = new ActMap(1, 1, 1, [node], node.Id);
-        return RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, seed, map, itemPool);
+        TestContent content = TestContent.ForRun(commander, commanderUnit, [starterCard], [startingRelic], map) with
+        {
+            Items = itemPool.ToDictionary(static item => item.Id)
+        };
+        return TestRuns.Start(commander, map, seed, content);
     }
 }

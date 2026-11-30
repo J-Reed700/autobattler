@@ -33,6 +33,8 @@ public sealed class RunMapRulesTests
             RestoreFixture.Started, MapNodeType.Skirmish, static node => node with { EncounterId = null }),
         RestoreCase.OnMapWithNode("shrine with no event", $"[MapContentAssignment] AnomalyShrine node {NodeId(MapNodeType.AnomalyShrine)} has no event.",
             RestoreFixture.Started, MapNodeType.AnomalyShrine, static node => node with { EventId = null }),
+        RestoreCase.OnMapWithNode("node of a type that leads to no room", $"[MapContentAssignment] Node {NodeId(MapNodeType.ForgeCamp)} has node type 99, which leads to no room.",
+            RestoreFixture.Started, MapNodeType.ForgeCamp, static node => node with { NodeType = (MapNodeType)99 }),
         RestoreCase.OnMapWithNode("node linking off the map", $"[TopologicalIntegrity] Node {NodeId(MapNodeType.Skirmish)} on floor 0 references missing child {OffTheMap}.",
             RestoreFixture.Started, MapNodeType.Skirmish, static node => node with { NextNodeIds = [.. node.NextNodeIds, OffTheMap] }),
         RestoreCase.OnMapWithNode("first floor holding a room", $"[FloorRoleConstraint] Floor 0 node {NodeId(MapNodeType.Skirmish)} must be Skirmish, found ForgeCamp.",

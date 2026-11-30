@@ -22,8 +22,16 @@ internal sealed class RunPlayer
     /// <summary>Plays on from <paramref name="run"/>, a run started or restored elsewhere.</summary>
     public static RunPlayer Playing(RunAggregate run) => new(run);
 
-    public static RunPlayer Start(ulong seed, UnitDefinition commanderUnit, int breachDepth) => new(RunAggregate.StartNew(
-        RestoreContent.Commander, commanderUnit, BattleModeKind.TacticalClash, seed, MapFor(1, seed), RestoreContent.Items, breachDepth: breachDepth));
+    public static RunPlayer Start(ulong seed, UnitDefinition commanderUnit, int breachDepth) =>
+        Start(seed, commanderUnit, breachDepth, RestoreContent.Cards);
+
+    /// <summary>A run of <see cref="RestoreContent"/> with only <paramref name="cards"/> for its cards.</summary>
+    public static RunPlayer Start(ulong seed, UnitDefinition commanderUnit, int breachDepth, IEnumerable<CardDefinition> cards)
+    {
+        ActMap map = MapFor(1, seed);
+        return new(RunAggregate.StartNew(
+            RestoreContent.Commander, BattleModeKind.TacticalClash, seed, breachDepth, map, RestoreContent.Holding(cards, map).WithUnit(commanderUnit)));
+    }
 
     /// <summary>Plays from where the run is to <paramref name="target"/>, passing each node on the way, and selects it.</summary>
     public RunPlayer SelectVia(MapNode target)
@@ -39,8 +47,7 @@ internal sealed class RunPlayer
         return this;
     }
 
-    public RunPlayer WinBattle() => Do(Run.CompleteBattle(
-        BattleOutcome.Victory, Run.CurrentHp, RestoreContent.Cards, RestoreContent.Relics, RestoreContent.Items, RestoreContent.Cosmetics));
+    public RunPlayer WinBattle() => Do(Run.CompleteBattle(BattleOutcome.Victory, Run.CurrentHp, TestRuns.NoCosmetics));
 
     /// <summary>Applies a command of the run, which must succeed.</summary>
     public RunPlayer Do(RunOperationError result)
@@ -95,7 +102,7 @@ internal sealed class RunPlayer
         return null;
     }
 
-    private void Select(MapNode node) => Do(Run.SelectNode(node.Id, RestoreContent.Cards, RestoreContent.Relics, RestoreContent.Items));
+    private void Select(MapNode node) => Do(Run.SelectNode(node.Id));
 
     /// <summary>Finishes the room the run is in, back to the map.</summary>
     private void Pass()
@@ -104,7 +111,7 @@ internal sealed class RunPlayer
         {
             case RunPhase.InBattle:
                 WinBattle();
-                Do(Run.ClaimRewardCard(Run.PendingReward!.CardChoices[0], RestoreContent.Relics, RestoreContent.CardsById));
+                Do(Run.ClaimRewardCard(Run.PendingReward!.CardChoices[0]));
                 if (Run.PendingReward.ItemReward is not null)
                 {
                     Do(Run.ClaimRewardItem());
@@ -119,8 +126,7 @@ internal sealed class RunPlayer
                 Do(Run.LeaveShop());
                 break;
             case RunPhase.AnomalyShrine:
-                AnomalyEventDefinition shrineEvent = RestoreContent.Events.Single(evt => evt.Id == Run.ActiveEventId);
-                Do(Run.ResolveAnomalyChoice(0, shrineEvent, RestoreContent.Cards, RestoreContent.Relics, RestoreContent.Items));
+                Do(Run.ResolveAnomalyChoice(0));
                 break;
             case RunPhase.TreasureVault:
                 Do(Run.ClaimVaultSalvageCache());

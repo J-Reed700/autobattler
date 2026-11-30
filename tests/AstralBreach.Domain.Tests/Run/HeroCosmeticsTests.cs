@@ -69,18 +69,21 @@ public sealed class HeroCosmeticsTests
         return new ActMap(actNumber, 2, 1, nodes, new MapNodeId(2));
     }
 
+    private static TestContent CreateContent(params ActMap[] maps) =>
+        TestContent.ForRun(CreateCommander(), CreateCommanderUnit(), CreateCardPool(), CreateRelicPool(), maps) with
+        {
+            Items = CreateItemPool().ToDictionary(static item => item.Id),
+            Cosmetics = CreateCosmeticPool().ToDictionary(static cosmetic => cosmetic.Id)
+        };
+
     [Fact]
     public void EliteDropRewardsCosmeticOnTopWithoutCompetingWithRelicOrGear()
     {
         ActMap map = CreateNodeTestMap();
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(), BattleModeKind.TacticalClash, 42UL, map, itemPool: []);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<ItemDefinition> items = CreateItemPool();
-        IReadOnlyList<HeroCosmeticDefinition> cosmetics = CreateCosmeticPool();
+        RunAggregate run = TestRuns.Start(CreateCommander(), map, 42UL, CreateContent(map));
 
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics, items));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 100, cards, relics, items, cosmetics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 100, TestRuns.NoCosmetics));
 
         BattleRewardState? reward = run.PendingReward;
         Assert.NotNull(reward);
@@ -98,14 +101,15 @@ public sealed class HeroCosmeticsTests
     [Fact]
     public void BossVictoriesGuaranteeAdditiveCosmeticTrophyDrops()
     {
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(), BattleModeKind.TacticalClash, 77UL, CreateNodeTestMap(), itemPool: []);
+        ActMap map = CreateNodeTestMap();
+        RunAggregate run = TestRuns.Start(CreateCommander(), map, 77UL, CreateContent(map));
 
         WinTheActsBoss(run);
         Assert.Equal(RunPhase.ActTransition, run.Phase);
         Assert.NotNull(run.PendingActTransition?.CosmeticReward);
 
         // Final Act 3 boss drops VictoryCosmeticReward cleanly.
-        for (int act = 2; act <= RunAggregate.TotalActs; act++)
+        for (int act = 2; act <= RunActs.Total; act++)
         {
             Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(CreateNodeTestMap(act)));
             WinTheActsBoss(run);
@@ -159,13 +163,10 @@ public sealed class HeroCosmeticsTests
     /// <summary>Wins the act's elite, leaves its spoils, then wins its boss.</summary>
     private static void WinTheActsBoss(RunAggregate run)
     {
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<HeroCosmeticDefinition> cosmetics = CreateCosmeticPool();
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, cards, relics, cosmeticPool: cosmetics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, TestRuns.NoCosmetics));
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cards, relics));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, cards, relics, cosmeticPool: cosmetics));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, TestRuns.NoCosmetics));
     }
 }

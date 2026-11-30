@@ -615,7 +615,7 @@ public sealed class RunSessionAndPersistenceTests
             RunSnapshot transitionSnap = session.GetSnapshot();
             Assert.Equal(RunPhase.ActTransition, transitionSnap.Phase);
             Assert.Equal(1, transitionSnap.Progress.ActNumber);
-            Assert.Equal(RunAggregate.TotalActs, transitionSnap.Progress.TotalActs);
+            Assert.Equal(RunActs.Total, transitionSnap.Progress.TotalActs);
             Assert.NotNull(transitionSnap.PhaseState.PendingActTransition);
             Assert.Equal(1, transitionSnap.PhaseState.PendingActTransition!.CompletedActNumber);
             Assert.Equal(2, transitionSnap.PhaseState.PendingActTransition.NextActNumber);
@@ -1271,7 +1271,7 @@ public sealed class RunSessionAndPersistenceTests
 
             ShopSnapshot initialShop = session.GetSnapshot().PhaseState.ActiveShop!;
             Assert.Equal(6, initialShop.Cards.Count);
-            Assert.Equal(RunAggregate.DefaultShopRerollBasePrice, initialShop.RerollPrice);
+            Assert.Equal(ShopPricing.RerollBasePrice, initialShop.RerollPrice);
             Assert.Equal(0, initialShop.RerollCount);
             Assert.True(initialShop.Cards[5].IsExotic);
             CardDefinition exoticDef = catalog.GetCard(initialShop.Cards[5].CardDefId);
@@ -1286,7 +1286,7 @@ public sealed class RunSessionAndPersistenceTests
             ShopSnapshot rerolledShop = session.GetSnapshot().PhaseState.ActiveShop!;
             Assert.Equal(6, rerolledShop.Cards.Count);
             Assert.Equal(1, rerolledShop.RerollCount);
-            Assert.Equal(RunAggregate.DefaultShopRerollBasePrice + RunAggregate.DefaultShopRerollIncrement, rerolledShop.RerollPrice);
+            Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, rerolledShop.RerollPrice);
             Assert.NotEqual(firstOfferIds, rerolledShop.Cards.Select(static c => c.CardDefId).ToList());
             IReadOnlyList<CardDefId>? recentOffersBeforeReload = TestHelpers.LoadSavedRun(repository).Memento.RecentlyOfferedCardIds;
 

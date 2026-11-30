@@ -30,7 +30,7 @@ internal static class RunRoomRules
     }
 
     /// <summary>
-    /// Every price goes through the shop's pricing, which never asks less than <see cref="RunAggregate.MinimumShopPrice"/>.
+    /// Every price goes through the shop's pricing, which never asks less than <see cref="ShopPricing.MinimumPrice"/>.
     /// Each offer is numbered by its place in its list, and a reroll keeps the numbers. Only the card in
     /// <see cref="ShopState.ExoticCardSlot"/> is drawn from other factions.
     /// </summary>
@@ -67,8 +67,8 @@ internal static class RunRoomRules
 
     private static void RequireShopPrice(int price, string item) =>
         UnreachableStateException.ThrowUnless(
-            price >= RunAggregate.MinimumShopPrice,
-            $"Saved Void Market asks {price} Salvage for its {item}; it never asks less than {RunAggregate.MinimumShopPrice}.");
+            price >= ShopPricing.MinimumPrice,
+            $"Saved Void Market asks {price} Salvage for its {item}; it never asks less than {ShopPricing.MinimumPrice}.");
 
     /// <summary>
     /// Beating the boss of any act before the last opens the transition to the next act, paying out Salvage, healing and
@@ -77,7 +77,7 @@ internal static class RunRoomRules
     private static void CheckTransition(ActTransitionState transition, int actNumber)
     {
         UnreachableStateException.ThrowUnless(
-            actNumber < RunAggregate.TotalActs,
+            RunActs.HasNext(actNumber),
             $"Saved run is in a transition in Act {actNumber}; beating the last act's boss wins the run instead.");
         UnreachableStateException.ThrowUnless(
             transition.CompletedActNumber == actNumber,

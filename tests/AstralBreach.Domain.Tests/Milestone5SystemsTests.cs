@@ -11,6 +11,7 @@ using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
+using AstralBreach.Domain.Tests.Run;
 using AstralBreach.Domain.Tests.Run.Restore;
 
 namespace AstralBreach.Domain.Tests;
@@ -577,13 +578,12 @@ public sealed class Milestone5SystemsTests
             new MapNodeId(1));
 
         // Each run owns only the relic it starts with: the full-price run one with no discount, the other the cipher.
-        RunAggregate fullPriceRun = RunAggregate.StartNew(
-            commander with { StartingRelicId = dummyOwnedRelic.Id }, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
-        RunAggregate discountedRun = RunAggregate.StartNew(
-            commander with { StartingRelicId = cipher.Id }, commanderUnit, BattleModeKind.TacticalClash, 4242UL, map, itemPool: []);
+        TestContent content = TestContent.ForRun(commander, commanderUnit, cardPool, relicPool, map) with { Items = itemPool.ToDictionary(static item => item.Id) };
+        RunAggregate fullPriceRun = TestRuns.Start(commander with { StartingRelicId = dummyOwnedRelic.Id }, map, 4242UL, content);
+        RunAggregate discountedRun = TestRuns.Start(commander with { StartingRelicId = cipher.Id }, map, 4242UL, content);
 
-        Assert.Equal(RunOperationError.None, fullPriceRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
-        Assert.Equal(RunOperationError.None, discountedRun.SelectNode(new MapNodeId(1), cardPool, relicPool, itemPool));
+        Assert.Equal(RunOperationError.None, fullPriceRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, discountedRun.SelectNode(new MapNodeId(1)));
 
         ShopState fullShop = fullPriceRun.ActiveShop!;
         ShopState discShop = discountedRun.ActiveShop!;
@@ -639,49 +639,43 @@ public sealed class Milestone5SystemsTests
         IReadOnlyList<RelicDefinition> relicPool = [forgeHammer];
 
         var commander = new CommanderDefinition(
-            new CommanderDefId("cmd_test"),
-            CommanderUnitId,
-            "Vaelis",
-            "Commander",
-            "aegis",
-            "Desc",
-            forgeHammer.Id,
+            new CommanderDefId("cmd_test"), CommanderUnitId, "Vaelis", "Commander", "aegis", "Desc", forgeHammer.Id,
             [unitCard.Id, orderCard.Id, unitCard.Id, orderCard.Id]);
-        UnitDefinition commanderUnit = CreateUnitDef(CommanderUnitId, UnitClass.Commander);
 
-        var map = new ActMap(
-            1,
-            2,
-            1,
-            [
-                new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(2)]),
-                new MapNode(new MapNodeId(2), 1, 0, MapNodeType.VoidMarket, null, null, [])
-            ],
-            new MapNodeId(2));
+        // A shrine on the way to the shop pays for both purchases, whatever a run starts with and a skirmish pays.
+        var salvageCache = new AnomalyEventDefinition(
+            new AnomalyEventDefId("evt_salvage_cache"), "Salvage Cache", "Desc", [new AnomalyChoiceDefinition("Take", "Taken.", SalvageDelta: 1000)]);
+        MapNode[] nodes =
+        [
+            new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(2)]),
+            new MapNode(new MapNodeId(2), 1, 0, MapNodeType.AnomalyShrine, null, salvageCache.Id, [new MapNodeId(3)]),
+            new MapNode(new MapNodeId(3), 2, 0, MapNodeType.VoidMarket, null, null, [])
+        ];
+        var map = new ActMap(1, nodes.Length, 1, nodes, nodes[^1].Id);
 
-        RunAggregate run = RunAggregate.StartNew(commander, commanderUnit, BattleModeKind.TacticalClash, 777UL, map, itemPool: [], startingSalvage: 500);
-
-        Assert.True(run.ShouldAutoUpgradeDraftedCard(unitCard.Id, relicPool, cardMap));
-        Assert.True(run.ShouldAutoUpgradeDraftedCard(bannerCard.Id, relicPool, cardMap));
-        Assert.False(run.ShouldAutoUpgradeDraftedCard(orderCard.Id, relicPool, cardMap));
+        TestContent content = TestContent.ForRun(commander, CreateUnitDef(CommanderUnitId, UnitClass.Commander), cardPool, relicPool, map)
+            .WithEvents([salvageCache]);
+        RunAggregate run = TestRuns.Start(commander, map, 777UL, content);
 
         // Claiming a Unit reward card enters deck with UpgradeLevel == 1.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1), cardPool, relicPool));
-        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, cardPool, relicPool));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, TestRuns.NoCosmetics));
         CardDefId unitRewardChoice = run.PendingReward!.CardChoices.First(id => cardMap[id].CardType == CardType.Unit);
-        Assert.Equal(RunOperationError.None, run.ClaimRewardCard(unitRewardChoice, relicPool, cardMap));
+        Assert.Equal(RunOperationError.None, run.ClaimRewardCard(unitRewardChoice));
         Assert.Equal(1, run.Deck[^1].UpgradeLevel);
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
 
         // Buying an Order card at VoidMarket leaves UpgradeLevel == 0, while Banner/Unit enters at 1.
-        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2), cardPool, relicPool));
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(3)));
         ShopCardOffer orderOffer = run.ActiveShop!.Cards.First(o => cardMap[o.CardDefId].CardType == CardType.Order);
         ShopCardOffer bannerOffer = run.ActiveShop.Cards.First(o => cardMap[o.CardDefId].CardType == CardType.Banner);
 
-        Assert.Equal(RunOperationError.None, run.BuyShopCard(orderOffer.OfferIndex, relicPool, cardMap));
+        Assert.Equal(RunOperationError.None, run.BuyShopCard(orderOffer.OfferIndex));
         Assert.Equal(0, run.Deck[^1].UpgradeLevel);
 
-        Assert.Equal(RunOperationError.None, run.BuyShopCard(bannerOffer.OfferIndex, relicPool, cardMap));
+        Assert.Equal(RunOperationError.None, run.BuyShopCard(bannerOffer.OfferIndex));
         Assert.Equal(1, run.Deck[^1].UpgradeLevel);
     }
 
@@ -835,7 +829,6 @@ public sealed class Milestone5SystemsTests
         ItemDefId item1 = RestoreContent.Items[0].Id;
         ItemDefId item2 = RestoreContent.Items[1].Id;
         ItemDefId item3 = RestoreContent.Items[2].Id;
-        IReadOnlyDictionary<CardDefId, CardDefinition> cardMap = RestoreContent.CardsById;
 
         // A run played to the Void Market, holding a stash to equip from.
         RunMemento atShop = RestoreFixture.AtShop() with { ItemStash = [item1, item2, item3, item1, item2, item3] };
@@ -845,12 +838,12 @@ public sealed class Milestone5SystemsTests
         int orderRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
 
         // Order cards cannot equip items.
-        Assert.Equal(RunOperationError.CardCannotEquipItems, run.EquipItemOnCard(orderRunCardId, item1, cardMap));
+        Assert.Equal(RunOperationError.CardCannotEquipItems, run.EquipItemOnCard(orderRunCardId, item1));
 
         // Unit card accepts up to MaxItemsPerUnit (2), rejects 3rd.
-        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item1, cardMap));
-        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item2, cardMap));
-        Assert.Equal(RunOperationError.ItemSlotsFull, run.EquipItemOnCard(unitRunCardId, item3, cardMap));
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item1));
+        Assert.Equal(RunOperationError.None, run.EquipItemOnCard(unitRunCardId, item2));
+        Assert.Equal(RunOperationError.ItemSlotsFull, run.EquipItemOnCard(unitRunCardId, item3));
         Assert.Equal(2, run.Deck.Single(card => card.RunCardId == unitRunCardId).EquippedItemIds.Count);
 
         // Commander also enforces MaxItemsPerUnit (2), rejects 3rd.

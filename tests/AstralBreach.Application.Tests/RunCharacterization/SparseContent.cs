@@ -72,7 +72,7 @@ internal static class SparseContent
     {
         CommanderDefinition minimalDeck = commander with
         {
-            StarterDeckCardIds = [.. commander.StarterDeckCardIds.Take(RunAggregate.MinimumDeckSize)],
+            StarterDeckCardIds = [.. commander.StarterDeckCardIds.Take(RunDeck.MinimumSize)],
         };
         SyntheticContentCatalog catalog = OnlyCommander(full, minimalDeck);
         HashSet<CardDefId> deck = [.. minimalDeck.StarterDeckCardIds];

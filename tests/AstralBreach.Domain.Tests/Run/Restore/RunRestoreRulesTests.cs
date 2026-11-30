@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Tests.Run.Restore;
 
@@ -45,19 +46,19 @@ public sealed class RunRestoreRulesTests
     [
         ("at 1 HP", static () => RestoreFixture.Started() with { CurrentHp = 1 }),
         ("every Salvage spent", static () => RestoreFixture.Started() with { Salvage = 0 }),
-        ("rare pity at its cap", static () => RestoreFixture.Started() with { RarePityOffset = RunAggregate.MaxRarePityOffset }),
-        ("deck at its smallest", static () => RestoreFixture.Started() with { Deck = [.. RestoreFixture.Started().Deck.Take(RunAggregate.MinimumDeckSize)] }),
+        ("rare pity at its cap", static () => RestoreFixture.Started() with { RarePityOffset = CardOfferHistory.MaxRarePityOffset }),
+        ("deck at its smallest", static () => RestoreFixture.Started() with { Deck = [.. RestoreFixture.Started().Deck.Take(RunDeck.MinimumSize)] }),
         ("offer history full", static () => RestoreFixture.Started() with
         {
-            RecentlyOfferedCardIds = [.. Enumerable.Range(0, RunAggregate.MaxRecentOfferedCards).Select(static i => new CardDefId($"card_offered_{i}"))]
+            RecentlyOfferedCardIds = [.. Enumerable.Range(0, CardOfferHistory.MaxRecentlyOffered).Select(static i => new CardDefId($"card_offered_{i}"))]
         }),
         ("Void Market at its lowest prices", static () => RestoreFixture.AtShop(static shop => shop with
         {
-            Cards = [.. shop.Cards.Select(static offer => offer with { Price = RunAggregate.MinimumShopPrice })],
-            Relics = [.. shop.Relics.Select(static offer => offer with { Price = RunAggregate.MinimumShopPrice })],
-            Items = [.. shop.Items.Select(static offer => offer with { Price = RunAggregate.MinimumShopPrice })],
-            CardRemovalPrice = RunAggregate.MinimumShopPrice,
-            RerollPrice = RunAggregate.MinimumShopPrice
+            Cards = [.. shop.Cards.Select(static offer => offer with { Price = ShopPricing.MinimumPrice })],
+            Relics = [.. shop.Relics.Select(static offer => offer with { Price = ShopPricing.MinimumPrice })],
+            Items = [.. shop.Items.Select(static offer => offer with { Price = ShopPricing.MinimumPrice })],
+            CardRemovalPrice = ShopPricing.MinimumPrice,
+            RerollPrice = ShopPricing.MinimumPrice
         })),
         ("reward of no Salvage", static () => RestoreFixture.AtReward(static reward => reward with { SalvageReward = 0 })),
         ("vault of no Salvage", static () => RestoreFixture.AtVault() with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = 0 } }),
@@ -99,7 +100,7 @@ public sealed class RunRestoreRulesTests
     [Fact]
     public void ThePlayedStatesReachWhatTheyAreNamedFor()
     {
-        Assert.Equal(RunAggregate.MinimumMaxHp, RestoreFixture.StartedFrail().MaxHp);
+        Assert.Equal(RunResources.MinimumMaxHp, RestoreFixture.StartedFrail().MaxHp);
         Assert.Equal(BreachDepthModifiers.MaxBreachDepth, RestoreFixture.StartedAt(BreachDepthModifiers.MaxBreachDepth).BreachDepth);
         Assert.Equal(MapNodeType.Elite, RestoreFixture.Map.GetNode(RestoreFixture.InBattleOnElite().CurrentNodeId!.Value).NodeType);
         Assert.True(RestoreFixture.AtApexReward().PendingReward is { RelicClaimed: true, ItemClaimed: true, AllowBothMajorSpoils: true });
@@ -107,10 +108,10 @@ public sealed class RunRestoreRulesTests
         Assert.Equal(1, RestoreFixture.AtShopRerolled().ActiveShop!.RerollCount);
         Assert.Contains(RestoreFixture.AtShop().ActiveShop!.Cards, static offer => offer.IsExotic);
         RunMemento geared = RestoreFixture.OnTheBoss();
-        Assert.Equal(RunAggregate.MaxItemsPerUnit, geared.CommanderEquippedItemIds.Count);
-        Assert.Contains(geared.Deck, static card => card.EquippedItemIds.Count == RunAggregate.MaxItemsPerUnit && card.EnchantmentId is not null);
+        Assert.Equal(RunLoadout.MaxItemsPerUnit, geared.CommanderEquippedItemIds.Count);
+        Assert.Contains(geared.Deck, static card => card.EquippedItemIds.Count == RunLoadout.MaxItemsPerUnit && card.EnchantmentId is not null);
         ActTransitionState intoLastAct = RestoreFixture.AtTransitionIntoLastAct().Memento.PendingActTransition!;
-        Assert.Equal((2, RunAggregate.TotalActs), (intoLastAct.CompletedActNumber, intoLastAct.NextActNumber));
-        Assert.Equal(RunAggregate.TotalActs, RestoreFixture.OnTheLastBoss().Memento.ActNumber);
+        Assert.Equal((2, RunActs.Total), (intoLastAct.CompletedActNumber, intoLastAct.NextActNumber));
+        Assert.Equal(RunActs.Total, RestoreFixture.OnTheLastBoss().Memento.ActNumber);
     }
 }
