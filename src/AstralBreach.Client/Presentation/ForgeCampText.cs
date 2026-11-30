@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class ForgeCampText
 {
-    /// <summary>The rest's tooltip on the forge's tab, e.g. "Restore +30% Max HP".</summary>
+    /// <summary>The rest's tooltip on the forge's tab, e.g. "Restore +N% Max HP".</summary>
     public static string RestTooltip(ForgeRestSnapshot rest) => $"Restore {Repair(rest)}";
 
     /// <summary>What the rest repairs and the hull it would leave the commander with.</summary>
@@ -30,7 +30,7 @@ public static class ForgeCampText
             ? $"Repair Hull ({Repair(rest)}), Upgrade a Card, or Enchant a Unit/Banner."
             : $"Repair Hull ({Repair(rest)}) or Enchant a Unit/Banner.";
 
-    /// <summary>The share of max HP the rest repairs, e.g. "+30% Max HP".</summary>
+    /// <summary>The share of max HP the rest repairs, e.g. "+N% Max HP".</summary>
     private static string Repair(ForgeRestSnapshot rest)
     {
         ArgumentNullException.ThrowIfNull(rest);

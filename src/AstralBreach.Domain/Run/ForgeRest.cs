@@ -2,7 +2,7 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// What resting at the forge does to the commander's hull: it repairs <see cref="MaxHpPercent"/> of max HP, at least
-/// 15, and never past max HP.
+/// <see cref="MinimumHeal"/>, and never past max HP.
 /// </summary>
 public static class ForgeRest
 {

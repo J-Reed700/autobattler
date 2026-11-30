@@ -526,7 +526,7 @@ public sealed partial class ArmoryRelayView : Control
         Color rarityColor = AstralUiKit.ForCardRarity(rarity);
 
         string baseName = cardDef?.Name ?? cardId.Value;
-        string displayName = upgradeLevel > 0 ? $"{baseName} +{upgradeLevel}" : baseName;
+        string displayName = CardNameText.WithUpgrade(baseName, upgradeLevel);
         string desc = cardDef?.Description ?? string.Empty;
 
         string costText = CardCostText.For(offer.Cost);

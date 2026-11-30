@@ -77,6 +77,15 @@ public sealed class CardUpgradeRulesTests
         Assert.Equal(upgradeLevel, error.ActualValue);
     }
 
+    [Theory]
+    [InlineData(-1)]
+    [InlineData(2)]
+    public void TheUpgradeRuleRefusesAnUpgradeLevelTheRulesDoNotHave(int upgradeLevel)
+    {
+        var error = Assert.Throws<ArgumentOutOfRangeException>(() => CardInstance.CanBeUpgradedFrom(upgradeLevel));
+        Assert.Equal(upgradeLevel, error.ActualValue);
+    }
+
     private static CardDefinition MakeDef(string id, int cost) =>
         new(new CardDefId(id), id, "Test card", CardType.Order, cost, CardTargetRule.AnyAlly);
 }

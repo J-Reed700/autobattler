@@ -27,7 +27,7 @@ Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.Re
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 36
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 48
 Complexity | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.RecalculateTargets(0) | 33
-Complexity | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 57
+Complexity | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 56
 Complexity | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | CombatLogPanel.FormatEvent(4) | 31
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.BuildDeckCardTile(3) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.PopulateWardrobeTab(2) | 20
@@ -36,7 +36,7 @@ Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentP
 Complexity | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.ApplySummary(2) | 21
 Complexity | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | TitleScreen.RefreshWardrobeModal(0) | 18
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 16
-Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 26
+Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 25
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 42
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildCardOfferTile(3) | 16
