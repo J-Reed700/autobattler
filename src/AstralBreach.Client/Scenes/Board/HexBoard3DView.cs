@@ -1,8 +1,8 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
-using AstralBreach.Domain.Items;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 using Godot;

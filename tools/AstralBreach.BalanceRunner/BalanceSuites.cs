@@ -1,33 +1,14 @@
 using System.Diagnostics;
 using System.Globalization;
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner;
 
-internal enum BalanceSuiteKind
-{
-    Encounters = 0,
-    Units = 1,
-    Cards = 2,
-    Drafts = 3,
-    All = 4
-}
-
-internal sealed record BalanceRunOptions(
-    BalanceSuiteKind Suite,
-    int Trials,
-    IReadOnlyList<BattleModeKind> Modes,
-    int? ActFilter,
-    int Depth);
-
 /// <summary>
-/// Implements the 4 deterministic simulation & outlier detection suites:
+/// Implements the 4 deterministic simulation and outlier detection suites:
 /// Encounters (Matrix &amp; Commander Parity), Units (Combat Telemetry &amp; OP Detector),
 /// Cards (Paired A/B Marginal Power Audit), and Drafts (Monte Carlo 8-Fight Campaign).
 /// </summary>

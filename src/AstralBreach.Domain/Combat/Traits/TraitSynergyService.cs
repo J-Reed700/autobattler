@@ -3,13 +3,6 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Traits;
 
-public readonly record struct ActiveTraitSynergy(
-    UnitTrait Trait,
-    int UniqueUnitCount,
-    int ActiveTier,
-    int NextThreshold,
-    string ActiveBonusSummary);
-
 /// <summary>
 /// Pure domain service evaluating auto-battler Trait Synergies (2 / 4 unique allied unit thresholds).
 /// </summary>

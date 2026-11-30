@@ -1,0 +1,13 @@
+root = true
+
+[*.cs]
+# Cyclomatic complexity (threshold in CodeMetricsConfig.txt). Reported as a suggestion while the
+# ratchet baseline in tests/AstralBreach.Architecture.Tests is paid down; a later phase raises it to error.
+dotnet_diagnostic.CA1502.severity = suggestion
+
+# Unnecessary using directives fail the build (EnforceCodeStyleInBuild plus warnings-as-errors).
+dotnet_diagnostic.IDE0005.severity = warning
+
+# A public member needs no doc comment: comments are written where they explain why, not for coverage.
+# The doc comments that do exist are still compiled (GenerateDocumentationFile) and must be valid.
+dotnet_diagnostic.CS1591.severity = none

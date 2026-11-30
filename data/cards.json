@@ -3356,7 +3356,7 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "gain_energy_player",
+        "effectKey": "grant_energy_player",
         "amount": 1,
         "fluxScaling": 0.0,
         "radius": 0,
@@ -4130,7 +4130,7 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "gain_energy_player",
+        "effectKey": "grant_energy_player",
         "amount": 1,
         "fluxScaling": 0.0,
         "radius": 0,

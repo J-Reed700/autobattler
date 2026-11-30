@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;

@@ -1,8 +1,6 @@
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
 
@@ -85,7 +83,7 @@ public sealed class ContentCatalogTests
         {
             var repo = new AstralBreach.Infrastructure.Persistence.JsonMetaRepository(tempPath);
             repo.Save(profile);
-            MetaProfile loaded = repo.Load();
+            MetaProfile loaded = repo.Load().Value!;
 
             Assert.True(loaded.IsCosmeticUnlocked(crownId));
             Assert.True(loaded.IsCosmeticUnlocked(auraId));

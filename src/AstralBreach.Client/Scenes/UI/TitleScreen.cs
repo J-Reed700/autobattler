@@ -1,10 +1,9 @@
+using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -1490,5 +1489,27 @@ public sealed partial class TitleScreen : Control
             container.RemoveChild(child);
             child.QueueFree();
         }
+    }
+
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Types <paramref name="seed"/> into the seed field and presses EMBARK with the current selections.</summary>
+    internal void SmokeEmbark(ulong seed)
+    {
+        LineEdit seedEdit = _seedEdit ?? throw new InvalidOperationException("Title UI has not been built yet.");
+        seedEdit.Text = seed.ToString(CultureInfo.InvariantCulture);
+        OnEmbarkPressed();
+    }
+
+    /// <summary>Presses CONTINUE SAVED RUN; throws when that button is hidden because no save exists.</summary>
+    internal void SmokeContinue()
+    {
+        if (!_hasSavedRun)
+        {
+            throw new InvalidOperationException("CONTINUE SAVED RUN is unavailable: the title reports no saved run.");
+        }
+
+        ContinueRunRequested?.Invoke();
     }
 }

@@ -5,25 +5,6 @@ using Godot;
 
 namespace AstralBreach.Client.Presentation;
 
-public enum GlossaryKind
-{
-    Status,
-    Mechanic,
-    Trait,
-    Archetype,
-    Stat,
-    Resource
-}
-
-public sealed record GlossaryEntry(
-    string Id,
-    string Title,
-    GlossaryKind Kind,
-    string Meta,
-    Color Accent,
-    string Body,
-    IReadOnlyList<string> RelatedIds);
-
 /// <summary>
 /// Cross-linked multi-depth codex and BBCode linker for combat statuses, mechanics, traits, stats, and archetypes.
 /// </summary>

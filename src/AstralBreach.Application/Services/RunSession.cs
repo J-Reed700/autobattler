@@ -1,9 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -87,28 +84,17 @@ public sealed class RunSession
         return session;
     }
 
-    public static RunSession? LoadSavedRun(
+    /// <summary>Rebuilds a session from a save that <see cref="SavedRunResumer"/> has already checked.</summary>
+    internal static RunSession Restore(
+        SavedRun savedRun,
         IContentCatalog catalog,
         BattleFactory battleFactory,
-        IRunRepository repository,
-        IActMapGenerator? mapGenerator = null)
+        IActMapGenerator mapGenerator,
+        IRunRepository repository)
     {
-        ArgumentNullException.ThrowIfNull(catalog);
-        ArgumentNullException.ThrowIfNull(battleFactory);
-        ArgumentNullException.ThrowIfNull(repository);
-
-        RunMemento? memento = repository.Load();
-        if (memento is null)
-        {
-            return null;
-        }
-
-        IActMapGenerator generator = mapGenerator ?? new ActMapGenerator();
-        CommanderDefinition commander = catalog.GetCommander(memento.CommanderId);
-        ActMap map = GenerateActMap(generator, memento.ActNumber, memento.Seed, catalog);
-        RunAggregate run = RunAggregate.FromMemento(memento, commander, map);
-
-        var session = new RunSession(run, catalog, battleFactory, generator, repository);
+        RunMemento memento = savedRun.Memento;
+        RunAggregate run = RunAggregate.FromMemento(memento, catalog.GetCommander(memento.CommanderId), savedRun.Map);
+        var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         if (run.Phase == RunPhase.InBattle)
         {
             session.CreateBattleForCurrentNode();
@@ -399,7 +385,7 @@ public sealed class RunSession
             return;
         }
 
-        _repository.Save(Run.ToMemento());
+        _repository.Save(new SavedRun(Run.ToMemento(), Run.Map));
     }
 
     private RunOperationResult ExecuteAndPersist(Func<RunOperationResult> action)

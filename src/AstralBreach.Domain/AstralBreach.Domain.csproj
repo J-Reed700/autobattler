@@ -6,4 +6,11 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <!-- Pure layer: no file system or network access, so those implicit usings are not imported. -->
+  <ItemGroup>
+    <Using Remove="System.IO" />
+    <Using Remove="System.Net.Http" />
+    <Using Remove="System.Net.Http.Json" />
+  </ItemGroup>
+
 </Project>

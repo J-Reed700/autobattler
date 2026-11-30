@@ -1,124 +1,57 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
 /// <summary>
-/// JSON file persistence adapter for RunMemento supporting atomic writes and strongly-typed ID round-trips.
+/// JSON file adapter for <see cref="IRunRepository"/>. Writes a versioned envelope holding the run memento and its map.
 /// </summary>
 public sealed class JsonRunRepository : IRunRepository
 {
-    private static readonly JsonSerializerOptions JsonOptions = CreateJsonOptions();
+    /// <summary>
+    /// Bump whenever the envelope or anything serialized inside it changes shape. Files with any other
+    /// version load as <see cref="SaveLoadStatus.Incompatible"/>.
+    /// </summary>
+    public const int CurrentSchemaVersion = 1;
 
-    private readonly string _saveFilePath;
+    private readonly VersionedSaveFile _file;
 
     public JsonRunRepository(string saveFilePath)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(saveFilePath);
-        _saveFilePath = Path.GetFullPath(saveFilePath);
+        _file = new VersionedSaveFile(saveFilePath, CurrentSchemaVersion);
     }
 
-    public bool HasSavedRun() => File.Exists(_saveFilePath);
-
-    public void Save(RunMemento memento)
+    public void Save(SavedRun savedRun)
     {
-        ArgumentNullException.ThrowIfNull(memento);
-
-        string? directory = Path.GetDirectoryName(_saveFilePath);
-        if (!string.IsNullOrWhiteSpace(directory))
+        ArgumentNullException.ThrowIfNull(savedRun);
+        _file.Write(new RunSaveEnvelope
         {
-            Directory.CreateDirectory(directory);
-        }
+            SchemaVersion = CurrentSchemaVersion,
+            Run = savedRun.Memento,
+            Map = ActMapDto.FromDomain(savedRun.Map)
+        });
+    }
 
-        string tempPath = $"{_saveFilePath}.{Guid.NewGuid():N}.tmp";
+    public SaveLoadResult<SavedRun> Load()
+    {
+        SaveLoadResult<RunSaveEnvelope> read = _file.Read<RunSaveEnvelope>();
+        return read.IsLoaded ? ToSavedRun(read.Value) : read.AsFailure<SavedRun>();
+    }
+
+    public void DeleteSave() => _file.Delete();
+
+    private static SaveLoadResult<SavedRun> ToSavedRun(RunSaveEnvelope envelope)
+    {
         try
         {
-            string json = JsonSerializer.Serialize(memento, JsonOptions);
-            File.WriteAllText(tempPath, json);
-            File.Move(tempPath, _saveFilePath, overwrite: true);
+            return SaveLoadResult.Loaded(new SavedRun(envelope.Run, envelope.Map.ToDomain()));
         }
-        finally
+        catch (InvalidDataException ex)
         {
-            if (File.Exists(tempPath))
-            {
-                File.Delete(tempPath);
-            }
+            return SaveLoadResult.Unusable<SavedRun>(SaveLoadStatus.Corrupt, $"Saved map is inconsistent: {ex.Message}");
         }
-    }
-
-    public RunMemento? Load()
-    {
-        if (!File.Exists(_saveFilePath))
+        catch (ArgumentException ex)
         {
-            return null;
+            return SaveLoadResult.Unusable<SavedRun>(SaveLoadStatus.Corrupt, $"Saved map is inconsistent: {ex.Message}");
         }
-
-        string json = File.ReadAllText(_saveFilePath);
-        return JsonSerializer.Deserialize<RunMemento>(json, JsonOptions);
-    }
-
-    public void DeleteSave()
-    {
-        if (File.Exists(_saveFilePath))
-        {
-            File.Delete(_saveFilePath);
-        }
-    }
-
-    private static JsonSerializerOptions CreateJsonOptions() => new()
-    {
-        WriteIndented = true,
-        PropertyNameCaseInsensitive = true,
-        Converters =
-        {
-            new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false),
-            new IntIdConverter<MapNodeId>(static v => new MapNodeId(v), static id => id.Value),
-            new StringIdConverter<CardDefId>(static v => new CardDefId(v), static id => id.Value),
-            new StringIdConverter<RelicDefId>(static v => new RelicDefId(v), static id => id.Value),
-            new StringIdConverter<EnchantmentDefId>(static v => new EnchantmentDefId(v), static id => id.Value),
-            new StringIdConverter<CommanderDefId>(static v => new CommanderDefId(v), static id => id.Value),
-            new StringIdConverter<AnomalyEventDefId>(static v => new AnomalyEventDefId(v), static id => id.Value),
-            new StringIdConverter<ItemDefId>(static v => new ItemDefId(v), static id => id.Value),
-            new StringIdConverter<CosmeticDefId>(static v => new CosmeticDefId(v), static id => id.Value)
-        }
-    };
-
-    private sealed class IntIdConverter<T>(Func<int, T> factory, Func<T, int> selector) : JsonConverter<T>
-        where T : struct
-    {
-        public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-        {
-            if (reader.TokenType != JsonTokenType.Number || !reader.TryGetInt32(out int value))
-            {
-                throw new JsonException($"Expected integer token for {typeof(T).Name}.");
-            }
-
-            return factory(value);
-        }
-
-        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
-            writer.WriteNumberValue(selector(value));
-    }
-
-    private sealed class StringIdConverter<T>(Func<string, T> factory, Func<T, string> selector) : JsonConverter<T>
-        where T : struct
-    {
-        public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
-        {
-            if (reader.TokenType != JsonTokenType.String)
-            {
-                throw new JsonException($"Expected string token for {typeof(T).Name}.");
-            }
-
-            string value = reader.GetString()
-                ?? throw new JsonException($"Unexpected null string for {typeof(T).Name}.");
-            return factory(value);
-        }
-
-        public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options) =>
-            writer.WriteStringValue(selector(value));
     }
 }

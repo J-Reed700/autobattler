@@ -1,8 +1,9 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Effects;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -146,7 +147,10 @@ public sealed class ExpansionMechanicsTests
             GrantShieldOnAttach: 20)
     };
 
-    private static BattleAggregate CreateBattle(
+    // Registered before the battle is built so construction-time events are recorded too.
+    private readonly RecordingEventListener _recordedEvents = new();
+
+    private BattleAggregate CreateBattle(
         IEnumerable<CardInstance> cards,
         EncounterDefinition? encounter = null,
         IReadOnlyDictionary<UnitDefId, UnitDefinition>? unitCatalog = null,
@@ -157,6 +161,7 @@ public sealed class ExpansionMechanicsTests
         var grid = new BattlefieldGrid();
         var deck = new DeckAggregate(cards, rng);
         var bus = new SynchronousDomainEventBus();
+        bus.RegisterListener(_recordedEvents);
         var registry = new AbilityEffectRegistry();
         IReadOnlyDictionary<UnitDefId, UnitDefinition> units = unitCatalog ?? CreateUnitCatalog();
         IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments = augmentCatalog ?? CreateAugmentCatalog();
@@ -300,7 +305,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(2, colossus.ForgeCount);
         Assert.Equal(2, colossus.Tier);
         Assert.Contains(
-            battle.EventBus.EventHistory.OfType<UnitPromotedEvent>(),
+            _recordedEvents.Events.OfType<UnitPromotedEvent>(),
             e => e.UnitId == colossus.Id && e.NewTier == 2);
     }
 
@@ -319,14 +324,14 @@ public sealed class ExpansionMechanicsTests
         battle.BeginClashPulse();
         Assert.Equal(1, battle.PulseNumber);
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
-        Assert.DoesNotContain(battle.EventBus.EventHistory, e => e is PolarityShiftedEvent);
+        Assert.DoesNotContain(_recordedEvents.Events, e => e is PolarityShiftedEvent);
 
         // Pulse 2 auto-flips to Umbral and emits PolarityShiftedEvent.
         battle.EndClashPulse();
         battle.BeginClashPulse();
         Assert.Equal(2, battle.PulseNumber);
         Assert.Equal(BattlePolarity.Umbral, battle.Polarity);
-        PolarityShiftedEvent shifted = Assert.Single(battle.EventBus.EventHistory.OfType<PolarityShiftedEvent>());
+        PolarityShiftedEvent shifted = Assert.Single(_recordedEvents.Events.OfType<PolarityShiftedEvent>());
         Assert.Equal(BattlePolarity.Umbral, shifted.NewPolarity);
     }
 
@@ -361,7 +366,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
         Assert.Equal(6, battle.Conduit);
 
-        List<PolarityShiftedEvent> shiftEvents = battle.EventBus.EventHistory.OfType<PolarityShiftedEvent>().ToList();
+        List<PolarityShiftedEvent> shiftEvents = _recordedEvents.Events.OfType<PolarityShiftedEvent>().ToList();
         Assert.Equal(2, shiftEvents.Count);
         Assert.Equal(BattlePolarity.Umbral, shiftEvents[0].NewPolarity);
         Assert.Equal(3, shiftEvents[0].Conduit);
@@ -503,7 +508,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(commanderStart, battle.Grid.GetUnitPosition(ally.Id));
 
         // UnitShiftedEvent emitted for both units with WasForced == false.
-        List<UnitShiftedEvent> shiftedEvents = battle.EventBus.EventHistory.OfType<UnitShiftedEvent>().ToList();
+        List<UnitShiftedEvent> shiftedEvents = _recordedEvents.Events.OfType<UnitShiftedEvent>().ToList();
         Assert.Contains(shiftedEvents, e => e.UnitId == ally.Id && e.From == allyStart && e.To == commanderStart && !e.WasForced);
         Assert.Contains(shiftedEvents, e => e.UnitId == battle.PlayerCommanderId && e.From == commanderStart && e.To == allyStart && !e.WasForced);
 
@@ -624,10 +629,10 @@ public sealed class ExpansionMechanicsTests
         // Silent tier2_bulwark_bastion passive attached without emitting AugmentAttachedEvent.
         Assert.Contains(bulwark.AttachedAugments, a => a.Id == Tier2BulwarkId);
         Assert.DoesNotContain(
-            battle.EventBus.EventHistory.OfType<AugmentAttachedEvent>(),
+            _recordedEvents.Events.OfType<AugmentAttachedEvent>(),
             e => e.TargetUnitId == bulwark.Id && e.AugmentId == Tier2BulwarkId);
         Assert.Contains(
-            battle.EventBus.EventHistory.OfType<UnitPromotedEvent>(),
+            _recordedEvents.Events.OfType<UnitPromotedEvent>(),
             e => e.UnitId == bulwark.Id && e.NewTier == 2);
 
         // Passive trigger actually fires on PulseStarted -> grants 15 Shield.
@@ -716,7 +721,7 @@ public sealed class ExpansionMechanicsTests
         Assert.Equal(baseThorns + 5, target.ThornsDamage);
         Assert.Equal(baseShield + 20, target.Shield);
         Assert.Contains(
-            battle.EventBus.EventHistory.OfType<AugmentAttachedEvent>(),
+            _recordedEvents.Events.OfType<AugmentAttachedEvent>(),
             e => e.TargetUnitId == target.Id && e.AugmentId == ArmamentGildedPlateId);
     }
 

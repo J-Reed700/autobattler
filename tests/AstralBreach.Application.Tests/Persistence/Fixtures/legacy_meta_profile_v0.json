@@ -1,0 +1,54 @@
+{
+  "HighestBreachDepthCleared": 2,
+  "HighestDepthByCommander": {
+    "vaelis": 2
+  },
+  "TotalRuns": 2,
+  "TotalVictories": 1,
+  "RecentRuns": [
+    {
+      "RunId": "legacy-run-2",
+      "Seed": 777,
+      "CommanderId": "kaelen",
+      "CommanderName": "Kaelen",
+      "Mode": "realtimeBlitz",
+      "BreachDepth": 4,
+      "Victory": false,
+      "ActReached": 2,
+      "BattlesWon": 6,
+      "ElitesDefeated": 1,
+      "CompletedAtUtc": "2026-11-21T18:45:00+00:00"
+    },
+    {
+      "RunId": "legacy-run-1",
+      "Seed": 20261120,
+      "CommanderId": "vaelis",
+      "CommanderName": "Vaelis",
+      "Mode": "tacticalClash",
+      "BreachDepth": 2,
+      "Victory": true,
+      "ActReached": 3,
+      "BattlesWon": 12,
+      "ElitesDefeated": 3,
+      "CompletedAtUtc": "2026-11-20T18:45:00+00:00"
+    }
+  ],
+  "UnlockedCosmeticIds": [
+    "cos_crown_scrapyard_halo",
+    "cos_aura_hex_shards"
+  ],
+  "EquippedCosmeticsByCommander": {
+    "vaelis": {
+      "Crown": "cos_crown_scrapyard_halo"
+    }
+  },
+  "SafeUnlockedCosmeticIds": [
+    "cos_crown_scrapyard_halo",
+    "cos_aura_hex_shards"
+  ],
+  "SafeEquippedCosmeticsByCommander": {
+    "vaelis": {
+      "Crown": "cos_crown_scrapyard_halo"
+    }
+  }
+}

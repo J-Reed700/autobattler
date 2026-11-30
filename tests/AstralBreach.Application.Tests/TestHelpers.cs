@@ -1,5 +1,5 @@
 using AstralBreach.Application.Services;
-using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
 
@@ -30,8 +30,12 @@ internal static class TestHelpers
             $"Could not locate 'data/units.json' walking up from '{AppContext.BaseDirectory}'.");
     }
 
-    public static JsonContentCatalog LoadRealCatalog() =>
-        JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory());
+    public static JsonContentCatalog LoadRealCatalog()
+    {
+        JsonContentCatalog catalog = JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory());
+        ContentValidator.CreateDefault().Validate(catalog).ThrowIfInvalid();
+        return catalog;
+    }
 
     public static IReadOnlyList<CardDefId> BuildVaelisStarterDeck() =>
     [
