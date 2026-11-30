@@ -35,12 +35,12 @@ public sealed class SimEventBusTests
         }
     }
 
-    [Fact]
-    public void FlushExecutesListenersInStrictPriorityThenRegistrationOrder()
+    /// <summary>
+    /// Registers one listener per priority, with two at Status and an inactive one at Innate, in an order that is
+    /// not the priority order. Returns the first Status listener.
+    /// </summary>
+    private static RecordingListener RegisterListenersOutOfPriorityOrder(SynchronousDomainEventBus bus, List<string> log)
     {
-        var bus = new SynchronousDomainEventBus();
-        var log = new List<string>();
-
         var global = new RecordingListener("Global", TriggerPriority.Global, log);
         var status1 = new RecordingListener("Status1", TriggerPriority.Status, log);
         var innate = new RecordingListener("Innate", TriggerPriority.Innate, log);
@@ -49,7 +49,6 @@ public sealed class SimEventBusTests
         var augment = new RecordingListener("Augment", TriggerPriority.Augment, log);
         var relic = new RecordingListener("Relic", TriggerPriority.Relic, log);
 
-        // Register out of priority order.
         bus.RegisterListener(global);
         bus.RegisterListener(status1);
         bus.RegisterListener(innate);
@@ -57,6 +56,15 @@ public sealed class SimEventBusTests
         bus.RegisterListener(inactive);
         bus.RegisterListener(augment);
         bus.RegisterListener(relic);
+        return status1;
+    }
+
+    [Fact]
+    public void FlushExecutesListenersInStrictPriorityThenRegistrationOrder()
+    {
+        var bus = new SynchronousDomainEventBus();
+        var log = new List<string>();
+        RecordingListener status1 = RegisterListenersOutOfPriorityOrder(bus, log);
 
         bus.Publish(new PulseStartedEvent(0, 1));
         bus.Flush();

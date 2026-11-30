@@ -66,23 +66,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void RealtimeBlitzStartsInClashPulseRegeneratesEnergyAllowsMidCombatPlayAndAutoDraws()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        var deck = new List<CardDefId>
-        {
-            new("card_aegis_bulwark"),
-            new("card_flux_battery"),
-            new("card_bone_drone"),
-            new("card_hardlight_pylon"),
-            new("card_railgunner"),
-            new("card_bone_drone"),
-            new("card_flux_battery"),
-            new("card_aegis_dome")
-        };
-
-        BattleSession session = TestHelpers.CreateBattle(
-            catalog,
-            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck)
-                with { Seed = 555UL, Mode = BattleModeKind.RealtimeBlitz });
+        BattleSession session = StartRealtimeBlitzBattle();
 
         BattleSnapshot initial = session.GetSnapshot();
         Assert.Equal(BattleModeKind.RealtimeBlitz, initial.Flow.Mode);
@@ -95,26 +79,66 @@ public sealed class DeterminismAndModesTests
         Assert.False(session.Execute(new MoveCommanderCommand(HexCoord.FromOffset(1, 2))).Succeeded);
         Assert.False(session.Execute(new StartClashPulseCommand()).Succeeded);
 
-        // Instant mid-combat card play while in ClashPulse (play 2 cards so hand drops below BaseHandDrawCount=5 for auto-draw).
-        List<CardSnapshot> deployCards = initial.Deck.Hand.Where(c => c.Profile.CardType == CardType.Unit && c.Cost.Energy.EffectiveCost <= 2).Take(2).ToList();
-        Assert.Equal(2, deployCards.Count);
-        Assert.True(session.Execute(new PlayCardCommand(deployCards[0].InstanceId, HexCoord.FromOffset(2, 2))).Succeeded);
-        Assert.True(session.Execute(new PlayCardCommand(deployCards[1].InstanceId, HexCoord.FromOffset(2, 1))).Succeeded);
+        PlayTwoCheapUnitsMidCombat(session, initial);
 
         BattleSnapshot afterPlay = session.GetSnapshot();
         Assert.Equal(4, afterPlay.Deck.Hand.Count);
         double energyAfterPlay = afterPlay.Resources.Energy;
         Assert.True(energyAfterPlay < BattleAggregate.OpeningCommandEnergy);
 
-        // Advance past HandRefillIntervalTicks (60) -> Energy regenerates continuously & 1 card auto-draws.
-        Assert.True(session.Execute(new AdvanceTicksCommand(61)).Succeeded);
+        // The hand refills while the tick counter reads HandRefillIntervalTicks, so the card arrives on the tick after that many.
+        Assert.True(session.Execute(new AdvanceTicksCommand(RealtimeBlitzModeController.HandRefillIntervalTicks)).Succeeded);
+        Assert.Equal(4, session.GetSnapshot().Deck.Hand.Count);
 
-        BattleSnapshot afterTicks = session.GetSnapshot();
-        Assert.Equal(61, afterTicks.Flow.CurrentTick);
+        Assert.True(session.Execute(new AdvanceTicksCommand(1)).Succeeded);
+
+        AssertEnergyRegeneratedAndOneCardAutoDrew(session.GetSnapshot(), energyAfterPlay);
+    }
+
+    private static BattleSession StartRealtimeBlitzBattle()
+    {
+        var deck = new List<CardDefId>
+        {
+            new("card_aegis_bulwark"),
+            new("card_flux_battery"),
+            new("card_bone_drone"),
+            new("card_hardlight_pylon"),
+            new("card_railgunner"),
+            new("card_bone_drone"),
+            new("card_flux_battery"),
+            new("card_aegis_dome")
+        };
+
+        return TestHelpers.CreateBattle(
+            TestHelpers.LoadRealCatalog(),
+            TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck)
+                with { Seed = 555UL, Mode = BattleModeKind.RealtimeBlitz });
+    }
+
+    /// <summary>
+    /// Instant mid-combat card play while in ClashPulse. Playing 2 cards drops the hand below BaseHandDrawCount,
+    /// which is what lets a card auto-draw later.
+    /// </summary>
+    private static void PlayTwoCheapUnitsMidCombat(BattleSession session, BattleSnapshot initial)
+    {
+        List<CardSnapshot> deployCards = initial.Deck.Hand
+            .Where(c => c.Profile.CardType == CardType.Unit && c.Cost.Energy.EffectiveCost <= 2)
+            .Take(2)
+            .ToList();
+        Assert.Equal(2, deployCards.Count);
+        Assert.True(session.Execute(new PlayCardCommand(deployCards[0].InstanceId, HexCoord.FromOffset(2, 2))).Succeeded);
+        Assert.True(session.Execute(new PlayCardCommand(deployCards[1].InstanceId, HexCoord.FromOffset(2, 1))).Succeeded);
+    }
+
+    /// <summary>One tick past HandRefillIntervalTicks: Energy has regenerated continuously and one card has auto-drawn.</summary>
+    private static void AssertEnergyRegeneratedAndOneCardAutoDrew(BattleSnapshot afterTicks, double energyAfterPlay)
+    {
+        const int ticksAdvanced = RealtimeBlitzModeController.HandRefillIntervalTicks + 1;
+        Assert.Equal(ticksAdvanced, afterTicks.Flow.CurrentTick);
         Assert.True(afterTicks.Resources.Energy > energyAfterPlay);
         double expectedEnergy = Math.Min(
             afterTicks.Resources.MaxEnergy,
-            energyAfterPlay + (61 * (RealtimeBlitzModeController.EnergyPerSecond / 20.0)));
+            energyAfterPlay + (ticksAdvanced * (RealtimeBlitzModeController.EnergyPerSecond / BattleAggregate.TicksPerSecond)));
         Assert.Equal(expectedEnergy, afterTicks.Resources.Energy, precision: 6);
         Assert.Equal(5, afterTicks.Deck.Hand.Count);
     }
@@ -175,32 +199,27 @@ public sealed class DeterminismAndModesTests
 
     private static void RunDeterministicScript(BattleSession session)
     {
-        session.Execute(new MoveCommanderCommand(HexCoord.FromOffset(1, 2)));
+        Assert.True(session.Execute(new MoveCommanderCommand(HexCoord.FromOffset(1, 2))).Succeeded);
 
         BattleSnapshot snap1 = session.GetSnapshot();
-        CardSnapshot? unitCard = snap1.Deck.Hand.FirstOrDefault(
-            c => (c.Profile.CardType == CardType.Unit || c.Profile.CardType == CardType.Banner) && c.Cost.HasEnoughEnergy);
-        if (unitCard is not null)
-        {
-            session.Execute(new PlayCardCommand(unitCard.InstanceId, HexCoord.FromOffset(2, 2)));
-        }
+        CardSnapshot unitCard = FirstAffordableUnitOrBanner(snap1);
+        Assert.True(session.Execute(new PlayCardCommand(unitCard.InstanceId, HexCoord.FromOffset(2, 2))).Succeeded);
 
-        session.Execute(new StartClashPulseCommand());
-        session.Execute(new AdvanceTicksCommand(70));
-        session.Execute(new AdvanceTicksCommand(70));
+        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
+        Assert.True(session.Execute(new AdvanceTicksCommand(70)).Succeeded);
+        Assert.True(session.Execute(new AdvanceTicksCommand(70)).Succeeded);
 
         BattleSnapshot snap2 = session.GetSnapshot();
-        if (snap2.Flow.Outcome == BattleOutcome.InProgress && snap2.Flow.Phase == BattlePhase.Command)
-        {
-            CardSnapshot? nextUnit = snap2.Deck.Hand.FirstOrDefault(
-                c => (c.Profile.CardType == CardType.Unit || c.Profile.CardType == CardType.Banner) && c.Cost.HasEnoughEnergy);
-            if (nextUnit is not null)
-            {
-                session.Execute(new PlayCardCommand(nextUnit.InstanceId, HexCoord.FromOffset(1, 1)));
-            }
+        Assert.Equal(BattleOutcome.InProgress, snap2.Flow.Outcome);
+        Assert.Equal(BattlePhase.Command, snap2.Flow.Phase);
+        CardSnapshot nextUnit = FirstAffordableUnitOrBanner(snap2);
+        Assert.True(session.Execute(new PlayCardCommand(nextUnit.InstanceId, HexCoord.FromOffset(1, 1))).Succeeded);
 
-            session.Execute(new StartClashPulseCommand());
-            session.Execute(new AdvanceTicksCommand(140));
-        }
+        Assert.True(session.Execute(new StartClashPulseCommand()).Succeeded);
+        Assert.True(session.Execute(new AdvanceTicksCommand(140)).Succeeded);
     }
+
+    private static CardSnapshot FirstAffordableUnitOrBanner(BattleSnapshot snapshot) =>
+        snapshot.Deck.Hand.First(
+            c => (c.Profile.CardType == CardType.Unit || c.Profile.CardType == CardType.Banner) && c.Cost.HasEnoughEnergy);
 }
