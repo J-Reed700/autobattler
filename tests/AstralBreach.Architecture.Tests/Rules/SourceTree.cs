@@ -1,5 +1,3 @@
-using System.Collections.Frozen;
-using System.Collections.Immutable;
 using AstralBreach.Architecture.Tests.Scanning;
 using AstralBreach.Architecture.Tests.Scanning.Model;
 
@@ -20,66 +18,51 @@ internal sealed class SourceTree
     public const string TestsRoot = "tests/";
     public const string ArchitectureTestsRoot = "tests/AstralBreach.Architecture.Tests/";
 
-    private static readonly ImmutableArray<string> ScannedRoots = ["src", "tools", "tests"];
-    private static readonly FrozenSet<string> SkippedDirectories = new[] { "bin", "obj", ".godot" }.ToFrozenSet(StringComparer.Ordinal);
+    /// <summary>Matched without regard to case, as MSBuild compiles a <c>.CS</c> file too.</summary>
+    private const string SourceExtension = ".cs";
 
-    public SourceTree(IReadOnlyList<ParsedSourceFile> files)
+    private readonly Dictionary<ParsedSourceFile, ProjectRoot> _projectOf = [];
+
+    /// <summary>
+    /// Ties each file to the project in its nearest enclosing folder. A file no project encloses is a
+    /// repository-structure error and throws here, naming the file, instead of escaping the rules.
+    /// </summary>
+    public SourceTree(IReadOnlyList<ParsedSourceFile> files, IReadOnlyList<ProjectRoot> projects)
     {
         Files = files;
         Namespaces = new NamespaceIndex(files);
+        foreach (ParsedSourceFile file in files)
+        {
+            _projectOf[file] = projects.Where(p => p.Contains(file.RelativePath)).MaxBy(p => p.Directory.Length)
+                ?? throw new InvalidOperationException($"{file.RelativePath}: no project file in any enclosing folder.");
+        }
     }
 
     public IReadOnlyList<ParsedSourceFile> Files { get; }
 
     public NamespaceIndex Namespaces { get; }
 
+    /// <summary>The project owning <paramref name="file"/>: the one in its nearest enclosing folder.</summary>
+    public ProjectRoot ProjectOf(ParsedSourceFile file)
+    {
+        ArgumentNullException.ThrowIfNull(file);
+        return _projectOf[file];
+    }
+
     public IEnumerable<ParsedSourceFile> FilesUnder(string root) =>
         Files.Where(f => f.RelativePath.StartsWith(root, StringComparison.Ordinal));
 
     public static SourceTree Load(string repositoryRoot)
     {
-        var files = new List<ParsedSourceFile>();
-        foreach (string root in ScannedRoots)
-        {
-            string directory = Path.Combine(repositoryRoot, root);
-            if (!Directory.Exists(directory))
-            {
-                throw new DirectoryNotFoundException($"Expected source directory '{directory}'.");
-            }
-
-            foreach (string path in EnumerateSources(directory))
-            {
-                string relative = Path.GetRelativePath(repositoryRoot, path).Replace('\\', '/');
-                files.Add(CSharpFileParser.Parse(relative, File.ReadAllText(path)));
-            }
-        }
-
+        IReadOnlyList<string> scanned = ScannedFiles.Under(repositoryRoot, ScannedFiles.Roots);
+        List<ParsedSourceFile> files = [.. scanned
+            .Where(path => string.Equals(Path.GetExtension(path), SourceExtension, StringComparison.OrdinalIgnoreCase))
+            .Select(path => CSharpFileParser.Parse(ProjectRoots.RelativeTo(repositoryRoot, path), File.ReadAllText(path)))];
         files.Sort((a, b) => string.CompareOrdinal(a.RelativePath, b.RelativePath));
-        return new SourceTree(files);
+        return new SourceTree(files, ProjectRoots.Load(repositoryRoot, scanned));
     }
 
-    /// <summary>Builds a tree from in-memory files (used by the rule unit tests).</summary>
-    public static SourceTree FromSources(IEnumerable<(string Path, string Text)> sources) =>
-        new([.. sources.Select(s => CSharpFileParser.Parse(s.Path, s.Text))]);
-
-    private static IEnumerable<string> EnumerateSources(string directory)
-    {
-        foreach (string file in Directory.EnumerateFiles(directory, "*.cs"))
-        {
-            yield return file;
-        }
-
-        foreach (string child in Directory.EnumerateDirectories(directory))
-        {
-            if (SkippedDirectories.Contains(Path.GetFileName(child)))
-            {
-                continue;
-            }
-
-            foreach (string file in EnumerateSources(child))
-            {
-                yield return file;
-            }
-        }
-    }
+    /// <summary>Builds a tree from in-memory files and the projects they belong to (used by the rule unit tests).</summary>
+    public static SourceTree FromSources(IEnumerable<(string Path, string Text)> sources, IReadOnlyList<ProjectRoot> projects) =>
+        new([.. sources.Select(s => CSharpFileParser.Parse(s.Path, s.Text))], projects);
 }

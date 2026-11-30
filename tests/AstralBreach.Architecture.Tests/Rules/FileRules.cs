@@ -3,7 +3,7 @@ using AstralBreach.Architecture.Tests.Scanning.Model;
 
 namespace AstralBreach.Architecture.Tests.Rules;
 
-/// <summary>File length and "one top-level type per file, named after it".</summary>
+/// <summary>File length, "one top-level type per file, named after it" and "folder = namespace".</summary>
 internal static class FileRules
 {
     public static IEnumerable<Violation> FileLength(SourceTree tree)
@@ -53,6 +53,53 @@ internal static class FileRules
                 string detail = TypesPerFileDetail(type, file, types.Count, otherFiles);
                 yield return new Violation(RuleNames.TypesPerFile, file.RelativePath, type.DisplayName, detail, type.Line);
             }
+        }
+    }
+
+    /// <summary>
+    /// All of a file's code lives in one namespace, its project's root namespace followed by one segment per
+    /// folder below the project. A file with none, with two, or with another one is a violation, and so is one
+    /// that has a type or top-level statements outside the namespace (they land in the global namespace).
+    /// </summary>
+    public static IEnumerable<Violation> FolderNamespace(SourceTree tree)
+    {
+        ArgumentNullException.ThrowIfNull(tree);
+        foreach (ParsedSourceFile file in tree.Files)
+        {
+            string expected = tree.ProjectOf(file).ExpectedNamespace(file.RelativePath);
+            string[] problems = [.. NamespaceProblems(file, expected)];
+            if (problems.Length > 0)
+            {
+                yield return new Violation(
+                    RuleNames.FolderNamespace,
+                    file.RelativePath,
+                    "(namespace)",
+                    $"{string.Join("; ", problems)}; its folder requires {expected}");
+            }
+        }
+    }
+
+    /// <summary>
+    /// What is wrong with the namespaces of <paramref name="file"/>. Types are checked only once the declared
+    /// namespace is right, since a wrong declaration already puts them all in the wrong place.
+    /// </summary>
+    private static IEnumerable<string> NamespaceProblems(ParsedSourceFile file, string expected)
+    {
+        if (file.Namespaces is [var only] && string.Equals(only, expected, StringComparison.Ordinal))
+        {
+            if (file.TopLevelTypes.Any(t => !string.Equals(t.Namespace, expected, StringComparison.Ordinal)))
+            {
+                yield return "has a type outside its namespace, in the global namespace";
+            }
+        }
+        else
+        {
+            yield return file.Namespaces.Count == 0 ? "declares no namespace" : $"declares {string.Join(" and ", file.Namespaces)}";
+        }
+
+        if (file.HasTopLevelStatements)
+        {
+            yield return "has top-level statements, which belong to the global namespace";
         }
     }
 

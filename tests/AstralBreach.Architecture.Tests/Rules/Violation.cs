@@ -17,5 +17,8 @@ internal sealed record Violation(string Rule, string Path, string Member, string
 {
     public string Key => $"{Rule} | {Path} | {Member}";
 
+    /// <summary>Whether the violation is about a path inside <paramref name="root"/>, a repository-relative folder ending in a slash.</summary>
+    public bool IsIn(string root) => Path.StartsWith(root, StringComparison.Ordinal);
+
     public string Location => Line > 0 ? $"{Path}:{Line}" : Path;
 }

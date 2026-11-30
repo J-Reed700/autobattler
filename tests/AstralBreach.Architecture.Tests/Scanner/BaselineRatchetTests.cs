@@ -13,7 +13,7 @@ public sealed class BaselineRatchetTests
         new(RuleNames.MethodLength, FilePath, Member, $"{lines} lines", Line: 7, Measure: lines);
 
     private static ArchitectureScan Judge(Violation current, params string[] baseline) =>
-        new("/repo", SourceTree.FromSources([]), [current], baseline);
+        new("/repo", SourceTree.FromSources([], []), [current], baseline);
 
     [Fact]
     public void GrowthOfABaselinedSizeViolationIsReported()

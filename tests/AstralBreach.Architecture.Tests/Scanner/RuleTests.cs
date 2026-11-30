@@ -15,8 +15,6 @@ public sealed class RuleTests
         public sealed class JsonContentCatalog { }
         """;
 
-    private static List<string> Keys(IEnumerable<Violation> violations) => [.. violations.Select(v => v.Key).Order(StringComparer.Ordinal)];
-
     [Fact]
     public void ClientDependencyCatchesEveryReferenceForm()
     {
@@ -32,7 +30,7 @@ public sealed class RuleTests
             ("src/AstralBreach.Client/E.cs", "using AstralBreach.Infrastructure.Catalogs;\nusing AstralBreach.Domain.Primitives;\nusing AstralBreach.Audio.Cues;\nnamespace AstralBreach.Client;\npublic class E { }"),
             ("src/AstralBreach.Client/Scenes/UI/GameApp.cs", "using AstralBreach.Infrastructure.Catalogs;\nnamespace AstralBreach.Client.Scenes.UI;\npublic class GameApp { }"),
             ("src/AstralBreach.Client/F.cs", "namespace AstralBreach.Client;\npublic class F { void M() { var s = \"AstralBreach.Domain.Run.RunAggregate\"; Run.Start(); } }"),
-        ]);
+        ], RuleTestProjects.All);
         Assert.Equal(
             [
                 "ClientDependency | src/AstralBreach.Client/A.cs | AstralBreach.Domain.Run",
@@ -41,7 +39,7 @@ public sealed class RuleTests
                 "ClientDependency | src/AstralBreach.Client/D.cs | AstralBreach.Domain.Run",
                 "ClientDependency | src/AstralBreach.Client/E.cs | AstralBreach.Infrastructure.Catalogs",
             ],
-            Keys(LayerRules.ClientDependency(tree)));
+            ViolationKeys.Of(LayerRules.ClientDependency(tree)));
     }
 
     [Fact]
@@ -54,13 +52,13 @@ public sealed class RuleTests
             ("src/AstralBreach.Domain/Deck/Deck.cs", "namespace AstralBreach.Domain.Deck;\npublic class Deck { Spatial.Grid? _g; }"),
             ("src/AstralBreach.Domain/Spatial/Grid.cs", "namespace AstralBreach.Domain.Spatial;\npublic class Grid { AstralBreach.Domain.Deck.Deck? _d; }"),
             ("src/AstralBreach.Domain/Run/Run.cs", "namespace AstralBreach.Domain.Run;\npublic class RunThing { void M() { Deck.Draw(); } }"),
-        ]);
+        ], RuleTestProjects.All);
         Assert.Equal(
             [
                 "DomainNamespaceCycle | src/AstralBreach.Domain | Battle -> Battle.Modes -> Battle",
                 "DomainNamespaceCycle | src/AstralBreach.Domain | Deck -> Spatial -> Deck",
             ],
-            Keys(CycleRules.DomainNamespaceCycles(tree)));
+            ViolationKeys.Of(CycleRules.DomainNamespaceCycles(tree)));
     }
 
     [Fact]
@@ -76,7 +74,7 @@ public sealed class RuleTests
             ("src/AstralBreach.Domain/Items/Item.cs", "using AstralBreach.Domain.Meta;\nnamespace AstralBreach.Domain.Items;\npublic class Item { }"),
             ("src/AstralBreach.Domain/Meta/Profile.cs", "namespace AstralBreach.Domain.Meta;\npublic class Profile { }"),
             ("tests/AstralBreach.Domain.Tests/ProfileTests.cs", "using AstralBreach.Domain.Meta;\nnamespace AstralBreach.Domain.Tests;\npublic class ProfileTests { }"),
-        ]);
+        ], RuleTestProjects.All);
         Assert.Equal(
             [
                 "DomainModuleOrder | src/AstralBreach.Domain | Items (unknown module)",
@@ -84,7 +82,7 @@ public sealed class RuleTests
                 "DomainModuleOrder | src/AstralBreach.Domain/Combat/Abilities/Ability.cs | Combat -> Run",
                 "DomainModuleOrder | src/AstralBreach.Domain/Combat/Unit.cs | Combat -> Battle",
             ],
-            Keys(DomainModuleRules.DomainModuleOrder(tree)));
+            ViolationKeys.Of(DomainModuleRules.DomainModuleOrder(tree)));
     }
 
     [Fact]
@@ -95,14 +93,14 @@ public sealed class RuleTests
             ("src/AstralBreach.Domain/A/TA.cs", "using AstralBreach.Domain.B;\nusing AstralBreach.Domain.C;\nnamespace AstralBreach.Domain.A;\npublic class TA { }"),
             ("src/AstralBreach.Domain/B/TB.cs", "using AstralBreach.Domain.A;\nusing AstralBreach.Domain.C;\nnamespace AstralBreach.Domain.B;\npublic class TB { }"),
             ("src/AstralBreach.Domain/C/TC.cs", "using AstralBreach.Domain.A;\nnamespace AstralBreach.Domain.C;\npublic class TC { }"),
-        ]);
+        ], RuleTestProjects.All);
         Assert.Equal(
             [
                 "DomainNamespaceCycle | src/AstralBreach.Domain | A -> B -> A",
                 "DomainNamespaceCycle | src/AstralBreach.Domain | A -> B -> C -> A",
                 "DomainNamespaceCycle | src/AstralBreach.Domain | A -> C -> A",
             ],
-            Keys(CycleRules.DomainNamespaceCycles(tree)));
+            ViolationKeys.Of(CycleRules.DomainNamespaceCycles(tree)));
     }
 
     [Fact]
@@ -115,14 +113,14 @@ public sealed class RuleTests
             ("src/X/Wrong.cs", "namespace X;\npublic class Right { }"),
             ("src/X/Result`1.cs", "namespace X;\npublic class Result<T> { }"),
             ("src/X/Program.cs", "System.Console.WriteLine(1);"),
-        ]);
+        ], RuleTestProjects.All);
         Assert.Equal(
             [
                 "TypesPerFile | src/X/Many.cs | Extra",
                 "TypesPerFile | src/X/Many.cs | Mode",
                 "TypesPerFile | src/X/Wrong.cs | Right",
             ],
-            Keys(FileRules.TypesPerFile(tree)));
+            ViolationKeys.Of(FileRules.TypesPerFile(tree)));
     }
 
     [Fact]
@@ -135,8 +133,8 @@ public sealed class RuleTests
             ("src/X/Map{TKey,TValue}.cs", "namespace X;\npublic class Map<[A] in TKey, out TValue> where TKey : notnull { }"),
             ("src/X/Pair{TFirst, TSecond}.cs", "namespace X;\npublic delegate void Pair<TFirst, TSecond>(TFirst a, TSecond b);"),
             ("src/X/Box{T}.cs", "namespace X;\npublic class Box<TItem> { }"),
-        ]);
-        Assert.Equal(["TypesPerFile | src/X/Box{T}.cs | Box`1"], Keys(FileRules.TypesPerFile(tree)));
+        ], RuleTestProjects.All);
+        Assert.Equal(["TypesPerFile | src/X/Box{T}.cs | Box`1"], ViolationKeys.Of(FileRules.TypesPerFile(tree)));
     }
 
     [Fact]
@@ -147,7 +145,7 @@ public sealed class RuleTests
             ("src/X/Parser.cs", "namespace X;\ninternal sealed partial class Parser { }"),
             ("src/X/Parser.Members.cs", "namespace X;\ninternal sealed partial class Parser { }"),
             ("src/X/Node.cs", "namespace X;\npublic partial class Node { }\npublic partial class Other { }"),
-        ]);
+        ], RuleTestProjects.All);
         Violation[] violations = [.. FileRules.TypesPerFile(tree).OrderBy(v => v.Key, StringComparer.Ordinal)];
         Assert.Equal(["TypesPerFile | src/X/Node.cs | Other", "TypesPerFile | src/X/Parser.Members.cs | Parser"], violations.Select(v => v.Key));
         Assert.DoesNotContain("partial type split", violations[0].Detail, StringComparison.Ordinal);
@@ -174,10 +172,10 @@ public sealed class RuleTests
                     void Seven(int a, int b, int c, int d, int e, int f, int g) { }
                 }
                 """),
-        ]);
-        Assert.Equal(["MethodLength | src/X/S.cs | S.Long(0)"], Keys(MemberRules.MethodLength(tree)));
-        Assert.Equal(["Complexity | src/X/S.cs | S.Branchy(0)"], Keys(MemberRules.Complexity(tree)));
-        Assert.Equal(["ParameterCount | src/X/S.cs | S.Many(8)"], Keys(MemberRules.ParameterCount(tree)));
+        ], RuleTestProjects.All);
+        Assert.Equal(["MethodLength | src/X/S.cs | S.Long(0)"], ViolationKeys.Of(MemberRules.MethodLength(tree)));
+        Assert.Equal(["Complexity | src/X/S.cs | S.Branchy(0)"], ViolationKeys.Of(MemberRules.Complexity(tree)));
+        Assert.Equal(["ParameterCount | src/X/S.cs | S.Many(8)"], ViolationKeys.Of(MemberRules.ParameterCount(tree)));
     }
 
     [Fact]
