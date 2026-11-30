@@ -1,5 +1,5 @@
 using System.Text.Json.Serialization;
-using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Persistence.RunSaves;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
@@ -11,10 +11,7 @@ internal sealed class RunSaveEnvelope
     [JsonPropertyName(VersionedSaveFile.SchemaVersionPropertyName)]
     public required int SchemaVersion { get; init; }
 
-    /// <summary>
-    /// Still the Domain memento; the planned run-aggregate restructuring replaces it with a DTO and bumps the version.
-    /// </summary>
-    public required RunMemento Run { get; init; }
+    public required RunDto Run { get; init; }
 
     public required ActMapDto Map { get; init; }
 }

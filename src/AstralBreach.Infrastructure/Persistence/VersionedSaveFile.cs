@@ -29,11 +29,7 @@ internal sealed class VersionedSaveFile
     public string UnreadablePath => _filePath + ".unreadable";
 
     /// <summary>Reads and deserializes the envelope. Never throws for a missing or bad file.</summary>
-    /// <param name="upgradeUnversioned">
-    /// Converts a file written before saves were versioned (version 0) into the current envelope; it should
-    /// throw <see cref="JsonException"/> if the file isn't that legacy shape. Without it such files are Incompatible.
-    /// </param>
-    public SaveLoadResult<TEnvelope> Read<TEnvelope>(Func<JsonElement, TEnvelope>? upgradeUnversioned = null)
+    public SaveLoadResult<TEnvelope> Read<TEnvelope>()
         where TEnvelope : class
     {
         if (!File.Exists(_filePath))
@@ -55,7 +51,7 @@ internal sealed class VersionedSaveFile
             return SaveLoadResult.Unusable<TEnvelope>(SaveLoadStatus.Corrupt, $"Save could not be read: {ex.Message}");
         }
 
-        return Parse(json, upgradeUnversioned);
+        return Parse<TEnvelope>(json);
     }
 
     /// <summary>
@@ -105,7 +101,7 @@ internal sealed class VersionedSaveFile
         }
     }
 
-    private SaveLoadResult<TEnvelope> Parse<TEnvelope>(string json, Func<JsonElement, TEnvelope>? upgradeUnversioned)
+    private SaveLoadResult<TEnvelope> Parse<TEnvelope>(string json)
         where TEnvelope : class
     {
         try
@@ -119,9 +115,7 @@ internal sealed class VersionedSaveFile
 
             if (!root.TryGetProperty(SchemaVersionPropertyName, out JsonElement versionElement))
             {
-                return upgradeUnversioned is null
-                    ? SaveLoadResult.Unusable<TEnvelope>(SaveLoadStatus.Incompatible, "Save has no schema version; it predates versioned saves.")
-                    : SaveLoadResult.Loaded(upgradeUnversioned(root));
+                return SaveLoadResult.Unusable<TEnvelope>(SaveLoadStatus.Incompatible, "Save has no schema version.");
             }
 
             string? incompatibility = DescribeVersionMismatch(versionElement);

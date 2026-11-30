@@ -43,10 +43,10 @@ public sealed class JsonRunRepositoryTests : IDisposable
     }
 
     [Theory]
-    [InlineData("""{ "RunId": "legacy-run", "Seed": 1, "CommanderId": "vaelis" }""")]
+    [InlineData("""{ "RunId": "unversioned-run", "Seed": 1, "CommanderId": "vaelis" }""")]
     [InlineData("""{ "schemaVersion": 999, "run": {}, "map": {} }""")]
     [InlineData("""{ "schemaVersion": "1", "run": {}, "map": {} }""")]
-    public void LegacyOrUnknownSchemaVersionIsIncompatible(string json)
+    public void MissingOrUnknownSchemaVersionIsIncompatible(string json)
     {
         string path = _directory.PathFor(SaveFileName);
         File.WriteAllText(path, json);

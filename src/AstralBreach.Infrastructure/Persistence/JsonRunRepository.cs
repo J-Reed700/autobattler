@@ -1,9 +1,12 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Persistence.RunSaves;
 
 namespace AstralBreach.Infrastructure.Persistence;
 
 /// <summary>
-/// JSON file adapter for <see cref="IRunRepository"/>. Writes a versioned envelope holding the run memento and its map.
+/// JSON file adapter for <see cref="IRunRepository"/>. Writes a versioned <see cref="RunSaveEnvelope"/> holding the run
+/// and its map as save DTOs, mapped to and from the Domain at this boundary.
 /// </summary>
 public sealed class JsonRunRepository : IRunRepository
 {
@@ -26,7 +29,7 @@ public sealed class JsonRunRepository : IRunRepository
         _file.Write(new RunSaveEnvelope
         {
             SchemaVersion = CurrentSchemaVersion,
-            Run = savedRun.Memento,
+            Run = RunDto.FromDomain(savedRun.Memento),
             Map = ActMapDto.FromDomain(savedRun.Map)
         });
     }
@@ -41,9 +44,19 @@ public sealed class JsonRunRepository : IRunRepository
 
     private static SaveLoadResult<SavedRun> ToSavedRun(RunSaveEnvelope envelope)
     {
+        RunMemento memento;
         try
         {
-            return SaveLoadResult.Loaded(new SavedRun(envelope.Run, envelope.Map.ToDomain()));
+            memento = envelope.Run.ToDomain();
+        }
+        catch (InvalidDataException ex)
+        {
+            return SaveLoadResult.Unusable<SavedRun>(SaveLoadStatus.Corrupt, $"Saved run is inconsistent: {ex.Message}");
+        }
+
+        try
+        {
+            return SaveLoadResult.Loaded(new SavedRun(memento, envelope.Map.ToDomain()));
         }
         catch (InvalidDataException ex)
         {
