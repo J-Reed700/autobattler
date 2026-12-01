@@ -34,13 +34,7 @@ internal static class LiveSubgraph
 
         while (queue.Count > 0)
         {
-            MapNodeSnapshot? node = map.TryGetNode(queue.Dequeue());
-            if (node is null)
-            {
-                continue;
-            }
-
-            foreach (MapNodeId next in node.NextNodeIds)
+            foreach (MapNodeId next in map.GetNode(queue.Dequeue()).NextNodeIds)
             {
                 if (live.Add(next))
                 {

@@ -22,7 +22,8 @@ internal static class ActMapPalette
         RelicRarity.Boss => AstralPalette.EnemyAccent,
         RelicRarity.Rare => AstralPalette.AccentBrass,
         RelicRarity.Common => AstralPalette.PlayerAccent,
-        _ => AstralPalette.HairlineStrong
+        RelicRarity.Starter => AstralPalette.HairlineStrong,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a relic rarity."),
     };
 
     /// <summary>The ink of a node's status line, in its dossier.</summary>

@@ -25,12 +25,7 @@ internal static class HoverTrajectory
 
         while (queue.Count > 0)
         {
-            MapNodeSnapshot? node = map.TryGetNode(queue.Dequeue());
-            if (node is null)
-            {
-                continue;
-            }
-
+            MapNodeSnapshot node = map.GetNode(queue.Dequeue());
             foreach (MapNodeId next in node.NextNodeIds)
             {
                 lanes.Add((node.Id, next));

@@ -16,10 +16,12 @@ internal static class SquadMapper
     {
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(catalog);
-        if (!node.EncounterId.HasValue || !catalog.Encounters.TryGetValue(node.EncounterId.Value, out EncounterDefinition? enc))
+        if (node.EncounterId is not { } encounterId)
         {
             return new SquadPreview(null, null, []);
         }
+
+        EncounterDefinition enc = catalog.GetEncounter(encounterId);
 
         UnitDefId? bossId = null;
         string? bossName = null;
@@ -33,7 +35,8 @@ internal static class SquadMapper
                 squad.Add(spawn.UnitDefId);
             }
 
-            if (!bossId.HasValue && catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? def) && def.Profile.UnitClass == UnitClass.Boss)
+            UnitDefinition def = catalog.GetUnit(spawn.UnitDefId);
+            if (!bossId.HasValue && def.Profile.UnitClass == UnitClass.Boss)
             {
                 bossId = spawn.UnitDefId;
                 bossName = def.Name;
@@ -43,7 +46,7 @@ internal static class SquadMapper
         if (node.NodeType == MapNodeType.Boss && !bossId.HasValue && squad.Count > 0)
         {
             bossId = squad[0];
-            bossName = catalog.Units.TryGetValue(bossId.Value, out UnitDefinition? lead) ? lead.Name : enc.Name;
+            bossName = catalog.GetUnit(bossId.Value).Name;
         }
 
         return new SquadPreview(bossName, bossId, squad);

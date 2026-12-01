@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using static AstralBreach.Client.Tests.Scenes.UI.MapNavigation.ActMapSamples;
 
@@ -48,5 +49,14 @@ public sealed class HoverTrajectoryTests
 
         Assert.Equal(5, paths.Nodes.Count);
         Assert.Equal(5, paths.Lanes.Count);
+    }
+
+    [Fact]
+    public void ALaneToANodeTheMapLacksStopsThePreview()
+    {
+        ActMapSnapshot whole = Diamond(current: null, visited: [], reachable: [1]);
+        var map = new ActMapSnapshot(1, 2, 1, [Node(1, 0, 9)], Id(1), whole.Route);
+
+        Assert.Throws<KeyNotFoundException>(() => HoverTrajectory.From(map, Id(1), enterable: false));
     }
 }

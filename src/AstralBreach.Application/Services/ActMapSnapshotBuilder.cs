@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle.Scaling;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -38,13 +39,17 @@ internal static class ActMapSnapshotBuilder
         Threat(node, run, catalog));
 
     /// <summary>
-    /// The scaling the battle at <paramref name="node"/> applies, which its encounter's tier decides as the battle's
-    /// does; a room with no encounter holds no elite or boss.
+    /// The scaling and the waves the battle at <paramref name="node"/> brings, which its encounter's tier and spawns
+    /// decide as the battle's do; a room with no encounter holds no elite or boss and no wave.
     /// </summary>
     private static SectorThreatSnapshot Threat(MapNode node, RunAggregate run, IContentCatalog catalog)
     {
-        bool isEliteOrBoss = node.EncounterId is EncounterDefId encounterId && catalog.GetEncounter(encounterId).IsEliteOrBoss;
-        SectorCombatScaling scaling = SectorScalingPolicy.Compute(run.ActNumber, node.Placement.Floor, isEliteOrBoss, node.Modifier, run.BreachDepth);
-        return new SectorThreatSnapshot(node.Modifier, scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier);
+        EncounterDefinition? encounter = node.EncounterId is EncounterDefId encounterId ? catalog.GetEncounter(encounterId) : null;
+        SectorCombatScaling scaling = SectorScalingPolicy.Compute(
+            run.ActNumber, node.Placement.Floor, encounter?.IsEliteOrBoss ?? false, node.Modifier, run.BreachDepth);
+        int totalWaves = encounter is null
+            ? 0
+            : ReinforcementWaves.Total(encounter.Spawns, BreachDepthModifiers.ForDepth(run.BreachDepth).Enemies);
+        return new SectorThreatSnapshot(node.Modifier, scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier, totalWaves);
     }
 }

@@ -45,7 +45,7 @@ internal static class HudMapper
 
     // The floor the commander stands on, counted from 1; 0 before the first jump.
     private static int FloorNumber(ActMapSnapshot map) =>
-        map.Route.CurrentNodeId.HasValue && map.TryGetNode(map.Route.CurrentNodeId.Value) is { } current ? current.Placement.Floor + 1 : 0;
+        map.Route.CurrentNodeId is { } at ? map.GetNode(at).Placement.Floor + 1 : 0;
 
     private static DepthReadout? Depth(int depth)
     {

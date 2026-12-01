@@ -54,10 +54,7 @@ internal sealed class ChartMedallions
     {
         foreach (StarChartNodeWidget medallion in _medallions)
         {
-            if (positions.TryGetValue(medallion.NodeId, out Vector2 center))
-            {
-                medallion.SetCenterPosition(center);
-            }
+            medallion.SetCenterPosition(positions[medallion.NodeId]);
         }
     }
 
