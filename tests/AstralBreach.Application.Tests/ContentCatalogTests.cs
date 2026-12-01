@@ -28,6 +28,12 @@ public sealed class ContentCatalogTests
         {
             Assert.Equal(6, catalog.Cosmetics.Values.Count(c => c.Slot == slot));
         }
+    }
+
+    [Fact]
+    public void EveryCommanderFactionHasAnAbundantDraftableCardPool()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         // Every Commander must have an abundant non-starter faction-specific + neutral draftable card pool.
         foreach (string factionTag in new[] { "aegis", "ossuary", "chrono", "forge", "eclipse", "kinetic" })
@@ -48,6 +54,12 @@ public sealed class ContentCatalogTests
                 .ToList();
             Assert.True(draftable.Count >= 50, $"Faction '{factionTag}' combined draftable pool too small: {draftable.Count}");
         }
+    }
+
+    [Fact]
+    public void EveryActHasSkirmishEliteAndBossEncounters()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         for (int act = 1; act <= 3; act++)
         {
@@ -95,7 +107,7 @@ public sealed class ContentCatalogTests
     }
 
     [Fact]
-    public void AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly()
+    public void EveryUnitResolvesWithItsInnateTriggers()
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
@@ -110,6 +122,12 @@ public sealed class ContentCatalogTests
                 Assert.Equal(innate.Id, resolved.Id);
             }
         }
+    }
+
+    [Fact]
+    public void EveryCardsDeployUnitAndAugmentResolve()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         foreach ((CardDefId cardId, CardDefinition card) in catalog.Cards)
         {
@@ -128,6 +146,12 @@ public sealed class ContentCatalogTests
                 Assert.Equal(card.AugmentDefId.Value, augment.Id);
             }
         }
+    }
+
+    [Fact]
+    public void EveryRelicDefinesATriggerOrModifiersAndItsTriggerResolves()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         foreach ((RelicDefId relicId, RelicDefinition relic) in catalog.Relics)
         {
@@ -143,6 +167,12 @@ public sealed class ContentCatalogTests
                 Assert.Equal(relic.Trigger.Id, resolvedTrigger.Id);
             }
         }
+    }
+
+    [Fact]
+    public void EveryItemsGrantedAugmentResolves()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         foreach ((ItemDefId itemId, ItemDefinition item) in catalog.Items)
         {
@@ -156,6 +186,12 @@ public sealed class ContentCatalogTests
                 Assert.Equal(item.GrantedAugmentId.Value, resolvedAugment.Id);
             }
         }
+    }
+
+    [Fact]
+    public void EveryEncountersSpawnsResolveAndSitOnTheGrid()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         foreach ((EncounterDefId encounterId, EncounterDefinition encounter) in catalog.Encounters)
         {
@@ -216,6 +252,13 @@ public sealed class ContentCatalogTests
         Assert.Contains(UnitTrait.Reaper, commanderUnit.Traits);
         Assert.NotNull(commanderUnit.ActiveAbility);
         Assert.Contains(commanderUnit.InnateTriggers, t => t.Id == new AugmentDefId("vexia_pulse_chrono"));
+    }
+
+    [Fact]
+    public void VexiaChronoReaperStartingRelicAndHourglassScytheLoadCleanly()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
 
         RelicDefinition startingRelic = catalog.GetRelic(vexia.StartingRelicId);
         Assert.Equal("chrono", startingRelic.FactionTag);
@@ -229,6 +272,13 @@ public sealed class ContentCatalogTests
         Assert.NotNull(hourglassScythe.Modifiers);
         Assert.Equal(1, hourglassScythe.Modifiers.FirstKillEnergyBankPerPulse);
         Assert.Equal(1, hourglassScythe.Modifiers.BonusDrawPerPhase);
+    }
+
+    [Fact]
+    public void VexiaStarterDeckCardsResolveTheirUnitsAndAugments()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
 
         foreach (CardDefId cardId in vexia.StarterDeckCardIds)
         {
@@ -243,6 +293,12 @@ public sealed class ContentCatalogTests
                 Assert.NotNull(catalog.GetAugment(card.AugmentDefId.Value));
             }
         }
+    }
+
+    [Fact]
+    public void TimeFractureIsARareChronoCardWithOrderEffects()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         CardDefinition timeFracture = catalog.GetCard(new CardDefId("card_time_fracture"));
         Assert.Equal("chrono", timeFracture.FactionTag);

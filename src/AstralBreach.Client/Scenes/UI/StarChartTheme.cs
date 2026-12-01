@@ -38,13 +38,6 @@ internal static class StarChartTheme
         _ => AstralPalette.PlayerAccent
     };
 
-    public static Color GetActAtmosphereTint(int actNumber) => actNumber switch
-    {
-        2 => new Color(0.16f, 0.08f, 0.04f, 1.0f),
-        3 => new Color(0.11f, 0.05f, 0.16f, 1.0f),
-        _ => new Color(0.05f, 0.09f, 0.16f, 1.0f)
-    };
-
     public static Color GetFolioPaperLight(int actNumber) => actNumber switch
     {
         2 => new Color(0.83f, 0.72f, 0.54f, 1.0f),
