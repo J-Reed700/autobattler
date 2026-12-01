@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Diagnostics/Goldens/Armory/ArmoryRelayGoldenScene.cs" id="1_armory"]
+
+[node name="ArmoryRelayGolden" type="Node"]
+script = ExtResource("1_armory")
