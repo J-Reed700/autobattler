@@ -1,7 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Armory;
-using AstralBreach.Domain.Content;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
@@ -57,22 +57,11 @@ public sealed class ArmoryRelayMapperTests
     }
 
     [Fact]
-    public void AGearModuleShowsItsRarityNameStatsAndDescription()
+    public void AGearModuleShowsItsIdTheSharedHeadingAndItsDescription()
     {
         Assert.Equal(
-            new ArmoryGearModel(_samples.Fang.Id, ItemRarity.Common, "Vampiric Fang", "COMMON", "+5 ATK · +25% LCH", "+5 Attack and +25% Leech."),
+            new ArmoryGearModel(_samples.Fang.Id, GearCardHeadingMapper.For(_samples.Fang), "+5 Attack and +25% Leech."),
             ArmoryRelayMapper.Gear(_samples.Fang.Id, _samples.Fang));
-    }
-
-    [Fact]
-    public void AGearModuleGrantingNoStatsShowsNoStatsLine()
-    {
-        var plain = new ItemDefinition(new ItemDefId("item_plain"), "Plain Module", "It grants nothing.", ItemRarity.Mythic);
-
-        ArmoryGearModel gear = ArmoryRelayMapper.Gear(plain.Id, plain);
-
-        Assert.Null(gear.Stats);
-        Assert.Equal("MYTHIC", gear.RarityBadge);
     }
 
     [Fact]

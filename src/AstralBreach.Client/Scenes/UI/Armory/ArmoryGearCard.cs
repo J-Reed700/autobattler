@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Armory;
@@ -11,7 +12,7 @@ internal static class ArmoryGearCard
     {
         ArgumentNullException.ThrowIfNull(gear);
         ArgumentNullException.ThrowIfNull(claim);
-        Color rarityColor = AstralUiKit.ForItemRarity(gear.Rarity);
+        Color rarityColor = AstralUiKit.ForItemRarity(gear.Heading.Rarity);
 
         PanelContainer card = ArmoryCardShell.CreateCardShell(
             rarityColor,
@@ -19,8 +20,7 @@ internal static class ArmoryGearCard
             expandHorizontal: false,
             out VBoxContainer content);
 
-        AddTopRow(content, gear.RarityBadge, rarityColor);
-        AddNameAndStats(content, gear);
+        GearCardHeading.Add(content, gear.Heading);
 
         var descRich = new GlossaryRichText
         {
@@ -36,44 +36,5 @@ internal static class ArmoryGearCard
         content.AddChild(claimBtn);
 
         return card;
-    }
-
-    private static void AddTopRow(VBoxContainer content, string rarityBadge, Color rarityColor)
-    {
-        var topRow = new HBoxContainer();
-        topRow.AddThemeConstantOverride("separation", 8);
-        content.AddChild(topRow);
-
-        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(
-            ArtRegistry.GetMapIcon("map_icon_armory"),
-            rarityColor,
-            34f));
-        var eyebrow = new Label { Text = "CYBERNETIC GEAR", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
-        AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
-        topRow.AddChild(eyebrow);
-
-        topRow.AddChild(AstralUiKit.CreateBadge(rarityBadge, rarityColor, 9));
-    }
-
-    private static void AddNameAndStats(VBoxContainer content, ArmoryGearModel gear)
-    {
-        var nameLbl = new Label
-        {
-            Text = gear.Name,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
-        AstralUiKit.StyleDisplayLabel(nameLbl, 18, AstralPalette.TextPrimary, bold: true);
-        content.AddChild(nameLbl);
-
-        if (gear.Stats is not null)
-        {
-            var statsLbl = new Label
-            {
-                Text = gear.Stats,
-                AutowrapMode = TextServer.AutowrapMode.WordSmart
-            };
-            AstralUiKit.StyleMonoLabel(statsLbl, 11, AstralPalette.AccentBrassBright, bold: true);
-            content.AddChild(statsLbl);
-        }
     }
 }
