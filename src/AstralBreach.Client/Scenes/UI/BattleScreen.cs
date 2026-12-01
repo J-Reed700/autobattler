@@ -878,12 +878,7 @@ public sealed partial class BattleScreen : Control
 
         _modeButton.Text = snap.Flow.Mode == BattleModeKind.TacticalClash ? "MODE: TACTICAL" : "MODE: BLITZ";
 
-        _energyCoreWidget.UpdateEnergy(
-            snap.Resources.ShownEnergy,
-            snap.Resources.MaxEnergy,
-            snap.Flow.Mode == BattleModeKind.RealtimeBlitz,
-            snap.Resources.BankedEnergy,
-            snap.Resources.PreserveUnspentEnergy);
+        _energyCoreWidget.UpdateEnergy(snap.Resources, snap.Flow.Mode == BattleModeKind.RealtimeBlitz);
         _energyCoreWidget.UpdatePiles(
             snap.Deck.DrawPileCount,
             snap.Deck.DiscardPileCount,

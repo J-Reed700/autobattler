@@ -36,8 +36,8 @@ internal sealed record FieldedSquads(BattleAggregate Battle, IReadOnlyList<Unit>
     {
         foreach (Unit unit in Battle.GetAliveUnits())
         {
-            unit.MoveCooldownTicks = Held;
-            unit.AttackCooldownTicks = attackers.Contains(unit) ? 0.0 : Held;
+            unit.StartMoveCooldown(Held);
+            unit.StartAttackCooldown(attackers.Contains(unit) ? 0.0 : Held);
         }
     }
 

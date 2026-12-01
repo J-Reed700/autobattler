@@ -32,8 +32,6 @@ internal sealed partial class StarChartSketchCanvas : Control
         GuiInput += OnGuiInput;
     }
 
-    public int StrokeCount => _strokes.Count;
-
     public void SetBounds(Rect2 bounds)
     {
         _bounds = bounds;
