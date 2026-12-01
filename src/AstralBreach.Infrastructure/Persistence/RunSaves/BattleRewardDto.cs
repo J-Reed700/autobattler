@@ -4,7 +4,8 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 
 /// <summary>
-/// Save-file shape of a <see cref="BattleRewardState"/>, the spoils waiting after a won battle.
+/// Save-file shape of a <see cref="BattleRewardState"/>, the spoils waiting after a won battle. It stays flat: the
+/// members of the card draft and of the major spoils are written beside the Salvage and the cosmetic.
 /// </summary>
 internal sealed class BattleRewardDto
 {
@@ -18,37 +19,30 @@ internal sealed class BattleRewardDto
     public required IReadOnlyList<int> CardUpgradeLevels { get; init; }
     public required bool AllowBothMajorSpoils { get; init; }
     public required CosmeticDefId? CosmeticReward { get; init; }
-    public required bool CosmeticClaimed { get; init; }
 
     public static BattleRewardDto FromDomain(BattleRewardState reward)
     {
         ArgumentNullException.ThrowIfNull(reward);
+        CardDraft cards = reward.CardDraft;
+        MajorSpoils spoils = reward.MajorSpoils;
         return new BattleRewardDto
         {
             SalvageReward = reward.SalvageReward,
-            CardChoices = reward.CardChoices,
-            RelicReward = reward.RelicReward,
-            CardClaimed = reward.CardClaimed,
-            RelicClaimed = reward.RelicClaimed,
-            ItemReward = reward.ItemReward,
-            ItemClaimed = reward.ItemClaimed,
-            CardUpgradeLevels = reward.CardUpgradeLevels,
-            AllowBothMajorSpoils = reward.AllowBothMajorSpoils,
-            CosmeticReward = reward.CosmeticReward,
-            CosmeticClaimed = reward.CosmeticClaimed
+            CardChoices = cards.Choices,
+            RelicReward = spoils.Relic,
+            CardClaimed = cards.Claimed,
+            RelicClaimed = spoils.RelicClaimed,
+            ItemReward = spoils.Item,
+            ItemClaimed = spoils.ItemClaimed,
+            CardUpgradeLevels = cards.UpgradeLevels,
+            AllowBothMajorSpoils = spoils.AllowBoth,
+            CosmeticReward = reward.CosmeticReward
         };
     }
 
     public BattleRewardState ToDomain() => new(
         SalvageReward,
-        CardChoices,
-        RelicReward,
-        CardClaimed,
-        RelicClaimed,
-        ItemReward,
-        ItemClaimed,
-        CardUpgradeLevels,
-        AllowBothMajorSpoils,
-        CosmeticReward,
-        CosmeticClaimed);
+        new CardDraft(CardChoices, CardUpgradeLevels, CardClaimed),
+        new MajorSpoils(RelicReward, RelicClaimed, ItemReward, ItemClaimed, AllowBothMajorSpoils),
+        CosmeticReward);
 }

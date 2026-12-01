@@ -28,7 +28,7 @@ internal sealed class RunSaveCheck(JsonContentCatalog catalog)
         string written = File.ReadAllText(savePath);
         SaveLoadResult<ResumableRun> inspected = SavedRunResumer.Inspect(catalog, _battleFactory, new JsonRunRepository(savePath));
         Assert.True(inspected.IsLoaded, $"Inspect refused the save: {inspected.Status}: {inspected.Diagnostic}");
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(catalog, _battleFactory, new JsonRunRepository(savePath));
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(catalog, _battleFactory, new JsonRunRepository(savePath), TestHelpers.NewPlayer(catalog));
         Assert.True(resumed.IsLoaded, $"Resume refused the save: {resumed.Status}: {resumed.Diagnostic}");
 
         // Compared as JSON because Assert.Equivalent's reflection walk tripled the sweep's time.

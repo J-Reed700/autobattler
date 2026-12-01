@@ -8,14 +8,19 @@ namespace AstralBreach.Application.Services;
 /// <summary>Copies the Domain state of the run's current phase (reward, shop, vault, armory, act transition) into snapshots.</summary>
 internal static class RunPhaseStateMapper
 {
-    public static BattleRewardSnapshot ToSnapshot(BattleRewardState reward, IContentCatalog catalog) => new(
-        reward.SalvageReward,
-        [.. reward.CardChoices.Select((cardId, index) => Offer(cardId, reward.CardUpgradeLevel(index), catalog))],
-        reward.CardClaimed,
-        reward.RelicReward is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, reward.RelicClaimed) : null,
-        reward.ItemReward is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, reward.ItemClaimed) : null,
-        reward.CosmeticReward is { } cosmetic ? new ClaimableRewardSnapshot<CosmeticDefId>(cosmetic, reward.CosmeticClaimed) : null,
-        reward.AllowBothMajorSpoils);
+    public static BattleRewardSnapshot ToSnapshot(BattleRewardState reward, IContentCatalog catalog)
+    {
+        CardDraft cards = reward.CardDraft;
+        MajorSpoils spoils = reward.MajorSpoils;
+        return new BattleRewardSnapshot(
+            reward.SalvageReward,
+            [.. cards.Choices.Select((cardId, index) => Offer(cardId, cards.UpgradeLevel(index), catalog))],
+            cards.Claimed,
+            spoils.Relic is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, spoils.RelicClaimed) : null,
+            spoils.Item is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, spoils.ItemClaimed) : null,
+            reward.CosmeticReward,
+            spoils.AllowBoth);
+    }
 
     public static ShopSnapshot ToSnapshot(ShopState shop, IContentCatalog catalog) => new(
         [.. shop.Cards.Select(o => new ShopCardOfferSnapshot(

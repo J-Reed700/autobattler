@@ -13,8 +13,8 @@ public sealed class MajorSpoilsTests
     [Fact]
     public void AnEliteOffersBothARelicAndAGear()
     {
-        Assert.NotNull(_run.PendingReward?.RelicReward);
-        Assert.NotNull(_run.PendingReward?.ItemReward);
+        Assert.NotNull(_run.PendingReward?.MajorSpoils.Relic);
+        Assert.NotNull(_run.PendingReward?.MajorSpoils.Item);
     }
 
     [Fact]
