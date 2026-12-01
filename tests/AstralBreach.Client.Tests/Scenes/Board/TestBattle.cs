@@ -12,7 +12,7 @@ internal static class TestBattle
 {
     /// <summary>A battle in its Command Phase with <paramref name="units"/> on the board and the commander's step unused.</summary>
     public static BattleSnapshot With(params UnitSnapshot[] units) => new(
-        new BattleFlowSnapshot(BattleModeKind.TacticalClash, BattlePhase.Command, BattleOutcome.InProgress, CurrentTick: 0, PulseNumber: 1, PulseTicksRemaining: 0, BattlePolarity.Solar),
+        new BattleFlowSnapshot(BattleModeKind.TacticalClash, BattlePhase.Command, BattleOutcome.InProgress, CurrentTick: 0, new BattlePulseSnapshot(Number: 1, TicksRemaining: 0, CanStart: true), BattlePolarity.Solar),
         new PlayerResourcesSnapshot(Energy: 0.0, WholeEnergy: 0, MaxEnergy: 0, BankedEnergy: 0, PreserveUnspentEnergy: false, Stars: 0, Conduit: 0),
         new CommanderStatusSnapshot(CurrentHp: 80, MaxHp: 80, StepAvailable: true),
         new DeckSnapshot([], 0, 0, 0, 0, 0),

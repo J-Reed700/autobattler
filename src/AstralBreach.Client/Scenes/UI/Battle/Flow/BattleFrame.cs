@@ -1,4 +1,3 @@
-using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle.Callouts;
@@ -17,7 +16,7 @@ internal sealed class BattleFrame
     private readonly BattleEnding _ending;
     private readonly BattleRefresh _refresh;
 
-    /// <param name="state">The bound battle, the player's selection and the clash's pace.</param>
+    /// <param name="state">The bound battle and its presenter, the player's selection and the clash's pace.</param>
     /// <param name="callout">The moment callout, which plays on each frame.</param>
     /// <param name="ending">Ends the battle once its outcome is in.</param>
     /// <param name="refresh">Shows the battle once the clash advanced.</param>
@@ -62,13 +61,12 @@ internal sealed class BattleFrame
         }
     }
 
-    // The running clash advances by the ticks the frame plays at the picked speed.
+    // The running clash advances by the ticks the frame plays at the picked speed, and is shown once it has.
     private void PlayClash(BattleSession session, BattleModeKind mode, double delta)
     {
         int ticks = _state.Pace.AdvanceClock(delta, mode, _state.Selection.IsCardFocused);
-        if (ticks > 0)
+        if (ticks > 0 && _state.Binding.Presenter.AdvanceClash(session, ticks))
         {
-            session.Execute(new AdvanceTicksCommand(ticks));
             _refresh.Refresh(resetActors: false);
         }
     }

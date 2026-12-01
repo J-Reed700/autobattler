@@ -7,8 +7,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// <summary>
 /// The blitz golden's run: Solarius on seed 3, its first battle the Void Choir, bound tactical. The mode button turns
 /// it to blitz, which restarts it in real time; a hovered card slows the clock to bullet time, and a unit is deployed
-/// while it runs; Space, which has no pulse to start, only clears. The mode button then turns it back to tactical and
-/// to blitz again, and the battle, left to run with no plays, is lost, which ends the run.
+/// while it runs; Space, which has no pulse to start, changes nothing. The mode button then turns it back to tactical
+/// and to blitz again, and the battle, left to run with no plays, is lost, which ends the run.
 /// </summary>
 internal sealed class BlitzScenario
 {

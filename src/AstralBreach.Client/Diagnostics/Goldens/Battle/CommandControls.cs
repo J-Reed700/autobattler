@@ -9,8 +9,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// <summary>
 /// The second command phase of the opening battle: the speed, sound, deck and menu buttons; a star-paid order refused
 /// off an enemy then cast on one; a targetless order cast by clicking its card again; the rest of the hand played
-/// greedily; then the step button toggled and Space pressed while it holds the focus, which both presses the button
-/// and, since a button never accepts the key, reaches the screen and starts the clash.
+/// greedily; then the commander's step aimed with its button and Space pressed. No battle button takes the focus, so
+/// the key reaches the shortcuts: the clash starts and drops the aim.
 /// </summary>
 internal sealed class CommandControls
 {
@@ -31,7 +31,7 @@ internal sealed class CommandControls
         StarOrder,
         TargetlessOrder,
         () => new GreedyHand(_stage).PlayHand("the second command phase"),
-        FocusedSpace);
+        SpaceWithTheStepAimed);
 
     private IEnumerable<GoldenCue> Buttons() => RoomSteps.InOrder(
         () => In.Click(In.Button("1x"), "the speed button: double speed"),
@@ -52,9 +52,9 @@ internal sealed class CommandControls
         () => In.Click(In.Card(Stoke), "stoke the forge clicked again: cast"),
         () => BoardWatch.Frames("the forge stoked", 20));
 
-    private IEnumerable<GoldenCue> FocusedSpace() => RoomSteps.InOrder(
+    private IEnumerable<GoldenCue> SpaceWithTheStepAimed() => RoomSteps.InOrder(
         () => In.Click(In.Button("STEP COMMANDER (M)"), "the step button toggles the commander step"),
-        () => In.Key(Key.Space, "Space with the step button focused: the button and the clash both answer"),
+        () => In.Key(Key.Space, "Space with the step aimed: the clash starts and drops the aim"),
         () => BattleWatch.Pulse(_stage, "the second pulse over"));
 
     private UnitSnapshot Enemy() => BoardHexes.Unit(_stage.Snapshot, "an enemy", unit => unit.Faction == Faction.Enemy);

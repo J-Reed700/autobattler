@@ -11,11 +11,11 @@ internal sealed record PhaseReading(string Text, BattleTone Tone)
     {
         if (flow.Mode == BattleModeKind.RealtimeBlitz)
         {
-            return new PhaseReading($"BLITZ · W{flow.PulseNumber}", BattleTone.FluxViolet);
+            return new PhaseReading($"BLITZ · W{flow.Pulse.Number}", BattleTone.FluxViolet);
         }
 
         return flow.Phase == BattlePhase.Command
-            ? new PhaseReading($"COMMAND · P{flow.PulseNumber + 1}", BattleTone.PlayerAccent)
-            : new PhaseReading($"CLASH {flow.PulseNumber} · {BattleTime.CountdownSeconds(flow.PulseTicksRemaining):F1}s", BattleTone.AccentBrass);
+            ? new PhaseReading($"COMMAND · P{flow.Pulse.Number + 1}", BattleTone.PlayerAccent)
+            : new PhaseReading($"CLASH {flow.Pulse.Number} · {BattleTime.CountdownSeconds(flow.Pulse.TicksRemaining):F1}s", BattleTone.AccentBrass);
     }
 }

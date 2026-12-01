@@ -1,12 +1,14 @@
+using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle;
 
 /// <summary>
-/// Asks the run for what the battle screen does to it: switching the battle mode, settling the ended battle, claiming
-/// the reward's spoils and card, and finishing the reward. Each operation says whether the run did it, and a refusal
-/// is reported, never dropped: the screen then stays as it was.
+/// Asks the run, and the battle it fights, for what the battle screen does to them: switching the battle mode,
+/// starting and playing a clash, settling the ended battle, claiming the reward's spoils and card, and finishing the
+/// reward. Each operation says whether it was done, and a refusal is reported, never dropped: the screen then stays as
+/// it was.
 /// </summary>
 internal sealed class BattleRunPresenter
 {
@@ -36,6 +38,20 @@ internal sealed class BattleRunPresenter
         return Done(_run.SetMode(next), $"switch its battles to {next}");
     }
 
+    /// <summary>Starts a clash pulse in <paramref name="battle"/>, the run's battle.</summary>
+    public bool StartClash(BattleSession battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return Done(battle.Execute(new StartClashPulseCommand()), "start a clash pulse");
+    }
+
+    /// <summary>Plays <paramref name="ticks"/> ticks of the clash running in <paramref name="battle"/>, the run's battle.</summary>
+    public bool AdvanceClash(BattleSession battle, int ticks)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return Done(battle.Execute(new AdvanceTicksCommand(ticks)), $"advance its clash by {ticks} ticks");
+    }
+
     /// <summary>Settles the ended battle: the run takes the battle's outcome and its drops, and moves to what follows.</summary>
     public bool CompleteBattle() => Done(_completeBattle(), "complete its ended battle");
 
@@ -52,6 +68,16 @@ internal sealed class BattleRunPresenter
         if (!result.Succeeded)
         {
             _reportRefusal($"The run refused to {operation} ({result.Error}), so the battle screen stays as it was.");
+        }
+
+        return result.Succeeded;
+    }
+
+    private bool Done(CommandResult result, string operation)
+    {
+        if (!result.Succeeded)
+        {
+            _reportRefusal($"The battle refused to {operation} ({result.Error}), so the battle screen stays as it was.");
         }
 
         return result.Succeeded;

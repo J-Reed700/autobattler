@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -11,6 +12,18 @@ internal static class TestRuns
 {
     /// <summary>A new tactical clash run of Solarius on <paramref name="catalog"/>'s content, standing on its first star chart.</summary>
     public static RunSession Start(IContentCatalog catalog) => Start(catalog, new KeptRunSave());
+
+    /// <summary>
+    /// The run <see cref="Start(IContentCatalog)"/> starts, in the battle of the first room on its star chart's first
+    /// floor that holds one: its opening command phase.
+    /// </summary>
+    public static RunSession InBattle(IContentCatalog catalog)
+    {
+        RunSession run = Start(catalog);
+        MapNodeSnapshot room = run.GetSnapshot().Map.Nodes.First(node => node.Placement.Floor == 0 && node.EncounterId is not null);
+        RunOperationResult entered = run.SelectMapNode(room.Id);
+        return entered.Succeeded ? run : throw new InvalidOperationException($"The run didn't enter its first battle: {entered.Error}");
+    }
 
     /// <summary>
     /// The run <see cref="Start(IContentCatalog)"/> starts, saved and resumed as if the player had just won the first

@@ -27,7 +27,7 @@ internal sealed class GreedyHand
     {
         while (_stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress } snapshot)
         {
-            foreach (GoldenCue cue in PlayPulse($"{label}, command phase {snapshot.Flow.PulseNumber + 1}"))
+            foreach (GoldenCue cue in PlayPulse($"{label}, command phase {snapshot.Flow.Pulse.Number + 1}"))
             {
                 yield return cue;
             }

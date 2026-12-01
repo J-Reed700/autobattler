@@ -118,8 +118,8 @@ public sealed class CommanderOpeningTests : IClassFixture<RealContentFixture>
         BattleSnapshot afterPulse = battle.GetSnapshot();
         Assert.True(
             afterPulse.Flow.Outcome != BattleOutcome.InProgress ||
-            (afterPulse.Flow.Phase == BattlePhase.Command && afterPulse.Flow.PulseNumber >= 1),
-            $"Expected clean completion of Pulse 1 for '{commanderId}', got Outcome={afterPulse.Flow.Outcome}, Phase={afterPulse.Flow.Phase}, Pulse={afterPulse.Flow.PulseNumber}.");
+            (afterPulse.Flow.Phase == BattlePhase.Command && afterPulse.Flow.Pulse.Number >= 1),
+            $"Expected clean completion of Pulse 1 for '{commanderId}', got Outcome={afterPulse.Flow.Outcome}, Phase={afterPulse.Flow.Phase}, Pulse={afterPulse.Flow.Pulse.Number}.");
     }
 
     private RunSession StartRun(string commanderId) => _content.StartRun(new InMemoryRunRepository(), Seed, commanderId);

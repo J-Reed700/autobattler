@@ -15,14 +15,11 @@ public sealed class CommandBarModelTests
             CommandBarModel.For(TestBattle.With(), commanderStepMode: false));
     }
 
-    [Theory]
-    [InlineData(BattlePhase.ClashPulse, BattleOutcome.InProgress)]
-    [InlineData(BattlePhase.Command, BattleOutcome.Victory)]
-    [InlineData(BattlePhase.Ended, BattleOutcome.Defeat)]
-    public void TheClashStartsOnlyFromACommandPhaseInProgress(BattlePhase phase, BattleOutcome outcome)
+    [Fact]
+    public void TheClashIsGreyedOutWhenTheBattleWouldNotStartIt()
     {
         BattleSnapshot battle = TestBattle.With();
-        battle = battle with { Flow = battle.Flow with { Phase = phase, Outcome = outcome } };
+        battle = battle with { Flow = battle.Flow with { Pulse = battle.Flow.Pulse with { CanStart = false } } };
 
         Assert.True(CommandBarModel.For(battle, commanderStepMode: false).ClashDisabled);
     }
