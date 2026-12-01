@@ -7,8 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.HandCard;
 
 /// <summary>
 /// The lone card's scenario: pointed at and pressed before it has a card, then every kind of card, then hovered,
-/// right-clicked, clicked, selected and released by the pointer and by its owner, with its scale and lift written as
-/// they move.
+/// right-clicked, clicked, selected and released by the pointer and by its owner.
 /// </summary>
 internal sealed class HandCardScenario
 {
@@ -42,16 +41,14 @@ internal sealed class HandCardScenario
     private IEnumerable<GoldenCue> WithoutACard()
     {
         _pointer.MoveTo(Centre);
-        foreach (GoldenCue cue in WidgetCues.Settle("pointed at before it has a card").Concat(_pointer.Click("pressed before it has a card")))
+        yield return GoldenCue.Checkpoint("pointed at before it has a card");
+        foreach (GoldenCue cue in _pointer.Click("pressed before it has a card"))
         {
             yield return cue;
         }
 
         _pointer.MoveTo(Away);
-        foreach (GoldenCue cue in WidgetCues.Settle("the pointer left"))
-        {
-            yield return cue;
-        }
+        yield return GoldenCue.Checkpoint("the pointer left");
     }
 
     private IEnumerable<GoldenCue> EveryKind()
@@ -81,9 +78,8 @@ internal sealed class HandCardScenario
     private IEnumerable<GoldenCue> Hovered()
     {
         _pointer.MoveTo(Centre);
-        foreach (GoldenCue cue in WidgetCues.Settle("hovered")
-            .Concat(_pointer.Click("right-clicked", MouseButton.Right))
-            .Concat(_pointer.Click("clicked")))
+        yield return GoldenCue.Checkpoint("hovered");
+        foreach (GoldenCue cue in _pointer.Click("right-clicked", MouseButton.Right).Concat(_pointer.Click("clicked")))
         {
             yield return cue;
         }
@@ -93,11 +89,7 @@ internal sealed class HandCardScenario
     private IEnumerable<GoldenCue> SelectedByOwner()
     {
         _card.IsSelected = true;
-        foreach (GoldenCue cue in WidgetCues.Settle("selected by its owner while hovered"))
-        {
-            yield return cue;
-        }
-
+        yield return GoldenCue.Checkpoint("selected by its owner while hovered");
         _card.IsSelected = true;
         yield return GoldenCue.Checkpoint("selected again, unchanged");
         _card.IsHovered = false;
@@ -111,21 +103,10 @@ internal sealed class HandCardScenario
     private IEnumerable<GoldenCue> Left()
     {
         _pointer.MoveTo(Away);
-        foreach (GoldenCue cue in WidgetCues.Settle("the pointer left a selected card"))
-        {
-            yield return cue;
-        }
-
+        yield return GoldenCue.Checkpoint("the pointer left a selected card");
         _card.IsSelected = false;
-        foreach (GoldenCue cue in WidgetCues.Settle("deselected by its owner"))
-        {
-            yield return cue;
-        }
-
+        yield return GoldenCue.Checkpoint("deselected by its owner");
         _card.SetCard(_card.Card!, isSelected: true);
-        foreach (GoldenCue cue in WidgetCues.Settle("set again as selected"))
-        {
-            yield return cue;
-        }
+        yield return GoldenCue.Checkpoint("set again as selected");
     }
 }

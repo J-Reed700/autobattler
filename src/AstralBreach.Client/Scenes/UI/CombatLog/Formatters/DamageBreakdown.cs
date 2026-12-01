@@ -21,16 +21,13 @@ internal static class DamageBreakdown
         return $"[color={CombatLogInk.Damage}]-{damage.HpDamage} HP[/color]";
     }
 
-    /// <summary>The same split in plain words, with the hit's whole amount when it touched both.</summary>
+    /// <summary>The same split in plain words for a hit that cost HP, with the hit's whole amount when a shield took part.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="damage"/> cost no HP.</exception>
     public static string Plain(LandedDamage damage)
     {
-        if (damage.ShieldAbsorbed > 0 && damage.HpDamage > 0)
-        {
-            return $"{damage.FinalAmount} ({damage.ShieldAbsorbed} shd, {damage.HpDamage} HP)";
-        }
-
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(damage.HpDamage);
         return damage.ShieldAbsorbed > 0
-            ? $"{damage.ShieldAbsorbed} shd"
+            ? $"{damage.FinalAmount} ({damage.ShieldAbsorbed} shd, {damage.HpDamage} HP)"
             : $"{damage.HpDamage} HP";
     }
 }

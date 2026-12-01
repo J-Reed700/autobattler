@@ -6,8 +6,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
-/// Military-grade tactical dossier card widget with 2px top category strip,
-/// sharp geometric Energy badge, inset portrait frame, and smooth hover/selection interpolation.
+/// Military-grade tactical dossier card widget with 2px top category strip, sharp geometric Energy badge and inset
+/// portrait frame. Hover and selection change its look; the hand that holds it moves and scales it.
 /// </summary>
 public partial class CardWidget : PanelContainer
 {
@@ -19,9 +19,6 @@ public partial class CardWidget : PanelContainer
     private CardSnapshot? _card;
     private bool _isSelected;
     private bool _isHovered;
-
-    private float _currentScale = 1.0f;
-    private float _appliedLiftY;
 
     public CardSnapshot? Card => _card;
 
@@ -81,13 +78,6 @@ public partial class CardWidget : PanelContainer
         RefreshVisuals();
     }
 
-    public override void _Process(double delta)
-    {
-        float blend = CardFaceMotion.Blend(delta);
-        StepScale(blend);
-        StepLift(blend);
-    }
-
     public override void _GuiInput(InputEvent @event)
     {
         if (@event is InputEventMouseButton mb &&
@@ -97,38 +87,6 @@ public partial class CardWidget : PanelContainer
         {
             CardSelected?.Invoke(_card);
             AcceptEvent();
-        }
-    }
-
-    private void StepScale(float blend)
-    {
-        float targetScale = CardFaceMotion.TargetScale(_isSelected, _isHovered);
-        if (_currentScale != targetScale)
-        {
-            _currentScale = CardFaceMotion.ScaleToward(_currentScale, targetScale, blend);
-            Scale = new Vector2(_currentScale, _currentScale);
-        }
-    }
-
-    private void StepLift(float blend)
-    {
-        // CardHandView manages full arc + lift positioning when acting as parent.
-        // Standalone CardWidgets apply a smooth delta Y lift directly.
-        if (GetParent() is not CardHandView)
-        {
-            float targetLift = CardFaceMotion.TargetLift(_isSelected, _isHovered);
-            float nextLift = CardFaceMotion.LiftToward(_appliedLiftY, targetLift, blend);
-
-            if (nextLift != _appliedLiftY)
-            {
-                float deltaY = nextLift - _appliedLiftY;
-                _appliedLiftY = nextLift;
-                Position = new Vector2(Position.X, Position.Y + deltaY);
-            }
-        }
-        else if (_appliedLiftY != 0.0f)
-        {
-            _appliedLiftY = 0.0f;
         }
     }
 

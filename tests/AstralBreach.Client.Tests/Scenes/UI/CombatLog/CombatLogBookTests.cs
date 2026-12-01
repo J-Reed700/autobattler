@@ -57,6 +57,22 @@ public sealed class CombatLogBookTests
     }
 
     [Fact]
+    public void AHitThatCostsACommanderWhoseNameDoesntSaySoHpIsAWarningTheCommanderEventsRemember()
+    {
+        var kaelen = new UnitSighting(new UnitId(4), "Kaelen, The Reef Symbiont", Faction.Player);
+        BattleSnapshot battle = TestBattle.With(
+            LogUnits.OnField(kaelen, new HexCoord(0, 0)).AsClass(UnitClass.Commander),
+            LogUnits.OnField(LogUnits.Hound, new HexCoord(5, 0)));
+        _book.Reset(TestContent.LoadCatalog(), battle);
+
+        _book.Record(battle, [new DamageDealtEvent(406, LogUnits.Hound.Id, kaelen.Id, new HexCoord(0, 0), new LandedDamage(9, 0, 9, DamageType.Kinetic, IsAbilityDamage: false))]);
+
+        string warning = $"{CombatLogMarkup.TimeTag(406)} [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]";
+        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, warning), "2/2"), _book.Display(commanderOnly: true));
+        Assert.Equal([$"{CombatLogMarkup.Stamp(406)} Rift Hound hit Kaelen, The Reef Symbiont for 9 HP (Kinetic)"], _book.RecentCommanderEvents);
+    }
+
+    [Fact]
     public void KeepsOnlyTheLatest140LinesButCountsEveryLineItTook()
     {
         Start();
@@ -122,17 +138,6 @@ public sealed class CombatLogBookTests
         CombatLogDisplay display = _book.Display(commanderOnly: false);
         Assert.Equal("2", display.Count);
         Assert.Contains("Unit#3", display.Text, StringComparison.Ordinal);
-    }
-
-    [Fact]
-    public void ANoteFromTheGameIsALineTheCommanderFilterDrops()
-    {
-        Start();
-
-        _book.AddSystemNote("Relic armed");
-
-        Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, CombatLogMarkup.SystemNote("Relic armed")), "2"), _book.Display(commanderOnly: false));
-        Assert.Equal("1/2", _book.Display(commanderOnly: true).Count);
     }
 
     [Fact]

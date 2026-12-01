@@ -13,10 +13,9 @@ internal static class CardFaceMapper
     {
         ArgumentNullException.ThrowIfNull(card);
         Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, card.Payload.AugmentSlotCategory);
-        bool isHero = card.Payload.IsLegendaryHero || card.Profile.Rarity == CardRarity.Heroic;
         return new CardFaceLook(
-            Frame(typeColor, card.Cost.IsAffordable, isHero, isSelected, isHovered),
-            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card, typeColor, isHero)),
+            Frame(typeColor, card.Cost.IsAffordable, card.Profile.IsHero, isSelected, isHovered),
+            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card, typeColor, card.Profile.IsHero)),
             new CardBodyLook(
                 CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
                 LoadoutLine(card.Loadout),

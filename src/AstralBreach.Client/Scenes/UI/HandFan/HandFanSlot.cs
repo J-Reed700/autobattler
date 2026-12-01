@@ -18,8 +18,6 @@ internal sealed class HandFanSlot
         CardId = cardId;
         Widget = widget;
 
-        // CardHandView owns position, rotation, and elastic scale spring directly for conflict-free motion.
-        widget.SetProcess(false);
         widget.PivotOffset = new Vector2(CardWidget.CardWidth * 0.5f, CardWidget.CardHeight * 0.5f);
 
         // Spawn newly drawn cards slightly below the hand so they glide up and spring into the arc.

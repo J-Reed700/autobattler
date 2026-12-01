@@ -8,7 +8,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.CombatLog;
 /// <summary>
 /// The log's scenario: filtered before it has a line, given events before any battle opens it, then three seeded
 /// battles in turn, the first after a run of synthesized batches, the second opened and fought a pulse under the
-/// commander filter, then system notes and clicks on its title and text.
+/// commander filter, then clicks on its title and text.
 /// </summary>
 internal sealed class CombatLogScenario
 {
@@ -47,7 +47,6 @@ internal sealed class CombatLogScenario
         () => _clicks.Filter("CMD", "after Kaelen's overrun"),
         () => _clicks.Filter("CMD", "again, with it on"),
         () => _clicks.Filter("ALL", "after Kaelen's overrun"),
-        Notes,
         _clicks.Title,
         _clicks.Text);
 
@@ -82,15 +81,5 @@ internal sealed class CombatLogScenario
             _stage.Log.RecordEvents(snapshot, events);
             yield return GoldenCue.Checkpoint($"synthesized, {label}");
         }
-    }
-
-    private IEnumerable<GoldenCue> Notes()
-    {
-        _stage.Log.AppendSystemNote("Reinforcements inbound");
-        yield return GoldenCue.Checkpoint("a system note");
-        _stage.Log.AppendSystemNote("   ");
-        yield return GoldenCue.Checkpoint("a blank system note");
-        _stage.Log.AppendSystemNote("Relay [ALPHA] online");
-        yield return GoldenCue.Checkpoint("a system note with a bracket");
     }
 }

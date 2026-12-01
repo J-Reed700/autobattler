@@ -16,13 +16,8 @@ public sealed class DamageBreakdownTests
     }
 
     [Fact]
-    public void AHitTheShieldTakesWholeShowsOnlyTheShield()
-    {
-        LandedDamage damage = Landed(shield: 6, hp: 0);
-
-        Assert.Equal("[color=#7CB5D1]-6 shd[/color]", DamageBreakdown.Markup(damage));
-        Assert.Equal("6 shd", DamageBreakdown.Plain(damage));
-    }
+    public void AHitTheShieldTakesWholeShowsOnlyTheShield() =>
+        Assert.Equal("[color=#7CB5D1]-6 shd[/color]", DamageBreakdown.Markup(Landed(shield: 6, hp: 0)));
 
     [Fact]
     public void AHitOnHpAloneShowsOnlyTheHp()
@@ -34,13 +29,14 @@ public sealed class DamageBreakdownTests
     }
 
     [Fact]
-    public void AHitThatLandsNothingShowsNoHpLost()
-    {
-        LandedDamage damage = Landed(shield: 0, hp: 0);
+    public void AHitThatLandsNothingShowsNoHpLost() =>
+        Assert.Equal("[color=#C85360]-0 HP[/color]", DamageBreakdown.Markup(Landed(shield: 0, hp: 0)));
 
-        Assert.Equal("[color=#C85360]-0 HP[/color]", DamageBreakdown.Markup(damage));
-        Assert.Equal("0 HP", DamageBreakdown.Plain(damage));
-    }
+    [Theory]
+    [InlineData(6)]
+    [InlineData(0)]
+    public void OnlyAHitThatCostHpIsPutInPlainWords(int shield) =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => DamageBreakdown.Plain(Landed(shield, hp: 0)));
 
     private static LandedDamage Landed(int shield, int hp) =>
         new(shield + hp, shield, hp, DamageType.Kinetic, IsAbilityDamage: false);

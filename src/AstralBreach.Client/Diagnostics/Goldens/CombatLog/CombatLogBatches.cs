@@ -5,8 +5,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.CombatLog;
 
 /// <summary>
 /// Batches of synthesized events for each way the log words an event that the seeded battles never bring, logged
-/// as Vaelis's overrun opens, so her unit, named Commander Vaelis, is among the units the log knows and no killing
-/// blow is logged yet.
+/// as Vaelis's overrun opens, so her unit, the commander, is among the units the log knows and no killing blow is
+/// logged yet.
 /// </summary>
 internal sealed class CombatLogBatches
 {
@@ -14,7 +14,8 @@ internal sealed class CombatLogBatches
     private const int Tick = 400;
     private const int Burst = 13;
 
-    // Units the batches bring in themselves, numbered past every unit a seeded battle deploys.
+    // Units the batches bring in themselves, numbered past every unit a seeded battle deploys. The decoy is an ally
+    // whose name says commander though it is none, since the log knows a commander by its class alone.
     private static readonly UnitId Bulwark = new(41);
     private static readonly UnitId Assassin = new(42);
     private static readonly UnitId Hound = new(43);

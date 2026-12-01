@@ -43,7 +43,7 @@ internal static class TestBattle
         new CardInstanceId(1),
         new CardDefId("card_test"),
         IsFractured: false,
-        new CardProfileSnapshot("Test Card", "A test card.", CardRarity.Common, new CardTargeting(cardType, targetRule, DeployUnitDefId: null, CarriesAugment: false, SacrificesTarget: false)),
+        new CardProfileSnapshot("Test Card", "A test card.", CardRarity.Common, IsHero: false, new CardTargeting(cardType, targetRule, DeployUnitDefId: null, CarriesAugment: false, SacrificesTarget: false)),
         new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), StarCost: 0, HasEnoughEnergy: true, HasEnoughStars: true),
         new CardPayloadSnapshot(DeployUnitDefId: null, IsLegendaryHero: false, IsReforming: false, AugmentSlotCategory: null, StarsGranted: 0),
         new CardLoadoutSnapshot(UpgradeLevel: 0, EnchantmentId: null, EnchantmentName: null, EquippedItemIds: []));

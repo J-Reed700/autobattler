@@ -4,13 +4,12 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI.CombatLog;
 
 /// <summary>
-/// The log's restrained BBCode colors, each written as the hex of the AstralPalette color it shows: muted
+/// The log's restrained BBCode colors, each written as the hex of the AstralPalette color it shows: dim
 /// timestamps, crisp off-white actor names, and semantic accents for damage, crits, shields and kills.
 /// </summary>
 internal static class CombatLogInk
 {
     public static readonly string Dim = Hex(AstralPalette.TextDim);
-    public static readonly string Muted = Hex(AstralPalette.TextMuted);
     public static readonly string Secondary = Hex(AstralPalette.TextSecondary);
     public static readonly string Actor = Hex(AstralPalette.TextPrimary);
     public static readonly string Brass = Hex(AstralPalette.AccentBrass);

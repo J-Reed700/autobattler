@@ -36,10 +36,6 @@ public sealed class CombatLogMarkupTests
         Assert.Equal("[color=#D2A65A]── BATTLE ENGAGED · WAVE 2/5 ──[/color]", CombatLogMarkup.BattleEngaged(2, 5));
 
     [Fact]
-    public void WritesANoteFromTheGameMutedAndEscaped() =>
-        Assert.Equal("[color=#8B97AA]· Relic [lb]x] armed[/color]", CombatLogMarkup.SystemNote("Relic [x] armed"));
-
-    [Fact]
     public void SaysWhenTheCommanderHasNoLines() =>
         Assert.Equal("[color=#636E80]No Commander-focus telemetry recorded yet.[/color]", CombatLogMarkup.NothingForTheCommander);
 }

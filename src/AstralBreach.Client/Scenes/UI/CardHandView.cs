@@ -70,8 +70,6 @@ public partial class CardHandView : Control
         widget.CardSelected += OnCardWidgetSelected;
         widget.CardHoverChanged += OnCardWidgetHoverChanged;
         AddChild(widget);
-
-        // The slot takes over the widget's motion only once the widget is in the tree: becoming ready switches its processing on.
         _slotsById[cardId] = new HandFanSlot(cardId, widget, _layout.SpawnPoint(Size));
     }
 
