@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
@@ -116,6 +117,129 @@ public sealed class ContentTextPromiseTests
                 .Select(card => (card.Id.Value, card.Description, _content.Augments[card.AugmentDefId!.Value].BonusHaste)))
             .Concat(_content.Items.Values.Select(item => (item.Id.Value, item.Description, item.BonusHaste)))
             .Concat(_content.Enchantments.Values.Select(enchantment => (enchantment.Id.Value, enchantment.Description, enchantment.BonusHaste)));
+
+    /// <summary>
+    /// A unit's tier summary states what promotion gives it: the Veteran text, written into its data or defaulted by the
+    /// rule, names exactly the gains tier 2 adds beyond the flat promotion bonus.
+    /// </summary>
+    [Fact]
+    public void EveryVeteranSummaryStatesWhatTierTwoGives()
+    {
+        Assert.All(_content.Units.Values, definition =>
+        {
+            string expected = "★★ Veteran: " + GainsText(VeteranGains(definition));
+
+            Assert.Equal(expected, PromotedUnit(definition with { Tier2BonusSummary = null }, 2).UnlockedTierSummary);
+            Assert.True(
+                definition.Tier2BonusSummary is null || definition.Tier2BonusSummary == expected,
+                $"{definition.Id.Value} ({definition.MovementArchetype}) says \"{definition.Tier2BonusSummary}\" but tier 2 gives: {expected}");
+        });
+    }
+
+    /// <summary>
+    /// The Apex text, written into data or defaulted by the rule, names exactly the ability multiplier and the stats
+    /// tier 3 adds, and claims no per-Pulse effect: Apex Surge shows under its own description.
+    /// </summary>
+    [Fact]
+    public void EveryApexSummaryStatesWhatTierThreeGives()
+    {
+        Assert.All(_content.Units.Values, definition =>
+        {
+            string expected = "★★★ Apex: " + GainsText(ApexGains(definition));
+            string defaulted = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 3).UnlockedTierSummary!;
+
+            Assert.EndsWith(expected, defaulted, StringComparison.Ordinal);
+            Assert.True(
+                definition.Tier3BonusSummary is null || definition.Tier3BonusSummary == expected,
+                $"{definition.Id.Value} says \"{definition.Tier3BonusSummary}\" but tier 3 gives: {expected}");
+        });
+    }
+
+    /// <summary>
+    /// Apex Surge: "At the start of each Clash Pulse, gain 18 Shield and grant 15 Mana to adjacent allies." Its text
+    /// states the figures its data grants; promotion fits it at tier 3.
+    /// </summary>
+    [Fact]
+    public void ApexSurgeStatesTheShieldAndManaItGrants()
+    {
+        TriggerDefinition surge = _content.GetAugment(new AugmentDefId("tier3_apex_surge"));
+        List<TargetedStep> steps = [.. surge.Effects.OfType<TargetedStep>()];
+        int shield = Assert.IsType<FluxScaledAmount>(Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantShieldAction>()).Amount).Base;
+        int mana = Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantManaAction>()).Mana;
+
+        Assert.Equal(
+            $"At the start of each Clash Pulse, gain {shield} Shield and grant {mana} Mana to adjacent allies.",
+            surge.Description);
+    }
+
+    /// <summary>What tier 2 adds to <paramref name="definition"/>'s unit beyond the flat promotion bonus.</summary>
+    private static List<string> VeteranGains(UnitDefinition definition)
+    {
+        UnitStats flat = definition.BaseStats.WithPromotionBonus();
+        Unit unit = PromotedUnit(definition with { Tier2BonusSummary = null }, 2);
+        return [.. StatGains(flat, unit.Stats), .. ThornsAndExecuteGains(unit)];
+    }
+
+    /// <summary>What tier 3 adds to <paramref name="definition"/>'s unit beyond the flat promotion bonus.</summary>
+    private static List<string> ApexGains(UnitDefinition definition)
+    {
+        Unit veteran = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 2);
+        Unit apex = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 3);
+        List<string> gains = [];
+        if (apex.ApexAbilityMultiplier > 1.0)
+        {
+            gains.Add(string.Create(CultureInfo.InvariantCulture, $"+{Math.Round((apex.ApexAbilityMultiplier - 1.0) * 100)}% Ability Power"));
+        }
+
+        return [.. gains, .. StatGains(veteran.Stats.WithPromotionBonus(), apex.Stats)];
+    }
+
+    private static Unit PromotedUnit(UnitDefinition definition, int tier)
+    {
+        var unit = new Unit(new UnitId(1), definition, Faction.Player);
+        while (unit.Tier < tier)
+        {
+            unit.Promote();
+        }
+
+        return unit;
+    }
+
+    /// <summary>The stat gains from <paramref name="flat"/> to <paramref name="actual"/>, each worded as the summaries word them.</summary>
+    private static IEnumerable<string> StatGains(UnitStats flat, UnitStats actual)
+    {
+        (string Name, double Gain, string Unit)[] deltas =
+        [
+            ("Max HP", actual.MaxHp - flat.MaxHp, ""),
+            ("Attack", actual.Attack - flat.Attack, ""),
+            ("Flux", actual.Flux - flat.Flux, ""),
+            ("Haste", actual.Haste - flat.Haste, ""),
+            ("Crit Chance", (actual.CritChance - flat.CritChance) * 100, "%"),
+            ("Armor", actual.Armor - flat.Armor, ""),
+            ("Leech", (actual.Leech - flat.Leech) * 100, "%"),
+            ("Range", actual.Range - flat.Range, "")
+        ];
+        return deltas
+            .Where(delta => Math.Abs(delta.Gain) > 1e-9)
+            .Select(delta => string.Create(CultureInfo.InvariantCulture, $"+{Math.Round(delta.Gain, 2):0.##}{delta.Unit} {delta.Name}"));
+    }
+
+    private static IEnumerable<string> ThornsAndExecuteGains(Unit unit)
+    {
+        if (unit.ThornsDamage > 0)
+        {
+            yield return $"+{unit.ThornsDamage} Thorns";
+        }
+
+        if (unit.ExecuteThresholdPercent > 0.0)
+        {
+            yield return string.Create(CultureInfo.InvariantCulture, $"+{Math.Round(unit.ExecuteThresholdPercent * 100)}% Execute Threshold");
+        }
+    }
+
+    /// <summary>The gains as a summary words them: one alone, or a list ending in "&amp;".</summary>
+    private static string GainsText(List<string> gains) =>
+        gains.Count <= 1 ? string.Concat(gains) : string.Join(", ", gains[..^1]) + " & " + gains[^1];
 
     private static string FluxScaledText(FluxScaledAmount amount) =>
         string.Create(CultureInfo.InvariantCulture, $"{amount.Base} (+{Math.Round(amount.FluxRatio * 100)}% Flux)");

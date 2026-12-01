@@ -32,7 +32,13 @@ internal readonly record struct UnitTierBonus(
     private const int ApexArmor = 2;
     private const double ApexAbilityMultiplier = 1.35;
     private const double TierFourAbilityMultiplier = 1.60;
-    private const int ApexManaPerPulse = 25;
+
+    /// <summary>
+    /// What the Apex stats give, in words. The Apex Surge trigger it unlocks is shown to the player under its own
+    /// description, so this text states only the multiplier and the stats.
+    /// </summary>
+    private static readonly string DefaultApexSummary =
+        $"★★★ Apex: +{Percent(ApexAbilityMultiplier - 1.0)}% Ability Power, +{Percent(ApexCritChance)}% Crit Chance & +{ApexArmor} Armor";
 
     /// <summary>The multiplier a unit of <paramref name="tier"/> applies to its ability damage and healing.</summary>
     public static double AbilityMultiplierAt(int tier) =>
@@ -92,7 +98,7 @@ internal readonly record struct UnitTierBonus(
     private static UnitTierBonus Apex(UnitDefinition definition, UnitTierBonus current)
     {
         string apexText = string.IsNullOrWhiteSpace(definition.Tier3BonusSummary)
-            ? $"★★★ Apex: +{Percent(ApexAbilityMultiplier - 1.0)}% Ability Power & +{ApexManaPerPulse} Mana/Pulse"
+            ? DefaultApexSummary
             : definition.Tier3BonusSummary;
 
         return current with
