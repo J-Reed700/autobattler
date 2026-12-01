@@ -52,7 +52,7 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyS
 MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildUiIfNeeded(0) | 119
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildMomentCalloutOverlay(0) | 56
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 57
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.EnsureUiBuilt(0) | 476
+MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.EnsureUiBuilt(0) | 474
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnCardClicked(1) | 55
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 59
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ProcessCombatJuiceAndSfx(2) | 253

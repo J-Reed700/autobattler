@@ -105,6 +105,8 @@ public sealed partial class BattleScreen : Control
 
     public string? LastKillingBlowSummary => _combatLogPanel.KillingBlowSummary;
     public IReadOnlyList<string> LastCommanderDamageEvents => _combatLogPanel.RecentCommanderEvents;
+    /// <summary>Builds the board: the board of play, or the battle golden's, which records what its overlay draws.</summary>
+    internal Func<HexBoard3DView> NewBoard { private get; init; } = () => new HexBoard3DView();
 
     public override void _Ready()
     {
@@ -596,11 +598,9 @@ public sealed partial class BattleScreen : Control
         _traitListBox.AddThemeConstantOverride("separation", 5);
         traitScroll.AddChild(_traitListBox);
 
-        _boardView = new HexBoard3DView
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill
-        };
+        _boardView = NewBoard();
+        _boardView.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        _boardView.SizeFlagsVertical = SizeFlags.ExpandFill;
         _boardView.HexClicked += OnHexClicked;
         _boardView.HexHovered += OnHexHovered;
         _boardView.UnitPickupChanged += OnUnitPickupChanged;
