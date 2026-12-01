@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Inspector;
 
 /// <summary>
 /// The inspector's scenario: built and cleared in its dock, then shown every unit and card, with a click on each kind
-/// of keyword badge, cleared again, and last, fresh inspectors given their owner's calls before they join the dock.
+/// of keyword badge, and cleared again.
 /// </summary>
 internal sealed class InspectorScenario
 {
@@ -24,7 +24,7 @@ internal sealed class InspectorScenario
         _catalog = catalog;
     }
 
-    public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(Built, Units, Cards, Cleared, Replaced);
+    public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(Built, Units, Cards, Cleared);
 
     private IEnumerable<GoldenCue> Built()
     {
@@ -82,36 +82,5 @@ internal sealed class InspectorScenario
         yield return GoldenCue.Checkpoint("cleared after a card");
         _dock.Inspector.Clear();
         yield return GoldenCue.Checkpoint("cleared again, unchanged");
-    }
-
-    // What a fresh inspector shows once it joins the dock, given its owner's calls before it does.
-    private IEnumerable<GoldenCue> Replaced()
-    {
-        InspectedUnit unit = _lastUnit!;
-        CardSnapshot card = _lastCard!;
-        _dock.Replace(fresh => fresh.ShowUnit(unit.Unit, unit.Definition));
-        yield return GoldenCue.Checkpoint("a fresh inspector shown a unit before it joined the dock");
-        _dock.Replace(fresh => fresh.ShowCard(card));
-        yield return GoldenCue.Checkpoint("a fresh inspector shown a card before it joined the dock");
-        _dock.Replace(fresh =>
-        {
-            fresh.ShowUnit(unit.Unit, unit.Definition);
-            fresh.ShowCard(card);
-        });
-        yield return GoldenCue.Checkpoint("a fresh inspector shown a unit, then a card, before it joined the dock");
-        _dock.Replace(fresh =>
-        {
-            fresh.ShowCard(card);
-            fresh.ShowUnit(unit.Unit, unit.Definition);
-        });
-        yield return GoldenCue.Checkpoint("a fresh inspector shown a card, then a unit, before it joined the dock");
-        _dock.Replace(fresh =>
-        {
-            fresh.ShowCard(card);
-            fresh.Clear();
-        });
-        yield return GoldenCue.Checkpoint("a fresh inspector shown a card, then cleared, before it joined the dock");
-        _dock.Replace(_ => { });
-        yield return GoldenCue.Checkpoint("a fresh inspector shown nothing before it joined the dock");
     }
 }

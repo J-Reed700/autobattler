@@ -18,8 +18,4 @@ public sealed class DossierTextTests
     [Fact]
     public void AGearTitleNamesTheItemAndItsRarity() =>
         Assert.Equal("Vampiric Fang · RARE", DossierText.Gear("Vampiric Fang", ItemRarity.Rare));
-
-    [Fact]
-    public void AnIdTitleDropsTheAugmentPrefixAndCapitalisesEachWord() =>
-        Assert.Equal("Rail Carbine", DossierText.IdAsTitle("aug_rail_carbine"));
 }

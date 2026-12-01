@@ -6,8 +6,8 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
 
 /// <summary>
 /// Units the dossier is shown for, built from the board's test unit: a railgunner champion at tier 1 named "Test Unit",
-/// with 20 of its 20 HP, 5 Attack, no Flux, Armor, shield, mana, statuses or traits, and carrying nothing. A test
-/// states what it changes from it.
+/// with 20 of its 20 HP, 5 Attack, no Flux, Armor, shield, mana, statuses or traits, a range of 1 and 1.0 Haste, all of
+/// which its tier gives it, and carrying nothing. A test states what it changes from it.
 /// </summary>
 internal static class DossierUnits
 {
@@ -17,9 +17,9 @@ internal static class DossierUnits
     /// <summary>An enemy's unit.</summary>
     public static UnitSnapshot Hostile => TestBattle.Unit(2, Faction.Enemy, new HexCoord(0, 1));
 
-    /// <summary><paramref name="unit"/> at <paramref name="tier"/>.</summary>
+    /// <summary><paramref name="unit"/> at <paramref name="tier"/>, with the summary every promotion unlocks.</summary>
     public static UnitSnapshot AtTier(this UnitSnapshot unit, int tier) =>
-        unit with { Loadout = unit.Loadout with { Tier = tier } };
+        unit with { Loadout = unit.Loadout with { Tier = tier, UnlockedTierSummary = tier >= 2 ? "★★ Veteran: +1 Range" : null } };
 
     /// <summary><paramref name="unit"/> as a legendary hero.</summary>
     public static UnitSnapshot AsLegendaryHero(this UnitSnapshot unit) =>
@@ -66,6 +66,14 @@ internal static class DossierUnits
     /// <summary><paramref name="unit"/> with <paramref name="attack"/> Attack, <paramref name="flux"/> Flux and <paramref name="armor"/> Armor.</summary>
     public static UnitSnapshot Striking(this UnitSnapshot unit, int attack, int flux, int armor) =>
         unit with { Stats = unit.Stats with { Attack = attack, Flux = flux, Armor = armor } };
+
+    /// <summary><paramref name="unit"/> striking from <paramref name="range"/> hexes away at <paramref name="haste"/> Haste.</summary>
+    public static UnitSnapshot Reaching(this UnitSnapshot unit, int range, double haste) =>
+        unit with { Stats = unit.Stats with { Strike = new UnitStrikeSnapshot(range, haste) } };
+
+    /// <summary><paramref name="unit"/>, whose tier gives it <paramref name="baseline"/>.</summary>
+    public static UnitSnapshot WithTierBaseline(this UnitSnapshot unit, UnitTierBaselineSnapshot baseline) =>
+        unit with { Loadout = unit.Loadout with { TierBaseline = baseline } };
 
     /// <summary><paramref name="unit"/> with the augments <paramref name="augmentIds"/> attached.</summary>
     public static UnitSnapshot Armed(this UnitSnapshot unit, params string[] augmentIds) =>

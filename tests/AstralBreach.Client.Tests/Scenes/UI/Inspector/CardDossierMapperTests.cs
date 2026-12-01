@@ -90,12 +90,24 @@ public sealed class CardDossierMapperTests
     public void ACardDeployingNoUnitHasNoTraits() => Assert.Empty(Map(Order).Traits);
 
     [Fact]
+    public void ACardDeployingAUnitTheCatalogLacksIsBrokenContent() =>
+        Assert.Throws<KeyNotFoundException>(() => Map(Unit.Deploying("lost_unit")));
+
+    [Fact]
     public void AnEnchantedCardShowsItsEnchantment() => Assert.Equal(
         new DossierSubCardModel("ENCHANT · VAMPIRIC CORE", "+4 Attack and +18% Leech.", AstralPalette.FluxViolet),
         Map(Order.EnchantedWith("ench_vampiric", "Vampiric Core")).Enchantment);
 
     [Fact]
     public void AnUnenchantedCardHasNoEnchantmentCard() => Assert.Null(Map(Order).Enchantment);
+
+    [Fact]
+    public void AnEnchantmentTheCatalogLacksIsBrokenContent() =>
+        Assert.Throws<KeyNotFoundException>(() => Map(Order.EnchantedWith("ench_lost", "Lost Core")));
+
+    [Fact]
+    public void AnEnchantmentNamedWithoutItsIdIsBrokenContent() => Assert.Throws<InvalidOperationException>(
+        () => Map(Order with { Loadout = Order.Loadout with { EnchantmentName = "Vampiric Core" } }));
 
     [Fact]
     public void TheCardsDescriptionAndGearAreShown()

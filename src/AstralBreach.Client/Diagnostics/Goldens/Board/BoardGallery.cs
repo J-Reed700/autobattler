@@ -14,6 +14,8 @@ internal sealed class BoardGallery
     private const int MaxMana = 40;
     private const double Mana = 20.0;
     private const int Attack = 10;
+    private const int Range = 1;
+    private const double Haste = 1.0;
 
     private readonly BattleSnapshot _battle;
     private readonly List<HexCoord> _open;
@@ -44,6 +46,11 @@ internal sealed class BoardGallery
             hex,
             new UnitProfileSnapshot(new UnitDefId(unit.DefId), unit.DefId, unit.Class, MovementArchetype.Vanguard, TargetingPriority.Nearest, unit.Traits, unit.IsHero),
             new UnitConditionSnapshot(CurrentHp, unit.Shield, Mana, IsFrozen: false, unit.Statuses, CanReposition: false),
-            new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0),
-            new UnitLoadoutSnapshot(unit.Tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: []));
+            new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range, Haste)),
+            new UnitLoadoutSnapshot(
+                unit.Tier,
+                UnlockedTierSummary: null,
+                new UnitTierBaselineSnapshot(Attack, Flux: Attack, Armor: 0, Range, Haste),
+                AttachedAugments: [],
+                EquippedItemIds: []));
 }

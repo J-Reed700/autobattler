@@ -9,8 +9,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Barks;
 
 /// <summary>
 /// The overlay's scenario: a commander's bark and a boss's taunt each watched frame by frame from ask to hide, the
-/// commander's cooldown, every bark of every commander and every boss's taunt, the speakers a taunt falls back on, a
-/// reset for the next battle, and last a fresh overlay asked for a bark before it joins the screen.
+/// commander's cooldown, every bark of every commander and every boss's taunt, the asks the overlay refuses, a reset
+/// for the next battle, and last a fresh overlay asked for a bark before it joins the screen.
 /// </summary>
 internal sealed class BarkScenario
 {
@@ -35,7 +35,7 @@ internal sealed class BarkScenario
     }
 
     public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(
-        Built, CommanderTiming, Cooldown, BossTiming, CommanderLines, BossLines, Speakers, Reset, Replaced);
+        Built, CommanderTiming, Cooldown, BossTiming, CommanderLines, BossLines, Speakers, Refusals, Reset, Replaced);
 
     private static IEnumerable<GoldenCue> Built()
     {
@@ -155,20 +155,25 @@ internal sealed class BarkScenario
     // Synthesized: BattleScreen always names a boss by its definition's name, and content ids are lower case.
     private IEnumerable<GoldenCue> Speakers()
     {
-        Taunt(new UnitDefId("boss_eclipse_archon"), null, 0.0f);
-        yield return GoldenCue.Checkpoint("synthesized: a taunt with no name given: its speaker made from the id");
-        Taunt(_sovereign.Id, "   ", 0.0f);
-        yield return GoldenCue.Checkpoint("synthesized: a taunt with a blank name: its speaker made from the id");
         Taunt(new UnitDefId("boss_void_harvester"), "  Void Harvester  ", 0.0f);
         yield return GoldenCue.Checkpoint("synthesized: a taunt with a padded name: trimmed");
-        Taunt(new UnitDefId("COMMANDER_STAND_IN"), null, 0.0f);
-        yield return GoldenCue.Checkpoint("synthesized: a taunt with no name, its id prefixed in upper case: the prefix dropped");
-        Taunt(new UnitDefId("commander_"), null, 0.0f);
-        yield return GoldenCue.Checkpoint("synthesized: a taunt with no name, its id only the commander prefix");
         Taunt(new UnitDefId("BOSS_APEX_LEVIATHAN"), "Apex Leviathan", 0.0f);
         yield return GoldenCue.Checkpoint("synthesized: a taunt for a boss id in upper case: its lines found");
         Ask(new UnitDefId("Commander_Vaelis"), _vaelis.FactionTag, BarkTrigger.Victory);
         yield return GoldenCue.Checkpoint("synthesized: a forced bark for a commander id in mixed case: its lines found");
+    }
+
+    // Synthesized: BattleScreen names every boss and passes every commander's faction, so these are broken content.
+    private IEnumerable<GoldenCue> Refusals()
+    {
+        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.ShowBossEntranceTaunt(_sovereign.Id, "   ", 0.0f));
+        yield return GoldenCue.Checkpoint("synthesized: a taunt with a blank name: refused");
+        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.TryTriggerCommanderBark(_vaelis.UnitDefId, " ", BarkTrigger.Victory, force: true));
+        yield return GoldenCue.Checkpoint("synthesized: a forced bark with a blank faction tag: refused");
+        _watch.Refused<KeyNotFoundException>(
+            _stage.Overlay,
+            overlay => overlay.TryTriggerCommanderBark(new UnitDefId("commander_unknown"), _vaelis.FactionTag, BarkTrigger.BattleStart, force: true));
+        yield return GoldenCue.Checkpoint("synthesized: a forced bark for a commander the overlay has no lines for: refused");
     }
 
     private IEnumerable<GoldenCue> Reset()
@@ -179,10 +184,8 @@ internal sealed class BarkScenario
         yield return GoldenCue.Checkpoint("both barks holding");
         _stage.Overlay.ResetForBattle();
         yield return GoldenCue.Checkpoint("reset for the next battle: both slots hidden");
-        Ask(new UnitDefId("commander_unknown"), _vaelis.FactionTag, BarkTrigger.BattleStart);
-        yield return GoldenCue.Checkpoint("synthesized: a forced bark for a commander the overlay has no lines for: none");
         Ask(_vaelis, BarkTrigger.BigHit, force: false);
-        yield return GoldenCue.Checkpoint("a big hit after the reset and the unknown commander's ask: no cooldown, Vaelis barks");
+        yield return GoldenCue.Checkpoint("a big hit after the reset: no cooldown, Vaelis barks");
         Taunt(_sovereign.Id, _sovereign.Name, 0.45f);
         yield return GoldenCue.Wait(10);
         _stage.Overlay.ResetForBattle();
@@ -205,12 +208,12 @@ internal sealed class BarkScenario
         _stage.Overlay,
         overlay => overlay.TryTriggerCommanderBark(commander.UnitDefId, commander.FactionTag, trigger, force));
 
-    // A forced ask for a commander id no content defines.
+    // A forced ask for the commander with the id <commanderId>.
     private void Ask(UnitDefId commanderId, string factionTag, BarkTrigger trigger) => _watch.Call(
         _stage.Overlay,
         overlay => overlay.TryTriggerCommanderBark(commanderId, factionTag, trigger, force: true));
 
-    private void Taunt(UnitDefId bossId, string? name, float delaySeconds) => _watch.Call(
+    private void Taunt(UnitDefId bossId, string name, float delaySeconds) => _watch.Call(
         _stage.Overlay,
         overlay => overlay.ShowBossEntranceTaunt(bossId, name, delaySeconds));
 }

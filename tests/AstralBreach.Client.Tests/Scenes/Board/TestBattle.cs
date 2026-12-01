@@ -20,15 +20,23 @@ internal static class TestBattle
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
         new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBossEncounter: false, SectorModifier.None, 0, 0, Doctrine: null));
 
-    /// <summary>A railgunner champion of <paramref name="faction"/> on <paramref name="position"/>, unhurt, with no statuses and settled in.</summary>
+    /// <summary>
+    /// A railgunner champion of <paramref name="faction"/> on <paramref name="position"/>, unhurt, with no statuses and
+    /// settled in, at the stats its tier gives it.
+    /// </summary>
     public static UnitSnapshot Unit(int id, Faction faction, HexCoord position) => new(
         new UnitId(id),
         faction,
         position,
         new UnitProfileSnapshot(new UnitDefId("railgunner"), "Test Unit", UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: [], IsLegendaryHero: false),
         new UnitConditionSnapshot(CurrentHp: 20, Shield: 0, Mana: 0.0, IsFrozen: false, new Dictionary<StatusType, int>(), CanReposition: false),
-        new UnitStatsSnapshot(MaxHp: 20, MaxMana: 0, Attack: 5, Flux: 0, Armor: 0, ThornsDamage: 0),
-        new UnitLoadoutSnapshot(Tier: 1, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: []));
+        new UnitStatsSnapshot(MaxHp: 20, MaxMana: 0, Attack: 5, Flux: 0, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range: 1, Haste: 1.0)),
+        new UnitLoadoutSnapshot(
+            Tier: 1,
+            UnlockedTierSummary: null,
+            new UnitTierBaselineSnapshot(Attack: 5, Flux: 0, Armor: 0, Range: 1, Haste: 1.0),
+            AttachedAugments: [],
+            EquippedItemIds: []));
 
     /// <summary><paramref name="unit"/> as a unit of <paramref name="unitClass"/>.</summary>
     public static UnitSnapshot AsClass(this UnitSnapshot unit, UnitClass unitClass) =>
