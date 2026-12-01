@@ -52,10 +52,11 @@ public sealed class PulseStartTests
         UnitDefinition commander = new UnitDefinitionBuilder()
             .Named(BattleBuilder.CommanderId, "Net Commander")
             .OfClass(UnitClass.Commander)
-            .Build() with { Traits = [UnitTrait.Forge] };
+            .WithTraits(UnitTrait.Forge)
+            .Build();
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(commander)
-            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").Build() with { Traits = [UnitTrait.Forge] })
+            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .Build();
         Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
         int stars = battle.Stars;

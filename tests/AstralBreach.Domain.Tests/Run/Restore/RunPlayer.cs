@@ -94,7 +94,7 @@ internal sealed class RunPlayer
             return [node];
         }
 
-        if (node.Floor < target.Floor && !deadEnds.Contains(node.Id))
+        if (node.Placement.Floor < target.Placement.Floor && !deadEnds.Contains(node.Id))
         {
             foreach (MapNodeId nextId in node.NextNodeIds)
             {

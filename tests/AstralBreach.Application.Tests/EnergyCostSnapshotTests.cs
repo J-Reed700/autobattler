@@ -14,7 +14,8 @@ public sealed class EnergyCostSnapshotTests
     [InlineData(2, true, 0, 1, false)]
     public void ACostIsBelowThePrintedCostOnlyWhenItsNumberIs(int printed, bool isXCost, int effectiveCost, int xBonus, bool expected)
     {
-        var card = new CardDefinition(new CardDefId("card_test"), "Test Card", "A test card.", CardType.Order, printed, CardTargetRule.None, IsXCost: isXCost, FactionTag: FactionTags.Neutral);
+        var card = new CardDefinition(new CardDefId("card_test"), "Test Card", "A test card.", FactionTags.Neutral, new CardCost(printed, IsXCost: isXCost),
+            new CardPlay(CardType.Order, CardTargetRule.None));
 
         Assert.Equal(expected, new EnergyCostSnapshot(effectiveCost, isXCost, xBonus).IsBelowPrintedCost(card));
     }

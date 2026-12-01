@@ -457,7 +457,7 @@ public sealed partial class ForgeCampView : Control
 
     private PanelContainer BuildUpgradeCardTile(RunCardSnapshot card, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
         Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
         int runCardId = card.RunCardId;
 
@@ -504,7 +504,7 @@ public sealed partial class ForgeCampView : Control
         topRow.AddChild(spacer);
 
         topRow.AddChild(AstralUiKit.CreateBadge(
-            card.Definition.CardType.ToString().ToUpperInvariant(),
+            card.Definition.Play.CardType.ToString().ToUpperInvariant(),
             typeColor,
             9));
 
@@ -620,7 +620,7 @@ public sealed partial class ForgeCampView : Control
         _enchantmentSelectBtns.Clear();
 
         List<RunCardSnapshot> eligible = snapshot.Inventory.Deck
-            .Where(c => c.Definition.CardType is CardType.Unit or CardType.Banner)
+            .Where(c => c.Definition.Play.CardType is CardType.Unit or CardType.Banner)
             .ToList();
 
         if (eligible.Count == 0)
@@ -649,7 +649,7 @@ public sealed partial class ForgeCampView : Control
 
     private PanelContainer BuildEnchantCardRow(RunCardSnapshot card, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
         var panel = new PanelContainer { CustomMinimumSize = new Vector2(0f, 76f) };
         int cardId = card.RunCardId;
 
@@ -683,7 +683,7 @@ public sealed partial class ForgeCampView : Control
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, AstralPalette.TextPrimary, bold: true);
         hdrRow.AddChild(nameLbl);
 
-        hdrRow.AddChild(AstralUiKit.CreateBadge(card.Definition.CardType.ToString().ToUpperInvariant(), typeColor, 9));
+        hdrRow.AddChild(AstralUiKit.CreateBadge(card.Definition.Play.CardType.ToString().ToUpperInvariant(), typeColor, 9));
 
         if (!string.IsNullOrEmpty(card.Enchantment?.Name))
         {
@@ -833,10 +833,10 @@ public sealed partial class ForgeCampView : Control
         bool expandHorizontal)
     {
         CardDefinition? def = catalog.Cards.TryGetValue(cardDefId, out CardDefinition? found) ? found : null;
-        CardType cardType = def?.CardType ?? CardType.Order;
+        CardType cardType = def?.Play.CardType ?? CardType.Order;
         Texture2D? tex = CardArtResolver.ResolveCardArtwork(
             cardType,
-            def?.DeployUnitDefId,
+            def?.Play.DeployUnitDefId,
             null,
             def?.Name,
             def?.Description);

@@ -20,7 +20,7 @@ public sealed class UnitAuditRunnerTests
         UnitAuditEntry[] entries =
         [
             .. ShippedCatalog.Instance.Cards.Values
-                .Where(c => c.CardType == CardType.Unit && c.DeployUnitDefId.HasValue)
+                .Where(c => c.Play.CardType == CardType.Unit && c.Play.DeployUnitDefId.HasValue)
                 .Take(2)
                 .Select(card => new UnitAuditEntry(card, RealBattle.Vaelis, draftPool))
         ];
@@ -35,7 +35,7 @@ public sealed class UnitAuditRunnerTests
 
         // The commander is on the opening board of every battle, once, whichever entry and encounter the battle belongs to.
         Assert.Equal(entries.Length * gauntlet.Length * Trials, ledger.Find(RealBattle.Vaelis.UnitDefId)!.Deployments);
-        foreach (UnitDefId unit in entries.Select(e => e.Card.DeployUnitDefId!.Value).Append(RealBattle.Vaelis.UnitDefId))
+        foreach (UnitDefId unit in entries.Select(e => e.Card.Play.DeployUnitDefId!.Value).Append(RealBattle.Vaelis.UnitDefId))
         {
             Assert.Equal(expected.Find(unit)!.Deployments, ledger.Find(unit)!.Deployments);
             Assert.Equal(expected.Find(unit)!.TotalDamageDealt, ledger.Find(unit)!.TotalDamageDealt);

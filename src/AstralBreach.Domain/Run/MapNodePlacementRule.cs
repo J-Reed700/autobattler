@@ -30,35 +30,35 @@ public sealed class MapNodePlacementRule : IActMapRule
 
     private void ValidatePlace(MapNode node, List<ActMapRuleViolation> violations)
     {
-        if (node.Floor is < 0 or >= ActMapLayout.TotalFloors)
+        if (node.Placement.Floor is < 0 or >= ActMapLayout.TotalFloors)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is on floor {node.Floor}; an Act's floors are 0 to {ActMapLayout.TotalFloors - 1}."));
+                $"Node {node.Id} is on floor {node.Placement.Floor}; an Act's floors are 0 to {ActMapLayout.TotalFloors - 1}."));
         }
 
-        if (node.Lane is < 0 or >= ActMapLayout.LanesPerFloor)
+        if (node.Placement.Lane is < 0 or >= ActMapLayout.LanesPerFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} is in lane {node.Lane}; a floor's lanes are 0 to {ActMapLayout.LanesPerFloor - 1}."));
+                $"Node {node.Id} is in lane {node.Placement.Lane}; a floor's lanes are 0 to {ActMapLayout.LanesPerFloor - 1}."));
         }
     }
 
     private void ValidateStray(MapNode node, List<ActMapRuleViolation> violations)
     {
-        if (Math.Abs(node.JitterX) > MapNodeJitter.MaxX)
+        if (Math.Abs(node.Placement.JitterX) > MapNodeJitter.MaxX)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} strays {node.JitterX} from its lane; a node strays at most {MapNodeJitter.MaxX}."));
+                $"Node {node.Id} strays {node.Placement.JitterX} from its lane; a node strays at most {MapNodeJitter.MaxX}."));
         }
 
-        if (Math.Abs(node.JitterY) > MapNodeJitter.MaxY)
+        if (Math.Abs(node.Placement.JitterY) > MapNodeJitter.MaxY)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {node.Id} strays {node.JitterY} from its floor; a node strays at most {MapNodeJitter.MaxY}."));
+                $"Node {node.Id} strays {node.Placement.JitterY} from its floor; a node strays at most {MapNodeJitter.MaxY}."));
         }
     }
 }

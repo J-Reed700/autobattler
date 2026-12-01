@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Infrastructure.Catalogs;
@@ -17,14 +18,18 @@ internal static class EnchantmentMapper
         Id: new EnchantmentDefId(enchantment.Id),
         Name: fields.StatedText(nameof(enchantment.Name), enchantment.Name),
         Description: fields.StatedText(nameof(enchantment.Description), enchantment.Description),
-        BonusMaxHp: enchantment.BonusMaxHp,
-        BonusAttack: enchantment.BonusAttack,
-        BonusFlux: enchantment.BonusFlux,
-        BonusArmor: enchantment.BonusArmor,
-        BonusHaste: enchantment.BonusHaste,
-        BonusLeech: enchantment.BonusLeech,
-        StartingShield: enchantment.StartingShield,
-        GrantedAugmentId: fields.OptionalId(nameof(enchantment.GrantedAugmentId), enchantment.GrantedAugmentId, id => new AugmentDefId(id)));
+        StatBonuses: new StatModifier
+        {
+            MaxHp = enchantment.BonusMaxHp,
+            Attack = enchantment.BonusAttack,
+            Flux = enchantment.BonusFlux,
+            Armor = enchantment.BonusArmor,
+            Haste = enchantment.BonusHaste,
+            Leech = enchantment.BonusLeech
+        },
+        Opening: new LoadoutOpening(
+            StartingShield: enchantment.StartingShield,
+            GrantedAugmentId: fields.OptionalId(nameof(enchantment.GrantedAugmentId), enchantment.GrantedAugmentId, id => new AugmentDefId(id))));
 
     private sealed class EnchantmentDto : ContentEntry
     {

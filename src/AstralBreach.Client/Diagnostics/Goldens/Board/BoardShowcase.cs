@@ -93,14 +93,16 @@ internal sealed class BoardShowcase
     private void Add(string defId, Faction faction, int tier, UnitConditionSnapshot condition, Func<HexCoord, bool> where)
     {
         UnitDefinition definition = _catalog.Units[new UnitDefId(defId)];
+        UnitProfile profile = definition.Profile;
+        UnitStats stats = definition.BaseStats;
         HexCoord position = BoardHexes.First($"open hex for {defId}", hex => where(hex) && _units.All(u => u.Position != hex));
         _units.Add(new UnitSnapshot(
             new UnitId(_nextId++),
             faction,
             position,
-            new UnitProfileSnapshot(definition.Id, definition.Name, definition.UnitClass, definition.MovementArchetype, definition.TargetingPriority, definition.Traits, definition.IsLegendaryHero),
+            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, profile.MovementArchetype, profile.TargetingPriority, profile.Traits, profile.IsLegendaryHero),
             condition,
-            new UnitStatsSnapshot(definition.BaseStats.MaxHp, definition.BaseStats.MaxMana, definition.BaseStats.Attack, definition.BaseStats.Flux, definition.BaseStats.Armor, ThornsDamage: 0),
+            new UnitStatsSnapshot(stats.MaxHp, stats.Mana.Max, stats.Offense.Attack, stats.Offense.Flux, stats.Armor, ThornsDamage: 0),
             new UnitLoadoutSnapshot(tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: [])));
     }
 }

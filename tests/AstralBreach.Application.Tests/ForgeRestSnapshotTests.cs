@@ -23,8 +23,8 @@ public sealed class ForgeRestSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
-            Phase = RunPhase.ForgeCamp,
-            CurrentHp = Math.Max(1, m.MaxHp - missingHp)
+            Position = m.Position with { Phase = RunPhase.ForgeCamp },
+            Resources = m.Resources with { CurrentHp = Math.Max(1, m.Resources.MaxHp - missingHp) },
         });
         RunSession forge = Resume();
         RunCommanderSnapshot before = forge.GetSnapshot().Commander;

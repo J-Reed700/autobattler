@@ -4,6 +4,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -199,24 +200,20 @@ public partial class UnitInspectorPanel : PanelContainer
         }
 
         // Tabular IBM Plex Mono Stat Grid inside recessed AstralUiKit.MakeInsetTrayStyle() cells
-        // Uses live ATK, FLX, ARM from UnitSnapshot so Armament/Forge/Kinetic buffs show immediately.
+        // Uses live ATK, FLX, ARM from UnitSnapshot so Armament/Forge/Kinetic buffs show immediately; RNG and HST
+        // are the tier's stats with each attached armament's bonuses added, as the battle adds them.
         UnitStats baselineStats = ComputeTierStats(def.BaseStats, unit.Loadout.Tier);
         int liveAtk = unit.Stats.Attack;
         int liveFlx = unit.Stats.Flux;
         int liveArm = unit.Stats.Armor;
-        int liveRng = baselineStats.Range;
-        double liveHst = baselineStats.Haste;
-        if (_catalog is not null && unit.Loadout.AttachedAugments.Count > 0)
+        UnitStats armed = baselineStats;
+        if (_catalog is not null)
         {
-            for (int i = 0; i < unit.Loadout.AttachedAugments.Count; i++)
+            foreach (AugmentDefId augmentId in unit.Loadout.AttachedAugments)
             {
-                if (_catalog.Augments.TryGetValue(unit.Loadout.AttachedAugments[i], out TriggerDefinition? aug))
+                if (_catalog.Augments.TryGetValue(augmentId, out TriggerDefinition? aug))
                 {
-                    liveRng = Math.Max(0, liveRng + aug.BonusRange);
-                    if (liveHst > 0.0 && Math.Abs(aug.BonusHaste) > 1e-6)
-                    {
-                        liveHst = Math.Round(Math.Max(0.1, liveHst + aug.BonusHaste), 3);
-                    }
+                    armed = armed.With(aug.Attachment.StatBonuses);
                 }
             }
         }
@@ -236,42 +233,42 @@ public partial class UnitInspectorPanel : PanelContainer
         statsGrid.AddChild(MakeStatCell(
             "ATK",
             liveAtk.ToString(CultureInfo.InvariantCulture),
-            liveAtk > baselineStats.Attack ? AstralPalette.ForgeMoltenGold : AstralPalette.TextPrimary));
+            liveAtk > baselineStats.Offense.Attack ? AstralPalette.ForgeMoltenGold : AstralPalette.TextPrimary));
         statsGrid.AddChild(MakeStatCell(
             "FLX",
             liveFlx.ToString(CultureInfo.InvariantCulture),
-            liveFlx > baselineStats.Flux ? AstralPalette.EclipseViolet : AstralPalette.FluxViolet));
+            liveFlx > baselineStats.Offense.Flux ? AstralPalette.EclipseViolet : AstralPalette.FluxViolet));
         statsGrid.AddChild(MakeStatCell(
             "ARM",
             liveArm.ToString(CultureInfo.InvariantCulture),
             liveArm > baselineStats.Armor ? AstralPalette.ArmamentArmor : AstralPalette.AccentBrass));
         statsGrid.AddChild(MakeStatCell(
             "RNG",
-            liveRng.ToString(CultureInfo.InvariantCulture),
-            liveRng > baselineStats.Range ? AstralPalette.ForgeMoltenGold : AstralPalette.TextPrimary));
+            armed.Range.ToString(CultureInfo.InvariantCulture),
+            armed.Range > baselineStats.Range ? AstralPalette.ForgeMoltenGold : AstralPalette.TextPrimary));
         statsGrid.AddChild(MakeStatCell(
             "HST",
-            liveHst.ToString("0.0#", CultureInfo.InvariantCulture),
-            liveHst > baselineStats.Haste + 1e-6 ? AstralPalette.ForgeMoltenGold : AstralPalette.PlayerAccent));
+            armed.Offense.Haste.ToString("0.0#", CultureInfo.InvariantCulture),
+            armed.Offense.Haste > baselineStats.Offense.Haste + 1e-6 ? AstralPalette.ForgeMoltenGold : AstralPalette.PlayerAccent));
 
         // Unit Ascension Status (Tier 2+ unlocked bonus or next Tier preview)
-        AddAscensionSection(unit, def);
+        AddAscensionSection(unit, def.Promotion);
 
         // Active Ability
-        if (def.ActiveAbility is not null)
+        if (def.Kit.ActiveAbility is not null)
         {
             _contentBox.AddChild(MakeSubCard(
-                $"ACTIVE · {def.ActiveAbility.Name}",
-                def.ActiveAbility.Description,
+                $"ACTIVE · {def.Kit.ActiveAbility.Name}",
+                def.Kit.ActiveAbility.Description,
                 AstralPalette.ManaBlue));
         }
 
         // Innate Triggers
-        if (def.InnateTriggers is { Count: > 0 })
+        if (def.Kit.InnateTriggers is { Count: > 0 })
         {
-            for (int i = 0; i < def.InnateTriggers.Count; i++)
+            for (int i = 0; i < def.Kit.InnateTriggers.Count; i++)
             {
-                TriggerDefinition trig = def.InnateTriggers[i];
+                TriggerDefinition trig = def.Kit.InnateTriggers[i];
                 _contentBox.AddChild(MakeSubCard(
                     $"INNATE · {trig.Name}",
                     trig.Description,
@@ -314,11 +311,11 @@ public partial class UnitInspectorPanel : PanelContainer
                 AugmentDefId augId = unit.Loadout.AttachedAugments[i];
                 if (_catalog is not null && _catalog.Augments.TryGetValue(augId, out TriggerDefinition? augDef))
                 {
-                    string slotCategory = string.IsNullOrWhiteSpace(augDef.SlotCategory)
+                    string slotCategory = string.IsNullOrWhiteSpace(augDef.Attachment.SlotCategory)
                         ? "AUGMENT"
-                        : augDef.SlotCategory.Trim().ToUpperInvariant();
-                    Color slotColor = AstralPalette.ForArmamentCategory(augDef.SlotCategory);
-                    string? statBonuses = FormatTriggerStatBonuses(augDef);
+                        : augDef.Attachment.SlotCategory.Trim().ToUpperInvariant();
+                    Color slotColor = AstralPalette.ForArmamentCategory(augDef.Attachment.SlotCategory);
+                    string? statBonuses = FormatAttachmentBonuses(augDef.Attachment);
                     _contentBox.AddChild(MakeArmamentSubCard(slotCategory, augDef.Name, statBonuses, augDef.Description, slotColor));
                 }
                 else
@@ -493,9 +490,9 @@ public partial class UnitInspectorPanel : PanelContainer
         if (card.Payload.DeployUnitDefId.HasValue &&
             _catalog is not null &&
             _catalog.Units.TryGetValue(card.Payload.DeployUnitDefId.Value, out UnitDefinition? uDef) &&
-            uDef.Traits is { Count: > 0 })
+            uDef.Profile.Traits is { Count: > 0 })
         {
-            AddTraitBadges(uDef.Traits);
+            AddTraitBadges(uDef.Profile.Traits);
         }
 
         if (!string.IsNullOrWhiteSpace(card.Loadout.EnchantmentName))
@@ -819,7 +816,7 @@ public partial class UnitInspectorPanel : PanelContainer
         return btn;
     }
 
-    private void AddAscensionSection(UnitSnapshot unit, UnitDefinition def)
+    private void AddAscensionSection(UnitSnapshot unit, UnitPromotionPath promotion)
     {
         if (_contentBox is null)
         {
@@ -830,23 +827,23 @@ public partial class UnitInspectorPanel : PanelContainer
         {
             string? unlocked = !string.IsNullOrWhiteSpace(unit.Loadout.UnlockedTierSummary)
                 ? unit.Loadout.UnlockedTierSummary
-                : unit.Loadout.Tier >= 3 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
-                    ? def.Tier3BonusSummary
-                    : def.Tier2BonusSummary;
+                : unit.Loadout.Tier >= 3 && !string.IsNullOrWhiteSpace(promotion.Tier3BonusSummary)
+                    ? promotion.Tier3BonusSummary
+                    : promotion.Tier2BonusSummary;
 
             string title = unit.Loadout.Tier >= 3 ? "★★★ APEX ASCENSION" : "★★ VETERAN ASCENSION";
             Color accent = unit.Loadout.Tier >= 3 ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
 
             if (!string.IsNullOrWhiteSpace(unlocked))
             {
-                string body = unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary)
-                    ? $"{unlocked}\nNext (★★★ Apex): {def.Tier3BonusSummary}"
+                string body = unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(promotion.Tier3BonusSummary)
+                    ? $"{unlocked}\nNext (★★★ Apex): {promotion.Tier3BonusSummary}"
                     : unlocked;
                 _contentBox.AddChild(MakeSubCard(title, body, accent));
             }
-            else if (unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(def.Tier3BonusSummary))
+            else if (unit.Loadout.Tier == 2 && !string.IsNullOrWhiteSpace(promotion.Tier3BonusSummary))
             {
-                _contentBox.AddChild(MakeSubCard("NEXT ASCENSION · ★★★ APEX", def.Tier3BonusSummary, AstralPalette.TierApexGold));
+                _contentBox.AddChild(MakeSubCard("NEXT ASCENSION · ★★★ APEX", promotion.Tier3BonusSummary, AstralPalette.TierApexGold));
             }
 
             return;
@@ -854,13 +851,13 @@ public partial class UnitInspectorPanel : PanelContainer
 
         // Tier 1 unit: show next Tier Ascension preview if defined on the unit
         List<string> previewLines = [];
-        if (!string.IsNullOrWhiteSpace(def.Tier2BonusSummary))
+        if (!string.IsNullOrWhiteSpace(promotion.Tier2BonusSummary))
         {
-            previewLines.Add($"★★ Veteran: {def.Tier2BonusSummary}");
+            previewLines.Add($"★★ Veteran: {promotion.Tier2BonusSummary}");
         }
-        if (!string.IsNullOrWhiteSpace(def.Tier3BonusSummary))
+        if (!string.IsNullOrWhiteSpace(promotion.Tier3BonusSummary))
         {
-            previewLines.Add($"★★★ Apex: {def.Tier3BonusSummary}");
+            previewLines.Add($"★★★ Apex: {promotion.Tier3BonusSummary}");
         }
 
         if (previewLines.Count > 0)
@@ -936,50 +933,20 @@ public partial class UnitInspectorPanel : PanelContainer
         return panel;
     }
 
-    private static string? FormatTriggerStatBonuses(TriggerDefinition trigger)
+    private static string? FormatAttachmentBonuses(TriggerAttachment attachment)
     {
         List<string> parts = [];
-        if (trigger.BonusMaxHp != 0)
-        {
-            parts.Add($"+{trigger.BonusMaxHp} HP");
-        }
-        if (trigger.BonusAttack != 0)
-        {
-            parts.Add($"+{trigger.BonusAttack} ATK");
-        }
-        if (trigger.BonusFlux != 0)
-        {
-            parts.Add($"+{trigger.BonusFlux} FLX");
-        }
-        if (trigger.BonusArmor != 0)
-        {
-            parts.Add($"+{trigger.BonusArmor} ARM");
-        }
-        if (Math.Abs(trigger.BonusHaste) > 1e-6)
-        {
-            parts.Add($"+{trigger.BonusHaste.ToString("0.0#", CultureInfo.InvariantCulture)} HST");
-        }
-        if (Math.Abs(trigger.BonusLeech) > 1e-6)
-        {
-            int pct = (int)Math.Round(trigger.BonusLeech * 100.0);
-            parts.Add($"+{pct}% LEECH");
-        }
-        if (trigger.BonusRange != 0)
-        {
-            parts.Add($"+{trigger.BonusRange} RNG");
-        }
-        if (trigger.BonusThorns != 0)
-        {
-            parts.Add($"+{trigger.BonusThorns} THORNS");
-        }
-        if (trigger.GrantShieldOnAttach > 0)
-        {
-            parts.Add($"+{trigger.GrantShieldOnAttach} SHD");
-        }
-        if (trigger.PromotesTargetOnAttach)
-        {
-            parts.Add("PROMOTES");
-        }
+        StatModifier bonuses = attachment.StatBonuses;
+        if (bonuses.MaxHp != 0) parts.Add($"+{bonuses.MaxHp} HP");
+        if (bonuses.Attack != 0) parts.Add($"+{bonuses.Attack} ATK");
+        if (bonuses.Flux != 0) parts.Add($"+{bonuses.Flux} FLX");
+        if (bonuses.Armor != 0) parts.Add($"+{bonuses.Armor} ARM");
+        if (Math.Abs(bonuses.Haste) > 1e-6) parts.Add($"+{bonuses.Haste.ToString("0.0#", CultureInfo.InvariantCulture)} HST");
+        if (Math.Abs(bonuses.Leech) > 1e-6) parts.Add($"+{(int)Math.Round(bonuses.Leech * 100.0)}% LEECH");
+        if (bonuses.Range != 0) parts.Add($"+{bonuses.Range} RNG");
+        if (attachment.Thorns != 0) parts.Add($"+{attachment.Thorns} THORNS");
+        if (attachment.Shield > 0) parts.Add($"+{attachment.Shield} SHD");
+        if (attachment.PromotesTarget) parts.Add("PROMOTES");
 
         return parts.Count > 0 ? string.Join(" · ", parts) : null;
     }

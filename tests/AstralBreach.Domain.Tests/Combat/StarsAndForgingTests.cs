@@ -102,7 +102,7 @@ public sealed class StarsAndForgingTests
         (BattleAggregate battle, CardInstance[] forges) = ForgeScenario();
         PlayForge(battle, forges[0]);
         Unit colossus = Colossus(battle);
-        int baseAtk = colossus.Stats.Attack;
+        int baseAtk = colossus.Stats.Offense.Attack;
         int baseMaxHp = colossus.Stats.MaxHp;
 
         // 2nd play (1st forge on existing): buffs +5 ATK, +10 MaxHP, +18 Shield, ForgeCount == 1, still Tier 1.
@@ -111,7 +111,7 @@ public sealed class StarsAndForgingTests
         Assert.Equal(2, battle.Stars);
         Assert.Equal(1, colossus.Tier);
         Assert.Equal(1, colossus.ForgeCount);
-        Assert.Equal(baseAtk + 5, colossus.Stats.Attack);
+        Assert.Equal(baseAtk + 5, colossus.Stats.Offense.Attack);
         Assert.Equal(baseMaxHp + 10, colossus.Stats.MaxHp);
         Assert.Equal(36, colossus.Shield);
     }
@@ -141,20 +141,17 @@ public sealed class StarsAndForgingTests
             new CardDefId("card_test_hoard"),
             "Celestial Hoard",
             "Gain 2 Stars.",
-            CardType.Order,
-            EnergyCost: 0,
-            CardTargetRule.None,
-            StarsGranted: 2, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 0),
+            new CardPlay(CardType.Order, CardTargetRule.None, StarsGranted: 2));
 
         var starSpendCardDef = new CardDefinition(
             new CardDefId("card_test_star_strike"),
             "Star Strike",
             "Spend 2 Stars to deal 25 Flux damage.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DamageTarget(25)],
-            StarCost: 2, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1, Stars: 2),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.DamageTarget(25)]));
 
         var hoardCard = new CardInstance(new CardInstanceId(1), starGrantCardDef);
         var spendCard = new CardInstance(new CardInstanceId(2), starSpendCardDef);
@@ -171,11 +168,13 @@ public sealed class StarsAndForgingTests
             new CardDefId("card_test_stoke"),
             "Stoke the Forge",
             "Forge Colossus and gain 1 Star.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.None,
-            OrderEffects: [new ForgeConstructStep(new UnitDefId("forge_colossus_construct"), 5, 10, 18)],
-            StarsGranted: 1, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.None,
+                OrderEffects: [new ForgeConstructStep(new UnitDefId("forge_colossus_construct"), 5, 10, 18)],
+                StarsGranted: 1));
 
         CardInstance[] forges = Enumerable.Range(1, 3).Select(id => new CardInstance(new CardInstanceId(id), forgeCardDef)).ToArray();
         BattleAggregate battle = _fixture.CreateBattle(forges);

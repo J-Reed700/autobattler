@@ -49,17 +49,17 @@ public sealed class SynergyChainTests
             .OfType<DamageDealtEvent>()
             .Where(e =>
                 e.SourceId == bulwarkId &&
-                e.DamageType == DamageType.Flux &&
-                e.IsAbilityDamage &&
-                e.FinalAmount >= shieldReflectDamage)
+                e.Damage.DamageType == DamageType.Flux &&
+                e.Damage.IsAbilityDamage &&
+                e.Damage.FinalAmount >= shieldReflectDamage)
             .ToList();
 
         Assert.True(
             fluxSplashHits.Count >= 2,
             $"Expected both Hardlight Bastion and Shield Reflect to deal Flux damage (observed {fluxSplashHits.Count} hits).");
 
-        HashSet<UnitId> shockwaveTargets = fluxSplashHits.Where(e => e.FinalAmount != shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
-        HashSet<UnitId> reflectTargets = fluxSplashHits.Where(e => e.FinalAmount == shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
+        HashSet<UnitId> shockwaveTargets = fluxSplashHits.Where(e => e.Damage.FinalAmount != shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
+        HashSet<UnitId> reflectTargets = fluxSplashHits.Where(e => e.Damage.FinalAmount == shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
         Assert.NotEmpty(shockwaveTargets);
         Assert.Equal(shockwaveTargets, reflectTargets);
     }

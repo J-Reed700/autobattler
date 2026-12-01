@@ -23,9 +23,9 @@ public sealed class RealTimeTests
     [Fact]
     public void EnteringRealTimeDealsARelicsExtraCards()
     {
-        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", CardType.Order, 1, CardTargetRule.None, FactionTag: FactionTags.Neutral);
+        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
         CardInstance[] deck = [.. Enumerable.Range(1, 12).Select(i => new CardInstance(new CardInstanceId(i), order))];
-        BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(BonusDrawPerPhase: 2)).Build();
+        BattleAggregate battle = new BattleBuilder().WithCards(deck).WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusDrawPerPhase: 2))).Build();
 
         battle.EnterRealtimeMode();
 
@@ -38,7 +38,7 @@ public sealed class RealTimeTests
     {
         BattleAggregate battle = new BattleBuilder()
             .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 1))
-            .WithRelic(new RelicPassiveModifiers(FirstKillEnergyBankPerPulse: 2))
+            .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(FirstKillEnergyBankPerPulse: 2)))
             .Build();
         battle.EnterRealtimeMode(0);
         IReadOnlyList<Unit> enemies = battle.GetAliveUnits(Faction.Enemy);

@@ -13,9 +13,9 @@ internal static class RunPhaseRules
     /// <exception cref="UnreachableStateException">The phase doesn't fit the state or the current node.</exception>
     public static RunRoom CheckedRoom(RunMemento memento, ActMap map)
     {
-        MapNode? currentNode = memento.CurrentNodeId is { } currentNodeId ? map.GetNode(currentNodeId) : null;
-        CheckCurrentNode(memento.Phase, currentNode);
-        RunRoom room = RunRoomMapping.FromMemento(memento);
+        MapNode? currentNode = memento.Position.CurrentNodeId is { } currentNodeId ? map.GetNode(currentNodeId) : null;
+        CheckCurrentNode(memento.Position.Phase, currentNode);
+        RunRoom room = RunRoomMapping.FromMemento(memento.Position);
         if (room is ShrineRoom shrine)
         {
             CheckShrineEvent(shrine, currentNode);

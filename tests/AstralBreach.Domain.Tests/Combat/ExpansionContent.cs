@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -18,14 +19,9 @@ internal static class ExpansionContent
 
     public static readonly UnitStats DefaultStats = new(
         MaxHp: 100,
-        Attack: 15,
-        Flux: 10,
-        Haste: 1.0,
+        Offense: new UnitOffense(Attack: 15, Flux: 10, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),
         Armor: 0,
-        MaxMana: 100,
-        ManaRegen: 5.0,
-        CritChance: 0.0,
-        CritMultiplier: 1.5,
+        Mana: new UnitMana(Max: 100, Regen: 5.0),
         Leech: 0.0,
         Range: 1,
         MoveTicks: 10);
@@ -36,36 +32,36 @@ internal static class ExpansionContent
             CommanderDefId,
             "Test Commander",
             MovementArchetype.Skirmisher,
-            DefaultStats with { Attack = 12, Flux = 16, Range = 3 },
+            DefaultStats with { Offense = DefaultStats.Offense with { Attack = 12, Flux = 16 }, Range = 3 },
             UnitClass.Commander),
         [ForgeColossusDefId] = Champion(
             ForgeColossusDefId,
             "Forge Colossus",
             MovementArchetype.Bulwark,
-            DefaultStats with { MaxHp = 140, Attack = 14, Armor = 4 },
+            DefaultStats with { MaxHp = 140, Offense = DefaultStats.Offense with { Attack = 14 }, Armor = 4 },
             traits: [UnitTrait.Forge]),
         [AllyBulwarkDefId] = Champion(
             AllyBulwarkDefId,
             "Ally Bulwark",
             MovementArchetype.Bulwark,
-            DefaultStats with { MaxHp = 120, Attack = 12, Armor = 2 }),
+            DefaultStats with { MaxHp = 120, Offense = DefaultStats.Offense with { Attack = 12 }, Armor = 2 }),
         [AllyKineticADefId] = Champion(
             AllyKineticADefId,
             "Kinetic Rammer",
             MovementArchetype.Vanguard,
-            DefaultStats with { MaxHp = 110, Attack = 14, Flux = 8 },
+            DefaultStats with { MaxHp = 110, Offense = DefaultStats.Offense with { Attack = 14, Flux = 8 } },
             traits: [UnitTrait.Kinetic]),
         [AllyKineticBDefId] = Champion(
             AllyKineticBDefId,
             "Kinetic Lancer",
             MovementArchetype.Skirmisher,
-            DefaultStats with { MaxHp = 90, Attack = 12, Flux = 8, Range = 3 },
+            DefaultStats with { MaxHp = 90, Offense = DefaultStats.Offense with { Attack = 12, Flux = 8 }, Range = 3 },
             traits: [UnitTrait.Kinetic]),
         [EnemyDummyDefId] = Champion(
             EnemyDummyDefId,
             "Enemy Dummy",
             MovementArchetype.Vanguard,
-            DefaultStats with { MaxHp = 200, Attack = 10, Flux = 0 })
+            DefaultStats with { MaxHp = 200, Offense = DefaultStats.Offense with { Attack = 10, Flux = 0 } })
     };
 
     public static Dictionary<AugmentDefId, TriggerDefinition> CreateAugmentCatalog() => new()
@@ -74,35 +70,39 @@ internal static class ExpansionContent
             Tier2BulwarkId,
             "Veteran Bastion",
             "On PulseStarted, grant 15 Shield to self.",
-            "PulseStarted",
-            TriggerPriority.Innate,
-            OwnerOnly: false,
-            AlliedOnly: false,
-            Effects: [TestSteps.ShieldSelf(15)]),
+            new TriggerReaction(
+                "PulseStarted",
+                TriggerPriority.Innate,
+                OwnerOnly: false,
+                AlliedOnly: false,
+                Effects: [TestSteps.ShieldSelf(15)]),
+            new TriggerAttachment()),
         [Tier3ApexSurgeId] = new TriggerDefinition(
             Tier3ApexSurgeId,
             "Apex Surge",
             "On PulseStarted, grant 25 Mana to self.",
-            "PulseStarted",
-            TriggerPriority.Innate,
-            OwnerOnly: false,
-            AlliedOnly: false,
-            Effects: [TestSteps.ShieldSelf(10)]),
+            new TriggerReaction(
+                "PulseStarted",
+                TriggerPriority.Innate,
+                OwnerOnly: false,
+                AlliedOnly: false,
+                Effects: [TestSteps.ShieldSelf(10)]),
+            new TriggerAttachment()),
         [ArmamentGildedPlateId] = new TriggerDefinition(
             ArmamentGildedPlateId,
             "Gilded Plate",
             "Heavy forged armor plate.",
-            string.Empty,
-            TriggerPriority.Augment,
-            OwnerOnly: true,
-            AlliedOnly: false,
-            Effects: [],
-            SlotCategory: "Armor",
-            BonusMaxHp: 35,
-            BonusAttack: 6,
-            BonusArmor: 4,
-            BonusThorns: 5,
-            GrantShieldOnAttach: 20)
+            new TriggerReaction(
+                string.Empty,
+                TriggerPriority.Augment,
+                OwnerOnly: true,
+                AlliedOnly: false,
+                Effects: []),
+            new TriggerAttachment(
+                SlotCategory: "Armor",
+                StatBonuses: new StatModifier { MaxHp = 35, Attack = 6, Armor = 4 },
+                Thorns: 5,
+                Shield: 20))
     };
 
     /// <summary>A unit of the given movement archetype, for the Veteran bonus each archetype earns.</summary>
@@ -119,10 +119,8 @@ internal static class ExpansionContent
         new(
             id,
             name,
-            unitClass,
-            archetype,
-            TargetingPriority.Nearest,
+            new UnitProfile(unitClass, archetype, TargetingPriority.Nearest, Traits: traits),
             stats,
             Reforming: false,
-            Traits: traits, InnateTriggers: []);
+            new UnitKit(InnateTriggers: []));
 }

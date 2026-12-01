@@ -47,14 +47,14 @@ public sealed class FloorRoleConstraintRuleTests
                 .Plus(CraftedActMap.Node(11, 0, MapNodeType.Boss, []) with { Id = Extra })
                 .Build(),
             ["Floor 11 must contain a single Boss node, found 2 nodes."]),
-        new("empty boss floor", static () => CraftedActMap.Standard().With(11, 2, static boss => boss with { Floor = 12 }).Build(),
+        new("empty boss floor", static () => CraftedActMap.Standard().With(11, 2, static boss => boss with { Placement = boss.Placement with { Floor = 12 } }).Build(),
             ["Floor 11 must contain a single Boss node, found 0 nodes."]),
         new("battle on the boss floor", static () => CraftedActMap.Standard()
                 .With(11, 2, static boss => boss with { NodeType = MapNodeType.Skirmish })
                 .Build(),
             [$"Floor 11 node {Boss} must be the Boss node ({Boss}), found Skirmish."]),
         new("boss floor holding a boss that is not the map's", static () => CraftedActMap.Standard()
-                .With(11, 2, static boss => boss with { Floor = 12 })
+                .With(11, 2, static boss => boss with { Placement = boss.Placement with { Floor = 12 } })
                 .Plus(CraftedActMap.Node(11, 2, MapNodeType.Boss, []) with { Id = Extra })
                 .Build(),
             [$"Floor 11 node {Extra} must be the Boss node ({Boss}), found Boss."]),

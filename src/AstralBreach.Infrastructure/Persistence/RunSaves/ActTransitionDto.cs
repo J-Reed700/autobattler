@@ -24,9 +24,9 @@ internal sealed class ActTransitionDto
         {
             CompletedActNumber = transition.CompletedActNumber,
             NextActNumber = transition.NextActNumber,
-            SalvageAwarded = transition.SalvageAwarded,
-            HpRestored = transition.HpRestored,
-            MaxHpBonus = transition.MaxHpBonus,
+            SalvageAwarded = transition.Awards.SalvageAwarded,
+            HpRestored = transition.Awards.HpRestored,
+            MaxHpBonus = transition.Awards.MaxHpBonus,
             RelicChoices = transition.RelicChoices,
             ClaimedRelicId = transition.ClaimedRelicId,
             CosmeticReward = transition.CosmeticReward
@@ -36,9 +36,7 @@ internal sealed class ActTransitionDto
     public ActTransitionState ToDomain() => new(
         CompletedActNumber,
         NextActNumber,
-        SalvageAwarded,
-        HpRestored,
-        MaxHpBonus,
+        new ActTransitionAwards(SalvageAwarded, HpRestored, MaxHpBonus),
         RelicChoices,
         ClaimedRelicId,
         CosmeticReward);

@@ -95,7 +95,7 @@ internal static class RewardCardPicks
             return bucket;
         }
 
-        CardType repeatedType = picked[0].CardType;
+        CardType repeatedType = picked[0].Play.CardType;
         List<CardDefinition> diverseBucket = CardRarityBuckets.ExcludingType(bucket, repeatedType);
         if (diverseBucket.Count > 0)
         {

@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Systems.SystemsContent;
@@ -14,9 +15,8 @@ public sealed class UnitItemTests
         "Thorns Carapace",
         "+30 Max HP, +4 Armor, and 6 Thorns damage.",
         ItemRarity.Common,
-        BonusMaxHp: 30,
-        BonusArmor: 4,
-        ThornsDamage: 6);
+        new StatModifier { MaxHp = 30, Armor = 4 },
+        Passives: new ItemPassives(ThornsDamage: 6));
 
     [Fact]
     public void ThornsCarapaceRaisesItsHoldersStatsAndGrantsThornsToBothItsHolderAndAnEnemyThatEquipsIt()
@@ -52,9 +52,8 @@ public sealed class UnitItemTests
             "Executioner's Edge",
             "Executes enemies at <= 18% HP.",
             ItemRarity.Rare,
-            BonusAttack: 8,
-            BonusCritChance: 0.20,
-            ExecuteThresholdPercent: 0.18);
+            new StatModifier { Attack = 8, CritChance = 0.20 },
+            Passives: new ItemPassives(ExecuteThresholdPercent: 0.18));
 
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_exec_test"),
@@ -96,23 +95,20 @@ public sealed class UnitItemTests
             "Mana Prism",
             "+5.0 Mana Regen and starts battle with 50% Mana.",
             ItemRarity.Common,
-            BonusManaRegen: 5.0,
-            StartingManaPercent: 0.50);
+            new StatModifier { ManaRegen = 5.0 },
+            new LoadoutOpening(StartingManaPercent: 0.50));
 
         var unitCardDef = new CardDefinition(
             new CardDefId("card_aegis_bulwark"),
             "Aegis Bulwark",
             "Deploy Bulwark",
-            CardType.Unit,
-            1,
-            CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: AegisBulwarkId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId));
 
         Dictionary<UnitDefId, UnitDefinition> units = BaseUnitCatalog();
-        units[AegisBulwarkId] = units[AegisBulwarkId] with
-        {
-            BaseStats = units[AegisBulwarkId].BaseStats with { MaxMana = 80, ManaRegen = 2.0 }
-        };
+        UnitDefinition aegisBulwark = units[AegisBulwarkId];
+        units[AegisBulwarkId] = aegisBulwark with { BaseStats = aegisBulwark.BaseStats with { Mana = new UnitMana(Max: 80, Regen: 2.0) } };
 
         var cards = new List<CardInstance>
         {

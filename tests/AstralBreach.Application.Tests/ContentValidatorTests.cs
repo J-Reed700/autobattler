@@ -18,7 +18,7 @@ public sealed class ContentValidatorTests
     private static readonly ContentProblem LoadProblem =
         new(ContentProblemKind.UnknownEffectKind, "cards.json: Cards[zz_loaded].OrderEffects[0].Kind", "teleport");
     private const int EffectAmount = 3;
-    private const int CardCost = 1;
+    private const int EnergyCost = 1;
     private const string SmallDeckCommanderId = "zz_small_deck";
 
     [Fact]
@@ -58,10 +58,20 @@ public sealed class ContentValidatorTests
     public void ANegativePrintedEnergyOrStarCostIsReported()
     {
         SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
-        catalog.Put(new CardDefinition(new CardDefId("zz_negative_energy"), "Energy Refund", string.Empty,
-            CardType.Order, EnergyCost: -1, CardTargetRule.None, OrderEffects: [Strike()], FactionTag: FactionTags.Neutral));
-        catalog.Put(new CardDefinition(new CardDefId("zz_negative_stars"), "Star Refund", string.Empty,
-            CardType.Order, CardCost, CardTargetRule.None, OrderEffects: [Strike()], StarCost: -2, FactionTag: FactionTags.Neutral));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_negative_energy"),
+            "Energy Refund",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: -1),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [Strike()])));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_negative_stars"),
+            "Star Refund",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost, Stars: -2),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [Strike()])));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -221,10 +231,20 @@ public sealed class ContentValidatorTests
         catalog.Put(Trigger("zz_silent_trigger", string.Empty, Strike()));
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         catalog.Put(Order("zz_effectless_order", null));
-        catalog.Put(new CardDefinition(new CardDefId("zz_unit_card"), "Unitless Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTag: FactionTags.Neutral));
-        catalog.Put(new CardDefinition(new CardDefId("zz_unit_with_orders"), "Ordering Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTags.Neutral, someUnit.Id, OrderEffects: [Strike()]));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_unit_card"),
+            "Unitless Unit",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex)));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_unit_with_orders"),
+            "Ordering Unit",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, someUnit.Id, OrderEffects: [Strike()])));
         catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", false,
             [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
         return catalog;
@@ -238,7 +258,7 @@ public sealed class ContentValidatorTests
         catalog.Put(model with
         {
             Id = new CommanderDefId(SmallDeckCommanderId),
-            StarterDeckCardIds = [.. model.StarterDeckCardIds.Take(cardCount)]
+            StartingKit = model.StartingKit with { DeckCardIds = [.. model.StartingKit.DeckCardIds.Take(cardCount)] }
         });
         return catalog;
     }
@@ -247,11 +267,20 @@ public sealed class ContentValidatorTests
         new(new PrimaryTargetSelector(), [new DamageAction(DamageType.Flux, new FlatAmount(EffectAmount))], []);
 
     private static CardDefinition Order(string id, IReadOnlyList<EffectStep>? effects) =>
-        new(new CardDefId(id), id, string.Empty, CardType.Order, CardCost, CardTargetRule.None, OrderEffects: effects, FactionTag: FactionTags.Neutral);
+        new(new CardDefId(id), id, string.Empty, FactionTags.Neutral, new CardCost(EnergyCost), new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: effects));
 
     private static TriggerDefinition Trigger(string id, string eventKind, EffectStep effect) =>
-        new(new AugmentDefId(id), id, string.Empty, eventKind, TriggerPriority.Augment,
-            OwnerOnly: true, AlliedOnly: false, Effects: [effect]);
+        new(
+            new AugmentDefId(id),
+            id,
+            string.Empty,
+            new TriggerReaction(
+                eventKind,
+                TriggerPriority.Augment,
+                OwnerOnly: true,
+                AlliedOnly: false,
+                Effects: [effect]),
+            new TriggerAttachment());
 
     /// <summary>Loads a copy of the real content with <paramref name="edit"/> applied to the entries of one file.</summary>
     private static LoadedContent<JsonContentCatalog> LoadEditedContent(string fileName, Action<JsonArray> edit)

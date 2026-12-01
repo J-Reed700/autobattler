@@ -33,11 +33,9 @@ internal sealed class DudCardCatalog : IContentCatalog
         new CardDefId("balance_runner_dud"),
         "Dud",
         "Costs more Energy than a battle holds, so it is never played.",
-        CardType.Order,
-        UnaffordableCost,
-        CardTargetRule.None,
         FactionTags.Neutral,
-        OrderEffects: []);
+        new CardCost(UnaffordableCost),
+        new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: []));
 
     public IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; }
 

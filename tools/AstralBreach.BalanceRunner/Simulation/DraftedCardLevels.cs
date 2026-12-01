@@ -17,7 +17,7 @@ internal sealed class DraftedCardLevels(IContentCatalog catalog)
     public int LevelFor(CardDefId cardId, IEnumerable<RelicDefId> ownedRelics)
     {
         ArgumentNullException.ThrowIfNull(ownedRelics);
-        CardType cardType = catalog.GetCard(cardId).CardType;
+        CardType cardType = catalog.GetCard(cardId).Play.CardType;
         RelicDefinition[] relics = [.. ownedRelics.Select(catalog.GetRelic)];
 
         return DraftedCardUpgrade.Applies(cardType, relics) ? CardInstance.UpgradedLevel : 0;

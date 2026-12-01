@@ -31,19 +31,22 @@ internal sealed class UnitDefinitionBuilder
     private TargetingPriority _targeting = TargetingPriority.Nearest;
     private UnitStats _stats = new(
         MaxHp: DefaultMaxHp,
-        Attack: DefaultAttack,
-        Flux: DefaultFlux,
-        Haste: DefaultHaste,
+        Offense: new UnitOffense(
+            Attack: DefaultAttack,
+            Flux: DefaultFlux,
+            Haste: DefaultHaste,
+            CritChance: DefaultCritChance,
+            CritMultiplier: DefaultCritMultiplier),
         Armor: DefaultArmor,
-        MaxMana: DefaultMaxMana,
-        ManaRegen: DefaultManaRegen,
-        CritChance: DefaultCritChance,
-        CritMultiplier: DefaultCritMultiplier,
+        Mana: new UnitMana(Max: DefaultMaxMana, Regen: DefaultManaRegen),
         Leech: DefaultLeech,
         Range: DefaultRange,
         MoveTicks: DefaultMoveTicks);
 
     private AbilityDefinition? _ability;
+    private IReadOnlyList<UnitTrait>? _traits;
+    private IReadOnlyList<TriggerDefinition> _innateTriggers = [];
+    private AugmentDefId? _tier2Unlock;
 
     public UnitDefinitionBuilder Named(UnitDefId id, string name)
     {
@@ -84,19 +87,19 @@ internal sealed class UnitDefinitionBuilder
 
     public UnitDefinitionBuilder WithAttack(int attack)
     {
-        _stats = _stats with { Attack = attack };
+        _stats = _stats with { Offense = _stats.Offense with { Attack = attack } };
         return this;
     }
 
     public UnitDefinitionBuilder WithFlux(int flux)
     {
-        _stats = _stats with { Flux = flux };
+        _stats = _stats with { Offense = _stats.Offense with { Flux = flux } };
         return this;
     }
 
     public UnitDefinitionBuilder WithHaste(double haste)
     {
-        _stats = _stats with { Haste = haste };
+        _stats = _stats with { Offense = _stats.Offense with { Haste = haste } };
         return this;
     }
 
@@ -108,13 +111,13 @@ internal sealed class UnitDefinitionBuilder
 
     public UnitDefinitionBuilder WithMaxMana(int maxMana)
     {
-        _stats = _stats with { MaxMana = maxMana };
+        _stats = _stats with { Mana = _stats.Mana with { Max = maxMana } };
         return this;
     }
 
     public UnitDefinitionBuilder WithManaRegen(double manaRegen)
     {
-        _stats = _stats with { ManaRegen = manaRegen };
+        _stats = _stats with { Mana = _stats.Mana with { Regen = manaRegen } };
         return this;
     }
 
@@ -124,13 +127,30 @@ internal sealed class UnitDefinitionBuilder
         return this;
     }
 
+    public UnitDefinitionBuilder WithTraits(params UnitTrait[] traits)
+    {
+        _traits = traits;
+        return this;
+    }
+
+    public UnitDefinitionBuilder WithInnateTriggers(params TriggerDefinition[] triggers)
+    {
+        _innateTriggers = triggers;
+        return this;
+    }
+
+    public UnitDefinitionBuilder UnlockingAtTier2(AugmentDefId augment)
+    {
+        _tier2Unlock = augment;
+        return this;
+    }
+
     public UnitDefinition Build() => new(
         _id,
         _name,
-        _unitClass,
-        _movement,
-        _targeting,
+        new UnitProfile(_unitClass, _movement, _targeting, _traits),
         _stats,
         Reforming: false,
-        ActiveAbility: _ability, InnateTriggers: []);
+        new UnitKit(_innateTriggers, _ability),
+        new UnitPromotionPath(Tier2UnlockTriggerId: _tier2Unlock));
 }

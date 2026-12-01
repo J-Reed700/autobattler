@@ -302,7 +302,7 @@ public sealed class RunSession
             Encounter: new BattleEncounterSetup(
                 currentNode.EncounterId.Value,
                 Run.ActNumber,
-                currentNode.Floor,
+                currentNode.Placement.Floor,
                 Run.BreachDepth,
                 currentNode.Modifier),
             Commander: new BattleCommanderSetup(Run.Commander.UnitDefId, Run.CurrentHp, Run.MaxHp, Run.CommanderEquippedItemIds),

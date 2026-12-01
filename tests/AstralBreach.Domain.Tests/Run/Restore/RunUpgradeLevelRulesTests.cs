@@ -21,10 +21,7 @@ public sealed class RunUpgradeLevelRulesTests
         {
             Cards = [shop.Cards[0] with { UpgradeLevel = level }, .. shop.Cards.Skip(1)]
         })),
-        ("armory requisition", "armory requisition", static level => RestoreFixture.AtArmory() with
-        {
-            ActiveArmory = RestoreFixture.Armory with { RequisitionUpgradeLevel = level }
-        })
+        ("armory requisition", "armory requisition", static level => RestoreFixture.AtArmory().WithRoom(room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionUpgradeLevel = level } }))
     ];
 
     public static TheoryData<string, int> Cases()

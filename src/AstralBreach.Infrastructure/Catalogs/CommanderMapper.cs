@@ -20,8 +20,9 @@ internal static class CommanderMapper
         Title: fields.StatedText(nameof(commander.Title), commander.Title),
         FactionTag: fields.NonBlankText(nameof(commander.FactionTag), commander.FactionTag),
         Description: fields.StatedText(nameof(commander.Description), commander.Description),
-        StartingRelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),
-        StarterDeckCardIds: fields.Ids(nameof(commander.StarterDeckCardIds), commander.StarterDeckCardIds, id => new CardDefId(id)));
+        StartingKit: new StartingKit(
+            RelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),
+            DeckCardIds: fields.Ids(nameof(commander.StarterDeckCardIds), commander.StarterDeckCardIds, id => new CardDefId(id))));
 
     private sealed class CommanderDto : ContentEntry
     {

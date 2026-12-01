@@ -17,11 +17,16 @@ internal static class CardMapper
             .ToDictionary(card => card.Id);
 
     private static CardDefinition ToDefinition(CardDto card, EntryFields fields, EffectJsonReader effects) => new(
-        Id: new CardDefId(card.Id),
-        Name: fields.StatedText(nameof(card.Name), card.Name),
-        Description: fields.StatedText(nameof(card.Description), card.Description),
+        new CardDefId(card.Id),
+        fields.StatedText(nameof(card.Name), card.Name),
+        fields.StatedText(nameof(card.Description), card.Description),
+        FactionTag: fields.NonBlankText(nameof(card.FactionTag), card.FactionTag),
+        Cost: new CardCost(Energy: fields.Stated(nameof(card.EnergyCost), card.EnergyCost), IsXCost: card.IsXCost, Stars: card.StarCost),
+        Play: Play(card, fields, effects),
+        Rarity: fields.Stated(nameof(card.Rarity), card.Rarity));
+
+    private static CardPlay Play(CardDto card, EntryFields fields, EffectJsonReader effects) => new(
         CardType: fields.Stated(nameof(card.CardType), card.CardType),
-        EnergyCost: fields.Stated(nameof(card.EnergyCost), card.EnergyCost),
         TargetRule: fields.Stated(nameof(card.TargetRule), card.TargetRule),
         DeployUnitDefId: fields.OptionalId(
             nameof(card.DeployUnitDefId),
@@ -32,11 +37,7 @@ internal static class CardMapper
             fields.StatedOrNull(nameof(card.AugmentDefId), card.AugmentDefIdStated, card.AugmentDefId),
             id => new AugmentDefId(id)),
         OrderEffects: effects.ReadOptionalSteps(card.OrderEffects, fields.At(nameof(card.OrderEffects)), minCount: 1),
-        FactionTag: fields.NonBlankText(nameof(card.FactionTag), card.FactionTag),
-        Rarity: fields.Stated(nameof(card.Rarity), card.Rarity),
-        IsXCost: card.IsXCost,
         ExhaustsOnPlay: card.ExhaustsOnPlay,
-        StarCost: card.StarCost,
         StarsGranted: card.StarsGranted);
 
     private sealed class CardDto : ContentEntry

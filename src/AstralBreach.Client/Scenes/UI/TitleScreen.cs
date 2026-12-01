@@ -601,7 +601,7 @@ public sealed partial class TitleScreen : Control
 
         var baseStatsLbl = new Label
         {
-            Text = $"{maxHp} HP  ·  {cmd.StarterDeckCardIds.Count} CARDS",
+            Text = $"{maxHp} HP  ·  {cmd.StartingKit.DeckCardIds.Count} CARDS",
             MouseFilter = MouseFilterEnum.Ignore
         };
         AstralUiKit.StyleMonoLabel(baseStatsLbl, fontSize: 10, color: AstralPalette.TextMuted);
@@ -642,9 +642,9 @@ public sealed partial class TitleScreen : Control
         relicCol.AddThemeConstantOverride("separation", 2);
         relicMargin.AddChild(relicCol);
 
-        string relicName = cmd.StartingRelicId.Value;
+        string relicName = cmd.StartingKit.RelicId.Value;
         string relicDesc = string.Empty;
-        if (catalog.Relics.TryGetValue(cmd.StartingRelicId, out RelicDefinition? relicDef))
+        if (catalog.Relics.TryGetValue(cmd.StartingKit.RelicId, out RelicDefinition? relicDef))
         {
             relicName = relicDef.Name;
             relicDesc = relicDef.Description;
@@ -1416,7 +1416,7 @@ public sealed partial class TitleScreen : Control
             {
                 bool unlocked = Meta.Cosmetics.IsUnlocked(cos.Id);
                 bool isEq = unlocked && eqId == cos.Id;
-                Color primary = AstralUiKit.ParseHexSafe(cos.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
+                Color primary = AstralUiKit.ParseHexSafe(cos.Look.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
 
                 var card = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
                 card.Modulate = unlocked ? Colors.White : new Color(0.68f, 0.70f, 0.76f, 0.72f);

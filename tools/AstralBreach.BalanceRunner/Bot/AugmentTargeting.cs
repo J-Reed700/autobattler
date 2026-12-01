@@ -19,9 +19,9 @@ internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats ba
     public TargetChoice Choose(CardSnapshot card, BoardView view)
     {
         CardDefinition definition = catalog.GetCard(card.DefId);
-        TriggerDefinition augment = catalog.GetAugment(definition.AugmentDefId
+        TriggerDefinition augment = catalog.GetAugment(definition.Play.AugmentDefId
             ?? throw new InvalidOperationException($"Augment card {card.DefId} attaches no augment."));
-        string slot = augment.SlotCategory;
+        string slot = augment.Attachment.SlotCategory;
 
         UnitSnapshot bearer = IsSlot(slot, WeaponSlot) ? WeaponBearer(augment, view)
             : IsSlot(slot, ArmorSlot) ? ArmorBearer(view)
@@ -38,7 +38,7 @@ internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats ba
     {
         List<UnitSnapshot> champions = [.. view.NonBannerAllies.Where(u => u.Profile.UnitClass == UnitClass.Champion)];
         IEnumerable<UnitSnapshot> pool = champions.Count > 0 ? champions : view.NonBannerAllies;
-        return weapon.BonusFlux > weapon.BonusAttack
+        return weapon.Attachment.StatBonuses.Flux > weapon.Attachment.StatBonuses.Attack
             ? pool
                 .OrderByDescending(u => u.Stats.MaxMana > 0 ? 1 : 0)
                 .ThenByDescending(u => u.Stats.Flux > 0 ? u.Stats.Flux : baseStats.Flux(u.Profile.DefId))

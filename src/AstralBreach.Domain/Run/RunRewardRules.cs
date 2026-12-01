@@ -11,7 +11,7 @@ internal static class RunRewardRules
     /// <exception cref="UnreachableStateException">The reward breaks one of the rules.</exception>
     public static void Check(RunMemento memento, ActMap map)
     {
-        if (memento.PendingReward is not { } reward || memento.CurrentNodeId is not { } battleNodeId)
+        if (memento.Position.Room.PendingReward is not { } reward || memento.Position.CurrentNodeId is not { } battleNodeId)
         {
             return;
         }

@@ -35,5 +35,5 @@ public sealed class RunRewardRulesTests
 
     /// <summary><paramref name="memento"/> with the major spoils of its pending reward changed.</summary>
     private static RunMemento WithMajorSpoils(RunMemento memento, Func<MajorSpoils, MajorSpoils> change) =>
-        memento with { PendingReward = memento.PendingReward! with { MajorSpoils = change(memento.PendingReward.MajorSpoils) } };
+        memento.WithRoom(room => room with { PendingReward = room.PendingReward! with { MajorSpoils = change(room.PendingReward.MajorSpoils) } });
 }

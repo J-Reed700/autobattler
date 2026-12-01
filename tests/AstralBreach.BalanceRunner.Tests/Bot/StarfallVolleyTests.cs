@@ -31,7 +31,7 @@ public sealed class StarfallVolleyTests
         (int hit, _) = CardEffects.DamagePerStar(Barrage);
 
         BoardView view = battle.View(s => battle.View().Enemies.Aggregate(
-            s.WithStars(Barrage.StarCost),
+            s.WithStars(Barrage.Cost.Stars),
             (edited, enemy) => edited.WithHealth(enemy, hit + hpAboveTheHit - enemy.Condition.Shield)));
 
         Assert.Equal(fires, Volley(battle, view).ShouldPlay);

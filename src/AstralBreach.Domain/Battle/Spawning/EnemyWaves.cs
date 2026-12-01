@@ -30,7 +30,7 @@ internal sealed class EnemyWaves
         _units = units;
         _roster = roster;
         _spawner = spawner;
-        _pending = [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, depth.WavePulseReduction))];
+        _pending = [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, depth.Enemies.WavePulseReduction))];
         TotalWaves = _pending.Count > 0 ? _pending.Max(spawn => spawn.SpawnPulse) : 1;
     }
 

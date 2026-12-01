@@ -15,19 +15,20 @@ public sealed class CardExhaustTests
             new CardDefId("c_exhaust_order"),
             "Final Decree",
             "Deal 10 Flux damage and exhaust.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DamageTarget(10)],
-            ExhaustsOnPlay: true, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyEnemy,
+                OrderEffects: [TestSteps.DamageTarget(10)],
+                ExhaustsOnPlay: true));
         var normalOrderDef = new CardDefinition(
             new CardDefId("c_normal_order"),
             "Pulse Ping",
             "Deal 5 Flux damage.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DamageTarget(5)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.DamageTarget(5)]));
 
         var exhaustingCard = new CardInstance(new CardInstanceId(1), exhaustingOrderDef);
         var normalCard = new CardInstance(new CardInstanceId(2), normalOrderDef);

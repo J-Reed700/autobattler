@@ -24,7 +24,8 @@ internal static class TestDeckCards
 
     private static RunCardSnapshot Card(int id, EnergyCostSnapshot cost, EnergyCostSnapshot? upgraded) => new(
         id,
-        new CardDefinition(new CardDefId($"card_test_{id}"), "Test Card", "A test card.", CardType.Order, cost.EffectiveCost, CardTargetRule.None, IsXCost: cost.IsXCost, FactionTag: FactionTags.Neutral),
+        new CardDefinition(new CardDefId($"card_test_{id}"), "Test Card", "A test card.", FactionTags.Neutral, new CardCost(cost.EffectiveCost, IsXCost: cost.IsXCost),
+            new CardPlay(CardType.Order, CardTargetRule.None)),
         cost,
         upgraded is null ? null : new CardUpgradeSnapshot(UpgradedLevel, upgraded),
         UpgradeLevel: upgraded is null ? UpgradedLevel : 0,

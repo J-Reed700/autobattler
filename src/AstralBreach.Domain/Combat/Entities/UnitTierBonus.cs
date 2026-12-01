@@ -1,5 +1,6 @@
 using System.Globalization;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Entities;
@@ -7,7 +8,8 @@ namespace AstralBreach.Domain.Combat.Entities;
 /// <summary>
 /// What a unit gains on reaching a tier beyond the flat promotion bonus: the Veteran bonus of its movement archetype at
 /// tier 2 and the Apex bonus at tier 3. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state.
-/// The summaries shown to the player are built from the same constants the bonuses use.
+/// A bonus to stats is a stat change like any other, so it keeps to the same bounds. The summaries shown to the
+/// player are built from the same constants the bonuses use.
 /// </summary>
 /// <param name="StatsAfter">The unit's stats after the tier's bonus.</param>
 /// <param name="ThornsGained">Thorns the unit gains (a delta).</param>
@@ -21,7 +23,6 @@ internal readonly record struct UnitTierBonus(
 {
     private const int VeteranThorns = 6;
     private const double VeteranLeech = 0.12;
-    private const double LeechCap = 0.95;
     private const int VeteranRange = 1;
     private const double VeteranExecuteThreshold = 0.15;
     private const double ExecuteThresholdCap = 0.35;
@@ -62,17 +63,16 @@ internal readonly record struct UnitTierBonus(
 
     private static UnitTierBonus Veteran(UnitDefinition definition, UnitTierBonus current)
     {
-        UnitStats stats = current.StatsAfter;
-        (UnitTierBonus bonus, string defaultSummary) = definition.MovementArchetype switch
+        (UnitTierBonus bonus, string defaultSummary) = definition.Profile.MovementArchetype switch
         {
             MovementArchetype.Bulwark => (
                 current with { ThornsGained = VeteranThorns },
                 $"★★ Veteran: +{VeteranThorns} Thorns"),
             MovementArchetype.Vanguard => (
-                current with { StatsAfter = stats with { Leech = Math.Clamp(stats.Leech + VeteranLeech, 0.0, LeechCap) } },
+                current.Gaining(new StatModifier { Leech = VeteranLeech }),
                 $"★★ Veteran: +{Percent(VeteranLeech)}% Leech"),
             MovementArchetype.Skirmisher => (
-                current with { StatsAfter = stats with { Range = Math.Max(1, stats.Range + VeteranRange) } },
+                current.Gaining(new StatModifier { Range = VeteranRange }),
                 $"★★ Veteran: +{VeteranRange} Range"),
             MovementArchetype.PhaseStalker => (
                 current with
@@ -81,36 +81,28 @@ internal readonly record struct UnitTierBonus(
                 },
                 $"★★ Veteran: +{Percent(VeteranExecuteThreshold)}% Execute Threshold"),
             MovementArchetype.Swarm => (
-                current with { StatsAfter = stats with { Haste = stats.Haste <= 0.0 ? stats.Haste : Math.Round(stats.Haste + VeteranHaste, 3) } },
+                current.Gaining(new StatModifier { Haste = VeteranHaste }),
                 $"★★ Veteran: +{VeteranHaste.ToString("0.##", CultureInfo.InvariantCulture)} Haste"),
             MovementArchetype.Anchor => (
-                current with { StatsAfter = stats with { MaxHp = stats.MaxHp + VeteranAnchorMaxHp } },
+                current.Gaining(new StatModifier { MaxHp = VeteranAnchorMaxHp }),
                 $"★★ Veteran: +{VeteranAnchorMaxHp} Max HP"),
-            _ => throw new ArgumentOutOfRangeException(nameof(definition), definition.MovementArchetype, "Undefined movement archetype.")
+            _ => throw new ArgumentOutOfRangeException(nameof(definition), definition.Profile.MovementArchetype, "Undefined movement archetype.")
         };
 
-        return bonus with
-        {
-            SummaryAfter = string.IsNullOrWhiteSpace(definition.Tier2BonusSummary) ? defaultSummary : definition.Tier2BonusSummary
-        };
+        return bonus with { SummaryAfter = definition.Promotion.Tier2SummaryOr(defaultSummary) };
     }
 
     private static UnitTierBonus Apex(UnitDefinition definition, UnitTierBonus current)
     {
-        string apexText = string.IsNullOrWhiteSpace(definition.Tier3BonusSummary)
-            ? DefaultApexSummary
-            : definition.Tier3BonusSummary;
-
-        return current with
+        string apexText = definition.Promotion.Tier3SummaryOr(DefaultApexSummary);
+        return current.Gaining(new StatModifier { CritChance = ApexCritChance, Armor = ApexArmor }) with
         {
-            StatsAfter = current.StatsAfter with
-            {
-                CritChance = Math.Clamp(current.StatsAfter.CritChance + ApexCritChance, 0.0, 1.0),
-                Armor = current.StatsAfter.Armor + ApexArmor
-            },
             SummaryAfter = string.IsNullOrWhiteSpace(current.SummaryAfter) ? apexText : $"{current.SummaryAfter} | {apexText}"
         };
     }
+
+    /// <summary>This bonus with <paramref name="gain"/> added to the stats after it.</summary>
+    private UnitTierBonus Gaining(StatModifier gain) => this with { StatsAfter = StatsAfter.With(gain) };
 
     private static int Percent(double fraction) => (int)Math.Round(fraction * 100.0);
 }

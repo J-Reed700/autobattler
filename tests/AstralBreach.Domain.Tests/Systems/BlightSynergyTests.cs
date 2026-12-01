@@ -68,7 +68,7 @@ public sealed class BlightSynergyTests
     {
         var blight1Id = new UnitDefId("blight_spitter");
         var blight2Id = new UnitDefId("plague_harvester");
-        UnitStats spitterStats = DefaultStats with { Attack = 0, MaxMana = 0, Range = 0 };
+        UnitStats spitterStats = DefaultStats with { Offense = DefaultStats.Offense with { Attack = 0 }, Mana = DefaultStats.Mana with { Max = 0 }, Range = 0 };
         Dictionary<UnitDefId, UnitDefinition> units = BaseUnitCatalog();
         units[blight1Id] = UnitDef(blight1Id, UnitClass.Champion, spitterStats, traits: [UnitTrait.Blight]);
         units[blight2Id] = UnitDef(blight2Id, UnitClass.Champion, spitterStats, traits: [UnitTrait.Blight]);

@@ -8,12 +8,12 @@ internal sealed class ShrineHpOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (choice.HpDelta == 0)
+        if (choice.Resources.HpDelta == 0)
         {
             return state;
         }
 
         RunResources resources = state.Resources;
-        return state with { Resources = resources with { CurrentHp = Math.Clamp(resources.CurrentHp + choice.HpDelta, 0, resources.MaxHp) } };
+        return state with { Resources = resources with { CurrentHp = Math.Clamp(resources.CurrentHp + choice.Resources.HpDelta, 0, resources.MaxHp) } };
     }
 }

@@ -367,10 +367,10 @@ public sealed partial class DeckViewerOverlay : Control
     {
         ReconcileSelectedStashItem(snapshot);
 
-        int unitCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Unit);
-        int bannerCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Banner);
-        int orderCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Order);
-        int augmentCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Augment);
+        int unitCount = snapshot.Inventory.Deck.Count(c => c.Definition.Play.CardType == CardType.Unit);
+        int bannerCount = snapshot.Inventory.Deck.Count(c => c.Definition.Play.CardType == CardType.Banner);
+        int orderCount = snapshot.Inventory.Deck.Count(c => c.Definition.Play.CardType == CardType.Order);
+        int augmentCount = snapshot.Inventory.Deck.Count(c => c.Definition.Play.CardType == CardType.Augment);
         int stashCount = snapshot.Inventory.ItemStash.Count;
         int relicCount = snapshot.Inventory.Relics.Count;
 
@@ -549,10 +549,10 @@ public sealed partial class DeckViewerOverlay : Control
         List<RunCardSnapshot> filtered = snapshot.Inventory.Deck
             .Where(card => _activeFilter switch
             {
-                DeckFilter.Unit => card.Definition.CardType == CardType.Unit,
-                DeckFilter.Banner => card.Definition.CardType == CardType.Banner,
-                DeckFilter.Order => card.Definition.CardType == CardType.Order,
-                DeckFilter.Augment => card.Definition.CardType == CardType.Augment,
+                DeckFilter.Unit => card.Definition.Play.CardType == CardType.Unit,
+                DeckFilter.Banner => card.Definition.Play.CardType == CardType.Banner,
+                DeckFilter.Order => card.Definition.Play.CardType == CardType.Order,
+                DeckFilter.Augment => card.Definition.Play.CardType == CardType.Augment,
                 _ => true
             })
             .ToList();
@@ -642,7 +642,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         // Direct Unit / Banner Loadout Table inside Armory Tab
         List<RunCardSnapshot> equippableCards = snapshot.Inventory.Deck
-            .Where(c => c.Definition.CardType is CardType.Unit or CardType.Banner)
+            .Where(c => c.Definition.Play.CardType is CardType.Unit or CardType.Banner)
             .ToList();
 
         if (equippableCards.Count > 0)
@@ -964,7 +964,7 @@ public sealed partial class DeckViewerOverlay : Control
         var shell = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         shell.AddThemeConstantOverride("separation", 0);
         panel.AddChild(shell);
-        shell.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.ForCardType(card.Definition.CardType), 2.0f));
+        shell.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.ForCardType(card.Definition.Play.CardType), 2.0f));
 
         var margin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         margin.AddThemeConstantOverride("margin_left", 12);
@@ -992,7 +992,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         var slotsLbl = new Label
         {
-            Text = $"{card.Definition.CardType.ToString().ToUpperInvariant()}  ·  SLOTS {equipped.Count}/{maxItemsPerUnit}"
+            Text = $"{card.Definition.Play.CardType.ToString().ToUpperInvariant()}  ·  SLOTS {equipped.Count}/{maxItemsPerUnit}"
         };
         AstralUiKit.StyleMonoLabel(slotsLbl, 10, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         hdrRow.AddChild(slotsLbl);
@@ -1030,7 +1030,7 @@ public sealed partial class DeckViewerOverlay : Control
 
     private PanelContainer BuildDeckCardTile(RunCardSnapshot card, int maxItemsPerUnit, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
         Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
         bool isHeroic = card.Definition.Rarity == CardRarity.Heroic;
         bool isUpgraded = card.UpgradeLevel > 0;
@@ -1095,7 +1095,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         var typeLbl = new Label
         {
-            Text = card.Definition.CardType.ToString().ToUpperInvariant(),
+            Text = card.Definition.Play.CardType.ToString().ToUpperInvariant(),
             SizeFlagsHorizontal = SizeFlags.ExpandFill
         };
         AstralUiKit.StyleMonoLabel(typeLbl, 10, typeColor, bold: true, letterSpacing: 1);
@@ -1117,7 +1117,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         // Framed Portrait + Unit Stats Strip for Units / Banners, or bespoke Banner for Orders / Augments
         AddNonUnitDeckCardBanner(col, card, typeColor);
-        if (card.Definition.DeployUnitDefId is UnitDefId deployUnitId)
+        if (card.Definition.Play.DeployUnitDefId is UnitDefId deployUnitId)
         {
             Texture2D? portrait = ArtRegistry.GetUnitPortrait(deployUnitId);
             catalog.Units.TryGetValue(deployUnitId, out UnitDefinition? unitDef);
@@ -1165,7 +1165,7 @@ public sealed partial class DeckViewerOverlay : Control
 
                     var primaryStatsLbl = new Label
                     {
-                        Text = $"HP {s.MaxHp}  ·  ATK {s.Attack}",
+                        Text = $"HP {s.MaxHp}  ·  ATK {s.Offense.Attack}",
                         MouseFilter = MouseFilterEnum.Ignore
                     };
                     AstralUiKit.StyleMonoLabel(primaryStatsLbl, 10, AstralPalette.TextPrimary, bold: true);
@@ -1173,7 +1173,7 @@ public sealed partial class DeckViewerOverlay : Control
 
                     var secondaryStatsLbl = new Label
                     {
-                        Text = $"FLX {s.Flux}  ·  ARM {s.Armor}  ·  RNG {s.Range}",
+                        Text = $"FLX {s.Offense.Flux}  ·  ARM {s.Armor}  ·  RNG {s.Range}",
                         MouseFilter = MouseFilterEnum.Ignore
                     };
                     AstralUiKit.StyleMonoLabel(secondaryStatsLbl, 9, AstralPalette.TextDim);
@@ -1247,7 +1247,7 @@ public sealed partial class DeckViewerOverlay : Control
         }
 
         // Gear Slots for Units & Banners
-        if (card.Definition.CardType is CardType.Unit or CardType.Banner)
+        if (card.Definition.Play.CardType is CardType.Unit or CardType.Banner)
         {
             IReadOnlyList<ItemDefId> equipped = card.EquippedItemIds;
             bool canEquip = _selectedStashItem.HasValue && equipped.Count < maxItemsPerUnit;
@@ -1367,13 +1367,13 @@ public sealed partial class DeckViewerOverlay : Control
 
     private static void AddNonUnitDeckCardBanner(VBoxContainer col, RunCardSnapshot card, Color typeColor)
     {
-        if (card.Definition.DeployUnitDefId.HasValue)
+        if (card.Definition.Play.DeployUnitDefId.HasValue)
         {
             return;
         }
 
         Texture2D? art = CardArtResolver.ResolveCardArtwork(
-            card.Definition.CardType,
+            card.Definition.Play.CardType,
             null,
             null,
             card.Definition.Name,
@@ -1565,7 +1565,7 @@ public sealed partial class DeckViewerOverlay : Control
             {
                 bool unlocked = _cosmetics.IsUnlocked(cos.Id);
                 bool isEq = unlocked && activeSlotId == cos.Id;
-                Color primary = AstralUiKit.ParseHexSafe(cos.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
+                Color primary = AstralUiKit.ParseHexSafe(cos.Look.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
 
                 var card = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
                 card.Modulate = unlocked ? Colors.White : new Color(0.68f, 0.70f, 0.76f, 0.72f);

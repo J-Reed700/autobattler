@@ -19,10 +19,10 @@ internal static class MetaSnapshotBuilder
         Cosmetics(profile));
 
     private static RunHistorySnapshot ToSnapshot(RunHistoryEntry entry) => new(
-        new RunSettingsSnapshot(entry.RunId, entry.Seed, entry.Mode, entry.BreachDepth),
-        entry.CommanderId,
+        new RunSettingsSnapshot(entry.Identity.RunId, entry.Identity.Seed, entry.Identity.Mode, entry.Identity.BreachDepth),
+        entry.Identity.CommanderId,
         entry.CommanderName,
-        new RunOutcomeSnapshot(entry.Victory, entry.ActReached, entry.BattlesWon, entry.ElitesDefeated),
+        new RunOutcomeSnapshot(entry.Outcome.Victory, entry.Outcome.ActReached, entry.Outcome.BattlesWon, entry.Outcome.ElitesDefeated),
         entry.CompletedAtUtc);
 
     private static HeroCosmeticsSnapshot Cosmetics(MetaProfile profile) => new(

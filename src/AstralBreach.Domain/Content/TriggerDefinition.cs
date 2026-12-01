@@ -1,29 +1,16 @@
-using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Content;
 
+/// <summary>A trigger: an augment, an armament, a relic's or a unit's built-in reaction to battle events.</summary>
+/// <param name="Id">The trigger's ID.</param>
+/// <param name="Name">The name the trigger is shown by.</param>
+/// <param name="Description">What the trigger does, in words.</param>
+/// <param name="Reaction">The event the trigger answers and the effects it runs in answer.</param>
+/// <param name="Attachment">What attaching the trigger to a unit gives that unit.</param>
 public sealed record TriggerDefinition(
     AugmentDefId Id,
     string Name,
     string Description,
-    string EventKind,         // e.g. "AbilityCast", "ShieldGained", "UnitDied", "AttackExecuted", "PulseStarted"
-    TriggerPriority Priority,
-    bool OwnerOnly,           // True if only fires when event actor == owner unit
-    bool AlliedOnly,          // True if fires for any allied unit
-    IReadOnlyList<EffectStep> Effects,
-    string SlotCategory = TriggerDefinition.DefaultSlotCategory,
-    int BonusMaxHp = 0,
-    int BonusAttack = 0,
-    int BonusFlux = 0,
-    int BonusArmor = 0,
-    double BonusHaste = 0.0,
-    double BonusLeech = 0.0,
-    int BonusRange = 0,
-    int BonusThorns = 0,
-    int GrantShieldOnAttach = 0,
-    bool PromotesTargetOnAttach = false)
-{
-    /// <summary>The slot category of an augment that names none.</summary>
-    public const string DefaultSlotCategory = "Augment";
-}
+    TriggerReaction Reaction,
+    TriggerAttachment Attachment);

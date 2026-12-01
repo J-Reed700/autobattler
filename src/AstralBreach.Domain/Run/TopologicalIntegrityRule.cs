@@ -48,7 +48,7 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         }
         else if (node.Id != map.BossNodeId && node.NextNodeIds.Count == 0)
         {
-            violations.Add(new ActMapRuleViolation(Name, $"Non-Boss node {node.Id} on floor {node.Floor} has no outgoing edges."));
+            violations.Add(new ActMapRuleViolation(Name, $"Non-Boss node {node.Id} on floor {node.Placement.Floor} has no outgoing edges."));
         }
 
         foreach (MapNodeId childId in node.NextNodeIds)
@@ -58,13 +58,13 @@ public sealed class TopologicalIntegrityRule : IActMapRule
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Node {node.Id} on floor {node.Floor} references missing child {childId}."));
+                    $"Node {node.Id} on floor {node.Placement.Floor} references missing child {childId}."));
             }
-            else if (child.Floor != node.Floor + 1)
+            else if (child.Placement.Floor != node.Placement.Floor + 1)
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Edge {node.Id} (floor {node.Floor}) -> {child.Id} (floor {child.Floor}) must advance exactly one floor."));
+                    $"Edge {node.Id} (floor {node.Placement.Floor}) -> {child.Id} (floor {child.Placement.Floor}) must advance exactly one floor."));
             }
         }
     }
@@ -74,11 +74,11 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         var linked = map.Nodes.SelectMany(static node => node.NextNodeIds).ToHashSet();
         foreach (MapNode node in map.Nodes)
         {
-            if (node.Floor > 0 && !linked.Contains(node.Id))
+            if (node.Placement.Floor > 0 && !linked.Contains(node.Id))
             {
                 violations.Add(new ActMapRuleViolation(
                     Name,
-                    $"Non-Floor-0 node {node.Id} on floor {node.Floor} has no incoming parent edges."));
+                    $"Non-Floor-0 node {node.Id} on floor {node.Placement.Floor} has no incoming parent edges."));
             }
         }
     }
@@ -86,11 +86,11 @@ public sealed class TopologicalIntegrityRule : IActMapRule
     private void CheckBossFloor(ActMap map, List<ActMapRuleViolation> violations)
     {
         MapNode bossNode = map.GetNode(map.BossNodeId);
-        if (bossNode.Floor != ActMapLayout.BossFloor)
+        if (bossNode.Placement.Floor != ActMapLayout.BossFloor)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Boss node {bossNode.Id} must reside on floor {ActMapLayout.BossFloor}, found floor {bossNode.Floor}."));
+                $"Boss node {bossNode.Id} must reside on floor {ActMapLayout.BossFloor}, found floor {bossNode.Placement.Floor}."));
         }
     }
 
@@ -122,11 +122,11 @@ public sealed class TopologicalIntegrityRule : IActMapRule
 
     private void CheckPair(ActMap map, int floor, MapNode left, MapNode right, List<ActMapRuleViolation> violations)
     {
-        if (left.Lane == right.Lane)
+        if (left.Placement.Lane == right.Placement.Lane)
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Duplicate lane {left.Lane} on floor {floor} ({left.Id} and {right.Id})."));
+                $"Duplicate lane {left.Placement.Lane} on floor {floor} ({left.Id} and {right.Id})."));
             return;
         }
 
@@ -136,7 +136,7 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Crossing edges on floor {floor}: lane {left.Lane} ({left.Id}) connects to lane {leftLanes.Max()} while lane {right.Lane} ({right.Id}) connects to lane {rightLanes.Min()}."));
+                $"Crossing edges on floor {floor}: lane {left.Placement.Lane} ({left.Id}) connects to lane {leftLanes.Max()} while lane {right.Placement.Lane} ({right.Id}) connects to lane {rightLanes.Min()}."));
         }
     }
 
@@ -146,7 +146,7 @@ public sealed class TopologicalIntegrityRule : IActMapRule
         .. node.NextNodeIds
             .Select(map.TryGetNode)
             .OfType<MapNode>()
-            .Where(child => child.Floor == childFloor)
-            .Select(static child => child.Lane)
+            .Where(child => child.Placement.Floor == childFloor)
+            .Select(static child => child.Placement.Lane)
     ];
 }

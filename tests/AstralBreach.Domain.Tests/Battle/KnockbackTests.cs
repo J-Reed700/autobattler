@@ -66,7 +66,8 @@ public sealed class KnockbackTests
         UnitDefinition commander = new UnitDefinitionBuilder()
             .Named(BattleBuilder.CommanderId, "Net Commander")
             .OfClass(UnitClass.Commander)
-            .Build() with { Traits = [UnitTrait.Kinetic] };
+            .WithTraits(UnitTrait.Kinetic)
+            .Build();
         BattleBuilder builder = new BattleBuilder()
             .WithUnit(commander)
             .WithUnit(new UnitDefinitionBuilder().Named(BattleBuilder.EnemyId, "Net Enemy").WithArmor(0).Build())
@@ -74,7 +75,7 @@ public sealed class KnockbackTests
         UnitDefId[] allies = [new("unit_net_kinetic_1"), new("unit_net_kinetic_2"), new("unit_net_kinetic_3")];
         foreach (UnitDefId ally in allies)
         {
-            builder.WithUnit(new UnitDefinitionBuilder().Named(ally, "Net Kinetic").Build() with { Traits = [UnitTrait.Kinetic] });
+            builder.WithUnit(new UnitDefinitionBuilder().Named(ally, "Net Kinetic").WithTraits(UnitTrait.Kinetic).Build());
         }
 
         BattleAggregate battle = builder.Build();

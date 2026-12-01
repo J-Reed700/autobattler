@@ -65,6 +65,6 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     [Fact]
     public void TheSavedRunRecordsTheSixOffersAsRecentlyOffered()
     {
-        Assert.Equal(6, TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds?.Count);
+        Assert.Equal(6, TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered.Length);
     }
 }

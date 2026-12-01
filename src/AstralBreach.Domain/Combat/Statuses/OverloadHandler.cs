@@ -18,7 +18,7 @@ public sealed class OverloadHandler : IStatusEffectHandler
 
     public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent)
     {
-        if (domainEvent is not DamageDealtEvent dmg || !dmg.IsAbilityDamage)
+        if (domainEvent is not DamageDealtEvent dmg || !dmg.Damage.IsAbilityDamage)
         {
             return;
         }

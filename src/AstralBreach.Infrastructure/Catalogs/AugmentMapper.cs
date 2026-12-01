@@ -1,6 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs.Effects;
 
@@ -21,23 +22,30 @@ internal static class AugmentMapper
             Id: new AugmentDefId(augment.Id),
             Name: fields.StatedText(nameof(augment.Name), augment.Name),
             Description: fields.StatedText(nameof(augment.Description), augment.Description),
-            // Empty for an augment that only grants stats, which listens for no event.
-            EventKind: fields.StatedText(nameof(augment.EventKind), augment.EventKind),
-            Priority: fields.Stated(nameof(augment.Priority), augment.Priority),
-            OwnerOnly: augment.OwnerOnly,
-            AlliedOnly: augment.AlliedOnly,
-            Effects: effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 0),
-            SlotCategory: fields.OptionalText(nameof(augment.SlotCategory), augment.SlotCategory) ?? TriggerDefinition.DefaultSlotCategory,
-            BonusMaxHp: augment.BonusMaxHp,
-            BonusAttack: augment.BonusAttack,
-            BonusFlux: augment.BonusFlux,
-            BonusArmor: augment.BonusArmor,
-            BonusHaste: augment.BonusHaste,
-            BonusLeech: augment.BonusLeech,
-            BonusRange: augment.BonusRange,
-            BonusThorns: augment.BonusThorns,
-            GrantShieldOnAttach: augment.GrantShieldOnAttach,
-            PromotesTargetOnAttach: augment.PromotesTargetOnAttach);
+            Reaction: new TriggerReaction(
+                // Empty for an augment that only grants stats, which listens for no event.
+                EventKind: fields.StatedText(nameof(augment.EventKind), augment.EventKind),
+                Priority: fields.Stated(nameof(augment.Priority), augment.Priority),
+                OwnerOnly: augment.OwnerOnly,
+                AlliedOnly: augment.AlliedOnly,
+                Effects: effects.ReadSteps(augment.Effects, fields.At(nameof(augment.Effects)), minCount: 0)),
+            Attachment: Attachment(augment, fields));
+
+    private static TriggerAttachment Attachment(AugmentDto augment, EntryFields fields) => new(
+        SlotCategory: fields.OptionalText(nameof(augment.SlotCategory), augment.SlotCategory) ?? TriggerAttachment.DefaultSlotCategory,
+        StatBonuses: new StatModifier
+        {
+            MaxHp = augment.BonusMaxHp,
+            Attack = augment.BonusAttack,
+            Flux = augment.BonusFlux,
+            Armor = augment.BonusArmor,
+            Haste = augment.BonusHaste,
+            Leech = augment.BonusLeech,
+            Range = augment.BonusRange
+        },
+        Thorns: augment.BonusThorns,
+        Shield: augment.GrantShieldOnAttach,
+        PromotesTarget: augment.PromotesTargetOnAttach);
 
     private sealed class AugmentDto : ContentEntry
     {

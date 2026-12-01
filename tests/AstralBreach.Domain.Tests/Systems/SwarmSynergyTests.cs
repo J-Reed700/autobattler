@@ -80,7 +80,8 @@ public sealed class SwarmSynergyTests
         var swarmHeroId = new UnitDefId("chitin_reaver");
         var allyUnitId = new UnitDefId("breach_ally");
         Dictionary<UnitDefId, UnitDefinition> units = BaseUnitCatalog();
-        units[CommanderUnitId] = units[CommanderUnitId] with { Traits = [UnitTrait.Swarm] };
+        UnitDefinition commander = units[CommanderUnitId];
+        units[CommanderUnitId] = commander with { Profile = commander.Profile with { Traits = [UnitTrait.Swarm] } };
         units[swarmHeroId] = UnitDef(swarmHeroId, UnitClass.Champion, traits: [UnitTrait.Swarm]);
         units[allyUnitId] = UnitDef(allyUnitId, UnitClass.Champion, DefaultStats with { MaxHp = 50 }, traits: null);
 

@@ -42,7 +42,7 @@ internal static class RunPhaseStateMapper
     public static ActTransitionSnapshot ToSnapshot(ActTransitionState transition) => new(
         transition.CompletedActNumber,
         transition.NextActNumber,
-        new ActTransitionAwardsSnapshot(transition.SalvageAwarded, transition.HpRestored, transition.MaxHpBonus),
+        new ActTransitionAwardsSnapshot(transition.Awards.SalvageAwarded, transition.Awards.HpRestored, transition.Awards.MaxHpBonus),
         [.. transition.RelicChoices],
         transition.ClaimedRelicId,
         transition.CosmeticReward);

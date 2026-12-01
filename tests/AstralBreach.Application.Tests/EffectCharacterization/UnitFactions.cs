@@ -17,13 +17,13 @@ internal sealed class UnitFactions
     {
         _content = content ?? throw new ArgumentNullException(nameof(content));
         _spawnedByEncounters = content.Encounters.Values.SelectMany(e => e.Spawns).Select(s => s.UnitDefId).ToHashSet();
-        _deployedByCards = content.Cards.Values.Select(c => c.DeployUnitDefId).OfType<UnitDefId>().ToHashSet();
+        _deployedByCards = content.Cards.Values.Select(c => c.Play.DeployUnitDefId).OfType<UnitDefId>().ToHashSet();
     }
 
     public IReadOnlyList<Faction> For(UnitDefId unit)
     {
         bool enemy = _spawnedByEncounters.Contains(unit);
-        bool player = !enemy || _deployedByCards.Contains(unit) || _content.GetUnit(unit).UnitClass == UnitClass.Commander;
+        bool player = !enemy || _deployedByCards.Contains(unit) || _content.GetUnit(unit).Profile.UnitClass == UnitClass.Commander;
         var factions = new List<Faction>(2);
         if (player)
         {

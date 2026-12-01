@@ -462,7 +462,7 @@ public sealed partial class ArmoryRelayView : Control
         CardDefId cardId = offer.CardDefId;
         int upgradeLevel = offer.UpgradeLevel;
         CardDefinition? cardDef = catalog.Cards.TryGetValue(cardId, out CardDefinition? found) ? found : null;
-        CardType cardType = cardDef?.CardType ?? CardType.Unit;
+        CardType cardType = cardDef?.Play.CardType ?? CardType.Unit;
         CardRarity rarity = cardDef?.Rarity ?? CardRarity.Common;
         Color typeColor = AstralPalette.ForCardType(cardType);
         Color rarityColor = AstralUiKit.ForCardRarity(rarity);
@@ -503,7 +503,7 @@ public sealed partial class ArmoryRelayView : Control
             upgradeRow.AddChild(AstralUiKit.CreateBadge($"+{upgradeLevel} UPGRADED", AstralPalette.AccentBrass, 9));
         }
 
-        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.DeployUnitDefId, null, displayName, desc);
+        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.Play.DeployUnitDefId, null, displayName, desc);
         content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, fadeColor: AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = displayName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -540,7 +540,7 @@ public sealed partial class ArmoryRelayView : Control
 
     private PanelContainer BuildReplicateDeckTile(RunCardSnapshot card, bool enabled)
     {
-        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
         Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
         int runCardId = card.RunCardId;
 
@@ -562,7 +562,7 @@ public sealed partial class ArmoryRelayView : Control
         var spacer = new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);
 
-        topRow.AddChild(AstralUiKit.CreateBadge(card.Definition.CardType.ToString().ToUpperInvariant(), typeColor, 9));
+        topRow.AddChild(AstralUiKit.CreateBadge(card.Definition.Play.CardType.ToString().ToUpperInvariant(), typeColor, 9));
         if (card.Definition.Rarity != CardRarity.Starter)
         {
             topRow.AddChild(AstralUiKit.CreateBadge(card.Definition.Rarity.ToString().ToUpperInvariant(), rarityColor, 9));

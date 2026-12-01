@@ -47,7 +47,7 @@ internal sealed class UnitsSuite(
 
     private List<CardDefinition> SelectUnitCards() =>
         catalog.Cards.Values
-            .Where(c => c.CardType is CardType.Unit or CardType.Banner)
+            .Where(c => c.Play.CardType is CardType.Unit or CardType.Banner)
             .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
             .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
             .ToList();

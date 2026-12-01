@@ -59,7 +59,7 @@ public sealed class MetaProgressionTests
     public void LoadSnapshotsTheSavedRecordsHistoryAndCosmetics()
     {
         var repository = new InMemoryMetaRepository();
-        var entry = new RunHistoryEntry(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, "Vaelis", BattleModeKind.RealtimeBlitz, 3, true, 3, 9, 2, FinishedAt);
+        var entry = new RunHistoryEntry(new RunIdentity(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, BattleModeKind.RealtimeBlitz, 3), "Vaelis", new RunOutcome(true, 3, 9, 2), FinishedAt);
         repository.Save(MetaProfile.Empty.RecordRun(entry).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
 
         MetaSnapshot meta = MetaProgression.Load(repository, Catalog).Progression.GetSnapshot();
@@ -67,7 +67,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(new RunRecordsSnapshot(1, 1, 3, meta.Records.HighestDepthByCommander), meta.Records);
         Assert.Equal(3, meta.Records.HighestDepthByCommander[Vaelis]);
         RunHistorySnapshot run = Assert.Single(meta.RecentRuns);
-        Assert.Equal(new RunSettingsSnapshot(entry.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
+        Assert.Equal(new RunSettingsSnapshot(entry.Identity.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
         Assert.Equal((Vaelis, "Vaelis", FinishedAt), (run.CommanderId, run.CommanderName, run.CompletedAtUtc));
         Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2), run.Outcome);
         Assert.Equal(RunActs.Total, meta.TotalActs);

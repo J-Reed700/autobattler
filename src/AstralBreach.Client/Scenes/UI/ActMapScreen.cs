@@ -609,7 +609,7 @@ public sealed partial class ActMapScreen : Control
                 squad.Add(spawn.UnitDefId);
             }
 
-            if (!bossId.HasValue && catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? def) && def.UnitClass == UnitClass.Boss)
+            if (!bossId.HasValue && catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? def) && def.Profile.UnitClass == UnitClass.Boss)
             {
                 bossId = spawn.UnitDefId;
                 bossName = def.Name;

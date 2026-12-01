@@ -93,5 +93,5 @@ public sealed class EnergyAffordabilityTests
     }
 
     private static CardDefinition Order(int cost, bool isXCost) =>
-        new(new CardDefId("card_test_order"), "Test Order", "Test card", CardType.Order, cost, CardTargetRule.None, IsXCost: isXCost, FactionTag: FactionTags.Neutral);
+        new(new CardDefId("card_test_order"), "Test Order", "Test card", FactionTags.Neutral, new CardCost(cost, IsXCost: isXCost), new CardPlay(CardType.Order, CardTargetRule.None));
 }

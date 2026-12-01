@@ -93,7 +93,7 @@ internal sealed class RunPolicy
         }
 
         RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner &&
+            c.Definition.Play.CardType is CardType.Unit or CardType.Banner &&
             c.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
         return holder is null
             ? null
@@ -145,7 +145,7 @@ internal sealed class RunPolicy
         int option = _forgeVisits++ % forgeOptions;
         RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
+            c.Definition.Play.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
 
         if (option == 1 && unupgraded is not null)
         {
@@ -174,7 +174,7 @@ internal sealed class RunPolicy
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (choices[index].SalvageDelta >= 0 || snapshot.Inventory.Salvage >= -choices[index].SalvageDelta)
+            if (choices[index].Resources.IsAffordableWith(snapshot.Inventory.Salvage))
             {
                 return Do(session.ResolveAnomalyChoice(index), Describe($"anomaly choice {index}"));
             }

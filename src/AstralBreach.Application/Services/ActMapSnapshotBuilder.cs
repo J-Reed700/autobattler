@@ -31,7 +31,7 @@ internal static class ActMapSnapshotBuilder
     private static MapNodeSnapshot ToSnapshot(MapNode node, RunAggregate run, IContentCatalog catalog) => new(
         node.Id,
         node.NodeType,
-        new MapNodePlacementSnapshot(node.Floor, node.Lane, node.JitterX, node.JitterY),
+        new MapNodePlacementSnapshot(node.Placement.Floor, node.Placement.Lane, node.Placement.JitterX, node.Placement.JitterY),
         [.. node.NextNodeIds],
         node.EncounterId,
         node.EventId,
@@ -44,7 +44,7 @@ internal static class ActMapSnapshotBuilder
     private static SectorThreatSnapshot Threat(MapNode node, RunAggregate run, IContentCatalog catalog)
     {
         bool isEliteOrBoss = node.EncounterId is EncounterDefId encounterId && catalog.GetEncounter(encounterId).IsEliteOrBoss;
-        SectorCombatScaling scaling = SectorScalingPolicy.Compute(run.ActNumber, node.Floor, isEliteOrBoss, node.Modifier, run.BreachDepth);
-        return new SectorThreatSnapshot(node.Modifier, scaling.EnemyHpMultiplier, scaling.EnemyDamageMultiplier);
+        SectorCombatScaling scaling = SectorScalingPolicy.Compute(run.ActNumber, node.Placement.Floor, isEliteOrBoss, node.Modifier, run.BreachDepth);
+        return new SectorThreatSnapshot(node.Modifier, scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier);
     }
 }

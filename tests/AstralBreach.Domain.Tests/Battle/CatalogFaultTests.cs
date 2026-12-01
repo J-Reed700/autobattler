@@ -45,7 +45,7 @@ public sealed class CatalogFaultTests
     [Fact]
     public void AnItemGrantingAnAugmentMissingFromTheAugmentCatalogIsAFaultWhenTheCommanderTakesTheField()
     {
-        var item = new ItemDefinition(new ItemDefId("item_net_missing_augment"), "Net Item", string.Empty, GrantedAugmentId: MissingAugmentId);
+        var item = new ItemDefinition(new ItemDefId("item_net_missing_augment"), "Net Item", string.Empty, Opening: new LoadoutOpening(GrantedAugmentId: MissingAugmentId));
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => new BattleBuilder().WithCommanderItem(item).Build());
 
@@ -78,7 +78,7 @@ public sealed class CatalogFaultTests
     public void ATier2UnlockMissingFromTheAugmentCatalogIsAFaultWhenTheUnitIsPromoted()
     {
         UnitDefId allyId = new("unit_net_ally");
-        UnitDefinition ally = new UnitDefinitionBuilder().Named(allyId, "Net Ally").Build() with { Tier2UnlockTriggerId = MissingAugmentId };
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(allyId, "Net Ally").UnlockingAtTier2(MissingAugmentId).Build();
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).Build();
         Unit? unit = battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
         Assert.NotNull(unit);

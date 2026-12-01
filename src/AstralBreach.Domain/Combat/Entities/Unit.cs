@@ -69,14 +69,14 @@ public sealed class Unit
     public int ForgeCount { get; private set; }
 
     public bool IsAlive => CurrentHp > 0;
-    public bool IsCommander => Definition.UnitClass == UnitClass.Commander;
-    public bool IsChampion => Definition.UnitClass == UnitClass.Champion;
-    public bool IsBoss => Definition.UnitClass == UnitClass.Boss;
-    public bool IsLegendaryHero => Definition.IsLegendaryHero;
-    public bool IsImmobile => Definition.MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
+    public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
+    public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
+    public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
+    public bool IsLegendaryHero => Definition.Profile.IsLegendaryHero;
+    public bool IsImmobile => Definition.Profile.MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
 
-    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Attack * EscalationMultiplier));
-    public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Flux * EscalationMultiplier));
+    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
+    public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
 
     public double EffectiveHaste
     {
@@ -88,7 +88,7 @@ public sealed class Unit
             }
 
             double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
-            return Math.Max(0.1, Stats.Haste * slow);
+            return Math.Max(0.1, Stats.Offense.Haste * slow);
         }
     }
 
@@ -96,22 +96,22 @@ public sealed class Unit
     {
         get
         {
-            if (Statuses.IsFrozen || Stats.MaxMana <= 0)
+            if (Statuses.IsFrozen || Stats.Mana.Max <= 0)
             {
                 return 0.0;
             }
 
             double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
-            return Stats.ManaRegen * slow;
+            return Stats.Mana.Regen * slow;
         }
     }
 
     public bool CanCastAbility =>
         IsAlive &&
         !Statuses.IsFrozen &&
-        Definition.ActiveAbility is not null &&
-        Stats.MaxMana > 0 &&
-        Mana >= Stats.MaxMana;
+        Definition.Kit.ActiveAbility is not null &&
+        Stats.Mana.Max > 0 &&
+        Mana >= Stats.Mana.Max;
 
     public void SetEscalationMultiplier(double multiplier)
     {
@@ -138,10 +138,10 @@ public sealed class Unit
     public void ApplyEquipmentTriggerStats(TriggerDefinition trigger)
     {
         ArgumentNullException.ThrowIfNull(trigger);
-        ChangeStats(Stats.WithEquipmentTrigger(trigger));
-        if (trigger.BonusThorns > 0)
+        ChangeStats(Stats.With(trigger.Attachment.StatBonuses));
+        if (trigger.Attachment.Thorns > 0)
         {
-            ThornsDamage += trigger.BonusThorns;
+            ThornsDamage += trigger.Attachment.Thorns;
         }
     }
 
@@ -166,7 +166,7 @@ public sealed class Unit
     {
         ArgumentNullException.ThrowIfNull(enchantment);
         int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithEnchantment(enchantment);
+        Stats = Stats.With(enchantment.StatBonuses);
         int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
         if (IsAlive && hpGain > 0)
         {
@@ -202,33 +202,27 @@ public sealed class Unit
         _equippedItems.Add(item);
 
         int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithItem(item);
+        Stats = Stats.With(item.StatBonuses);
         int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
         if (IsAlive && hpGain > 0)
         {
             CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
         }
 
-        if (item.ThornsDamage > 0)
+        if (item.Passives.ThornsDamage > 0)
         {
-            ThornsDamage += item.ThornsDamage;
+            ThornsDamage += item.Passives.ThornsDamage;
         }
 
-        if (item.ExecuteThresholdPercent > 0.0)
+        if (item.Passives.ExecuteThresholdPercent > 0.0)
         {
-            ExecuteThresholdPercent = Math.Min(0.35, Math.Max(ExecuteThresholdPercent, item.ExecuteThresholdPercent));
-        }
-
-        if (item.StartingManaPercent > 0.0 && Stats.MaxMana > 0)
-        {
-            AddMana(Stats.MaxMana * item.StartingManaPercent);
+            ExecuteThresholdPercent = Math.Min(0.35, Math.Max(ExecuteThresholdPercent, item.Passives.ExecuteThresholdPercent));
         }
     }
 
     /// <summary>A combat buff lasts the rest of the battle; a dead unit's stats no longer change.</summary>
     public void ApplyStatModifier(StatModifier modifier)
     {
-        ArgumentNullException.ThrowIfNull(modifier);
         if (IsAlive)
         {
             ChangeStats(Stats.With(modifier));
@@ -316,19 +310,28 @@ public sealed class Unit
 
     public double AddMana(double amount)
     {
-        if (!IsAlive || Stats.MaxMana <= 0 || amount <= 0)
+        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
         {
             return 0.0;
         }
 
         double before = Mana;
-        Mana = Math.Min(Stats.MaxMana, Mana + amount);
+        Mana = Math.Min(Stats.Mana.Max, Mana + amount);
         return Mana - before;
+    }
+
+    /// <summary>Fills <paramref name="share"/>, from 0 to 1, of the unit's mana; a unit without a cast gains none.</summary>
+    public void AddManaShare(double share)
+    {
+        if (share > 0.0 && Stats.Mana.Max > 0)
+        {
+            AddMana(Stats.Mana.Max * share);
+        }
     }
 
     public double DrainMana(double amount)
     {
-        if (!IsAlive || Stats.MaxMana <= 0 || amount <= 0)
+        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
         {
             return 0.0;
         }
@@ -340,9 +343,9 @@ public sealed class Unit
 
     public void ConsumeManaForCast()
     {
-        if (Stats.MaxMana > 0)
+        if (Stats.Mana.Max > 0)
         {
-            Mana = Math.Max(0.0, Mana - Stats.MaxMana);
+            Mana = Math.Max(0.0, Mana - Stats.Mana.Max);
         }
     }
 
