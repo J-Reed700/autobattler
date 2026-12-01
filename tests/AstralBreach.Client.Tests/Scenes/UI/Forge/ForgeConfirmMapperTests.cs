@@ -28,14 +28,6 @@ public sealed class ForgeConfirmMapperTests
     }
 
     [Fact]
-    public void APickedUpgradeTheTabDoesNotShowIsACallerBug()
-    {
-        _selection.PickUpgradeCard(99);
-
-        Assert.Throws<InvalidOperationException>(() => ForgeConfirmMapper.Upgrade(Forge(), _selection));
-    }
-
-    [Fact]
     public void TheEnchantmentWaitsForACardAndAnEnchantment()
     {
         var waiting = new ForgeConfirmModel(false, "Select both a Unit/Banner card and a Forge Enchantment.");
@@ -60,15 +52,34 @@ public sealed class ForgeConfirmMapperTests
             ForgeConfirmMapper.Enchant(Forge(), _selection));
     }
 
+    /// <summary>Card 7 is in the deck but takes no further upgrade, so the enchant tab shows it and the upgrade tab doesn't.</summary>
     [Fact]
-    public void PicksTheEnchantTabDoesNotShowAreNamedByTheirFallbacks()
+    public void APickedCardTheUpgradeTabDoesNotShowIsACallerBug()
+    {
+        _selection.PickUpgradeCard(7);
+
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => ForgeConfirmMapper.Upgrade(Forge(), _selection));
+        Assert.Equal("The card picked on the upgrade tab (7) isn't one the upgrade tab shows.", error.Message);
+    }
+
+    [Fact]
+    public void APickedCardTheEnchantTabDoesNotShowIsACallerBug()
     {
         _selection.PickEnchantCard(99);
+        _selection.PickEnchantment(_decks.Bastion.Id);
+
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => ForgeConfirmMapper.Enchant(Forge(), _selection));
+        Assert.Equal("The card picked on the enchant tab (99) isn't one the enchant tab shows.", error.Message);
+    }
+
+    [Fact]
+    public void APickedEnchantmentTheEnchantTabDoesNotShowIsACallerBug()
+    {
+        _selection.PickEnchantCard(7);
         _selection.PickEnchantment(new EnchantmentDefId("ench_not_in_the_catalog"));
 
-        Assert.Equal(
-            new ForgeConfirmModel(true, "Ready: Bind [ench_not_in_the_catalog] onto [Card]."),
-            ForgeConfirmMapper.Enchant(Forge(), _selection));
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => ForgeConfirmMapper.Enchant(Forge(), _selection));
+        Assert.Equal("The enchantment picked on the enchant tab (ench_not_in_the_catalog) isn't one the enchant tab shows.", error.Message);
     }
 
     private ForgeCampModel Forge() => _decks.Forge([Upgradable(5, _decks.Banner), Upgraded(7, _decks.Unit)]);

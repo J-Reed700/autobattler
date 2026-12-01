@@ -8,11 +8,13 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 
 /// <summary>
 /// Turns the run's commander and inventory into what the forge shows: the hull and Salvage readouts, the rest's wording,
-/// the deck cards that can still take an upgrade, the deck's Unit and Banner cards an enchantment can bind to, and
-/// every Forge Enchantment by name.
+/// the deck cards that can still take an upgrade, the deck cards the run says can take an enchantment, and every Forge
+/// Enchantment by name.
 /// </summary>
 internal static class ForgeCampMapper
 {
+    /// <summary>What the forge shows of <paramref name="commander"/> and <paramref name="inventory"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The deck holds a card the catalog lacks.</exception>
     public static ForgeCampModel Map(RunCommanderSnapshot commander, RunInventorySnapshot inventory, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(commander);
@@ -25,13 +27,10 @@ internal static class ForgeCampMapper
                 commander.MaxHp,
                 SalvageAmountText.For(inventory.Salvage)),
             new ForgeRestModel(ForgeCampText.RestTooltip(commander.ForgeRest), ForgeCampText.RestDetail(commander)),
-            [.. inventory.Deck.Where(static card => card.Upgrade is not null).Select(card => UpgradeTile(card, catalog))],
-            [.. inventory.Deck.Where(CanTakeEnchantment).Select(card => EnchantCard(card, catalog))],
+            [.. inventory.Deck.Where(static card => card.Forge.Upgrade is not null).Select(card => UpgradeTile(card, catalog))],
+            [.. inventory.Deck.Where(static card => card.Forge.CanTakeEnchantment).Select(card => EnchantCard(card, catalog))],
             [.. catalog.Enchantments.Values.OrderBy(static enchantment => enchantment.Name, StringComparer.Ordinal).Select(Enchantment)]);
     }
-
-    // The run snapshot doesn't say which cards an enchantment can bind to, so the forge repeats the Domain's rule.
-    private static bool CanTakeEnchantment(RunCardSnapshot card) => card.Definition.Play.CardType is CardType.Unit or CardType.Banner;
 
     private static ForgeUpgradeTileModel UpgradeTile(RunCardSnapshot card, IContentCatalog catalog)
     {
@@ -56,15 +55,11 @@ internal static class ForgeCampMapper
         card.Definition.Description,
         EnchantmentBadgeText.ForCard(card));
 
-    // The portrait is resolved from the catalog's card of the same id, as an Order's art when the catalog has none.
+    // The portrait is resolved from the catalog's card of the same id.
     private static CardArtSubject Portrait(CardDefId cardId, IContentCatalog catalog)
     {
-        CardDefinition? definition = catalog.Cards.TryGetValue(cardId, out CardDefinition? found) ? found : null;
-        return new CardArtSubject(
-            definition?.Play.CardType ?? CardType.Order,
-            definition?.Play.DeployUnitDefId,
-            definition?.Name,
-            definition?.Description);
+        CardDefinition definition = catalog.GetCard(cardId);
+        return new CardArtSubject(definition.Play.CardType, definition.Play.DeployUnitDefId, definition.Name, definition.Description);
     }
 
     private static ForgeEnchantmentModel Enchantment(CardEnchantmentDefinition enchantment) =>

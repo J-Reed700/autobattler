@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
@@ -33,11 +34,27 @@ internal sealed class MarketSamples
 
     public RelicDefinition Cipher => Catalog.GetRelic(new RelicDefId("merchants_cipher"));
 
-    /// <summary>A market selling nothing, whose purge costs 75 and restock 25.</summary>
-    public static ShopSnapshot EmptyShop => new(Cards: [], Relics: [], Items: [], CardRemovalPrice: 75, CardRemovalUsed: false, RerollPrice: 25, RerollCount: 0);
+    /// <summary>
+    /// A market selling nothing and taking nothing off its prices, whose purge costs 75 and restock 25, both in reach,
+    /// and whose purge has a card to take.
+    /// </summary>
+    public static ShopSnapshot EmptyShop => new(
+        Cards: [],
+        Relics: [],
+        Items: [],
+        new ShopCardRemovalSnapshot(InReach(75), Used: false, DeckCanLoseCard: true),
+        RerollPrice: InReach(25),
+        RerollCount: 0,
+        Discount: 0);
+
+    /// <summary>A price the run's Salvage covers.</summary>
+    public static ShopPriceSnapshot InReach(int amount) => new(amount, IsAffordable: true);
+
+    /// <summary>A price the run's Salvage doesn't cover.</summary>
+    public static ShopPriceSnapshot OutOfReach(int amount) => new(amount, IsAffordable: false);
 
     /// <summary>The card offered at its printed cost and level, unsold and from the commander's faction.</summary>
-    public static ShopCardOfferSnapshot CardOffer(int offerIndex, CardDefinition card, int price) =>
+    public static ShopCardOfferSnapshot CardOffer(int offerIndex, CardDefinition card, ShopPriceSnapshot price) =>
         new(offerIndex, card.Id, price, IsPurchased: false, IsExotic: false, UpgradeLevel: 0, new EnergyCostSnapshot(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0));
 
     public static RunInventorySnapshot Inventory(int salvage, IReadOnlyList<RunCardSnapshot> deck, IReadOnlyList<RelicDefinition> relics) =>
@@ -45,5 +62,12 @@ internal sealed class MarketSamples
 
     /// <summary>The card in the deck at its printed cost and level, with no enchantment.</summary>
     public static RunCardSnapshot DeckCard(int runCardId, CardDefinition card) =>
-        new(runCardId, card, new EnergyCostSnapshot(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0), Upgrade: null, UpgradeLevel: 0, Enchantment: null, EquippedItemIds: []);
+        new(
+            runCardId,
+            card,
+            new EnergyCostSnapshot(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0),
+            new RunCardForgeSnapshot(Upgrade: null, RunCardKinds.CanTakeEnchantment(card)),
+            UpgradeLevel: 0,
+            Enchantment: null,
+            EquippedItemIds: []);
 }

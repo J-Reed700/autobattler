@@ -73,5 +73,5 @@ public sealed class VoidMarketStateTests
     }
 
     private VoidMarketModel Market(bool purgeUsed) =>
-        VoidMarketMapper.Map(Inventory(80, [DeckCard(1, _samples.Banner)], []), EmptyShop with { CardRemovalUsed = purgeUsed }, _samples.Catalog);
+        VoidMarketMapper.Map(Inventory(80, [DeckCard(1, _samples.Banner)], []), EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Used = purgeUsed } }, _samples.Catalog);
 }

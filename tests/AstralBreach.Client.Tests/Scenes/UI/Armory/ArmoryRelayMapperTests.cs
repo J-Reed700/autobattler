@@ -99,16 +99,11 @@ public sealed class ArmoryRelayMapperTests
     }
 
     [Fact]
-    public void ASchematicTheCatalogLacksIsShownByItsIdAsACommonUnit()
+    public void ASchematicTheCatalogLacksStopsTheArmory()
     {
         var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0));
 
-        ArmoryRequisitionModel offer = ArmoryRelayMapper.Requisition(missing, _samples.Catalog);
-
-        Assert.Equal(
-            new ArmoryCardFaceModel(CardType.Unit, CardRarity.Common, "2", "UNIT", "COMMON", "card_not_in_the_catalog", ""),
-            offer.Face);
-        Assert.Equal(new CardArtSubject(CardType.Unit, null, "card_not_in_the_catalog", ""), offer.Art);
+        Assert.Throws<KeyNotFoundException>(() => ArmoryRelayMapper.Requisition(missing, _samples.Catalog));
     }
 
     [Fact]

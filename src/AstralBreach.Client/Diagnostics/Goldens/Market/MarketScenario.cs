@@ -156,9 +156,9 @@ internal sealed class MarketScenario
 
     private Button PurgeToggle()
     {
-        int price = Shop().CardRemovalPrice;
+        int price = Shop().CardRemoval.Price.Amount;
         return RoomControls.Buttons(_view, $"PURGE CARD — {price} ◈", $"NEED {price} ◈", "PURGE USED").Single();
     }
 
-    private Button Reroll() => RoomControls.Button(_view, $"RESTOCK — {Shop().RerollPrice} ◈", 0);
+    private Button Reroll() => RoomControls.Button(_view, $"RESTOCK — {Shop().RerollPrice.Amount} ◈", 0);
 }

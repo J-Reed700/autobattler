@@ -18,26 +18,23 @@ internal static class ChassisPurgeMapper
             return new ChassisPurgeModel(ChassisPurgeText.UnavailableStatus, ChassisPurgeText.UnavailableToggle, ToggleEnabled: false, Used: false, deck);
         }
 
-        if (shop.CardRemovalUsed)
+        ShopCardRemovalSnapshot purge = shop.CardRemoval;
+        if (purge.Used)
         {
             return new ChassisPurgeModel(ChassisPurgeText.UsedStatus, ChassisPurgeText.UsedToggle, ToggleEnabled: false, Used: true, deck);
         }
 
-        // The run snapshot doesn't say whether the deck can lose a card, so the purge compares its size with the
-        // minimum.
-        int size = inventory.Deck.Count;
         int minimum = inventory.MinimumDeckSize;
-        if (size <= minimum)
+        if (!purge.DeckCanLoseCard)
         {
             return new ChassisPurgeModel(
                 ChassisPurgeText.AtMinimumStatus(minimum), ChassisPurgeText.AtMinimumToggle, ToggleEnabled: false, Used: false, deck);
         }
 
-        // Nor whether the player can afford the purge, so it compares its price with the Salvage.
-        bool affordable = inventory.Salvage >= shop.CardRemovalPrice;
+        bool affordable = purge.Price.IsAffordable;
         return new ChassisPurgeModel(
-            ChassisPurgeText.OfferedStatus(size, minimum),
-            ChassisPurgeText.OfferedToggle(shop.CardRemovalPrice, affordable),
+            ChassisPurgeText.OfferedStatus(inventory.Deck.Count, minimum),
+            ChassisPurgeText.OfferedToggle(purge.Price.Amount, affordable),
             affordable,
             Used: false,
             deck);
