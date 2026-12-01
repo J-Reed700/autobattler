@@ -13,7 +13,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 internal sealed class RoomStage
 {
     private readonly Control _screen;
-    private readonly RoomEntrance _entrance;
+    private readonly IRoomEntrance _entrance;
     private readonly RunPhase _phase;
     private readonly Action<RunSnapshot> _refresh;
     private RunSession? _run;
@@ -23,7 +23,7 @@ internal sealed class RoomStage
     /// <param name="entrance">The way into the room, which every visit takes.</param>
     /// <param name="phase">The run phase that shows the screen.</param>
     /// <param name="refresh">The screen's refresh, as GameApp calls it with a snapshot.</param>
-    public RoomStage(Node scene, Control screen, RoomEntrance entrance, RunPhase phase, Action<RunSnapshot> refresh)
+    public RoomStage(Node scene, Control screen, IRoomEntrance entrance, RunPhase phase, Action<RunSnapshot> refresh)
     {
         ArgumentNullException.ThrowIfNull(scene);
         ArgumentNullException.ThrowIfNull(screen);
@@ -68,6 +68,9 @@ internal sealed class RoomStage
             Sync();
         }
     }
+
+    /// <summary>GameApp moving on to a screen of another phase, such as the title: it hides every primary screen.</summary>
+    public void Leave() => _screen.Visible = false;
 
     /// <summary>Shows a snapshot the golden made, the way the sync shows a real one.</summary>
     public void Show(RunSnapshot snapshot)

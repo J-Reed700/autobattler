@@ -33,6 +33,15 @@ internal sealed class RoomPointer
     }
 
     /// <summary>
+    /// Moves the pointer over the centre of <paramref name="control"/>, whichever control takes it there: a control
+    /// that lets the pointer through, such as a label, leaves it to the controls behind it.
+    /// </summary>
+    public void Over(Control control) => MoveTo(CentreOf(control));
+
+    /// <summary>Moves the pointer to <paramref name="point"/>, a spot no control of its own claims.</summary>
+    public void To(Vector2 point) => MoveTo(point);
+
+    /// <summary>
     /// A left click on <paramref name="control"/>: the pointer hovers it and presses, and after a hashed frame releases,
     /// which is when a button raises its press.
     /// </summary>
