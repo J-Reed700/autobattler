@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 
@@ -43,7 +44,14 @@ internal sealed class ArmorySamples
 
     /// <summary>The card in the deck at its printed cost, with no enchantment.</summary>
     public static RunCardSnapshot DeckCard(int runCardId, CardDefinition card) =>
-        new(runCardId, card, PrintedCost(card), Upgrade: null, UpgradeLevel: 0, Enchantment: null, EquippedItemIds: []);
+        new(
+            runCardId,
+            card,
+            PrintedCost(card),
+            new RunCardForgeSnapshot(Upgrade: null, RunCardKinds.CanTakeEnchantment(card)),
+            UpgradeLevel: 0,
+            Enchantment: null,
+            EquippedItemIds: []);
 
     /// <summary>A run in act 1 of 3 with an empty map, at the armory <paramref name="armory"/>.</summary>
     public RunSnapshot Run(RunInventorySnapshot inventory, ArmoryRelaySnapshot? armory) => new(

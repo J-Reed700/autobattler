@@ -82,10 +82,10 @@ internal static class RunStepFormatter
 
     private static string DescribeShop(ShopSnapshot shop) => string.Create(
         CultureInfo.InvariantCulture,
-        $"cards {Join(shop.Cards.Select(o => Offer(o.CardDefId.Value, o.Price, o.IsPurchased)))} " +
-        $"relics {Join(shop.Relics.Select(o => Offer(o.RelicDefId.Value, o.Price, o.IsPurchased)))} " +
-        $"items {Join(shop.Items.Select(o => Offer(o.ItemDefId.Value, o.Price, o.IsPurchased)))} " +
-        $"removal {shop.CardRemovalPrice}{(shop.CardRemovalUsed ? "*" : string.Empty)} reroll {shop.RerollPrice}x{shop.RerollCount}");
+        $"cards {Join(shop.Cards.Select(o => Offer(o.CardDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
+        $"relics {Join(shop.Relics.Select(o => Offer(o.RelicDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
+        $"items {Join(shop.Items.Select(o => Offer(o.ItemDefId.Value, o.Price.Amount, o.IsPurchased)))} " +
+        $"removal {shop.CardRemoval.Price.Amount}{(shop.CardRemoval.Used ? "*" : string.Empty)} reroll {shop.RerollPrice.Amount}x{shop.RerollCount}");
 
     // A trailing '*' marks an offer already bought.
     private static string Offer(string id, int price, bool purchased) =>

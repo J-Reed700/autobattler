@@ -86,8 +86,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Cards, actual.Cards);
         Assert.Equal(expected.Relics, actual.Relics);
         Assert.Equal(expected.Items, actual.Items);
-        Assert.Equal(expected.CardRemovalPrice, actual.CardRemovalPrice);
-        Assert.Equal(expected.CardRemovalUsed, actual.CardRemovalUsed);
+        Assert.Equal(expected.CardRemoval, actual.CardRemoval);
     }
 
     private static void AssertTransitionEquivalent(ActTransitionSnapshot expected, ActTransitionSnapshot actual)

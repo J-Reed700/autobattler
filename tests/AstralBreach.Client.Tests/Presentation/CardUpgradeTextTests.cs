@@ -29,7 +29,7 @@ public sealed class CardUpgradeTextTests
     public void NamesTheCardAtTheLevelItsUpgradeCarries()
     {
         Assert.Equal("Test Card +1", CardUpgradeText.UpgradedName(Costly));
-        Assert.Equal("Test Card +2", CardUpgradeText.UpgradedName(Costly with { Upgrade = Costly.Upgrade! with { Level = 2 } }));
+        Assert.Equal("Test Card +2", CardUpgradeText.UpgradedName(Costly with { Forge = Costly.Forge with { Upgrade = Costly.Forge.Upgrade! with { Level = 2 } } }));
     }
 
     [Fact]

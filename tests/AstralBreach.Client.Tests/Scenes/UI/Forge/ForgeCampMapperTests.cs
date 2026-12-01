@@ -93,22 +93,29 @@ public sealed class ForgeCampMapperTests
     }
 
     [Fact]
-    public void ADeckCardTheCatalogLacksIsPortrayedAsAnOrderWithNothingToKeyItsArtOn()
+    public void ADeckCardTheCatalogLacksStopsTheForge()
     {
         CardDefinition missing = _decks.Unit with { Id = new CardDefId("card_not_in_the_catalog") };
 
-        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, missing)]).UpgradeTiles).Card;
-
-        Assert.Equal(new CardArtSubject(CardType.Order, null, null, null), card.Portrait);
+        Assert.Throws<KeyNotFoundException>(() => _decks.Forge([Upgradable(7, missing)]));
     }
 
+    /// <summary>
+    /// The forge lists the cards the run says can take an enchantment and judges no card's type: here the order may and
+    /// the unit may not, which the rules never say, so nothing can be repeating the rule's own.
+    /// </summary>
     [Fact]
-    public void OnlyTheDecksUnitAndBannerCardsAreListedToEnchantInDeckOrder()
+    public void OnlyTheCardsTheRunSaysCanTakeAnEnchantmentAreListedToEnchantInDeckOrder()
     {
         ForgeCampModel forge = _decks.Forge(
-            [Upgraded(1, _decks.Order), Upgraded(2, _decks.Banner), Upgraded(3, _decks.Augment), Upgradable(4, _decks.Unit)]);
+        [
+            WithEnchantAnswer(Upgraded(1, _decks.Order), canTake: true),
+            WithEnchantAnswer(Upgraded(2, _decks.Banner), canTake: true),
+            WithEnchantAnswer(Upgraded(3, _decks.Augment), canTake: false),
+            WithEnchantAnswer(Upgradable(4, _decks.Unit), canTake: false),
+        ]);
 
-        Assert.Equal([2, 4], forge.EnchantCards.Select(static card => card.Card.RunCardId));
+        Assert.Equal([1, 2], forge.EnchantCards.Select(static card => card.Card.RunCardId));
     }
 
     [Fact]
@@ -132,4 +139,8 @@ public sealed class ForgeCampMapperTests
             new ForgeEnchantmentModel(_decks.Bastion.Id, "✦ Bastion Plating", "Bastion Plating", _decks.Bastion.Description),
             listed);
     }
+
+    // The card as the run would show it if its answer to whether the forge can bind an enchantment to it were canTake.
+    private static RunCardSnapshot WithEnchantAnswer(RunCardSnapshot card, bool canTake) =>
+        card with { Forge = card.Forge with { CanTakeEnchantment = canTake } };
 }

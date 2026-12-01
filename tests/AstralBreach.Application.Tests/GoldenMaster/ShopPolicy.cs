@@ -31,7 +31,7 @@ internal sealed class ShopPolicy
 
     private string? TryBuyCard(RunSession session, ShopSnapshot shop, int salvage)
     {
-        ShopCardOfferSnapshot? offer = shop.Cards.FirstOrDefault(o => !o.IsPurchased && o.Price <= salvage);
+        ShopCardOfferSnapshot? offer = shop.Cards.FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= salvage);
         return offer is not null && _boughtThisVisit.Add(ShopPurchaseKind.Card)
             ? RunPolicy.Do(session.BuyShopCard(offer.OfferIndex), RunPolicy.Describe($"buy card {offer.CardDefId} #{offer.OfferIndex}"))
             : null;
@@ -39,7 +39,7 @@ internal sealed class ShopPolicy
 
     private string? TryBuyRelic(RunSession session, ShopSnapshot shop, int salvage)
     {
-        ShopRelicOfferSnapshot? offer = shop.Relics.FirstOrDefault(o => !o.IsPurchased && o.Price <= salvage);
+        ShopRelicOfferSnapshot? offer = shop.Relics.FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= salvage);
         return offer is not null && _boughtThisVisit.Add(ShopPurchaseKind.Relic)
             ? RunPolicy.Do(session.BuyShopRelic(offer.OfferIndex), RunPolicy.Describe($"buy relic {offer.RelicDefId} #{offer.OfferIndex}"))
             : null;
@@ -47,7 +47,7 @@ internal sealed class ShopPolicy
 
     private string? TryBuyItem(RunSession session, ShopSnapshot shop, int salvage)
     {
-        ShopItemOfferSnapshot? offer = shop.Items.FirstOrDefault(o => !o.IsPurchased && o.Price <= salvage);
+        ShopItemOfferSnapshot? offer = shop.Items.FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= salvage);
         return offer is not null && _boughtThisVisit.Add(ShopPurchaseKind.Item)
             ? RunPolicy.Do(session.BuyShopItem(offer.OfferIndex), RunPolicy.Describe($"buy item {offer.ItemDefId} #{offer.OfferIndex}"))
             : null;
@@ -55,8 +55,8 @@ internal sealed class ShopPolicy
 
     private static string? TryRemoveCard(RunSession session, ShopSnapshot shop, RunSnapshot snapshot)
     {
-        bool canRemove = !shop.CardRemovalUsed &&
-            snapshot.Inventory.Salvage >= shop.CardRemovalPrice &&
+        bool canRemove = !shop.CardRemoval.Used &&
+            snapshot.Inventory.Salvage >= shop.CardRemoval.Price.Amount &&
             snapshot.Inventory.Deck.Count > snapshot.Inventory.MinimumDeckSize;
         if (!canRemove)
         {
@@ -68,7 +68,7 @@ internal sealed class ShopPolicy
     }
 
     private static string? TryReroll(RunSession session, ShopSnapshot shop, int salvage) =>
-        shop.RerollCount == 0 && salvage >= shop.RerollPrice
+        shop.RerollCount == 0 && salvage >= shop.RerollPrice.Amount
             ? RunPolicy.Do(session.RerollShop(), "reroll")
             : null;
 

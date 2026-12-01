@@ -19,26 +19,31 @@ public sealed class ChassisPurgeMapperTests
     [Fact]
     public void OnceThisMarketsPurgeIsUsedItIsSpent()
     {
-        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), EmptyShop with { CardRemovalUsed = true });
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Used = true } });
 
         Assert.Equal(("Chassis purge already performed at this Void Market.", "PURGE USED", false, true), Tray(purge));
     }
 
+    /// <summary>Whether the deck can lose a card is the shop's answer; the tray names the minimum the inventory gives.</summary>
     [Fact]
-    public void ADeckAtItsMinimumSizeCannotBePurged()
+    public void ADeckThatCannotLoseACardCannotBePurged()
     {
-        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(2), []), EmptyShop);
+        ShopSnapshot shop = EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { DeckCanLoseCard = false } };
+
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(2), []), shop);
 
         Assert.Equal(("Deck is at minimum size (2 cards). Cannot purge further.", "DECK AT MINIMUM", false, false), Tray(purge));
     }
 
+    /// <summary>Whether the purge is in reach is the shop's answer for its price, whatever the Salvage reads.</summary>
     [Fact]
-    public void ADeckAboveItsMinimumCanBePurgedWithThePurgesPrice()
+    public void ADeckThatCanLoseACardIsOfferedThePurgeAtItsPriceInReachAsThePriceSays()
     {
         const string Status = "Permanently purge 1 card from your deck.\nDeck: 3 cards (Min 2).";
+        ShopSnapshot outOfReach = EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Price = OutOfReach(75) } };
 
-        Assert.Equal((Status, "PURGE CARD — 75 ◈", true, false), Tray(ChassisPurgeMapper.Map(Inventory(75, Deck(3), []), EmptyShop)));
-        Assert.Equal((Status, "NEED 75 ◈", false, false), Tray(ChassisPurgeMapper.Map(Inventory(74, Deck(3), []), EmptyShop)));
+        Assert.Equal((Status, "PURGE CARD — 75 ◈", true, false), Tray(ChassisPurgeMapper.Map(Inventory(0, Deck(3), []), EmptyShop)));
+        Assert.Equal((Status, "NEED 75 ◈", false, false), Tray(ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), outOfReach)));
     }
 
     [Fact]

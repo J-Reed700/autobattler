@@ -12,9 +12,6 @@ public static class ForgeSelectionText
     /// <summary>What the enchant tab's confirm bar says until a card and an enchantment are both picked.</summary>
     public const string EnchantWaiting = "Select both a Unit/Banner card and a Forge Enchantment.";
 
-    /// <summary>The name the enchant tab's confirm bar gives a picked card it can't find in the deck.</summary>
-    public const string UnknownCard = "Card";
-
     /// <summary>A choice's SELECT button, which reads selected while its choice is the one picked.</summary>
     public static string Pick(bool picked) => picked ? "SELECTED ✓" : "SELECT";
 

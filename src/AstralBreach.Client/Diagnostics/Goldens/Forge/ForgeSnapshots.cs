@@ -1,6 +1,5 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Forge;
 
@@ -12,11 +11,11 @@ internal static class ForgeSnapshots
 {
     /// <summary>The forge with every deck card upgraded as far as it goes.</summary>
     public static RunSnapshot NothingUpgradable(RunSnapshot forge) =>
-        WithDeck(forge, forge.Inventory.Deck.Select(card => card with { Upgrade = null }));
+        WithDeck(forge, forge.Inventory.Deck.Select(card => card with { Forge = card.Forge with { Upgrade = null } }));
 
-    /// <summary>The forge with no Unit or Banner card in the deck to enchant.</summary>
+    /// <summary>The forge with no card in the deck the run says can take an enchantment, which leaves no Unit or Banner.</summary>
     public static RunSnapshot NoUnitOrBanner(RunSnapshot forge) =>
-        WithDeck(forge, forge.Inventory.Deck.Where(card => card.Definition.Play.CardType is not (CardType.Unit or CardType.Banner)));
+        WithDeck(forge, forge.Inventory.Deck.Where(static card => !card.Forge.CanTakeEnchantment));
 
     /// <summary>The forge with the deck's first card bound to <paramref name="enchantment"/>.</summary>
     public static RunSnapshot FirstCardEnchanted(RunSnapshot forge, CardEnchantmentDefinition enchantment) =>

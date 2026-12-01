@@ -54,6 +54,15 @@ public sealed class RunAggregate
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
 
+    /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
+    public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
+
+    /// <summary>
+    /// How the Void Market prices its stock for the run as it stands: the breach depth's multiplier, less the discount
+    /// the owned relics give.
+    /// </summary>
+    public ShopPricing ShopPricing => ShopStock.Pricing(_state, _content);
+
     /// <summary>
     /// Starts a run on the first act's <paramref name="map"/>, drawing from <paramref name="content"/>, with an ID that
     /// <paramref name="runStamp"/> tells from every other run's.
@@ -92,6 +101,9 @@ public sealed class RunAggregate
     }
 
     public RunMemento ToMemento() => RunMementoMapping.ToMemento(_state);
+
+    /// <summary>Whether the run's Salvage covers <paramref name="price"/>.</summary>
+    public bool CanAfford(int price) => _state.Resources.CanAfford(price);
 
     public RunOperationError SetMode(BattleModeKind mode) => Apply(BattleModeChoice.Choose(_state, mode));
 

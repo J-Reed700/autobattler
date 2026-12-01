@@ -15,7 +15,7 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 internal static class ArmoryRelayMapper
 {
     /// <summary>What the armory relay shows of <paramref name="inventory"/> and of the run's open armory, if any.</summary>
-    /// <exception cref="KeyNotFoundException">The armory offers a gear module the catalog lacks.</exception>
+    /// <exception cref="KeyNotFoundException">The armory offers a gear module or schematic the catalog lacks.</exception>
     public static ArmoryRelayModel Map(RunInventorySnapshot inventory, ArmoryRelaySnapshot? armory, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(inventory);
@@ -42,24 +42,22 @@ internal static class ArmoryRelayMapper
             item.Description);
     }
 
-    /// <summary>
-    /// The tile of the schematic <paramref name="offer"/> offers. One the catalog lacks is shown by its id, as a Common
-    /// unit with no description.
-    /// </summary>
+    /// <summary>The tile of the schematic <paramref name="offer"/> offers.</summary>
+    /// <exception cref="KeyNotFoundException">The catalog lacks the schematic's card.</exception>
     public static ArmoryRequisitionModel Requisition(OfferedCardSnapshot offer, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(offer);
         ArgumentNullException.ThrowIfNull(catalog);
-        CardDefinition? card = catalog.Cards.TryGetValue(offer.CardDefId, out CardDefinition? found) ? found : null;
-        CardType type = card?.Play.CardType ?? CardType.Unit;
-        CardRarity rarity = card?.Rarity ?? CardRarity.Common;
-        string name = CardNameText.WithUpgrade(card?.Name ?? offer.CardDefId.Value, offer.UpgradeLevel);
-        string description = card?.Description ?? string.Empty;
+        CardDefinition card = catalog.GetCard(offer.CardDefId);
+        CardType type = card.Play.CardType;
+        CardRarity rarity = card.Rarity;
+        string name = CardNameText.WithUpgrade(card.Name, offer.UpgradeLevel);
+        string description = card.Description;
         return new ArmoryRequisitionModel(
             offer.CardDefId,
             new ArmoryCardFaceModel(type, rarity, CardCostText.For(offer.Cost), BadgeText.For(type), BadgeText.For(rarity), name, description),
             offer.UpgradeLevel > 0 ? BadgeText.ForUpgrade(offer.UpgradeLevel) : null,
-            new CardArtSubject(type, card?.Play.DeployUnitDefId, name, description));
+            new CardArtSubject(type, card.Play.DeployUnitDefId, name, description));
     }
 
     /// <summary>The replicate tile of <paramref name="card"/>, which shows no rarity badge for a Starter card.</summary>

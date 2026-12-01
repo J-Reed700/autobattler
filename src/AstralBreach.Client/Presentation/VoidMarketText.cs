@@ -1,8 +1,9 @@
+using System.Globalization;
 using AstralBreach.Application.Snapshots;
 
 namespace AstralBreach.Client.Presentation;
 
-/// <summary>The Void Market's offers and restock worded from the shop snapshot.</summary>
+/// <summary>The Void Market's offers, restock and discount worded from the shop snapshot.</summary>
 public static class VoidMarketText
 {
     /// <summary>The restock button while there is no market to restock.</summary>
@@ -27,4 +28,20 @@ public static class VoidMarketText
 
         return affordable ? "ACQUIRE" : "LOCKED";
     }
+
+    /// <summary>
+    /// The discount badge for the market's <paramref name="discount"/>, a share from 0 to 1 that all the run's relics
+    /// give together, so it names none of them, e.g. "DISCOUNT -25%".
+    /// </summary>
+    public static string DiscountBadge(double discount) =>
+        string.Create(CultureInfo.InvariantCulture, $"DISCOUNT -{Percent(discount)}%");
+
+    /// <summary>
+    /// The badge's tooltip for the market's <paramref name="discount"/>, e.g. "Your relics take 25% off all Void Market
+    /// and Chassis Purge prices.".
+    /// </summary>
+    public static string DiscountTooltip(double discount) =>
+        string.Create(CultureInfo.InvariantCulture, $"Your relics take {Percent(discount)}% off all Void Market and Chassis Purge prices.");
+
+    private static int Percent(double discount) => (int)Math.Round(discount * 100, MidpointRounding.AwayFromZero);
 }

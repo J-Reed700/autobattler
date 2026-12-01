@@ -49,7 +49,9 @@ internal static class RunSnapshotBuilder
             RunCardId: entry.RunCardId,
             Definition: cardDef,
             Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
-            Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
+            Forge: new RunCardForgeSnapshot(
+                Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
+                CanTakeEnchantment: RunCardKinds.CanTakeEnchantment(cardDef)),
             UpgradeLevel: entry.UpgradeLevel,
             Enchantment: enchantment,
             EquippedItemIds: [.. entry.EquippedItemIds]);
@@ -57,7 +59,7 @@ internal static class RunSnapshotBuilder
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
         PendingReward: run.PendingReward is { } reward ? RunPhaseStateMapper.ToSnapshot(reward, catalog) : null,
-        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, catalog) : null,
+        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, run, catalog) : null,
         ActiveEvent: run.ActiveEventId is { } eventId ? catalog.GetAnomalyEvent(eventId) : null,
         ActiveVault: run.ActiveVault is { } vault ? RunPhaseStateMapper.ToSnapshot(vault) : null,
         ActiveArmory: run.ActiveArmory is { } armory ? RunPhaseStateMapper.ToSnapshot(armory, catalog) : null,
