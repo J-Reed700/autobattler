@@ -78,7 +78,7 @@ internal static class RunStepFormatter
         $"salvage {reward.SalvageReward} cards {Join(reward.CardChoices.Select(c => c.CardDefId))} " +
         $"upgrades {Join(reward.CardChoices.Select(c => c.UpgradeLevel))} " +
         $"relic {OrNothing(reward.Relic?.Id)} item {OrNothing(reward.Item?.Id)} " +
-        $"cosmetic {OrNothing(reward.Cosmetic?.Id)} both {reward.AllowBothMajorSpoils}");
+        $"cosmetic {OrNothing(reward.Cosmetic)} both {reward.AllowBothMajorSpoils}");
 
     private static string DescribeShop(ShopSnapshot shop) => string.Create(
         CultureInfo.InvariantCulture,

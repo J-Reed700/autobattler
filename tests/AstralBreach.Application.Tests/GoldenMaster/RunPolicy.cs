@@ -15,18 +15,32 @@ internal sealed class RunPolicy
 {
     private readonly Dictionary<MapNodeType, int> _nodeTypeVisits = [];
     private readonly ShopPolicy _shop = new();
+    private readonly Func<RunSession, RunOperationResult> _completeBattle;
     private int _rewardsFinished;
     private int _forgeVisits;
     private int _anomalyVisits;
     private int _vaultVisits;
     private int _armoryVisits;
 
+    /// <summary>A policy for a run played without a meta profile, as the golden runs are: the player owns no cosmetics.</summary>
     /// <param name="rotationOffset">
     /// Where each rotation starts. Runs rarely reach a node type more than once or twice, so giving each
     /// run a different offset is what lets the whole set of runs cover every option.
     /// </param>
     public RunPolicy(int rotationOffset)
+        : this(rotationOffset, static session => session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics))
     {
+    }
+
+    /// <summary>
+    /// A policy whose battles complete through <paramref name="completeBattle"/>, as the game completes them for a player's
+    /// profile.
+    /// </summary>
+    /// <param name="rotationOffset">Where each rotation starts; see <see cref="RunPolicy(int)"/>.</param>
+    /// <param name="completeBattle">Completes a battle the policy has fought, as the game would for the player.</param>
+    public RunPolicy(int rotationOffset, Func<RunSession, RunOperationResult> completeBattle)
+    {
+        _completeBattle = completeBattle;
         _rewardsFinished = rotationOffset;
         _forgeVisits = rotationOffset;
         _anomalyVisits = rotationOffset;
@@ -86,13 +100,12 @@ internal sealed class RunPolicy
             : Do(session.EquipItemOnCard(holder.RunCardId, item), Describe($"equip {item} on card {holder.RunCardId}"));
     }
 
-    private static string FightBattle(RunSession session)
+    private string FightBattle(RunSession session)
     {
         BattleSession battle = session.ActiveBattle
             ?? throw new InvalidOperationException("Run is in battle but has no active battle session.");
         BattleRecord record = BattleAutopilot.Play(battle);
-        // The golden run has no meta profile, so it owns no cosmetics.
-        return Do(session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics), "battle " + record.Describe());
+        return Do(_completeBattle(session), "battle " + record.Describe());
     }
 
     private string TakeReward(RunSession session, BattleRewardSnapshot reward)
@@ -106,11 +119,6 @@ internal sealed class RunPolicy
         if (TryClaimMajorSpoil(session, reward) is { } claimed)
         {
             return claimed;
-        }
-
-        if (reward.Cosmetic is { Claimed: false } cosmetic)
-        {
-            return Do(session.ClaimRewardCosmetic(), $"claim cosmetic {cosmetic.Id}");
         }
 
         _rewardsFinished++;

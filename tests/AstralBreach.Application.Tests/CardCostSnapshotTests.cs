@@ -108,16 +108,9 @@ public sealed class CardCostSnapshotTests
             Phase = RunPhase.BattleReward,
             PendingReward = new BattleRewardState(
                 10,
-                [card, card],
-                RelicReward: null,
-                CardClaimed: false,
-                RelicClaimed: false,
-                ItemReward: null,
-                ItemClaimed: false,
-                CardUpgradeLevels: [0, 1],
-                AllowBothMajorSpoils: room.IsApex,
-                CosmeticReward: null,
-                CosmeticClaimed: false)
+                new CardDraft([card, card], UpgradeLevels: [0, 1], Claimed: false),
+                new MajorSpoils(Relic: null, RelicClaimed: false, Item: null, ItemClaimed: false, AllowBoth: room.IsApex),
+                CosmeticReward: null)
         });
         return Resume().GetSnapshot();
     }
@@ -162,7 +155,7 @@ public sealed class CardCostSnapshotTests
 
     private RunSession Resume()
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _repository);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _repository, TestHelpers.NewPlayer(_catalog));
         Assert.True(resumed.IsLoaded, resumed.Diagnostic);
         return resumed.Value;
     }

@@ -209,7 +209,7 @@ public sealed class RunAggregateEdgeCaseTests
 
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
 
-        IReadOnlyList<CardDefId> offered = run.PendingReward!.CardChoices;
+        IReadOnlyList<CardDefId> offered = run.PendingReward!.CardDraft.Choices;
         Assert.Equal(3, offered.Count);
         Assert.Contains(offered, id => pool.Single(card => card.Id == id).CardType != CardType.Unit);
     }

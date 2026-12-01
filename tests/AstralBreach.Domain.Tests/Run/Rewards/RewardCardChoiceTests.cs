@@ -26,7 +26,7 @@ public sealed class RewardCardChoiceTests
             RunAggregate testRun = Start(_commander, map, seed, content);
             Assert.Equal(RunOperationError.None, testRun.SelectNode(new MapNodeId(1)));
             Assert.Equal(RunOperationError.None, testRun.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
-            int distinctTypes = testRun.PendingReward!.CardChoices.Select(id => poolById[id].CardType).Distinct().Count();
+            int distinctTypes = testRun.PendingReward!.CardDraft.Choices.Select(id => poolById[id].CardType).Distinct().Count();
             Assert.True(distinctTypes >= 2);
         }
     }

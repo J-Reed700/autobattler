@@ -32,7 +32,7 @@ public sealed class RealContentFixture
     /// <summary>The run <paramref name="repository"/> holds, picked up where it was saved.</summary>
     public RunSession Resume(IRunRepository repository)
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(Catalog, BattleFactory, repository);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(Catalog, BattleFactory, repository, TestHelpers.NewPlayer(Catalog));
         Assert.True(resumed.IsLoaded, $"Expected the saved run to resume, but the repository reported {resumed.Status}.");
         return resumed.Value;
     }

@@ -19,7 +19,7 @@ public sealed class RunCardKindRulesTests
         RestoreCase.OnMap("Order card enchanted", $"Saved deck card {FirstOrderCard} is enchanted, but Order cards can't be.",
             static () => WithFirstOrderCard(static card => card with { EnchantmentId = RestoreContent.Enchantment })),
         RestoreCase.OnMap("starter card as a reward choice", $"Saved reward card choice {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
-            static () => RestoreFixture.AtReward(static reward => reward with { CardChoices = [RestoreContent.StarterUnit, .. reward.CardChoices.Skip(1)] })),
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [RestoreContent.StarterUnit, .. reward.CardDraft.Choices.Skip(1)] } })),
         RestoreCase.OnMap("starter card as an armory requisition", $"Saved armory requisition card {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
             static () => RestoreFixture.AtArmory() with
             {
@@ -51,8 +51,8 @@ public sealed class RunCardKindRulesTests
 
         RunAggregate restored = RunAggregate.FromMemento(memento, RestoreFixture.Map, RestoreContent.Holding(starters, RestoreFixture.Map));
 
-        Assert.NotEmpty(memento.PendingReward!.CardChoices);
-        Assert.Equal(memento.PendingReward.CardChoices, restored.ToMemento().PendingReward!.CardChoices);
+        Assert.NotEmpty(memento.PendingReward!.CardDraft.Choices);
+        Assert.Equal(memento.PendingReward.CardDraft.Choices, restored.ToMemento().PendingReward!.CardDraft.Choices);
     }
 
     private static RunMemento WithFirstOrderCard(Func<RunCardEntry, RunCardEntry> change)

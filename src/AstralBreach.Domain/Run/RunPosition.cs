@@ -39,6 +39,18 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
 
     public CosmeticDefId? VictoryCosmeticReward => (Room as VictoryRoom)?.CosmeticReward;
 
+    /// <summary>
+    /// The cosmetic the battle just won dropped, whichever room it led to: an elite's trophy on its reward, a boss's on the
+    /// act transition, or the final boss's on the victory. A fight drops one at most, so it needs no choosing.
+    /// </summary>
+    public CosmeticDefId? CosmeticDrop => Room switch
+    {
+        RewardRoom reward => reward.Reward.CosmeticReward,
+        ActTransitionRoom transition => transition.Transition.CosmeticReward,
+        VictoryRoom victory => victory.CosmeticReward,
+        _ => null
+    };
+
     public string? LastEventSummary => Room switch
     {
         MapRoom map => map.LastEventSummary,

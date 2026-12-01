@@ -32,9 +32,9 @@ internal static class RunUpgradeLevelRules
 
         if (memento.PendingReward is { } reward)
         {
-            for (int i = 0; i < reward.CardUpgradeLevels.Count; i++)
+            for (int i = 0; i < reward.CardDraft.UpgradeLevels.Count; i++)
             {
-                yield return ($"reward card choice {i}", reward.CardUpgradeLevels[i]);
+                yield return ($"reward card choice {i}", reward.CardDraft.UpgradeLevel(i));
             }
         }
 

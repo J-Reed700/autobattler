@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json;
 using AstralBreach.Application.Ports;
 
@@ -87,6 +88,26 @@ internal sealed class VersionedSaveFile
         {
             File.Delete(_filePath);
         }
+    }
+
+    /// <summary>
+    /// Moves the file beside itself, to its name stamped with <paramref name="now"/> in UTC (and a count, should that
+    /// name be taken), where no later write replaces it.
+    /// </summary>
+    /// <returns>The path the file now has.</returns>
+    /// <exception cref="IOException">The file couldn't be moved.</exception>
+    /// <exception cref="UnauthorizedAccessException">The file couldn't be moved.</exception>
+    public string SetAside(DateTimeOffset now)
+    {
+        string stamped = $"{_filePath}.unusable-{now.ToUniversalTime().ToString("yyyyMMdd'T'HHmmss'Z'", CultureInfo.InvariantCulture)}";
+        string setAside = stamped;
+        for (int copy = 2; Path.Exists(setAside); copy++)
+        {
+            setAside = $"{stamped}-{copy}";
+        }
+
+        File.Move(_filePath, setAside);
+        return setAside;
     }
 
     private SaveLoadResult<TEnvelope> Parse<TEnvelope>(string json)
