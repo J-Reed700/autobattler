@@ -13,9 +13,10 @@ namespace AstralBreach.Architecture.Tests.Rules;
 /// element types and <c>Nullable&lt;T&gt;</c>. Property/event accessor methods are skipped (the property or
 /// event itself is checked) and compiler-generated members such as a record's <c>&lt;Clone&gt;$</c> are ignored.
 /// <para>
-/// Exemption: types in <c>AstralBreach.Application.Ports</c> (and below). Ports are implemented only by
-/// Infrastructure, which may reference the Domain, and are wired only by a composition root, so a port
-/// may carry Domain types (e.g. <c>IRunRepository</c>/<c>SavedRun</c> carry <c>RunMemento</c> and <c>ActMap</c>).
+/// Exemption: types in <c>AstralBreach.Application.Ports</c> (and below). Ports are implemented in the game only
+/// by Infrastructure, which may reference the Domain (a tool or a test may implement one as its own double or
+/// decorator), and are wired only by a composition root; the Client implements none and calls none but
+/// <c>IContentCatalog</c>'s. So a port may carry Domain types (e.g. <c>IRunRepository</c>/<c>SavedRun</c> carry <c>RunMemento</c> and <c>ActMap</c>).
 /// Members of other Application types that expose a port type are fine, since ports are Application types.
 /// </para>
 /// </summary>
