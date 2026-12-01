@@ -72,6 +72,7 @@ public sealed class SavedRunResumerTests : IDisposable
             _catalog,
             new BattleFactory(_catalog),
             _repository,
+            TestHelpers.NewPlayer(_catalog),
             new ThrowingMapGenerator());
 
         Assert.True(resumed.IsLoaded, resumed.Diagnostic);

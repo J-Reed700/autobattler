@@ -87,12 +87,11 @@ public sealed class HeroCosmeticsTests
 
         BattleRewardState? reward = run.PendingReward;
         Assert.NotNull(reward);
-        Assert.NotNull(reward.RelicReward);
-        Assert.NotNull(reward.ItemReward);
+        Assert.NotNull(reward.MajorSpoils.Relic);
+        Assert.NotNull(reward.MajorSpoils.Item);
         Assert.NotNull(reward.CosmeticReward);
 
-        // Claiming Cosmetic must NEVER lock out Relic or Gear.
-        Assert.Equal(RunOperationError.None, run.ClaimRewardCosmetic());
+        // The cosmetic is collected when the battle completes, not claimed, so it never locks out the relic or the gear.
         Assert.Equal(RunOperationError.None, run.ClaimRewardRelic());
         Assert.Equal(RunOperationError.None, run.ClaimRewardItem());
         Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());

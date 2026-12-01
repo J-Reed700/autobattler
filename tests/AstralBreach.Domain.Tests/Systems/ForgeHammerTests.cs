@@ -82,7 +82,7 @@ public sealed class ForgeHammerTests
     {
         Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, TestRuns.NoCosmetics));
-        CardDefId unitRewardChoice = run.PendingReward!.CardChoices.First(id => CardMap[id].CardType == CardType.Unit);
+        CardDefId unitRewardChoice = run.PendingReward!.CardDraft.Choices.First(id => CardMap[id].CardType == CardType.Unit);
         Assert.Equal(RunOperationError.None, run.ClaimRewardCard(unitRewardChoice));
     }
 

@@ -20,6 +20,9 @@ internal static class TestHelpers
     /// <summary>For runs played without a meta profile: the player owns no cosmetics.</summary>
     public static readonly IReadOnlySet<CosmeticDefId> NoOwnedCosmetics = FrozenSet<CosmeticDefId>.Empty;
 
+    /// <summary>A new player's profile, kept in memory, for tests that continue a saved run without looking at the profile.</summary>
+    public static MetaProgression NewPlayer(IContentCatalog catalog) => MetaProgression.Load(new InMemoryMetaRepository(), catalog).Progression;
+
     /// <summary>The stamp a test names a run with when it needs a run ID of its own making.</summary>
     public static readonly Guid RunStamp = new("5eed0000-0000-4000-8000-0000000000a1");
 

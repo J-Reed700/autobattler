@@ -41,7 +41,6 @@ internal static class PhaseCommands
         yield return new(owner, $"claim card {card}", RunOperationError.NoPendingReward, s => s.ClaimRewardCard(card));
         yield return new(owner, $"claim relic", RunOperationError.NoPendingReward, static s => s.ClaimRewardRelic());
         yield return new(owner, $"claim item", RunOperationError.NoPendingReward, static s => s.ClaimRewardItem());
-        yield return new(owner, $"claim cosmetic", RunOperationError.NoPendingReward, static s => s.ClaimRewardCosmetic());
         yield return new(owner, $"finish reward", RunOperationError.WrongPhase, static s => s.FinishReward());
     }
 

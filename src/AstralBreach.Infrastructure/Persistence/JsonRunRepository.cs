@@ -14,7 +14,7 @@ public sealed class JsonRunRepository : IRunRepository
     /// Bump whenever the envelope or anything serialized inside it changes shape. Files with any other
     /// version load as <see cref="SaveLoadStatus.Incompatible"/>.
     /// </summary>
-    public const int CurrentSchemaVersion = 1;
+    public const int CurrentSchemaVersion = 2;
 
     private readonly VersionedSaveFile _file;
 
