@@ -2192,7 +2192,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,17,21]
       ~battle=active
-0153 battle Victory tick=300 pulses=3 cmdHp=118 alive=P5/E0 hash=CC6774688F7F059A pulseHashes=7D5C5209CBDC26DA -> None
+0153 battle Victory tick=300 pulses=3 cmdHp=127 alive=P5/E0 hash=5BCA588F4D06C0CF pulseHashes=EE7658019EF985FC -> None
       run.battlesWon=12
       run.currentHp=104
       run.pendingReward.allowBothMajorSpoils=false
@@ -9086,7 +9086,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,12,15,18,21,25,30,34]
       ~battle=active
-0061 battle Defeat tick=139 pulses=2 cmdHp=0 alive=P2/E5 hash=9F08ADA13F811D5E pulseHashes=1CBB4BDE41BD16C3 -> None
+0061 battle Defeat tick=157 pulses=2 cmdHp=0 alive=P2/E5 hash=6FB8779BBAABF0A8 pulseHashes=02D1392DCAE9D430 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=

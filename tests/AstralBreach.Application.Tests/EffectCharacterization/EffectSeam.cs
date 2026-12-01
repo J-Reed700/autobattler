@@ -51,7 +51,7 @@ internal static class EffectSeam
             new BattleSetup(
                 catalog.GetEncounter(ArenaUnits.EncounterId),
                 new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
-                new BattleCommander(catalog.GetUnit(ArenaUnits.Commander), commanderHp, MaxHpOverride: null, commanderItems),
+                new BattleCommander(catalog.GetUnit(ArenaUnits.Commander), commanderHp, RunMaxHp: null, commanderItems),
                 relics,
                 catalog.Units,
                 catalog.Augments));

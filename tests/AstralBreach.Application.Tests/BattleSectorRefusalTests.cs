@@ -45,7 +45,7 @@ public sealed class BattleSectorRefusalTests
         CommanderDefinition commander = catalog.Commanders.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
         return TestHelpers.CreateBattle(catalog, new BattleSetupConfig(
             new BattleEncounterSetup(encounter.Id, actNumber, floorIndex, breachDepth, SectorModifier.None),
-            new BattleCommanderSetup(commander.UnitDefId, CurrentHp: 50, MaxHpOverride: null, EquippedItemIds: []),
+            new BattleCommanderSetup(commander.UnitDefId, CurrentHp: 50, RunMaxHp: null, EquippedItemIds: []),
             commander.StartingKit.DeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             [commander.StartingKit.RelicId],
             BattleModeKind.TacticalClash,

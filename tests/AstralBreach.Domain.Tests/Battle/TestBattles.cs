@@ -39,7 +39,7 @@ internal static class TestBattles
             new BattleSetup(
                 encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, breachDepth, SectorModifier.None),
-                new BattleCommander(units[CommanderId], commanderStartingHp, MaxHpOverride: null, Items: []),
+                new BattleCommander(units[CommanderId], commanderStartingHp, RunMaxHp: null, Items: []),
                 Relics: [],
                 units,
                 new Dictionary<AugmentDefId, TriggerDefinition>()));

@@ -158,7 +158,7 @@ internal static class TestHelpers
         ulong seed) =>
         new(
             Encounter: FirstFloorOfActOne(encounterId),
-            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, MaxHpOverride: null, EquippedItemIds: []),
+            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, RunMaxHp: null, EquippedItemIds: []),
             Deck: deckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             RelicIds: [],
             Mode: BattleModeKind.TacticalClash,

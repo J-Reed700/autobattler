@@ -11,8 +11,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
-/// Brings a unit into the battle: places it with the sector's stats, puts its innate triggers and any doctrine triggers
-/// it bears into play, settles it on its side, and reports its arrival.
+/// Brings a unit into the battle: places it with the stats it enters with, puts its innate triggers and any doctrine
+/// triggers it bears into play, settles it on its side, and reports its arrival.
 /// </summary>
 internal sealed class UnitSpawner(
     BattleRoster roster,
@@ -26,7 +26,7 @@ internal sealed class UnitSpawner(
     /// <summary>The unit that has arrived, or null when its hex is off the board or taken.</summary>
     public Unit? TrySpawn(UnitArrival arrival)
     {
-        Unit? unit = roster.TryPlace(arrival, scaling.StatsFor(arrival.Definition, arrival.Faction));
+        Unit? unit = roster.TryPlace(arrival, scaling.StatsFor(arrival));
         if (unit is null)
         {
             return null;
@@ -42,9 +42,12 @@ internal sealed class UnitSpawner(
         return unit;
     }
 
-    /// <summary>Places the player's commander on <paramref name="start"/> with the HP it brings from the run; a battle cannot open without it.</summary>
+    /// <summary>
+    /// Places the player's commander on <paramref name="start"/> with the HP and Max HP it brings from the run; a battle
+    /// cannot open without it.
+    /// </summary>
     public Unit DeployCommander(BattleCommander commander, HexCoord start) =>
-        TrySpawn(new UnitArrival(commander.Definition, Faction.Player, start, SourceCardId: null, commander.StartingHp, commander.MaxHpOverride))
+        TrySpawn(new UnitArrival(commander.Definition, Faction.Player, start, SourceCardId: null, commander.StartingHp, commander.RunMaxHp))
         ?? throw new InvalidOperationException("Failed to place Player Commander.");
 
     /// <summary>
