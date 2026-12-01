@@ -27,7 +27,6 @@ Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspe
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 42
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildCardOfferTile(3) | 16
-Complexity | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 33
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1159
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 1955
@@ -47,10 +46,6 @@ FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 723
 FileLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | (file) | 1499
 FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1157
 FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 791
-FileLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | (file) | 418
-FileLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | (file) | 489
-FileLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | (file) | 832
-FileLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | (file) | 1138
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildGlobalTheme(0) | 100
@@ -163,33 +158,9 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketV
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildItemOfferTile(3) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildRelicOfferTile(3) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildUiIfNeeded(0) | 215
-MethodLength | src/AstralBreach.Domain/Battle/CombatTickService.cs | CombatTickService.StepTick(1) | 143
-MethodLength | src/AstralBreach.Domain/Battle/Scaling/SectorScalingPolicy.cs | SectorScalingPolicy.Compute(5) | 69
-MethodLength | src/AstralBreach.Domain/Battle/StateHasher.cs | StateHasher.ComputeHash(1) | 41
-MethodLength | src/AstralBreach.Domain/Combat/Entities/Unit.cs | Unit.Promote(0) | 66
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 74
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 47
 MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 47
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/AbilityEffectTests.cs | AbilityEffectTests.ArmyBuffPromoteShieldStripCleanseAndKillRefundPrimitivesWorkDeterministically(0) | 70
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.DetonateBlightAllEnemiesDamagesAfflictedEnemiesAndHalvesStacks(0) | 44
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.DetonateBlightTargetConsumesStacksDealsScaledFluxAndSplashesHalfToAdjacentEnemies(0) | 42
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.SacrificeAllyForBurstKillsReformingAllyHealsCommanderDamagesLowestEnemyAndRejectsCommanderTarget(0) | 82
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.UnitStatsWithEnchantmentAndWithCardUpgradeBonusApplyExpectedBonuses(0) | 53
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/EnchantmentAndOssuaryTests.cs | EnchantmentAndOssuaryTests.VolatileReactorFiresCenteredOnDyingUnitsLastPositionAfterRemovalFromGrid(0) | 44
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.CreateUnitCatalog(0) | 54
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.EclipsePolarityStrikeDealsAmountPlusConduitAndBurnInSolarAndShieldPlusManaInUmbral(0) | 45
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.ForgeConstructDeploysWhenAbsentBuffsOnFirstForgeAndAutoPromotesToTier2OnSecondForge(0) | 47
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.PromoteToTier2UnlocksVeteranArchetypeBonusAndAttachesSilentTier2Passive(0) | 49
-MethodLength | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.StarsPersistAcrossCommandPhasesAndStarCostBlocksAndDeductsAndStarsGrantedAwardsStars(0) | 62
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.AstralNovaXCostSpendsAllEnergyAndUpgradedDealsBonusEvenAtZeroEnergy(0) | 60
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.BlightTierOneTicksThreeFluxPerStackEveryTwentyTicksAndDecaysOneStack(0) | 45
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.ChronoTierOneBoostsAlliedHasteInCombatTicks(0) | 61
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.DamageCommanderSelfGuardRejectsPlayWhenCommanderHpTooLow(0) | 42
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.ForgeHammerAutoUpgradesDraftedAndBoughtUnitAndBannerCardsLeavingOrdersUnupgraded(0) | 54
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.MerchantsCipherAppliesTwentyFivePercentDiscountToAllShopPricesAndRemoval(0) | 99
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.PrismaticLensRefundsOneEnergyAndDrawsOneCardOnFirstAugmentOnly(0) | 46
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.SwarmTierOneSummonsBoneDroneOnNonDroneAllyDeathUpToCapTwoPerPulse(0) | 61
-MethodLength | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.ThornsCarapaceReflectsFluxDamageWithoutInfiniteRecursionWhenBothUnitsHaveThorns(0) | 48
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 ParameterCount | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 10
@@ -211,9 +182,6 @@ ParameterCount | src/AstralBreach.Domain/Run/ActTransitionState.cs | ActTransiti
 ParameterCount | src/AstralBreach.Domain/Run/BattleRewardState.cs | BattleRewardState.ctor(primary) | 11
 ParameterCount | src/AstralBreach.Domain/Run/MapNode.cs | MapNode.ctor(primary) | 10
 ParameterCount | src/AstralBreach.Domain/Run/RunMemento.cs | RunMemento.ctor(primary) | 29
-ParameterCount | tests/AstralBreach.Domain.Tests/Combat/ExpansionMechanicsTests.cs | ExpansionMechanicsTests.CreateStats(8) | 8
-ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateBattle(8) | 8
-ParameterCount | tests/AstralBreach.Domain.Tests/Milestone5SystemsTests.cs | Milestone5SystemsTests.CreateStats(9) | 9
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.ShaderCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.TextureCache

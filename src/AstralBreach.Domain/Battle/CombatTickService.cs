@@ -41,141 +41,180 @@ public sealed class CombatTickService : ICombatTickService
         }
 
         battle.AdvanceTickCounters();
-        int tick = battle.CurrentTick;
 
         // Deterministic unit iteration order (by UnitId).
         var aliveUnits = battle.GetAliveUnits().OrderBy(u => u.Id).ToList();
 
-        // 1. Status ticks & passive Mana Regen.
+        TickTimersAndMana(battle, aliveUnits);
+        BurnBlightEachSecond(battle);
+
         foreach (Unit unit in aliveUnits)
         {
-            if (!unit.IsAlive)
-            {
-                continue;
-            }
-
-            foreach (IStatusEffectHandler handler in battle.StatusHandlers)
-            {
-                handler.OnTick(battle, unit, tick);
-            }
-
-            if (!unit.IsAlive)
-            {
-                continue;
-            }
-
-            if (unit.EffectiveManaRegen > 0.0)
-            {
-                double manaRegen = unit.EffectiveManaRegen * battle.SynergiesOf(unit.Faction).ManaRegenMultiplier;
-                battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
-            }
-
-            if (unit.AttackCooldownTicks > 0)
-            {
-                unit.AttackCooldownTicks = Math.Max(0.0, unit.AttackCooldownTicks - 1.0);
-            }
-
-            if (unit.MoveCooldownTicks > 0)
-            {
-                unit.MoveCooldownTicks--;
-            }
-
-            if (unit.SkirmishDashCooldownTicks > 0)
-            {
-                unit.SkirmishDashCooldownTicks--;
-            }
+            ActUnit(battle, unit);
         }
 
-        if (tick % BattleAggregate.TicksPerSecond == 0)
+        battle.EvaluateOutcome();
+    }
+
+    /// <summary>Step 1: status ticks, passive mana regen and cooldown countdowns.</summary>
+    private static void TickTimersAndMana(BattleAggregate battle, IReadOnlyList<Unit> aliveUnits)
+    {
+        int tick = battle.CurrentTick;
+        foreach (Unit unit in aliveUnits)
+        {
+            TickUnitTimers(battle, unit, tick);
+        }
+    }
+
+    /// <summary>Step 1b: once a second each side's Blight burns, which can kill units; then the bus flushes.</summary>
+    private static void BurnBlightEachSecond(BattleAggregate battle)
+    {
+        if (battle.CurrentTick % BattleAggregate.TicksPerSecond == 0)
         {
             BurnBlight(battle, Faction.Enemy);
             BurnBlight(battle, Faction.Player);
         }
 
         battle.EventBus.Flush();
+    }
 
-        // 2. Unit AI: Targeting, Movement/Blink, Mana Cast, Basic Attack.
-        foreach (Unit unit in aliveUnits)
+    private static void TickUnitTimers(BattleAggregate battle, Unit unit, int tick)
+    {
+        if (!unit.IsAlive)
         {
-            if (!unit.IsAlive || unit.Statuses.IsFrozen)
-            {
-                continue;
-            }
-
-            HexCoord? unitPos = battle.Grid.GetUnitPosition(unit.Id);
-            if (!unitPos.HasValue)
-            {
-                continue;
-            }
-
-            Faction enemyFaction = unit.Faction == Faction.Player ? Faction.Enemy : Faction.Player;
-            var enemies = GetPositionedAliveUnits(battle, enemyFaction);
-
-            if (enemies.Count == 0)
-            {
-                continue;
-            }
-
-            var actor = new PositionedUnit(unit, unitPos.Value);
-            if (_targeting.SelectTarget(actor, enemies) is not { } target)
-            {
-                continue;
-            }
-
-            // Cast active Mana ability if ready!
-            if (unit.CanCastAbility && unit.Definition.ActiveAbility is not null)
-            {
-                ExecuteAbilityCast(battle, unit, target.Unit, target.Pos);
-                battle.EventBus.Flush();
-                continue;
-            }
-
-            // Movement / Opening Blink / Skirmish Dash
-            if (unit.MoveCooldownTicks <= 0)
-            {
-                MovementDecision decision = _movement.DecideMove(MovementSituationFor(battle, actor, target, enemies));
-                if (decision.Action == MovementActionType.Blink && decision.Destination.HasValue)
-                {
-                    if (battle.BlinkUnit(unit.Id, decision.Destination.Value))
-                    {
-                        unit.HasPerformedOpeningBlink = true;
-                        unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
-                        battle.NotifyUnitShifted(unit.Id, unitPos.Value, decision.Destination.Value, wasForced: false);
-                        battle.EventBus.Flush();
-                        continue;
-                    }
-                }
-                else if (decision.Action is MovementActionType.Step or MovementActionType.Retreat && decision.Destination.HasValue)
-                {
-                    if (battle.MoveUnit(unit.Id, decision.Destination.Value))
-                    {
-                        unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
-                        if (decision.Action == MovementActionType.Retreat)
-                        {
-                            unit.SkirmishDashCooldownTicks = SkirmishDashCooldownTicks;
-                        }
-
-                        battle.NotifyUnitShifted(unit.Id, unitPos.Value, decision.Destination.Value, wasForced: false);
-                        battle.EventBus.Flush();
-                        continue;
-                    }
-                }
-            }
-
-            // Basic Attack if target is within range and attack cooldown ready.
-            if (unit.Stats.Attack > 0 && unit.Stats.Range > 0 && unit.AttackCooldownTicks <= 0.0)
-            {
-                // Every branch that moves the unit or casts has already continued, so the positions read
-                // at the top of this iteration still hold.
-                if (actor.Pos.DistanceTo(target.Pos) <= unit.Stats.Range)
-                {
-                    ExecuteBasicAttack(battle, unit, target.Unit);
-                    battle.EventBus.Flush();
-                }
-            }
+            return;
         }
 
-        battle.EvaluateOutcome();
+        foreach (IStatusEffectHandler handler in battle.StatusHandlers)
+        {
+            handler.OnTick(battle, unit, tick);
+        }
+
+        if (!unit.IsAlive)
+        {
+            return;
+        }
+
+        if (unit.EffectiveManaRegen > 0.0)
+        {
+            double manaRegen = unit.EffectiveManaRegen * battle.SynergiesOf(unit.Faction).ManaRegenMultiplier;
+            battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
+        }
+
+        if (unit.AttackCooldownTicks > 0)
+        {
+            unit.AttackCooldownTicks = Math.Max(0.0, unit.AttackCooldownTicks - 1.0);
+        }
+
+        if (unit.MoveCooldownTicks > 0)
+        {
+            unit.MoveCooldownTicks--;
+        }
+
+        if (unit.SkirmishDashCooldownTicks > 0)
+        {
+            unit.SkirmishDashCooldownTicks--;
+        }
+    }
+
+    /// <summary>Step 2: one unit's turn: pick a target, then cast, else move, else basic attack.</summary>
+    private void ActUnit(BattleAggregate battle, Unit unit)
+    {
+        if (!unit.IsAlive || unit.Statuses.IsFrozen)
+        {
+            return;
+        }
+
+        HexCoord? unitPos = battle.Grid.GetUnitPosition(unit.Id);
+        if (!unitPos.HasValue)
+        {
+            return;
+        }
+
+        Faction enemyFaction = unit.Faction == Faction.Player ? Faction.Enemy : Faction.Player;
+        var enemies = GetPositionedAliveUnits(battle, enemyFaction);
+        if (enemies.Count == 0)
+        {
+            return;
+        }
+
+        var actor = new PositionedUnit(unit, unitPos.Value);
+        if (_targeting.SelectTarget(actor, enemies) is not { } target)
+        {
+            return;
+        }
+
+        // Cast active Mana ability if ready!
+        if (unit.CanCastAbility && unit.Definition.ActiveAbility is not null)
+        {
+            ExecuteAbilityCast(battle, unit, target.Unit, target.Pos);
+            battle.EventBus.Flush();
+            return;
+        }
+
+        if (unit.MoveCooldownTicks <= 0 && TryMove(battle, actor, target, enemies))
+        {
+            return;
+        }
+
+        TryBasicAttack(battle, actor, target);
+    }
+
+    /// <summary>Movement / Opening Blink / Skirmish Dash. Returns true when the unit moved, which ends its turn.</summary>
+    private bool TryMove(BattleAggregate battle, PositionedUnit actor, PositionedUnit target, IReadOnlyList<PositionedUnit> enemies)
+    {
+        MovementDecision decision = _movement.DecideMove(MovementSituationFor(battle, actor, target, enemies));
+        if (decision.Destination is not { } destination)
+        {
+            return false;
+        }
+
+        Unit unit = actor.Unit;
+        bool moved = decision.Action switch
+        {
+            MovementActionType.Blink => battle.BlinkUnit(unit.Id, destination),
+            MovementActionType.Step or MovementActionType.Retreat => battle.MoveUnit(unit.Id, destination),
+            _ => false
+        };
+        if (!moved)
+        {
+            return false;
+        }
+
+        if (decision.Action == MovementActionType.Blink)
+        {
+            unit.HasPerformedOpeningBlink = true;
+        }
+
+        if (decision.Action == MovementActionType.Retreat)
+        {
+            unit.SkirmishDashCooldownTicks = SkirmishDashCooldownTicks;
+        }
+
+        // The timers are set before the shift notice, so listeners see the cooldowns after the move.
+        unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
+        battle.NotifyUnitShifted(unit.Id, actor.Pos, destination, wasForced: false);
+        battle.EventBus.Flush();
+        return true;
+    }
+
+    /// <summary>Basic attack if the target is within range and the attack cooldown is ready.</summary>
+    private static void TryBasicAttack(BattleAggregate battle, PositionedUnit actor, PositionedUnit target)
+    {
+        Unit unit = actor.Unit;
+        bool ready = unit.Stats.Attack > 0 && unit.Stats.Range > 0 && unit.AttackCooldownTicks <= 0.0;
+        if (!ready)
+        {
+            return;
+        }
+
+        // Every branch that moves the unit or casts has already returned, so the position read
+        // at the top of this turn still holds.
+        if (actor.Pos.DistanceTo(target.Pos) <= unit.Stats.Range)
+        {
+            ExecuteBasicAttack(battle, unit, target.Unit);
+            battle.EventBus.Flush();
+        }
     }
 
     private void ExecuteAbilityCast(BattleAggregate battle, Unit caster, Unit target, HexCoord targetPos)

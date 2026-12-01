@@ -32,47 +32,11 @@ public static class SectorScalingPolicy
         double floorHp = 1.0 + (clampedFloor * 0.015);
         double floorDmg = 1.0 + (clampedFloor * 0.012);
 
-        double modHp = 1.0;
-        double modDmg = 1.0;
-        int enemyShieldFlat = 0;
-        double enemyShieldPct = 0.0;
-        double playerOffenseMult = 1.0;
-        int pulseManaBonus = 0;
-        int openingStasis = 0;
+        SectorModifierEffect effect = EffectOf(modifier, clampedAct);
 
-        switch (modifier)
-        {
-            case SectorModifier.Overclocked:
-                modHp = 1.20;
-                modDmg = 1.15;
-                enemyShieldFlat = 15 + ((clampedAct - 1) * 5);
-                break;
-
-            case SectorModifier.IonStorm:
-                pulseManaBonus = 20;
-                break;
-
-            case SectorModifier.ReinforcedPerimeter:
-                enemyShieldPct = 0.18;
-                break;
-
-            case SectorModifier.FluxSurge:
-                modDmg = 1.15;
-                playerOffenseMult = 1.15;
-                break;
-
-            case SectorModifier.BountySignal:
-                modHp = 1.12;
-                break;
-
-            case SectorModifier.GravityWell:
-                openingStasis = 2;
-                break;
-        }
-
-        double totalHp = actHp * floorHp * modHp * depthMods.EnemyHpMultiplier *
+        double totalHp = actHp * floorHp * effect.HpMultiplier * depthMods.EnemyHpMultiplier *
                          (isEliteOrBoss ? depthMods.EliteBossHpBonusMultiplier : 1.0);
-        double totalDmg = actDmg * floorDmg * modDmg * depthMods.EnemyDamageMultiplier;
+        double totalDmg = actDmg * floorDmg * effect.DamageMultiplier * depthMods.EnemyDamageMultiplier;
 
         return new SectorCombatScaling(
             EnemyHpMultiplier: Math.Round(totalHp, 4),
@@ -80,10 +44,34 @@ public static class SectorScalingPolicy
             EnemyBonusArmor: actArmor,
             EnemyBonusHaste: actHaste,
             EliteBossCooldownMultiplier: isEliteOrBoss ? depthMods.EliteBossCooldownMultiplier : 1.0,
-            EnemyStartingShieldFlat: enemyShieldFlat,
-            EnemyStartingShieldPercent: enemyShieldPct,
-            PlayerOffenseMultiplier: playerOffenseMult,
-            PulseStartManaBonus: pulseManaBonus,
-            OpeningFrontlineStasis: openingStasis);
+            EnemyStartingShieldFlat: effect.EnemyShieldFlat,
+            EnemyStartingShieldPercent: effect.EnemyShieldPercent,
+            PlayerOffenseMultiplier: effect.PlayerOffenseMultiplier,
+            PulseStartManaBonus: effect.PulseManaBonus,
+            OpeningFrontlineStasis: effect.OpeningStasis);
     }
+
+    private static SectorModifierEffect EffectOf(SectorModifier modifier, int clampedAct) => modifier switch
+    {
+        SectorModifier.Overclocked => new SectorModifierEffect(
+            HpMultiplier: 1.20,
+            DamageMultiplier: 1.15,
+            EnemyShieldFlat: 15 + ((clampedAct - 1) * 5)),
+        SectorModifier.IonStorm => new SectorModifierEffect(PulseManaBonus: 20),
+        SectorModifier.ReinforcedPerimeter => new SectorModifierEffect(EnemyShieldPercent: 0.18),
+        SectorModifier.FluxSurge => new SectorModifierEffect(DamageMultiplier: 1.15, PlayerOffenseMultiplier: 1.15),
+        SectorModifier.BountySignal => new SectorModifierEffect(HpMultiplier: 1.12),
+        SectorModifier.GravityWell => new SectorModifierEffect(OpeningStasis: 2),
+        SectorModifier.None => new SectorModifierEffect(),
+        _ => throw new ArgumentOutOfRangeException(nameof(modifier), modifier, "Undefined sector modifier.")
+    };
+
+    private sealed record SectorModifierEffect(
+        double HpMultiplier = 1.0,
+        double DamageMultiplier = 1.0,
+        int EnemyShieldFlat = 0,
+        double EnemyShieldPercent = 0.0,
+        double PlayerOffenseMultiplier = 1.0,
+        int PulseManaBonus = 0,
+        int OpeningStasis = 0);
 }

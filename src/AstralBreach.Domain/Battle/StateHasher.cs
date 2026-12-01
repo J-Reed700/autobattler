@@ -15,6 +15,19 @@ public static class StateHasher
         ArgumentNullException.ThrowIfNull(battle);
 
         ulong hash = Fnv1a.OffsetBasis;
+        MixBattle(ref hash, battle);
+        MixDeck(ref hash, battle);
+
+        foreach (Unit unit in battle.GetAliveUnits().OrderBy(u => u.Id))
+        {
+            MixUnit(ref hash, unit, battle.Grid.GetUnitPosition(unit.Id));
+        }
+
+        return hash;
+    }
+
+    private static void MixBattle(ref ulong hash, BattleAggregate battle)
+    {
         Mix(ref hash, (ulong)battle.CurrentTick);
         Mix(ref hash, (ulong)battle.PulseNumber);
         Mix(ref hash, (ulong)battle.Phase);
@@ -25,34 +38,35 @@ public static class StateHasher
         Mix(ref hash, (ulong)battle.Polarity);
         Mix(ref hash, (ulong)battle.Conduit);
         Mix(ref hash, battle.Rng.State);
+    }
+
+    private static void MixDeck(ref ulong hash, BattleAggregate battle)
+    {
         Mix(ref hash, (ulong)battle.Deck.DrawPile.Count);
         Mix(ref hash, (ulong)battle.Deck.Hand.Count);
         Mix(ref hash, (ulong)battle.Deck.DiscardPile.Count);
         Mix(ref hash, (ulong)battle.Deck.DeployedPile.Count);
         Mix(ref hash, (ulong)battle.Deck.FracturedPile.Count);
+    }
 
-        foreach (Unit unit in battle.GetAliveUnits().OrderBy(u => u.Id))
+    private static void MixUnit(ref ulong hash, Unit unit, HexCoord? pos)
+    {
+        Mix(ref hash, (ulong)unit.Id.Value);
+        Mix(ref hash, (ulong)unit.CurrentHp);
+        Mix(ref hash, (ulong)unit.Shield);
+        Mix(ref hash, (ulong)unit.Tier);
+        Mix(ref hash, (ulong)Math.Round(unit.Mana * 100.0));
+        Mix(ref hash, (ulong)unit.EquippedItems.Count);
+        if (pos.HasValue)
         {
-            HexCoord? pos = battle.Grid.GetUnitPosition(unit.Id);
-            Mix(ref hash, (ulong)unit.Id.Value);
-            Mix(ref hash, (ulong)unit.CurrentHp);
-            Mix(ref hash, (ulong)unit.Shield);
-            Mix(ref hash, (ulong)unit.Tier);
-            Mix(ref hash, (ulong)Math.Round(unit.Mana * 100.0));
-            Mix(ref hash, (ulong)unit.EquippedItems.Count);
-            if (pos.HasValue)
-            {
-                Mix(ref hash, (ulong)(uint)pos.Value.Q);
-                Mix(ref hash, (ulong)(uint)pos.Value.R);
-            }
-
-            foreach (StatusType st in Enum.GetValues<StatusType>())
-            {
-                Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));
-            }
+            Mix(ref hash, (ulong)(uint)pos.Value.Q);
+            Mix(ref hash, (ulong)(uint)pos.Value.R);
         }
 
-        return hash;
+        foreach (StatusType st in Enum.GetValues<StatusType>())
+        {
+            Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));
+        }
     }
 
     private static void Mix(ref ulong hash, ulong value)
