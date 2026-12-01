@@ -33,7 +33,7 @@ public sealed class RunGoldenMasterTests
             foreach ((ulong seed, BattleModeKind mode) in Runs)
             {
                 var request = new NewRunRequest(commander.Id, mode, Seed: seed, BreachDepth: 0);
-                RunSession session = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), new InMemoryRunRepository());
+                RunSession session = TestHelpers.StartRun(request, catalog, new BattleFactory(catalog), new InMemoryRunRepository());
                 lines.Add(string.Create(CultureInfo.InvariantCulture, $"=== run {commander.Id} {mode} seed={seed:X16}"));
                 lines.AddRange(RunAutopilot.Play(session, rotationOffset: runIndex++));
             }

@@ -5,17 +5,19 @@ namespace AstralBreach.Domain.Tests.Content;
 
 /// <summary>
 /// The breach depths a run is played at, 0 to 5: the standard rules, then each depth adding its rule. Every field of
-/// every depth is written out as the game has always played it, so building each depth from the one before it changes
-/// no value, title or summary, nor the order of the summaries.
+/// every depth is written out as the game plays it, so building each depth from the one before it changes no value,
+/// title or summary, nor the order of the summaries. A summary states what its rule's values do: the damage rule
+/// raises enemy Attack and Flux alike, and the elite and boss cooldown multiplier of 0.85 shortens their attack
+/// cooldowns by 15%, which is not a 15% rise in attack speed.
 /// </summary>
 public sealed class BreachDepthModifiersTests
 {
     private const string StandardRule = "Standard campaign rules across Acts 1–3.";
     private const string Rule1 = "Enemies gain +12% Max HP.";
-    private const string Rule2 = "Enemies gain +12% Attack Damage.";
+    private const string Rule2 = "Enemies gain +12% Attack & Flux.";
     private const string Rule3 = "Void Market prices +15%; start with -15 Salvage.";
     private const string Rule4 = "Reinforcement waves (Pulse 3+) arrive 1 Pulse sooner.";
-    private const string Rule5 = "Elites & Bosses gain +15% HP & Attack Speed; Commander -10 Max HP.";
+    private const string Rule5 = "Elites & Bosses gain +15% HP & 15% shorter attack cooldowns; Commander -10 Max HP.";
 
     private static readonly ImmutableArray<BreachDepthModifiers> Expected =
     [

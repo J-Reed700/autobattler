@@ -53,19 +53,28 @@ public sealed class RunAggregate
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
 
-    /// <summary>Starts a run on the first act's <paramref name="map"/>, drawing from <paramref name="content"/>.</summary>
+    /// <summary>
+    /// Starts a run on the first act's <paramref name="map"/>, drawing from <paramref name="content"/>, with an ID that
+    /// <paramref name="runStamp"/> tells from every other run's.
+    /// </summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is not a depth a run is played at.</exception>
     /// <exception cref="UnknownContentException">
     /// The commander, its unit, starter deck or starting relic, or an encounter or event on <paramref name="map"/>, is
     /// one <paramref name="content"/> doesn't define.
     /// </exception>
     public static RunAggregate StartNew(
-        CommanderDefinition commander, BattleModeKind mode, ulong seed, int breachDepth, ActMap map, IContentDefinitions content)
+        CommanderDefinition commander,
+        BattleModeKind mode,
+        ulong seed,
+        int breachDepth,
+        ActMap map,
+        IContentDefinitions content,
+        Guid runStamp)
     {
         ArgumentNullException.ThrowIfNull(commander);
         ArgumentNullException.ThrowIfNull(map);
         ArgumentNullException.ThrowIfNull(content);
-        RunSetup setup = RunSetup.Starting(commander, mode, seed, breachDepth);
+        RunSetup setup = RunSetup.Starting(commander, mode, seed, breachDepth, runStamp);
         RunContentReferences.CheckStart(commander, map, content);
         var runContent = RunContent.From(content);
         return new RunAggregate(RunStart.State(setup, content.Units[commander.UnitDefId], map, runContent), runContent);

@@ -85,5 +85,5 @@ public sealed class RunStartTests
     }
 
     private static RunAggregate StartAt(int breachDepth, ActMap map, TestContent content) =>
-        RunAggregate.StartNew(Commander, BattleModeKind.TacticalClash, seed: 0x5EEDUL, breachDepth, map, content);
+        RunAggregate.StartNew(Commander, BattleModeKind.TacticalClash, seed: 0x5EEDUL, breachDepth, map, content, TestRuns.Stamp);
 }

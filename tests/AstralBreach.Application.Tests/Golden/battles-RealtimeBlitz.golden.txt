@@ -68,7 +68,7 @@ enc_act1_elite_brood_nest | kaelen | RealtimeBlitz | seed=000000005EED0001 | Def
 enc_act1_elite_brood_nest | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=238 pulses=3 cmdHp=0 alive=P2/E7 hash=33B7452DF3F054C4 pulseHashes=0C1CBA7D01BC3095
 enc_act1_elite_brood_nest | solarius | RealtimeBlitz | seed=000000005EED0001 | Victory tick=394 pulses=4 cmdHp=47 alive=P4/E0 hash=ECEE027CB52EB616 pulseHashes=CA8562C382B41DB5
 enc_act1_elite_brood_nest | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=120 pulses=2 cmdHp=0 alive=P1/E6 hash=D89FF67B1DA6F35C pulseHashes=96440FE3469AE376
-enc_act1_elite_brood_nest | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=430 pulses=5 cmdHp=0 alive=P0/E7 hash=681B1F75912B9FBC pulseHashes=9AD4F65350BDE67B
+enc_act1_elite_brood_nest | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=436 pulses=5 cmdHp=0 alive=P0/E6 hash=080FD7077397205A pulseHashes=146518AF55F34E0A
 enc_act1_elite_brood_nest | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=326 pulses=4 cmdHp=70 alive=P4/E0 hash=46974D6063015158 pulseHashes=2860516C95E5E182
 enc_act1_elite_phantom_court | kaelen | RealtimeBlitz | seed=000000005EED0001 | Victory tick=282 pulses=3 cmdHp=25 alive=P5/E0 hash=4CB730ABC1A81482 pulseHashes=A536F8CADDC3DD4B
 enc_act1_elite_phantom_court | selene | RealtimeBlitz | seed=000000005EED0001 | Victory tick=400 pulses=5 cmdHp=76 alive=P5/E0 hash=5B01857BD6CCE03B pulseHashes=ABBB7E5CCD5B41F6
@@ -129,13 +129,13 @@ enc_act1_shellfall_line | selene | RealtimeBlitz | seed=000000005EED0001 | Defea
 enc_act1_shellfall_line | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=126 pulses=2 cmdHp=0 alive=P2/E3 hash=62C305234BAF1731 pulseHashes=2D33FF19ED7B5EDD
 enc_act1_shellfall_line | vaelis | RealtimeBlitz | seed=000000005EED0001 | Victory tick=374 pulses=4 cmdHp=12 alive=P5/E0 hash=76E9447CC22035F4 pulseHashes=019EC39B8D96FA6B
 enc_act1_shellfall_line | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=135 pulses=2 cmdHp=0 alive=P2/E2 hash=711BC3D6E395201E pulseHashes=2FB8227FA5A3206A
-enc_act1_shellfall_line | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=110 pulses=2 cmdHp=51 alive=P5/E0 hash=1B196B0C4BC46B27 pulseHashes=26D522043203645F
+enc_act1_shellfall_line | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=104 pulses=2 cmdHp=60 alive=P5/E0 hash=58847AF367B8C17E pulseHashes=26D522043203645F
 enc_act2_arc_relay | kaelen | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=78 pulses=1 cmdHp=0 alive=P0/E3 hash=E48D22C91E574D07 pulseHashes=CBF29CE484222325
 enc_act2_arc_relay | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=116 pulses=2 cmdHp=0 alive=P0/E5 hash=17DB5CEE382BEA56 pulseHashes=51905D94265CDE5E
 enc_act2_arc_relay | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=232 pulses=3 cmdHp=0 alive=P3/E5 hash=06360DE3A4D06E74 pulseHashes=C774096756DF008F
 enc_act2_arc_relay | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=170 pulses=2 cmdHp=0 alive=P0/E5 hash=884BF75DD57B8D3C pulseHashes=D42570A5FF505CB3
 enc_act2_arc_relay | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=110 pulses=2 cmdHp=0 alive=P2/E5 hash=60C43F6835027FC3 pulseHashes=CD2005178C0FC55A
-enc_act2_arc_relay | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=226 pulses=3 cmdHp=40 alive=P3/E0 hash=C41DFCD2A81371F1 pulseHashes=4F0377F9B9547D22
+enc_act2_arc_relay | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=209 pulses=3 cmdHp=40 alive=P3/E0 hash=F2052FD8C2D80AEA pulseHashes=E4AE496EF35449B7
 enc_act2_boss_eclipse_archon | kaelen | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=101 pulses=2 cmdHp=0 alive=P3/E5 hash=83846535AF51AB23 pulseHashes=80E118DB937C6719
 enc_act2_boss_eclipse_archon | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=142 pulses=2 cmdHp=0 alive=P1/E5 hash=20A85AF81F5568B1 pulseHashes=7C83FAD3DF38867D
 enc_act2_boss_eclipse_archon | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=120 pulses=2 cmdHp=0 alive=P2/E5 hash=31440681A1023D66 pulseHashes=1382AA9163E810F2
@@ -207,7 +207,7 @@ enc_act2_elite_reactor_wardens | selene | RealtimeBlitz | seed=000000005EED0001 
 enc_act2_elite_reactor_wardens | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=201 pulses=3 cmdHp=0 alive=P3/E7 hash=ACCDDB73226573D6 pulseHashes=B960D2AD6A678144
 enc_act2_elite_reactor_wardens | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=96 pulses=1 cmdHp=0 alive=P1/E5 hash=CC1137BD3A72C177 pulseHashes=CBF29CE484222325
 enc_act2_elite_reactor_wardens | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=120 pulses=2 cmdHp=0 alive=P0/E5 hash=5D7912CF6403F948 pulseHashes=6AD7C946AA8B6D91
-enc_act2_elite_reactor_wardens | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=147 pulses=2 cmdHp=0 alive=P0/E4 hash=6C43A1F41E9FBB09 pulseHashes=C6504BF7F0F30EFD
+enc_act2_elite_reactor_wardens | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=147 pulses=2 cmdHp=0 alive=P0/E4 hash=22343E98C4E15A6D pulseHashes=C6504BF7F0F30EFD
 enc_act2_elite_stasis_foundry | kaelen | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=62 pulses=1 cmdHp=0 alive=P0/E4 hash=73F78CA5BAC2D253 pulseHashes=CBF29CE484222325
 enc_act2_elite_stasis_foundry | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=80 pulses=1 cmdHp=0 alive=P0/E4 hash=47D54C3AE0F87990 pulseHashes=CBF29CE484222325
 enc_act2_elite_stasis_foundry | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=108 pulses=2 cmdHp=0 alive=P2/E6 hash=85E0137F2C7B2B67 pulseHashes=7A4D4C5F8F4C458B
@@ -276,7 +276,7 @@ enc_act2_stasis_cordon | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat 
 enc_act2_stasis_cordon | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=208 pulses=3 cmdHp=0 alive=P2/E2 hash=CE7B211CD0715688 pulseHashes=472B782355605424
 enc_act2_tesla_yard | kaelen | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=188 pulses=2 cmdHp=0 alive=P0/E4 hash=9F6B2BAA711840BD pulseHashes=5C7B9346266CF690
 enc_act2_tesla_yard | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=149 pulses=2 cmdHp=0 alive=P2/E6 hash=79FC6C2B3E8D6B22 pulseHashes=22A65FD55BC860AC
-enc_act2_tesla_yard | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=201 pulses=3 cmdHp=0 alive=P4/E6 hash=51F683989F38B958 pulseHashes=0A0BF9ADD89E5001
+enc_act2_tesla_yard | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=200 pulses=3 cmdHp=0 alive=P3/E6 hash=FC960FD7B82E68F6 pulseHashes=DA132227035FC607
 enc_act2_tesla_yard | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=134 pulses=2 cmdHp=0 alive=P1/E6 hash=1E2A1022BEEB54DB pulseHashes=BCFDE315DBFEAA06
 enc_act2_tesla_yard | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=195 pulses=2 cmdHp=0 alive=P1/E6 hash=3FBA5D0E652948E2 pulseHashes=153EE1017D935380
 enc_act2_tesla_yard | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=202 pulses=3 cmdHp=0 alive=P2/E4 hash=9E167BC041739AC5 pulseHashes=9B277188FF20B1B2
@@ -303,7 +303,7 @@ enc_act3_boss_void_harvester | selene | RealtimeBlitz | seed=000000005EED0001 | 
 enc_act3_boss_void_harvester | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=104 pulses=2 cmdHp=0 alive=P1/E7 hash=90C22A2DF6750787 pulseHashes=18244C1F114E701A
 enc_act3_boss_void_harvester | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=121 pulses=2 cmdHp=0 alive=P0/E7 hash=537CCC56A1329EC4 pulseHashes=1A30B9ADE7E88B5E
 enc_act3_boss_void_harvester | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=123 pulses=2 cmdHp=0 alive=P0/E6 hash=F868EE42504F4FAD pulseHashes=1BF74CD9EA3051E0
-enc_act3_boss_void_harvester | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=142 pulses=2 cmdHp=0 alive=P1/E5 hash=BF796A56BDC5A7F2 pulseHashes=E45D731C27D2A4C2
+enc_act3_boss_void_harvester | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=142 pulses=2 cmdHp=0 alive=P1/E5 hash=811BB39F02F066A4 pulseHashes=8F175E0D0FC7B23D
 enc_act3_elite_abyssal_phalanx | kaelen | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=88 pulses=1 cmdHp=0 alive=P2/E4 hash=33BEDE083B57D0DE pulseHashes=CBF29CE484222325
 enc_act3_elite_abyssal_phalanx | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=121 pulses=2 cmdHp=0 alive=P0/E6 hash=4C729A79316DC520 pulseHashes=937FC0C301D453B4
 enc_act3_elite_abyssal_phalanx | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=121 pulses=2 cmdHp=0 alive=P2/E6 hash=775F4A61C79ECCC0 pulseHashes=9E6582ABA4DB67F6
@@ -435,7 +435,7 @@ enc_elite_iron_phalanx | selene | RealtimeBlitz | seed=000000005EED0001 | Defeat
 enc_elite_iron_phalanx | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=349 pulses=4 cmdHp=0 alive=P3/E4 hash=3668E75E879505CC pulseHashes=CFD6AA8FAA7528AA
 enc_elite_iron_phalanx | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=370 pulses=4 cmdHp=0 alive=P3/E5 hash=FCDE780B0A6546E1 pulseHashes=D06EC1B801E6454E
 enc_elite_iron_phalanx | varek | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=194 pulses=2 cmdHp=0 alive=P2/E4 hash=7877C99BF372BF77 pulseHashes=C167A2B8138F63AE
-enc_elite_iron_phalanx | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=189 pulses=2 cmdHp=0 alive=P3/E2 hash=D64DCBA952A27BD0 pulseHashes=E2E80DF6965DD72E
+enc_elite_iron_phalanx | vexia | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=188 pulses=2 cmdHp=0 alive=P2/E2 hash=A485C350157ABFCB pulseHashes=8EDA06E91B41E16C
 enc_elite_rift_stalkers | kaelen | RealtimeBlitz | seed=000000005EED0001 | Victory tick=220 pulses=3 cmdHp=28 alive=P5/E0 hash=7B00BCEB749CDE68 pulseHashes=E078A5121BF069FF
 enc_elite_rift_stalkers | selene | RealtimeBlitz | seed=000000005EED0001 | Victory tick=323 pulses=4 cmdHp=34 alive=P4/E0 hash=AE816D3B2AA45316 pulseHashes=26BEA78EC5AA72B2
 enc_elite_rift_stalkers | solarius | RealtimeBlitz | seed=000000005EED0001 | Victory tick=226 pulses=3 cmdHp=69 alive=P5/E0 hash=A8767CC26539C0F9 pulseHashes=A75292889F7FFA67
@@ -447,4 +447,4 @@ enc_elite_void_inquisition | selene | RealtimeBlitz | seed=000000005EED0001 | De
 enc_elite_void_inquisition | solarius | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=275 pulses=3 cmdHp=0 alive=P3/E3 hash=BDBFD03BFAB6D11A pulseHashes=1B8432C952D20519
 enc_elite_void_inquisition | vaelis | RealtimeBlitz | seed=000000005EED0001 | Defeat tick=148 pulses=2 cmdHp=0 alive=P1/E5 hash=1F4987C0B27B30E1 pulseHashes=6A342B6A413CE0E5
 enc_elite_void_inquisition | varek | RealtimeBlitz | seed=000000005EED0001 | Victory tick=301 pulses=4 cmdHp=4 alive=P4/E0 hash=64C95B70A98C466B pulseHashes=A5CB58161EACBFE2
-enc_elite_void_inquisition | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=217 pulses=3 cmdHp=48 alive=P5/E0 hash=E251DDD9AB956143 pulseHashes=A163C1B441F63511
+enc_elite_void_inquisition | vexia | RealtimeBlitz | seed=000000005EED0001 | Victory tick=201 pulses=3 cmdHp=59 alive=P5/E0 hash=3AECCD92B81D9C96 pulseHashes=0D2595B987B2AD5B

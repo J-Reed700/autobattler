@@ -22,13 +22,10 @@ public enum BattleCommandError
     UnitCardNeedsTargetHex,
     HexHeldByOtherUnit,
     HexOutsideDeployZone,
-    UnitDeployFailed,
     BannerNeedsTargetHex,
     HexNotOpenDeployHex,
-    BannerDeployFailed,
     AugmentNeedsTarget,
     AugmentNeedsLivingAlly,
-    AugmentAttachFailed,
 
     // What an order can target.
     OrderNeedsLivingAlly,

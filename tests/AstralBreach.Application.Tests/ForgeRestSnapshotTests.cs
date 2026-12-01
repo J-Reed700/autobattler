@@ -36,7 +36,7 @@ public sealed class ForgeRestSnapshotTests
         Assert.Equal(before.ForgeRest.HpAfter, forge.GetSnapshot().Commander.CurrentHp);
     }
 
-    private void StartRun() => RunSession.StartNewRun(
+    private void StartRun() => TestHelpers.StartRun(
         new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),

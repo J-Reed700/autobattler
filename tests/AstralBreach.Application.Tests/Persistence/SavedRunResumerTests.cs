@@ -98,7 +98,7 @@ public sealed class SavedRunResumerTests : IDisposable
     {
         var removed = new CommanderDefId("commander_removed_from_content");
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = removed, RunId = RunIds.For(m.Seed, removed) });
+        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = removed, RunId = RunIds.For(m.Seed, removed, TestHelpers.RunStamp) });
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -317,7 +317,7 @@ public sealed class SavedRunResumerTests : IDisposable
         return true;
     }
 
-    private RunSession StartRun() => RunSession.StartNewRun(
+    private RunSession StartRun() => TestHelpers.StartRun(
         new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),

@@ -53,9 +53,12 @@ internal sealed record MetaProfileParts(
             [commander] = new Dictionary<CosmeticSlot, CosmeticDefId> { [slot] = cosmetic }
         };
 
+    /// <summary>The stamp the history's runs are named with, beside their seeds.</summary>
+    public static Guid Stamp { get; } = new("5eed0000-0000-4000-8000-0000000000e1");
+
     /// <summary>A run of the commander, named for its seed as a finished run is.</summary>
     public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached) => new(
-        RunIds.For(seed, Commander), seed, Commander, "Kael", BattleModeKind.TacticalClash, BreachDepth: 0, victory,
+        RunIds.For(seed, Commander, Stamp), seed, Commander, "Kael", BattleModeKind.TacticalClash, BreachDepth: 0, victory,
         actReached, BattlesWon: 4, ElitesDefeated: 1, new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
 
     public MetaProfile Restore() => MetaProfile.Restore(

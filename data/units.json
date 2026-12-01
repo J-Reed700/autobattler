@@ -3443,7 +3443,7 @@
     "activeAbility": {
       "id": "ab_solarius_sovereign_decree",
       "name": "Sovereign Decree",
-      "description": "Forge Sovereign Colossus (+4 Attack, +8 HP, 18 Shield), gain 1 Star, and grant 14 (+35% Flux) Shield to adjacent allies.",
+      "description": "Forge Sovereign Colossus (+2 Attack, +4 HP, 10 Shield), gain 1 Star, and grant 10 (+35% Flux) Shield to adjacent allies.",
       "effects": [
         {
           "kind": "forgeConstruct",
@@ -3777,7 +3777,7 @@
     "activeAbility": {
       "id": "ab_forge_starlight_beam",
       "name": "Starlight Beam",
-      "description": "Fire a piercing 22 (+55% Flux) Flux beam along a hex line and gain 1 Star.",
+      "description": "Fire a piercing 16 (+40% Flux) Flux beam along a hex line and gain 1 Star.",
       "effects": [
         {
           "kind": "targeted",
@@ -5504,7 +5504,7 @@
           "kind": "forgeConstruct",
           "construct": "forge_colossus_construct",
           "attackBonus": 3,
-          "maxHpBonus": 6,
+          "maxHpBonus": 8,
           "shieldBonus": 8
         }
       ]
@@ -5570,7 +5570,7 @@
           "kind": "forgeConstruct",
           "construct": "forge_colossus_construct",
           "attackBonus": 2,
-          "maxHpBonus": 4,
+          "maxHpBonus": 10,
           "shieldBonus": 10
         }
       ]
@@ -5637,7 +5637,7 @@
           "kind": "forgeConstruct",
           "construct": "forge_colossus_construct",
           "attackBonus": 6,
-          "maxHpBonus": 12,
+          "maxHpBonus": 16,
           "shieldBonus": 16
         },
         {
@@ -7009,7 +7009,8 @@
           "kind": "targeted",
           "targets": {
             "kind": "hexLine",
-            "side": "Enemies"
+            "side": "Enemies",
+            "reach": 2
           },
           "actions": [
             {
@@ -7262,12 +7263,12 @@
     "activeAbility": {
       "id": "ab_neutral_iaijutsu_blink",
       "name": "Flash-Cut Protocol",
-      "description": "Cleanse self, execute low-HP foe for 24 True+Kinetic pressure, and draw 1 card.",
+      "description": "Cleanse self, execute the target if below 24% HP, and draw 1 card.",
       "effects": [
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "self"
           },
           "actions": [
             {
@@ -7284,13 +7285,6 @@
             {
               "kind": "execute",
               "healthThreshold": 0.24
-            }
-          ],
-          "riders": [
-            {
-              "kind": "rewardOnKill",
-              "energy": 22,
-              "cards": 0
             }
           ]
         },

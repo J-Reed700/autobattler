@@ -2457,7 +2457,7 @@
   {
     "id": "card_arm_starforged_glaive",
     "name": "Starforged Glaive",
-    "description": "Weapon: +4 Attack, +8% Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
+    "description": "Weapon: +4 Attack, +0.08 Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3752,7 +3752,7 @@
   {
     "id": "card_forge_stoke_bellows",
     "name": "Stoke the Bellows",
-    "description": "Gain +2 \u2605 Stars and +1 Energy. Exhausts.",
+    "description": "Gain +2 \u2605 Stars and bank +1 Energy for next Command Phase. Exhausts.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -3760,7 +3760,7 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "kind": "grantEnergy",
+        "kind": "bankEnergy",
         "energy": 1
       }
     ],
@@ -3783,7 +3783,7 @@
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
         "attackBonus": 5,
-        "maxHpBonus": 10,
+        "maxHpBonus": 14,
         "shieldBonus": 18
       },
       {
@@ -4693,9 +4693,9 @@
   {
     "id": "card_chrono_time_bank",
     "name": "Borrow Tomorrow",
-    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Draw 1 card. Exhausts.",
+    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Exhausts.",
     "cardType": "Order",
-    "energyCost": 0,
+    "energyCost": 1,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
@@ -4707,10 +4707,6 @@
       {
         "kind": "bankEnergy",
         "energy": 1
-      },
-      {
-        "kind": "drawCards",
-        "cards": 1
       }
     ],
     "factionTag": "chrono",
@@ -5127,15 +5123,8 @@
       {
         "kind": "targeted",
         "targets": {
-          "kind": "withinRadius",
-          "side": "Allies",
-          "center": {
-            "firstOf": [
-              "TargetHex",
-              "PrimaryTarget"
-            ]
-          },
-          "radius": 1
+          "kind": "all",
+          "side": "Allies"
         },
         "actions": [
           {

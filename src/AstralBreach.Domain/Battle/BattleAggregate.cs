@@ -28,7 +28,7 @@ namespace AstralBreach.Domain.Battle;
 /// <summary>
 /// Aggregate root of one Astral Breach battle, and the one way in for every command on it: the battle modes, card
 /// play, the combat tick and every effect act through it. Each rule lives in a collaborator; the aggregate holds the
-/// order in which the rules of a command run and delivers the command's events when it is done.
+/// order in which the rules of a command run, and once the command is done delivers its events and judges the battle.
 /// </summary>
 public sealed class BattleAggregate : IBattleCombatContext
 {
@@ -54,6 +54,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     private readonly PlayerDeployZone _zone;
     private readonly Repositioning _repositioning;
     private readonly UnitCatalog _units;
+    private readonly AugmentCatalog _augments;
     private readonly UnitSpawner _spawner;
     private readonly UnitSummons _summons;
     private readonly EnemyWaves _waves;
@@ -87,7 +88,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _tide = new PolarityTide(_relics, _roster, _synergies, reaches, _effects, _timeline, bus);
         _zone = new PlayerDeployZone(_roster);
         _repositioning = new Repositioning(_roster, _zone, _timeline, bus);
-        var scaling = new SectorSpawnScaling(setup.Sector, setup.IsEliteOrBossEncounter);
+        var scaling = new SectorSpawnScaling(setup.Sector, setup.Encounter.IsEliteOrBoss);
         SectorScaling = scaling.ForBattle;
         var triggers = new BattleTriggers(this, services.EffectExecutor, bus);
         _spawner = new UnitSpawner(_roster, scaling, triggers, _repositioning, _synergies, _timeline, bus);
@@ -96,10 +97,10 @@ public sealed class BattleAggregate : IBattleCombatContext
         var doctrine = new EncounterDoctrine(setup.Doctrine, setup.Encounter.Spawns);
         _waves = new EnemyWaves(setup.Encounter.Spawns, setup.Sector.DepthModifiers, doctrine, _units, _roster, _spawner);
         var swarm = new SwarmSummons(_synergies, _summons);
-        var augments = new AugmentCatalog(setup.AugmentCatalog);
+        _augments = new AugmentCatalog(setup.AugmentCatalog);
         var fitter = new AugmentFitter(triggers);
-        _promotions = new UnitPromotions(augments, fitter, _roster, _timeline, bus);
-        _attachments = new AugmentAttachments(augments, fitter, _effects, _synergies, _promotions, _timeline, bus);
+        _promotions = new UnitPromotions(_augments, fitter, _roster, _timeline, bus);
+        _attachments = new AugmentAttachments(_augments, fitter, _effects, _synergies, _promotions, _timeline, bus);
         _loadouts = new UnitLoadouts(_effects, _attachments);
         _forge = new ForgeConstructs(_units, _roster, _zone, _spawner, _effects, _synergies, _promotions);
         _shifts = new UnitShifts(_roster, _synergies, _effects, _timeline, bus);
@@ -182,7 +183,7 @@ public sealed class BattleAggregate : IBattleCombatContext
             return false;
         }
 
-        EventBus.Flush();
+        EvaluateOutcome();
         return true;
     }
 
@@ -214,7 +215,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         AnnouncePulse();
     }
 
-    /// <summary>Ends the clash and, once its end is delivered, opens the next Command Phase if the battle is still on.</summary>
+    /// <summary>Ends the clash and, once its end is delivered and judged, opens the next Command Phase if the battle is still on.</summary>
     public void EndClashPulse()
     {
         if (!_timeline.IsInProgress)
@@ -223,7 +224,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         }
 
         EventBus.Publish(new PulseEndedEvent(CurrentTick, PulseNumber));
-        EventBus.Flush();
+        EvaluateOutcome();
         BeginCommandPhase();
     }
 
@@ -274,13 +275,19 @@ public sealed class BattleAggregate : IBattleCombatContext
         }
 
         EventBus.Publish(new UnitMovedEvent(CurrentTick, PlayerCommanderId, origin.Value, destination));
-        EventBus.Flush();
+        EvaluateOutcome();
         return true;
     }
 
+    /// <summary>Whether the battle's unit catalog holds a unit, as content validation keeps every unit a card deploys.</summary>
+    public bool HoldsUnit(UnitDefId unitDefId) => _units.Contains(unitDefId);
+
+    /// <summary>Whether the battle's augment catalog holds an augment, as content validation keeps every augment a card attaches.</summary>
+    public bool HoldsAugment(AugmentDefId augmentDefId) => _augments.Contains(augmentDefId);
+
     /// <summary>
-    /// Deploys the unit a card names with the card's upgrades, enchantment and items; null when the unit is not in the
-    /// catalog or its hex is refused.
+    /// Deploys the unit a card names with the card's upgrades, enchantment and items; null when its hex is refused. A
+    /// unit missing from the catalog is a fault.
     /// </summary>
     public Unit? DeployUnitFromCard(
         UnitDefId unitDefId,
@@ -291,12 +298,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         CardEnchantmentDefinition? enchantment = null,
         IReadOnlyList<ItemDefinition>? equippedItems = null)
     {
-        if (_units.Find(unitDefId) is not UnitDefinition definition)
-        {
-            return null;
-        }
-
-        Unit? unit = _spawner.TrySpawn(UnitArrival.FromCard(definition, faction, position, sourceCardId));
+        Unit? unit = _spawner.TrySpawn(UnitArrival.FromCard(_units.Get(unitDefId), faction, position, sourceCardId));
         if (unit is not null)
         {
             _loadouts.ApplyCard(unit, cardUpgradeLevel, enchantment);
@@ -372,7 +374,9 @@ public sealed class BattleAggregate : IBattleCombatContext
     public void BankPlayerEnergy(int amount) => _economy.Bank(amount);
     public bool TryTriggerFirstAugmentRefund() => _economy.TryRefundFirstAugment();
     public int DrawPlayerCards(int count) => _economy.DrawCards(count);
-    public void EvaluateOutcome() => _endConditions.Evaluate(PlayerCommander);
+
+    /// <summary>Delivers the events raised so far, then ends the battle if what they set off has lost or won it.</summary>
+    public void EvaluateOutcome() => _endConditions.Judge(PlayerCommander);
 
     /// <summary>
     /// Equips the commander and shields it with the relics', brings in the first pulse's enemies and delivers the
@@ -387,9 +391,10 @@ public sealed class BattleAggregate : IBattleCombatContext
         EventBus.Flush();
     }
 
+    /// <summary>Reports the pulse open, then judges the battle once everything the pulse's start set off is delivered.</summary>
     private void AnnouncePulse()
     {
         EventBus.Publish(new PulseStartedEvent(CurrentTick, PulseNumber));
-        EventBus.Flush();
+        EvaluateOutcome();
     }
 }

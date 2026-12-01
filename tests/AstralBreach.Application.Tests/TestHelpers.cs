@@ -4,6 +4,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.MapGeneration;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.TestSupport;
 
@@ -18,6 +19,16 @@ internal static class TestHelpers
 
     /// <summary>For runs played without a meta profile: the player owns no cosmetics.</summary>
     public static readonly IReadOnlySet<CosmeticDefId> NoOwnedCosmetics = FrozenSet<CosmeticDefId>.Empty;
+
+    /// <summary>The stamp a test names a run with when it needs a run ID of its own making.</summary>
+    public static readonly Guid RunStamp = new("5eed0000-0000-4000-8000-0000000000a1");
+
+    /// <summary>
+    /// Starts a run on the playable maps under <see cref="RunStamp"/>, so its ID, and every save it writes, is the same
+    /// on every test run.
+    /// </summary>
+    public static RunSession StartRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
+        RunSession.StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()), RunStamp);
 
     /// <summary>
     /// The run <paramref name="repository"/> holds. A session saves after every successful operation, so this is the

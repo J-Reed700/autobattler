@@ -57,7 +57,7 @@ public sealed class MetaProgressionTests
     public void LoadSnapshotsTheSavedRecordsHistoryAndCosmetics()
     {
         var repository = new InMemoryMetaRepository();
-        var entry = new RunHistoryEntry(RunIds.For(42UL, Vaelis), 42UL, Vaelis, "Vaelis", BattleModeKind.RealtimeBlitz, 3, true, 3, 9, 2, FinishedAt);
+        var entry = new RunHistoryEntry(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, "Vaelis", BattleModeKind.RealtimeBlitz, 3, true, 3, 9, 2, FinishedAt);
         repository.Save(MetaProfile.Empty.RecordRun(entry).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
 
         MetaSnapshot meta = MetaProgression.Load(repository, Catalog).Progression.GetSnapshot();
@@ -208,6 +208,26 @@ public sealed class MetaProgressionTests
         Assert.Equal(LostRunDepth, run.Settings.BreachDepth);
         Assert.Equal(lost.Settings, run.Settings);
         Assert.Equal(1, repository.SaveCount);
+    }
+
+    /// <summary>Replaying a seed with the same commander is a run of its own, recorded beside the first.</summary>
+    [Fact]
+    public void ARunReplayingAnEarlierRunsSeedAndCommanderIsRecordedAsARunOfItsOwn()
+    {
+        var repository = new InMemoryMetaRepository();
+        MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
+        RunSession first = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
+        RunSession replay = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
+
+        progression.RecordFinishedRun(first, FinishedAt);
+        progression.RecordFinishedRun(replay, FinishedAt.AddHours(1));
+
+        MetaSnapshot meta = progression.GetSnapshot();
+        Assert.Equal(2, meta.Records.TotalRuns);
+        Assert.Equal(
+            [replay.GetSnapshot().Settings.RunId, first.GetSnapshot().Settings.RunId],
+            meta.RecentRuns.Select(run => run.Settings.RunId));
+        Assert.Equal(2, repository.SaveCount);
     }
 
     [Fact]

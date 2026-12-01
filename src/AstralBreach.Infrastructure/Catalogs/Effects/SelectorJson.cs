@@ -17,7 +17,7 @@ internal sealed class SelectorJson
             ["targetAllyOrSelf"] = _ => new TargetAllyOrSelfSelector(),
             ["targetNonCommanderAlly"] = _ => new TargetNonCommanderAllySelector(),
             ["all"] = fields => new AllSelector(Side(fields)),
-            ["hexLine"] = fields => new HexLineSelector(Side(fields)),
+            ["hexLine"] = fields => new HexLineSelector(Side(fields), Reach(fields)),
             ["lowestHealth"] = fields => new LowestHealthSelector(Side(fields)),
             ["lowestHealthRatio"] = fields => new LowestHealthRatioSelector(Side(fields)),
             ["targetOrLowestHealth"] = fields => new TargetOrLowestHealthSelector(Side(fields)),
@@ -32,6 +32,9 @@ internal sealed class SelectorJson
     public TargetSelector Read(JsonFields? fields) => _reader.Read(fields);
 
     private static TargetSide Side(JsonFields fields) => fields.Named<TargetSide>("side");
+
+    /// <summary>How many hexes from the source a line runs at most, when the line names it.</summary>
+    private static int? Reach(JsonFields fields) => fields.Has("reach") ? fields.Int("reach", 1) : null;
 
     private static HexPoint Center(JsonFields fields) => ValueJson.Point(fields.Object("center"));
 }

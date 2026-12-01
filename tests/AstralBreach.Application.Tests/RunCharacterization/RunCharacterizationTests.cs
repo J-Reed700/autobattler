@@ -33,7 +33,7 @@ public sealed class RunCharacterizationTests
         {
             IContentCatalog catalog = run.ContentFrom(fullContent);
             var repository = new JsonRunRepository(savePath);
-            RunSession session = RunSession.StartNewRun(run.Request, catalog, new BattleFactory(catalog), repository);
+            RunSession session = TestHelpers.StartRun(run.Request, catalog, new BattleFactory(catalog), repository);
             lines.Add(run.Header);
             var recorder = new RunRecorder(session, catalog, repository, savePath, lines);
             new RunExplorer(new ExplorationContext(recorder, catalog, run), probedPhases).Play();

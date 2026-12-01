@@ -74,6 +74,6 @@ public sealed class BreachDepthRunTests
     private RunAggregate StartAtDepth(int breachDepth)
     {
         ActMap map = TestMaps.Linear((MapNodeType.VoidMarket, null, null));
-        return RunAggregate.StartNew(_commander, BattleModeKind.TacticalClash, Seed, breachDepth, map, VanguardWorld.Content(_commander, map));
+        return RunAggregate.StartNew(_commander, BattleModeKind.TacticalClash, Seed, breachDepth, map, VanguardWorld.Content(_commander, map), TestRuns.Stamp);
     }
 }

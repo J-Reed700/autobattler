@@ -23,7 +23,7 @@ public sealed class RealContentFixture
 
     /// <summary>Starts a Tactical Clash run that saves through <paramref name="repository"/>.</summary>
     public RunSession StartRun(IRunRepository repository, ulong seed, string commanderId = "vaelis", int breachDepth = 0) =>
-        RunSession.StartNewRun(
+        TestHelpers.StartRun(
             new NewRunRequest(new CommanderDefId(commanderId), BattleModeKind.TacticalClash, seed, breachDepth),
             Catalog,
             BattleFactory,

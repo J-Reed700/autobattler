@@ -22,9 +22,11 @@ public sealed class TacticalPulseModeController : IBattleModeController
 
     public BattleModeKind ModeKind => BattleModeKind.TacticalClash;
 
+    /// <summary>Judges what the battle's opening set off, then opens the first Command Phase if the battle is still on.</summary>
     public void Initialize(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
+        battle.EvaluateOutcome();
         battle.BeginCommandPhase();
     }
 

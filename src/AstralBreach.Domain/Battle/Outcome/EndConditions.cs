@@ -18,8 +18,18 @@ internal sealed class EndConditions(
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
-    /// <summary>Ends a battle still on when it is lost or won, and reports the end with the commander's HP left.</summary>
-    public void Evaluate(Unit commander)
+    /// <summary>
+    /// Delivers the events raised so far, so that everything they set off has happened, then ends a battle still on
+    /// when it is lost or won and delivers the end, which reports the commander's HP left.
+    /// </summary>
+    public void Judge(Unit commander)
+    {
+        bus.Flush();
+        Evaluate(commander);
+        bus.Flush();
+    }
+
+    private void Evaluate(Unit commander)
     {
         if (!timeline.IsInProgress)
         {
