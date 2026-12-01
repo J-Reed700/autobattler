@@ -92,7 +92,7 @@ public sealed class CombatTickWiringTests
     {
         BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(4, 3)]);
         RecordingEventListener events = ReadyToAttack(battle);
-        battle.PlayerCommander.MoveCooldownTicks = EnemyMoveCooldownTicks;
+        battle.PlayerCommander.StartMoveCooldown(EnemyMoveCooldownTicks);
         Assert.Equal(4, PositionOf(battle, battle.PlayerCommanderId).DistanceTo(PositionOf(battle, EnemyIds(battle)[0])));
 
         TickOnce(battle);
@@ -124,7 +124,7 @@ public sealed class CombatTickWiringTests
         const int DashCooldownTicks = 20;
         BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(2, 1), (6, 1)]);
         Unit skirmisher = DeploySkirmisher(battle, HexCoord.FromOffset(1, 1));
-        skirmisher.SkirmishDashCooldownTicks = DashCooldownTicks;
+        skirmisher.StartDashCooldown(DashCooldownTicks);
         HexCoord start = PositionOf(battle, skirmisher.Id);
         Assert.Equal(1, start.DistanceTo(PositionOf(battle, EnemyIds(battle)[0])));
         Assert.True(start.DistanceTo(PositionOf(battle, EnemyIds(battle)[1])) > skirmisher.Stats.Range);
@@ -140,13 +140,13 @@ public sealed class CombatTickWiringTests
     {
         Unit skirmisher = battle.DeployUnitFromCard(SkirmisherDef, Faction.Player, at, new CardInstanceId(1))
             ?? throw new InvalidOperationException($"The skirmisher could not be deployed onto {at}.");
-        skirmisher.MoveCooldownTicks = 0;
+        skirmisher.StartMoveCooldown(0);
         return skirmisher;
     }
 
     private static RecordingEventListener ReadyToAttack(BattleAggregate battle)
     {
-        battle.PlayerCommander.AttackCooldownTicks = 0.0;
+        battle.PlayerCommander.StartAttackCooldown(0.0);
         return RecordingEventListener.AttachTo(battle.EventBus);
     }
 
@@ -202,10 +202,10 @@ public sealed class CombatTickWiringTests
                 new Dictionary<AugmentDefId, TriggerDefinition>()));
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
-        battle.PlayerCommander.MoveCooldownTicks = 0;
+        battle.PlayerCommander.StartMoveCooldown(0);
         foreach (Unit enemy in battle.GetAliveUnits(Faction.Enemy))
         {
-            enemy.MoveCooldownTicks = EnemyMoveCooldownTicks;
+            enemy.StartMoveCooldown(EnemyMoveCooldownTicks);
         }
 
         return battle;

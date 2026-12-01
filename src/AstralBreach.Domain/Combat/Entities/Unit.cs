@@ -16,6 +16,7 @@ public sealed class Unit
 
     private readonly List<TriggerDefinition> _attachedAugments = [];
     private readonly List<ItemDefinition> _equippedItems = [];
+    private readonly CooldownTimers _cooldowns = new();
 
     public Unit(
         UnitId id,
@@ -52,9 +53,9 @@ public sealed class Unit
     public int CurrentHp { get; private set; }
     public int Shield { get; private set; }
     public double Mana { get; private set; }
-    public double AttackCooldownTicks { get; set; }
-    public int MoveCooldownTicks { get; set; }
-    public int SkirmishDashCooldownTicks { get; set; }
+    public double AttackCooldownTicks => _cooldowns.AttackTicks;
+    public int MoveCooldownTicks => _cooldowns.MoveTicks;
+    public int SkirmishDashCooldownTicks => _cooldowns.DashTicks;
     public bool HasPerformedOpeningBlink { get; set; }
     public double EscalationMultiplier { get; private set; } = 1.0;
 
@@ -118,6 +119,21 @@ public sealed class Unit
     }
 
     public void RecordForge() => ForgeCount++;
+
+    /// <summary>One tick passes: every running cooldown counts down toward zero and stops there.</summary>
+    public void CountCooldownsDown() => _cooldowns.CountDown();
+
+    /// <summary>Starts the wait before the next basic attack.</summary>
+    public void StartAttackCooldown(double ticks) => _cooldowns.StartAttack(ticks);
+
+    /// <summary>Starts the wait before the next move.</summary>
+    public void StartMoveCooldown(int ticks) => _cooldowns.StartMove(ticks);
+
+    /// <summary>Starts the wait before the skirmisher can dash away again.</summary>
+    public void StartDashCooldown(int ticks) => _cooldowns.StartDash(ticks);
+
+    /// <summary>Starts the first move and attack waits of a pulse, each only if that timer is not already running.</summary>
+    public void StaggerOpeningCooldowns(int moveTicks, double attackTicks) => _cooldowns.StaggerOpening(moveTicks, attackTicks);
 
     public void ApplyEquipmentTriggerStats(TriggerDefinition trigger)
     {
