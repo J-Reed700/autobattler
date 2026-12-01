@@ -1,4 +1,3 @@
-using System.Reflection;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
@@ -54,14 +53,7 @@ internal sealed class BarkStage
         Overlay = fresh;
     }
 
-    // The overlay picks each table's first line from its own generator, seeded from the clock. It offers no way in, so
-    // the golden seeds the generator through reflection: a recording never depends on when it ran.
-    private static CommanderBarkOverlay NewOverlay()
-    {
-        var overlay = new CommanderBarkOverlay();
-        FieldInfo generator = typeof(CommanderBarkOverlay).GetField("_rng", BindingFlags.Instance | BindingFlags.NonPublic)
-            ?? throw new InvalidOperationException("CommanderBarkOverlay no longer keeps the generator its line picks start from in _rng.");
-        generator.SetValue(overlay, new Random(LineSeed));
-        return overlay;
-    }
+    // The overlay picks each table's first line from its own generator, so the golden seeds it: a recording never depends
+    // on when it ran.
+    private static CommanderBarkOverlay NewOverlay() => new(new Random(LineSeed));
 }
