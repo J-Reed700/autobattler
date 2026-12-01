@@ -1,4 +1,6 @@
+using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.UI.HandFan;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -10,38 +12,9 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public partial class CardHandView : Control
 {
-    private const float MaxSpread = 860.0f;
-    private const float CardSlotSpacing = 144.0f;
-    private const float MaxFanAngleDeg = 4.8f;
-    private const float ArcDropPx = 12.0f;
-    private const float BottomPadding = 22.0f;
-    private const float HoverLiftPx = 36.0f;
-    private const float SelectedLiftPx = 46.0f;
-    private const float NeighborPartPx = 24.0f;
-    private const float LayoutInterpSpeed = 14.0f;
-
-    private const float RestScale = 1.00f;
-    private const float HoverScale = 1.06f;
-    private const float SelectedScale = 1.09f;
-    private const float ScaleSpringStiffness = 260.0f;
-    private const float ScaleSpringDamping = 18.5f;
-    private const float HoverPopImpulse = 0.85f;
-    private const float SelectPopImpulse = 1.25f;
-
-    private sealed class CardMotionState
-    {
-        public Vector2 TargetPos;
-        public float TargetRot;
-        public float TargetScale = RestScale;
-        public float CurrentScale = RestScale;
-        public float ScaleVelocity;
-        public bool WasHovered;
-        public bool WasSelected;
-    }
-
-    private readonly List<CardWidget> _orderedWidgets = [];
-    private readonly Dictionary<CardInstanceId, CardWidget> _widgetsById = [];
-    private readonly Dictionary<CardInstanceId, CardMotionState> _motionStates = [];
+    private readonly HandFanLayout _layout = new(new Vector2(CardWidget.CardWidth, CardWidget.CardHeight));
+    private readonly List<HandFanSlot> _orderedSlots = [];
+    private readonly Dictionary<CardInstanceId, HandFanSlot> _slotsById = [];
 
     private CardInstanceId? _selectedCardId;
     private CardInstanceId? _hoveredCardId;
@@ -64,7 +37,7 @@ public partial class CardHandView : Control
         _selectedCardId = selectedCardId;
 
         var incomingIds = new HashSet<CardInstanceId>();
-        var nextOrdered = new List<CardWidget>(hand.Count);
+        var nextOrdered = new List<HandFanSlot>(hand.Count);
 
         for (int i = 0; i < hand.Count; i++)
         {
@@ -73,61 +46,45 @@ public partial class CardHandView : Control
 
             bool selected = _selectedCardId.HasValue && _selectedCardId.Value == card.InstanceId;
 
-            if (!_widgetsById.TryGetValue(card.InstanceId, out CardWidget? widget))
+            if (!_slotsById.ContainsKey(card.InstanceId))
             {
-                widget = AddWidget(card.InstanceId);
+                AddSlot(card.InstanceId);
             }
 
-            widget.SetCard(card, selected);
-            nextOrdered.Add(widget);
+            HandFanSlot slot = _slotsById[card.InstanceId];
+            slot.Widget.SetCard(card, selected);
+            nextOrdered.Add(slot);
         }
 
-        RemoveWidgetsNotIn(incomingIds);
+        RemoveSlotsNotIn(incomingIds);
 
-        _orderedWidgets.Clear();
-        _orderedWidgets.AddRange(nextOrdered);
+        _orderedSlots.Clear();
+        _orderedSlots.AddRange(nextOrdered);
 
         RecalculateTargets();
     }
 
-    private CardWidget AddWidget(CardInstanceId cardId)
+    private void AddSlot(CardInstanceId cardId)
     {
         var widget = new CardWidget();
         widget.CardSelected += OnCardWidgetSelected;
         widget.CardHoverChanged += OnCardWidgetHoverChanged;
         AddChild(widget);
 
-        // CardHandView owns position, rotation, and elastic scale spring directly for conflict-free motion.
-        widget.SetProcess(false);
-        widget.PivotOffset = new Vector2(CardWidget.CardWidth * 0.5f, CardWidget.CardHeight * 0.5f);
-
-        // Spawn newly drawn cards slightly below the hand so they glide up and spring into the arc.
-        float spawnX = Size.X > 0 ? (Size.X - CardWidget.CardWidth) * 0.5f : 0.0f;
-        float spawnY = Size.Y > 0 ? Size.Y - CardWidget.CardHeight + 48.0f : 48.0f;
-        widget.Position = new Vector2(spawnX, spawnY);
-        widget.Scale = new Vector2(0.88f, 0.88f);
-
-        _widgetsById[cardId] = widget;
-        _motionStates[cardId] = new CardMotionState
-        {
-            CurrentScale = 0.88f,
-            ScaleVelocity = 0.65f,
-            TargetScale = RestScale
-        };
-        return widget;
+        // The slot takes over the widget's motion only once the widget is in the tree: becoming ready switches its processing on.
+        _slotsById[cardId] = new HandFanSlot(cardId, widget, _layout.SpawnPoint(Size));
     }
 
     // Remove cards no longer in hand.
-    private void RemoveWidgetsNotIn(HashSet<CardInstanceId> incomingIds)
+    private void RemoveSlotsNotIn(HashSet<CardInstanceId> incomingIds)
     {
-        var removedIds = _widgetsById.Keys.Where(id => !incomingIds.Contains(id)).ToList();
+        var removedIds = _slotsById.Keys.Where(id => !incomingIds.Contains(id)).ToList();
         foreach (CardInstanceId removedId in removedIds)
         {
-            CardWidget stale = _widgetsById[removedId];
+            CardWidget stale = _slotsById[removedId].Widget;
             stale.CardSelected -= OnCardWidgetSelected;
             stale.CardHoverChanged -= OnCardWidgetHoverChanged;
-            _widgetsById.Remove(removedId);
-            _motionStates.Remove(removedId);
+            _slotsById.Remove(removedId);
             stale.QueueFree();
 
             if (_hoveredCardId.HasValue && _hoveredCardId.Value == removedId)
@@ -144,11 +101,12 @@ public partial class CardHandView : Control
     /// </summary>
     public Vector2? GetSelectedCardScreenOrigin()
     {
-        if (!_selectedCardId.HasValue || !_widgetsById.TryGetValue(_selectedCardId.Value, out CardWidget? widget))
+        if (!_selectedCardId.HasValue || !_slotsById.TryGetValue(_selectedCardId.Value, out HandFanSlot? slot))
         {
             return null;
         }
 
+        CardWidget widget = slot.Widget;
         Vector2 localTopCenter = new(CardWidget.CardWidth * 0.5f, 0.0f);
         return widget.IsInsideTree()
             ? widget.GetGlobalTransform() * localTopCenter
@@ -157,45 +115,17 @@ public partial class CardHandView : Control
 
     public override void _Process(double delta)
     {
-        if (_orderedWidgets.Count == 0)
+        if (_orderedSlots.Count == 0)
         {
             return;
         }
 
-        float dt = Mathf.Min((float)delta, 0.05f);
-        float t = Mathf.Clamp(dt * LayoutInterpSpeed, 0.0f, 1.0f);
+        float stepSeconds = HandFanEasing.StepSeconds(delta);
+        float blend = HandFanEasing.Blend(stepSeconds);
 
-        for (int i = 0; i < _orderedWidgets.Count; i++)
+        for (int i = 0; i < _orderedSlots.Count; i++)
         {
-            CardWidget widget = _orderedWidgets[i];
-            if (widget.Card is null || !_motionStates.TryGetValue(widget.Card.InstanceId, out CardMotionState? state))
-            {
-                continue;
-            }
-
-            widget.Position = widget.Position.DistanceSquaredTo(state.TargetPos) > 0.25f
-                ? widget.Position.Lerp(state.TargetPos, t)
-                : state.TargetPos;
-
-            widget.Rotation = Mathf.Abs(widget.Rotation - state.TargetRot) > 0.001f
-                ? Mathf.LerpAngle(widget.Rotation, state.TargetRot, t)
-                : state.TargetRot;
-
-            // Elastic spring scale pop (Wildfrost / Balatro tactile bounce)
-            float displacement = state.TargetScale - state.CurrentScale;
-            if (Mathf.Abs(displacement) > 0.0008f || Mathf.Abs(state.ScaleVelocity) > 0.005f)
-            {
-                float accel = (displacement * ScaleSpringStiffness) - (state.ScaleVelocity * ScaleSpringDamping);
-                state.ScaleVelocity += accel * dt;
-                state.CurrentScale = Mathf.Clamp(state.CurrentScale + (state.ScaleVelocity * dt), 0.78f, 1.22f);
-                widget.Scale = new Vector2(state.CurrentScale, state.CurrentScale);
-            }
-            else if (!Mathf.IsEqualApprox(state.CurrentScale, state.TargetScale))
-            {
-                state.CurrentScale = state.TargetScale;
-                state.ScaleVelocity = 0.0f;
-                widget.Scale = new Vector2(state.CurrentScale, state.CurrentScale);
-            }
+            _orderedSlots[i].Glide(stepSeconds, blend);
         }
     }
 
@@ -222,110 +152,15 @@ public partial class CardHandView : Control
 
     private void RecalculateTargets()
     {
-        int count = _orderedWidgets.Count;
-        if (count == 0)
+        List<HandFanCard> cards = _orderedSlots.ConvertAll(FanCardOf);
+        ImmutableArray<HandFanPose> poses = _layout.Arrange(Size, cards);
+        for (int i = 0; i < poses.Length; i++)
         {
-            return;
-        }
-
-        float availableWidth = Size.X > CardWidget.CardWidth + 40.0f
-            ? Size.X - CardWidget.CardWidth - 40.0f
-            : MaxSpread;
-        float maxSpread = Mathf.Min(MaxSpread, availableWidth);
-        float totalSpan = count <= 1 ? 0.0f : Mathf.Min(maxSpread, (count - 1) * CardSlotSpacing);
-
-        float centerX = (Size.X > 0.0f ? Size.X * 0.5f : 640.0f) - (CardWidget.CardWidth * 0.5f);
-        float baseY = Size.Y > 0.0f ? Size.Y - CardWidget.CardHeight - BottomPadding : 0.0f;
-
-        float activeMaxAngleDeg = count <= 1
-            ? 0.0f
-            : Mathf.Min(MaxFanAngleDeg, (count - 1) * 2.0f);
-
-        int focusIndex = -1;
-        for (int i = 0; i < count; i++)
-        {
-            CardWidget w = _orderedWidgets[i];
-            if (w.Card is null)
-            {
-                continue;
-            }
-
-            if (w.IsHovered || (_hoveredCardId.HasValue && _hoveredCardId.Value == w.Card.InstanceId))
-            {
-                focusIndex = i;
-                break;
-            }
-
-            if (focusIndex < 0 && (w.IsSelected || (_selectedCardId.HasValue && _selectedCardId.Value == w.Card.InstanceId)))
-            {
-                focusIndex = i;
-            }
-        }
-
-        for (int i = 0; i < count; i++)
-        {
-            CardWidget widget = _orderedWidgets[i];
-            if (widget.Card is null)
-            {
-                continue;
-            }
-
-            float normalized = count <= 1 ? 0.0f : ((float)i / (count - 1)) * 2.0f - 1.0f;
-
-            float x = centerX + (normalized * totalSpan * 0.5f);
-            float y = baseY + (normalized * normalized * ArcDropPx);
-            float rot = Mathf.DegToRad(normalized * activeMaxAngleDeg);
-            int zIndex = i;
-
-            bool isSelected = widget.IsSelected || (_selectedCardId.HasValue && _selectedCardId.Value == widget.Card.InstanceId);
-            bool isHovered = widget.IsHovered || (_hoveredCardId.HasValue && _hoveredCardId.Value == widget.Card.InstanceId);
-
-            // Subtle fan parting so neighboring cards make room for the hovered/selected card.
-            if (focusIndex >= 0 && i != focusIndex)
-            {
-                int deltaIdx = i - focusIndex;
-                float falloff = 1.0f / (Mathf.Abs(deltaIdx) + 0.35f);
-                x += Mathf.Sign(deltaIdx) * NeighborPartPx * falloff;
-            }
-
-            float targetScale = RestScale;
-            if (isSelected)
-            {
-                y = baseY - SelectedLiftPx;
-                rot = 0.0f;
-                zIndex = 60;
-                targetScale = SelectedScale;
-            }
-            else if (isHovered)
-            {
-                y = baseY - HoverLiftPx;
-                rot = 0.0f;
-                zIndex = 50;
-                targetScale = HoverScale;
-            }
-
-            widget.ZIndex = zIndex;
-
-            if (!_motionStates.TryGetValue(widget.Card.InstanceId, out CardMotionState? state))
-            {
-                state = new CardMotionState();
-                _motionStates[widget.Card.InstanceId] = state;
-            }
-
-            if (isSelected && !state.WasSelected)
-            {
-                state.ScaleVelocity += SelectPopImpulse;
-            }
-            else if (isHovered && !state.WasHovered && !isSelected)
-            {
-                state.ScaleVelocity += HoverPopImpulse;
-            }
-
-            state.WasHovered = isHovered;
-            state.WasSelected = isSelected;
-            state.TargetPos = new Vector2(x, y);
-            state.TargetRot = rot;
-            state.TargetScale = targetScale;
+            _orderedSlots[i].Aim(poses[i], cards[i]);
         }
     }
+
+    private HandFanCard FanCardOf(HandFanSlot slot) => new(
+        slot.Widget.IsSelected || (_selectedCardId.HasValue && _selectedCardId.Value == slot.CardId),
+        slot.Widget.IsHovered || (_hoveredCardId.HasValue && _hoveredCardId.Value == slot.CardId));
 }
