@@ -7,10 +7,13 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 /// <summary>
 /// Takes the golden run through a node on its way, back to the act map, as the smoke test's driver does: wins a
 /// battle, leaves a market or an armory, takes a vault's salvage cache, rests at a forge, and makes a shrine's first
-/// choice the run accepts.
+/// choice the run accepts. It also walks the run on through such nodes to its next battle.
 /// </summary>
 internal static class RoomPassage
 {
+    // A battle comes within a few nodes on any route; this many means the walk went wrong.
+    private const int MaxNodesToBattle = 8;
+
     /// <exception cref="InvalidOperationException">The node's room can't be passed, or didn't lead back to the map.</exception>
     public static void Through(RunSession run, MetaProgression meta)
     {
@@ -45,6 +48,29 @@ internal static class RoomPassage
         {
             throw new InvalidOperationException($"Passing a {phase} node left the golden run in {after}, not on the map.");
         }
+    }
+
+    /// <summary>
+    /// Walks the run on towards a skirmish, passing the rooms on the way, until a node opens a battle, and returns that
+    /// battle.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The run met no battle, or a room on the way couldn't be passed.</exception>
+    public static BattleSession ToNextBattle(RunSession run, MetaProgression meta)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        for (int nodes = 0; nodes < MaxNodesToBattle; nodes++)
+        {
+            MapNodeId next = RoomRoute.Next(run.GetSnapshot().Map, MapNodeType.Skirmish);
+            RoomRequire.Succeeded(run.SelectMapNode(next), $"selecting map node {next}");
+            if (run.ActiveBattle is { } battle)
+            {
+                return battle;
+            }
+
+            Through(run, meta);
+        }
+
+        throw new InvalidOperationException($"The run met no battle in {MaxNodesToBattle} nodes.");
     }
 
     private static void ChooseAtShrine(RunSession run)

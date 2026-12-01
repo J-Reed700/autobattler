@@ -16,19 +16,43 @@ internal sealed class PointerSteps
         _pointer = pointer;
     }
 
+    /// <summary>The pointer moved over <paramref name="control"/>, which must be the control it lands on.</summary>
+    public IEnumerable<GoldenCue> Hover(Control control, string label)
+    {
+        _pointer.Hover(control);
+        yield return GoldenCue.Checkpoint(label);
+    }
+
+    /// <summary>The pointer moved over the centre of <paramref name="control"/>, whichever control takes it there.</summary>
+    public IEnumerable<GoldenCue> Point(Control control, string label)
+    {
+        _pointer.Over(control);
+        yield return GoldenCue.Checkpoint(label);
+    }
+
+    /// <summary>The pointer moved to a spot of the screen no control of its own claims.</summary>
+    public IEnumerable<GoldenCue> PointAt(Vector2 point, string label)
+    {
+        _pointer.To(point);
+        yield return GoldenCue.Checkpoint(label);
+    }
+
     /// <summary>A left click on <paramref name="control"/>, the release a hashed frame after the press.</summary>
     public IEnumerable<GoldenCue> Click(Control control, string label) => Then(_pointer.Click(control), label);
 
     /// <summary>A left click on a spot of the screen no control of its own claims.</summary>
     public IEnumerable<GoldenCue> ClickAt(Vector2 point, string label) => Then(_pointer.ClickAt(point), label);
 
-    /// <summary><paramref name="notches"/> notches of <paramref name="wheel"/> over <paramref name="scroll"/>, each pressed a hashed frame before its release.</summary>
-    public IEnumerable<GoldenCue> Wheel(ScrollContainer scroll, MouseButton wheel, int notches, string label)
+    /// <summary>
+    /// <paramref name="notches"/> notches of <paramref name="wheel"/> over <paramref name="control"/>, such as a scroll
+    /// area, each pressed a hashed frame before its release.
+    /// </summary>
+    public IEnumerable<GoldenCue> Wheel(Control control, MouseButton wheel, int notches, string label)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(notches, 1);
         for (int notch = 0; notch < notches; notch++)
         {
-            foreach (GoldenCue cue in _pointer.Wheel(scroll, wheel))
+            foreach (GoldenCue cue in _pointer.Wheel(control, wheel))
             {
                 yield return cue;
             }
