@@ -8,9 +8,6 @@ public static class CardDossierText
     /// <summary>The tag of a card that breaks when played.</summary>
     public const string Fractured = "FRACTURED";
 
-    /// <summary>The body of an enchantment the catalog does not describe.</summary>
-    public const string EnchantmentFallback = "Forge-enchanted unit chassis.";
-
     /// <summary>The eyebrow of an augment card filling the armament slot <paramref name="slot"/>, e.g. "ARMAMENT · WEAPON".</summary>
     public static string ArmamentEyebrow(string slot) => $"ARMAMENT · {slot}";
 

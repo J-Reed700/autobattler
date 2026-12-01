@@ -7,7 +7,8 @@ namespace AstralBreach.Domain.Combat.Entities;
 
 /// <summary>
 /// What a unit gains on reaching a tier beyond the flat promotion bonus: the Veteran bonus of its movement archetype at
-/// tier 2 and the Apex bonus at tier 3. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state.
+/// tier 2 and the Apex bonus at tier 3. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state,
+/// and <see cref="BaselineAt"/> takes the same steps to work out the stats a tier gives a unit.
 /// A bonus to stats is a stat change like any other, so it keeps to the same bounds. The summaries shown to the
 /// player are built from the same constants the bonuses use.
 /// </summary>
@@ -45,7 +46,35 @@ internal readonly record struct UnitTierBonus(
     public static double AbilityMultiplierAt(int tier) =>
         tier >= 4 ? TierFourAbilityMultiplier : tier == 3 ? ApexAbilityMultiplier : 1.0;
 
-    public static UnitTierBonus For(
+    /// <summary>
+    /// What a unit of <paramref name="definition"/> with <paramref name="stats"/> gains on its promotion to
+    /// <paramref name="tier"/>: the flat promotion bonus, then the bonus of the tier it reaches.
+    /// </summary>
+    public static UnitTierBonus OnPromotionTo(
+        int tier,
+        UnitDefinition definition,
+        UnitStats stats,
+        double executeThresholdPercent,
+        string? summary) =>
+        For(tier, definition, stats.WithPromotionBonus(), executeThresholdPercent, summary);
+
+    /// <summary>
+    /// The stats a unit of <paramref name="definition"/> has at <paramref name="tier"/> from promotion alone: its
+    /// definition's base stats with each promotion's bonuses, before gear, sector scaling and anything a battle changes.
+    /// </summary>
+    public static UnitStats BaselineAt(int tier, UnitDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        UnitStats stats = definition.BaseStats;
+        for (int reached = 2; reached <= tier; reached++)
+        {
+            stats = OnPromotionTo(reached, definition, stats, executeThresholdPercent: 0.0, summary: null).StatsAfter;
+        }
+
+        return stats;
+    }
+
+    private static UnitTierBonus For(
         int tier,
         UnitDefinition definition,
         UnitStats stats,

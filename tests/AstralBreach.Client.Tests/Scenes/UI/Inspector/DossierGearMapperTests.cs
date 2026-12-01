@@ -19,9 +19,7 @@ public sealed class DossierGearMapperTests
         Assert.Equal(["AEGIS CORE · COMMON", "VAMPIRIC FANG · COMMON"], Map("item_aegis_core", "item_vampiric_fang").Select(card => card.Title));
 
     [Fact]
-    public void AnItemTheCatalogLacksIsNamedFromItsId() => Assert.Equal(
-        new DossierSubCardModel("ITEM LOST GEAR", DossierText.GearFallback, AstralPalette.AccentBrass),
-        Assert.Single(Map("item_lost_gear")));
+    public void AnItemTheCatalogLacksIsBrokenContent() => Assert.Throws<KeyNotFoundException>(() => Map("item_aegis_core", "item_lost_gear"));
 
     private IReadOnlyList<DossierSubCardModel> Map(params string[] itemIds) =>
         DossierGearMapper.Map([.. itemIds.Select(id => new ItemDefId(id))], _catalog);

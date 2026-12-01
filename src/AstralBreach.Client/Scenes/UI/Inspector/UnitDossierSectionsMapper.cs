@@ -11,8 +11,11 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 /// </summary>
 internal static class UnitDossierSectionsMapper
 {
-    /// <summary>The sections of <paramref name="unit"/>'s dossier, whose definition is <paramref name="definition"/>.</summary>
-    public static UnitDossierSectionsModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog? catalog)
+    /// <summary>
+    /// The sections of <paramref name="unit"/>'s dossier, whose definition is <paramref name="definition"/> and whose
+    /// augments and items <paramref name="catalog"/> must define.
+    /// </summary>
+    public static UnitDossierSectionsModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog catalog)
     {
         UnitKit kit = definition.Kit;
         AbilityDefinition? active = kit.ActiveAbility;

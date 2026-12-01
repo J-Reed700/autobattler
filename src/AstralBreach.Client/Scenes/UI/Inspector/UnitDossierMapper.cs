@@ -12,8 +12,11 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 /// <summary>Turns a unit's snapshot and its definition into the unit's dossier.</summary>
 internal static class UnitDossierMapper
 {
-    /// <summary>The dossier of <paramref name="unit"/>, whose definition is <paramref name="definition"/>.</summary>
-    public static UnitDossierModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog? catalog)
+    /// <summary>
+    /// The dossier of <paramref name="unit"/>, whose definition is <paramref name="definition"/> and whose augments and
+    /// items <paramref name="catalog"/> must define.
+    /// </summary>
+    public static UnitDossierModel Map(UnitSnapshot unit, UnitDefinition definition, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(unit);
         ArgumentNullException.ThrowIfNull(definition);
@@ -24,7 +27,7 @@ internal static class UnitDossierMapper
             DossierBadges.Traits(unit.Profile.Traits),
             UnitDossierText.Targeting(unit.Profile.TargetingPriority),
             Vitals(unit),
-            UnitStatGridMapper.Map(unit, definition, catalog),
+            UnitStatGridMapper.Map(unit),
             UnitDossierSectionsMapper.Map(unit, definition, catalog));
     }
 

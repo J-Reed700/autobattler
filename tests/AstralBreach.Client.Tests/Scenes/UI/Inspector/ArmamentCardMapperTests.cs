@@ -41,14 +41,7 @@ public sealed class ArmamentCardMapperTests
     }
 
     [Fact]
-    public void AnAugmentTheCatalogLacksIsNamedFromItsId()
-    {
-        ArmamentCardModel card = Map("aug_lost_relay");
-
-        Assert.Equal("[AUGMENT]", card.Slot.Text);
-        Assert.Equal("LOST RELAY", card.Title);
-        Assert.Equal(DossierText.AugmentFallback, card.Description);
-    }
+    public void AnAugmentTheCatalogLacksIsBrokenContent() => Assert.Throws<KeyNotFoundException>(() => Map("aug_lost_relay"));
 
     private ArmamentCardModel Map(string augmentId) => ArmamentCardMapper.Map(new AugmentDefId(augmentId), _catalog);
 }

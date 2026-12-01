@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using System.Collections.Immutable;
 using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Domain.Primitives;
@@ -12,7 +13,7 @@ public sealed class CommanderVoicesTests
 
     [Fact]
     public void EveryCommanderInTheGameHasAVoice() =>
-        Assert.All(_catalog.Commanders.Values, commander => Assert.True(CommanderVoices.TryFind(commander.UnitDefId, out _)));
+        Assert.All(_catalog.Commanders.Values, commander => Assert.NotNull(CommanderVoices.Of(commander.UnitDefId)));
 
     [Fact]
     public void EveryVoiceIsACommanderInTheGame() => Assert.All(
@@ -22,29 +23,24 @@ public sealed class CommanderVoicesTests
     [Fact]
     public void EveryVoiceHasLinesForEveryMomentOfABattle() => Assert.All(CommanderVoices.CommanderIds, id =>
     {
-        Assert.True(CommanderVoices.TryFind(new UnitDefId(id), out CommanderVoice? voice));
+        CommanderVoice voice = CommanderVoices.Of(new UnitDefId(id));
         Assert.All(Enum.GetValues<BarkTrigger>(), trigger =>
         {
-            Assert.True(voice.Lines.TryGetValue(trigger, out ImmutableArray<string> lines));
+            ImmutableArray<string> lines = voice.LinesFor(trigger);
             Assert.NotEmpty(lines);
             Assert.DoesNotContain(lines, string.IsNullOrWhiteSpace);
         });
     });
 
     [Fact]
-    public void EveryVoiceWearsItsCommandersFactionWhenGivenNone() => Assert.All(_catalog.Commanders.Values, commander =>
-    {
-        Assert.True(CommanderVoices.TryFind(commander.UnitDefId, out CommanderVoice? voice));
-        Assert.Equal(commander.FactionTag, voice.DefaultFaction);
-    });
+    public void AVoiceGoesOutUnderItsCommandersTagWhateverTheCaseOfItsId() =>
+        Assert.Equal("KAELEN", CommanderVoices.Of(new UnitDefId("Commander_Ossuary")).Speaker);
 
     [Fact]
-    public void AVoiceGoesOutUnderItsCommandersTagWhateverTheCaseOfItsId()
-    {
-        Assert.True(CommanderVoices.TryFind(new UnitDefId("Commander_Ossuary"), out CommanderVoice? voice));
-        Assert.Equal("KAELEN", voice.Speaker);
-    }
+    public void AskingForTheVoiceOfAUnitThatIsNoCommanderFailsLoudly() =>
+        Assert.Throws<KeyNotFoundException>(() => CommanderVoices.Of(new UnitDefId("commander_unknown")));
 
     [Fact]
-    public void AUnitThatIsNoCommanderHasNoVoice() => Assert.False(CommanderVoices.TryFind(new UnitDefId("commander_unknown"), out _));
+    public void AskingForLinesTheVoiceHasNoneOfFailsLoudly() => Assert.Throws<KeyNotFoundException>(
+        () => new CommanderVoice("NOBODY", FrozenDictionary<BarkTrigger, ImmutableArray<string>>.Empty).LinesFor(BarkTrigger.Victory));
 }

@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.CardFace;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -14,10 +13,11 @@ internal static class CardDossierMapper
     /// <summary>The keyword a fractured card names, so its keyword badges include the one on fracturing.</summary>
     private const string FracturedKeyword = "Fractured";
 
-    /// <summary>The dossier of <paramref name="card"/>.</summary>
-    public static CardDossierModel Map(CardSnapshot card, IContentCatalog? catalog)
+    /// <summary>The dossier of <paramref name="card"/>, whose unit, enchantment and items <paramref name="catalog"/> must define.</summary>
+    public static CardDossierModel Map(CardSnapshot card, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(card);
+        ArgumentNullException.ThrowIfNull(catalog);
         string? armamentCategory = CardFaceMapper.ArmamentCategory(card);
         Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, card.Payload.AugmentSlotCategory);
         return new CardDossierModel(
@@ -79,23 +79,20 @@ internal static class CardDossierMapper
         return new DossierTagRowModel(leading, CardDossierText.TargetRuleTag(card.Profile.TargetRule), trailing);
     }
 
-    private static IReadOnlyList<DossierBadgeModel> DeployedTraits(UnitDefId? deployedUnitId, IContentCatalog? catalog) =>
-        deployedUnitId is UnitDefId unitId && catalog is not null && catalog.Units.TryGetValue(unitId, out UnitDefinition? unit)
-            ? DossierBadges.Traits(unit.Profile.Traits)
-            : [];
+    private static IReadOnlyList<DossierBadgeModel> DeployedTraits(UnitDefId? deployedUnitId, IContentCatalog catalog) =>
+        deployedUnitId is UnitDefId unitId ? DossierBadges.Traits(catalog.GetUnit(unitId).Profile.Traits) : [];
 
-    private static DossierSubCardModel? Enchantment(CardLoadoutSnapshot loadout, IContentCatalog? catalog)
+    private static DossierSubCardModel? Enchantment(CardLoadoutSnapshot loadout, IContentCatalog catalog)
     {
         if (string.IsNullOrWhiteSpace(loadout.EnchantmentName))
         {
             return null;
         }
 
-        string description = loadout.EnchantmentId is EnchantmentDefId enchantmentId &&
-                             catalog is not null &&
-                             catalog.Enchantments.TryGetValue(enchantmentId, out CardEnchantmentDefinition? enchantment)
-            ? enchantment.Description
-            : CardDossierText.EnchantmentFallback;
+        // A card's snapshot names its enchantment only beside the enchantment's id.
+        EnchantmentDefId enchantmentId = loadout.EnchantmentId ??
+            throw new InvalidOperationException($"The card's enchantment '{loadout.EnchantmentName}' has no id.");
+        string description = catalog.GetEnchantment(enchantmentId).Description;
         return DossierSubCardModel.Titled(CardDossierText.Enchantment(loadout.EnchantmentName), description, AstralPalette.FluxViolet);
     }
 

@@ -1,4 +1,3 @@
-using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
@@ -8,12 +7,12 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
 
 public sealed class UnitStatGridMapperTests
 {
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private static readonly UnitTierBaselineSnapshot Veteran = new(Attack: 20, Flux: 10, Armor: 2, Range: 3, Haste: 1.5);
 
     [Fact]
     public void TheGridReadsHpShieldAttackFluxArmorRangeAndHasteInOrder()
     {
-        IReadOnlyList<StatCellModel> grid = Map(DossierUnits.Ally.Shielded(4));
+        IReadOnlyList<StatCellModel> grid = UnitStatGridMapper.Map(DossierUnits.Ally.Shielded(4));
 
         Assert.Equal(["HP", "SHD", "ATK", "FLX", "ARM", "RNG", "HST"], grid.Select(cell => cell.Key));
         Assert.Equal(["20", "4", "5", "0", "0", "1", "1.0"], grid.Select(cell => cell.Value));
@@ -28,10 +27,54 @@ public sealed class UnitStatGridMapperTests
     }
 
     [Fact]
-    public void StatsAtTheirTiersAreUntinted()
+    public void TheRangeAndHasteShownAreTheOnesTheUnitStrikesWith()
     {
-        UnitSnapshot unit = DossierUnits.Ally.Striking(attack: 20, flux: 10, armor: 2);
+        UnitSnapshot unit = DossierUnits.Ally.Reaching(range: 4, haste: 0.99);
 
+        Assert.Equal("4", Cell(unit, "RNG").Value);
+        Assert.Equal("0.99", Cell(unit, "HST").Value);
+    }
+
+    [Fact]
+    public void StatsAtWhatTheirTierGivesAreUntinted() =>
+        AssertUntinted(VeteranWith(attack: 20, flux: 10, armor: 2, range: 3, haste: 1.5));
+
+    [Fact]
+    public void StatsLoweredBelowWhatTheirTierGivesAreUntinted() =>
+        AssertUntinted(VeteranWith(attack: 19, flux: 9, armor: 1, range: 2, haste: 1.4));
+
+    [Fact]
+    public void AHasteOffItsTiersOnlyByRoundingIsUntinted() =>
+        Assert.Equal(AstralPalette.PlayerAccent, Ink(VeteranWith(attack: 20, flux: 10, armor: 2, range: 3, haste: 1.5 + 1e-9), "HST"));
+
+    [Fact]
+    public void StatsRaisedAboveWhatTheirTierGivesAreTinted()
+    {
+        UnitSnapshot unit = VeteranWith(attack: 21, flux: 11, armor: 3, range: 4, haste: 1.6);
+
+        Assert.Equal(AstralPalette.ForgeMoltenGold, Ink(unit, "ATK"));
+        Assert.Equal(AstralPalette.EclipseViolet, Ink(unit, "FLX"));
+        Assert.Equal(AstralPalette.ArmamentArmor, Ink(unit, "ARM"));
+        Assert.Equal(AstralPalette.ForgeMoltenGold, Ink(unit, "RNG"));
+        Assert.Equal(AstralPalette.ForgeMoltenGold, Ink(unit, "HST"));
+    }
+
+    [Fact]
+    public void AnArmamentsBonusesAreShownOnceInTheStatsTheUnitStrikesWith()
+    {
+        // The battle has already added the rail carbine's +7 Attack, +1 Range and +0.10 Haste to the unit's stats.
+        UnitSnapshot unit = DossierUnits.Ally.Armed("aug_arm_rail_carbine").Striking(attack: 12, flux: 0, armor: 0).Reaching(range: 2, haste: 1.1);
+
+        Assert.Equal(new StatCellModel("ATK", "12", AstralPalette.ForgeMoltenGold), Cell(unit, "ATK"));
+        Assert.Equal(new StatCellModel("RNG", "2", AstralPalette.ForgeMoltenGold), Cell(unit, "RNG"));
+        Assert.Equal(new StatCellModel("HST", "1.1", AstralPalette.ForgeMoltenGold), Cell(unit, "HST"));
+    }
+
+    private static UnitSnapshot VeteranWith(int attack, int flux, int armor, int range, double haste) =>
+        DossierUnits.Ally.WithTierBaseline(Veteran).Striking(attack, flux, armor).Reaching(range, haste);
+
+    private static void AssertUntinted(UnitSnapshot unit)
+    {
         Assert.Equal(AstralPalette.TextPrimary, Ink(unit, "ATK"));
         Assert.Equal(AstralPalette.FluxViolet, Ink(unit, "FLX"));
         Assert.Equal(AstralPalette.AccentBrass, Ink(unit, "ARM"));
@@ -39,31 +82,7 @@ public sealed class UnitStatGridMapperTests
         Assert.Equal(AstralPalette.PlayerAccent, Ink(unit, "HST"));
     }
 
-    [Fact]
-    public void StatsRaisedAboveTheirTiersAreTinted()
-    {
-        UnitSnapshot unit = DossierUnits.Ally.Striking(attack: 21, flux: 11, armor: 3);
+    private static StatCellModel Cell(UnitSnapshot unit, string key) => UnitStatGridMapper.Map(unit).Single(cell => cell.Key == key);
 
-        Assert.Equal(AstralPalette.ForgeMoltenGold, Ink(unit, "ATK"));
-        Assert.Equal(AstralPalette.EclipseViolet, Ink(unit, "FLX"));
-        Assert.Equal(AstralPalette.ArmamentArmor, Ink(unit, "ARM"));
-    }
-
-    [Fact]
-    public void AnArmamentsRangeAndHasteAreAddedToTheTiersAndTinted()
-    {
-        UnitSnapshot unit = DossierUnits.Ally.Armed("aug_arm_rail_carbine");
-
-        Assert.Equal(new StatCellModel("RNG", "2", AstralPalette.ForgeMoltenGold), Cell(unit, "RNG"));
-        Assert.Equal(new StatCellModel("HST", "1.1", AstralPalette.ForgeMoltenGold), Cell(unit, "HST"));
-    }
-
-    [Fact]
-    public void TheAttackShownIsTheUnitsOwnNotItsArmamentsSum() => Assert.Equal("5", Cell(DossierUnits.Ally.Armed("aug_arm_rail_carbine"), "ATK").Value);
-
-    private IReadOnlyList<StatCellModel> Map(UnitSnapshot unit) => UnitStatGridMapper.Map(unit, DossierDefinitions.Plain, _catalog);
-
-    private StatCellModel Cell(UnitSnapshot unit, string key) => Map(unit).Single(cell => cell.Key == key);
-
-    private Color Ink(UnitSnapshot unit, string key) => Cell(unit, key).Ink;
+    private static Color Ink(UnitSnapshot unit, string key) => Cell(unit, key).Ink;
 }

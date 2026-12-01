@@ -1,20 +1,19 @@
 using System.Collections.Frozen;
 using System.Collections.Immutable;
-using System.Diagnostics.CodeAnalysis;
 using AstralBreach.Domain.Primitives;
 using BarkTrigger = AstralBreach.Client.Scenes.UI.CommanderBarkOverlay.BarkTrigger;
 
 namespace AstralBreach.Client.Scenes.UI.Barks;
 
 /// <summary>
-/// The commanders' voices in combat: the tag each commander's barks go out under, the faction whose accent they wear
-/// when none is given, and its lines for each moment of a battle.
+/// The commanders' voices in combat: the tag each commander's barks go out under, and its lines for each moment of a
+/// battle.
 /// </summary>
 internal static class CommanderVoices
 {
     private static readonly FrozenDictionary<string, CommanderVoice> Voices = new Dictionary<string, CommanderVoice>
     {
-        ["commander_vaelis"] = Voice("VAELIS", "aegis", new()
+        ["commander_vaelis"] = Voice("VAELIS", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -53,7 +52,7 @@ internal static class CommanderVoices
                 "Acceptable work. Debrief in five."
             ]
         }),
-        ["commander_ossuary"] = Voice("KAELEN", "ossuary", new()
+        ["commander_ossuary"] = Voice("KAELEN", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -92,7 +91,7 @@ internal static class CommanderVoices
                 "Everything's rooted nicely. Shall we?"
             ]
         }),
-        ["commander_vexia"] = Voice("VEXIA", "chrono", new()
+        ["commander_vexia"] = Voice("VEXIA", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -131,7 +130,7 @@ internal static class CommanderVoices
                 "Next sector. I hate waiting."
             ]
         }),
-        ["commander_solarius"] = Voice("SOLARIUS", "forge", new()
+        ["commander_solarius"] = Voice("SOLARIUS", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -170,7 +169,7 @@ internal static class CommanderVoices
                 "Sweep the slag. We've got more to forge."
             ]
         }),
-        ["commander_selene"] = Voice("SELENE", "eclipse", new()
+        ["commander_selene"] = Voice("SELENE", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -209,7 +208,7 @@ internal static class CommanderVoices
                 "Dusk takes the field."
             ]
         }),
-        ["commander_varek"] = Voice("VAREK", "kinetic", new()
+        ["commander_varek"] = Voice("VAREK", new()
         {
             [BarkTrigger.BattleStart] =
             [
@@ -253,10 +252,12 @@ internal static class CommanderVoices
     /// <summary>The ids of the commanders with a voice.</summary>
     public static ImmutableArray<string> CommanderIds => Voices.Keys;
 
-    /// <summary>The voice of the commander <paramref name="commanderId"/>; false for a commander without one.</summary>
-    public static bool TryFind(UnitDefId commanderId, [NotNullWhen(true)] out CommanderVoice? voice) =>
-        Voices.TryGetValue(commanderId.Value, out voice);
+    /// <summary>The voice of the commander <paramref name="commanderId"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The commander has no voice.</exception>
+    public static CommanderVoice Of(UnitDefId commanderId) => Voices.TryGetValue(commanderId.Value, out CommanderVoice? voice)
+        ? voice
+        : throw new KeyNotFoundException($"'{commanderId.Value}' has no voice in combat.");
 
-    private static CommanderVoice Voice(string speaker, string defaultFaction, Dictionary<BarkTrigger, ImmutableArray<string>> lines) =>
-        new(speaker, defaultFaction, lines.ToFrozenDictionary());
+    private static CommanderVoice Voice(string speaker, Dictionary<BarkTrigger, ImmutableArray<string>> lines) =>
+        new(speaker, lines.ToFrozenDictionary());
 }

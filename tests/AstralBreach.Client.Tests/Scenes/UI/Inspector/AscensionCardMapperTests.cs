@@ -1,4 +1,3 @@
-using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
 using AstralBreach.Domain.Content;
@@ -27,29 +26,25 @@ public sealed class AscensionCardMapperTests
         Map(tier: 2, unlocked: "Gained Overwatch", BothTiers));
 
     [Fact]
-    public void AVeteranWithoutWordsOfItsOwnShowsItsPathsVeteranSummary() =>
-        Assert.Equal("+1 Range\nNext (★★★ Apex): +2 Range", Map(tier: 2, unlocked: null, BothTiers)?.Body);
-
-    [Fact]
-    public void AVeteranWhosePathOnlyDescribesApexShowsApexNext() => Assert.Equal(
-        new DossierSubCardModel("NEXT ASCENSION · ★★★ APEX", "+2 Range", AstralPalette.TierApexGold),
-        Map(tier: 2, unlocked: null, new UnitPromotionPath(Tier3BonusSummary: "+2 Range")));
-
-    [Fact]
-    public void AVeteranWhosePathSaysNothingHasNoCard() => Assert.Null(Map(tier: 2, unlocked: null, default));
-
-    [Fact]
     public void AnApexUnitShowsWhatItsTierUnlocked() => Assert.Equal(
         new DossierSubCardModel("★★★ APEX ASCENSION", "Gained Overdrive", AstralPalette.TierApexGold),
         Map(tier: 3, unlocked: "Gained Overdrive", BothTiers));
 
+    [Theory]
+    [InlineData(2)]
+    [InlineData(3)]
+    [InlineData(5)]
+    public void APromotedUnitWithNoTierSummaryUnlockedIsABrokenUnit(int tier) =>
+        Assert.Throws<InvalidOperationException>(() => Map(tier, unlocked: null, BothTiers));
+
     [Fact]
-    public void AnApexUnitWithoutWordsOfItsOwnShowsItsPathsApexSummaryElseItsVeteranOne()
-    {
-        Assert.Equal("+2 Range", Map(tier: 3, unlocked: null, BothTiers)?.Body);
-        Assert.Equal("+1 Range", Map(tier: 3, unlocked: null, new UnitPromotionPath(Tier2BonusSummary: "+1 Range"))?.Body);
-    }
+    public void AVeteransCardShowsNoApexNextWhenItsPathDescribesNoApex() =>
+        Assert.Equal("Gained Overwatch", Map(tier: 2, unlocked: "Gained Overwatch", new UnitPromotionPath(Tier2BonusSummary: "+1 Range"))?.Body);
+
+    [Fact]
+    public void AUnitPastApexShowsWhatItsPromotionsUnlockedAsApexAscension() =>
+        Assert.Equal("★★★ APEX ASCENSION", Map(tier: 5, unlocked: "Gained Overdrive", BothTiers)?.Title);
 
     private static DossierSubCardModel? Map(int tier, string? unlocked, UnitPromotionPath promotion) =>
-        AscensionCardMapper.Map(new UnitLoadoutSnapshot(tier, unlocked, AttachedAugments: [], EquippedItemIds: []), promotion);
+        AscensionCardMapper.Map(DossierUnits.Ally.Loadout with { Tier = tier, UnlockedTierSummary = unlocked }, promotion);
 }

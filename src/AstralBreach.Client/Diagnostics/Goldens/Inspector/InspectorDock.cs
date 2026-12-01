@@ -14,12 +14,9 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Inspector;
 internal sealed class InspectorDock
 {
     private readonly VBoxContainer _dock;
-    private readonly IContentCatalog _catalog;
 
     public InspectorDock(Node scene, IContentCatalog catalog)
     {
-        _catalog = catalog;
-
         Control app = WidgetWindow.AddMain(scene);
         _dock = new VBoxContainer { Name = "RightDock", CustomMinimumSize = new Vector2(308.0f, 0.0f), SizeFlagsVertical = Control.SizeFlags.ExpandFill };
         _dock.AddThemeConstantOverride("separation", 4);
@@ -42,26 +39,10 @@ internal sealed class InspectorDock
     }
 
     /// <summary>The inspector in the dock.</summary>
-    public UnitInspectorPanel Inspector { get; private set; }
+    public UnitInspectorPanel Inspector { get; }
 
     /// <summary>A viewport point left of the dock, over the board's place, where the pointer has left the inspector.</summary>
     public Vector2 Away => _dock.GlobalPosition + new Vector2(-60.0f, 40.0f);
-
-    /// <summary>
-    /// Puts a fresh inspector in the old one's place, bound to the catalog and given <paramref name="beforeReady"/>'s
-    /// calls before it joins the dock, which no game path does: BattleScreen's inspector joins the tree when built.
-    /// </summary>
-    public void Replace(Action<UnitInspectorPanel> beforeReady)
-    {
-        _dock.RemoveChild(Inspector);
-        Inspector.QueueFree();
-        UnitInspectorPanel fresh = NewInspector();
-        fresh.BindCatalog(_catalog);
-        beforeReady(fresh);
-        _dock.AddChild(fresh);
-        _dock.MoveChild(fresh, 0);
-        Inspector = fresh;
-    }
 
     // Built the way BattleScreen builds it.
     private static UnitInspectorPanel NewInspector() => new()

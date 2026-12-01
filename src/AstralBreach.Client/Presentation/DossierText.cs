@@ -1,4 +1,3 @@
-using System.Globalization;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Presentation;
@@ -22,12 +21,6 @@ public static class DossierText
     /// <summary>The heading over the keywords a card's text names.</summary>
     public const string KeywordsHeader = "CODEX KEYWORDS";
 
-    /// <summary>The body of an item the catalog does not describe.</summary>
-    public const string GearFallback = "Equipped cybernetic gear.";
-
-    /// <summary>The body of an attached augment the catalog does not describe.</summary>
-    public const string AugmentFallback = "Attached tactical augment.";
-
     /// <summary>The tooltip of a badge that opens <paramref name="entry"/> in the Codex, naming the entry when there is one.</summary>
     public static string CodexTooltip(GlossaryEntry? entry) =>
         entry is not null ? $"{entry.Title} — Click to open Codex" : "Click to open Codex";
@@ -37,15 +30,4 @@ public static class DossierText
 
     /// <summary>The title of an item's card: its <paramref name="name"/> and <paramref name="rarity"/>, e.g. "Servo Gauntlet · RARE".</summary>
     public static string Gear(string name, ItemRarity rarity) => $"{name} · {BadgeText.For(rarity)}";
-
-    /// <summary>A title made from the content id <paramref name="rawId"/> of something the catalog does not name.</summary>
-    public static string IdAsTitle(string rawId)
-    {
-        ArgumentNullException.ThrowIfNull(rawId);
-        string trimmed = rawId.StartsWith("aug_", StringComparison.OrdinalIgnoreCase)
-            ? rawId[4..]
-            : rawId;
-        string spaced = trimmed.Replace('_', ' ');
-        return CultureInfo.InvariantCulture.TextInfo.ToTitleCase(spaced);
-    }
 }
