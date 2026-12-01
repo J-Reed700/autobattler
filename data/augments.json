@@ -2,7 +2,7 @@
   {
     "id": "vaelis_pulse_aegis",
     "name": "Aegis Resonance",
-    "description": "At the start of each Clash Pulse, grant 8 Shield and 15 Mana to adjacent allies.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 25% of Vaelis's Flux and 15 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "ownerOnly": false,
@@ -25,8 +25,8 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 8,
-              "fluxRatio": 0.0
+              "base": 0,
+              "fluxRatio": 0.25
             }
           }
         ]
@@ -261,7 +261,7 @@
   {
     "id": "relic_vanguard_core",
     "name": "Vanguard Core Trigger",
-    "description": "At the start of each Clash Pulse, grant 6 Shield to allies within radius 2 of your Commander.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allies within radius 2 of your Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "ownerOnly": false,
@@ -285,8 +285,8 @@
             "kind": "grantShield",
             "amount": {
               "kind": "fluxScaled",
-              "base": 6,
-              "fluxRatio": 0.0
+              "base": 0,
+              "fluxRatio": 0.4
             }
           }
         ]
