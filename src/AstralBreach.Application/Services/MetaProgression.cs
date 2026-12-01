@@ -38,6 +38,16 @@ public sealed class MetaProgression
         return new MetaProgressionLoad(progression, saved.Status, saved.Diagnostic);
     }
 
+    /// <summary>
+    /// Progress that starts empty and is never saved: the player owns nothing yet, and every change lasts only as long as
+    /// the progression. A run played apart from the player, such as a client golden's, can't touch their profile with it.
+    /// </summary>
+    public static MetaProgression Unsaved(IContentCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        return new MetaProgression(new UnsavedMetaRepository(), catalog, MetaProfile.Empty);
+    }
+
     public MetaSnapshot GetSnapshot() => _snapshot;
 
     /// <summary>
