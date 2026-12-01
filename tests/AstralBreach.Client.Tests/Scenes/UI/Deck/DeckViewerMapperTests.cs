@@ -1,7 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Primitives;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
@@ -14,7 +13,12 @@ public sealed class DeckViewerMapperTests
     public void TheHeaderCountsTheDeckByTypeAndLightsTheHoldingsTheRunHas()
     {
         RunSnapshot run = _samples.Run(Inventory(
-            [DeckCard(1, _samples.Unit), DeckCard(2, _samples.Unit), DeckCard(3, _samples.Banner), DeckCard(4, _samples.RareOrder)],
+            [
+                _samples.Catalog.DeckCard(1, _samples.Unit),
+                _samples.Catalog.DeckCard(2, _samples.Unit),
+                _samples.Catalog.DeckCard(3, _samples.Banner),
+                _samples.Catalog.DeckCard(4, _samples.RareOrder)
+            ],
             [_samples.Fang.Id],
             []));
 
@@ -37,7 +41,8 @@ public sealed class DeckViewerMapperTests
     [Fact]
     public void TheTabsCountWhatEachHoldsAndTheWardrobeCountsTheUnlockedCosmeticsOfAll()
     {
-        RunSnapshot run = _samples.Run(Inventory([DeckCard(1, _samples.Unit)], [_samples.Fang.Id, _samples.Injector.Id], [_samples.VanguardCore]));
+        RunSnapshot run = _samples.Run(
+            Inventory([_samples.Catalog.DeckCard(1, _samples.Unit)], [_samples.Fang.Id, _samples.Injector.Id], [_samples.VanguardCore]));
         CosmeticDefId halo = new("cos_crown_scrapyard_halo");
         DeckViewerState state = Shown(new DeckViewerSource(run, _samples.Catalog, _samples.Cosmetics([halo], new Dictionary<CosmeticSlot, CosmeticDefId>())));
         state.Select(ManifestTab.Relics);
@@ -57,7 +62,10 @@ public sealed class DeckViewerMapperTests
     [Fact]
     public void TheDeckTabShowsAChipForEachFilterWithWhatItWouldShowAndLightsTheOneApplied()
     {
-        RunSnapshot run = _samples.Run(Inventory([DeckCard(1, _samples.Unit), DeckCard(2, _samples.Augment), DeckCard(3, _samples.Augment)], [], []));
+        RunSnapshot run = _samples.Run(Inventory(
+            [_samples.Catalog.DeckCard(1, _samples.Unit), _samples.Catalog.DeckCard(2, _samples.Augment), _samples.Catalog.DeckCard(3, _samples.Augment)],
+            [],
+            []));
         DeckViewerState state = Shown(_samples.Source(run));
         state.Select(DeckFilter.Augment);
 
@@ -100,13 +108,13 @@ public sealed class DeckViewerMapperTests
     }
 
     [Fact]
-    public void AnArmedModuleTheCatalogLacksIsNamedByItsId()
+    public void AnArmedModuleTheCatalogLacksStopsTheViewer()
     {
         var missing = new ItemDefId("item_not_in_the_catalog");
         DeckViewerState state = Shown(_samples.Source(_samples.Run(Inventory([], [missing], []))));
         state.Selection.Toggle(new StashPick(missing, 0));
 
-        Assert.Equal("item_not_in_the_catalog", DeckViewerMapper.Map(state).ArmedReadout);
+        Assert.Throws<KeyNotFoundException>(() => DeckViewerMapper.Map(state));
     }
 
     [Theory]
@@ -122,7 +130,7 @@ public sealed class DeckViewerMapperTests
 
     private FilterBarModel FiltersOn(ManifestTab tab)
     {
-        DeckViewerState state = Shown(_samples.Source(_samples.Run(Inventory([DeckCard(1, _samples.Unit)], [], []))));
+        DeckViewerState state = Shown(_samples.Source(_samples.Run(Inventory([_samples.Catalog.DeckCard(1, _samples.Unit)], [], []))));
         state.Select(tab);
         return DeckViewerMapper.Map(state).Filters;
     }

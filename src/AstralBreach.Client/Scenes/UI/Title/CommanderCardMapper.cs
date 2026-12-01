@@ -12,17 +12,13 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// </summary>
 internal static class CommanderCardMapper
 {
-    // The hull a card shows for a commander whose unit the catalog lacks.
-    private const int UnknownUnitMaxHp = 75;
-
     /// <summary>The cards of the catalog's commanders, in the order the title lists them (see <see cref="CommanderRoster"/>).</summary>
+    /// <exception cref="KeyNotFoundException">The catalog lacks a commander's unit or starting relic.</exception>
     public static IReadOnlyList<CommanderCardModel> Roster(IContentCatalog catalog, RunRecordsSnapshot records) =>
         [.. CommanderRoster.Order(catalog).Select(commander => Card(commander, catalog, records))];
 
-    /// <summary>
-    /// The card of <paramref name="commander"/>. A unit the catalog lacks reads as 75 HP, and a relic it lacks by its
-    /// id with no description.
-    /// </summary>
+    /// <summary>The card of <paramref name="commander"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The catalog lacks the commander's unit or starting relic.</exception>
     public static CommanderCardModel Card(CommanderDefinition commander, IContentCatalog catalog, RunRecordsSnapshot records)
     {
         ArgumentNullException.ThrowIfNull(commander);
@@ -46,13 +42,11 @@ internal static class CommanderCardMapper
     /// <summary>What a card's select button reads.</summary>
     public static string SelectText(bool selected) => selected ? "SELECTED" : "SELECT COMMANDER";
 
-    private static int MaxHp(UnitDefId unitId, IContentCatalog catalog) =>
-        catalog.Units.TryGetValue(unitId, out UnitDefinition? unit)
-            ? unit.BaseStats.MaxHp
-            : UnknownUnitMaxHp;
+    private static int MaxHp(UnitDefId unitId, IContentCatalog catalog) => catalog.GetUnit(unitId).BaseStats.MaxHp;
 
-    private static CommanderRelicModel Relic(RelicDefId relicId, IContentCatalog catalog) =>
-        catalog.Relics.TryGetValue(relicId, out RelicDefinition? relic)
-            ? new CommanderRelicModel(relic.Name, relic.Description)
-            : new CommanderRelicModel(relicId.Value, string.Empty);
+    private static CommanderRelicModel Relic(RelicDefId relicId, IContentCatalog catalog)
+    {
+        RelicDefinition relic = catalog.GetRelic(relicId);
+        return new CommanderRelicModel(relic.Name, relic.Description);
+    }
 }

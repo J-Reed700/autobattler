@@ -30,7 +30,7 @@ internal sealed class DeckSamples
     /// <summary>A Common augment, deploying no unit.</summary>
     public CardDefinition Augment => Catalog.GetCard(new CardDefId("card_shield_reflect"));
 
-    /// <summary>A Heroic unit.</summary>
+    /// <summary>A Heroic unit deploying a legendary hero.</summary>
     public CardDefinition HeroicUnit => Catalog.GetCard(new CardDefId("card_seraphina_solar_vanguard"));
 
     /// <summary>A Common gear module granting +5 ATK and +25% LCH.</summary>

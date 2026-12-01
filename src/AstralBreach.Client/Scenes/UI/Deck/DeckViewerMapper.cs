@@ -9,6 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class DeckViewerMapper
 {
     /// <summary>The header's counts, the tabs, the filter chips and the armed module, as <paramref name="state"/> holds them.</summary>
+    /// <exception cref="KeyNotFoundException">The armed module is a gear module the catalog lacks.</exception>
     public static DeckViewerModel Map(DeckViewerState state)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -77,8 +78,8 @@ internal static class DeckViewerMapper
             return null;
         }
 
-        ItemDefinition? item = source.Catalog.Items.TryGetValue(pick.Item, out ItemDefinition? found) ? found : null;
-        return item is not null ? $"{item.Name}: {item.Description}" : pick.Item.Value;
+        ItemDefinition item = source.Catalog.GetItem(pick.Item);
+        return $"{item.Name}: {item.Description}";
     }
 
     private static int CountOf(IReadOnlyList<RunCardSnapshot> deck, DeckFilter filter) =>

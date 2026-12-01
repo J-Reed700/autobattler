@@ -2840,7 +2840,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "NONE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ Label visible
   position = (0.0000, 0.0000)
-  size = (230.0000, 14.0000)
+  size = (1.0000, 14.0000)
   minimum_size = (230.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
@@ -3017,7 +3017,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "CLOSE"
 node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (301.0000, 15.0000)
+  size = (1.0000, 15.0000)
   minimum_size = (575.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
@@ -4542,7 +4542,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #6e3b8f9f04d28c94 over 427 blocks
+-- checkpoint 2 at frame 3: #92eebedb94172b2a over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -4587,7 +4587,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 4 at frame 5: #cae51a83cb1b0ce0 over 427 blocks
+-- checkpoint 4 at frame 5: #08a80f261415bc42 over 427 blocks
 == checkpoint 5 at frame 6: RUN CODEX: an empty archive
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -4987,7 +4987,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "No completed expeditions recorded yet. Embark into the Breach to populate your Run Codex."
   horizontal_alignment = 1
   autowrap_mode = 3
--- checkpoint 6 at frame 7: #77a8944a4d26c7a9 over 427 blocks
+-- checkpoint 6 at frame 7: #49d05a05f4057640 over 427 blocks
 == checkpoint 7 at frame 8: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -5039,7 +5039,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 8 at frame 9: #92564f882f6af3d6 over 427 blocks
+-- checkpoint 8 at frame 9: #8be87888567b65ca over 427 blocks
 == checkpoint 9 at frame 10: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -10943,7 +10943,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   max_length = 24
   caret_column = 6
 -- checkpoint 65 at frame 66: #7d4e2223ef41d22d over 427 blocks
-== checkpoint 66 at frame 67: RUN CODEX with the seed field still focused
+== checkpoint 66 at frame 67: RUN CODEX, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8484, 0.0000)
   size = (1520.0000, 900.0000)
@@ -10994,9 +10994,9 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control visible
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 67 at frame 68: #75d1b21b6534d14e over 427 blocks
+-- checkpoint 67 at frame 68: #410d86f58fe8de06 over 427 blocks
 event unhandled input: "Escape"
-== checkpoint 68 at frame 69: Escape, which the seed field still focused under the codex takes: the codex stays open
+== checkpoint 68 at frame 69: the codex closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8392, 0.0000)
   size = (1520.0000, 900.0000)
@@ -11039,8 +11039,18 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 69 at frame 70: #e0e3507545ace17f over 427 blocks
-== checkpoint 70 at frame 71: the codex closed by its CLOSE
+node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  z_index = 50
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+event unhandled input: "Escape"
+-- checkpoint 69 at frame 70: #6a7b3a0635a0582c over 427 blocks
+event unhandled input: "Escape"
+== checkpoint 70 at frame 71: Escape with the codex closed, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8296, 0.0000)
   size = (1520.0000, 900.0000)
@@ -11083,14 +11093,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
-node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  z_index = 50
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
 -- checkpoint 71 at frame 72: #af166f6354179547 over 427 blocks
 event StartRunRequested(kaelen, RealtimeBlitz, 424242, 4)
 == checkpoint 72 at frame 73: EMBARK with the numeric seed 424242: the run starts and the title hides
@@ -20946,6 +20948,1624 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   size = (1440.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
   z_index = 50
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+-- checkpoint 180 at frame 181: #661170fc6dd44ba6 over 465 blocks
+== checkpoint 181 at frame 182: the seed field focused, for the seed 7
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-43.8975, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -43.8975
+  offset_right = 36.1025
+  mouse_filter = 2
+  texture = ImageTexture#b9abfe6fbe8019bf
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-49.3539, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -49.3539
+  offset_right = 30.6461
+  mouse_filter = 2
+  texture = ImageTexture#4dc817750c60d95d
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-60.2668, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -60.2668
+  offset_right = 19.7332
+  mouse_filter = 2
+  texture = ImageTexture#b9cd8c0ae322d8b6
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~/[1]~/[0]~ LineEdit visible
+  position = (0.0000, 0.0000)
+  size = (307.0000, 36.0000)
+  minimum_size = (51.1875, 36.0000)
+  custom_minimum_size = (0.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_placeholder_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/caret_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#acd9ab5f92756a64
+  theme_override_font_sizes/font_size = 13
+  theme_override_styles/normal = StyleBoxFlat#ffc9f3c343162c51
+  theme_override_styles/focus = StyleBoxFlat#cb8401f755949779
+  text = "99"
+  placeholder_text = "Numeric or text seed"
+  max_length = 24
+  caret_column = 2
+-- checkpoint 182 at frame 183: #12ac6a29997314aa over 465 blocks
+event unhandled input: "Backspace"
+-- checkpoint 183 at frame 184: #c6206044f24dab28 over 465 blocks
+event unhandled input: "Backspace"
+-- checkpoint 184 at frame 185: #9f8e50eb4459c91c over 465 blocks
+event unhandled input: "7"
+== checkpoint 185 at frame 186: the seed 7 typed
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-43.8502, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -43.8502
+  offset_right = 36.1498
+  mouse_filter = 2
+  texture = ImageTexture#b9abfe6fbe8019bf
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-49.2404, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -49.2404
+  offset_right = 30.7596
+  mouse_filter = 2
+  texture = ImageTexture#4dc817750c60d95d
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-60.0209, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -60.0209
+  offset_right = 19.9791
+  mouse_filter = 2
+  texture = ImageTexture#b9cd8c0ae322d8b6
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~/[1]~/[0]~ LineEdit visible
+  position = (0.0000, 0.0000)
+  size = (307.0000, 36.0000)
+  minimum_size = (51.1875, 36.0000)
+  custom_minimum_size = (0.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_placeholder_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_colors/caret_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#acd9ab5f92756a64
+  theme_override_font_sizes/font_size = 13
+  theme_override_styles/normal = StyleBoxFlat#ffc9f3c343162c51
+  theme_override_styles/focus = StyleBoxFlat#cb8401f755949779
+  text = "7"
+  placeholder_text = "Numeric or text seed"
+  max_length = 24
+  caret_column = 1
+-- checkpoint 186 at frame 187: #e1d2a9fbff475f6a over 465 blocks
+== checkpoint 187 at frame 188: WARDROBE, which takes the focus from the seed field
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-43.8262, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -43.8262
+  offset_right = 36.1738
+  mouse_filter = 2
+  texture = ImageTexture#b9abfe6fbe8019bf
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-49.1829, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -49.1829
+  offset_right = 30.8171
+  mouse_filter = 2
+  texture = ImageTexture#4dc817750c60d95d
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-59.8963, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -59.8963
+  offset_right = 20.1037
+  mouse_filter = 2
+  texture = ImageTexture#b9cd8c0ae322d8b6
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  z_index = 52
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ VBoxContainer visible
+  position = (0.0000, -316.0000)
+  size = (864.0000, 865.0000)
+  minimum_size = (673.0000, 865.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (864.0000, 14.0000)
+  minimum_size = (78.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "CROWN SLOT"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~ GridContainer visible
+  position = (0.0000, 24.0000)
+  size = (864.0000, 187.0000)
+  minimum_size = (673.0000, 187.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 8
+  columns = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (385.0000, 63.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#ec43ae83965c4416
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (383.0000, 61.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (363.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(0.8902, 0.7216, 0.3412, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (300.0000, 45.0000)
+  minimum_size = (257.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (300.0000, 16.0000)
+  minimum_size = (257.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Victor's Telemetry Laurel · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (300.0000, 27.0000)
+  minimum_size = (1.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "Hardlight command chevrons braided into an arched officer's wreath. Pure brass parade swagger."
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (326.0000, 8.0000)
+  size = (80.0000, 28.0000)
+  minimum_size = (80.0000, 28.0000)
+  custom_minimum_size = (80.0000, 28.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#0db80561232e76d5
+  theme_override_styles/pressed = StyleBoxFlat#cc2899fb848cbbb1
+  theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "EQUIP"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~ PanelContainer visible
+  position = (436.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (218.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (216.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (196.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(1.0000, 0.8627, 0.4314, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 45.0000)
+  minimum_size = (180.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (180.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Singularity Crown · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Act Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~ PanelContainer visible
+  position = (0.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (221.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (219.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (199.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (183.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (183.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Starlight Anvil Crest · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~ PanelContainer visible
+  position = (436.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (268.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (266.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (246.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (230.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (230.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Twin-Phase Crescent Horns · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~ PanelContainer visible
+  position = (0.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (218.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (216.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (196.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (180.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (180.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Void-Glass Tri-Spire · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~ PanelContainer visible
+  position = (436.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (280.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (278.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (258.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (242.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (242.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Scrapyard Welded Halo · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[1]~/[5]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[2]~ Label visible
+  position = (0.0000, 221.0000)
+  size = (864.0000, 14.0000)
+  minimum_size = (70.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "AURA SLOT"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~ GridContainer visible
+  position = (0.0000, 245.0000)
+  size = (864.0000, 187.0000)
+  minimum_size = (622.0000, 187.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 8
+  columns = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (345.0000, 63.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#b9273b29cb6293ee
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (343.0000, 61.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (323.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(0.4902, 0.9529, 1.0000, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (300.0000, 45.0000)
+  minimum_size = (217.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (300.0000, 16.0000)
+  minimum_size = (217.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Stasis Crystal Ring · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (300.0000, 27.0000)
+  minimum_size = (1.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "Zero-G ice octahedrons chiming silently around your pedestal perimeter."
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (326.0000, 8.0000)
+  size = (80.0000, 28.0000)
+  minimum_size = (80.0000, 28.0000)
+  custom_minimum_size = (80.0000, 28.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#0db80561232e76d5
+  theme_override_styles/pressed = StyleBoxFlat#cc2899fb848cbbb1
+  theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "EQUIP"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~ PanelContainer visible
+  position = (436.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (240.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (238.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (218.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(1.0000, 0.7020, 0.2784, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 45.0000)
+  minimum_size = (202.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (202.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Eclipse Corona Rings · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~ PanelContainer visible
+  position = (0.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (269.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (267.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (247.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (231.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (231.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Mach-9 Slipstream Bands · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~ PanelContainer visible
+  position = (436.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (269.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (267.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (247.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (231.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (231.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Bioluminescent Spore Wake · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[3]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~ PanelContainer visible
+  position = (0.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (226.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (224.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (204.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (188.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (188.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Crucible Cinder Orbit · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[4]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~ PanelContainer visible
+  position = (436.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (258.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (256.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (236.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (220.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (220.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Drifting Hex Shards · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[3]~/[5]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[4]~ Label visible
+  position = (0.0000, 442.0000)
+  size = (864.0000, 14.0000)
+  minimum_size = (78.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "FRAME SLOT"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~ GridContainer visible
+  position = (0.0000, 466.0000)
+  size = (864.0000, 178.0000)
+  minimum_size = (568.0000, 178.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 8
+  columns = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (232.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (230.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (210.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (194.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (194.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Prismatic Foil Bezel · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Act Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (436.0000, 0.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (252.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (250.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (230.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (214.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (214.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Chronometer Jade Frame · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 62.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (246.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (244.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (224.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (208.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (208.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Moon-Silver Inlay Frame · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~ PanelContainer visible
+  position = (436.0000, 62.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (230.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (228.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (208.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (192.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (192.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Slag-Gold Heat Frame · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[3]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~ PanelContainer visible
+  position = (0.0000, 124.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (308.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (306.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (286.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (270.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (270.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Citadel Brushed Brass Trim · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[4]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~ PanelContainer visible
+  position = (436.0000, 124.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (240.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (238.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (218.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (202.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (202.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Mach Hazard Rim · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[5]~/[5]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[6]~ Label visible
+  position = (0.0000, 654.0000)
+  size = (864.0000, 14.0000)
+  minimum_size = (86.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "MANTLE SLOT"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~ GridContainer visible
+  position = (0.0000, 678.0000)
+  size = (864.0000, 187.0000)
+  minimum_size = (655.0000, 187.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 8
+  columns = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (368.0000, 63.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#64afa0016ef427b1
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (366.0000, 61.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (346.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(0.7137, 0.5451, 1.0000, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (300.0000, 45.0000)
+  minimum_size = (240.0000, 45.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (300.0000, 16.0000)
+  minimum_size = (240.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Twin-Moon Back Crescents · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (300.0000, 27.0000)
+  minimum_size = (1.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "Two floating crescent blades hovering like mirror brackets behind your shoulders."
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[0]~/[0]~/[0]~/[2]~ Button visible
+  position = (326.0000, 8.0000)
+  size = (80.0000, 28.0000)
+  minimum_size = (80.0000, 28.0000)
+  custom_minimum_size = (80.0000, 28.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.0550, 0.0630, 0.0780, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 10
+  theme_override_styles/normal = StyleBoxFlat#0db80561232e76d5
+  theme_override_styles/pressed = StyleBoxFlat#cc2899fb848cbbb1
+  theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "EQUIP"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~ PanelContainer visible
+  position = (436.0000, 0.0000)
+  size = (428.0000, 63.0000)
+  minimum_size = (279.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 61.0000)
+  minimum_size = (277.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 45.0000)
+  minimum_size = (257.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (6.0000, 45.0000)
+  minimum_size = (6.0000, 36.0000)
+  custom_minimum_size = (6.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 3
+  color = rgba(1.0000, 0.7686, 0.3020, 1.0000)
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 45.0000)
+  minimum_size = (241.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (241.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Starforged Anvil Pauldrons · MYTHIC"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[1]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Act Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~ PanelContainer visible
+  position = (0.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (268.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (266.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (246.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (230.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (230.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Hardlight Command Pinions · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[2]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~ PanelContainer visible
+  position = (436.0000, 71.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (271.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (269.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (249.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (233.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (233.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Pendulum Clockwork Blades · RARE"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[3]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~ PanelContainer visible
+  position = (0.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (263.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (261.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (241.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (225.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (225.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Abyssal Chitin Crest · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[4]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~ PanelContainer visible
+  position = (436.0000, 133.0000)
+  size = (428.0000, 54.0000)
+  minimum_size = (267.0000, 54.0000)
+  modulate = rgba(0.6800, 0.7000, 0.7600, 0.7200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_styles/panel = StyleBoxFlat#76d1ba0178e87117
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (426.0000, 52.0000)
+  minimum_size = (265.0000, 52.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 10
+  theme_override_constants/margin_top = 8
+  theme_override_constants/margin_right = 10
+  theme_override_constants/margin_bottom = 8
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~/[0]~/[0]~ HBoxContainer visible
+  position = (10.0000, 8.0000)
+  size = (406.0000, 36.0000)
+  minimum_size = (245.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 10
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (16.0000, 0.0000)
+  size = (390.0000, 36.0000)
+  minimum_size = (229.0000, 30.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 2
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (390.0000, 16.0000)
+  minimum_size = (229.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 12
+  text = "Ram-Jet Spoiler Fins · UNCOMMON"
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[7]~/[5]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 18.0000)
+  size = (390.0000, 12.0000)
+  minimum_size = (1.0000, 12.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/font_size = 10
+  text = "LOCKED — Elite & Boss Trophy Drop"
+  autowrap_mode = 3
+-- checkpoint 188 at frame 189: #f5ab93a56b8f577b over 465 blocks
+event unhandled input: "Escape"
+== checkpoint 189 at frame 190: the wardrobe closed by Escape, which the seed field no longer takes
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-43.8020, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -43.8020
+  offset_right = 36.1980
+  mouse_filter = 2
+  texture = ImageTexture#b9abfe6fbe8019bf
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-49.1249, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -49.1249
+  offset_right = 30.8751
+  mouse_filter = 2
+  texture = ImageTexture#4dc817750c60d95d
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-59.7706, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -59.7706
+  offset_right = 20.2294
+  mouse_filter = 2
+  texture = ImageTexture#b9cd8c0ae322d8b6
+  expand_mode = 1
+  stretch_mode = 6
+node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  z_index = 52
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000

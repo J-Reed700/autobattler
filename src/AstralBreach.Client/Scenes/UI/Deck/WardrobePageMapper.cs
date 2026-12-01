@@ -11,6 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class WardrobePageMapper
 {
     /// <summary>The wardrobe of the commander <paramref name="source"/>'s run leads: what it wears, and each slot's shelf.</summary>
+    /// <exception cref="KeyNotFoundException">The commander wears a cosmetic the catalog lacks.</exception>
     public static WardrobePageModel Map(DeckViewerSource source)
     {
         ArgumentNullException.ThrowIfNull(source);
@@ -24,13 +25,11 @@ internal static class WardrobePageMapper
             [.. slots.Select(slot => Shelf(slot, worn, source))]);
     }
 
-    private static WornCellModel Worn(CosmeticSlot slot, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> worn, IContentCatalog catalog)
-    {
-        string? name = worn.TryGetValue(slot, out CosmeticDefId id) && catalog.Cosmetics.TryGetValue(id, out HeroCosmeticDefinition? cosmetic)
-            ? cosmetic.Name
-            : null;
-        return new WornCellModel(BadgeText.For(slot), name ?? "NONE", IsWorn: name is not null);
-    }
+    // An empty slot reads NONE.
+    private static WornCellModel Worn(CosmeticSlot slot, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> worn, IContentCatalog catalog) =>
+        worn.TryGetValue(slot, out CosmeticDefId id)
+            ? new WornCellModel(BadgeText.For(slot), catalog.GetCosmetic(id).Name, IsWorn: true)
+            : new WornCellModel(BadgeText.For(slot), "NONE", IsWorn: false);
 
     private static WardrobeShelfModel Shelf(CosmeticSlot slot, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> worn, DeckViewerSource source)
     {

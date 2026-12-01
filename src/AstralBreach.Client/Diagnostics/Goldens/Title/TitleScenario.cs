@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Title;
 /// modes and the breach depth's range, and embarks with typed seeds, coming back to the title after each run it starts,
 /// then continues the saved run by the button and by the smoke test's hooks. A seasoned profile then shows its lost
 /// expeditions and dresses a commander in its trophies, with stray keys and a held Escape on the way, and made progress
-/// shows the victories no quick run reaches.
+/// shows the victories no quick run reaches. Last, the wardrobe opened over a typed seed closes by Escape.
 /// </summary>
 internal sealed class TitleScenario
 {
@@ -63,7 +63,7 @@ internal sealed class TitleScenario
 
     public IEnumerable<GoldenCue> Play() =>
         FirstLaunch().Concat(Commanders()).Concat(ModesAndDepths()).Concat(TypedSeeds()).Concat(Continuing())
-            .Concat(SeasonedProfile()).Concat(Dressing()).Concat(MadeProgress());
+            .Concat(SeasonedProfile()).Concat(Dressing()).Concat(MadeProgress()).Concat(TypedUnderTheWardrobe());
 
     private IEnumerable<GoldenCue> FirstLaunch() => RoomSteps.InOrder(
         () => RoomSteps.Call(
@@ -100,9 +100,9 @@ internal sealed class TitleScenario
         () => OnPage(() => Commander(Kaelen), "Kaelen for the first expedition"),
         () => OnPage(SeedField, "the seed field focused, for the numeric seed 424242"),
         () => _keyboard.Retype(SeedField(), "424242", "the numeric seed 424242 typed"),
-        () => OnPage(() => Starting(Codex), "RUN CODEX with the seed field still focused"),
-        () => _steps.Key(Key.Escape, "Escape, which the seed field still focused under the codex takes: the codex stays open"),
-        () => _steps.Click(Button(Close, 0), "the codex closed by its CLOSE"),
+        () => OnPage(() => Starting(Codex), "RUN CODEX, which takes the focus from the seed field"),
+        () => _steps.Key(Key.Escape, "the codex closed by Escape, which the seed field no longer takes"),
+        () => _steps.Key(Key.Escape, "Escape with the codex closed, which the title leaves unhandled"),
         () => Embarking("the numeric seed 424242"),
         () => OnPage(() => Button(Tactical, 0), "Tactical Clash for the next expeditions"),
         () => Expedition("astral tide ", "the text seed 'astral tide ', hashed"),
@@ -149,6 +149,14 @@ internal sealed class TitleScenario
             "made: two victories before the latest loss, with cleared depths on Selene's and Solarius's cards"),
         () => OnPage(() => Starting(Codex), "RUN CODEX: two victories and a defeat"),
         () => _steps.Click(Button(Close, 0), "the codex closed by its CLOSE"));
+
+    // A modal opened over the seed field the player typed in takes the keyboard from it, so Escape closes the modal: the
+    // codex's case in TypedSeeds, the wardrobe's here.
+    private IEnumerable<GoldenCue> TypedUnderTheWardrobe() => RoomSteps.InOrder(
+        () => OnPage(SeedField, "the seed field focused, for the seed 7"),
+        () => _keyboard.Retype(SeedField(), "7", "the seed 7 typed"),
+        () => OnPage(() => Starting(Wardrobe), "WARDROBE, which takes the focus from the seed field"),
+        () => _steps.Key(Key.Escape, "the wardrobe closed by Escape, which the seed field no longer takes"));
 
     // Types a seed over the field's text and embarks with it.
     private IEnumerable<GoldenCue> Expedition(string typed, string seed) => RoomSteps.InOrder(

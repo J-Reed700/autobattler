@@ -1,12 +1,13 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Tests.Sessions;
 
 /// <summary>
-/// The deck's snapshot carries the run's answer to the deck viewer's gear rule, so the viewer asks none of its own:
-/// which cards can carry items.
+/// The deck's snapshot carries the run's answers to the deck viewer's rules, so the viewer asks none of its own: which
+/// cards can carry items, and which are heroes.
 /// </summary>
 public sealed class DeckViewerRulesTests : IClassFixture<RealContentFixture>
 {
@@ -27,6 +28,25 @@ public sealed class DeckViewerRulesTests : IClassFixture<RealContentFixture>
         Assert.All(run.Inventory.Deck, card => Assert.Equal(
             card.Loadout.Gear.CanCarryItems ? RunOperationError.None : RunOperationError.CardCannotEquipItems,
             NewRun().EquipItemOnCard(card.RunCardId, starterItem).Error));
+    }
+
+    [Fact]
+    public void EachDeckCardSaysWhetherItIsAHero()
+    {
+        string[] deck = ["card_seraphina_solar_vanguard", "card_orbital_barrage", "card_railgunner", "card_aegis_bulwark", "card_mana_relay", "card_shield_reflect"];
+        var repository = new InMemoryRunRepository();
+        _content.StartRun(repository, Seed);
+        TestHelpers.SaveEditedRun(repository, memento => memento with
+        {
+            Deck = new RunDeck([.. deck.Select((id, index) => RunCardEntry.Joining(index + 1, new CardDefId(id), upgradeLevel: 0))], NextRunCardId: deck.Length + 1)
+        });
+
+        RunSnapshot run = _content.Resume(repository).GetSnapshot();
+
+        Assert.Equal(deck, run.Inventory.Deck.Select(static card => card.Definition.Id.Value));
+        Assert.Equal(
+            ["card_seraphina_solar_vanguard", "card_orbital_barrage"],
+            run.Inventory.Deck.Where(static card => card.IsHero).Select(static card => card.Definition.Id.Value));
     }
 
     // The seeded run just started, started afresh each time so that every equip is the run's first.

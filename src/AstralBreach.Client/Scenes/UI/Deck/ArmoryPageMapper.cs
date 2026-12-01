@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class ArmoryPageMapper
 {
     /// <summary>The armory tab, as <paramref name="state"/> holds the run and the armed module.</summary>
-    /// <exception cref="KeyNotFoundException">The stash holds a gear module the catalog lacks.</exception>
+    /// <exception cref="KeyNotFoundException">The commander, a card or the stash holds a gear module the catalog lacks.</exception>
     public static ArmoryPageModel Map(DeckViewerState state)
     {
         ArgumentNullException.ThrowIfNull(state);

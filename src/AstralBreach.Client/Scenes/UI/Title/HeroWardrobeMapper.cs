@@ -20,17 +20,13 @@ internal static class HeroWardrobeMapper
         return $"WARDROBE ({owned.UnlockedIds.Count}/{catalog.Cosmetics.Count})";
     }
 
-    /// <summary>
-    /// What the wardrobe shows <paramref name="commander"/> of <paramref name="owned"/>. A commander the catalog lacks
-    /// is named by their id.
-    /// </summary>
+    /// <summary>What the wardrobe shows <paramref name="commander"/> of <paramref name="owned"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The catalog lacks <paramref name="commander"/>.</exception>
     public static HeroWardrobeModel Map(IContentCatalog catalog, HeroCosmeticsSnapshot owned, CommanderDefId commander)
     {
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(owned);
-        string name = catalog.Commanders.TryGetValue(commander, out CommanderDefinition? definition)
-            ? definition.Name
-            : commander.Value;
+        string name = catalog.GetCommander(commander).Name;
         IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = owned.EquippedFor(commander);
         CosmeticSlot[] slots = Enum.GetValues<CosmeticSlot>();
         return new HeroWardrobeModel(

@@ -48,6 +48,7 @@ internal static class RunSnapshotBuilder
         return new RunCardSnapshot(
             RunCardId: entry.RunCardId,
             Definition: cardDef,
+            IsHero: cardDef.IsHero(catalog.Units),
             Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
             Forge: new RunCardForgeSnapshot(
                 Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
