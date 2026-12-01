@@ -1,3 +1,5 @@
+using AstralBreach.Application.Services;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -6,14 +8,18 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// <summary>Turns the player's picks for the next run into what the title's configuration bar shows of them.</summary>
 internal static class RunSetupMapper
 {
-    /// <summary>How the combat protocol column shows <paramref name="mode"/>: which of its buttons is lit, and what the mode plays like.</summary>
+    /// <summary>
+    /// How the combat protocol column shows <paramref name="mode"/>: which of its buttons is lit, and what the mode plays
+    /// like, a Tactical Clash in the battle's own Command Phase Energy and pulse length.
+    /// </summary>
     public static CombatProtocolModel Protocol(BattleModeKind mode)
     {
         bool tactical = mode == BattleModeKind.TacticalClash;
         return new CombatProtocolModel(
             tactical,
             tactical
-                ? "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
+                ? $"Paused Command Phase ({CommandPhaseEnergy.Opening} Energy opening / {CommandPhaseEnergy.AfterPulse} Energy pulses, "
+                    + $"1-hex Commander step) + {BattleTime.SecondsAt(BattlePacing.StandardPulseDurationTicks):0.0}s Clash Pulses."
                 : "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time.");
     }
 

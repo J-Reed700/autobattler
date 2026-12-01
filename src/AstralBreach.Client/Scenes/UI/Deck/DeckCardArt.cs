@@ -31,15 +31,10 @@ internal static class DeckCardArt
         }
     }
 
-    // The unit's portrait, where the art has one, beside its stats, where the content has them; nothing without either.
+    // The unit's portrait, where the art has one, beside its stats.
     private static void AddUnitInset(VBoxContainer col, DeckUnitInsetModel unit)
     {
         Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.Unit);
-        if (portrait is null && unit.Stats is null)
-        {
-            return;
-        }
-
         var unitInset = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
         col.AddChild(unitInset);
@@ -67,10 +62,7 @@ internal static class DeckCardArt
             });
         }
 
-        if (unit.Stats is { } stats)
-        {
-            AddStats(unitRow, stats);
-        }
+        AddStats(unitRow, unit.Stats);
     }
 
     private static void AddStats(HBoxContainer unitRow, DeckUnitStatsModel stats)

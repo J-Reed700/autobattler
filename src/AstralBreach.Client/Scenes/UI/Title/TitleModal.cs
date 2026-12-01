@@ -38,8 +38,15 @@ internal sealed class TitleModal
     /// <summary>Whether the modal is open over the title.</summary>
     public bool IsOpen => _overlay.Visible;
 
-    /// <summary>Opens the modal over the title.</summary>
-    public void Open() => _overlay.Visible = true;
+    /// <summary>
+    /// Opens the modal over the title and takes the keyboard from any control under it, such as the seed field the player
+    /// typed in, so Escape reaches the title, which closes the modal.
+    /// </summary>
+    public void Open()
+    {
+        _overlay.GetViewport().GuiReleaseFocus();
+        _overlay.Visible = true;
+    }
 
     /// <summary>Closes the modal.</summary>
     public void Close() => _overlay.Visible = false;

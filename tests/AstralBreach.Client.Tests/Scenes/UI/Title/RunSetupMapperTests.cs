@@ -1,3 +1,4 @@
+using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -55,13 +56,17 @@ public sealed class RunSetupMapperTests
         Assert.Throws<ArgumentOutOfRangeException>(() => RunSetupMapper.Depth(6));
     }
 
+    /// <summary>The numbers a Tactical Clash is described by are the battle's own, so they follow its balance.</summary>
     [Fact]
-    public void TacticalClashIsDescribedByItsPausedCommandPhase()
+    public void TacticalClashIsDescribedByItsPausedCommandPhaseInTheBattlesOwnEnergyAndPulseLength()
     {
+        double pulseSeconds = BattlePacing.StandardPulseDurationTicks / (double)BattlePacing.TicksPerSecond;
+
         Assert.Equal(
             new CombatProtocolModel(
                 true,
-                "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."),
+                $"Paused Command Phase ({CommandPhaseEnergy.Opening} Energy opening / {CommandPhaseEnergy.AfterPulse} Energy pulses, "
+                    + $"1-hex Commander step) + {pulseSeconds:0.0}s Clash Pulses."),
             RunSetupMapper.Protocol(BattleModeKind.TacticalClash));
     }
 

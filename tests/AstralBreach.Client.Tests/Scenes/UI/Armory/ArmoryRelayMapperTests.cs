@@ -4,7 +4,6 @@ using AstralBreach.Client.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 
@@ -18,8 +17,9 @@ public sealed class ArmoryRelayMapperTests
         var armory = new ArmoryRelaySnapshot(
             [_samples.Injector.Id, _samples.Fang.Id],
             [Offer(_samples.RareOrder, 0), Offer(_samples.Banner, 1), Offer(_samples.Unit, 0)]);
+        RunInventorySnapshot inventory = Inventory([_samples.Catalog.DeckCard(4, _samples.Banner), _samples.Catalog.DeckCard(9, _samples.Unit)]);
 
-        ArmoryRelayModel model = ArmoryRelayMapper.Map(Inventory([DeckCard(4, _samples.Banner), DeckCard(9, _samples.Unit)]), armory, _samples.Catalog);
+        ArmoryRelayModel model = ArmoryRelayMapper.Map(inventory, armory, _samples.Catalog);
 
         Assert.Equal("2", model.DeckCount);
         Assert.Equal([_samples.Injector.Id, _samples.Fang.Id], model.Gear.Select(gear => gear.Id));
@@ -31,7 +31,7 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void WithoutAnArmoryNothingIsOfferedAndTheDeckCannotBeReplicated()
     {
-        ArmoryRelayModel model = ArmoryRelayMapper.Map(Inventory([DeckCard(4, _samples.Banner)]), armory: null, _samples.Catalog);
+        ArmoryRelayModel model = ArmoryRelayMapper.Map(Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]), armory: null, _samples.Catalog);
 
         Assert.Empty(model.Gear);
         Assert.Empty(model.Requisitions);
@@ -110,7 +110,7 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void ADeckCardShowsItsCostBadgesNameAndDescription()
     {
-        ArmoryDeckCardModel card = ArmoryRelayMapper.DeckCard(DeckCard(4, _samples.Banner));
+        ArmoryDeckCardModel card = ArmoryRelayMapper.DeckCard(_samples.Catalog.DeckCard(4, _samples.Banner));
 
         Assert.Equal(4, card.RunCardId);
         Assert.Equal(
@@ -122,7 +122,7 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void AStarterDeckCardShowsNoRarityBadge()
     {
-        ArmoryCardFaceModel face = ArmoryRelayMapper.DeckCard(DeckCard(1, _samples.Unit)).Face;
+        ArmoryCardFaceModel face = ArmoryRelayMapper.DeckCard(_samples.Catalog.DeckCard(1, _samples.Unit)).Face;
 
         Assert.Equal((CardRarity.Starter, "UNIT"), (face.Rarity, face.TypeBadge));
         Assert.Null(face.RarityBadge);
@@ -131,7 +131,7 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void AnUpgradedEnchantedDeckCardShowsItsCostNameAndEnchantment()
     {
-        RunCardSnapshot printed = DeckCard(4, _samples.Banner);
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(4, _samples.Banner);
         RunCardSnapshot card = printed with
         {
             Cost = new EnergyCostSnapshot(0, IsXCost: false, XBonus: 0),

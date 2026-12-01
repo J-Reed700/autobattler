@@ -1,6 +1,5 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Deck;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
@@ -24,7 +23,7 @@ public sealed class DeckViewerStateTests
     public void TheLatestRunShownIsTheOneItHolds()
     {
         DeckViewerSource first = _samples.Source(_samples.Run(Inventory([], [], [])));
-        DeckViewerSource latest = _samples.Source(_samples.Run(Inventory([DeckCard(1, _samples.Unit)], [], [])));
+        DeckViewerSource latest = _samples.Source(_samples.Run(Inventory([_samples.Catalog.DeckCard(1, _samples.Unit)], [], [])));
         var state = new DeckViewerState();
 
         state.Show(first);

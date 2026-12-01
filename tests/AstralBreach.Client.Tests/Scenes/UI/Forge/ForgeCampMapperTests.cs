@@ -3,7 +3,6 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Forge;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
@@ -32,7 +31,8 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void OnlyTheCardsThatCanStillTakeAnUpgradeAreTiledInDeckOrder()
     {
-        ForgeCampModel forge = _decks.Forge([Upgradable(7, _decks.Unit), Upgraded(3, _decks.Order), Upgradable(5, _decks.Banner)]);
+        ForgeCampModel forge = _decks.Forge(
+            [_decks.Catalog.Upgradable(7, _decks.Unit), _decks.Catalog.Upgraded(3, _decks.Order), _decks.Catalog.Upgradable(5, _decks.Banner)]);
 
         Assert.Equal([7, 5], forge.UpgradeTiles.Select(static tile => tile.Card.RunCardId));
     }
@@ -40,7 +40,7 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void AnUpgradeTileShowsWhatTheUpgradeMakesOfTheCard()
     {
-        RunCardSnapshot relay = Upgradable(5, _decks.Banner);
+        RunCardSnapshot relay = _decks.Catalog.Upgradable(5, _decks.Banner);
 
         ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([relay]).UpgradeTiles);
 
@@ -54,7 +54,7 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void AStarterCardsUpgradeTileShowsNoRarityBadge()
     {
-        ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([Upgradable(7, _decks.Unit)]).UpgradeTiles);
+        ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([_decks.Catalog.Upgradable(7, _decks.Unit)]).UpgradeTiles);
 
         Assert.Equal(CardRarity.Starter, tile.Rarity);
         Assert.Null(tile.RarityBadge);
@@ -63,7 +63,7 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void ADeckCardShowsItsTypeDescriptionAndRunCardId()
     {
-        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, _decks.Unit)]).UpgradeTiles).Card;
+        ForgeCardModel card = Assert.Single(_decks.Forge([_decks.Catalog.Upgradable(7, _decks.Unit)]).UpgradeTiles).Card;
 
         Assert.Equal(7, card.RunCardId);
         Assert.Equal(CardType.Unit, card.Type);
@@ -75,7 +75,7 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void AnEnchantedDeckCardCarriesItsEnchantmentsBadge()
     {
-        RunCardSnapshot upgradable = Upgradable(7, _decks.Unit);
+        RunCardSnapshot upgradable = _decks.Catalog.Upgradable(7, _decks.Unit);
         RunCardSnapshot enchanted = upgradable with { Loadout = upgradable.Loadout with { Enchantment = _decks.Bastion } };
 
         ForgeCardModel card = Assert.Single(_decks.Forge([enchanted]).UpgradeTiles).Card;
@@ -88,7 +88,7 @@ public sealed class ForgeCampMapperTests
     {
         CardDefinition unit = _decks.Unit;
 
-        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, unit)]).UpgradeTiles).Card;
+        ForgeCardModel card = Assert.Single(_decks.Forge([_decks.Catalog.Upgradable(7, unit)]).UpgradeTiles).Card;
 
         Assert.Equal(new CardArtSubject(CardType.Unit, unit.Play.DeployUnitDefId, unit.Name, unit.Description), card.Portrait);
     }
@@ -98,7 +98,7 @@ public sealed class ForgeCampMapperTests
     {
         CardDefinition missing = _decks.Unit with { Id = new CardDefId("card_not_in_the_catalog") };
 
-        Assert.Throws<KeyNotFoundException>(() => _decks.Forge([Upgradable(7, missing)]));
+        Assert.Throws<KeyNotFoundException>(() => _decks.Forge([_decks.Catalog.Upgradable(7, missing)]));
     }
 
     /// <summary>
@@ -110,10 +110,10 @@ public sealed class ForgeCampMapperTests
     {
         ForgeCampModel forge = _decks.Forge(
         [
-            WithEnchantAnswer(Upgraded(1, _decks.Order), canTake: true),
-            WithEnchantAnswer(Upgraded(2, _decks.Banner), canTake: true),
-            WithEnchantAnswer(Upgraded(3, _decks.Augment), canTake: false),
-            WithEnchantAnswer(Upgradable(4, _decks.Unit), canTake: false),
+            WithEnchantAnswer(_decks.Catalog.Upgraded(1, _decks.Order), canTake: true),
+            WithEnchantAnswer(_decks.Catalog.Upgraded(2, _decks.Banner), canTake: true),
+            WithEnchantAnswer(_decks.Catalog.Upgraded(3, _decks.Augment), canTake: false),
+            WithEnchantAnswer(_decks.Catalog.Upgradable(4, _decks.Unit), canTake: false),
         ]);
 
         Assert.Equal([1, 2], forge.EnchantCards.Select(static card => card.Card.RunCardId));
@@ -122,7 +122,7 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void ACardListedToEnchantIsNamedWithItsCostAndByItsPrintedName()
     {
-        ForgeEnchantCardModel card = Assert.Single(_decks.Forge([Upgraded(2, _decks.Banner)]).EnchantCards);
+        ForgeEnchantCardModel card = Assert.Single(_decks.Forge([_decks.Catalog.Upgraded(2, _decks.Banner)]).EnchantCards);
 
         Assert.Equal("[1⚡] Mana Relay +1", card.CostedName);
         Assert.Equal("Mana Relay", card.Name);

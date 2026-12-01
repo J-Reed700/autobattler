@@ -52,19 +52,19 @@ public sealed class CommanderCardMapperTests
     }
 
     [Fact]
-    public void ACommanderWhoseUnitTheCatalogLacksShowsTheStandardHull()
+    public void ACommanderWhoseUnitTheCatalogLacksIsRefused()
     {
-        CommanderCardModel card = CommanderCardMapper.Card(Stranger("no_such_unit", "vanguard_core"), _catalog, Records());
+        CommanderDefinition stranger = Stranger("no_such_unit", "vanguard_core");
 
-        Assert.Equal("75 HP  ·  0 CARDS", card.Stats.Base);
+        Assert.Throws<KeyNotFoundException>(() => CommanderCardMapper.Card(stranger, _catalog, Records()));
     }
 
     [Fact]
-    public void ACommanderWhoseRelicTheCatalogLacksShowsTheRelicsIdAlone()
+    public void ACommanderWhoseRelicTheCatalogLacksIsRefused()
     {
-        CommanderCardModel card = CommanderCardMapper.Card(Stranger("commander_vaelis", "no_such_relic"), _catalog, Records());
+        CommanderDefinition stranger = Stranger("commander_vaelis", "no_such_relic");
 
-        Assert.Equal(new CommanderRelicModel("no_such_relic", string.Empty), card.Relic);
+        Assert.Throws<KeyNotFoundException>(() => CommanderCardMapper.Card(stranger, _catalog, Records()));
     }
 
     [Fact]

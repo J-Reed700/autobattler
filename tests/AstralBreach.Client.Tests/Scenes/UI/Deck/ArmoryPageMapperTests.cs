@@ -2,7 +2,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
@@ -84,7 +83,11 @@ public sealed class ArmoryPageMapperTests
     public void OnlyTheCardsThatCanCarryGearGetARowWithTheirTypeAndSlots()
     {
         RunSnapshot run = _samples.Run(Inventory(
-            [DeckCard(1, _samples.Unit), DeckCard(2, _samples.RareOrder), Carrying(DeckCard(3, _samples.Banner), _samples.Fang.Id)],
+            [
+                _samples.Catalog.DeckCard(1, _samples.Unit),
+                _samples.Catalog.DeckCard(2, _samples.RareOrder),
+                Carrying(_samples.Catalog.DeckCard(3, _samples.Banner), _samples.Fang.Id)
+            ],
             [],
             []));
 
@@ -99,7 +102,7 @@ public sealed class ArmoryPageMapperTests
     [Fact]
     public void ADeckWithNoCardThatCanCarryGearHasNoRows()
     {
-        RunSnapshot run = _samples.Run(Inventory([DeckCard(2, _samples.RareOrder), DeckCard(4, _samples.Augment)], [], []));
+        RunSnapshot run = _samples.Run(Inventory([_samples.Catalog.DeckCard(2, _samples.RareOrder), _samples.Catalog.DeckCard(4, _samples.Augment)], [], []));
 
         Assert.Null(ArmoryPageMapper.Map(Shown(_samples.Source(run))).Deployables);
     }
@@ -108,7 +111,7 @@ public sealed class ArmoryPageMapperTests
     public void ARowIsOfferedTheArmedModuleWhileItsCardHasAFreeSlot()
     {
         RunSnapshot run = _samples.Run(Inventory(
-            [DeckCard(1, _samples.Unit), Carrying(DeckCard(3, _samples.Banner), _samples.Fang.Id, _samples.Fang.Id)],
+            [_samples.Catalog.DeckCard(1, _samples.Unit), Carrying(_samples.Catalog.DeckCard(3, _samples.Banner), _samples.Fang.Id, _samples.Fang.Id)],
             [_samples.Injector.Id],
             []));
         DeckViewerState state = Shown(_samples.Source(run));

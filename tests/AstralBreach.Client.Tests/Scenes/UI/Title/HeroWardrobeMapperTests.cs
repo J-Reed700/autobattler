@@ -37,11 +37,10 @@ public sealed class HeroWardrobeMapperTests
     }
 
     [Fact]
-    public void ACommanderTheCatalogLacksIsNamedByTheirId()
+    public void ACommanderTheCatalogLacksIsRefused()
     {
-        Assert.Equal(
-            "Customizing nobody — 0/4 slots equipped, 0/24 trophies unlocked (Elite & Boss bonus drops).",
-            HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, new CommanderDefId("nobody")).Subtitle);
+        Assert.Throws<KeyNotFoundException>(
+            () => HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, new CommanderDefId("nobody")));
     }
 
     [Fact]

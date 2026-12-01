@@ -76,6 +76,14 @@ public sealed class WardrobePageMapperTests
         Assert.Equal($"LOCKED — {cosmetic.SourceHint}", locked.Description);
     }
 
+    [Fact]
+    public void AWornCosmeticTheCatalogLacksStopsTheWardrobe()
+    {
+        var missing = new CosmeticDefId("cos_not_in_the_catalog");
+
+        Assert.Throws<KeyNotFoundException>(() => Map([missing], new Dictionary<CosmeticSlot, CosmeticDefId> { [CosmeticSlot.Mantle] = missing }));
+    }
+
     private WardrobePageModel Map(IEnumerable<CosmeticDefId> unlocked, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> worn)
     {
         RunSnapshot run = _samples.Run(Inventory([], [], []));

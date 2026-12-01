@@ -21,14 +21,8 @@ public sealed class GearMapperTests
     }
 
     [Fact]
-    public void AMountedItemTheCatalogLacksIsNamedByItsId()
-    {
-        var missing = new ItemDefId("item_not_in_the_catalog");
-
-        Assert.Equal(
-            new MountedModuleModel(missing, "⚙ item_not_in_the_catalog  [×]", "item_not_in_the_catalog\nClick to unequip to stash."),
-            Assert.Single(GearMapper.Mounted([missing], _samples.Catalog)));
-    }
+    public void AMountedItemTheCatalogLacksStopsTheMapping() =>
+        Assert.Throws<KeyNotFoundException>(() => GearMapper.Mounted([new ItemDefId("item_not_in_the_catalog")], _samples.Catalog));
 
     [Fact]
     public void TheArmedModuleIsOfferedOnlyToATargetWithAFreeSlot()
@@ -43,12 +37,7 @@ public sealed class GearMapperTests
     }
 
     [Fact]
-    public void AnArmedModuleTheCatalogLacksIsOfferedByItsId()
-    {
-        var missing = new ItemDefId("item_not_in_the_catalog");
-
-        Assert.Equal(
-            new MountOfferModel(missing, "Equip item_not_in_the_catalog onto Mana Relay"),
-            GearMapper.Offer(new StashPick(missing, 0), hasFreeSlot: true, "Mana Relay", _samples.Catalog));
-    }
+    public void AnArmedModuleTheCatalogLacksStopsTheOffer() =>
+        Assert.Throws<KeyNotFoundException>(() =>
+            GearMapper.Offer(new StashPick(new ItemDefId("item_not_in_the_catalog"), 0), hasFreeSlot: true, "Mana Relay", _samples.Catalog));
 }

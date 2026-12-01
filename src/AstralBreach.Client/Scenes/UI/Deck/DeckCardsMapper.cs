@@ -11,6 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class DeckCardsMapper
 {
     /// <summary>The tiles of the deck's cards that <paramref name="state"/>'s filter admits, in the deck's order.</summary>
+    /// <exception cref="KeyNotFoundException">A card deploys a unit, or carries a gear module, the catalog lacks.</exception>
     public static IReadOnlyList<DeckCardTileModel> Map(DeckViewerState state)
     {
         ArgumentNullException.ThrowIfNull(state);
@@ -39,7 +40,7 @@ internal static class DeckCardsMapper
         CardDefinition definition = card.Definition;
         int upgradeLevel = card.Loadout.UpgradeLevel;
         return new DeckCardTileModel(
-            new DeckCardLook(definition.Play.CardType, definition.Rarity, definition.Rarity == CardRarity.Heroic),
+            new DeckCardLook(definition.Play.CardType, definition.Rarity, card.IsHero),
             Badges(card),
             Art(card, catalog),
             CardNameText.WithUpgrade(definition.Name, upgradeLevel),
@@ -70,8 +71,7 @@ internal static class DeckCardsMapper
                 Unit: null);
         }
 
-        UnitDefinition? unitDefinition = catalog.Units.TryGetValue(unit, out UnitDefinition? found) ? found : null;
-        DeckUnitStatsModel? stats = unitDefinition is null ? null : Stats(unitDefinition, card.Loadout.UpgradeLevel);
+        DeckUnitStatsModel stats = Stats(catalog.GetUnit(unit), card.Loadout.UpgradeLevel);
         return new DeckCardArtModel(Banner: null, new DeckUnitInsetModel(unit, stats));
     }
 

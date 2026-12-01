@@ -31,10 +31,7 @@ internal sealed class HeroWardrobeModal
             "HERO WARDROBE");
         VBoxContainer column = _modal.Column;
 
-        _subtitle = new Label
-        {
-            Text = "Elite & Boss trophy drops unlock permanently across runs."
-        };
+        _subtitle = new Label();
         AstralUiKit.StyleBodyLabel(_subtitle, 12, AstralPalette.TextSecondary);
         column.AddChild(_subtitle);
 

@@ -3,7 +3,6 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
@@ -16,7 +15,13 @@ public sealed class DeckCardsMapperTests
     public void EachFilterShowsTheCardsItAdmitsInTheDecksOrder()
     {
         RunSnapshot run = _samples.Run(Inventory(
-            [DeckCard(1, _samples.Augment), DeckCard(2, _samples.Unit), DeckCard(3, _samples.Banner), DeckCard(4, _samples.RareOrder), DeckCard(5, _samples.Unit)],
+            [
+                _samples.Catalog.DeckCard(1, _samples.Augment),
+                _samples.Catalog.DeckCard(2, _samples.Unit),
+                _samples.Catalog.DeckCard(3, _samples.Banner),
+                _samples.Catalog.DeckCard(4, _samples.RareOrder),
+                _samples.Catalog.DeckCard(5, _samples.Unit)
+            ],
             [],
             []));
 
@@ -34,7 +39,7 @@ public sealed class DeckCardsMapperTests
     [Fact]
     public void AnOrdersTileShowsItsCostBadgesBannerArtNameAndDescription()
     {
-        DeckCardTileModel tile = Single(DeckCard(3, _samples.RareOrder));
+        DeckCardTileModel tile = Single(_samples.Catalog.DeckCard(3, _samples.RareOrder));
 
         Assert.Equal(new DeckCardLook(CardType.Order, CardRarity.Rare, IsHero: false), tile.Look);
         Assert.Equal(new DeckCardBadges("1 EN", "ORDER", "RARE", Upgrade: null), tile.Badges);
@@ -48,12 +53,12 @@ public sealed class DeckCardsMapperTests
 
     [Fact]
     public void ACommonCardShowsNoRarityBadge() =>
-        Assert.Null(Single(DeckCard(4, _samples.Augment)).Badges.Rarity);
+        Assert.Null(Single(_samples.Catalog.DeckCard(4, _samples.Augment)).Badges.Rarity);
 
     [Fact]
     public void AUnitsTileShowsTheUnitItDeploysWithItsStatsAtTheCardsUpgradeLevel()
     {
-        RunCardSnapshot printed = DeckCard(1, _samples.Unit);
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(1, _samples.Unit);
         RunCardSnapshot upgraded = printed with { Loadout = printed.Loadout with { UpgradeLevel = 1 } };
         UnitDefId deployed = _samples.Unit.Play.DeployUnitDefId!.Value;
         UnitStats stats = _samples.Catalog.GetUnit(deployed).BaseStats.WithCardUpgradeBonus(1);
@@ -73,13 +78,33 @@ public sealed class DeckCardsMapperTests
     }
 
     [Fact]
-    public void AHeroicCardIsLitAsAHero() =>
-        Assert.True(Single(DeckCard(5, _samples.HeroicUnit)).Look.IsHero);
+    public void TheRunsJudgementLightsAHeroNotTheCardsRarity()
+    {
+        Assert.True(Single(_samples.Catalog.DeckCard(1, _samples.Unit) with { IsHero = true }).Look.IsHero);
+        Assert.False(Single(_samples.Catalog.DeckCard(5, _samples.HeroicUnit) with { IsHero = false }).Look.IsHero);
+    }
+
+    [Fact]
+    public void ACardDeployingAUnitTheCatalogLacksStopsTheDeckTab()
+    {
+        CardDefinition lost = _samples.Unit with { Play = _samples.Unit.Play with { DeployUnitDefId = new UnitDefId("unit_not_in_the_catalog") } };
+        RunCardSnapshot card = _samples.Catalog.DeckCard(1, _samples.Unit) with { Definition = lost };
+
+        Assert.Throws<KeyNotFoundException>(() => Single(card));
+    }
+
+    [Fact]
+    public void AGearModuleTheCatalogLacksStopsTheDeckTab()
+    {
+        RunCardSnapshot card = Carrying(_samples.Catalog.DeckCard(2, _samples.Banner), new ItemDefId("item_not_in_the_catalog"));
+
+        Assert.Throws<KeyNotFoundException>(() => Single(card));
+    }
 
     [Fact]
     public void AnEnchantedCardNamesItsEnchantmentInCapitalsWithWhatItDoes()
     {
-        RunCardSnapshot printed = DeckCard(2, _samples.Banner);
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(2, _samples.Banner);
 
         DeckCardTileModel tile = Single(printed with { Loadout = printed.Loadout with { Enchantment = _samples.Bastion } });
 
@@ -89,7 +114,7 @@ public sealed class DeckCardsMapperTests
     [Fact]
     public void AnEnchantmentWithNoDescriptionIsNamedAlone()
     {
-        RunCardSnapshot printed = DeckCard(2, _samples.Banner);
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(2, _samples.Banner);
         CardEnchantmentDefinition terse = _samples.Bastion with { Description = string.Empty };
 
         DeckCardTileModel tile = Single(printed with { Loadout = printed.Loadout with { Enchantment = terse } });
@@ -100,7 +125,7 @@ public sealed class DeckCardsMapperTests
     [Fact]
     public void AnEnchantmentWithNoNameIsNotShown()
     {
-        RunCardSnapshot printed = DeckCard(2, _samples.Banner);
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(2, _samples.Banner);
         CardEnchantmentDefinition nameless = _samples.Bastion with { Name = string.Empty };
 
         Assert.Null(Single(printed with { Loadout = printed.Loadout with { Enchantment = nameless } }).Enchantment);
@@ -109,7 +134,7 @@ public sealed class DeckCardsMapperTests
     [Fact]
     public void ACardThatCanCarryGearShowsItsSlotsAndWhatItCarries()
     {
-        DeckCardTileModel tile = Single(Carrying(DeckCard(2, _samples.Banner), _samples.Fang.Id));
+        DeckCardTileModel tile = Single(Carrying(_samples.Catalog.DeckCard(2, _samples.Banner), _samples.Fang.Id));
 
         CardGearModel gear = Assert.IsType<CardGearModel>(tile.Gear);
         Assert.Equal((2, "GEAR SLOTS  1/2"), (gear.RunCardId, gear.Header));
@@ -121,7 +146,10 @@ public sealed class DeckCardsMapperTests
     public void WhileAModuleIsArmedACardWithAFreeSlotIsOfferedIt()
     {
         RunSnapshot run = _samples.Run(Inventory(
-            [Carrying(DeckCard(1, _samples.Unit), _samples.Fang.Id), Carrying(DeckCard(2, _samples.Banner), _samples.Fang.Id, _samples.Injector.Id)],
+            [
+                Carrying(_samples.Catalog.DeckCard(1, _samples.Unit), _samples.Fang.Id),
+                Carrying(_samples.Catalog.DeckCard(2, _samples.Banner), _samples.Fang.Id, _samples.Injector.Id)
+            ],
             [_samples.Injector.Id],
             []));
         DeckViewerState state = Shown(_samples.Source(run));

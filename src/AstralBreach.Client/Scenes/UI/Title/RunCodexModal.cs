@@ -59,7 +59,7 @@ internal sealed class RunCodexModal
     {
         ArgumentNullException.ThrowIfNull(codex);
         _kpis.Show(codex.Kpis);
-        ShowHistoryHeading(codex.HistoryHeading);
+        _historyHeading.Text = codex.HistoryHeading;
         NodeChildren.Clear(_runs);
         if (codex.Runs.Count == 0)
         {
@@ -71,20 +71,6 @@ internal sealed class RunCodexModal
         {
             _runs.AddChild(CodexRunRow.Create(run));
         }
-    }
-
-    // The heading gets its first text while the codex is hidden, and a hidden label keeps the size it had until the
-    // codex next lays it out: an empty label's, here. So when the text changes, the heading takes its new text's size
-    // at once, as a label built with its text does.
-    private void ShowHistoryHeading(string heading)
-    {
-        if (_historyHeading.Text == heading)
-        {
-            return;
-        }
-
-        _historyHeading.Text = heading;
-        _historyHeading.ResetSize();
     }
 
     private static void AddEmptyArchive(VBoxContainer runs)

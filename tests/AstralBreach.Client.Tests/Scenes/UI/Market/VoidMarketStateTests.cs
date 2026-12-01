@@ -1,5 +1,4 @@
 using AstralBreach.Client.Scenes.UI.Market;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
@@ -73,6 +72,8 @@ public sealed class VoidMarketStateTests
         Assert.False(_state.PickerOpen);
     }
 
-    private VoidMarketModel Market(bool purgeUsed) =>
-        VoidMarketMapper.Map(Inventory(80, [DeckCard(1, _samples.Banner)], []), EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Used = purgeUsed } }, _samples.Catalog);
+    private VoidMarketModel Market(bool purgeUsed) => VoidMarketMapper.Map(
+        Inventory(80, [_samples.Catalog.DeckCard(1, _samples.Banner)], []),
+        EmptyShop with { CardRemoval = EmptyShop.CardRemoval with { Used = purgeUsed } },
+        _samples.Catalog);
 }
