@@ -7,7 +7,6 @@ Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.C
 Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 35
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1104
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
-FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 956
 FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 539
 FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 794
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
@@ -19,9 +18,6 @@ MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.CollectNonOverlappingSpans(2) | 49
 MethodLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.ToClickableBbCode(2) | 42
 MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | SectorModifierInfo.For(1) | 51
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildToastBanner(1) | 51
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildTopHudBar(1) | 150
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.PopulateRelicStrip(1) | 44
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 231
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 67
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCard(2) | 137
