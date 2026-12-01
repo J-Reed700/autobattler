@@ -2,6 +2,7 @@ using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -32,14 +33,7 @@ internal static class ArmoryRelayMapper
     public static ArmoryGearModel Gear(ItemDefId offered, ItemDefinition item)
     {
         ArgumentNullException.ThrowIfNull(item);
-        string stats = ItemStatSummaryText.For(item);
-        return new ArmoryGearModel(
-            offered,
-            item.Rarity,
-            item.Name,
-            BadgeText.For(item.Rarity),
-            stats.Length == 0 ? null : stats,
-            item.Description);
+        return new ArmoryGearModel(offered, GearCardHeadingMapper.For(item), item.Description);
     }
 
     /// <summary>The tile of the schematic <paramref name="offer"/> offers.</summary>

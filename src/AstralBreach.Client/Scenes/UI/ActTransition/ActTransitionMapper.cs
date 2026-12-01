@@ -1,0 +1,112 @@
+using System.Globalization;
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Client.Scenes.UI.ActTransition;
+
+/// <summary>
+/// Turns the run's pending act transition into what the act transition shows: the chapter header for the act completed
+/// and the act ahead, the sanctum vault's boss relics, the boss's cosmetic drop, and the run's readiness for the next act.
+/// </summary>
+internal static class ActTransitionMapper
+{
+    /// <summary>The most boss relics the sanctum vault shows.</summary>
+    public const int MaxDossiers = 3;
+
+    /// <summary>What the act transition shows of <paramref name="run"/>.</summary>
+    /// <exception cref="InvalidOperationException">The run has no pending act transition.</exception>
+    public static ActTransitionModel Map(RunSnapshot run, IContentCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        ArgumentNullException.ThrowIfNull(catalog);
+        ActTransitionSnapshot transition = run.PhaseState.PendingActTransition ?? throw new InvalidOperationException(
+            $"The act transition screen needs a pending act transition, but the run is in {run.Phase}.");
+
+        return new ActTransitionModel(
+            StarChartTheme.GetActBackdropKey(transition.NextActNumber),
+            Header(transition, run.Progress.TotalActs),
+            Vault(transition, catalog),
+            transition.CosmeticReward,
+            run.Commander.Definition.Id,
+            Readiness(run, transition.Awards));
+    }
+
+    /// <summary>The chapter header for <paramref name="transition"/> in a run of <paramref name="totalActs"/> acts.</summary>
+    public static TransitionHeaderModel Header(ActTransitionSnapshot transition, int totalActs)
+    {
+        ArgumentNullException.ThrowIfNull(transition);
+        int nextAct = transition.NextActNumber;
+        return new TransitionHeaderModel(
+            $"ACT {RomanActNumber.For(transition.CompletedActNumber)} COMPLETE  ·  SECTOR BREACHED",
+            StarChartTheme.GetActTitle(nextAct),
+            string.Create(CultureInfo.InvariantCulture, $"Act {nextAct} of {totalActs} — {StarChartTheme.GetActSubtitle(nextAct)}. ") +
+            "Systems repaired and tactical manifest synchronized for descent.");
+    }
+
+    /// <summary>The sanctum vault of <paramref name="transition"/>.</summary>
+    public static TransitionVaultModel Vault(ActTransitionSnapshot transition, IContentCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(transition);
+        ArgumentNullException.ThrowIfNull(catalog);
+        bool anyClaimed = transition.ClaimedRelicId.HasValue;
+        bool depleted = transition.RelicChoices.Count == 0;
+        string status = depleted
+            ? "SANCTUM ARMORY  ·  VAULT DEPLETED"
+            : anyClaimed
+                ? "SANCTUM ARMORY  ·  BOSS RELIC ACQUIRED"
+                : "SANCTUM ARMORY  ·  SELECT ONE BOSS RELIC";
+
+        var dossiers = new List<RelicDossierModel>();
+        foreach (RelicDefId relicId in transition.RelicChoices.Take(MaxDossiers))
+        {
+            if (!catalog.Relics.TryGetValue(relicId, out RelicDefinition? relic))
+            {
+                continue;
+            }
+
+            dossiers.Add(Dossier(relic, transition.ClaimedRelicId));
+        }
+
+        return new TransitionVaultModel(status, anyClaimed ? TransitionTone.HpGreen : TransitionTone.TextSecondary, depleted, dossiers);
+    }
+
+    /// <summary>The dossier of <paramref name="relic"/> in a vault whose claimed relic is <paramref name="claimedRelicId"/>, if any.</summary>
+    public static RelicDossierModel Dossier(RelicDefinition relic, RelicDefId? claimedRelicId)
+    {
+        ArgumentNullException.ThrowIfNull(relic);
+        RelicDossierState state = claimedRelicId is not RelicDefId claimed
+            ? RelicDossierState.Offered
+            : claimed == relic.Id ? RelicDossierState.Claimed : RelicDossierState.Unavailable;
+        return new RelicDossierModel(
+            relic.Id,
+            BadgeText.For(relic.Rarity) + " RELIC",
+            relic.Name,
+            relic.Description,
+            CardArtResolver.ResolveRelicKey(relic.Name, relic.Description),
+            state);
+    }
+
+    /// <summary>The run's readiness for the next act, after the transition's <paramref name="awards"/>.</summary>
+    public static TransitionReadinessModel Readiness(RunSnapshot run, ActTransitionAwardsSnapshot awards)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        ArgumentNullException.ThrowIfNull(awards);
+        RunCommanderSnapshot commander = run.Commander;
+        string hull = HullReadoutText.For(commander.CurrentHp, commander.MaxHp);
+        int salvage = run.Inventory.Salvage;
+        int depth = run.Settings.BreachDepth;
+        return new TransitionReadinessModel(
+            awards.MaxHpBonus > 0
+                ? string.Create(CultureInfo.InvariantCulture, $"{hull}  (+{awards.HpRestored} HP, +{awards.MaxHpBonus} MAX)")
+                : string.Create(CultureInfo.InvariantCulture, $"{hull}  (+{awards.HpRestored} REPAIRED)"),
+            HullColor.IsLow(commander.CurrentHp, commander.MaxHp) ? TransitionTone.EnemyAccent : TransitionTone.HpGreen,
+            awards.SalvageAwarded > 0
+                ? string.Create(CultureInfo.InvariantCulture, $"{salvage}  (+{awards.SalvageAwarded})")
+                : salvage.ToString(CultureInfo.InvariantCulture),
+            string.Create(CultureInfo.InvariantCulture, $"{run.Inventory.Deck.Count} CARDS"),
+            string.Create(CultureInfo.InvariantCulture, $"D{depth} · {BreachDepthModifiers.ForDepth(depth).Title.ToUpperInvariant()}"));
+    }
+}

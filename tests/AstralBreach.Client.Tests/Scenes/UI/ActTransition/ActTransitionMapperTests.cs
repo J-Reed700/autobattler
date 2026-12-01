@@ -1,0 +1,138 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI;
+using AstralBreach.Client.Scenes.UI.ActTransition;
+using AstralBreach.Client.Tests.Scenes.UI.Armory;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.ActTransition;
+
+public sealed class ActTransitionMapperTests
+{
+    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+
+    private static ActTransitionAwardsSnapshot Repaired => new(SalvageAwarded: 25, HpRestored: 10, MaxHpBonus: 0);
+
+    private static IReadOnlyList<RelicDefId> FourRelics =>
+        [new("nanite_hive"), new("astral_reactor"), new("astral_crown"), new("void_reaper")];
+
+    [Fact]
+    public void WithoutAPendingTransitionThereIsNothingToShow()
+    {
+        Assert.Throws<InvalidOperationException>(() => ActTransitionMapper.Map(_samples.Run(Inventory([]), armory: null), _samples.Catalog));
+    }
+
+    [Fact]
+    public void ARunWithAPendingTransitionShowsTheNextActsBackdropAndTheBossTrophy()
+    {
+        var trophy = new CosmeticDefId("cos_frame_chrono_jade");
+        RunSnapshot run = AtTransition(Transition([], claimed: null) with { CosmeticReward = trophy });
+
+        ActTransitionModel model = ActTransitionMapper.Map(run, _samples.Catalog);
+
+        Assert.Equal(StarChartTheme.GetActBackdropKey(2), model.BackdropKey);
+        Assert.Equal(trophy, model.Trophy);
+        Assert.Equal(_samples.Commander.Id, model.CommanderId);
+    }
+
+    [Fact]
+    public void TheHeaderNamesTheActCompletedAndTheActAhead()
+    {
+        TransitionHeaderModel header = ActTransitionMapper.Header(Transition([], claimed: null), totalActs: 3);
+
+        Assert.Equal("ACT I COMPLETE  ·  SECTOR BREACHED", header.Eyebrow);
+        Assert.Equal(StarChartTheme.GetActTitle(2), header.Title);
+        Assert.Equal(
+            $"Act 2 of 3 — {StarChartTheme.GetActSubtitle(2)}. Systems repaired and tactical manifest synchronized for descent.",
+            header.Subtitle);
+    }
+
+    [Fact]
+    public void AnUnclaimedVaultOffersItsFirstThreeRelics()
+    {
+        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(FourRelics, claimed: null), _samples.Catalog);
+
+        Assert.Equal("SANCTUM ARMORY  ·  SELECT ONE BOSS RELIC", vault.Status);
+        Assert.Equal(TransitionTone.TextSecondary, vault.StatusTone);
+        Assert.False(vault.Depleted);
+        Assert.Equal(FourRelics.Take(ActTransitionMapper.MaxDossiers), vault.Dossiers.Select(dossier => dossier.Id));
+        Assert.All(vault.Dossiers, dossier => Assert.Equal(RelicDossierState.Offered, dossier.State));
+    }
+
+    [Fact]
+    public void OnceARelicIsClaimedTheOthersAreUnavailable()
+    {
+        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(FourRelics, claimed: FourRelics[1]), _samples.Catalog);
+
+        Assert.Equal("SANCTUM ARMORY  ·  BOSS RELIC ACQUIRED", vault.Status);
+        Assert.Equal(TransitionTone.HpGreen, vault.StatusTone);
+        Assert.Equal(
+            [RelicDossierState.Unavailable, RelicDossierState.Claimed, RelicDossierState.Unavailable],
+            vault.Dossiers.Select(dossier => dossier.State));
+    }
+
+    [Fact]
+    public void AVaultWithNoRelicsIsDepleted()
+    {
+        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition([], claimed: null), _samples.Catalog);
+
+        Assert.Equal("SANCTUM ARMORY  ·  VAULT DEPLETED", vault.Status);
+        Assert.True(vault.Depleted);
+        Assert.Empty(vault.Dossiers);
+    }
+
+    [Fact]
+    public void ADossierShowsItsRelicUnderItsRarity()
+    {
+        RelicDefinition hive = _samples.Catalog.GetRelic(new RelicDefId("nanite_hive"));
+
+        RelicDossierModel dossier = ActTransitionMapper.Dossier(hive, claimedRelicId: null);
+
+        Assert.Equal(
+            new RelicDossierModel(hive.Id, "BOSS RELIC", hive.Name, hive.Description, CardArtResolver.ResolveRelicKey(hive.Name, hive.Description), RelicDossierState.Offered),
+            dossier);
+    }
+
+    [Fact]
+    public void ReadinessShowsTheHullTheSalvageTheDeckAndTheDepth()
+    {
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]), armory: null), Repaired);
+
+        Assert.Equal("60/75  (+10 REPAIRED)", readiness.Hull);
+        Assert.Equal(TransitionTone.HpGreen, readiness.HullTone);
+        Assert.Equal("120  (+25)", readiness.Salvage);
+        Assert.Equal("1 CARDS", readiness.Deck);
+        Assert.Equal($"D0 · {BreachDepthModifiers.ForDepth(0).Title.ToUpperInvariant()}", readiness.Depth);
+    }
+
+    [Fact]
+    public void AMaxHullBonusIsNamedAndNoSalvageAwardIsLeftOut()
+    {
+        var awards = new ActTransitionAwardsSnapshot(SalvageAwarded: 0, HpRestored: 10, MaxHpBonus: 5);
+
+        TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards);
+
+        Assert.Equal("60/75  (+10 HP, +5 MAX)", readiness.Hull);
+        Assert.Equal("120", readiness.Salvage);
+    }
+
+    [Fact]
+    public void ALowHullIsShownInTheEnemyRed()
+    {
+        RunSnapshot run = _samples.Run(Inventory([]), armory: null);
+        RunSnapshot low = run with { Commander = run.Commander with { CurrentHp = 26 } };
+
+        Assert.Equal(TransitionTone.EnemyAccent, ActTransitionMapper.Readiness(low, Repaired).HullTone);
+    }
+
+    private static ActTransitionSnapshot Transition(IReadOnlyList<RelicDefId> relics, RelicDefId? claimed) =>
+        new(CompletedActNumber: 1, NextActNumber: 2, Repaired, relics, claimed, CosmeticReward: null);
+
+    private RunSnapshot AtTransition(ActTransitionSnapshot transition)
+    {
+        RunSnapshot run = _samples.Run(Inventory([]), armory: null);
+        return run with { Phase = RunPhase.ActTransition, PhaseState = run.PhaseState with { PendingActTransition = transition } };
+    }
+}
