@@ -57,8 +57,10 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
   published-language types and BCL types. Sessions never expose `RunAggregate`, `BattleAggregate`,
   mode controllers, grids, RNGs or event buses.
 - **Ports** (`AstralBreach.Application.Ports`) are the exception: they may carry Domain types (for example
-  `IRunRepository` persists `RunMemento` and `ActMap`), because only Infrastructure implements them and only
-  a composition root wires them. The Client never calls a port's members itself.
+  `IRunRepository` persists `RunMemento` and `ActMap`), because only Infrastructure implements them in the
+  game and only a composition root wires them. A tool or a test may also implement one as its own double or
+  decorator (the balance runner's dud-card catalog, a test's stub). The Client implements no port and calls
+  no port's members except `IContentCatalog`'s.
 
 ### 1.2 Domain modules
 
