@@ -31,19 +31,19 @@ public sealed class EliteRewardTests
     public void AWonEliteOffersThreeCardsAndARelicTheRunDoesNotHold()
     {
         Assert.NotNull(_run.PendingReward);
-        Assert.Equal(3, _run.PendingReward.CardChoices.Count);
-        Assert.NotNull(_run.PendingReward.RelicReward);
-        Assert.DoesNotContain(_run.PendingReward.RelicReward.Value, _run.Relics);
+        Assert.Equal(3, _run.PendingReward.CardDraft.Choices.Count);
+        Assert.NotNull(_run.PendingReward.MajorSpoils.Relic);
+        Assert.DoesNotContain(_run.PendingReward.MajorSpoils.Relic.Value, _run.Relics);
     }
 
     [Fact]
     public void TheOfferedRelicIsClaimedIntoTheRunsRelics()
     {
-        RelicDefId offeredRelic = _run.PendingReward!.RelicReward!.Value;
+        RelicDefId offeredRelic = _run.PendingReward!.MajorSpoils.Relic!.Value;
 
         Assert.Equal(RunOperationError.None, _run.ClaimRewardRelic());
         Assert.Contains(offeredRelic, _run.Relics);
-        Assert.True(_run.PendingReward.RelicClaimed);
+        Assert.True(_run.PendingReward.MajorSpoils.RelicClaimed);
     }
 
     [Fact]
@@ -67,7 +67,7 @@ public sealed class EliteRewardTests
     {
         Assert.Equal(RunOperationError.None, _run.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunOperationError.None, _run.CompleteBattle(BattleOutcome.Victory, 85, NoCosmetics));
-        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardChoices[0]));
+        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardDraft.Choices[0]));
         Assert.Equal(RunOperationError.None, _run.FinishRewardAndReturnToMap());
     }
 }

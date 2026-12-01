@@ -49,6 +49,7 @@ public sealed class RunAggregate
     public string? LastEventSummary => _state.Position.LastEventSummary;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
+    public CosmeticDefId? CosmeticDrop => _state.Position.CosmeticDrop;
     public int BattlesWon => _state.Progress.BattlesWon;
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
@@ -119,8 +120,6 @@ public sealed class RunAggregate
     public RunOperationError ClaimRewardRelic() => Apply(RewardClaims.ClaimRelic(_state));
 
     public RunOperationError ClaimRewardItem() => Apply(RewardClaims.ClaimItem(_state));
-
-    public RunOperationError ClaimRewardCosmetic() => Apply(RewardClaims.ClaimCosmetic(_state));
 
     public RunOperationError FinishRewardAndReturnToMap() => Apply(RewardClaims.Finish(_state));
 

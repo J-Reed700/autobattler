@@ -50,7 +50,7 @@ internal static class RunCardKindRules
 
         IEnumerable<(string Holder, CardDefId Card)> offered =
         [
-            .. (memento.PendingReward?.CardChoices ?? []).Select(static card => ("reward card choice", card)),
+            .. (memento.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
             .. (memento.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card))
         ];
         foreach ((string holder, CardDefId cardId) in offered)

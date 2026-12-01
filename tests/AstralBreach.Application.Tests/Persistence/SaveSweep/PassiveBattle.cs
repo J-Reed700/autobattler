@@ -13,8 +13,9 @@ internal static class PassiveBattle
     private const int MaxBlitzTicks = BattlePacing.TicksPerSecond * 300;
     private const int TacticalAdvanceTicks = BattlePacing.StandardPulseDurationTicks * 10;
 
+    /// <summary>Loses the battle and completes it as the game completes it for the player.</summary>
     /// <exception cref="InvalidOperationException">The battle wasn't lost.</exception>
-    public static string Lose(RunSession session, IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
+    public static string Lose(RunSession session, MetaProgression meta)
     {
         ArgumentNullException.ThrowIfNull(session);
         BattleSession battle = session.ActiveBattle
@@ -34,7 +35,7 @@ internal static class PassiveBattle
             throw new InvalidOperationException($"A battle fought without playing a card ended {outcome}, not in defeat.");
         }
 
-        return RunPolicy.Do(session.CompleteActiveBattle(ownedCosmeticIds), "lose battle");
+        return RunPolicy.Do(BattleCompleter.CompleteActiveBattle(session, meta), "lose battle");
     }
 
     private static void WaitOutTactical(BattleSession battle)

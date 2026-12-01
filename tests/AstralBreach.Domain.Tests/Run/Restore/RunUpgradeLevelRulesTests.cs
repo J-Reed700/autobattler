@@ -15,7 +15,7 @@ public sealed class RunUpgradeLevelRulesTests
         ("deck card", $"deck card {RunCardEntry.FirstRunCardId}", static level => RestoreFixture.StartedWithFirstCard(card => card with { UpgradeLevel = level })),
         ("reward card choice", "reward card choice 1", static level => RestoreFixture.AtReward(reward => reward with
         {
-            CardUpgradeLevels = [reward.CardUpgradeLevels[0], level, .. reward.CardUpgradeLevels.Skip(2)]
+            CardDraft = reward.CardDraft with { UpgradeLevels = [reward.CardDraft.UpgradeLevels[0], level, .. reward.CardDraft.UpgradeLevels.Skip(2)] }
         })),
         ("Void Market card offer", "Void Market card offer 0", static level => RestoreFixture.AtShop(shop => shop with
         {

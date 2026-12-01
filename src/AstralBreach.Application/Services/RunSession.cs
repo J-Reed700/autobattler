@@ -36,6 +36,12 @@ public sealed class RunSession
     public BattleSession? ActiveBattle { get; private set; }
     public IContentCatalog Catalog { get; }
 
+    /// <summary>
+    /// The cosmetic the battle just won dropped, in whichever room it led to: an elite's trophy on the reward, a boss's on
+    /// the act transition, the final boss's on the victory. Null after a loss or a fight that dropped none.
+    /// </summary>
+    internal CosmeticDefId? CosmeticDrop => Run.CosmeticDrop;
+
     /// <summary>Starts a run under an ID no other run has, a replay of the same seed and commander included.</summary>
     public static RunSession StartNewRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
         StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()), Guid.NewGuid());
@@ -126,9 +132,13 @@ public sealed class RunSession
         return result;
     }
 
-    /// <summary>Settles the finished battle into the run and rolls its spoils.</summary>
+    /// <summary>
+    /// Settles the finished battle into the run and rolls its spoils. The game completes a battle through
+    /// <see cref="BattleCompleter"/>, which also collects the fight's cosmetic drop; tests that play a run without a
+    /// meta profile complete it here.
+    /// </summary>
     /// <param name="ownedCosmeticIds">The cosmetics the player already owns; the spoils never drop one of them.</param>
-    public RunOperationResult CompleteActiveBattle(IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
+    internal RunOperationResult CompleteActiveBattle(IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {
         if (ActiveBattle is null)
         {
@@ -160,9 +170,6 @@ public sealed class RunSession
 
     public RunOperationResult ClaimRewardItem() =>
         ExecuteAndPersist(Run.ClaimRewardItem);
-
-    public RunOperationResult ClaimRewardCosmetic() =>
-        ExecuteAndPersist(Run.ClaimRewardCosmetic);
 
     public RunOperationResult FinishReward() =>
         ExecuteAndPersist(Run.FinishRewardAndReturnToMap);
