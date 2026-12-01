@@ -34,9 +34,6 @@ internal static class ShrineSnapshots
         Commander = shrine.Commander with { CurrentHp = (int)(shrine.Commander.MaxHp * LowHullShare) }
     };
 
-    /// <summary>The shrine screen's snapshot with no event in it.</summary>
-    public static RunSnapshot NoEvent(RunSnapshot shrine) => shrine with { PhaseState = shrine.PhaseState with { ActiveEvent = null } };
-
     private static AnomalyEventDefinition Event(RunSnapshot shrine) =>
         shrine.PhaseState.ActiveEvent ?? throw new InvalidOperationException("The snapshot has no event to change.");
 }

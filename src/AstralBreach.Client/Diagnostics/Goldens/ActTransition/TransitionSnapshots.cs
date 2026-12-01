@@ -1,5 +1,4 @@
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.ActTransition;
 
@@ -42,10 +41,6 @@ internal static class TransitionSnapshots
     /// <summary>The commander's hull at exactly the share of a round hull that turns the readiness strip's hull red.</summary>
     public static RunSnapshot HullAtRedLine(RunSnapshot transition) =>
         transition with { Commander = transition.Commander with { CurrentHp = RedLineHp, MaxHp = RoundHull } };
-
-    /// <summary>The boss's relics with <paramref name="relic"/> offered ahead of them.</summary>
-    public static RunSnapshot OfferingFirst(RunSnapshot transition, RelicDefId relic) =>
-        With(transition, Pending(transition) with { RelicChoices = [relic, .. Pending(transition).RelicChoices] });
 
     /// <summary>The transition with no relic on offer.</summary>
     public static RunSnapshot NoRelics(RunSnapshot transition) => With(transition, Pending(transition) with { RelicChoices = [] });

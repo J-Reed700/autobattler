@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Vault;
 /// The vault golden's script. The screen is first seen as GameApp adds it, built and hidden. Each visit then enters
 /// the vault afresh from the run's save on arriving there and takes one of its three spoils, which closes the vault:
 /// the gear, the relic, the cache by its button and by the smoke test's hook. The last visit shows the states the
-/// seeded run can't reach quickly: a column left unavailable, a deck with nothing to upgrade, and no vault at all.
+/// seeded run can't reach quickly: a column left unavailable and a deck with nothing to upgrade.
 /// </summary>
 internal sealed class VaultScenario
 {
@@ -58,11 +58,7 @@ internal sealed class VaultScenario
         () => _steps.Show(VaultSnapshots.NoGear(Snapshot()), "made: the vault's gear gone, its column unavailable"),
         () => _pointer.Click(Button(Unavailable, 0), "the gear column's disabled button, which does nothing"),
         () => _steps.Show(VaultSnapshots.NoRelic(Snapshot()), "made: the vault's relic gone, its column unavailable"),
-        () => _steps.Show(VaultSnapshots.NothingToUpgrade(Snapshot()), "made: every deck card upgraded, so the cache offers Salvage alone"),
-        () => _steps.Show(VaultSnapshots.NoVault(Snapshot()), "made: no vault in the snapshot, every column unavailable"),
-        () => _steps.Show(
-            VaultSnapshots.NoVault(VaultSnapshots.NothingToUpgrade(Snapshot())),
-            "made: no vault and nothing to upgrade, so the sealed cache reads Salvage alone"));
+        () => _steps.Show(VaultSnapshots.NothingToUpgrade(Snapshot()), "made: every deck card upgraded, so the cache offers Salvage alone"));
 
     private RunSnapshot Snapshot() => _stage.Run.GetSnapshot();
 

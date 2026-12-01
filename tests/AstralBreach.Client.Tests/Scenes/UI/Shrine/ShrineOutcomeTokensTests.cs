@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Client.Scenes.UI.Shrine;
 using AstralBreach.Domain.Content;
 
@@ -29,6 +30,25 @@ public sealed class ShrineOutcomeTokensTests
     public void ASalvageCostTheRunCannotPayIsRed()
     {
         Assert.Equal([new("-45 ◈ SALVAGE", ShrineTone.HpRed)], ShrineOutcomeTokens.For(Purchase, affordable: false));
+    }
+
+    [Fact]
+    public void ANegativeChangeIsWrittenWithAnAsciiHyphenInEveryCulture()
+    {
+        var choice = new AnomalyChoiceDefinition("Toll", "Paid.", new AnomalyResourceChange(SalvageDelta: -45, HpDelta: -10, MaxHpDelta: -5));
+        CultureInfo previous = CultureInfo.CurrentCulture;
+        // Swedish writes its minus as U+2212.
+        CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("sv-SE");
+        try
+        {
+            IReadOnlyList<ShrineTokenModel> tokens = ShrineOutcomeTokens.For(choice, affordable: true);
+
+            Assert.Equal(["-10 HP", "-5 MAX HP", "-45 ◈ SALVAGE"], tokens.Select(token => token.Text));
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = previous;
+        }
     }
 
     [Fact]

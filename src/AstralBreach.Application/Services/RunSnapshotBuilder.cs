@@ -15,6 +15,7 @@ internal static class RunSnapshotBuilder
         Progress: new RunProgressSnapshot(
             ActNumber: run.ActNumber,
             TotalActs: RunActs.Total,
+            FloorsCleared: run.FloorsCleared,
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
             LastEventSummary: run.LastEventSummary),

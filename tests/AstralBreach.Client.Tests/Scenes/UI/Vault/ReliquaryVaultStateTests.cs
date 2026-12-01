@@ -24,14 +24,18 @@ public sealed class ReliquaryVaultStateTests
     {
         RunSnapshot first = _samples.Run(Inventory([]), armory: null);
         RunSnapshot latest = _samples.Run(Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]), armory: null);
-        ReliquaryVaultModel shown = ReliquaryVaultMapper.Map(new VaultCacheSnapshot(null, null, SalvageOffer: 60), latest.Inventory.Deck, _samples.Catalog);
+        ReliquaryVaultModel shown = CacheAlone(60, latest.Inventory.Deck);
         var state = new ReliquaryVaultState();
 
-        state.Refresh(first, ReliquaryVaultMapper.Map(vault: null, first.Inventory.Deck, _samples.Catalog));
+        state.Refresh(first, CacheAlone(40, first.Inventory.Deck));
         state.Refresh(latest, shown);
 
         Assert.True(state.Refreshed);
         Assert.Same(latest, state.Run);
         Assert.Same(shown, state.Shown);
     }
+
+    // A vault offering only its cache, of salvage Salvage, to a run holding deck.
+    private static ReliquaryVaultModel CacheAlone(int salvage, IReadOnlyList<RunCardSnapshot> deck) =>
+        new(Gear: null, Relic: null, ReliquaryVaultMapper.Cache(salvage, deck));
 }

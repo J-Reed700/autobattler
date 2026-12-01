@@ -34,7 +34,7 @@ public sealed partial class ReliquaryVaultView : Control
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
 
-        _state.Refresh(snapshot, ReliquaryVaultMapper.Map(snapshot.PhaseState.ActiveVault, snapshot.Inventory.Deck, catalog));
+        _state.Refresh(snapshot, ReliquaryVaultMapper.Map(snapshot, catalog));
         EnsureSceneBuilt();
         Live.Show();
     }

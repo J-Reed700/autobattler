@@ -17,7 +17,7 @@ public sealed class AnomalyShrineStateTests
     public void TheLatestRefreshIsShown()
     {
         var readout = new ShrineReadoutModel("60/75", 60, 75, "120 ◈");
-        var latest = new AnomalyShrineModel(readout, "Dormant Shrine", "Gone.", []);
+        var latest = new AnomalyShrineModel(readout, "Latest", "Latest.", []);
         var state = new AnomalyShrineState();
 
         state.Refresh(new AnomalyShrineModel(readout, "First", "First.", []));

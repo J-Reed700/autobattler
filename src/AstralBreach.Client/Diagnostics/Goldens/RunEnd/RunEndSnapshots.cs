@@ -12,8 +12,18 @@ internal static class RunEndSnapshots
     // Half the hull: what the commander carries out of the made win.
     private const int HalfHullDivisor = 2;
 
-    /// <summary>The run ended in act <paramref name="act"/>.</summary>
-    public static RunSnapshot InAct(RunSnapshot finished, int act) => finished with { Progress = finished.Progress with { ActNumber = act } };
+    /// <summary>
+    /// The run ended in act <paramref name="act"/>, at the same place in it: a whole act's floors more cleared for each act
+    /// later, or fewer for each act earlier.
+    /// </summary>
+    public static RunSnapshot InAct(RunSnapshot finished, int act) => finished with
+    {
+        Progress = finished.Progress with
+        {
+            ActNumber = act,
+            FloorsCleared = finished.Progress.FloorsCleared + ((act - finished.Progress.ActNumber) * finished.Map.TotalFloors),
+        },
+    };
 
     /// <summary>The run ended holding no relic.</summary>
     public static RunSnapshot NoRelics(RunSnapshot finished) => finished with { Inventory = finished.Inventory with { Relics = [] } };
@@ -31,14 +41,18 @@ internal static class RunEndSnapshots
         finished with { Settings = finished.Settings with { BreachDepth = depth } };
 
     /// <summary>
-    /// The lost run won instead: the last act cleared with half the hull left, and <paramref name="trophy"/>, if any,
-    /// awarded for it.
+    /// The lost run won instead: every floor of every act cleared, the last with half the hull left, and
+    /// <paramref name="trophy"/>, if any, awarded for it.
     /// </summary>
     public static RunSnapshot Won(RunSnapshot lost, CosmeticDefId? trophy) => lost with
     {
         Phase = RunPhase.Victory,
         Commander = lost.Commander with { CurrentHp = lost.Commander.MaxHp / HalfHullDivisor },
-        Progress = lost.Progress with { ActNumber = lost.Progress.TotalActs },
+        Progress = lost.Progress with
+        {
+            ActNumber = lost.Progress.TotalActs,
+            FloorsCleared = lost.Progress.TotalActs * lost.Map.TotalFloors,
+        },
         PhaseState = lost.PhaseState with { VictoryCosmeticReward = trophy },
     };
 }

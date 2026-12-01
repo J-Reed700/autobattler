@@ -14,9 +14,6 @@ internal static class VaultSnapshots
     /// <summary>The vault with no relic on offer.</summary>
     public static RunSnapshot NoRelic(RunSnapshot vault) => WithVault(vault, Vault(vault) with { OfferedRelicId = null });
 
-    /// <summary>The vault screen's snapshot with no vault in it.</summary>
-    public static RunSnapshot NoVault(RunSnapshot vault) => WithVault(vault, null);
-
     /// <summary>The run's deck with every card upgraded as far as it goes, so none can take an upgrade.</summary>
     public static RunSnapshot NothingToUpgrade(RunSnapshot vault) => vault with
     {
@@ -26,7 +23,7 @@ internal static class VaultSnapshots
         }
     };
 
-    private static RunSnapshot WithVault(RunSnapshot vault, VaultCacheSnapshot? cache) =>
+    private static RunSnapshot WithVault(RunSnapshot vault, VaultCacheSnapshot cache) =>
         vault with { PhaseState = vault.PhaseState with { ActiveVault = cache } };
 
     private static VaultCacheSnapshot Vault(RunSnapshot vault) =>

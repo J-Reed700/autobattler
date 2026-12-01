@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Scenes.UI.Shrine;
@@ -35,9 +36,8 @@ internal static class ShrineOutcomeTokens
 
         if (resources.SalvageDelta != 0)
         {
-            string sign = resources.SalvageDelta > 0 ? "+" : string.Empty;
             ShrineTone tone = resources.SalvageDelta < 0 && !affordable ? ShrineTone.HpRed : ShrineTone.AccentBrass;
-            tokens.Add(new ShrineTokenModel($"{sign}{resources.SalvageDelta} ◈ SALVAGE", tone));
+            tokens.Add(new ShrineTokenModel(Signed(resources.SalvageDelta) + " ◈ SALVAGE", tone));
         }
     }
 
@@ -69,8 +69,10 @@ internal static class ShrineOutcomeTokens
         }
     }
 
-    // A hull change with its sign, e.g. "+8" or "-5".
-    private static string Signed(int delta) => $"{(delta > 0 ? "+" : string.Empty)}{delta}";
+    // A change with its sign, e.g. "+8" or "-5". The invariant culture keeps the minus an ASCII hyphen: some cultures
+    // write U+2212, which would sit beside the hyphens the rest of the screen's text uses.
+    private static string Signed(int delta) =>
+        string.Create(CultureInfo.InvariantCulture, $"{(delta > 0 ? "+" : string.Empty)}{delta}");
 
     private static ShrineTone HealthTone(int delta) => delta > 0 ? ShrineTone.HpGreen : ShrineTone.HpRed;
 }
