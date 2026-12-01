@@ -25,9 +25,9 @@ public sealed class ActTransitionTests
         Assert.NotNull(transition1);
         Assert.Equal(1, transition1!.CompletedActNumber);
         Assert.Equal(2, transition1.NextActNumber);
-        Assert.Equal(BattleSalvage.BossReward, transition1.SalvageAwarded);
-        Assert.Equal(55, transition1.HpRestored);
-        Assert.Equal(10, transition1.MaxHpBonus);
+        Assert.Equal(BattleSalvage.BossReward, transition1.Awards.SalvageAwarded);
+        Assert.Equal(55, transition1.Awards.HpRestored);
+        Assert.Equal(10, transition1.Awards.MaxHpBonus);
     }
 
     [Fact]

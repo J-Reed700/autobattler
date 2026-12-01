@@ -12,13 +12,10 @@ internal static class MapAssembler
 
     private static MapNode ToMapNode(MapDraftNode node) => new(
         node.Id,
-        node.Floor,
-        node.Lane,
+        new MapNodePlacement(node.Floor, node.Lane, node.JitterX, node.JitterY),
         node.AssignedType,
         node.EncounterId,
         node.EventId,
         node.Children.OrderBy(static child => child.Lane).Select(static child => child.Id).ToArray(),
-        node.Modifier,
-        node.JitterX,
-        node.JitterY);
+        node.Modifier);
 }

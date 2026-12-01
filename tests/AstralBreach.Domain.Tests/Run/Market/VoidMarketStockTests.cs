@@ -18,8 +18,10 @@ public sealed class VoidMarketStockTests
         List<CardDefinition> richPool =
         [
             .. VanguardWorld.CardPool(),
-            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_chrono"), FactionTag: "chrono", Rarity: CardRarity.Rare),
-            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "ossuary", Rarity: CardRarity.Heroic)
+            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", FactionTag: "chrono", new CardCost(2),
+                new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_chrono")), Rarity: CardRarity.Rare),
+            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", FactionTag: "ossuary", new CardCost(1),
+                new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Heroic)
         ];
         _richPoolById = richPool.ToDictionary(static c => c.Id);
         TestContent content = TestContent.ForRun(_commander, VanguardWorld.CommanderUnit(VanguardWorld.StartingMaxHp), richPool, VanguardWorld.RelicPool(), _map);
@@ -38,11 +40,11 @@ public sealed class VoidMarketStockTests
     [Fact]
     public void TheFirstFiveSlotsAreCuratedByCardType()
     {
-        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[0].CardDefId].CardType);
-        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[1].CardDefId].CardType);
-        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[2].CardDefId].CardType);
-        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[3].CardDefId].CardType);
-        Assert.True(_richPoolById[_shop.Cards[4].CardDefId].CardType is CardType.Banner or CardType.Augment);
+        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[0].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[1].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[2].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[3].CardDefId].Play.CardType);
+        Assert.True(_richPoolById[_shop.Cards[4].CardDefId].Play.CardType is CardType.Banner or CardType.Augment);
     }
 
     [Fact]

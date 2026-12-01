@@ -40,9 +40,10 @@ internal static class BossVictory
         var transition = new ActTransitionState(
             CompletedActNumber: state.ActNumber,
             NextActNumber: state.ActNumber + 1,
-            SalvageAwarded: salvage,
-            HpRestored: after.CurrentHp - before.CurrentHp,
-            MaxHpBonus: MaxHpBonus,
+            Awards: new ActTransitionAwards(
+                SalvageAwarded: salvage,
+                HpRestored: after.CurrentHp - before.CurrentHp,
+                MaxHpBonus: MaxHpBonus),
             RelicChoices: relicChoices,
             ClaimedRelicId: null,
             CosmeticReward: cosmetic);

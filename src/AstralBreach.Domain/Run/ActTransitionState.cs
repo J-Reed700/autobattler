@@ -2,12 +2,17 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
+/// <summary>The pause between two acts: what finishing the act awarded, and the boss relics on offer.</summary>
+/// <param name="CompletedActNumber">The act just finished.</param>
+/// <param name="NextActNumber">The act the run goes on to.</param>
+/// <param name="Awards">What finishing the act awarded.</param>
+/// <param name="RelicChoices">The boss relics on offer.</param>
+/// <param name="ClaimedRelicId">The relic claimed; null until one is.</param>
+/// <param name="CosmeticReward">The cosmetic the act's boss dropped; null when it dropped none.</param>
 public sealed record ActTransitionState(
     int CompletedActNumber,
     int NextActNumber,
-    int SalvageAwarded,
-    int HpRestored,
-    int MaxHpBonus,
+    ActTransitionAwards Awards,
     IReadOnlyList<RelicDefId> RelicChoices,
     RelicDefId? ClaimedRelicId,
     CosmeticDefId? CosmeticReward);

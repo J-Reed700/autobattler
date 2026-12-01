@@ -42,7 +42,7 @@ public sealed class CommanderOpeningTests : IClassFixture<RealContentFixture>
     {
         CommanderDefinition commander = _content.Catalog.GetCommander(new CommanderDefId(commanderId));
 
-        Assert.Single(StartRun(commanderId).GetSnapshot().Inventory.Relics, r => r.Id == commander.StartingRelicId);
+        Assert.Single(StartRun(commanderId).GetSnapshot().Inventory.Relics, r => r.Id == commander.StartingKit.RelicId);
     }
 
     [Theory]

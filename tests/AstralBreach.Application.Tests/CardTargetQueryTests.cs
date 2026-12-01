@@ -169,9 +169,10 @@ public sealed class CardTargetQueryTests
     {
         SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
         CardDefinition enemyOrder = catalog.Cards[new CardDefId("card_stasis_bolt")];
-        catalog.Put(enemyOrder with { Id = new CardDefId(AnyUnitOrderId), TargetRule = CardTargetRule.AnyUnit });
+        catalog.Put(enemyOrder with { Id = new CardDefId(AnyUnitOrderId), Play = enemyOrder.Play with { TargetRule = CardTargetRule.AnyUnit } });
         UnitDefId enemyUnit = catalog.Encounters[TestHelpers.SkirmishEncounterId].Spawns[0].UnitDefId;
-        catalog.Put(catalog.Cards[BoneDroneId] with { Id = new CardDefId(EnemyUnitCardId), DeployUnitDefId = enemyUnit });
+        CardDefinition boneDrone = catalog.Cards[BoneDroneId];
+        catalog.Put(boneDrone with { Id = new CardDefId(EnemyUnitCardId), Play = boneDrone.Play with { DeployUnitDefId = enemyUnit } });
         return catalog;
     }
 

@@ -26,8 +26,8 @@ internal static class BoardBattle
                 catalog.Units[commander.UnitDefId].BaseStats.MaxHp,
                 MaxHpOverride: null,
                 EquippedItemIds: []),
-            Deck: commander.StarterDeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
-            RelicIds: [commander.StartingRelicId],
+            Deck: commander.StartingKit.DeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
+            RelicIds: [commander.StartingKit.RelicId],
             Mode: BattleModeKind.TacticalClash,
             PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
             Seed: Seed);

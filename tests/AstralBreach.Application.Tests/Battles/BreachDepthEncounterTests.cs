@@ -26,7 +26,7 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
         CommanderDefinition commander = content.Catalog.GetCommander(new CommanderDefId("vaelis"));
         UnitDefinition commanderUnit = content.Catalog.GetUnit(commander.UnitDefId);
         BattleSetupConfig depthZeroSetup = TestHelpers.StandardSetup(
-            _encounter.Id, commander.UnitDefId, commanderUnit.BaseStats.MaxHp, commander.StarterDeckCardIds, seed: 9999UL);
+            _encounter.Id, commander.UnitDefId, commanderUnit.BaseStats.MaxHp, commander.StartingKit.DeckCardIds, seed: 9999UL);
         BattleSetupConfig depthFiveSetup = depthZeroSetup with { Encounter = depthZeroSetup.Encounter with { BreachDepth = 5 } };
 
         _depthZero = content.BattleFactory.CreateBattle(depthZeroSetup).GetSnapshot();
@@ -60,9 +60,9 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
         foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
         {
             UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            if (baseStats.Attack > 0)
+            if (baseStats.Offense.Attack > 0)
             {
-                int expectedAttack = (int)Math.Round(baseStats.Attack * 1.12);
+                int expectedAttack = (int)Math.Round(baseStats.Offense.Attack * 1.12);
                 Assert.Equal(expectedAttack, scaledEnemy.Stats.Attack);
             }
         }

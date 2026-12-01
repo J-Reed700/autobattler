@@ -13,9 +13,6 @@ namespace AstralBreach.Domain.Battle.Spawning;
 /// </summary>
 internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEliteOrBoss)
 {
-    /// <summary>Below this a scaling factor is taken to be exactly 1.</summary>
-    private const double Tolerance = 0.0001;
-
     /// <summary>A sped-up attack still takes at least this many ticks.</summary>
     private const double MinScaledCooldownTicks = 6.0;
 
@@ -31,61 +28,73 @@ internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEl
     };
 
     /// <summary>The shield an enemy enters with: the sector's flat shield and its share of the enemy's Max HP.</summary>
-    public int EnemyStartingShield(Unit enemy) =>
-        ForBattle.EnemyStartingShieldFlat + (int)Math.Round(enemy.Stats.MaxHp * ForBattle.EnemyStartingShieldPercent);
+    public int EnemyStartingShield(Unit enemy) => ForBattle.EnemyStartingShield.For(enemy.Stats.MaxHp);
 
     private UnitStats? PlayerStats(UnitStats stats)
     {
         double multiplier = ForBattle.PlayerOffenseMultiplier;
         return multiplier <= 1.0
             ? null
-            : stats with { Attack = ScaleOffense(stats.Attack, multiplier), Flux = ScaleOffense(stats.Flux, multiplier) };
+            : stats with
+            {
+                Offense = stats.Offense with
+                {
+                    Attack = ScaleOffense(stats.Offense.Attack, multiplier),
+                    Flux = ScaleOffense(stats.Offense.Flux, multiplier)
+                }
+            };
     }
 
     /// <summary>A boss is scaled as one even in an encounter of a lower tier.</summary>
     private UnitStats? EnemyStats(UnitDefinition definition)
     {
-        SectorCombatScaling scaling = sector.ScalingFor(definition.UnitClass == UnitClass.Boss || encounterIsEliteOrBoss);
-        if (!Changes(scaling))
+        bool scaledAsEliteOrBoss = definition.Profile.UnitClass == UnitClass.Boss || encounterIsEliteOrBoss;
+        EnemyStatScaling scaling = sector.ScalingFor(scaledAsEliteOrBoss).EnemyStats;
+        if (!scaling.ChangesStats)
         {
             return null;
         }
 
         UnitStats stats = definition.BaseStats;
+        UnitOffense offense = stats.Offense;
         return stats with
         {
-            MaxHp = Math.Max(1, (int)Math.Round(stats.MaxHp * scaling.EnemyHpMultiplier)),
-            Attack = ScaleOffense(stats.Attack, scaling.EnemyDamageMultiplier),
-            Flux = ScaleOffense(stats.Flux, scaling.EnemyDamageMultiplier),
-            Armor = stats.Armor + scaling.EnemyBonusArmor,
-            Haste = Math.Round(ScaledHaste(stats.Haste + scaling.EnemyBonusHaste, scaling.EliteBossCooldownMultiplier), 3),
+            MaxHp = Math.Max(1, (int)Math.Round(stats.MaxHp * scaling.HpMultiplier)),
+            Offense = offense with
+            {
+                Attack = ScaleOffense(offense.Attack, scaling.DamageMultiplier),
+                Flux = ScaleOffense(offense.Flux, scaling.DamageMultiplier),
+                Haste = ScaledHaste(offense.Haste, scaling)
+            },
+            Armor = stats.Armor + scaling.BonusArmor,
         };
     }
-
-    private static bool Changes(SectorCombatScaling scaling) =>
-        Math.Abs(scaling.EnemyHpMultiplier - 1.0) > Tolerance ||
-        Math.Abs(scaling.EnemyDamageMultiplier - 1.0) > Tolerance ||
-        scaling.EnemyBonusArmor > 0 ||
-        scaling.EnemyBonusHaste > 0.0 ||
-        scaling.EliteBossCooldownMultiplier < 1.0;
 
     /// <summary>An offense stat the unit has is scaled and kept at least 1; one it lacks stays as it is.</summary>
     private static int ScaleOffense(int value, double multiplier) =>
         value > 0 ? Math.Max(1, (int)Math.Round(value * multiplier)) : value;
 
     /// <summary>
-    /// Shortens an elite's or boss's attack cooldown by <paramref name="cooldownMultiplier"/>, to no fewer ticks than
-    /// the floor, and never slows it.
+    /// Adds the act's haste to the unit's, then shortens an elite's or boss's attack cooldown by its multiplier, to no
+    /// fewer ticks than the floor, and never slows it. A unit that never attacks gains no haste, as it gains none from a
+    /// stat change.
     /// </summary>
-    private static double ScaledHaste(double haste, double cooldownMultiplier)
+    private static double ScaledHaste(double haste, EnemyStatScaling scaling)
     {
-        if (cooldownMultiplier is > 0.0 and < 1.0 && haste > 0.0)
+        if (haste <= 0.0)
         {
-            double baseTicks = BattleTimeline.TicksPerSecond / haste;
-            double targetTicks = Math.Max(MinScaledCooldownTicks, baseTicks * cooldownMultiplier);
-            return Math.Max(haste, Math.Round(BattleTimeline.TicksPerSecond / targetTicks, 3));
+            return haste;
         }
 
-        return haste;
+        double hasted = haste + scaling.BonusHaste;
+        double cooldownMultiplier = scaling.EliteBossCooldownMultiplier;
+        if (cooldownMultiplier is > 0.0 and < 1.0)
+        {
+            double baseTicks = BattleTimeline.TicksPerSecond / hasted;
+            double targetTicks = Math.Max(MinScaledCooldownTicks, baseTicks * cooldownMultiplier);
+            hasted = Math.Max(hasted, Math.Round(BattleTimeline.TicksPerSecond / targetTicks, 3));
+        }
+
+        return Math.Round(hasted, 3);
     }
 }

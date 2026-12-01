@@ -32,7 +32,7 @@ internal sealed class UnitSpawner(
             return null;
         }
 
-        foreach (TriggerDefinition carried in arrival.Definition.InnateTriggers.Concat(arrival.DoctrineTriggers))
+        foreach (TriggerDefinition carried in arrival.Definition.Kit.InnateTriggers.Concat(arrival.DoctrineTriggers))
         {
             triggers.Register(carried, unit.Id, arrival.Faction);
         }

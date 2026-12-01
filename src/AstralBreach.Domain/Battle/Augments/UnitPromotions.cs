@@ -49,13 +49,13 @@ internal sealed class UnitPromotions(
     {
         if (unit.Tier == 2)
         {
-            if (unit.Definition.Tier2UnlockTriggerId is AugmentDefId named)
+            if (unit.Definition.Promotion.Tier2UnlockTriggerId is AugmentDefId named)
             {
                 FitOnce(unit, named, augments.Get(named));
             }
             else
             {
-                FitBuiltIn(unit, DefaultTier2UnlockId(unit.Definition.MovementArchetype));
+                FitBuiltIn(unit, DefaultTier2UnlockId(unit.Definition.Profile.MovementArchetype));
             }
         }
         else if (unit.Tier == 3)

@@ -31,11 +31,12 @@ public sealed class ForgeArmamentTests
         UnitDefinition commander = new UnitDefinitionBuilder()
             .Named(BattleBuilder.CommanderId, "Net Commander")
             .OfClass(UnitClass.Commander)
-            .Build() with { Traits = [UnitTrait.Forge] };
+            .WithTraits(UnitTrait.Forge)
+            .Build();
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(commander)
-            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").Build() with { Traits = [UnitTrait.Forge] })
-            .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", "", TriggerPriority.Augment, false, false, []))
+            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
+            .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment()))
             .Build();
         Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
         return battle;

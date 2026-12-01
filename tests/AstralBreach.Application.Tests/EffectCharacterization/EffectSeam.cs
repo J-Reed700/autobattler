@@ -72,17 +72,17 @@ internal static class EffectSeam
         var addresses = new List<EffectAddress>();
         foreach (KeyValuePair<AugmentDefId, TriggerDefinition> augment in catalog.Augments.OrderBy(a => a.Key.Value, StringComparer.Ordinal))
         {
-            AddAll(addresses, EffectOwner.Augment, augment.Key.Value, augment.Value.Effects.Count);
+            AddAll(addresses, EffectOwner.Augment, augment.Key.Value, augment.Value.Reaction.Effects.Count);
         }
 
         foreach (KeyValuePair<UnitDefId, UnitDefinition> unit in catalog.Units.OrderBy(u => u.Key.Value, StringComparer.Ordinal))
         {
-            AddAll(addresses, EffectOwner.Unit, unit.Key.Value, unit.Value.ActiveAbility?.Effects.Count ?? 0);
+            AddAll(addresses, EffectOwner.Unit, unit.Key.Value, unit.Value.Kit.ActiveAbility?.Effects.Count ?? 0);
         }
 
         foreach (KeyValuePair<CardDefId, CardDefinition> card in catalog.Cards.OrderBy(c => c.Key.Value, StringComparer.Ordinal))
         {
-            AddAll(addresses, EffectOwner.Card, card.Key.Value, card.Value.OrderEffects?.Count ?? 0);
+            AddAll(addresses, EffectOwner.Card, card.Key.Value, card.Value.Play.OrderEffects?.Count ?? 0);
         }
 
         return addresses;
@@ -107,9 +107,9 @@ internal static class EffectSeam
 
     private static EffectStep Find(IContentCatalog catalog, EffectAddress address) => address.Owner switch
     {
-        EffectOwner.Augment => catalog.GetAugment(new AugmentDefId(address.OwnerId)).Effects[address.Index],
-        EffectOwner.Unit => catalog.GetUnit(new UnitDefId(address.OwnerId)).ActiveAbility!.Effects[address.Index],
-        EffectOwner.Card => catalog.GetCard(new CardDefId(address.OwnerId)).OrderEffects![address.Index],
+        EffectOwner.Augment => catalog.GetAugment(new AugmentDefId(address.OwnerId)).Reaction.Effects[address.Index],
+        EffectOwner.Unit => catalog.GetUnit(new UnitDefId(address.OwnerId)).Kit.ActiveAbility!.Effects[address.Index],
+        EffectOwner.Card => catalog.GetCard(new CardDefId(address.OwnerId)).Play.OrderEffects![address.Index],
         _ => throw new HarnessFaultException($"The harness has no owner kind {address.Owner}.")
     };
 

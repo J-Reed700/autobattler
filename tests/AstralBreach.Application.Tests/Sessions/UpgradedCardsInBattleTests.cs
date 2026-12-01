@@ -29,7 +29,7 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
         {
             content.StartRun(_save.Repository, seed: 55555UL);
             _savedDeck = [.. Enumerable.Range(1, 6).Select(static i => RunCardEntry.Joining(i, BulwarkCardId, upgradeLevel: 1) with { EnchantmentId = BastionEnchantmentId })];
-            TestHelpers.SaveEditedRun(_save.Repository, m => m with { NextRunCardId = _savedDeck.Count + 1, Deck = _savedDeck });
+            TestHelpers.SaveEditedRun(_save.Repository, m => m with { Deck = new RunDeck([.. _savedDeck], NextRunCardId: _savedDeck.Count + 1) });
             _resumedRun = content.Resume(_save.Reopen()).GetSnapshot();
 
             CommanderDefinition commander = content.Catalog.GetCommander(new CommanderDefId("vaelis"));

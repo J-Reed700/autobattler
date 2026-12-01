@@ -11,10 +11,10 @@ public sealed class DraftedCardLevelsTests
     private static readonly DraftedCardLevels Levels = new(ShippedCatalog.Instance);
 
     private static RelicDefId[] UpgradingRelics =>
-        [.. ShippedCatalog.Instance.Relics.Values.Where(r => r.Modifiers?.UpgradeDraftedUnits == true).Select(r => r.Id)];
+        [.. ShippedCatalog.Instance.Relics.Values.Where(r => r.Modifiers?.Run.UpgradeDraftedUnits == true).Select(r => r.Id)];
 
     private static CardDefId CardOf(CardType type) =>
-        ShippedCatalog.Instance.Cards.Values.First(c => c.CardType == type).Id;
+        ShippedCatalog.Instance.Cards.Values.First(c => c.Play.CardType == type).Id;
 
     [Fact]
     public void EveryRelicThatUpgradesDraftedUnitsUpgradesAUnitAndABannerCard()
@@ -38,7 +38,7 @@ public sealed class DraftedCardLevelsTests
     [Fact]
     public void WithoutAnUpgradingRelicACardIsNotUpgraded()
     {
-        RelicDefId plain = ShippedCatalog.Instance.Relics.Values.First(r => r.Modifiers?.UpgradeDraftedUnits != true).Id;
+        RelicDefId plain = ShippedCatalog.Instance.Relics.Values.First(r => r.Modifiers?.Run.UpgradeDraftedUnits != true).Id;
 
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), []));
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), [plain]));

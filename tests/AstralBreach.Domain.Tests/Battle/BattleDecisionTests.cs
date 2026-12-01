@@ -169,13 +169,17 @@ public sealed class BattleDecisionTests
     [Fact]
     public void TheLastEnemyFelledByTheArrivalACardDeploysWinsTheBattleThen()
     {
-        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build() with
-        {
-            InnateTriggers = [Strike("UnitDeployed", Lethal, ownerOnly: true)],
-        };
+        UnitDefinition ally = new UnitDefinitionBuilder()
+            .Named(AllyId, "Net Ally")
+            .WithInnateTriggers(Strike("UnitDeployed", Lethal, ownerOnly: true))
+            .Build();
         var card = new CardDefinition(
-            new CardDefId("card_test_deploy"), "Test Deploy", string.Empty, CardType.Unit, EnergyCost: 1, CardTargetRule.DeployOrPromoteHex,
-            FactionTags.Neutral, DeployUnitDefId: AllyId);
+            new CardDefId("card_test_deploy"),
+            "Test Deploy",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(new CardInstance(CardId, card)).Build();
         battle.EnterRealtimeMode();
 
@@ -189,10 +193,10 @@ public sealed class BattleDecisionTests
 
     /// <summary>The encounter's enemy, which strikes every unit on the player's side for <paramref name="damage"/> whenever <paramref name="eventKind"/> is reported.</summary>
     private static UnitDefinition EnemyStriking(string eventKind, int damage) =>
-        new UnitDefinitionBuilder().Named(BattleBuilder.EnemyId, "Net Enemy").Build() with
-        {
-            InnateTriggers = [Strike(eventKind, damage, ownerOnly: false)],
-        };
+        new UnitDefinitionBuilder()
+            .Named(BattleBuilder.EnemyId, "Net Enemy")
+            .WithInnateTriggers(Strike(eventKind, damage, ownerOnly: false))
+            .Build();
 
     /// <summary>A relic that fells every enemy whenever <paramref name="eventKind"/> is reported.</summary>
     private static RelicDefinition RelicStriking(string eventKind) =>
@@ -201,13 +205,26 @@ public sealed class BattleDecisionTests
     /// <summary>A trigger dealing <paramref name="damage"/> True damage to every unit on the other side.</summary>
     private static TriggerDefinition Strike(string eventKind, int damage, bool ownerOnly) =>
         new(
-            new AugmentDefId($"trigger_net_strike_{eventKind}"), "Net Strike", string.Empty, eventKind, TriggerPriority.Innate, ownerOnly, AlliedOnly: false,
-            [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])]);
+            new AugmentDefId($"trigger_net_strike_{eventKind}"),
+            "Net Strike",
+            string.Empty,
+            new TriggerReaction(
+                eventKind,
+                TriggerPriority.Innate,
+                ownerOnly,
+                AlliedOnly: false,
+                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])]),
+            new TriggerAttachment());
 
     /// <summary>An order that costs nothing, needs no target and does nothing, so only the battle's end refuses it.</summary>
     private static CardInstance FreeOrder() =>
         new(CardId, new CardDefinition(
-            new CardDefId("card_test_order"), "Test Order", string.Empty, CardType.Order, EnergyCost: 0, CardTargetRule.None, FactionTags.Neutral));
+            new CardDefId("card_test_order"),
+            "Test Order",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: 0),
+            new CardPlay(CardType.Order, CardTargetRule.None)));
 
     private static CardPlayOutcome Play(BattleAggregate battle, HexCoord? targetHex) =>
         new CardPlayService(new EffectExecutor()).PlayCard(battle, CardId, targetHex);

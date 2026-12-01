@@ -30,7 +30,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
             RunSession session = market.Session;
 
             _starterItem = Assert.Single(session.GetSnapshot().Inventory.ItemStash);
-            _unitCardId = session.GetSnapshot().Inventory.Deck.First(c => c.Definition.CardType == CardType.Unit).RunCardId;
+            _unitCardId = session.GetSnapshot().Inventory.Deck.First(c => c.Definition.Play.CardType == CardType.Unit).RunCardId;
             Assert.Equal(RunOperationError.None, session.EquipItemOnCard(_unitCardId, _starterItem).Error);
 
             market.Enter();

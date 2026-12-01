@@ -25,12 +25,12 @@ internal static class RunUpgradeLevelRules
 
     private static IEnumerable<(string Holder, int Level)> SavedUpgradeLevels(RunMemento memento)
     {
-        foreach (RunCardEntry card in memento.Deck)
+        foreach (RunCardEntry card in memento.Deck.Cards)
         {
             yield return ($"deck card {card.RunCardId}", card.UpgradeLevel);
         }
 
-        if (memento.PendingReward is { } reward)
+        if (memento.Position.Room.PendingReward is { } reward)
         {
             for (int i = 0; i < reward.CardDraft.UpgradeLevels.Count; i++)
             {
@@ -38,7 +38,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.ActiveShop is { } shop)
+        if (memento.Position.Room.ActiveShop is { } shop)
         {
             foreach (ShopCardOffer offer in shop.Cards)
             {
@@ -46,7 +46,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.ActiveArmory is { } armory)
+        if (memento.Position.Room.ActiveArmory is { } armory)
         {
             yield return ("armory requisition", armory.RequisitionUpgradeLevel);
         }

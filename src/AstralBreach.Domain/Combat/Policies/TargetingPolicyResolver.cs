@@ -22,7 +22,7 @@ public sealed class TargetingPolicyResolver : ITargetingPolicy
 
         // Bulwark units project Taunt within 2 hexes, overriding non-taunt targeting.
         var nearbyBulwarks = enemies
-            .Where(e => e.Unit.Definition.MovementArchetype == MovementArchetype.Bulwark &&
+            .Where(e => e.Unit.Definition.Profile.MovementArchetype == MovementArchetype.Bulwark &&
                         actor.Pos.DistanceTo(e.Pos) <= BulwarkTauntRadius)
             .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
             .ThenBy(e => e.Unit.Id)
@@ -33,7 +33,7 @@ public sealed class TargetingPolicyResolver : ITargetingPolicy
             return nearbyBulwarks[0];
         }
 
-        return PolicyFor(actor.Unit.Definition.TargetingPriority).SelectTarget(actor, enemies);
+        return PolicyFor(actor.Unit.Definition.Profile.TargetingPriority).SelectTarget(actor, enemies);
     }
 
     private ITargetingPolicy PolicyFor(TargetingPriority priority) => priority switch

@@ -10,8 +10,8 @@ public sealed class BreachDepthEnemyScalingTests
     [InlineData(EncounterTier.Boss)]
     public void DepthFiveQuickensEliteAndBossEnemyAttacks(EncounterTier tier)
     {
-        double standardHaste = SpawnedEnemy(tier, breachDepth: 0).Stats.Haste;
-        double deepHaste = SpawnedEnemy(tier, breachDepth: 5).Stats.Haste;
+        double standardHaste = SpawnedEnemy(tier, breachDepth: 0).Stats.Offense.Haste;
+        double deepHaste = SpawnedEnemy(tier, breachDepth: 5).Stats.Offense.Haste;
 
         Assert.True(deepHaste > standardHaste, $"Expected depth 5 haste above {standardHaste}, got {deepHaste}.");
     }
@@ -19,8 +19,8 @@ public sealed class BreachDepthEnemyScalingTests
     [Fact]
     public void DepthFiveLeavesSkirmishEnemyAttacksUnchanged()
     {
-        double standardHaste = SpawnedEnemy(EncounterTier.Skirmish, breachDepth: 0).Stats.Haste;
-        double deepHaste = SpawnedEnemy(EncounterTier.Skirmish, breachDepth: 5).Stats.Haste;
+        double standardHaste = SpawnedEnemy(EncounterTier.Skirmish, breachDepth: 0).Stats.Offense.Haste;
+        double deepHaste = SpawnedEnemy(EncounterTier.Skirmish, breachDepth: 5).Stats.Offense.Haste;
 
         Assert.Equal(standardHaste, deepHaste);
     }

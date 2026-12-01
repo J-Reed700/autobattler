@@ -1186,7 +1186,7 @@ public sealed partial class BattleScreen : Control
                     break;
 
                 case DamageDealtEvent dmg:
-                    if (dmg.ShieldAbsorbed > 0 && IsTargetShieldDepleted(snap, dmg.TargetId))
+                    if (dmg.Damage.ShieldAbsorbed > 0 && IsTargetShieldDepleted(snap, dmg.TargetId))
                     {
                         hasShieldBreak = true;
                     }
@@ -1195,7 +1195,7 @@ public sealed partial class BattleScreen : Control
                         hasDamage = true;
                     }
 
-                    if (dmg.FinalAmount >= 24 && dmg.SourceId.HasValue && IsPlayerUnit(snap, dmg.SourceId.Value))
+                    if (dmg.Damage.FinalAmount >= 24 && dmg.SourceId.HasValue && IsPlayerUnit(snap, dmg.SourceId.Value))
                     {
                         hasBigPlayerHit = true;
                     }
@@ -1212,7 +1212,7 @@ public sealed partial class BattleScreen : Control
                 case UnitDeployedEvent dep:
                     if (dep.Faction == Faction.Player &&
                         _catalog.Units.TryGetValue(dep.UnitDefId, out UnitDefinition? unitDef) &&
-                        unitDef.IsLegendaryHero)
+                        unitDef.Profile.IsLegendaryHero)
                     {
                         hasHeroDeploy = true;
                         ShowToast($"HERO DEPLOYED: {unitDef.Name}");
@@ -1221,7 +1221,7 @@ public sealed partial class BattleScreen : Control
                     {
                         hasEnemyWave = true;
                         if (_catalog.Units.TryGetValue(dep.UnitDefId, out UnitDefinition? enemyDef) &&
-                            enemyDef.UnitClass == UnitClass.Boss)
+                            enemyDef.Profile.UnitClass == UnitClass.Boss)
                         {
                             arrivedBossDefId = dep.UnitDefId;
                             arrivedBossName = enemyDef.Name;
@@ -1977,7 +1977,7 @@ public sealed partial class BattleScreen : Control
             CardDefinition def = _catalog.GetCard(choiceId);
             bool isHero = def.Rarity == CardRarity.Heroic;
             bool isUpgradedDrop = dropUpgradeLevel > 0;
-            Color typeColor = AstralPalette.ForCardType(def.CardType);
+            Color typeColor = AstralPalette.ForCardType(def.Play.CardType);
             string costText = CardCostText.For(choice.Cost);
 
             var cardPanel = new PanelContainer
@@ -2063,7 +2063,7 @@ public sealed partial class BattleScreen : Control
 
             var typeLbl = new Label
             {
-                Text = $"{def.CardType.ToString().ToUpperInvariant()} · {def.Rarity.ToString().ToUpperInvariant()}",
+                Text = $"{def.Play.CardType.ToString().ToUpperInvariant()} · {def.Rarity.ToString().ToUpperInvariant()}",
                 MouseFilter = MouseFilterEnum.Ignore
             };
             AstralUiKit.StyleMonoLabel(
@@ -2075,7 +2075,7 @@ public sealed partial class BattleScreen : Control
             badgeRow.AddChild(typeLbl);
 
             // Full-bleed banner artwork for every reward card (Units, Orders & Augments)
-            if (CardArtResolver.ResolveCardArtwork(def.CardType, def.DeployUnitDefId, null, def.Name, def.Description) is { } cardArt)
+            if (CardArtResolver.ResolveCardArtwork(def.Play.CardType, def.Play.DeployUnitDefId, null, def.Name, def.Description) is { } cardArt)
             {
                 cardCol.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, height: 60f, dimmed: reward.CardClaimed, fadeColor: AstralPalette.SurfaceElevated));
             }

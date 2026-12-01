@@ -12,7 +12,7 @@ internal sealed class ShrineCardOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (!choice.GrantRandomCard)
+        if (!choice.Deck.GrantRandomCard)
         {
             return state;
         }

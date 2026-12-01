@@ -47,12 +47,12 @@ public sealed class ActMapGeneratorTests
             MapNode b = mapB.Nodes[i];
 
             Assert.Equal(a.Id, b.Id);
-            Assert.Equal(a.Floor, b.Floor);
-            Assert.Equal(a.Lane, b.Lane);
+            Assert.Equal(a.Placement.Floor, b.Placement.Floor);
+            Assert.Equal(a.Placement.Lane, b.Placement.Lane);
             Assert.Equal(a.NodeType, b.NodeType);
             Assert.Equal(a.Modifier, b.Modifier);
-            Assert.Equal(a.JitterX, b.JitterX);
-            Assert.Equal(a.JitterY, b.JitterY);
+            Assert.Equal(a.Placement.JitterX, b.Placement.JitterX);
+            Assert.Equal(a.Placement.JitterY, b.Placement.JitterY);
             Assert.Equal(a.EncounterId, b.EncounterId);
             Assert.Equal(a.EventId, b.EventId);
             Assert.Equal(a.NextNodeIds, b.NextNodeIds);
@@ -147,7 +147,7 @@ public sealed class ActMapGeneratorTests
         return string.Join(
             "|",
             map.Nodes.Select(static n =>
-                $"{n.Id.Value}:{n.Floor}:{n.Lane}:{n.NodeType}:{n.Modifier}:{n.EncounterId?.Value}:{n.EventId?.Value}:[{string.Join(",", n.NextNodeIds.Select(static id => id.Value))}]"));
+                $"{n.Id.Value}:{n.Placement.Floor}:{n.Placement.Lane}:{n.NodeType}:{n.Modifier}:{n.EncounterId?.Value}:{n.EventId?.Value}:[{string.Join(",", n.NextNodeIds.Select(static id => id.Value))}]"));
     }
 
     private sealed class AlwaysFailRule : IActMapRule

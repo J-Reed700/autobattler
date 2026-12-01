@@ -39,7 +39,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
 
         if (snapshot.Inventory.Deck.FirstOrDefault(static c => !ContentPicks.IsHolder(c)) is { } spell)
         {
-            recorder.Refused($"equip {nowhere} on card {spell.RunCardId} ({spell.Definition.CardType})",
+            recorder.Refused($"equip {nowhere} on card {spell.RunCardId} ({spell.Definition.Play.CardType})",
                 RunOperationError.CardCannotEquipItems, s => s.EquipItemOnCard(spell.RunCardId, nowhere));
         }
 

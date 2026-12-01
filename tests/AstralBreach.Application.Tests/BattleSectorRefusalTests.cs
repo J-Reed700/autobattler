@@ -46,8 +46,8 @@ public sealed class BattleSectorRefusalTests
         return TestHelpers.CreateBattle(catalog, new BattleSetupConfig(
             new BattleEncounterSetup(encounter.Id, actNumber, floorIndex, breachDepth, SectorModifier.None),
             new BattleCommanderSetup(commander.UnitDefId, CurrentHp: 50, MaxHpOverride: null, EquippedItemIds: []),
-            commander.StarterDeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
-            [commander.StartingRelicId],
+            commander.StartingKit.DeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
+            [commander.StartingKit.RelicId],
             BattleModeKind.TacticalClash,
             BattlePacing.StandardPulseDurationTicks,
             Seed: 1UL));

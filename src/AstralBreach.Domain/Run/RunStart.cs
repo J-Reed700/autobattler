@@ -15,14 +15,14 @@ internal static class RunStart
     public static RunState State(RunSetup setup, UnitDefinition commanderUnit, ActMap map, RunContent content)
     {
         BreachDepthModifiers depth = setup.DepthModifiers;
-        int maxHp = Math.Max(RunResources.MinimumMaxHp, commanderUnit.BaseStats.MaxHp + depth.StartingCommanderMaxHpDelta);
-        int salvage = Math.Max(0, StartingSalvage + depth.StartingSalvageDelta);
+        int maxHp = Math.Max(RunResources.MinimumMaxHp, commanderUnit.BaseStats.MaxHp + depth.Start.CommanderMaxHpDelta);
+        int salvage = Math.Max(0, StartingSalvage + depth.Start.SalvageDelta);
         return new RunState(
             setup,
             new RunResources(CurrentHp: maxHp, MaxHp: maxHp, Salvage: salvage),
             RunProgress.Fresh,
-            RunDeck.Starting(setup.Commander.StarterDeckCardIds),
-            RunLoadout.Starting(setup.Commander.StartingRelicId, StartingStash.Roll(setup.Seed, content)),
+            RunDeck.Starting(setup.Commander.StartingKit.DeckCardIds),
+            RunLoadout.Starting(setup.Commander.StartingKit.RelicId, StartingStash.Roll(setup.Seed, content)),
             CardOfferHistory.Fresh,
             RunPosition.StartOf(map));
     }

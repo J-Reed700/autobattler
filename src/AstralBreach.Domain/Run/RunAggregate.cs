@@ -87,7 +87,7 @@ public sealed class RunAggregate
     public static RunAggregate FromMemento(RunMemento memento, ActMap map, IContentDefinitions content)
     {
         RunRoom room = RunRestoreRules.CheckedRoom(memento, map, content);
-        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.CommanderId]);
+        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.Identity.CommanderId]);
         return new RunAggregate(state, RunContent.From(content));
     }
 

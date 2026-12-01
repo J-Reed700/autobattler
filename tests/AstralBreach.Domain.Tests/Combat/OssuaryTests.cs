@@ -88,10 +88,9 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_tide"),
             "Bone Tide",
             "Summon 2 Bone Thralls near target hex.",
-            CardType.Order,
-            2,
-            CardTargetRule.AnyHex,
-            OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(2),
+            new CardPlay(CardType.Order, CardTargetRule.AnyHex, OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]));
 
         var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = _fixture.CreateBattle([boneTideCard]);
@@ -163,10 +162,9 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_thrall"),
             "Bone Thrall",
             "Reforming swarm",
-            CardType.Unit,
-            1,
-            CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: SwarmDefId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: SwarmDefId));
     }
 
     private static CardDefinition SacrificeCardDef()
@@ -175,12 +173,14 @@ public sealed class OssuaryTests
             new CardDefId("card_dark_ritual"),
             "Ossuary Offering",
             "Sacrifice ally, heal Commander, burst lowest-HP enemy.",
-            CardType.Order,
-            1,
-            CardTargetRule.AnyAlly,
-            OrderEffects:
-            [
-                TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
-            ], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyAlly,
+                OrderEffects:
+                [
+                    TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
+                ]));
     }
 }

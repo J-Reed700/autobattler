@@ -40,8 +40,8 @@ public sealed class RunStartStateTests
     [Fact]
     public void ANewRunHoldsTheStarterDeckWithADistinctIdForEachCard()
     {
-        Assert.Equal(_commander.StarterDeckCardIds.Count, _run.Deck.Count);
-        Assert.Equal(_commander.StarterDeckCardIds, _run.Deck.Select(static c => c.CardDefId).ToArray());
+        Assert.Equal(_commander.StartingKit.DeckCardIds.Count, _run.Deck.Count);
+        Assert.Equal(_commander.StartingKit.DeckCardIds, _run.Deck.Select(static c => c.CardDefId).ToArray());
         Assert.Equal(_run.Deck.Count, _run.Deck.Select(static c => c.RunCardId).Distinct().Count());
     }
 

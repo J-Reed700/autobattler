@@ -36,18 +36,19 @@ internal static class RelicMapper
     }
 
     private static RelicPassiveModifiers Modifiers(RelicPassiveModifiersDto modifiers) => new(
-        BonusEnergyPerPhase: modifiers.BonusEnergyPerPhase,
-        BonusDrawPerPhase: modifiers.BonusDrawPerPhase,
-        BonusMaxEnergy: modifiers.BonusMaxEnergy,
-        PreserveUnspentEnergy: modifiers.PreserveUnspentEnergy,
-        StartingCommanderShield: modifiers.StartingCommanderShield,
-        FirstKillEnergyBankPerPulse: modifiers.FirstKillEnergyBankPerPulse,
-        RefundFirstAugmentPerBattle: modifiers.RefundFirstAugmentPerBattle,
-        ShopDiscountPercent: modifiers.ShopDiscountPercent,
-        UpgradeDraftedUnits: modifiers.UpgradeDraftedUnits,
-        StartingStars: modifiers.StartingStars,
-        StartingConduit: modifiers.StartingConduit,
-        ConduitOnPolarityShift: modifiers.ConduitOnPolarityShift);
+        Command: new RelicCommandModifiers(
+            BonusEnergyPerPhase: modifiers.BonusEnergyPerPhase,
+            BonusDrawPerPhase: modifiers.BonusDrawPerPhase,
+            BonusMaxEnergy: modifiers.BonusMaxEnergy,
+            PreserveUnspentEnergy: modifiers.PreserveUnspentEnergy,
+            FirstKillEnergyBankPerPulse: modifiers.FirstKillEnergyBankPerPulse,
+            RefundFirstAugmentPerBattle: modifiers.RefundFirstAugmentPerBattle),
+        Battle: new RelicBattleModifiers(
+            StartingCommanderShield: modifiers.StartingCommanderShield,
+            StartingStars: modifiers.StartingStars,
+            StartingConduit: modifiers.StartingConduit,
+            ConduitOnPolarityShift: modifiers.ConduitOnPolarityShift),
+        Run: new RelicRunModifiers(ShopDiscountPercent: modifiers.ShopDiscountPercent, UpgradeDraftedUnits: modifiers.UpgradeDraftedUnits));
 
     private sealed class RelicDto : ContentEntry
     {
