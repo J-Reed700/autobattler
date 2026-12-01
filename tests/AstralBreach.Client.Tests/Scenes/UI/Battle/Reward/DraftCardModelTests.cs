@@ -1,0 +1,47 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Battle.Reward;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Catalogs;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Reward;
+
+public sealed class DraftCardModelTests
+{
+    private static readonly CardDefId ManaRelay = new("card_mana_relay");
+    private static readonly CardDefId Seraphina = new("card_seraphina_solar_vanguard");
+
+    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+
+    [Fact]
+    public void ADraftCardShowsItsCostTypeAndName()
+    {
+        CardDefinition relay = _catalog.GetCard(ManaRelay);
+        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0));
+
+        Assert.Equal(
+            new DraftCardModel(ManaRelay, relay, CardCostText.For(offer.Cost), "BANNER · COMMON", IsHero: false, "Mana Relay", IsUpgraded: false),
+            DraftCardModel.For(offer, relay));
+    }
+
+    [Fact]
+    public void AnUpgradedCardCarriesItsLevel()
+    {
+        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 1, new EnergyCostSnapshot(1, IsXCost: false, XBonus: 0));
+
+        DraftCardModel card = DraftCardModel.For(offer, _catalog.GetCard(ManaRelay));
+
+        Assert.Equal(("Mana Relay +1", true), (card.Name, card.IsUpgraded));
+    }
+
+    [Fact]
+    public void AHeroicCardIsAHero()
+    {
+        var offer = new OfferedCardSnapshot(Seraphina, UpgradeLevel: 0, new EnergyCostSnapshot(4, IsXCost: false, XBonus: 0));
+
+        DraftCardModel card = DraftCardModel.For(offer, _catalog.GetCard(Seraphina));
+
+        Assert.Equal(("UNIT · HEROIC", true), (card.TypeText, card.IsHero));
+    }
+}
