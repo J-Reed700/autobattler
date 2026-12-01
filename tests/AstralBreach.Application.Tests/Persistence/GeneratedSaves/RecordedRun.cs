@@ -13,5 +13,5 @@ internal sealed record RecordedRun(CommanderDefId Commander, BattleModeKind Mode
     /// to <paramref name="repository"/>, where the recorder reads its saves from.
     /// </summary>
     public RunSession Start(JsonContentCatalog catalog, IRunRepository repository) =>
-        RunSession.StartNewRun(new NewRunRequest(Commander, Mode, Seed, BreachDepth), catalog, new BattleFactory(catalog), repository);
+        TestHelpers.StartRun(new NewRunRequest(Commander, Mode, Seed, BreachDepth), catalog, new BattleFactory(catalog), repository);
 }

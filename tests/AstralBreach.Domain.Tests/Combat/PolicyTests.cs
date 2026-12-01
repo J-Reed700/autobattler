@@ -12,9 +12,12 @@ public sealed class PolicyTests
         NewUnit(id, Faction.Player).Moving(MovementArchetype.Skirmisher).OfClass(UnitClass.Commander).WithRange(range);
 
     /// <summary>Asserts that <paramref name="decision"/> is a step and returns the hex it steps to.</summary>
-    private static HexCoord AssertStepDestination(MovementDecision decision)
+    private static HexCoord AssertStepDestination(MovementDecision decision) => AssertDestination(decision, MovementActionType.Step);
+
+    /// <summary>Asserts that <paramref name="decision"/> is a move of the kind <paramref name="action"/> and returns the hex it moves to.</summary>
+    private static HexCoord AssertDestination(MovementDecision decision, MovementActionType action)
     {
-        Assert.Equal(MovementActionType.Step, decision.Action);
+        Assert.Equal(action, decision.Action);
         Assert.NotNull(decision.Destination);
         return decision.Destination.Value;
     }
@@ -154,7 +157,7 @@ public sealed class PolicyTests
 
         MovementDecision retreat = board.Decide(skirmisher, meleeEnemy, allies: []);
 
-        HexCoord retreatHex = AssertStepDestination(retreat);
+        HexCoord retreatHex = AssertDestination(retreat, MovementActionType.Retreat);
         Assert.Equal(1, skirmisherPos.DistanceTo(retreatHex));
         Assert.True(retreatHex.DistanceTo(meleeEnemyPos) > 1);
 

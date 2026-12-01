@@ -87,7 +87,7 @@ public sealed class MetaProfileRulesTests
                 HighestDepthByCommander = new Dictionary<CommanderDefId, int> { [MetaProfileParts.Commander] = 2, [Removed] = 0 }
             }),
         ("commander in the run history", "commander in the run history cmd_removed",
-            static () => WithDefeat(static defeat => defeat with { CommanderId = Removed, RunId = RunIds.For(defeat.Seed, Removed) })),
+            static () => WithDefeat(static defeat => defeat with { CommanderId = Removed, RunId = RunIds.For(defeat.Seed, Removed, MetaProfileParts.Stamp) })),
         ("commander wearing cosmetics", "commander wearing cosmetics cmd_removed",
             static () => MetaProfileParts.Recorded with { EquippedCosmeticsByCommander = MetaProfileParts.Wearing(Removed, CosmeticSlot.Crown, MetaProfileParts.Crown) }),
         ("unlocked cosmetic", "unlocked cosmetic cos_removed",
@@ -109,6 +109,12 @@ public sealed class MetaProfileRulesTests
         {
             TotalRuns = MetaProfile.MaxRecentRuns + 5,
             RecentRuns = [MetaProfileParts.Victory, .. Defeats(MetaProfile.MaxRecentRuns - 1)]
+        }),
+        ("two runs of one seed and commander", static () => MetaProfileParts.Recorded with
+        {
+            TotalRuns = 3,
+            RecentRuns = [MetaProfileParts.Victory, MetaProfileParts.Defeat, MetaProfileParts.Defeat with { RunId = RunIds.For(
+                MetaProfileParts.Defeat.Seed, MetaProfileParts.Commander, new Guid("5eed0000-0000-4000-8000-0000000000e2")) }]
         }),
         ("run lost in its first fight", static () => WithDefeat(static defeat => defeat with { ActReached = 1, BattlesWon = 0, ElitesDefeated = 0 })),
         ("run lost in the last act with every battle an elite",

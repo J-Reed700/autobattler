@@ -21,11 +21,6 @@ internal sealed class CommandPhasePlayer(PlayPriority priority, CardTargetChoose
     /// <summary>The most cards the bot plays in one command phase.</summary>
     public const int MaxPlaysPerCommandPhase = 24;
 
-    // A pulse can open with the commander already felled (a doctrine's reaction to a wave arriving, say); the battle
-    // reports its defeat at the next tick, so until then the bot has no card to play.
-    private static bool HasCommander(BattleSnapshot snapshot) =>
-        snapshot.Battlefield.Units.Any(u => u.Faction == Faction.Player && u.Profile.UnitClass == UnitClass.Commander);
-
     public void Play(BattleSession session, BattleTelemetryCollector collector)
     {
         var unplayableThisPass = new HashSet<CardInstanceId>();
@@ -33,7 +28,7 @@ internal sealed class CommandPhasePlayer(PlayPriority priority, CardTargetChoose
         for (int plays = 0; plays < MaxPlaysPerCommandPhase; plays++)
         {
             BattleSnapshot snapshot = session.GetSnapshot();
-            if (snapshot.Flow.Outcome != BattleOutcome.InProgress || !HasCommander(snapshot))
+            if (snapshot.Flow.Outcome != BattleOutcome.InProgress)
             {
                 return;
             }

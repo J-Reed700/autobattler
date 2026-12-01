@@ -21,12 +21,13 @@ internal sealed class AugmentAttachments(
     IDomainEventBus bus)
 {
     /// <summary>
-    /// Attaches <paramref name="augmentDefId"/> to <paramref name="target"/>; false when the target has fallen or the
-    /// augment is not in the catalog.
+    /// Attaches <paramref name="augmentDefId"/> to <paramref name="target"/>; false when the target has fallen. An
+    /// augment missing from the catalog is a fault.
     /// </summary>
     public bool Attach(Unit target, AugmentDefId augmentDefId)
     {
-        if (!target.IsAlive || augments.Find(augmentDefId) is not TriggerDefinition augment)
+        TriggerDefinition augment = augments.Get(augmentDefId);
+        if (!target.IsAlive)
         {
             return false;
         }

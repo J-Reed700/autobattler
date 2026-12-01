@@ -53,7 +53,7 @@ internal static class MetaProfileRules
     private static void CheckEntry(RunHistoryEntry entry)
     {
         UnreachableStateException.ThrowUnless(
-            entry.RunId == RunIds.For(entry.Seed, entry.CommanderId),
+            RunIds.Names(entry.RunId, entry.Seed, entry.CommanderId),
             $"Saved run history entry '{entry.RunId}' is not named for its seed and commander.");
         RequireBreachDepth(entry.BreachDepth, $"run '{entry.RunId}' was played at breach depth");
         UnreachableStateException.ThrowUnless(

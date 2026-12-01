@@ -35,8 +35,4 @@ public sealed record BattleSetup(
         ? Doctrine
         : throw new ArgumentException(
             $"Doctrine '{Doctrine?.Id}' is not the one encounter '{Encounter?.Id}' names, '{Encounter?.DoctrineId}'.", nameof(Doctrine));
-
-    /// <summary>Whether the encounter is an elite or boss fight, which the sector scales harder.</summary>
-    public bool IsEliteOrBossEncounter =>
-        Encounter.IsBossEncounter || Encounter.Tier is EncounterTier.Elite or EncounterTier.Boss;
 }

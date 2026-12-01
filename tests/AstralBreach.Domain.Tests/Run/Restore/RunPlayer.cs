@@ -31,7 +31,13 @@ internal sealed class RunPlayer
     {
         ActMap map = MapFor(1, seed);
         return new(RunAggregate.StartNew(
-            RestoreContent.Commander, BattleModeKind.TacticalClash, seed, breachDepth, map, RestoreContent.Holding(cards, map).WithUnit(commanderUnit)));
+            RestoreContent.Commander,
+            BattleModeKind.TacticalClash,
+            seed,
+            breachDepth,
+            map,
+            RestoreContent.Holding(cards, map).WithUnit(commanderUnit),
+            TestRuns.Stamp));
     }
 
     /// <summary>Plays from where the run is to <paramref name="target"/>, passing each node on the way, and selects it.</summary>

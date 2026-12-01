@@ -9,15 +9,16 @@ namespace AstralBreach.Domain.Battle.Augments;
 /// </summary>
 internal sealed class AugmentCatalog(IReadOnlyDictionary<AugmentDefId, TriggerDefinition> definitions)
 {
-    /// <summary>A unit's named tier 2 unlock, so one that is missing is a fault in the content the battle was given.</summary>
+    /// <summary>
+    /// An augment a card, an item or an enchantment attaches, or a unit's named tier 2 unlock, so one that is missing
+    /// is a fault in the content the battle was given.
+    /// </summary>
     /// <exception cref="InvalidOperationException"><paramref name="id"/> is not in the catalog.</exception>
     public TriggerDefinition Get(AugmentDefId id) =>
         Find(id) ?? throw new InvalidOperationException($"Augment '{id}' is not in the battle's augment catalog.");
 
-    /// <summary>
-    /// An augment to attach, or a built-in tier unlock, which the content may leave out; null when it is missing. A
-    /// missing augment fails its attach: card play reports that after the card's costs are paid, a known bug its
-    /// refusal tests pin.
-    /// </summary>
+    /// <summary>A built-in tier unlock, which the content may leave out; null when it is missing.</summary>
     public TriggerDefinition? Find(AugmentDefId id) => definitions.TryGetValue(id, out TriggerDefinition? definition) ? definition : null;
+
+    public bool Contains(AugmentDefId id) => definitions.ContainsKey(id);
 }

@@ -10,8 +10,9 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal sealed record RunSetup(string RunId, ulong Seed, CommanderDefinition Commander, int BreachDepth, BattleModeKind Mode)
 {
+    /// <summary>A run setup named by <paramref name="runStamp"/>, the stamp that tells its ID from every other run's.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is not a depth a run is played at.</exception>
-    public static RunSetup Starting(CommanderDefinition commander, BattleModeKind mode, ulong seed, int breachDepth)
+    public static RunSetup Starting(CommanderDefinition commander, BattleModeKind mode, ulong seed, int breachDepth, Guid runStamp)
     {
         if (!BreachDepthModifiers.IsBreachDepth(breachDepth))
         {
@@ -19,7 +20,7 @@ internal sealed record RunSetup(string RunId, ulong Seed, CommanderDefinition Co
                 nameof(breachDepth), breachDepth, $"{breachDepth} is not a breach depth; {BreachDepthModifiers.PlayedRange}.");
         }
 
-        return new RunSetup(RunIds.For(seed, commander.Id), seed, commander, breachDepth, mode);
+        return new RunSetup(RunIds.For(seed, commander.Id, runStamp), seed, commander, breachDepth, mode);
     }
 
     public BreachDepthModifiers DepthModifiers => BreachDepthModifiers.ForDepth(BreachDepth);

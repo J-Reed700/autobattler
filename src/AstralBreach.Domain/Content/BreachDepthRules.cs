@@ -43,7 +43,7 @@ internal static class BreachDepthRules
             Change: depth => depth with { EnemyHpMultiplier = ReinforcedVanguardEnemyHp }),
         new(
             Title: "Hardened Ordnance",
-            Summary: $"Enemies gain +{PercentOver(HardenedOrdnanceEnemyDamage)}% Attack Damage.",
+            Summary: $"Enemies gain +{PercentOver(HardenedOrdnanceEnemyDamage)}% Attack & Flux.",
             Change: depth => depth with { EnemyDamageMultiplier = HardenedOrdnanceEnemyDamage }),
         new(
             Title: "Volatile Economy",
@@ -59,11 +59,10 @@ internal static class BreachDepthRules
             Title: "Accelerated Waves",
             Summary: $"Reinforcement waves (Pulse 3+) arrive {Amount(AcceleratedWavesPulseReduction)} Pulse sooner.",
             Change: depth => depth with { WavePulseReduction = AcceleratedWavesPulseReduction }),
-        // "& Attack Speed" gives attack speed the HP bonus's percentage, but attack speed comes from
-        // EliteBossCooldownMultiplier, whose speed-up is a different percentage. The text is kept as it is shown.
         new(
             Title: "Astral Singularity",
-            Summary: $"Elites & Bosses gain +{PercentOver(AstralSingularityEliteBossHp)}% HP & Attack Speed; " +
+            Summary: $"Elites & Bosses gain +{PercentOver(AstralSingularityEliteBossHp)}% HP & " +
+                     $"{PercentUnder(AstralSingularityEliteBossCooldown)}% shorter attack cooldowns; " +
                      $"Commander {Amount(AstralSingularityCommanderMaxHp)} Max HP.",
             Change: depth => depth with
             {

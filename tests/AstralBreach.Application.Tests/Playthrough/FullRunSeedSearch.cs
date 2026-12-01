@@ -54,7 +54,8 @@ internal sealed class FullRunSeedSearch
             _catalog,
             _battleFactory,
             new InMemoryRunRepository(),
-            _mapGenerator);
+            _mapGenerator,
+            TestHelpers.RunStamp);
 
         var visits = new RunVisits();
         _walker.WalkWholeRun(probe, firstActPath, visits);

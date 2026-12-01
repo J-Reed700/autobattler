@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
@@ -10,6 +11,9 @@ namespace AstralBreach.Domain.Battle;
 /// <summary>
 /// Domain Service validating and resolving Unit (Deploy/Promote), Banner, Order, and Augment card plays. Where a card
 /// may land is <see cref="CardTargetJudge"/>'s to decide, after the card is found paid for and before its costs are spent.
+/// A play happens whole or changes nothing: everything that can refuse it is judged before its costs are spent, so
+/// nothing after the spend can fail. A play that happens is followed by the battle's judgement, once its events are
+/// delivered, so a play that decides the battle ends it.
 /// </summary>
 public sealed class CardPlayService : ICardPlayService
 {
@@ -35,6 +39,7 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.CardNotInHand);
         }
 
+        RequireNamedContent(battle, card.Definition);
         if (!EnergyAffordability.CanPayFor(battle.Energy, card.EnergyCost))
         {
             return CardPlayOutcome.Fail(card.Definition.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
@@ -47,9 +52,10 @@ public sealed class CardPlayService : ICardPlayService
 
         CardTargetVerdict verdict = CardTargetJudge.Judge(battle, card.Definition.Targeting(), targetHex);
         CardPlayOutcome outcome = verdict.IsAllowed ? Resolve(battle, card, targetHex, verdict) : CardPlayOutcome.Fail(verdict.Refusal);
-        if (outcome.Succeeded && card.Definition.StarsGranted > 0)
+        if (outcome.Succeeded)
         {
             battle.AddStars(card.Definition.StarsGranted);
+            battle.EvaluateOutcome();
         }
 
         return outcome;
@@ -59,12 +65,26 @@ public sealed class CardPlayService : ICardPlayService
         card.Definition.CardType switch
         {
             CardType.Unit when verdict.Promotes => PromoteAlly(battle, card, AllowedUnit(verdict)),
-            CardType.Unit => DeployFromCard(battle, card, targetHex, BattleCommandError.UnitDeployFailed),
-            CardType.Banner => DeployFromCard(battle, card, targetHex, BattleCommandError.BannerDeployFailed),
+            CardType.Unit or CardType.Banner => DeployFromCard(battle, card, targetHex),
             CardType.Augment => AttachAugment(battle, card, AllowedUnit(verdict)),
             CardType.Order => ResolveOrderCard(battle, card, targetHex, verdict.Target),
             _ => throw new InvalidOperationException($"Card {card.Definition.Id} has an unknown card type: {card.Definition.CardType}.")
         };
+
+    // Content validation keeps every unit and augment a card names in the battle's catalogs, so one that is missing is a
+    // fault, raised before the play spends or moves anything.
+    private static void RequireNamedContent(BattleAggregate battle, CardDefinition card)
+    {
+        if (card.DeployUnitDefId is UnitDefId unitDefId && !battle.HoldsUnit(unitDefId))
+        {
+            throw new InvalidOperationException($"Card {card.Id} deploys unit '{unitDefId}', which is not in the battle's unit catalog.");
+        }
+
+        if (card.AugmentDefId is AugmentDefId augmentDefId && !battle.HoldsAugment(augmentDefId))
+        {
+            throw new InvalidOperationException($"Card {card.Id} attaches augment '{augmentDefId}', which is not in the battle's augment catalog.");
+        }
+    }
 
     // PlayCard refuses a card unless the Energy and Stars cover its cost, and nothing between that check and this spend
     // spends either, so a spend that fails here means the battle's state broke that promise.
@@ -87,39 +107,31 @@ public sealed class CardPlayService : ICardPlayService
     {
         SpendCardCosts(battle, card);
 
-        battle.PromoteUnit(ally.Id);
+        if (!battle.PromoteUnit(ally.Id))
+        {
+            throw new InvalidOperationException($"Card {card.Definition.Id} was allowed to promote unit {ally.Id.Value}, which the battle then refused.");
+        }
+
         battle.Deck.MoveFromHandToExhausted(card.Id);
         return CardPlayOutcome.Promoted(ally.Id);
     }
 
-    // The costs are spent before the unit is deployed, so a deploy that fails keeps them: a known bug, left as it is.
-    // The judge allowed the deploy only for a card that names its unit and a hex to put it on.
-    private static CardPlayOutcome DeployFromCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, BattleCommandError failure)
+    // The judge allowed the deploy only for a card that names its unit and an open hex in the deploy zone to put it on.
+    private static CardPlayOutcome DeployFromCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex)
     {
         UnitDefId unitDefId = card.Definition.DeployUnitDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a unit.");
         HexCoord hex = targetHex ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a hex.");
 
         SpendCardCosts(battle, card);
 
-        Unit? deployed = battle.DeployUnitFromCard(
-            unitDefId,
-            Faction.Player,
-            hex,
-            card.Id,
-            card.UpgradeLevel,
-            card.Enchantment,
-            card.EquippedItems);
-        if (deployed is null)
-        {
-            return CardPlayOutcome.Fail(failure);
-        }
+        Unit deployed = battle.DeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, card.UpgradeLevel, card.Enchantment, card.EquippedItems)
+            ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy onto {hex}, which the board then refused.");
 
         battle.Deck.MoveFromHandToDeployed(card.Id, deployed.Id);
         return CardPlayOutcome.Ok(deployed.Id);
     }
 
-    // The costs are spent before the augment is attached, so an attach that fails keeps them: a known bug, left as it
-    // is. The judge allowed the attach only for a card that carries an augment.
+    // The judge allowed the attach only for a card that carries an augment, onto a living ally.
     private static CardPlayOutcome AttachAugment(BattleAggregate battle, CardInstance card, Unit ally)
     {
         AugmentDefId augmentId = card.Definition.AugmentDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed an attach without an augment.");
@@ -128,7 +140,7 @@ public sealed class CardPlayService : ICardPlayService
 
         if (!battle.AttachAugment(ally.Id, augmentId))
         {
-            return CardPlayOutcome.Fail(BattleCommandError.AugmentAttachFailed);
+            throw new InvalidOperationException($"Card {card.Definition.Id} was allowed onto unit {ally.Id.Value}, which then took no augment.");
         }
 
         battle.EventBus.Flush();
@@ -162,8 +174,6 @@ public sealed class CardPlayService : ICardPlayService
             _effects.Execute(orderEffects, context);
         }
 
-        battle.EventBus.Flush();
-        battle.EvaluateOutcome();
         battle.EventBus.Flush();
         if (card.Definition.ExhaustsOnPlay)
         {

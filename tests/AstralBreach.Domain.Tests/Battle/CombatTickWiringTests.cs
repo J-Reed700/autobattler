@@ -14,13 +14,15 @@ namespace AstralBreach.Domain.Tests.Battle;
 
 /// <summary>
 /// What the combat tick hands the real policies: who the actor is, which units are its allies and enemies, and
-/// where its target stands. Each test runs one tick of a battle and reads where units end up.
+/// where its target stands; and what it does with the move a policy decides. Each test runs one tick of a battle and
+/// reads where units end up.
 /// </summary>
 public sealed class CombatTickWiringTests
 {
     private static readonly UnitDefId CommanderDef = new("wiring_commander");
     private static readonly UnitDefId EnemyDef = new("wiring_enemy");
     private static readonly UnitDefId AllyDef = new("wiring_ally");
+    private static readonly UnitDefId SkirmisherDef = new("wiring_skirmisher");
 
     private const int EnemyMoveCooldownTicks = 1000;
 
@@ -98,6 +100,50 @@ public sealed class CombatTickWiringTests
         Assert.DoesNotContain(events.Events.OfType<AttackExecutedEvent>(), e => e.AttackerId == battle.PlayerCommanderId);
     }
 
+    [Fact]
+    public void ASkirmisherWithItsDashReadyThatRetreatsFromAnEnemyBesideItPutsTheDashOnCooldown()
+    {
+        BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(2, 1), (6, 1)]);
+        Unit skirmisher = DeploySkirmisher(battle, HexCoord.FromOffset(1, 1));
+        HexCoord besideIt = PositionOf(battle, EnemyIds(battle)[0]);
+        Assert.Equal(1, PositionOf(battle, skirmisher.Id).DistanceTo(besideIt));
+
+        TickOnce(battle);
+
+        Assert.True(PositionOf(battle, skirmisher.Id).DistanceTo(besideIt) > 1);
+        Assert.Equal(CombatTickService.SkirmishDashCooldownTicks, skirmisher.SkirmishDashCooldownTicks);
+    }
+
+    /// <summary>
+    /// A skirmisher whose dash is cooling down steps toward its target, which is out of range, from beside an enemy:
+    /// that step is no retreat, so the tick only counts the cooldown down.
+    /// </summary>
+    [Fact]
+    public void ASkirmisherCoolingDownThatStepsTowardItsTargetFromBesideAnEnemyKeepsCountingItsDashDown()
+    {
+        const int DashCooldownTicks = 20;
+        BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(2, 1), (6, 1)]);
+        Unit skirmisher = DeploySkirmisher(battle, HexCoord.FromOffset(1, 1));
+        skirmisher.SkirmishDashCooldownTicks = DashCooldownTicks;
+        HexCoord start = PositionOf(battle, skirmisher.Id);
+        Assert.Equal(1, start.DistanceTo(PositionOf(battle, EnemyIds(battle)[0])));
+        Assert.True(start.DistanceTo(PositionOf(battle, EnemyIds(battle)[1])) > skirmisher.Stats.Range);
+
+        TickOnce(battle);
+
+        Assert.Equal(1, start.DistanceTo(PositionOf(battle, skirmisher.Id)));
+        Assert.Equal(DashCooldownTicks - 1, skirmisher.SkirmishDashCooldownTicks);
+    }
+
+    /// <summary>A ranged skirmisher that targets the furthest enemy, deployed ready to move.</summary>
+    private static Unit DeploySkirmisher(BattleAggregate battle, HexCoord at)
+    {
+        Unit skirmisher = battle.DeployUnitFromCard(SkirmisherDef, Faction.Player, at, new CardInstanceId(1))
+            ?? throw new InvalidOperationException($"The skirmisher could not be deployed onto {at}.");
+        skirmisher.MoveCooldownTicks = 0;
+        return skirmisher;
+    }
+
     private static RecordingEventListener ReadyToAttack(BattleAggregate battle)
     {
         battle.PlayerCommander.AttackCooldownTicks = 0.0;
@@ -130,7 +176,14 @@ public sealed class CombatTickWiringTests
         {
             [CommanderDef] = commander,
             [EnemyDef] = new UnitDefinitionBuilder().Named(EnemyDef, "Enemy").WithMaxMana(0).Build(),
-            [AllyDef] = new UnitDefinitionBuilder().Named(AllyDef, "Ally").WithMaxMana(0).Build()
+            [AllyDef] = new UnitDefinitionBuilder().Named(AllyDef, "Ally").WithMaxMana(0).Build(),
+            [SkirmisherDef] = new UnitDefinitionBuilder()
+                .Named(SkirmisherDef, "Skirmisher")
+                .Moving(MovementArchetype.Skirmisher)
+                .WithRange(3)
+                .Targeting(TargetingPriority.Furthest)
+                .WithMaxMana(0)
+                .Build()
         };
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_wiring"),

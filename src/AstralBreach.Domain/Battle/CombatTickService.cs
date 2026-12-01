@@ -145,15 +145,12 @@ public sealed class CombatTickService : ICombatTickService
                         continue;
                     }
                 }
-                else if (decision.Action == MovementActionType.Step && decision.Destination.HasValue)
+                else if (decision.Action is MovementActionType.Step or MovementActionType.Retreat && decision.Destination.HasValue)
                 {
-                    bool wasRetreat = !unit.IsCommander &&
-                                      unit.Definition.MovementArchetype == MovementArchetype.Skirmisher &&
-                                      enemies.Any(e => unitPos.Value.DistanceTo(e.Pos) == 1);
                     if (battle.MoveUnit(unit.Id, decision.Destination.Value))
                     {
                         unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
-                        if (wasRetreat)
+                        if (decision.Action == MovementActionType.Retreat)
                         {
                             unit.SkirmishDashCooldownTicks = SkirmishDashCooldownTicks;
                         }
@@ -179,7 +176,6 @@ public sealed class CombatTickService : ICombatTickService
         }
 
         battle.EvaluateOutcome();
-        battle.EventBus.Flush();
     }
 
     private void ExecuteAbilityCast(BattleAggregate battle, Unit caster, Unit target, HexCoord targetPos)

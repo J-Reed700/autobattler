@@ -144,7 +144,7 @@ Each selector chooses only living units.
 | `targetAllyOrSelf` | none | the primary target when it is an ally, else the source unit when that is an ally |
 | `targetNonCommanderAlly` | none | the primary target when it is an ally other than a commander |
 | `all` | `side` | every unit on the side, in ID order |
-| `hexLine` | `side` | units on the side along the hex line from the source unit to the target hex (or the primary target's hex), nearest first, not counting the source's own hex. Each hex is checked when the line reaches it. |
+| `hexLine` | `side`; `reach`: int ≥ 1, optional | units on the side along the hex line from the source unit to the target hex (or the primary target's hex), nearest first, not counting the source's own hex. With `reach`, the line stops that many hexes from the source; without it, it runs to the target. Each hex is checked when the line reaches it. |
 | `lowestHealth` | `side` | the unit on the side with the least health plus shield. Ties go to the lower ID. |
 | `lowestHealthRatio` | `side` | the most hurt unit on the side: the lowest share of its Max HP left, shield aside. Ties go to the lower ID, so a unit at full HP is chosen only when none is hurt. The source counts like any unit on its side. With `heal` it heals the most hurt ally, with `grantShield` it shields it. |
 | `targetOrLowestHealth` | `side` | the primary target when it is on the side, else the unit there with the least health plus shield |

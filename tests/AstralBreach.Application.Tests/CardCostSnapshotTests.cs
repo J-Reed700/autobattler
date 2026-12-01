@@ -154,7 +154,7 @@ public sealed class CardCostSnapshotTests
     private CardDefinition XCostCard() =>
         _catalog.Cards.Values.Where(c => c.IsXCost).OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
 
-    private RunSession StartRun() => RunSession.StartNewRun(
+    private RunSession StartRun() => TestHelpers.StartRun(
         new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),

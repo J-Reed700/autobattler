@@ -110,9 +110,23 @@ public sealed class EffectRuleTests
             }
         };
 
-        Run(On(new HexLineSelector(TargetSide.Enemies), Damage(new FlatAmount(5))), targetHex: to, casterAt: from);
+        Run(On(new HexLineSelector(TargetSide.Enemies, Reach: null), Damage(new FlatAmount(5))), targetHex: to, casterAt: from);
 
         Assert.Equal([new UnitId(LowEnemy), new UnitId(HighEnemy)], _battle.Hits.Select(hit => hit.Target));
+    }
+
+    [Fact]
+    public void AHexLineWithAReachStopsThatManyHexesFromTheSource()
+    {
+        HexCoord from = HexCoord.FromOffset(0, 2);
+        HexCoord to = HexCoord.FromOffset(5, 2);
+        IReadOnlyList<HexCoord> line = from.GetLineTo(to);
+        _battle.AddUnit(LowEnemy, Faction.Enemy, line[2]);
+        _battle.AddUnit(HighEnemy, Faction.Enemy, line[3]);
+
+        Run(On(new HexLineSelector(TargetSide.Enemies, Reach: 2), Damage(new FlatAmount(5))), targetHex: to, casterAt: from);
+
+        Assert.Equal([new UnitId(LowEnemy)], _battle.Hits.Select(hit => hit.Target));
     }
 
     [Fact]

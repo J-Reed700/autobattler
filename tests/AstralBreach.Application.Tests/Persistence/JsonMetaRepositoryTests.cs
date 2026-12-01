@@ -89,7 +89,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     }
 
     private static RunHistoryEntry SampleRun() => new(
-        RunId: RunIds.For(99UL, Vaelis),
+        RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
         Seed: 99UL,
         CommanderId: Vaelis,
         CommanderName: "Vaelis",

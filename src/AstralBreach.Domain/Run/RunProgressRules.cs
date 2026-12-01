@@ -16,15 +16,14 @@ internal static class RunProgressRules
     }
 
     /// <summary>
-    /// <see cref="RunAggregate.StartNew"/> names the run after its seed and commander and starts it in Act 1; each boss
+    /// <see cref="RunAggregate.StartNew"/> names the run after its seed, commander and stamp and starts it in Act 1; each boss
     /// takes it one act on, to <see cref="RunActs.Total"/>, and the map is replaced with each act.
     /// </summary>
     private static void CheckIdentity(RunMemento memento, ActMap map)
     {
-        string expectedRunId = RunIds.For(memento.Seed, memento.CommanderId);
         UnreachableStateException.ThrowUnless(
-            memento.RunId == expectedRunId,
-            $"Saved run ID '{memento.RunId}' is not the ID of a run with its seed and commander, '{expectedRunId}'.");
+            RunIds.Names(memento.RunId, memento.Seed, memento.CommanderId),
+            $"Saved run ID '{memento.RunId}' is not the ID of a run with its seed and commander.");
         UnreachableStateException.ThrowUnless(
             RunActs.IsAct(memento.ActNumber),
             $"Saved run is in Act {memento.ActNumber}; {RunActs.PlayedRange}.");

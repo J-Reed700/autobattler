@@ -43,6 +43,7 @@ public sealed class EffectFieldCheckTests
     [InlineData(Part.Step, """{ "kind": "forgeConstruct", "construct": "u", "attackBonus": 0, "maxHpBonus": -1, "shieldBonus": 0 }""", "MaxHpBonus", Range, "-1")]
     [InlineData(Part.Step, """{ "kind": "forgeConstruct", "construct": "u", "attackBonus": 0, "maxHpBonus": 0, "shieldBonus": -1 }""", "ShieldBonus", Range, "-1")]
     [InlineData(Part.Selector, """{ "kind": "withinRadius", "side": "Enemies", "center": """ + Here + """, "radius": 0 }""", "Radius", Range, "0")]
+    [InlineData(Part.Selector, """{ "kind": "hexLine", "side": "Enemies", "reach": 0 }""", "Reach", Range, "0")]
     // Each range an action's numbers must lie in, the execute threshold's bounds among them.
     [InlineData(Part.Action, """{ "kind": "applyStatus", "status": "Stasis", "stacks": 0 }""", "Stacks", Range, "0")]
     [InlineData(Part.Action, """{ "kind": "grantMana", "mana": 0 }""", "Mana", Range, "0")]

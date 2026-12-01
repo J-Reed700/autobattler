@@ -39,7 +39,7 @@ enc_07_sniper_cordon | selene | TacticalClash | seed=000000005EED0001 | Victory 
 enc_07_sniper_cordon | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=160 pulses=2 cmdHp=0 alive=P3/E4 hash=A368CDD350F0D867 pulseHashes=1554DBF40DB2E0D3
 enc_07_sniper_cordon | vaelis | TacticalClash | seed=000000005EED0001 | Victory tick=411 pulses=5 cmdHp=69 alive=P4/E0 hash=52A09E3B208BFF44 pulseHashes=EC886A80CA6222B0
 enc_07_sniper_cordon | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=108 pulses=2 cmdHp=0 alive=P3/E5 hash=DD380A75EDD9BBFC pulseHashes=6BA762B5A2EB2DD5
-enc_07_sniper_cordon | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=206 pulses=3 cmdHp=71 alive=P3/E0 hash=A41E2D6E65FFD3D7 pulseHashes=1554D4667D2803CF
+enc_07_sniper_cordon | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=200 pulses=2 cmdHp=64 alive=P3/E0 hash=E9A2880319B5D636 pulseHashes=74911AC5E39CD514
 enc_08_flank_raiders | kaelen | TacticalClash | seed=000000005EED0001 | Victory tick=196 pulses=2 cmdHp=49 alive=P4/E0 hash=5021862D3A4093B1 pulseHashes=1E3C42BA538569B6
 enc_08_flank_raiders | selene | TacticalClash | seed=000000005EED0001 | Victory tick=269 pulses=3 cmdHp=54 alive=P4/E0 hash=546565D9EB0E7996 pulseHashes=02C66B89215040AF
 enc_08_flank_raiders | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=200 pulses=2 cmdHp=69 alive=P5/E0 hash=1D6C85DA1A96B29F pulseHashes=466F65DD6D11C8F2
@@ -58,7 +58,7 @@ enc_act1_boss_brood_mother | solarius | TacticalClash | seed=000000005EED0001 | 
 enc_act1_boss_brood_mother | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=182 pulses=2 cmdHp=0 alive=P2/E7 hash=265EE124CE9E1ED0 pulseHashes=FFEE4438DD0BE236
 enc_act1_boss_brood_mother | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=240 pulses=3 cmdHp=0 alive=P1/E11 hash=CF8F8BBBE4DA4EAD pulseHashes=30239AA129819A09
 enc_act1_boss_brood_mother | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=260 pulses=3 cmdHp=0 alive=P0/E7 hash=949B932106A7E27D pulseHashes=82AA45549A91E1CC
-enc_act1_boss_scrapyard_sovereign | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=178 pulses=2 cmdHp=0 alive=P2/E6 hash=68D36D47CFAEC687 pulseHashes=E8803BED0B255D6B
+enc_act1_boss_scrapyard_sovereign | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=177 pulses=2 cmdHp=0 alive=P2/E5 hash=00C49D747DFF98B6 pulseHashes=160CFE83E0B14443
 enc_act1_boss_scrapyard_sovereign | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=171 pulses=2 cmdHp=0 alive=P1/E7 hash=FE5C3545E3A4CB30 pulseHashes=1A48766C20250C30
 enc_act1_boss_scrapyard_sovereign | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=269 pulses=3 cmdHp=77 alive=P4/E5 hash=6265768AFEE0E838 pulseHashes=F92CD166B06DCE4C
 enc_act1_boss_scrapyard_sovereign | vaelis | TacticalClash | seed=000000005EED0001 | Victory tick=544 pulses=6 cmdHp=88 alive=P4/E1 hash=95A38313D9CC9C29 pulseHashes=ACB84B1F2A6630B5
@@ -68,7 +68,7 @@ enc_act1_elite_brood_nest | kaelen | TacticalClash | seed=000000005EED0001 | Def
 enc_act1_elite_brood_nest | selene | TacticalClash | seed=000000005EED0001 | Victory tick=233 pulses=3 cmdHp=39 alive=P4/E0 hash=22C632D02CDB79DF pulseHashes=1BDCFE22A3E8DF56
 enc_act1_elite_brood_nest | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=394 pulses=4 cmdHp=80 alive=P4/E0 hash=0CD5CA72468409F3 pulseHashes=1E65474C368D2E3B
 enc_act1_elite_brood_nest | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=140 pulses=2 cmdHp=0 alive=P2/E6 hash=7986901B0FCA249E pulseHashes=C53C61A7E3070A67
-enc_act1_elite_brood_nest | varek | TacticalClash | seed=000000005EED0001 | Victory tick=1000 pulses=10 cmdHp=40 alive=P3/E0 hash=F0A757B171105738 pulseHashes=BAC8CD5E70A8177B
+enc_act1_elite_brood_nest | varek | TacticalClash | seed=000000005EED0001 | Victory tick=686 pulses=7 cmdHp=40 alive=P3/E0 hash=B9727B866A6AA76A pulseHashes=500966A9FD654A5E
 enc_act1_elite_brood_nest | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=308 pulses=4 cmdHp=12 alive=P4/E0 hash=14BD3F750D6D4967 pulseHashes=E216C51E52F611C9
 enc_act1_elite_phantom_court | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=104 pulses=2 cmdHp=0 alive=P2/E5 hash=7D09C50F2A612776 pulseHashes=C34F4166DDD74B72
 enc_act1_elite_phantom_court | selene | TacticalClash | seed=000000005EED0001 | Victory tick=278 pulses=3 cmdHp=40 alive=P4/E0 hash=D4C2F5834F57BFF5 pulseHashes=6908D178732EDE38
@@ -122,14 +122,14 @@ enc_act1_scrapgate_bastion | kaelen | TacticalClash | seed=000000005EED0001 | Vi
 enc_act1_scrapgate_bastion | selene | TacticalClash | seed=000000005EED0001 | Victory tick=203 pulses=3 cmdHp=76 alive=P3/E0 hash=4EC96E00589047E0 pulseHashes=1DA118C1D0A9B593
 enc_act1_scrapgate_bastion | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=296 pulses=3 cmdHp=56 alive=P4/E0 hash=0FA98F4CDEBAA273 pulseHashes=0F24FAEC4C0D1CD9
 enc_act1_scrapgate_bastion | vaelis | TacticalClash | seed=000000005EED0001 | Victory tick=366 pulses=4 cmdHp=82 alive=P3/E0 hash=FB45676D69204720 pulseHashes=4087D7EAD75CE510
-enc_act1_scrapgate_bastion | varek | TacticalClash | seed=000000005EED0001 | Victory tick=254 pulses=3 cmdHp=50 alive=P4/E0 hash=7BA3A3CBA3DD8559 pulseHashes=2C385A189D20B226
-enc_act1_scrapgate_bastion | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=307 pulses=4 cmdHp=62 alive=P5/E0 hash=1F9A92B89EBE676E pulseHashes=38B79521C9D9FF31
+enc_act1_scrapgate_bastion | varek | TacticalClash | seed=000000005EED0001 | Victory tick=254 pulses=3 cmdHp=50 alive=P4/E0 hash=60EF37DD7D130708 pulseHashes=21183807B914A218
+enc_act1_scrapgate_bastion | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=307 pulses=4 cmdHp=62 alive=P5/E0 hash=1F9A92B89EBE676E pulseHashes=AAEE644F5F482734
 enc_act1_shellfall_line | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=104 pulses=2 cmdHp=0 alive=P3/E5 hash=1DFE4B2F318F0ED0 pulseHashes=4F301F719425AC7D
 enc_act1_shellfall_line | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=160 pulses=2 cmdHp=0 alive=P1/E3 hash=DAB9B8F5EAA7FBA5 pulseHashes=2291A2EB5B1AF4C0
 enc_act1_shellfall_line | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=155 pulses=2 cmdHp=0 alive=P3/E3 hash=649F0A0E60688828 pulseHashes=BE692D0F3A8A6B88
 enc_act1_shellfall_line | vaelis | TacticalClash | seed=000000005EED0001 | Victory tick=395 pulses=4 cmdHp=88 alive=P2/E0 hash=E72A4EECA189F8F7 pulseHashes=70778B082968AE6C
 enc_act1_shellfall_line | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=110 pulses=2 cmdHp=0 alive=P3/E4 hash=4E4B2ADE877CBB91 pulseHashes=BFE4CB1282CAAC27
-enc_act1_shellfall_line | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=129 pulses=2 cmdHp=32 alive=P5/E0 hash=A34B77CFF503AE3C pulseHashes=0D1CCF4706CCD21C
+enc_act1_shellfall_line | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=129 pulses=2 cmdHp=32 alive=P5/E0 hash=8B9FD324BC30249F pulseHashes=FB176EF527AC0FB2
 enc_act2_arc_relay | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=91 pulses=1 cmdHp=0 alive=P0/E3 hash=6B6703C630ADA274 pulseHashes=AF1EAAAAF60814AB
 enc_act2_arc_relay | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=165 pulses=2 cmdHp=0 alive=P1/E5 hash=D7BE758646550E0E pulseHashes=9E2627690F747FAF
 enc_act2_arc_relay | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=177 pulses=2 cmdHp=0 alive=P1/E4 hash=D1C8939577457226 pulseHashes=797411590E5A0D93
@@ -148,7 +148,7 @@ enc_act2_boss_forge_colossus | solarius | TacticalClash | seed=000000005EED0001 
 enc_act2_boss_forge_colossus | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=132 pulses=2 cmdHp=0 alive=P1/E6 hash=B202B986F2D4E193 pulseHashes=2C78D53DE1BAE79A
 enc_act2_boss_forge_colossus | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=123 pulses=2 cmdHp=0 alive=P2/E5 hash=1B9887D6564CC835 pulseHashes=240524B064258981
 enc_act2_boss_forge_colossus | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=114 pulses=2 cmdHp=0 alive=P2/E5 hash=E221D9554769B432 pulseHashes=B885AB637A128BFF
-enc_act2_boss_kinetic_dreadnought | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=101 pulses=2 cmdHp=0 alive=P2/E6 hash=1DF3743106ACB892 pulseHashes=C9D735F205CF0CA9
+enc_act2_boss_kinetic_dreadnought | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=100 pulses=2 cmdHp=0 alive=P2/E6 hash=5CD031C1C7B1EF8F pulseHashes=38C4076F610990B8
 enc_act2_boss_kinetic_dreadnought | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=86 pulses=1 cmdHp=0 alive=P1/E4 hash=86591420EA1D1503 pulseHashes=DF08BED9C023F6F5
 enc_act2_boss_kinetic_dreadnought | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=147 pulses=2 cmdHp=0 alive=P1/E6 hash=7B64C4B4DC0AE0D3 pulseHashes=574BE22D3F7C9990
 enc_act2_boss_kinetic_dreadnought | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=220 pulses=3 cmdHp=0 alive=P1/E8 hash=5A0B495E1DC95414 pulseHashes=5DEB05B2F0E78718
@@ -158,7 +158,7 @@ enc_act2_cinder_swarm | kaelen | TacticalClash | seed=000000005EED0001 | Defeat 
 enc_act2_cinder_swarm | selene | TacticalClash | seed=000000005EED0001 | Victory tick=396 pulses=4 cmdHp=20 alive=P5/E0 hash=A662988B209BD5E8 pulseHashes=A9745B2807788730
 enc_act2_cinder_swarm | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=353 pulses=4 cmdHp=0 alive=P3/E3 hash=E2DD5C77B30B149C pulseHashes=DD61ACE11E7C3798
 enc_act2_cinder_swarm | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=268 pulses=3 cmdHp=0 alive=P1/E8 hash=107B7003745EF3B0 pulseHashes=5A4B92BA983E5A2D
-enc_act2_cinder_swarm | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=625 pulses=7 cmdHp=0 alive=P1/E5 hash=EB4B637E81B05B55 pulseHashes=549FDDFCE629D909
+enc_act2_cinder_swarm | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=625 pulses=7 cmdHp=0 alive=P1/E5 hash=EB4B637E81B05B55 pulseHashes=43DF47C973ABDA95
 enc_act2_cinder_swarm | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=229 pulses=3 cmdHp=0 alive=P3/E4 hash=BC2959CFDE61FBDB pulseHashes=C8A5A61945879157
 enc_act2_crucible_battery | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=84 pulses=1 cmdHp=0 alive=P0/E4 hash=9A8D6A7891353C7A pulseHashes=59970E3BE6E67AB8
 enc_act2_crucible_battery | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=142 pulses=2 cmdHp=0 alive=P1/E6 hash=7B239AF83A0DDD70 pulseHashes=12FE0563BA1D9DC8
@@ -201,10 +201,10 @@ enc_act2_elite_railgun_battery | selene | TacticalClash | seed=000000005EED0001 
 enc_act2_elite_railgun_battery | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=134 pulses=2 cmdHp=0 alive=P2/E8 hash=7AA5FFA25E788C18 pulseHashes=06B292EBACE63B63
 enc_act2_elite_railgun_battery | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=185 pulses=2 cmdHp=0 alive=P2/E8 hash=59A904EAE0962F27 pulseHashes=A1D3D18BC1045AF7
 enc_act2_elite_railgun_battery | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=65 pulses=1 cmdHp=0 alive=P1/E5 hash=C81F48AD673BCA2A pulseHashes=C39629A860E23E2D
-enc_act2_elite_railgun_battery | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=128 pulses=2 cmdHp=0 alive=P3/E6 hash=2035793625B7C35E pulseHashes=AE58501AEAB2FD2D
+enc_act2_elite_railgun_battery | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=203 pulses=3 cmdHp=0 alive=P2/E4 hash=0F9F3EEFA39A1DF4 pulseHashes=32D891EFE2826B9F
 enc_act2_elite_reactor_wardens | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=102 pulses=2 cmdHp=0 alive=P3/E6 hash=95943E14F7AFAABC pulseHashes=5E5FC5090C7DFA80
 enc_act2_elite_reactor_wardens | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=174 pulses=2 cmdHp=0 alive=P0/E6 hash=31208387462266BB pulseHashes=4B106BF2DAAC4516
-enc_act2_elite_reactor_wardens | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=193 pulses=2 cmdHp=0 alive=P2/E6 hash=50037FE89874BDBB pulseHashes=9953C12BBE2185E2
+enc_act2_elite_reactor_wardens | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=193 pulses=2 cmdHp=0 alive=P2/E6 hash=044A860A41B4815C pulseHashes=1077DF47646B9272
 enc_act2_elite_reactor_wardens | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=92 pulses=1 cmdHp=0 alive=P1/E5 hash=AB13FE2BE3BF2AAE pulseHashes=D615A25CC9C24670
 enc_act2_elite_reactor_wardens | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=127 pulses=2 cmdHp=0 alive=P2/E6 hash=9ABD517501D57B19 pulseHashes=6E9F06537F4434F7
 enc_act2_elite_reactor_wardens | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=108 pulses=2 cmdHp=0 alive=P2/E5 hash=368FB81298DC4FB6 pulseHashes=6D401B3FC0035197
@@ -291,7 +291,7 @@ enc_act3_blight_harvest | selene | TacticalClash | seed=000000005EED0001 | Defea
 enc_act3_blight_harvest | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=261 pulses=3 cmdHp=0 alive=P2/E5 hash=9E46AA3857A6EA8E pulseHashes=10AE17D5C059B37F
 enc_act3_blight_harvest | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=141 pulses=2 cmdHp=0 alive=P1/E5 hash=72038889CC47CD0B pulseHashes=0A9A2ADDF7646FAB
 enc_act3_blight_harvest | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=130 pulses=2 cmdHp=0 alive=P2/E5 hash=3195869E48D2A712 pulseHashes=7369CCB83BB543D1
-enc_act3_blight_harvest | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=112 pulses=2 cmdHp=0 alive=P3/E4 hash=312A7E92340728E5 pulseHashes=8B24430CB143F74C
+enc_act3_blight_harvest | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=112 pulses=2 cmdHp=0 alive=P3/E3 hash=A281A824ABF1298C pulseHashes=527A63AE5EA9FA5A
 enc_act3_boss_apex_leviathan | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=69 pulses=1 cmdHp=0 alive=P0/E4 hash=6CD7D7B6A9444DA1 pulseHashes=FC53036FAFAB6C90
 enc_act3_boss_apex_leviathan | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=74 pulses=1 cmdHp=0 alive=P0/E4 hash=DD6115D81AE0ECFE pulseHashes=F4F8F1215F3A60F0
 enc_act3_boss_apex_leviathan | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=85 pulses=1 cmdHp=0 alive=P1/E4 hash=026B94FBEAA55DE8 pulseHashes=352BA9A59CE789D7
@@ -315,7 +315,7 @@ enc_act3_elite_bulwark_legion | selene | TacticalClash | seed=000000005EED0001 |
 enc_act3_elite_bulwark_legion | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=96 pulses=1 cmdHp=0 alive=P1/E5 hash=96066316A0FD8CF6 pulseHashes=BBDB71995E7C1C95
 enc_act3_elite_bulwark_legion | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=127 pulses=2 cmdHp=0 alive=P2/E8 hash=0CB0F8A32EA03D35 pulseHashes=562C21DB02688BD1
 enc_act3_elite_bulwark_legion | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=110 pulses=2 cmdHp=0 alive=P2/E8 hash=94CD33F4115ADC8D pulseHashes=2E19648C60ECC394
-enc_act3_elite_bulwark_legion | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=101 pulses=2 cmdHp=0 alive=P2/E8 hash=1781975EE5ADDD89 pulseHashes=BB2C90DE66DFC265
+enc_act3_elite_bulwark_legion | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=100 pulses=2 cmdHp=0 alive=P2/E8 hash=24DC72BB97FD9BCB pulseHashes=EBE5908CDD244731
 enc_act3_elite_eclipse_order | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=44 pulses=1 cmdHp=0 alive=P0/E4 hash=14AEF9A982B7E5A2 pulseHashes=F1126C507D13BA1D
 enc_act3_elite_eclipse_order | selene | TacticalClash | seed=000000005EED0001 | Defeat tick=78 pulses=1 cmdHp=0 alive=P0/E4 hash=273CC8EB216F2C25 pulseHashes=0DD2917BA5017A56
 enc_act3_elite_eclipse_order | solarius | TacticalClash | seed=000000005EED0001 | Defeat tick=75 pulses=1 cmdHp=0 alive=P1/E4 hash=948BA62AE6710F5B pulseHashes=28F9E43CAE1B6E3B
@@ -444,7 +444,7 @@ enc_elite_rift_stalkers | varek | TacticalClash | seed=000000005EED0001 | Defeat
 enc_elite_rift_stalkers | vexia | TacticalClash | seed=000000005EED0001 | Victory tick=207 pulses=3 cmdHp=72 alive=P4/E0 hash=03B0AEC024264C81 pulseHashes=FDE0DC7457A96144
 enc_elite_void_inquisition | kaelen | TacticalClash | seed=000000005EED0001 | Defeat tick=204 pulses=3 cmdHp=0 alive=P4/E3 hash=39A5FA0736FF56BC pulseHashes=330EB405711F8C31
 enc_elite_void_inquisition | selene | TacticalClash | seed=000000005EED0001 | Victory tick=295 pulses=3 cmdHp=45 alive=P4/E0 hash=B416A1A66880AB82 pulseHashes=857DB7F2D2966425
-enc_elite_void_inquisition | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=369 pulses=4 cmdHp=42 alive=P4/E0 hash=602C9EC3F45A64F4 pulseHashes=FD22915DEAEA302F
+enc_elite_void_inquisition | solarius | TacticalClash | seed=000000005EED0001 | Victory tick=369 pulses=4 cmdHp=42 alive=P4/E0 hash=F243E5601701AE4D pulseHashes=82DE651FBCDE93C5
 enc_elite_void_inquisition | vaelis | TacticalClash | seed=000000005EED0001 | Defeat tick=142 pulses=2 cmdHp=0 alive=P2/E5 hash=77E4E96D85B1E8F3 pulseHashes=A5F6D0D1744013EF
-enc_elite_void_inquisition | varek | TacticalClash | seed=000000005EED0001 | Defeat tick=270 pulses=3 cmdHp=0 alive=P1/E4 hash=43351B8436A9BB5C pulseHashes=07408626DDA230C6
+enc_elite_void_inquisition | varek | TacticalClash | seed=000000005EED0001 | Victory tick=583 pulses=6 cmdHp=31 alive=P3/E0 hash=4502DEC1BCBBC505 pulseHashes=D2004EC8149C30BE
 enc_elite_void_inquisition | vexia | TacticalClash | seed=000000005EED0001 | Defeat tick=140 pulses=2 cmdHp=0 alive=P2/E2 hash=3630AC19F980D947 pulseHashes=50C92C2D1698DDDF

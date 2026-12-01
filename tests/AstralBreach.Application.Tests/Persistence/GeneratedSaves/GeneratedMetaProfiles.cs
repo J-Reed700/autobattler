@@ -75,7 +75,7 @@ internal static class GeneratedMetaProfiles
         // One entry carries a non-UTC offset so the round trip covers how offsets are written.
         TimeSpan offset = index == 1 ? TimeSpan.FromHours(2) : TimeSpan.Zero;
         return new RunHistoryEntry(
-            RunId: RunIds.For(seed, commander.Id),
+            RunId: RunIds.For(seed, commander.Id, TestHelpers.RunStamp),
             Seed: seed,
             CommanderId: commander.Id,
             CommanderName: commander.Name,

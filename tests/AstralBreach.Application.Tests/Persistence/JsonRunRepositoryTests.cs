@@ -78,7 +78,7 @@ public sealed class JsonRunRepositoryTests : IDisposable
         Assert.False(string.IsNullOrWhiteSpace(result.Diagnostic));
     }
 
-    private RunSession StartRun(IRunRepository repository) => RunSession.StartNewRun(
+    private RunSession StartRun(IRunRepository repository) => TestHelpers.StartRun(
         new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed: Seed, BreachDepth: 0),
         _catalog,
         new BattleFactory(_catalog),

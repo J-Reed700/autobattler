@@ -52,13 +52,10 @@ public static class BattleCommandErrorText
         BattleCommandError.UnitCardNeedsTargetHex => "Unit card requires a target hex and unit definition.",
         BattleCommandError.HexHeldByOtherUnit => "Target hex is occupied by a non-matching unit.",
         BattleCommandError.HexOutsideDeployZone => $"Hex {TargetOf(command)} is outside your valid deployment zone.",
-        BattleCommandError.UnitDeployFailed => "Failed to deploy unit on hex.",
         BattleCommandError.BannerNeedsTargetHex => "Banner card requires an open target hex.",
         BattleCommandError.HexNotOpenDeployHex => $"Hex {TargetOf(command)} is not a valid open deployment hex.",
-        BattleCommandError.BannerDeployFailed => "Failed to deploy banner.",
         BattleCommandError.AugmentNeedsTarget => "Augment card requires a target allied unit.",
         BattleCommandError.AugmentNeedsLivingAlly => "Augment must target a living allied unit.",
-        BattleCommandError.AugmentAttachFailed => "Failed to attach augment.",
         _ => OrderTargetText(error),
     };
 

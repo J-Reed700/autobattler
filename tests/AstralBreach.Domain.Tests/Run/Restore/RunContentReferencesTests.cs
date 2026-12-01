@@ -18,7 +18,7 @@ public sealed class RunContentReferencesTests
         RestoreCase.OnMap("commander", $"commander {Missing}", static () => RestoreFixture.Started() with
         {
             CommanderId = new CommanderDefId(Missing),
-            RunId = RunIds.For(RestoreFixture.Seed, new CommanderDefId(Missing))
+            RunId = RunIds.For(RestoreFixture.Seed, new CommanderDefId(Missing), TestRuns.Stamp)
         }),
         RestoreCase.OnMap("relic", $"relic {Missing}",
             static () => RestoreFixture.Started() with { Relics = [RestoreContent.StartingRelic, new RelicDefId(Missing)] }),

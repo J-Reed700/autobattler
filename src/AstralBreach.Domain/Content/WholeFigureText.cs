@@ -16,6 +16,10 @@ internal static class WholeFigureText
     /// <exception cref="ArgumentOutOfRangeException">The multiplier does not add a whole percentage.</exception>
     public static string PercentOver(double multiplier) => WholePercent(multiplier - 1.0, multiplier, nameof(multiplier));
 
+    /// <summary>A multiplier as the whole percentage it takes off: 0.85 is "15".</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The multiplier does not take off a whole percentage.</exception>
+    public static string PercentUnder(double multiplier) => WholePercent(1.0 - multiplier, multiplier, nameof(multiplier));
+
     /// <summary>A fraction as a whole percentage: 0.20 is "20".</summary>
     /// <exception cref="ArgumentOutOfRangeException">The fraction is not a whole percentage.</exception>
     public static string Percent(double fraction) => WholePercent(fraction, fraction, nameof(fraction));

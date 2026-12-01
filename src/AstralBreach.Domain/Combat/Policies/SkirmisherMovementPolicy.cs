@@ -6,6 +6,8 @@ namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
 /// Skirmishers fight at range and sidestep 1 hex away if an enemy enters melee distance (1) when dash is off cooldown.
+/// That sidestep is a <see cref="MovementActionType.Retreat"/>, which alone puts the dash on cooldown; every other move
+/// is the approach policy's.
 /// </summary>
 public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMovementPolicy
 {
@@ -27,7 +29,7 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
 
             if (retreatHex.HasValue && enemies.Min(e => retreatHex.Value.DistanceTo(e.Pos)) > 1)
             {
-                return MovementDecision.StepTo(retreatHex.Value);
+                return MovementDecision.RetreatTo(retreatHex.Value);
             }
         }
 

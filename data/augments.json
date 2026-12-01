@@ -2312,7 +2312,7 @@
   {
     "id": "aug_arm_starforged_glaive",
     "name": "Starforged Glaive",
-    "description": "Weapon: +4 Attack, +8% Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
+    "description": "Weapon: +4 Attack, +0.08 Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "ownerOnly": true,
@@ -3199,7 +3199,7 @@
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
         "attackBonus": 4,
-        "maxHpBonus": 8,
+        "maxHpBonus": 10,
         "shieldBonus": 10
       }
     ],
@@ -3662,7 +3662,7 @@
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
         "attackBonus": 3,
-        "maxHpBonus": 6,
+        "maxHpBonus": 8,
         "shieldBonus": 8
       }
     ]
@@ -4020,6 +4020,13 @@
             "modifier": {
               "attack": 2
             }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
           }
         ]
       }
@@ -4148,7 +4155,7 @@
         "kind": "forgeConstruct",
         "construct": "forge_colossus_construct",
         "attackBonus": 4,
-        "maxHpBonus": 8,
+        "maxHpBonus": 12,
         "shieldBonus": 12
       }
     ]

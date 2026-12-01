@@ -18,7 +18,7 @@ internal static class RunSnapshotBuilder
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
             LastEventSummary: run.LastEventSummary),
-        Map: ActMapSnapshotBuilder.Build(run),
+        Map: ActMapSnapshotBuilder.Build(run, catalog),
         Inventory: Inventory(run, catalog),
         PhaseState: PhaseState(run, catalog));
 

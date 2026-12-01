@@ -36,16 +36,21 @@ public sealed class RunSession
     public BattleSession? ActiveBattle { get; private set; }
     public IContentCatalog Catalog { get; }
 
+    /// <summary>Starts a run under an ID no other run has, a replay of the same seed and commander included.</summary>
     public static RunSession StartNewRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
-        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()));
+        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()), Guid.NewGuid());
 
-    /// <summary>Starts a run whose acts come from <paramref name="mapGenerator"/>, so tests can pin the map.</summary>
+    /// <summary>
+    /// Starts a run whose acts come from <paramref name="mapGenerator"/> and whose ID carries <paramref name="runStamp"/>,
+    /// so tests can pin the map and the ID.
+    /// </summary>
     internal static RunSession StartNewRun(
         NewRunRequest request,
         IContentCatalog catalog,
         BattleFactory battleFactory,
         IRunRepository repository,
-        IActMapGenerator mapGenerator)
+        IActMapGenerator mapGenerator,
+        Guid runStamp)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(catalog);
@@ -55,7 +60,7 @@ public sealed class RunSession
 
         CommanderDefinition commander = catalog.GetCommander(request.CommanderId);
         ActMap map = GenerateActMap(mapGenerator, RunActs.First, request.Seed, catalog);
-        RunAggregate run = RunAggregate.StartNew(commander, request.Mode, request.Seed, request.BreachDepth, map, catalog);
+        RunAggregate run = RunAggregate.StartNew(commander, request.Mode, request.Seed, request.BreachDepth, map, catalog, runStamp);
 
         var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         session.Save();
