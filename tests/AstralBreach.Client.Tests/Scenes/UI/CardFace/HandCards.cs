@@ -29,15 +29,15 @@ internal static class HandCards
     /// <summary><paramref name="card"/> once it breaks when played.</summary>
     public static CardSnapshot Fractured(this CardSnapshot card) => card with { IsFractured = true };
 
-    /// <summary><paramref name="card"/> at <paramref name="rarity"/>.</summary>
-    public static CardSnapshot OfRarity(this CardSnapshot card, CardRarity rarity) =>
-        card with { Profile = card.Profile with { Rarity = rarity } };
+    /// <summary><paramref name="card"/> as a hero.</summary>
+    public static CardSnapshot AsHero(this CardSnapshot card) =>
+        card with { Profile = card.Profile with { IsHero = true } };
 
     /// <summary><paramref name="card"/> described as <paramref name="description"/>.</summary>
     public static CardSnapshot Described(this CardSnapshot card, string description) =>
         card with { Profile = card.Profile with { Description = description } };
 
-    /// <summary><paramref name="card"/> as a legendary hero's.</summary>
+    /// <summary><paramref name="card"/> deploying a legendary hero.</summary>
     public static CardSnapshot AsLegendaryHero(this CardSnapshot card) =>
         card with { Payload = card.Payload with { IsLegendaryHero = true } };
 

@@ -17,4 +17,15 @@ public sealed record CardDefinition(
     string FactionTag,
     CardCost Cost,
     CardPlay Play,
-    CardRarity Rarity = CardRarity.Common);
+    CardRarity Rarity = CardRarity.Common)
+{
+    /// <summary>Whether the card is a hero: a Heroic card, or one that deploys a legendary hero whatever its rarity.</summary>
+    /// <param name="units">Every unit definition, by ID.</param>
+    /// <exception cref="KeyNotFoundException">The card deploys a unit <paramref name="units"/> doesn't define.</exception>
+    public bool IsHero(IReadOnlyDictionary<UnitDefId, UnitDefinition> units)
+    {
+        ArgumentNullException.ThrowIfNull(units);
+        bool deploysALegendaryHero = Play.DeployUnitDefId is { } unitId && units[unitId].Profile.IsLegendaryHero;
+        return Rarity == CardRarity.Heroic || deploysALegendaryHero;
+    }
+}

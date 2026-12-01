@@ -11,7 +11,7 @@ internal interface ICombatLogNames
     /// <summary>Whether the log has seen <paramref name="id"/> fight for the player.</summary>
     bool IsPlayerUnit(UnitId id);
 
-    /// <summary>Whether <paramref name="id"/> is a commander, as the log tells one: by a name that says so.</summary>
+    /// <summary>Whether <paramref name="id"/> is a commander: a unit the log has seen on a snapshot in the Commander class.</summary>
     bool IsCommander(UnitId id);
 
     /// <summary>The name of the unit <paramref name="id"/> defines, or the id itself when the content doesn't define it.</summary>

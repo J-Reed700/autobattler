@@ -12,8 +12,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.HandCard;
 /// owner's calls, recorded at fixed frames. See tools/client-goldens.sh.
 /// </summary>
 /// <remarks>
-/// In the game a card only ever stands in a <see cref="CardHandView"/>, which stops the card's own processing and
-/// moves it itself. On its own the card animates its scale and lift in <c>_Process</c>, which only this scene reaches.
+/// In the game a card only ever stands in a <see cref="CardHandView"/>, which moves and scales it. The card never moves
+/// itself, so here it stands where the stage puts it.
 /// </remarks>
 public sealed partial class HandCardGoldenScene : Node
 {

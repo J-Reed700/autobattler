@@ -52,18 +52,6 @@ public sealed partial class CombatLogPanel : PanelContainer
         }
     }
 
-    public void AppendSystemNote(string message)
-    {
-        if (string.IsNullOrWhiteSpace(message))
-        {
-            return;
-        }
-
-        BuildUiIfNeeded();
-        _book.AddSystemNote(message);
-        RefreshDisplay();
-    }
-
     private void RefreshDisplay()
     {
         CombatLogDisplay display = _book.Display(_commanderFilterOnly);

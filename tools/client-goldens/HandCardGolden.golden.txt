@@ -269,49 +269,12 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandCardGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #5e2ee1177210cf29 over 25 blocks
--- checkpoint 3 at frame 4: #176613102db5d284 over 25 blocks
--- checkpoint 4 at frame 6: #cb538b8de972ceca over 25 blocks
--- checkpoint 5 at frame 10: #c0fc4a5329a13aa4 over 25 blocks
--- checkpoint 6 at frame 18: #c13d8587061b330c over 25 blocks
--- checkpoint 7 at frame 34: #1f80ffe808728297 over 25 blocks
--- checkpoint 8 at frame 66: #1f80ffe808728297 over 25 blocks
-== checkpoint 9 at frame 67: pointed at before it has a card
-node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, -3.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
-  layout_mode = 0
-  offset_left = 384.0000
-  offset_top = -3.0000
-  offset_right = 536.0000
-  offset_bottom = 209.0000
-  scale = (1.0700, 1.0700)
-  pivot_offset = (76.0000, 106.0000)
-== checkpoint 10 at frame 68: pressed before it has a card: pressed
--- checkpoint 11 at frame 69: #1f80ffe808728297 over 25 blocks
-event unhandled input: motion to (604.6800, 586.5800)
--- checkpoint 12 at frame 70: #f32d3fad24e25ccb over 25 blocks
--- checkpoint 13 at frame 71: #5020d1827b4478d8 over 25 blocks
--- checkpoint 14 at frame 73: #5c4581f2df08b6f7 over 25 blocks
--- checkpoint 15 at frame 77: #4c3c0ce24df5eb0b over 25 blocks
--- checkpoint 16 at frame 85: #eb89586a42950c71 over 25 blocks
--- checkpoint 17 at frame 101: #5a0bf240b3df0c37 over 25 blocks
--- checkpoint 18 at frame 133: #5a0bf240b3df0c37 over 25 blocks
-== checkpoint 19 at frame 134: the pointer left
-node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
-  layout_mode = 0
-  offset_left = 384.0000
-  offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
-== checkpoint 20 at frame 135: card_arm_starforged_glaive, opening
+== checkpoint 2 at frame 3: pointed at before it has a card
+== checkpoint 3 at frame 4: pressed before it has a card: pressed
+-- checkpoint 4 at frame 5: #5a0bf240b3df0c37 over 25 blocks
+event unhandled input: motion to (610.0000, 606.0000)
+== checkpoint 5 at frame 6: the pointer left
+== checkpoint 6 at frame 7: card_arm_starforged_glaive, opening
 resource StyleBoxFlat#ef033303adf2c054
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -538,7 +501,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 21 at frame 136: card_stoke_the_forge, opening
+== checkpoint 7 at frame 8: card_stoke_the_forge, opening
 resource ShaderMaterial#b04aa32b1d2a6ed6
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -697,7 +660,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   text = "+★1"
   horizontal_alignment = 1
   vertical_alignment = 1
-== checkpoint 22 at frame 137: card_hardlight_pylon, opening
+== checkpoint 8 at frame 9: card_hardlight_pylon, opening
 resource ShaderMaterial#3c9b8a98aa61e2ae
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -845,7 +808,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hi
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
-== checkpoint 23 at frame 138: card_hammer_of_dawn, opening
+== checkpoint 9 at frame 10: card_hammer_of_dawn, opening
 resource StyleBoxFlat#35e6226b2375a69b
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -1044,7 +1007,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 24 at frame 139: card_astral_nova, opening
+== checkpoint 10 at frame 11: card_astral_nova, opening
 resource Image#288a6cdf207c68e0
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #7071cca5c3877b1e}
 resource ImageTexture#53e929160c9d44b4
@@ -1190,7 +1153,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 25 at frame 140: card_aegis_bulwark, opening
+== checkpoint 11 at frame 12: card_aegis_bulwark, opening
 resource ShaderMaterial#c6af287680214cb8
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -1353,7 +1316,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 26 at frame 141: card_bone_drone, opening
+== checkpoint 12 at frame 13: card_bone_drone, opening
 resource Image#fcef304938c72bc5
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #872cd59acfbfc4f6}
 resource ImageTexture#a858010bfced0ad7
@@ -1473,7 +1436,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 27 at frame 142: card_phase_step, opening
+== checkpoint 13 at frame 14: card_phase_step, opening
 resource Image#a9df06bd9f7274f3
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #0d317bb5cab45d13}
 resource ImageTexture#3842310895735937
@@ -1609,7 +1572,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 28 at frame 143: card_seraphina_solar_vanguard, opening
+== checkpoint 14 at frame 15: card_seraphina_solar_vanguard, opening
 resource StyleBoxFlat#dc5d8be8e12f5c5c
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -1792,7 +1755,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 29 at frame 144: card_solar_flare, opening
+== checkpoint 15 at frame 16: card_solar_flare, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -1952,7 +1915,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 30 at frame 145: card_orbital_barrage, opening
+== checkpoint 16 at frame 17: card_orbital_barrage, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -2086,7 +2049,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 31 at frame 146: card_aegis_dome, opening
+== checkpoint 17 at frame 18: card_aegis_dome, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -2220,7 +2183,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 32 at frame 147: card_flux_battery, opening
+== checkpoint 18 at frame 19: card_flux_battery, opening
 resource Image#55f09e55854ac0f3
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #dfa1b3a9faa6e81c}
 resource ImageTexture#5914d4e86df85d51
@@ -2375,7 +2338,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 33 at frame 148: card_railgunner, opening
+== checkpoint 19 at frame 20: card_railgunner, opening
 resource Image#76fb31fcd1bbfcd4
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #ffa32fb38b189f12}
 resource ImageTexture#727cb85d965275c4
@@ -2446,7 +2409,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[234] #914c8c3c7f1d841c
   scroll_active = false
   meta_underlined = false
-== checkpoint 34 at frame 149: card_celestial_hoard, opening
+== checkpoint 20 at frame 21: card_celestial_hoard, opening
 resource Image#6266018269889904
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #8c783a9dc04e1e0a}
 resource ImageTexture#2950709a1b580035
@@ -2627,7 +2590,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   text = "+★2"
   horizontal_alignment = 1
   vertical_alignment = 1
-== checkpoint 35 at frame 150: card_hardlight_link, opening
+== checkpoint 21 at frame 22: card_hardlight_link, opening
 resource ShaderMaterial#afd3785a418e6b29
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -2786,7 +2749,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hi
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
-== checkpoint 36 at frame 151: card_forge_hyperion_dreadnought, opening
+== checkpoint 22 at frame 23: card_forge_hyperion_dreadnought, opening
 resource StyleBoxFlat#a77a3e054d2085f6
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -3005,7 +2968,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 37 at frame 152: card_bastion_protocol, opening
+== checkpoint 23 at frame 24: card_bastion_protocol, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -3190,7 +3153,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 38 at frame 153: card_arm_gilded_plate, opening
+== checkpoint 24 at frame 25: card_arm_gilded_plate, opening
 resource ShaderMaterial#c7cf401ca586e864
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -3339,7 +3302,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 39 at frame 154: card_arm_solar_aura_core, opening
+== checkpoint 25 at frame 26: card_arm_solar_aura_core, opening
 resource ShaderMaterial#cde4e3f4a4311c10
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -3470,7 +3433,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[290] #bacecee84b800174
   scroll_active = false
   meta_underlined = false
-== checkpoint 40 at frame 155: card_forge_sunblade_duelist, opening
+== checkpoint 26 at frame 27: card_forge_sunblade_duelist, opening
 resource Image#81151a5156780862
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #83264424252bbb4a}
 resource ImageTexture#215aaa53892aceb3
@@ -3623,7 +3586,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
   text = "+★1"
   horizontal_alignment = 1
   vertical_alignment = 1
-== checkpoint 41 at frame 156: card_forge_masterwork_temper, opening
+== checkpoint 27 at frame 28: card_forge_masterwork_temper, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -3808,7 +3771,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hi
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
-== checkpoint 42 at frame 157: card_ritual_sacrifice, opening
+== checkpoint 28 at frame 29: card_ritual_sacrifice, opening
 resource Image#16ea65f25e1d27dd
   data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #5e7273b4b38f5e33}
 resource ImageTexture#5750b884ad4d4fea
@@ -3954,7 +3917,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 43 at frame 158: card_siphon_surge, opening
+== checkpoint 29 at frame 30: card_siphon_surge, opening
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   position = (0.0000, 33.0000)
   size = (132.0000, 20.0000)
@@ -4000,7 +3963,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 44 at frame 159: card_hammer_of_dawn, with a Star
+== checkpoint 30 at frame 31: card_hammer_of_dawn, with a Star
 resource StyleBoxFlat#179d8cd7440be9c8
   content_margin_left = 4.0000
   content_margin_top = 0.0000
@@ -4125,7 +4088,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[308] #bbf0ead12604f173
   scroll_active = false
   meta_underlined = false
-== checkpoint 45 at frame 160: card_arm_starforged_glaive, no Energy left
+== checkpoint 31 at frame 32: card_arm_starforged_glaive, no Energy left
 resource StyleBoxFlat#cc3e0b03fa33efeb
   content_margin_left = 3.0000
   content_margin_top = 0.0000
@@ -4314,7 +4277,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 46 at frame 161: card_hardlight_pylon, no Energy left
+== checkpoint 32 at frame 33: card_hardlight_pylon, no Energy left
 resource ShaderMaterial#1bbbd26555af9667
   shader = Shader#8672e177c4429863
   render_priority = 0
@@ -4388,7 +4351,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[233] #814a20cfb122ad97
   scroll_active = false
   meta_underlined = false
-== checkpoint 47 at frame 162: card_hammer_of_dawn, no Energy left
+== checkpoint 33 at frame 34: card_hammer_of_dawn, no Energy left
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (150.0000, 210.0000)
@@ -4505,7 +4468,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[308] #bbf0ead12604f173
   scroll_active = false
   meta_underlined = false
-== checkpoint 48 at frame 163: synthesized: the banner fractured
+== checkpoint 34 at frame 35: synthesized: the banner fractured
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -4667,7 +4630,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 49 at frame 164: synthesized: the hammer as an order for an empty deploy hex
+== checkpoint 35 at frame 36: synthesized: the hammer as an order for an empty deploy hex
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (150.0000, 210.0000)
@@ -4797,7 +4760,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 50 at frame 165: synthesized: the glaive as an augment that deploys or promotes
+== checkpoint 36 at frame 37: synthesized: the glaive as an augment that deploys or promotes
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (150.0000, 210.0000)
@@ -4927,7 +4890,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 51 at frame 166: synthesized: the glaive with a blank slot
+== checkpoint 37 at frame 38: synthesized: the glaive with a blank slot
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (150.0000, 210.0000)
@@ -5016,16 +4979,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 52 at frame 167: the last card set again
+== checkpoint 38 at frame 39: the last card set again
 event CardHoverChanged(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0, true)
--- checkpoint 53 at frame 168: #c39ed40280b914fd over 25 blocks
--- checkpoint 54 at frame 169: #18e044c88c37ff9a over 25 blocks
--- checkpoint 55 at frame 171: #2c64a27a36221cf2 over 25 blocks
--- checkpoint 56 at frame 175: #795856fd0bd456c1 over 25 blocks
--- checkpoint 57 at frame 183: #e1162ba982d41450 over 25 blocks
--- checkpoint 58 at frame 199: #ab412df42ee4412d over 25 blocks
--- checkpoint 59 at frame 231: #ab412df42ee4412d over 25 blocks
-== checkpoint 60 at frame 232: hovered
+== checkpoint 39 at frame 40: hovered
 resource StyleBoxFlat#15cf6d7c183a0c41
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -5054,16 +5010,15 @@ resource ShaderMaterial#0cc23c589bfc543b
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, -3.0000)
+  position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
   minimum_size = (152.0000, 212.0000)
   custom_minimum_size = (152.0000, 212.0000)
   layout_mode = 0
   offset_left = 384.0000
-  offset_top = -3.0000
+  offset_top = 9.0000
   offset_right = 536.0000
-  offset_bottom = 209.0000
-  scale = (1.0700, 1.0700)
+  offset_bottom = 221.0000
   pivot_offset = (76.0000, 106.0000)
   theme_override_styles/panel = StyleBoxFlat#15cf6d7c183a0c41
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
@@ -5078,19 +5033,12 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   texture = ImageTexture#4252ea7c6c634075
   expand_mode = 1
   stretch_mode = 6
-== checkpoint 61 at frame 233: right-clicked: pressed
--- checkpoint 62 at frame 234: #ab412df42ee4412d over 25 blocks
+== checkpoint 40 at frame 41: right-clicked: pressed
+-- checkpoint 41 at frame 42: #e1d65a5a579c48b1 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
-== checkpoint 63 at frame 235: clicked: pressed
--- checkpoint 64 at frame 236: #ab412df42ee4412d over 25 blocks
--- checkpoint 65 at frame 237: #d72b280a4af72b13 over 25 blocks
--- checkpoint 66 at frame 238: #86c630908ddb9e60 over 25 blocks
--- checkpoint 67 at frame 240: #bf7d7ad3365419b5 over 25 blocks
--- checkpoint 68 at frame 244: #6d9f50e4000db856 over 25 blocks
--- checkpoint 69 at frame 252: #b474a60e5754af8b over 25 blocks
--- checkpoint 70 at frame 268: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 71 at frame 300: #de1b1c73ba8c4004 over 25 blocks
-== checkpoint 72 at frame 301: selected by its owner while hovered
+== checkpoint 42 at frame 43: clicked: pressed
+-- checkpoint 43 at frame 44: #e1d65a5a579c48b1 over 25 blocks
+== checkpoint 44 at frame 45: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -5111,40 +5059,25 @@ resource StyleBoxFlat#44ba342030667088
   shadow_size = 16
   shadow_offset = (0.0000, 3.0000)
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, -11.0000)
+  position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
   minimum_size = (152.0000, 212.0000)
   custom_minimum_size = (152.0000, 212.0000)
   layout_mode = 0
   offset_left = 384.0000
-  offset_top = -11.0000
+  offset_top = 9.0000
   offset_right = 536.0000
-  offset_bottom = 201.0000
-  scale = (1.1000, 1.1000)
+  offset_bottom = 221.0000
   pivot_offset = (76.0000, 106.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
-== checkpoint 73 at frame 302: selected again, unchanged
-== checkpoint 74 at frame 303: hover cleared by its owner
-== checkpoint 75 at frame 304: hover cleared again, unchanged
-== checkpoint 76 at frame 305: hover set by its owner
+== checkpoint 45 at frame 46: selected again, unchanged
+== checkpoint 46 at frame 47: hover cleared by its owner
+== checkpoint 47 at frame 48: hover cleared again, unchanged
+== checkpoint 48 at frame 49: hover set by its owner
 event CardHoverChanged(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0, false)
-event unhandled input: motion to (602.4000, 575.4000)
--- checkpoint 77 at frame 306: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 78 at frame 307: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 79 at frame 309: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 80 at frame 313: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 81 at frame 321: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 82 at frame 337: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 83 at frame 369: #de1b1c73ba8c4004 over 25 blocks
-== checkpoint 84 at frame 370: the pointer left a selected card
--- checkpoint 85 at frame 371: #a6511fabd63a6708 over 25 blocks
--- checkpoint 86 at frame 372: #8481ba0720e785e6 over 25 blocks
--- checkpoint 87 at frame 374: #356fb18f80e98440 over 25 blocks
--- checkpoint 88 at frame 378: #2e83ce0c293907b0 over 25 blocks
--- checkpoint 89 at frame 386: #fad53bc39b49192f over 25 blocks
--- checkpoint 90 at frame 402: #b0f8cfcad0f198c8 over 25 blocks
--- checkpoint 91 at frame 434: #b0f8cfcad0f198c8 over 25 blocks
-== checkpoint 92 at frame 435: deselected by its owner
+event unhandled input: motion to (610.0000, 606.0000)
+== checkpoint 49 at frame 50: the pointer left a selected card
+== checkpoint 50 at frame 51: deselected by its owner
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -5169,25 +5102,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   texture = ImageTexture#4252ea7c6c634075
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 93 at frame 436: #acb494a1e4d9b45e over 25 blocks
--- checkpoint 94 at frame 437: #d5111cfee73008a6 over 25 blocks
--- checkpoint 95 at frame 439: #36b475e700ac4f66 over 25 blocks
--- checkpoint 96 at frame 443: #520014e69497f203 over 25 blocks
--- checkpoint 97 at frame 451: #a9ddce2acb291e31 over 25 blocks
--- checkpoint 98 at frame 467: #de1b1c73ba8c4004 over 25 blocks
--- checkpoint 99 at frame 499: #de1b1c73ba8c4004 over 25 blocks
-== checkpoint 100 at frame 500: set again as selected
+== checkpoint 51 at frame 52: set again as selected
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
-  position = (384.0000, -11.0000)
+  position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
   minimum_size = (152.0000, 212.0000)
   custom_minimum_size = (152.0000, 212.0000)
   layout_mode = 0
   offset_left = 384.0000
-  offset_top = -11.0000
+  offset_top = 9.0000
   offset_right = 536.0000
-  offset_bottom = 201.0000
-  scale = (1.1000, 1.1000)
+  offset_bottom = 221.0000
   pivot_offset = (76.0000, 106.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible

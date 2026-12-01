@@ -1,4 +1,6 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.CombatLog;
+using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.CombatLog;
@@ -37,18 +39,27 @@ public sealed class CombatLogRosterTests
     }
 
     [Fact]
-    public void TellsACommanderOnlyByANameThatSaysSoInAnyCase()
+    public void TellsACommanderByItsClassAndNeverByItsName()
     {
-        var shouting = new UnitSighting(new UnitId(4), "Void COMMANDER", Faction.Enemy);
-        var unnamed = new UnitSighting(new UnitId(5), "Kaelen, The Reef Symbiont", Faction.Player);
-        _roster.Sight(LogUnits.Commander);
-        _roster.Sight(shouting);
-        _roster.Sight(unnamed);
+        UnitSnapshot kaelen = LogUnits.OnField(new UnitSighting(new UnitId(4), "Kaelen, The Reef Symbiont", Faction.Player), new HexCoord(2, 0))
+            .AsClass(UnitClass.Commander);
+        UnitSnapshot namedLikeOne = LogUnits.OnField(new UnitSighting(new UnitId(5), "Void Commander", Faction.Enemy), new HexCoord(4, 0));
 
+        _roster.Index(TestBattle.With(kaelen, namedLikeOne));
+
+        Assert.True(_roster.IsCommander(kaelen.Id));
+        Assert.False(_roster.IsCommander(namedLikeOne.Id));
+    }
+
+    [Fact]
+    public void ASightingOfAUnitLeavesWhetherItIsACommanderToTheSnapshots()
+    {
+        _roster.Sight(LogUnits.Commander);
+        Assert.False(_roster.IsCommander(LogUnits.Commander.Id));
+
+        _roster.Index(LogUnits.Battle());
+        _roster.Sight(LogUnits.Commander with { Name = "Vaelis, Ascendant" });
         Assert.True(_roster.IsCommander(LogUnits.Commander.Id));
-        Assert.True(_roster.IsCommander(shouting.Id));
-        // Going by the name misses a commander whose name doesn't say so.
-        Assert.False(_roster.IsCommander(unnamed.Id));
     }
 
     [Fact]
@@ -70,12 +81,13 @@ public sealed class CombatLogRosterTests
     }
 
     [Fact]
-    public void ResetForgetsEveryUnitItHasSeen()
+    public void ResetForgetsEveryUnitItHasSeenAndEveryCommander()
     {
-        _roster.Sight(LogUnits.Commander);
+        _roster.Index(LogUnits.Battle());
 
         _roster.Reset(TestContent.LoadCatalog());
 
         Assert.Equal("Unit#1", _roster.NameOf(LogUnits.Commander.Id));
+        Assert.False(_roster.IsCommander(LogUnits.Commander.Id));
     }
 }

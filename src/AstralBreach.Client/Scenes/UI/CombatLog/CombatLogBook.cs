@@ -50,10 +50,6 @@ internal sealed class CombatLogBook
         }
     }
 
-    /// <summary>Logs <paramref name="message"/> as a note from the game.</summary>
-    public void AddSystemNote(string message) =>
-        Append(new CombatLogEntry(CombatLogMarkup.SystemNote(message), IsCommanderFocus: false));
-
     /// <summary>What the log shows with the commander filter on or off.</summary>
     public CombatLogDisplay Display(bool commanderOnly)
     {

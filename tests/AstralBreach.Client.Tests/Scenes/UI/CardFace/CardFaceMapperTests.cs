@@ -53,11 +53,10 @@ public sealed class CardFaceMapperTests
         Assert.Equal(AstralPalette.SurfaceInset, Look(Order.ShortOfEnergy(), isHovered: true).Frame.Body);
 
     [Fact]
-    public void ALegendaryHerosCardAndAHeroicCardAreHeroes()
+    public void ACardIsFramedAsAHeroWhenItsSnapshotSaysItIsOne()
     {
-        Assert.True(Look(Unit.AsLegendaryHero()).Frame.IsHero);
-        Assert.True(Look(Order.OfRarity(CardRarity.Heroic)).Frame.IsHero);
-        Assert.False(Look(Order.OfRarity(CardRarity.Rare)).Frame.IsHero);
+        Assert.True(Look(Order.AsHero()).Frame.IsHero);
+        Assert.False(Look(Order).Frame.IsHero);
     }
 
     [Fact]
@@ -124,8 +123,8 @@ public sealed class CardFaceMapperTests
     {
         Color brass = AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f);
 
-        Assert.Equal(new CardLine("UNIT · HERO", brass), Look(Unit.AsLegendaryHero()).Header.TypeTag);
-        Assert.Equal(new CardLine("AURA · HERO", brass), Look(Augment.InSlot("aura").OfRarity(CardRarity.Heroic)).Header.TypeTag);
+        Assert.Equal(new CardLine("UNIT · HERO", brass), Look(Unit.AsHero()).Header.TypeTag);
+        Assert.Equal(new CardLine("AURA · HERO", brass), Look(Augment.InSlot("aura").AsHero()).Header.TypeTag);
     }
 
     [Fact]
