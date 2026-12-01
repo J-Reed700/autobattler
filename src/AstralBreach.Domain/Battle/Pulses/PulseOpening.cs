@@ -47,15 +47,7 @@ internal sealed class PulseOpening(
     {
         foreach (Unit unit in roster.GetAlive(faction: null))
         {
-            if (unit.MoveCooldownTicks <= 0)
-            {
-                unit.MoveCooldownTicks = 6 + ((unit.Id.Value * 3) % 8);
-            }
-
-            if (unit.AttackCooldownTicks <= 0.0)
-            {
-                unit.AttackCooldownTicks = 4 + (unit.Id.Value % 4);
-            }
+            unit.StaggerOpeningCooldowns(moveTicks: 6 + ((unit.Id.Value * 3) % 8), attackTicks: 4 + (unit.Id.Value % 4));
         }
     }
 

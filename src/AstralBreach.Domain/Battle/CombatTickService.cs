@@ -101,20 +101,7 @@ public sealed class CombatTickService : ICombatTickService
             battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
         }
 
-        if (unit.AttackCooldownTicks > 0)
-        {
-            unit.AttackCooldownTicks = Math.Max(0.0, unit.AttackCooldownTicks - 1.0);
-        }
-
-        if (unit.MoveCooldownTicks > 0)
-        {
-            unit.MoveCooldownTicks--;
-        }
-
-        if (unit.SkirmishDashCooldownTicks > 0)
-        {
-            unit.SkirmishDashCooldownTicks--;
-        }
+        unit.CountCooldownsDown();
     }
 
     /// <summary>Step 2: one unit's turn: pick a target, then cast, else move, else basic attack.</summary>
@@ -188,11 +175,11 @@ public sealed class CombatTickService : ICombatTickService
 
         if (decision.Action == MovementActionType.Retreat)
         {
-            unit.SkirmishDashCooldownTicks = SkirmishDashCooldownTicks;
+            unit.StartDashCooldown(SkirmishDashCooldownTicks);
         }
 
         // The timers are set before the shift notice, so listeners see the cooldowns after the move.
-        unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
+        unit.StartMoveCooldown(Math.Max(1, unit.Stats.MoveTicks));
         battle.NotifyUnitShifted(unit.Id, actor.Pos, destination, wasForced: false);
         battle.EventBus.Flush();
         return true;
@@ -261,7 +248,7 @@ public sealed class CombatTickService : ICombatTickService
 
         double haste = attacker.EffectiveHaste * synergies.HasteMultiplier;
         double ticksPerAttack = BattleAggregate.TicksPerSecond / Math.Max(0.1, haste);
-        attacker.AttackCooldownTicks = ticksPerAttack;
+        attacker.StartAttackCooldown(ticksPerAttack);
 
         if (attacker.IsAlive && attacker.Stats.MaxMana > 0)
         {

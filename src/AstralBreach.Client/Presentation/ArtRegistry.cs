@@ -174,39 +174,6 @@ public static class ArtRegistry
     }
 
     /// <summary>
-    /// Safely loads and caches a <see cref="Texture2D"/> from disk first via <see cref="Image.Load"/>
-    /// (with mipmaps generated), then falls back to <see cref="ResourceLoader"/>.
-    /// </summary>
-    public static Texture2D? LoadTextureSafe(string resPath)
-    {
-        if (string.IsNullOrWhiteSpace(resPath))
-        {
-            return null;
-        }
-
-        lock (CacheLock)
-        {
-            if (TextureCache.TryGetValue(resPath, out Texture2D? cached))
-            {
-                return cached;
-            }
-        }
-
-        Texture2D? loaded = LoadTextureUncached(resPath);
-
-        lock (CacheLock)
-        {
-            if (TextureCache.TryGetValue(resPath, out Texture2D? existing))
-            {
-                return existing;
-            }
-
-            TextureCache[resPath] = loaded;
-            return loaded;
-        }
-    }
-
-    /// <summary>
     /// Loads and caches a <see cref="Shader"/> from its <c>.gdshader</c> source file so it works
     /// reliably in both headless and runtime modes without requiring editor import metadata.
     /// </summary>
@@ -237,24 +204,6 @@ public static class ArtRegistry
             ShaderCache[resPath] = loaded;
             return loaded;
         }
-    }
-
-    private static Texture2D? LoadTextureUncached(string resPath)
-    {
-        string absPath = ProjectSettings.GlobalizePath(resPath);
-        if (!string.IsNullOrEmpty(absPath) && File.Exists(absPath))
-        {
-            var img = new Image();
-            if (img.Load(absPath) == Error.Ok)
-            {
-                img.GenerateMipmaps();
-                return ImageTexture.CreateFromImage(img);
-            }
-        }
-
-        return ResourceLoader.Exists(resPath)
-            ? ResourceLoader.Load<Texture2D>(resPath)
-            : null;
     }
 
     private static Shader? LoadShaderUncached(string resPath)
