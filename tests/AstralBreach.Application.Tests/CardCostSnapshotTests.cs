@@ -64,7 +64,7 @@ public sealed class CardCostSnapshotTests
         Assert.Equal(RunOperationError.None, forge.UseForgeUpgrade(unupgraded.RunCardId).Error);
         RunCardSnapshot nowUpgraded = forge.GetSnapshot().Inventory.Deck.Single(c => c.RunCardId == unupgraded.RunCardId);
         Assert.Equal(unupgraded.Forge.Upgrade!.Cost, nowUpgraded.Cost);
-        Assert.Equal(unupgraded.Forge.Upgrade.Level, nowUpgraded.UpgradeLevel);
+        Assert.Equal(unupgraded.Forge.Upgrade.Level, nowUpgraded.Loadout.UpgradeLevel);
         Assert.Null(nowUpgraded.Forge.Upgrade);
     }
 

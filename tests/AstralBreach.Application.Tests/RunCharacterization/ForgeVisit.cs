@@ -21,7 +21,7 @@ internal sealed class ForgeVisit(ExplorationContext context)
         bool hurt = snapshot.Commander.CurrentHp * 2 < snapshot.Commander.MaxHp;
         int option = hurt ? 0 : _visits++ % Options;
         IReadOnlyList<RunCardSnapshot> deck = snapshot.Inventory.Deck;
-        RunCardSnapshot[] upgradable = [.. deck.Where(static c => c.UpgradeLevel == 0)];
+        RunCardSnapshot[] upgradable = [.. deck.Where(static c => c.Loadout.UpgradeLevel == 0)];
         RunCardSnapshot[] holders = [.. deck.Where(ContentPicks.IsHolder)];
         if (option == 1 && upgradable.Length > 0)
         {
@@ -52,7 +52,7 @@ internal sealed class ForgeVisit(ExplorationContext context)
             s => s.UseForgeEnchant(noCard, enchantment));
         recorder.Refused($"forge enchant card {firstCard} with {missing}", RunOperationError.UnknownEnchantment,
             s => s.UseForgeEnchant(firstCard, missing));
-        if (snapshot.Inventory.Deck.FirstOrDefault(static c => c.UpgradeLevel > 0) is { } upgraded)
+        if (snapshot.Inventory.Deck.FirstOrDefault(static c => c.Loadout.UpgradeLevel > 0) is { } upgraded)
         {
             recorder.Refused($"forge upgrade card {upgraded.RunCardId} (upgraded)", RunOperationError.CardAlreadyUpgraded,
                 s => s.UseForgeUpgrade(upgraded.RunCardId));

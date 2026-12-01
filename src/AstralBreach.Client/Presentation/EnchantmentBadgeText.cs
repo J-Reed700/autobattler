@@ -15,6 +15,6 @@ public static class EnchantmentBadgeText
     public static string? ForCard(RunCardSnapshot card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return string.IsNullOrEmpty(card.Enchantment?.Name) ? null : For(card.Enchantment.Name);
+        return string.IsNullOrEmpty(card.Loadout.Enchantment?.Name) ? null : For(card.Loadout.Enchantment.Name);
     }
 }

@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.UI.Market;
+using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;

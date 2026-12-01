@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Armory;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
+using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 

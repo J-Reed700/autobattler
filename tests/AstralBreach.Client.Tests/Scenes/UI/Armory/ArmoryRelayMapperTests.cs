@@ -4,6 +4,7 @@ using AstralBreach.Client.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
+using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 
@@ -130,11 +131,11 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void AnUpgradedEnchantedDeckCardShowsItsCostNameAndEnchantment()
     {
-        RunCardSnapshot card = DeckCard(4, _samples.Banner) with
+        RunCardSnapshot printed = DeckCard(4, _samples.Banner);
+        RunCardSnapshot card = printed with
         {
             Cost = new EnergyCostSnapshot(0, IsXCost: false, XBonus: 0),
-            UpgradeLevel = 2,
-            Enchantment = _samples.Bastion
+            Loadout = printed.Loadout with { UpgradeLevel = 2, Enchantment = _samples.Bastion }
         };
 
         ArmoryDeckCardModel tile = ArmoryRelayMapper.DeckCard(card);

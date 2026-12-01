@@ -36,7 +36,7 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
             var setup = new BattleSetupConfig(
                 Encounter: TestHelpers.FirstFloorOfActOne(TestHelpers.SkirmishEncounterId),
                 Commander: new BattleCommanderSetup(commander.UnitDefId, _resumedRun.Commander.CurrentHp, _resumedRun.Commander.MaxHp, EquippedItemIds: []),
-                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id, c.EquippedItemIds))],
+                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.Enchantment?.Id, c.Loadout.Gear.EquippedItemIds))],
                 RelicIds: [.. _resumedRun.Inventory.Relics.Select(r => r.Id)],
                 Mode: BattleModeKind.TacticalClash,
                 PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
@@ -62,8 +62,8 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
     {
         Assert.Equal(
             _savedDeck.Select(c => (c.RunCardId, c.CardDefId, c.UpgradeLevel, c.EnchantmentId)),
-            _resumedRun.Inventory.Deck.Select(c => (c.RunCardId, c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id)));
-        Assert.All(_resumedRun.Inventory.Deck, card => Assert.Empty(card.EquippedItemIds));
+            _resumedRun.Inventory.Deck.Select(c => (c.RunCardId, c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.Enchantment?.Id)));
+        Assert.All(_resumedRun.Inventory.Deck, card => Assert.Empty(card.Loadout.Gear.EquippedItemIds));
     }
 
     [Fact]
