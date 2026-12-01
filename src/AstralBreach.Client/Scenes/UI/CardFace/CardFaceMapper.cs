@@ -69,7 +69,7 @@ internal static class CardFaceMapper
     }
 
     // An augment's slot category (WEAPON/ARMOR/AURA) tags it in place of its type, unless the category is blank.
-    private static string? ArmamentCategory(CardSnapshot card) =>
+    internal static string? ArmamentCategory(CardSnapshot card) =>
         card.Profile.CardType == CardType.Augment && !string.IsNullOrWhiteSpace(card.Payload.AugmentSlotCategory)
             ? card.Payload.AugmentSlotCategory.Trim().ToUpperInvariant()
             : null;
