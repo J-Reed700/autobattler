@@ -1,6 +1,3 @@
-using AstralBreach.Domain.Primitives;
-using Godot;
-
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
@@ -9,31 +6,6 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class CardArtResolver
 {
-    public static Texture2D? ResolveCardArtwork(
-        CardType cardType,
-        UnitDefId? deployUnitDefId,
-        string? augmentSlotCategory = null,
-        string? cardName = null,
-        string? description = null)
-    {
-        if (deployUnitDefId.HasValue)
-        {
-            Texture2D? unitTex = ArtRegistry.GetUnitPortrait(deployUnitDefId.Value);
-            if (unitTex is not null)
-            {
-                return unitTex;
-            }
-        }
-
-        string text = $"{cardName} {description}";
-        return cardType switch
-        {
-            CardType.Augment => ArtRegistry.GetCardArt(ResolveAugmentKey(augmentSlotCategory, text)),
-            CardType.Order => ArtRegistry.GetCardArt(ResolveOrderKey(cardName, description)),
-            _ => ArtRegistry.GetCardArt("card_art_relic_cache"),
-        };
-    }
-
     public static string ResolveOrderKey(string? cardName, string? description)
     {
         string text = $"{cardName} {description}";

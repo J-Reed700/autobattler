@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class DeckRelicCard
 {
     /// <summary>Builds <paramref name="relic"/>'s card.</summary>
-    public static PanelContainer Build(RelicCardModel relic)
+    public static PanelContainer Build(ArtLibrary art, RelicCardModel relic)
     {
         ArgumentNullException.ThrowIfNull(relic);
         Color rarityColor = RelicRarityColor.For(relic.Rarity);
@@ -43,11 +43,11 @@ internal static class DeckRelicCard
         margin.AddThemeConstantOverride("margin_bottom", 10);
         shell.AddChild(margin);
 
-        AddFace(margin, relic, rarityColor);
+        AddFace(art, margin, relic, rarityColor);
         return panel;
     }
 
-    private static void AddFace(MarginContainer margin, RelicCardModel relic, Color rarityColor)
+    private static void AddFace(ArtLibrary art, MarginContainer margin, RelicCardModel relic, Color rarityColor)
     {
         var col = new VBoxContainer
         {
@@ -61,7 +61,7 @@ internal static class DeckRelicCard
         var topRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         topRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(topRow);
-        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), rarityColor, 34f));
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), rarityColor, 34f));
 
         var rarityLbl = new Label { Text = relic.RarityBadge, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, rarityColor, bold: true, letterSpacing: 1);

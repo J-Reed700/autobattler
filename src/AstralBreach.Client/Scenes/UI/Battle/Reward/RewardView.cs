@@ -14,15 +14,18 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 /// </summary>
 internal sealed class RewardView
 {
+    private readonly ArtLibrary _art;
     private readonly BattleScreenState _state;
     private readonly RewardModal _modal;
     private readonly BattleSignals _signals;
 
+    /// <param name="art">The art the reward draws.</param>
     /// <param name="state">The bound run, its catalog, sounds and run controls, and the player's cosmetics.</param>
     /// <param name="modal">The modal the reward shows in.</param>
     /// <param name="signals">Tells the game the player is done with the reward, or put a cosmetic on or off.</param>
-    public RewardView(BattleScreenState state, RewardModal modal, BattleSignals signals)
+    public RewardView(ArtLibrary art, BattleScreenState state, RewardModal modal, BattleSignals signals)
     {
+        _art = art;
         _state = state;
         _modal = modal;
         _signals = signals;
@@ -74,7 +77,7 @@ internal sealed class RewardView
         {
             RelicDefinition definition = _state.Binding.Catalog.GetRelic(relic.Id);
             SpoilCardModel card = SpoilCardModel.ForRelic(relic, definition, spoils.Offer);
-            content.AddChild(SpoilCard.Build(card, AstralPalette.AccentBrass, ClaimRelic));
+            content.AddChild(SpoilCard.Build(_art, card, AstralPalette.AccentBrass, ClaimRelic));
         }
 
         // Optional Cybernetic Gear Loot Reward
@@ -82,7 +85,7 @@ internal sealed class RewardView
         {
             ItemDefinition definition = _state.Binding.Catalog.GetItem(item.Id);
             SpoilCardModel card = SpoilCardModel.ForItem(item, definition, spoils.Offer);
-            content.AddChild(SpoilCard.Build(card, AstralUiKit.ForItemRarity(definition.Rarity), ClaimItem));
+            content.AddChild(SpoilCard.Build(_art, card, AstralUiKit.ForItemRarity(definition.Rarity), ClaimItem));
         }
     }
 
@@ -105,7 +108,7 @@ internal sealed class RewardView
         foreach (OfferedCardSnapshot offer in reward.CardChoices)
         {
             var card = DraftCardModel.For(offer, _state.Binding.Catalog.GetCard(offer.CardDefId));
-            DraftCard.AddTo(row, card, reward.CardClaimed, () => PickCard(card.Id, reward.MajorSpoils.Settled));
+            DraftCard.AddTo(_art, row, card, reward.CardClaimed, () => PickCard(card.Id, reward.MajorSpoils.Settled));
         }
     }
 

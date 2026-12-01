@@ -10,13 +10,13 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class DeckCardArt
 {
     /// <summary>Adds <paramref name="art"/> to <paramref name="col"/>; a banner takes <paramref name="typeColor"/>.</summary>
-    public static void Add(VBoxContainer col, DeckCardArtModel art, Color typeColor)
+    public static void Add(ArtLibrary library, VBoxContainer col, DeckCardArtModel art, Color typeColor)
     {
         ArgumentNullException.ThrowIfNull(col);
         ArgumentNullException.ThrowIfNull(art);
         if (art.Banner is { } banner)
         {
-            Texture2D? texture = CardArtResolver.ResolveCardArtwork(
+            Texture2D? texture = library.ResolveCardArtwork(
                 banner.Type,
                 banner.DeployUnit,
                 null,
@@ -27,14 +27,14 @@ internal static class DeckCardArt
 
         if (art.Unit is { } unit)
         {
-            AddUnitInset(col, unit);
+            AddUnitInset(library, col, unit);
         }
     }
 
     // The unit's portrait, where the art has one, beside its stats.
-    private static void AddUnitInset(VBoxContainer col, DeckUnitInsetModel unit)
+    private static void AddUnitInset(ArtLibrary library, VBoxContainer col, DeckUnitInsetModel unit)
     {
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.Unit);
+        Texture2D? portrait = library.GetUnitPortrait(unit.Unit);
         var unitInset = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
         col.AddChild(unitInset);

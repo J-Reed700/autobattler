@@ -8,12 +8,10 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 /// <summary>
 /// The illustrated card standing on a standee's pedestal, pitched back toward the camera, which flashes when its unit
 /// is hit. It is drawn with the standee shader; a shader that fails to load stays missing, since
-/// <see cref="ArtRegistry"/> remembers the failure, and the card falls back to a <see cref="PlainCardSurface"/>.
+/// <see cref="ClientShaders"/> remembers the failure, and the card falls back to a <see cref="PlainCardSurface"/>.
 /// </summary>
 internal sealed class StandeeCard
 {
-    private const string ShaderPath = "res://Shaders/token_standee.gdshader";
-
     // The card's width and height as built, at the plain size.
     private const float BuiltSize = 1.28f;
 
@@ -27,7 +25,7 @@ internal sealed class StandeeCard
 
     public StandeeCard(Node3D standee)
     {
-        Shader? shader = ArtRegistry.LoadShaderSafe(ShaderPath);
+        Shader? shader = ClientShaders.TokenStandee;
         _surface = shader is not null ? new ShadedCardSurface(shader) : new PlainCardSurface();
         _card = new MeshInstance3D
         {

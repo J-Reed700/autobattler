@@ -8,7 +8,7 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 internal static class ArmoryGearCard
 {
     /// <summary>Builds <paramref name="gear"/>'s card, whose CLAIM MODULE button calls <paramref name="claim"/>.</summary>
-    public static PanelContainer Build(ArmoryGearModel gear, Action claim)
+    public static PanelContainer Build(ArtLibrary art, ArmoryGearModel gear, Action claim)
     {
         ArgumentNullException.ThrowIfNull(gear);
         ArgumentNullException.ThrowIfNull(claim);
@@ -20,7 +20,7 @@ internal static class ArmoryGearCard
             expandHorizontal: false,
             out VBoxContainer content);
 
-        GearCardHeading.Add(content, gear.Heading);
+        GearCardHeading.Add(art, content, gear.Heading);
 
         var descRich = new GlossaryRichText
         {

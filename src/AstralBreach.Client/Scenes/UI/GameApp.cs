@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Persistence;
@@ -14,13 +15,14 @@ namespace AstralBreach.Client.Scenes.UI;
 /// Root Godot Application Coordinator wiring Content Catalog, Run Persistence, Audio Synth,
 /// and all Roguelike screens (Title -> Act Map -> 2.5D 3D Battle / Forge / Market / Shrine -> Run End).
 /// </summary>
-public sealed partial class GameApp : Control
+public sealed partial class GameApp : Control, IGlossaryRequestHandler
 {
     private IContentCatalog _catalog = null!;
     private BattleFactory _battleFactory = null!;
     private IRunRepository _runRepository = null!;
     private MetaProgression _metaProgression = null!;
     private SfxManager _sfx = null!;
+    private readonly ArtLibrary _art = new();
     private RunSession? _runSession;
 
     private TitleScreen _titleScreen = null!;
@@ -69,25 +71,25 @@ public sealed partial class GameApp : Control
 
     private void BuildScreens()
     {
-        _titleScreen = AddScreen(new TitleScreen { Name = "TitleScreen" });
+        _titleScreen = AddScreen(new TitleScreen(_art) { Name = "TitleScreen" });
         _titleScreen.StartRunRequested += OnStartNewRun;
         _titleScreen.ContinueRunRequested += OnContinueRun;
         _titleScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
 
-        _actMapScreen = AddScreen(new ActMapScreen { Name = "ActMapScreen" });
+        _actMapScreen = AddScreen(new ActMapScreen(_art) { Name = "ActMapScreen" });
         _actMapScreen.NodeSelected += OnMapNodeSelected;
         _actMapScreen.ViewDeckRequested += OpenDeckViewer;
         _actMapScreen.ToggleModeRequested += OnToggleRunMode;
         _actMapScreen.SaveAndReturnToTitleRequested += OnSaveAndReturnToTitle;
 
-        _battleScreen = AddScreen(new BattleScreen { Name = "BattleScreen" });
+        _battleScreen = AddScreen(new BattleScreen(_art) { Name = "BattleScreen" });
         _battleScreen.ViewDeckRequested += OpenDeckViewer;
         _battleScreen.ReturnToMapRequested += SyncCurrentPhaseScreen;
         _battleScreen.RunEndedRequested += SyncCurrentPhaseScreen;
         _battleScreen.SaveAndMenuRequested += OnSaveAndReturnToTitle;
         _battleScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
 
-        _forgeCampView = AddScreen(new ForgeCampView { Name = "ForgeCampView" });
+        _forgeCampView = AddScreen(new ForgeCampView(_art) { Name = "ForgeCampView" });
         _forgeCampView.RestRequested += () =>
         {
             if (_runSession is null) return;
@@ -110,7 +112,7 @@ public sealed partial class GameApp : Control
             SyncCurrentPhaseScreen();
         };
 
-        _voidMarketView = AddScreen(new VoidMarketView { Name = "VoidMarketView" });
+        _voidMarketView = AddScreen(new VoidMarketView(_art) { Name = "VoidMarketView" });
         _voidMarketView.BuyCardRequested += idx =>
         {
             if (_runSession is null) return;
@@ -164,7 +166,7 @@ public sealed partial class GameApp : Control
             SyncCurrentPhaseScreen();
         };
 
-        _anomalyShrineView = AddScreen(new AnomalyShrineView { Name = "AnomalyShrineView" });
+        _anomalyShrineView = AddScreen(new AnomalyShrineView(_art) { Name = "AnomalyShrineView" });
         _anomalyShrineView.ChoiceSelected += choiceIdx =>
         {
             if (_runSession is null) return;
@@ -175,7 +177,7 @@ public sealed partial class GameApp : Control
             }
         };
 
-        _reliquaryVaultView = AddScreen(new ReliquaryVaultView { Name = "ReliquaryVaultView" });
+        _reliquaryVaultView = AddScreen(new ReliquaryVaultView(_art) { Name = "ReliquaryVaultView" });
         _reliquaryVaultView.ClaimItemRequested += () =>
         {
             if (_runSession is null) return;
@@ -204,7 +206,7 @@ public sealed partial class GameApp : Control
             }
         };
 
-        _armoryRelayView = AddScreen(new ArmoryRelayView { Name = "ArmoryRelayView" });
+        _armoryRelayView = AddScreen(new ArmoryRelayView(_art) { Name = "ArmoryRelayView" });
         _armoryRelayView.ClaimGearRequested += itemId =>
         {
             if (_runSession is null) return;
@@ -240,7 +242,7 @@ public sealed partial class GameApp : Control
             SyncCurrentPhaseScreen();
         };
 
-        _actTransitionScreen = AddScreen(new ActTransitionScreen { Name = "ActTransitionScreen" });
+        _actTransitionScreen = AddScreen(new ActTransitionScreen(_art) { Name = "ActTransitionScreen" });
         _actTransitionScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
         _actTransitionScreen.RelicSelected += relicId =>
         {
@@ -261,7 +263,7 @@ public sealed partial class GameApp : Control
             }
         };
 
-        _runEndScreen = AddScreen(new RunEndScreen { Name = "RunEndScreen" });
+        _runEndScreen = AddScreen(new RunEndScreen(_art) { Name = "RunEndScreen" });
         _runEndScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
         _runEndScreen.PlayAgainRequested += () =>
         {
@@ -282,7 +284,7 @@ public sealed partial class GameApp : Control
             ShowTitleScreen();
         };
 
-        _deckOverlay = AddScreen(new DeckViewerOverlay { Name = "DeckViewerOverlay", ZIndex = 200 });
+        _deckOverlay = AddScreen(new DeckViewerOverlay(_art) { Name = "DeckViewerOverlay", ZIndex = 200 });
         _deckOverlay.CloseRequested += () =>
         {
             _sfx.PlayUiClick();
@@ -302,6 +304,8 @@ public sealed partial class GameApp : Control
         _glossaryOverlay = AddScreen(new GlossaryStackOverlay { Name = "GlossaryStackOverlay", ZIndex = 300 });
     }
 
+    public void OpenGlossary(string keywordId) => _glossaryOverlay.Open(keywordId);
+
     private T AddScreen<T>(T screen) where T : Control
     {
         screen.SetAnchorsPreset(LayoutPreset.FullRect);
@@ -312,7 +316,7 @@ public sealed partial class GameApp : Control
 
     private void HideAllPrimaryScreens()
     {
-        GlossaryHub.CloseAll();
+        _glossaryOverlay.CloseAll();
         _titleScreen.Visible = false;
         _actMapScreen.Visible = false;
         _battleScreen.Visible = false;

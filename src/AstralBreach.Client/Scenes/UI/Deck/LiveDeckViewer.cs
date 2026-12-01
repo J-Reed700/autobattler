@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
@@ -10,6 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 /// </summary>
 internal sealed class LiveDeckViewer
 {
+    private readonly ArtLibrary _art;
     private readonly DeckViewerState _state;
     private readonly DeckViewerSignals _signals;
     private readonly DeckViewerHeader _header;
@@ -18,8 +20,9 @@ internal sealed class LiveDeckViewer
     private readonly VBoxContainer _pageHost;
 
     /// <summary>Builds the viewer's scene into <paramref name="overlay"/>, showing nothing yet.</summary>
-    public LiveDeckViewer(Control overlay, DeckViewerState state, DeckViewerSignals signals)
+    public LiveDeckViewer(ArtLibrary art, Control overlay, DeckViewerState state, DeckViewerSignals signals)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(overlay);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(signals);
@@ -44,13 +47,13 @@ internal sealed class LiveDeckViewer
         switch (_state.Tab)
         {
             case ManifestTab.Deck:
-                DeckCardsPage.Build(_pageHost, DeckCardsMapper.Map(_state), _signals);
+                DeckCardsPage.Build(_art, _pageHost, DeckCardsMapper.Map(_state), _signals);
                 break;
             case ManifestTab.Armory:
-                ArmoryPage.Build(_pageHost, ArmoryPageMapper.Map(_state), _signals, Toggle);
+                ArmoryPage.Build(_art, _pageHost, ArmoryPageMapper.Map(_state), _signals, Toggle);
                 break;
             case ManifestTab.Relics:
-                RelicsPage.Build(_pageHost, RelicsPageMapper.Map(_state.Source.Run.Inventory.Relics));
+                RelicsPage.Build(_art, _pageHost, RelicsPageMapper.Map(_state.Source.Run.Inventory.Relics));
                 break;
             case ManifestTab.Wardrobe:
                 WardrobePage.Build(_pageHost, WardrobePageMapper.Map(_state.Source), _signals.DressCommander);

@@ -26,7 +26,7 @@ internal sealed class BattleStage
     private readonly SfxManager _sfx;
     private readonly GoldenRecording _recording;
 
-    private BattleStage(Node scene, GoldenRecording recording, BattleBoardOverlay overlay, IContentCatalog catalog, RunSession run)
+    private BattleStage(ArtLibrary art, BattleGoldenScene scene, GoldenRecording recording, BattleBoardOverlay overlay, IContentCatalog catalog, RunSession run)
     {
         _recording = recording;
         Catalog = catalog;
@@ -37,6 +37,9 @@ internal sealed class BattleStage
         scene.GetWindow().Size = new Vector2I(
             ProjectSettings.GetSetting("display/window/size/viewport_width").AsInt32(),
             ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
+
+        var events = new GoldenEvents(recording);
+        scene.RecordGlossaryRequestsWith(events.Of<string>("KeywordOpened"));
 
         // Main.tscn's root, which GameApp runs on: anchored to the whole window before it joins the tree.
         var app = new Control
@@ -51,12 +54,12 @@ internal sealed class BattleStage
         app.Theme = AstralUiKit.BuildGlobalTheme();
         _sfx = new SfxManager(() => StandInDisplay, _ => new RecordedSfx(recording)) { Name = "SfxManager" };
         app.AddChild(_sfx);
-        Screen = new BattleScreen { Name = "BattleScreen", NewBoard = overlay.NewBoard };
+        Screen = new BattleScreen(art) { Name = "BattleScreen", NewBoard = overlay.NewBoard };
         Screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         Screen.Visible = false;
         app.AddChild(Screen);
         BarkSeed.Plant(Screen, BarkSeedValue);
-        Listen(new GoldenEvents(recording));
+        Listen(events);
         Input = new BattleInput(Screen);
     }
 
@@ -73,10 +76,10 @@ internal sealed class BattleStage
     public BattleSnapshot Snapshot => Battle.GetSnapshot();
 
     /// <summary>A stage for a new run started from <paramref name="request"/>, standing on its star chart.</summary>
-    public static BattleStage StartRun(Node scene, GoldenRecording recording, BattleBoardOverlay overlay, IContentCatalog catalog, NewRunRequest request)
+    public static BattleStage StartRun(ArtLibrary art, BattleGoldenScene scene, GoldenRecording recording, BattleBoardOverlay overlay, IContentCatalog catalog, NewRunRequest request)
     {
         RunSession run = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), new KeptRunSave());
-        return new BattleStage(scene, recording, overlay, catalog, run);
+        return new BattleStage(art, scene, recording, overlay, catalog, run);
     }
 
     /// <summary>The player picks <paramref name="node"/> on the star chart, and GameApp shows the battle it opens.</summary>
@@ -149,7 +152,6 @@ internal sealed class BattleStage
         Screen.EquipCosmeticRequested +=
             events.Of<CommanderDefId, CosmeticSlot, CosmeticDefId?>(nameof(BattleScreen.EquipCosmeticRequested));
         Screen.EquipCosmeticRequested += Equip;
-        GlossaryHub.KeywordOpened += events.Of<string>(nameof(GlossaryHub.KeywordOpened));
     }
 
     /// <summary>

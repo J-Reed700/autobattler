@@ -1,12 +1,10 @@
-using AstralBreach.Client.Presentation;
-
 namespace AstralBreach.Client.Diagnostics.Goldens.Widgets;
 
 /// <summary>
 /// Writes into a golden every keyword the glossary is asked to open while the scene plays, wherever the ask came
-/// from. It listens to <see cref="GlossaryHub.KeywordOpened"/> the way the glossary overlay does, and only listens.
+/// from. The scene is the ancestor that answers the requests, as GameApp is in play, and hands each to this.
 /// </summary>
-internal sealed class GlossaryOpens : IDisposable
+internal sealed class GlossaryOpens
 {
     private readonly GoldenRecording _recording;
 
@@ -14,10 +12,8 @@ internal sealed class GlossaryOpens : IDisposable
     {
         ArgumentNullException.ThrowIfNull(recording);
         _recording = recording;
-        GlossaryHub.KeywordOpened += Write;
     }
 
-    public void Dispose() => GlossaryHub.KeywordOpened -= Write;
-
-    private void Write(string keywordId) => _recording.Event($"{nameof(GlossaryHub)}.{nameof(GlossaryHub.Open)}({VariantText.Text(keywordId)})");
+    /// <summary>Records that the glossary was asked to open <paramref name="keywordId"/>.</summary>
+    public void Write(string keywordId) => _recording.Event($"GlossaryHub.Open({VariantText.Text(keywordId)})");
 }

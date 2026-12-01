@@ -19,7 +19,7 @@ public static class TabButton
             MouseDefaultCursorShape = Control.CursorShape.PointingHand
         };
         btn.AddThemeFontSizeOverride("font_size", 12);
-        Font? font = ArtRegistry.MonoBoldFont ?? ArtRegistry.DisplayFont;
+        Font? font = ClientFonts.MonoBoldFont ?? ClientFonts.DisplayFont;
         if (font is not null)
         {
             btn.AddThemeFontOverride("font", new FontVariation { BaseFont = font, SpacingGlyph = 1 });

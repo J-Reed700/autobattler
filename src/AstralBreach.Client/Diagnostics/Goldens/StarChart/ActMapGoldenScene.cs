@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Drawing;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -37,7 +38,7 @@ public sealed partial class ActMapGoldenScene : Node
         // The chart's self-drawn layers draw through recorders from the moment they join the tree, before their first draw.
         var drawings = new CanvasDrawings();
         GetTree().NodeAdded += node => RecordDraws(node, drawings);
-        var screen = new ActMapScreen { Name = "ActMapScreen" };
+        var screen = new ActMapScreen(new ArtLibrary()) { Name = "ActMapScreen" };
         var stage = new ActMapStage(this, screen, catalog);
         Listen(screen, stage, new GoldenEvents(recording));
 

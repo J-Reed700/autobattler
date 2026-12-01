@@ -8,9 +8,6 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class CardBannerBuilder
 {
-    private const string BannerShaderPath = "res://Shaders/card_art_banner.gdshader";
-    private const string MedallionShaderPath = "res://Shaders/map_medallion_clip.gdshader";
-
     public static PanelContainer CreateArtBanner(
         Texture2D? texture,
         Color accentColor,
@@ -32,7 +29,7 @@ public static class CardBannerBuilder
         frameStyle.ContentMarginBottom = 0f;
         frame.AddThemeStyleboxOverride("panel", frameStyle);
 
-        Texture2D? art = texture is null ? null : ArtRegistry.WideVariant(texture);
+        Texture2D? art = texture is null ? null : ArtLibrary.WideVariant(texture);
         var rect = new TextureRect
         {
             Texture = art,
@@ -66,7 +63,7 @@ public static class CardBannerBuilder
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
 
-        if (ArtRegistry.LoadShaderSafe(MedallionShaderPath) is { } shader)
+        if (ClientShaders.MapMedallionClip is { } shader)
         {
             var mat = new ShaderMaterial { Shader = shader };
             mat.SetShaderParameter("rim_color", rimColor);
@@ -86,7 +83,7 @@ public static class CardBannerBuilder
         Color fadeColor)
     {
         ArgumentNullException.ThrowIfNull(rect);
-        if (ArtRegistry.LoadShaderSafe(BannerShaderPath) is not { } shader)
+        if (ClientShaders.CardArtBanner is not { } shader)
         {
             return;
         }

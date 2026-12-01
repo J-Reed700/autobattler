@@ -13,8 +13,6 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class AstralUiKit
 {
-    private const string GlassSheenShaderPath = "res://Shaders/ui_glass_sheen.gdshader";
-
     private static readonly Color HeaderBg = new(0.052f, 0.060f, 0.078f, 0.97f);
     private static readonly Color AmbientShadow = new(0.0f, 0.0f, 0.0f, 0.56f);
 
@@ -26,9 +24,9 @@ public static class AstralUiKit
     {
         var theme = new Theme();
 
-        Font? bodyFont = ArtRegistry.BodyFont;
-        Font? bodySemi = ArtRegistry.BodySemiBoldFont;
-        Font? displayFont = ArtRegistry.DisplayFont;
+        Font? bodyFont = ClientFonts.BodyFont;
+        Font? bodySemi = ClientFonts.BodySemiBoldFont;
+        Font? displayFont = ClientFonts.DisplayFont;
 
         if (bodyFont is not null)
         {
@@ -135,7 +133,7 @@ public static class AstralUiKit
         bool bold = false,
         int letterSpacing = 1)
     {
-        Font? baseFont = bold ? ArtRegistry.DisplayBoldFont : ArtRegistry.DisplayFont;
+        Font? baseFont = bold ? ClientFonts.DisplayBoldFont : ClientFonts.DisplayFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
@@ -154,7 +152,7 @@ public static class AstralUiKit
         bool bold = false,
         int letterSpacing = 0)
     {
-        Font? baseFont = bold ? ArtRegistry.MonoBoldFont : ArtRegistry.MonoFont;
+        Font? baseFont = bold ? ClientFonts.MonoBoldFont : ClientFonts.MonoFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
@@ -172,7 +170,7 @@ public static class AstralUiKit
         Color? color = null,
         bool semiBold = false)
     {
-        Font? baseFont = semiBold ? ArtRegistry.BodySemiBoldFont : ArtRegistry.BodyFont;
+        Font? baseFont = semiBold ? ClientFonts.BodySemiBoldFont : ClientFonts.BodyFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
@@ -818,7 +816,7 @@ public static class AstralUiKit
     /// Builds a full-rect layered backdrop with strong desaturated atmospheric scrim
     /// so illustrated environments add mood without competing with foreground UI legibility.
     /// </summary>
-    public static Control CreateBackdropLayer(string backdropKey, Color fallbackColor, float scrimAlpha = 0.54f)
+    public static Control CreateBackdropLayer(ArtLibrary art, string backdropKey, Color fallbackColor, float scrimAlpha = 0.54f)
     {
         var root = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
         root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
@@ -827,7 +825,7 @@ public static class AstralUiKit
         fallback.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         root.AddChild(fallback);
 
-        root.AddChild(ProceduralBackdropLibrary.CreateBackdropNode(backdropKey, scrimAlpha));
+        root.AddChild(ProceduralBackdropLibrary.CreateBackdropNode(art, backdropKey, scrimAlpha));
         return root;
     }
 
@@ -845,7 +843,7 @@ public static class AstralUiKit
         };
         overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 
-        Shader? shader = ArtRegistry.LoadShaderSafe(GlassSheenShaderPath);
+        Shader? shader = ClientShaders.GlassSheen;
         if (shader is not null)
         {
             var mat = new ShaderMaterial { Shader = shader };
@@ -910,8 +908,8 @@ public static class AstralUiKit
     private static void ApplyButtonTypography(Button btn, int fontSize, bool mono, bool bold = false)
     {
         Font? font = mono
-            ? (bold ? ArtRegistry.MonoBoldFont : ArtRegistry.MonoFont)
-            : (bold ? ArtRegistry.DisplayBoldFont : ArtRegistry.DisplayFont);
+            ? (bold ? ClientFonts.MonoBoldFont : ClientFonts.MonoFont)
+            : (bold ? ClientFonts.DisplayBoldFont : ClientFonts.DisplayFont);
 
         btn.AddThemeFontSizeOverride("font_size", fontSize);
         if (font is not null)

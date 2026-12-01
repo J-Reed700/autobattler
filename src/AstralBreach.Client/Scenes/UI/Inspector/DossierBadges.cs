@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -9,7 +10,7 @@ internal static class DossierBadges
 {
     /// <summary>A badge reading <paramref name="text"/> that opens the entry <paramref name="glossaryId"/>.</summary>
     public static DossierBadgeModel Badge(string text, Color accent, string glossaryId) =>
-        new(text, accent, glossaryId, DossierText.CodexTooltip(KeywordGlossary.FindById(glossaryId)));
+        new(text, accent, glossaryId, CodexHint.ForEntry(GlossaryLookup.FindById(glossaryId)));
 
     /// <summary>A badge for each of <paramref name="traits"/>, in order; none for a unit without traits.</summary>
     public static IReadOnlyList<DossierBadgeModel> Traits(IReadOnlyList<UnitTrait>? traits) => traits is null
@@ -34,11 +35,9 @@ internal static class DossierBadges
     /// </summary>
     public static IReadOnlyList<DossierBadgeModel>? Keywords(string text)
     {
-        IReadOnlyList<(string Keyword, string Explanation)> keywords = KeywordGlossary.ExtractKeywords(text);
+        IReadOnlyList<GlossaryEntry> keywords = GlossaryKeywords.In(text);
         return keywords.Count == 0
             ? null
-            : [.. keywords.Select(keyword => KeywordGlossary.FindById(keyword.Keyword))
-                .OfType<GlossaryEntry>()
-                .Select(entry => Badge(entry.Title.ToUpperInvariant(), entry.Accent, entry.Id))];
+            : [.. keywords.Select(entry => Badge(entry.Title.ToUpperInvariant(), entry.Accent, entry.Id))];
     }
 }

@@ -1,6 +1,7 @@
 using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -15,6 +16,14 @@ public sealed partial class TitleScreen : Control
 {
     private readonly TitleState _state = new();
     private LiveTitle? _live;
+
+    private readonly ArtLibrary _art;
+
+    public TitleScreen(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<CommanderDefId, BattleModeKind, ulong, int>? StartRunRequested;
     public event Action? ContinueRunRequested;
@@ -53,7 +62,7 @@ public sealed partial class TitleScreen : Control
         _live?.ShowMeta();
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveTitle(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveTitle(_art, this, _state, Signals());
 
     private TitleSignals Signals() => new(
         (commander, mode, seed, depth) => StartRunRequested?.Invoke(commander, mode, seed, depth),

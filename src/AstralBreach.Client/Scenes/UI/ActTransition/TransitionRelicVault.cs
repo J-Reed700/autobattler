@@ -8,13 +8,15 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// <summary>The sanctum vault's boss relic dossiers under the vault's status line, or a tray saying the vault is depleted.</summary>
 internal sealed class TransitionRelicVault
 {
+    private readonly ArtLibrary _art;
     private readonly Action<RelicDefId> _claim;
     private readonly Label _status;
     private readonly HBoxContainer _relicColumns;
 
     /// <summary>Builds the vault into <paramref name="rootCol"/>; a dossier's CLAIM RELIC button calls <paramref name="claim"/>.</summary>
-    public TransitionRelicVault(VBoxContainer rootCol, Action<RelicDefId> claim)
+    public TransitionRelicVault(ArtLibrary art, VBoxContainer rootCol, Action<RelicDefId> claim)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(rootCol);
         ArgumentNullException.ThrowIfNull(claim);
         _claim = claim;
@@ -59,7 +61,7 @@ internal sealed class TransitionRelicVault
 
         foreach (RelicDossierModel dossier in vault.Dossiers)
         {
-            _relicColumns.AddChild(RelicDossierCard.Build(dossier, _claim));
+            _relicColumns.AddChild(RelicDossierCard.Build(_art, dossier, _claim));
         }
     }
 

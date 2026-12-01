@@ -16,7 +16,7 @@ internal sealed class CommandDock
     private readonly Button _clash;
 
     /// <summary>Builds the dock at the end of <paramref name="root"/>.</summary>
-    public CommandDock(VBoxContainer root)
+    public CommandDock(ArtLibrary art, VBoxContainer root)
     {
         var panel = new PanelContainer
         {
@@ -44,7 +44,7 @@ internal sealed class CommandDock
         EnergyCore = new BattleEnergyCoreWidget();
         leftMargin.AddChild(EnergyCore);
 
-        Hand = new CardHandView
+        Hand = new CardHandView(art)
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
             SizeFlagsVertical = Control.SizeFlags.ExpandFill

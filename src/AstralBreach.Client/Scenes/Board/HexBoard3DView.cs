@@ -1,5 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Lighting;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
@@ -19,6 +20,7 @@ namespace AstralBreach.Client.Scenes.Board;
 /// </remarks>
 public sealed partial class HexBoard3DView : Control
 {
+    private readonly ArtLibrary _art;
     private readonly BoardState _state = new();
     private readonly Func<CanvasItem, IBoardCanvas> _overlayCanvasFor;
 
@@ -33,8 +35,8 @@ public sealed partial class HexBoard3DView : Control
     public event Action<UnitId, HexCoord>? UnitRepositionRequested;
 
     /// <summary>A board whose tactical overlay draws straight onto its own Control.</summary>
-    public HexBoard3DView()
-        : this(item => new ControlBoardCanvas(item))
+    public HexBoard3DView(ArtLibrary art)
+        : this(art, item => new ControlBoardCanvas(item))
     {
     }
 
@@ -42,9 +44,11 @@ public sealed partial class HexBoard3DView : Control
     /// A board whose tactical overlay draws each time through the canvas <paramref name="overlayCanvasFor"/> makes
     /// for the overlay Control: its own canvas in play, which the board golden wraps to record what is drawn.
     /// </summary>
-    internal HexBoard3DView(Func<CanvasItem, IBoardCanvas> overlayCanvasFor)
+    internal HexBoard3DView(ArtLibrary art, Func<CanvasItem, IBoardCanvas> overlayCanvasFor)
     {
+        ArgumentNullException.ThrowIfNull(art);
         ArgumentNullException.ThrowIfNull(overlayCanvasFor);
+        _art = art;
         _overlayCanvasFor = overlayCanvasFor;
     }
 
@@ -144,7 +148,7 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        var live = new LiveBoard(this, _state, _overlayCanvasFor, Signals());
+        var live = new LiveBoard(_art, this, _state, _overlayCanvasFor, Signals());
         _live = live;
         live.RefreshTiles();
 

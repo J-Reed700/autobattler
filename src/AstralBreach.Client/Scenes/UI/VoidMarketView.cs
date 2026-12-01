@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
 using Godot;
 
@@ -13,6 +14,14 @@ public sealed partial class VoidMarketView : Control
 {
     private readonly VoidMarketState _state = new();
     private LiveVoidMarket? _live;
+
+    private readonly ArtLibrary _art;
+
+    public VoidMarketView(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<int>? BuyCardRequested;
     public event Action<int>? BuyItemRequested;
@@ -42,7 +51,7 @@ public sealed partial class VoidMarketView : Control
         Live.Show();
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveVoidMarket(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveVoidMarket(_art, this, _state, Signals());
 
     private VoidMarketSignals Signals() => new(
         offerIndex => BuyCardRequested?.Invoke(offerIndex),

@@ -7,13 +7,15 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// <summary>The market's schematic offers in a grid under their heading, with the restock at the heading's end.</summary>
 internal sealed class MarketCardOffers
 {
+    private readonly ArtLibrary _art;
     private readonly Button _reroll;
     private readonly GridContainer _grid;
     private readonly Action<int> _buy;
 
     /// <summary>Adds the section to the market's <paramref name="body"/>, with no offers yet.</summary>
-    public MarketCardOffers(VBoxContainer body, Action reroll, Action<int> buy)
+    public MarketCardOffers(ArtLibrary art, VBoxContainer body, Action reroll, Action<int> buy)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(body);
         ArgumentNullException.ThrowIfNull(reroll);
         ArgumentNullException.ThrowIfNull(buy);
@@ -48,7 +50,7 @@ internal sealed class MarketCardOffers
         foreach (MarketCardOfferModel offer in cards)
         {
             int offerIndex = offer.OfferIndex;
-            _grid.AddChild(MarketCardOfferTile.Build(offer, () => _buy(offerIndex)));
+            _grid.AddChild(MarketCardOfferTile.Build(_art, offer, () => _buy(offerIndex)));
         }
     }
 }

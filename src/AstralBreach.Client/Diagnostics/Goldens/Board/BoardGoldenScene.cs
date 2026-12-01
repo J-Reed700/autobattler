@@ -1,4 +1,5 @@
 using AstralBreach.Application.Ports;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -29,7 +30,7 @@ public sealed partial class BoardGoldenScene : Node
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
         IContentCatalog catalog = GameContent.Load();
-        var overlays = new BoardOverlays();
+        var overlays = new BoardOverlays(new ArtLibrary());
         var stage = new BoardStage(AddBoard(recording, overlays), overlays, catalog, BoardBattle.Create(catalog));
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);

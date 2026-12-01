@@ -10,14 +10,14 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal static class ForgeEnchantCardRow
 {
     /// <summary>The row, its SELECT button calling <paramref name="pick"/> with the card's run card id.</summary>
-    public static (PanelContainer Panel, Button Select) Build(ForgeEnchantCardModel row, Action<int> pick)
+    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeEnchantCardModel row, Action<int> pick)
     {
         ArgumentNullException.ThrowIfNull(row);
         ArgumentNullException.ThrowIfNull(pick);
         ForgeCardModel card = row.Card;
         (PanelContainer panel, HBoxContainer content) = ForgeListRow.Create(76f);
 
-        ForgeCardPortrait.AddFramed(content, card.Portrait, 48f);
+        ForgeCardPortrait.AddFramed(art, content, card.Portrait, 48f);
 
         var textCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         textCol.AddThemeConstantOverride("separation", 4);

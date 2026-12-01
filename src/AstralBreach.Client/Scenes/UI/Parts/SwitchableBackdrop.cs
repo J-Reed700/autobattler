@@ -9,13 +9,15 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 /// </summary>
 public sealed class SwitchableBackdrop
 {
+    private readonly ArtLibrary _art;
     private readonly string _fallbackKey;
     private readonly float _scrimAlpha;
     private string? _currentKey;
 
     /// <summary>A backdrop that shows <paramref name="fallbackKey"/> for missing art, under a scrim of <paramref name="scrimAlpha"/>.</summary>
-    public SwitchableBackdrop(string fallbackKey, float scrimAlpha)
+    public SwitchableBackdrop(ArtLibrary art, string fallbackKey, float scrimAlpha)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(fallbackKey);
         _fallbackKey = fallbackKey;
         _scrimAlpha = scrimAlpha;
@@ -40,6 +42,6 @@ public sealed class SwitchableBackdrop
 
         _currentKey = resolvedKey;
         NodeChildren.Clear(Host);
-        Host.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: _scrimAlpha));
+        Host.AddChild(AstralUiKit.CreateBackdropLayer(_art, resolvedKey, AstralPalette.VoidBg, scrimAlpha: _scrimAlpha));
     }
 }

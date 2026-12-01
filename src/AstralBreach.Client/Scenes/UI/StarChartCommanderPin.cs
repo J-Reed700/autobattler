@@ -10,16 +10,17 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartCommanderPin : Control
 {
-    private const string MedallionShaderPath = "res://Shaders/map_medallion_clip.gdshader";
     private const float PinSize = 42.0f;
 
+    private readonly ArtLibrary _art;
     private readonly TextureRect _portraitRect;
     private readonly Label _chevron;
     private Vector2 _anchorCenter;
     private float _bobTime;
 
-    public StarChartCommanderPin()
+    public StarChartCommanderPin(ArtLibrary art)
     {
+        _art = art;
         Size = new Vector2(PinSize, PinSize + 14f);
         MouseFilter = MouseFilterEnum.Ignore;
         ZIndex = 20;
@@ -32,7 +33,7 @@ internal sealed partial class StarChartCommanderPin : Control
             MouseFilter = MouseFilterEnum.Ignore
         };
 
-        Shader? shader = ArtRegistry.LoadShaderSafe(MedallionShaderPath);
+        Shader? shader = ClientShaders.MapMedallionClip;
         if (shader is not null)
         {
             var mat = new ShaderMaterial { Shader = shader };
@@ -61,7 +62,7 @@ internal sealed partial class StarChartCommanderPin : Control
 
     public void UpdatePin(UnitDefId commanderUnitDefId, Vector2 anchorCenter)
     {
-        _portraitRect.Texture = ArtRegistry.GetUnitPortrait(commanderUnitDefId);
+        _portraitRect.Texture = _art.GetUnitPortrait(commanderUnitDefId);
         _anchorCenter = anchorCenter;
         Visible = _portraitRect.Texture is not null;
         ApplyBobPosition();

@@ -9,14 +9,16 @@ namespace AstralBreach.Client.Scenes.UI.RunEnd;
 /// </summary>
 internal sealed class RunEndCommanderTray
 {
+    private readonly ArtLibrary _art;
     private readonly TextureRect _portrait;
     private readonly Label _initial;
     private readonly Label _name;
     private readonly Label _meta;
 
     /// <summary>Builds the tray into <paramref name="rootCol"/>, with placeholder text until shown.</summary>
-    public RunEndCommanderTray(VBoxContainer rootCol)
+    public RunEndCommanderTray(ArtLibrary art, VBoxContainer rootCol)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(rootCol);
         HBoxContainer cmdRow = AddRow(rootCol);
         MarginContainer portraitPad = AddPortraitFrame(cmdRow);
@@ -52,7 +54,7 @@ internal sealed class RunEndCommanderTray
     public void Show(RunEndCommanderModel commander)
     {
         ArgumentNullException.ThrowIfNull(commander);
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(commander.PortraitUnit);
+        Texture2D? portrait = _art.GetUnitPortrait(commander.PortraitUnit);
 
         _portrait.Texture = portrait;
         _portrait.Visible = portrait is not null;

@@ -1,6 +1,8 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using Godot;
@@ -13,7 +15,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Inspector;
 /// every kind of hand card, and the few states no seeded battle reaches, driven by synthesized mouse input and by its
 /// owner's calls, recorded at fixed frames. See tools/client-goldens.sh.
 /// </summary>
-public sealed partial class UnitInspectorGoldenScene : Node
+public sealed partial class UnitInspectorGoldenScene : Node, IGlossaryRequestHandler
 {
     private GoldenSceneHost _host = null!;
     private GlossaryOpens? _glossary;
@@ -25,13 +27,14 @@ public sealed partial class UnitInspectorGoldenScene : Node
 
     public override void _Process(double delta) => _host.Advance(delta);
 
-    public override void _ExitTree() => _glossary?.Dispose();
+    public void OpenGlossary(string keywordId) =>
+        (_glossary ?? throw new InvalidOperationException("The scene is not set up yet.")).Write(keywordId);
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
         IContentCatalog catalog = GameContent.Load();
         _glossary = new GlossaryOpens(recording);
-        var dock = new InspectorDock(this, catalog);
+        var dock = new InspectorDock(new ArtLibrary(), this, catalog);
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);

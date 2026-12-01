@@ -119,15 +119,15 @@ public sealed partial class CombatLogPanel : PanelContainer
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
-        if (ArtRegistry.MonoFont is not null)
+        if (ClientFonts.MonoFont is not null)
         {
-            logText.AddThemeFontOverride("normal_font", ArtRegistry.MonoFont);
-            logText.AddThemeFontOverride("italics_font", ArtRegistry.MonoFont);
+            logText.AddThemeFontOverride("normal_font", ClientFonts.MonoFont);
+            logText.AddThemeFontOverride("italics_font", ClientFonts.MonoFont);
         }
-        if (ArtRegistry.MonoBoldFont is not null)
+        if (ClientFonts.MonoBoldFont is not null)
         {
-            logText.AddThemeFontOverride("bold_font", ArtRegistry.MonoBoldFont);
-            logText.AddThemeFontOverride("bold_italics_font", ArtRegistry.MonoBoldFont);
+            logText.AddThemeFontOverride("bold_font", ClientFonts.MonoBoldFont);
+            logText.AddThemeFontOverride("bold_italics_font", ClientFonts.MonoBoldFont);
         }
         logText.AddThemeFontSizeOverride("normal_font_size", 11);
         logText.AddThemeFontSizeOverride("bold_font_size", 11);

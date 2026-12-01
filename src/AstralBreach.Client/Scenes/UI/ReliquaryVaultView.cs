@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Vault;
 using Godot;
 
@@ -13,6 +14,14 @@ public sealed partial class ReliquaryVaultView : Control
 {
     private readonly ReliquaryVaultState _state = new();
     private LiveReliquaryVault? _live;
+
+    private readonly ArtLibrary _art;
+
+    public ReliquaryVaultView(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action? ClaimItemRequested;
     public event Action? ClaimRelicRequested;
@@ -39,7 +48,7 @@ public sealed partial class ReliquaryVaultView : Control
         Live.Show();
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveReliquaryVault(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveReliquaryVault(_art, this, _state, Signals());
 
     private ReliquaryVaultSignals Signals() => new(
         () => ClaimItemRequested?.Invoke(),

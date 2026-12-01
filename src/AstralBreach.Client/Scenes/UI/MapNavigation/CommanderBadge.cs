@@ -9,13 +9,15 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 /// </summary>
 internal sealed class CommanderBadge
 {
+    private readonly ArtLibrary _art;
     private readonly TextureRect _portrait;
     private readonly Label _initial;
     private readonly Label _name;
 
     /// <summary>Builds the badge at the end of <paramref name="row"/>.</summary>
-    public CommanderBadge(HBoxContainer row)
+    public CommanderBadge(ArtLibrary art, HBoxContainer row)
     {
+        _art = art;
         PanelContainer frame = AddFrame(row);
         _portrait = new TextureRect
         {
@@ -49,7 +51,7 @@ internal sealed class CommanderBadge
     /// <summary>Shows <paramref name="commander"/>.</summary>
     public void Show(CommanderBadgeModel commander)
     {
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(commander.Portrait);
+        Texture2D? portrait = _art.GetUnitPortrait(commander.Portrait);
         _portrait.Texture = portrait;
         _portrait.Visible = portrait is not null;
         _initial.Visible = portrait is null;

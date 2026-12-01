@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal static class ForgeUpgradeTile
 {
     /// <summary>The tile, its SELECT button calling <paramref name="pick"/> with the card's run card id.</summary>
-    public static (PanelContainer Panel, Button Select) Build(ForgeUpgradeTileModel tile, Action<int> pick)
+    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeUpgradeTileModel tile, Action<int> pick)
     {
         ArgumentNullException.ThrowIfNull(tile);
         ArgumentNullException.ThrowIfNull(pick);
@@ -25,7 +25,7 @@ internal static class ForgeUpgradeTile
         };
         VBoxContainer col = AddFrame(panel, typeColor);
         AddTopRow(col, tile, typeColor);
-        ForgeCardPortrait.AddBanner(col, card.Portrait, 58f);
+        ForgeCardPortrait.AddBanner(art, col, card.Portrait, 58f);
         AddNameRow(col, tile);
 
         var descRich = new GlossaryRichText

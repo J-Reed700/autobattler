@@ -100,7 +100,7 @@ internal sealed partial class StarChartLanesCanvas : Control
             return;
         }
 
-        Font font = ArtRegistry.MonoBoldFont ?? GetThemeDefaultFont();
+        Font font = ClientFonts.MonoBoldFont ?? GetThemeDefaultFont();
         DrawEmbarkationGate(font);
         DrawBossSanctum();
         DrawAllEdges();

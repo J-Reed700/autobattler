@@ -12,8 +12,6 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// <summary>The board's hex slabs, one per hex, sharing one beveled prism mesh.</summary>
 internal sealed class HexSlabs
 {
-    private const string HexTileShaderPath = "res://Shaders/hex_tile.gdshader";
-
     private readonly ImmutableArray<HexTile> _tiles;
 
     private HexSlabs(ImmutableArray<HexTile> tiles)
@@ -28,7 +26,7 @@ internal sealed class HexSlabs
 
         var slabMesh = new ArrayMesh();
         slabMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, MeshArrays());
-        Shader? hexShader = ArtRegistry.LoadShaderSafe(HexTileShaderPath);
+        Shader? hexShader = ClientShaders.HexTile;
 
         return new HexSlabs([.. BattleFactory.Board.Hexes.Select(coord => HexTile.AddTo(boardRoot, coord, slabMesh, hexShader))]);
     }

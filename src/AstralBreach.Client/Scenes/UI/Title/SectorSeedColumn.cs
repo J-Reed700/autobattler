@@ -72,7 +72,7 @@ internal sealed class SectorSeedColumn
         seedEdit.AddThemeColorOverride("font_placeholder_color", AstralPalette.TextDim);
         seedEdit.AddThemeColorOverride("caret_color", AstralPalette.AccentBrass);
         seedEdit.AddThemeFontSizeOverride("font_size", 13);
-        if (ArtRegistry.MonoFont is { } seedMonoFont)
+        if (ClientFonts.MonoFont is { } seedMonoFont)
         {
             seedEdit.AddThemeFontOverride("font", seedMonoFont);
         }
