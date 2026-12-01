@@ -1,6 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Primitives;
+using AstralBreach.Client.Scenes.UI.CardFace;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -14,32 +14,11 @@ public partial class CardWidget : PanelContainer
     public const float CardWidth = 152.0f;
     public const float CardHeight = 212.0f;
 
-    private const float HoverScale = 1.07f;
-    private const float SelectedScale = 1.10f;
-    private const float HoverLiftY = -12.0f;
-    private const float SelectedLiftY = -20.0f;
-    private const float InterpSpeed = 14.0f;
-
-    private ColorRect? _topStrip;
-    private PanelContainer? _costBadge;
-    private Label? _costLabel;
-    private PanelContainer? _starCostBadge;
-    private Label? _starCostLabel;
-    private Label? _typeTagLabel;
-    private Label? _nameLabel;
-    private PanelContainer? _portraitFrame;
-    private TextureRect? _portraitRect;
-    private Label? _enchantBadge;
-    private ColorRect? _divider;
-    private RichTextLabel? _descriptionLabel;
-    private Label? _footerLabel;
-    private PanelContainer? _starsGrantedBadge;
-    private Label? _starsGrantedLabel;
+    private CardFaceParts? _parts;
 
     private CardSnapshot? _card;
     private bool _isSelected;
     private bool _isHovered;
-    private bool _uiBuilt;
 
     private float _currentScale = 1.0f;
     private float _appliedLiftY;
@@ -104,51 +83,9 @@ public partial class CardWidget : PanelContainer
 
     public override void _Process(double delta)
     {
-        float dt = (float)delta;
-        float t = Mathf.Clamp(dt * InterpSpeed, 0.0f, 1.0f);
-
-        float targetScale = _isSelected
-            ? SelectedScale
-            : _isHovered
-                ? HoverScale
-                : 1.0f;
-
-        if (Mathf.Abs(_currentScale - targetScale) > 0.001f)
-        {
-            _currentScale = Mathf.Lerp(_currentScale, targetScale, t);
-            Scale = new Vector2(_currentScale, _currentScale);
-        }
-        else if (_currentScale != targetScale)
-        {
-            _currentScale = targetScale;
-            Scale = new Vector2(_currentScale, _currentScale);
-        }
-
-        // CardHandView manages full arc + lift positioning when acting as parent.
-        // Standalone CardWidgets apply a smooth delta Y lift directly.
-        if (GetParent() is not CardHandView)
-        {
-            float targetLift = _isSelected
-                ? SelectedLiftY
-                : _isHovered
-                    ? HoverLiftY
-                    : 0.0f;
-
-            float nextLift = Mathf.Abs(_appliedLiftY - targetLift) > 0.1f
-                ? Mathf.Lerp(_appliedLiftY, targetLift, t)
-                : targetLift;
-
-            if (nextLift != _appliedLiftY)
-            {
-                float deltaY = nextLift - _appliedLiftY;
-                _appliedLiftY = nextLift;
-                Position = new Vector2(Position.X, Position.Y + deltaY);
-            }
-        }
-        else if (_appliedLiftY != 0.0f)
-        {
-            _appliedLiftY = 0.0f;
-        }
+        float blend = CardFaceMotion.Blend(delta);
+        StepScale(blend);
+        StepLift(blend);
     }
 
     public override void _GuiInput(InputEvent @event)
@@ -160,6 +97,38 @@ public partial class CardWidget : PanelContainer
         {
             CardSelected?.Invoke(_card);
             AcceptEvent();
+        }
+    }
+
+    private void StepScale(float blend)
+    {
+        float targetScale = CardFaceMotion.TargetScale(_isSelected, _isHovered);
+        if (_currentScale != targetScale)
+        {
+            _currentScale = CardFaceMotion.ScaleToward(_currentScale, targetScale, blend);
+            Scale = new Vector2(_currentScale, _currentScale);
+        }
+    }
+
+    private void StepLift(float blend)
+    {
+        // CardHandView manages full arc + lift positioning when acting as parent.
+        // Standalone CardWidgets apply a smooth delta Y lift directly.
+        if (GetParent() is not CardHandView)
+        {
+            float targetLift = CardFaceMotion.TargetLift(_isSelected, _isHovered);
+            float nextLift = CardFaceMotion.LiftToward(_appliedLiftY, targetLift, blend);
+
+            if (nextLift != _appliedLiftY)
+            {
+                float deltaY = nextLift - _appliedLiftY;
+                _appliedLiftY = nextLift;
+                Position = new Vector2(Position.X, Position.Y + deltaY);
+            }
+        }
+        else if (_appliedLiftY != 0.0f)
+        {
+            _appliedLiftY = 0.0f;
         }
     }
 
@@ -185,19 +154,17 @@ public partial class CardWidget : PanelContainer
 
     private void BuildUiIfNeeded()
     {
-        if (_uiBuilt)
+        if (_parts is not null)
         {
             return;
         }
-
-        _uiBuilt = true;
 
         var outerVBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         outerVBox.AddThemeConstantOverride("separation", 0);
         AddChild(outerVBox);
 
-        _topStrip = AstralUiKit.CreateAccentStrip(AstralPalette.Hairline, thickness: 2.0f);
-        outerVBox.AddChild(_topStrip);
+        ColorRect topStrip = AstralUiKit.CreateAccentStrip(AstralPalette.Hairline, thickness: 2.0f);
+        outerVBox.AddChild(topStrip);
 
         var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
         margin.AddThemeConstantOverride("margin_left", 9); margin.AddThemeConstantOverride("margin_right", 9);
@@ -208,386 +175,26 @@ public partial class CardWidget : PanelContainer
         rootVBox.AddThemeConstantOverride("separation", 5);
         margin.AddChild(rootVBox);
 
-        var headerRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        headerRow.AddThemeConstantOverride("separation", 4);
-        rootVBox.AddChild(headerRow);
-
-        _costBadge = new PanelContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(28, 28),
-            SizeFlagsVertical = SizeFlags.ShrinkCenter
-        };
-        headerRow.AddChild(_costBadge);
-
-        _costLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleMonoLabel(_costLabel, 13, AstralPalette.TextOnBrass, bold: true);
-        _costBadge.AddChild(_costLabel);
-
-        _starCostBadge = new PanelContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(28, 24),
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            Visible = false
-        };
-        headerRow.AddChild(_starCostBadge);
-
-        _starCostLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleMonoLabel(_starCostLabel, 11, AstralPalette.ForgeMoltenGold, bold: true);
-        _starCostBadge.AddChild(_starCostLabel);
-
-        var headerSpacer = new Control
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill
-        };
-        headerRow.AddChild(headerSpacer);
-
-        _typeTagLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleMonoLabel(_typeTagLabel, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
-        headerRow.AddChild(_typeTagLabel);
-
-        // Card Name (Chakra Petch SemiBold 12px)
-        _nameLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            CustomMinimumSize = new Vector2(0, 20)
-        };
-        AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
-        rootVBox.AddChild(_nameLabel);
-
-        // Inset art banner with crisp 1px hairline border + ClipChildren
-        _portraitFrame = new PanelContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            ClipChildren = ClipChildrenMode.AndDraw,
-            Visible = false
-        };
-        StyleBoxFlat portraitStyle = AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2);
-        portraitStyle.ContentMarginLeft = 0.0f;
-        portraitStyle.ContentMarginRight = 0.0f;
-        portraitStyle.ContentMarginTop = 0.0f;
-        portraitStyle.ContentMarginBottom = 0.0f;
-        _portraitFrame.AddThemeStyleboxOverride("panel", portraitStyle);
-        rootVBox.AddChild(_portraitFrame);
-
-        _portraitRect = new TextureRect
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(0, 56),
-            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered
-        };
-        _portraitFrame.AddChild(_portraitRect);
-
-        // Optional Forge Enchantment & Equipped Gear micro-line
-        _enchantBadge = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            ClipText = true,
-            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-            Visible = false
-        };
-        AstralUiKit.StyleMonoLabel(_enchantBadge, 9, AstralPalette.AccentBrass, bold: false);
-        rootVBox.AddChild(_enchantBadge);
-
-        // Clean 1px architectural divider
-        _divider = new ColorRect
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(0, 1.0f),
-            Color = AstralPalette.Hairline
-        };
-        rootVBox.AddChild(_divider);
-
-        // Description (Barlow 11px, keyword-highlighted BBCode, MouseFilter=Ignore)
-        _descriptionLabel = new RichTextLabel
-        {
-            BbcodeEnabled = true,
-            ScrollActive = false,
-            FitContent = false,
-            ClipContents = true,
-            SelectionEnabled = false,
-            MetaUnderlined = false,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            SizeFlagsVertical = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        if (ArtRegistry.BodyFont is not null)
-        {
-            _descriptionLabel.AddThemeFontOverride("normal_font", ArtRegistry.BodyFont);
-            _descriptionLabel.AddThemeFontOverride("italics_font", ArtRegistry.BodyFont);
-        }
-        if (ArtRegistry.BodySemiBoldFont is not null)
-        {
-            _descriptionLabel.AddThemeFontOverride("bold_font", ArtRegistry.BodySemiBoldFont);
-            _descriptionLabel.AddThemeFontOverride("bold_italics_font", ArtRegistry.BodySemiBoldFont);
-        }
-        _descriptionLabel.AddThemeFontSizeOverride("normal_font_size", 11);
-        _descriptionLabel.AddThemeFontSizeOverride("bold_font_size", 11);
-        _descriptionLabel.AddThemeFontSizeOverride("italics_font_size", 11);
-        _descriptionLabel.AddThemeFontSizeOverride("bold_italics_font_size", 11);
-        _descriptionLabel.AddThemeColorOverride("default_color", AstralPalette.TextSecondary);
-        rootVBox.AddChild(_descriptionLabel);
-
-        // Subtle mono footer cue + optional compact +★N Stars Granted tag
-        var footerRow = new HBoxContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore
-        };
-        footerRow.AddThemeConstantOverride("separation", 4);
-        rootVBox.AddChild(footerRow);
-
-        _footerLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Left,
-            VerticalAlignment = VerticalAlignment.Center,
-            ClipText = true,
-            TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis,
-            SizeFlagsHorizontal = SizeFlags.ExpandFill
-        };
-        AstralUiKit.StyleMonoLabel(_footerLabel, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
-        footerRow.AddChild(_footerLabel);
-
-        _starsGrantedBadge = new PanelContainer
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            SizeFlagsVertical = SizeFlags.ShrinkCenter,
-            Visible = false
-        };
-        StyleBoxFlat starsGrantedStyle = AstralUiKit.MakePillStyle(AstralPalette.ForgeMoltenGold, 0.22f, 2);
-        starsGrantedStyle.ContentMarginLeft = 4.0f;
-        starsGrantedStyle.ContentMarginRight = 4.0f;
-        starsGrantedStyle.ContentMarginTop = 1.0f;
-        starsGrantedStyle.ContentMarginBottom = 1.0f;
-        _starsGrantedBadge.AddThemeStyleboxOverride("panel", starsGrantedStyle);
-        footerRow.AddChild(_starsGrantedBadge);
-
-        _starsGrantedLabel = new Label
-        {
-            MouseFilter = MouseFilterEnum.Ignore,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleMonoLabel(_starsGrantedLabel, 9, AstralPalette.ForgeMoltenGold, bold: true);
-        _starsGrantedBadge.AddChild(_starsGrantedLabel);
+        var header = new CardHeaderRow(rootVBox);
+        var body = new CardBodyStack(rootVBox);
+        var footer = new CardFooterRow(rootVBox);
+        _parts = new CardFaceParts(topStrip, header, body, footer);
     }
 
     private void RefreshVisuals()
     {
-        if (!_uiBuilt || _card is null)
+        if (_parts is null || _card is null)
         {
             return;
         }
 
-        bool hasArmamentCategory = _card.Profile.CardType == CardType.Augment &&
-                                   !string.IsNullOrWhiteSpace(_card.Payload.AugmentSlotCategory);
-        Color typeColor = AstralPalette.ForCardType(_card.Profile.CardType, _card.Payload.AugmentSlotCategory);
-        bool isHero = _card.Payload.IsLegendaryHero || _card.Profile.Rarity == CardRarity.Heroic;
-
-        if (_topStrip is not null)
-        {
-            _topStrip.Color = _card.Cost.IsAffordable
-                ? typeColor
-                : typeColor.Darkened(0.45f);
-        }
-
-        Color bodyBg = _isSelected
-            ? AstralPalette.SurfaceElevated
-            : _card.Cost.IsAffordable
-                ? (_isHovered ? AstralPalette.SurfaceElevated : new Color(0.068f, 0.080f, 0.104f, 0.98f))
-                : AstralPalette.SurfaceInset;
-        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(typeColor, _isSelected, _isHovered, _card.Cost.IsAffordable, isHero));
-
-        // Circular beveled Energy Gem (28x28)
-        if (_costBadge is not null && _costLabel is not null)
-        {
-            string costText = CardCostText.For(_card.Cost.Energy);
-            bool wideCost = costText.Length > 1;
-            _costBadge.CustomMinimumSize = wideCost ? new Vector2(36, 28) : new Vector2(28, 28);
-            Color badgeText = _card.Cost.HasEnoughEnergy ? AstralPalette.TextOnBrass : AstralPalette.EnemyAccent;
-            _costBadge.AddThemeStyleboxOverride("panel", CardFrameStyler.CreateEnergyGemStyle(_card.Cost.HasEnoughEnergy));
-            AstralUiKit.StyleMonoLabel(_costLabel, wideCost ? 11 : 13, badgeText, bold: true);
-            _costLabel.Text = costText;
-        }
-
-        // Optional golden ★N Star Cost pill right next to the Energy badge
-        if (_starCostBadge is not null && _starCostLabel is not null)
-        {
-            bool hasStarCost = _card.Cost.StarCost > 0;
-            _starCostBadge.Visible = hasStarCost;
-            if (hasStarCost)
-            {
-                Color starAccent = _card.Cost.HasEnoughStars ? AstralPalette.ForgeMoltenGold : AstralPalette.EnemyAccent;
-                StyleBoxFlat starStyle = AstralUiKit.MakeTacticalPanel(
-                    _card.Cost.HasEnoughStars ? new Color(0.18f, 0.13f, 0.04f, 0.96f) : new Color(0.20f, 0.08f, 0.10f, 0.96f),
-                    starAccent,
-                    cornerRadius: 2,
-                    borderWidth: 1,
-                    shadowSize: 0);
-                starStyle.ContentMarginLeft = 4.0f;
-                starStyle.ContentMarginRight = 4.0f;
-                starStyle.ContentMarginTop = 0.0f;
-                starStyle.ContentMarginBottom = 0.0f;
-                _starCostBadge.AddThemeStyleboxOverride("panel", starStyle);
-
-                AstralUiKit.StyleMonoLabel(_starCostLabel, 11, starAccent, bold: true);
-                _starCostLabel.Text = $"★{_card.Cost.StarCost}";
-            }
-        }
-
-        // Compact uppercase mono type tag (Armament category WEAPON/ARMOR/AURA with distinct tint)
-        if (_typeTagLabel is not null)
-        {
-            string baseTag = hasArmamentCategory
-                ? _card.Payload.AugmentSlotCategory!.Trim().ToUpperInvariant()
-                : FormatCardTypeTag(_card.Profile.CardType);
-            _typeTagLabel.Text = isHero ? $"{baseTag} · HERO" : baseTag;
-            Color tagColor = isHero
-                ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
-                : hasArmamentCategory
-                    ? typeColor.Lerp(AstralPalette.TextPrimary, 0.20f)
-                    : typeColor.Lerp(AstralPalette.TextSecondary, 0.38f);
-            AstralUiKit.StyleMonoLabel(_typeTagLabel, 9, tagColor, bold: true, letterSpacing: 1);
-        }
-
-        if (_nameLabel is not null)
-        {
-            _nameLabel.Text = CardNameText.WithUpgrade(_card.Profile.Name, _card.Loadout.UpgradeLevel);
-            AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
-        }
-
-        CardFrameStyler.ApplyCardArt(_portraitFrame, _portraitRect, _card, typeColor, _card.Cost.IsAffordable, bodyBg);
-
-        if (_enchantBadge is not null)
-        {
-            bool hasEnchant = !string.IsNullOrWhiteSpace(_card.Loadout.EnchantmentName);
-            int gearCount = _card.Loadout.EquippedItemIds.Count;
-            bool hasGear = gearCount > 0;
-            _enchantBadge.Visible = hasEnchant || hasGear;
-            if (hasGear && hasEnchant)
-            {
-                _enchantBadge.Text = $"GEAR ×{gearCount} · {_card.Loadout.EnchantmentName}".ToUpperInvariant();
-                _enchantBadge.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
-            }
-            else if (hasGear)
-            {
-                _enchantBadge.Text = $"GEAR ×{gearCount}";
-                _enchantBadge.AddThemeColorOverride("font_color", AstralPalette.ShieldCyan);
-            }
-            else if (hasEnchant)
-            {
-                _enchantBadge.Text = _card.Loadout.EnchantmentName!.ToUpperInvariant();
-                _enchantBadge.AddThemeColorOverride("font_color", AstralPalette.FluxViolet);
-            }
-        }
-
-        if (_divider is not null)
-        {
-            _divider.Color = AstralPalette.Hairline;
-        }
-
-        if (_descriptionLabel is not null)
-        {
-            _descriptionLabel.AddThemeColorOverride(
-                "default_color",
-                _card.Cost.IsAffordable ? AstralPalette.TextSecondary : AstralPalette.TextDim);
-            _descriptionLabel.Text = KeywordGlossary.ToClickableBbCode(_card.Profile.Description);
-        }
-
-        if (_footerLabel is not null)
-        {
-            if (_card.IsFractured)
-            {
-                _footerLabel.Text = "FRACTURES";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.EnemyAccent);
-            }
-            else if (!_card.Cost.IsAffordable)
-            {
-                _footerLabel.Text = !_card.Cost.HasEnoughEnergy ? "NO ENERGY" : "NEED ★";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.EnemyAccent);
-            }
-            else if (_card.Payload.IsLegendaryHero)
-            {
-                _footerLabel.Text = "HERO · ONCE";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.AccentBrass);
-            }
-            else if (_card.Profile.CardType == CardType.Unit && _card.Payload.IsReforming)
-            {
-                _footerLabel.Text = "REFORMING";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.HpGreen);
-            }
-            else if (_card.Profile.CardType == CardType.Unit)
-            {
-                _footerLabel.Text = "PROMOTE / DEPLOY";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
-            }
-            else if (_card.Profile.CardType == CardType.Banner)
-            {
-                _footerLabel.Text = "BANNER · ONCE";
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
-            }
-            else
-            {
-                _footerLabel.Text = FormatTargetRuleHint(_card.Profile.TargetRule);
-                _footerLabel.AddThemeColorOverride("font_color", AstralPalette.TextDim);
-            }
-        }
-
-        if (_starsGrantedBadge is not null && _starsGrantedLabel is not null)
-        {
-            bool grantsStars = _card.Payload.StarsGranted > 0;
-            _starsGrantedBadge.Visible = grantsStars;
-            if (grantsStars)
-            {
-                _starsGrantedLabel.Text = $"+★{_card.Payload.StarsGranted}";
-            }
-        }
-
-        Modulate = _card.Cost.IsAffordable
-            ? Colors.White
-            : new Color(0.76f, 0.78f, 0.84f, 0.90f);
+        CardFaceLook look = CardFaceMapper.Map(_card, _isSelected, _isHovered);
+        CardFrameLook frame = look.Frame;
+        _parts.TopStrip.Color = frame.Strip;
+        AddThemeStyleboxOverride("panel", CardFrameStyler.CreateCardShellStyle(frame.TypeColor, _isSelected, _isHovered, frame.IsAffordable, frame.IsHero));
+        _parts.Header.Show(look.Header);
+        _parts.Body.Show(_card, frame, look.Body);
+        _parts.Footer.Show(look.Footer);
+        Modulate = frame.Modulate;
     }
-
-    private static string FormatCardTypeTag(CardType type) => type switch
-    {
-        CardType.Unit => "UNIT",
-        CardType.Order => "ORDER",
-        CardType.Augment => "AUGMENT",
-        CardType.Banner => "BANNER",
-        _ => type.ToString().ToUpperInvariant()
-    };
-
-    private static string FormatTargetRuleHint(CardTargetRule rule) => rule switch
-    {
-        CardTargetRule.DeployOrPromoteHex => "DEPLOY / PROMOTE",
-        CardTargetRule.EmptyDeployHex => "DEPLOY HEX",
-        CardTargetRule.AnyAlly => "TARGET ALLY",
-        CardTargetRule.AnyEnemy => "TARGET ENEMY",
-        CardTargetRule.AnyUnit => "TARGET UNIT",
-        CardTargetRule.AnyHex => "TARGET HEX",
-        CardTargetRule.OpenHexForCommander => "MOVE COMMANDER",
-        _ => "INSTANT"
-    };
 }
