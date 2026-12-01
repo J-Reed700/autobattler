@@ -14,7 +14,7 @@
       "maxHp": 88,
       "attack": 12,
       "flux": 16,
-      "haste": 0.85,
+      "haste": 0.95,
       "armor": 5,
       "maxMana": 100,
       "manaRegen": 5.0,
@@ -27,8 +27,57 @@
     "activeAbility": {
       "id": "ab_vaelis_aegis_pulse",
       "name": "Aegis Overdrive",
-      "description": "Shield nearby allies within radius 1 and blast adjacent enemies with Flux energy.",
+      "description": "Grant Vaelis and allies within radius 2 of her 8 (+75% Flux) Shield and deal 25% of her Flux as Flux damage to enemies within radius 1 of her target; then she and each ally within radius 1 of her slam the enemy nearest them for 15% of their Shield as Flux damage.",
       "effects": [
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Allies",
+            "center": {
+              "firstOf": [
+                "SourceHex",
+                "TargetHex"
+              ]
+            },
+            "radius": 2
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.75
+              }
+            }
+          ]
+        },
+        {
+          "kind": "targeted",
+          "targets": {
+            "kind": "withinRadius",
+            "side": "Enemies",
+            "center": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "radius": 1
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "fluxScaled",
+                "base": 0,
+                "fluxRatio": 0.25
+              }
+            }
+          ]
+        },
         {
           "kind": "targeted",
           "targets": {
@@ -44,37 +93,10 @@
           },
           "actions": [
             {
-              "kind": "grantShield",
-              "amount": {
-                "kind": "fluxScaled",
-                "base": 12,
-                "fluxRatio": 0.4
-              }
-            }
-          ]
-        },
-        {
-          "kind": "targeted",
-          "targets": {
-            "kind": "withinRadius",
-            "side": "Enemies",
-            "center": {
-              "firstOf": [
-                "SourceHex",
-                "TargetHex"
-              ]
-            },
-            "radius": 1
-          },
-          "actions": [
-            {
-              "kind": "damage",
-              "damageType": "Flux",
-              "amount": {
-                "kind": "fluxScaled",
-                "base": 10,
-                "fluxRatio": 0.5
-              }
+              "kind": "shieldBash",
+              "baseDamage": 0,
+              "shieldRatio": 0.15,
+              "damageType": "Flux"
             }
           ]
         }

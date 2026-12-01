@@ -2,7 +2,7 @@
   {
     "id": "vanguard_core",
     "name": "Vanguard Core",
-    "description": "At the start of each Clash Pulse, grant 6 Shield to allied units within radius 2 of your Commander.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allied units within radius 2 of your Commander.",
     "triggerId": "relic_vanguard_core",
     "rarity": "Starter",
     "factionTag": "aegis"
