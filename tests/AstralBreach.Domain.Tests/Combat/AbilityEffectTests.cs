@@ -78,78 +78,85 @@ public sealed class AbilityEffectTests
     }
 
     [Fact]
-    public void ArmyBuffPromoteShieldStripCleanseAndKillRefundPrimitivesWorkDeterministically()
+    public void ArmyWideAttackAndHasteBuffRaisesEveryAlly()
     {
-        var ctx = new MiniCombatContext();
-        Unit ally1 = ctx.AddUnit(1, Faction.Player, HexCoord.FromOffset(0, 2));
-        Unit ally2 = ctx.AddUnit(2, Faction.Player, HexCoord.FromOffset(1, 2));
-        Unit enemy1 = ctx.AddUnit(3, Faction.Enemy, HexCoord.FromOffset(4, 2));
-        Unit enemy2 = ctx.AddUnit(4, Faction.Enemy, HexCoord.FromOffset(5, 2));
+        ArmyScenario army = ArmyScenario.Create();
 
-        enemy1.AddShield(40);
-        enemy2.AddShield(25);
-        ally1.Statuses.AddStacks(StatusType.Blight, 4);
-        ally1.Statuses.AddStacks(StatusType.Stasis, 10);
-        Assert.True(ally1.Statuses.IsFrozen);
-        ally1.ApplyDamage(30, DamageType.True);
-
-        var executor = new EffectExecutor();
-
-        // 1. Army-wide Attack & Haste buff
-        executor.Execute(
+        army.Executor.Execute(
             [
                 TestSteps.AttackToAllAllies(5),
                 TestSteps.BuffAllAllies(new StatModifier { Haste = 0.2 })
             ],
-            new EffectContext(ctx, ally1, Faction.Player, null, null, null, 0));
+            army.ContextFor(army.Ally1));
 
-        Assert.Equal(15, ally1.Stats.Attack);
-        Assert.Equal(15, ally2.Stats.Attack);
-        Assert.Equal(1.2, ally1.Stats.Haste, precision: 3);
+        Assert.Equal(15, army.Ally1.Stats.Attack);
+        Assert.Equal(15, army.Ally2.Stats.Attack);
+        Assert.Equal(1.2, army.Ally1.Stats.Haste, precision: 3);
+    }
 
-        // 2. Field Promotion + Fill Mana
-        executor.Execute(
+    [Fact]
+    public void FieldPromotionShieldsAndFillsTheTargetAlliesMana()
+    {
+        ArmyScenario army = ArmyScenario.Create();
+
+        army.Executor.Execute(
             [
                 TestSteps.PromoteTargetAlly(shield: 20),
                 TestSteps.FillTargetAllyMana(flux: 10)
             ],
-            new EffectContext(ctx, ally1, Faction.Player, ally2, null, null, 0));
+            army.ContextFor(army.Ally1, primaryTarget: army.Ally2));
 
-        Assert.Equal(2, ally2.Tier);
-        Assert.Equal(20, ally2.Shield);
-        Assert.Equal(ally2.Stats.MaxMana, ally2.Mana, precision: 6);
-        Assert.True(ally2.Stats.Flux >= 20);
+        Assert.Equal(2, army.Ally2.Tier);
+        Assert.Equal(20, army.Ally2.Shield);
+        Assert.Equal(army.Ally2.Stats.MaxMana, army.Ally2.Mana, precision: 6);
+        Assert.True(army.Ally2.Stats.Flux >= 20);
+    }
 
-        // 3. Cleanse & Fortify Allies
-        executor.Execute(
-            [TestSteps.CleanseAndFortifyAllies(heal: 20, shield: 14)],
-            new EffectContext(ctx, ally1, Faction.Player, null, null, null, 0));
+    [Fact]
+    public void CleanseAndFortifyAlliesClearsNegativeStatusesAndHealsAndShields()
+    {
+        ArmyScenario army = ArmyScenario.Create();
 
-        Assert.Equal(0, ally1.Statuses.GetStacks(StatusType.Blight));
-        Assert.Equal(0, ally1.Statuses.GetStacks(StatusType.Stasis));
-        Assert.False(ally1.Statuses.IsFrozen);
-        Assert.Equal(14, ally1.Shield);
-        Assert.Equal(90, ally1.CurrentHp);
+        army.Executor.Execute([TestSteps.CleanseAndFortifyAllies(heal: 20, shield: 14)], army.ContextFor(army.Ally1));
 
-        // 4. Strip Shield + AoE Damage
-        executor.Execute(
+        Assert.Equal(0, army.Ally1.Statuses.GetStacks(StatusType.Blight));
+        Assert.Equal(0, army.Ally1.Statuses.GetStacks(StatusType.Stasis));
+        Assert.False(army.Ally1.Statuses.IsFrozen);
+        Assert.Equal(14, army.Ally1.Shield);
+        Assert.Equal(90, army.Ally1.CurrentHp);
+    }
+
+    [Fact]
+    public void StripShieldsAndDamageAllEnemiesRemovesShieldsBeforeDamagingAndAppliesOverload()
+    {
+        ArmyScenario army = ArmyScenario.Create();
+
+        army.Executor.Execute(
             [TestSteps.StripShieldsAndDamageAllEnemies(20, StatusType.Overload, 2)],
-            new EffectContext(ctx, ally1, Faction.Player, null, null, null, 0));
+            army.ContextFor(army.Ally1));
 
-        Assert.Equal(0, enemy1.Shield);
-        Assert.Equal(0, enemy2.Shield);
-        Assert.Equal(80, enemy1.CurrentHp);
-        Assert.Equal(80, enemy2.CurrentHp);
-        Assert.Equal(2, enemy1.Statuses.GetStacks(StatusType.Overload));
+        Assert.Equal(0, army.Enemy1.Shield);
+        Assert.Equal(0, army.Enemy2.Shield);
+        Assert.Equal(80, army.Enemy1.CurrentHp);
+        Assert.Equal(80, army.Enemy2.CurrentHp);
+        Assert.Equal(2, army.Enemy1.Statuses.GetStacks(StatusType.Overload));
+    }
 
-        // 5. Surgical Kill Refund + Draw
-        executor.Execute(
+    [Fact]
+    public void ADamageStepThatKillsRefundsEnergyAndDrawsACard()
+    {
+        ArmyScenario army = ArmyScenario.Create();
+        army.Executor.Execute(
+            [TestSteps.StripShieldsAndDamageAllEnemies(20, StatusType.Overload, 2)],
+            army.ContextFor(army.Ally1));
+
+        army.Executor.Execute(
             [TestSteps.DamageTargetRefundingKill(120)],
-            new EffectContext(ctx, ally1, Faction.Player, enemy1, null, null, 0));
+            army.ContextFor(army.Ally1, primaryTarget: army.Enemy1));
 
-        Assert.False(enemy1.IsAlive);
-        Assert.Equal(1.0, ctx.EnergyAdded, precision: 6);
-        Assert.Equal(1, ctx.CardsDrawn);
+        Assert.False(army.Enemy1.IsAlive);
+        Assert.Equal(1.0, army.Context.EnergyAdded, precision: 6);
+        Assert.Equal(1, army.Context.CardsDrawn);
     }
 
     [Fact]

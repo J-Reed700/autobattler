@@ -63,7 +63,7 @@ public sealed class Unit
     public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems;
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
-    public double ApexAbilityMultiplier => Tier >= 4 ? 1.60 : Tier == 3 ? 1.35 : 1.0;
+    public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
     public string? UnlockedTierSummary { get; private set; }
     public int ForgeCount { get; private set; }
 
@@ -136,67 +136,14 @@ public sealed class Unit
             return;
         }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithPromotionBonus();
+        ChangeStats(Stats.WithPromotionBonus());
         Tier++;
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
 
-        if (Tier == 2)
-        {
-            string defaultSummary;
-            switch (Definition.MovementArchetype)
-            {
-                case MovementArchetype.Bulwark:
-                    ThornsDamage += 6;
-                    defaultSummary = "★★ Veteran: +6 Thorns";
-                    break;
-                case MovementArchetype.Vanguard:
-                    Stats = Stats with { Leech = Math.Clamp(Stats.Leech + 0.12, 0.0, 0.95) };
-                    defaultSummary = "★★ Veteran: +12% Leech";
-                    break;
-                case MovementArchetype.Skirmisher:
-                    Stats = Stats with { Range = Math.Max(1, Stats.Range + 1) };
-                    defaultSummary = "★★ Veteran: +1 Range";
-                    break;
-                case MovementArchetype.PhaseStalker:
-                    ExecuteThresholdPercent = Math.Min(0.35, ExecuteThresholdPercent + 0.15);
-                    defaultSummary = "★★ Veteran: +15% Execute Threshold";
-                    break;
-                case MovementArchetype.Swarm:
-                    Stats = Stats with { Haste = Stats.Haste <= 0.0 ? Stats.Haste : Math.Round(Stats.Haste + 0.15, 3) };
-                    defaultSummary = "★★ Veteran: +0.15 Haste";
-                    break;
-                case MovementArchetype.Anchor:
-                    Stats = Stats with { MaxHp = Stats.MaxHp + 25 };
-                    CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + 25);
-                    defaultSummary = "★★ Veteran: +25 Max HP";
-                    break;
-                default:
-                    defaultSummary = "★★ Veteran";
-                    break;
-            }
-
-            UnlockedTierSummary = string.IsNullOrWhiteSpace(Definition.Tier2BonusSummary)
-                ? defaultSummary
-                : Definition.Tier2BonusSummary;
-        }
-        else if (Tier == 3)
-        {
-            Stats = Stats with
-            {
-                CritChance = Math.Clamp(Stats.CritChance + 0.10, 0.0, 1.0),
-                Armor = Stats.Armor + 2
-            };
-
-            string tier3Text = string.IsNullOrWhiteSpace(Definition.Tier3BonusSummary)
-                ? "★★★ Apex: +35% Ability Power & +25 Mana/Pulse"
-                : Definition.Tier3BonusSummary;
-
-            UnlockedTierSummary = string.IsNullOrWhiteSpace(UnlockedTierSummary)
-                ? tier3Text
-                : $"{UnlockedTierSummary} | {tier3Text}";
-        }
+        UnitTierBonus bonus = UnitTierBonus.For(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        ChangeStats(bonus.StatsAfter);
+        ThornsDamage += bonus.ThornsGained;
+        ExecuteThresholdPercent = bonus.ExecuteThresholdAfter;
+        UnlockedTierSummary = bonus.SummaryAfter;
     }
 
     public void ApplyEnchantmentStats(CardEnchantmentDefinition enchantment)

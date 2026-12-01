@@ -1,0 +1,138 @@
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Tests.Run;
+using static AstralBreach.Domain.Tests.Systems.SystemsContent;
+
+namespace AstralBreach.Domain.Tests.Systems;
+
+public sealed class MerchantsCipherTests
+{
+    private static readonly RelicDefinition Cipher = new(
+        new RelicDefId("merchants_cipher"),
+        "Merchant's Cipher",
+        "25% Void Market discount.",
+        Rarity: RelicRarity.Common,
+        Modifiers: new RelicPassiveModifiers(ShopDiscountPercent: 0.25), FactionTag: FactionTags.Neutral);
+
+    private static readonly RelicDefinition StarterRelic = new(
+        new RelicDefId("vanguard_core"),
+        "Starter",
+        "Starter",
+        Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
+
+    private static readonly RelicDefinition DummyOwnedRelic = new(
+        new RelicDefId("dummy_owned"),
+        "Dummy Owned",
+        "No discount.",
+        Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
+
+    [Fact]
+    public void CipherTakesTwentyFivePercentOffCardRemoval()
+    {
+        (ShopState fullShop, ShopState discShop) = OpenShops();
+
+        Assert.Equal(60, fullShop.CardRemovalPrice);
+        Assert.Equal(45, discShop.CardRemovalPrice); // 60 * 0.75 = 45
+    }
+
+    [Fact]
+    public void CipherTakesTwentyFivePercentOffEveryCardOffer()
+    {
+        (ShopState fullShop, ShopState discShop) = OpenShops();
+
+        Assert.Equal(fullShop.Cards.Count, discShop.Cards.Count);
+        for (int i = 0; i < fullShop.Cards.Count; i++)
+        {
+            int expected = (int)Math.Max(10, Math.Round(fullShop.Cards[i].Price * 0.75));
+            Assert.Equal(fullShop.Cards[i].CardDefId, discShop.Cards[i].CardDefId);
+            Assert.Equal(expected, discShop.Cards[i].Price);
+        }
+    }
+
+    [Fact]
+    public void CipherTakesTwentyFivePercentOffEveryItemOffer()
+    {
+        (ShopState fullShop, ShopState discShop) = OpenShops();
+
+        Assert.NotNull(fullShop.Items);
+        Assert.NotNull(discShop.Items);
+        for (int i = 0; i < fullShop.Items!.Count; i++)
+        {
+            int expected = (int)Math.Max(10, Math.Round(fullShop.Items[i].Price * 0.75));
+            Assert.Equal(fullShop.Items[i].ItemDefId, discShop.Items![i].ItemDefId);
+            Assert.Equal(expected, discShop.Items[i].Price);
+        }
+    }
+
+    [Fact]
+    public void CipherTakesTwentyFivePercentOffEveryRelicOffer()
+    {
+        (ShopState fullShop, ShopState discShop) = OpenShops();
+
+        Assert.NotEmpty(fullShop.Relics);
+        Assert.NotEmpty(discShop.Relics);
+        for (int i = 0; i < Math.Min(fullShop.Relics.Count, discShop.Relics.Count); i++)
+        {
+            if (fullShop.Relics[i].RelicDefId == discShop.Relics[i].RelicDefId)
+            {
+                int expected = (int)Math.Max(10, Math.Round(fullShop.Relics[i].Price * 0.75));
+                Assert.Equal(expected, discShop.Relics[i].Price);
+            }
+        }
+    }
+
+    // Each run owns only the relic it starts with: the full-price run one with no discount, the other the cipher.
+    private static (ShopState Full, ShopState Discounted) OpenShops()
+    {
+        IReadOnlyList<CardDefinition> cardPool = CardPool();
+        var commander = new CommanderDefinition(
+            new CommanderDefId("cmd_test"),
+            CommanderUnitId,
+            "Vaelis",
+            "Commander",
+            "aegis",
+            "Desc",
+            StarterRelic.Id,
+            cardPool.Take(5).Select(c => c.Id).ToList());
+        var map = new ActMap(
+            1,
+            1,
+            1,
+            [new MapNode(new MapNodeId(1), 0, 0, MapNodeType.VoidMarket, null, null, [])],
+            new MapNodeId(1));
+
+        TestContent content = TestContent.ForRun(commander, UnitDef(CommanderUnitId, UnitClass.Commander), cardPool, RelicPool(), map)
+            with { Items = ItemPool().ToDictionary(static item => item.Id) };
+        RunAggregate fullPriceRun = TestRuns.Start(commander with { StartingRelicId = DummyOwnedRelic.Id }, map, 4242UL, content);
+        RunAggregate discountedRun = TestRuns.Start(commander with { StartingRelicId = Cipher.Id }, map, 4242UL, content);
+
+        Assert.Equal(RunOperationError.None, fullPriceRun.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, discountedRun.SelectNode(new MapNodeId(1)));
+        return (fullPriceRun.ActiveShop!, discountedRun.ActiveShop!);
+    }
+
+    private static IReadOnlyList<RelicDefinition> RelicPool()
+    {
+        var poolRelic1 = new RelicDefinition(new RelicDefId("r_pool_1"), "Pool 1", "Pool 1", Rarity: RelicRarity.Common, FactionTag: FactionTags.Neutral);
+        var poolRelic2 = new RelicDefinition(new RelicDefId("r_pool_2"), "Pool 2", "Pool 2", Rarity: RelicRarity.Rare, FactionTag: FactionTags.Neutral);
+        return [StarterRelic, DummyOwnedRelic, Cipher, poolRelic1, poolRelic2];
+    }
+
+    private static List<CardDefinition> CardPool() => Enumerable.Range(1, 8)
+        .Select(i => new CardDefinition(
+            new CardDefId($"c_{i}"),
+            $"Card {i}",
+            "Desc",
+            CardType.Order,
+            1,
+            CardTargetRule.None,
+            Rarity: i % 2 == 0 ? CardRarity.Rare : CardRarity.Common, FactionTag: FactionTags.Neutral))
+        .ToList();
+
+    private static IReadOnlyList<ItemDefinition> ItemPool() =>
+    [
+        new(new ItemDefId("i_1"), "Item 1", "Desc", ItemRarity.Common, BonusAttack: 2),
+        new(new ItemDefId("i_2"), "Item 2", "Desc", ItemRarity.Rare, BonusAttack: 5)
+    ];
+}
