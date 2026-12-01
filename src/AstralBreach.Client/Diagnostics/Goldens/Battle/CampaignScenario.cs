@@ -68,7 +68,7 @@ internal sealed class CampaignScenario
     {
         while (_stage.Run.ActiveBattle?.GetSnapshot() is { Flow.Outcome: BattleOutcome.InProgress } snapshot)
         {
-            string phase = $"{name}, command phase {snapshot.Flow.PulseNumber + 1}";
+            string phase = $"{name}, command phase {snapshot.Flow.Pulse.Number + 1}";
             foreach (GoldenCue cue in RoomSteps.InOrder(
                 () => _greedy.PlayHand(phase),
                 () => SpentOut(phase),

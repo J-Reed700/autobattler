@@ -17,7 +17,6 @@ public sealed partial class BattleScreen : Control
 {
     private readonly CombatLogPanel _combatLogPanel = new()
     {
-        CustomMinimumSize = new Vector2(304, 170),
         SizeFlagsVertical = SizeFlags.ExpandFill,
         SizeFlagsStretchRatio = 1.0f
     };

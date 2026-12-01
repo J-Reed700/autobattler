@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 /// <param name="Definition">The card's definition, whose type and art the card shows.</param>
 /// <param name="CostText">The card's Energy cost.</param>
 /// <param name="TypeText">The card's type and rarity.</param>
-/// <param name="IsHero">Whether the card is heroic, which brasses its type line.</param>
+/// <param name="IsHero">Whether the card is a hero, as its offer says, which brasses its type line.</param>
 /// <param name="Name">The card's name, with its upgrade level.</param>
 /// <param name="IsUpgraded">Whether the card drops upgraded, which brightens its name.</param>
 internal sealed record DraftCardModel(
@@ -29,7 +29,7 @@ internal sealed record DraftCardModel(
             definition,
             CardCostText.For(offer.Cost),
             $"{definition.Play.CardType.ToString().ToUpperInvariant()} · {definition.Rarity.ToString().ToUpperInvariant()}",
-            definition.Rarity == CardRarity.Heroic,
+            offer.IsHero,
             CardNameText.WithUpgrade(definition.Name, offer.UpgradeLevel),
             offer.UpgradeLevel > 0);
 }

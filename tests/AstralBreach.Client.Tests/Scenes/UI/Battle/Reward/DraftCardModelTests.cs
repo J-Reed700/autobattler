@@ -18,7 +18,7 @@ public sealed class DraftCardModelTests
     public void ADraftCardShowsItsCostTypeAndName()
     {
         CardDefinition relay = _catalog.GetCard(ManaRelay);
-        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0));
+        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
 
         Assert.Equal(
             new DraftCardModel(ManaRelay, relay, CardCostText.For(offer.Cost), "BANNER · COMMON", IsHero: false, "Mana Relay", IsUpgraded: false),
@@ -28,20 +28,22 @@ public sealed class DraftCardModelTests
     [Fact]
     public void AnUpgradedCardCarriesItsLevel()
     {
-        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 1, new EnergyCostSnapshot(1, IsXCost: false, XBonus: 0));
+        var offer = new OfferedCardSnapshot(ManaRelay, UpgradeLevel: 1, new EnergyCostSnapshot(1, IsXCost: false, XBonus: 0), IsHero: false);
 
         DraftCardModel card = DraftCardModel.For(offer, _catalog.GetCard(ManaRelay));
 
         Assert.Equal(("Mana Relay +1", true), (card.Name, card.IsUpgraded));
     }
 
-    [Fact]
-    public void AHeroicCardIsAHero()
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public void ACardIsAHeroExactlyWhenItsOfferSaysSoWhateverItsRarity(bool isHero)
     {
-        var offer = new OfferedCardSnapshot(Seraphina, UpgradeLevel: 0, new EnergyCostSnapshot(4, IsXCost: false, XBonus: 0));
+        var offer = new OfferedCardSnapshot(Seraphina, UpgradeLevel: 0, new EnergyCostSnapshot(4, IsXCost: false, XBonus: 0), isHero);
 
         DraftCardModel card = DraftCardModel.For(offer, _catalog.GetCard(Seraphina));
 
-        Assert.Equal(("UNIT · HEROIC", true), (card.TypeText, card.IsHero));
+        Assert.Equal(("UNIT · HEROIC", isHero), (card.TypeText, card.IsHero));
     }
 }

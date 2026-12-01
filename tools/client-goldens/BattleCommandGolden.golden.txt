@@ -35498,7 +35498,7 @@ event sfx WaveHorn
 event sfx Shield
 -- checkpoint 187 at frame 626: #e1b862c50a9e7287 over 448 blocks
 event unhandled input: "Space"
-== checkpoint 188 at frame 627: Space with the step button focused: the button and the clash both answer
+== checkpoint 188 at frame 627: Space with the step aimed: the clash starts and drops the aim
 resource StyleBoxFlat#84fd8a7263dcb574
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 2

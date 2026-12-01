@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The rest of the opening command phase: the trait tracker and the stars pill hovered and clicked; the commander's
 /// step toggled with M and refused, cancelled, toggled by clicking the commander and taken; the drone picked up and
 /// put back, refused a hex, then dragged to a free one; and the clash started with Space, with a card clicked while
-/// it runs. No button has been clicked yet, so no button holds the focus that Space would press.
+/// it runs.
 /// </summary>
 internal sealed class CommandMoves
 {

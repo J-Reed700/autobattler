@@ -1,4 +1,3 @@
-using AstralBreach.Application.Commands;
 using AstralBreach.Client.Scenes.UI.Battle.Flow;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Commands;
@@ -10,7 +9,7 @@ internal sealed class ClashControl
     private readonly Action<string> _toast;
     private readonly BattleRefresh _refresh;
 
-    /// <param name="state">The bound battle, the player's selection, the clash's pace and kill streak.</param>
+    /// <param name="state">The bound battle and its presenter, the player's selection, the clash's pace and kill streak.</param>
     /// <param name="toast">Shows a toast under the energy core.</param>
     /// <param name="refresh">Shows the battle once the clash has started.</param>
     public ClashControl(BattleScreenState state, Action<string> toast, BattleRefresh refresh)
@@ -21,21 +20,22 @@ internal sealed class ClashControl
     }
 
     /// <summary>
-    /// Starts a clash pulse: the aim is dropped and the clock and kill streak start afresh, then the battle starts the
-    /// pulse, or refuses it without a word.
+    /// Starts a clash pulse when the battle would start one, as START CLASH shows: once it has started, the aim is
+    /// dropped, the clock and kill streak start afresh and the battle is shown. Otherwise nothing changes, and a
+    /// refusal from the battle is reported.
     /// </summary>
     public void StartClash()
     {
-        if (_state.Session is not { } session)
+        if (_state.Session is not { } session || !session.GetSnapshot().Flow.Pulse.CanStart)
         {
             return;
         }
 
-        _state.Selection.Clear();
-        _state.Pace.RestartClock();
-        _state.RestartStreak();
-        if (session.Execute(new StartClashPulseCommand()).Succeeded)
+        if (_state.Binding.Presenter.StartClash(session))
         {
+            _state.Selection.Clear();
+            _state.Pace.RestartClock();
+            _state.RestartStreak();
             _state.Sfx?.PlayAbilityCast();
             _toast("CLASH PULSE ENGAGED.");
             _refresh.Refresh(resetActors: false);

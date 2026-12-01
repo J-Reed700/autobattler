@@ -71,7 +71,7 @@ internal static class RunPhaseStateMapper
         : MajorSpoilsOffer.EitherOne;
 
     private static OfferedCardSnapshot Offer(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
-        new(cardId, upgradeLevel, CostAt(cardId, upgradeLevel, catalog));
+        new(cardId, upgradeLevel, CostAt(cardId, upgradeLevel, catalog), catalog.GetCard(cardId).IsHero(catalog.Units));
 
     private static EnergyCostSnapshot CostAt(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
         EnergyCostMapper.AtUpgradeLevel(catalog.GetCard(cardId), upgradeLevel);

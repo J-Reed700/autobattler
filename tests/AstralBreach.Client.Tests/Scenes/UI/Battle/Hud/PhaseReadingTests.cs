@@ -8,7 +8,8 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
 
 public sealed class PhaseReadingTests
 {
-    private readonly BattleFlowSnapshot _flow = TestBattle.With().Flow with { PulseNumber = 2 };
+    private readonly BattleFlowSnapshot _flow =
+        TestBattle.With().Flow with { Pulse = new BattlePulseSnapshot(Number: 2, TicksRemaining: 0, CanStart: true) };
 
     [Fact]
     public void ABlitzReadsItsWave()
@@ -30,6 +31,6 @@ public sealed class PhaseReadingTests
     {
         Assert.Equal(
             new PhaseReading("CLASH 2 · 2.3s", BattleTone.AccentBrass),
-            PhaseReading.For(_flow with { Phase = BattlePhase.ClashPulse, PulseTicksRemaining = 45 }));
+            PhaseReading.For(_flow with { Phase = BattlePhase.ClashPulse, Pulse = _flow.Pulse with { TicksRemaining = 45 } }));
     }
 }

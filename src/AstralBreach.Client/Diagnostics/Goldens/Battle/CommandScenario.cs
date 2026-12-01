@@ -69,7 +69,7 @@ internal sealed class CommandScenario
                 }
             }
 
-            foreach (GoldenCue cue in _greedy.PlayPulse($"{label}, command phase {snapshot.Flow.PulseNumber + 1}"))
+            foreach (GoldenCue cue in _greedy.PlayPulse($"{label}, command phase {snapshot.Flow.Pulse.Number + 1}"))
             {
                 yield return cue;
             }

@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Content;
@@ -34,15 +35,18 @@ internal sealed class BattleSnapshotBuilder
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
     }
 
-    public BattleSnapshot Build(BattleModeKind mode) =>
+    /// <summary>The battle as it stands, fought in <paramref name="mode"/>.</summary>
+    public BattleSnapshot Build(IBattleModeController mode) =>
         new(
             Flow: new BattleFlowSnapshot(
-                Mode: mode,
+                Mode: mode.ModeKind,
                 Phase: _battle.Phase,
                 Outcome: _battle.Outcome,
                 CurrentTick: _battle.CurrentTick,
-                PulseNumber: _battle.PulseNumber,
-                PulseTicksRemaining: _battle.PulseTicksRemaining,
+                Pulse: new BattlePulseSnapshot(
+                    Number: _battle.PulseNumber,
+                    TicksRemaining: _battle.PulseTicksRemaining,
+                    CanStart: mode.CanStartClashPulse(_battle)),
                 Polarity: _battle.Polarity),
             Resources: new PlayerResourcesSnapshot(
                 Energy: _battle.Energy,
