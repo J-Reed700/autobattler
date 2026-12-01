@@ -1,0 +1,43 @@
+using AstralBreach.Client.Scenes.UI.Forge;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
+
+public sealed class ForgeCampStateTests
+{
+    private readonly ForgeDecks _decks = new(TestContent.LoadCatalog());
+    private readonly ForgeCampState _state = new();
+
+    [Fact]
+    public void NothingIsShownBeforeTheFirstRefresh()
+    {
+        Assert.False(_state.Refreshed);
+        Assert.Throws<InvalidOperationException>(() => _state.Shown);
+    }
+
+    [Fact]
+    public void ARefreshShowsItsForge()
+    {
+        ForgeCampModel forge = _decks.Forge(deck: []);
+
+        _state.Refresh(forge);
+
+        Assert.True(_state.Refreshed);
+        Assert.Same(forge, _state.Shown);
+    }
+
+    [Fact]
+    public void PicksLastUntilTheNextRefreshDropsThem()
+    {
+        _state.Refresh(_decks.Forge(deck: []));
+        _state.Selection.PickUpgradeCard(5);
+        _state.Selection.PickEnchantCard(7);
+        _state.Selection.PickEnchantment(_decks.Bastion.Id);
+        Assert.Equal(5, _state.Selection.UpgradeCard);
+
+        _state.Refresh(_decks.Forge(deck: []));
+
+        Assert.Null(_state.Selection.UpgradeCard);
+        Assert.Null(_state.Selection.EnchantCard);
+        Assert.Null(_state.Selection.Enchantment);
+    }
+}

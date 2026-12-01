@@ -1,0 +1,135 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Forge;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
+
+public sealed class ForgeCampMapperTests
+{
+    private readonly ForgeDecks _decks = new(TestContent.LoadCatalog());
+
+    [Fact]
+    public void TheHeaderReadsTheHullAndTheSalvage()
+    {
+        ForgeCampModel forge = _decks.Forge(hull: 30, salvage: 145, deck: []);
+
+        Assert.Equal(new ForgeHeaderModel("30/88", 30, 88, "145 ◈"), forge.Header);
+    }
+
+    [Fact]
+    public void TheRestIsWordedFromTheCommandersForgeRest()
+    {
+        ForgeCampModel forge = _decks.Forge(deck: []);
+
+        Assert.Equal(
+            new ForgeRestModel(ForgeCampText.RestTooltip(ForgeDecks.Rest), ForgeCampText.RestDetail(_decks.Commander(62))),
+            forge.Rest);
+    }
+
+    [Fact]
+    public void OnlyTheCardsThatCanStillTakeAnUpgradeAreTiledInDeckOrder()
+    {
+        ForgeCampModel forge = _decks.Forge([Upgradable(7, _decks.Unit), Upgraded(3, _decks.Order), Upgradable(5, _decks.Banner)]);
+
+        Assert.Equal([7, 5], forge.UpgradeTiles.Select(static tile => tile.Card.RunCardId));
+    }
+
+    [Fact]
+    public void AnUpgradeTileShowsWhatTheUpgradeMakesOfTheCard()
+    {
+        RunCardSnapshot relay = Upgradable(5, _decks.Banner);
+
+        ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([relay]).UpgradeTiles);
+
+        Assert.Equal("1 → 0 ⚡", tile.CostPreview);
+        Assert.Equal("Mana Relay +1", tile.UpgradedName);
+        Assert.Equal(CardRarity.Common, tile.Rarity);
+        Assert.Equal("COMMON", tile.RarityBadge);
+        Assert.Equal("Ready: Upgrade [Mana Relay] (-1 ⚡).", tile.ReadySummary);
+    }
+
+    [Fact]
+    public void AStarterCardsUpgradeTileShowsNoRarityBadge()
+    {
+        ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([Upgradable(7, _decks.Unit)]).UpgradeTiles);
+
+        Assert.Equal(CardRarity.Starter, tile.Rarity);
+        Assert.Null(tile.RarityBadge);
+    }
+
+    [Fact]
+    public void ADeckCardShowsItsTypeDescriptionAndRunCardId()
+    {
+        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, _decks.Unit)]).UpgradeTiles).Card;
+
+        Assert.Equal(7, card.RunCardId);
+        Assert.Equal(CardType.Unit, card.Type);
+        Assert.Equal("UNIT", card.TypeBadge);
+        Assert.Equal(_decks.Unit.Description, card.Description);
+        Assert.Null(card.EnchantmentBadge);
+    }
+
+    [Fact]
+    public void AnEnchantedDeckCardCarriesItsEnchantmentsBadge()
+    {
+        RunCardSnapshot enchanted = Upgradable(7, _decks.Unit) with { Enchantment = _decks.Bastion };
+
+        ForgeCardModel card = Assert.Single(_decks.Forge([enchanted]).UpgradeTiles).Card;
+
+        Assert.Equal("✦ Bastion Plating", card.EnchantmentBadge);
+    }
+
+    [Fact]
+    public void ADeckCardsPortraitIsResolvedFromTheCatalogsCardOfTheSameId()
+    {
+        CardDefinition unit = _decks.Unit;
+
+        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, unit)]).UpgradeTiles).Card;
+
+        Assert.Equal(new CardArtSubject(CardType.Unit, unit.Play.DeployUnitDefId, unit.Name, unit.Description), card.Portrait);
+    }
+
+    [Fact]
+    public void ADeckCardTheCatalogLacksIsPortrayedAsAnOrderWithNothingToKeyItsArtOn()
+    {
+        CardDefinition missing = _decks.Unit with { Id = new CardDefId("card_not_in_the_catalog") };
+
+        ForgeCardModel card = Assert.Single(_decks.Forge([Upgradable(7, missing)]).UpgradeTiles).Card;
+
+        Assert.Equal(new CardArtSubject(CardType.Order, null, null, null), card.Portrait);
+    }
+
+    [Fact]
+    public void OnlyTheDecksUnitAndBannerCardsAreListedToEnchantInDeckOrder()
+    {
+        ForgeCampModel forge = _decks.Forge(
+            [Upgraded(1, _decks.Order), Upgraded(2, _decks.Banner), Upgraded(3, _decks.Augment), Upgradable(4, _decks.Unit)]);
+
+        Assert.Equal([2, 4], forge.EnchantCards.Select(static card => card.Card.RunCardId));
+    }
+
+    [Fact]
+    public void ACardListedToEnchantIsNamedWithItsCostAndByItsPrintedName()
+    {
+        ForgeEnchantCardModel card = Assert.Single(_decks.Forge([Upgraded(2, _decks.Banner)]).EnchantCards);
+
+        Assert.Equal("[1⚡] Mana Relay +1", card.CostedName);
+        Assert.Equal("Mana Relay", card.Name);
+    }
+
+    [Fact]
+    public void EveryForgeEnchantmentIsListedByItsName()
+    {
+        IReadOnlyList<ForgeEnchantmentModel> listed = _decks.Forge(deck: []).Enchantments;
+
+        Assert.Equal(
+            _decks.Catalog.Enchantments.Values.Select(static enchantment => enchantment.Name).Order(StringComparer.Ordinal),
+            listed.Select(static enchantment => enchantment.Name));
+        Assert.Contains(
+            new ForgeEnchantmentModel(_decks.Bastion.Id, "✦ Bastion Plating", "Bastion Plating", _decks.Bastion.Description),
+            listed);
+    }
+}

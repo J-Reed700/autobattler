@@ -1,0 +1,63 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.UI.Market;
+using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.Market;
+
+public sealed class ChassisPurgeMapperTests
+{
+    private readonly MarketSamples _samples = new(TestContent.LoadCatalog());
+
+    [Fact]
+    public void WithNoMarketThePurgeIsUnavailable()
+    {
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), shop: null);
+
+        Assert.Equal(("Void Market unavailable.", "UNAVAILABLE", false, false), Tray(purge));
+    }
+
+    [Fact]
+    public void OnceThisMarketsPurgeIsUsedItIsSpent()
+    {
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(3), []), EmptyShop with { CardRemovalUsed = true });
+
+        Assert.Equal(("Chassis purge already performed at this Void Market.", "PURGE USED", false, true), Tray(purge));
+    }
+
+    [Fact]
+    public void ADeckAtItsMinimumSizeCannotBePurged()
+    {
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(500, Deck(2), []), EmptyShop);
+
+        Assert.Equal(("Deck is at minimum size (2 cards). Cannot purge further.", "DECK AT MINIMUM", false, false), Tray(purge));
+    }
+
+    [Fact]
+    public void ADeckAboveItsMinimumCanBePurgedWithThePurgesPrice()
+    {
+        const string Status = "Permanently purge 1 card from your deck.\nDeck: 3 cards (Min 2).";
+
+        Assert.Equal((Status, "PURGE CARD — 75 ◈", true, false), Tray(ChassisPurgeMapper.Map(Inventory(75, Deck(3), []), EmptyShop)));
+        Assert.Equal((Status, "NEED 75 ◈", false, false), Tray(ChassisPurgeMapper.Map(Inventory(74, Deck(3), []), EmptyShop)));
+    }
+
+    [Fact]
+    public void ThePickerListsTheWholeDeckWhateverThePurgesCase()
+    {
+        RunCardSnapshot enchanted = DeckCard(7, _samples.Unit) with { Enchantment = _samples.Catalog.GetEnchantment(new("ench_bastion")) };
+
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(0, [enchanted, DeckCard(8, _samples.Order)], []), shop: null);
+
+        Assert.Equal(
+            [
+                new PurgeDeckCardModel(7, "[3⚡] Astral Railgunner\n(Unit)\n✦ Bastion Plating", _samples.Unit.Description, _samples.Unit.Play.DeployUnitDefId),
+                new PurgeDeckCardModel(8, "[1⚡] Siphon Surge\n(Order)", _samples.Order.Description, null),
+            ],
+            purge.Deck);
+    }
+
+    private static (string Status, string Toggle, bool ToggleEnabled, bool Used) Tray(ChassisPurgeModel purge) =>
+        (purge.Status, purge.Toggle, purge.ToggleEnabled, purge.Used);
+
+    private RunCardSnapshot[] Deck(int size) => [.. Enumerable.Range(1, size).Select(id => DeckCard(id, _samples.Banner))];
+}
