@@ -12,10 +12,10 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 internal static class CardDossierView
 {
     /// <summary>Adds <paramref name="dossier"/> to the end of the dossier's <paramref name="content"/>.</summary>
-    public static void Show(VBoxContainer content, CardDossierModel dossier)
+    public static void Show(ArtLibrary art, VBoxContainer content, CardDossierModel dossier)
     {
         AddHeader(content, dossier.Header);
-        AddPortrait(content, dossier.Header.Portrait);
+        AddPortrait(art, content, dossier.Header.Portrait);
 
         // Micro-tags
         DossierTagRow.AddTo(content, dossier.Tags);
@@ -101,14 +101,14 @@ internal static class CardDossierView
         return label;
     }
 
-    private static void AddPortrait(VBoxContainer content, UnitDefId? deployedUnitId)
+    private static void AddPortrait(ArtLibrary art, VBoxContainer content, UnitDefId? deployedUnitId)
     {
         if (deployedUnitId is not UnitDefId unitId)
         {
             return;
         }
 
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unitId);
+        Texture2D? portrait = art.GetUnitPortrait(unitId);
         if (portrait is not null)
         {
             DossierPortrait.AddToColumn(content, portrait);

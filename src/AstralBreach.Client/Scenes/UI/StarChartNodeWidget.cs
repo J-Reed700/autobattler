@@ -11,8 +11,7 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartNodeWidget : Control
 {
-    private const string MedallionShaderPath = "res://Shaders/map_medallion_clip.gdshader";
-
+    private readonly ArtLibrary _art;
     private readonly StarChartNodeView _node;
     private readonly ShaderMaterial? _material;
     private readonly TextureRect _medallionRect;
@@ -22,8 +21,9 @@ internal sealed partial class StarChartNodeWidget : Control
     public event Action<MapNodeId>? Clicked;
     public event Action<StarChartNodeView?>? HoveredChanged;
 
-    public StarChartNodeWidget(StarChartNodeView node)
+    public StarChartNodeWidget(ArtLibrary art, StarChartNodeView node)
     {
+        _art = art;
         _node = node;
         float diameter = GetDiameter(node.NodeType);
         Size = new Vector2(diameter, diameter);
@@ -40,7 +40,7 @@ internal sealed partial class StarChartNodeWidget : Control
         };
         _medallionRect.SetAnchorsPreset(LayoutPreset.FullRect);
 
-        Shader? shader = ArtRegistry.LoadShaderSafe(MedallionShaderPath);
+        Shader? shader = ClientShaders.MapMedallionClip;
         if (shader is not null)
         {
             _material = new ShaderMaterial { Shader = shader };
@@ -97,18 +97,18 @@ internal sealed partial class StarChartNodeWidget : Control
         _ => 54f
     };
 
-    private static Texture2D? ResolveTexture(StarChartNodeView node)
+    private Texture2D? ResolveTexture(StarChartNodeView node)
     {
         if (node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue)
         {
-            Texture2D? bossPortrait = ArtRegistry.GetUnitPortrait(node.BossUnitDefId.Value);
+            Texture2D? bossPortrait = _art.GetUnitPortrait(node.BossUnitDefId.Value);
             if (bossPortrait is not null)
             {
                 return bossPortrait;
             }
         }
 
-        return ArtRegistry.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
+        return _art.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
     }
 
     private void ConfigureMaterial(StarChartNodeView node)

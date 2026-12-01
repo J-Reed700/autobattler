@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using Godot;
 
@@ -10,13 +11,19 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// </summary>
 internal sealed class BoardOverlays
 {
+    private readonly ArtLibrary _art;
     private readonly Dictionary<HexBoard3DView, RecordedOverlay> _overlays = [];
+
+    public BoardOverlays(ArtLibrary art)
+    {
+        _art = art;
+    }
 
     /// <summary>A board named <paramref name="name"/>, built as BattleScreen builds one but with its overlay recorded.</summary>
     public HexBoard3DView Build(string name)
     {
         var overlay = new RecordedOverlay();
-        var board = new HexBoard3DView(overlay.StartDraw) { Name = name };
+        var board = new HexBoard3DView(_art, overlay.StartDraw) { Name = name };
         _overlays.Add(board, overlay);
         return board;
     }

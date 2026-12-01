@@ -1,5 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using Godot;
@@ -11,7 +13,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Hand;
 /// command dock, dealt seeded hands and synthesized ones, driven by synthesized mouse input and by an owner answering
 /// it as BattleScreen does, recorded at fixed frames. See tools/client-goldens.sh.
 /// </summary>
-public sealed partial class HandGoldenScene : Node
+public sealed partial class HandGoldenScene : Node, IGlossaryRequestHandler
 {
     private GoldenSceneHost _host = null!;
     private GlossaryOpens? _glossary;
@@ -23,7 +25,8 @@ public sealed partial class HandGoldenScene : Node
 
     public override void _Process(double delta) => _host.Advance(delta);
 
-    public override void _ExitTree() => _glossary?.Dispose();
+    public void OpenGlossary(string keywordId) =>
+        (_glossary ?? throw new InvalidOperationException("The scene is not set up yet.")).Write(keywordId);
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
@@ -44,7 +47,7 @@ public sealed partial class HandGoldenScene : Node
     private static CardHandView BuildHand(GoldenRecording recording)
     {
         // Built the way BattleScreen builds it, and listened to through the same public events, before its owner.
-        var hand = new CardHandView
+        var hand = new CardHandView(new ArtLibrary())
         {
             Name = "Hand",
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,

@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -31,7 +32,7 @@ internal static class TraitRow
             if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
             {
                 state.Sfx?.PlayUiClick();
-                GlossaryHub.Open(look.GlossaryId);
+                GlossaryRequests.Open(panel, look.GlossaryId);
                 panel.AcceptEvent();
             }
         };

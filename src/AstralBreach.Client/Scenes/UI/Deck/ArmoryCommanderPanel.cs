@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class ArmoryCommanderPanel
 {
     /// <summary>Builds <paramref name="commander"/>'s panel; its gear buttons raise <paramref name="signals"/>.</summary>
-    public static PanelContainer Build(ArmoryCommanderModel commander, DeckViewerSignals signals)
+    public static PanelContainer Build(ArtLibrary art, ArmoryCommanderModel commander, DeckViewerSignals signals)
     {
         ArgumentNullException.ThrowIfNull(commander);
         ArgumentNullException.ThrowIfNull(signals);
@@ -38,13 +38,13 @@ internal static class ArmoryCommanderPanel
         row.AddThemeConstantOverride("separation", 16);
         margin.AddChild(row);
 
-        AddPortrait(row, commander);
+        AddPortrait(art, row, commander);
         AddInfo(row, commander, signals);
         return panel;
     }
 
     // The commander's portrait, or its initial where the art has no portrait.
-    private static void AddPortrait(HBoxContainer row, ArmoryCommanderModel commander)
+    private static void AddPortrait(ArtLibrary art, HBoxContainer row, ArmoryCommanderModel commander)
     {
         var portraitFrame = new PanelContainer
         {
@@ -63,7 +63,7 @@ internal static class ArmoryCommanderPanel
         portraitPad.AddThemeConstantOverride("margin_bottom", 4);
         portraitFrame.AddChild(portraitPad);
 
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(commander.Portrait);
+        Texture2D? portrait = art.GetUnitPortrait(commander.Portrait);
         if (portrait is not null)
         {
             portraitPad.AddChild(new TextureRect

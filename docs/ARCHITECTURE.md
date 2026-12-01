@@ -117,8 +117,12 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   collaborators with the scene, which share that state and live exactly as long as the scene (the hex board's
   `BoardState` and `LiveBoard`). Board effects, audio and the combat log each register one handler per event type
   instead of using large type switches. Colors and fonts come from the palette and theme. Client
-  services (art cache, audio, glossary) are owned by the game's composition root and passed in. There are
-  no static mutable caches and no static event hubs.
+  services are owned by the game's composition root and passed in: `GameApp` makes the `ArtLibrary` (the
+  texture cache) and hands it to the screens that draw art, and each passes it down to what draws; fonts and
+  shaders are bundled files that `ClientFonts` and `ClientShaders` load once. A
+  glossary link raises a request that travels up the node tree to the nearest `IGlossaryRequestHandler` (`GameApp`
+  in play, the golden's host in a golden) and throws if none answers. There are no static mutable caches and
+  no static event hubs.
 
 ## 3. Code rules
 

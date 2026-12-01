@@ -18,6 +18,14 @@ public partial class UnitInspectorPanel : PanelContainer
     private DossierFrame? _frame;
     private IContentCatalog? _catalog;
 
+    private readonly ArtLibrary _art;
+
+    public UnitInspectorPanel(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
+
     /// <summary>Builds the dossier's frame and shows the empty dossier.</summary>
     public override void _Ready()
     {
@@ -47,7 +55,7 @@ public partial class UnitInspectorPanel : PanelContainer
         DossierFrame frame = Frame();
         UnitDossierModel dossier = UnitDossierMapper.Map(unit, def, BoundCatalog());
         frame.Reset(dossier.Header.Accent);
-        UnitDossierView.Show(frame.Content, dossier);
+        UnitDossierView.Show(_art, frame.Content, dossier);
     }
 
     /// <summary>Shows the dossier of <paramref name="card"/>.</summary>
@@ -59,7 +67,7 @@ public partial class UnitInspectorPanel : PanelContainer
         DossierFrame frame = Frame();
         CardDossierModel dossier = CardDossierMapper.Map(card, BoundCatalog());
         frame.Reset(dossier.Header.Accent);
-        CardDossierView.Show(frame.Content, dossier);
+        CardDossierView.Show(_art, frame.Content, dossier);
     }
 
     /// <summary>Shows the empty dossier, which asks the player to hover a unit or a card.</summary>

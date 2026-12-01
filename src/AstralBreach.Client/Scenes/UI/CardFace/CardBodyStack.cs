@@ -10,6 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.CardFace;
 /// </summary>
 internal sealed class CardBodyStack
 {
+    private readonly ArtLibrary _art;
     private readonly Label _nameLabel;
     private readonly PanelContainer _portraitFrame;
     private readonly TextureRect _portraitRect;
@@ -18,8 +19,9 @@ internal sealed class CardBodyStack
     private readonly RichTextLabel _descriptionLabel;
 
     /// <summary>Builds the body at the end of <paramref name="parent"/>, with the art and the loadout line hidden.</summary>
-    public CardBodyStack(Container parent)
+    public CardBodyStack(ArtLibrary art, Container parent)
     {
+        _art = art;
         // Card Name (Chakra Petch SemiBold 12px)
         _nameLabel = CreateNameLabel();
         parent.AddChild(_nameLabel);
@@ -63,7 +65,7 @@ internal sealed class CardBodyStack
         _nameLabel.Text = body.Name;
         AstralUiKit.StyleDisplayLabel(_nameLabel, 12, AstralPalette.TextPrimary, bold: false, letterSpacing: 0);
 
-        CardFrameStyler.ApplyCardArt(_portraitFrame, _portraitRect, card, frame.TypeColor, frame.IsAffordable, frame.Body);
+        CardFrameStyler.ApplyCardArt(_art, _portraitFrame, _portraitRect, card, frame.TypeColor, frame.IsAffordable, frame.Body);
 
         _enchantBadge.Visible = body.Loadout.HasValue;
         if (body.Loadout is CardLine loadout)
@@ -137,15 +139,15 @@ internal sealed class CardBodyStack
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        if (ArtRegistry.BodyFont is not null)
+        if (ClientFonts.BodyFont is not null)
         {
-            descriptionLabel.AddThemeFontOverride("normal_font", ArtRegistry.BodyFont);
-            descriptionLabel.AddThemeFontOverride("italics_font", ArtRegistry.BodyFont);
+            descriptionLabel.AddThemeFontOverride("normal_font", ClientFonts.BodyFont);
+            descriptionLabel.AddThemeFontOverride("italics_font", ClientFonts.BodyFont);
         }
-        if (ArtRegistry.BodySemiBoldFont is not null)
+        if (ClientFonts.BodySemiBoldFont is not null)
         {
-            descriptionLabel.AddThemeFontOverride("bold_font", ArtRegistry.BodySemiBoldFont);
-            descriptionLabel.AddThemeFontOverride("bold_italics_font", ArtRegistry.BodySemiBoldFont);
+            descriptionLabel.AddThemeFontOverride("bold_font", ClientFonts.BodySemiBoldFont);
+            descriptionLabel.AddThemeFontOverride("bold_italics_font", ClientFonts.BodySemiBoldFont);
         }
         descriptionLabel.AddThemeFontSizeOverride("normal_font_size", 11);
         descriptionLabel.AddThemeFontSizeOverride("bold_font_size", 11);

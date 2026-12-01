@@ -69,6 +69,7 @@ internal static class CardFrameStyler
     }
 
     public static void ApplyCardArt(
+        ArtLibrary art,
         PanelContainer? portraitFrame,
         TextureRect? portraitRect,
         CardSnapshot card,
@@ -81,14 +82,14 @@ internal static class CardFrameStyler
             return;
         }
 
-        Texture2D? tex = CardArtResolver.ResolveCardArtwork(
+        Texture2D? tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
             card.Payload.AugmentSlotCategory,
             card.Profile.Name,
             card.Profile.Description);
 
-        portraitRect.Texture = tex is null ? null : ArtRegistry.WideVariant(tex);
+        portraitRect.Texture = tex is null ? null : ArtLibrary.WideVariant(tex);
         portraitRect.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
         portraitFrame.Visible = tex is not null;
         if (tex is not null)

@@ -20,7 +20,7 @@ internal sealed class ActMapHud
     private readonly CommandButtons _buttons;
 
     /// <summary>Builds the bar at the top of <paramref name="column"/>, its buttons raising <paramref name="signals"/>.</summary>
-    public ActMapHud(VBoxContainer column, ActMapSignals signals)
+    public ActMapHud(ArtLibrary art, VBoxContainer column, ActMapSignals signals)
     {
         ArgumentNullException.ThrowIfNull(column);
         ArgumentNullException.ThrowIfNull(signals);
@@ -31,7 +31,7 @@ internal sealed class ActMapHud
         HBoxContainer row = AddRow(stack);
         _act = new ActHeaderColumn(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
-        _commander = new CommanderBadge(row);
+        _commander = new CommanderBadge(art, row);
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
         _telemetry = new RunTelemetry(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));

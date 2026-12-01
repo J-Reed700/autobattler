@@ -1,4 +1,5 @@
 using AstralBreach.Client.Diagnostics.Goldens.Board;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using Godot;
 
@@ -13,9 +14,15 @@ internal sealed class BattleBoardOverlay
 {
     private const string Key = "overlay draw calls of the battle board";
 
+    private readonly ArtLibrary _art;
     private RecordingBoardCanvas? _latest;
 
-    public HexBoard3DView NewBoard() => new(StartDraw);
+    public BattleBoardOverlay(ArtLibrary art)
+    {
+        _art = art;
+    }
+
+    public HexBoard3DView NewBoard() => new(_art, StartDraw);
 
     public GoldenBlock LastDraw() => _latest is { } calls
         ? new GoldenBlock(Key, $"{Key}: {calls.Calls.Count}{string.Concat(calls.Calls.Select(call => "\n  " + call))}")

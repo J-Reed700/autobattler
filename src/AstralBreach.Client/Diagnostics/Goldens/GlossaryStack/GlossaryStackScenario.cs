@@ -1,6 +1,6 @@
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
-using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
 
@@ -35,12 +35,12 @@ internal sealed class GlossaryStackScenario
         yield return GoldenCue.Checkpoint("built: the overlay hidden");
     }
 
-    private static IEnumerable<GoldenCue> EachKeyword()
+    private IEnumerable<GoldenCue> EachKeyword()
     {
-        foreach (GlossaryEntry entry in KeywordGlossary.AllEntries)
+        foreach (GlossaryEntry entry in GlossaryCatalog.Entries)
         {
-            GlossaryHub.CloseAll();
-            GlossaryHub.Open(entry.Id);
+            _overlay.CloseAll();
+            GlossaryRequests.Open(_overlay, entry.Id);
             foreach (GoldenCue cue in WidgetCues.Settle($"{entry.Id} opened on a closed overlay"))
             {
                 yield return cue;
@@ -48,20 +48,20 @@ internal sealed class GlossaryStackScenario
         }
     }
 
-    private static IEnumerable<GoldenCue> Stacked()
+    private IEnumerable<GoldenCue> Stacked()
     {
-        GlossaryHub.CloseAll();
+        _overlay.CloseAll();
         string[] chain = ["freeze", "plasma_burn", "rift_bleed", "shield", "armor", "thorns"];
         foreach (string id in chain)
         {
-            GlossaryHub.Open(id);
+            GlossaryRequests.Open(_overlay, id);
             foreach (GoldenCue cue in WidgetCues.Settle($"{id} stacked"))
             {
                 yield return cue;
             }
         }
 
-        GlossaryHub.Open("armor");
+        GlossaryRequests.Open(_overlay, "armor");
         yield return GoldenCue.Checkpoint("armor asked for again, already on the stack");
     }
 
@@ -85,7 +85,7 @@ internal sealed class GlossaryStackScenario
         }
 
         yield return GoldenCue.Checkpoint("a click on the scrim: the top card popped");
-        GlossaryHub.CloseAll();
+        _overlay.CloseAll();
         yield return GoldenCue.Checkpoint("closed all at once");
     }
 
@@ -93,15 +93,15 @@ internal sealed class GlossaryStackScenario
     // entry; the sentinel records any click that no control handled, so a control that took nothing shows.
     private IEnumerable<GoldenCue> Followed()
     {
-        GlossaryHub.CloseAll();
-        GlossaryHub.Open("freeze");
+        _overlay.CloseAll();
+        GlossaryRequests.Open(_overlay, "freeze");
         foreach (GoldenCue cue in WidgetCues.Settle("freeze opened for its related chips"))
         {
             yield return cue;
         }
 
-        GlossaryEntry freeze = KeywordGlossary.FindById("freeze")!;
-        GlossaryEntry related = KeywordGlossary.FindById(freeze.RelatedIds[0])!;
+        GlossaryEntry freeze = GlossaryLookup.FindById("freeze")!;
+        GlossaryEntry related = GlossaryLookup.FindById(freeze.RelatedIds[0])!;
         foreach (GoldenCue cue in _pointer.Click(ButtonTitled(related.Title, inBreadcrumbs: false)))
         {
             yield return cue;
@@ -136,20 +136,20 @@ internal sealed class GlossaryStackScenario
         throw new InvalidOperationException($"No enabled button titled '{title}' {(inBreadcrumbs ? "in the breadcrumbs" : "among the related chips")}.");
     }
 
-    private static IEnumerable<GoldenCue> Unknown()
+    private IEnumerable<GoldenCue> Unknown()
     {
-        GlossaryHub.Open("no_such_keyword");
+        GlossaryRequests.Open(_overlay, "no_such_keyword");
         yield return GoldenCue.Checkpoint("an id the glossary doesn't know: nothing opens");
-        GlossaryHub.Open("freeze");
+        GlossaryRequests.Open(_overlay, "freeze");
         yield return GoldenCue.Checkpoint("freeze opened after it");
     }
 
-    private static IEnumerable<GoldenCue> Names()
+    private IEnumerable<GoldenCue> Names()
     {
-        GlossaryHub.CloseAll();
+        _overlay.CloseAll();
         foreach (string name in new[] { "Frozen", "Plasma Burn", "plasma burn", " Rift Bleed ", "Flux" })
         {
-            GlossaryHub.Open(name);
+            GlossaryRequests.Open(_overlay, name);
             foreach (GoldenCue cue in WidgetCues.Settle($"'{name}' asked for by its title or alias"))
             {
                 yield return cue;
@@ -159,7 +159,7 @@ internal sealed class GlossaryStackScenario
 
     private IEnumerable<GoldenCue> Linked()
     {
-        GlossaryHub.CloseAll();
+        _overlay.CloseAll();
         _text.SetGlossaryText(
             "Frozen units take Plasma Burn, Plasma-Burn and Plasma   Burn while Overloaded, with a Rift Bleed, stasis, "
             + "Taunt, crit, Armor & <Shield> and [b]stars[/b] besides, then [tail] text.");

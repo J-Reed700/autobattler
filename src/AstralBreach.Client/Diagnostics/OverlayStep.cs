@@ -1,4 +1,4 @@
-using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics;
@@ -37,12 +37,12 @@ public sealed class OverlayStep
 
     private async Task ToggleGlossaryAsync()
     {
-        // GlossaryHub.Open is what a click on any glossary link in rich text calls.
-        GlossaryEntry entry = KeywordGlossary.AllEntries.Count > 0
-            ? KeywordGlossary.AllEntries[0]
+        // A click on any glossary link in rich text raises this request, which the app answers.
+        GlossaryEntry entry = GlossaryCatalog.Entries.Length > 0
+            ? GlossaryCatalog.Entries[0]
             : throw new SmokeTestFailure("the keyword glossary has no entries to open");
         _ctx.Step($"open the glossary on '{entry.Id}'");
-        GlossaryHub.Open(entry.Id);
+        GlossaryRequests.Open(_ctx.Screens.ActMap, entry.Id);
         await _ctx.WaitUntilAsync(() => _ctx.Screens.Glossary.Visible, "the glossary overlay to open");
         await _ctx.ReachAsync(SmokeCheckpoint.Glossary, "glossary");
 

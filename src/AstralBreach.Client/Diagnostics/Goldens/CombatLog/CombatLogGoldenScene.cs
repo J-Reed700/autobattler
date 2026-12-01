@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using Godot;
@@ -11,7 +12,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.CombatLog;
 /// BattleScreen's right dock, fed three seeded battles the way BattleScreen feeds it and batches of synthesized events
 /// for what they never bring, driven by synthesized mouse input, recorded at fixed frames. See tools/client-goldens.sh.
 /// </summary>
-public sealed partial class CombatLogGoldenScene : Node
+public sealed partial class CombatLogGoldenScene : Node, IGlossaryRequestHandler
 {
     private GoldenSceneHost _host = null!;
     private GlossaryOpens? _glossary;
@@ -23,7 +24,8 @@ public sealed partial class CombatLogGoldenScene : Node
 
     public override void _Process(double delta) => _host.Advance(delta);
 
-    public override void _ExitTree() => _glossary?.Dispose();
+    public void OpenGlossary(string keywordId) =>
+        (_glossary ?? throw new InvalidOperationException("The scene is not set up yet.")).Write(keywordId);
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {

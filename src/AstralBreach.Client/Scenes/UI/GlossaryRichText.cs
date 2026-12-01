@@ -1,11 +1,12 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
 /// Reusable drop-in RichTextLabel that renders plain text with clickable,
-/// color-coded glossary keyword links wired to <see cref="GlossaryHub"/>.
+/// color-coded glossary keyword links, whose clicks it raises as <see cref="GlossaryRequests"/>.
 /// </summary>
 public sealed partial class GlossaryRichText : RichTextLabel
 {
@@ -54,8 +55,8 @@ public sealed partial class GlossaryRichText : RichTextLabel
         string? excludeKeywordId = null,
         HorizontalAlignment align = HorizontalAlignment.Left)
     {
-        Font? bodyFont = ArtRegistry.BodyFont;
-        Font? boldFont = ArtRegistry.BodySemiBoldFont;
+        Font? bodyFont = ClientFonts.BodyFont;
+        Font? boldFont = ClientFonts.BodySemiBoldFont;
         if (bodyFont is not null)
         {
             AddThemeFontOverride("normal_font", bodyFont);
@@ -74,7 +75,7 @@ public sealed partial class GlossaryRichText : RichTextLabel
         AddThemeFontSizeOverride("bold_italics_font_size", fontSize);
         AddThemeColorOverride("default_color", baseColor ?? AstralPalette.TextPrimary);
 
-        string bbcode = KeywordGlossary.ToClickableBbCode(plainText ?? string.Empty, excludeKeywordId);
+        string bbcode = GlossaryBbCode.ToClickable(plainText ?? string.Empty, excludeKeywordId);
         Text = align switch
         {
             HorizontalAlignment.Center => $"[center]{bbcode}[/center]",
@@ -84,14 +85,7 @@ public sealed partial class GlossaryRichText : RichTextLabel
         };
     }
 
-    private static void OnMetaClicked(Variant meta)
-    {
-        string keywordId = meta.AsString();
-        if (!string.IsNullOrWhiteSpace(keywordId))
-        {
-            GlossaryHub.Open(keywordId);
-        }
-    }
+    private void OnMetaClicked(Variant meta) => GlossaryRequests.Open(this, meta.AsString());
 
     private void OnMetaHoverStarted(Variant _)
     {

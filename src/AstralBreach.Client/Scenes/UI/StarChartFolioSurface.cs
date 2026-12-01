@@ -10,8 +10,6 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartFolioSurface : Control
 {
-    private const string FolioShaderPath = "res://Shaders/map_folio_surface.gdshader";
-
     private readonly ColorRect _paperRect;
     private readonly ShaderMaterial? _material;
     private ICanvas _canvas;
@@ -36,7 +34,7 @@ internal sealed partial class StarChartFolioSurface : Control
         };
         _paperRect.SetAnchorsPreset(LayoutPreset.FullRect);
 
-        if (ArtRegistry.LoadShaderSafe(FolioShaderPath) is { } shader)
+        if (ClientShaders.MapFolioSurface is { } shader)
         {
             _material = new ShaderMaterial { Shader = shader };
             _paperRect.Material = _material;
@@ -159,7 +157,7 @@ internal sealed partial class StarChartFolioSurface : Control
             _canvas.DrawColoredPolygon([center, tip, right], light);
         }
 
-        Font font = ArtRegistry.DisplayBoldFont ?? GetThemeDefaultFont();
+        Font font = ClientFonts.DisplayBoldFont ?? GetThemeDefaultFont();
         _canvas.DrawString(font, center + new Vector2(-5f, -radius - 6f), "N", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.34f));
         _canvas.DrawString(font, center + new Vector2(-5f, radius + 14f), "S", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.26f));
         _canvas.DrawString(font, center + new Vector2(radius + 6f, 4f), "E", HorizontalAlignment.Left, 12f, 9, WithAlpha(ink, 0.26f));
@@ -205,8 +203,8 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawEngravedTopScale(Rect2 folio, Color ink)
     {
-        Font displayFont = ArtRegistry.DisplayBoldFont ?? GetThemeDefaultFont();
-        Font monoFont = ArtRegistry.MonoBoldFont ?? GetThemeDefaultFont();
+        Font displayFont = ClientFonts.DisplayBoldFont ?? GetThemeDefaultFont();
+        Font monoFont = ClientFonts.MonoBoldFont ?? GetThemeDefaultFont();
         float railY = folio.Position.Y + 46f;
         _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), WithAlpha(ink, 0.26f), 1.0f, true);
 

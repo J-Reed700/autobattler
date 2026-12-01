@@ -1,6 +1,5 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
-using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 
@@ -9,7 +8,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// GameApp places it, driven by real input through one battle switched between the modes and lost in real time. See
 /// tools/client-goldens.sh.
 /// </summary>
-public sealed partial class BattleBlitzGoldenScene : Node
+public sealed partial class BattleBlitzGoldenScene : BattleGoldenScene
 {
     private GoldenSceneHost _host = null!;
 

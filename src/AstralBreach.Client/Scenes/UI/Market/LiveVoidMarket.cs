@@ -21,7 +21,7 @@ internal sealed class LiveVoidMarket
     private readonly PurgeDeckPicker _picker;
 
     /// <summary>Builds the market's scene into <paramref name="market"/>, with its picker shut.</summary>
-    public LiveVoidMarket(Control market, VoidMarketState state, VoidMarketSignals signals)
+    public LiveVoidMarket(ArtLibrary art, Control market, VoidMarketState state, VoidMarketSignals signals)
     {
         ArgumentNullException.ThrowIfNull(market);
         ArgumentNullException.ThrowIfNull(state);
@@ -32,6 +32,7 @@ internal sealed class LiveVoidMarket
         market.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_void_market",
             AstralPalette.VoidBg,
             scrimAlpha: 0.42f);
@@ -42,17 +43,17 @@ internal sealed class LiveVoidMarket
 
         _header = new VoidMarketHeader(panel.HeaderRow, signals.Leave);
         VBoxContainer body = MarketBody.Create(panel.Column);
-        _cards = new MarketCardOffers(body, signals.Reroll, signals.BuyCard);
-        _gear = new MarketGearOffers(body, signals.BuyItem);
+        _cards = new MarketCardOffers(art, body, signals.Reroll, signals.BuyCard);
+        _gear = new MarketGearOffers(art, body, signals.BuyItem);
 
         // Section 3: Relics + Card Purge
         var bottomRow = new HBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         bottomRow.AddThemeConstantOverride("separation", 18);
         body.AddChild(bottomRow);
-        _relics = new MarketRelicOffers(bottomRow, signals.BuyRelic);
+        _relics = new MarketRelicOffers(art, bottomRow, signals.BuyRelic);
         _purge = new ChassisPurgeTray(bottomRow, TogglePicker);
 
-        _picker = new PurgeDeckPicker(body, ClosePicker, PickToPurge);
+        _picker = new PurgeDeckPicker(art, body, ClosePicker, PickToPurge);
     }
 
     /// <summary>Shows what the state holds, with the picker open or shut as the state has it.</summary>

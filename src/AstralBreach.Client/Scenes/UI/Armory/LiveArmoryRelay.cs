@@ -17,21 +17,21 @@ internal sealed class LiveArmoryRelay
     private readonly ArmoryReplicatePage _replicate;
 
     /// <summary>Builds the armory's scene into <paramref name="armory"/>, on the DRAFT GEAR tab.</summary>
-    public LiveArmoryRelay(Control armory, ArmoryRelayState state, ArmoryRelaySignals signals)
+    public LiveArmoryRelay(ArtLibrary art, Control armory, ArmoryRelayState state, ArmoryRelaySignals signals)
     {
         ArgumentNullException.ThrowIfNull(armory);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(signals);
         _state = state;
-        VBoxContainer outerCol = AddBackdropAndColumn(armory);
+        VBoxContainer outerCol = AddBackdropAndColumn(art, armory);
 
         _topBar = new ArmoryTopBar(signals.Leave);
         outerCol.AddChild(_topBar.Panel);
 
         var tabs = new SegmentedTabs<ArmoryTab>();
         Control workspace = ArmoryDossier.Create(outerCol, tabs);
-        _gear = new ArmoryGearPage(workspace, tabs, signals.ClaimGear);
-        _requisitions = new ArmoryRequisitionPage(workspace, tabs, signals.ClaimCard);
+        _gear = new ArmoryGearPage(art, workspace, tabs, signals.ClaimGear);
+        _requisitions = new ArmoryRequisitionPage(art, workspace, tabs, signals.ClaimCard);
         _replicate = new ArmoryReplicatePage(workspace, tabs, signals.ReplicateCard);
 
         tabs.Select(ArmoryTab.DraftGear);
@@ -48,12 +48,13 @@ internal sealed class LiveArmoryRelay
     }
 
     // The screen's backdrop, and over it the column the top bar and the dossier stack in.
-    private static VBoxContainer AddBackdropAndColumn(Control armory)
+    private static VBoxContainer AddBackdropAndColumn(ArtLibrary art, Control armory)
     {
         armory.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         armory.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_forge_camp",
             AstralPalette.VoidBg,
             scrimAlpha: 0.42f);

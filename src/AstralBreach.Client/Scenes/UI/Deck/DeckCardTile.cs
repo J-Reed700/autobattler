@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class DeckCardTile
 {
     /// <summary>Builds <paramref name="tile"/>; its gear buttons raise <paramref name="signals"/>.</summary>
-    public static PanelContainer Build(DeckCardTileModel tile, DeckViewerSignals signals)
+    public static PanelContainer Build(ArtLibrary art, DeckCardTileModel tile, DeckViewerSignals signals)
     {
         ArgumentNullException.ThrowIfNull(tile);
         DeckCardLook look = tile.Look;
@@ -42,7 +42,7 @@ internal static class DeckCardTile
         // Thin 2px top rarity/type indicator strip
         shell.AddChild(AstralUiKit.CreateAccentStrip(topStripColor, 2.0f));
 
-        AddFace(AddColumn(shell), tile, typeColor, signals);
+        AddFace(art, AddColumn(shell), tile, typeColor, signals);
         return panel;
     }
 
@@ -69,13 +69,13 @@ internal static class DeckCardTile
         return col;
     }
 
-    private static void AddFace(VBoxContainer col, DeckCardTileModel tile, Color typeColor, DeckViewerSignals signals)
+    private static void AddFace(ArtLibrary art, VBoxContainer col, DeckCardTileModel tile, Color typeColor, DeckViewerSignals signals)
     {
         // Top Mono Telemetry Row (Cost + Type + Rarity + Upgrade)
         DeckCardTelemetry.Add(col, tile.Badges, tile.Look.Rarity, typeColor);
 
         // Framed Portrait + Unit Stats Strip for Units / Banners, or bespoke Banner for Orders / Augments
-        DeckCardArt.Add(col, tile.Art, typeColor);
+        DeckCardArt.Add(art, col, tile.Art, typeColor);
 
         // Card Name
         var nameLbl = new Label

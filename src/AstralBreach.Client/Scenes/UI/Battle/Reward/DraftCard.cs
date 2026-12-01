@@ -14,7 +14,7 @@ internal static class DraftCard
     /// Adds the card <paramref name="card"/> describes to <paramref name="row"/>, then builds it there; its button calls
     /// <paramref name="onPick"/> unless the player has <paramref name="drafted"/> a card.
     /// </summary>
-    public static void AddTo(HBoxContainer row, DraftCardModel card, bool drafted, Action onPick)
+    public static void AddTo(ArtLibrary art, HBoxContainer row, DraftCardModel card, bool drafted, Action onPick)
     {
         Color typeColor = AstralPalette.ForCardType(card.Definition.Play.CardType);
         var panel = new PanelContainer
@@ -35,14 +35,14 @@ internal static class DraftCard
         AddBadges(column, card, typeColor);
 
         // Full-bleed banner artwork for every reward card (Units, Orders & Augments)
-        if (CardArtResolver.ResolveCardArtwork(
+        if (art.ResolveCardArtwork(
                 card.Definition.Play.CardType,
                 card.Definition.Play.DeployUnitDefId,
                 null,
                 card.Definition.Name,
-                card.Definition.Description) is { } art)
+                card.Definition.Description) is { } banner)
         {
-            column.AddChild(CardBannerBuilder.CreateArtBanner(art, typeColor, height: 60f, dimmed: drafted, fadeColor: AstralPalette.SurfaceElevated));
+            column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, height: 60f, dimmed: drafted, fadeColor: AstralPalette.SurfaceElevated));
         }
 
         AddText(column, card);

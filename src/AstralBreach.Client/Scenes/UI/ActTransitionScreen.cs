@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.ActTransition;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -15,6 +16,14 @@ public sealed partial class ActTransitionScreen : Control
 {
     private readonly ActTransitionState _state = new();
     private LiveActTransition? _live;
+
+    private readonly ArtLibrary _art;
+
+    public ActTransitionScreen(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<RelicDefId>? RelicSelected;
     public event Action? ProceedToNextActRequested;
@@ -55,7 +64,7 @@ public sealed partial class ActTransitionScreen : Control
         _live?.RefreshHeroCosmetics(cosmetics);
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveActTransition(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveActTransition(_art, this, _state, Signals());
 
     private ActTransitionSignals Signals() => new(
         relicId => RelicSelected?.Invoke(relicId),

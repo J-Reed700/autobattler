@@ -15,7 +15,7 @@ namespace AstralBreach.Client.Diagnostics;
 /// <item>One node of each screen type exists under GameApp (<see cref="ClientScreens"/>), and exactly one primary
 /// screen is visible whenever the driver looks.</item>
 /// <item>The internal <c>Smoke*</c> members on the screens, each doing exactly what the matching control does.</item>
-/// <item>Esc closes the deck viewer and the glossary overlay; <c>GlossaryHub.Open</c> opens the glossary.</item>
+/// <item>Esc closes the deck viewer and the glossary overlay; a glossary request opens the glossary.</item>
 /// <item>Battles advance on frame delta, so <see cref="Engine.TimeScale"/> speeds them up.</item>
 /// </list>
 /// </para>

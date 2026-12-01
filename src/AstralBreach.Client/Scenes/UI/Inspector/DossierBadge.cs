@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Inspector;
@@ -27,7 +28,7 @@ internal static class DossierBadge
         button.AddThemeStyleboxOverride("pressed", Pill(badge.Accent, 0.42f));
         button.AddThemeStyleboxOverride("focus", normal);
 
-        Font? monoFont = ArtRegistry.MonoBoldFont ?? ArtRegistry.MonoFont;
+        Font? monoFont = ClientFonts.MonoBoldFont ?? ClientFonts.MonoFont;
         if (monoFont is not null)
         {
             button.AddThemeFontOverride("font", new FontVariation { BaseFont = monoFont, SpacingGlyph = 1 });
@@ -38,7 +39,7 @@ internal static class DossierBadge
         button.AddThemeColorOverride("font_hover_color", AstralPalette.TextPrimary);
         button.AddThemeColorOverride("font_pressed_color", AstralPalette.AccentBrass);
         string glossaryId = badge.GlossaryId;
-        button.Pressed += () => GlossaryHub.Open(glossaryId);
+        button.Pressed += () => GlossaryRequests.Open(button, glossaryId);
         return button;
     }
 

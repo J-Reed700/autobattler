@@ -21,7 +21,7 @@ internal sealed class LiveForgeCamp
     private readonly ForgeEnchantPage _enchant;
 
     /// <summary>Builds the forge's scene into <paramref name="forge"/>, on the rest tab.</summary>
-    public LiveForgeCamp(Control forge, ForgeCampState state, ForgeCampSignals signals)
+    public LiveForgeCamp(ArtLibrary art, Control forge, ForgeCampState state, ForgeCampSignals signals)
     {
         ArgumentNullException.ThrowIfNull(forge);
         ArgumentNullException.ThrowIfNull(state);
@@ -32,6 +32,7 @@ internal sealed class LiveForgeCamp
         forge.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_forge_camp",
             AstralPalette.VoidBg,
             scrimAlpha: 0.42f);
@@ -44,12 +45,12 @@ internal sealed class LiveForgeCamp
         forge.AddChild(panel.Root);
 
         var tabs = new SegmentedTabs<ForgeTab>();
-        _header = new ForgeCampHeader(panel.HeaderRow);
+        _header = new ForgeCampHeader(art, panel.HeaderRow);
         var frame = new ForgeCampFrame(panel.Column, tabs);
         _restTab = frame.RestTab;
-        _rest = new ForgeRestPage(frame.Workspace, tabs, signals.Rest);
-        _upgrade = new ForgeUpgradePage(frame.Workspace, tabs, PickUpgradeCard, ApplyUpgrade);
-        _enchant = new ForgeEnchantPage(frame.Workspace, tabs, PickEnchantCard, PickEnchantment, ApplyEnchant);
+        _rest = new ForgeRestPage(art, frame.Workspace, tabs, signals.Rest);
+        _upgrade = new ForgeUpgradePage(art, frame.Workspace, tabs, PickUpgradeCard, ApplyUpgrade);
+        _enchant = new ForgeEnchantPage(art, frame.Workspace, tabs, PickEnchantCard, PickEnchantment, ApplyEnchant);
         tabs.Select(ForgeTab.Rest);
     }
 

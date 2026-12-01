@@ -26,9 +26,9 @@ public static class ProceduralBackdropLibrary
 
     public static bool IsKnownKey(string? key) => key is not null && BackdropRenderer.IsKnown(key);
 
-    public static Control CreateBackdropNode(string? backdropKey, float scrimAlpha = 0.44f)
+    public static Control CreateBackdropNode(ArtLibrary art, string? backdropKey, float scrimAlpha = 0.44f)
     {
-        BackdropTextures layers = ArtRegistry.GetBackdrop(IsKnownKey(backdropKey) ? backdropKey! : DefaultKey);
+        BackdropTextures layers = art.GetBackdrop(IsKnownKey(backdropKey) ? backdropKey! : DefaultKey);
         var root = new Control { MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
         root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         AddLayer(root, layers.Sky, SkyDrift);

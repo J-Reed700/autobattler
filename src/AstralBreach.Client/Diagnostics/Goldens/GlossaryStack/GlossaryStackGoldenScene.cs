@@ -1,4 +1,5 @@
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
 
@@ -6,12 +7,13 @@ namespace AstralBreach.Client.Diagnostics.Goldens.GlossaryStack;
 
 /// <summary>
 /// The root of Diagnostics/Goldens/GlossaryStackGolden.tscn: the real <see cref="GlossaryStackOverlay"/>, asked to open
-/// every keyword in the glossary and to stack, pop and close the way GameApp's glossary requests do, recorded at
-/// fixed frames. See tools/client-goldens.sh.
+/// every keyword in the glossary and to stack, pop and close, recorded at fixed frames. The scene root answers the
+/// glossary requests by opening them on the overlay, as GameApp does. See tools/client-goldens.sh.
 /// </summary>
-public sealed partial class GlossaryStackGoldenScene : Node
+public sealed partial class GlossaryStackGoldenScene : Node, IGlossaryRequestHandler
 {
     private GoldenSceneHost _host = null!;
+    private GlossaryStackOverlay? _overlay;
 
     public override void _Ready()
     {
@@ -19,6 +21,10 @@ public sealed partial class GlossaryStackGoldenScene : Node
     }
 
     public override void _Process(double delta) => _host.Advance(delta);
+
+    /// <inheritdoc />
+    public void OpenGlossary(string keywordId) =>
+        (_overlay ?? throw new InvalidOperationException("The golden has no overlay yet.")).Open(keywordId);
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
@@ -33,6 +39,7 @@ public sealed partial class GlossaryStackGoldenScene : Node
         AddChild(app);
         var overlay = new GlossaryStackOverlay { Name = "GlossaryStack" };
         overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        _overlay = overlay;
         app.AddChild(overlay);
         var text = new GlossaryRichText { Name = "Text", Position = new Vector2(24.0f, 24.0f), Size = new Vector2(360.0f, 120.0f) };
         AddChild(text);

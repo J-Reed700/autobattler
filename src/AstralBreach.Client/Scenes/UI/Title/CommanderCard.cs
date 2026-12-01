@@ -15,7 +15,7 @@ internal sealed class CommanderCard
     private readonly Button _selectButton;
 
     /// <summary>Builds the card, not yet lit either way, for <paramref name="card"/>; its button calls <paramref name="select"/>.</summary>
-    public CommanderCard(CommanderCardModel card, Action<CommanderDefId> select)
+    public CommanderCard(ArtLibrary art, CommanderCardModel card, Action<CommanderDefId> select)
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(select);
@@ -29,7 +29,7 @@ internal sealed class CommanderCard
         };
 
         VBoxContainer col = AddFrame(Panel, _factionColor);
-        AddTopRow(col, card, _factionColor);
+        AddTopRow(art, col, card, _factionColor);
         AddDescription(col, card.Description);
         AddRelicTray(col, card.Relic);
         _selectButton = AddSelectButton(col, card.Id, select);
@@ -77,13 +77,13 @@ internal sealed class CommanderCard
         return col;
     }
 
-    private static void AddTopRow(VBoxContainer col, CommanderCardModel card, Color factionColor)
+    private static void AddTopRow(ArtLibrary art, VBoxContainer col, CommanderCardModel card, Color factionColor)
     {
         // Top row: Matte Dark Portrait + Studio Typography Meta
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 10);
         col.AddChild(topRow);
-        AddPortrait(topRow, card.Identity);
+        AddPortrait(art, topRow, card.Identity);
 
         var headerInfo = new VBoxContainer
         {
@@ -97,7 +97,7 @@ internal sealed class CommanderCard
         AddStatLine(headerInfo, card.Stats);
     }
 
-    private static void AddPortrait(HBoxContainer topRow, CommanderIdentityModel identity)
+    private static void AddPortrait(ArtLibrary art, HBoxContainer topRow, CommanderIdentityModel identity)
     {
         var portraitFrame = new PanelContainer
         {
@@ -109,13 +109,13 @@ internal sealed class CommanderCard
             "panel",
             AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
         topRow.AddChild(portraitFrame);
-        portraitFrame.AddChild(PortraitFace(identity));
+        portraitFrame.AddChild(PortraitFace(art, identity));
     }
 
     // The unit's portrait, or the commander's initials where the unit has none.
-    private static Control PortraitFace(CommanderIdentityModel identity)
+    private static Control PortraitFace(ArtLibrary art, CommanderIdentityModel identity)
     {
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(identity.Unit);
+        Texture2D? portrait = art.GetUnitPortrait(identity.Unit);
         if (portrait is not null)
         {
             return new TextureRect
@@ -173,7 +173,7 @@ internal sealed class CommanderCard
         };
         titleLbl.AddThemeFontSizeOverride("font_size", 12);
         titleLbl.AddThemeColorOverride("font_color", AstralPalette.TextSecondary);
-        if (ArtRegistry.BodyMediumFont is { } bodyMedFont)
+        if (ClientFonts.BodyMediumFont is { } bodyMedFont)
         {
             titleLbl.AddThemeFontOverride("font", bodyMedFont);
         }

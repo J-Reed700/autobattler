@@ -10,8 +10,6 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// </summary>
 internal sealed class SkyBackdrop
 {
-    private const string AstralSkyShaderPath = "res://Shaders/astral_sky.gdshader";
-
     private readonly Action<SkyPalette> _paint;
 
     private SkyBackdrop(Material voidMaterial, Action<SkyPalette> paint)
@@ -26,7 +24,7 @@ internal sealed class SkyBackdrop
     {
         // Abyssal cosmic void plane beneath the floating hex platform
         var voidMesh = new PlaneMesh { Size = new Vector2(54.0f, 40.0f) };
-        SkyBackdrop sky = WithVoidMaterial(ArtRegistry.LoadShaderSafe(AstralSkyShaderPath));
+        SkyBackdrop sky = WithVoidMaterial(ClientShaders.AstralSky);
         viewport.AddChild(new MeshInstance3D
         {
             Name = "AbyssalVoidPlane",
