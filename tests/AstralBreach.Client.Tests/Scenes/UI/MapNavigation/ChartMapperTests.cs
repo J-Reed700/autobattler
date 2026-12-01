@@ -88,6 +88,14 @@ public sealed class ChartMapperTests
     }
 
     [Fact]
+    public void ACommanderOnANodeTheMapLacksStopsTheChart()
+    {
+        ActMapSnapshot map = Diamond(current: 99, visited: [], reachable: []);
+
+        Assert.Throws<KeyNotFoundException>(() => Chart(map));
+    }
+
+    [Fact]
     public void TheChartKeepsTheMapAndTheRunsAct()
     {
         ActMapSnapshot map = Diamond(null, [], [1]);

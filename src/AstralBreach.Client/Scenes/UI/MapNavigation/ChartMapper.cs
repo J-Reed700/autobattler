@@ -54,14 +54,11 @@ internal static class ChartMapper
 
     private static ChartFloors Floors(ActMapSnapshot map)
     {
-        int current = map.Route.CurrentNodeId.HasValue && map.TryGetNode(map.Route.CurrentNodeId.Value) is { } node ? node.Placement.Floor : -1;
+        int current = map.Route.CurrentNodeId is { } at ? map.GetNode(at).Placement.Floor : -1;
         HashSet<int> reachable = [];
         foreach (MapNodeId id in map.Route.ReachableNodeIds)
         {
-            if (map.TryGetNode(id) is { } next)
-            {
-                reachable.Add(next.Placement.Floor);
-            }
+            reachable.Add(map.GetNode(id).Placement.Floor);
         }
 
         return new ChartFloors(current, reachable);

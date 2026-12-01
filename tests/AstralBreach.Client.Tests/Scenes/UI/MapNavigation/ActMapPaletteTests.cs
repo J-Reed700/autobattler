@@ -31,4 +31,10 @@ public sealed class ActMapPaletteTests
         Assert.Equal(AstralPalette.PlayerAccent, ActMapPalette.RelicEdge(RelicRarity.Common));
         Assert.Equal(AstralPalette.HairlineStrong, ActMapPalette.RelicEdge(RelicRarity.Starter));
     }
+
+    [Fact]
+    public void ARarityOfNoKnownKindHasNoEdge()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => ActMapPalette.RelicEdge((RelicRarity)99));
+    }
 }

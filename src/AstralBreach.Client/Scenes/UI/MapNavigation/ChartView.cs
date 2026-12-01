@@ -109,8 +109,8 @@ internal sealed class ChartView
     }
 
     private Vector2 PinAnchor(ChartPin pin, Vector2 size) =>
-        pin.Node.HasValue && _positions.TryGetValue(pin.Node.Value, out Vector2 sector)
-            ? sector - PinAboveSector
+        pin.Node is { } sector
+            ? _positions[sector] - PinAboveSector
             : StarChartLayoutSolver.GetEmbarkationAnchor(size) - PinAboveEmbarkation;
 
     // The legend's pick: the lanes and the medallions stand the chosen sectors out.

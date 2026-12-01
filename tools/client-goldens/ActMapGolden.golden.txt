@@ -82606,7 +82606,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 14
-  text = "Rift Stalker Hunt • 3 Waves"
+  text = "Rift Stalker Hunt • 2 Waves"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HBoxContainer visible
   position = (0.0000, 49.0000)
   size = (321.0000, 34.0000)

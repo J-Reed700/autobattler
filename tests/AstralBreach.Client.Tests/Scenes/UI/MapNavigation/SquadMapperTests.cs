@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -69,5 +70,13 @@ public sealed class SquadMapperTests
 
         Assert.Equal(lead, squad.BossUnitId);
         Assert.Equal(_samples.Catalog.Units[lead].Name, squad.BossName);
+    }
+
+    [Fact]
+    public void AnEncounterTheCatalogLacksStopsTheMap()
+    {
+        MapNodeSnapshot node = Node(1, 0) with { EncounterId = new EncounterDefId("encounter_not_in_the_catalog") };
+
+        Assert.Throws<KeyNotFoundException>(() => SquadMapper.Map(node, _samples.Catalog));
     }
 }

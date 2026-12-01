@@ -35,6 +35,15 @@ internal sealed class ActMapSamples
 
     public static MapNodeId Id(int value) => new(value);
 
+    /// <summary>The encounter a node of <paramref name="type"/> holds: one of the game's own for a battle, none for a room.</summary>
+    public static EncounterDefId? EncounterOf(MapNodeType type) => type switch
+    {
+        MapNodeType.Skirmish => new EncounterDefId("enc_01_skirmish"),
+        MapNodeType.Elite => new EncounterDefId("enc_elite_rift_stalkers"),
+        MapNodeType.Boss => new EncounterDefId("enc_03_obsidian_warden"),
+        _ => null,
+    };
+
     /// <summary>A skirmish on <paramref name="floor"/>, leading to the nodes numbered <paramref name="leadsTo"/>.</summary>
     public static MapNodeSnapshot Node(int id, int floor, params int[] leadsTo) => Node(id, floor, MapNodeType.Skirmish, leadsTo);
 
@@ -43,9 +52,9 @@ internal sealed class ActMapSamples
         type,
         new MapNodePlacementSnapshot(floor, Lane: 0, JitterX: 0f, JitterY: 0f),
         [.. leadsTo.Select(Id)],
-        EncounterId: null,
+        EncounterOf(type),
         EventId: null,
-        new SectorThreatSnapshot(SectorModifier.None, EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0));
+        new SectorThreatSnapshot(SectorModifier.None, EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0, TotalWaves: 0));
 
     /// <summary>
     /// A map of three floors: node 1 leads to 2 and 3, which both lead to 4, which leads to the boss 5. The commander

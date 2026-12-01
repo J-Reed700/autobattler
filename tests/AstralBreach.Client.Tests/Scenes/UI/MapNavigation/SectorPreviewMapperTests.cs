@@ -17,21 +17,30 @@ public sealed class SectorPreviewMapperTests
         Node(1, 0) with
         {
             EncounterId = encounter.Id,
-            Threat = threat ?? new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0)
+            Threat = threat ?? new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0, 1)
         };
 
     private EncounterDefinition Encounter(Func<EncounterDefinition, bool> where) => _samples.Catalog.Encounters.Values.First(where);
 
     [Fact]
-    public void ABattleIsNamedByItsEncounterWithItsWavesAndHostiles()
+    public void ABattleIsNamedByItsEncounterWithTheWavesTheSnapshotCountsAndItsHostiles()
     {
-        EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Max(spawn => spawn.SpawnPulse) >= 2);
-        int waves = encounter.Spawns.Max(spawn => spawn.SpawnPulse);
+        EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
-        SectorPreview preview = Preview(Fighting(encounter));
+        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0, 3)));
 
-        Assert.Equal($"{encounter.Name} • {waves} Waves", preview.Headline);
+        Assert.Equal($"{encounter.Name} • 3 Waves", preview.Headline);
         Assert.Equal($"{encounter.Spawns.Count} Hostiles • Threat +0% HP / +0% ATK.", preview.Detail);
+    }
+
+    [Fact]
+    public void AnEncountersWavesAreNotCountedFromItsSpawnsAgain()
+    {
+        EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Max(spawn => spawn.SpawnPulse) >= 3);
+
+        SectorPreview hastened = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0, 2)));
+
+        Assert.EndsWith(" • 2 Waves", hastened.Headline);
     }
 
     [Fact]
@@ -40,21 +49,26 @@ public sealed class SectorPreviewMapperTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("lone_hostile"), "Lone Drone", IsBossEncounter: false, [new EnemySpawnSpec(new UnitDefId("drone"), 0, 0)]);
 
-        SectorPreview preview = SectorPreviewMapper.Battle(new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0), encounter);
+        SectorPreview preview = SectorPreviewMapper.Battle(new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0, 1), encounter);
 
         Assert.Equal("Lone Drone • 1 Wave", preview.Headline);
         Assert.Equal("1 Hostile • Threat +0% HP / +0% ATK.", preview.Detail);
     }
 
     [Fact]
-    public void AnEncounterWithoutEnemiesHasNoWaveTag()
+    public void AnEncounterTheCatalogLacksStopsTheMap()
     {
-        var encounter = new EncounterDefinition(new EncounterDefId("empty"), "Empty Sector", IsBossEncounter: false, []);
+        MapNodeSnapshot node = Node(1, 0) with { EncounterId = new EncounterDefId("encounter_not_in_the_catalog") };
 
-        SectorPreview preview = SectorPreviewMapper.Battle(new SectorThreatSnapshot(SectorModifier.None, 1.0, 1.0), encounter);
+        Assert.Throws<KeyNotFoundException>(() => Preview(node));
+    }
 
-        Assert.Equal("Empty Sector", preview.Headline);
-        Assert.StartsWith("0 Hostiles • ", preview.Detail);
+    [Fact]
+    public void AnAnomalyTheCatalogLacksStopsTheMap()
+    {
+        MapNodeSnapshot node = Node(1, 0, MapNodeType.AnomalyShrine) with { EventId = new AnomalyEventDefId("anomaly_not_in_the_catalog") };
+
+        Assert.Throws<KeyNotFoundException>(() => Preview(node));
     }
 
     [Theory]
@@ -66,7 +80,7 @@ public sealed class SectorPreviewMapperTests
     {
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
 
-        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.None, hp, attack)));
+        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.None, hp, attack, 1)));
 
         Assert.EndsWith(expected, preview.Detail);
     }
@@ -77,7 +91,7 @@ public sealed class SectorPreviewMapperTests
         EncounterDefinition encounter = Encounter(candidate => candidate.Spawns.Count > 1);
         SectorModifierInfo info = SectorModifierInfo.For(SectorModifier.IonStorm);
 
-        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.IonStorm, 1.0, 1.0)));
+        SectorPreview preview = Preview(Fighting(encounter, new SectorThreatSnapshot(SectorModifier.IonStorm, 1.0, 1.0, 1)));
 
         Assert.EndsWith($"Threat +0% HP / +0% ATK — {info.Title}: {info.CombatRule} Reward: {info.RewardBonus}", preview.Detail);
     }
@@ -95,20 +109,26 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Theory]
-    [InlineData(MapNodeType.Skirmish, "Hostile Skirmish Sector")]
-    [InlineData(MapNodeType.Elite, "Elite Sector Engagement")]
-    [InlineData(MapNodeType.Boss, "Sanctum Breach Boss")]
-    public void ABattleWithoutAnEncounterIsNamedByItsType(MapNodeType type, string headline)
+    [InlineData(MapNodeType.Skirmish)]
+    [InlineData(MapNodeType.Elite)]
+    [InlineData(MapNodeType.Boss)]
+    public void ABattleWithoutAnEncounterIsBrokenContent(MapNodeType type)
     {
-        SectorPreview preview = Preview(Node(1, 0, type) with { Threat = new SectorThreatSnapshot(SectorModifier.None, 1.5, 1.0) });
+        var ex = Assert.Throws<InvalidOperationException>(() => Preview(Node(1, 0, type) with { EncounterId = null }));
 
-        Assert.Equal(headline, preview.Headline);
-        Assert.Equal("Threat +50% HP / +0% ATK.", preview.Detail);
+        Assert.Contains($"{type} node 1", ex.Message);
+    }
+
+    [Fact]
+    public void AnAnomalyShrineWithoutAnEventIsBrokenContent()
+    {
+        var ex = Assert.Throws<InvalidOperationException>(() => Preview(Node(1, 0, MapNodeType.AnomalyShrine)));
+
+        Assert.Contains("AnomalyShrine node 1", ex.Message);
     }
 
     [Theory]
     [InlineData(MapNodeType.VoidMarket, "Void Market Outpost", "Spend Salvage on Cards, Relics, or Card Purging.")]
-    [InlineData(MapNodeType.AnomalyShrine, "Astral Anomaly Shrine", "Uncover a random Astral Anomaly with high-risk rewards.")]
     [InlineData(MapNodeType.ArmoryRelay, "Armory Relay Outpost", "Tactical Logistics — Draft 1 of 2 Cybernetic Gear, Requisition a High-Tier Schematic, or Replicate a Card from your Deck.")]
     public void ARoomIsDescribedByWhatItOffers(MapNodeType type, string headline, string detail)
     {
@@ -131,8 +151,8 @@ public sealed class SectorPreviewMapperTests
     }
 
     [Fact]
-    public void ANodeOfNoKnownTypeIsAnUnknownSignal()
+    public void ANodeOfNoKnownTypeIsBrokenContent()
     {
-        Assert.Equal(new SectorPreview("Unknown Sector Signal", "Uncharted astral signature."), Preview(Node(1, 0, (MapNodeType)99)));
+        Assert.Throws<ArgumentOutOfRangeException>(() => Preview(Node(1, 0, (MapNodeType)99)));
     }
 }

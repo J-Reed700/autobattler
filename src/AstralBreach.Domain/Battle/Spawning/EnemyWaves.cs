@@ -30,8 +30,8 @@ internal sealed class EnemyWaves
         _units = units;
         _roster = roster;
         _spawner = spawner;
-        _pending = [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, depth.Enemies.WavePulseReduction))];
-        TotalWaves = _pending.Count > 0 ? _pending.Max(spawn => spawn.SpawnPulse) : 1;
+        _pending = [.. ReinforcementWaves.Of(spawns, depth.Enemies)];
+        TotalWaves = ReinforcementWaves.Total(_pending);
     }
 
     /// <summary>The pulse of the last wave, counted when the battle opens; 1 when no wave is to come.</summary>
@@ -55,7 +55,7 @@ internal sealed class EnemyWaves
     /// </summary>
     public void SpawnOpening()
     {
-        foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !IsReinforcement(spawn)))
+        foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !ReinforcementWaves.IsReinforcement(spawn)))
         {
             HexCoord hex = HexCoord.FromOffset(spawn.Col, spawn.Row);
             Spawn(spawn, _roster.Grid.IsOccupied(hex) ? _roster.Grid.FindNearestOpenHex(hex) ?? hex : hex);
@@ -88,12 +88,4 @@ internal sealed class EnemyWaves
 
     private void Spawn(EnemySpawnSpec spawn, HexCoord at) =>
         _doctrine.Arrived(spawn, _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), at)));
-
-    private static bool IsReinforcement(EnemySpawnSpec spawn) => spawn.SpawnPulse > 1;
-
-    /// <summary>A deep breach brings a wave due at pulse 3 or later sooner, though never before pulse 2.</summary>
-    private static EnemySpawnSpec Hastened(EnemySpawnSpec spawn, int pulseReduction) =>
-        pulseReduction > 0 && spawn.SpawnPulse >= 3
-            ? spawn with { SpawnPulse = Math.Max(2, spawn.SpawnPulse - pulseReduction) }
-            : spawn;
 }

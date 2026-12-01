@@ -18,53 +18,54 @@ internal static class SectorPreviewMapper
         ArgumentNullException.ThrowIfNull(node);
         ArgumentNullException.ThrowIfNull(source);
         IContentCatalog catalog = source.Catalog;
-        if (node.EncounterId.HasValue && catalog.Encounters.TryGetValue(node.EncounterId.Value, out EncounterDefinition? encounter))
+        if (node.EncounterId is { } encounterId)
         {
-            return Battle(node.Threat, encounter);
+            return Battle(node.Threat, catalog.GetEncounter(encounterId));
         }
 
-        if (node.EventId.HasValue && catalog.AnomalyEvents.TryGetValue(node.EventId.Value, out AnomalyEventDefinition? anomaly))
+        if (node.EventId is { } eventId)
         {
+            AnomalyEventDefinition anomaly = catalog.GetAnomalyEvent(eventId);
             string detail = string.IsNullOrWhiteSpace(anomaly.Description) ? "Unresolved Astral Anomaly signal." : anomaly.Description;
             return new SectorPreview(anomaly.Title, detail);
         }
 
-        bool isCombatNode = node.NodeType is MapNodeType.Skirmish or MapNodeType.Elite or MapNodeType.Boss;
-        return isCombatNode ? UnnamedBattle(node.NodeType, node.Threat) : Room(node.NodeType, source.Run);
+        // A battle without an encounter or a shrine without an event can't be in a map: the map is checked against that on
+        // its way in, so it is broken content.
+        if (node.NodeType is MapNodeType.Skirmish or MapNodeType.Elite or MapNodeType.Boss)
+        {
+            throw new InvalidOperationException($"{node.NodeType} node {node.Id.Value} has no encounter.");
+        }
+
+        if (node.NodeType == MapNodeType.AnomalyShrine)
+        {
+            throw new InvalidOperationException($"{node.NodeType} node {node.Id.Value} has no event.");
+        }
+
+        return Room(node.NodeType, source.Run);
     }
 
     /// <summary>The preview of a battle against <paramref name="encounter"/> in a sector of <paramref name="threat"/>.</summary>
     internal static SectorPreview Battle(SectorThreatSnapshot threat, EncounterDefinition encounter)
     {
-        int waveCount = encounter.Spawns.Count > 0 ? Math.Max(1, encounter.Spawns.Max(static s => s.SpawnPulse)) : 0;
-        string waveTag = waveCount > 0 ? $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}" : string.Empty;
+        // The waves the battle brings, which the run's breach depth hastens, as the snapshot counts them.
+        int waveCount = threat.TotalWaves;
+        string waveTag = $" • {waveCount} {(waveCount == 1 ? "Wave" : "Waves")}";
         string hostileLabel = $"{encounter.Spawns.Count} {(encounter.Spawns.Count == 1 ? "Hostile" : "Hostiles")}";
         return new SectorPreview($"{encounter.Name}{waveTag}", $"{hostileLabel} • {ThreatSummary(threat)}{ModifierSuffix(threat.Modifier)}");
-    }
-
-    private static SectorPreview UnnamedBattle(MapNodeType nodeType, SectorThreatSnapshot threat)
-    {
-        string headline = nodeType switch
-        {
-            MapNodeType.Boss => "Sanctum Breach Boss",
-            MapNodeType.Elite => "Elite Sector Engagement",
-            _ => "Hostile Skirmish Sector"
-        };
-        return new SectorPreview(headline, $"{ThreatSummary(threat)}{ModifierSuffix(threat.Modifier)}");
     }
 
     private static SectorPreview Room(MapNodeType nodeType, RunSnapshot run) => nodeType switch
     {
         MapNodeType.ForgeCamp => new("Astral Forge Camp", ForgeCampText.MapPreview(run.Commander.ForgeRest, run.Inventory.Deck)),
         MapNodeType.VoidMarket => new("Void Market Outpost", "Spend Salvage on Cards, Relics, or Card Purging."),
-        MapNodeType.AnomalyShrine => new("Astral Anomaly Shrine", "Uncover a random Astral Anomaly with high-risk rewards."),
         MapNodeType.TreasureVault => new(
             "Reliquary Vault",
             $"Guaranteed Mid-Act Spoils — Choose 1: Cybernetic Gear, an Ancient Relic, or a {SalvageCacheText.MapPreviewName(run.Inventory.Deck)}."),
         MapNodeType.ArmoryRelay => new(
             "Armory Relay Outpost",
             "Tactical Logistics — Draft 1 of 2 Cybernetic Gear, Requisition a High-Tier Schematic, or Replicate a Card from your Deck."),
-        _ => new("Unknown Sector Signal", "Uncharted astral signature.")
+        _ => throw new ArgumentOutOfRangeException(nameof(nodeType), nodeType, "Not a node type with a room to preview.")
     };
 
     // The sector's scaling of the enemies' HP and attack, as signed percentages.
