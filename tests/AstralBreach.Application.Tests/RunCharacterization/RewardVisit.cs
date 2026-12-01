@@ -35,12 +35,12 @@ internal sealed class RewardVisit(ExplorationContext context)
         RunRecorder recorder = context.Recorder;
         CardDefId notOffered = context.Picks.CardNotIn(reward.CardChoices.Select(static c => c.CardDefId));
         recorder.Refused($"claim card {notOffered} (not offered)", RunOperationError.CardNotOffered, s => s.ClaimRewardCard(notOffered));
-        if (reward.Relic is null)
+        if (reward.MajorSpoils.Relic is null)
         {
             recorder.Refused($"claim relic (none)", RunOperationError.RelicRewardUnavailable, s => s.ClaimRewardRelic());
         }
 
-        if (reward.Item is null)
+        if (reward.MajorSpoils.Item is null)
         {
             recorder.Refused($"claim item (none)", RunOperationError.ItemRewardUnavailable, s => s.ClaimRewardItem());
         }
@@ -75,7 +75,7 @@ internal sealed class RewardVisit(ExplorationContext context)
 
     private void ClaimRelic(BattleRewardSnapshot reward)
     {
-        if (reward.Relic is not null && context.Recorder.Do($"claim relic {reward.Relic.Id}", s => s.ClaimRewardRelic()).Succeeded)
+        if (reward.MajorSpoils.Relic is { } relic && context.Recorder.Do($"claim relic {relic.Id}", s => s.ClaimRewardRelic()).Succeeded)
         {
             context.Recorder.Refused($"claim relic again", RunOperationError.RelicAlreadyClaimed, s => s.ClaimRewardRelic());
         }
@@ -83,7 +83,7 @@ internal sealed class RewardVisit(ExplorationContext context)
 
     private void ClaimItem(BattleRewardSnapshot reward)
     {
-        if (reward.Item is not null && context.Recorder.Do($"claim item {reward.Item.Id}", s => s.ClaimRewardItem()).Succeeded)
+        if (reward.MajorSpoils.Item is { } item && context.Recorder.Do($"claim item {item.Id}", s => s.ClaimRewardItem()).Succeeded)
         {
             context.Recorder.Refused($"claim item again", RunOperationError.ItemAlreadyClaimed, s => s.ClaimRewardItem());
         }

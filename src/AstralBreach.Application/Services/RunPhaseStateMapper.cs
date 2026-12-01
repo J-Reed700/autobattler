@@ -8,22 +8,20 @@ namespace AstralBreach.Application.Services;
 /// <summary>
 /// Copies the Domain state of the run's current phase (reward, shop, vault, armory, act transition) into snapshots. The
 /// shop's carries the run's answers to it: which of its prices the Salvage covers, whether the deck can lose a card to
-/// the purge, and the discount the owned relics give.
+/// the purge, and the discount the owned relics give. The reward's says which major spoil a claim forfeited, which the
+/// battle offers, and whether they are settled.
 /// </summary>
 internal static class RunPhaseStateMapper
 {
     public static BattleRewardSnapshot ToSnapshot(BattleRewardState reward, IContentCatalog catalog)
     {
         CardDraft cards = reward.CardDraft;
-        MajorSpoils spoils = reward.MajorSpoils;
         return new BattleRewardSnapshot(
             reward.SalvageReward,
             [.. cards.Choices.Select((cardId, index) => Offer(cardId, cards.UpgradeLevel(index), catalog))],
             cards.Claimed,
-            spoils.Relic is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, spoils.RelicClaimed) : null,
-            spoils.Item is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, spoils.ItemClaimed) : null,
-            reward.CosmeticReward,
-            spoils.AllowBoth);
+            ToSnapshot(reward.MajorSpoils),
+            reward.CosmeticReward);
     }
 
     public static ShopSnapshot ToSnapshot(ShopState shop, RunAggregate run, IContentCatalog catalog) => new(
@@ -52,6 +50,25 @@ internal static class RunPhaseStateMapper
         transition.CosmeticReward);
 
     private static ShopPriceSnapshot Price(int price, RunAggregate run) => new(price, run.CanAfford(price));
+
+    private static MajorSpoilsSnapshot ToSnapshot(MajorSpoils spoils) => new(
+        spoils.Relic is { } relic ? new ClaimableRewardSnapshot<RelicDefId>(relic, spoils.RelicClaimed, IsForfeited(spoils.RelicRefusal)) : null,
+        spoils.Item is { } item ? new ClaimableRewardSnapshot<ItemDefId>(item, spoils.ItemClaimed, IsForfeited(spoils.ItemRefusal)) : null,
+        spoils.AllowBoth,
+        OfferOf(spoils),
+        IsSettled(spoils));
+
+    /// <summary>A major spoil is forfeited when the one claim the battle allows went to the other.</summary>
+    private static bool IsForfeited(RunOperationError refusal) => refusal == RunOperationError.MajorSpoilAlreadyChosen;
+
+    /// <summary>The major spoils are settled once neither can be claimed any more, whatever the reason.</summary>
+    private static bool IsSettled(MajorSpoils spoils) =>
+        spoils.RelicRefusal != RunOperationError.None && spoils.ItemRefusal != RunOperationError.None;
+
+    private static MajorSpoilsOffer OfferOf(MajorSpoils spoils) =>
+        spoils.Relic is null || spoils.Item is null ? MajorSpoilsOffer.AtMostOne
+        : spoils.AllowBoth ? MajorSpoilsOffer.Both
+        : MajorSpoilsOffer.EitherOne;
 
     private static OfferedCardSnapshot Offer(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
         new(cardId, upgradeLevel, CostAt(cardId, upgradeLevel, catalog));

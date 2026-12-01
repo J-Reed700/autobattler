@@ -143,16 +143,16 @@ internal sealed class RunAutopilot
         return false;
     }
 
+    // The relic first, then the gear unless taking the relic forfeited it.
     private IEnumerable<GoldenCue> TakeSpoils()
     {
-        BattleRewardSnapshot reward = Run.GetSnapshot().PhaseState.PendingReward
-            ?? throw new InvalidOperationException("The battle left no spoils.");
-        if (reward.Relic is { Claimed: false })
+        BattleRewardSnapshot reward = PendingSpoils();
+        if (reward.MajorSpoils.Relic is { Claimed: false, Forfeited: false })
         {
             RoomRequire.Succeeded(Run.ClaimRewardRelic(), "claiming the relic");
         }
 
-        if (reward.Item is { Claimed: false } && (reward.Relic is null || reward.AllowBothMajorSpoils))
+        if (PendingSpoils().MajorSpoils.Item is { Claimed: false, Forfeited: false })
         {
             RoomRequire.Succeeded(Run.ClaimRewardItem(), "claiming the gear");
         }
@@ -165,6 +165,9 @@ internal sealed class RunAutopilot
 
         yield return GoldenCue.Wait(1);
     }
+
+    private BattleRewardSnapshot PendingSpoils() =>
+        Run.GetSnapshot().PhaseState.PendingReward ?? throw new InvalidOperationException("The battle left no spoils.");
 
     private OfferedCardSnapshot DraftPick(BattleRewardSnapshot reward) =>
         reward.CardChoices.FirstOrDefault(choice => choice.Cost.IsXCost)

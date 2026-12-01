@@ -1,0 +1,92 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using Godot;
+
+namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
+
+/// <summary>
+/// The top tactical telemetry bar: a faction accent hairline over a continuous matte obsidian bar holding, left to
+/// right, the commander's portrait, the encounter, the telemetry cells, the resource pills, the relic strip and the
+/// utility buttons. The commander's faction tints the hairline, the bar and the portrait's frame.
+/// </summary>
+internal sealed class TopBar
+{
+    private readonly ColorRect _accentStrip;
+    private readonly StyleBoxFlat _barStyle;
+
+    /// <summary>Builds the bar at the end of <paramref name="root"/>.</summary>
+    public TopBar(VBoxContainer root, BattleScreenState state)
+    {
+        _accentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, thickness: 2.0f);
+        root.AddChild(_accentStrip);
+
+        var bar = new PanelContainer
+        {
+            CustomMinimumSize = new Vector2(0, 56)
+        };
+        _barStyle = new StyleBoxFlat
+        {
+            BgColor = BattleScreenPalette.TopBar,
+            BorderColor = AstralPalette.Hairline,
+            BorderWidthBottom = 1,
+            ContentMarginLeft = 10.0f,
+            ContentMarginRight = 10.0f,
+            ContentMarginTop = 6.0f,
+            ContentMarginBottom = 6.0f
+        };
+        bar.AddThemeStyleboxOverride("panel", _barStyle);
+        root.AddChild(bar);
+
+        var row = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Pass };
+        row.AddThemeConstantOverride("separation", 7);
+        bar.AddChild(row);
+
+        Portrait = new CommanderPortrait(row);
+        Encounter = new EncounterReadout(row);
+        Telemetry = new TelemetryCells(row);
+        Pills = new ResourcePills(row, state);
+        Relics = new RelicStrip(row);
+        Utilities = new UtilityButtons(row);
+    }
+
+    public CommanderPortrait Portrait { get; }
+
+    public EncounterReadout Encounter { get; }
+
+    public TelemetryCells Telemetry { get; }
+
+    public ResourcePills Pills { get; }
+
+    public RelicStrip Relics { get; }
+
+    public UtilityButtons Utilities { get; }
+
+    /// <summary>Shows <paramref name="battle"/>, and the run it is part of, <paramref name="run"/>, across the bar.</summary>
+    public void Show(BattleSnapshot battle, RunSnapshot run)
+    {
+        Portrait.Show(run.Commander.Definition.UnitDefId);
+        ShowRun(run);
+        Encounter.Show(battle);
+        Telemetry.ShowHull(HullReading.For(battle.Commander));
+        Telemetry.ShowSalvage(run.Inventory.Salvage);
+        Utilities.ShowDeck(UtilityReadings.DeckLabel(run.Inventory.Deck.Count, run.Inventory.ItemStash.Count));
+        Relics.Show(run.Inventory.Relics);
+        Telemetry.ShowPhase(PhaseReading.For(battle.Flow));
+        Pills.Show(ResourceReadings.For(battle));
+        Telemetry.ShowWave(WaveReading.For(battle.Forecast));
+        Utilities.ShowMode(UtilityReadings.ModeLabel(battle.Flow.Mode));
+    }
+
+    /// <summary>Shows how far <paramref name="run"/> has come: its act and its breach depth.</summary>
+    public void ShowRun(RunSnapshot run) => Telemetry.ShowRun(RunReadings.For(run));
+
+    /// <summary>Tints the bar toward the commander's faction, <paramref name="factionTag"/>.</summary>
+    public void ApplyTheme(string? factionTag)
+    {
+        Color faction = AstralPalette.ForFaction(factionTag);
+        _accentStrip.Color = faction;
+        _barStyle.BgColor = BattleScreenPalette.TopBarTinted(faction);
+        _barStyle.BorderColor = BattleScreenPalette.TopBarBorder(faction);
+        Portrait.ApplyTheme(faction);
+    }
+}
