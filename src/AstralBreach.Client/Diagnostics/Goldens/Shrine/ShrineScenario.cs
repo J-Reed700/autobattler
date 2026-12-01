@@ -13,8 +13,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Shrine;
 /// the pointer and the wheel over the choices and takes one by its CHOOSE button, the second by a click on its card,
 /// the third through the smoke test's hook. The last visit shows the states the seeded run can't reach quickly: other
 /// events of the catalog, whose choices between them list every kind of outcome, one choice listing two grants in
-/// their order, a choice the run refuses, a choice out of reach, a choice that changes nothing, a low hull and no
-/// event at all.
+/// their order, a choice the run refuses, a choice out of reach, a choice that changes nothing, and a low hull.
 /// </summary>
 internal sealed class ShrineScenario
 {
@@ -97,8 +96,7 @@ internal sealed class ShrineScenario
             "made: the No-Questions Salvage Broker, whose first choice both gains a card and upgrades one"),
         () => _steps.Show(
             ShrineSnapshots.FirstChoiceChangesNothing(Snapshot()), "made: a first choice that changes nothing, with no outcome to list"),
-        () => _steps.Show(ShrineSnapshots.LowHull(Snapshot()), "made: the hull low, which turns its readout red"),
-        () => _steps.Show(ShrineSnapshots.NoEvent(Snapshot()), "made: no event in the snapshot: a dormant shrine with no choices"));
+        () => _steps.Show(ShrineSnapshots.LowHull(Snapshot()), "made: the hull low, which turns its readout red"));
 
     private RunSnapshot Snapshot() => _stage.Run.GetSnapshot();
 

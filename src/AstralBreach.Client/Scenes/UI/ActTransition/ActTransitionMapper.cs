@@ -13,11 +13,9 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 /// </summary>
 internal static class ActTransitionMapper
 {
-    /// <summary>The most boss relics the sanctum vault shows.</summary>
-    public const int MaxDossiers = 3;
-
     /// <summary>What the act transition shows of <paramref name="run"/>.</summary>
     /// <exception cref="InvalidOperationException">The run has no pending act transition.</exception>
+    /// <exception cref="KeyNotFoundException">The sanctum vault offers a relic the catalog lacks.</exception>
     public static ActTransitionModel Map(RunSnapshot run, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(run);
@@ -35,18 +33,20 @@ internal static class ActTransitionMapper
     }
 
     /// <summary>The chapter header for <paramref name="transition"/> in a run of <paramref name="totalActs"/> acts.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The transition follows an act past the second.</exception>
     public static TransitionHeaderModel Header(ActTransitionSnapshot transition, int totalActs)
     {
         ArgumentNullException.ThrowIfNull(transition);
         int nextAct = transition.NextActNumber;
         return new TransitionHeaderModel(
-            $"ACT {RomanActNumber.For(transition.CompletedActNumber)} COMPLETE  ·  SECTOR BREACHED",
+            $"ACT {CompletedActNumeral(transition)} COMPLETE  ·  SECTOR BREACHED",
             StarChartTheme.GetActTitle(nextAct),
             string.Create(CultureInfo.InvariantCulture, $"Act {nextAct} of {totalActs} — {StarChartTheme.GetActSubtitle(nextAct)}. ") +
             "Systems repaired and tactical manifest synchronized for descent.");
     }
 
     /// <summary>The sanctum vault of <paramref name="transition"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The vault offers a relic the catalog lacks.</exception>
     public static TransitionVaultModel Vault(ActTransitionSnapshot transition, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(transition);
@@ -59,16 +59,8 @@ internal static class ActTransitionMapper
                 ? "SANCTUM ARMORY  ·  BOSS RELIC ACQUIRED"
                 : "SANCTUM ARMORY  ·  SELECT ONE BOSS RELIC";
 
-        var dossiers = new List<RelicDossierModel>();
-        foreach (RelicDefId relicId in transition.RelicChoices.Take(MaxDossiers))
-        {
-            if (!catalog.Relics.TryGetValue(relicId, out RelicDefinition? relic))
-            {
-                continue;
-            }
-
-            dossiers.Add(Dossier(relic, transition.ClaimedRelicId));
-        }
+        IReadOnlyList<RelicDossierModel> dossiers =
+            [.. transition.RelicChoices.Select(relicId => Dossier(catalog.GetRelic(relicId), transition.ClaimedRelicId))];
 
         return new TransitionVaultModel(status, anyClaimed ? TransitionTone.HpGreen : TransitionTone.TextSecondary, depleted, dossiers);
     }
@@ -109,4 +101,12 @@ internal static class ActTransitionMapper
             string.Create(CultureInfo.InvariantCulture, $"{run.Inventory.Deck.Count} CARDS"),
             string.Create(CultureInfo.InvariantCulture, $"D{depth} · {BreachDepthModifiers.ForDepth(depth).Title.ToUpperInvariant()}"));
     }
+
+    // The act the transition follows, in Roman numerals. Only the first two acts end in a transition: the last ends the run.
+    private static string CompletedActNumeral(ActTransitionSnapshot transition) => transition.CompletedActNumber switch
+    {
+        1 => "I",
+        2 => "II",
+        int act => throw new ArgumentOutOfRangeException(nameof(transition), act, "Only the first two acts end in an act transition."),
+    };
 }

@@ -26,13 +26,13 @@ public sealed class AnomalyShrineMapperTests
     }
 
     [Fact]
-    public void WithoutAnEventTheShrineIsDormant()
+    public void ARunWithoutAnActiveAnomalyFailsLoudly()
     {
-        AnomalyShrineModel model = AnomalyShrineMapper.Map(Shrine(anomaly: null));
+        RunSnapshot run = Shrine(anomaly: null) with { Phase = RunPhase.MapNavigation };
 
-        Assert.Equal("Dormant Shrine", model.Title);
-        Assert.Equal("The anomaly signal has already dissipated.", model.Description);
-        Assert.Empty(model.Choices);
+        InvalidOperationException thrown = Assert.Throws<InvalidOperationException>(() => AnomalyShrineMapper.Map(run));
+
+        Assert.Contains("MapNavigation", thrown.Message, StringComparison.Ordinal);
     }
 
     [Fact]

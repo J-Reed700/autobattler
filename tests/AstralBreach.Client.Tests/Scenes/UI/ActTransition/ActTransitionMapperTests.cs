@@ -15,8 +15,8 @@ public sealed class ActTransitionMapperTests
 
     private static ActTransitionAwardsSnapshot Repaired => new(SalvageAwarded: 25, HpRestored: 10, MaxHpBonus: 0);
 
-    private static IReadOnlyList<RelicDefId> FourRelics =>
-        [new("nanite_hive"), new("astral_reactor"), new("astral_crown"), new("void_reaper")];
+    // A boss offers three relics at most.
+    private static IReadOnlyList<RelicDefId> ThreeRelics => [new("nanite_hive"), new("astral_reactor"), new("astral_crown")];
 
     [Fact]
     public void WithoutAPendingTransitionThereIsNothingToShow()
@@ -49,22 +49,40 @@ public sealed class ActTransitionMapperTests
             header.Subtitle);
     }
 
-    [Fact]
-    public void AnUnclaimedVaultOffersItsFirstThreeRelics()
+    [Theory]
+    [InlineData(1, "ACT I COMPLETE  ·  SECTOR BREACHED")]
+    [InlineData(2, "ACT II COMPLETE  ·  SECTOR BREACHED")]
+    public void TheEyebrowNamesTheCompletedActInRomanNumerals(int completedAct, string eyebrow)
     {
-        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(FourRelics, claimed: null), _samples.Catalog);
+        ActTransitionSnapshot transition = Transition([], claimed: null) with { CompletedActNumber = completedAct, NextActNumber = completedAct + 1 };
+
+        Assert.Equal(eyebrow, ActTransitionMapper.Header(transition, totalActs: 3).Eyebrow);
+    }
+
+    [Fact]
+    public void ATransitionAfterTheLastActFailsLoudly()
+    {
+        ActTransitionSnapshot transition = Transition([], claimed: null) with { CompletedActNumber = 3, NextActNumber = 4 };
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => ActTransitionMapper.Header(transition, totalActs: 3));
+    }
+
+    [Fact]
+    public void AnUnclaimedVaultOffersEachOfItsRelics()
+    {
+        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(ThreeRelics, claimed: null), _samples.Catalog);
 
         Assert.Equal("SANCTUM ARMORY  ·  SELECT ONE BOSS RELIC", vault.Status);
         Assert.Equal(TransitionTone.TextSecondary, vault.StatusTone);
         Assert.False(vault.Depleted);
-        Assert.Equal(FourRelics.Take(ActTransitionMapper.MaxDossiers), vault.Dossiers.Select(dossier => dossier.Id));
+        Assert.Equal(ThreeRelics, vault.Dossiers.Select(dossier => dossier.Id));
         Assert.All(vault.Dossiers, dossier => Assert.Equal(RelicDossierState.Offered, dossier.State));
     }
 
     [Fact]
     public void OnceARelicIsClaimedTheOthersAreUnavailable()
     {
-        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(FourRelics, claimed: FourRelics[1]), _samples.Catalog);
+        TransitionVaultModel vault = ActTransitionMapper.Vault(Transition(ThreeRelics, claimed: ThreeRelics[1]), _samples.Catalog);
 
         Assert.Equal("SANCTUM ARMORY  ·  BOSS RELIC ACQUIRED", vault.Status);
         Assert.Equal(TransitionTone.HpGreen, vault.StatusTone);
@@ -81,6 +99,14 @@ public sealed class ActTransitionMapperTests
         Assert.Equal("SANCTUM ARMORY  ·  VAULT DEPLETED", vault.Status);
         Assert.True(vault.Depleted);
         Assert.Empty(vault.Dossiers);
+    }
+
+    [Fact]
+    public void AVaultOfferingARelicTheCatalogLacksFailsLoudly()
+    {
+        ActTransitionSnapshot transition = Transition([new("nanite_hive"), new("relic_never_made")], claimed: null);
+
+        Assert.Throws<KeyNotFoundException>(() => ActTransitionMapper.Vault(transition, _samples.Catalog));
     }
 
     [Fact]

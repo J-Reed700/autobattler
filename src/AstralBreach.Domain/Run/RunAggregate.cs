@@ -54,6 +54,12 @@ public sealed class RunAggregate
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
 
+    /// <summary>
+    /// How many floors the run has cleared across its acts. A node's floor is cleared once its battle is won or its room
+    /// is left for the map, so the node the commander fell on doesn't count.
+    /// </summary>
+    public int FloorsCleared => _state.Position.FloorsCleared;
+
     /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
     public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
 

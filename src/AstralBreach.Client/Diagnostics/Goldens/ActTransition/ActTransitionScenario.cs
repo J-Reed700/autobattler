@@ -14,7 +14,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.ActTransition;
 /// dossiers, puts the trophy on and takes it off, claims a relic and advances; the second advances with no relic
 /// claimed; the third claims and advances through the smoke test's hooks. The last visit shows the states the seeded
 /// run can't reach quickly: the trophy put on from another screen, the second act cleared, scant awards on a low hull,
-/// a hull on the red line, more relics than the vault shows, no relic at all and no trophy.
+/// a hull on the red line, no relic at all and no trophy.
 /// </summary>
 internal sealed class ActTransitionScenario
 {
@@ -24,9 +24,6 @@ internal sealed class ActTransitionScenario
     private const string Advance = "ADVANCE TO NEXT ACT";
     private const string EquipOnHero = "EQUIP ON HERO";
     private const string Equipped = "EQUIPPED ✓";
-
-    // A common relic, shown ahead of the boss's own in the state with more relics than the vault shows.
-    private static readonly RelicDefId CommonRelic = new("astral_capacitor");
 
     // In the margin left of the dossiers, which the screen centres: only the screen itself lies there.
     private static readonly Vector2 Backdrop = new(16, 450);
@@ -95,9 +92,6 @@ internal sealed class ActTransitionScenario
         () => _steps.Show(TransitionSnapshots.SecondActCleared(Snapshot()), "made: the second act cleared at Breach Depth 2, the third ahead"),
         () => _steps.Show(TransitionSnapshots.ScantAwards(Snapshot()), "made: no Salvage or max HP awarded, and the hull low"),
         () => _steps.Show(TransitionSnapshots.HullAtRedLine(Snapshot()), "made: the hull at 35 of 100, the share at which it turns red"),
-        () => _steps.Show(
-            TransitionSnapshots.OfferingFirst(Snapshot(), CommonRelic),
-            "made: a common relic offered ahead of the boss's three, so the vault shows only the first three"),
         () => _steps.Show(TransitionSnapshots.NoRelics(Snapshot()), "made: no relic on offer, the vault depleted"),
         () => _steps.Show(TransitionSnapshots.NoTrophy(Snapshot()), "made: no trophy dropped, the showcase hidden"));
 

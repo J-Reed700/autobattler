@@ -40,16 +40,13 @@ internal static class VaultColumns
         return card;
     }
 
-    /// <summary>
-    /// The column offering <paramref name="cache"/> under <paramref name="eyebrow"/>, whose EXTRACT CACHE button calls
-    /// <paramref name="extract"/>.
-    /// </summary>
-    public static PanelContainer Cache(string eyebrow, VaultCacheModel cache, Action extract)
+    /// <summary>The column offering <paramref name="cache"/>, whose EXTRACT CACHE button calls <paramref name="extract"/>.</summary>
+    public static PanelContainer Cache(VaultCacheModel cache, Action extract)
     {
         ArgumentNullException.ThrowIfNull(cache);
         PanelContainer card = VaultColumnShell.Create(AstralPalette.ShieldCyan, disabled: false, out VBoxContainer content);
 
-        OfferHeading.AddTopRow(content, ArtRegistry.GetMapIcon("map_icon_vault"), eyebrow, "CACHE", AstralPalette.ShieldCyan);
+        OfferHeading.AddTopRow(content, ArtRegistry.GetMapIcon("map_icon_vault"), cache.Eyebrow, "CACHE", AstralPalette.ShieldCyan);
         VaultColumnBody.AddTitle(content, cache.Headline, AstralPalette.AccentBrassBright);
         VaultColumnBody.AddDescription(content, cache.Description);
 

@@ -1,6 +1,6 @@
 namespace AstralBreach.Client.Scenes.UI.Vault;
 
-/// <summary>How each of the vault's columns reads when it holds no spoil.</summary>
+/// <summary>How the vault's gear and relic columns read when they hold no spoil. Every vault offers its salvage cache.</summary>
 internal static class VaultClosedColumns
 {
     /// <summary>The gear column of a vault that recovered no gear module.</summary>
@@ -18,12 +18,4 @@ internal static class VaultClosedColumns
         "ALL RELICS OWNED",
         "All recoverable Astral Relics in this sector are already bound to your Commander.",
         "ALL RELICS OWNED");
-
-    /// <summary>The cache column while no vault is open, under <paramref name="eyebrow"/>.</summary>
-    public static VaultClosedColumnModel Cache(string eyebrow) => new(
-        eyebrow,
-        "UNAVAILABLE",
-        "VAULT SEALED",
-        "No active Reliquary Cache is currently unlocked.",
-        "UNAVAILABLE");
 }

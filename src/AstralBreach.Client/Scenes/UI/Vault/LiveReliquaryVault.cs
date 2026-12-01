@@ -44,9 +44,7 @@ internal sealed class LiveReliquaryVault
         _columnsRow.AddChild(vault.Relic is null
             ? VaultColumns.Closed(VaultClosedColumns.Relic)
             : VaultColumns.Relic(vault.Relic, _signals.ClaimRelic));
-        _columnsRow.AddChild(vault.Cache is null
-            ? VaultColumns.Closed(VaultClosedColumns.Cache(vault.CacheEyebrow))
-            : VaultColumns.Cache(vault.CacheEyebrow, vault.Cache, _signals.ClaimSalvageCache));
+        _columnsRow.AddChild(VaultColumns.Cache(vault.Cache, _signals.ClaimSalvageCache));
     }
 
     // The screen's backdrop, and over it the column the top bar and the dossier stack in.

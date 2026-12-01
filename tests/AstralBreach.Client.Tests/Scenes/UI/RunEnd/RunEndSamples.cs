@@ -14,8 +14,8 @@ internal sealed class RunEndSamples
     public ArmorySamples Content => _samples;
 
     /// <summary>
-    /// A run of three acts ended in <paramref name="phase"/> during act <paramref name="actNumber"/>, having won 7
-    /// battles and 2 elites, on a map of 6 floors with 3 nodes visited.
+    /// A run of three acts ended in <paramref name="phase"/> during act <paramref name="actNumber"/>, having cleared 14
+    /// floors and won 7 battles and 2 elites.
     /// </summary>
     public RunSnapshot Ended(RunPhase phase, int actNumber)
     {
@@ -23,12 +23,7 @@ internal sealed class RunEndSamples
         return run with
         {
             Phase = phase,
-            Progress = run.Progress with { ActNumber = actNumber, BattlesWon = 7, ElitesDefeated = 2 },
-            Map = run.Map with
-            {
-                TotalFloors = 6,
-                Route = run.Map.Route with { VisitedNodeIds = [new MapNodeId(1), new MapNodeId(2), new MapNodeId(3)] }
-            },
+            Progress = run.Progress with { ActNumber = actNumber, FloorsCleared = 14, BattlesWon = 7, ElitesDefeated = 2 },
         };
     }
 }
