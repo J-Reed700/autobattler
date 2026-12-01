@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Market;
+using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
@@ -49,7 +50,11 @@ public sealed class ChassisPurgeMapperTests
     [Fact]
     public void ThePickerListsTheWholeDeckWhateverThePurgesCase()
     {
-        RunCardSnapshot enchanted = DeckCard(7, _samples.Unit) with { Enchantment = _samples.Catalog.GetEnchantment(new("ench_bastion")) };
+        RunCardSnapshot printed = DeckCard(7, _samples.Unit);
+        RunCardSnapshot enchanted = printed with
+        {
+            Loadout = printed.Loadout with { Enchantment = _samples.Catalog.GetEnchantment(new("ench_bastion")) }
+        };
 
         ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(0, [enchanted, DeckCard(8, _samples.Order)], []), shop: null);
 

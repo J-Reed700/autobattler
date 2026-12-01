@@ -38,7 +38,7 @@ internal static class SnapshotState
 
     private static string Card(RunCardSnapshot card) => string.Create(
         CultureInfo.InvariantCulture,
-        $"{card.RunCardId}:{card.Definition.Id}:{card.UpgradeLevel}:{card.Enchantment?.Id.Value ?? "-"}:{string.Join('+', card.EquippedItemIds)}");
+        $"{card.RunCardId}:{card.Definition.Id}:{card.Loadout.UpgradeLevel}:{card.Loadout.Enchantment?.Id.Value ?? "-"}:{string.Join('+', card.Loadout.Gear.EquippedItemIds)}");
 
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
 }

@@ -1,17 +1,14 @@
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
-/// A card in the run's deck: its content, what it costs to play now, what the forge can do to it, and its upgrade
-/// level, enchantment and gear.
+/// A card in the run's deck: its content, what it costs to play now, what the forge can do to it, and how the run has
+/// built it up.
 /// </summary>
 public sealed record RunCardSnapshot(
     int RunCardId,
     CardDefinition Definition,
     EnergyCostSnapshot Cost,
     RunCardForgeSnapshot Forge,
-    int UpgradeLevel,
-    CardEnchantmentDefinition? Enchantment,
-    IReadOnlyList<ItemDefId> EquippedItemIds);
+    RunCardLoadoutSnapshot Loadout);

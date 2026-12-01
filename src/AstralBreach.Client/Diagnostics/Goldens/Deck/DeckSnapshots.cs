@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -22,7 +23,7 @@ internal static class DeckSnapshots
         IReadOnlyList<RunCardSnapshot> deck = run.Inventory.Deck;
         return run with
         {
-            Inventory = run.Inventory with { Deck = [deck[0], deck[1] with { Enchantment = enchantment }, .. deck.Skip(2)] }
+            Inventory = run.Inventory with { Deck = [deck[0], RoomCards.Enchanted(deck[1], enchantment), .. deck.Skip(2)] }
         };
     }
 

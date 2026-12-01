@@ -7,24 +7,31 @@ namespace AstralBreach.Client.Tests.Scenes.UI;
 /// <summary>Deck cards of the game's real content, as the run snapshot shows them.</summary>
 internal static class CatalogDeckCards
 {
+    /// <summary>The card in the deck at its printed cost, with no upgrade, enchantment or gear, and none to take.</summary>
+    public static RunCardSnapshot DeckCard(int runCardId, CardDefinition card) =>
+        new(runCardId, card, PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
+
     /// <summary>The card at its printed cost, able to take an upgrade that lowers that cost by 1 Energy.</summary>
     public static RunCardSnapshot Upgradable(int runCardId, CardDefinition card) => new(
         runCardId,
         card,
         PrintedCost(card),
         Forge(card, new CardUpgradeSnapshot(Level: 1, new EnergyCostSnapshot(card.Cost.Energy - 1, IsXCost: false, XBonus: 0))),
-        UpgradeLevel: 0,
-        Enchantment: null,
-        EquippedItemIds: []);
+        Loadout(card, upgradeLevel: 0));
 
     /// <summary>The card once upgraded, able to take no further upgrade.</summary>
     public static RunCardSnapshot Upgraded(int runCardId, CardDefinition card) =>
-        new(runCardId, card, PrintedCost(card), Forge(card, upgrade: null), UpgradeLevel: 1, Enchantment: null, EquippedItemIds: []);
+        new(runCardId, card, PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
 
     // What the forge can do to the card: give it the upgrade, if any, and bind an enchantment where the run's rule for
     // its kind allows one.
     private static RunCardForgeSnapshot Forge(CardDefinition card, CardUpgradeSnapshot? upgrade) =>
         new(upgrade, RunCardKinds.CanTakeEnchantment(card));
+
+    // How the run has built the card up: to the given upgrade level, with no enchantment and no gear, though it can carry
+    // gear where the run's rule for its kind allows.
+    private static RunCardLoadoutSnapshot Loadout(CardDefinition card, int upgradeLevel) =>
+        new(upgradeLevel, Enchantment: null, new RunCardGearSnapshot(RunCardKinds.CanCarryItems(card), EquippedItemIds: []));
 
     private static EnergyCostSnapshot PrintedCost(CardDefinition card) => new(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0);
 }

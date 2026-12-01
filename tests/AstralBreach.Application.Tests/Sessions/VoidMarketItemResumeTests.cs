@@ -88,7 +88,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
     [Fact]
     public void TheUnitCardKeepsTheStarterItemEquippedBeforeTheMarket()
     {
-        Assert.Equal([_starterItem], _saved.Inventory.Deck.First(c => c.RunCardId == _unitCardId).EquippedItemIds);
+        Assert.Equal([_starterItem], _saved.Inventory.Deck.First(c => c.RunCardId == _unitCardId).Loadout.Gear.EquippedItemIds);
     }
 
     [Fact]

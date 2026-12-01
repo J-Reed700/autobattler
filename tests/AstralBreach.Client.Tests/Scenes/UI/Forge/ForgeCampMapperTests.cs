@@ -75,7 +75,8 @@ public sealed class ForgeCampMapperTests
     [Fact]
     public void AnEnchantedDeckCardCarriesItsEnchantmentsBadge()
     {
-        RunCardSnapshot enchanted = Upgradable(7, _decks.Unit) with { Enchantment = _decks.Bastion };
+        RunCardSnapshot upgradable = Upgradable(7, _decks.Unit);
+        RunCardSnapshot enchanted = upgradable with { Loadout = upgradable.Loadout with { Enchantment = _decks.Bastion } };
 
         ForgeCardModel card = Assert.Single(_decks.Forge([enchanted]).UpgradeTiles).Card;
 

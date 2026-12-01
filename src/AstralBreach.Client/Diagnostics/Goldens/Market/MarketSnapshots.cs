@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Market;
@@ -33,7 +34,7 @@ internal static class MarketSnapshots
         IReadOnlyList<RunCardSnapshot> deck = market.Inventory.Deck;
         return withOffer with
         {
-            Inventory = market.Inventory with { Deck = [deck[0] with { Enchantment = enchantment }, .. deck.Skip(1)] }
+            Inventory = market.Inventory with { Deck = [RoomCards.Enchanted(deck[0], enchantment), .. deck.Skip(1)] }
         };
     }
 

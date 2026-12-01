@@ -75,7 +75,7 @@ internal static class ArmoryRelayMapper
                 CardCostText.For(card.Cost),
                 BadgeText.For(type),
                 rarity == CardRarity.Starter ? null : BadgeText.For(rarity),
-                CardNameText.WithUpgrade(definition.Name, card.UpgradeLevel),
+                CardNameText.WithUpgrade(definition.Name, card.Loadout.UpgradeLevel),
                 definition.Description),
             EnchantmentBadgeText.ForCard(card));
     }

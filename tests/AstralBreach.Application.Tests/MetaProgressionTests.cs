@@ -89,6 +89,15 @@ public sealed class MetaProgressionTests
         Assert.Equal(Crown, meta.Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
     }
 
+    /// <summary>The snapshot names the profile's cap on its history, which the title's codex shows.</summary>
+    [Fact]
+    public void TheSnapshotSaysHowManyOfTheLatestRunsTheHistoryKeeps()
+    {
+        MetaSnapshot meta = MetaProgression.Unsaved(Catalog).GetSnapshot();
+
+        Assert.Equal(MetaProfile.MaxRecentRuns, meta.MaxRecentRuns);
+    }
+
     [Fact]
     public void UnlockingACosmeticSavesItOnce()
     {
