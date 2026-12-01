@@ -138,7 +138,7 @@ public sealed class BattleDecisionTests
     {
         BattleAggregate battle = new BattleBuilder()
             .WithStatusHandlers([new RiftBleedHandler()])
-            .WithCommanderHp(RiftBleedHandler.DamagePerStack, maxHpOverride: null)
+            .WithCommanderHp(RiftBleedHandler.DamagePerStack, runMaxHp: null)
             .WithCards(FreeOrder())
             .Build();
         battle.BeginCommandPhase();

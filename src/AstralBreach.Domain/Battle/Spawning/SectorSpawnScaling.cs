@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle.Scaling;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Battle.Timeline;
+using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -8,8 +9,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Spawning;
 
 /// <summary>
-/// How the sector a battle is fought in changes the units that enter it: the player's offense under a sector that
-/// favours it, and the enemy's health, offense, armour and speed as the run goes deeper.
+/// The stats a unit enters a battle with, and how the sector the battle is fought in changes them: the player's offense
+/// under a sector that favours it, and the enemy's health, offense, armour and speed as the run goes deeper.
 /// </summary>
 internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEliteOrBoss)
 {
@@ -19,22 +20,32 @@ internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEl
     /// <summary>The sector's scaling for the battle as a whole, which the encounter's tier decides.</summary>
     public SectorCombatScaling ForBattle { get; } = sector.ScalingFor(encounterIsEliteOrBoss);
 
-    /// <summary>The stats a unit of <paramref name="definition"/> enters with when the sector changes them; null when it does not.</summary>
-    public UnitStats? StatsFor(UnitDefinition definition, Faction faction) => faction switch
+    /// <summary>
+    /// The stats <paramref name="arrival"/> enters with, worked out in this order: its definition's, then the Max HP the
+    /// run has given it when it has one, then the sector's scaling of its side.
+    /// </summary>
+    public UnitStats StatsFor(UnitArrival arrival)
     {
-        Faction.Player => PlayerStats(definition.BaseStats),
-        Faction.Enemy => EnemyStats(definition),
-        _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "A unit fights for the player or the enemy."),
-    };
+        UnitStats stats = arrival.RunMaxHp is int runMaxHp
+            ? arrival.Definition.BaseStats with { MaxHp = runMaxHp }
+            : arrival.Definition.BaseStats;
+        return arrival.Faction switch
+        {
+            Faction.Player => PlayerStats(stats),
+            Faction.Enemy => EnemyStats(stats, arrival.Definition.Profile.UnitClass),
+            _ => throw new ArgumentOutOfRangeException(nameof(arrival), arrival.Faction, "A unit fights for the player or the enemy."),
+        };
+    }
 
     /// <summary>The shield an enemy enters with: the sector's flat shield and its share of the enemy's Max HP.</summary>
     public int EnemyStartingShield(Unit enemy) => ForBattle.EnemyStartingShield.For(enemy.Stats.MaxHp);
 
-    private UnitStats? PlayerStats(UnitStats stats)
+    /// <summary>A sector that favours the player scales its attack and flux; any other leaves its stats as they are.</summary>
+    private UnitStats PlayerStats(UnitStats stats)
     {
         double multiplier = ForBattle.PlayerOffenseMultiplier;
         return multiplier <= 1.0
-            ? null
+            ? stats
             : stats with
             {
                 Offense = stats.Offense with
@@ -46,16 +57,15 @@ internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEl
     }
 
     /// <summary>A boss is scaled as one even in an encounter of a lower tier.</summary>
-    private UnitStats? EnemyStats(UnitDefinition definition)
+    private UnitStats EnemyStats(UnitStats stats, UnitClass unitClass)
     {
-        bool scaledAsEliteOrBoss = definition.Profile.UnitClass == UnitClass.Boss || encounterIsEliteOrBoss;
+        bool scaledAsEliteOrBoss = unitClass == UnitClass.Boss || encounterIsEliteOrBoss;
         EnemyStatScaling scaling = sector.ScalingFor(scaledAsEliteOrBoss).EnemyStats;
         if (!scaling.ChangesStats)
         {
-            return null;
+            return stats;
         }
 
-        UnitStats stats = definition.BaseStats;
         UnitOffense offense = stats.Offense;
         return stats with
         {

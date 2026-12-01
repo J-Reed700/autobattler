@@ -164,7 +164,7 @@ public sealed class CardPlayRefusalTests
                 new TriggerReaction("UnitDied", TriggerPriority.Augment, OwnerOnly: true, AlliedOnly: false, []),
                 new TriggerAttachment()))
             .WithCards(new CardInstance(CardId, card))
-            .WithCommanderHp(commanderHp, maxHpOverride: null)
+            .WithCommanderHp(commanderHp, runMaxHp: null)
             .Build();
         battle.EnterRealtimeMode(Energy);
         battle.AddStars(Stars);

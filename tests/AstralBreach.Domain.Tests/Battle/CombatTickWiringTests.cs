@@ -196,7 +196,7 @@ public sealed class CombatTickWiringTests
             new BattleSetup(
                 encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, BreachDepth: 0, SectorModifier.None),
-                new BattleCommander(commander, StartingHp: 100, MaxHpOverride: null, Items: []),
+                new BattleCommander(commander, StartingHp: 100, RunMaxHp: null, Items: []),
                 Relics: [],
                 units,
                 new Dictionary<AugmentDefId, TriggerDefinition>()));

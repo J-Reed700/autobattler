@@ -24,7 +24,7 @@ internal static class BoardBattle
             Commander: new BattleCommanderSetup(
                 commander.UnitDefId,
                 catalog.Units[commander.UnitDefId].BaseStats.MaxHp,
-                MaxHpOverride: null,
+                RunMaxHp: null,
                 EquippedItemIds: []),
             Deck: commander.StartingKit.DeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             RelicIds: [commander.StartingKit.RelicId],

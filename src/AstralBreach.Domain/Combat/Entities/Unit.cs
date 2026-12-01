@@ -18,14 +18,17 @@ public sealed class Unit
     private readonly List<ItemDefinition> _equippedItems = [];
     private readonly CooldownTimers _cooldowns = new();
 
+    /// <summary>
+    /// A unit entering the battle with <paramref name="stats"/>, or its definition's when none are given, at
+    /// <paramref name="startingHp"/> kept between 1 and its Max HP, or at full health when none is given.
+    /// </summary>
     public Unit(
         UnitId id,
         UnitDefinition definition,
         Faction faction,
         CardInstanceId? sourceCardId = null,
         int? startingHp = null,
-        int? maxHpOverride = null,
-        UnitStats? statsOverride = null)
+        UnitStats? stats = null)
     {
         ArgumentNullException.ThrowIfNull(definition);
 
@@ -33,10 +36,7 @@ public sealed class Unit
         Definition = definition;
         Faction = faction;
         SourceCardId = sourceCardId;
-        Stats = statsOverride
-            ?? (maxHpOverride.HasValue && maxHpOverride.Value > 0
-                ? definition.BaseStats with { MaxHp = maxHpOverride.Value }
-                : definition.BaseStats);
+        Stats = stats ?? definition.BaseStats;
         CurrentHp = startingHp.HasValue
             ? Math.Clamp(startingHp.Value, 1, Stats.MaxHp)
             : Stats.MaxHp;
