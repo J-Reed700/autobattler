@@ -1,12 +1,34 @@
-import { useEffect, useRef } from "react";
-import { Eye, EyeOff, Lock, RotateCcw, Sliders, Trash2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowUp,
+  ChevronDown,
+  ChevronRight,
+  Code2,
+  Copy,
+  Download,
+  Eye,
+  EyeOff,
+  Layers,
+  Lock,
+  Merge,
+  Plus,
+  RotateCcw,
+  Sliders,
+  Trash2,
+  Unlock,
+} from "lucide-react";
+import { studioApi } from "../api/client";
 import type {
+  MaterialFinish,
+  OnionSkinSource,
   PaletteRampDto,
   PfoTierData,
   ProceduralTweaks,
   TierId,
 } from "../types/studio";
 import { parseHexRgba, toHexRgba } from "../utils/pixelMath";
+import type { ActiveLayerRef } from "../utils/pfoHelpers";
 
 export interface TierPreviewBuffer {
   bytes: Uint8Array;
@@ -15,6 +37,8 @@ export interface TierPreviewBuffer {
 }
 
 interface RightInspectorProps {
+  unitId: string;
+  frameId: string | null;
   activeTier: TierId;
   onSelectTier: (tier: TierId) => void;
   tierPreviews: Partial<Record<TierId, TierPreviewBuffer>>;
@@ -26,15 +50,27 @@ interface RightInspectorProps {
   onSelectSwatch: (material: string, tone: number, hex: string) => void;
   onSelectCustomColor: (hex: string) => void;
   tierData: PfoTierData;
-  activeLayerKind: "rgba" | "semantic";
-  onActivateLayer: (kind: "rgba" | "semantic") => void;
-  onToggleLayerVisible: (kind: "rgba" | "semantic") => void;
-  onChangeRgbaOpacity: (opacity: number) => void;
-  onChangeRgbaBlendMode: (mode: "normal" | "multiply" | "add") => void;
-  onChangeSemanticStage: (stage: "pre_outline" | "post_outline") => void;
-  onClearLayer: (kind: "rgba" | "semantic") => void;
+  activeLayer: ActiveLayerRef;
+  onActivateLayer: (ref: ActiveLayerRef) => void;
+  onAddLayer: (kind: "rgba" | "semantic", stage?: "pre_outline" | "post_outline") => void;
+  onDuplicateLayer: (kind: "rgba" | "semantic", id: string) => void;
+  onDeleteLayer: (kind: "rgba" | "semantic", id: string) => void;
+  onRenameLayer: (kind: "rgba" | "semantic", id: string, name: string) => void;
+  onMoveLayer: (kind: "rgba" | "semantic", id: string, dir: -1 | 1) => void;
+  onMergeDownLayer: (kind: "rgba" | "semantic", id: string) => void;
+  onToggleLayerVisible: (kind: "rgba" | "semantic", id: string) => void;
+  onToggleLayerLock: (kind: "rgba" | "semantic", id: string) => void;
+  onChangeRgbaOpacity: (id: string, opacity: number) => void;
+  onChangeRgbaBlendMode: (id: string, mode: "normal" | "multiply" | "add") => void;
+  onChangeSemanticStage: (id: string, stage: "pre_outline" | "post_outline") => void;
+  onClearLayer: (kind: "rgba" | "semantic", id: string) => void;
+  onionSource: OnionSkinSource;
+  onOnionSourceChange: (src: OnionSkinSource) => void;
+  onionOpacity: number;
+  onOnionOpacityChange: (op: number) => void;
   tweaks: ProceduralTweaks;
   onChangeTweaks: (next: ProceduralTweaks) => void;
+  onCopyCSharpSnippet: () => void;
 }
 
 function MiniPixelCanvas({
@@ -61,7 +97,6 @@ function MiniPixelCanvas({
     ctx.clearRect(0, 0, width, height);
 
     if (hexPedestal) {
-      // Dark arena hex pedestal backdrop
       ctx.fillStyle = "#10141d";
       ctx.fillRect(0, 0, width, height);
 
@@ -117,6 +152,8 @@ function MiniPixelCanvas({
 }
 
 export function RightInspector({
+  unitId,
+  frameId,
   activeTier,
   onSelectTier,
   tierPreviews,
@@ -128,22 +165,64 @@ export function RightInspector({
   onSelectSwatch,
   onSelectCustomColor,
   tierData,
-  activeLayerKind,
+  activeLayer,
   onActivateLayer,
+  onAddLayer,
+  onDuplicateLayer,
+  onDeleteLayer,
+  onRenameLayer,
+  onMoveLayer,
+  onMergeDownLayer,
   onToggleLayerVisible,
+  onToggleLayerLock,
   onChangeRgbaOpacity,
   onChangeRgbaBlendMode,
   onChangeSemanticStage,
   onClearLayer,
+  onionSource,
+  onOnionSourceChange,
+  onionOpacity,
+  onOnionOpacityChange,
   tweaks,
   onChangeTweaks,
+  onCopyCSharpSnippet,
 }: RightInspectorProps) {
-  const semLayer = tierData.semanticLayers[0];
-  const rgbaLayer = tierData.rgbaLayers[0];
+  const [editingLayerId, setEditingLayerId] = useState<string | null>(null);
+  const [editingName, setEditingName] = useState("");
+  const [labOpen, setLabOpen] = useState(true);
+  const [editingSlot, setEditingSlot] = useState<string>("Armor");
+
   const [cr, cg, cb, ca] = parseHexRgba(selectedColor);
   const rgbInputVal = `#${cr.toString(16).padStart(2, "0")}${cg
     .toString(16)
     .padStart(2, "0")}${cb.toString(16).padStart(2, "0")}`;
+
+  const paletteOverrides = tweaks.paletteOverrides ?? {};
+  const activeSlotRamp =
+    palette.find((p) => p.material === editingSlot) ?? palette[0] ?? null;
+  const currentSlotHex =
+    paletteOverrides[editingSlot]?.hex ??
+    activeSlotRamp?.colors[Math.min(2, (activeSlotRamp?.colors.length ?? 1) - 1)] ??
+    "#7fa8d8";
+  const currentSlotFinish: MaterialFinish =
+    paletteOverrides[editingSlot]?.finish ?? "Satin";
+
+  const commitRename = (kind: "rgba" | "semantic", id: string) => {
+    const trimmed = editingName.trim();
+    if (trimmed) onRenameLayer(kind, id, trimmed);
+    setEditingLayerId(null);
+  };
+
+  const triggerPngDownload = (scale: number) => {
+    if (!frameId) return;
+    const url = studioApi.pngExportUrl(frameId, scale, "final", true);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${unitId}_${activeTier}_${scale}x.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  };
 
   return (
     <aside className="panel right-inspector">
@@ -151,7 +230,28 @@ export function RightInspector({
       <section className="inspector-section">
         <div className="panel-header">
           <span className="panel-title">Live Board &amp; Tiers</span>
-          <span className="panel-meta">96px / 1x</span>
+          <div className="header-actions">
+            {frameId && (
+              <>
+                <button
+                  type="button"
+                  className="btn-ghost-xs mono"
+                  onClick={() => triggerPngDownload(1)}
+                  title="Download 1x PNG"
+                >
+                  <Download size={10} /> 1×
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost-xs mono"
+                  onClick={() => triggerPngDownload(4)}
+                  title="Download 4x nearest-neighbor PNG"
+                >
+                  4×
+                </button>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="board-pedestal-wrap">
@@ -209,9 +309,8 @@ export function RightInspector({
                 className={`palette-slot-name ${
                   selectedMaterial === ramp.material ? "active" : ""
                 }`}
-                title={`${ramp.material}${ramp.emissive ? " (Emissive)" : ""}${
-                  ramp.specular ? " (Specular)" : ""
-                }`}
+                title={`${ramp.material}${ramp.emissive ? " (Emissive)" : ""}`}
+                onClick={() => setEditingSlot(ramp.material)}
               >
                 {ramp.material}
               </span>
@@ -226,7 +325,10 @@ export function RightInspector({
                       className={`swatch-btn ${isSel ? "selected" : ""}`}
                       style={{ backgroundColor: hex }}
                       title={`${ramp.material} T${idx} ${hex}`}
-                      onClick={() => onSelectSwatch(ramp.material, idx, hex)}
+                      onClick={() => {
+                        setEditingSlot(ramp.material);
+                        onSelectSwatch(ramp.material, idx, hex);
+                      }}
                     />
                   );
                 })}
@@ -274,145 +376,362 @@ export function RightInspector({
         </div>
       </section>
 
-      {/* Layer Stack */}
+      {/* True Multi-Layer Stack + Onion Skin */}
       <section className="inspector-section">
         <div className="panel-header">
-          <span className="panel-title">Layer Stack</span>
-          <span className="panel-meta">.pfo v1</span>
+          <span className="panel-title">
+            <Layers size={12} /> Layers
+          </span>
+          <div className="header-actions">
+            <button
+              type="button"
+              className="btn-ghost-xs"
+              onClick={() => onAddLayer("rgba")}
+              title="Add RGBA Polish layer"
+            >
+              <Plus size={10} /> RGBA
+            </button>
+            <button
+              type="button"
+              className="btn-ghost-xs"
+              onClick={() => onAddLayer("semantic", "pre_outline")}
+              title="Add Semantic Override layer"
+            >
+              <Plus size={10} /> Sem
+            </button>
+          </div>
+        </div>
+
+        {/* Onion-Skin / Reference Selector */}
+        <div className="onion-bar">
+          <span className="muted">Onion</span>
+          <select
+            className="select-xs"
+            value={onionSource}
+            onChange={(e) => onOnionSourceChange(e.target.value as OnionSkinSource)}
+            aria-label="Onion skin reference"
+          >
+            <option value="none">None</option>
+            <option value="base">Procedural Base</option>
+            <option value="standard">Standard Tier</option>
+            <option value="elite">Elite Tier</option>
+            <option value="champion">Champion Tier</option>
+          </select>
+          {onionSource !== "none" && (
+            <>
+              <input
+                type="range"
+                min={10}
+                max={90}
+                value={Math.round(onionOpacity * 100)}
+                onChange={(e) => onOnionOpacityChange(Number(e.target.value) / 100)}
+              />
+              <span className="mono muted">{Math.round(onionOpacity * 100)}%</span>
+            </>
+          )}
         </div>
 
         <div className="layer-stack">
-          {/* RGBA Polish Layer */}
-          <div
-            className={`layer-card ${activeLayerKind === "rgba" ? "active" : ""}`}
-            onClick={() => onActivateLayer("rgba")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && onActivateLayer("rgba")}
-          >
-            <div className="layer-row-top">
-              <button
-                type="button"
-                className="icon-btn-xs"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleLayerVisible("rgba");
-                }}
-                title="Toggle RGBA layer visibility"
+          {/* RGBA Polish Layers */}
+          {tierData.rgbaLayers.map((layer, idx) => {
+            const isActive =
+              activeLayer.kind === "rgba" && activeLayer.id === layer.id;
+            return (
+              <div
+                key={layer.id}
+                className={`layer-card ${isActive ? "active" : ""}`}
+                onClick={() => onActivateLayer({ kind: "rgba", id: layer.id })}
               >
-                {rgbaLayer?.visible ? <Eye size={13} /> : <EyeOff size={13} />}
-              </button>
-              <span className="layer-name">RGBA Polish</span>
-              <span className="layer-count mono">
-                {rgbaLayer?.pixels.length ?? 0}px
-              </span>
-              <button
-                type="button"
-                className="icon-btn-xs danger"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onClearLayer("rgba");
-                }}
-                title="Clear RGBA layer"
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
-            <div
-              className="layer-row-sub"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <select
-                className="select-xs"
-                value={rgbaLayer?.blendMode ?? "normal"}
-                onChange={(e) =>
-                  onChangeRgbaBlendMode(
-                    e.target.value as "normal" | "multiply" | "add"
-                  )
-                }
-                aria-label="RGBA blend mode"
-              >
-                <option value="normal">Normal</option>
-                <option value="multiply">Multiply</option>
-                <option value="add">Add</option>
-              </select>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={Math.round((rgbaLayer?.opacity ?? 1) * 100)}
-                onChange={(e) =>
-                  onChangeRgbaOpacity(Number(e.target.value) / 100)
-                }
-                aria-label="RGBA opacity"
-              />
-              <span className="mono muted">
-                {Math.round((rgbaLayer?.opacity ?? 1) * 100)}%
-              </span>
-            </div>
-          </div>
+                <div className="layer-row-top">
+                  <button
+                    type="button"
+                    className="icon-btn-xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleLayerVisible("rgba", layer.id);
+                    }}
+                    title="Toggle visibility"
+                  >
+                    {layer.visible ? <Eye size={12} /> : <EyeOff size={12} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn-xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleLayerLock("rgba", layer.id);
+                    }}
+                    title={layer.locked ? "Unlock layer" : "Lock layer"}
+                  >
+                    {layer.locked ? <Lock size={11} /> : <Unlock size={11} className="muted" />}
+                  </button>
 
-          {/* Semantic Override Layer */}
-          <div
-            className={`layer-card ${activeLayerKind === "semantic" ? "active" : ""}`}
-            onClick={() => onActivateLayer("semantic")}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && onActivateLayer("semantic")}
-          >
-            <div className="layer-row-top">
-              <button
-                type="button"
-                className="icon-btn-xs"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggleLayerVisible("semantic");
-                }}
-                title="Toggle Semantic override visibility"
+                  {editingLayerId === layer.id ? (
+                    <input
+                      type="text"
+                      className="input-xs layer-rename-input"
+                      value={editingName}
+                      autoFocus
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => setEditingName(e.target.value)}
+                      onBlur={() => commitRename("rgba", layer.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") commitRename("rgba", layer.id);
+                        if (e.key === "Escape") setEditingLayerId(null);
+                      }}
+                    />
+                  ) : (
+                    <span
+                      className="layer-name"
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        setEditingLayerId(layer.id);
+                        setEditingName(layer.name);
+                      }}
+                      title="Double-click to rename"
+                    >
+                      {layer.name}
+                    </span>
+                  )}
+
+                  <span className="layer-count mono">{layer.pixels.length}px</span>
+                </div>
+
+                {isActive && (
+                  <div className="layer-actions-row" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx === 0}
+                      onClick={() => onMoveLayer("rgba", layer.id, -1)}
+                      title="Move up"
+                    >
+                      <ArrowUp size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx === tierData.rgbaLayers.length - 1}
+                      onClick={() => onMoveLayer("rgba", layer.id, 1)}
+                      title="Move down"
+                    >
+                      <ArrowDown size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      onClick={() => onDuplicateLayer("rgba", layer.id)}
+                      title="Duplicate layer"
+                    >
+                      <Copy size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx >= tierData.rgbaLayers.length - 1}
+                      onClick={() => onMergeDownLayer("rgba", layer.id)}
+                      title="Merge down"
+                    >
+                      <Merge size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      onClick={() => onClearLayer("rgba", layer.id)}
+                      title="Clear layer pixels"
+                    >
+                      <RotateCcw size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs danger"
+                      disabled={tierData.rgbaLayers.length <= 1}
+                      onClick={() => onDeleteLayer("rgba", layer.id)}
+                      title="Delete layer"
+                    >
+                      <Trash2 size={11} />
+                    </button>
+                  </div>
+                )}
+
+                <div className="layer-row-sub" onClick={(e) => e.stopPropagation()}>
+                  <select
+                    className="select-xs"
+                    value={layer.blendMode}
+                    onChange={(e) =>
+                      onChangeRgbaBlendMode(
+                        layer.id,
+                        e.target.value as "normal" | "multiply" | "add"
+                      )
+                    }
+                    aria-label="Blend mode"
+                  >
+                    <option value="normal">Normal</option>
+                    <option value="multiply">Multiply</option>
+                    <option value="add">Add</option>
+                  </select>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    value={Math.round(layer.opacity * 100)}
+                    onChange={(e) =>
+                      onChangeRgbaOpacity(layer.id, Number(e.target.value) / 100)
+                    }
+                    aria-label="Opacity"
+                  />
+                  <span className="mono muted">{Math.round(layer.opacity * 100)}%</span>
+                </div>
+              </div>
+            );
+          })}
+
+          {/* Semantic Override Layers */}
+          {tierData.semanticLayers.map((layer, idx) => {
+            const isActive =
+              activeLayer.kind === "semantic" && activeLayer.id === layer.id;
+            return (
+              <div
+                key={layer.id}
+                className={`layer-card ${isActive ? "active" : ""}`}
+                onClick={() => onActivateLayer({ kind: "semantic", id: layer.id })}
               >
-                {semLayer?.visible ? <Eye size={13} /> : <EyeOff size={13} />}
-              </button>
-              <span className="layer-name">Semantic Override</span>
-              <span className="layer-count mono">
-                {semLayer?.ops.length ?? 0}op
-              </span>
-              <button
-                type="button"
-                className="icon-btn-xs danger"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onClearLayer("semantic");
-                }}
-                title="Clear Semantic layer"
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
-            <div
-              className="layer-row-sub"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <span className="muted">Hook:</span>
-              <button
-                type="button"
-                className={`stage-pill ${
-                  semLayer?.stage === "pre_outline" ? "active" : ""
-                }`}
-                onClick={() => onChangeSemanticStage("pre_outline")}
-              >
-                pre_outline
-              </button>
-              <button
-                type="button"
-                className={`stage-pill ${
-                  semLayer?.stage === "post_outline" ? "active" : ""
-                }`}
-                onClick={() => onChangeSemanticStage("post_outline")}
-              >
-                post_outline
-              </button>
-            </div>
-          </div>
+                <div className="layer-row-top">
+                  <button
+                    type="button"
+                    className="icon-btn-xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleLayerVisible("semantic", layer.id);
+                    }}
+                    title="Toggle visibility"
+                  >
+                    {layer.visible ? <Eye size={12} /> : <EyeOff size={12} />}
+                  </button>
+                  <button
+                    type="button"
+                    className="icon-btn-xs"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleLayerLock("semantic", layer.id);
+                    }}
+                    title={layer.locked ? "Unlock layer" : "Lock layer"}
+                  >
+                    {layer.locked ? <Lock size={11} /> : <Unlock size={11} className="muted" />}
+                  </button>
+
+                  {editingLayerId === layer.id ? (
+                    <input
+                      type="text"
+                      className="input-xs layer-rename-input"
+                      value={editingName}
+                      autoFocus
+                      onClick={(e) => e.stopPropagation()}
+                      onChange={(e) => setEditingName(e.target.value)}
+                      onBlur={() => commitRename("semantic", layer.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") commitRename("semantic", layer.id);
+                        if (e.key === "Escape") setEditingLayerId(null);
+                      }}
+                    />
+                  ) : (
+                    <span
+                      className="layer-name"
+                      onDoubleClick={(e) => {
+                        e.stopPropagation();
+                        setEditingLayerId(layer.id);
+                        setEditingName(layer.name);
+                      }}
+                      title="Double-click to rename"
+                    >
+                      {layer.name}
+                    </span>
+                  )}
+
+                  <span className="layer-count mono">{layer.ops.length}op</span>
+                </div>
+
+                {isActive && (
+                  <div className="layer-actions-row" onClick={(e) => e.stopPropagation()}>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx === 0}
+                      onClick={() => onMoveLayer("semantic", layer.id, -1)}
+                      title="Move up"
+                    >
+                      <ArrowUp size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx === tierData.semanticLayers.length - 1}
+                      onClick={() => onMoveLayer("semantic", layer.id, 1)}
+                      title="Move down"
+                    >
+                      <ArrowDown size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      onClick={() => onDuplicateLayer("semantic", layer.id)}
+                      title="Duplicate layer"
+                    >
+                      <Copy size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      disabled={idx >= tierData.semanticLayers.length - 1}
+                      onClick={() => onMergeDownLayer("semantic", layer.id)}
+                      title="Merge down"
+                    >
+                      <Merge size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs"
+                      onClick={() => onClearLayer("semantic", layer.id)}
+                      title="Clear ops"
+                    >
+                      <RotateCcw size={11} />
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn-xs danger"
+                      disabled={tierData.semanticLayers.length <= 1}
+                      onClick={() => onDeleteLayer("semantic", layer.id)}
+                      title="Delete layer"
+                    >
+                      <Trash2 size={11} />
+                    </button>
+                  </div>
+                )}
+
+                <div className="layer-row-sub" onClick={(e) => e.stopPropagation()}>
+                  <span className="muted">Hook:</span>
+                  <button
+                    type="button"
+                    className={`stage-pill ${
+                      layer.stage === "pre_outline" ? "active" : ""
+                    }`}
+                    onClick={() => onChangeSemanticStage(layer.id, "pre_outline")}
+                  >
+                    pre_outline
+                  </button>
+                  <button
+                    type="button"
+                    className={`stage-pill ${
+                      layer.stage === "post_outline" ? "active" : ""
+                    }`}
+                    onClick={() => onChangeSemanticStage(layer.id, "post_outline")}
+                  >
+                    post_outline
+                  </button>
+                </div>
+              </div>
+            );
+          })}
 
           {/* Procedural Base */}
           <div className="layer-card locked">
@@ -425,82 +744,162 @@ export function RightInspector({
         </div>
       </section>
 
-      {/* Procedural Tweaks */}
+      {/* Collapsible Procedural Lab */}
       <section className="inspector-section">
-        <div className="panel-header">
+        <div
+          className="panel-header clickable"
+          onClick={() => setLabOpen((v) => !v)}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === "Enter" && setLabOpen((v) => !v)}
+        >
           <span className="panel-title">
-            <Sliders size={12} /> Procedural Tweaks
+            {labOpen ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+            <Sliders size={12} /> Procedural Lab
           </span>
-          <button
-            type="button"
-            className="btn-ghost-xs"
-            onClick={() =>
-              onChangeTweaks({
-                extraYawDeg: 0,
-                posePhase: 0.3,
-                lightMood: "Portrait",
-              })
-            }
-            title="Reset procedural tweaks"
-          >
-            <RotateCcw size={11} />
-          </button>
+          <div className="header-actions" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="btn-ghost-xs"
+              onClick={onCopyCSharpSnippet}
+              title="Copy C# .Style() / pose snippet for Designs*.cs"
+            >
+              <Code2 size={11} /> C#
+            </button>
+            <button
+              type="button"
+              className="btn-ghost-xs"
+              onClick={() =>
+                onChangeTweaks({
+                  extraYawDeg: 0,
+                  posePhase: 0.3,
+                  lightMood: "Portrait",
+                  paletteOverrides: {},
+                })
+              }
+              title="Reset procedural tweaks"
+            >
+              <RotateCcw size={11} />
+            </button>
+          </div>
         </div>
 
-        <div className="tweaks-grid">
-          <label className="tweak-row">
-            <span>Yaw</span>
-            <input
-              type="range"
-              min={-45}
-              max={45}
-              step={1}
-              value={tweaks.extraYawDeg}
-              onChange={(e) =>
-                onChangeTweaks({
-                  ...tweaks,
-                  extraYawDeg: Number(e.target.value),
-                })
-              }
-            />
-            <span className="mono">{tweaks.extraYawDeg}°</span>
-          </label>
-          <label className="tweak-row">
-            <span>Phase</span>
-            <input
-              type="range"
-              min={0}
-              max={1}
-              step={0.05}
-              value={tweaks.posePhase}
-              onChange={(e) =>
-                onChangeTweaks({
-                  ...tweaks,
-                  posePhase: Number(e.target.value),
-                })
-              }
-            />
-            <span className="mono">{tweaks.posePhase.toFixed(2)}</span>
-          </label>
-          <label className="tweak-row">
-            <span>Light</span>
-            <select
-              className="select-xs"
-              value={tweaks.lightMood}
-              onChange={(e) =>
-                onChangeTweaks({
-                  ...tweaks,
-                  lightMood: e.target.value,
-                })
-              }
-            >
-              <option value="Portrait">Portrait</option>
-              <option value="Arena">Arena</option>
-              <option value="Dramatic">Dramatic</option>
-            </select>
-            <span />
-          </label>
-        </div>
+        {labOpen && (
+          <div className="tweaks-grid">
+            <label className="tweak-row">
+              <span>Yaw</span>
+              <input
+                type="range"
+                min={-180}
+                max={180}
+                step={2}
+                value={tweaks.extraYawDeg}
+                onChange={(e) =>
+                  onChangeTweaks({
+                    ...tweaks,
+                    extraYawDeg: Number(e.target.value),
+                  })
+                }
+              />
+              <span className="mono">{tweaks.extraYawDeg}°</span>
+            </label>
+            <label className="tweak-row">
+              <span>Phase</span>
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.02}
+                value={tweaks.posePhase}
+                onChange={(e) =>
+                  onChangeTweaks({
+                    ...tweaks,
+                    posePhase: Number(e.target.value),
+                  })
+                }
+              />
+              <span className="mono">{tweaks.posePhase.toFixed(2)}</span>
+            </label>
+            <label className="tweak-row">
+              <span>Light</span>
+              <select
+                className="select-xs"
+                value={tweaks.lightMood}
+                onChange={(e) =>
+                  onChangeTweaks({
+                    ...tweaks,
+                    lightMood: e.target.value,
+                  })
+                }
+              >
+                <option value="Portrait">Portrait</option>
+                <option value="Dramatic">Dramatic</option>
+                <option value="Flat">Flat</option>
+              </select>
+              <span />
+            </label>
+
+            {/* Live Per-MaterialSlot OKLCH Color + Finish Override */}
+            {palette.length > 0 && (
+              <div className="slot-lab-box">
+                <div className="slot-lab-header">
+                  <select
+                    className="select-xs"
+                    value={editingSlot}
+                    onChange={(e) => setEditingSlot(e.target.value)}
+                    aria-label="Material slot override"
+                  >
+                    {palette.map((p) => (
+                      <option key={p.material} value={p.material}>
+                        {p.material}
+                        {paletteOverrides[p.material] ? " *" : ""}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="color"
+                    value={currentSlotHex.slice(0, 7)}
+                    onChange={(e) =>
+                      onChangeTweaks({
+                        ...tweaks,
+                        paletteOverrides: {
+                          ...paletteOverrides,
+                          [editingSlot]: {
+                            hex: e.target.value,
+                            finish: currentSlotFinish,
+                          },
+                        },
+                      })
+                    }
+                    title={`Override ${editingSlot} base color`}
+                  />
+                  <select
+                    className="select-xs"
+                    value={currentSlotFinish}
+                    onChange={(e) =>
+                      onChangeTweaks({
+                        ...tweaks,
+                        paletteOverrides: {
+                          ...paletteOverrides,
+                          [editingSlot]: {
+                            hex: currentSlotHex.slice(0, 7),
+                            finish: e.target.value as MaterialFinish,
+                          },
+                        },
+                      })
+                    }
+                    aria-label="Material finish"
+                  >
+                    <option value="Matte">Matte</option>
+                    <option value="Satin">Satin</option>
+                    <option value="Metal">Metal</option>
+                    <option value="Glow">Glow</option>
+                  </select>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </section>
     </aside>
   );

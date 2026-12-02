@@ -69,13 +69,17 @@ public static class Program
         builder.Services.AddSingleton<AssetCatalogService>();
         builder.Services.AddSingleton<OverrideStore>();
         builder.Services.AddSingleton<OverrideApplier>();
+        builder.Services.AddSingleton<OverrideMigrator>();
         builder.Services.AddSingleton<DiagnosticEncoder>();
+        builder.Services.AddSingleton<LintAnalyzer>();
+        builder.Services.AddSingleton<ProceduralTweaksApplier>();
         builder.Services.AddSingleton<HarnessAssemblyHost>();
         builder.Services.AddSingleton<UnitForgeApiExecutor>();
         builder.Services.AddSingleton<HarnessPipelineExecutor>();
         builder.Services.AddSingleton<StudioRenderService>();
         builder.Services.AddSingleton<ReviewQueueService>();
         builder.Services.AddSingleton<FeedbackExporter>();
+        builder.Services.AddHostedService<HarnessFileWatcher>();
     }
 
     private static async Task<int> RunSubmitAsync(string[] args)

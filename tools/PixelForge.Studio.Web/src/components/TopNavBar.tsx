@@ -1,4 +1,4 @@
-import { RefreshCw, Sparkles, Wifi, WifiOff } from "lucide-react";
+import { HelpCircle, RefreshCw, Sparkles, Wifi, WifiOff } from "lucide-react";
 import type { WsConnectionStatus } from "../api/ws";
 import type { WorkspaceMode } from "../types/studio";
 
@@ -9,6 +9,7 @@ interface TopNavBarProps {
   wsStatus: WsConnectionStatus;
   rebuilding: boolean;
   onRebuildHarness: () => void;
+  onOpenShortcuts: () => void;
 }
 
 export function TopNavBar({
@@ -18,6 +19,7 @@ export function TopNavBar({
   wsStatus,
   rebuilding,
   onRebuildHarness,
+  onOpenShortcuts,
 }: TopNavBarProps) {
   return (
     <header className="topbar">
@@ -27,7 +29,7 @@ export function TopNavBar({
             <Sparkles size={14} />
           </span>
           <span className="brand-title">PixelForge Studio</span>
-          <span className="brand-tag">PHASE 1</span>
+          <span className="brand-tag">PRO</span>
         </div>
 
         <nav className="mode-tabs" role="tablist" aria-label="Workspace mode">
@@ -58,6 +60,16 @@ export function TopNavBar({
       </div>
 
       <div className="topbar-right">
+        <button
+          type="button"
+          className="icon-btn"
+          onClick={onOpenShortcuts}
+          title="Keyboard Shortcuts (?)"
+          aria-label="Keyboard Shortcuts"
+        >
+          <HelpCircle size={15} />
+        </button>
+
         <button
           type="button"
           className={`btn btn-secondary btn-sm ${rebuilding ? "is-busy" : ""}`}
