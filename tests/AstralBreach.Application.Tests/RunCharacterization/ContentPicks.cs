@@ -62,11 +62,4 @@ internal sealed class ContentPicks
             .Concat(snapshot.Commander.EquippedItemIds)
             .Concat(snapshot.Inventory.Deck.SelectMany(static card => card.Loadout.Gear.EquippedItemIds)));
     }
-
-    /// <summary>Whether <paramref name="card"/> can carry items and take an enchantment.</summary>
-    public static bool IsHolder(RunCardSnapshot card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.Play.CardType is CardType.Unit or CardType.Banner;
-    }
 }
