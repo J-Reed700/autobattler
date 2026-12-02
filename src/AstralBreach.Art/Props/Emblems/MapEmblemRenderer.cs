@@ -12,7 +12,8 @@ public static class MapEmblemRenderer
 {
     public const int NativeSize = 64;
     private static readonly FrameMargins Margins = FrameMargins.Uniform(6);
-    private static readonly CameraAngle Angle = new(26.565f, 18f);
+    private static readonly CameraAngle FrontAngle = new(0f, 16f);
+    private static readonly CameraAngle VaultAngle = new(26.565f, 18f);
 
     private static readonly FrozenDictionary<string, (MapEmblemKind Kind, UnitFaction Look)> Keys =
         new Dictionary<string, (MapEmblemKind, UnitFaction)>(StringComparer.Ordinal)
@@ -34,7 +35,8 @@ public static class MapEmblemRenderer
         (MapEmblemKind kind, UnitFaction faction) = Keys.GetValueOrDefault(iconKey, (MapEmblemKind.Elite, UnitFaction.Void));
         FactionLook look = FactionLook.For(faction);
         var model = MapEmblemModels.Build(kind);
-        OrthoCamera camera = CameraFraming.Fit(model, Angle, size, size, Margins);
+        CameraAngle angle = kind == MapEmblemKind.Vault ? VaultAngle : FrontAngle;
+        OrthoCamera camera = CameraFraming.Fit(model, angle, size, size, Margins);
         PixelCanvas sprite = SpriteRenderer.Render(model, camera, UnitPaletteFactory.Create(look), LightRig.Portrait(look.Energy));
         return PortraitComposer.Compose(sprite, look.Backdrop, look.Energy);
     }
