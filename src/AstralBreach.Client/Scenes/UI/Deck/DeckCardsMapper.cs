@@ -56,7 +56,7 @@ internal static class DeckCardsMapper
         return new DeckCardBadges(
             $"{CardCostText.For(card.Cost)} EN",
             BadgeText.For(card.Definition.Play.CardType),
-            rarity != CardRarity.Common ? BadgeText.For(rarity) : null,
+            BadgeText.ForCardRarity(rarity),
             upgradeLevel > 0 ? string.Create(CultureInfo.InvariantCulture, $"+{upgradeLevel}") : null);
     }
 

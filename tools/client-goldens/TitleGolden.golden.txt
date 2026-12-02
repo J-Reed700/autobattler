@@ -14316,7 +14316,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -14437,7 +14437,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15276,7 +15276,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 12
   text = "Starforged Anvil Pauldrons · MYTHIC"
--- checkpoint 135 at frame 136: #e4fcb14dd5f1a967 over 451 blocks
+-- checkpoint 135 at frame 136: #04311ace76f282d2 over 451 blocks
 == checkpoint 136 at frame 137: RUN CODEX: two lost expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3670, 0.0000)
@@ -15418,7 +15418,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15528,7 +15528,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -15555,7 +15555,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 11"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 137 at frame 138: #64ad78970cf56443 over 451 blocks
+-- checkpoint 137 at frame 138: #8baf12a976989d9b over 451 blocks
 == checkpoint 138 at frame 139: a click on the codex's backdrop, which leaves the codex open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3487, 0.0000)
@@ -15600,7 +15600,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Enter"
--- checkpoint 139 at frame 140: #df449abe476afddf over 451 blocks
+-- checkpoint 139 at frame 140: #a99177669483a1de over 451 blocks
 event unhandled input: "Enter"
 == checkpoint 140 at frame 141: Enter, which leaves the codex open: only Escape closes it
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15645,7 +15645,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 141 at frame 142: #aaca69c5a64bbc93 over 451 blocks
+-- checkpoint 141 at frame 142: #2ac766666f931c07 over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 142 at frame 143: the codex closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -15698,7 +15698,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 143 at frame 144: #915fcf0d26f93f21 over 451 blocks
+-- checkpoint 143 at frame 144: #0a3e3360d8434586 over 451 blocks
 == checkpoint 144 at frame 145: Kaelen selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2922, 0.0000)
@@ -15888,7 +15888,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 145 at frame 146: #b071cfd32a689718 over 451 blocks
+-- checkpoint 145 at frame 146: #3e8b0c091dfaeeb5 over 451 blocks
 == checkpoint 146 at frame 147: WARDROBE for Kaelen: three trophies to wear
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2729, 0.0000)
@@ -17333,7 +17333,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 147 at frame 148: #520b9d25a1e018dd over 451 blocks
+-- checkpoint 147 at frame 148: #b2cdd63637c28707 over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, cos_crown_breach_laurel)
 event unhandled input: Left release at (662.0000, 342.0000)
 == checkpoint 148 at frame 149: EQUIP the crown: Kaelen wears it
@@ -17477,7 +17477,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -17587,7 +17587,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -17650,7 +17650,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 149 at frame 150: #e9d984901e94609a over 451 blocks
+-- checkpoint 149 at frame 150: #4a94d8ae8b3d2339 over 451 blocks
 event EquipCosmeticRequested(kaelen, Aura, cos_aura_stasis_facets)
 event unhandled input: Left release at (662.0000, 563.0000)
 == checkpoint 150 at frame 151: EQUIP the aura
@@ -17732,7 +17732,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 151 at frame 152: #42d29a9cf266e109 over 451 blocks
+-- checkpoint 151 at frame 152: #20da0cbdf4a0d8f9 over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, null)
 event unhandled input: Left release at (662.0000, 342.0000)
 == checkpoint 152 at frame 153: UNEQUIP the crown
@@ -17814,17 +17814,17 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP"
--- checkpoint 153 at frame 154: #d0e008cca1555388 over 451 blocks
+-- checkpoint 153 at frame 154: #7d215191a4be667e over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 154 at frame 155: #c8673e62dc5d539b over 451 blocks
+-- checkpoint 154 at frame 155: #6f155d71e98c9aff over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 155 at frame 156: #b8cbdbce05ab0237 over 451 blocks
+-- checkpoint 155 at frame 156: #4c986e7f2ea7a565 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 156 at frame 157: #42f5361d821b6852 over 451 blocks
+-- checkpoint 156 at frame 157: #14a073beb00ca927 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 157 at frame 158: #8755fa9ce5e14327 over 451 blocks
+-- checkpoint 157 at frame 158: #f7c358c4a7855b24 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 158 at frame 159: #ee6d81e3081fa1bc over 451 blocks
+-- checkpoint 158 at frame 159: #d2d0854c131b027f over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
 == checkpoint 159 at frame 160: scrolled into view for: EQUIP the mantle
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -17885,7 +17885,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 160 at frame 161: #80f7897d72eef4a0 over 451 blocks
+-- checkpoint 160 at frame 161: #544921616cef07d9 over 451 blocks
 event EquipCosmeticRequested(kaelen, Mantle, cos_mantle_umbral_crescents)
 event unhandled input: Left release at (662.0000, 680.0000)
 == checkpoint 161 at frame 162: EQUIP the mantle
@@ -17967,7 +17967,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 162 at frame 163: #9243f566b23c191c over 451 blocks
+-- checkpoint 162 at frame 163: #542e0348808b7474 over 451 blocks
 == checkpoint 163 at frame 164: a click on the wardrobe's backdrop, which leaves the wardrobe open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0993, 0.0000)
@@ -18011,7 +18011,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 164 at frame 165: #94c75c0f3bbca9ad over 451 blocks
+-- checkpoint 164 at frame 165: #94869b3b7d05bd31 over 451 blocks
 == checkpoint 165 at frame 166: the wardrobe closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0778, 0.0000)
@@ -18063,7 +18063,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 166 at frame 167: #81291d6ab10b217b over 451 blocks
+-- checkpoint 166 at frame 167: #0ab2fba10107d3b8 over 451 blocks
 == checkpoint 167 at frame 168: Vaelis selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0560, 0.0000)
@@ -18297,7 +18297,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 169 at frame 170: #70aa570e746d7ab4 over 451 blocks
+-- checkpoint 169 at frame 170: #d54dd45bd4073b30 over 451 blocks
 == checkpoint 170 at frame 171: WARDROBE for Vaelis, who wears nothing, opened with Escape still held
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0230, 0.0000)
@@ -18500,7 +18500,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#b9cd8c0ae322d8b6
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 173 at frame 174: #eb1e3153f32d36c2 over 451 blocks
+-- checkpoint 173 at frame 174: #9d7db3dcaf8789de over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 174 at frame 175: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -19099,7 +19099,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -20510,7 +20510,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 176 at frame 177: #5750284f4a32778c over 465 blocks
+-- checkpoint 176 at frame 177: #f741fcf43853eef0 over 465 blocks
 == checkpoint 177 at frame 178: RUN CODEX: two victories and a defeat
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9439, 0.0000)
@@ -20652,7 +20652,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -20872,7 +20872,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 11
-  text = "TACTICAL"
+  text = "CLASH"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[1]~/[0]~/[5]~ Label visible
@@ -20899,7 +20899,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 31337"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 178 at frame 179: #dbbf5f30b81f4825 over 465 blocks
+-- checkpoint 178 at frame 179: #40f5272b2c5565e1 over 465 blocks
 == checkpoint 179 at frame 180: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9208, 0.0000)
@@ -20951,7 +20951,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 180 at frame 181: #661170fc6dd44ba6 over 465 blocks
+-- checkpoint 180 at frame 181: #49024b0ba468fe6a over 465 blocks
 == checkpoint 181 at frame 182: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8975, 0.0000)
@@ -21013,11 +21013,11 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 2
--- checkpoint 182 at frame 183: #12ac6a29997314aa over 465 blocks
+-- checkpoint 182 at frame 183: #70fba50c0048f132 over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 183 at frame 184: #c6206044f24dab28 over 465 blocks
+-- checkpoint 183 at frame 184: #c44f542f49b1fd68 over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 184 at frame 185: #9f8e50eb4459c91c over 465 blocks
+-- checkpoint 184 at frame 185: #c8176e44d5477bc4 over 465 blocks
 event unhandled input: "7"
 == checkpoint 185 at frame 186: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
@@ -21080,7 +21080,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 186 at frame 187: #e1d2a9fbff475f6a over 465 blocks
+-- checkpoint 186 at frame 187: #aa39f410268699d2 over 465 blocks
 == checkpoint 187 at frame 188: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8262, 0.0000)
@@ -22516,7 +22516,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 10
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 188 at frame 189: #f5ab93a56b8f577b over 465 blocks
+-- checkpoint 188 at frame 189: #6df2feafd95711f3 over 465 blocks
 event unhandled input: "Escape"
 == checkpoint 189 at frame 190: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible

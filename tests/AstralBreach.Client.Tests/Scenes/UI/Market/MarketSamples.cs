@@ -56,6 +56,10 @@ internal sealed class MarketSamples
     public static ShopCardOfferSnapshot CardOffer(int offerIndex, CardDefinition card, ShopPriceSnapshot price) =>
         new(offerIndex, card.Id, price, IsPurchased: false, IsExotic: false, UpgradeLevel: 0, new EnergyCostSnapshot(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0));
 
+    /// <summary>The commander the market header shows the hull of: 62 of 88.</summary>
+    public RunCommanderSnapshot Commander => new(
+        Catalog.GetCommander(new CommanderDefId("vaelis")), CurrentHp: 62, MaxHp: 88, EquippedItemIds: [], new ForgeRestSnapshot(MaxHpPercent: 25, Heal: 22, HpAfter: 88));
+
     public static RunInventorySnapshot Inventory(int salvage, IReadOnlyList<RunCardSnapshot> deck, IReadOnlyList<RelicDefinition> relics) =>
         new(salvage, deck, relics, ItemStash: [], MinimumDeckSize: 2, MaxItemsPerUnit: 2);
 }

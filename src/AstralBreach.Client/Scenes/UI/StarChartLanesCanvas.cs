@@ -51,10 +51,8 @@ internal sealed partial class StarChartLanesCanvas : Control
         int currentFloor,
         IReadOnlyList<StarChartNodeView> nodes,
         IReadOnlyList<StarChartEdgeView> edges,
-        Dictionary<MapNodeId, Vector2> positions,
-        HashSet<int> reachableFloors)
+        Dictionary<MapNodeId, Vector2> positions)
     {
-        _ = reachableFloors;
         _actNumber = actNumber;
         _totalFloors = Math.Max(1, totalFloors);
         _currentFloor = currentFloor;
@@ -268,7 +266,7 @@ internal sealed partial class StarChartLanesCanvas : Control
                 continue;
             }
 
-            float r = GetNodeBaseRadius(node.NodeType);
+            float r = StarChartTheme.GetNodeRadius(node.NodeType);
             Vector2 off = pos + new Vector2(2.0f, 4.0f);
             _canvas.DrawCircle(off, r + 3.5f, new Color(ink.R, ink.G, ink.B, 0.22f), true, -1f, true);
             _canvas.DrawCircle(off, r + 1.0f, new Color(ink.R, ink.G, ink.B, 0.30f), true, -1f, true);
@@ -285,7 +283,7 @@ internal sealed partial class StarChartLanesCanvas : Control
                 continue;
             }
 
-            DrawSingleNodeHalo(node, pos, GetNodeBaseRadius(node.NodeType));
+            DrawSingleNodeHalo(node, pos, StarChartTheme.GetNodeRadius(node.NodeType));
         }
     }
 
@@ -322,13 +320,6 @@ internal sealed partial class StarChartLanesCanvas : Control
     private bool MatchesFilter(StarChartNodeView node) =>
         (_filterType.HasValue && node.NodeType == _filterType.Value)
         || (_filterHazard && node.Modifier != SectorModifier.None);
-
-    private static float GetNodeBaseRadius(MapNodeType type) => type switch
-    {
-        MapNodeType.Boss => 57f,
-        MapNodeType.Elite => 32f,
-        _ => 27f
-    };
 
     private void DrawSolidCurve(Vector2 from, Vector2 to, Color color, float width, uint seed)
     {

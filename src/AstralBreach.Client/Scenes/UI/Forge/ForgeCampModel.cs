@@ -1,3 +1,5 @@
+using AstralBreach.Client.Presentation;
+
 namespace AstralBreach.Client.Scenes.UI.Forge;
 
 /// <summary>What the forge shows for one refresh.</summary>
@@ -7,7 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 /// <param name="EnchantCards">The deck's Unit and Banner cards, in deck order, which an enchantment can bind to.</param>
 /// <param name="Enchantments">Every Forge Enchantment, by name.</param>
 internal sealed record ForgeCampModel(
-    ForgeHeaderModel Header,
+    HullSalvageModel Header,
     ForgeRestModel Rest,
     IReadOnlyList<ForgeUpgradeTileModel> UpgradeTiles,
     IReadOnlyList<ForgeEnchantCardModel> EnchantCards,

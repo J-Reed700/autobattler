@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Shrine;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Shrine;
@@ -16,7 +17,7 @@ public sealed class AnomalyShrineStateTests
     [Fact]
     public void TheLatestRefreshIsShown()
     {
-        var readout = new ShrineReadoutModel("60/75", 60, 75, "120 ◈");
+        var readout = HullSalvageMapper.For(60, 75, 120);
         var latest = new AnomalyShrineModel(readout, "Latest", "Latest.", []);
         var state = new AnomalyShrineState();
 

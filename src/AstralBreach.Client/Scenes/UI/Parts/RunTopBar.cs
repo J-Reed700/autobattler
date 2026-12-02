@@ -11,10 +11,9 @@ namespace AstralBreach.Client.Scenes.UI.Parts;
 public sealed class RunTopBar
 {
     private readonly Label _actLabel;
-    private readonly Label _hpLabel;
-    private readonly Label _salvageLabel;
+    private readonly HullSalvageReadout _hullSalvage;
 
-    /// <summary>A bar titled <paramref name="title"/>, showing placeholder readouts until <see cref="Show"/>.</summary>
+    /// <summary>A bar titled <paramref name="title"/>, showing nothing for the hull and Salvage until <see cref="Show"/>.</summary>
     public RunTopBar(string title)
     {
         Panel = new PanelContainer
@@ -38,9 +37,7 @@ public sealed class RunTopBar
 
         Row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", "1/3", out _actLabel, AstralPalette.TextPrimary, 14));
         Row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        Row.AddChild(AstralUiKit.CreateTelemetryCell("HULL HP", "75/75", out _hpLabel, AstralPalette.HpGreen, 14));
-        Row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        Row.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", "0 ◈", out _salvageLabel, AstralPalette.AccentBrass, 14));
+        _hullSalvage = new HullSalvageReadout(Row, 14, 24f);
     }
 
     /// <summary>The bar itself, for the screen to place.</summary>
@@ -54,8 +51,6 @@ public sealed class RunTopBar
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         _actLabel.Text = $"{snapshot.Progress.ActNumber}/{snapshot.Progress.TotalActs}";
-        _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
-        _hpLabel.AddThemeColorOverride("font_color", HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp));
-        _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
+        _hullSalvage.Show(HullSalvageMapper.For(snapshot));
     }
 }

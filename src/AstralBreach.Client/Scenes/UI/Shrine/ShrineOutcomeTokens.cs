@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Scenes.UI.Shrine;
@@ -37,7 +38,7 @@ internal static class ShrineOutcomeTokens
         if (resources.SalvageDelta != 0)
         {
             ShrineTone tone = resources.SalvageDelta < 0 && !affordable ? ShrineTone.HpRed : ShrineTone.AccentBrass;
-            tokens.Add(new ShrineTokenModel(Signed(resources.SalvageDelta) + " ◈ SALVAGE", tone));
+            tokens.Add(new ShrineTokenModel(SalvageAmountText.Delta(resources.SalvageDelta) + " SALVAGE", tone));
         }
     }
 

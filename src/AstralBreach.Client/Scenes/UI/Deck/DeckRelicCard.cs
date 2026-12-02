@@ -67,7 +67,7 @@ internal static class DeckRelicCard
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, rarityColor, bold: true, letterSpacing: 1);
         topRow.AddChild(rarityLbl);
 
-        var factionLbl = new Label { Text = AstralPalette.FormatFactionLabel(relic.FactionTag), VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
+        var factionLbl = new Label { Text = FactionText.FullName(relic.FactionTag), VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(factionLbl, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         topRow.AddChild(factionLbl);
 

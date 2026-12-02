@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
@@ -16,12 +17,12 @@ internal sealed class CommandButtons
         group.AddThemeConstantOverride("separation", 6);
         row.AddChild(group);
 
-        _mode = AstralUiKit.CreateGhostButton("MODE: CLASH", minHeight: 32f, fontSize: 11);
-        _mode.TooltipText = "Click to switch between Tactical Clash and Real-Time Blitz.";
+        _mode = AstralUiKit.CreateGhostButton(string.Empty, minHeight: 32f, fontSize: 11);
+        _mode.TooltipText = $"Click to switch between {BattleModeText.Name(BattleModeKind.TacticalClash)} and {BattleModeText.Name(BattleModeKind.RealtimeBlitz)}.";
         _mode.Pressed += signals.ToggleMode;
         group.AddChild(_mode);
 
-        _deck = AstralUiKit.CreateGhostButton("DECK (12)", minHeight: 32f, fontSize: 11);
+        _deck = AstralUiKit.CreateGhostButton(string.Empty, minHeight: 32f, fontSize: 11);
         _deck.Pressed += signals.ViewDeck;
         group.AddChild(_deck);
 
@@ -35,8 +36,8 @@ internal sealed class CommandButtons
     public void Show(CommandButtonsModel buttons)
     {
         _mode.Text = buttons.Mode;
-        _deck.Text = buttons.Deck;
-        _deck.AddThemeColorOverride("font_color", buttons.DeckHasGear ? AstralPalette.AccentBrass : AstralPalette.TextSecondary);
-        _deck.TooltipText = buttons.DeckTooltip;
+        _deck.Text = buttons.Deck.Text;
+        _deck.AddThemeColorOverride("font_color", buttons.Deck.HasGear ? AstralPalette.AccentBrass : AstralPalette.TextSecondary);
+        _deck.TooltipText = buttons.Deck.Tooltip;
     }
 }

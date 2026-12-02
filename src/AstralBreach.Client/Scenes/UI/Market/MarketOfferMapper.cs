@@ -34,7 +34,7 @@ internal sealed class MarketOfferMapper
                 VoidMarketText.OfferCost(offer.Cost),
                 offer.Cost.IsBelowPrintedCost(card),
                 offer.IsExotic ? Faction(card) : null,
-                BadgeText.For(card.Rarity),
+                BadgeText.ForCardRarity(card.Rarity),
                 BadgeText.For(type)),
             new MarketCardFaceModel(
                 new CardArtSubject(type, card.Play.DeployUnitDefId, card.Name, card.Description),
@@ -70,11 +70,9 @@ internal sealed class MarketOfferMapper
             Price(offer.Price, offer.IsPurchased));
     }
 
-    // An exotic schematic names its faction, unless the card has no faction tag.
-    private static MarketFactionBadgeModel? Faction(CardDefinition card) =>
-        string.IsNullOrWhiteSpace(card.FactionTag)
-            ? null
-            : new MarketFactionBadgeModel(BadgeText.ForFaction(card.FactionTag), card.FactionTag);
+    // An exotic schematic names its faction.
+    private static MarketFactionBadgeModel Faction(CardDefinition card) =>
+        new(FactionText.FullName(card.FactionTag), card.FactionTag);
 
     private static MarketOfferPriceModel Price(ShopPriceSnapshot price, bool sold)
     {

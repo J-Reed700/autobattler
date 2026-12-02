@@ -52,8 +52,10 @@ public sealed class DeckCardsMapperTests
     }
 
     [Fact]
-    public void ACommonCardShowsNoRarityBadge() =>
-        Assert.Null(Single(_samples.Catalog.DeckCard(4, _samples.Augment)).Badges.Rarity);
+    public void ACommonCardShowsItsRarityBadgeAsEveryOtherScreenDoes() =>
+        Assert.Equal(
+            BadgeText.ForCardRarity(_samples.Augment.Rarity),
+            Single(_samples.Catalog.DeckCard(4, _samples.Augment)).Badges.Rarity);
 
     [Fact]
     public void AUnitsTileShowsTheUnitItDeploysWithItsStatsAtTheCardsUpgradeLevel()

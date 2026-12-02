@@ -13,11 +13,19 @@ public sealed class BadgeTextTests
         Assert.Equal("MYTHIC", BadgeText.For(ItemRarity.Mythic));
     }
 
+    [Theory]
+    [InlineData(CardRarity.Common, "COMMON")]
+    [InlineData(CardRarity.Rare, "RARE")]
+    [InlineData(CardRarity.Heroic, "HEROIC")]
+    public void ACardsRarityBadgeIsItsNameInCapitals(CardRarity rarity, string badge) =>
+        Assert.Equal(badge, BadgeText.ForCardRarity(rarity));
+
     [Fact]
-    public void AFactionsBadgeIsItsTagInCapitals()
-    {
-        Assert.Equal("AEGIS", BadgeText.ForFaction("aegis"));
-    }
+    public void AStarterCardShowsNoRarityBadge() => Assert.Null(BadgeText.ForCardRarity(CardRarity.Starter));
+
+    [Fact]
+    public void ARarityThatIsNoneOfThemIsRefused() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => BadgeText.ForCardRarity((CardRarity)99));
 
     [Fact]
     public void AnUpgradeBadgeCountsTheUpgrades()

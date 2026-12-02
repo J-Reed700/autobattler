@@ -139,17 +139,17 @@ resource StyleBoxFlat#eef8edae1a4c2b33
 resource FontVariation#d0d6dfcdf3ca5137
   base_font = FontFile#bf31b866a38f2505
   spacing_glyph = 1
-resource StyleBoxFlat#8541ba45be15f140
+resource StyleBoxFlat#dea31ae7fb6e8392
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
   border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
+  corner_radius_top_left = 1
+  corner_radius_top_right = 1
+  corner_radius_bottom_right = 1
+  corner_radius_bottom_left = 1
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 resource FontVariation#c9193cea38ef198b
@@ -647,7 +647,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[3]~ ColorRect visibl
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (926.0000, 180.0000)
+  minimum_size = (984.0000, 180.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -658,7 +658,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
   position = (40.0000, 24.0000)
   size = (1360.0000, 852.0000)
-  minimum_size = (846.0000, 132.0000)
+  minimum_size = (904.0000, 132.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -666,7 +666,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visibl
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (1358.0000, 850.0000)
-  minimum_size = (844.0000, 130.0000)
+  minimum_size = (902.0000, 130.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -684,25 +684,25 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[0]~ ColorRect v
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (502.0000, 90.0000)
+  minimum_size = (565.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (454.0000, 62.0000)
+  minimum_size = (517.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (141.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (141.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -763,7 +763,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (997.0000, 15.0000)
+  size = (934.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -771,31 +771,67 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1013.0000, 3.0000)
-  size = (96.0000, 55.0000)
-  minimum_size = (96.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (950.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (94.0000, 53.0000)
-  minimum_size = (94.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (60.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "HULL HP"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (60.0000, 27.0000)
+  minimum_size = (60.0000, 27.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 20
+  text = "80/88"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[2]~ PanelContainer visible
+  position = (0.0000, 42.0000)
+  size = (60.0000, 4.0000)
+  minimum_size = (58.0000, 4.0000)
+  custom_minimum_size = (58.0000, 4.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#dea31ae7fb6e8392
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[2]~/[0]~ ColorRect visible
+  position = (1.0000, 1.0000)
+  size = (58.0000, 2.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1026.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1043.0000, 10.0000)
   size = (66.0000, 41.0000)
   minimum_size = (66.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (66.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -804,7 +840,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -813,7 +849,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "401 ◈"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ColorRect visible
   position = (1125.0000, 14.0000)
   size = (1.0000, 34.0000)
   minimum_size = (1.0000, 34.0000)
@@ -822,7 +858,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ C
   size_flags_vertical = 4
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ Button visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~ Button visible
   position = (1142.0000, 11.0000)
   size = (168.0000, 40.0000)
   minimum_size = (168.0000, 40.0000)
@@ -845,7 +881,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ B
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 92.0000)
   size = (1358.0000, 758.0000)
-  minimum_size = (844.0000, 38.0000)
+  minimum_size = (902.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -856,7 +892,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginConta
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -864,7 +900,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -921,7 +957,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (765.0000, 508.0000)
+  minimum_size = (848.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -2095,7 +2131,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (301.0000, 248.0000)
+  minimum_size = (384.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2103,7 +2139,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (299.0000, 216.0000)
+  minimum_size = (382.0000, 216.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
@@ -2120,7 +2156,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (299.0000, 214.0000)
+  minimum_size = (382.0000, 214.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2131,7 +2167,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (275.0000, 194.0000)
+  minimum_size = (358.0000, 194.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2139,7 +2175,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (275.0000, 21.0000)
+  minimum_size = (358.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -2173,13 +2209,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (125.0000, 21.0000)
+  size = (42.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (181.0000, 1.0000)
+  position = (98.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -2209,18 +2245,17 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   horizontal_alignment = 1
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (242.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (159.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (129.0000, 17.0000)
+  minimum_size = (129.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -2229,13 +2264,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/margin_bottom = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (115.0000, 13.0000)
+  minimum_size = (115.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9388, 0.8177, 0.5516, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "FORGE"
+  text = "STARFORGED CITADEL"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
@@ -3715,7 +3750,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
 node /VoidMarketGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #8c56c3b2c34505b8 over 308 blocks
+-- checkpoint 2 at frame 3: #95c9036dcc584a63 over 312 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -3760,7 +3795,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #54f33c14e63dddc4 over 308 blocks
+-- checkpoint 4 at frame 5: #6239cfdbc728d7d3 over 312 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the market leaves alone
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3805,13 +3840,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #dfae30263f765633 over 308 blocks
+-- checkpoint 6 at frame 7: #a50aba0e38d742d1 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 7 at frame 8: #d532dbad6a720d0d over 308 blocks
+-- checkpoint 7 at frame 8: #0fbef18ca7ffdde9 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 8 at frame 9: #36c3242249e2deaf over 308 blocks
+-- checkpoint 8 at frame 9: #a68d569976e210c7 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 9 at frame 10: #fb69a495e4441ba4 over 308 blocks
+-- checkpoint 9 at frame 10: #433800b7171b1256 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 10 at frame 11: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -3859,7 +3894,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3868,11 +3903,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 11 at frame 12: #d7a5b943d445fdb9 over 308 blocks
+-- checkpoint 11 at frame 12: #c399f0f2299db45a over 312 blocks
 == checkpoint 12 at frame 13: PURGE CARD: the deck picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9950, 0.0000)
@@ -3919,7 +3954,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -4264,7 +4299,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 13 at frame 14: #393724286f0b70d3 over 308 blocks
+-- checkpoint 13 at frame 14: #a29265cffccb529e over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 14 at frame 15: scrolled down to the deck picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4312,7 +4347,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4321,11 +4356,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -392.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 15 at frame 16: #80aa18c9992d7e82 over 308 blocks
+-- checkpoint 15 at frame 16: #6fa5e3eb0a7fd706 over 312 blocks
 == checkpoint 16 at frame 17: CANCEL: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -4372,7 +4407,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4381,7 +4416,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -4392,7 +4427,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 17 at frame 18: #74933d34e616f6af over 308 blocks
+-- checkpoint 17 at frame 18: #c02f65db4673ed99 over 312 blocks
 == checkpoint 18 at frame 19: PURGE CARD again: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -4439,7 +4474,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -4450,7 +4485,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 19 at frame 20: #926ed4a06b2beb28 over 308 blocks
+-- checkpoint 19 at frame 20: #07d2cfa1a48e4392 over 312 blocks
 == checkpoint 20 at frame 21: PURGE CARD once more: the picker closes
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -4497,7 +4532,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -4508,7 +4543,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 21 at frame 22: #e891c3579e92517b over 308 blocks
+-- checkpoint 21 at frame 22: #dd4d5f7034e5dc51 over 312 blocks
 == checkpoint 22 at frame 23: PURGE CARD: the picker open to pick from
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -4555,7 +4590,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -4566,13 +4601,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   custom_minimum_size = (0.0000, 260.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#9a9ba8c827231660
--- checkpoint 23 at frame 24: #77eb6cdaef7126ed over 308 blocks
+-- checkpoint 23 at frame 24: #fb481f229d44e9c0 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 24 at frame 25: #3fbb829793ed8374 over 308 blocks
+-- checkpoint 24 at frame 25: #e63f750fa148a589 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 25 at frame 26: #b8c5e840b08d03a8 over 308 blocks
+-- checkpoint 25 at frame 26: #7a417ba31521adc1 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 26 at frame 27: #8d18e2de0d6a28c3 over 308 blocks
+-- checkpoint 26 at frame 27: #f1831086ab7588af over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 27 at frame 28: scrolled down to the whole picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4620,7 +4655,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4629,11 +4664,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -586.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 28 at frame 29: #e935c0173de316bf over 308 blocks
+-- checkpoint 28 at frame 29: #f17d6f1405d66f2b over 312 blocks
 event unhandled input: WheelDown release at (717.0000, 742.0000)
 == checkpoint 29 at frame 30: the deck picker a notch down
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4697,7 +4732,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 8
   columns = 4
--- checkpoint 30 at frame 31: #969b16ad6c863211 over 308 blocks
+-- checkpoint 30 at frame 31: #12811f0507312765 over 312 blocks
 event RemoveCardRequested(6)
 event unhandled input: Left release at (555.0000, 730.0000)
 == checkpoint 31 at frame 32: a deck card picked: purged, the picker closed and the purge used
@@ -4743,7 +4778,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -4755,7 +4790,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4764,7 +4799,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -5151,7 +5186,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 33 at frame 34: #50bdef3f2774a685 over 307 blocks
+-- checkpoint 33 at frame 34: #21e59652eac15f38 over 311 blocks
 event BuyCardRequested(3)
 event unhandled input: Left release at (302.5000, 369.0000)
 == checkpoint 34 at frame 35: ACQUIRE a schematic: sold
@@ -5205,7 +5240,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -5302,7 +5337,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[25] #59b4fffd27a217f6
--- checkpoint 35 at frame 36: #5849f65783b4f0e6 over 308 blocks
+-- checkpoint 35 at frame 36: #c9c33e7a293c291b over 312 blocks
 == checkpoint 36 at frame 37: its SOLD button, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9548, 0.0000)
@@ -5389,7 +5424,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 38 at frame 39: #08f99f3cf9b60a37 over 308 blocks
+-- checkpoint 38 at frame 39: #e2d7b4635d4fcf42 over 312 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1070.0000, 603.0000)
 == checkpoint 39 at frame 40: ACQUIRE a gear module: sold
@@ -5435,7 +5470,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -5543,7 +5578,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 41 at frame 42: #aabe30b9b5f7cd81 over 308 blocks
+-- checkpoint 41 at frame 42: #d9e117fcfc4d3ee6 over 312 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.5000, 827.0000)
 == checkpoint 42 at frame 43: ACQUIRE the Merchant's Cipher: sold, and its badge shows
@@ -5592,25 +5627,25 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (621.0000, 90.0000)
+  minimum_size = (684.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (573.0000, 62.0000)
+  minimum_size = (636.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -5644,7 +5679,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   text = "DISCOUNT -25%"
   horizontal_alignment = 1
   vertical_alignment = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -5746,13 +5781,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 43 at frame 44: #84b94198d40656fe over 308 blocks
+-- checkpoint 43 at frame 44: #1dfad52a750e2378 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 44 at frame 45: #ab4d667110f203c1 over 308 blocks
+-- checkpoint 44 at frame 45: #caebb30418930c74 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 45 at frame 46: #52dc55bf5502f39a over 308 blocks
+-- checkpoint 45 at frame 46: #b2905a2d2316fe15 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 46 at frame 47: #54f72e8fd609416f over 308 blocks
+-- checkpoint 46 at frame 47: #1d97e0cd1f39f57a over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 47 at frame 48: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5800,7 +5835,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -5808,11 +5843,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 48 at frame 49: #8cfe0e4793193e43 over 308 blocks
+-- checkpoint 48 at frame 49: #4262959e0ad59e6c over 312 blocks
 event RerollShopRequested()
 == checkpoint 49 at frame 50: RESTOCK: a fresh stock, the first relic restocked out of reach
 resource StyleBoxFlat#d2a1dbef7bf1f6b8
@@ -5904,34 +5939,61 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (991.0000, 180.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 40
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 40
+  theme_override_constants/margin_bottom = 24
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
+  position = (40.0000, 24.0000)
+  size = (1360.0000, 852.0000)
+  minimum_size = (911.0000, 132.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1358.0000, 850.0000)
+  minimum_size = (909.0000, 130.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (609.0000, 90.0000)
+  minimum_size = (672.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (561.0000, 62.0000)
+  minimum_size = (624.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 62.0000)
+  size = (946.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 43.0000)
+  size = (946.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (1009.0000, 15.0000)
+  size = (946.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -5939,31 +6001,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1025.0000, 3.0000)
-  size = (84.0000, 55.0000)
-  minimum_size = (84.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (962.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (82.0000, 53.0000)
-  minimum_size = (82.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1038.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1055.0000, 10.0000)
   size = (54.0000, 41.0000)
   minimum_size = (54.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (54.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -5972,7 +6037,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -5981,6 +6046,32 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "93 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 92.0000)
+  size = (1358.0000, 758.0000)
+  minimum_size = (909.0000, 38.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 20
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (861.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  horizontal_scroll_mode = 0
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (855.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (1124.0000, 0.0000)
   size = (180.0000, 30.0000)
@@ -6005,7 +6096,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (772.0000, 508.0000)
+  minimum_size = (855.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -6538,7 +6629,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (308.0000, 248.0000)
+  minimum_size = (391.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -6546,14 +6637,14 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (306.0000, 201.0000)
+  minimum_size = (389.0000, 201.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (306.0000, 199.0000)
+  minimum_size = (389.0000, 199.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6564,7 +6655,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (282.0000, 179.0000)
+  minimum_size = (365.0000, 179.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6572,7 +6663,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (282.0000, 21.0000)
+  minimum_size = (365.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -6588,13 +6679,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (118.0000, 21.0000)
+  size = (35.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (174.0000, 1.0000)
+  position = (91.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -6603,13 +6694,12 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (235.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (152.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
   position = (290.0000, 1.0000)
@@ -6897,13 +6987,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 14
   text = "107 ◈"
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #3ef6200191068ac8 over 308 blocks
+-- checkpoint 50 at frame 51: #3b184b33ec99622e over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 51 at frame 52: #ff850c75e70cccef over 308 blocks
+-- checkpoint 51 at frame 52: #25ca513bf7a16b81 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 52 at frame 53: #65c929436c31b460 over 308 blocks
+-- checkpoint 52 at frame 53: #d2c1bc9bf60ad8e7 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 53 at frame 54: #ae4f8a04ee2d1326 over 308 blocks
+-- checkpoint 53 at frame 54: #a2c13b5cfa0eb1f6 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 54 at frame 55: scrolled down to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -6951,7 +7041,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (861.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6960,11 +7050,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (855.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 55 at frame 56: #3af3f626cdac9aa1 over 308 blocks
+-- checkpoint 55 at frame 56: #3ce35fd7e1166258 over 312 blocks
 == checkpoint 56 at frame 57: a LOCKED relic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8907, 0.0000)
@@ -7008,7 +7098,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 57 at frame 58: #e0a326c5db54d798 over 308 blocks
+-- checkpoint 57 at frame 58: #c71b6dd2ddd8e435 over 312 blocks
 event LeaveShopRequested()
 == checkpoint 58 at frame 59: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -7110,28 +7200,55 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (984.0000, 180.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 40
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 40
+  theme_override_constants/margin_bottom = 24
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
+  position = (40.0000, 24.0000)
+  size = (1360.0000, 852.0000)
+  minimum_size = (904.0000, 132.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1358.0000, 850.0000)
+  minimum_size = (902.0000, 130.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (502.0000, 90.0000)
+  minimum_size = (565.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (454.0000, 62.0000)
+  minimum_size = (517.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (141.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (141.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -7146,7 +7263,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (997.0000, 15.0000)
+  size = (934.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -7154,31 +7271,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1013.0000, 3.0000)
-  size = (96.0000, 55.0000)
-  minimum_size = (96.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (950.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (94.0000, 53.0000)
-  minimum_size = (94.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1026.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1043.0000, 10.0000)
   size = (66.0000, 41.0000)
   minimum_size = (66.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (66.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -7187,7 +7307,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -7196,6 +7316,33 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "401 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 92.0000)
+  size = (1358.0000, 758.0000)
+  minimum_size = (902.0000, 38.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 20
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (854.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 302
+  horizontal_scroll_mode = 0
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -302.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (1124.0000, 0.0000)
   size = (180.0000, 30.0000)
@@ -7220,7 +7367,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (765.0000, 508.0000)
+  minimum_size = (848.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -7709,7 +7856,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (301.0000, 248.0000)
+  minimum_size = (384.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -7717,14 +7864,14 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (299.0000, 216.0000)
+  minimum_size = (382.0000, 216.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (299.0000, 214.0000)
+  minimum_size = (382.0000, 214.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7735,7 +7882,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (275.0000, 194.0000)
+  minimum_size = (358.0000, 194.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -7743,7 +7890,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (275.0000, 21.0000)
+  minimum_size = (358.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -7759,13 +7906,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (125.0000, 21.0000)
+  size = (42.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (181.0000, 1.0000)
+  position = (98.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -7774,13 +7921,12 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (242.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (159.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
   position = (297.0000, 1.0000)
@@ -8391,7 +8537,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 61 at frame 62: #9078d58434128312 over 308 blocks
+-- checkpoint 61 at frame 62: #8c67a5c746657f04 over 312 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.5000, 827.0000)
 == checkpoint 62 at frame 63: ACQUIRE the first relic
@@ -8437,7 +8583,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -8502,7 +8648,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 63 at frame 64: #d93e589a7b2a4081 over 308 blocks
+-- checkpoint 63 at frame 64: #fb355fe5845fc75c over 312 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.5000, 827.0000)
 == checkpoint 64 at frame 65: ACQUIRE the Merchant's Cipher
@@ -8551,25 +8697,25 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (621.0000, 90.0000)
+  minimum_size = (684.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (573.0000, 62.0000)
+  minimum_size = (636.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -8582,7 +8728,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   tooltip_text = "Your relics take 25% off all Void Market and Chassis Purge prices."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -8690,7 +8836,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 66 at frame 67: #07561d22048e188d over 308 blocks
+-- checkpoint 66 at frame 67: #54fefa187751a38d over 312 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (412.0000, 603.0000)
 == checkpoint 67 at frame 68: ACQUIRE the first gear module
@@ -8739,31 +8885,31 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (609.0000, 90.0000)
+  minimum_size = (672.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (561.0000, 62.0000)
+  minimum_size = (624.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 62.0000)
+  size = (946.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 43.0000)
+  size = (946.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (1009.0000, 15.0000)
+  size = (946.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -8771,31 +8917,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1025.0000, 3.0000)
-  size = (84.0000, 55.0000)
-  minimum_size = (84.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (962.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (82.0000, 53.0000)
-  minimum_size = (82.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1038.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1055.0000, 10.0000)
   size = (54.0000, 41.0000)
   minimum_size = (54.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (54.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -8804,7 +8953,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -8869,7 +9018,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 68 at frame 69: #d8cb4303fc29171f over 308 blocks
+-- checkpoint 68 at frame 69: #35b34d30db03eb6a over 312 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1070.0000, 603.0000)
 == checkpoint 69 at frame 70: ACQUIRE the second: the schematics and the purge out of reach
@@ -8915,7 +9064,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -9244,7 +9393,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 70 at frame 71: #9eeb4802b73dea16 over 308 blocks
+-- checkpoint 70 at frame 71: #e8ce970f5631cc06 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 71 at frame 72: scrolled up to the schematics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9292,7 +9441,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9301,11 +9450,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -212.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 72 at frame 73: #5ff789bca210d4d7 over 308 blocks
+-- checkpoint 72 at frame 73: #8902a452e9fd12a9 over 312 blocks
 == checkpoint 73 at frame 74: a LOCKED schematic, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8148, 0.0000)
@@ -9349,7 +9498,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 74 at frame 75: #ba81614399042e3c over 308 blocks
+-- checkpoint 74 at frame 75: #ab259e4d8d9d8a46 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 75 at frame 76: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9397,7 +9546,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9406,11 +9555,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 76 at frame 77: #02d9bea02003a088 over 308 blocks
+-- checkpoint 76 at frame 77: #fef9093fbad3f17c over 312 blocks
 == checkpoint 77 at frame 78: the purge out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
@@ -9454,13 +9603,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #238c9148310808ae over 308 blocks
+-- checkpoint 78 at frame 79: #6389302011fc55f3 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 79 at frame 80: #1b02e433005a2da3 over 308 blocks
+-- checkpoint 79 at frame 80: #6b3ffa4da6e806d2 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 80 at frame 81: #11ba017eff3755b8 over 308 blocks
+-- checkpoint 80 at frame 81: #353fec6ae6758a9a over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
--- checkpoint 81 at frame 82: #e9565aa264f34a53 over 308 blocks
+-- checkpoint 81 at frame 82: #0d4a6f6d70891912 over 312 blocks
 event unhandled input: WheelUp release at (720.0000, 495.0000)
 == checkpoint 82 at frame 83: scrolled up to the restock
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9508,7 +9657,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -9516,11 +9665,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 83 at frame 84: #c73f5476bad22587 over 308 blocks
+-- checkpoint 83 at frame 84: #031062df424ac185 over 312 blocks
 event RerollShopRequested()
 == checkpoint 84 at frame 85: RESTOCK with the last of the salvage: every new offer out of reach
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -9565,34 +9714,61 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (991.0000, 180.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 40
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 40
+  theme_override_constants/margin_bottom = 24
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
+  position = (40.0000, 24.0000)
+  size = (1360.0000, 852.0000)
+  minimum_size = (911.0000, 132.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1358.0000, 850.0000)
+  minimum_size = (909.0000, 130.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (599.0000, 90.0000)
+  minimum_size = (662.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (551.0000, 62.0000)
+  minimum_size = (614.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1019.0000, 62.0000)
+  size = (956.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1019.0000, 43.0000)
+  size = (956.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (1019.0000, 15.0000)
+  size = (956.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -9600,31 +9776,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1035.0000, 3.0000)
-  size = (74.0000, 55.0000)
-  minimum_size = (74.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (972.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (72.0000, 53.0000)
-  minimum_size = (72.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1048.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1065.0000, 10.0000)
   size = (44.0000, 41.0000)
   minimum_size = (44.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (44.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -9633,7 +9812,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (44.0000, 27.0000)
   minimum_size = (42.0000, 27.0000)
@@ -9642,6 +9821,32 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "1 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 92.0000)
+  size = (1358.0000, 758.0000)
+  minimum_size = (909.0000, 38.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 20
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (861.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  horizontal_scroll_mode = 0
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (855.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (1124.0000, 0.0000)
   size = (180.0000, 30.0000)
@@ -9667,7 +9872,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (772.0000, 508.0000)
+  minimum_size = (855.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -10156,7 +10361,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (308.0000, 248.0000)
+  minimum_size = (391.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -10164,14 +10369,14 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (306.0000, 201.0000)
+  minimum_size = (389.0000, 201.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (306.0000, 199.0000)
+  minimum_size = (389.0000, 199.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -10182,7 +10387,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (282.0000, 179.0000)
+  minimum_size = (365.0000, 179.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -10190,7 +10395,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (282.0000, 21.0000)
+  minimum_size = (365.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -10206,13 +10411,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (118.0000, 21.0000)
+  size = (35.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (174.0000, 1.0000)
+  position = (91.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -10221,13 +10426,12 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (235.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (152.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
   position = (290.0000, 1.0000)
@@ -10506,7 +10710,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "LOCKED"
--- checkpoint 85 at frame 86: #c1d39af9464496b3 over 308 blocks
+-- checkpoint 85 at frame 86: #15d45f65b98359db over 312 blocks
 == checkpoint 86 at frame 87: RESTOCK out of reach, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7436, 0.0000)
@@ -10550,7 +10754,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 87 at frame 88: #5344897f14b8dcf9 over 308 blocks
+-- checkpoint 87 at frame 88: #45fa4704a1658ba4 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 88 at frame 89: scrolled down to the gear
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -10598,7 +10802,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (861.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -10607,11 +10811,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -90.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (855.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 89 at frame 90: #a27a8fedb459ad8c over 308 blocks
+-- checkpoint 89 at frame 90: #267d6e8705e5294c over 312 blocks
 == checkpoint 90 at frame 91: a LOCKED gear module, which does nothing
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7194, 0.0000)
@@ -10655,7 +10859,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 91 at frame 92: #d8967839e5d2226e over 308 blocks
+-- checkpoint 91 at frame 92: #399155e3540840cd over 312 blocks
 event LeaveShopRequested()
 == checkpoint 92 at frame 93: LEAVE MARKET: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -10757,28 +10961,55 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (984.0000, 180.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  theme_override_constants/margin_left = 40
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 40
+  theme_override_constants/margin_bottom = 24
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
+  position = (40.0000, 24.0000)
+  size = (1360.0000, 852.0000)
+  minimum_size = (904.0000, 132.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (1358.0000, 850.0000)
+  minimum_size = (902.0000, 130.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (502.0000, 90.0000)
+  minimum_size = (565.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (454.0000, 62.0000)
+  minimum_size = (517.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (141.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (141.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -10793,7 +11024,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (997.0000, 15.0000)
+  size = (934.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -10801,31 +11032,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1013.0000, 3.0000)
-  size = (96.0000, 55.0000)
-  minimum_size = (96.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (950.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (94.0000, 53.0000)
-  minimum_size = (94.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1026.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1043.0000, 10.0000)
   size = (66.0000, 41.0000)
   minimum_size = (66.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (66.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -10834,7 +11068,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -10843,6 +11077,33 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
   text = "401 ◈"
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 92.0000)
+  size = (1358.0000, 758.0000)
+  minimum_size = (902.0000, 38.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 20
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
+  position = (24.0000, 18.0000)
+  size = (1310.0000, 720.0000)
+  minimum_size = (854.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  scroll_vertical = 90
+  horizontal_scroll_mode = 0
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, -90.0000)
+  size = (1304.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/separation = 18
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[1]~ Button visible
   position = (1124.0000, 0.0000)
   size = (180.0000, 30.0000)
@@ -10867,7 +11128,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (765.0000, 508.0000)
+  minimum_size = (848.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -11486,7 +11747,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (301.0000, 248.0000)
+  minimum_size = (384.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -11494,14 +11755,14 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (299.0000, 216.0000)
+  minimum_size = (382.0000, 216.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (299.0000, 214.0000)
+  minimum_size = (382.0000, 214.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -11512,7 +11773,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (275.0000, 194.0000)
+  minimum_size = (358.0000, 194.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -11520,7 +11781,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (275.0000, 21.0000)
+  minimum_size = (358.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
@@ -11536,13 +11797,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (125.0000, 21.0000)
+  size = (42.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (181.0000, 1.0000)
+  position = (98.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -11551,13 +11812,12 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (242.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (159.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
   position = (297.0000, 1.0000)
@@ -11973,11 +12233,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "PURGE CARD — 60 ◈"
--- checkpoint 94 at frame 95: #64a330bff4eff1e9 over 308 blocks
+-- checkpoint 94 at frame 95: #5675072ff45717f9 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 95 at frame 96: #02631a1b30dfe279 over 308 blocks
+-- checkpoint 95 at frame 96: #f667f018c3bddb2d over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 96 at frame 97: #d2f5647e8789d2e4 over 308 blocks
+-- checkpoint 96 at frame 97: #3f0aeb5e7a53e981 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 97 at frame 98: scrolled down to the purge tray
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -12025,7 +12285,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -12034,11 +12294,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 98 at frame 99: #a40aa0b1ee3113d6 over 308 blocks
+-- checkpoint 98 at frame 99: #3a645bf899537884 over 312 blocks
 == checkpoint 99 at frame 100: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6612, 0.0000)
@@ -12085,7 +12345,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -12362,7 +12622,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 100 at frame 101: #29fce6327e3063e3 over 308 blocks
+-- checkpoint 100 at frame 101: #6aa978427927dfd1 over 312 blocks
 event LeaveShopRequested()
 == checkpoint 101 at frame 102: LEAVE MARKET with the picker open: back on the map
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView Control (VoidMarketView) hidden
@@ -12467,7 +12727,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -12787,7 +13047,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #cb7ff0da83551492 over 308 blocks
+-- checkpoint 104 at frame 105: #0c943c47af360982 over 312 blocks
 == checkpoint 105 at frame 106: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6194, 0.0000)
@@ -12834,7 +13094,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -13215,7 +13475,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -13535,7 +13795,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 109 at frame 110: #7325da6d48ad0ae2 over 308 blocks
+-- checkpoint 109 at frame 110: #a5cc3ca3926019af over 312 blocks
 == checkpoint 110 at frame 111: PURGE CARD: the picker opens
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5828, 0.0000)
@@ -13582,7 +13842,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -13905,7 +14165,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -14438,7 +14698,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 114 at frame 115: #10289b805600c73d over 308 blocks
+-- checkpoint 114 at frame 115: #c66746fe64149769 over 312 blocks
 == checkpoint 115 at frame 116: PURGE CARD: the picker shows the enchanted card
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5446, 0.0000)
@@ -14485,7 +14745,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -14808,31 +15068,31 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (490.0000, 90.0000)
+  minimum_size = (553.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (442.0000, 62.0000)
+  minimum_size = (505.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 62.0000)
+  size = (946.0000, 62.0000)
   minimum_size = (141.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 43.0000)
+  size = (946.0000, 43.0000)
   minimum_size = (141.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (1009.0000, 15.0000)
+  size = (946.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -14840,31 +15100,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1025.0000, 3.0000)
-  size = (84.0000, 55.0000)
-  minimum_size = (84.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (962.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (82.0000, 53.0000)
-  minimum_size = (82.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1038.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1055.0000, 10.0000)
   size = (54.0000, 41.0000)
   minimum_size = (54.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (54.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -14873,7 +15136,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -15094,31 +15357,31 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (502.0000, 90.0000)
+  minimum_size = (565.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (454.0000, 62.0000)
+  minimum_size = (517.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (141.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (141.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (997.0000, 15.0000)
+  size = (934.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -15126,31 +15389,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1013.0000, 3.0000)
-  size = (96.0000, 55.0000)
-  minimum_size = (96.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (950.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (94.0000, 53.0000)
-  minimum_size = (94.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1026.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1043.0000, 10.0000)
   size = (66.0000, 41.0000)
   minimum_size = (66.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (66.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -15159,7 +15425,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -15520,7 +15786,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1147.0000)
-  minimum_size = (790.0000, 1147.0000)
+  minimum_size = (848.0000, 1147.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -16821,7 +17087,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (926.0000, 180.0000)
+  minimum_size = (984.0000, 180.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16832,7 +17098,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~ MarginContainer visible
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visible
   position = (40.0000, 24.0000)
   size = (1360.0000, 852.0000)
-  minimum_size = (846.0000, 132.0000)
+  minimum_size = (904.0000, 132.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16840,7 +17106,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~ PanelContainer visibl
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (1358.0000, 850.0000)
-  minimum_size = (844.0000, 130.0000)
+  minimum_size = (902.0000, 130.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16848,7 +17114,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~ VBoxContainer vi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
   position = (0.0000, 92.0000)
   size = (1358.0000, 758.0000)
-  minimum_size = (844.0000, 38.0000)
+  minimum_size = (902.0000, 38.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16859,7 +17125,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~ MarginConta
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -16867,7 +17133,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -16924,7 +17190,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~ GridContainer visible
   position = (0.0000, 56.0000)
   size = (1304.0000, 508.0000)
-  minimum_size = (765.0000, 508.0000)
+  minimum_size = (848.0000, 508.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -18098,7 +18364,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~ PanelContainer visible
   position = (878.0000, 260.0000)
   size = (426.0000, 248.0000)
-  minimum_size = (301.0000, 248.0000)
+  minimum_size = (384.0000, 248.0000)
   custom_minimum_size = (220.0000, 248.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -18106,7 +18372,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (424.0000, 246.0000)
-  minimum_size = (299.0000, 216.0000)
+  minimum_size = (382.0000, 216.0000)
   layout_mode = 2
   size_flags_vertical = 3
   theme_override_constants/separation = 0
@@ -18123,7 +18389,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (424.0000, 244.0000)
-  minimum_size = (299.0000, 214.0000)
+  minimum_size = (382.0000, 214.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18134,7 +18400,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (400.0000, 224.0000)
-  minimum_size = (275.0000, 194.0000)
+  minimum_size = (358.0000, 194.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -18142,7 +18408,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (400.0000, 21.0000)
-  minimum_size = (275.0000, 21.0000)
+  minimum_size = (358.0000, 21.0000)
   layout_mode = 2
   theme_override_constants/separation = 6
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
@@ -18176,13 +18442,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[1]~ Control visible
   position = (50.0000, 0.0000)
-  size = (125.0000, 21.0000)
+  size = (42.0000, 21.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[2]~ PanelContainer visible
-  position = (181.0000, 1.0000)
+  position = (98.0000, 1.0000)
   size = (55.0000, 19.0000)
   minimum_size = (55.0000, 19.0000)
   layout_mode = 2
@@ -18212,18 +18478,17 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   horizontal_alignment = 1
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~ PanelContainer visible
-  position = (242.0000, 1.0000)
-  size = (49.0000, 19.0000)
-  minimum_size = (49.0000, 19.0000)
+  position = (159.0000, 1.0000)
+  size = (132.0000, 19.0000)
+  minimum_size = (132.0000, 19.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = "STARFORGED CITADEL"
-  mouse_filter = 1
+  mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#2e116c72a50bbb69
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~ MarginContainer visible
   position = (2.0000, 1.0000)
-  size = (46.0000, 17.0000)
-  minimum_size = (46.0000, 17.0000)
+  size = (129.0000, 17.0000)
+  minimum_size = (129.0000, 17.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
@@ -18232,13 +18497,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_constants/margin_bottom = 2
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~ Label visible
   position = (7.0000, 2.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (115.0000, 13.0000)
+  minimum_size = (115.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9388, 0.8177, 0.5516, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "FORGE"
+  text = "STARFORGED CITADEL"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[5]~/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
@@ -19686,13 +19951,13 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = text[23] #90d11b98c364b24a
--- checkpoint 121 at frame 122: #3a0b07fd1388313f over 308 blocks
+-- checkpoint 121 at frame 122: #862b504e8ebf8bbe over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 122 at frame 123: #daac73bcd1a4604d over 308 blocks
+-- checkpoint 122 at frame 123: #f1014dcd63305a4b over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 123 at frame 124: #e4e25dc0116639bd over 308 blocks
+-- checkpoint 123 at frame 124: #ce86b80a9a44ee9c over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 124 at frame 125: #b7f2c99ac9c0231f over 308 blocks
+-- checkpoint 124 at frame 125: #4d2c15dfef01fc1c over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 125 at frame 126: scrolled to the relics
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -19740,7 +20005,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -19749,11 +20014,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -360.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
--- checkpoint 126 at frame 127: #4f683658a8d4815d over 308 blocks
+-- checkpoint 126 at frame 127: #cbaa53dac8d871f3 over 312 blocks
 event BuyRelicRequested(0)
 event unhandled input: Left release at (331.5000, 769.0000)
 == checkpoint 127 at frame 128: ACQUIRE the first relic
@@ -19799,7 +20064,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -19864,7 +20129,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 128 at frame 129: #584b94bc2fb9da00 over 308 blocks
+-- checkpoint 128 at frame 129: #87596f8f3d77b59c over 312 blocks
 event BuyRelicRequested(1)
 event unhandled input: Left release at (820.5000, 769.0000)
 == checkpoint 129 at frame 130: ACQUIRE the Merchant's Cipher
@@ -19913,25 +20178,25 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (621.0000, 90.0000)
+  minimum_size = (684.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (573.0000, 62.0000)
+  minimum_size = (636.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 62.0000)
+  size = (934.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (997.0000, 43.0000)
+  size = (934.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
@@ -19944,7 +20209,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   tooltip_text = "Your relics take 25% off all Void Market and Chassis Purge prices."
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (66.0000, 27.0000)
   minimum_size = (66.0000, 27.0000)
@@ -20052,7 +20317,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 131 at frame 132: #baeb0a1986586add over 308 blocks
+-- checkpoint 131 at frame 132: #21dcf125f53896dd over 312 blocks
 event BuyItemRequested(0)
 event unhandled input: Left release at (412.0000, 545.0000)
 == checkpoint 132 at frame 133: ACQUIRE the first gear module
@@ -20101,31 +20366,31 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1358.0000, 90.0000)
-  minimum_size = (609.0000, 90.0000)
+  minimum_size = (672.0000, 90.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (1310.0000, 62.0000)
-  minimum_size = (561.0000, 62.0000)
+  minimum_size = (624.0000, 62.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 62.0000)
+  size = (946.0000, 62.0000)
   minimum_size = (260.0000, 62.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 4
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (1009.0000, 43.0000)
+  size = (946.0000, 43.0000)
   minimum_size = (260.0000, 43.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 47.0000)
-  size = (1009.0000, 15.0000)
+  size = (946.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -20133,31 +20398,34 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 12
   text = "Black-market schematics, cybernetic gear, Astral Relics, and Chassis Purge services."
   autowrap_mode = 3
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (1025.0000, 3.0000)
-  size = (84.0000, 55.0000)
-  minimum_size = (84.0000, 55.0000)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
+  position = (962.0000, 8.0000)
+  size = (60.0000, 46.0000)
+  minimum_size = (60.0000, 46.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (82.0000, 53.0000)
-  minimum_size = (82.0000, 53.0000)
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
+  theme_override_constants/separation = 1
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ ColorRect visible
+  position = (1038.0000, 14.0000)
+  size = (1.0000, 34.0000)
+  minimum_size = (1.0000, 34.0000)
+  custom_minimum_size = (1.0000, 34.0000)
   layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ VBoxContainer visible
+  position = (1055.0000, 10.0000)
   size = (54.0000, 41.0000)
   minimum_size = (54.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (54.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -20166,7 +20434,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -20231,7 +20499,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "SOLD"
--- checkpoint 133 at frame 134: #fa9bf70a34a52b84 over 308 blocks
+-- checkpoint 133 at frame 134: #520568d7891e1507 over 312 blocks
 event BuyItemRequested(1)
 event unhandled input: Left release at (1070.0000, 545.0000)
 == checkpoint 134 at frame 135: ACQUIRE the second: the purge out of reach, the picker still open
@@ -20277,7 +20545,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
-node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (54.0000, 27.0000)
   minimum_size = (54.0000, 27.0000)
@@ -20606,11 +20874,11 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "NEED 60 ◈"
--- checkpoint 135 at frame 136: #0bd57cd2694b10ed over 308 blocks
+-- checkpoint 135 at frame 136: #d790c25979e03e44 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 136 at frame 137: #df84c6a4e68f27ec over 308 blocks
+-- checkpoint 136 at frame 137: #e0d306006681f61b over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
--- checkpoint 137 at frame 138: #888e21cea5ec20b2 over 308 blocks
+-- checkpoint 137 at frame 138: #c1e88d9d189302a9 over 312 blocks
 event unhandled input: WheelDown release at (720.0000, 495.0000)
 == checkpoint 138 at frame 139: scrolled down to the picker
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20658,7 +20926,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20667,7 +20935,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -586.0000)
   size = (1304.0000, 1306.0000)
-  minimum_size = (790.0000, 1306.0000)
+  minimum_size = (848.0000, 1306.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18
@@ -20714,7 +20982,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
   texture = ImageTexture#285f7fbfef0db2eb
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 140 at frame 141: #6f743688e7e8b5ff over 308 blocks
+-- checkpoint 140 at frame 141: #3cc0ac83bc73d545 over 312 blocks
 event RemoveCardRequested(1)
 == checkpoint 141 at frame 142: a deck card picked with the purge out of reach: refused, the picker closed
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20762,7 +21030,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[0]~/[1]~/[2]~ TextureRect visi
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ ScrollContainer visible
   position = (24.0000, 18.0000)
   size = (1310.0000, 720.0000)
-  minimum_size = (796.0000, 0.0000)
+  minimum_size = (854.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20771,7 +21039,7 @@ node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~ Scroll
 node /VoidMarketGolden/[0]Main/[0]VoidMarketView/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -302.0000)
   size = (1304.0000, 1022.0000)
-  minimum_size = (790.0000, 1022.0000)
+  minimum_size = (848.0000, 1022.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 18

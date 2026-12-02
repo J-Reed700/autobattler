@@ -1,5 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
 
@@ -16,8 +18,8 @@ internal sealed class TitleScenario
 {
     private const string SelectCommander = "SELECT COMMANDER";
     private const string Selected = "SELECTED";
-    private const string Tactical = "Tactical Clash";
-    private const string Blitz = "Real-Time Blitz";
+    private static readonly string Tactical = BattleModeText.Name(BattleModeKind.TacticalClash);
+    private static readonly string Blitz = BattleModeText.Name(BattleModeKind.RealtimeBlitz);
     private const string Shallower = "-";
     private const string Deeper = "+";
     private const string Embark = "EMBARK INTO THE BREACH";

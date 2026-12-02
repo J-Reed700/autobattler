@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
 
@@ -39,6 +40,6 @@ public sealed class RunReadingsTests
     {
         RunSnapshot run = _run with { Settings = _run.Settings with { BreachDepth = 4 } };
 
-        Assert.Equal(DepthReading.For(4), RunReadings.For(run).Depth);
+        Assert.Equal(RunTelemetryMapper.Depth(4), RunReadings.For(run).Depth);
     }
 }

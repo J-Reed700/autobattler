@@ -7,4 +7,7 @@ public static class SalvageAmountText
 {
     /// <summary>The amount, e.g. "80 ◈".</summary>
     public static string For(int salvage) => string.Create(CultureInfo.InvariantCulture, $"{salvage} ◈");
+
+    /// <summary>A change of Salvage, signed, e.g. "+12 ◈" or "-50 ◈".</summary>
+    public static string Delta(int delta) => string.Create(CultureInfo.InvariantCulture, $"{(delta > 0 ? "+" : string.Empty)}{delta} ◈");
 }

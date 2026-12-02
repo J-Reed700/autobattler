@@ -7,10 +7,9 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 /// <summary>The forge panel's header: the forge's emblem and title, then the hull and Salvage readouts.</summary>
 internal sealed class ForgeCampHeader
 {
-    private readonly Label _hull;
-    private readonly Label _salvage;
+    private readonly HullSalvageReadout _hullSalvage;
 
-    /// <summary>Builds the header into the panel's <paramref name="headerRow"/>, with placeholder readouts.</summary>
+    /// <summary>Builds the header into the panel's <paramref name="headerRow"/>, with readouts that read nothing until shown.</summary>
     public ForgeCampHeader(ArtLibrary art, HBoxContainer headerRow)
     {
         ArgumentNullException.ThrowIfNull(headerRow);
@@ -19,18 +18,11 @@ internal sealed class ForgeCampHeader
         AddTitle(headerRow);
 
         // Clean HP & Salvage Telemetry Cells
-        headerRow.AddChild(TelemetryTray.Create("HULL HP", "75/75", out _hull, AstralPalette.HpGreen, 16));
-        headerRow.AddChild(AstralUiKit.CreateVerticalRule(30f));
-        headerRow.AddChild(TelemetryTray.Create("SALVAGE", "80 ◈", out _salvage, AstralPalette.AccentBrass, 16));
+        _hullSalvage = new HullSalvageReadout(headerRow, 16, 30f);
     }
 
-    public void Show(ForgeHeaderModel header)
-    {
-        ArgumentNullException.ThrowIfNull(header);
-        _hull.Text = header.Hull;
-        _hull.AddThemeColorOverride("font_color", HullColor.For(header.CurrentHp, header.MaxHp));
-        _salvage.Text = header.Salvage;
-    }
+    /// <summary>Shows <paramref name="header"/>.</summary>
+    public void Show(HullSalvageModel header) => _hullSalvage.Show(header);
 
     private static void AddTitle(HBoxContainer headerRow)
     {

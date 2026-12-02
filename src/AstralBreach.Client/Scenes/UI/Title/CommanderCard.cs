@@ -124,7 +124,7 @@ internal sealed class CommanderCard
     {
         var factionLbl = new Label
         {
-            Text = AstralPalette.FormatFactionLabel(identity.FactionTag),
+            Text = FactionText.FullName(identity.FactionTag),
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         AstralUiKit.StyleMonoLabel(

@@ -142,22 +142,22 @@ resource FontFile#7d16b7034a926d63
 resource FontVariation#b414380c9d46ce0c
   base_font = FontFile#7d16b7034a926d63
   spacing_glyph = 1
-resource StyleBoxFlat#8541ba45be15f140
+resource FontVariation#d0d6dfcdf3ca5137
+  base_font = FontFile#bf31b866a38f2505
+  spacing_glyph = 1
+resource StyleBoxFlat#dea31ae7fb6e8392
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
   border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
+  corner_radius_top_left = 1
+  corner_radius_top_right = 1
+  corner_radius_bottom_right = 1
+  corner_radius_bottom_left = 1
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource FontVariation#d0d6dfcdf3ca5137
-  base_font = FontFile#bf31b866a38f2505
-  spacing_glyph = 1
 resource StyleBoxFlat#e80a1a62219918d3
   content_margin_left = 14.0000
   content_margin_top = 6.0000
@@ -710,7 +710,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~ PanelContainer visible
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (958.0000, 565.0000)
-  minimum_size = (529.0000, 565.0000)
+  minimum_size = (496.0000, 565.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -728,13 +728,13 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[0]~ ColorRect vis
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (958.0000, 89.0000)
-  minimum_size = (529.0000, 89.0000)
+  minimum_size = (479.0000, 89.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#e5bc11552f827dd7
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (24.0000, 14.0000)
   size = (910.0000, 61.0000)
-  minimum_size = (481.0000, 61.0000)
+  minimum_size = (431.0000, 61.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ TextureRect visible
@@ -752,21 +752,21 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ Tex
   stretch_mode = 6
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
   position = (56.0000, 0.0000)
-  size = (650.0000, 61.0000)
+  size = (700.0000, 61.0000)
   minimum_size = (221.0000, 61.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 3
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (650.0000, 43.0000)
+  size = (700.0000, 43.0000)
   minimum_size = (221.0000, 43.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 2
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (650.0000, 14.0000)
+  size = (700.0000, 14.0000)
   minimum_size = (110.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7526, 0.6559, 0.4867, 1.0000)
@@ -775,7 +775,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]
   text = "ORBITAL SMITHY"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
-  size = (650.0000, 27.0000)
+  size = (700.0000, 27.0000)
   minimum_size = (221.0000, 27.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -784,7 +784,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]
   text = "ASTRAL FORGE CAMP"
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 46.0000)
-  size = (650.0000, 15.0000)
+  size = (700.0000, 15.0000)
   minimum_size = (1.0000, 15.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
@@ -792,50 +792,50 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]
   theme_override_font_sizes/font_size = 12
   text = "Choose one forge operation before charting your next sector jump."
   autowrap_mode = 3
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (720.0000, 5.0000)
-  size = (78.0000, 50.0000)
-  minimum_size = (78.0000, 50.0000)
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~ VBoxContainer visible
+  position = (770.0000, 10.0000)
+  size = (58.0000, 41.0000)
+  minimum_size = (58.0000, 41.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (76.0000, 48.0000)
-  minimum_size = (76.0000, 48.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
-  size = (48.0000, 36.0000)
-  minimum_size = (48.0000, 36.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[0]~ Label visible
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (48.0000, 13.0000)
+  size = (58.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "HULL HP"
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ Label visible
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (48.0000, 22.0000)
+  size = (58.0000, 22.0000)
   minimum_size = (48.0000, 22.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
   text = "86/88"
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~ PanelContainer visible
+  position = (0.0000, 37.0000)
+  size = (58.0000, 4.0000)
+  minimum_size = (58.0000, 4.0000)
+  custom_minimum_size = (58.0000, 4.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#dea31ae7fb6e8392
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[0]~ ColorRect visible
+  position = (1.0000, 1.0000)
+  size = (56.0000, 2.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ ColorRect visible
-  position = (812.0000, 15.0000)
+  position = (842.0000, 15.0000)
   size = (1.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   custom_minimum_size = (1.0000, 30.0000)
@@ -843,31 +843,16 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[3]~ Col
   size_flags_vertical = 4
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ PanelContainer visible
-  position = (827.0000, 5.0000)
-  size = (83.0000, 50.0000)
-  minimum_size = (83.0000, 50.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~ MarginContainer visible
-  position = (1.0000, 1.0000)
-  size = (81.0000, 48.0000)
-  minimum_size = (81.0000, 48.0000)
-  layout_mode = 2
-  theme_override_constants/margin_left = 14
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 14
-  theme_override_constants/margin_bottom = 6
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~ VBoxContainer visible
-  position = (14.0000, 6.0000)
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ VBoxContainer visible
+  position = (857.0000, 12.0000)
   size = (53.0000, 36.0000)
   minimum_size = (53.0000, 36.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ Label visible
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (53.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
@@ -876,7 +861,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
   text = "SALVAGE"
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~ Label visible
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (53.0000, 22.0000)
   minimum_size = (53.0000, 22.0000)
@@ -5604,7 +5589,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   disabled = true
   text = "APPLY ENCHANTMENT"
 node /ForgeCampGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #619b92e52da6a0ae over 486 blocks
+-- checkpoint 2 at frame 3: #164814dc012aba4c over 484 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the panel
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -5649,7 +5634,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #87b42e43d5ac303b over 486 blocks
+-- checkpoint 4 at frame 5: #7064b72877220ce6 over 484 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the forge leaves alone
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -5694,7 +5679,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #0559f9a774194772 over 486 blocks
+-- checkpoint 6 at frame 7: #237b88c6f08afac2 over 484 blocks
 == checkpoint 7 at frame 8: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -8144,7 +8129,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 8 at frame 9: #bf610fed1514137c over 486 blocks
+-- checkpoint 8 at frame 9: #184b5a28fbde3e73 over 484 blocks
 == checkpoint 9 at frame 10: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -10258,7 +10243,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "APPLY ENCHANTMENT"
--- checkpoint 10 at frame 11: #e487c21153af19c2 over 486 blocks
+-- checkpoint 10 at frame 11: #1093048d81d6c1d6 over 484 blocks
 == checkpoint 11 at frame 12: back to the rest tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
@@ -10355,7 +10340,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 12 at frame 13: #3d529bfb81932157 over 486 blocks
+-- checkpoint 12 at frame 13: #06e226cc3fba1678 over 484 blocks
 event RestRequested()
 == checkpoint 13 at frame 14: REPAIR HULL: rested and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -14677,7 +14662,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 15 at frame 16: #96f2f5de425d244f over 486 blocks
+-- checkpoint 15 at frame 16: #4653470758d0d2c4 over 484 blocks
 == checkpoint 16 at frame 17: the upgrade tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9911, 0.0000)
@@ -17073,7 +17058,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 17 at frame 18: #c1b742817825b459 over 486 blocks
+-- checkpoint 17 at frame 18: #577e74bd7daf4e87 over 484 blocks
 == checkpoint 18 at frame 19: UPGRADE SCHEMATIC with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -17117,7 +17102,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #7bbe21da9fe95e8f over 486 blocks
+-- checkpoint 19 at frame 20: #b498b5b7ab8bfc2c over 484 blocks
 == checkpoint 20 at frame 21: the second card selected
 resource StyleBoxFlat#b706a2f3ebd3a039
   bg_color = rgba(0.1220, 0.1420, 0.1840, 0.9800)
@@ -17287,7 +17272,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UPGRADE SCHEMATIC"
--- checkpoint 21 at frame 22: #1e3b8d05fa1a9b4e over 486 blocks
+-- checkpoint 21 at frame 22: #048e1a3a9820f0c1 over 484 blocks
 == checkpoint 22 at frame 23: the fourth card selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -17498,7 +17483,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Flux Battery] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 23 at frame 24: #873df6a410bcdb86 over 486 blocks
+-- checkpoint 23 at frame 24: #f574a5465ba0ecfa over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
 == checkpoint 24 at frame 25: the schematics a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -17561,19 +17546,19 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 4
--- checkpoint 25 at frame 26: #f7846576c7cab4e4 over 486 blocks
+-- checkpoint 25 at frame 26: #4646b7055c44d90b over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 26 at frame 27: #3aa1c223c50a0c1a over 486 blocks
+-- checkpoint 26 at frame 27: #114c902f27331834 over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 27 at frame 28: #24dba8b427c12f3e over 486 blocks
+-- checkpoint 27 at frame 28: #4c999f5944e30f96 over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 28 at frame 29: #d72bbd71cffdcb00 over 486 blocks
+-- checkpoint 28 at frame 29: #4efefb4a5fe12008 over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 29 at frame 30: #a8d092cf23e6905e over 486 blocks
+-- checkpoint 29 at frame 30: #df543a6a29506f62 over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 30 at frame 31: #a991a3346d69589d over 486 blocks
+-- checkpoint 30 at frame 31: #6e9494bda50f5ced over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
--- checkpoint 31 at frame 32: #5d94e85a74ab63e4 over 486 blocks
+-- checkpoint 31 at frame 32: #461bcd4dbb75fcb5 over 484 blocks
 event unhandled input: WheelDown release at (729.0000, 506.0000)
 == checkpoint 32 at frame 33: the schematics a row down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -17636,7 +17621,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 4
--- checkpoint 33 at frame 34: #68ec0920a19204d9 over 486 blocks
+-- checkpoint 33 at frame 34: #21d5d25df09440c7 over 484 blocks
 == checkpoint 34 at frame 35: the sixth card selected
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9596, 0.0000)
@@ -17847,7 +17832,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Upgrade [Bulkhead Drop] (-1 ⚡)."
   vertical_alignment = 1
--- checkpoint 35 at frame 36: #8f8129459b6e20f4 over 486 blocks
+-- checkpoint 35 at frame 36: #087cbce7ceb67a73 over 484 blocks
 event UpgradeCardRequested(6)
 == checkpoint 36 at frame 37: UPGRADE SCHEMATIC: upgraded and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -18061,7 +18046,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   disabled = true
   text = "UPGRADE SCHEMATIC"
--- checkpoint 38 at frame 39: #99a97ffd89aeb1f4 over 486 blocks
+-- checkpoint 38 at frame 39: #cae1f32fb8910a2c over 484 blocks
 == checkpoint 39 at frame 40: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
@@ -20080,7 +20065,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT"
--- checkpoint 40 at frame 41: #d8fd465aa4a67961 over 486 blocks
+-- checkpoint 40 at frame 41: #33f6f78e27e482fb over 484 blocks
 == checkpoint 41 at frame 42: APPLY ENCHANTMENT with nothing selected: disabled
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
@@ -20124,7 +20109,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 42 at frame 43: #395c45d73a48431f over 486 blocks
+-- checkpoint 42 at frame 43: #2526abedfd8b0da6 over 484 blocks
 == checkpoint 43 at frame 44: the first unit selected, no enchantment yet
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -20253,7 +20238,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 44 at frame 45: #68c6757ee9c3b1e4 over 486 blocks
+-- checkpoint 44 at frame 45: #1f0ac0d2a2e6121a over 484 blocks
 == checkpoint 45 at frame 46: the second enchantment selected: ready
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
@@ -20382,7 +20367,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "APPLY ENCHANTMENT"
--- checkpoint 46 at frame 47: #993edb631e92b47b over 486 blocks
+-- checkpoint 46 at frame 47: #9366fe7ede2eabf1 over 484 blocks
 event unhandled input: WheelDown release at (941.0000, 504.0000)
 == checkpoint 47 at frame 48: the enchantments a notch down
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
@@ -20443,7 +20428,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
--- checkpoint 48 at frame 49: #aab41a21736b8a58 over 486 blocks
+-- checkpoint 48 at frame 49: #8a514ff0f3fbb59c over 484 blocks
 == checkpoint 49 at frame 50: the fourth enchantment selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
@@ -20652,7 +20637,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_font_sizes/font_size = 13
   text = "Ready: Bind [Hardlight Capacitor] onto [Aegis Bulwark]."
   vertical_alignment = 1
--- checkpoint 50 at frame 51: #3834f1092316905e over 486 blocks
+-- checkpoint 50 at frame 51: #fc4ec8803dd2fc92 over 484 blocks
 == checkpoint 51 at frame 52: the second unit selected instead
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9093, 0.0000)
@@ -20768,7 +20753,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED ✓"
--- checkpoint 52 at frame 53: #afa5ddcf9c402f7d over 486 blocks
+-- checkpoint 52 at frame 53: #ef9fe6289f4ccc8c over 484 blocks
 event EnchantCardRequested(2, ench_capacitor)
 == checkpoint 53 at frame 54: APPLY ENCHANTMENT: enchanted and back on the map
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView Control (ForgeCampView) hidden
@@ -23757,7 +23742,7 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
   custom_minimum_size = (0.0000, 76.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#14659d767d2d787f
--- checkpoint 56 at frame 57: #bcf13027bd841fbc over 492 blocks
+-- checkpoint 56 at frame 57: #f0917f5e6460bbde over 490 blocks
 == checkpoint 57 at frame 58: the upgrade tab, showing the enchantment
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8868, 0.0000)
@@ -28500,7 +28485,7 @@ gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~
 gone /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~
--- checkpoint 59 at frame 60: #af14e977acc79498 over 252 blocks
+-- checkpoint 59 at frame 60: #e6c141b7484df762 over 250 blocks
 == checkpoint 60 at frame 61: the enchant tab
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8746, 0.0000)
@@ -35036,15 +35021,22 @@ node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[0]~/[1]~/[2]~ TextureRect visibl
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
-node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ Label visible
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (48.0000, 22.0000)
+  size = (58.0000, 22.0000)
   minimum_size = (48.0000, 22.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 16
   text = "22/88"
+node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[2]~/[0]~ ColorRect visible
+  position = (1.0000, 1.0000)
+  size = (56.0000, 2.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
 node /ForgeCampGolden/[0]Main/[0]ForgeCampView/[1]~/[0]~/[0]~/[2]~/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ Label visible
   position = (0.0000, 94.0000)
   size = (502.0000, 40.0000)

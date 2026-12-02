@@ -49,7 +49,7 @@ internal static class ArmoryRelayMapper
         string description = card.Description;
         return new ArmoryRequisitionModel(
             offer.CardDefId,
-            new ArmoryCardFaceModel(type, rarity, CardCostText.For(offer.Cost), BadgeText.For(type), BadgeText.For(rarity), name, description),
+            new ArmoryCardFaceModel(type, rarity, CardCostText.For(offer.Cost), BadgeText.For(type), BadgeText.ForCardRarity(rarity), name, description),
             offer.UpgradeLevel > 0 ? BadgeText.ForUpgrade(offer.UpgradeLevel) : null,
             new CardArtSubject(type, card.Play.DeployUnitDefId, name, description));
     }
@@ -68,7 +68,7 @@ internal static class ArmoryRelayMapper
                 rarity,
                 CardCostText.For(card.Cost),
                 BadgeText.For(type),
-                rarity == CardRarity.Starter ? null : BadgeText.For(rarity),
+                BadgeText.ForCardRarity(rarity),
                 CardNameText.WithUpgrade(definition.Name, card.Loadout.UpgradeLevel),
                 definition.Description),
             EnchantmentBadgeText.ForCard(card));

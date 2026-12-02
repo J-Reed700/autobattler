@@ -17,7 +17,7 @@ public sealed class RunEndStatsTests
                 new RunEndStatModel("ACT REACHED", "2 / 3", RunEndTone.EnemyAccent),
                 new RunEndStatModel("FLOORS CLEARED", "14", RunEndTone.TextPrimary),
                 new RunEndStatModel("ENCOUNTERS WON", "7", RunEndTone.TextPrimary),
-                new RunEndStatModel("FINAL SALVAGE", "120", RunEndTone.AccentBrass),
+                new RunEndStatModel("FINAL SALVAGE", "120 ◈", RunEndTone.AccentBrass),
                 new RunEndStatModel("DECK SIZE", "0", RunEndTone.TextPrimary),
                 new RunEndStatModel("RELICS", "0", RunEndTone.TextPrimary),
             ],

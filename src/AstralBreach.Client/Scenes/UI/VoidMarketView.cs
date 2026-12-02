@@ -46,7 +46,7 @@ public sealed partial class VoidMarketView : Control
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
 
-        _state.Refresh(VoidMarketMapper.Map(snapshot.Inventory, snapshot.PhaseState.ActiveShop, catalog));
+        _state.Refresh(VoidMarketMapper.Map(snapshot.Commander, snapshot.Inventory, snapshot.PhaseState.ActiveShop, catalog));
         EnsureSceneBuilt();
         Live.Show();
     }

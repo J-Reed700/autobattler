@@ -18,14 +18,9 @@ internal static class AnomalyShrineMapper
         AnomalyEventDefinition anomaly = run.PhaseState.ActiveEvent ?? throw new InvalidOperationException(
             $"The anomaly shrine needs an active anomaly, but the run is in {run.Phase}.");
 
-        RunCommanderSnapshot commander = run.Commander;
         int salvage = run.Inventory.Salvage;
         return new AnomalyShrineModel(
-            new ShrineReadoutModel(
-                HullReadoutText.For(commander.CurrentHp, commander.MaxHp),
-                commander.CurrentHp,
-                commander.MaxHp,
-                SalvageAmountText.For(salvage)),
+            HullSalvageMapper.For(run),
             anomaly.Title,
             anomaly.Description,
             [.. anomaly.Choices.Select((choice, index) => Choice(choice, index, salvage))]);

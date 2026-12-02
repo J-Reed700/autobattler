@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -160,8 +161,8 @@ internal sealed class MarketScenario
     private Button PurgeToggle()
     {
         int price = Shop().CardRemoval.Price.Amount;
-        return RoomControls.Buttons(_view, $"PURGE CARD — {price} ◈", $"NEED {price} ◈", "PURGE USED").Single();
+        return RoomControls.Buttons(_view, ChassisPurgeText.OfferedToggle(price, affordable: true), ChassisPurgeText.OfferedToggle(price, affordable: false), "PURGE USED").Single();
     }
 
-    private Button Reroll() => RoomControls.Button(_view, $"RESTOCK — {Shop().RerollPrice.Amount} ◈", 0);
+    private Button Reroll() => RoomControls.Button(_view, VoidMarketText.Restock(Shop().RerollPrice.Amount), 0);
 }

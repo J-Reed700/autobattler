@@ -1,4 +1,5 @@
 using AstralBreach.Application.Services;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -43,10 +44,10 @@ public sealed class RunSetupMapperTests
     [Fact]
     public void TheSummaryListsTheRulesInForceAtTheDepth()
     {
-        IReadOnlyList<string> rules = BreachDepthModifiers.ForDepth(3).ActiveRuleSummaries;
+        BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(3);
 
-        Assert.NotEmpty(rules);
-        Assert.Equal("Breach Depth 3: " + string.Join(" ", rules), RunSetupMapper.Depth(3).Summary);
+        Assert.NotEmpty(depth.ActiveRules);
+        Assert.Equal(BreachDepthText.SetupRules(depth), RunSetupMapper.Depth(3).Summary);
     }
 
     [Fact]

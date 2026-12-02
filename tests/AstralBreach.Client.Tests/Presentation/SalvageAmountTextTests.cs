@@ -12,4 +12,13 @@ public sealed class SalvageAmountTextTests
     {
         Assert.Equal(expected, SalvageAmountText.For(salvage));
     }
+
+    [Theory]
+    [InlineData(12, "+12 ◈")]
+    [InlineData(-50, "-50 ◈")]
+    [InlineData(0, "0 ◈")]
+    public void AChangeIsSignedWhenItGrowsTheSalvage(int delta, string expected)
+    {
+        Assert.Equal(expected, SalvageAmountText.Delta(delta));
+    }
 }

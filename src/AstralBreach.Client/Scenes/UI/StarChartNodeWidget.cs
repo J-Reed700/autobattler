@@ -25,7 +25,7 @@ internal sealed partial class StarChartNodeWidget : Control
     {
         _art = art;
         _node = node;
-        float diameter = GetDiameter(node.NodeType);
+        float diameter = StarChartTheme.GetNodeDiameter(node.NodeType);
         Size = new Vector2(diameter, diameter);
         PivotOffset = Size * 0.5f;
         MouseFilter = MouseFilterEnum.Stop;
@@ -82,13 +82,6 @@ internal sealed partial class StarChartNodeWidget : Control
         Scale = new Vector2(s, s);
         _material.SetShaderParameter("hover_boost", _hoverWeight);
     }
-
-    private static float GetDiameter(MapNodeType type) => type switch
-    {
-        MapNodeType.Boss => 114f,
-        MapNodeType.Elite => 64f,
-        _ => 54f
-    };
 
     private Texture2D ResolveTexture(StarChartNodeView node) =>
         node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue

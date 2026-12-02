@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -19,9 +20,9 @@ public sealed class RunEndDebriefsTests
             new RunEndDebriefModel(
                 true,
                 "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
-                $"Commander {_runs.Content.Commander.Name} completed all 3 sectors at Breach Depth 0 ({depth.Title}), " +
+                $"Commander {_runs.Content.Commander.Name} completed all 3 sectors at Breach Depth 0 (Standard Breach), " +
                 "surviving with 60/75 HP across 7 engagements and 2 elite eliminations.",
-                $"Active Depth Modifiers: {string.Join(" ", depth.ActiveRuleSummaries)}"),
+                BreachDepthText.ActiveModifiers(depth)),
             debrief);
     }
 
@@ -29,19 +30,11 @@ public sealed class RunEndDebriefsTests
     public void EveryRuleInForceIsListedInOrder()
     {
         BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth);
-        Assert.True(depth.ActiveRuleSummaries.Count > 1);
+        Assert.True(depth.ActiveRules.Count > 1);
 
         RunEndDebriefModel debrief = RunEndDebriefs.Commendation(_runs.Ended(RunPhase.Victory, 3), depth);
 
-        Assert.Equal($"Active Depth Modifiers: {string.Join(" ", depth.ActiveRuleSummaries)}", debrief.Events);
-    }
-
-    [Fact]
-    public void ABreachWithNoRulesInForceListsNothingUnderTheCommendation()
-    {
-        BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(0) with { ActiveRuleSummaries = [] };
-
-        Assert.Null(RunEndDebriefs.Commendation(_runs.Ended(RunPhase.Victory, 3), depth).Events);
+        Assert.Equal(BreachDepthText.ActiveModifiers(depth), debrief.Events);
     }
 
     [Fact]

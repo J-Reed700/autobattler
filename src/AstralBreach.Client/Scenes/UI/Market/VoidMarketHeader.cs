@@ -6,13 +6,13 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 
 /// <summary>
 /// The market panel's header: the market's title, with the discount badge beside it while the run's relics discount
-/// the market, then the Salvage readout and LEAVE MARKET.
+/// the market, then the hull and Salvage readouts and LEAVE MARKET.
 /// </summary>
 internal sealed class VoidMarketHeader
 {
     private readonly PanelContainer _discountBadge;
     private readonly Label _discountLabel;
-    private readonly Label _salvage;
+    private readonly HullSalvageReadout _hullSalvage;
 
     /// <summary>Builds the header into the panel's <paramref name="headerRow"/>, with the badge hidden.</summary>
     public VoidMarketHeader(HBoxContainer headerRow, Action leave)
@@ -24,8 +24,7 @@ internal sealed class VoidMarketHeader
         // The kit builds a badge as a panel holding a margin that holds its label.
         _discountLabel = _discountBadge.GetChild(0).GetChild<Label>(0);
 
-        // Salvage Telemetry Cell
-        headerRow.AddChild(TelemetryTray.Create("SALVAGE", "0 ◈", out _salvage, AstralPalette.AccentBrass, valueFontSize: 20));
+        _hullSalvage = new HullSalvageReadout(headerRow, 20, 34f);
 
         headerRow.AddChild(AstralUiKit.CreateVerticalRule(34f));
 
@@ -46,7 +45,7 @@ internal sealed class VoidMarketHeader
             _discountBadge.TooltipText = discount.Tooltip;
         }
 
-        _salvage.Text = header.Salvage;
+        _hullSalvage.Show(header.Readout);
     }
 
     // Adds the title column and returns the discount badge it holds.

@@ -230,6 +230,8 @@ public sealed class ContentDamageTests
     [InlineData(Vaelis + " remove /starterDeckCardIds", "MissingField at " + VaelisAt + ".StarterDeckCardIds")]
     // F30 a commander's faction tag blank, which loaded as neutral
     [InlineData(Vaelis + " set /factionTag \" \"", "MissingField at " + VaelisAt + ".FactionTag")]
+    // a commander's title blank, which every screen would draw as a dangling dash
+    [InlineData(Vaelis + " set /title \" \"", "MissingField at " + VaelisAt + ".Title")]
     // F31 an enchantment's and F32 an item's unknown augment, which threw, and F33 a blank one, which loaded as none
     [InlineData("enchantments.json ench_volatile set /grantedAugmentId \"no_such_augment\"",
         "DanglingReference at enchantments.json: Enchantments[ench_volatile].GrantedAugmentId: 'no_such_augment'")]

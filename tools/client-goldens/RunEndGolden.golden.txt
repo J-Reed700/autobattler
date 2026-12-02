@@ -1304,12 +1304,12 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 19.0000)
   size = (227.0000, 27.0000)
-  minimum_size = (36.0000, 27.0000)
+  minimum_size = (66.0000, 27.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 20
-  text = "619"
+  text = "619 ◈"
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[4]~ PanelContainer visible
   position = (273.0000, 82.0000)
@@ -1792,7 +1792,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #4e91be3af9153ceb over 109 blocks
+-- checkpoint 3 at frame 4: #326dc1ded9617ac0 over 109 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -1837,7 +1837,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #f060ab8db608bc96 over 109 blocks
+-- checkpoint 5 at frame 6: #31caa430ff95ab7b over 109 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1882,7 +1882,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #3a8208cc0b56d340 over 109 blocks
+-- checkpoint 7 at frame 8: #351d5644f74e80b6 over 109 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -1984,7 +1984,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #6015637eecef8ca8 over 109 blocks
+-- checkpoint 10 at frame 11: #3d6fb13c9ef1d39f over 109 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -4074,7 +4074,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   layout_mode = 2
   theme_override_constants/separation = 16
   alignment = 1
--- checkpoint 24 at frame 25: #1d5d50cba1b3438f over 122 blocks
+-- checkpoint 24 at frame 25: #3a77747bfddab32a over 122 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1033.0000, 641.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
@@ -4163,7 +4163,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 26 at frame 27: #625309ab52589f30 over 122 blocks
+-- checkpoint 26 at frame 27: #466b3c6c056abe59 over 122 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1033.0000, 641.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off

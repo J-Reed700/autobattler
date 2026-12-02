@@ -184,13 +184,13 @@ resource StyleBoxFlat#278cc88e2fb1b2b2
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource StyleBoxFlat#eef8edae1a4c2b33
-  bg_color = rgba(0.1055, 0.0981, 0.0890, 0.8820)
-  border_width_left = 2
+resource StyleBoxFlat#8541ba45be15f140
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
-  border_color = rgba(0.3892, 0.3462, 0.2743, 0.8500)
+  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
   corner_radius_top_left = 2
   corner_radius_top_right = 2
   corner_radius_bottom_right = 2
@@ -767,19 +767,6 @@ resource StyleBoxFlat#a4c17f1d632d55f0
   corner_detail = 4
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_offset = (0.0000, 3.0000)
-resource StyleBoxFlat#8541ba45be15f140
-  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
-  border_width_left = 1
-  border_width_top = 1
-  border_width_right = 1
-  border_width_bottom = 1
-  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
-  corner_detail = 4
-  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 resource StyleBoxFlat#3235a9201bac5c1c
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
@@ -1135,7 +1122,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen Control (BattleScreen) visible
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1126.0000, 505.0000)
+  minimum_size = (1141.0000, 505.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1153,14 +1140,14 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[0]~ ColorRect visible
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1440.0000, 56.0000)
-  minimum_size = (1126.0000, 56.0000)
+  minimum_size = (1141.0000, 56.0000)
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#75fe90569c8eb30f
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (10.0000, 6.0000)
   size = (1420.0000, 44.0000)
-  minimum_size = (1106.0000, 37.0000)
+  minimum_size = (1121.0000, 37.0000)
   layout_mode = 2
   theme_override_constants/separation = 7
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[0]~ PanelContainer visible
@@ -1314,30 +1301,29 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[4]~ ColorRect hi
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[5]~ VBoxContainer hidden
   position = (0.0000, 0.0000)
-  size = (32.0000, 32.0000)
-  minimum_size = (32.0000, 32.0000)
+  size = (38.0000, 32.0000)
+  minimum_size = (38.0000, 32.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 0
   theme_override_constants/separation = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[5]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (32.0000, 13.0000)
-  minimum_size = (32.0000, 13.0000)
+  size = (38.0000, 13.0000)
+  minimum_size = (38.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "DEPTH"
+  text = "BREACH"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[5]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (8.0000, 18.0000)
-  minimum_size = (8.0000, 18.0000)
+  size = (1.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "0"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[6]~ ColorRect visible
   position = (189.0000, 9.0000)
   size = (1.0000, 26.0000)
@@ -1353,17 +1339,18 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~ VBoxContaine
   minimum_size = (58.0000, 37.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
   theme_override_constants/separation = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (58.0000, 13.0000)
-  minimum_size = (12.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "HP"
+  text = "HULL HP"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (58.0000, 18.0000)
@@ -1403,7 +1390,8 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[9]~ VBoxContaine
   minimum_size = (44.0000, 32.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[9]~/[0]~ Label visible
   position = (0.0000, 0.0000)
@@ -1417,12 +1405,12 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[9]~/[0]~ Label v
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[9]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (44.0000, 18.0000)
-  minimum_size = (16.0000, 18.0000)
+  minimum_size = (35.0000, 18.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
-  text = "80"
+  text = "80 ◈"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[10]~ ColorRect visible
   position = (321.0000, 9.0000)
   size = (1.0000, 26.0000)
@@ -1586,52 +1574,66 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~/[1]~/[0]~/[
   vertical_alignment = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~ ScrollContainer visible
   position = (641.0000, 0.0000)
-  size = (314.0000, 44.0000)
-  minimum_size = (0.0000, 19.0000)
+  size = (299.0000, 44.0000)
+  minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   vertical_scroll_mode = 0
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (113.0000, 19.0000)
-  minimum_size = (113.0000, 19.0000)
+  size = (109.0000, 22.0000)
+  minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (113.0000, 19.0000)
-  minimum_size = (113.0000, 19.0000)
+  size = (109.0000, 22.0000)
+  minimum_size = (109.0000, 22.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  tooltip_text = text[127] #6a376813b568281b
-  mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#eef8edae1a4c2b33
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~ MarginContainer visible
-  position = (2.0000, 1.0000)
-  size = (110.0000, 17.0000)
-  minimum_size = (110.0000, 17.0000)
+  tooltip_text = text[137] #45559a3288614a24
+  theme_override_styles/panel = StyleBoxFlat#8541ba45be15f140
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (107.0000, 20.0000)
+  minimum_size = (107.0000, 20.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 0
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (2.0000, 20.0000)
+  minimum_size = (2.0000, 0.0000)
+  custom_minimum_size = (2.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 0
+  size_flags_vertical = 3
+  mouse_filter = 2
+  color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (2.0000, 0.0000)
+  size = (105.0000, 20.0000)
+  minimum_size = (105.0000, 20.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 7
-  theme_override_constants/margin_top = 2
-  theme_override_constants/margin_right = 7
-  theme_override_constants/margin_bottom = 2
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~/[0]~ Label visible
-  position = (7.0000, 2.0000)
-  size = (96.0000, 13.0000)
-  minimum_size = (96.0000, 13.0000)
+  theme_override_constants/margin_top = 3
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 3
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (7.0000, 3.0000)
+  size = (90.0000, 14.0000)
+  minimum_size = (90.0000, 14.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.8694, 0.7797, 0.6248, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "STARLIGHT ANVIL"
-  horizontal_alignment = 1
-  vertical_alignment = 1
+  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 10
+  text = "Starlight Anvil"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~ HBoxContainer visible
-  position = (962.0000, 6.0000)
-  size = (458.0000, 32.0000)
-  minimum_size = (458.0000, 32.0000)
+  position = (947.0000, 6.0000)
+  size = (473.0000, 32.0000)
+  minimum_size = (473.0000, 32.0000)
   layout_mode = 2
   size_flags_vertical = 4
   theme_override_constants/separation = 6
@@ -1656,8 +1658,8 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[0]~ Button
   text = "1x"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button visible
   position = (49.0000, 0.0000)
-  size = (134.0000, 32.0000)
-  minimum_size = (134.0000, 32.0000)
+  size = (111.0000, 32.0000)
+  minimum_size = (111.0000, 32.0000)
   custom_minimum_size = (0.0000, 32.0000)
   layout_mode = 2
   focus_mode = 0
@@ -1672,16 +1674,17 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "MODE: TACTICAL"
+  text = "MODE: CLASH"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[2]~ Button visible
-  position = (189.0000, 0.0000)
-  size = (126.0000, 32.0000)
-  minimum_size = (126.0000, 32.0000)
+  position = (166.0000, 0.0000)
+  size = (164.0000, 32.0000)
+  minimum_size = (164.0000, 32.0000)
   custom_minimum_size = (0.0000, 32.0000)
   layout_mode = 2
+  tooltip_text = "Open Command Deck & Cybernetic Armory (1 unequipped gear item(s) in stash!)"
   focus_mode = 0
   mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
   theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
@@ -1691,9 +1694,9 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[2]~ Button
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (1 GEAR)"
+  text = "DECK (12 · 1 GEAR)"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[3]~ Button visible
-  position = (321.0000, 0.0000)
+  position = (336.0000, 0.0000)
   size = (73.0000, 32.0000)
   minimum_size = (73.0000, 32.0000)
   custom_minimum_size = (0.0000, 32.0000)
@@ -1713,7 +1716,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[3]~ Button
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "SFX ON"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[4]~ Button visible
-  position = (400.0000, 0.0000)
+  position = (415.0000, 0.0000)
   size = (58.0000, 32.0000)
   minimum_size = (58.0000, 32.0000)
   custom_minimum_size = (0.0000, 32.0000)
@@ -5042,14 +5045,14 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.3502, 248.1349) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.3502, 261.1349) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.3502, 261.1349) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #a00bd0daae26ea14 over 459 blocks
--- checkpoint 3 at frame 12: #9eb8f92289b23557 over 459 blocks
--- checkpoint 4 at frame 17: #f6551fb3518e02a9 over 459 blocks
--- checkpoint 5 at frame 22: #a2a1abcae3e4738f over 459 blocks
--- checkpoint 6 at frame 27: #9d9d172b67872ed5 over 459 blocks
--- checkpoint 7 at frame 32: #d88d69970517aca8 over 459 blocks
--- checkpoint 8 at frame 37: #1bc961e5fc2aade5 over 459 blocks
--- checkpoint 9 at frame 40: #28aec2dc7c92c9fe over 459 blocks
+-- checkpoint 2 at frame 7: #c193914c8c90c9c5 over 461 blocks
+-- checkpoint 3 at frame 12: #11ca3887eeae4c5f over 461 blocks
+-- checkpoint 4 at frame 17: #5a06e2871d84bb84 over 461 blocks
+-- checkpoint 5 at frame 22: #0f33141950c1c734 over 461 blocks
+-- checkpoint 6 at frame 27: #1ed9319e04ddd2b6 over 461 blocks
+-- checkpoint 7 at frame 32: #b6c4623633c84e53 over 461 blocks
+-- checkpoint 8 at frame 37: #f23639a59e14096e over 461 blocks
+-- checkpoint 9 at frame 40: #21d1441549717208 over 461 blocks
 == checkpoint 10 at frame 41: the battle bound tactical, frame 40
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -5326,13 +5329,13 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.2574, 248.3386) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.2574, 261.3386) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.2574, 261.3386) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 11 at frame 42: #9e2172f493bb515c over 459 blocks
+-- checkpoint 11 at frame 42: #ba6c59ccf9a8d05c over 461 blocks
 event sfx UiClick
 == checkpoint 12 at frame 43: the mode button: blitz
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1087.0000, 505.0000)
+  minimum_size = (1125.0000, 505.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5340,14 +5343,14 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1440.0000, 56.0000)
-  minimum_size = (1087.0000, 56.0000)
+  minimum_size = (1125.0000, 56.0000)
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#75fe90569c8eb30f
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (10.0000, 6.0000)
   size = (1420.0000, 44.0000)
-  minimum_size = (1067.0000, 37.0000)
+  minimum_size = (1105.0000, 37.0000)
   layout_mode = 2
   theme_override_constants/separation = 7
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ ColorRect visible
@@ -5401,18 +5404,11 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~ HBoxContain
   theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~ ScrollContainer visible
   position = (625.0000, 0.0000)
-  size = (353.0000, 44.0000)
-  minimum_size = (0.0000, 19.0000)
+  size = (315.0000, 44.0000)
+  minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   vertical_scroll_mode = 0
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~ HBoxContainer visible
-  position = (985.0000, 6.0000)
-  size = (435.0000, 32.0000)
-  minimum_size = (435.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button visible
   position = (49.0000, 0.0000)
   size = (111.0000, 32.0000)
@@ -5432,64 +5428,6 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "MODE: BLITZ"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[2]~ Button visible
-  position = (166.0000, 0.0000)
-  size = (126.0000, 32.0000)
-  minimum_size = (126.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (1 GEAR)"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[3]~ Button visible
-  position = (298.0000, 0.0000)
-  size = (73.0000, 32.0000)
-  minimum_size = (73.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  tooltip_text = "Toggle combat and UI sound effects"
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "SFX ON"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[4]~ Button visible
-  position = (377.0000, 0.0000)
-  size = (58.0000, 32.0000)
-  minimum_size = (58.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "MENU"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0020) y:(-0.0015, 0.6479, -0.7617) z:(0.0013, 0.7617, 0.6479) o:(0.0166, 9.6340, 8.8000)]
   current = true
@@ -5784,12 +5722,12 @@ overlay draw calls of the battle board: 38
   rect rect((530.2627, 261.3464) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 14 at frame 49: #13068d4bd5d4c2f9 over 475 blocks
--- checkpoint 15 at frame 54: #5b9094979ca69784 over 475 blocks
--- checkpoint 16 at frame 59: #febb2977a49ff1d3 over 469 blocks
--- checkpoint 17 at frame 64: #269389b2d52f7fa6 over 467 blocks
--- checkpoint 18 at frame 69: #75c42de309cc6edd over 463 blocks
--- checkpoint 19 at frame 72: #30da070985bae7e3 over 461 blocks
+-- checkpoint 14 at frame 49: #fe116d8d90ad1cc0 over 477 blocks
+-- checkpoint 15 at frame 54: #aed3ed2d885dac23 over 477 blocks
+-- checkpoint 16 at frame 59: #fb8821777ed03adf over 471 blocks
+-- checkpoint 17 at frame 64: #0d19cd93c7c3924e over 469 blocks
+-- checkpoint 18 at frame 69: #d022af4546ee522a over 465 blocks
+-- checkpoint 19 at frame 72: #684c92d5755c90c9 over 463 blocks
 == checkpoint 20 at frame 73: the battle restarted in blitz, frame 30
 resource StandardMaterial3D#306dc451a04ea81c
   transparency = 1
@@ -6930,12 +6868,12 @@ overlay draw calls of the battle board: 42
   string fallback-font (453.1113, 146.9734) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
   string fallback-font (139.6246, 177.0687) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
   string fallback-font (138.6246, 176.0687) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
--- checkpoint 23 at frame 80: #3785ed069373b00e over 482 blocks
--- checkpoint 24 at frame 85: #7b4148f0417760be over 482 blocks
--- checkpoint 25 at frame 90: #6d795a1efa1da03a over 482 blocks
--- checkpoint 26 at frame 95: #fb93c21583b1c03c over 482 blocks
--- checkpoint 27 at frame 100: #b6fb92097708e042 over 482 blocks
--- checkpoint 28 at frame 103: #1667e4332b4663c5 over 482 blocks
+-- checkpoint 23 at frame 80: #cb6cc1e8d355e097 over 484 blocks
+-- checkpoint 24 at frame 85: #94167da8c41b55b1 over 484 blocks
+-- checkpoint 25 at frame 90: #44f4176b631376b4 over 484 blocks
+-- checkpoint 26 at frame 95: #ed974acd219f5114 over 484 blocks
+-- checkpoint 27 at frame 100: #fb72833d21ae77fa over 484 blocks
+-- checkpoint 28 at frame 103: #1677908f56d35c6d over 484 blocks
 == checkpoint 29 at frame 104: the clock in bullet time, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0045) y:(-0.0034, 0.6481, -0.7615) z:(0.0029, 0.7615, 0.6481) o:(0.0381, 9.6290, 8.8000)]
@@ -7124,7 +7062,7 @@ overlay draw calls of the battle board: 38
   rect rect((423.3902, 261.1271) (3.1667, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 30 at frame 105: #25f2afbf7adb7d75 over 482 blocks
+-- checkpoint 30 at frame 105: #cdc71e39ac41beb6 over 484 blocks
 == checkpoint 31 at frame 106: the drone selected while the battle runs
 resource ShaderMaterial#7e8296725ad73ea9
   shader = Shader#1405bf9314c9eed3
@@ -7352,7 +7290,7 @@ overlay draw calls of the battle board: 41
   polyline [(502.0000, 565.6400), (481.0833, 536.8807), (460.1667, 508.5728), (439.2500, 480.7163), (418.3333, 453.3111), (397.4167, 426.3574), (376.5000, 399.8550), (355.5834, 373.8041), (334.6666, 348.2044), (313.7500, 323.0562), (292.8334, 298.3595), (271.9167, 274.1140), (251.0000, 250.3200), (230.0833, 226.9774), (209.1667, 204.0861), (188.2500, 181.6463), (167.3333, 159.6578), (146.4167, 138.1207), (125.5000, 117.0350), (104.5833, 96.4007), (83.6667, 76.2178), (62.7500, 56.4863), (41.8333, 37.2061), (20.9167, 18.3774), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 32 at frame 107: #379af98afb924d94 over 472 blocks
+-- checkpoint 32 at frame 107: #e97c29fe29c3f93c over 474 blocks
 == checkpoint 33 at frame 108: the drone deployed in real time
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -8408,14 +8346,14 @@ overlay draw calls of the battle board: 43
   string fallback-font (169.2717, 77.0835) "48" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 35 at frame 114: #2ef9bb88540a91f2 over 480 blocks
--- checkpoint 36 at frame 119: #b0ed008cc3e37be1 over 479 blocks
+-- checkpoint 35 at frame 114: #7c6b0f48e8f35d1f over 482 blocks
+-- checkpoint 36 at frame 119: #e5a0f4667a16f2fe over 481 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 37 at frame 124: #d1ed68042412f034 over 483 blocks
--- checkpoint 38 at frame 129: #5dd1c04d41e5dfbc over 482 blocks
--- checkpoint 39 at frame 134: #44e5ef7a3745c14e over 480 blocks
--- checkpoint 40 at frame 137: #29bc1c96a528a7e7 over 476 blocks
+-- checkpoint 37 at frame 124: #8d49a79d968465c5 over 485 blocks
+-- checkpoint 38 at frame 129: #5c664e50a42eb264 over 484 blocks
+-- checkpoint 39 at frame 134: #0ed4c9e5b6e29a4a over 482 blocks
+-- checkpoint 40 at frame 137: #f917c8542b131424 over 478 blocks
 == checkpoint 41 at frame 138: the clock back to speed, frame 30
 resource StandardMaterial3D#feff96c179466367
   transparency = 1
@@ -8700,7 +8638,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (178.5613, 158.5091) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
   string fallback-font (177.5613, 157.5091) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
 event unhandled input: "Space"
--- checkpoint 42 at frame 139: #8b10c8a1ede7f077 over 476 blocks
+-- checkpoint 42 at frame 139: #6c1b5be40afc5d83 over 478 blocks
 event unhandled input: "Space"
 == checkpoint 43 at frame 140: Space in blitz: no pulse to start
 resource StandardMaterial3D#733e4bb41f7cc118
@@ -8859,13 +8797,13 @@ overlay draw calls of the battle board: 47
   string fallback-font (148.8331, -20.1323) "-9" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
   string fallback-font (178.0161, 156.5871) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
   string fallback-font (177.0161, 155.5871) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
--- checkpoint 44 at frame 141: #e6f2def5df7e3f74 over 476 blocks
+-- checkpoint 44 at frame 141: #bbc7909bfe61fb0f over 478 blocks
 event sfx UiClick
 == checkpoint 45 at frame 142: the mode button: tactical
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1126.0000, 505.0000)
+  minimum_size = (1141.0000, 505.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8873,14 +8811,14 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1440.0000, 56.0000)
-  minimum_size = (1126.0000, 56.0000)
+  minimum_size = (1141.0000, 56.0000)
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#75fe90569c8eb30f
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (10.0000, 6.0000)
   size = (1420.0000, 44.0000)
-  minimum_size = (1106.0000, 37.0000)
+  minimum_size = (1121.0000, 37.0000)
   layout_mode = 2
   theme_override_constants/separation = 7
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[1]~ Label visible
@@ -8943,22 +8881,15 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~ HBoxContain
   theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~ ScrollContainer visible
   position = (641.0000, 0.0000)
-  size = (314.0000, 44.0000)
-  minimum_size = (0.0000, 19.0000)
+  size = (299.0000, 44.0000)
+  minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   vertical_scroll_mode = 0
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~ HBoxContainer visible
-  position = (962.0000, 6.0000)
-  size = (458.0000, 32.0000)
-  minimum_size = (458.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button visible
   position = (49.0000, 0.0000)
-  size = (134.0000, 32.0000)
-  minimum_size = (134.0000, 32.0000)
+  size = (111.0000, 32.0000)
+  minimum_size = (111.0000, 32.0000)
   custom_minimum_size = (0.0000, 32.0000)
   layout_mode = 2
   focus_mode = 0
@@ -8973,65 +8904,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "MODE: TACTICAL"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[2]~ Button visible
-  position = (189.0000, 0.0000)
-  size = (126.0000, 32.0000)
-  minimum_size = (126.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (1 GEAR)"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[3]~ Button visible
-  position = (321.0000, 0.0000)
-  size = (73.0000, 32.0000)
-  minimum_size = (73.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  tooltip_text = "Toggle combat and UI sound effects"
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "SFX ON"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[4]~ Button visible
-  position = (400.0000, 0.0000)
-  size = (58.0000, 32.0000)
-  minimum_size = (58.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "MENU"
+  text = "MODE: CLASH"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ ScrollContainer visible
   position = (0.0000, 31.0000)
   size = (150.0000, 420.0000)
@@ -10033,12 +9906,12 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.4277, 248.5330) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.4277, 261.5330) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.4277, 261.5330) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 47 at frame 148: #1c3c23ad79992730 over 482 blocks
--- checkpoint 48 at frame 153: #5132ae356dee1246 over 482 blocks
--- checkpoint 49 at frame 158: #6bc0c8fc61c7f55f over 482 blocks
--- checkpoint 50 at frame 163: #46a8a293c74bb2f4 over 482 blocks
--- checkpoint 51 at frame 168: #fa8c7893e56ebb87 over 482 blocks
--- checkpoint 52 at frame 171: #6fe9b3cd047a8754 over 482 blocks
+-- checkpoint 47 at frame 148: #4f4556c319192dc5 over 484 blocks
+-- checkpoint 48 at frame 153: #8aae51067406eaa9 over 484 blocks
+-- checkpoint 49 at frame 158: #ff5dcc41f8d2df45 over 484 blocks
+-- checkpoint 50 at frame 163: #c2e6f72108405e76 over 484 blocks
+-- checkpoint 51 at frame 168: #e934992511e6f527 over 484 blocks
+-- checkpoint 52 at frame 171: #418e7a6f3cae28e0 over 484 blocks
 == checkpoint 53 at frame 172: the battle restarted tactical, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0526, 9.6192, 8.8000)]
@@ -10316,13 +10189,13 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.4668, 248.5529) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.4668, 261.5529) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.4668, 261.5529) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 54 at frame 173: #9ad0975b9dac4542 over 482 blocks
+-- checkpoint 54 at frame 173: #579574a80104b153 over 484 blocks
 event sfx UiClick
 == checkpoint 55 at frame 174: the mode button: blitz again
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1087.0000, 505.0000)
+  minimum_size = (1125.0000, 505.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10330,14 +10203,14 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (1440.0000, 56.0000)
-  minimum_size = (1087.0000, 56.0000)
+  minimum_size = (1125.0000, 56.0000)
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#75fe90569c8eb30f
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (10.0000, 6.0000)
   size = (1420.0000, 44.0000)
-  minimum_size = (1067.0000, 37.0000)
+  minimum_size = (1105.0000, 37.0000)
   layout_mode = 2
   theme_override_constants/separation = 7
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[13]~ VBoxContainer visible
@@ -10384,18 +10257,11 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[15]~ HBoxContain
   theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[16]~ ScrollContainer visible
   position = (625.0000, 0.0000)
-  size = (353.0000, 44.0000)
-  minimum_size = (0.0000, 19.0000)
+  size = (315.0000, 44.0000)
+  minimum_size = (0.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   vertical_scroll_mode = 0
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~ HBoxContainer visible
-  position = (985.0000, 6.0000)
-  size = (435.0000, 32.0000)
-  minimum_size = (435.0000, 32.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  theme_override_constants/separation = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button visible
   position = (49.0000, 0.0000)
   size = (111.0000, 32.0000)
@@ -10415,64 +10281,6 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[1]~ Button
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "MODE: BLITZ"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[2]~ Button visible
-  position = (166.0000, 0.0000)
-  size = (126.0000, 32.0000)
-  minimum_size = (126.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (1 GEAR)"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[3]~ Button visible
-  position = (298.0000, 0.0000)
-  size = (73.0000, 32.0000)
-  minimum_size = (73.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  tooltip_text = "Toggle combat and UI sound effects"
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "SFX ON"
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[17]~/[4]~ Button visible
-  position = (377.0000, 0.0000)
-  size = (58.0000, 32.0000)
-  minimum_size = (58.0000, 32.0000)
-  custom_minimum_size = (0.0000, 32.0000)
-  layout_mode = 2
-  focus_mode = 0
-  mouse_default_cursor_shape = 2
-  theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
-  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
-  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
-  theme_override_font_sizes/font_size = 11
-  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
-  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
-  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
-  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "MENU"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0063) y:(-0.0048, 0.6485, -0.7612) z:(0.0041, 0.7612, 0.6485) o:(0.0528, 9.6188, 8.8000)]
   current = true
@@ -10684,36 +10492,36 @@ overlay draw calls of the battle board: 38
   rect rect((530.4693, 261.5536) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 56 at frame 184: #6d86ed128a36e7d5 over 498 blocks
--- checkpoint 57 at frame 194: #5546ff223547b5eb over 490 blocks
--- checkpoint 58 at frame 204: #159b68006102b26a over 484 blocks
--- checkpoint 59 at frame 214: #5db6ddccae1c4649 over 482 blocks
--- checkpoint 60 at frame 224: #fe6ca2e138a02cbc over 482 blocks
+-- checkpoint 56 at frame 184: #97d115466aee58d9 over 500 blocks
+-- checkpoint 57 at frame 194: #a79160378ad45007 over 492 blocks
+-- checkpoint 58 at frame 204: #ba532d7040490b9f over 486 blocks
+-- checkpoint 59 at frame 214: #bcd7119f5e77bd15 over 484 blocks
+-- checkpoint 60 at frame 224: #ef4eff6c0b9dbdd5 over 484 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 61 at frame 234: #74a423a2723f33f8 over 503 blocks
--- checkpoint 62 at frame 244: #07f3b0082f8f385f over 494 blocks
+-- checkpoint 61 at frame 234: #97b3cffca88b072a over 505 blocks
+-- checkpoint 62 at frame 244: #fa3ae9abb7ab9c15 over 496 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 63 at frame 254: #0ea8227035f953a9 over 501 blocks
--- checkpoint 64 at frame 264: #4d96fc6a103b0574 over 491 blocks
--- checkpoint 65 at frame 274: #a3d704d6369d9ee2 over 488 blocks
--- checkpoint 66 at frame 284: #1122cb87a51a4426 over 482 blocks
--- checkpoint 67 at frame 294: #1cb89d9543a059f7 over 482 blocks
--- checkpoint 68 at frame 304: #d4682a759f148f66 over 482 blocks
+-- checkpoint 63 at frame 254: #343306e6e793cafe over 503 blocks
+-- checkpoint 64 at frame 264: #afdcf65b9208c584 over 493 blocks
+-- checkpoint 65 at frame 274: #a804d7691e823be0 over 490 blocks
+-- checkpoint 66 at frame 284: #ae8e278472d83ad7 over 484 blocks
+-- checkpoint 67 at frame 294: #d45ba09a394bf331 over 484 blocks
+-- checkpoint 68 at frame 304: #6b1690a522e4ae35 over 484 blocks
 event sfx CriticalHit
--- checkpoint 69 at frame 314: #bb5bd07e73fc9cf7 over 496 blocks
--- checkpoint 70 at frame 324: #12971b6ff299d011 over 492 blocks
+-- checkpoint 69 at frame 314: #6aa5436dbe736a3b over 498 blocks
+-- checkpoint 70 at frame 324: #d267ff524bc6a1ef over 494 blocks
 event sfx CriticalHit
--- checkpoint 71 at frame 334: #11de30ec57180900 over 513 blocks
+-- checkpoint 71 at frame 334: #3d7116ff19d36f89 over 515 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Defeat
 event RunEndedRequested()
--- checkpoint 72 at frame 344: #992bbe51197169ce over 506 blocks
+-- checkpoint 72 at frame 344: #2d15ba18d1771c49 over 508 blocks
 == checkpoint 73 at frame 345: the battle lost in real time
 resource ShaderMaterial#4e1f3d70e5c25b85
   shader = Shader#b644ded61e4d05e3
@@ -10945,7 +10753,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[1]~ Label v
   size = (58.0000, 18.0000)
   minimum_size = (32.0000, 18.0000)
   layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 13
   text = "0/80"
@@ -10955,7 +10763,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[1]~/[0]~/[7]~/[2]~/[0]~ Co
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~ ScrollContainer visible
   position = (0.0000, 31.0000)
   size = (150.0000, 420.0000)

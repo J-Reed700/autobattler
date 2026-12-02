@@ -76,7 +76,7 @@ public sealed class RunCodexMapperTests
                     true,
                     "VICTORY",
                     "Vaelis, The Aegis-Conduit",
-                    new CodexRunFiguresModel("DEPTH 2", "ACT 3/3", "TACTICAL", "9W (2E)", "SEED 424242")),
+                    new CodexRunFiguresModel("DEPTH 2", "ACT 3/3", "CLASH", "9W (2E)", "SEED 424242")),
                 new CodexRunRowModel(
                     false,
                     "DEFEAT",

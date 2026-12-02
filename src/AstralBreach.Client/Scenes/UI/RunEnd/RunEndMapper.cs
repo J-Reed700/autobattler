@@ -47,20 +47,15 @@ internal static class RunEndMapper
             return "bg_title_citadel";
         }
 
-        return run.Progress.ActNumber switch
-        {
-            >= 3 => "bg_act3_singularity",
-            2 => "bg_act2_forge_spire",
-            _ => BreachBackdropKey
-        };
+        // The first act's run end is the breach's own backdrop, where the act map's is the chart's.
+        return run.Progress.ActNumber == 1 ? BreachBackdropKey : StarChartTheme.GetActBackdropKey(run.Progress.ActNumber);
     }
 
     private static RunEndOutcomeModel Outcome(RunSnapshot run, bool victory, RunEndTone accent)
     {
-        string modeLabel = run.Settings.Mode == BattleModeKind.TacticalClash ? "TACTICAL CLASH" : "REAL-TIME BLITZ";
         string eyebrow = string.Create(
             CultureInfo.InvariantCulture,
-            $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  DEPTH {run.Settings.BreachDepth}  ·  {modeLabel}  ·  SEED {run.Settings.Seed}");
+            $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  {BreachDepthText.Badge(run.Settings.BreachDepth)}  ·  {BattleModeText.NameCaps(run.Settings.Mode)}  ·  SEED {run.Settings.Seed}");
         string subtitle = victory
             ? string.Create(
                 CultureInfo.InvariantCulture,
@@ -75,16 +70,16 @@ internal static class RunEndMapper
     private static RunEndCommanderModel Commander(RunSnapshot run, BreachDepthModifiers depth)
     {
         CommanderDefinition commander = run.Commander.Definition;
-        string faction = AstralPalette.FormatFactionLabel(commander.FactionTag);
+        string faction = FactionText.FullName(commander.FactionTag);
         string hull = HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp);
         string meta = string.Create(
             CultureInfo.InvariantCulture,
-            $"{faction}  ·  HP {hull}  ·  D{run.Settings.BreachDepth} {depth.Title.ToUpperInvariant()}  ·  {run.Progress.ElitesDefeated} ELITES SLAIN");
+            $"{faction}  ·  HP {hull}  ·  {BreachDepthText.Compact(depth)}  ·  {run.Progress.ElitesDefeated} ELITES SLAIN");
 
         return new RunEndCommanderModel(
             commander.Id,
             commander.UnitDefId,
-            $"{commander.Name}  —  {commander.Blurb.Title}",
+            CommanderText.NameAndTitle(commander),
             meta);
     }
 
@@ -97,5 +92,5 @@ internal static class RunEndMapper
         relic.Name,
         BadgeText.For(relic.Rarity),
         relic.Description,
-        $"{relic.Name} [{relic.Rarity}]\n{relic.Description}");
+        RelicText.Tooltip(relic));
 }
