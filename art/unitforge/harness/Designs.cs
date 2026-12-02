@@ -140,6 +140,16 @@ public static partial class Designs
         ["enemy_singularity_bulwark"] = SingularityBulwark,
         ["enemy_plague_reaper"] = PlagueReaper,
         ["enemy_rift_ravager"] = RiftRavager,
+        ["enemy_blight_spitter"] = EnemyBlightSpitter,
+        ["enemy_kinetic_mortar"] = EnemyKineticMortar,
+        ["enemy_aegis_bastion_knight"] = AegisBastionKnight,
+        ["enemy_hardlight_arc_sentinel"] = HardlightArcSentinel,
+        ["enemy_kinetic_railgun_sniper"] = KineticRailgunSniper,
+        ["enemy_eclipse_dawn_oracle"] = EclipseDawnOracle,
+        ["enemy_chrono_stasis_weaver"] = EnemyChronoStasisWeaver,
+        ["enemy_chrono_slip_stalker"] = EnemyChronoSlipStalker,
+        ["enemy_chrono_temporal_acolyte"] = EnemyChronoTemporalAcolyte,
+        ["enemy_horizon_rift_weaver"] = EnemyHorizonRiftWeaver,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
