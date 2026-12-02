@@ -24,6 +24,9 @@ internal sealed class GoldenEvents
 
     public Action<T1, T2> Of<T1, T2>(string eventName) => (arg1, arg2) => Write(eventName, arg1, arg2);
 
+    public Action<T1, T2, T3> Of<T1, T2, T3>(string eventName) =>
+        (arg1, arg2, arg3) => Write(eventName, arg1, arg2, arg3);
+
     /// <summary>The canonical text of one event argument.</summary>
     private static string Argument(object? value) => value switch
     {

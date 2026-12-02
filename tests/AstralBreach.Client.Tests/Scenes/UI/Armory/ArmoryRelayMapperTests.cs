@@ -101,7 +101,7 @@ public sealed class ArmoryRelayMapperTests
     [Fact]
     public void ASchematicTheCatalogLacksStopsTheArmory()
     {
-        var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0));
+        var missing = new OfferedCardSnapshot(new CardDefId("card_not_in_the_catalog"), 0, new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0), IsHero: false);
 
         Assert.Throws<KeyNotFoundException>(() => ArmoryRelayMapper.Requisition(missing, _samples.Catalog));
     }

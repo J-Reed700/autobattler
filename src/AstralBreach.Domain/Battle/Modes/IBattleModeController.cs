@@ -23,6 +23,11 @@ public interface IBattleModeController
 
     /// <summary>Moves or swaps the unit onto <paramref name="destination"/> exactly when <see cref="CanRepositionUnitTo"/> allows it.</summary>
     bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination);
+
+    /// <summary>Whether <see cref="StartClashPulse"/> would start a clash pulse now.</summary>
+    bool CanStartClashPulse(BattleAggregate battle);
+
+    /// <summary>Starts a clash pulse exactly when <see cref="CanStartClashPulse"/> allows it.</summary>
     bool StartClashPulse(BattleAggregate battle);
     void AdvanceTicks(BattleAggregate battle, int tickCount);
 }

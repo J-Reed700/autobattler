@@ -114,7 +114,7 @@ internal sealed class RouteWalker
             Assert.Equal(RunOperationError.None, session.ClaimRewardCard(reward.CardChoices[0].CardDefId).Error);
         }
 
-        if (reward.Relic is not null)
+        if (reward.MajorSpoils.Relic is not null)
         {
             Assert.Equal(RunOperationError.None, session.ClaimRewardRelic().Error);
         }

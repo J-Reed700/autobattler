@@ -40,7 +40,7 @@ internal static class PassiveBattle
 
     private static void WaitOutTactical(BattleSession battle)
     {
-        while (battle.GetSnapshot().Flow is { Outcome: BattleOutcome.InProgress, PulseNumber: < MaxTacticalPulses })
+        while (battle.GetSnapshot().Flow is { Outcome: BattleOutcome.InProgress, Pulse.Number: < MaxTacticalPulses })
         {
             Require(battle.Execute(new StartClashPulseCommand()), "start a clash pulse");
             Require(battle.Execute(new AdvanceTicksCommand(TacticalAdvanceTicks)), "advance a clash pulse");

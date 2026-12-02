@@ -81,8 +81,8 @@ internal sealed class SweepReach
 
         if (run.PhaseState.PendingReward is { } reward)
         {
-            bool bothClaimed = reward.Relic is { Claimed: true } && reward.Item is { Claimed: true };
-            Count(_milestones, Reward(reward.AllowBothMajorSpoils, bothClaimed));
+            bool bothClaimed = reward.MajorSpoils is { Relic.Claimed: true, Item.Claimed: true };
+            Count(_milestones, Reward(reward.MajorSpoils.AllowBoth, bothClaimed));
         }
     }
 

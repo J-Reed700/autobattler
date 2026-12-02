@@ -36,8 +36,11 @@ internal sealed class ArmorySamples
 
     public CommanderDefinition Commander => Catalog.GetCommander(new CommanderDefId("vaelis"));
 
-    /// <summary>The card offered for requisition at its printed cost, with <paramref name="upgradeLevel"/> upgrades.</summary>
-    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, PrintedCost(card));
+    /// <summary>
+    /// The card offered for requisition at its printed cost, with <paramref name="upgradeLevel"/> upgrades, and not a
+    /// hero, as no sample is.
+    /// </summary>
+    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, PrintedCost(card), IsHero: false);
 
     public static RunInventorySnapshot Inventory(IReadOnlyList<RunCardSnapshot> deck) =>
         new(Salvage: 120, deck, Relics: [], ItemStash: [], MinimumDeckSize: 2, MaxItemsPerUnit: 2);
