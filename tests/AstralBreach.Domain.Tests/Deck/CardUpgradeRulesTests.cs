@@ -12,7 +12,7 @@ public sealed class CardUpgradeRulesTests
 {
     private static readonly CardDefinition Costly = MakeDef("costly", cost: 3);
     private static readonly CardDefinition Free = MakeDef("free", cost: 0);
-    private static readonly CardDefinition XCost = MakeDef("x_cost", cost: 2) with { IsXCost = true };
+    private static readonly CardDefinition XCost = MakeDef("x_cost", cost: 2, isXCost: true);
 
     [Fact]
     public void AnUpgradeTakesOneEnergyOffACardsCostButNeverBelowZero()
@@ -86,6 +86,6 @@ public sealed class CardUpgradeRulesTests
         Assert.Equal(upgradeLevel, error.ActualValue);
     }
 
-    private static CardDefinition MakeDef(string id, int cost) =>
-        new(new CardDefId(id), id, "Test card", CardType.Order, cost, CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
+    private static CardDefinition MakeDef(string id, int cost, bool isXCost = false) =>
+        new(new CardDefId(id), id, "Test card", FactionTags.Neutral, new CardCost(cost, isXCost), new CardPlay(CardType.Order, CardTargetRule.AnyAlly));
 }

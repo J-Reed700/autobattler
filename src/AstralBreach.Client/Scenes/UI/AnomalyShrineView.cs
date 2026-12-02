@@ -208,7 +208,7 @@ public sealed partial class AnomalyShrineView : Control
         {
             AnomalyChoiceDefinition choice = evt.Choices[i];
             int choiceIndex = i;
-            bool insufficientSalvage = choice.SalvageDelta < 0 && snapshot.Inventory.Salvage < -choice.SalvageDelta;
+            bool insufficientSalvage = !choice.Resources.IsAffordableWith(snapshot.Inventory.Salvage);
 
             _choicesCol.AddChild(BuildChoiceCard(choice, choiceIndex, insufficientSalvage));
         }
@@ -294,7 +294,7 @@ public sealed partial class AnomalyShrineView : Control
             }
         }
 
-        string btnText = insufficientSalvage ? $"NEED {-choice.SalvageDelta} ◈" : "CHOOSE";
+        string btnText = insufficientSalvage ? $"NEED {-choice.Resources.SalvageDelta} ◈" : "CHOOSE";
         Button chooseBtn = AstralUiKit.CreateSecondaryButton(btnText, minHeight: 38f, fontSize: 12);
         chooseBtn.CustomMinimumSize = new Vector2(136f, 38f);
         chooseBtn.SizeFlagsVertical = SizeFlags.ShrinkCenter;
@@ -349,48 +349,48 @@ public sealed partial class AnomalyShrineView : Control
     {
         var tokens = new List<(string Text, Color Color)>();
 
-        if (choice.HpDelta != 0)
+        if (choice.Resources.HpDelta != 0)
         {
-            string sign = choice.HpDelta > 0 ? "+" : string.Empty;
-            tokens.Add(($"{sign}{choice.HpDelta} HP", choice.HpDelta > 0 ? AstralPalette.HpGreen : AstralPalette.HpRed));
+            string sign = choice.Resources.HpDelta > 0 ? "+" : string.Empty;
+            tokens.Add(($"{sign}{choice.Resources.HpDelta} HP", choice.Resources.HpDelta > 0 ? AstralPalette.HpGreen : AstralPalette.HpRed));
         }
 
-        if (choice.MaxHpDelta != 0)
+        if (choice.Resources.MaxHpDelta != 0)
         {
-            string sign = choice.MaxHpDelta > 0 ? "+" : string.Empty;
-            tokens.Add(($"{sign}{choice.MaxHpDelta} MAX HP", choice.MaxHpDelta > 0 ? AstralPalette.HpGreen : AstralPalette.HpRed));
+            string sign = choice.Resources.MaxHpDelta > 0 ? "+" : string.Empty;
+            tokens.Add(($"{sign}{choice.Resources.MaxHpDelta} MAX HP", choice.Resources.MaxHpDelta > 0 ? AstralPalette.HpGreen : AstralPalette.HpRed));
         }
 
-        if (choice.SalvageDelta != 0)
+        if (choice.Resources.SalvageDelta != 0)
         {
-            string sign = choice.SalvageDelta > 0 ? "+" : string.Empty;
-            Color color = choice.SalvageDelta > 0
+            string sign = choice.Resources.SalvageDelta > 0 ? "+" : string.Empty;
+            Color color = choice.Resources.SalvageDelta > 0
                 ? AstralPalette.AccentBrass
                 : insufficientSalvage ? AstralPalette.HpRed : AstralPalette.AccentBrass;
-            tokens.Add(($"{sign}{choice.SalvageDelta} ◈ SALVAGE", color));
+            tokens.Add(($"{sign}{choice.Resources.SalvageDelta} ◈ SALVAGE", color));
         }
 
-        if (choice.GrantRandomRelic)
+        if (choice.Loadout.GrantRandomRelic)
         {
             tokens.Add(("RANDOM RELIC", AstralPalette.AccentBrass));
         }
 
-        if (choice.GrantRandomItem)
+        if (choice.Loadout.GrantRandomItem)
         {
             tokens.Add(("CYBERNETIC GEAR", AstralPalette.FluxViolet));
         }
 
-        if (choice.GrantRandomCard)
+        if (choice.Deck.GrantRandomCard)
         {
             tokens.Add(("RANDOM CARD", AstralPalette.PlayerAccent));
         }
 
-        if (choice.UpgradeRandomCard)
+        if (choice.Deck.UpgradeRandomCard)
         {
             tokens.Add(("UPGRADE CARD", AstralPalette.ShieldCyan));
         }
 
-        if (choice.RemoveRandomCard)
+        if (choice.Deck.RemoveRandomCard)
         {
             tokens.Add(("PURGE RANDOM CARD", AstralPalette.EnemyAccent));
         }

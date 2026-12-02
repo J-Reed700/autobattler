@@ -46,7 +46,7 @@ internal sealed class SquadBattle
         for (int i = 0; i < size; i++)
         {
             UnitDefId id = new($"unit_net_{side}_{trait}_{i}".ToLowerInvariant());
-            Builder.WithUnit(Unarmoured(id, $"Net {side} {trait} {i}").Build() with { Traits = [trait] });
+            Builder.WithUnit(Unarmoured(id, $"Net {side} {trait} {i}").WithTraits(trait).Build());
             switch (side)
             {
                 case Faction.Player:

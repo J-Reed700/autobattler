@@ -54,7 +54,7 @@ public sealed class BoardEventEffectsTests
     {
         _units.Stand(_attacker);
         _units.Stand(_target);
-        var damage = new DamageDealtEvent(1, _attacker.Id, _target.Id, _target.Position, 7, ShieldAbsorbed: 0, HpDamage: 7, DamageType.Kinetic, IsAbilityDamage: false);
+        var damage = new DamageDealtEvent(1, _attacker.Id, _target.Id, _target.Position, new LandedDamage(7, ShieldAbsorbed: 0, HpDamage: 7, DamageType.Kinetic, IsAbilityDamage: false));
 
         Play(damage, new AttackExecutedEvent(1, _attacker.Id, _target.Id, 7, IsCritical: true));
 
@@ -66,7 +66,7 @@ public sealed class BoardEventEffectsTests
     {
         _units.Stand(_target);
         UnitSnapshot shielded = _target with { Condition = _target.Condition with { Shield = 3 } };
-        var damage = new DamageDealtEvent(1, _attacker.Id, _target.Id, _target.Position, 4, ShieldAbsorbed: 2, HpDamage: 2, DamageType.Kinetic, IsAbilityDamage: false);
+        var damage = new DamageDealtEvent(1, _attacker.Id, _target.Id, _target.Position, new LandedDamage(4, ShieldAbsorbed: 2, HpDamage: 2, DamageType.Kinetic, IsAbilityDamage: false));
 
         new BoardEventEffects(_stage.Stage).Play([damage], _units, TestBattle.With(shielded));
 

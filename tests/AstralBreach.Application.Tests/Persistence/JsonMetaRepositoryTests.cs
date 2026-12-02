@@ -162,15 +162,13 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     }
 
     private static RunHistoryEntry SampleRun() => new(
-        RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
-        Seed: 99UL,
-        CommanderId: Vaelis,
+        new RunIdentity(
+            RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
+            Seed: 99UL,
+            CommanderId: Vaelis,
+            Mode: BattleModeKind.TacticalClash,
+            BreachDepth: 2),
         CommanderName: "Vaelis",
-        Mode: BattleModeKind.TacticalClash,
-        BreachDepth: 2,
-        Victory: true,
-        ActReached: 3,
-        BattlesWon: 9,
-        ElitesDefeated: 1,
-        CompletedAtUtc: new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
+        new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 1),
+        new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
 }

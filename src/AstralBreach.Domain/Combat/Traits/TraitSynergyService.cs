@@ -59,14 +59,15 @@ public static class TraitSynergyService
         for (int i = 0; i < aliveAllies.Count; i++)
         {
             Unit unit = aliveAllies[i];
-            if (!unit.IsAlive || unit.Definition.Traits is null || unit.Definition.Traits.Count == 0)
+            IReadOnlyList<UnitTrait>? traits = unit.Definition.Profile.Traits;
+            if (!unit.IsAlive || traits is null || traits.Count == 0)
             {
                 continue;
             }
 
-            for (int t = 0; t < unit.Definition.Traits.Count; t++)
+            for (int t = 0; t < traits.Count; t++)
             {
-                UnitTrait trait = unit.Definition.Traits[t];
+                UnitTrait trait = traits[t];
                 if (!uniqueUnitsByTrait.TryGetValue(trait, out HashSet<UnitDefId>? set))
                 {
                     set = [];

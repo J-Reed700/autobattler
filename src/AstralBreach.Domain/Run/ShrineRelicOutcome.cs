@@ -8,7 +8,7 @@ internal sealed class ShrineRelicOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (!choice.GrantRandomRelic)
+        if (!choice.Loadout.GrantRandomRelic)
         {
             return state;
         }

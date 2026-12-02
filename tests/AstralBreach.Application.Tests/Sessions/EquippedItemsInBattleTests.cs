@@ -37,10 +37,8 @@ public sealed class EquippedItemsInBattleTests : IClassFixture<RealContentFixtur
             List<RunCardEntry> deck = [.. Enumerable.Range(1, 6).Select(static i => RunCardEntry.Joining(i, BulwarkCardId, upgradeLevel: 0))];
             TestHelpers.SaveEditedRun(_save.Repository, m => m with
             {
-                NextRunCardId = deck.Count + 1,
-                Deck = deck,
-                ItemStash = [AegisCoreId, ManaPrismId, ThornsCarapaceId],
-                CommanderEquippedItemIds = []
+                Deck = new RunDeck([.. deck], NextRunCardId: deck.Count + 1),
+                Loadout = m.Loadout with { ItemStash = [AegisCoreId, ManaPrismId, ThornsCarapaceId], CommanderItems = [] },
             });
 
             RunSession session = content.Resume(_save.Repository);
@@ -129,7 +127,7 @@ public sealed class EquippedItemsInBattleTests : IClassFixture<RealContentFixtur
     {
         UnitSnapshot deployed = DeployEquippedCard();
 
-        Assert.Equal(BaseBulwark().BaseStats.MaxMana * 0.50, deployed.Condition.Mana, precision: 6);
+        Assert.Equal(BaseBulwark().BaseStats.Mana.Max * 0.50, deployed.Condition.Mana, precision: 6);
     }
 
     [Fact]

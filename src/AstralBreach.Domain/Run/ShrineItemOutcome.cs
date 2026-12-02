@@ -8,7 +8,7 @@ internal sealed class ShrineItemOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (!choice.GrantRandomItem || content.ItemPool.IsEmpty)
+        if (!choice.Loadout.GrantRandomItem || content.ItemPool.IsEmpty)
         {
             return state;
         }

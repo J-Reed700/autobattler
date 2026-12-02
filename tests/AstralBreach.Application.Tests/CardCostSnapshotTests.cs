@@ -51,8 +51,8 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
-            Phase = RunPhase.ForgeCamp,
-            Deck = [m.Deck[0] with { UpgradeLevel = CardInstance.UpgradedLevel }, .. m.Deck.Skip(1)]
+            Position = m.Position with { Phase = RunPhase.ForgeCamp },
+            Deck = m.Deck with { Cards = [m.Deck.Cards[0] with { UpgradeLevel = CardInstance.UpgradedLevel }, .. m.Deck.Cards.Skip(1)] },
         });
         RunSession forge = Resume();
         RunCardSnapshot upgraded = forge.GetSnapshot().Inventory.Deck[0];
@@ -94,8 +94,13 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveEditedRun(_repository, m => m with
         {
-            Deck = [.. m.Deck, RunCardEntry.Joining(m.NextRunCardId, card, upgradeLevel: 0), RunCardEntry.Joining(m.NextRunCardId + 1, card, upgradeLevel: 1)],
-            NextRunCardId = m.NextRunCardId + 2
+            Deck = new RunDeck(
+                [
+                    .. m.Deck.Cards,
+                    RunCardEntry.Joining(m.Deck.NextRunCardId, card, upgradeLevel: 0),
+                    RunCardEntry.Joining(m.Deck.NextRunCardId + 1, card, upgradeLevel: 1),
+                ],
+                NextRunCardId: m.Deck.NextRunCardId + 2),
         });
         return Resume().GetSnapshot();
     }
@@ -105,12 +110,18 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.Skirmish, (m, room) => m with
         {
-            Phase = RunPhase.BattleReward,
-            PendingReward = new BattleRewardState(
-                10,
-                new CardDraft([card, card], UpgradeLevels: [0, 1], Claimed: false),
-                new MajorSpoils(Relic: null, RelicClaimed: false, Item: null, ItemClaimed: false, AllowBoth: room.IsApex),
-                CosmeticReward: null)
+            Position = m.Position with
+            {
+                Phase = RunPhase.BattleReward,
+                Room = m.Position.Room with
+                {
+                    PendingReward = new BattleRewardState(
+                        10,
+                        new CardDraft([card, card], UpgradeLevels: [0, 1], Claimed: false),
+                        new MajorSpoils(Relic: null, RelicClaimed: false, Item: null, ItemClaimed: false, AllowBoth: room.IsApex),
+                        CosmeticReward: null),
+                },
+            },
         });
         return Resume().GetSnapshot();
     }
@@ -120,15 +131,21 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.VoidMarket, (m, _) => m with
         {
-            Phase = RunPhase.VoidMarket,
-            ActiveShop = new ShopState(
-                [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1)],
-                [],
-                ShopPricing.CardRemovalBasePrice,
-                CardRemovalUsed: false,
-                [],
-                ShopPricing.RerollBasePrice,
-                RerollCount: 0)
+            Position = m.Position with
+            {
+                Phase = RunPhase.VoidMarket,
+                Room = m.Position.Room with
+                {
+                    ActiveShop = new ShopState(
+                        [new ShopCardOffer(0, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 0), new ShopCardOffer(1, card, 50, IsPurchased: false, IsExotic: false, UpgradeLevel: 1)],
+                        [],
+                        ShopPricing.CardRemovalBasePrice,
+                        CardRemovalUsed: false,
+                        [],
+                        ShopPricing.RerollBasePrice,
+                        RerollCount: 0),
+                },
+            },
         });
         return Resume().GetSnapshot();
     }
@@ -138,14 +155,17 @@ public sealed class CardCostSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ArmoryRelay, (m, _) => m with
         {
-            Phase = RunPhase.ArmoryRelay,
-            ActiveArmory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1)
+            Position = m.Position with
+            {
+                Phase = RunPhase.ArmoryRelay,
+                Room = m.Position.Room with { ActiveArmory = new ArmoryRelayState([], [card], RequisitionUpgradeLevel: 1) },
+            },
         });
         return Resume().GetSnapshot();
     }
 
     private CardDefinition XCostCard() =>
-        _catalog.Cards.Values.Where(c => c.IsXCost).OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
+        _catalog.Cards.Values.Where(c => c.Cost.IsXCost).OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
 
     private RunSession StartRun() => TestHelpers.StartRun(
         new NewRunRequest(new CommanderDefId("vaelis"), BattleModeKind.TacticalClash, Seed, BreachDepth: 0),

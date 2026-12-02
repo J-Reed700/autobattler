@@ -1000,7 +1000,7 @@ public static class AstralUiKit
         Action onToggleEquip)
     {
         Color rarityColor = ForCosmeticRarity(cosmetic.Rarity);
-        Color primarySwatch = ParseHexSafe(cosmetic.PrimaryColorHex, rarityColor);
+        Color primarySwatch = ParseHexSafe(cosmetic.Look.PrimaryColorHex, rarityColor);
 
         var panel = new PanelContainer
         {

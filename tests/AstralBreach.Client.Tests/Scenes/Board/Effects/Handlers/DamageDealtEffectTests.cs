@@ -82,7 +82,7 @@ public sealed class DamageDealtEffectTests
     {
         Vector3 hit = Above(_units.Stand(_victim), 0.75f);
 
-        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(4) with { ShieldAbsorbed = 2, HpDamage = 2 }, _units);
+        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(Landed(4) with { ShieldAbsorbed = 2, HpDamage = 2 }), _units);
 
         Assert.Equal<IBoardCue>(
             [
@@ -105,7 +105,7 @@ public sealed class DamageDealtEffectTests
         _units.Stand(_source.AsDefinition("bone_drone"));
         Vector3 hit = Above(_units.Stand(_victim), 0.75f);
 
-        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(5) with { DamageType = DamageType.Flux }, _units);
+        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(Landed(5) with { DamageType = DamageType.Flux }), _units);
 
         Assert.Equal(BoardPalette.BioLime, cues.OfType<FloatingTextCue>().Single().Color);
         Assert.Equal(new ImpactBurstCue(hit, BoardPalette.BioLime, ImpactBurstStyle.SporeBurst, 1.08f, 0.21f), cues.OfType<ImpactBurstCue>().Single());
@@ -116,7 +116,7 @@ public sealed class DamageDealtEffectTests
     {
         UnitSnapshot drone = _source.AsDefinition("bone_drone");
         _units.Stand(_victim);
-        DamageDealtEvent hit = Damage(5) with { DamageType = DamageType.Flux };
+        DamageDealtEvent hit = Damage(Landed(5) with { DamageType = DamageType.Flux });
 
         List<IBoardCue> cues = EffectCues.Of(_effect, hit, EffectCues.Batch(_units, TestBattle.With(drone, _victim), hit));
 
@@ -129,7 +129,7 @@ public sealed class DamageDealtEffectTests
     {
         _units.Stand(_victim);
 
-        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(4) with { ShieldAbsorbed = 4, HpDamage = 0 }, _units);
+        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(Landed(4) with { ShieldAbsorbed = 4, HpDamage = 0 }), _units);
 
         Assert.Equal("(-4 SHD)", cues.OfType<FloatingTextCue>().First().Text);
     }
@@ -138,7 +138,7 @@ public sealed class DamageDealtEffectTests
     public void AnEmptiedShieldShattersOncePerBatch()
     {
         _units.Stand(_victim);
-        DamageDealtEvent first = Damage(4) with { ShieldAbsorbed = 2 };
+        DamageDealtEvent first = Damage(Landed(4) with { ShieldAbsorbed = 2 });
         DamageDealtEvent second = first with { Tick = 2 };
         EffectBatch batch = EffectCues.Batch(_units, TestBattle.With(_victim), first, second);
 
@@ -152,9 +152,9 @@ public sealed class DamageDealtEffectTests
     {
         _units.Stand(_victim);
         UnitSnapshot shielded = _victim with { Condition = _victim.Condition with { Shield = 3 } };
-        EffectBatch batch = EffectCues.Batch(_units, TestBattle.With(shielded), Damage(4) with { ShieldAbsorbed = 2 });
+        EffectBatch batch = EffectCues.Batch(_units, TestBattle.With(shielded), Damage(Landed(4) with { ShieldAbsorbed = 2 }));
 
-        Assert.DoesNotContain(EffectCues.Of(_effect, Damage(4) with { ShieldAbsorbed = 2 }, batch), cue => cue is FloatingTextCue { Text: "SHIELD BROKEN!" });
+        Assert.DoesNotContain(EffectCues.Of(_effect, Damage(Landed(4) with { ShieldAbsorbed = 2 }), batch), cue => cue is FloatingTextCue { Text: "SHIELD BROKEN!" });
     }
 
     [Fact]
@@ -162,7 +162,7 @@ public sealed class DamageDealtEffectTests
     {
         UnitSnapshot blighted = _victim with { Condition = _victim.Condition with { Statuses = new Dictionary<StatusType, int> { [StatusType.Blight] = 2 } } };
         _units.Stand(blighted);
-        DamageDealtEvent tick = Damage(3) with { SourceId = null, DamageType = DamageType.Flux };
+        DamageDealtEvent tick = Damage(Landed(3) with { DamageType = DamageType.Flux }) with { SourceId = null };
 
         List<IBoardCue> cues = EffectCues.Of(_effect, tick, EffectCues.Batch(_units, TestBattle.With(blighted), tick));
 
@@ -179,7 +179,7 @@ public sealed class DamageDealtEffectTests
     {
         _units.Stand(_victim);
 
-        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(amount) with { IsAbilityDamage = isAbility }, _units);
+        List<IBoardCue> cues = EffectCues.Of(_effect, Damage(Landed(amount) with { IsAbilityDamage = isAbility }), _units);
 
         Assert.Equal(shakes, cues.OfType<CameraShakeCue>().Select(shake => shake.Amount));
         Assert.Equal(punches, cues.OfType<CameraPunchCue>().Any());
@@ -194,6 +194,10 @@ public sealed class DamageDealtEffectTests
         Assert.DoesNotContain(cues, cue => cue is HitFlashCue);
     }
 
-    private DamageDealtEvent Damage(int amount) =>
-        new(1, _source.Id, _victim.Id, _victim.Position, amount, ShieldAbsorbed: 0, HpDamage: amount, DamageType.Kinetic, IsAbilityDamage: false);
+    private DamageDealtEvent Damage(int amount) => Damage(Landed(amount));
+
+    private DamageDealtEvent Damage(LandedDamage damage) => new(1, _source.Id, _victim.Id, _victim.Position, damage);
+
+    /// <summary>A Kinetic attack's damage, all of it to HP.</summary>
+    private static LandedDamage Landed(int amount) => new(amount, ShieldAbsorbed: 0, HpDamage: amount, DamageType.Kinetic, IsAbilityDamage: false);
 }

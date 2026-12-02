@@ -67,12 +67,12 @@ public sealed class ForgeConstructTests
         BattleAggregate battle = WithConstruct().Build();
         Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
         Assert.NotNull(construct);
-        int attack = construct.Stats.Attack;
+        int attack = construct.Stats.Offense.Attack;
         int maxHp = construct.Stats.MaxHp;
 
         Assert.Same(construct, battle.ForgeConstruct(ConstructId, attackBonus: -3, hpBonus: -3, shieldBonus: 0));
 
-        Assert.Equal(attack, construct.Stats.Attack);
+        Assert.Equal(attack, construct.Stats.Offense.Attack);
         Assert.Equal(maxHp, construct.Stats.MaxHp);
     }
 
@@ -99,10 +99,11 @@ public sealed class ForgeConstructTests
         UnitDefinition commander = new UnitDefinitionBuilder()
             .Named(BattleBuilder.CommanderId, "Net Commander")
             .OfClass(UnitClass.Commander)
-            .Build() with { Traits = [UnitTrait.Forge] };
+            .WithTraits(UnitTrait.Forge)
+            .Build();
         BattleAggregate battle = WithConstruct()
             .WithUnit(commander)
-            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").Build() with { Traits = [UnitTrait.Forge] })
+            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .Build();
         Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
 

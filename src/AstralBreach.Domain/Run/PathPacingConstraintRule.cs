@@ -36,7 +36,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
     private static Dictionary<MapNodeId, PathTally> TallyPaths(ActMap map)
     {
         var reached = new Dictionary<MapNodeId, PathTally>(map.Nodes.Count);
-        foreach (MapNode start in map.Nodes.Where(static node => node.Floor == 0))
+        foreach (MapNode start in map.Nodes.Where(static node => node.Placement.Floor == 0))
         {
             reached[start.Id] = default(PathTally).Counting(start.NodeType);
         }
@@ -57,7 +57,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
         foreach (MapNodeId childId in from.NextNodeIds)
         {
             MapNode? to = map.TryGetNode(childId);
-            if (to is null || to.Floor <= from.Floor)
+            if (to is null || to.Placement.Floor <= from.Placement.Floor)
             {
                 continue;
             }
@@ -68,7 +68,7 @@ public sealed class PathPacingConstraintRule : IActMapRule
     }
 
     /// <summary>The nodes floor by floor. Within a floor any order gives the same tallies, as joining two is order-free.</summary>
-    private static IEnumerable<MapNode> InFloorOrder(ActMap map) => map.Nodes.OrderBy(static node => node.Floor);
+    private static IEnumerable<MapNode> InFloorOrder(ActMap map) => map.Nodes.OrderBy(static node => node.Placement.Floor);
 
     private void CheckBossPaths(PathTally boss, List<ActMapRuleViolation> violations)
     {

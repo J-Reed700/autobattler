@@ -60,7 +60,7 @@ internal sealed class ForgeVisit(ExplorationContext context)
 
         if (snapshot.Inventory.Deck.FirstOrDefault(static c => !ContentPicks.IsHolder(c)) is { } spell)
         {
-            recorder.Refused($"forge enchant card {spell.RunCardId} ({spell.Definition.CardType})", RunOperationError.CardCannotBeEnchanted,
+            recorder.Refused($"forge enchant card {spell.RunCardId} ({spell.Definition.Play.CardType})", RunOperationError.CardCannotBeEnchanted,
                 s => s.UseForgeEnchant(spell.RunCardId, enchantment));
         }
     }

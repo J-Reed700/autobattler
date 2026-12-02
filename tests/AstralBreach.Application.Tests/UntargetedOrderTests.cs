@@ -25,8 +25,8 @@ public sealed class UntargetedOrderTests
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
 
         string[] aimedParts = catalog.Cards.Values
-            .Where(card => card.CardType == CardType.Order && card.TargetRule == CardTargetRule.None)
-            .SelectMany(card => (card.OrderEffects ?? []).SelectMany((step, i) => step.FlattenAt($"{card.Id}[{i}]")))
+            .Where(card => card.Play.CardType == CardType.Order && card.Play.TargetRule == CardTargetRule.None)
+            .SelectMany(card => (card.Play.OrderEffects ?? []).SelectMany((step, i) => step.FlattenAt($"{card.Id}[{i}]")))
             .Where(part => NeedsAnAim(part.Part))
             .Select(part => part.Name)
             .ToArray();

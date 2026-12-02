@@ -35,11 +35,10 @@ public sealed class StatusHandlerTests
             var def = new UnitDefinition(
                 new UnitDefId($"unit_{id}"),
                 $"Unit {id}",
-                UnitClass.Champion,
-                MovementArchetype.Vanguard,
-                TargetingPriority.Nearest,
-                new UnitStats(maxHp, 15, 10, 1.0, armor, 100, 5.0, 0.0, 1.5, 0.0, 1, 10),
-                Reforming: false, InnateTriggers: []);
+                new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+                new UnitStats(maxHp, new UnitOffense(15, 10, 1.0, 0.0, 1.5), armor, new UnitMana(100, 5.0), 0.0, 1, 10),
+                Reforming: false,
+                new UnitKit(InnateTriggers: []));
 
             var unit = new Unit(new UnitId(id), def, faction);
             _units[unit.Id] = unit;
@@ -78,11 +77,7 @@ public sealed class StatusHandlerTests
                 sourceId,
                 targetId,
                 _grid.GetUnitPosition(targetId) ?? new HexCoord(0, 0),
-                result.FinalAmount,
-                result.ShieldAbsorbed,
-                result.HpDamage,
-                damageType,
-                isAbilityDamage));
+                new LandedDamage(result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, isAbilityDamage)));
             return result;
         }
 
@@ -240,13 +235,13 @@ public sealed class StatusHandlerTests
         var handler = new OverloadHandler();
 
         // Non-ability damage must NOT consume Overload or arc.
-        handler.OnDomainEvent(context, new DamageDealtEvent(5, caster.Id, primaryTarget.Id, center, 10, 0, 10, DamageType.Kinetic, IsAbilityDamage: false));
+        handler.OnDomainEvent(context, new DamageDealtEvent(5, caster.Id, primaryTarget.Id, center, new LandedDamage(10, 0, 10, DamageType.Kinetic, IsAbilityDamage: false)));
         Assert.Equal(2, primaryTarget.Statuses.GetStacks(StatusType.Overload));
         Assert.Empty(context.DamageCalls);
 
         // Ability damage consumes Overload and arcs to lowest-ID 2 adjacent allies,
         // even if the primary target was already removed from the grid upon dying.
-        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, 20, 0, 20, DamageType.Flux, IsAbilityDamage: true));
+        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(20, 0, 20, DamageType.Flux, IsAbilityDamage: true)));
 
         Assert.Equal(0, primaryTarget.Statuses.GetStacks(StatusType.Overload));
         Assert.Equal(2, context.DamageCalls.Count);
@@ -281,7 +276,7 @@ public sealed class StatusHandlerTests
         context.RemoveFromGrid(primaryTarget.Id);
 
         var handler = new OverloadHandler();
-        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, 50, 0, 10, DamageType.Flux, IsAbilityDamage: true));
+        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(50, 0, 10, DamageType.Flux, IsAbilityDamage: true)));
 
         Assert.Equal(84, adjEnemy.CurrentHp);
     }

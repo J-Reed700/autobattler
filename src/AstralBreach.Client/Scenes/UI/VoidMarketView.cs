@@ -393,7 +393,7 @@ public sealed partial class VoidMarketView : Control
         string baseName = cardDef?.Name ?? offer.CardDefId.Value;
         string displayName = CardNameText.WithUpgrade(baseName, offer.UpgradeLevel);
         string desc = cardDef?.Description ?? string.Empty;
-        CardType cardType = cardDef?.CardType ?? CardType.Unit;
+        CardType cardType = cardDef?.Play.CardType ?? CardType.Unit;
         CardRarity rarity = cardDef?.Rarity ?? CardRarity.Common;
 
         Color typeColor = AstralPalette.ForCardType(cardType);
@@ -442,7 +442,7 @@ public sealed partial class VoidMarketView : Control
         topRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
         topRow.AddChild(AstralUiKit.CreateBadge(cardType.ToString().ToUpperInvariant(), typeColor, 9));
 
-        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.DeployUnitDefId, null, baseName, desc);
+        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(cardType, cardDef?.Play.DeployUnitDefId, null, baseName, desc);
         col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, offer.IsPurchased, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = displayName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -681,13 +681,13 @@ public sealed partial class VoidMarketView : Control
             string enchLine = !string.IsNullOrEmpty(card.Enchantment?.Name) ? $"\n✦ {card.Enchantment.Name}" : "";
 
             Button btn = AstralUiKit.CreateSecondaryButton(
-                $"{CostedCardNameText.For(card)}\n({card.Definition.CardType}){enchLine}",
+                $"{CostedCardNameText.For(card)}\n({card.Definition.Play.CardType}){enchLine}",
                 minHeight: 70f,
                 fontSize: 12);
             btn.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             btn.TooltipText = card.Definition.Description;
 
-            if (card.Definition.DeployUnitDefId is UnitDefId deployUnitId)
+            if (card.Definition.Play.DeployUnitDefId is UnitDefId deployUnitId)
             {
                 Texture2D? icon = ArtRegistry.GetUnitPortrait(deployUnitId);
                 if (icon is not null)

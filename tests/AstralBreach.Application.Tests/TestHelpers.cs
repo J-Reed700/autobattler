@@ -60,7 +60,7 @@ internal static class TestHelpers
     {
         SavedRun saved = LoadSavedRun(repository);
         MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType);
-        RunMemento entered = saved.Memento with { CurrentNodeId = room.Id, VisitedNodeIds = RouteTo(saved.Map, room) };
+        RunMemento entered = saved.Memento with { Position = saved.Memento.Position with { CurrentNodeId = room.Id, VisitedNodeIds = RouteTo(saved.Map, room) } };
         repository.Save(saved with { Memento = enter(entered, room) });
     }
 
@@ -71,9 +71,9 @@ internal static class TestHelpers
     public static MapNodeId SaveRunNextToRoom(IRunRepository repository, MapNodeType nodeType)
     {
         SavedRun saved = LoadSavedRun(repository);
-        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType && node.Floor > 0);
+        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType && node.Placement.Floor > 0);
         MapNode parent = saved.Map.Nodes.First(node => node.NextNodeIds.Contains(room.Id));
-        RunMemento beside = saved.Memento with { CurrentNodeId = parent.Id, VisitedNodeIds = RouteTo(saved.Map, parent) };
+        RunMemento beside = saved.Memento with { Position = saved.Memento.Position with { CurrentNodeId = parent.Id, VisitedNodeIds = RouteTo(saved.Map, parent) } };
         repository.Save(saved with { Memento = beside });
         return room.Id;
     }
@@ -82,7 +82,7 @@ internal static class TestHelpers
     private static List<MapNodeId> RouteTo(ActMap map, MapNode room)
     {
         var route = new List<MapNodeId> { room.Id };
-        for (MapNode node = room; node.Floor > 0;)
+        for (MapNode node = room; node.Placement.Floor > 0;)
         {
             node = map.Nodes.First(parent => parent.NextNodeIds.Contains(node.Id));
             route.Insert(0, node.Id);
@@ -158,7 +158,7 @@ internal static class TestHelpers
         ulong seed) =>
         new(
             Encounter: FirstFloorOfActOne(encounterId),
-            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, MaxHpOverride: null, EquippedItemIds: []),
+            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, RunMaxHp: null, EquippedItemIds: []),
             Deck: deckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             RelicIds: [],
             Mode: BattleModeKind.TacticalClash,

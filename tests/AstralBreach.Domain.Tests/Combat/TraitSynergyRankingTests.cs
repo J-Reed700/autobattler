@@ -78,5 +78,5 @@ public sealed class TraitSynergyRankingTests
         [.. Enumerable.Range(0, count).Select(_ => new Unit(new UnitId(_nextUnitId++), Definition(trait), Faction.Player))];
 
     private UnitDefinition Definition(UnitTrait trait) =>
-        new UnitDefinitionBuilder().Named(new UnitDefId($"unit_{_nextUnitId++}"), "Unit").Build() with { Traits = [trait] };
+        new UnitDefinitionBuilder().Named(new UnitDefId($"unit_{_nextUnitId++}"), "Unit").WithTraits(trait).Build();
 }

@@ -15,7 +15,7 @@ public sealed class MapContentAssignmentRuleTests
     [MemberData(nameof(NodeTypes))]
     public void ANodeOfEveryTypeTheGameDefinesLeadsToARoom(MapNodeType nodeType)
     {
-        var node = new MapNode(new MapNodeId(1), 0, 0, nodeType, new EncounterDefId("enc_any"), new AnomalyEventDefId("evt_any"), []);
+        var node = new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), nodeType, new EncounterDefId("enc_any"), new AnomalyEventDefId("evt_any"), []);
         var violations = new List<ActMapRuleViolation>();
 
         new MapContentAssignmentRule().Validate(new ActMap(1, 1, 1, [node], node.Id), violations);

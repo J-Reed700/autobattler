@@ -74,7 +74,7 @@ public sealed class ChronoSynergyTests
     {
         var chronoUnit1Id = new UnitDefId("chrono_warden");
         var chronoUnit2Id = new UnitDefId("flux_siphon");
-        UnitStats chronoStats = DefaultStats with { MaxMana = 0, Range = 6 };
+        UnitStats chronoStats = DefaultStats with { Mana = DefaultStats.Mana with { Max = 0 }, Range = 6 };
         Dictionary<UnitDefId, UnitDefinition> units = BaseUnitCatalog();
         units[chronoUnit1Id] = UnitDef(chronoUnit1Id, UnitClass.Champion, chronoStats, traits: [UnitTrait.Chrono]);
         units[chronoUnit2Id] = UnitDef(chronoUnit2Id, UnitClass.Champion, chronoStats, traits: [UnitTrait.Chrono]);

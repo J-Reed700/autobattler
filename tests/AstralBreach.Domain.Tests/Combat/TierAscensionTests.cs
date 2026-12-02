@@ -82,9 +82,9 @@ public sealed class TierAscensionTests
     [Fact]
     public void PromoteToTier2RaisesASwarmsHaste()
     {
-        Unit swarm = Promoted(204, MovementArchetype.Swarm, DefaultStats with { Haste = 1.0 });
+        Unit swarm = Promoted(204, MovementArchetype.Swarm, DefaultStats with { Offense = DefaultStats.Offense with { Haste = 1.0 } });
 
-        Assert.Equal(1.25, swarm.Stats.Haste, precision: 3); // 1.0 * 1.10 + 0.15 = 1.25
+        Assert.Equal(1.25, swarm.Stats.Offense.Haste, precision: 3); // 1.0 * 1.10 + 0.15 = 1.25
     }
 
     [Fact]
@@ -145,7 +145,7 @@ public sealed class TierAscensionTests
         BattleAggregate battle = _fixture.CreateBattle([]);
         Unit target = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(70))!;
 
-        int baseAtk = target.Stats.Attack;
+        int baseAtk = target.Stats.Offense.Attack;
         int baseArmor = target.Stats.Armor;
         int baseMaxHp = target.Stats.MaxHp;
         int baseCurrentHp = target.CurrentHp;
@@ -156,7 +156,7 @@ public sealed class TierAscensionTests
         battle.EventBus.Flush();
 
         Assert.True(attached);
-        Assert.Equal(baseAtk + 6, target.Stats.Attack);
+        Assert.Equal(baseAtk + 6, target.Stats.Offense.Attack);
         Assert.Equal(baseArmor + 4, target.Stats.Armor);
         Assert.Equal(baseMaxHp + 35, target.Stats.MaxHp);
         Assert.Equal(baseCurrentHp + 35, target.CurrentHp);

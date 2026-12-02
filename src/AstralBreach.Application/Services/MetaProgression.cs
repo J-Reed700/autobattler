@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
@@ -93,16 +94,18 @@ public sealed class MetaProgression
     }
 
     private static RunHistoryEntry ToHistoryEntry(RunSnapshot run, DateTimeOffset completedAtUtc) => new(
-        RunId: run.Settings.RunId,
-        Seed: run.Settings.Seed,
-        CommanderId: run.Commander.Definition.Id,
+        Identity: new RunIdentity(
+            RunId: run.Settings.RunId,
+            Seed: run.Settings.Seed,
+            CommanderId: run.Commander.Definition.Id,
+            Mode: run.Settings.Mode,
+            BreachDepth: run.Settings.BreachDepth),
         CommanderName: run.Commander.Definition.Name,
-        Mode: run.Settings.Mode,
-        BreachDepth: run.Settings.BreachDepth,
-        Victory: run.Phase == RunPhase.Victory,
-        ActReached: run.Progress.ActNumber,
-        BattlesWon: run.Progress.BattlesWon,
-        ElitesDefeated: run.Progress.ElitesDefeated,
+        Outcome: new RunOutcome(
+            Victory: run.Phase == RunPhase.Victory,
+            ActReached: run.Progress.ActNumber,
+            BattlesWon: run.Progress.BattlesWon,
+            ElitesDefeated: run.Progress.ElitesDefeated),
         CompletedAtUtc: completedAtUtc);
 
     private void Apply(MetaProfile updated)

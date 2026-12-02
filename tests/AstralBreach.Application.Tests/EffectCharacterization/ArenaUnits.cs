@@ -33,17 +33,17 @@ internal static class ArenaUnits
     public static void AddTo(SyntheticContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        Add(catalog, Commander, UnitClass.Commander, MovementArchetype.Bulwark, new UnitStats(100, 6, 8, 1.0, 2, 0, 0.0, 0.0, 1.5, 0.0, 1, 10));
-        Add(catalog, Adept, UnitClass.Champion, MovementArchetype.Skirmisher, new UnitStats(60, 8, 10, 1.0, 1, 100, 0.0, 0.1, 1.5, 0.05, 2, 10));
-        Add(catalog, Smith, UnitClass.Champion, MovementArchetype.Bulwark, new UnitStats(70, 6, 4, 0.8, 3, 50, 0.0, 0.0, 1.5, 0.0, 1, 12), UnitTrait.Forge);
-        Add(catalog, Banner, UnitClass.Banner, MovementArchetype.Anchor, new UnitStats(40, 0, 0, 0.0, 0, 0, 0.0, 0.0, 1.5, 0.0, 0, 0));
-        Add(catalog, Frail, UnitClass.Swarm, MovementArchetype.Swarm, new UnitStats(30, 4, 2, 1.2, 0, 40, 0.0, 0.0, 1.5, 0.0, 1, 8));
-        Add(catalog, Brute, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(90, 9, 0, 0.9, 4, 60, 0.0, 0.0, 1.5, 0.0, 1, 10));
-        Add(catalog, Warden, UnitClass.Boss, MovementArchetype.Anchor, new UnitStats(300, 12, 10, 0.7, 5, 100, 0.0, 0.0, 1.5, 0.0, 2, 0));
-        Add(catalog, Sentinel, UnitClass.Champion, MovementArchetype.Anchor, new UnitStats(100, 5, 0, 0.8, 0, 0, 0.0, 0.0, 1.5, 0.0, 1, 0));
+        Add(catalog, Commander, UnitClass.Commander, MovementArchetype.Bulwark, new UnitStats(100, new UnitOffense(6, 8, 1.0, 0.0, 1.5), 2, new UnitMana(0, 0.0), 0.0, 1, 10));
+        Add(catalog, Adept, UnitClass.Champion, MovementArchetype.Skirmisher, new UnitStats(60, new UnitOffense(8, 10, 1.0, 0.1, 1.5), 1, new UnitMana(100, 0.0), 0.05, 2, 10));
+        Add(catalog, Smith, UnitClass.Champion, MovementArchetype.Bulwark, new UnitStats(70, new UnitOffense(6, 4, 0.8, 0.0, 1.5), 3, new UnitMana(50, 0.0), 0.0, 1, 12), UnitTrait.Forge);
+        Add(catalog, Banner, UnitClass.Banner, MovementArchetype.Anchor, new UnitStats(40, new UnitOffense(0, 0, 0.0, 0.0, 1.5), 0, new UnitMana(0, 0.0), 0.0, 0, 0));
+        Add(catalog, Frail, UnitClass.Swarm, MovementArchetype.Swarm, new UnitStats(30, new UnitOffense(4, 2, 1.2, 0.0, 1.5), 0, new UnitMana(40, 0.0), 0.0, 1, 8));
+        Add(catalog, Brute, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(90, new UnitOffense(9, 0, 0.9, 0.0, 1.5), 4, new UnitMana(60, 0.0), 0.0, 1, 10));
+        Add(catalog, Warden, UnitClass.Boss, MovementArchetype.Anchor, new UnitStats(300, new UnitOffense(12, 10, 0.7, 0.0, 1.5), 5, new UnitMana(100, 0.0), 0.0, 2, 0));
+        Add(catalog, Sentinel, UnitClass.Champion, MovementArchetype.Anchor, new UnitStats(100, new UnitOffense(5, 0, 0.8, 0.0, 1.5), 0, new UnitMana(0, 0.0), 0.0, 1, 0));
         foreach (UnitDefId adherent in Adherents)
         {
-            Add(catalog, adherent, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(50, 7, 6, 1.0, 1, 0, 0.0, 0.0, 1.5, 0.0, 1, 10), Enum.GetValues<UnitTrait>());
+            Add(catalog, adherent, UnitClass.Champion, MovementArchetype.Vanguard, new UnitStats(50, new UnitOffense(7, 6, 1.0, 0.0, 1.5), 1, new UnitMana(0, 0.0), 0.0, 1, 10), Enum.GetValues<UnitTrait>());
         }
 
         catalog.Put(new EncounterDefinition(EncounterId, "Effect arena", false, []));
@@ -54,12 +54,14 @@ internal static class ArenaUnits
         var definition = new UnitDefinition(
             Id: id,
             Name: id.Value,
-            UnitClass: unitClass,
-            MovementArchetype: movement,
-            TargetingPriority: TargetingPriority.Nearest,
+            Profile: new UnitProfile(
+                UnitClass: unitClass,
+                MovementArchetype: movement,
+                TargetingPriority: TargetingPriority.Nearest,
+                Traits: traits.Length > 0 ? traits : null),
             BaseStats: stats,
             Reforming: false,
-            Traits: traits.Length > 0 ? traits : null, InnateTriggers: []);
+            Kit: new UnitKit(InnateTriggers: []));
         catalog.PutUnderKey(id, definition);
     }
 }

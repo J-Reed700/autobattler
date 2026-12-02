@@ -32,7 +32,7 @@ internal static class TestBattle
                 new BattleCommander(
                     commander,
                     spec.CommanderStartingHp ?? commander.BaseStats.MaxHp,
-                    MaxHpOverride: null,
+                    RunMaxHp: null,
                     spec.CommanderItems ?? []),
                 spec.Relics ?? [],
                 spec.UnitCatalog,

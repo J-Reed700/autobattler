@@ -26,27 +26,24 @@ internal sealed class MapNodeDto
         return new MapNodeDto
         {
             Id = node.Id,
-            Floor = node.Floor,
-            Lane = node.Lane,
+            Floor = node.Placement.Floor,
+            Lane = node.Placement.Lane,
             NodeType = node.NodeType,
             EncounterId = node.EncounterId,
             EventId = node.EventId,
             NextNodeIds = [.. node.NextNodeIds],
             Modifier = node.Modifier,
-            JitterX = node.JitterX,
-            JitterY = node.JitterY
+            JitterX = node.Placement.JitterX,
+            JitterY = node.Placement.JitterY
         };
     }
 
     public MapNode ToDomain() => new(
         Id,
-        Floor,
-        Lane,
+        new MapNodePlacement(Floor, Lane, JitterX, JitterY),
         NodeType,
         EncounterId,
         EventId,
         [.. NextNodeIds],
-        Modifier,
-        JitterX,
-        JitterY);
+        Modifier);
 }

@@ -36,8 +36,8 @@ internal static class RunMapRules
         for (int floor = 0; floor < route.Count; floor++)
         {
             UnreachableStateException.ThrowUnless(
-                route[floor].Floor == floor,
-                $"Saved run has visited node {route[floor].Id} on floor {route[floor].Floor} but none on floor {floor}; a run visits one node a floor, from floor 0.");
+                route[floor].Placement.Floor == floor,
+                $"Saved run has visited node {route[floor].Id} on floor {route[floor].Placement.Floor} but none on floor {floor}; a run visits one node a floor, from floor 0.");
         }
 
         for (int floor = 1; floor < route.Count; floor++)
@@ -47,13 +47,13 @@ internal static class RunMapRules
                 $"Saved visited node {route[floor].Id} is not linked from visited node {route[floor - 1].Id}, the one before it.");
         }
 
-        CheckCurrentNode(memento.CurrentNodeId, route, map);
+        CheckCurrentNode(memento.Position.CurrentNodeId, route, map);
     }
 
     private static List<MapNode> VisitedByFloor(RunMemento memento, ActMap map)
     {
-        var route = new List<MapNode>(memento.VisitedNodeIds.Count);
-        foreach (MapNodeId visitedId in memento.VisitedNodeIds)
+        var route = new List<MapNode>(memento.Position.VisitedNodeIds.Count);
+        foreach (MapNodeId visitedId in memento.Position.VisitedNodeIds)
         {
             MapNode? visited = map.TryGetNode(visitedId);
             UnreachableStateException.ThrowUnless(visited is not null, $"Saved visited node {visitedId} is not on the saved map.");
@@ -61,7 +61,7 @@ internal static class RunMapRules
             route.Add(visited);
         }
 
-        route.Sort(static (a, b) => a.Floor.CompareTo(b.Floor));
+        route.Sort(static (a, b) => a.Placement.Floor.CompareTo(b.Placement.Floor));
         return route;
     }
 

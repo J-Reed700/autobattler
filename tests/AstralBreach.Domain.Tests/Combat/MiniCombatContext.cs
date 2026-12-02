@@ -47,11 +47,10 @@ internal sealed class MiniCombatContext : IBattleCombatContext
         var def = new UnitDefinition(
             new UnitDefId($"u_{id}"),
             $"U{id}",
-            UnitClass.Champion,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
-            new UnitStats(maxHp, 10, 10, 1.0, 0, maxMana, 0, 0, 1.5, 0, 3, 10),
-            Reforming: false, InnateTriggers: []);
+            new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+            new UnitStats(maxHp, new UnitOffense(10, 10, 1.0, 0, 1.5), 0, new UnitMana(maxMana, 0), 0, 3, 10),
+            Reforming: false,
+            new UnitKit(InnateTriggers: []));
 
         var unit = new Unit(new UnitId(id), def, faction);
         _units[unit.Id] = unit;

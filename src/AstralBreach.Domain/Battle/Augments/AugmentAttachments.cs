@@ -33,10 +33,10 @@ internal sealed class AugmentAttachments(
         }
 
         fitter.Fit(target, augment);
-        effects.GrantShield(target.Id, target.Id, augment.GrantShieldOnAttach);
+        effects.GrantShield(target.Id, target.Id, augment.Attachment.Shield);
         effects.GrantShield(target.Id, target.Id, synergies.For(target.Faction).ForgeArmamentShield);
 
-        if (augment.PromotesTargetOnAttach)
+        if (augment.Attachment.PromotesTarget)
         {
             promotions.Promote(target.Id);
         }

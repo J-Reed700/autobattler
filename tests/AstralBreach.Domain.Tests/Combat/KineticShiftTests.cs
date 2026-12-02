@@ -20,10 +20,12 @@ public sealed class KineticShiftTests
             new CardDefId("card_test_vector_swap"),
             "Vector Swap",
             "Swap ally with Commander and buff both.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyAlly,
-            OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyAlly,
+                OrderEffects: [TestSteps.SwapWithAlly(shield: 16, attackBonus: 3)]));
 
         var swapCard = new CardInstance(new CardInstanceId(1), swapDef);
         BattleAggregate battle = _fixture.CreateBattle([swapCard]);
@@ -33,8 +35,8 @@ public sealed class KineticShiftTests
         HexCoord allyStart = HexCoord.FromOffset(2, 2);
         Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, allyStart, new CardInstanceId(99))!;
 
-        int commanderAtkBefore = battle.PlayerCommander.Stats.Attack;
-        int allyAtkBefore = ally.Stats.Attack;
+        int commanderAtkBefore = battle.PlayerCommander.Stats.Offense.Attack;
+        int allyAtkBefore = ally.Stats.Offense.Attack;
 
         var cardPlay = new CardPlayService(new EffectExecutor());
         Assert.True(cardPlay.PlayCard(battle, swapCard.Id, allyStart).Succeeded);
@@ -51,8 +53,8 @@ public sealed class KineticShiftTests
         // Both units gained +16 Shield and +3 Attack.
         Assert.Equal(16, battle.PlayerCommander.Shield);
         Assert.Equal(16, ally.Shield);
-        Assert.Equal(commanderAtkBefore + 3, battle.PlayerCommander.Stats.Attack);
-        Assert.Equal(allyAtkBefore + 3, ally.Stats.Attack);
+        Assert.Equal(commanderAtkBefore + 3, battle.PlayerCommander.Stats.Offense.Attack);
+        Assert.Equal(allyAtkBefore + 3, ally.Stats.Offense.Attack);
     }
 
     [Fact]
@@ -72,10 +74,9 @@ public sealed class KineticShiftTests
             new CardDefId("card_test_shockwave"),
             "Shockwave Pulse",
             "Knock enemy back 2 hexes with 20 collision damage.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [TestSteps.KnockTargetBack(collisionDamage: 20, distance: 2)]));
 
         var knockEdge = new CardInstance(new CardInstanceId(1), knockbackDef);
         var knockSlam = new CardInstance(new CardInstanceId(2), knockbackDef);
@@ -112,7 +113,7 @@ public sealed class KineticShiftTests
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
-        int atkStart = kineticA.Stats.Attack;
+        int atkStart = kineticA.Stats.Offense.Attack;
         int shieldStart = kineticA.Shield;
         HexCoord hexA = HexCoord.FromOffset(1, 2);
         HexCoord hexB = HexCoord.FromOffset(2, 2);
@@ -125,18 +126,18 @@ public sealed class KineticShiftTests
             battle.NotifyUnitShifted(kineticA.Id, from, to, wasForced: false);
         }
 
-        Assert.Equal(atkStart + BattleAggregate.MaxShiftBuffsPerUnitPerPulse, kineticA.Stats.Attack);
+        Assert.Equal(atkStart + BattleAggregate.MaxShiftBuffsPerUnitPerPulse, kineticA.Stats.Offense.Attack);
         Assert.Equal(shieldStart + (BattleAggregate.MaxShiftBuffsPerUnitPerPulse * 6), kineticA.Shield);
 
         // Next pulse resets the per-pulse cap so shifting grants buffs again.
         battle.EndClashPulse();
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
-        int atkPulse2Start = kineticA.Stats.Attack;
+        int atkPulse2Start = kineticA.Stats.Offense.Attack;
         int shieldPulse2Start = kineticA.Shield;
         battle.NotifyUnitShifted(kineticA.Id, hexA, hexB, wasForced: false);
 
-        Assert.Equal(atkPulse2Start + 1, kineticA.Stats.Attack);
+        Assert.Equal(atkPulse2Start + 1, kineticA.Stats.Offense.Attack);
         Assert.Equal(shieldPulse2Start + 6, kineticA.Shield);
     }
 }

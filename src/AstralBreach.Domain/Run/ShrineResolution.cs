@@ -39,7 +39,7 @@ internal static class ShrineResolution
         }
 
         AnomalyChoiceDefinition choice = anomaly.Choices[choiceIndex];
-        if (choice.SalvageDelta < 0 && !state.Resources.CanAfford(-choice.SalvageDelta))
+        if (!choice.Resources.IsAffordableWith(state.Resources.Salvage))
         {
             return RunChange.Refused(RunOperationError.InsufficientSalvage);
         }

@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Meta;
 
@@ -119,18 +120,19 @@ public sealed record MetaProfile
 
         for (int i = 0; i < RecentRuns.Count; i++)
         {
-            if (string.Equals(RecentRuns[i].RunId, entry.RunId, StringComparison.Ordinal))
+            if (string.Equals(RecentRuns[i].Identity.RunId, entry.Identity.RunId, StringComparison.Ordinal))
             {
                 return this;
             }
         }
 
         var byCommander = new Dictionary<CommanderDefId, int>(HighestDepthByCommander);
-        if (entry.Victory)
+        if (entry.Outcome.Victory)
         {
-            byCommander[entry.CommanderId] = byCommander.TryGetValue(entry.CommanderId, out int existing)
-                ? Math.Max(existing, entry.BreachDepth)
-                : entry.BreachDepth;
+            RunIdentity run = entry.Identity;
+            byCommander[run.CommanderId] = byCommander.TryGetValue(run.CommanderId, out int existing)
+                ? Math.Max(existing, run.BreachDepth)
+                : run.BreachDepth;
         }
 
         int keepExistingCount = Math.Min(MaxRecentRuns - 1, RecentRuns.Count);
@@ -144,7 +146,7 @@ public sealed record MetaProfile
         {
             HighestDepthByCommander = byCommander,
             TotalRuns = TotalRuns + 1,
-            TotalVictories = TotalVictories + (entry.Victory ? 1 : 0),
+            TotalVictories = TotalVictories + (entry.Outcome.Victory ? 1 : 0),
             RecentRuns = updatedRecent
         };
     }

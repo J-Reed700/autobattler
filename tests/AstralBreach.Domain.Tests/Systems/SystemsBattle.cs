@@ -36,6 +36,6 @@ internal static class SystemsBattle
     private static List<CardInstance> FillerCards() => Enumerable.Range(1, 12)
         .Select(i => new CardInstance(
             new CardInstanceId(i),
-            new CardDefinition(new CardDefId($"card_filler_{i}"), $"Filler {i}", "Order", CardType.Order, 1, CardTargetRule.None, FactionTag: FactionTags.Neutral)))
+            new CardDefinition(new CardDefId($"card_filler_{i}"), $"Filler {i}", "Order", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None))))
         .ToList();
 }

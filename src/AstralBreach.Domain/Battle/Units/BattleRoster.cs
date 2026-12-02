@@ -71,12 +71,11 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
         Grid.GetUnitPosition(unit.Id) ?? throw new InvalidOperationException($"Unit {unit.Id.Value} ({unit.Definition.Id}) is not on the board.");
 
     /// <summary>
-    /// Places a new unit on <paramref name="arrival"/>'s hex with <paramref name="stats"/> in place of its
-    /// definition's when given, and returns it; returns null when the hex is off the board or taken. The id is spent
-    /// even when the hex is refused, so the ids of later units, which battle records and replays carry, stay as they
-    /// have always been numbered.
+    /// Places a new unit on <paramref name="arrival"/>'s hex with <paramref name="stats"/>, the stats it enters with, and
+    /// returns it; returns null when the hex is off the board or taken. The id is spent even when the hex is refused, so
+    /// the ids of later units, which battle records and replays carry, stay as they have always been numbered.
     /// </summary>
-    public Unit? TryPlace(UnitArrival arrival, UnitStats? stats)
+    public Unit? TryPlace(UnitArrival arrival, UnitStats stats)
     {
         var unitId = new UnitId(_nextUnitIdValue++);
         if (!Grid.TryPlace(unitId, arrival.Position))
@@ -84,7 +83,7 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
             return null;
         }
 
-        var unit = new Unit(unitId, arrival.Definition, arrival.Faction, arrival.SourceCardId, arrival.StartingHp, arrival.MaxHpOverride, stats);
+        var unit = new Unit(unitId, arrival.Definition, arrival.Faction, arrival.SourceCardId, arrival.StartingHp, stats);
         _units[unitId] = unit;
         _arrivalOrder.Add(unitId);
         return unit;

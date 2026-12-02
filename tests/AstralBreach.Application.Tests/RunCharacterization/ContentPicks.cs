@@ -67,6 +67,6 @@ internal sealed class ContentPicks
     public static bool IsHolder(RunCardSnapshot card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.CardType is CardType.Unit or CardType.Banner;
+        return card.Definition.Play.CardType is CardType.Unit or CardType.Banner;
     }
 }

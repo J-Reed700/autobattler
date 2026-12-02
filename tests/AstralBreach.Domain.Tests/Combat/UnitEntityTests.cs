@@ -132,10 +132,10 @@ public sealed class UnitEntityTests
 
         Assert.Equal(2, unit.Tier);
         Assert.Equal(145, unit.Stats.MaxHp);
-        Assert.Equal(27, unit.Stats.Attack);
-        Assert.Equal(54, unit.Stats.Flux);
+        Assert.Equal(27, unit.Stats.Offense.Attack);
+        Assert.Equal(54, unit.Stats.Offense.Flux);
         Assert.Equal(6, unit.Stats.Armor);
-        Assert.Equal(1.1, unit.Stats.Haste, precision: 3);
+        Assert.Equal(1.1, unit.Stats.Offense.Haste, precision: 3);
         // Gains the +45 MaxHp delta onto CurrentHp (60 + 45 = 105).
         Assert.Equal(105, unit.CurrentHp);
 

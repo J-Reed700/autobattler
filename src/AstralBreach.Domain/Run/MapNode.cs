@@ -2,17 +2,22 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
+/// <summary>A node of an act's map: where it sits, what the player meets there, and the nodes it leads on to.</summary>
+/// <param name="Id">The node's ID.</param>
+/// <param name="Placement">Where the node sits on the map.</param>
+/// <param name="NodeType">What kind of room the node is.</param>
+/// <param name="EncounterId">The battle fought at the node; null for a node without one.</param>
+/// <param name="EventId">The anomaly met at the node; null for a node without one.</param>
+/// <param name="NextNodeIds">The nodes the node leads on to; empty for the act's last.</param>
+/// <param name="Modifier">The sector modifier the node's battle is fought under.</param>
 public sealed record MapNode(
     MapNodeId Id,
-    int Floor,
-    int Lane,
+    MapNodePlacement Placement,
     MapNodeType NodeType,
     EncounterDefId? EncounterId,
     AnomalyEventDefId? EventId,
     IReadOnlyList<MapNodeId> NextNodeIds,
-    SectorModifier Modifier = SectorModifier.None,
-    float JitterX = 0.0f,
-    float JitterY = 0.0f)
+    SectorModifier Modifier = SectorModifier.None)
 {
     /// <summary>An Overclocked node is an apex: winning its battle lets the player claim both the relic and the item.</summary>
     public bool IsApex => Modifier == SectorModifier.Overclocked;

@@ -23,7 +23,7 @@ internal sealed class SiphonManaRunner : ActionRunner<SiphonManaAction>
         List<Unit> recipients =
         [
             .. UnitQueries.NearestFirst(run.Battle, context.SourceFaction, near)
-                .Where(ally => ally.Stats.MaxMana > 0)
+                .Where(ally => ally.Stats.Mana.Max > 0)
                 .Take(action.Recipients),
         ];
         foreach (Unit ally in recipients)

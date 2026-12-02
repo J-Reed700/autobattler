@@ -74,13 +74,13 @@ public sealed class CosmeticStylesTests
         switch (cosmetic.Slot)
         {
             case CosmeticSlot.Crown:
-                _ = CrownCosmetic.ShapeOf(cosmetic.VisualStyleKey);
+                _ = CrownCosmetic.ShapeOf(cosmetic.Look.VisualStyleKey);
                 break;
             case CosmeticSlot.Aura:
-                _ = AuraCosmetic.ShapeOf(cosmetic.VisualStyleKey);
+                _ = AuraCosmetic.ShapeOf(cosmetic.Look.VisualStyleKey);
                 break;
             case CosmeticSlot.Mantle:
-                _ = MantleCosmetic.TiersOf(cosmetic.VisualStyleKey);
+                _ = MantleCosmetic.TiersOf(cosmetic.Look.VisualStyleKey);
                 break;
             case CosmeticSlot.Frame:
                 break;

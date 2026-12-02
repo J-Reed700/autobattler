@@ -15,7 +15,7 @@ public sealed class UnitTrialRunnerTests
     public void EveryTrialIsCountedOnceInTheLedger()
     {
         EncounterDefinition encounter = GauntletEncounters.Resolve(ShippedCatalog.Instance)[0];
-        CardDefinition card = ShippedCatalog.Instance.Cards.Values.First(c => c.CardType == CardType.Unit && c.DeployUnitDefId.HasValue);
+        CardDefinition card = ShippedCatalog.Instance.Cards.Values.First(c => c.Play.CardType == CardType.Unit && c.Play.DeployUnitDefId.HasValue);
         var entry = new UnitAuditEntry(card, RealBattle.Vaelis, DraftPools.CardsFor(ShippedCatalog.Instance, RealBattle.Vaelis));
         var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, Trials);
 

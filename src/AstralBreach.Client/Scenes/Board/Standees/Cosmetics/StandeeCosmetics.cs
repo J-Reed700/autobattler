@@ -96,16 +96,16 @@ internal sealed class StandeeCosmetics
         switch (cosmetic.Slot)
         {
             case CosmeticSlot.Crown:
-                _crown = new CrownCosmetic(root, cosmetic.VisualStyleKey, paint);
+                _crown = new CrownCosmetic(root, cosmetic.Look.VisualStyleKey, paint);
                 break;
             case CosmeticSlot.Aura:
-                _aura = new AuraCosmetic(root, cosmetic.VisualStyleKey, paint);
+                _aura = new AuraCosmetic(root, cosmetic.Look.VisualStyleKey, paint);
                 break;
             case CosmeticSlot.Frame:
                 Frame = paint.Primary;
                 break;
             case CosmeticSlot.Mantle:
-                _mantle = new MantleCosmetic(root, cosmetic.VisualStyleKey, paint);
+                _mantle = new MantleCosmetic(root, cosmetic.Look.VisualStyleKey, paint);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(cosmetic), cosmetic.Slot, "Not a cosmetic slot.");

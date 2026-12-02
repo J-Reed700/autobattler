@@ -7,21 +7,16 @@ namespace AstralBreach.Domain.Tests.Run.Market;
 internal static class MarketRun
 {
     /// <summary>A run in a Void Market holding <paramref name="salvage"/>.</summary>
-    public static RunAggregate WithSalvage(int salvage) => Restored(RestoreFixture.AtShop() with { Salvage = salvage });
+    public static RunAggregate WithSalvage(int salvage) => Restored(RestoreFixture.AtShop().WithResources(resources => resources with { Salvage = salvage }));
 
     /// <summary>A run in a Void Market holding <paramref name="salvage"/>, whose deck is cut to its first <paramref name="deckSize"/> cards.</summary>
-    public static RunAggregate WithSalvageAndDeckOf(int salvage, int deckSize)
-    {
-        RunMemento atShop = RestoreFixture.AtShop();
-        return Restored(atShop with { Deck = [.. atShop.Deck.Take(deckSize)], Salvage = salvage });
-    }
+    public static RunAggregate WithSalvageAndDeckOf(int salvage, int deckSize) => Restored(RestoreFixture.AtShop()
+        .WithDeck(deck => deck with { Cards = [.. deck.Cards.Take(deckSize)] })
+        .WithResources(resources => resources with { Salvage = salvage }));
 
     /// <summary>A run in a Void Market with the salvage it entered with, whose deck is cut to its first <paramref name="deckSize"/> cards.</summary>
-    public static RunAggregate WithDeckOf(int deckSize)
-    {
-        RunMemento atShop = RestoreFixture.AtShop();
-        return Restored(atShop with { Deck = [.. atShop.Deck.Take(deckSize)] });
-    }
+    public static RunAggregate WithDeckOf(int deckSize) =>
+        Restored(RestoreFixture.AtShop().WithDeck(deck => deck with { Cards = [.. deck.Cards.Take(deckSize)] }));
 
     private static RunAggregate Restored(RunMemento memento) => RestoreFixture.Restore(memento, RestoreFixture.Map);
 }

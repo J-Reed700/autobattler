@@ -19,7 +19,7 @@ Complexity | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.Ap
 Complexity | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | TitleScreen.RefreshWardrobeModal(0) | 18
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 25
-Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 42
+Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 39
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1104
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
@@ -38,7 +38,7 @@ FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) 
 FileLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | (file) | 456
 FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 723
 FileLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | (file) | 1499
-FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1157
+FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1124
 FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 742
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
@@ -129,11 +129,10 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | TitleScreen.Re
 MethodLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | TitleScreen.RefreshWardrobeModal(0) | 98
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 49
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.BuildUiIfNeeded(0) | 47
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.FormatTriggerStatBonuses(1) | 44
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.MakeArmamentSubCard(5) | 55
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.MakeClickableKeywordBadge(3) | 48
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 207
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 283
+MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 279
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 101
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildCardOfferTile(3) | 68
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildItemOfferTile(3) | 46
@@ -142,23 +141,6 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketV
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 ParameterCount | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 10
-ParameterCount | src/AstralBreach.Domain/Battle/Scaling/SectorCombatScaling.cs | SectorCombatScaling.ctor(primary) | 10
-ParameterCount | src/AstralBreach.Domain/Content/AnomalyChoiceDefinition.cs | AnomalyChoiceDefinition.ctor(primary) | 10
-ParameterCount | src/AstralBreach.Domain/Content/BreachDepthModifiers.cs | BreachDepthModifiers.ctor(primary) | 11
-ParameterCount | src/AstralBreach.Domain/Content/CardDefinition.cs | CardDefinition.ctor(primary) | 15
-ParameterCount | src/AstralBreach.Domain/Content/CardEnchantmentDefinition.cs | CardEnchantmentDefinition.ctor(primary) | 11
-ParameterCount | src/AstralBreach.Domain/Content/CommanderDefinition.cs | CommanderDefinition.ctor(primary) | 8
-ParameterCount | src/AstralBreach.Domain/Content/HeroCosmeticDefinition.cs | HeroCosmeticDefinition.ctor(primary) | 9
-ParameterCount | src/AstralBreach.Domain/Content/ItemDefinition.cs | ItemDefinition.ctor(primary) | 17
-ParameterCount | src/AstralBreach.Domain/Content/RelicPassiveModifiers.cs | RelicPassiveModifiers.ctor(primary) | 12
-ParameterCount | src/AstralBreach.Domain/Content/TriggerDefinition.cs | TriggerDefinition.ctor(primary) | 19
-ParameterCount | src/AstralBreach.Domain/Content/UnitDefinition.cs | UnitDefinition.ctor(primary) | 15
-ParameterCount | src/AstralBreach.Domain/Content/UnitStats.cs | UnitStats.ctor(primary) | 12
-ParameterCount | src/AstralBreach.Domain/Events/DamageDealtEvent.cs | DamageDealtEvent.ctor(primary) | 9
-ParameterCount | src/AstralBreach.Domain/Meta/RunHistoryEntry.cs | RunHistoryEntry.ctor(primary) | 11
-ParameterCount | src/AstralBreach.Domain/Run/ActTransitionState.cs | ActTransitionState.ctor(primary) | 8
-ParameterCount | src/AstralBreach.Domain/Run/MapNode.cs | MapNode.ctor(primary) | 10
-ParameterCount | src/AstralBreach.Domain/Run/RunMemento.cs | RunMemento.ctor(primary) | 29
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.ShaderCache
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.TextureCache

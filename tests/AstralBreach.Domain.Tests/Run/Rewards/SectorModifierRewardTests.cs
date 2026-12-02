@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
@@ -18,10 +19,10 @@ public sealed class SectorModifierRewardTests
     public SectorModifierRewardTests()
     {
         CommanderDefinition commander = VanguardWorld.Commander();
-        var item = new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, BonusAttack: 8);
-        var apex = new MapNode(_apexNode, 0, 0, MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [_surgeNode], SectorModifier.Overclocked);
-        var surge = new MapNode(_surgeNode, 1, 0, MapNodeType.Skirmish, new EncounterDefId("enc_skirm"), null, [new MapNodeId(3)], SectorModifier.FluxSurge);
-        var boss = new MapNode(new MapNodeId(3), 2, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
+        var item = new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, new StatModifier { Attack = 8 });
+        var apex = new MapNode(_apexNode, new MapNodePlacement(0, 0), MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [_surgeNode], SectorModifier.Overclocked);
+        var surge = new MapNode(_surgeNode, new MapNodePlacement(1, 0), MapNodeType.Skirmish, new EncounterDefId("enc_skirm"), null, [new MapNodeId(3)], SectorModifier.FluxSurge);
+        var boss = new MapNode(new MapNodeId(3), new MapNodePlacement(2, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         var map = new ActMap(2, 3, 1, [apex, surge, boss], boss.Id);
         TestContent content = VanguardWorld.Content(commander, map) with { Items = new Dictionary<ItemDefId, ItemDefinition> { [item.Id] = item } };
         _run = Start(commander, map, 0x5151UL, content);
