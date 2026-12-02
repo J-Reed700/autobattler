@@ -52,6 +52,24 @@ internal static class BossTaunts
             "Four hundred tons of bad intentions coming down lane two.",
             "Hope you bolted your boots to the floor.",
             "Nothing on this grid survives a full-burn hull ram."
+        ],
+        ["boss_chitin_brood_queen"] =
+        [
+            "The hive is waking. Every hatchling smells fresh meat.",
+            "Breathe deep. The spore cloud settles in your lungs first.",
+            "Kill one scuttler, two more spill out. Feed the brood."
+        ],
+        ["boss_kinetic_dreadnought"] =
+        [
+            "All batteries loaded. Brace for a full broadside.",
+            "Hold your formation if you want. My shells will scatter it.",
+            "Siege locks engaged. Nowhere on this deck is out of range."
+        ],
+        ["boss_void_harvester"] =
+        [
+            "Step back all you like. The sweep brings you to me.",
+            "Every blade-mark bleeds the rift. Nothing leaves whole.",
+            "Friend or foe, every soul that falls feeds the harvest."
         ]
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
