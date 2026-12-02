@@ -124,7 +124,7 @@ public sealed class RunAggregateThresholdTests
 
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
 
-        Assert.Equal(new CardDefId(firstOffer), run.PendingReward!.CardChoices[0]);
+        Assert.Equal(new CardDefId(firstOffer), run.PendingReward!.CardDraft.Choices[0]);
     }
 
     [Theory]

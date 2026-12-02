@@ -85,7 +85,6 @@ public sealed partial class GameApp : Control
         _battleScreen.ReturnToMapRequested += SyncCurrentPhaseScreen;
         _battleScreen.RunEndedRequested += SyncCurrentPhaseScreen;
         _battleScreen.SaveAndMenuRequested += OnSaveAndReturnToTitle;
-        _battleScreen.CosmeticUnlockedInBattle += OnCosmeticUnlockedInBattle;
         _battleScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
 
         _forgeCampView = AddScreen(new ForgeCampView { Name = "ForgeCampView" });
@@ -355,7 +354,7 @@ public sealed partial class GameApp : Control
     private void OnContinueRun()
     {
         _sfx.PlayUiClick();
-        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, _runRepository);
+        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, _runRepository, _metaProgression);
         if (!resume.IsLoaded)
         {
             // Only reachable if the file changed since the title screen inspected it; stay there with Continue disabled.
@@ -416,17 +415,22 @@ public sealed partial class GameApp : Control
 
     private void OnEquipCosmeticRequested(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId)
     {
-        ChangeMetaProgress(meta => CosmeticRequest.Apply(meta, _catalog, commanderId, slot, cosmeticId));
+        CosmeticRequest.Apply(_metaProgression, _catalog, commanderId, slot, cosmeticId);
+        ShowMetaProgress();
         _sfx.PlayUiClick();
     }
 
-    private void OnCosmeticUnlockedInBattle(CosmeticDefId cosmeticId) =>
-        ChangeMetaProgress(meta => meta.UnlockCosmetic(cosmeticId));
-
-    /// <summary>Applies a change to the player's progress, then shows every screen the progress as it now stands.</summary>
-    private void ChangeMetaProgress(Action<MetaProgression> change)
+    /// <summary>How the battle screen completes the run's ended battle: the player collects the cosmetic it dropped.</summary>
+    private Func<RunOperationResult> BattleCompletion(RunSession run) => () =>
     {
-        change(_metaProgression);
+        RunOperationResult completion = BattleCompleter.CompleteActiveBattle(run, _metaProgression);
+        ShowMetaProgress();
+        return completion;
+    };
+
+    /// <summary>Shows every screen the player's progress as it now stands.</summary>
+    private void ShowMetaProgress()
+    {
         MetaSnapshot meta = _metaProgression.GetSnapshot();
         _titleScreen.RefreshMeta(meta);
         _battleScreen.RefreshHeroCosmetics(meta.Cosmetics);
@@ -483,11 +487,7 @@ public sealed partial class GameApp : Control
 
             case RunPhase.InBattle:
             case RunPhase.BattleReward:
-                if (snap.PhaseState.PendingReward?.Cosmetic?.Id is CosmeticDefId rewardCosmetic)
-                {
-                    ChangeMetaProgress(meta => meta.UnlockCosmetic(rewardCosmetic));
-                }
-                _battleScreen.BindRunBattle(_runSession, _catalog, _sfx, HeroCosmetics);
+                _battleScreen.BindRunBattle(_runSession, _catalog, _sfx, HeroCosmetics, BattleCompletion(_runSession));
                 _battleScreen.Visible = true;
                 break;
 
@@ -522,18 +522,14 @@ public sealed partial class GameApp : Control
                     _sfx.PlayActClear();
                 }
 
-                if (snap.PhaseState.PendingActTransition?.CosmeticReward is CosmeticDefId bossCosmetic)
-                {
-                    ChangeMetaProgress(meta => meta.UnlockCosmetic(bossCosmetic));
-                }
-
                 _actTransitionScreen.Refresh(snap, _catalog, HeroCosmetics);
                 _actTransitionScreen.Visible = true;
                 break;
 
             case RunPhase.Victory:
             case RunPhase.Defeat:
-                ChangeMetaProgress(meta => meta.RecordFinishedRun(_runSession, DateTimeOffset.UtcNow));
+                _metaProgression.RecordFinishedRun(_runSession, DateTimeOffset.UtcNow);
+                ShowMetaProgress();
                 _runEndScreen.ShowSummary(
                     snap, _catalog, HeroCosmetics, _battleScreen.LastKillingBlowSummary, _battleScreen.LastCommanderDamageEvents);
                 _runEndScreen.Visible = true;

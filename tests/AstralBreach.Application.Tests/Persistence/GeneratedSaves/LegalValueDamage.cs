@@ -44,7 +44,6 @@ internal static class LegalValueDamage
             ["true:/run/activeShop/items/[]/isPurchased"] = (SaveLoadStatus.Loaded, FlagTheRunSets),
             ["true:/run/pendingReward/cardClaimed"] = (SaveLoadStatus.Loaded, SpoilClaimed),
             ["true:/run/pendingReward/relicClaimed"] = (SaveLoadStatus.Loaded, SpoilClaimed),
-            ["true:/run/pendingReward/itemClaimed"] = (SaveLoadStatus.Loaded, SpoilClaimed),
-            ["true:/run/pendingReward/cosmeticClaimed"] = (SaveLoadStatus.Loaded, SpoilClaimed)
+            ["true:/run/pendingReward/itemClaimed"] = (SaveLoadStatus.Loaded, SpoilClaimed)
         }.ToFrozenDictionary(StringComparer.Ordinal);
 }

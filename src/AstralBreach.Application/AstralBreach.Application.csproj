@@ -17,7 +17,10 @@
     <Using Remove="System.Net.Http.Json" />
   </ItemGroup>
 
-  <!-- Tests pin the act map through the internal StartNewRun/Resume overloads that take an IActMapGenerator. -->
+  <!--
+    Tests pin the act map through the internal StartNewRun/Resume overloads that take an IActMapGenerator, and play runs
+    without a meta profile through the internal RunSession.CompleteActiveBattle overload that takes the owned cosmetics.
+  -->
   <ItemGroup>
     <InternalsVisibleTo Include="AstralBreach.Application.Tests" />
   </ItemGroup>

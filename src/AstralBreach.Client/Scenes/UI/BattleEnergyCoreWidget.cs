@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using Godot;
 
@@ -29,15 +30,15 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
         AddChild(BuildToastBox(out _toastLabel));
     }
 
-    public void UpdateEnergy(double energy, int maxEnergy, bool isRealtime, int bankedEnergy, bool carryEnergy)
+    public void UpdateEnergy(PlayerResourcesSnapshot resources, bool isRealtime)
     {
-        int wholeEnergy = (int)Math.Floor(energy + 1e-9);
-        _energyValueLabel.Text = isRealtime ? $"{energy:F1}" : wholeEnergy.ToString();
+        double energy = resources.ShownEnergy;
+        _energyValueLabel.Text = isRealtime ? $"{energy:F1}" : resources.WholeEnergy.ToString();
         _energyValueLabel.AddThemeColorOverride("font_color", energy > 0.001 ? AstralPalette.AccentBrassBright : AstralPalette.TextDim);
-        _energyMaxLabel.Text = $"/{maxEnergy}";
+        _energyMaxLabel.Text = $"/{resources.MaxEnergy}";
 
-        UpdateEnergyMeta(bankedEnergy, carryEnergy);
-        UpdateEnergyPips(wholeEnergy, maxEnergy);
+        UpdateEnergyMeta(resources.BankedEnergy, resources.PreserveUnspentEnergy);
+        UpdateEnergyPips(resources.WholeEnergy, resources.MaxEnergy);
     }
 
     public void UpdatePiles(int drawCount, int discardCount, int fieldCount, int exileCount)

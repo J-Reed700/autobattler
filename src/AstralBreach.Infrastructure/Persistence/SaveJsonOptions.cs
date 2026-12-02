@@ -9,8 +9,9 @@ namespace AstralBreach.Infrastructure.Persistence;
 public static class SaveJsonOptions
 {
     /// <summary>
-    /// Builds options with strict reading: missing required members and nulls in non-nullable members
-    /// are rejected, so a damaged file is reported as corrupt instead of yielding half-initialised state.
+    /// Builds options with strict reading: missing required members, members the save format doesn't have, and nulls in
+    /// non-nullable members are rejected, so a damaged file, or one in a shape this build no longer writes, is reported
+    /// as corrupt instead of yielding half-initialised state.
     /// </summary>
     public static JsonSerializerOptions Create() => new()
     {
@@ -18,6 +19,7 @@ public static class SaveJsonOptions
         PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
         RespectNullableAnnotations = true,
         RespectRequiredConstructorParameters = true,
+        UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,
         Converters =
         {
             new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, allowIntegerValues: false),

@@ -25,7 +25,6 @@ internal sealed class RewardVisit(ExplorationContext context)
         {
             ClaimCard(reward);
             ClaimMajorSpoils(reward, relicFirst: plan == 0);
-            ClaimCosmetic(reward);
         }
 
         context.Recorder.Do($"finish reward", s => s.FinishReward());
@@ -44,11 +43,6 @@ internal sealed class RewardVisit(ExplorationContext context)
         if (reward.Item is null)
         {
             recorder.Refused($"claim item (none)", RunOperationError.ItemRewardUnavailable, s => s.ClaimRewardItem());
-        }
-
-        if (reward.Cosmetic is null)
-        {
-            recorder.Refused($"claim cosmetic (none)", RunOperationError.CosmeticRewardUnavailable, s => s.ClaimRewardCosmetic());
         }
     }
 
@@ -92,15 +86,6 @@ internal sealed class RewardVisit(ExplorationContext context)
         if (reward.Item is not null && context.Recorder.Do($"claim item {reward.Item.Id}", s => s.ClaimRewardItem()).Succeeded)
         {
             context.Recorder.Refused($"claim item again", RunOperationError.ItemAlreadyClaimed, s => s.ClaimRewardItem());
-        }
-    }
-
-    private void ClaimCosmetic(BattleRewardSnapshot reward)
-    {
-        if (reward.Cosmetic is not null)
-        {
-            context.Recorder.Do($"claim cosmetic {reward.Cosmetic.Id}", s => s.ClaimRewardCosmetic());
-            context.Recorder.Refused($"claim cosmetic again", RunOperationError.CosmeticAlreadyClaimed, s => s.ClaimRewardCosmetic());
         }
     }
 }
