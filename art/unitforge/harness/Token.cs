@@ -13,7 +13,13 @@ public static class Token
 
     public static PixelCanvas Compose(Source src, List<MeshTri> tris, OrthoCamera cam, IReadOnlyList<PlacedMark> marks)
     {
-        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks);
+        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks, OverrideLoader.LoadForSource(src, cam.Width));
+        return ComposeFromSprite(sprite, src, tris, cam);
+    }
+
+    /// <summary>Composites a pre-rendered <paramref name="sprite"/> onto the token backdrop and ground shadow.</summary>
+    public static PixelCanvas ComposeFromSprite(PixelCanvas sprite, Source src, List<MeshTri> tris, OrthoCamera cam)
+    {
         PixelCanvas canvas = PortraitComposer.Compose(new PixelCanvas(sprite.Width, sprite.Height), src.Look.Backdrop, src.Look.Energy);
         Shadow(canvas, tris, src.Look, cam);
         canvas.Blit(sprite, 0, 0);

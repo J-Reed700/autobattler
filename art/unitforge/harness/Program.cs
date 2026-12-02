@@ -113,7 +113,7 @@ if (args[3] is "ladder" or "cutout")
         {
             var tris = src.Pose(src.Phase);
             var marks = src.Marks(src.Phase);
-            PixelCanvas tile = args[3] == "cutout" ? Cutout.Keyed(MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks)) : Token.Compose(src, tris, row.Camera, marks);
+            PixelCanvas tile = args[3] == "cutout" ? Cutout.Keyed(MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks, OverrideLoader.LoadForSource(src, row.Camera.Width))) : Token.Compose(src, tris, row.Camera, marks);
             tiles.Add(tile.Upscale(scale));
         }
     }
