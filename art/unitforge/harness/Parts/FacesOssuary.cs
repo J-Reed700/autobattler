@@ -78,6 +78,17 @@ public static partial class Faces
     }
 
     /// <summary>
+    /// For <see cref="MorayHead"/>: sunken glowing lime predator eyes set along the brow flanks of the eel skull.
+    /// </summary>
+    public static FaceSet Moray(string glow = "#9cff4a", string core = "#e6ffc4")
+    {
+        var ink = Stamp.Palette(('k', "#0b0a10"), ('G', core), ('g', glow));
+        return new FaceSet([new(new Vector3(0.056f, 1.018f, 0.735f), new Vector3(0.75f, 0.15f, 0.65f),
+            Stamp.Of(ink, "kkk", "kGk", "kkk"), Small: Stamp.Of(ink, "kk", "Gk"),
+            Close: Stamp.Of(ink, "kkkk", "kgGk", "kkkk"), Paired: true, Reach: 0.08f)]);
+    }
+
+    /// <summary>
     /// For <see cref="MantisHead"/>: angled razor-slanted glowing lime predator eye gleams set inside the upper
     /// cranium corners of the triangular mantis head.
     /// </summary>
