@@ -1,0 +1,72 @@
+using Godot;
+
+namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
+
+/// <summary>
+/// The pointer's and keyboard's steps a golden is made of, each ending in a labelled full checkpoint. A golden lists
+/// them with <see cref="RoomSteps.InOrder"/>, a room golden beside its <see cref="RoomSteps"/>.
+/// </summary>
+internal sealed class PointerSteps
+{
+    private readonly RoomPointer _pointer;
+
+    public PointerSteps(RoomPointer pointer)
+    {
+        ArgumentNullException.ThrowIfNull(pointer);
+        _pointer = pointer;
+    }
+
+    /// <summary>A left click on <paramref name="control"/>, the release a hashed frame after the press.</summary>
+    public IEnumerable<GoldenCue> Click(Control control, string label) => Then(_pointer.Click(control), label);
+
+    /// <summary>A left click on a spot of the screen no control of its own claims.</summary>
+    public IEnumerable<GoldenCue> ClickAt(Vector2 point, string label) => Then(_pointer.ClickAt(point), label);
+
+    /// <summary><paramref name="notches"/> notches of <paramref name="wheel"/> over <paramref name="scroll"/>, each pressed a hashed frame before its release.</summary>
+    public IEnumerable<GoldenCue> Wheel(ScrollContainer scroll, MouseButton wheel, int notches, string label)
+    {
+        ArgumentOutOfRangeException.ThrowIfLessThan(notches, 1);
+        for (int notch = 0; notch < notches; notch++)
+        {
+            foreach (GoldenCue cue in _pointer.Wheel(scroll, wheel))
+            {
+                yield return cue;
+            }
+        }
+
+        yield return GoldenCue.Checkpoint(label);
+    }
+
+    /// <summary>
+    /// Turns the wheel over <paramref name="scroll"/> a notch at a time towards <paramref name="target"/> until the
+    /// target shows whole in it, as a player scrolls to a control before pointing at it.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The scroll area stops before the target shows whole.</exception>
+    public IEnumerable<GoldenCue> Reveal(ScrollContainer scroll, Control target, string label)
+    {
+        while (!scroll.GetGlobalRect().Encloses(target.GetGlobalRect()))
+        {
+            int before = scroll.ScrollVertical;
+            MouseButton wheel = target.GetGlobalRect().Position.Y < scroll.GetGlobalRect().Position.Y
+                ? MouseButton.WheelUp
+                : MouseButton.WheelDown;
+            foreach (GoldenCue cue in _pointer.Wheel(scroll, wheel))
+            {
+                yield return cue;
+            }
+
+            if (scroll.ScrollVertical == before)
+            {
+                throw new InvalidOperationException($"{scroll.GetPath()} stops before {target.GetPath()} shows whole.");
+            }
+        }
+
+        yield return GoldenCue.Checkpoint(label);
+    }
+
+    /// <summary>A press and release of <paramref name="key"/>, the release a hashed frame after the press.</summary>
+    public IEnumerable<GoldenCue> Key(Key key, string label) => Then(_pointer.Key(key), label);
+
+    private static IEnumerable<GoldenCue> Then(IEnumerable<GoldenCue> input, string label) =>
+        input.Append(GoldenCue.Checkpoint(label));
+}

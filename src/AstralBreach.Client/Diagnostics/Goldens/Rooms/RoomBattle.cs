@@ -8,7 +8,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 /// <summary>
 /// Wins the golden run's battle through the battle session's commands, as the smoke test's driver does through the
 /// battle screen: each Command Phase plays every card it can, best first, on the first target the battle accepts, then
-/// runs the clash pulse to its end. The won battle is completed as GameApp completes it, and its reward left unclaimed.
+/// runs the clash pulse to its end. The won battle is completed as GameApp completes it; <see cref="Win"/> then leaves
+/// its reward unclaimed, and <see cref="Fight"/> leaves the reward open for the golden to claim from.
 /// </summary>
 internal static class RoomBattle
 {
@@ -21,8 +22,17 @@ internal static class RoomBattle
     private const int TicksPerStep = 10;
     private const int MaxStepsPerPulse = 1000;
 
+    /// <summary>Wins the run's battle and leaves its reward unclaimed, which takes the run back to its map.</summary>
     /// <exception cref="InvalidOperationException">The run has no battle, or the battle was lost or would not end.</exception>
     public static void Win(RunSession run, MetaProgression meta)
+    {
+        Fight(run, meta);
+        RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
+    }
+
+    /// <summary>Wins the run's battle and completes it, which opens its reward.</summary>
+    /// <exception cref="InvalidOperationException">The run has no battle, or the battle was lost or would not end.</exception>
+    public static void Fight(RunSession run, MetaProgression meta)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(meta);
@@ -45,7 +55,6 @@ internal static class RoomBattle
         }
 
         RoomRequire.Succeeded(BattleCompleter.CompleteActiveBattle(run, meta), "completing the won battle");
-        RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
     }
 
     private static void PlayHand(BattleSession battle)
@@ -69,7 +78,8 @@ internal static class RoomBattle
             .Any(hex => battle.Execute(new PlayCardCommand(card.InstanceId, hex)).Succeeded));
     }
 
-    private static void RunPulse(BattleSession battle)
+    /// <summary>Runs one clash pulse of <paramref name="battle"/> to its end, unless the battle is over.</summary>
+    public static void RunPulse(BattleSession battle)
     {
         if (battle.GetSnapshot().Flow.Outcome != BattleOutcome.InProgress)
         {

@@ -1,6 +1,5 @@
 using AstralBreach.Client.Scenes.UI.Forge;
 using AstralBreach.Domain.Primitives;
-using static AstralBreach.Client.Tests.Scenes.UI.CatalogDeckCards;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
@@ -82,5 +81,5 @@ public sealed class ForgeConfirmMapperTests
         Assert.Equal("The enchantment picked on the enchant tab (ench_not_in_the_catalog) isn't one the enchant tab shows.", error.Message);
     }
 
-    private ForgeCampModel Forge() => _decks.Forge([Upgradable(5, _decks.Banner), Upgraded(7, _decks.Unit)]);
+    private ForgeCampModel Forge() => _decks.Forge([_decks.Catalog.Upgradable(5, _decks.Banner), _decks.Catalog.Upgraded(7, _decks.Unit)]);
 }

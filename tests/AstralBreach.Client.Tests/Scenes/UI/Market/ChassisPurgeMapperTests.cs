@@ -49,9 +49,13 @@ public sealed class ChassisPurgeMapperTests
     [Fact]
     public void ThePickerListsTheWholeDeckWhateverThePurgesCase()
     {
-        RunCardSnapshot enchanted = DeckCard(7, _samples.Unit) with { Enchantment = _samples.Catalog.GetEnchantment(new("ench_bastion")) };
+        RunCardSnapshot printed = _samples.Catalog.DeckCard(7, _samples.Unit);
+        RunCardSnapshot enchanted = printed with
+        {
+            Loadout = printed.Loadout with { Enchantment = _samples.Catalog.GetEnchantment(new("ench_bastion")) }
+        };
 
-        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(0, [enchanted, DeckCard(8, _samples.Order)], []), shop: null);
+        ChassisPurgeModel purge = ChassisPurgeMapper.Map(Inventory(0, [enchanted, _samples.Catalog.DeckCard(8, _samples.Order)], []), shop: null);
 
         Assert.Equal(
             [
@@ -64,5 +68,5 @@ public sealed class ChassisPurgeMapperTests
     private static (string Status, string Toggle, bool ToggleEnabled, bool Used) Tray(ChassisPurgeModel purge) =>
         (purge.Status, purge.Toggle, purge.ToggleEnabled, purge.Used);
 
-    private RunCardSnapshot[] Deck(int size) => [.. Enumerable.Range(1, size).Select(id => DeckCard(id, _samples.Banner))];
+    private RunCardSnapshot[] Deck(int size) => [.. Enumerable.Range(1, size).Select(id => _samples.Catalog.DeckCard(id, _samples.Banner))];
 }

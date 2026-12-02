@@ -93,11 +93,11 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"unequip {item} from commander", () => session.UnequipItemFromCommander(item));
         }
 
-        List<RunCardSnapshot> holders = [.. snapshot.Inventory.Deck.Where(static card => card.EquippedItemIds.Count > 0)];
+        List<RunCardSnapshot> holders = [.. snapshot.Inventory.Deck.Where(static card => card.Loadout.Gear.EquippedItemIds.Count > 0)];
         if (holders.Count > 0)
         {
             RunCardSnapshot holder = Pick(holders);
-            ItemDefId item = Pick(holder.EquippedItemIds);
+            ItemDefId item = Pick(holder.Loadout.Gear.EquippedItemIds);
             Offer($"unequip {item} from card {holder.RunCardId}", () => session.UnequipItemFromCard(holder.RunCardId, item));
         }
     }

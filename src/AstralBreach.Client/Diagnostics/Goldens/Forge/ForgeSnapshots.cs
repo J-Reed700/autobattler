@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Forge;
@@ -19,7 +20,7 @@ internal static class ForgeSnapshots
 
     /// <summary>The forge with the deck's first card bound to <paramref name="enchantment"/>.</summary>
     public static RunSnapshot FirstCardEnchanted(RunSnapshot forge, CardEnchantmentDefinition enchantment) =>
-        WithDeck(forge, forge.Inventory.Deck.Select((card, index) => index == 0 ? card with { Enchantment = enchantment } : card));
+        WithDeck(forge, forge.Inventory.Deck.Select((card, index) => index == 0 ? RoomCards.Enchanted(card, enchantment) : card));
 
     /// <summary>
     /// The forge with the commander's hull down to a quarter of its max, low enough for the readout's warning color, and

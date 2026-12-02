@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
@@ -59,15 +58,4 @@ internal sealed class MarketSamples
 
     public static RunInventorySnapshot Inventory(int salvage, IReadOnlyList<RunCardSnapshot> deck, IReadOnlyList<RelicDefinition> relics) =>
         new(salvage, deck, relics, ItemStash: [], MinimumDeckSize: 2, MaxItemsPerUnit: 2);
-
-    /// <summary>The card in the deck at its printed cost and level, with no enchantment.</summary>
-    public static RunCardSnapshot DeckCard(int runCardId, CardDefinition card) =>
-        new(
-            runCardId,
-            card,
-            new EnergyCostSnapshot(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0),
-            new RunCardForgeSnapshot(Upgrade: null, RunCardKinds.CanTakeEnchantment(card)),
-            UpgradeLevel: 0,
-            Enchantment: null,
-            EquippedItemIds: []);
 }

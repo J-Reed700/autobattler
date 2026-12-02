@@ -94,7 +94,7 @@ internal sealed class RunPolicy
 
         RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c =>
             c.Definition.Play.CardType is CardType.Unit or CardType.Banner &&
-            c.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
+            c.Loadout.Gear.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
         return holder is null
             ? null
             : Do(session.EquipItemOnCard(holder.RunCardId, item), Describe($"equip {item} on card {holder.RunCardId}"));
@@ -144,9 +144,9 @@ internal sealed class RunPolicy
     {
         const int forgeOptions = 3;
         int option = _forgeVisits++ % forgeOptions;
-        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
+        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.Loadout.UpgradeLevel == 0);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.Play.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
+            c.Definition.Play.CardType is CardType.Unit or CardType.Banner && c.Loadout.Enchantment is null);
 
         if (option == 1 && unupgraded is not null)
         {
