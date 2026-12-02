@@ -30,17 +30,27 @@ public sealed record PlatePauldrons : IPart
     /// <summary>How far the cap tips out from upright, in degrees.</summary>
     public float Tip { get; init; } = 28f;
 
+    /// <summary>
+    /// Arc sweep of each lame shell in degrees (default 230 leaves the underside open; 360 wraps all round).
+    /// </summary>
+    public float Sweep { get; init; } = 230f;
+
+    /// <summary>Downward angle of the lames about the shoulder joint in degrees (for shoulder-bone seats).</summary>
+    public float Droop { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 grow = Matrix4x4.CreateScale(Size, Joint), cap = Rot(0, 0, -Tip) * At(Joint) * grow;
+        Matrix4x4 droop = Droop == 0f ? Matrix4x4.Identity : Matrix4x4.CreateRotationZ(-Droop * MathF.PI / 180f, Joint);
         Seat.Pair(u, Dome(Plate, 0.13f, 0.1f, seg: 18, ellipse: CapPlan, lip: 0.025f), cap);
         Seat.Pair(u, Shell(Trim, [V(0.127f, -0.027f), V(0.133f, -0.004f)], 0.012f, 360f, CapPlan, 90f, 18), cap);
         for (int k = 0; k < Lames; k++)
         {
             float r = 0.1f - (k * 0.005f);
-            Matrix4x4 lame = Rot(0, 0, -90) * At(0.265f + (k * 0.05f), Joint.Y - 0.03f, Joint.Z) * grow;
-            Seat.Pair(u, Shell(Plate, [V(r, 0), V(r + 0.012f, 0.058f)], 0.012f, 230f, null, 180f, 14), lame);
-            if (k == Lames - 1) Seat.Pair(u, Shell(Trim, [V(r + 0.012f, 0.046f), V(r + 0.014f, 0.062f)], 0.013f, 230f, null, 180f, 14), lame);
+            Matrix4x4 lame = Rot(0, 0, -90) * At(0.265f + (k * 0.05f), Joint.Y - 0.03f, Joint.Z) * droop * grow;
+            Seat.Pair(u, Shell(Plate, [V(r, 0), V(r + 0.012f, 0.058f)], 0.012f, Sweep, null, 180f, 14), lame);
+            if (k == Lames - 1) Seat.Pair(u, Shell(Trim, [V(r + 0.012f, 0.046f), V(r + 0.014f, 0.062f)], 0.013f, Sweep,
+                null, 180f, 14), lame);
         }
     }
 }
