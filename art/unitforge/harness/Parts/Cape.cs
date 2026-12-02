@@ -102,7 +102,7 @@ public sealed record Cape : IPart
             var strip = Slab(Cloth, 0.01f, 0.003f, V(-0.035f, 0.02f), V(0.035f, 0.02f), V(0.02f, -len), V(0,
                 -len * 0.7f), V(-0.025f, -len - 0.02f));
             u.Soft(strip.Moved(Matrix4x4.CreateRotationY((MathF.PI / 2) - t)), At(rim * MathF.Cos(t), Hem + 0.005f,
-                (rim * 0.72f * MathF.Sin(t)) - 0.035f), Back);
+                (rim * 0.72f * MathF.Sin(t)) - 0.035f - BackOffset), Back);
         }
     }
 }
