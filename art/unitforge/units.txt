@@ -42,3 +42,23 @@ u:aegis_siege_mortar:Sword_Idle:0.3
 u:chrono_paradox_blade:Sword_Idle:0.3
 u:chrono_lancer:Sword_Idle:0.3
 u:chrono_sniper:Sword_Idle:0.3
+
+# Approved Wave 1/N humanoid units (18 units)
+u:commander_selene:Sword_Idle:0.3
+u:eclipse_aphelion_archon:Idle_Loop:0.3
+u:eclipse_astral_oracle:Idle_Loop:0.3
+u:neutral_void_ronin:Sword_Idle:0.3
+u:vex9_rift_phantom:Idle_Loop:0.3
+u:horizon_wraith:Idle_Loop:0.3
+u:eclipse_dawn_templar:Sword_Idle:0.3
+u:eclipse_moon_sentinel:Sword_Idle:0.3
+u:eclipse_ember_chantress:Idle_Loop:0.3
+u:breach_trooper:Sword_Idle:0.3
+u:void_inquisitor:Spell_Simple_Idle_Loop:0.3
+u:void_leech:Idle_Loop:0.3
+u:morthos_ossuary_sovereign:Idle_Loop:0.3
+u:seraphina_solar_vanguard:Sword_Idle:0.3
+u:kinetic_grav_lancer:Sword_Idle:0.3
+u:kinetic_gravity_anchor:Sword_Idle:0.3
+u:commander_vexia:Spell_Simple_Idle_Loop:0.3
+u:chrono_sovereign_valkyrie:Sword_Idle:0.3

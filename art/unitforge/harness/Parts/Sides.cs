@@ -2,6 +2,9 @@
 [Flags]
 public enum Sides
 {
+    /// <summary>Neither limb.</summary>
+    None = 0,
+
     /// <summary>The unit's left limb, drawn as authored on the <c>.L</c> bone.</summary>
     Left = 1,
 
