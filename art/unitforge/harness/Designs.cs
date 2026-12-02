@@ -83,6 +83,13 @@ public static partial class Designs
         ["commander_varek"] = CommanderVarek,
         ["kinetic_apex_valkyrie"] = ApexValkyrie,
         ["chrono_chronarch_weaver"] = ChronarchWeaver,
+        ["neutral_scrap_golem"] = ScrapJuggernaut,
+        ["kinetic_mach9_juggernaut"] = BramXMach9Juggernaut,
+        ["chronos4_temporal_archon"] = Chronos4,
+        ["eclipse_penumbra_stalker"] = PenumbraStalker,
+        ["eclipse_star_moth"] = CoronaWisp,
+        ["kinetic_thruster_drone"] = ImpulseSkitter,
+        ["enemy_scrap_turret"] = ScrapTurret,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>

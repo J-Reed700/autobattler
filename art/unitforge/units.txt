@@ -83,3 +83,12 @@ u:kinetic_vector_interceptor:Sword_Idle:0.3
 u:commander_varek:Sword_Idle:0.3
 u:kinetic_apex_valkyrie:Sword_Idle:0.3
 u:chrono_chronarch_weaver:Spell_Simple_Idle_Loop:0.3
+
+# Wave 2 approved non-humanoid units (7 units)
+u:neutral_scrap_golem:Sword_Idle:0.3
+u:kinetic_mach9_juggernaut:Idle:0.2:-28
+u:chronos4_temporal_archon:Idle_Loop:0.3
+u:eclipse_penumbra_stalker:Idle:0.2:-28
+u:eclipse_star_moth:Idle:0
+u:kinetic_thruster_drone:Idle:0
+u:enemy_scrap_turret:Idle:0
