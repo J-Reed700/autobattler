@@ -287,6 +287,20 @@ A part is a `sealed record` implementing `IPart`.
   - One `Tabard`: from the collar by default, from the waist (`Top = 1f`) when a breastplate goes over it.
   - Shared constants live in `Kit`: `Kit.Id`, and `Kit.Mirror` for a left-side drawing's right twin.
 
+### Weapon & Gear Asset Library (`harness/Parts/`)
+
+Reuse these existing parameterized `IPart` weapons and recolor them via their `MaterialSlot` `init` options instead of writing new meshes from scratch:
+
+| Category | Reusable `IPart` | Key `MaterialSlot` Options (all `init`-customizable) |
+|---|---|---|
+| **Swords & Blades** | `StarGreatsword`, `WedgeGreatsword`, `ValkyrieSword`, `FlameSword`, `VoidBlade`, `Nodachi`, `TalonBlade`, `LongKnife`, `Sword`, `Gladius` | `Blade` / `Core`, `Edge` / `FlameEdge`, `Guard` / `Fittings`, `Haft` / `Grip`, `Stripe` / `Fuller`, `Sheath`, `Collar` |
+| **Thrown / Circular** | `Chakram`, `WarFan` | `Blade`, `Rim`, `Grip`, `ToothMaterial`, `Leaf`, `Ribs`, `Edge`, `Fittings` |
+| **Polearms & Scythes** | `DoubleGlaive`, `AegisGlaive`, `ClockScythe`, `HookScythe`, `MagLance`, `NeedleLance`, `CrescentAxe`, `SunriseStandard` | `Shaft` / `Haft`, `Blade`, `Fittings` / `Trim`, `Edge` / `Glow` / `TipGlow`, `Fins`, `Gilt`, `Sun`, `Banner` |
+| **Hammers, Mauls & Flails** | `ScrapMaul`, `BreachingMaul`, `FoundryMaul`, `Flail`, `FlangedMace`, `WarAxe`, `Wrench` | `Grip`, `Shaft` / `Haft`, `Head` / `Iron`, `Face`, `Hazard` / `Vent`, `Glow` / `Cracks`, `Guard`, `Crown`, `Collar` |
+| **Ranged & Heavy Arms** | `PlasmaRifle`, `AssaultCarbine`, `RecoilCannon`, `BatteringRam`, `HarpoonLauncher`, `TwinRailCannon`, `MortarTube` | `Body` / `Receiver` / `Barrel`, `Grip`, `Accent` / `Drum`, `Trim` / `Brake`, `Shroud` / `HeatSink`, `Glow` / `MuzzleGlow` / `Core` |
+| **Shields** | `TowerShield`, `RoundShield`, `KiteShield`, `CrescentShield`, `RamProwShield` | `Board` / `Shield`, `Rim`, `Trim` / `Rays`, `Boss` / `Glow` / `Stripe`, `Backing` |
+| **Staves, Focuses & Tools** | `SunStaff`, `NullStaff`, `ChronoHarpStaff`, `CoralCrozier`, `SiphonClaw`, `ConductorRod`, `ArcBridge`, `SolarChalice`, `SunCenser`, `Lantern` | `Shaft` / `Haft`, `Frame` / `Gilt` / `Cup`, `Crescent` / `Prongs` / `Collar`, `Core` / `Sun` / `Glow` / `Light`, `Ring`, `Rays`, `Hose` |
+
 ## Faces at token size
 
 A human head is about 7 px wide on the board and in a 96-px in-game token, about 10 px on the ladder, and 12–20 px in

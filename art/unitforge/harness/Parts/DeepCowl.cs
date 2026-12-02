@@ -6,13 +6,15 @@ using static Kit;
 /// A deep cowl with the face lost in shadow: a hood open in front from the throat to a low brow under a low, round
 /// crown, a dark hollow where the face would be, a rolled rim round the opening and a pointed tail drooping down the
 /// back, over a short shoulder mantle that drops to a point on the chest; optionally armoured with plates down the
-/// sides and back. No collar: a stiff ring round the hood's foot turns the cloth into a domed helmet. Covers the whole head, so hide the head bone, and pin a face set to the same seat
-/// for eyes burning in the hollow (<see cref="EyeDepth"/> gives the hollow's surface).
+/// sides and back. No collar: a stiff ring round the hood's foot turns the cloth into a domed helmet. Covers the whole
+/// head, so hide the head bone, and pin a face set to the same seat for eyes burning in the hollow (<see
+/// cref="EyeDepth"/> gives the hollow's surface).
 /// </summary>
 public sealed record DeepCowl : IPart
 {
     /// <summary>The hood's lathe profile as (radius, height), throat to crown.</summary>
-    private static Vector2[] Profile => [V(0.13f, 1.5f), V(0.126f, 1.6f), V(0.122f, 1.7f), V(0.114f, Brow), V(0.099f, 1.792f), V(0.073f, 1.81f), V(0.039f, 1.821f), V(0.004f, 1.825f)];
+    private static Vector2[] Profile => [V(0.13f, 1.5f), V(0.126f, 1.6f), V(0.122f, 1.7f), V(0.114f, Brow), V(0.099f,
+        1.792f), V(0.073f, 1.81f), V(0.039f, 1.821f), V(0.004f, 1.825f)];
 
     private static readonly Vector2 Plan = new(1f, 1.12f);
 
@@ -38,7 +40,10 @@ public sealed record DeepCowl : IPart
     /// </summary>
     public MaterialSlot? Band { get; init; }
 
-    /// <summary>The mantle's hem, when it should differ from the rim: a gilt rim carried down to the hem breaks into specks there.</summary>
+    /// <summary>
+    /// The mantle's hem, when it should differ from the rim: a gilt rim carried down to the hem breaks into specks
+    /// there.
+    /// </summary>
     public MaterialSlot? Hem { get; init; }
 
     /// <summary>The hollow inside the hood.</summary>
@@ -59,15 +64,23 @@ public sealed record DeepCowl : IPart
     public float MantleDepth { get; init; } = 0.74f;
 
     /// <summary>
-    /// How far round the shoulders the mantle reaches, in degrees, centred on the back: a full 360 closes it over the chest
-    /// and drops it to a point there; less leaves the front open as a shawl over bare chest or a breastplate.
+    /// How far round the shoulders the mantle reaches, in degrees, centred on the back: a full 360 closes it over the
+    /// chest and drops it to a point there; less leaves the front open as a shawl over bare chest or a breastplate.
     /// </summary>
     public float MantleSweep { get; init; } = 360f;
 
     /// <summary>The mantle's width across the shoulders: below 1 it draws in over narrowed shoulders.</summary>
     public float MantleWidth { get; init; } = 1f;
 
-    /// <summary>The depth of the hollow's surface at (<paramref name="x"/>, <paramref name="y"/>) in the head's bind space: where eye marks sit.</summary>
+    /// <summary>
+    /// Optional material override for the shoulder mantle alone, leaving the hood in <see cref="Cloth"/>.
+    /// </summary>
+    public MaterialSlot? ShoulderMantle { get; init; }
+
+    /// <summary>
+    /// The depth of the hollow's surface at (<paramref name="x"/>, <paramref name="y"/>) in the head's bind space:
+    /// where eye marks sit.
+    /// </summary>
     public static float EyeDepth(float x, float y)
     {
         float dx = x / HollowSize.X, dy = (y - Hollow.Y) / HollowSize.Y;
@@ -94,11 +107,15 @@ public sealed record DeepCowl : IPart
     private Shape TailShape(MaterialSlot slot)
     {
         Vector3 root = new(0, 1.745f, -0.08f);
-        Vector3[] tail = [root, new(0, 1.725f, -0.135f), new(0, 1.69f, -0.18f), new(0, 1.635f, -0.21f), new(0, 1.57f, -0.225f)];
-        return Tube(slot, [.. tail.Select(p => root + ((p - root) * Tail))], [0.055f, 0.042f, 0.03f, 0.017f, 0.004f], 10);
+        Vector3[] tail = [root, new(0, 1.725f, -0.135f), new(0, 1.69f, -0.18f), new(0, 1.635f, -0.21f), new(0, 1.57f,
+            -0.225f)];
+        return Tube(slot, [.. tail.Select(p => root + ((p - root) * Tail))], [0.055f, 0.042f, 0.03f, 0.017f, 0.004f],
+            10);
     }
 
-    /// <summary>The hood's plates: lathed sectors standing proud of the cloth, flaring a little past the throat.</summary>
+    /// <summary>
+    /// The hood's plates: lathed sectors standing proud of the cloth, flaring a little past the throat.
+    /// </summary>
     private void Plates(UnitBuild u, MaterialSlot plate)
     {
         const float Lift = 0.014f, Sweep = 66f;
@@ -125,7 +142,10 @@ public sealed record DeepCowl : IPart
         return Enumerable.Range(0, 9).Select(k => OnHood(Brow - 0.008f, near + (Opening * k / 8f)));
     }
 
-    /// <summary>A point on the hood's outer surface at height <paramref name="y"/>, <paramref name="degrees"/> round from the unit's left.</summary>
+    /// <summary>
+    /// A point on the hood's outer surface at height <paramref name="y"/>, <paramref name="degrees"/> round from the
+    /// unit's left.
+    /// </summary>
     private static Vector3 OnHood(float y, float degrees)
     {
         float r = RadiusAt(y), a = degrees * MathF.PI / 180f;
@@ -142,11 +162,14 @@ public sealed record DeepCowl : IPart
     /// <summary>The shoulder mantle with its hem and the point on the chest.</summary>
     private void Mantle(UnitBuild u)
     {
+        MaterialSlot mantle = ShoulderMantle ?? Cloth;
         Vector2[] fall = [V(0.24f, 1.3f), V(0.225f, 1.4f), V(0.19f, 1.48f), V(0.12f, 1.54f)];
         Vector2 plan = new(MantleWidth, MantleDepth);
-        u.Rigid("spine.003", Shell(Cloth, fall, 0.014f, MantleSweep, plan, 270f, 18), At(0, 0, -0.02f));
-        u.Rigid("spine.003", Shell(Hem ?? Rim, [V(0.242f, 1.292f), V(0.242f, 1.314f)], 0.012f, MantleSweep, plan, 270f, 18), At(0, 0, -0.02f));
+        u.Rigid("spine.003", Shell(mantle, fall, 0.014f, MantleSweep, plan, 270f, 18), At(0, 0, -0.02f));
+        u.Rigid("spine.003", Shell(Hem ?? Rim, [V(0.242f, 1.292f), V(0.242f, 1.314f)], 0.012f, MantleSweep, plan, 270f,
+            18), At(0, 0, -0.02f));
         if (MantleSweep < 360f) return;
-        u.Rigid("spine.003", Slab(Cloth, 0.014f, 0.004f, V(-0.1f * MantleWidth, 0.02f), V(0.1f * MantleWidth, 0.02f), V(0, -0.09f)), Rot(-10) * At(0, 1.3f, 0.15f + ((MantleDepth - 0.74f) * 0.24f)));
+        u.Rigid("spine.003", Slab(mantle, 0.014f, 0.004f, V(-0.1f * MantleWidth, 0.02f), V(0.1f * MantleWidth, 0.02f),
+            V(0, -0.09f)), Rot(-10) * At(0, 1.3f, 0.15f + ((MantleDepth - 0.74f) * 0.24f)));
     }
 }
