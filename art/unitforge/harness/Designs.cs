@@ -90,6 +90,16 @@ public static partial class Designs
         ["eclipse_star_moth"] = CoronaWisp,
         ["kinetic_thruster_drone"] = ImpulseSkitter,
         ["enemy_scrap_turret"] = ScrapTurret,
+        ["aegis_paladin_mech"] = BastionStrider,
+        ["forge_colossus_construct"] = SovereignColossus,
+        ["chitin_reaver"] = ChitinReaver,
+        ["ossuary_acid_stalker"] = OssuaryAcidStalker,
+        ["ossuary_brood_mother"] = ReefMatriarch,
+        ["ossuary_spore_carrier"] = SporeSacCarrier,
+        ["mana_relay"] = ManaRelay,
+        ["aegis_overdrive_spire"] = AegisOverdriveSpire,
+        ["ossuary_mire_totem"] = VenomTotem,
+        ["neutral_command_turret"] = GaussTurret,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
@@ -102,9 +112,12 @@ public static partial class Designs
 
     private static UnitBuild Probe()
     {
-        var u = new UnitBuild(Ual, UnitFaction.Aegis).Body(("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal));
-        u.Rigid("hand.R", Rod(MaterialSlot.Energy, 0.5f), Matrix4x4.CreateRotationX(MathF.PI / 2) * u.Rig.Place("hand.R", 0.5f, new(0, 0, 0)));
-        u.Rigid("hand.R", Rod(MaterialSlot.Trim, 0.3f), Matrix4x4.CreateRotationZ(MathF.PI / 2) * u.Rig.Place("hand.R", 0.5f, new(0, 0, 0)));
+        var u = new UnitBuild(Ual, UnitFaction.Aegis).Body(("M_Main", MaterialSlot.Cloth), ("M_Joints",
+            MaterialSlot.Gunmetal));
+        u.Rigid("hand.R", Rod(MaterialSlot.Energy, 0.5f),
+            Matrix4x4.CreateRotationX(MathF.PI / 2) * u.Rig.Place("hand.R", 0.5f, new(0, 0, 0)));
+        u.Rigid("hand.R", Rod(MaterialSlot.Trim, 0.3f), Matrix4x4.CreateRotationZ(MathF.PI / 2) * u.Rig.Place("hand.R",
+            0.5f, new(0, 0, 0)));
         return u;
     }
 }

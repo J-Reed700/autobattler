@@ -7,11 +7,12 @@ using PixelForge.Shading;
 /// <summary>
 /// Vector Breacher (`kinetic_ram_trooper`): a heroic Kinetic shock trooper standing straight and symmetrical under a
 /// crimson visor helm with a burning orange-white visor bar, carrying a sloped steel wedge ram-prow shield bolted to
-/// his leading right arm overlapping the torso edge, a compact gunmetal carbine held low in his trailing left fist,
-/// and twin jump-thruster pods centred symmetrically behind his shoulders. The elite adds a steel plackart, plated
-/// gauntlets, heavy gunmetal ram reinforcement on the prow, a steel carbine shroud and armoured thruster housings;
-/// the champion adds a sculpted swept vector crest on the helm, a glowing ram edge on the prow and a glowing
-/// accelerator muzzle brake on the carbine.
+/// his leading right arm overlapping the torso edge, a compact gunmetal carbine held low in his trailing bright
+/// steel left fist from a contrasting dark slate upper arm and gunmetal forearm, and twin jump-thruster pods centred
+/// symmetrically behind his shoulders. The elite adds a steel plackart, gunmetal gauntlets, heavy gunmetal ram
+/// reinforcement on the prow, a crimson carbine shroud and armoured thruster housings; the champion adds a sculpted
+/// swept vector crest on the helm, a glowing ram edge on the prow and a glowing accelerator muzzle brake on the
+/// carbine.
 /// </summary>
 public static partial class Designs
 {
@@ -37,7 +38,8 @@ public static partial class Designs
             .Scaled(tier.Size());
         TokenStance.Square(u, headOn: true);
         BreacherStance(u);
-        u.Paint(MaterialSlot.Armor, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R");
+        u.Paint(MaterialSlot.Cloth, "upper_arm.L", "upper_arm.R");
+        u.Paint(MaterialSlot.Gunmetal, "forearm.L", "forearm.R");
         u.Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L")]);
         u.Paint(MaterialSlot.Gunmetal, "neck", "head");
         AttachBreacherKit(u, tier);
@@ -56,7 +58,7 @@ public static partial class Designs
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Plate,
                 Pointed = true, Sabatons = elite ? 1.2f : 1f },
             BreacherJets(tier), BreacherProw(tier), BreacherCarbine(tier));
-        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim });
+        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Trim });
         if (champion) u.With(new VectorCrest { Metal = MaterialSlot.Armor, Edge = MaterialSlot.Trim, Height = 0.23f });
     }
 
@@ -65,8 +67,8 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.24f, -0.95f, 0.16f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.02f, 0.05f, 0.99f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.58f, -0.8f, 0.12f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.08f, -0.1f, 0.98f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.76f, -0.58f, 0.24f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.18f, 0.06f, 0.96f));
     }
 
     private static Greathelm BreacherHelm => new()
@@ -97,9 +99,9 @@ public static partial class Designs
 
     private static AssaultCarbine BreacherCarbine(Tier tier) => new()
     {
-        Hand = "hand.L", Aim = new Vector3(-0.84f, 0.08f, 0.54f),
+        Hand = "hand.L", Aim = new Vector3(-0.66f, 0.06f, 0.75f), Accent = MaterialSlot.Cloth,
         Length = tier == Tier.Champion ? 0.38f : tier == Tier.Elite ? 0.34f : 0.3f,
-        Shroud = tier >= Tier.Elite ? MaterialSlot.Plate : null,
+        Shroud = tier >= Tier.Elite ? MaterialSlot.Armor : null,
         MuzzleGlow = tier == Tier.Champion ? MaterialSlot.Lava : null,
     };
 }
