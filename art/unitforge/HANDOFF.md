@@ -123,16 +123,16 @@ Each batch is one sandbox. The ones marked "Claude" are already being built; tak
 | aegis-n1 | aegis_arc_dragoon, railgunner, aegis_siege_mortar | done: owner's notes applied; good for now |
 | forge-n1 | forge_sunblade_duelist, slag_juggernaut, commander_solarius | done: owner's notes applied; good for now |
 | chrono-n1 | chrono_paradox_blade, chrono_lancer, chrono_sniper | done: owner's notes applied; good for now |
-| kinetic-n1 | kinetic_ram_trooper, kinetic_grav_lancer, kinetic_recoil_gunner, enemy_kinetic_breacher, kinetic_impact_warden | open |
-| eclipse-n1 | eclipse_dawn_templar, eclipse_moon_sentinel, eclipse_sun_acolyte, eclipse_ember_chantress | open |
-| void-n1 | breach_trooper, plasma_marksman, void_assassin, void_inquisitor, neutral_flux_mechanic | open |
-| forge-n2 | neutral_scrap_brawler, forge_hyperion_dreadnought, forge_solar_titan | open |
-| aegis-n2 | flux_siphon, arc_conductor, seraphina_solar_vanguard | open |
-| chrono-n2 | commander_vexia, chrono_chronarch_weaver, chrono_sovereign_valkyrie | open |
-| kinetic-n2 | kinetic_vector_interceptor, kinetic_gravity_anchor, commander_varek, kinetic_apex_valkyrie | open |
-| eclipse-n2 | commander_selene, eclipse_aphelion_archon, eclipse_astral_oracle | open |
-| void-n2 | neutral_void_ronin, vex9_rift_phantom, horizon_wraith | open |
-| ossuary-n1 | commander_ossuary, plague_harvester, void_leech, morthos_ossuary_sovereign | open |
+| kinetic-n1 | kinetic_ram_trooper, kinetic_grav_lancer, kinetic_recoil_gunner, enemy_kinetic_breacher, kinetic_impact_warden | partial: `kinetic_grav_lancer` merged; 4 fixing owner notes |
+| eclipse-n1 | eclipse_dawn_templar, eclipse_moon_sentinel, eclipse_sun_acolyte, eclipse_ember_chantress | partial: 3 merged; `eclipse_sun_acolyte` fixing owner notes |
+| void-n1 | breach_trooper, plasma_marksman, void_assassin, void_inquisitor, neutral_flux_mechanic | partial: `breach_trooper`, `void_inquisitor` merged; 3 fixing owner notes |
+| forge-n2 | neutral_scrap_brawler, forge_hyperion_dreadnought, forge_solar_titan | fixing owner notes |
+| aegis-n2 | flux_siphon, arc_conductor, seraphina_solar_vanguard | partial: `seraphina_solar_vanguard` merged; 2 fixing owner notes |
+| chrono-n2 | commander_vexia, chrono_chronarch_weaver, chrono_sovereign_valkyrie | partial: `commander_vexia`, `chrono_sovereign_valkyrie` merged; `chrono_chronarch_weaver` fixed |
+| kinetic-n2 | kinetic_vector_interceptor, kinetic_gravity_anchor, commander_varek, kinetic_apex_valkyrie | partial: `kinetic_gravity_anchor` merged; 3 fixing owner notes |
+| eclipse-n2 | commander_selene, eclipse_aphelion_archon, eclipse_astral_oracle | done: approved & merged |
+| void-n2 | neutral_void_ronin, vex9_rift_phantom, horizon_wraith | done: approved & merged |
+| ossuary-n1 | commander_ossuary, plague_harvester, void_leech, morthos_ossuary_sovereign | partial: `void_leech`, `morthos_ossuary_sovereign` merged; 2 fixing owner notes |
 
 Non-humanoids come later: beasts, insects, mechs, golems, structures and bosses (`ossuary_*` creatures, `*_drone`,
 `*_turret`, `*_obelisk`, `*_spire`, the bosses). They need the rigs in GUIDE "Rigs and body plans" and are not batched
