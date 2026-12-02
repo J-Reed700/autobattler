@@ -14,7 +14,7 @@ everything else in an entry.
 | `MissingField` | A key the entry or object must state (see [What an entry must state](#what-an-entry-must-state)) is left out or `null`, or a text that must show or name something is blank. A `null` in a list of objects, such as a spawn or a choice, is missing at its index. | (empty) |
 | `MissingReference` | A reference the entry needs is left out, `null` or blank: a commander's `unitDefId` and `startingRelicId`, a spawn's `unitDefId`, a starter deck card, an innate trigger. A Unit or Banner card has no unit, or an Augment card no augment. Any other reference (`deployUnitDefId`, `augmentDefId`, a relic's `triggerId`, `tier2UnlockTriggerId`, `grantedAugmentId`) is blank: it is `null` for none. | (empty) |
 | `DanglingReference` | A reference names no definition of its kind. | the ID |
-| `TooFewEntries` | A starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
+| `TooFewEntries` | `commanders.json` with no commanders, a starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
 | `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–3), a spawn's `spawnPulse` below 1, or a unit's `critMultiplier` not above 0. | the number, as stated |
 | `RelicWithoutEffect` | A relic with neither a `triggerId` nor `modifiers`, which does nothing. | (empty) |
 | `SpawnOffBoard` | A spawn outside the battle's board: `col` 0–6, `row` 0–5. | the column and row, e.g. `7, 2` |
@@ -30,7 +30,8 @@ everything else in an entry.
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
 object an entry holds lies under it, as in `Encounters[enc_01_skirmish].Spawns[0].SpawnPulse`. A problem about the
-entry as a whole, such as `RelicWithoutEffect`, lies at the entry, and `SpawnOffBoard` at the spawn.
+entry as a whole, such as `RelicWithoutEffect`, lies at the entry, `SpawnOffBoard` at the spawn, and a problem
+about a whole section, such as `commanders.json` holding no commanders, at the section (`commanders.json: Commanders`).
 
 A misspelled key, or one in the wrong case, is an `UnknownField`, and the key it was meant to be is then left out:
 a second problem when that key must be stated. A card whose `name` is spelled `nmae` gives
@@ -86,9 +87,9 @@ Each rule has one place:
   unit's innate triggers, a relic's trigger), which it leaves out so that nothing runs on it; and a relic that
   names neither a trigger nor modifiers, since only the file tells a relic without a trigger from one whose
   trigger was reported and left out.
-- **Validation** checks what the loaded catalog shows: the references held as IDs, a spawn on the board, the
-  least size of a starter deck, an event's choices and an encounter's spawns, the ranges of numbers, costs and
-  event kinds.
+- **Validation** checks what the loaded catalog shows: the references held as IDs, a spawn on the board, at least
+  one commander, the least size of a starter deck, an event's choices and an encounter's spawns, the ranges of
+  numbers, costs and event kinds.
 
 A check never reports at or under a field the load found missing, blank or unreadable, since it would only see
 that defect again, through the stand-in the load put in its place: a blank `startingRelicId` is one
