@@ -1,4 +1,5 @@
 import type {
+  AlignOverrideRequest,
   AssetSummary,
   ChannelId,
   ExportBundleResponse,
@@ -42,7 +43,9 @@ export const studioApi = {
     frameId: string,
     channel: ChannelId
   ): Promise<{ bytes: Uint8Array; width: number; height: number }> {
-    const res = await fetch(`/api/render/${encodeURIComponent(frameId)}/${encodeURIComponent(channel)}`);
+    const res = await fetch(
+      `/api/render/${encodeURIComponent(frameId)}/${encodeURIComponent(channel)}`
+    );
     if (!res.ok) {
       throw new Error(`Channel '${channel}' failed (${res.status})`);
     }
@@ -54,6 +57,11 @@ export const studioApi = {
       width,
       height,
     };
+  },
+
+  pngExportUrl(frameId: string, scale = 1, channel: ChannelId = "final", download = true): string {
+    const clamped = Math.max(1, Math.min(8, Math.round(scale)));
+    return `/api/render/${encodeURIComponent(frameId)}/png?scale=${clamped}&channel=${encodeURIComponent(channel)}&download=${download ? 1 : 0}`;
   },
 
   async getOverride(unitId: string): Promise<PfoDocument | null> {
@@ -69,10 +77,23 @@ export const studioApi = {
   },
 
   saveOverride(unitId: string, doc: PfoDocument): Promise<PfoDocument> {
-    return jsonRequest<PfoDocument>(`/api/overrides/${encodeURIComponent(unitId)}`, {
-      method: "PUT",
-      body: JSON.stringify(doc),
-    });
+    return jsonRequest<PfoDocument>(
+      `/api/overrides/${encodeURIComponent(unitId)}`,
+      {
+        method: "PUT",
+        body: JSON.stringify(doc),
+      }
+    );
+  },
+
+  alignOverride(unitId: string, req: AlignOverrideRequest): Promise<PfoDocument> {
+    return jsonRequest<PfoDocument>(
+      `/api/overrides/${encodeURIComponent(unitId)}/align`,
+      {
+        method: "POST",
+        body: JSON.stringify(req),
+      }
+    );
   },
 
   rebuildHarness(): Promise<HarnessRebuildResponse> {
@@ -87,7 +108,9 @@ export const studioApi = {
   },
 
   getReviewBatch(batchId: string): Promise<ReviewBatchDetail> {
-    return jsonRequest<ReviewBatchDetail>(`/api/reviews/${encodeURIComponent(batchId)}`);
+    return jsonRequest<ReviewBatchDetail>(
+      `/api/reviews/${encodeURIComponent(batchId)}`
+    );
   },
 
   reviewFileUrl(batchId: string, relPath: string): string {

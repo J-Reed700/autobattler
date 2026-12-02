@@ -10,14 +10,24 @@ public sealed class HarnessPipelineExecutor
 {
     private readonly OverrideApplier _overrideApplier;
     private readonly DiagnosticEncoder _encoder;
+    private readonly ProceduralTweaksApplier _tweaksApplier;
+    private readonly LintAnalyzer _lintAnalyzer;
 
     /// <summary>Initializes the pipeline executor.</summary>
-    public HarnessPipelineExecutor(OverrideApplier overrideApplier, DiagnosticEncoder encoder)
+    public HarnessPipelineExecutor(
+        OverrideApplier overrideApplier,
+        DiagnosticEncoder encoder,
+        ProceduralTweaksApplier tweaksApplier,
+        LintAnalyzer lintAnalyzer)
     {
         ArgumentNullException.ThrowIfNull(overrideApplier);
         ArgumentNullException.ThrowIfNull(encoder);
+        ArgumentNullException.ThrowIfNull(tweaksApplier);
+        ArgumentNullException.ThrowIfNull(lintAnalyzer);
         _overrideApplier = overrideApplier;
         _encoder = encoder;
+        _tweaksApplier = tweaksApplier;
+        _lintAnalyzer = lintAnalyzer;
     }
 
     /// <summary>Renders one unit tier with optional procedural tweaks and <c>.pfo.json</c> overrides.</summary>
@@ -37,7 +47,7 @@ public sealed class HarnessPipelineExecutor
         object rowCamera = row.GetType().GetProperty("Camera")!.GetValue(row)!;
 
         (object tris, object marks, object camera) = PreparePoseAndCamera(ctx, src, rowCamera, tier, size, tweaks);
-        return ExecuteShadingAndPasses(ctx, src, tris, marks, camera, tierOverride);
+        return ExecuteShadingAndPasses(ctx, src, tris, marks, camera, tweaks, tierOverride);
     }
 
     private HarnessRenderResult ExecuteShadingAndPasses(
@@ -46,14 +56,16 @@ public sealed class HarnessPipelineExecutor
         object tris,
         object marks,
         object camera,
+        PfoProceduralTweaks? tweaks,
         PfoTierData? tierOverride)
     {
         object look = src.GetType().GetProperty("Look")!.GetValue(src)!;
-        object palette = look.GetType().GetProperty("Palette")!.GetValue(look)!;
+        object basePalette = look.GetType().GetProperty("Palette")!.GetValue(look)!;
+        object palette = _tweaksApplier.ApplyPaletteOverrides(ctx, basePalette, tweaks);
         bool ao = (bool)src.GetType().GetProperty("Ao")!.GetValue(src)!;
 
         object cam = ctx.FaceAlignType.GetMethod("Centred")!.Invoke(null, [camera, marks])!;
-        object light = CreatePortraitLight(ctx);
+        object light = _tweaksApplier.CreateLightRig(ctx, tweaks);
         object buffer = RasterizeGBuffer(ctx, tris, cam, look, light, ao);
 
         object preOutlineTones = BuildPreOutlineTones(ctx, buffer, palette, light, cam);
@@ -89,7 +101,7 @@ public sealed class HarnessPipelineExecutor
 
         byte[] composite = BuildComposite(state.Context, state.Look, finalSprite, width, height);
         (byte[] toneRgba, byte[] toneGrid) = _encoder.EncodeToneMap(state.Context, tones);
-        (byte[] matRgba, byte[] normRgba, byte[] depthRgba) = _encoder.EncodeGBuffer(state.Context, state.Buffer);
+        GBufferChannels gbuf = _encoder.EncodeGBuffer(state.Context, state.Buffer);
         FaceCheckDto faceCheck = AuditFaces(state.Context, state.Buffer, state.Cam, state.Marks);
         PfoAnchorData anchor = _encoder.ComputeAnchor(state.Context, finalSprite, width, height, state.Cam, faceCheck.Boxes);
 
@@ -102,19 +114,30 @@ public sealed class HarnessPipelineExecutor
             Palette = _encoder.ExtractPalette(state.Context, state.Palette),
             Anchor = anchor,
             FaceCheck = faceCheck,
-            Channels = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["final"] = finalSprite,
-                ["base"] = baseSprite,
-                ["composite"] = composite,
-                ["cutout"] = _encoder.BuildCutout(finalSprite),
-                ["tonemap"] = toneRgba,
-                ["material"] = matRgba,
-                ["normal"] = normRgba,
-                ["depth"] = depthRgba,
-            },
+            LintFlags = _lintAnalyzer.Analyze(finalSprite, width, height, faceCheck.Boxes),
+            Channels = BuildChannels(finalSprite, baseSprite, composite, toneRgba, gbuf),
         };
     }
+
+    private Dictionary<string, byte[]> BuildChannels(
+        byte[] finalSprite,
+        byte[] baseSprite,
+        byte[] composite,
+        byte[] toneRgba,
+        GBufferChannels gbuf) => new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["final"] = finalSprite,
+        ["base"] = baseSprite,
+        ["composite"] = composite,
+        ["cutout"] = _encoder.BuildCutout(finalSprite),
+        ["tonemap"] = toneRgba,
+        ["material"] = gbuf.Material,
+        ["group"] = gbuf.Group,
+        ["normal"] = gbuf.Normal,
+        ["depth"] = gbuf.Depth,
+        ["occlusion"] = gbuf.Occlusion,
+        ["shadow"] = gbuf.Shadow,
+    };
 
     private static (object Tris, object Marks, object Camera) PreparePoseAndCamera(
         HarnessPipelineContext ctx,
@@ -160,16 +183,10 @@ public sealed class HarnessPipelineExecutor
         IList newMarks = (IList)Activator.CreateInstance(listType)!;
         foreach (object m in oldMarks)
         {
-            newMarks.Add(moved is not null ? moved.Invoke(m, [yaw])! : m);
+            newMarks.Add(moved is not null ? moved.Invoke(m, [yaw, 1f])! : m);
         }
 
         return (rotatedTris, newMarks);
-    }
-
-    private static object CreatePortraitLight(HarnessPipelineContext ctx)
-    {
-        object rim = ctx.RgbType.GetMethod("FromHex")!.Invoke(null, ["#d9cfc2"])!;
-        return ctx.LightRigType.GetMethod("Portrait")!.Invoke(null, [rim])!;
     }
 
     private static object RasterizeGBuffer(
