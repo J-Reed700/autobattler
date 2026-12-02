@@ -148,3 +148,15 @@ u:enemy_blight_hive_totem:Idle:0
 u:enemy_singularity_bulwark:Sword_Idle:0.3
 u:enemy_plague_reaper:Sword_Idle:0.3
 u:enemy_rift_ravager:Sword_Idle:0.3
+
+# Wave 6 approved enemy units (10 units)
+u:enemy_blight_spitter:Idle_Loop:0.3
+u:enemy_kinetic_mortar:Sword_Idle:0.3
+u:enemy_aegis_bastion_knight:Sword_Idle:0.3
+u:enemy_hardlight_arc_sentinel:Sword_Idle:0.3
+u:enemy_kinetic_railgun_sniper:Pistol_Aim_Neutral:0.3
+u:enemy_eclipse_dawn_oracle:Sword_Idle:0.3
+u:enemy_chrono_stasis_weaver:Spell_Simple_Idle_Loop:0.3
+u:enemy_chrono_slip_stalker:Sword_Idle:0.3
+u:enemy_chrono_temporal_acolyte:Spell_Simple_Idle_Loop:0.3
+u:enemy_horizon_rift_weaver:Spell_Simple_Idle_Loop:0.3
