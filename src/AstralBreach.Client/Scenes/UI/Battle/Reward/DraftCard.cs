@@ -35,15 +35,13 @@ internal static class DraftCard
         AddBadges(column, card, typeColor);
 
         // Full-bleed banner artwork for every reward card (Units, Orders & Augments)
-        if (art.ResolveCardArtwork(
-                card.Definition.Play.CardType,
-                card.Definition.Play.DeployUnitDefId,
-                null,
-                card.Definition.Name,
-                card.Definition.Description) is { } banner)
-        {
-            column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, height: 60f, dimmed: drafted, fadeColor: AstralPalette.SurfaceElevated));
-        }
+        Texture2D banner = art.ResolveCardArtwork(
+            card.Definition.Play.CardType,
+            card.Definition.Play.DeployUnitDefId,
+            null,
+            card.Definition.Name,
+            card.Definition.Description);
+        column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, height: 60f, dimmed: drafted, fadeColor: AstralPalette.SurfaceElevated));
 
         AddText(column, card);
         column.AddChild(PickButton(drafted, onPick));

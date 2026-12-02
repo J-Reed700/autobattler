@@ -1,6 +1,5 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -28,7 +27,6 @@ internal static class CommanderCardMapper
             commander.Id,
             new CommanderIdentityModel(
                 commander.UnitDefId,
-                NameInitialText.For(commander.Name),
                 commander.FactionTag,
                 commander.Name,
                 commander.Title),

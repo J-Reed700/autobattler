@@ -28,7 +28,6 @@ public sealed class CommanderCardMapperTests
         Assert.Equal(
             new CommanderIdentityModel(
                 new UnitDefId("commander_vaelis"),
-                "V",
                 "aegis",
                 "Vaelis, The Aegis-Conduit",
                 "Hardlight Bastion & Orbital Mechs"),

@@ -5,8 +5,8 @@ namespace AstralBreach.Client.Presentation.Glossary;
 /// <summary>Finds a glossary entry by the id, title or alias a caller knows it by.</summary>
 public static class GlossaryLookup
 {
-    // Names the game's text uses for an entry besides its id and title.
-    private static readonly FrozenDictionary<string, string> Aliases = new Dictionary<string, string>
+    /// <summary>The names the game's text uses for an entry besides its id and title, each with the id it stands for.</summary>
+    public static readonly FrozenDictionary<string, string> Aliases = new Dictionary<string, string>
     {
         ["Freeze"] = "freeze",
         ["Frozen"] = "freeze",
@@ -39,15 +39,15 @@ public static class GlossaryLookup
 
     private static readonly FrozenDictionary<string, GlossaryEntry> ByName = IndexByName();
 
-    /// <summary>The entry named <paramref name="name"/> by id, title or alias, in any case; null when it names none.</summary>
-    public static GlossaryEntry? FindById(string? name)
+    /// <summary>The entry named <paramref name="name"/> by id, title or alias, in any case.</summary>
+    /// <exception cref="ArgumentException"><paramref name="name"/> is blank.</exception>
+    /// <exception cref="KeyNotFoundException">The glossary has no entry of that name.</exception>
+    public static GlossaryEntry Get(string name)
     {
-        if (string.IsNullOrWhiteSpace(name))
-        {
-            return null;
-        }
-
-        return ByName.GetValueOrDefault(name.Trim());
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        return ByName.TryGetValue(name.Trim(), out GlossaryEntry? entry)
+            ? entry
+            : throw new KeyNotFoundException($"The glossary has no entry named '{name.Trim()}'.");
     }
 
     // An id or title beats an alias, so an alias never hides an entry's own name.
@@ -62,10 +62,13 @@ public static class GlossaryLookup
 
         foreach ((string alias, string id) in Aliases)
         {
-            if (byName.TryGetValue(id, out GlossaryEntry? target))
+            if (!byName.TryGetValue(id, out GlossaryEntry? target))
             {
-                byName.TryAdd(alias, target);
+                throw new InvalidOperationException($"The glossary alias '{alias}' names '{id}', which is no entry.");
             }
+
+            // An id or title beats an alias, so an alias never hides an entry's own name.
+            byName.TryAdd(alias, target);
         }
 
         return byName.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);

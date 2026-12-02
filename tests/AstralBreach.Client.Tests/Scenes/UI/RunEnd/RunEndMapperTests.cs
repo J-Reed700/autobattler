@@ -68,7 +68,6 @@ public sealed class RunEndMapperTests
             new RunEndCommanderModel(
                 Commander.Id,
                 Commander.UnitDefId,
-                NameInitialText.For(Commander.Name),
                 $"{Commander.Name}  —  {Commander.Title}",
                 $"{AstralPalette.FormatFactionLabel(Commander.FactionTag)}  ·  HP 60/75  ·  D0 {BreachDepthModifiers.ForDepth(0).Title.ToUpperInvariant()}  ·  2 ELITES SLAIN"),
             commander);

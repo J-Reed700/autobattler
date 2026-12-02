@@ -125,11 +125,11 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         cell.AddThemeConstantOverride("separation", 4);
         inner.AddChild(cell);
 
-        if (type.HasValue && _art.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)) is { } icon)
+        if (type.HasValue)
         {
             cell.AddChild(new TextureRect
             {
-                Texture = icon,
+                Texture = _art.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)),
                 CustomMinimumSize = new Vector2(14f, 14f),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,

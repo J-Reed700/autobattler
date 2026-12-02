@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.GlossaryStack;
 /// <summary>
 /// The overlay's scenario: built hidden, then every keyword of the glossary opened alone on a closed overlay, then
 /// keywords stacked past the visible limit and popped by Escape, a right click and a click on the scrim, closed all at
-/// once, a related chip and a breadcrumb pill clicked, asked for with an id the glossary doesn't know and by titles and aliases, and a text of keywords written the
+/// once, a related chip and a breadcrumb pill clicked, asked for by titles and aliases, and a text of keywords written the
 /// ways the glossary links them.
 /// </summary>
 internal sealed class GlossaryStackScenario
@@ -28,7 +28,7 @@ internal sealed class GlossaryStackScenario
         _pointer = pointer;
     }
 
-    public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(Built, EachKeyword, Stacked, Popped, Followed, Unknown, Names, Linked);
+    public IEnumerable<GoldenCue> Play() => WidgetCues.InTurn(Built, EachKeyword, Stacked, Popped, Followed, Names, Linked);
 
     private static IEnumerable<GoldenCue> Built()
     {
@@ -100,8 +100,8 @@ internal sealed class GlossaryStackScenario
             yield return cue;
         }
 
-        GlossaryEntry freeze = GlossaryLookup.FindById("freeze")!;
-        GlossaryEntry related = GlossaryLookup.FindById(freeze.RelatedIds[0])!;
+        GlossaryEntry freeze = GlossaryLookup.Get("freeze");
+        GlossaryEntry related = GlossaryLookup.Get(freeze.RelatedIds[0]);
         foreach (GoldenCue cue in _pointer.Click(ButtonTitled(related.Title, inBreadcrumbs: false)))
         {
             yield return cue;
@@ -134,14 +134,6 @@ internal sealed class GlossaryStackScenario
         }
 
         throw new InvalidOperationException($"No enabled button titled '{title}' {(inBreadcrumbs ? "in the breadcrumbs" : "among the related chips")}.");
-    }
-
-    private IEnumerable<GoldenCue> Unknown()
-    {
-        GlossaryRequests.Open(_overlay, "no_such_keyword");
-        yield return GoldenCue.Checkpoint("an id the glossary doesn't know: nothing opens");
-        GlossaryRequests.Open(_overlay, "freeze");
-        yield return GoldenCue.Checkpoint("freeze opened after it");
     }
 
     private IEnumerable<GoldenCue> Names()

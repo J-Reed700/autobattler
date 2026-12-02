@@ -30,12 +30,10 @@ internal static class ForgeCardPortrait
         parent.AddChild(banner);
     }
 
-    private static PanelContainer? Create(ArtLibrary art, CardArtSubject portrait, float size)
+    private static PanelContainer Create(ArtLibrary art, CardArtSubject portrait, float size)
     {
         ArgumentNullException.ThrowIfNull(portrait);
-        Texture2D? tex = art.ResolveCardArtwork(portrait.Type, portrait.DeployUnit, null, portrait.Name, portrait.Description);
-        return tex is null
-            ? null
-            : CardBannerBuilder.CreateArtBanner(tex, AstralPalette.ForCardType(portrait.Type), size, fadeColor: AstralPalette.SurfaceElevated);
+        Texture2D tex = art.ResolveCardArtwork(portrait.Type, portrait.DeployUnit, null, portrait.Name, portrait.Description);
+        return CardBannerBuilder.CreateArtBanner(tex, AstralPalette.ForCardType(portrait.Type), size, fadeColor: AstralPalette.SurfaceElevated);
     }
 }

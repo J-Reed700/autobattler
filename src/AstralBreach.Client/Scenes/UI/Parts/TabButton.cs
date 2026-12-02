@@ -19,11 +19,8 @@ public static class TabButton
             MouseDefaultCursorShape = Control.CursorShape.PointingHand
         };
         btn.AddThemeFontSizeOverride("font_size", 12);
-        Font? font = ClientFonts.MonoBoldFont ?? ClientFonts.DisplayFont;
-        if (font is not null)
-        {
-            btn.AddThemeFontOverride("font", new FontVariation { BaseFont = font, SpacingGlyph = 1 });
-        }
+        Font font = ClientFonts.MonoBoldFont;
+        btn.AddThemeFontOverride("font", new FontVariation { BaseFont = font, SpacingGlyph = 1 });
 
         AstralUiKit.ApplySegmentedState(btn, false, AstralPalette.AccentBrass);
         return btn;

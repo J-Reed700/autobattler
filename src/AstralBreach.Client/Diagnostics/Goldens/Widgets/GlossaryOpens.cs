@@ -15,5 +15,5 @@ internal sealed class GlossaryOpens
     }
 
     /// <summary>Records that the glossary was asked to open <paramref name="keywordId"/>.</summary>
-    public void Write(string keywordId) => _recording.Event($"GlossaryHub.Open({VariantText.Text(keywordId)})");
+    public void Write(string keywordId) => _recording.Event($"GlossaryRequested({VariantText.Text(keywordId)})");
 }

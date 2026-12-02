@@ -13,7 +13,7 @@ public sealed class GlossaryLookupTests
     public void StatesWhatTheDeepestBreachDepthDoesToEliteAndBossFights(string id)
     {
         BreachDepthModifiers deepest = BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth);
-        string body = GlossaryLookup.FindById(id)?.Body ?? throw new InvalidOperationException($"No glossary entry '{id}'.");
+        string body = GlossaryLookup.Get(id).Body;
 
         Assert.Contains($"Breach Depth {deepest.Depth}", body, StringComparison.Ordinal);
         Assert.Contains($"+{Percent(deepest.Enemies.EliteBossHpBonusMultiplier - 1)}% HP", body, StringComparison.Ordinal);
@@ -25,14 +25,34 @@ public sealed class GlossaryLookupTests
     [InlineData("  Plasma Burn ", "plasma_burn")]
     [InlineData("PLASMABURN", "plasma_burn")]
     [InlineData("Frozen", "freeze")]
-    public void FindsAnEntryByIdTitleOrAliasInAnyCase(string name, string id) => Assert.Equal(id, GlossaryLookup.FindById(name)?.Id);
+    public void FindsAnEntryByIdTitleOrAliasInAnyCase(string name, string id) => Assert.Equal(id, GlossaryLookup.Get(name).Id);
 
     [Theory]
-    [InlineData(null)]
     [InlineData("")]
     [InlineData("  ")]
-    [InlineData("no_such_entry")]
-    public void FindsNothingForABlankOrUnknownName(string? name) => Assert.Null(GlossaryLookup.FindById(name));
+    public void ABlankNameThrows(string name) => Assert.Throws<ArgumentException>(() => GlossaryLookup.Get(name));
+
+    [Fact]
+    public void AnUnknownNameThrows() => Assert.Throws<KeyNotFoundException>(() => GlossaryLookup.Get("no_such_entry"));
+
+    [Fact]
+    public void EveryRelatedIdNamesAnEntry()
+    {
+        foreach (GlossaryEntry entry in GlossaryCatalog.Entries)
+        {
+            Assert.All(entry.RelatedIds, id => Assert.Equal(id, GlossaryLookup.Get(id).Id));
+        }
+    }
+
+    [Fact]
+    public void EveryAliasNamesAnEntry()
+    {
+        foreach ((string alias, string id) in GlossaryLookup.Aliases)
+        {
+            Assert.Equal(id, GlossaryLookup.Get(id).Id);
+            Assert.NotNull(GlossaryLookup.Get(alias));
+        }
+    }
 
     private static string Percent(double share) =>
         Math.Round(share * 100).ToString(CultureInfo.InvariantCulture);

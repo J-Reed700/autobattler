@@ -10,15 +10,12 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// </summary>
 internal sealed class SkyBackdrop
 {
-    private readonly Action<SkyPalette> _paint;
-
-    private SkyBackdrop(Material voidMaterial, Action<SkyPalette> paint)
+    private SkyBackdrop(ShaderMaterial voidMaterial)
     {
         VoidMaterial = voidMaterial;
-        _paint = paint;
     }
 
-    private Material VoidMaterial { get; }
+    private ShaderMaterial VoidMaterial { get; }
 
     public static SkyBackdrop AddTo(SubViewport viewport)
     {
@@ -36,36 +33,21 @@ internal sealed class SkyBackdrop
         return sky;
     }
 
-    /// <summary>Paints the void in <paramref name="palette"/>; without the sky shader, a flat fill of its indigo.</summary>
-    public void ShowPalette(SkyPalette palette) => _paint(palette);
-
-    private static SkyBackdrop WithVoidMaterial(Shader? skyShader)
+    /// <summary>Paints the void in <paramref name="palette"/>.</summary>
+    public void ShowPalette(SkyPalette palette)
     {
-        if (skyShader is not null)
-        {
-            var skyMaterial = new ShaderMaterial { Shader = skyShader };
-            skyMaterial.SetShaderParameter("drift_speed", 0.025f);
-            skyMaterial.SetShaderParameter("nebula_intensity", 0.95f);
-            skyMaterial.SetShaderParameter("star_density", 1.1f);
-            skyMaterial.SetShaderParameter("uv_scale", 3.8f);
-            return new SkyBackdrop(skyMaterial, palette => PaintSky(skyMaterial, palette));
-        }
-
-        var fallbackMaterial = new StandardMaterial3D
-        {
-            ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded,
-            AlbedoColor = BoardPalette.VoidPlaneFallback
-        };
-        return new SkyBackdrop(fallbackMaterial, palette => PaintFlat(fallbackMaterial, palette));
+        VoidMaterial.SetShaderParameter("palette_indigo", palette.Indigo);
+        VoidMaterial.SetShaderParameter("palette_violet", palette.Violet);
+        VoidMaterial.SetShaderParameter("palette_cyan", palette.Cyan);
     }
 
-    private static void PaintSky(ShaderMaterial sky, SkyPalette palette)
+    private static SkyBackdrop WithVoidMaterial(Shader skyShader)
     {
-        sky.SetShaderParameter("palette_indigo", palette.Indigo);
-        sky.SetShaderParameter("palette_violet", palette.Violet);
-        sky.SetShaderParameter("palette_cyan", palette.Cyan);
+        var skyMaterial = new ShaderMaterial { Shader = skyShader };
+        skyMaterial.SetShaderParameter("drift_speed", 0.025f);
+        skyMaterial.SetShaderParameter("nebula_intensity", 0.95f);
+        skyMaterial.SetShaderParameter("star_density", 1.1f);
+        skyMaterial.SetShaderParameter("uv_scale", 3.8f);
+        return new SkyBackdrop(skyMaterial);
     }
-
-    private static void PaintFlat(StandardMaterial3D flat, SkyPalette palette) =>
-        flat.AlbedoColor = new Color(palette.Indigo.X, palette.Indigo.Y, palette.Indigo.Z, 1.0f);
 }

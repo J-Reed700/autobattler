@@ -26,7 +26,7 @@ internal sealed class HexSlabs
 
         var slabMesh = new ArrayMesh();
         slabMesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, MeshArrays());
-        Shader? hexShader = ClientShaders.HexTile;
+        Shader hexShader = ClientShaders.HexTile;
 
         return new HexSlabs([.. BattleFactory.Board.Hexes.Select(coord => HexTile.AddTo(boardRoot, coord, slabMesh, hexShader))]);
     }

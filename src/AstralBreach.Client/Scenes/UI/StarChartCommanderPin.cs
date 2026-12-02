@@ -33,16 +33,13 @@ internal sealed partial class StarChartCommanderPin : Control
             MouseFilter = MouseFilterEnum.Ignore
         };
 
-        Shader? shader = ClientShaders.MapMedallionClip;
-        if (shader is not null)
-        {
-            var mat = new ShaderMaterial { Shader = shader };
-            mat.SetShaderParameter("rim_color", AstralPalette.AccentBrassBright);
-            mat.SetShaderParameter("glow_color", AstralPalette.PlayerAccent);
-            mat.SetShaderParameter("rim_width", 0.048f);
-            mat.SetShaderParameter("is_octagon", 0.0f);
-            _portraitRect.Material = mat;
-        }
+        Shader shader = ClientShaders.MapMedallionClip;
+        var mat = new ShaderMaterial { Shader = shader };
+        mat.SetShaderParameter("rim_color", AstralPalette.AccentBrassBright);
+        mat.SetShaderParameter("glow_color", AstralPalette.PlayerAccent);
+        mat.SetShaderParameter("rim_width", 0.048f);
+        mat.SetShaderParameter("is_octagon", 0.0f);
+        _portraitRect.Material = mat;
 
         AddChild(_portraitRect);
 

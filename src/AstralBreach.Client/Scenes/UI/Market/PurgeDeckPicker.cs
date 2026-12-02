@@ -108,12 +108,8 @@ internal sealed class PurgeDeckPicker
         btn.TooltipText = card.Tooltip;
         if (card.Portrait is UnitDefId deployUnitId)
         {
-            Texture2D? icon = _art.GetUnitPortrait(deployUnitId);
-            if (icon is not null)
-            {
-                btn.Icon = icon;
-                btn.ExpandIcon = true;
-            }
+            btn.Icon = _art.GetUnitPortrait(deployUnitId);
+            btn.ExpandIcon = true;
         }
 
         int runCardId = card.RunCardId;

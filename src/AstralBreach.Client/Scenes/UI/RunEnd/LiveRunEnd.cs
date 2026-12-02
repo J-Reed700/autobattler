@@ -31,7 +31,7 @@ internal sealed class LiveRunEnd
         _state = state;
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
-        _backdrop = new SwitchableBackdrop(art, RunEndMapper.BreachBackdropKey, scrimAlpha: 0.46f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.46f);
         screen.AddChild(_backdrop.Host);
 
         VBoxContainer panelShell = AddSummaryPanel(AddCenteredScroll(screen));

@@ -39,7 +39,7 @@ internal sealed class BattleStage
             ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
 
         var events = new GoldenEvents(recording);
-        scene.RecordGlossaryRequestsWith(events.Of<string>("KeywordOpened"));
+        scene.RecordGlossaryRequestsWith(events.Of<string>("GlossaryRequested"));
 
         // Main.tscn's root, which GameApp runs on: anchored to the whole window before it joins the tree.
         var app = new Control

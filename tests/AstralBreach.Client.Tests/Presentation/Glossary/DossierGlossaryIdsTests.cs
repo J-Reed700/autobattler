@@ -21,7 +21,7 @@ public sealed class DossierGlossaryIdsTests
             .. Enum.GetValues<MovementArchetype>().Select(DossierGlossaryIds.Archetype)
         ];
 
-        Assert.All(ids, id => Assert.NotNull(GlossaryLookup.FindById(id)));
+        Assert.All(ids, id => GlossaryLookup.Get(id));
     }
 
     [Fact]

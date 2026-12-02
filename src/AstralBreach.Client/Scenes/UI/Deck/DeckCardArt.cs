@@ -16,7 +16,7 @@ internal static class DeckCardArt
         ArgumentNullException.ThrowIfNull(art);
         if (art.Banner is { } banner)
         {
-            Texture2D? texture = library.ResolveCardArtwork(
+            Texture2D texture = library.ResolveCardArtwork(
                 banner.Type,
                 banner.DeployUnit,
                 null,
@@ -31,10 +31,9 @@ internal static class DeckCardArt
         }
     }
 
-    // The unit's portrait, where the art has one, beside its stats.
+    // The unit's portrait beside its stats.
     private static void AddUnitInset(ArtLibrary library, VBoxContainer col, DeckUnitInsetModel unit)
     {
-        Texture2D? portrait = library.GetUnitPortrait(unit.Unit);
         var unitInset = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
         col.AddChild(unitInset);
@@ -50,17 +49,14 @@ internal static class DeckCardArt
         unitRow.AddThemeConstantOverride("separation", 8);
         unitPad.AddChild(unitRow);
 
-        if (portrait is not null)
+        unitRow.AddChild(new TextureRect
         {
-            unitRow.AddChild(new TextureRect
-            {
-                Texture = portrait,
-                CustomMinimumSize = new Vector2(44f, 44f),
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                MouseFilter = Control.MouseFilterEnum.Ignore
-            });
-        }
+            Texture = library.GetUnitPortrait(unit.Unit),
+            CustomMinimumSize = new Vector2(44f, 44f),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        });
 
         AddStats(unitRow, unit.Stats);
     }

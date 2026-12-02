@@ -7,8 +7,7 @@ namespace AstralBreach.Client.Scenes.Board.Highlight;
 
 /// <summary>
 /// How one hex slab looks: its starting zone's face and edge colors, and how strongly the selection's highlight, the
-/// pointer and an incoming breach light it. The hex tile shader takes these as they are; the plain material a slab
-/// falls back to without the shader blends them into <see cref="FallbackAlbedo"/> and <see cref="FallbackEmission"/>.
+/// pointer and an incoming breach light it. The hex tile shader takes these as they are.
 /// </summary>
 internal readonly record struct HexTileLook(
     Color BaseColor,
@@ -35,32 +34,6 @@ internal readonly record struct HexTileLook(
             hovered ? 1.0f : 0.0f,
             breachIncoming ? 1.0f : 0.0f);
     }
-
-    public Color FallbackAlbedo
-    {
-        get
-        {
-            Color albedo = BaseColor;
-            if (HighlightStrength > 0.0f)
-            {
-                albedo = albedo.Lerp(HighlightColor, 0.32f);
-            }
-
-            if (BreachStrength > 0.0f)
-            {
-                albedo = albedo.Lerp(AstralPalette.BreachWarning, 0.35f);
-            }
-
-            return HoverStrength > 0.0f ? albedo.Lerp(Colors.White, 0.28f) : albedo;
-        }
-    }
-
-    // The strongest cue wins the glow: the pointer over a breach over the highlight over the zone's own edge.
-    public Color FallbackEmission =>
-        HoverStrength > 0.0f ? AstralPalette.HoverOutline * 0.8f
-        : BreachStrength > 0.0f ? AstralPalette.BreachWarning * 0.85f
-        : HighlightStrength > 0.0f ? HighlightColor * 0.65f
-        : EdgeColor * 0.25f;
 
     private static (Color BaseColor, Color EdgeColor) ZoneColors(HexCoord hex)
     {

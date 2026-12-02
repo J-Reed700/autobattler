@@ -119,10 +119,12 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   instead of using large type switches. Colors and fonts come from the palette and theme. Client
   services are owned by the game's composition root and passed in: `GameApp` makes the `ArtLibrary` (the
   texture cache) and hands it to the screens that draw art, and each passes it down to what draws; fonts and
-  shaders are bundled files that `ClientFonts` and `ClientShaders` load once. A
-  glossary link raises a request that travels up the node tree to the nearest `IGlossaryRequestHandler` (`GameApp`
-  in play, the golden's host in a golden) and throws if none answers. There are no static mutable caches and
-  no static event hubs.
+  shaders are bundled files that `ClientFonts` and `ClientShaders` load once; audio is the `SfxManager`, which
+  `GameApp` builds and passes in. A missing bundled file, or art asked for with a blank or unknown id (a backdrop
+  included), throws, so no screen carries a fallback for missing art. A glossary link raises a request that
+  travels up the node tree to the nearest `IGlossaryRequestHandler` (`GameApp` in play, the golden's host in a
+  golden); a blank or unknown id, or no handler, throws. There are no static mutable caches and no static event
+  hubs.
 
 ## 3. Code rules
 

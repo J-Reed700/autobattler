@@ -114,12 +114,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         for (int i = 0; i < shown; i++)
         {
             UnitDefId unitId = node.SquadUnitDefIds[i];
-            Texture2D? tex = _art.GetUnitPortrait(unitId);
-            if (tex is null)
-            {
-                continue;
-            }
-
+            Texture2D tex = _art.GetUnitPortrait(unitId);
             bool isLead = node.BossUnitDefId.HasValue && node.BossUnitDefId.Value == unitId;
             Color frameBorder = isLead ? AstralPalette.EnemyAccent : AstralPalette.HairlineStrong;
 

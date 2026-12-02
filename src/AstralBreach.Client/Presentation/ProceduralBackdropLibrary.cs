@@ -1,4 +1,3 @@
-using AstralBreach.Art.Backdrops;
 using Godot;
 
 namespace AstralBreach.Client.Presentation;
@@ -10,8 +9,6 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class ProceduralBackdropLibrary
 {
-    private const string DefaultKey = "bg_act_map";
-
     /// <summary>Extra width on each side of every layer, in screen pixels, so drifting never reveals an edge.</summary>
     private const float Overscan = 40f;
 
@@ -24,11 +21,10 @@ public static class ProceduralBackdropLibrary
     private const float ScrimStrength = 0.72f;
     private static readonly Color ScrimColor = new(0.02f, 0.02f, 0.04f);
 
-    public static bool IsKnownKey(string? key) => key is not null && BackdropRenderer.IsKnown(key);
-
-    public static Control CreateBackdropNode(ArtLibrary art, string? backdropKey, float scrimAlpha = 0.44f)
+    /// <exception cref="KeyNotFoundException"><paramref name="backdropKey"/> names no backdrop.</exception>
+    public static Control CreateBackdropNode(ArtLibrary art, string backdropKey, float scrimAlpha = 0.44f)
     {
-        BackdropTextures layers = art.GetBackdrop(IsKnownKey(backdropKey) ? backdropKey! : DefaultKey);
+        BackdropTextures layers = art.GetBackdrop(backdropKey);
         var root = new Control { MouseFilter = Control.MouseFilterEnum.Ignore, ClipContents = true };
         root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         AddLayer(root, layers.Sky, SkyDrift);
