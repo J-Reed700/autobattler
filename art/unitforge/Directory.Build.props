@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    The forge stands alone. Without this file it would inherit the game repo's Directory.Build.props (it sits inside the
+    repo folder), so a rule change on the main checkout could break a batch mid-run. It builds against a frozen copy of
+    the game's Art and PixelForge assemblies in lib/art-bin for the same reason. scripts/freeze.sh makes that copy from
+    the committed game code; lib/ is not versioned. Refresh it on purpose, then run regress.sh to see what moved.
+  -->
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

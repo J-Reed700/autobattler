@@ -14,6 +14,8 @@ uniform float overload_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float tier_glow : hint_range(0.0, 1.0) = 0.0;
 uniform float shield_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float is_commander : hint_range(0.0, 1.0) = 0.0;
+// Mirrors the portrait left to right: unit art faces left, and the player's units face right, toward the enemy.
+uniform bool mirrored = false;
 
 float sdHexagon(vec2 p, float r) {
 	// Pointy-top hexagon signed distance field (r = circumradius).
@@ -55,6 +57,9 @@ void fragment() {
 
 	float aa = max(fwidth(d), 0.0015);
 	vec2 p_uv = (centered / 1.14) + 0.5;
+	if (mirrored) {
+		p_uv.x = 1.0 - p_uv.x;
+	}
 	vec3 portrait = texture(portrait_tex, clamp(p_uv, 0.002, 0.998)).rgb;
 
 	// Real-time 3x3 Sobel luminance gradient for armor/highlight relief normal mapping.

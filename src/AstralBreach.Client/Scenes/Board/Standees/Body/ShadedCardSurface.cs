@@ -4,9 +4,9 @@ using Godot;
 namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
-/// A card drawn with the standee shader, which frames the portrait in the rim color and shows the unit's statuses,
-/// tier foil, shield and hit flash. A unit whose art is missing keeps the portrait the card showed before, none on a
-/// new card.
+/// A card drawn with the standee shader, which frames the portrait in the rim color, mirrors it as its paint says, and
+/// shows the unit's statuses, tier foil, shield and hit flash. A unit whose art is missing keeps the portrait the card
+/// showed before, none on a new card.
 /// </summary>
 internal sealed class ShadedCardSurface : ICardSurface
 {
@@ -36,6 +36,7 @@ internal sealed class ShadedCardSurface : ICardSurface
         _material.SetShaderParameter("tier_glow", paint.TierGlow);
         _material.SetShaderParameter("shield_amount", paint.Shield);
         _material.SetShaderParameter("is_commander", paint.Commander);
+        _material.SetShaderParameter("mirrored", paint.Mirrored);
     }
 
     public void ShowHitFlash(float amount, Color color)

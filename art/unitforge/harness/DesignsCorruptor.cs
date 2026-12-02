@@ -1,0 +1,145 @@
+using System.Numerics;
+using AstralBreach.Art.Units.Profile;
+using PixelForge.Palette;
+using PixelForge.Sdf;
+using PixelForge.Shading;
+
+/// <summary>
+/// Aegis Corruptor (enemy): a fallen Aegis knight in dulled cobalt plate, its pauldrons and collar edged in plum where
+/// the corruption has eaten the gilt, over the rags of a navy tabard, hunched low behind the broken half (whole on the
+/// champion) of an iron-rimmed white tower shield, held up across its body in the far fist, whose painted cobalt hex
+/// survives under the break, lime corruption burning down from the break in a zigzag crack and grime streaking its
+/// foot; its iron bucket helm sunk low but level, both eyes burning lime in its dark slit, and four bone spore chimneys
+/// with plum lips and lime vents rising like organ pipes from a mound of plum flesh on its left shoulder. Each tier
+/// swings a new weapon: a steel flanged mace, a spiked flail on an iron haft, then a double-bitted greataxe with
+/// lime-burning edges. The elite adds a plackart, a wider shield backed by dark crust showing past the break, a second
+/// crack and a crust of plum spore bulbs along the break, and swells the chimneys; the champion's corruption bursts a
+/// mirrored stack of chimneys from its right shoulder too, framing the helm like a crown, while its shield is whole,
+/// uncracked, rimmed in plum. The shoulder mounds are dark crust, not pink flesh.
+/// </summary>
+public static partial class Designs
+{
+    /// <summary>
+    /// The shield's break, for a board 0.56 wide (it widens with the board): one big ragged diagonal from the top edge
+    /// by the inner corner down to the outer side, taking away most of the outer half of the top, with two sharp teeth
+    /// standing between deep notches.
+    /// </summary>
+    private static Vector2[] CorruptorBreak =>
+    [
+        new(0.2f, 0.6f), new(0.14f, 0.38f), new(0.1f, 0.3f), new(0.06f, 0.4f), new(0.02f, 0.22f), new(-0.04f, 0.2f),
+        new(-0.08f, 0.1f), new(-0.12f, 0.22f), new(-0.17f, 0.02f), new(-0.24f, -0.02f), new(-0.36f, -0.08f),
+    ];
+
+    /// <summary>
+    /// The cracks burning down from the break's notches in zigzags, more each tier: one through the painted hex, then
+    /// one down the board's left side from the lowest notch, then one down its right side from the highest.
+    /// </summary>
+    private static Vector2[][] CorruptorCracks(Tier tier) =>
+    [
+        .. new Vector2[][]
+        {
+            [new(-0.08f, 0.1f), new(-0.05f, 0.04f), new(-0.06f, -0.01f), new(-0.01f, -0.07f), new(0.01f, -0.15f),
+                new(0.05f, -0.2f), new(0.05f, -0.27f)],
+            [new(-0.17f, 0.02f), new(-0.15f, -0.04f), new(-0.19f, -0.1f), new(-0.17f, -0.16f), new(-0.19f, -0.22f)],
+            [new(0.1f, 0.3f), new(0.12f, 0.22f), new(0.1f, 0.16f), new(0.15f, 0.08f), new(0.15f, 0f)],
+        }.Take((int)tier + 1),
+    ];
+
+    private static UnitBuild AegisCorruptor(Tier tier)
+    {
+        bool elite = tier >= Tier.Elite;
+        float girth = elite ? 1.15f : 1f;
+        var u = CorruptorPalette(new UnitBuild(Ual, UnitFaction.Aegis))
+            .Standing("Sword_Idle", 0.3f)
+            .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
+            .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.22f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.3f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.2f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Tilt("spine.002", 15f).Tilt("spine.003", 20f).Bone("neck", 1.2f, 0.35f)
+            .Scaled(tier.Size());
+        TokenStance.Square(u, knees: 50f);
+        CorruptorStoop(u);
+        u.With(new Greathelm { Flat = true, Tee = false, Ridge = false, Visor = 0.04f, Metal = MaterialSlot.Gunmetal,
+            Trim = MaterialSlot.Armor, Slit = MaterialSlot.Abyss, Glare = ("#9cff4a", "#eaffc8") },
+            new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Armor : null }, new PlatePauldrons(),
+            new Gauntlets { Trim = MaterialSlot.Armor }, new Tassets { Trim = MaterialSlot.Armor },
+                new Greaves { Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor, Pointed = true },
+            new SporeChimneys { Girth = 1f + (0.25f * (int)tier), Both = tier == Tier.Champion,
+                Stalk = MaterialSlot.Skin, Vent = MaterialSlot.Crystal, Flesh = MaterialSlot.Hair },
+            CorruptorWeapon(tier), CorruptorShield(tier));
+        return u;
+    }
+
+    /// <summary>
+    /// The stoop: the collarbones squared, the shield arm hanging with its forearm brought forward, the weapon arm
+    /// hanging loose.
+    /// </summary>
+    private static void CorruptorStoop(UnitBuild u)
+    {
+        Posing.Mirror(u, ".R", "spine.003", "shoulder");
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.25f, -1f, 0.15f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.2f, 0.05f, 0.95f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.3f, -1f, 0f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.3f, -0.5f, 0.7f));
+    }
+
+    /// <summary>
+    /// The weapon, a new one each tier: a steel flanged mace, a spiked flail, then a double-bitted greataxe burning
+    /// lime along its edges.
+    /// </summary>
+    private static IPart CorruptorWeapon(Tier tier) => tier switch
+    {
+        Tier.Standard => new FlangedMace { Hand = "hand.L", Aim = new Vector3(0.2f, -1f, -0.45f), Reach = 0.95f,
+            Shaft = 2.2f, Heft = 1.8f, Flanges = 8, Head = MaterialSlot.Stone, Core = MaterialSlot.Gunmetal,
+            Grip = MaterialSlot.Gunmetal },
+        Tier.Elite => new Flail { Hand = "hand.L", Aim = new Vector3(0.45f, -0.35f, 0.6f), Haft = 0.42f, Ball = 0.11f,
+            Shaft = MaterialSlot.Gunmetal, Iron = MaterialSlot.Stone, Grip = MaterialSlot.Gunmetal },
+        _ => new WarAxe { Hand = "hand.L", Aim = new Vector3(0.45f, -1f, -0.1f), Size = 1.4f, Roll = 90f, Double = true,
+            Haft = MaterialSlot.Gunmetal, Bands = MaterialSlot.Trim, Head = MaterialSlot.Stone,
+            Edge = MaterialSlot.Crystal },
+    };
+
+    /// <summary>
+    /// The fallen knight's colours: dulled cobalt plate under an iron helm, a dulled white shield, bone stalks, plum
+    /// flesh and crust, and lime corruption burning in its vents, cracks and eyes.
+    /// </summary>
+    private static UnitBuild CorruptorPalette(UnitBuild u) => u
+            .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#9b6b8e")))
+            .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#41618f")))
+            .Style(MaterialSlot.Stone, SurfaceStyle.Metal(Rgb.FromHex("#868b96")))
+            .Style(MaterialSlot.Skin, SurfaceStyle.Matte(Rgb.FromHex("#bfb49c")))
+            .Style(MaterialSlot.Hair, SurfaceStyle.Matte(Rgb.FromHex("#523660")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Matte(Rgb.FromHex("#b7bfc4")))
+            .Style(MaterialSlot.Wood, SurfaceStyle.Matte(Rgb.FromHex("#8c7b63")))
+            .Glow(Rgb.FromHex("#9cff4a"))
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#9cff4a"), new RampStyle(6,
+                0.4f, 0.02f, 10f, 1f)), 0f, 1f, true));
+
+    /// <summary>
+    /// The broken tower shield, held low with its bottom edge off the floor: a dulled white board in an iron rim, the
+    /// Aegis hex painted in cobalt below the break. The elite's is wider and backed by a slab of dark crust showing
+    /// past the break. The champion's is mended whole in a plum rim, its hex repainted large in the middle.
+    /// </summary>
+    private static TowerShield CorruptorShield(Tier tier)
+    {
+        bool elite = tier >= Tier.Elite;
+        bool whole = tier == Tier.Champion;
+        Vector2 wide = new(elite ? 1.15f : 1f, 1f);
+        return new TowerShield
+        {
+            Hand = "hand.R", Face = new Vector3(0.05f, 0f, 1f), Width = 0.56f * wide.X, Height = 0.85f, Ground = null,
+                Shift = -0.12f, Standoff = 0.15f, Lattice = null,
+            Rim = whole ? MaterialSlot.Trim : MaterialSlot.Gunmetal, RimWidth = 0.05f,
+                Break = whole ? null : [.. CorruptorBreak.Select(p => p * wide)], Stain = MaterialSlot.Wood,
+            Backing = elite ? MaterialSlot.Hair : null, Overhang = 0.04f,
+                Crust = elite && !whole ? MaterialSlot.Trim : null,
+            Cracks = whole ? [] : [.. CorruptorCracks(tier).Select(c => c.Select(p => p * wide).ToArray())],
+                Burn = MaterialSlot.Crystal,
+            Emblem = MaterialSlot.Armor, EmblemAt = whole ? new Vector2(0.01f, 0.04f) : new Vector2(0.03f,
+                -0.13f) * wide,
+            EmblemLean = 0.19f, EmblemSize = (whole ? 0.17f : 0.1f) * wide.X,
+        };
+    }
+}

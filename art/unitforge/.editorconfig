@@ -1,0 +1,2 @@
+# The forge does not take the game repo's code-style rules (see Directory.Build.props).
+root = true

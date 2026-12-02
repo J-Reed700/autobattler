@@ -1,0 +1,178 @@
+using System.Numerics;
+using PixelForge.Imaging;
+using PixelForge.Rendering;
+using PixelForge.Sdf;
+
+/// <summary>Rasterises posed triangles into PixelForge's G-buffer, the same contract the SDF raymarcher fills.</summary>
+public static class MeshRaster
+{
+    public static GBuffer Rasterize(IReadOnlyList<MeshTri> tris, OrthoCamera cam, IReadOnlyDictionary<Rgba32, MaterialSlot> map, ShadowMap shadow, int ss)
+    {
+        int w = cam.Width * ss, h = cam.Height * ss;
+        var depth = new float[w * h];
+        var owner = new int[w * h];
+        var bary = new Vector3[w * h];
+        Array.Fill(depth, float.PositiveInfinity);
+        Array.Fill(owner, -1);
+        float back = OrthoCamera.MaxDistance * 0.5f, inv = 1f / cam.PixelWorldSize;
+        Vector3 Project(Vector3 p)
+        {
+            Vector3 d = p - cam.Target;
+            return new(((Vector3.Dot(d, cam.Right) * inv) + (cam.Width * 0.5f)) * ss, ((cam.Height * 0.5f) - (Vector3.Dot(d, cam.Up) * inv)) * ss, Vector3.Dot(d, cam.Forward) + back);
+        }
+        for (int i = 0; i < tris.Count; i++)
+        {
+            Fill(Project(tris[i].A), Project(tris[i].B), Project(tris[i].C), i, w, h, depth, owner, bary);
+        }
+        return Resolve(tris, cam, map, shadow, ss, depth, owner, bary);
+    }
+
+    internal static void Fill(Vector3 a, Vector3 b, Vector3 c, int id, int w, int h, float[] depth, int[] owner, Vector3[] bary)
+    {
+        float area = ((b.X - a.X) * (c.Y - a.Y)) - ((b.Y - a.Y) * (c.X - a.X));
+        if (MathF.Abs(area) < 1e-9f) return;
+        int x0 = Math.Max(0, (int)MathF.Floor(MathF.Min(a.X, MathF.Min(b.X, c.X))));
+        int x1 = Math.Min(w - 1, (int)MathF.Ceiling(MathF.Max(a.X, MathF.Max(b.X, c.X))));
+        int y0 = Math.Max(0, (int)MathF.Floor(MathF.Min(a.Y, MathF.Min(b.Y, c.Y))));
+        int y1 = Math.Min(h - 1, (int)MathF.Ceiling(MathF.Max(a.Y, MathF.Max(b.Y, c.Y))));
+        for (int y = y0; y <= y1; y++)
+        {
+            float py = y + 0.5f;
+            for (int x = x0; x <= x1; x++)
+            {
+                float px = x + 0.5f;
+                float w0 = (((c.X - b.X) * (py - b.Y)) - ((c.Y - b.Y) * (px - b.X))) / area;
+                float w1 = (((a.X - c.X) * (py - c.Y)) - ((a.Y - c.Y) * (px - c.X))) / area;
+                float w2 = 1f - w0 - w1;
+                if (w0 < -1e-5f || w1 < -1e-5f || w2 < -1e-5f) continue;
+                float z = (w0 * a.Z) + (w1 * b.Z) + (w2 * c.Z);
+                int k = (y * w) + x;
+                if (z >= depth[k]) continue;
+                depth[k] = z;
+                owner[k] = id;
+                bary[k] = new Vector3(w0, w1, w2);
+            }
+        }
+    }
+
+    private static GBuffer Resolve(IReadOnlyList<MeshTri> tris, OrthoCamera cam, IReadOnlyDictionary<Rgba32, MaterialSlot> map, ShadowMap shadow, int ss, float[] depth, int[] owner, Vector3[] bary)
+    {
+        var buffer = new GBuffer(cam.Width, cam.Height);
+        int w = cam.Width * ss, centre = ss / 2;
+        Parallel.For(0, cam.Height, y =>
+        {
+            for (int x = 0; x < cam.Width; x++)
+            {
+                int hits = 0, best = -1;
+                for (int sy = 0; sy < ss; sy++)
+                {
+                    for (int sx = 0; sx < ss; sx++)
+                    {
+                        int k = (((y * ss) + sy) * w) + (x * ss) + sx;
+                        if (owner[k] < 0) continue;
+                        hits++;
+                        if (best < 0 || depth[k] < depth[best]) best = k;
+                    }
+                }
+                int c = (((y * ss) + centre) * w) + (x * ss) + centre;
+                bool centreHit = owner[c] >= 0;
+                if (!centreHit && hits * 2 < ss * ss) continue;
+                int pick = centreHit ? c : best;
+                buffer[x, y] = Texel(tris[owner[pick]], bary[pick], depth[pick], cam, map, shadow);
+            }
+        });
+        return buffer;
+    }
+
+    private static GBufferTexel Texel(MeshTri t, Vector3 b, float depth, OrthoCamera cam, IReadOnlyDictionary<Rgba32, MaterialSlot> map, ShadowMap shadow)
+    {
+        Vector3 pos = (t.A * b.X) + (t.B * b.Y) + (t.C * b.Z);
+        Vector3 n = (t.NA * b.X) + (t.NB * b.Y) + (t.NC * b.Z);
+        n = n.LengthSquared() < 1e-12f ? Vector3.Normalize(Vector3.Cross(t.B - t.A, t.C - t.A)) : Vector3.Normalize(n);
+        if (Vector3.Dot(n, cam.Forward) > 0f) n = -n;
+        return new GBufferTexel(true, depth, pos, n, map[t.Swatch], 1f, shadow.Lit(pos, n));
+    }
+
+    /// <summary>Darkens texels with nearer geometry close around them on screen: armpits, the gap under a helmet.</summary>
+    public static void ScreenOcclusion(GBuffer buffer, float pixel)
+    {
+        var src = new GBufferTexel[buffer.Width, buffer.Height];
+        for (int y = 0; y < buffer.Height; y++) for (int x = 0; x < buffer.Width; x++) src[x, y] = buffer[x, y];
+        (int, int)[] dirs = [(1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1), (1, -1), (-1, -1)];
+        for (int y = 0; y < buffer.Height; y++)
+        {
+            for (int x = 0; x < buffer.Width; x++)
+            {
+                GBufferTexel t = src[x, y];
+                if (!t.Hit) continue;
+                int occluders = 0, samples = 0;
+                foreach ((int dx, int dy) in dirs)
+                {
+                    for (int r = 2; r <= 4; r += 2)
+                    {
+                        int qx = x + (dx * r), qy = y + (dy * r);
+                        if (qx < 0 || qy < 0 || qx >= buffer.Width || qy >= buffer.Height) continue;
+                        samples++;
+                        GBufferTexel q = src[qx, qy];
+                        float gap = t.Depth - q.Depth;
+                        if (q.Hit && gap > pixel * 1.5f * r && gap < pixel * 40f) occluders++;
+                    }
+                }
+                float occ = samples == 0 ? 1f : 1f - (0.8f * occluders / samples);
+                buffer[x, y] = t with { Occlusion = occ };
+            }
+        }
+    }
+}
+
+/// <summary>Depth from the key light, so arms and helmets cast onto the bodies beneath them.</summary>
+public sealed class ShadowMap
+{
+    private readonly Vector3 _r, _u, _f;
+    private readonly float _u0, _v0, _cell;
+    private readonly int _n;
+    private readonly float[] _z;
+
+    public ShadowMap(IReadOnlyList<MeshTri> tris, Vector3 toLight, int n)
+    {
+        _f = -Vector3.Normalize(toLight);
+        _r = Vector3.Normalize(Vector3.Cross(_f, Vector3.UnitY));
+        _u = Vector3.Cross(_r, _f);
+        float minU = float.MaxValue, maxU = float.MinValue, minV = float.MaxValue, maxV = float.MinValue;
+        foreach (Vector3 p in MeshProto.Points(tris))
+        {
+            float u = Vector3.Dot(p, _r), v = Vector3.Dot(p, _u);
+            minU = MathF.Min(minU, u); maxU = MathF.Max(maxU, u); minV = MathF.Min(minV, v); maxV = MathF.Max(maxV, v);
+        }
+        _n = n;
+        _cell = MathF.Max(maxU - minU, maxV - minV) / (n - 8);
+        _u0 = minU - (4 * _cell);
+        _v0 = minV - (4 * _cell);
+        _z = new float[n * n];
+        Array.Fill(_z, float.PositiveInfinity);
+        var owner = new int[n * n];
+        var bary = new Vector3[n * n];
+        for (int i = 0; i < tris.Count; i++) MeshRaster.Fill(ToMap(tris[i].A), ToMap(tris[i].B), ToMap(tris[i].C), i, n, n, _z, owner, bary);
+    }
+
+    private Vector3 ToMap(Vector3 p) => new((Vector3.Dot(p, _r) - _u0) / _cell, (Vector3.Dot(p, _u) - _v0) / _cell, Vector3.Dot(p, _f));
+
+    public float Lit(Vector3 p, Vector3 normal)
+    {
+        Vector3 m = ToMap(p);
+        float cos = MathF.Abs(Vector3.Dot(normal, _f));
+        float bias = _cell * (1.5f + (4f * (1f - cos)));
+        int cx = (int)MathF.Floor(m.X), cy = (int)MathF.Floor(m.Y), lit = 0, total = 0;
+        for (int dy = -1; dy <= 1; dy++)
+        {
+            for (int dx = -1; dx <= 1; dx++)
+            {
+                int x = cx + dx, y = cy + dy;
+                if (x < 0 || y < 0 || x >= _n || y >= _n) continue;
+                total++;
+                if (m.Z - bias <= _z[(y * _n) + x]) lit++;
+            }
+        }
+        return total == 0 ? 1f : lit / (float)total;
+    }
+}

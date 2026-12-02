@@ -5,8 +5,9 @@ using Godot;
 namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
-/// A card drawn without the standee shader: the portrait, none when the unit's art is missing, tinted frosty while the
-/// unit is frozen or green as blight builds, glowing faintly in its rim color and toward the color of a hit flash.
+/// A card drawn without the standee shader: the portrait, none when the unit's art is missing, mirrored as its paint
+/// says, tinted frosty while the unit is frozen or green as blight builds, glowing faintly in its rim color and toward
+/// the color of a hit flash.
 /// </summary>
 internal sealed class PlainCardSurface : ICardSurface
 {
@@ -39,6 +40,8 @@ internal sealed class PlainCardSurface : ICardSurface
     {
         _rim = paint.Rim;
         _material.AlbedoTexture = portrait;
+        _material.Uv1Scale = new Vector3(paint.Mirrored ? -1.0f : 1.0f, 1.0f, 1.0f);
+        _material.Uv1Offset = new Vector3(paint.Mirrored ? 1.0f : 0.0f, 0.0f, 0.0f);
         _material.AlbedoColor = paint.Statuses.Frozen > 0.0f
             ? FrozenColor
             : paint.Statuses.Blight > 0.0f
