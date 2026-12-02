@@ -100,6 +100,17 @@ public static partial class Designs
         ["aegis_overdrive_spire"] = AegisOverdriveSpire,
         ["ossuary_mire_totem"] = VenomTotem,
         ["neutral_command_turret"] = GaussTurret,
+        ["forge_star_cannon"] = StarCannon,
+        ["forge_ember_drone"] = CrucibleDrone,
+        ["ossuary_blight_ravager"] = OssuaryBlightRavager,
+        ["blight_spitter"] = BlightSpitter,
+        ["ossuary_behemoth"] = CoralLeviathan,
+        ["soul_furnace"] = SoulFurnace,
+        ["aether_extractor"] = AetherExtractor,
+        ["rift_obelisk"] = RiftObelisk,
+        ["forge_world_anvil"] = AstralFoundry,
+        ["eclipse_lunar_obelisk"] = EclipseSundial,
+        ["forge_anvil_foundry_banner"] = FoundryBellowsBanner,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
