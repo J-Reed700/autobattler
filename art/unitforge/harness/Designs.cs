@@ -150,6 +150,10 @@ public static partial class Designs
         ["enemy_chrono_slip_stalker"] = EnemyChronoSlipStalker,
         ["enemy_chrono_temporal_acolyte"] = EnemyChronoTemporalAcolyte,
         ["enemy_horizon_rift_weaver"] = EnemyHorizonRiftWeaver,
+        ["boss_apex_leviathan"] = ApexLeviathan,
+        ["enemy_scrap_golem"] = EnemyScrapGolem,
+        ["enemy_rift_phantom"] = EnemyRiftPhantom,
+        ["enemy_eclipse_penumbra_sentinel"] = EclipsePenumbraSentinel,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
