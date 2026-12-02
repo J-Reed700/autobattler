@@ -62,3 +62,24 @@ u:kinetic_grav_lancer:Sword_Idle:0.3
 u:kinetic_gravity_anchor:Sword_Idle:0.3
 u:commander_vexia:Spell_Simple_Idle_Loop:0.3
 u:chrono_sovereign_valkyrie:Sword_Idle:0.3
+
+# Fixed Wave 1/N humanoid units (19 units)
+u:eclipse_sun_acolyte:Spell_Simple_Idle_Loop:0.3
+u:plasma_marksman:Pistol_Aim_Neutral:0.3
+u:void_assassin:Sword_Idle:0.3
+u:neutral_flux_mechanic:Idle_Loop:0.3
+u:commander_ossuary:Spell_Simple_Idle_Loop:0.3
+u:plague_harvester:Sword_Idle:0.3
+u:flux_siphon:Sword_Idle:0.3
+u:arc_conductor:Sword_Idle:0.3
+u:neutral_scrap_brawler:Sword_Idle:0.3
+u:forge_hyperion_dreadnought:Sword_Idle:0.3
+u:forge_solar_titan:Sword_Idle:0.3
+u:kinetic_ram_trooper:Sword_Idle:0.3
+u:kinetic_recoil_gunner:Sword_Idle:0.3
+u:enemy_kinetic_breacher:Sword_Idle:0.3
+u:kinetic_impact_warden:Sword_Idle:0.3
+u:kinetic_vector_interceptor:Sword_Idle:0.3
+u:commander_varek:Sword_Idle:0.3
+u:kinetic_apex_valkyrie:Sword_Idle:0.3
+u:chrono_chronarch_weaver:Spell_Simple_Idle_Loop:0.3
