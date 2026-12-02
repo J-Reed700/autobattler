@@ -11,26 +11,22 @@ namespace AstralBreach.BalanceRunner.Bot;
 /// </summary>
 internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats baseStats)
 {
-    private const string WeaponSlot = "Weapon";
-    private const string ArmorSlot = "Armor";
-    private const string AuraSlot = "Aura";
-
     /// <exception cref="InvalidOperationException">The card attaches no augment.</exception>
     public TargetChoice Choose(CardSnapshot card, BoardView view)
     {
         CardDefinition definition = catalog.GetCard(card.DefId);
         TriggerDefinition augment = catalog.GetAugment(definition.Play.AugmentDefId
             ?? throw new InvalidOperationException($"Augment card {card.DefId} attaches no augment."));
-        string slot = augment.Attachment.SlotCategory;
-
-        UnitSnapshot bearer = IsSlot(slot, WeaponSlot) ? WeaponBearer(augment, view)
-            : IsSlot(slot, ArmorSlot) ? ArmorBearer(view)
-            : IsSlot(slot, AuraSlot) ? AuraBearer(view)
-            : GenericBearer(view);
+        UnitSnapshot bearer = augment.Attachment.Slot switch
+        {
+            ArmamentSlot.Weapon => WeaponBearer(augment, view),
+            ArmamentSlot.Armor => ArmorBearer(view),
+            ArmamentSlot.Aura => AuraBearer(view),
+            ArmamentSlot.Augment => GenericBearer(view),
+            _ => throw new InvalidOperationException($"Augment {augment.Id} fills a slot the bot has no bearer for.")
+        };
         return TargetChoice.At(bearer.Position);
     }
-
-    private static bool IsSlot(string slot, string name) => string.Equals(slot, name, StringComparison.OrdinalIgnoreCase);
 
     // The Champion that hits hardest, or for a Flux weapon (one that gives more Flux than attack) the mana user with
     // the most Flux; any fighting ally when there is no Champion.

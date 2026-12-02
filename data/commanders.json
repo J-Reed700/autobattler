@@ -1,6 +1,7 @@
 [
   {
     "id": "vaelis",
+    "rosterOrder": 0,
     "unitDefId": "commander_vaelis",
     "name": "Vaelis, The Aegis-Conduit",
     "title": "Hardlight Bastion & Orbital Mechs",
@@ -24,6 +25,7 @@
   },
   {
     "id": "kaelen",
+    "rosterOrder": 1,
     "unitDefId": "commander_ossuary",
     "name": "Kaelen, The Reef Symbiont",
     "title": "Bioluminescent Swarm & Spore Symbiosis",
@@ -47,6 +49,7 @@
   },
   {
     "id": "vexia",
+    "rosterOrder": 2,
     "unitDefId": "commander_vexia",
     "name": "Vexia, The Chrono-Weaver",
     "title": "Temporal Stasis & Precision Execution",
@@ -70,6 +73,7 @@
   },
   {
     "id": "solarius",
+    "rosterOrder": 3,
     "unitDefId": "commander_solarius",
     "name": "Solarius, The Astral Forgemaster",
     "title": "Persistent Stars & Forged Constructs",
@@ -93,6 +97,7 @@
   },
   {
     "id": "selene",
+    "rosterOrder": 4,
     "unitDefId": "commander_selene",
     "name": "Selene, The Eclipse Weaver",
     "title": "Solar-Umbral Polarity & Conduit",
@@ -116,6 +121,7 @@
   },
   {
     "id": "varek",
+    "rosterOrder": 5,
     "unitDefId": "commander_varek",
     "name": "Varek, The Kinetic Vanguard",
     "title": "Hex-Shift Momentum & Collisions",

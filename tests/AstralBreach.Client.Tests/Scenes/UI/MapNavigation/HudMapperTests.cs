@@ -31,7 +31,7 @@ public sealed class HudMapperTests
 
         Assert.Equal(commander.UnitDefId, badge.Portrait);
         Assert.Equal(commander.Name, badge.Name);
-        Assert.Equal($"{commander.Name} — {commander.Title}", badge.Tooltip);
+        Assert.Equal($"{commander.Name} — {commander.Blurb.Title}", badge.Tooltip);
     }
 
     [Fact]
@@ -39,7 +39,7 @@ public sealed class HudMapperTests
     {
         RunSnapshot run = _samples.Run with
         {
-            Commander = _samples.Run.Commander with { Definition = _samples.Run.Commander.Definition with { Title = "  " } }
+            Commander = _samples.Run.Commander with { Definition = _samples.Run.Commander.Definition with { Blurb = _samples.Run.Commander.Definition.Blurb with { Title = "  " } } }
         };
 
         Assert.Equal(run.Commander.Definition.Name, HudMapper.Map(run).Commander.Tooltip);

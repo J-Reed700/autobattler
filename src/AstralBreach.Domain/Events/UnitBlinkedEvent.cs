@@ -6,7 +6,4 @@ public readonly record struct UnitBlinkedEvent(
     int Tick,
     UnitId UnitId,
     HexCoord From,
-    HexCoord To) : IDomainEvent
-{
-    public string EventKind => "UnitBlinked";
-}
+    HexCoord To) : IDomainEvent;

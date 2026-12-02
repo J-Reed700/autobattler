@@ -30,7 +30,7 @@ internal static class ArmoryPageMapper
         int slots = run.Inventory.MaxItemsPerUnit;
         return new ArmoryCommanderModel(
             commander.UnitDefId,
-            $"{commander.Name}  —  {commander.Title}",
+            $"{commander.Name}  —  {commander.Blurb.Title}",
             string.Create(CultureInfo.InvariantCulture, $"COMMANDER SLOTS  {carried.Count} / {slots}"),
             GearMapper.Mounted(carried, catalog),
             GearMapper.Offer(armed, carried.Count < slots, commander.Name, catalog));

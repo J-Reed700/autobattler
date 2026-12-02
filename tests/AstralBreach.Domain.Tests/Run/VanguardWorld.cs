@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -33,11 +34,11 @@ internal static class VanguardWorld
     public static CommanderDefinition Commander(IReadOnlyList<CardDefId> starterDeck) =>
         new(
             CommanderId,
+            0,
             CommanderUnitId,
             "Kael",
-            "Breach Captain",
             "vanguard",
-            "Test commander.",
+            new CommanderBlurb("Breach Captain", "Test commander."),
             new StartingKit(StartingRelicId, starterDeck));
 
     public static UnitDefinition CommanderUnit(int maxHp) =>
@@ -119,5 +120,5 @@ internal static class VanguardWorld
         };
 
     private static TriggerDefinition RelicTrigger() =>
-        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", new TriggerReaction("PulseStarted", TriggerPriority.Relic, false, false, []), new TriggerAttachment());
+        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(),TriggerPriority.Relic,TriggerScope.Any,[]), new TriggerAttachment());
 }

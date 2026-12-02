@@ -63,11 +63,11 @@ public sealed class ForgeHammerTests
 
         var commander = new CommanderDefinition(
             new CommanderDefId("cmd_test"),
+            0,
             CommanderUnitId,
             "Vaelis",
-            "Commander",
             "aegis",
-            "Desc",
+            new CommanderBlurb("Commander", "Desc"),
             new StartingKit(forgeHammer.Id, [UnitCard.Id, OrderCard.Id, UnitCard.Id, OrderCard.Id]));
 
         // A shrine on the way to the shop pays for both purchases, whatever a run starts with and a skirmish pays.

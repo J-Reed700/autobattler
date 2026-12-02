@@ -144,8 +144,7 @@ public sealed class ContentEntryDamageTests
     [InlineData(Lancer + " set /baseStats/leech 0.95")]
     [InlineData(Lancer + " set /baseStats/range -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Range: '-1'")]
     // A text stated blank where it shows something, which loaded as its default or as none; left out, it keeps it.
-    [InlineData(Plate + " set /slotCategory \"\"", "MissingField at " + PlateAt + ".SlotCategory")]
-    [InlineData(Plate + " remove /slotCategory")]
+    [InlineData(Plate + " remove /slotCategory", "MissingField at " + PlateAt + ".SlotCategory")]
     [InlineData(Halo + " set /sourceHint \" \"", "MissingField at " + HaloAt + ".SourceHint")]
     [InlineData(Duelist + " set /tier2BonusSummary \"\"", "MissingField at " + DuelistAt + ".Tier2BonusSummary")]
     [InlineData(Duelist + " set /tier3BonusSummary \" \"", "MissingField at " + DuelistAt + ".Tier3BonusSummary")]

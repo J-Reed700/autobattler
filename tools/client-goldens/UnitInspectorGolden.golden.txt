@@ -26955,117 +26955,8 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
-== checkpoint 213 at frame 214: card: synthesized: the glaive with a blank slot
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
-  position = (1.0000, 1.0000)
-  size = (306.0000, 339.0000)
-  minimum_size = (113.0000, 22.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/separation = 0
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (306.0000, 2.0000)
-  minimum_size = (0.0000, 2.0000)
-  custom_minimum_size = (0.0000, 2.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 0
-  mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~ MarginContainer visible
-  position = (0.0000, 2.0000)
-  size = (306.0000, 337.0000)
-  minimum_size = (113.0000, 20.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  theme_override_constants/margin_left = 12
-  theme_override_constants/margin_top = 10
-  theme_override_constants/margin_right = 12
-  theme_override_constants/margin_bottom = 10
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
-  position = (12.0000, 10.0000)
-  size = (282.0000, 317.0000)
-  minimum_size = (89.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  horizontal_scroll_mode = 0
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (282.0000, 157.0000)
-  minimum_size = (89.0000, 157.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_constants/separation = 7
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (282.0000, 34.0000)
-  minimum_size = (76.0000, 34.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 6
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
-  position = (32.0000, 0.0000)
-  size = (250.0000, 34.0000)
-  minimum_size = (44.0000, 34.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_constants/separation = 1
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (250.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7588, 0.6463, 0.4575, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ HFlowContainer visible
-  position = (0.0000, 41.0000)
-  size = (282.0000, 19.0000)
-  minimum_size = (68.0000, 19.0000)
-  layout_mode = 2
-  theme_override_constants/h_separation = 4
-  theme_override_constants/v_separation = 4
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ PanelContainer visible
-  position = (0.0000, 0.0000)
-  size = (68.0000, 19.0000)
-  minimum_size = (68.0000, 19.0000)
-  layout_mode = 2
-  size_flags_vertical = 4
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#e8f6cd45c8bda9d6
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ MarginContainer visible
-  position = (2.0000, 1.0000)
-  size = (65.0000, 17.0000)
-  minimum_size = (65.0000, 17.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/margin_left = 7
-  theme_override_constants/margin_top = 2
-  theme_override_constants/margin_right = 7
-  theme_override_constants/margin_bottom = 2
-node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
-  position = (7.0000, 2.0000)
-  size = (51.0000, 13.0000)
-  minimum_size = (51.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7160, 0.7472, 0.7980, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "ANY ALLY"
-  horizontal_alignment = 1
-  vertical_alignment = 1
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
-== checkpoint 214 at frame 215: the last card shown again
-== checkpoint 215 at frame 216: cleared after a card
+== checkpoint 213 at frame 214: the last card shown again
+== checkpoint 214 at frame 215: cleared after a card
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -27135,8 +27026,9 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
-gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~
+gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~
@@ -27145,4 +27037,4 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
-== checkpoint 216 at frame 217: cleared again, unchanged
+== checkpoint 215 at frame 216: cleared again, unchanged

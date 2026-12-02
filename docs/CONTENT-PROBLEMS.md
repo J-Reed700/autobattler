@@ -15,7 +15,7 @@ everything else in an entry.
 | `MissingReference` | A reference the entry needs is left out, `null` or blank: a commander's `unitDefId` and `startingRelicId`, a spawn's `unitDefId`, a starter deck card, an innate trigger. A Unit or Banner card has no unit, or an Augment card no augment. Any other reference (`deployUnitDefId`, `augmentDefId`, a relic's `triggerId`, `tier2UnlockTriggerId`, `grantedAugmentId`) is blank: it is `null` for none. | (empty) |
 | `DanglingReference` | A reference names no definition of its kind. | the ID |
 | `TooFewEntries` | `commanders.json` with no commanders, a starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
-| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–3), a spawn's `spawnPulse` below 1, or a unit's `critMultiplier` not above 0. | the number, as stated |
+| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–3), a spawn's `spawnPulse` below 1, a unit's `critMultiplier` not above 0, or an unlock's `tier` other than 2 or 3 (it lies at `unlocks.tier`). | the number, as stated |
 | `RelicWithoutEffect` | A relic with neither a `triggerId` nor `modifiers`, which does nothing. | (empty) |
 | `SpawnOffBoard` | A spawn outside the battle's board: `col` 0–6, `row` 0–5. | the column and row, e.g. `7, 2` |
 | `NegativeCost` | A card's `energyCost` or `starCost` below 0. | the cost |
@@ -27,6 +27,13 @@ everything else in an entry.
 | `MissingSwarmSummon` | No unit in `units.json` states `swarmSummonFor` for a side: the unit a side's Swarm synergy leaves where one of the side's units falls. It lies at the section, `units.json: Units`. | the side, `Player` or `Enemy` |
 | `DuplicateSwarmSummon` | A second unit states `swarmSummonFor` for a side that already has one; it lies at that unit. | the side, `Player` or `Enemy` |
 | `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana` or `grantMana` |
+
+| `UnknownEventKind` | An augment's `eventKind` names no event the battle publishes. | the name, as spelled |
+| `MissingEventKind` | An augment states effects, `priority` or `scope` but no `eventKind`; or a relic's `triggerId` or a unit's `innateTriggerIds` names an augment that states none, which only grants stats and so answers nothing. | (empty), or the augment's ID for a reference |
+| `ScopeWithoutActor` | An augment is scoped `Allied` or `Owner` but its event is about no unit (such as `PulseStarted`), so it has no unit to be scoped by. | the scope |
+| `MissingTierUnlock` | No augment is the tier 2 unlock of a movement archetype, or the tier 3 apex unlock. It lies at `augments.json: Augments`. | the archetype, or `apex` |
+| `DuplicateTierUnlock` | More than one augment is the tier 2 unlock of an archetype, or the apex unlock; it lies at each of them. | the archetype, or `apex` |
+| `DuplicateRosterOrder` | Two commanders state the same `rosterOrder`; it lies at each of them. | the place they share |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
@@ -47,11 +54,16 @@ Each of these keys is a `MissingField` when left out or `null`, unless noted:
 - **an ability:** `id`, which may not be blank either, `name` and `description`;
 - **a card:** `name`, `description`, `cardType`, `energyCost`, `targetRule`, `rarity`, `deployUnitDefId` and
   `augmentDefId` (`null` for none), and `factionTag`;
-- **an augment:** `name`, `description`, `eventKind` (`""` for an augment that only grants stats) and `priority`;
+- **an augment:** `name`, `description` and `slotCategory` (`Augment`, `Weapon`, `Armor` or `Aura`; `Augment` for
+  an augment that fills no armament slot). An augment that answers an event also states `eventKind`, `priority`,
+  `scope` (`Any`, `Allied` or `Owner`, by whose events it answers) and at least one effect; one that only grants stats
+  states none of the four. A tier unlock states `unlocks`: `tier` 2 with the `archetype` it is for, or `tier` 3 with
+  no archetype;
 - **a relic:** `name`, `description`, `rarity` and `factionTag`;
 - **an encounter:** `name`, `isBossEncounter`, `tier`, `actNumber` and `spawns`, and each spawn's `col`, `row` and
   `spawnPulse`; its `unitDefId` left out is a `MissingReference`;
-- **a commander:** `name`, `title`, `description`, `factionTag` and `starterDeckCardIds`; its `unitDefId` and
+- **a commander:** `rosterOrder` (the place it stands in the roster), `name`, `title`, `description`, `factionTag` and
+  `starterDeckCardIds`; its `unitDefId` and
   `startingRelicId` left out are `MissingReference`s;
 - **an event:** `title`, `description` and `choices`, and each choice's `label` and `resultText`;
 - **an enchantment:** `name` and `description`;
@@ -69,13 +81,13 @@ cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
 
 Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `commandPhaseEnergyBonus`,
 `tier2UnlockTriggerId`, `tier2BonusSummary` and `tier3BonusSummary`; a card's `isXCost`, `exhaustsOnPlay`,
-`starCost` and `starsGranted`; an augment's `ownerOnly`, `alliedOnly`, `slotCategory` and bonuses; a relic's
+`starCost` and `starsGranted`; an augment's bonuses and `unlocks`; a relic's
 `triggerId` and `modifiers`, and each modifier; an encounter's `doctrineId` and a spawn's `isDoctrineBearer`; an
 enchantment's and an item's bonuses and `grantedAugmentId`; a choice's changes and grants. A `slotCategory` left
-out is `"Augment"`; a reference, a bonus summary, `traits` and `modifiers` left out are none; every other number is
+out is none; every other number is
 0 and every other flag `false`.
 
-A key that may be left out is still checked when it is stated: a `slotCategory` or bonus summary stated blank shows
+A key that may be left out is still checked when it is stated: a bonus summary stated blank shows
 nothing, so it is a `MissingField`, and a blank reference is a `MissingReference`. A unit's `traits` stated as
 `[]` count as none, as when left out.
 

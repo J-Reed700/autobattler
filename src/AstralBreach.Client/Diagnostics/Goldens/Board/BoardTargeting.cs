@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -44,9 +45,8 @@ internal sealed class BoardTargeting
         yield return ("unit card over a deploy hex", unit, deployHex);
         yield return ("unit card over an enemy hex it can't deploy to", unit, enemyZoneHex);
         yield return ("banner card over a deploy hex", banner, deployHex);
-        yield return ("augment with a slot over an ally", As(unit, CardType.Augment, CardTargetRule.AnyAlly, " weapon "), commander);
-        yield return ("augment with no slot over an ally", As(unit, CardType.Augment, CardTargetRule.AnyAlly, "  "), commander);
-        yield return ("augment with a slot over an enemy it can't target", As(unit, CardType.Augment, CardTargetRule.AnyAlly, "core"), boss);
+        yield return ("augment with a slot over an ally", As(unit, CardType.Augment, CardTargetRule.AnyAlly, ArmamentSlot.Weapon), commander);
+        yield return ("augment with a slot over an enemy it can't target", As(unit, CardType.Augment, CardTargetRule.AnyAlly, ArmamentSlot.Aura), boss);
         yield return ("order for an enemy over the boss", As(unit, CardType.Order, CardTargetRule.AnyEnemy, null), boss);
         yield return ("order for any unit over a trooper", As(unit, CardType.Order, CardTargetRule.AnyUnit, null), trooper);
         yield return ("order for any hex over an enemy hex", As(unit, CardType.Order, CardTargetRule.AnyHex, null), enemyZoneHex);
@@ -56,13 +56,13 @@ internal sealed class BoardTargeting
         yield return ("banner for an empty hex over the commander", As(banner, CardType.Banner, CardTargetRule.EmptyDeployHex, null), commander);
     }
 
-    private static CardSnapshot As(CardSnapshot card, CardType type, CardTargetRule rule, string? augmentSlot) =>
+    private static CardSnapshot As(CardSnapshot card, CardType type, CardTargetRule rule, ArmamentSlot? augmentSlot) =>
         card with
         {
             Profile = card.Profile with
             {
                 Targeting = card.Profile.Targeting with { CardType = type, TargetRule = rule, CarriesAugment = augmentSlot is not null },
             },
-            Payload = card.Payload with { AugmentSlotCategory = augmentSlot },
+            Payload = card.Payload with { AugmentSlot = augmentSlot },
         };
 }

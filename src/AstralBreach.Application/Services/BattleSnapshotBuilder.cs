@@ -156,7 +156,7 @@ internal sealed class BattleSnapshotBuilder
     private CardSnapshot BuildCard(CardInstance c)
     {
         UnitDefinition? deployUnit = c.Definition.Play.DeployUnitDefId is { } unitId ? _unitCatalog[unitId] : null;
-        string? augmentSlotCategory = c.Definition.Play.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].Attachment.SlotCategory : null;
+        ArmamentSlot? augmentSlot = c.Definition.Play.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].Attachment.Slot : null;
 
         return new CardSnapshot(
             InstanceId: c.Id,
@@ -177,7 +177,7 @@ internal sealed class BattleSnapshotBuilder
                 DeployUnitDefId: c.Definition.Play.DeployUnitDefId,
                 IsLegendaryHero: deployUnit is not null && deployUnit.Profile.IsLegendaryHero,
                 IsReforming: deployUnit is not null && deployUnit.Reforming,
-                AugmentSlotCategory: augmentSlotCategory,
+                AugmentSlot: augmentSlot,
                 StarsGranted: c.Definition.Play.StarsGranted),
             Loadout: new CardLoadoutSnapshot(
                 UpgradeLevel: c.UpgradeLevel,

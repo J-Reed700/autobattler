@@ -25,7 +25,7 @@ internal sealed record MetaProfileParts(
 
     /// <summary>The content the profiles are restored against: the commander, a crown and an aura.</summary>
     public static TestContent Content => new(
-        new CommanderDefinition(Commander, new UnitDefId("unit_cmd_vanguard"), "Kael", "Breach Captain", "vanguard", "Test commander.", new StartingKit(new RelicDefId("relic_starter"), [])))
+        new CommanderDefinition(Commander, 0, new UnitDefId("unit_cmd_vanguard"), "Kael", "vanguard", new CommanderBlurb("Breach Captain", "Test commander."), new StartingKit(new RelicDefId("relic_starter"), [])))
     {
         Cosmetics = new[] { CosmeticOf(Crown, CosmeticSlot.Crown), CosmeticOf(Aura, CosmeticSlot.Aura) }.ToDictionary(static cosmetic => cosmetic.Id)
     };

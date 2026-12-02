@@ -24,7 +24,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Settings.Seed, actual.Settings.Seed);
         Assert.Equal(expected.Commander.Definition.Id, actual.Commander.Definition.Id);
         Assert.Equal(expected.Commander.Definition.Name, actual.Commander.Definition.Name);
-        Assert.Equal(expected.Commander.Definition.Title, actual.Commander.Definition.Title);
+        Assert.Equal(expected.Commander.Definition.Blurb.Title, actual.Commander.Definition.Blurb.Title);
         Assert.Equal(expected.Commander.Definition.FactionTag, actual.Commander.Definition.FactionTag);
         Assert.Equal(expected.Settings.Mode, actual.Settings.Mode);
         Assert.Equal(expected.Commander.CurrentHp, actual.Commander.CurrentHp);

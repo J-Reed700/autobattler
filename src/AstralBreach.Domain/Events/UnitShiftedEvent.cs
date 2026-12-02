@@ -7,7 +7,4 @@ public readonly record struct UnitShiftedEvent(
     UnitId UnitId,
     HexCoord From,
     HexCoord To,
-    bool WasForced) : IDomainEvent
-{
-    public string EventKind => "UnitShifted";
-}
+    bool WasForced) : IDomainEvent;

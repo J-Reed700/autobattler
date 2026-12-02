@@ -38,11 +38,11 @@ public sealed class RunStartingStashTests
         var commanderUnitId = new UnitDefId("unit_cmd_test");
         var commander = new CommanderDefinition(
             new CommanderDefId("cmd_test"),
+            0,
             commanderUnitId,
             "Kael",
-            "Breach Captain",
             "vanguard",
-            "Test commander.",
+            new CommanderBlurb("Breach Captain", "Test commander."),
             new StartingKit(new RelicDefId("relic_starter"), [new CardDefId("card_unit_trooper")]));
         var commanderUnit = new UnitDefinition(
             commanderUnitId,

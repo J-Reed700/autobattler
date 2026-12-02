@@ -15,7 +15,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
 {
     private readonly IBattleCombatContext _battle;
     private readonly IEffectExecutor _effects;
-    private readonly TriggerDefinition _definition;
+    private readonly TriggerReaction _reaction;
     private readonly UnitId? _ownerUnitId;
     private readonly Faction _ownerFaction;
     private readonly bool _isOwnerDeathTrigger;
@@ -24,19 +24,21 @@ public sealed class DomainTriggerListener : IDomainEventListener
     public DomainTriggerListener(
         IBattleCombatContext battle,
         IEffectExecutor effects,
-        TriggerDefinition definition,
+        TriggerReaction reaction,
         UnitId? ownerUnitId,
         Faction ownerFaction)
     {
         _battle = battle ?? throw new ArgumentNullException(nameof(battle));
         _effects = effects ?? throw new ArgumentNullException(nameof(effects));
-        _definition = definition ?? throw new ArgumentNullException(nameof(definition));
+        _reaction = reaction ?? throw new ArgumentNullException(nameof(reaction));
         _ownerUnitId = ownerUnitId;
         _ownerFaction = ownerFaction;
-        _isOwnerDeathTrigger = _ownerUnitId.HasValue && _definition.Reaction.AnswersOwnerDeath;
+        _isOwnerDeathTrigger = _ownerUnitId.HasValue
+            && _reaction.Scope == TriggerScope.Owner
+            && _reaction.Event == DomainEventKinds.For<UnitDiedEvent>();
     }
 
-    public TriggerPriority Priority => _definition.Reaction.Priority;
+    public TriggerPriority Priority => _reaction.Priority;
 
     public bool IsActive
     {
@@ -59,12 +61,12 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
     public void OnEvent(IDomainEvent domainEvent)
     {
-        if (!string.Equals(domainEvent.EventKind, _definition.Reaction.EventKind, StringComparison.OrdinalIgnoreCase))
+        if (domainEvent.GetType() != _reaction.Event.EventType)
         {
             return;
         }
 
-        if (!MatchesFilter(domainEvent))
+        if (!MatchesScope(domainEvent))
         {
             return;
         }
@@ -87,64 +89,33 @@ public sealed class DomainTriggerListener : IDomainEventListener
             Battle: _battle,
             SourceUnit: source,
             SourceFaction: _ownerFaction,
-            PrimaryTarget: ResolveEventTarget(domainEvent),
+            PrimaryTarget: TargetOf(domainEvent),
             TargetHex: sourceHex,
             SourceHex: sourceHex,
             XValue: 0);
 
-        _effects.Execute(_definition.Reaction.Effects, context);
+        _effects.Execute(_reaction.Effects, context);
     }
 
-    private bool MatchesFilter(IDomainEvent domainEvent)
+    private bool MatchesScope(IDomainEvent domainEvent)
     {
-        if (domainEvent is PulseStartedEvent or PolarityShiftedEvent)
+        switch (_reaction.Scope)
         {
-            return true;
+            case TriggerScope.Any:
+                return true;
+            case TriggerScope.Owner:
+                return _ownerUnitId.HasValue && DomainEventKinds.ActorOf(_reaction.Event, domainEvent) == _ownerUnitId.Value;
+            case TriggerScope.Allied:
+                Unit? actor = _battle.GetUnit(DomainEventKinds.ActorOf(_reaction.Event, domainEvent));
+                return actor is not null && actor.Faction == _ownerFaction;
+            default:
+                throw new InvalidOperationException($"The trigger's scope {_reaction.Scope} is not one the listener knows.");
         }
-
-        UnitId? actorId = ExtractActorId(domainEvent);
-        if (_definition.Reaction.OwnerOnly)
-        {
-            return _ownerUnitId.HasValue && actorId.HasValue && actorId.Value == _ownerUnitId.Value;
-        }
-
-        if (_definition.Reaction.AlliedOnly && actorId.HasValue)
-        {
-            Unit? actor = _battle.GetUnit(actorId.Value);
-            return actor is not null && actor.Faction == _ownerFaction;
-        }
-
-        return true;
     }
 
-    private static UnitId? ExtractActorId(IDomainEvent domainEvent) => domainEvent switch
+    private Unit? TargetOf(IDomainEvent domainEvent)
     {
-        AbilityCastEvent e => e.CasterId,
-        ShieldGainedEvent e => e.TargetId,
-        UnitDiedEvent e => e.UnitId,
-        AttackExecutedEvent e => e.AttackerId,
-        UnitDeployedEvent e => e.UnitId,
-        DamageDealtEvent e => e.TargetId,
-        UnitShiftedEvent e => e.UnitId,
-        UnitPromotedEvent e => e.UnitId,
-        AugmentAttachedEvent e => e.TargetUnitId,
-        _ => null
-    };
-
-    private Unit? ResolveEventTarget(IDomainEvent domainEvent)
-    {
-        UnitId? targetId = domainEvent switch
-        {
-            AbilityCastEvent e => e.PrimaryTargetId,
-            AttackExecutedEvent e => e.TargetId,
-            DamageDealtEvent e => e.TargetId,
-            ShieldGainedEvent e => e.TargetId,
-            UnitShiftedEvent e => e.UnitId,
-            UnitPromotedEvent e => e.UnitId,
-            AugmentAttachedEvent e => e.TargetUnitId,
-            _ => null
-        };
-
+        UnitId? targetId = DomainEventKinds.TargetOf(_reaction.Event, domainEvent);
         return targetId.HasValue ? _battle.GetUnit(targetId.Value) : null;
     }
 }

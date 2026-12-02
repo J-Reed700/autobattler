@@ -8,34 +8,19 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 internal static class CommanderRoster
 {
     /// <summary>
-    /// The catalog's commanders as the title lists them: Vaelis, Kaelen, Vexia, Solarius, Selene and Varek, then any
-    /// other by name.
+    /// The catalog's commanders as the title lists them: by the roster order their content gives, which is unique.
     /// </summary>
     public static IReadOnlyList<CommanderDefinition> Order(IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        return [.. catalog.Commanders.Values.OrderBy(Rank).ThenBy(static commander => commander.Name, StringComparer.Ordinal)];
+        return [.. catalog.Commanders.Values.OrderBy(static commander => commander.RosterOrder)];
     }
 
     /// <summary>
     /// The commander the title keeps selected once it offers <paramref name="catalog"/>'s commanders:
-    /// <paramref name="selected"/> while the catalog has them, else the first the title lists (or still
-    /// <paramref name="selected"/> when the catalog has none).
+    /// <paramref name="selected"/> while the catalog has them, else the first the title lists. Content validation
+    /// guarantees the catalog has at least one.
     /// </summary>
-    public static CommanderDefId KeptSelection(CommanderDefId selected, IContentCatalog catalog)
-    {
-        IReadOnlyList<CommanderDefinition> commanders = Order(catalog);
-        return commanders.Count > 0 && !catalog.Commanders.ContainsKey(selected) ? commanders[0].Id : selected;
-    }
-
-    private static int Rank(CommanderDefinition commander) => commander.Id.Value switch
-    {
-        "vaelis" => 0,
-        "kaelen" => 1,
-        "vexia" => 2,
-        "solarius" => 3,
-        "selene" => 4,
-        "varek" => 5,
-        _ => 6,
-    };
+    public static CommanderDefId KeptSelection(CommanderDefId? selected, IContentCatalog catalog) =>
+        selected is { } kept && catalog.Commanders.ContainsKey(kept) ? kept : Order(catalog)[0].Id;
 }

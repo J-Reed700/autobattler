@@ -27,4 +27,10 @@ public sealed class CommanderRosterTests
     {
         Assert.Equal(new CommanderDefId("vaelis"), CommanderRoster.KeptSelection(new CommanderDefId("nobody"), _catalog));
     }
+
+    [Fact]
+    public void NoSelectionYetStartsOnTheFirstCommander()
+    {
+        Assert.Equal(new CommanderDefId("vaelis"), CommanderRoster.KeptSelection(null, _catalog));
+    }
 }

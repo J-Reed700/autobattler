@@ -87,4 +87,17 @@ public sealed class CatalogFaultTests
 
         Assert.Contains($"'{MissingAugmentId}'", fault.Message, StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void ATier2UnlockTheCatalogLacksForTheUnitsArchetypeIsAFaultWhenTheUnitIsPromoted()
+    {
+        UnitDefId allyId = new("unit_net_ally");
+        BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Ally").Build()).Build();
+        Unit? unit = battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
+        Assert.NotNull(unit);
+
+        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.PromoteUnit(unit.Id));
+
+        Assert.Contains("tier 2 unlock", fault.Message, StringComparison.Ordinal);
+    }
 }

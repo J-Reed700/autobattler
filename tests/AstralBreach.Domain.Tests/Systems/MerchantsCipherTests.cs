@@ -89,11 +89,11 @@ public sealed class MerchantsCipherTests
         IReadOnlyList<CardDefinition> cardPool = CardPool();
         var commander = new CommanderDefinition(
             new CommanderDefId("cmd_test"),
+            0,
             CommanderUnitId,
             "Vaelis",
-            "Commander",
             "aegis",
-            "Desc",
+            new CommanderBlurb("Commander", "Desc"),
             new StartingKit(StarterRelic.Id, cardPool.Take(5).Select(c => c.Id).ToList()));
         var map = new ActMap(
             1,

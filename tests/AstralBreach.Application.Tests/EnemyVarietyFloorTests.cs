@@ -102,7 +102,7 @@ public sealed class EnemyVarietyFloorTests
     /// <summary>Every unit a unit ability or trigger summons.</summary>
     private static IEnumerable<UnitDefId> SummonedUnits(JsonContentCatalog catalog) =>
         catalog.Units.Values.Where(unit => unit.Kit.ActiveAbility is not null).SelectMany(unit => unit.Kit.ActiveAbility!.Effects)
-            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Reaction.Effects))
+            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Reaction?.Effects ?? []))
             .SelectMany(step => step.Flatten())
             .OfType<SummonStep>()
             .Select(step => step.Unit);

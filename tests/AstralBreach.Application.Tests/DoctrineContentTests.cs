@@ -45,7 +45,7 @@ public sealed class DoctrineContentTests
             catalog.Doctrines.Keys.Select(id => id.Value).Order(StringComparer.Ordinal),
             withDoctrine.Select(encounter => encounter.DoctrineId!.Value.Value).Distinct().Order(StringComparer.Ordinal));
         Assert.All(withDoctrine, encounter => Assert.Single(encounter.Spawns, spawn => spawn.IsDoctrineBearer));
-        Assert.All(catalog.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers), trigger => Assert.Equal(TriggerPriority.Doctrine, trigger.Reaction.Priority));
+        Assert.All(catalog.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers), trigger => Assert.Equal(TriggerPriority.Doctrine, trigger.Reaction?.Priority));
     }
 
     [Theory]

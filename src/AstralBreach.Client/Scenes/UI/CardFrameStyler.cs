@@ -85,7 +85,7 @@ internal static class CardFrameStyler
         Texture2D tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
-            card.Payload.AugmentSlotCategory,
+            CardSlot.Of(card),
             card.Profile.Name,
             card.Profile.Description);
 

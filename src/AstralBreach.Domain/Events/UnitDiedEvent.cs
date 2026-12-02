@@ -7,7 +7,4 @@ public readonly record struct UnitDiedEvent(
     UnitId UnitId,
     UnitId? KillerId,
     Faction Faction,
-    HexCoord LastPosition) : IDomainEvent
-{
-    public string EventKind => "UnitDied";
-}
+    HexCoord LastPosition) : IDomainEvent;

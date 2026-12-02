@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.HandCard;
 
 /// <summary>
 /// The cards the lone card shows: every opening-hand card of the four seeded battles, the cards a payment battle
-/// leaves short of Energy once it has spent it, and four synthesized states no seeded hand reaches.
+/// leaves short of Energy once it has spent it, and three synthesized states no seeded hand reaches.
 /// </summary>
 internal sealed class HandCardKinds
 {
@@ -41,8 +41,8 @@ internal sealed class HandCardKinds
     private static IEnumerable<(string, CardSnapshot)> Labelled(string state, IEnumerable<CardSnapshot> cards) =>
         cards.Select(c => ($"{c.DefId.Value}, {state}", c));
 
-    // No seeded hand holds a fractured card, an order that deploys or an augment with a blank slot, so those four are
-    // the payment hand's cards with one field changed.
+    // No seeded hand holds a fractured card or an order that deploys, so those are the payment hand's cards with one
+    // field changed.
     private static IEnumerable<(string, CardSnapshot)> Synthesized(IReadOnlyList<CardSnapshot> hand)
     {
         CardSnapshot pylon = hand.Single(c => c.DefId.Value == "card_hardlight_pylon");
@@ -51,7 +51,6 @@ internal sealed class HandCardKinds
         yield return ("synthesized: the banner fractured", pylon with { IsFractured = true });
         yield return ("synthesized: the hammer as an order for an empty deploy hex", WithRule(hammer, CardTargetRule.EmptyDeployHex));
         yield return ("synthesized: the glaive as an augment that deploys or promotes", WithRule(glaive, CardTargetRule.DeployOrPromoteHex));
-        yield return ("synthesized: the glaive with a blank slot", glaive with { Payload = glaive.Payload with { AugmentSlotCategory = "  " } });
     }
 
     private static CardSnapshot WithRule(CardSnapshot card, CardTargetRule rule) =>

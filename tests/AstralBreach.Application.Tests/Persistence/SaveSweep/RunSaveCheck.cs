@@ -12,6 +12,8 @@ namespace AstralBreach.Application.Tests.Persistence.SaveSweep;
 /// </summary>
 internal sealed class RunSaveCheck(JsonContentCatalog catalog)
 {
+    private static readonly JsonSerializerOptions SnapshotOptions = new() { Converters = { new EventKindNameConverter() } };
+
     private readonly BattleFactory _battleFactory = new(catalog);
 
     /// <summary>
@@ -33,7 +35,7 @@ internal sealed class RunSaveCheck(JsonContentCatalog catalog)
 
         // Compared as JSON because Assert.Equivalent's reflection walk tripled the sweep's time.
         RunSession restored = resumed.Value!;
-        Assert.Equal(JsonSerializer.Serialize(shown), JsonSerializer.Serialize(restored.GetSnapshot()));
+        Assert.Equal(JsonSerializer.Serialize(shown, SnapshotOptions), JsonSerializer.Serialize(restored.GetSnapshot(), SnapshotOptions));
         Assert.Equal(live.ActiveBattle?.ComputeStateHash(), restored.ActiveBattle?.ComputeStateHash());
         restored.Save();
         Assert.True(string.Equals(written, File.ReadAllText(savePath), StringComparison.Ordinal), "The resumed run saved different bytes.");

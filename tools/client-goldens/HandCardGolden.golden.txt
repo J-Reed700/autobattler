@@ -4890,99 +4890,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   vertical_alignment = 1
   clip_text = true
   text_overrun_behavior = 3
-== checkpoint 37 at frame 38: synthesized: the glaive with a blank slot
-node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
-  position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (98.0000, 158.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  mouse_filter = 2
-  theme_override_constants/separation = 0
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
-  minimum_size = (0.0000, 2.0000)
-  custom_minimum_size = (0.0000, 2.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 0
-  mouse_filter = 2
-  color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
-  position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (98.0000, 156.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (80.0000, 143.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 5
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
-  position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
-  minimum_size = (80.0000, 28.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 4
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
-  position = (32.0000, 0.0000)
-  size = (52.0000, 28.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  mouse_filter = 2
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (88.0000, 7.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7347, 0.6495, 0.5056, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "AUGMENT"
-  horizontal_alignment = 2
-  vertical_alignment = 1
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
-  position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
-  texture_filter = 1
-  material = ShaderMaterial#afd3785a418e6b29
-  custom_minimum_size = (0.0000, 56.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  texture = ImageTexture#4252ea7c6c634075
-  expand_mode = 1
-  stretch_mode = 6
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
-  position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
-  minimum_size = (1.0000, 13.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 9
-  text = "TARGET ALLY"
-  vertical_alignment = 1
-  clip_text = true
-  text_overrun_behavior = 3
-== checkpoint 38 at frame 39: the last card set again
+== checkpoint 37 at frame 38: the last card set again
 event CardHoverChanged(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0, true)
-== checkpoint 39 at frame 40: hovered
-resource StyleBoxFlat#15cf6d7c183a0c41
+== checkpoint 38 at frame 39: hovered
+resource StyleBoxFlat#afd5a445b7580de6
   content_margin_left = 1.0000
   content_margin_top = 1.0000
   content_margin_right = 1.0000
@@ -4992,7 +4903,7 @@ resource StyleBoxFlat#15cf6d7c183a0c41
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
-  border_color = rgba(0.8470, 0.7440, 0.5722, 1.0000)
+  border_color = rgba(0.9348, 0.6270, 0.5430, 1.0000)
   corner_radius_top_left = 4
   corner_radius_top_right = 4
   corner_radius_bottom_right = 4
@@ -5001,12 +4912,12 @@ resource StyleBoxFlat#15cf6d7c183a0c41
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
   shadow_size = 12
   shadow_offset = (0.0000, 3.0000)
-resource ShaderMaterial#0cc23c589bfc543b
+resource ShaderMaterial#6f097fcd406cc2ea
   shader = Shader#8672e177c4429863
   render_priority = 0
   next_pass = null
   shader_parameter/fade_color: Color = Color rgba(0.0980, 0.1140, 0.1480, 0.9700)
-  shader_parameter/accent_color: Color = Color rgba(0.8050, 0.6400, 0.3650, 1.0000)
+  shader_parameter/accent_color: Color = Color rgba(0.9400, 0.4600, 0.3200, 1.0000)
   shader_parameter/desaturate: Float = Float 0.0000
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
@@ -5020,25 +4931,25 @@ node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   offset_right = 536.0000
   offset_bottom = 221.0000
   pivot_offset = (76.0000, 106.0000)
-  theme_override_styles/panel = StyleBoxFlat#15cf6d7c183a0c41
+  theme_override_styles/panel = StyleBoxFlat#afd5a445b7580de6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
   size = (132.0000, 56.0000)
   minimum_size = (0.0000, 56.0000)
   texture_filter = 1
-  material = ShaderMaterial#0cc23c589bfc543b
+  material = ShaderMaterial#6f097fcd406cc2ea
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4252ea7c6c634075
   expand_mode = 1
   stretch_mode = 6
-== checkpoint 40 at frame 41: right-clicked: pressed
--- checkpoint 41 at frame 42: #e1d65a5a579c48b1 over 25 blocks
+== checkpoint 39 at frame 40: right-clicked: pressed
+-- checkpoint 40 at frame 41: #4cb5c8a66f858697 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
-== checkpoint 42 at frame 43: clicked: pressed
--- checkpoint 43 at frame 44: #e1d65a5a579c48b1 over 25 blocks
-== checkpoint 44 at frame 45: selected by its owner while hovered
+== checkpoint 41 at frame 42: clicked: pressed
+-- checkpoint 42 at frame 43: #4cb5c8a66f858697 over 25 blocks
+== checkpoint 43 at frame 44: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
   content_margin_top = 1.0000
@@ -5070,14 +4981,14 @@ node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   offset_bottom = 221.0000
   pivot_offset = (76.0000, 106.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
-== checkpoint 45 at frame 46: selected again, unchanged
-== checkpoint 46 at frame 47: hover cleared by its owner
-== checkpoint 47 at frame 48: hover cleared again, unchanged
-== checkpoint 48 at frame 49: hover set by its owner
+== checkpoint 44 at frame 45: selected again, unchanged
+== checkpoint 45 at frame 46: hover cleared by its owner
+== checkpoint 46 at frame 47: hover cleared again, unchanged
+== checkpoint 47 at frame 48: hover set by its owner
 event CardHoverChanged(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0, false)
 event unhandled input: motion to (610.0000, 606.0000)
-== checkpoint 49 at frame 50: the pointer left a selected card
-== checkpoint 50 at frame 51: deselected by its owner
+== checkpoint 48 at frame 49: the pointer left a selected card
+== checkpoint 49 at frame 50: deselected by its owner
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -5095,14 +5006,14 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   size = (132.0000, 56.0000)
   minimum_size = (0.0000, 56.0000)
   texture_filter = 1
-  material = ShaderMaterial#afd3785a418e6b29
+  material = ShaderMaterial#d6d449209aa2e8a4
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4252ea7c6c634075
   expand_mode = 1
   stretch_mode = 6
-== checkpoint 51 at frame 52: set again as selected
+== checkpoint 50 at frame 51: set again as selected
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
   size = (152.0000, 212.0000)
@@ -5120,7 +5031,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   size = (132.0000, 56.0000)
   minimum_size = (0.0000, 56.0000)
   texture_filter = 1
-  material = ShaderMaterial#0cc23c589bfc543b
+  material = ShaderMaterial#6f097fcd406cc2ea
   custom_minimum_size = (0.0000, 56.0000)
   layout_mode = 2
   mouse_filter = 2

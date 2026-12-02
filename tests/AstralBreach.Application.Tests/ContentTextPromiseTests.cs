@@ -53,7 +53,7 @@ public sealed class ContentTextPromiseTests
     [Fact]
     public void CommandGuidonShieldsTheAlliesBesideIt()
     {
-        TargetedStep step = Assert.Single(_content.GetAugment(new AugmentDefId("innate_banner_tactician")).Reaction.Effects.OfType<TargetedStep>());
+        TargetedStep step = Assert.Single(_content.GetAugment(new AugmentDefId("innate_banner_tactician")).Reaction!.Effects.OfType<TargetedStep>());
 
         Assert.Equal(TargetSide.Allies, Assert.IsType<AdjacentSelector>(step.Targets).Side);
         Assert.Contains(new GrantShieldAction(new FlatAmount(10)), step.Actions);
@@ -159,7 +159,7 @@ public sealed class ContentTextPromiseTests
     public void ApexSurgeStatesTheShieldAndManaItGrants()
     {
         TriggerDefinition surge = _content.GetAugment(new AugmentDefId("tier3_apex_surge"));
-        List<TargetedStep> steps = [.. surge.Reaction.Effects.OfType<TargetedStep>()];
+        List<TargetedStep> steps = [.. surge.Reaction!.Effects.OfType<TargetedStep>()];
         int shield = Assert.IsType<FluxScaledAmount>(Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantShieldAction>()).Amount).Base;
         int mana = Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantManaAction>()).Mana;
 
@@ -256,7 +256,7 @@ public sealed class ContentTextPromiseTests
             return card.Play.OrderEffects ?? throw new InvalidOperationException($"{owner} is not an order card.");
         }
 
-        return _content.Augments.TryGetValue(new AugmentDefId(owner), out TriggerDefinition? trigger) ? trigger.Reaction.Effects : Ability(owner);
+        return _content.Augments.TryGetValue(new AugmentDefId(owner), out TriggerDefinition? trigger) ? trigger.Reaction?.Effects ?? [] : Ability(owner);
     }
 
     /// <summary>The text of the card, augment or ability named <paramref name="owner"/>.</summary>

@@ -174,13 +174,13 @@ public sealed class ContentDamageTests
         "UnknownField at " + HookAt + ": 'OrderEffects'", "MissingEffectField at " + HookAt)]
     // A step the loader could not read loads none of its list, yet the file gives the augment effects, which need an
     // event kind to fire
-    [InlineData("augments.json vaelis_pulse_aegis set /effects/0/kind \"yank\" | augments.json vaelis_pulse_aegis set /eventKind \"\"",
+    [InlineData("augments.json vaelis_pulse_aegis set /effects/0/kind \"yank\" | augments.json vaelis_pulse_aegis remove /eventKind",
         "UnknownEffectKind at augments.json: Augments[vaelis_pulse_aegis].Effects[0].Kind: 'yank'",
         "MissingEventKind at augments.json: Augments[vaelis_pulse_aegis].EventKind")]
-    // A stat-only augment needs no event kind, and effects that are not a list give no step, so null effects on one
-    // are only the loader's problem
+    // A stat-only augment needs no event kind, but effects it states need one, whether or not they can be read
     [InlineData("augments.json aug_arm_gilded_plate set /effects null",
-        "WrongEffectFieldType at augments.json: Augments[aug_arm_gilded_plate].Effects: 'null'")]
+        "WrongEffectFieldType at augments.json: Augments[aug_arm_gilded_plate].Effects: 'null'",
+        "MissingEventKind at augments.json: Augments[aug_arm_gilded_plate].EventKind")]
     // F01 an unknown innate trigger (D12), F02 a blank one, and F03 the list as null: the loader resolves these
     [InlineData(Pylon + " set /innateTriggerIds/0 \"no_such_trigger\"", "DanglingReference at " + PylonAt + ".InnateTriggerIds[0]: 'no_such_trigger'")]
     [InlineData(Pylon + " set /innateTriggerIds/0 \"\"", "MissingReference at " + PylonAt + ".InnateTriggerIds[0]")]
@@ -240,7 +240,37 @@ public sealed class ContentDamageTests
     [InlineData(Monolith + " set /choices []", "TooFewEntries at " + MonolithAt + ".Choices" + NoneOfOne)]
     [InlineData(Monolith + " remove /choices", "MissingField at " + MonolithAt + ".Choices")]
     // F36 an augment's event kind left out, which loaded as empty: reported once, by the load, not again as unknown
-    [InlineData("augments.json vaelis_pulse_aegis remove /eventKind", "MissingField at augments.json: Augments[vaelis_pulse_aegis].EventKind")]
+    // and not again at each innate trigger or relic that carries the augment
+    [InlineData("augments.json vaelis_pulse_aegis remove /eventKind", "MissingEventKind at augments.json: Augments[vaelis_pulse_aegis].EventKind")]
+    [InlineData("augments.json vaelis_pulse_aegis set /eventKind \"UnitExploded\"", "UnknownEventKind at augments.json: Augments[vaelis_pulse_aegis].EventKind: 'UnitExploded'")]
+    // an event stated with no effects to run, and a slot every augment must state
+    [InlineData("augments.json vaelis_pulse_aegis set /effects []", "TooFewEntries at augments.json: Augments[vaelis_pulse_aegis].Effects" + NoneOfOne)]
+    [InlineData("augments.json vaelis_pulse_aegis remove /slotCategory", "MissingField at augments.json: Augments[vaelis_pulse_aegis].SlotCategory")]
+    [InlineData("augments.json vaelis_pulse_aegis remove /scope", "MissingField at augments.json: Augments[vaelis_pulse_aegis].Scope")]
+    // a scope needs a unit the event is about
+    [InlineData("augments.json vaelis_pulse_aegis set /scope \"Owner\"", "ScopeWithoutActor at augments.json: Augments[vaelis_pulse_aegis].Scope: 'Owner'")]
+    [InlineData("augments.json vaelis_pulse_aegis set /scope \"Allied\"", "ScopeWithoutActor at augments.json: Augments[vaelis_pulse_aegis].Scope: 'Allied'")]
+    // a relic carries an augment that answers an event, not one that only grants stats
+    [InlineData("relics.json vanguard_core set /triggerId \"aug_arm_gilded_plate\"", "MissingEventKind at relics.json: Relics[vanguard_core].TriggerId: 'aug_arm_gilded_plate'")]
+    // a tier unlock: each part is stated, and a defect is reported once
+    [InlineData("augments.json tier2_swarm_brood remove /unlocks/archetype", "MissingField at augments.json: Augments[tier2_swarm_brood].Unlocks.Archetype")]
+    [InlineData("augments.json tier2_swarm_brood remove /unlocks/tier", "MissingField at augments.json: Augments[tier2_swarm_brood].Unlocks.Tier")]
+    [InlineData("augments.json tier3_apex_surge remove /unlocks/tier", "MissingField at augments.json: Augments[tier3_apex_surge].Unlocks.Tier")]
+    [InlineData("augments.json tier2_swarm_brood set /unlocks/tier 4", "ValueOutOfRange at augments.json: Augments[tier2_swarm_brood].Unlocks.Tier: '4'")]
+    [InlineData("augments.json tier3_apex_surge set /unlocks/archetype \"Swarm\"", "UnknownField at augments.json: Augments[tier3_apex_surge].Unlocks.Archetype: 'archetype'")]
+    [InlineData("augments.json tier3_apex_surge set /unlocks/archetype \"Swarm\" | augments.json tier2_vanguard_cleave remove /unlocks",
+        "UnknownField at augments.json: Augments[tier3_apex_surge].Unlocks.Archetype: 'archetype'",
+        "MissingTierUnlock at augments.json: Augments: 'Vanguard'")]
+    [InlineData("augments.json tier3_apex_surge remove /unlocks", "MissingTierUnlock at augments.json: Augments: 'apex'")]
+    [InlineData("augments.json tier2_bulwark_bastion set /unlocks/archetype \"Vanguard\"",
+        "DuplicateTierUnlock at augments.json: Augments[tier2_bulwark_bastion].Unlocks.Archetype: 'Vanguard'",
+        "DuplicateTierUnlock at augments.json: Augments[tier2_vanguard_cleave].Unlocks.Archetype: 'Vanguard'",
+        "MissingTierUnlock at augments.json: Augments: 'Bulwark'")]
+    // a roster place is stated, and shared by none
+    [InlineData("commanders.json kaelen set /rosterOrder 0",
+        "DuplicateRosterOrder at commanders.json: Commanders[kaelen].RosterOrder: '0'",
+        "DuplicateRosterOrder at commanders.json: Commanders[vaelis].RosterOrder: '0'")]
+    [InlineData("commanders.json kaelen remove /rosterOrder", "MissingField at commanders.json: Commanders[kaelen].RosterOrder")]
     public void EachDefectIsReportedAtItsFileOwnerAndField(string edits, params string[] expected)
     {
         ContentValidationReport report = ContentEdits.ValidateEdited(edits);

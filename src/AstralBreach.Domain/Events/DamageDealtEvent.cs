@@ -7,7 +7,4 @@ public readonly record struct DamageDealtEvent(
     UnitId? SourceId,
     UnitId TargetId,
     HexCoord TargetPosition,
-    LandedDamage Damage) : IDomainEvent
-{
-    public string EventKind => "DamageDealt";
-}
+    LandedDamage Damage) : IDomainEvent;

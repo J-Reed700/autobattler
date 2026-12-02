@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
@@ -26,7 +27,7 @@ public sealed class ArmamentCardMapperTests
     {
         ArmamentCardModel card = Map("aug_arm_gilded_plate");
 
-        Assert.Equal(AstralPalette.ForArmamentCategory("Armor"), card.Accent);
+        Assert.Equal(AstralPalette.ForArmamentSlot(ArmamentSlot.Armor), card.Accent);
         Assert.Equal(card.Accent, card.Slot.Accent);
     }
 

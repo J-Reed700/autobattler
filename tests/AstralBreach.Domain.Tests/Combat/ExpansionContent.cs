@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
@@ -71,35 +72,28 @@ internal static class ExpansionContent
             "Veteran Bastion",
             "On PulseStarted, grant 15 Shield to self.",
             new TriggerReaction(
-                "PulseStarted",
+                DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Innate,
-                OwnerOnly: false,
-                AlliedOnly: false,
+                TriggerScope.Any,
                 Effects: [TestSteps.ShieldSelf(15)]),
-            new TriggerAttachment()),
+            new TriggerAttachment(Unlock: new ArchetypeUnlock(MovementArchetype.Bulwark))),
         [Tier3ApexSurgeId] = new TriggerDefinition(
             Tier3ApexSurgeId,
             "Apex Surge",
             "On PulseStarted, grant 25 Mana to self.",
             new TriggerReaction(
-                "PulseStarted",
+                DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Innate,
-                OwnerOnly: false,
-                AlliedOnly: false,
+                TriggerScope.Any,
                 Effects: [TestSteps.ShieldSelf(10)]),
-            new TriggerAttachment()),
+            new TriggerAttachment(Unlock: new ApexUnlock())),
         [ArmamentGildedPlateId] = new TriggerDefinition(
             ArmamentGildedPlateId,
             "Gilded Plate",
             "Heavy forged armor plate.",
-            new TriggerReaction(
-                string.Empty,
-                TriggerPriority.Augment,
-                OwnerOnly: true,
-                AlliedOnly: false,
-                Effects: []),
+            null,
             new TriggerAttachment(
-                SlotCategory: "Armor",
+                Slot: ArmamentSlot.Armor,
                 StatBonuses: new StatModifier { MaxHp = 35, Attack = 6, Armor = 4 },
                 Thorns: 5,
                 Shield: 20))

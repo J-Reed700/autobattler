@@ -39,7 +39,7 @@ public sealed class UnitEffectTests
     public void NoAugmentAttachesToAFallenUnit()
     {
         AugmentDefId plain = new("aug_net_plain");
-        var augment = new TriggerDefinition(plain, "Net Plain", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment());
+        var augment = new TriggerDefinition(plain, "Net Plain", "", null, new TriggerAttachment());
         BattleAggregate battle = new BattleBuilder().WithAugment(plain, augment).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
         battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);

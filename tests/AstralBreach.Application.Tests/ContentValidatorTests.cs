@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Amounts;
@@ -41,9 +42,8 @@ public sealed class ContentValidatorTests
         [
             LoadProblem,
             new(ContentProblemKind.KeyMismatch, "units.json: Units[zz_alias]", aliasedUnitId.Value),
-            new(ContentProblemKind.UnknownEventKind, "augments.json: Augments[zz_broken_trigger].EventKind", "UnitExploded"),
             new(ContentProblemKind.DanglingReference, "augments.json: Augments[zz_broken_trigger].Effects[0].Unit", "zz_missing_unit"),
-            new(ContentProblemKind.MissingEventKind, "augments.json: Augments[zz_silent_trigger].EventKind", string.Empty),
+            new(ContentProblemKind.ScopeWithoutActor, "augments.json: Augments[zz_unscopable_trigger].Scope", nameof(TriggerScope.Owner)),
             new(ContentProblemKind.UnsupportedEffectKind, "cards.json: Cards[zz_broken_order].OrderEffects[1]", nameof(UnsupportedStep)),
             new(ContentProblemKind.UnsupportedEffectKind, "cards.json: Cards[zz_broken_order].OrderEffects[2].Actions[0]", nameof(UnsupportedAction)),
             new(ContentProblemKind.MissingEffectField, "cards.json: Cards[zz_effectless_order].OrderEffects", string.Empty),
@@ -258,9 +258,9 @@ public sealed class ContentValidatorTests
         aliasedUnitId = someUnit.Id;
 
         catalog.PutUnderKey(new UnitDefId("zz_alias"), someUnit);
-        catalog.Put(Trigger("zz_broken_trigger", "UnitExploded",
+        catalog.Put(Trigger("zz_broken_trigger", DomainEventKinds.For<UnitDiedEvent>(), TriggerScope.Any,
             new SummonStep(new UnitDefId("zz_missing_unit"), 1, new HexPoint([HexAnchor.SourceHex], null))));
-        catalog.Put(Trigger("zz_silent_trigger", string.Empty, Strike()));
+        catalog.Put(Trigger("zz_unscopable_trigger", DomainEventKinds.For<PulseStartedEvent>(), TriggerScope.Owner, Strike()));
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         catalog.Put(Order("zz_effectless_order", null));
         catalog.Put(new CardDefinition(
@@ -290,6 +290,7 @@ public sealed class ContentValidatorTests
         catalog.Put(model with
         {
             Id = new CommanderDefId(SmallDeckCommanderId),
+            RosterOrder = catalog.Commanders.Count,
             StartingKit = model.StartingKit with { DeckCardIds = [.. model.StartingKit.DeckCardIds.Take(cardCount)] }
         });
         return catalog;
@@ -301,7 +302,7 @@ public sealed class ContentValidatorTests
     private static CardDefinition Order(string id, IReadOnlyList<EffectStep>? effects) =>
         new(new CardDefId(id), id, string.Empty, FactionTags.Neutral, new CardCost(EnergyCost), new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: effects));
 
-    private static TriggerDefinition Trigger(string id, string eventKind, EffectStep effect) =>
+    private static TriggerDefinition Trigger(string id, DomainEventKind eventKind, TriggerScope scope, EffectStep effect) =>
         new(
             new AugmentDefId(id),
             id,
@@ -309,8 +310,7 @@ public sealed class ContentValidatorTests
             new TriggerReaction(
                 eventKind,
                 TriggerPriority.Augment,
-                OwnerOnly: true,
-                AlliedOnly: false,
+                scope,
                 Effects: [effect]),
             new TriggerAttachment());
 

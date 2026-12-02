@@ -29,7 +29,7 @@ public sealed class RunStartTests : IClassFixture<RealContentFixture>, IDisposab
 
         Assert.Equal(new CommanderDefId(commanderId), snapshot.Commander.Definition.Id);
         Assert.Equal(commander.Name, snapshot.Commander.Definition.Name);
-        Assert.Equal(commander.Title, snapshot.Commander.Definition.Title);
+        Assert.Equal(commander.Blurb.Title, snapshot.Commander.Definition.Blurb.Title);
         Assert.Equal(commander.FactionTag, snapshot.Commander.Definition.FactionTag);
     }
 

@@ -51,21 +51,24 @@ internal static class TriggerSeam
         return content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).Select(trigger => trigger.Id);
     }
 
-    // A passive trigger names no event. Content names events as the battle's events do, in any case.
+    // A passive trigger names no event. Content names events exactly as the battle's events are named.
     private static TriggerEvent EventOf(TriggerDefinition definition)
     {
-        if (definition.Reaction.EventKind.Length == 0)
+        if (definition.Reaction is not { } reaction)
         {
             return TriggerEvent.None;
         }
 
-        return Enum.TryParse(definition.Reaction.EventKind, ignoreCase: true, out TriggerEvent kind) && Enum.IsDefined(kind)
+        return Enum.TryParse(reaction.Event.Name, out TriggerEvent kind) && Enum.IsDefined(kind)
             ? kind
-            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {definition.Reaction.EventKind}, which the harness cannot raise.");
+            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {reaction.Event.Name}, which the harness cannot raise.");
     }
 
-    private static TriggerFilter FilterOf(TriggerDefinition definition) =>
-        definition.Reaction.OwnerOnly ? TriggerFilter.Owner
-        : definition.Reaction.AlliedOnly ? TriggerFilter.Allies
-        : TriggerFilter.Anyone;
+    private static TriggerFilter FilterOf(TriggerDefinition definition) => definition.Reaction?.Scope switch
+    {
+        TriggerScope.Owner => TriggerFilter.Owner,
+        TriggerScope.Allied => TriggerFilter.Allies,
+        TriggerScope.Any or null => TriggerFilter.Anyone,
+        _ => throw new HarnessFaultException($"Trigger {definition.Id} has a scope the harness does not know.")
+    };
 }
