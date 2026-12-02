@@ -44,8 +44,8 @@ public static partial class Designs
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Bone },
             new LimbPlate { Bone = "shin.L", Span = new(0.12f, 0.88f), Radii = new(0.086f, 0.070f),
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Bone },
-            new HookScythe { Hand = "hand.R", Aim = new(-0.33f, 0.90f, 0.16f), Swing = new(-0.96f, 0f, 0.28f),
-                Below = 0.50f, Above = 0.62f, Blade = elite ? new(0.54f, 0.32f) : new(0.46f, 0.28f),
+            new HookScythe { Hand = "hand.R", Aim = new(-0.21f, 0.96f, 0.16f), Swing = new(-0.96f, 0f, 0.28f),
+                Below = 0.54f, Above = 0.77f, Blade = elite ? new(0.56f, 0.38f) : new(0.48f, 0.34f),
                 Glow = MaterialSlot.Energy, Barbed = elite, Blighted = king });
         HarvesterMycelium(u, elite);
         if (elite) HarvesterElite(u);

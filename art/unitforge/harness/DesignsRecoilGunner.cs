@@ -8,9 +8,10 @@ using static Kit;
 /// <summary>
 /// Recoil Gunner (`kinetic_recoil_gunner`): a stocky Kinetic slug-gunner standing wide and symmetrical under a
 /// crimson ear-defender visor helm with a burning orange-white visor bar, bracing a stubby fat gunmetal hand-cannon
-/// with a crimson drum magazine and a vented gunmetal-and-trim muzzle brake glowing orange-red at the hip, anchored
-/// by a hydraulic recoil spike planted behind his trailing heel. The elite adds an armoured drum and barrel shroud, a
-/// fourth baffle, a steel plackart, heavy shoulder pauldrons and crimson gauntlets; the champion flies an
+/// with a crimson drum magazine and a vented gunmetal-and-trim muzzle brake glowing orange-red across his chest/waist
+/// in both bright steel fists (with contrasting dark slate upper arms and gunmetal forearms), anchored by a
+/// hydraulic recoil spike planted behind his trailing heel. The elite adds an armoured drum and barrel shroud, a
+/// fourth baffle, a steel plackart, heavy shoulder pauldrons and gunmetal forearm vambraces; the champion flies an
 /// orange-on-slate Kinetic chevron pennant from a pole mounted over his trailing shoulder and enlarges the muzzle
 /// brake.
 /// </summary>
@@ -43,9 +44,10 @@ public static partial class Designs
     private static void AttachGunnerKit(UnitBuild u, Tier tier, Vector3 aim)
     {
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
+        u.Paint(MaterialSlot.Cloth, "upper_arm.L", "upper_arm.R");
+        u.Paint(MaterialSlot.Gunmetal, ["neck", "head", "forearm.L", "forearm.R",
+            "foot.L", "foot.R", "toe.L", "toe.R"]);
         u.Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")]);
-        u.Paint(MaterialSlot.Gunmetal, ["neck", "head", "foot.L", "foot.R", "toe.L", "toe.R"]);
-        u.Paint(MaterialSlot.Armor, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R");
         u.With(
             GunnerHelm,
             new Breastplate { Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Plate : null },
@@ -62,7 +64,11 @@ public static partial class Designs
                 DrumArmour = elite ? MaterialSlot.Plate : null,
             });
         AttachEarDefenders(u);
-        if (elite) u.With(new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim });
+        if (elite)
+        {
+            u.With(new LimbPlate { Bone = "forearm.L", Span = new(0.10f, 0.90f),
+                Radii = new(0.070f, 0.056f), Plate = MaterialSlot.Gunmetal, Rim = MaterialSlot.Trim });
+        }
         if (champion) u.With(GunnerBanner);
     }
 
@@ -77,10 +83,10 @@ public static partial class Designs
     private static Vector3 AimCannon(UnitBuild u)
     {
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
-        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.22f, -0.32f) + (ScreenPlane.Toward(u) * 0.3f);
-        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.28f, -0.39f) + (ScreenPlane.Toward(u) * 0.34f);
-        Limbs.Reach(u, ".L", rear, ScreenPlane.Mirrored(u, 1f, 0.42f, -0.35f));
-        Limbs.Reach(u, ".R", front, ScreenPlane.Mirrored(u, -1f, 0.42f, -0.35f));
+        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.10f, -0.24f) + (ScreenPlane.Toward(u) * 0.42f);
+        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.28f, -0.29f) + (ScreenPlane.Toward(u) * 0.46f);
+        Limbs.Reach(u, ".L", rear, ScreenPlane.Mirrored(u, 1f, 0.76f, -0.18f));
+        Limbs.Reach(u, ".R", front, ScreenPlane.Mirrored(u, -1f, 0.76f, -0.18f));
         return Vector3.Normalize(front - rear);
     }
 

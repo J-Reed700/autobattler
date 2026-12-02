@@ -76,4 +76,32 @@ public static partial class Faces
         return new FaceSet([new(at, Vector3.UnitZ, near, Small: small, Close: close, Skin: MaterialSlot.Abyss,
             Reach: 0.14f)]);
     }
+
+    /// <summary>
+    /// For <see cref="MantisHead"/>: angled razor-slanted glowing lime predator eye gleams set inside the upper
+    /// cranium corners of the triangular mantis head.
+    /// </summary>
+    public static FaceSet Mantis(Vector3 at, string glow = "#9cff4a", string core = "#e6ffc4")
+    {
+        var ink = Stamp.Palette(('G', core), ('g', glow));
+        Stamp small = Stamp.Mirrored(ink, 1, "g....", ",gG..");
+        Stamp near = Stamp.Mirrored(ink, 1, "gG...", ",gGG.");
+        Stamp close = Stamp.Mirrored(ink, 1, "gG....", ",gGG..", ",,gG..");
+        return new FaceSet([new(at, Vector3.UnitZ, near, Small: small, Close: close,
+            Skin: MaterialSlot.Abyss, Reach: 0.14f)]);
+    }
+
+    /// <summary>
+    /// For the Ossuary Acid Stalker's arachnid mask: menacing glowing lime predator slit eyes parted by a dark
+    /// midline bridge inside a dark <see cref="MaterialSlot.Abyss"/> recess.
+    /// </summary>
+    public static FaceSet Scorpion(Vector3 at, string glow = "#9cff4a", string core = "#e6ffc4")
+    {
+        var ink = Stamp.Palette(('G', core), ('g', glow));
+        Stamp small = Stamp.Mirrored(ink, 0, "GG.");
+        Stamp near = Stamp.Mirrored(ink, 0, "gGG.");
+        Stamp close = Stamp.Mirrored(ink, 1, ",gGGg.", ",GGGG.", ",,,,,,");
+        return new FaceSet([new(at, Vector3.UnitZ, near, Small: small, Close: close,
+            Skin: MaterialSlot.Abyss, Reach: 0.14f)]);
+    }
 }
