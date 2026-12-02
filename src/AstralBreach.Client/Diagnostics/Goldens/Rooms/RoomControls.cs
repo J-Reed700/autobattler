@@ -3,9 +3,9 @@ using Godot;
 namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 
 /// <summary>
-/// Finds the controls a room golden points at the way a player does, by what they show: a button by its label, a
-/// scroll area by its place among the visible ones. Only what the player can see counts, so a control on a hidden tab
-/// page is never found.
+/// Finds the controls a room golden points at the way a player does, by what they show: a button or a label by its
+/// text, a scroll area by its place among the visible ones. Only what the player can see counts, so a control on a
+/// hidden tab page is never found.
 /// </summary>
 internal static class RoomControls
 {
@@ -38,6 +38,12 @@ internal static class RoomControls
             ? buttons[index]
             : throw new InvalidOperationException($"Only {buttons.Count} visible buttons start with '{prefix}', not {index + 1}.");
     }
+
+    /// <summary>The first visible label under <paramref name="root"/> reading <paramref name="text"/>, in tree order.</summary>
+    /// <exception cref="InvalidOperationException">No such label shows.</exception>
+    public static Label Label(Node root, string text) =>
+        Visible<Label>(root).FirstOrDefault(label => label.Text == text)
+        ?? throw new InvalidOperationException($"No visible label reads '{text}'.");
 
     /// <summary>The <paramref name="index"/>th visible scroll area under <paramref name="root"/>, in tree order.</summary>
     /// <exception cref="InvalidOperationException">Fewer scroll areas show.</exception>

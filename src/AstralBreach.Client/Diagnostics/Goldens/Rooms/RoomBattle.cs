@@ -9,7 +9,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 /// Wins the golden run's battle through the battle session's commands, as the smoke test's driver does through the
 /// battle screen: each Command Phase plays every card it can, best first, on the first target the battle accepts, then
 /// runs the clash pulse to its end. The won battle is completed as GameApp completes it; <see cref="Win"/> then leaves
-/// its reward unclaimed, and <see cref="Fight"/> leaves the reward open for the golden to claim from.
+/// its reward unclaimed, and <see cref="Fight"/> leaves the run where the win took it: the reward open for the golden
+/// to claim from, or after an act's boss, the act's transition.
 /// </summary>
 internal static class RoomBattle
 {
@@ -30,7 +31,9 @@ internal static class RoomBattle
         RoomRequire.Succeeded(run.FinishReward(), "leaving the battle's reward");
     }
 
-    /// <summary>Wins the run's battle and completes it, which opens its reward.</summary>
+    /// <summary>
+    /// Wins the run's battle and completes it, which opens its reward, or after an act's boss, the act's transition.
+    /// </summary>
     /// <exception cref="InvalidOperationException">The run has no battle, or the battle was lost or would not end.</exception>
     public static void Fight(RunSession run, MetaProgression meta)
     {

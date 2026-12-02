@@ -12,7 +12,6 @@ internal static class LostExpedition
 {
     // An idle commander falls within a few pulses; this many means the battle stopped ending.
     private const int MaxPulses = 60;
-    private const int MaxNodes = 8;
 
     /// <summary>Loses the run's next battle and records the defeat as finished at <paramref name="finishedAt"/>.</summary>
     /// <exception cref="InvalidOperationException">The run met no battle, or its battle didn't end in defeat.</exception>
@@ -20,7 +19,7 @@ internal static class LostExpedition
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(meta);
-        BattleSession battle = EnterBattle(run, meta);
+        BattleSession battle = RoomPassage.ToNextBattle(run, meta);
         for (int pulse = 0; battle.GetSnapshot().Flow.Outcome == BattleOutcome.InProgress; pulse++)
         {
             if (pulse == MaxPulses)
@@ -39,23 +38,5 @@ internal static class LostExpedition
 
         RoomRequire.Succeeded(BattleCompleter.CompleteActiveBattle(run, meta), "completing the lost battle");
         meta.RecordFinishedRun(run, finishedAt);
-    }
-
-    // Walks on towards a skirmish, passing the rooms on the way, until a node opens a battle.
-    private static BattleSession EnterBattle(RunSession run, MetaProgression meta)
-    {
-        for (int nodes = 0; nodes < MaxNodes; nodes++)
-        {
-            MapNodeId next = RoomRoute.Next(run.GetSnapshot().Map, MapNodeType.Skirmish);
-            RoomRequire.Succeeded(run.SelectMapNode(next), $"selecting map node {next}");
-            if (run.ActiveBattle is { } battle)
-            {
-                return battle;
-            }
-
-            RoomPassage.Through(run, meta);
-        }
-
-        throw new InvalidOperationException($"The run met no battle in {MaxNodes} nodes.");
     }
 }

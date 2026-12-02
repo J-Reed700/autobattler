@@ -4,22 +4,16 @@
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
-Complexity | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildOutcomeTokens(2) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 35
-Complexity | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.ApplySummary(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 25
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 39
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1104
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 956
-FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 513
-FileLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | (file) | 406
 FileLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | (file) | 757
 FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 539
 FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 794
-FileLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | (file) | 456
-FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 723
 FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1124
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
@@ -33,13 +27,6 @@ MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | Sect
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildToastBanner(1) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildTopHudBar(1) | 150
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.PopulateRelicStrip(1) | 44
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | ActTransitionScreen.BuildRelicDossier(4) | 119
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | ActTransitionScreen.BuildUiIfNeeded(0) | 144
-MethodLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | ActTransitionScreen.PopulateRelicVault(2) | 65
-MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.ApplySnapshot(1) | 44
-MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildChoiceCard(3) | 127
-MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildOutcomeTokens(2) | 49
-MethodLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShrineView.BuildUiIfNeeded(0) | 119
 MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.BuildSlot(1) | 136
 MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.ShowSlot(6) | 43
 MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.UpdateSlot(2) | 52
@@ -50,14 +37,6 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | Gloss
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildUiIfNeeded(0) | 108
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RebuildVisuals(1) | 55
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RefitAndCenterCards(0) | 45
-MethodLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | ReliquaryVaultView.BuildGearColumn(2) | 56
-MethodLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | ReliquaryVaultView.BuildRelicColumn(2) | 43
-MethodLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | ReliquaryVaultView.BuildUiIfNeeded(0) | 107
-MethodLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | ReliquaryVaultView.CreateColumnShell(3) | 45
-MethodLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.ApplyDebriefBlock(4) | 55
-MethodLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.ApplySummary(2) | 116
-MethodLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.BuildRelicCard(1) | 64
-MethodLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.BuildUiIfNeeded(0) | 284
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 49
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.BuildUiIfNeeded(0) | 47
 MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.MakeArmamentSubCard(5) | 55
