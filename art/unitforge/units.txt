@@ -117,3 +117,11 @@ u:rift_obelisk:Idle:0
 u:forge_world_anvil:Idle:0
 u:eclipse_lunar_obelisk:Idle:0
 u:forge_anvil_foundry_banner:Idle:0
+u:forge_starlight_beacon:Idle:0
+u:eclipse_twin_moon_totem:Idle:0
+u:eclipse_helios_prism:Idle:0
+u:kinetic_repulsor_pylon:Idle:0
+u:chrono_dilation_spire:Idle:0
+u:ossuary_brood_hive:Idle:0
+u:singularity_core:Idle:0
+u:boss_eclipse_archon:Sword_Idle:0.3
