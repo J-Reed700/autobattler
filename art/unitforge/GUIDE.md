@@ -301,6 +301,13 @@ Reuse these existing parameterized `IPart` weapons and recolor them via their `M
 | **Shields** | `TowerShield`, `RoundShield`, `KiteShield`, `CrescentShield`, `RamProwShield` | `Board` / `Shield`, `Rim`, `Trim` / `Rays`, `Boss` / `Glow` / `Stripe`, `Backing` |
 | **Staves, Focuses & Tools** | `SunStaff`, `NullStaff`, `ChronoHarpStaff`, `CoralCrozier`, `SiphonClaw`, `ConductorRod`, `ArcBridge`, `SolarChalice`, `SunCenser`, `Lantern` | `Shaft` / `Haft`, `Frame` / `Gilt` / `Cup`, `Crescent` / `Prongs` / `Collar`, `Core` / `Sun` / `Glow` / `Light`, `Ring`, `Rays`, `Hose` |
 
+### Symmetry, Grips & Creature Tier Progression (`Symmetry.cs`)
+
+1. **Bilateral Symmetry by Default:** Pauldrons, thruster jets, gyro rings, and bilateral armour MUST be mirror-symmetric on screen unless intentionally asymmetric (such as cobbled-together `neutral_scrap_golem`).
+   - **Never use `Seat.On("shoulder.L").Then(At(dx, ...))` with `dx != 0`!** `Seat.Pair` applies `Move` *after* `Kit.Mirror`, so a positive `dx` shifts `.L` outward while shifting `.R` **inward** into the torso/neck! Use `Symmetry.ChestFrame` + `Symmetry.Pair` to mount level, identical shoulder armour and chest cores onto one dead-center viewer-aligned vertical axis, and `Symmetry.MatchedRings` for matched equal-radius gyro or armillary rings.
+2. **Gun-Holding Readability:** Contrast sleeves (`Cloth` / `Gunmetal`) against chestplate colour (`Armor`), flare both elbows clearly outside the torso silhouette, and grip distinct vertical pistol grips + foregrips below the barrel with high-contrast fists/gauntlets (`Plate`, following `plasma_marksman`).
+3. **Creature Tier Progression:** T2 and T3 must deliver dramatic silhouette, weapon/claw/scythe, armour-barding, crest, and glow growth — never rely on minor tweaks or the repetitive "paste a mini second head on T3" cliché.
+
 ## Faces at token size
 
 A human head is about 7 px wide on the board and in a 96-px in-game token, about 10 px on the ladder, and 12–20 px in
