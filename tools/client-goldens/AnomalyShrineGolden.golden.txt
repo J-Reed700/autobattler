@@ -1,0 +1,3660 @@
+# client golden: AnomalyShrineGolden
+== checkpoint 1 at frame 2: added as GameApp adds it, before the run reaches a shrine: built and hidden
+resource FontFile#73d42da48a9fe225
+  data = bytes[104068] #95aa02c7c43096e0
+resource FontFile#6de7ce31a81cb51f
+  data = bytes[78604] #45264de3204ddbd5
+resource StyleBoxFlat#a57526f0e7e6f71e
+  bg_color = rgba(0.2400, 0.2800, 0.3600, 0.8500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+resource StyleBoxFlat#280309e680fd7072
+  bg_color = rgba(0.3800, 0.4400, 0.5400, 0.9500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+resource StyleBoxFlat#f799aca40f233e99
+  content_margin_left = 3.0000
+  content_margin_top = 3.0000
+  content_margin_right = 3.0000
+  content_margin_bottom = 3.0000
+  bg_color = rgba(0.0500, 0.0600, 0.0800, 0.5500)
+  corner_radius_top_left = 2
+  corner_radius_top_right = 2
+  corner_radius_bottom_right = 2
+  corner_radius_bottom_left = 2
+resource StyleBoxLine#214863bd3a35a342
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+resource FontFile#3482bda287f5251f
+  data = bytes[108348] #86577cb32f8abe36
+resource StyleBoxFlat#d73e97af5483a980
+  content_margin_left = 10.0000
+  content_margin_top = 6.0000
+  content_margin_right = 10.0000
+  content_margin_bottom = 6.0000
+  bg_color = rgba(0.0590, 0.0680, 0.0880, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 12
+  shadow_offset = (0.0000, 3.0000)
+resource StyleBoxLine#eb2465c2e2c50d1e
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+  vertical = true
+resource Theme#ee30a99b394e5fa1
+  default_font = FontFile#73d42da48a9fe225
+  default_font_size = 13
+  Button/fonts/font = FontFile#6de7ce31a81cb51f
+  HScrollBar/styles/grabber = StyleBoxFlat#a57526f0e7e6f71e
+  HScrollBar/styles/grabber_highlight = StyleBoxFlat#280309e680fd7072
+  HScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
+  HScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
+  HSeparator/styles/separator = StyleBoxLine#214863bd3a35a342
+  Label/colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  Label/fonts/font = FontFile#73d42da48a9fe225
+  LineEdit/fonts/font = FontFile#73d42da48a9fe225
+  RichTextLabel/colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  RichTextLabel/fonts/bold_font = FontFile#3482bda287f5251f
+  RichTextLabel/fonts/bold_italics_font = FontFile#3482bda287f5251f
+  RichTextLabel/fonts/italics_font = FontFile#73d42da48a9fe225
+  RichTextLabel/fonts/normal_font = FontFile#73d42da48a9fe225
+  TooltipLabel/colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  TooltipLabel/font_sizes/font_size = 12
+  TooltipLabel/fonts/font = FontFile#73d42da48a9fe225
+  TooltipPanel/styles/panel = StyleBoxFlat#d73e97af5483a980
+  VScrollBar/styles/grabber = StyleBoxFlat#a57526f0e7e6f71e
+  VScrollBar/styles/grabber_highlight = StyleBoxFlat#280309e680fd7072
+  VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
+  VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
+  VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
+resource Image#74b252eacc8e03d8
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #4a23ee525349391a}
+resource ImageTexture#168f53527dd5b78e
+  image = Image#74b252eacc8e03d8
+resource Image#983e784f14827a06
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5be011d1bb68867e}
+resource ImageTexture#2d3455526abbf61a
+  image = Image#983e784f14827a06
+resource Image#e528ed574b1cbe50
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5e84985f9da44d17}
+resource ImageTexture#ab0b67f5d9d1df4b
+  image = Image#e528ed574b1cbe50
+resource StyleBoxFlat#61002ab28e1e30f8
+  bg_color = rgba(0.0590, 0.0680, 0.0880, 0.8800)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 18
+  shadow_offset = (0.0000, 3.0000)
+resource Shader#56964ebf58a895dd
+  code = text[2938] #0c4903c4ed77023d
+resource ShaderMaterial#f4ebb335a0e2f387
+  shader = Shader#56964ebf58a895dd
+  render_priority = 0
+  next_pass = null
+  shader_parameter/rim_color: Color = Color rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  shader_parameter/glow_color: Color = Color rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  shader_parameter/rim_width: Float = Float 0.0850
+  shader_parameter/hover_boost: Float = never set, shader default 0.0
+  shader_parameter/desaturate: Float = never set, shader default 0.0
+  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/brightness_scale: Float = never set, shader default 1.0
+  shader_parameter/legend_dim: Float = never set, shader default 0.0
+  shader_parameter/visited_sepia: Float = never set, shader default 0.0
+resource Image#6391d76581708fed
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #5385e1ec4dd6d112}
+resource ImageTexture#c2b28b7a4bddece3
+  image = Image#6391d76581708fed
+resource FontFile#bf31b866a38f2505
+  data = bytes[140216] #d3c38e55c78f5b0f
+resource FontVariation#d2a7e763bcf2241e
+  base_font = FontFile#bf31b866a38f2505
+  spacing_glyph = 2
+resource FontVariation#d0d6dfcdf3ca5137
+  base_font = FontFile#bf31b866a38f2505
+  spacing_glyph = 1
+resource FontFile#7d16b7034a926d63
+  data = bytes[78384] #65fbf76d95651697
+resource FontVariation#b414380c9d46ce0c
+  base_font = FontFile#7d16b7034a926d63
+  spacing_glyph = 1
+resource StyleBoxFlat#5b8be67c7d43d232
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+node /AnomalyShrineGolden Node (AnomalyShrineGoldenScene)
+node /AnomalyShrineGolden/[0]Main Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  anchors_preset = 15
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  grow_horizontal = 2
+  grow_vertical = 2
+  theme = Theme#ee30a99b394e5fa1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  color = rgba(0.0390, 0.0450, 0.0580, 1.0000)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  clip_contents = true
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-45.0000, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -45.0000
+  offset_right = 35.0000
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9999, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9999
+  offset_right = 28.0001
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9998, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9998
+  offset_right = 14.0002
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[3]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  color = rgba(0.0200, 0.0200, 0.0400, 0.3168)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~ ScrollContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (940.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  horizontal_scroll_mode = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (120.0000, 80.0000)
+  minimum_size = (940.0000, 837.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 60
+  theme_override_constants/margin_top = 40
+  theme_override_constants/margin_right = 60
+  theme_override_constants/margin_bottom = 40
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~ CenterContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (820.0000, 757.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (820.0000, 2.0000)
+  minimum_size = (820.0000, 757.0000)
+  custom_minimum_size = (820.0000, 0.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (507.0000, 755.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 2.0000)
+  minimum_size = (0.0000, 2.0000)
+  custom_minimum_size = (0.0000, 2.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  mouse_filter = 2
+  color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (64.0000, 52.0000)
+  minimum_size = (507.0000, 753.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (443.0000, 701.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (443.0000, 36.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (192.0000, 192.0000)
+  minimum_size = (36.0000, 36.0000)
+  texture_filter = 1
+  material = ShaderMaterial#f4ebb335a0e2f387
+  custom_minimum_size = (36.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#c2b28b7a4bddece3
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (270.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
+  vertical_alignment = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "HULL HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (43.0000, 19.0000)
+  minimum_size = (43.0000, 19.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "75/75"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1.0000, 24.0000)
+  minimum_size = (1.0000, 24.0000)
+  custom_minimum_size = (1.0000, 24.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 34.0000)
+  minimum_size = (44.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (38.0000, 20.0000)
+  minimum_size = (38.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "80 ◈"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (1.0000, 529.0000)
+  minimum_size = (1.0000, 529.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "Astral Anomaly"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ HSeparator visible
+  position = (0.0000, 0.0000)
+  size = (3.0000, 4.0000)
+  minimum_size = (3.0000, 4.0000)
+  layout_mode = 2
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (2.0000, 2.0000)
+  minimum_size = (43.0000, 38.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#5b8be67c7d43d232
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (40.0000, 36.0000)
+  minimum_size = (41.0000, 36.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 20
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 20
+  theme_override_constants/margin_bottom = 18
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 0.0000)
+  size = (1.0000, 0.0000)
+  minimum_size = (1.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  bbcode_enabled = true
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (158.0000, 14.0000)
+  minimum_size = (158.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "CHOOSE YOUR RESPONSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
+== checkpoint 2 at frame 3: entered the shrine: both choices within reach
+resource StyleBoxFlat#677af3efe8c4e924
+  bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 6
+  shadow_offset = (0.0000, 3.0000)
+resource FontVariation#c9193cea38ef198b
+  base_font = FontFile#6de7ce31a81cb51f
+  spacing_glyph = 1
+resource StyleBoxFlat#edb530f05b0af1e0
+  content_margin_left = 14.0000
+  content_margin_top = 6.0000
+  content_margin_right = 14.0000
+  content_margin_bottom = 6.0000
+  bg_color = rgba(0.0820, 0.0960, 0.1250, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.2450, 0.2880, 0.3650, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource StyleBoxFlat#c2cdd87d2f7bce6b
+  content_margin_left = 14.0000
+  content_margin_top = 6.0000
+  content_margin_right = 14.0000
+  content_margin_bottom = 6.0000
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+resource StyleBoxFlat#5791a7135c8dda03
+  content_margin_left = 14.0000
+  content_margin_top = 6.0000
+  content_margin_right = 14.0000
+  content_margin_bottom = 6.0000
+  bg_color = rgba(0.1220, 0.1420, 0.1840, 0.9800)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.4800)
+  shadow_size = 4
+  shadow_offset = (0.0000, 2.0000)
+resource StyleBoxFlat#8ce7311bb4452fa7
+  content_margin_left = 14.0000
+  content_margin_top = 6.0000
+  content_margin_right = 14.0000
+  content_margin_bottom = 6.0000
+  bg_color = rgba(0.0550, 0.0640, 0.0820, 0.7200)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.1400, 0.1600, 0.2000, 0.5500)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9999, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9999
+  offset_right = 35.0001
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9997, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9997
+  offset_right = 28.0003
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9993, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9993
+  offset_right = 14.0007
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (940.0000, 542.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 60
+  theme_override_constants/margin_top = 40
+  theme_override_constants/margin_right = 60
+  theme_override_constants/margin_bottom = 40
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~ CenterContainer visible
+  position = (60.0000, 40.0000)
+  size = (1320.0000, 820.0000)
+  minimum_size = (820.0000, 462.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (250.0000, 179.0000)
+  size = (820.0000, 462.0000)
+  minimum_size = (820.0000, 462.0000)
+  custom_minimum_size = (820.0000, 0.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 460.0000)
+  minimum_size = (509.0000, 460.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (818.0000, 2.0000)
+  minimum_size = (0.0000, 2.0000)
+  custom_minimum_size = (0.0000, 2.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  mouse_filter = 2
+  color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 458.0000)
+  minimum_size = (509.0000, 458.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 406.0000)
+  minimum_size = (445.0000, 406.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 36.0000)
+  minimum_size = (445.0000, 36.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (0.0000, 0.0000)
+  size = (36.0000, 36.0000)
+  minimum_size = (36.0000, 36.0000)
+  texture_filter = 1
+  material = ShaderMaterial#f4ebb335a0e2f387
+  custom_minimum_size = (36.0000, 36.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#c2b28b7a4bddece3
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (48.0000, 11.0000)
+  size = (579.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
+  vertical_alignment = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (639.0000, 1.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (44.0000, 19.0000)
+  minimum_size = (43.0000, 19.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "88/88"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
+  position = (695.0000, 6.0000)
+  size = (1.0000, 24.0000)
+  minimum_size = (1.0000, 24.0000)
+  custom_minimum_size = (1.0000, 24.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
+  position = (708.0000, 1.0000)
+  size = (46.0000, 34.0000)
+  minimum_size = (46.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (46.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (46.0000, 20.0000)
+  minimum_size = (46.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "234 ◈"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 52.0000)
+  size = (754.0000, 35.0000)
+  minimum_size = (1.0000, 35.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "The 'Definitely Empty' Drop Pod"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ HSeparator visible
+  position = (0.0000, 103.0000)
+  size = (754.0000, 4.0000)
+  minimum_size = (3.0000, 4.0000)
+  layout_mode = 2
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~ PanelContainer visible
+  position = (0.0000, 123.0000)
+  size = (754.0000, 74.0000)
+  minimum_size = (43.0000, 74.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#5b8be67c7d43d232
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 72.0000)
+  minimum_size = (41.0000, 72.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 20
+  theme_override_constants/margin_top = 18
+  theme_override_constants/margin_right = 20
+  theme_override_constants/margin_bottom = 18
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (20.0000, 18.0000)
+  size = (712.0000, 36.0000)
+  minimum_size = (1.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 15
+  theme_override_font_sizes/bold_font_size = 15
+  theme_override_font_sizes/bold_italics_font_size = 15
+  theme_override_font_sizes/italics_font_size = 15
+  bbcode_enabled = true
+  text = text[168] #23908a3da00c3bcf
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~ Label visible
+  position = (0.0000, 213.0000)
+  size = (754.0000, 14.0000)
+  minimum_size = (158.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "CHOOSE YOUR RESPONSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 243.0000)
+  size = (754.0000, 163.0000)
+  minimum_size = (299.0000, 163.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 85.0000)
+  minimum_size = (297.0000, 85.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 61.0000)
+  minimum_size = (265.0000, 61.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 61.0000)
+  minimum_size = (113.0000, 61.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 39.0000)
+  minimum_size = (1.0000, 39.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Pop the Hatch and Tank the Blast (Gain Random Cybernetic Gear, +30 Salvage, Lose 8 HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 45.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (37.0000, 16.0000)
+  minimum_size = (37.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-8 HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (45.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (60.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+30 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
+  position = (169.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
+  position = (184.0000, 0.0000)
+  size = (113.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "CYBERNETIC GEAR"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 11.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 97.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (285.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (253.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (101.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Snip the Wire and Check the Side Pouch (Gain a Random Card, +20 Salvage)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+20 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (109.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (124.0000, 0.0000)
+  size = (83.0000, 16.0000)
+  minimum_size = (83.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "RANDOM CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 1.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+-- checkpoint 3 at frame 4: #883043814c87a888 over 58 blocks
+== checkpoint 4 at frame 5: a click on the backdrop beside the panel
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9994, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9994
+  offset_right = 35.0006
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9987, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9987
+  offset_right = 28.0013
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9971, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9971
+  offset_right = 14.0029
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+event unhandled input: "Escape"
+-- checkpoint 5 at frame 6: #28ab4073d61c8fdb over 58 blocks
+event unhandled input: "Escape"
+== checkpoint 6 at frame 7: Escape, which the shrine leaves alone
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9987, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9987
+  offset_right = 35.0013
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9970, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9970
+  offset_right = 28.0030
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9935, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9935
+  offset_right = 14.0065
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 7 at frame 8: the pointer over the first choice's card: lit
+resource StyleBoxFlat#dbbcaa391a38a224
+  bg_color = rgba(0.1220, 0.1420, 0.1840, 0.9800)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
+  corner_detail = 4
+  shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
+  shadow_size = 8
+  shadow_offset = (0.0000, 3.0000)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9983, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9983
+  offset_right = 35.0017
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9959, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9959
+  offset_right = 28.0041
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9911, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9911
+  offset_right = 14.0089
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
+== checkpoint 8 at frame 9: the pointer onto its CHOOSE button: still lit
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9978, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9978
+  offset_right = 35.0022
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9946, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9946
+  offset_right = 28.0054
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9884, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9884
+  offset_right = 14.0116
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 9 at frame 10: the pointer onto the second choice's card: the first dark, the second lit
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9972, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9972
+  offset_right = 35.0028
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9932, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9932
+  offset_right = 28.0068
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9853, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9853
+  offset_right = 14.0147
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 97.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
+event unhandled input: WheelDown press at (720.0000, 532.5000)
+-- checkpoint 10 at frame 11: #0ce5e80c489eb7d9 over 58 blocks
+event unhandled input: WheelDown release at (720.0000, 532.5000)
+== checkpoint 11 at frame 12: a wheel notch over the first choice's card: lit again, the second dark, nothing chosen
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9958, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9958
+  offset_right = 35.0042
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9898, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9898
+  offset_right = 28.0102
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9780, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9780
+  offset_right = 14.0220
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 97.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+== checkpoint 12 at frame 13: the pointer off the choices: both dark
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9950, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9950
+  offset_right = 35.0050
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9879, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9879
+  offset_right = 28.0121
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9738, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9738
+  offset_right = 14.0262
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+-- checkpoint 13 at frame 14: #ff0f955bf7255cc7 over 58 blocks
+event ChoiceSelected(1)
+== checkpoint 14 at frame 15: CHOOSE on the second choice: taken and back on the map
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9931, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9931
+  offset_right = 35.0069
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9836, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9836
+  offset_right = 28.0164
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9644, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9644
+  offset_right = 14.0356
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 15 at frame 16: entered again
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9921, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9921
+  offset_right = 35.0079
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9811, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9811
+  offset_right = 28.0189
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9591, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9591
+  offset_right = 14.0409
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+event ChoiceSelected(0)
+-- checkpoint 16 at frame 17: #ffa8cbd8c5596013 over 58 blocks
+event unhandled input: Left release at (720.0000, 532.5000)
+== checkpoint 17 at frame 18: a click on the first choice's card: taken and back on the map
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9899, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9899
+  offset_right = 35.0101
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9758, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9758
+  offset_right = 28.0242
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9475, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9475
+  offset_right = 14.0525
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 18 at frame 19: entered a third time
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9887, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9887
+  offset_right = 35.0113
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9728, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9728
+  offset_right = 28.0272
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9411, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9411
+  offset_right = 14.0589
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+event ChoiceSelected(0)
+== checkpoint 19 at frame 20: the smoke test's choice of the first: taken and back on the map
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9874, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9874
+  offset_right = 35.0126
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9697, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9697
+  offset_right = 28.0303
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9344, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9344
+  offset_right = 14.0656
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 20 at frame 21: entered a fourth time
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9860, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9860
+  offset_right = 35.0140
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9664, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9664
+  offset_right = 28.0336
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9273, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9273
+  offset_right = 14.0727
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 21 at frame 22: made: the Overgrown Med-Tank, every choice within reach
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9846, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9846
+  offset_right = 35.0154
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9630, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9630
+  offset_right = 28.0370
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9199, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9199
+  offset_right = 14.0801
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (940.0000, 597.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 60
+  theme_override_constants/margin_top = 40
+  theme_override_constants/margin_right = 60
+  theme_override_constants/margin_bottom = 40
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~ CenterContainer visible
+  position = (60.0000, 40.0000)
+  size = (1320.0000, 820.0000)
+  minimum_size = (820.0000, 517.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (250.0000, 151.0000)
+  size = (820.0000, 517.0000)
+  minimum_size = (820.0000, 517.0000)
+  custom_minimum_size = (820.0000, 0.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 515.0000)
+  minimum_size = (509.0000, 515.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 513.0000)
+  minimum_size = (509.0000, 513.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 461.0000)
+  minimum_size = (445.0000, 461.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 52.0000)
+  size = (754.0000, 35.0000)
+  minimum_size = (1.0000, 35.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "Overgrown Med-Tank"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (20.0000, 18.0000)
+  size = (712.0000, 36.0000)
+  minimum_size = (1.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 15
+  theme_override_font_sizes/bold_font_size = 15
+  theme_override_font_sizes/bold_italics_font_size = 15
+  theme_override_font_sizes/italics_font_size = 15
+  bbcode_enabled = true
+  text = text[169] #32a886bc129ff95a
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 243.0000)
+  size = (754.0000, 218.0000)
+  minimum_size = (299.0000, 218.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (285.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (253.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (101.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Pack Scrap Into the Coral (+14 Max HP, +14 HP, Lose 50 Salvage)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (45.0000, 16.0000)
+  minimum_size = (45.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+14 HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (53.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (68.0000, 0.0000)
+  size = (75.0000, 16.0000)
+  minimum_size = (75.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+14 MAX HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
+  position = (151.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
+  position = (166.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-50 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 1.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 76.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (231.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (229.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (197.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (45.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Slather On the Minty Sap (+22 HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (45.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (45.0000, 16.0000)
+  minimum_size = (45.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+22 HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 152.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (299.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (297.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (265.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (113.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Let It Bud a Combat Graft (Gain Random Cybernetic Gear, Lose 6 Max HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (68.0000, 16.0000)
+  minimum_size = (68.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-6 MAX HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (76.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (91.0000, 0.0000)
+  size = (113.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "CYBERNETIC GEAR"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 1.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~
+event ChoiceSelected(2)
+-- checkpoint 22 at frame 23: #58bce6eaaf026433 over 66 blocks
+== checkpoint 23 at frame 24: a click on its third choice's card, which the run refuses, its own event having two: GameApp ignores it, the screen stays
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9815, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9815
+  offset_right = 35.0185
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9556, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9556
+  offset_right = 28.0444
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.9039, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.9039
+  offset_right = 14.0961
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 152.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (299.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
+== checkpoint 24 at frame 25: made: the Overgrown Med-Tank with too little Salvage for its first choice
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9799, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9799
+  offset_right = 35.0201
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9517, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9517
+  offset_right = 28.0483
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8953, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8953
+  offset_right = 14.1047
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 515.0000)
+  minimum_size = (507.0000, 515.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 513.0000)
+  minimum_size = (507.0000, 513.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 461.0000)
+  minimum_size = (443.0000, 461.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 36.0000)
+  minimum_size = (443.0000, 36.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (48.0000, 11.0000)
+  size = (581.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
+  vertical_alignment = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (641.0000, 1.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
+  position = (697.0000, 6.0000)
+  size = (1.0000, 24.0000)
+  minimum_size = (1.0000, 24.0000)
+  custom_minimum_size = (1.0000, 24.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
+  position = (710.0000, 1.0000)
+  size = (44.0000, 34.0000)
+  minimum_size = (44.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (44.0000, 20.0000)
+  minimum_size = (38.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "40 ◈"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  modulate = rgba(0.6500, 0.6700, 0.7200, 0.6200)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Pack Scrap Into the Coral (+14 Max HP, +14 HP, Lose 50 Salvage)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
+  position = (166.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-50 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 1.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  disabled = true
+  text = "NEED 50 ◈"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 152.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (299.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+== checkpoint 25 at frame 26: the pointer over the choice out of reach: it stays dark
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9782, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9782
+  offset_right = 35.0218
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9476, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9476
+  offset_right = 28.0524
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8864, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8864
+  offset_right = 14.1136
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+-- checkpoint 26 at frame 27: #cda26bb5fbd1e989 over 66 blocks
+== checkpoint 27 at frame 28: a click on its card, which does nothing
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9745, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9745
+  offset_right = 35.0255
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9389, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9389
+  offset_right = 28.0611
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8676, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8676
+  offset_right = 14.1324
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+-- checkpoint 28 at frame 29: #999d550ff5ed5b78 over 66 blocks
+== checkpoint 29 at frame 30: its disabled NEED button, which does nothing
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9706, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9706
+  offset_right = 35.0294
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9295, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9295
+  offset_right = 28.0705
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8472, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8472
+  offset_right = 14.1528
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 30 at frame 31: the pointer off the choices
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9686, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9686
+  offset_right = 35.0314
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9245, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9245
+  offset_right = 28.0755
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8365, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8365
+  offset_right = 14.1635
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+== checkpoint 31 at frame 32: made: the Crooked Lookout: a relic, an upgrade and a purge
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9664, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9664
+  offset_right = 35.0336
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9194, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9194
+  offset_right = 28.0806
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8254, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8254
+  offset_right = 14.1746
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 515.0000)
+  minimum_size = (509.0000, 515.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 513.0000)
+  minimum_size = (509.0000, 513.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 461.0000)
+  minimum_size = (445.0000, 461.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 36.0000)
+  minimum_size = (445.0000, 36.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (48.0000, 11.0000)
+  size = (579.0000, 14.0000)
+  minimum_size = (270.0000, 14.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_colors/font_color = rgba(0.6926, 0.5652, 0.5631, 1.0000)
+  theme_override_fonts/font = FontVariation#d2a7e763bcf2241e
+  theme_override_font_sizes/font_size = 10
+  text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
+  vertical_alignment = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
+  position = (639.0000, 1.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
+  position = (695.0000, 6.0000)
+  size = (1.0000, 24.0000)
+  minimum_size = (1.0000, 24.0000)
+  custom_minimum_size = (1.0000, 24.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
+  position = (708.0000, 1.0000)
+  size = (46.0000, 34.0000)
+  minimum_size = (46.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (46.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (46.0000, 20.0000)
+  minimum_size = (46.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "234 ◈"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 52.0000)
+  size = (754.0000, 35.0000)
+  minimum_size = (1.0000, 35.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "The Crooked Lookout"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (20.0000, 18.0000)
+  size = (712.0000, 36.0000)
+  minimum_size = (1.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 15
+  theme_override_font_sizes/bold_font_size = 15
+  theme_override_font_sizes/bold_italics_font_size = 15
+  theme_override_font_sizes/italics_font_size = 15
+  bbcode_enabled = true
+  text = text[152] #15657725db645470
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 243.0000)
+  size = (754.0000, 218.0000)
+  minimum_size = (315.0000, 218.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (277.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (275.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (243.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (91.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Take a Long Look Through the Lens (Gain a Random Relic, Lose 10 Max HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (91.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (75.0000, 16.0000)
+  minimum_size = (75.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-10 MAX HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (83.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (98.0000, 0.0000)
+  size = (91.0000, 16.0000)
+  minimum_size = (91.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "RANDOM RELIC"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 1.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 76.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (315.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (313.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (281.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (129.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Rewire the Targeting Console (Upgrade a Random Card, Remove a Random Card)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (129.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (91.0000, 16.0000)
+  minimum_size = (91.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "UPGRADE CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (99.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (114.0000, 0.0000)
+  size = (129.0000, 16.0000)
+  minimum_size = (129.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "PURGE RANDOM CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 152.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (285.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (253.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (101.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Rip Out the Star Charts (+60 Salvage)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+60 ◈ SALVAGE"
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[1]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[2]~
+== checkpoint 32 at frame 33: made: the No-Questions Salvage Broker, whose first choice both gains a card and upgrades one
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9642, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9642
+  offset_right = 35.0358
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9142, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9142
+  offset_right = 28.0858
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8140, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8140
+  offset_right = 14.1860
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 52.0000)
+  size = (754.0000, 35.0000)
+  minimum_size = (1.0000, 35.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "No-Questions Salvage Broker"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (20.0000, 18.0000)
+  size = (712.0000, 36.0000)
+  minimum_size = (1.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 15
+  theme_override_font_sizes/bold_font_size = 15
+  theme_override_font_sizes/bold_italics_font_size = 15
+  theme_override_font_sizes/italics_font_size = 15
+  bbcode_enabled = true
+  text = text[232] #2d961da852ca0bec
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (285.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (253.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (101.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Buy the Unmarked Crate (-45 Salvage, Gain a Random Card & Upgrade a Random Card)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-45 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (109.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (124.0000, 0.0000)
+  size = (83.0000, 16.0000)
+  minimum_size = (83.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "RANDOM CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
+  position = (215.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
+  position = (230.0000, 0.0000)
+  size = (91.0000, 16.0000)
+  minimum_size = (91.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "UPGRADE CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Fence an Old Schematic (+55 Salvage, Remove a Random Card)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+55 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (109.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (124.0000, 0.0000)
+  size = (129.0000, 16.0000)
+  minimum_size = (129.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "PURGE RANDOM CARD"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
+  position = (0.0000, 152.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (231.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (229.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (197.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (45.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Split a Tube of Patch-Gel (+15 HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (45.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (45.0000, 16.0000)
+  minimum_size = (45.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+15 HP"
+== checkpoint 33 at frame 34: made: a first choice that changes nothing, with no outcome to list
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9620, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9620
+  offset_right = 35.0380
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9087, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9087
+  offset_right = 28.0913
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.8022, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.8022
+  offset_right = 14.1978
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (940.0000, 520.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 60
+  theme_override_constants/margin_top = 40
+  theme_override_constants/margin_right = 60
+  theme_override_constants/margin_bottom = 40
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~ CenterContainer visible
+  position = (60.0000, 40.0000)
+  size = (1320.0000, 820.0000)
+  minimum_size = (820.0000, 440.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (250.0000, 190.0000)
+  size = (820.0000, 440.0000)
+  minimum_size = (820.0000, 440.0000)
+  custom_minimum_size = (820.0000, 0.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 438.0000)
+  minimum_size = (509.0000, 438.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 436.0000)
+  minimum_size = (509.0000, 436.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 384.0000)
+  minimum_size = (445.0000, 384.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 52.0000)
+  size = (754.0000, 35.0000)
+  minimum_size = (1.0000, 35.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 26
+  text = "The 'Definitely Empty' Drop Pod"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~ RichTextLabel (GlossaryRichText) visible
+  position = (20.0000, 18.0000)
+  size = (712.0000, 36.0000)
+  minimum_size = (1.0000, 36.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 1
+  theme_override_colors/default_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/normal_font = FontFile#73d42da48a9fe225
+  theme_override_fonts/bold_font = FontFile#3482bda287f5251f
+  theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
+  theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
+  theme_override_font_sizes/normal_font_size = 15
+  theme_override_font_sizes/bold_font_size = 15
+  theme_override_font_sizes/bold_italics_font_size = 15
+  theme_override_font_sizes/italics_font_size = 15
+  bbcode_enabled = true
+  text = text[168] #23908a3da00c3bcf
+  fit_content = true
+  scroll_active = false
+  meta_underlined = false
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 243.0000)
+  size = (754.0000, 141.0000)
+  minimum_size = (287.0000, 141.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 65.0000)
+  minimum_size = (187.0000, 65.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 63.0000)
+  minimum_size = (185.0000, 63.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 39.0000)
+  minimum_size = (153.0000, 39.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 39.0000)
+  minimum_size = (1.0000, 39.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 39.0000)
+  minimum_size = (1.0000, 39.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Pop the Hatch and Tank the Blast (Gain Random Cybernetic Gear, +30 Salvage, Lose 8 HP)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 0.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 75.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 64.0000)
+  minimum_size = (285.0000, 64.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 40.0000)
+  minimum_size = (253.0000, 40.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 40.0000)
+  minimum_size = (101.0000, 40.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 18.0000)
+  minimum_size = (1.0000, 18.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontFile#3482bda287f5251f
+  theme_override_font_sizes/font_size = 15
+  text = "Snip the Wire and Check the Side Pouch (Gain a Random Card, +20 Salvage)"
+  autowrap_mode = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 24.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+20 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (124.0000, 0.0000)
+  size = (83.0000, 16.0000)
+  minimum_size = (83.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "RANDOM CARD"
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~
+gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[1]~
+== checkpoint 34 at frame 35: made: the hull low, which turns its readout red
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
+  position = (-44.9596, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -44.9596
+  offset_right = 35.0404
+  mouse_filter = 2
+  texture = ImageTexture#168f53527dd5b78e
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
+  position = (-51.9031, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -51.9031
+  offset_right = 28.0969
+  mouse_filter = 2
+  texture = ImageTexture#2d3455526abbf61a
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
+  position = (-65.7901, 0.0000)
+  size = (1520.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  texture_filter = 1
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  offset_left = -65.7901
+  offset_right = 14.2099
+  mouse_filter = 2
+  texture = ImageTexture#ab0b67f5d9d1df4b
+  expand_mode = 1
+  stretch_mode = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (940.0000, 542.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 60
+  theme_override_constants/margin_top = 40
+  theme_override_constants/margin_right = 60
+  theme_override_constants/margin_bottom = 40
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~ CenterContainer visible
+  position = (60.0000, 40.0000)
+  size = (1320.0000, 820.0000)
+  minimum_size = (820.0000, 462.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (250.0000, 179.0000)
+  size = (820.0000, 462.0000)
+  minimum_size = (820.0000, 462.0000)
+  custom_minimum_size = (820.0000, 0.0000)
+  layout_mode = 2
+  theme_override_styles/panel = StyleBoxFlat#61002ab28e1e30f8
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (818.0000, 460.0000)
+  minimum_size = (509.0000, 460.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 0
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (818.0000, 458.0000)
+  minimum_size = (509.0000, 458.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 32
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 32
+  theme_override_constants/margin_bottom = 28
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
+  position = (32.0000, 24.0000)
+  size = (754.0000, 406.0000)
+  minimum_size = (445.0000, 406.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ Label visible
+  position = (0.0000, 14.0000)
+  size = (44.0000, 19.0000)
+  minimum_size = (43.0000, 19.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 14
+  text = "29/88"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
+  position = (0.0000, 243.0000)
+  size = (754.0000, 163.0000)
+  minimum_size = (299.0000, 163.0000)
+  layout_mode = 2
+  theme_override_constants/separation = 10
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (754.0000, 87.0000)
+  minimum_size = (299.0000, 87.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
+  position = (1.0000, 1.0000)
+  size = (752.0000, 85.0000)
+  minimum_size = (297.0000, 85.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 12
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (720.0000, 61.0000)
+  minimum_size = (265.0000, 61.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 16
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (568.0000, 61.0000)
+  minimum_size = (113.0000, 61.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_filter = 2
+  theme_override_constants/separation = 6
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
+  position = (0.0000, 45.0000)
+  size = (568.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/h_separation = 8
+  theme_override_constants/v_separation = 4
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (37.0000, 16.0000)
+  minimum_size = (37.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "-8 HP"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
+  position = (45.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
+  position = (60.0000, 0.0000)
+  size = (101.0000, 16.0000)
+  minimum_size = (101.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "+30 ◈ SALVAGE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
+  position = (169.0000, 0.0000)
+  size = (7.0000, 16.0000)
+  minimum_size = (7.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 11
+  text = "·"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
+  position = (184.0000, 0.0000)
+  size = (113.0000, 16.0000)
+  minimum_size = (113.0000, 16.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 11
+  text = "CYBERNETIC GEAR"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[1]~ Button visible
+  position = (584.0000, 11.0000)
+  size = (136.0000, 38.0000)
+  minimum_size = (136.0000, 38.0000)
+  custom_minimum_size = (136.0000, 38.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(1.0000, 1.0000, 1.0000, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.4200, 0.4600, 0.5400, 0.6500)
+  theme_override_fonts/font = FontVariation#c9193cea38ef198b
+  theme_override_font_sizes/font_size = 12
+  theme_override_styles/normal = StyleBoxFlat#edb530f05b0af1e0
+  theme_override_styles/pressed = StyleBoxFlat#c2cdd87d2f7bce6b
+  theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
+  theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
+  text = "CHOOSE"
+node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
+  position = (0.0000, 97.0000)
+  size = (754.0000, 66.0000)
+  minimum_size = (287.0000, 66.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  mouse_default_cursor_shape = 2
+  theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924

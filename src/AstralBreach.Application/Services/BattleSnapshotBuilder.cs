@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Content;
@@ -34,15 +35,18 @@ internal sealed class BattleSnapshotBuilder
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
     }
 
-    public BattleSnapshot Build(BattleModeKind mode) =>
+    /// <summary>The battle as it stands, fought in <paramref name="mode"/>.</summary>
+    public BattleSnapshot Build(IBattleModeController mode) =>
         new(
             Flow: new BattleFlowSnapshot(
-                Mode: mode,
+                Mode: mode.ModeKind,
                 Phase: _battle.Phase,
                 Outcome: _battle.Outcome,
                 CurrentTick: _battle.CurrentTick,
-                PulseNumber: _battle.PulseNumber,
-                PulseTicksRemaining: _battle.PulseTicksRemaining,
+                Pulse: new BattlePulseSnapshot(
+                    Number: _battle.PulseNumber,
+                    TicksRemaining: _battle.PulseTicksRemaining,
+                    CanStart: mode.CanStartClashPulse(_battle)),
                 Polarity: _battle.Polarity),
             Resources: new PlayerResourcesSnapshot(
                 Energy: _battle.Energy,
@@ -79,8 +83,8 @@ internal sealed class BattleSnapshotBuilder
             Tier: _battle.Encounter.Tier,
             IsBossEncounter: _battle.Encounter.IsBossEncounter,
             SectorModifier: _battle.SectorModifier,
-            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyHpMultiplier - 1.0) * 100.0),
-            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyDamageMultiplier - 1.0) * 100.0),
+            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
+            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0),
             Doctrine: BuildDoctrine());
 
     private DeckSnapshot BuildDeck() =>
@@ -100,10 +104,10 @@ internal sealed class BattleSnapshotBuilder
             Profile: new UnitProfileSnapshot(
                 DefId: u.Definition.Id,
                 Name: u.Definition.Name,
-                UnitClass: u.Definition.UnitClass,
-                MovementArchetype: u.Definition.MovementArchetype,
-                TargetingPriority: u.Definition.TargetingPriority,
-                Traits: u.Definition.Traits,
+                UnitClass: u.Definition.Profile.UnitClass,
+                MovementArchetype: u.Definition.Profile.MovementArchetype,
+                TargetingPriority: u.Definition.Profile.TargetingPriority,
+                Traits: u.Definition.Profile.Traits,
                 IsLegendaryHero: u.IsLegendaryHero),
             Condition: new UnitConditionSnapshot(
                 CurrentHp: u.CurrentHp,
@@ -112,18 +116,34 @@ internal sealed class BattleSnapshotBuilder
                 IsFrozen: u.Statuses.IsFrozen,
                 Statuses: new Dictionary<StatusType, int>(u.Statuses.AllStacks),
                 CanReposition: _battle.CanRepositionUnit(u.Id)),
-            Stats: new UnitStatsSnapshot(
-                MaxHp: u.Stats.MaxHp,
-                MaxMana: u.Stats.MaxMana,
-                Attack: u.Stats.Attack,
-                Flux: u.Stats.Flux,
-                Armor: u.Stats.Armor,
-                ThornsDamage: u.ThornsDamage),
-            Loadout: new UnitLoadoutSnapshot(
-                Tier: u.Tier,
-                UnlockedTierSummary: u.UnlockedTierSummary,
-                AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-                EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList()));
+            Stats: BuildStats(u),
+            Loadout: BuildLoadout(u));
+
+    private static UnitStatsSnapshot BuildStats(Unit u) =>
+        new(
+            MaxHp: u.Stats.MaxHp,
+            MaxMana: u.Stats.Mana.Max,
+            Attack: u.Stats.Offense.Attack,
+            Flux: u.Stats.Offense.Flux,
+            Armor: u.Stats.Armor,
+            ThornsDamage: u.ThornsDamage,
+            Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
+
+    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
+    {
+        UnitStats baseline = u.TierBaseline;
+        return new UnitLoadoutSnapshot(
+            Tier: u.Tier,
+            UnlockedTierSummary: u.UnlockedTierSummary,
+            TierBaseline: new UnitTierBaselineSnapshot(
+                Attack: baseline.Offense.Attack,
+                Flux: baseline.Offense.Flux,
+                Armor: baseline.Armor,
+                Range: baseline.Range,
+                Haste: baseline.Offense.Haste),
+            AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
+            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+    }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
     // from the grid the moment it dies.
@@ -135,8 +155,8 @@ internal sealed class BattleSnapshotBuilder
     // one is a broken catalog and the lookup throws.
     private CardSnapshot BuildCard(CardInstance c)
     {
-        UnitDefinition? deployUnit = c.Definition.DeployUnitDefId is { } unitId ? _unitCatalog[unitId] : null;
-        string? augmentSlotCategory = c.Definition.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].SlotCategory : null;
+        UnitDefinition? deployUnit = c.Definition.Play.DeployUnitDefId is { } unitId ? _unitCatalog[unitId] : null;
+        string? augmentSlotCategory = c.Definition.Play.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].Attachment.SlotCategory : null;
 
         return new CardSnapshot(
             InstanceId: c.Id,
@@ -146,18 +166,19 @@ internal sealed class BattleSnapshotBuilder
                 Name: c.Definition.Name,
                 Description: c.Definition.Description,
                 Rarity: c.Definition.Rarity,
-                Targeting: c.Definition.Targeting()),
+                IsHero: c.Definition.IsHero(_unitCatalog),
+                Targeting: c.Definition.Play.Targeting()),
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),
-                StarCost: c.Definition.StarCost,
+                StarCost: c.Definition.Cost.Stars,
                 HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c.EnergyCost),
                 HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c)),
             Payload: new CardPayloadSnapshot(
-                DeployUnitDefId: c.Definition.DeployUnitDefId,
-                IsLegendaryHero: deployUnit is not null && deployUnit.IsLegendaryHero,
+                DeployUnitDefId: c.Definition.Play.DeployUnitDefId,
+                IsLegendaryHero: deployUnit is not null && deployUnit.Profile.IsLegendaryHero,
                 IsReforming: deployUnit is not null && deployUnit.Reforming,
                 AugmentSlotCategory: augmentSlotCategory,
-                StarsGranted: c.Definition.StarsGranted),
+                StarsGranted: c.Definition.Play.StarsGranted),
             Loadout: new CardLoadoutSnapshot(
                 UpgradeLevel: c.UpgradeLevel,
                 EnchantmentId: c.Enchantment?.Id,
@@ -204,7 +225,7 @@ internal sealed class BattleSnapshotBuilder
             PositionedUnit? target = playerTargets.Count > 0
                 ? _targeting.SelectTarget(new PositionedUnit(enemy, enemyPos), playerTargets)
                 : null;
-            bool willCastAbilitySoon = enemy.Stats.MaxMana > 0 && enemy.Mana >= enemy.Stats.MaxMana * AbilityImminentManaFraction;
+            bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,

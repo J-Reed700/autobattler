@@ -11,10 +11,12 @@ internal static class RunAutopilot
     // a run that hits it ends with a "step cap reached" line, so the golden diff shows where it stalled.
     private const int MaxSteps = 1000;
 
-    public static IReadOnlyList<string> Play(RunSession session, int rotationOffset)
+    public static IReadOnlyList<string> Play(RunSession session, int rotationOffset) => Play(session, new RunPolicy(rotationOffset));
+
+    public static IReadOnlyList<string> Play(RunSession session, RunPolicy policy)
     {
         ArgumentNullException.ThrowIfNull(session);
-        var policy = new RunPolicy(rotationOffset);
+        ArgumentNullException.ThrowIfNull(policy);
         var lines = new List<string>();
 
         for (int step = 0; ; step++)

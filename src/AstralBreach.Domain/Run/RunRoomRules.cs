@@ -11,17 +11,17 @@ internal static class RunRoomRules
     /// <exception cref="UnreachableStateException">A room's state breaks one of the rules.</exception>
     public static void Check(RunMemento memento)
     {
-        if (memento.ActiveShop is { } shop)
+        if (memento.Position.Room.ActiveShop is { } shop)
         {
             CheckShop(shop);
         }
 
-        if (memento.PendingActTransition is { } transition)
+        if (memento.Position.Room.PendingActTransition is { } transition)
         {
-            CheckTransition(transition, memento.ActNumber);
+            CheckTransition(transition, memento.Position.ActNumber);
         }
 
-        if (memento.ActiveVault is { } vault)
+        if (memento.Position.Room.ActiveVault is { } vault)
         {
             UnreachableStateException.ThrowUnless(
                 vault.SalvageOffer >= 0,
@@ -85,9 +85,9 @@ internal static class RunRoomRules
         UnreachableStateException.ThrowUnless(
             transition.NextActNumber == actNumber + 1,
             $"Saved transition leads to Act {transition.NextActNumber} from Act {actNumber}; it leads to the next act.");
-        RequireAwardNotNegative(transition.SalvageAwarded, "Salvage");
-        RequireAwardNotNegative(transition.HpRestored, "HP");
-        RequireAwardNotNegative(transition.MaxHpBonus, "max HP");
+        RequireAwardNotNegative(transition.Awards.SalvageAwarded, "Salvage");
+        RequireAwardNotNegative(transition.Awards.HpRestored, "HP");
+        RequireAwardNotNegative(transition.Awards.MaxHpBonus, "max HP");
         UnreachableStateException.ThrowUnless(
             transition.ClaimedRelicId is not { } claimed || transition.RelicChoices.Contains(claimed),
             $"Saved transition has relic {transition.ClaimedRelicId} claimed, which it didn't offer.");

@@ -168,10 +168,10 @@ internal static class BotSituationBattles
     ];
 
     private static IEnumerable<string> Banners(IContentCatalog catalog) =>
-        CardsInIdOrder(catalog).Where(c => c.CardType == CardType.Banner).Select(c => c.Id.Value);
+        CardsInIdOrder(catalog).Where(c => c.Play.CardType == CardType.Banner).Select(c => c.Id.Value);
 
     private static IEnumerable<string> CheapUnits(IContentCatalog catalog) =>
-        CardsInIdOrder(catalog).Where(c => c.CardType == CardType.Unit && c.EnergyCost <= FloodedUnitMaxEnergyCost).Select(c => c.Id.Value);
+        CardsInIdOrder(catalog).Where(c => c.Play.CardType == CardType.Unit && c.Cost.Energy <= FloodedUnitMaxEnergyCost).Select(c => c.Id.Value);
 
     private static IEnumerable<CardDefinition> CardsInIdOrder(IContentCatalog catalog) =>
         catalog.Cards.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal);

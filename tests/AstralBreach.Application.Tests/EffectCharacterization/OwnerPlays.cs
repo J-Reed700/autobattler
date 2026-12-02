@@ -46,7 +46,7 @@ internal sealed class OwnerPlays
 
     private IEnumerable<OwnerPlay> Cards(CardDefId card, ArenaLayout layout)
     {
-        CardTargetRule rule = _content.GetCard(card).TargetRule;
+        CardTargetRule rule = _content.GetCard(card).Play.TargetRule;
         for (int choice = 0; choice < PlayTargets.Count(rule); choice++)
         {
             int aim = choice;
@@ -73,7 +73,7 @@ internal sealed class OwnerPlays
             return;
         }
 
-        battle.GrantMana(null, caster.Id, caster.Stats.MaxMana);
+        battle.GrantMana(null, caster.Id, caster.Stats.Mana.Max);
         if (battle.Phase == BattlePhase.Command)
         {
             battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);

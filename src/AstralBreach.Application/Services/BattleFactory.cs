@@ -70,7 +70,7 @@ public sealed class BattleFactory
             new BattleCommander(
                 _catalog.GetUnit(config.Commander.UnitId),
                 config.Commander.CurrentHp,
-                config.Commander.MaxHpOverride,
+                config.Commander.RunMaxHp,
                 ResolveItems(config.Commander.EquippedItemIds)),
             config.RelicIds.Select(_catalog.GetRelic).ToList(),
             _catalog.Units,

@@ -23,8 +23,8 @@ public sealed class ForgeRestSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
-            Phase = RunPhase.ForgeCamp,
-            CurrentHp = Math.Max(1, m.MaxHp - missingHp)
+            Position = m.Position with { Phase = RunPhase.ForgeCamp },
+            Resources = m.Resources with { CurrentHp = Math.Max(1, m.Resources.MaxHp - missingHp) },
         });
         RunSession forge = Resume();
         RunCommanderSnapshot before = forge.GetSnapshot().Commander;
@@ -44,7 +44,7 @@ public sealed class ForgeRestSnapshotTests
 
     private RunSession Resume()
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _repository);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _repository, TestHelpers.NewPlayer(_catalog));
         Assert.True(resumed.IsLoaded, resumed.Diagnostic);
         return resumed.Value;
     }

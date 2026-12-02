@@ -84,7 +84,7 @@ public sealed class EnemyVarietyFloorTests
     public void EveryEnemyOnlyUnitAppearsInAnEncounterOrIsSummoned()
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        HashSet<UnitDefId> playable = [.. catalog.Cards.Values.Select(card => card.DeployUnitDefId).OfType<UnitDefId>(),
+        HashSet<UnitDefId> playable = [.. catalog.Cards.Values.Select(card => card.Play.DeployUnitDefId).OfType<UnitDefId>(),
             .. catalog.Commanders.Values.Select(commander => commander.UnitDefId)];
         HashSet<UnitDefId> reached =
         [
@@ -102,8 +102,8 @@ public sealed class EnemyVarietyFloorTests
 
     /// <summary>Every unit a unit ability or trigger summons.</summary>
     private static IEnumerable<UnitDefId> SummonedUnits(JsonContentCatalog catalog) =>
-        catalog.Units.Values.Where(unit => unit.ActiveAbility is not null).SelectMany(unit => unit.ActiveAbility!.Effects)
-            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Effects))
+        catalog.Units.Values.Where(unit => unit.Kit.ActiveAbility is not null).SelectMany(unit => unit.Kit.ActiveAbility!.Effects)
+            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Reaction.Effects))
             .SelectMany(step => step.Flatten())
             .OfType<SummonStep>()
             .Select(step => step.Unit);

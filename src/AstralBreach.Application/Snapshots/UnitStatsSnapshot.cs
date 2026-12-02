@@ -7,4 +7,5 @@ public sealed record UnitStatsSnapshot(
     int Attack,
     int Flux,
     int Armor,
-    int ThornsDamage);
+    int ThornsDamage,
+    UnitStrikeSnapshot Strike);

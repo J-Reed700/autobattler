@@ -34,7 +34,7 @@ public sealed class ResourceGainTests
     [Fact]
     public void ANegativeShiftBonusTakesNothingFromTheShiftsConduit()
     {
-        BattleAggregate battle = new BattleBuilder().WithRelic(new RelicPassiveModifiers(ConduitOnPolarityShift: 3)).Build();
+        BattleAggregate battle = new BattleBuilder().WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(ConduitOnPolarityShift: 3))).Build();
         int conduit = battle.Conduit;
 
         battle.ShiftPolarity(bonusConduit: -2);

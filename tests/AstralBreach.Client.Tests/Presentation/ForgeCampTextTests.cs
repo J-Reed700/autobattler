@@ -66,6 +66,5 @@ public sealed class ForgeCampTextTests
         "Tester",
         FactionTags.Neutral,
         "A test commander.",
-        new RelicDefId("relic_test"),
-        StarterDeckCardIds: []);
+        new StartingKit(new RelicDefId("relic_test"), DeckCardIds: []));
 }

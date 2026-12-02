@@ -78,8 +78,8 @@ public sealed class SwarmSummonTests
         UnitDefId first = new("unit_net_swarm_0");
         UnitDefId second = new("unit_net_swarm_1");
         BattleAggregate battle = new BattleBuilder()
-            .WithUnit(new UnitDefinitionBuilder().Named(first, "Net Swarm 0").Build() with { Traits = [UnitTrait.Swarm] })
-            .WithUnit(new UnitDefinitionBuilder().Named(second, "Net Swarm 1").Build() with { Traits = [UnitTrait.Swarm] })
+            .WithUnit(new UnitDefinitionBuilder().Named(first, "Net Swarm 0").WithTraits(UnitTrait.Swarm).Build())
+            .WithUnit(new UnitDefinitionBuilder().Named(second, "Net Swarm 1").WithTraits(UnitTrait.Swarm).Build())
             .WithSpawns(new EnemySpawnSpec(first, 6, 0), new EnemySpawnSpec(second, 6, 1))
             .Build();
         Unit fallen = battle.GetAliveUnits(Faction.Enemy)[0];

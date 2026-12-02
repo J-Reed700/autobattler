@@ -16,6 +16,6 @@ public sealed record EnergyCostSnapshot(int EffectiveCost, bool IsXCost, int XBo
     public bool IsBelowPrintedCost(CardDefinition card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return !IsXCost && EffectiveCost < card.EnergyCost;
+        return !IsXCost && EffectiveCost < card.Cost.Energy;
     }
 }

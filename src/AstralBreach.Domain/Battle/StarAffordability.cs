@@ -15,7 +15,7 @@ public static class StarAffordability
     public static int CostToPlay(CardInstance card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.StarCost;
+        return card.Definition.Cost.Stars;
     }
 
     /// <summary>Whether <paramref name="stars"/> pays for playing <paramref name="card"/>.</summary>

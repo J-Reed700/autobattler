@@ -12,7 +12,7 @@ internal static class EnergyCostMapper
 {
     public static EnergyCostSnapshot AtUpgradeLevel(CardDefinition definition, int upgradeLevel) => new(
         CardInstance.CostAtUpgradeLevel(definition, upgradeLevel),
-        definition.IsXCost,
+        definition.Cost.IsXCost,
         CardInstance.XBonusAtUpgradeLevel(definition, upgradeLevel));
 
     /// <summary>The Energy a card in battle costs at its upgrade level.</summary>

@@ -27,7 +27,7 @@ public sealed class NoConsecutiveSpecialNodesRule : IActMapRule
                 {
                     violations.Add(new ActMapRuleViolation(
                         Name,
-                        $"Consecutive {parent.NodeType} nodes along edge {parent.Id} (floor {parent.Floor}) -> {child.Id} (floor {child.Floor})."));
+                        $"Consecutive {parent.NodeType} nodes along edge {parent.Id} (floor {parent.Placement.Floor}) -> {child.Id} (floor {child.Placement.Floor})."));
                 }
             }
         }

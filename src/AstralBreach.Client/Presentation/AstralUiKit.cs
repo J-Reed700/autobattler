@@ -16,7 +16,6 @@ public static class AstralUiKit
     private const string GlassSheenShaderPath = "res://Shaders/ui_glass_sheen.gdshader";
 
     private static readonly Color HeaderBg = new(0.052f, 0.060f, 0.078f, 0.97f);
-    private static readonly Color BackdropScrimTint = new(0.025f, 0.030f, 0.042f, 1.0f);
     private static readonly Color AmbientShadow = new(0.0f, 0.0f, 0.0f, 0.56f);
 
     /// <summary>
@@ -1001,7 +1000,7 @@ public static class AstralUiKit
         Action onToggleEquip)
     {
         Color rarityColor = ForCosmeticRarity(cosmetic.Rarity);
-        Color primarySwatch = ParseHexSafe(cosmetic.PrimaryColorHex, rarityColor);
+        Color primarySwatch = ParseHexSafe(cosmetic.Look.PrimaryColorHex, rarityColor);
 
         var panel = new PanelContainer
         {

@@ -66,5 +66,5 @@ internal sealed class PlayerDeployZone(BattleRoster roster)
     }
 
     private static bool IsAnchor(Unit? unit) =>
-        unit is not null && unit.Faction == Faction.Player && (unit.IsCommander || unit.Definition.UnitClass == UnitClass.Banner);
+        unit is not null && unit.Faction == Faction.Player && (unit.IsCommander || unit.Definition.Profile.UnitClass == UnitClass.Banner);
 }

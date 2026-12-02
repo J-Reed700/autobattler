@@ -2,42 +2,40 @@ using AstralBreach.Domain.Content.Stats;
 
 namespace AstralBreach.Domain.Content;
 
+/// <summary>A unit's stats: its hull, how it strikes, its armor and mana, and how far it reaches and how fast it moves.</summary>
+/// <param name="MaxHp">The unit's most HP.</param>
+/// <param name="Offense">How hard and how often the unit strikes.</param>
+/// <param name="Armor">The flat damage the unit shrugs off each Kinetic hit.</param>
+/// <param name="Mana">How much mana fills the unit's cast, and how fast.</param>
+/// <param name="Leech">The share, from 0 to 0.95, of the damage the unit deals that heals it.</param>
+/// <param name="Range">How far, in hexes, the unit attacks.</param>
+/// <param name="MoveTicks">The ticks the unit takes to step one hex; 0 or less for a unit that never moves.</param>
 public readonly record struct UnitStats(
     int MaxHp,
-    int Attack,
-    int Flux,
-    double Haste,          // Attacks per second (e.g., 1.0 = 1 attack every 20 ticks at 20Hz)
-    int Armor,             // Flat mitigation vs Kinetic damage
-    int MaxMana,           // 0 means unit has no active mana cast
-    double ManaRegen,      // Passive mana per second
-    double CritChance,     // 0.0 to 1.0
-    double CritMultiplier, // e.g., 1.5
-    double Leech,          // 0.0 to 1.0 (% of damage dealt healed)
-    int Range,             // Attack range in hexes
-    int MoveTicks)         // Fixed ticks per hex step (0 or <=0 = immobile)
+    UnitOffense Offense,
+    int Armor,
+    UnitMana Mana,
+    double Leech,
+    int Range,
+    int MoveTicks)
 {
+    /// <summary>The largest share of the damage it deals that a stat change lets heal a unit.</summary>
+    private const double MaxLeech = 0.95;
+
+    /// <summary>Whether the leech is in its range, from 0 to 0.95, as a stat change keeps it.</summary>
+    public bool IsLeechInRange => Leech is >= 0.0 and <= MaxLeech;
+
     public UnitStats WithPromotionBonus() => this with
     {
         MaxHp = (int)Math.Round(MaxHp * 1.45),
-        Attack = (int)Math.Round(Attack * 1.35),
-        Flux = (int)Math.Round(Flux * 1.35),
-        Armor = Armor + 2,
-        Haste = Math.Round(Haste * 1.10, 3)
-    };
-
-    public UnitStats WithEnchantment(CardEnchantmentDefinition enchantment)
-    {
-        ArgumentNullException.ThrowIfNull(enchantment);
-        return this with
+        Offense = Offense with
         {
-            MaxHp = Math.Max(1, MaxHp + enchantment.BonusMaxHp),
-            Attack = Math.Max(0, Attack + enchantment.BonusAttack),
-            Flux = Math.Max(0, Flux + enchantment.BonusFlux),
-            Armor = Math.Max(0, Armor + enchantment.BonusArmor),
-            Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + enchantment.BonusHaste), 3),
-            Leech = Math.Clamp(Leech + enchantment.BonusLeech, 0.0, 0.95)
-        };
-    }
+            Attack = (int)Math.Round(Offense.Attack * 1.35),
+            Flux = (int)Math.Round(Offense.Flux * 1.35),
+            Haste = Math.Round(Offense.Haste * 1.10, 3)
+        },
+        Armor = Armor + 2
+    };
 
     public UnitStats WithCardUpgradeBonus(int upgradeLevel)
     {
@@ -50,54 +48,25 @@ public readonly record struct UnitStats(
         return this with
         {
             MaxHp = (int)Math.Round(MaxHp * factor),
-            Attack = Attack <= 0 ? 0 : (int)Math.Round(Attack * factor),
-            Flux = Flux <= 0 ? 0 : (int)Math.Round(Flux * factor)
+            Offense = Offense with
+            {
+                Attack = Offense.Attack <= 0 ? 0 : (int)Math.Round(Offense.Attack * factor),
+                Flux = Offense.Flux <= 0 ? 0 : (int)Math.Round(Offense.Flux * factor)
+            }
         };
     }
 
-    public UnitStats WithItem(ItemDefinition item)
+    /// <summary>
+    /// The stats with <paramref name="modifier"/>'s bonuses added, whether a buff or the bonuses of an item, an
+    /// enchantment or an attached trigger. A unit keeps at least 1 HP, and armor and range never fall below none.
+    /// </summary>
+    public UnitStats With(StatModifier modifier) => this with
     {
-        ArgumentNullException.ThrowIfNull(item);
-        return this with
-        {
-            MaxHp = Math.Max(1, MaxHp + item.BonusMaxHp),
-            Attack = Math.Max(0, Attack + item.BonusAttack),
-            Flux = Math.Max(0, Flux + item.BonusFlux),
-            Armor = Math.Max(0, Armor + item.BonusArmor),
-            Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + item.BonusHaste), 3),
-            CritChance = Math.Clamp(CritChance + item.BonusCritChance, 0.0, 1.0),
-            Leech = Math.Clamp(Leech + item.BonusLeech, 0.0, 0.95),
-            ManaRegen = MaxMana <= 0 ? ManaRegen : Math.Max(0.0, ManaRegen + item.BonusManaRegen)
-        };
-    }
-
-    public UnitStats With(StatModifier modifier)
-    {
-        ArgumentNullException.ThrowIfNull(modifier);
-        return this with
-        {
-            MaxHp = Math.Max(1, MaxHp + modifier.MaxHp),
-            Attack = Math.Max(0, Attack + modifier.Attack),
-            Flux = Math.Max(0, Flux + modifier.Flux),
-            Armor = Math.Max(0, Armor + modifier.Armor),
-            Haste = Haste <= 0.0 ? Haste : Math.Round(Math.Max(0.1, Haste + modifier.Haste), 3),
-            Leech = Math.Clamp(Leech + modifier.Leech, 0.0, 0.95),
-            Range = Math.Max(0, Range + modifier.Range)
-        };
-    }
-
-    public UnitStats WithEquipmentTrigger(TriggerDefinition trigger)
-    {
-        ArgumentNullException.ThrowIfNull(trigger);
-        return With(new StatModifier
-        {
-            MaxHp = trigger.BonusMaxHp,
-            Attack = trigger.BonusAttack,
-            Flux = trigger.BonusFlux,
-            Armor = trigger.BonusArmor,
-            Haste = trigger.BonusHaste,
-            Leech = trigger.BonusLeech,
-            Range = trigger.BonusRange
-        });
-    }
+        MaxHp = Math.Max(1, MaxHp + modifier.MaxHp),
+        Offense = Offense.With(modifier),
+        Armor = Math.Max(0, Armor + modifier.Armor),
+        Mana = Mana.WithRegenBonus(modifier.ManaRegen),
+        Leech = Math.Clamp(Leech + modifier.Leech, 0.0, MaxLeech),
+        Range = Math.Max(0, Range + modifier.Range)
+    };
 }

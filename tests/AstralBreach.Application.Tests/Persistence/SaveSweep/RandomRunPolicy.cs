@@ -54,7 +54,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
         BattleSession battle = session.ActiveBattle
             ?? throw new InvalidOperationException("Run is in battle but has no active battle session.");
         BattleRecord record = BattleAutopilot.Play(battle);
-        return RunPolicy.Do(session.CompleteActiveBattle(meta.GetSnapshot().Cosmetics.UnlockedIds), "battle " + record.Describe());
+        return RunPolicy.Do(BattleCompleter.CompleteActiveBattle(session, meta), "battle " + record.Describe());
     }
 
     private void OfferMapActions(RunSession session, RunSnapshot snapshot)
@@ -93,11 +93,11 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"unequip {item} from commander", () => session.UnequipItemFromCommander(item));
         }
 
-        List<RunCardSnapshot> holders = [.. snapshot.Inventory.Deck.Where(static card => card.EquippedItemIds.Count > 0)];
+        List<RunCardSnapshot> holders = [.. snapshot.Inventory.Deck.Where(static card => card.Loadout.Gear.EquippedItemIds.Count > 0)];
         if (holders.Count > 0)
         {
             RunCardSnapshot holder = Pick(holders);
-            ItemDefId item = Pick(holder.EquippedItemIds);
+            ItemDefId item = Pick(holder.Loadout.Gear.EquippedItemIds);
             Offer($"unequip {item} from card {holder.RunCardId}", () => session.UnequipItemFromCard(holder.RunCardId, item));
         }
     }
@@ -112,7 +112,6 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
 
         Offer("claim relic", session.ClaimRewardRelic);
         Offer("claim item", session.ClaimRewardItem);
-        Offer("claim cosmetic", session.ClaimRewardCosmetic);
         OfferLeaving("finish reward", session.FinishReward, usuallyLast: 0.7);
     }
 

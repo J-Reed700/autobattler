@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
 
@@ -71,13 +72,13 @@ public sealed class PromotionTests
         Assert.True(battle.PromoteUnit(unit.Id));
 
         Assert.Single(unit.AttachedAugments, augment => augment.Id == UnlockId);
-        return unit.Stats.Attack;
+        return unit.Stats.Offense.Attack;
     }
 
     private static (BattleAggregate Battle, Unit Unit) AnAllyNamingItsOwnUnlock(int bonusAttack = 0)
     {
-        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build() with { Tier2UnlockTriggerId = UnlockId };
-        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", "", TriggerPriority.Augment, false, false, [], BonusAttack: bonusAttack);
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").UnlockingAtTier2(UnlockId).Build();
+        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithAugment(UnlockId, unlock).Build();
         Unit? unit = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
         Assert.NotNull(unit);

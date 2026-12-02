@@ -26,7 +26,7 @@ public sealed class RewardCardChoiceTests
             RunAggregate testRun = Start(_commander, map, seed, content);
             Assert.Equal(RunOperationError.None, testRun.SelectNode(new MapNodeId(1)));
             Assert.Equal(RunOperationError.None, testRun.CompleteBattle(BattleOutcome.Victory, 90, NoCosmetics));
-            int distinctTypes = testRun.PendingReward!.CardChoices.Select(id => poolById[id].CardType).Distinct().Count();
+            int distinctTypes = testRun.PendingReward!.CardDraft.Choices.Select(id => poolById[id].Play.CardType).Distinct().Count();
             Assert.True(distinctTypes >= 2);
         }
     }
@@ -41,14 +41,14 @@ public sealed class RewardCardChoiceTests
                 new CardDefId($"order_{i}"),
                 $"Order {i}",
                 "Order",
-                CardType.Order,
-                1,
-                CardTargetRule.AnyEnemy,
                 FactionTag: "vanguard",
+                new CardCost(1),
+                new CardPlay(CardType.Order, CardTargetRule.AnyEnemy),
                 Rarity: CardRarity.Common));
         }
 
-        pool.Add(new CardDefinition(new CardDefId("sole_unit"), "Sole Unit", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_sole"), FactionTag: "vanguard", Rarity: CardRarity.Common));
+        pool.Add(new CardDefinition(new CardDefId("sole_unit"), "Sole Unit", "Unit", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_sole")), Rarity: CardRarity.Common));
         return pool;
     }
 }

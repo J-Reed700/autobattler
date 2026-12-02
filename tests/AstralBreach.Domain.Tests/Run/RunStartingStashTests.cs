@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -8,9 +9,9 @@ public sealed class RunStartingStashTests
 {
     private static readonly IReadOnlyList<ItemDefinition> ItemPool =
     [
-        new ItemDefinition(new ItemDefId("item_rare"), "Aegis Matrix", "Bonus shield", ItemRarity.Rare, StartingShield: 15),
-        new ItemDefinition(new ItemDefId("item_common_b"), "Arc Core", "Bonus attack", ItemRarity.Common, BonusAttack: 4),
-        new ItemDefinition(new ItemDefId("item_common_a"), "Flux Cell", "Bonus flux", ItemRarity.Common, BonusFlux: 3),
+        new ItemDefinition(new ItemDefId("item_rare"), "Aegis Matrix", "Bonus shield", ItemRarity.Rare, Opening: new LoadoutOpening(StartingShield: 15)),
+        new ItemDefinition(new ItemDefId("item_common_b"), "Arc Core", "Bonus attack", ItemRarity.Common, new StatModifier { Attack = 4 }),
+        new ItemDefinition(new ItemDefId("item_common_a"), "Flux Cell", "Bonus flux", ItemRarity.Common, new StatModifier { Flux = 3 }),
     ];
 
     [Fact]
@@ -42,20 +43,24 @@ public sealed class RunStartingStashTests
             "Breach Captain",
             "vanguard",
             "Test commander.",
-            new RelicDefId("relic_starter"),
-            [new CardDefId("card_unit_trooper")]);
+            new StartingKit(new RelicDefId("relic_starter"), [new CardDefId("card_unit_trooper")]));
         var commanderUnit = new UnitDefinition(
             commanderUnitId,
             "Kael",
-            UnitClass.Commander,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
-            new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-            Reforming: false, InnateTriggers: []);
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+            new UnitStats(100, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
+            Reforming: false,
+            new UnitKit(InnateTriggers: []));
         var starterCard = new CardDefinition(
-            commander.StarterDeckCardIds[0], "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, Rarity: CardRarity.Starter, FactionTag: FactionTags.Neutral);
-        var startingRelic = new RelicDefinition(commander.StartingRelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
-        var node = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.ForgeCamp, null, null, []);
+            commander.StartingKit.DeckCardIds[0],
+            "Trooper",
+            "Unit",
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex),
+            Rarity: CardRarity.Starter);
+        var startingRelic = new RelicDefinition(commander.StartingKit.RelicId, "Starter Core", "Starter", Rarity: RelicRarity.Starter, FactionTag: FactionTags.Neutral);
+        var node = new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.ForgeCamp, null, null, []);
         var map = new ActMap(1, 1, 1, [node], node.Id);
         TestContent content = TestContent.ForRun(commander, commanderUnit, [starterCard], [startingRelic], map) with
         {

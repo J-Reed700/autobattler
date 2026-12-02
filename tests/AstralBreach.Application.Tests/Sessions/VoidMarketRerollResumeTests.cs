@@ -27,7 +27,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
 
             Assert.Equal(RunOperationError.None, session.RerollShop().Error);
             _rerolledShop = session.GetSnapshot().PhaseState.ActiveShop!;
-            _recentOffersAfterReroll = TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds;
+            _recentOffersAfterReroll = TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered;
         }
         catch
         {
@@ -48,7 +48,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     public void RerollingCountsTheRerollAndRaisesItsPrice()
     {
         Assert.Equal(1, _rerolledShop.RerollCount);
-        Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, _rerolledShop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, _rerolledShop.RerollPrice.Amount);
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
         ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.ActiveShop!;
 
         Assert.Equal(_rerolledShop.RerollCount, resumedShop.RerollCount);
-        Assert.Equal(_rerolledShop.RerollPrice, resumedShop.RerollPrice);
+        Assert.Equal(_rerolledShop.RerollPrice.Amount, resumedShop.RerollPrice.Amount);
     }
 
     [Fact]
@@ -79,7 +79,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     {
         Resume().Save();
 
-        Assert.Equal(_recentOffersAfterReroll, TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds);
+        Assert.Equal(_recentOffersAfterReroll, TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered);
     }
 
     private RunSession Resume() => _content.Resume(_save.Reopen());

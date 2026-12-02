@@ -36,8 +36,8 @@ public static class BattleSalvage
         int baseSalvage = elite
             ? EliteReward + ((actNumber - 1) * EliteRisePerAct)
             : SkirmishReward + ((actNumber - 1) * SkirmishRisePerAct);
-        int floorBonus = node.Floor >= FirstBonusFloor
-            ? (node.Floor - (FirstBonusFloor - 1)) * (elite ? EliteBonusPerFloor : SkirmishBonusPerFloor)
+        int floorBonus = node.Placement.Floor >= FirstBonusFloor
+            ? (node.Placement.Floor - (FirstBonusFloor - 1)) * (elite ? EliteBonusPerFloor : SkirmishBonusPerFloor)
             : 0;
         return WithSectorBonus(baseSalvage + floorBonus, node.Modifier);
     }

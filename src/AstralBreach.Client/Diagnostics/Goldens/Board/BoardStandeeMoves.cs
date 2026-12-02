@@ -96,5 +96,5 @@ internal sealed class BoardStandeeMoves
         BoardHexes.Unit(snapshot, $"gallery unit {FirstId + index}", u => u.Id.Value == FirstId + index);
 
     private static DamageDealtEvent SelfHit(UnitSnapshot unit) =>
-        new(Tick, unit.Id, unit.Id, unit.Position, Amount, ShieldAbsorbed: 0, HpDamage: Amount, DamageType.Kinetic, IsAbilityDamage: false);
+        new(Tick, unit.Id, unit.Id, unit.Position, new LandedDamage(Amount, ShieldAbsorbed: 0, HpDamage: Amount, DamageType.Kinetic, IsAbilityDamage: false));
 }

@@ -15,18 +15,32 @@ internal sealed class RunPolicy
 {
     private readonly Dictionary<MapNodeType, int> _nodeTypeVisits = [];
     private readonly ShopPolicy _shop = new();
+    private readonly Func<RunSession, RunOperationResult> _completeBattle;
     private int _rewardsFinished;
     private int _forgeVisits;
     private int _anomalyVisits;
     private int _vaultVisits;
     private int _armoryVisits;
 
+    /// <summary>A policy for a run played without a meta profile, as the golden runs are: the player owns no cosmetics.</summary>
     /// <param name="rotationOffset">
     /// Where each rotation starts. Runs rarely reach a node type more than once or twice, so giving each
     /// run a different offset is what lets the whole set of runs cover every option.
     /// </param>
     public RunPolicy(int rotationOffset)
+        : this(rotationOffset, static session => session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics))
     {
+    }
+
+    /// <summary>
+    /// A policy whose battles complete through <paramref name="completeBattle"/>, as the game completes them for a player's
+    /// profile.
+    /// </summary>
+    /// <param name="rotationOffset">Where each rotation starts; see <see cref="RunPolicy(int)"/>.</param>
+    /// <param name="completeBattle">Completes a battle the policy has fought, as the game would for the player.</param>
+    public RunPolicy(int rotationOffset, Func<RunSession, RunOperationResult> completeBattle)
+    {
+        _completeBattle = completeBattle;
         _rewardsFinished = rotationOffset;
         _forgeVisits = rotationOffset;
         _anomalyVisits = rotationOffset;
@@ -79,20 +93,19 @@ internal sealed class RunPolicy
         }
 
         RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner &&
-            c.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
+            c.Definition.Play.CardType is CardType.Unit or CardType.Banner &&
+            c.Loadout.Gear.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
         return holder is null
             ? null
             : Do(session.EquipItemOnCard(holder.RunCardId, item), Describe($"equip {item} on card {holder.RunCardId}"));
     }
 
-    private static string FightBattle(RunSession session)
+    private string FightBattle(RunSession session)
     {
         BattleSession battle = session.ActiveBattle
             ?? throw new InvalidOperationException("Run is in battle but has no active battle session.");
         BattleRecord record = BattleAutopilot.Play(battle);
-        // The golden run has no meta profile, so it owns no cosmetics.
-        return Do(session.CompleteActiveBattle(TestHelpers.NoOwnedCosmetics), "battle " + record.Describe());
+        return Do(_completeBattle(session), "battle " + record.Describe());
     }
 
     private string TakeReward(RunSession session, BattleRewardSnapshot reward)
@@ -108,11 +121,6 @@ internal sealed class RunPolicy
             return claimed;
         }
 
-        if (reward.Cosmetic is { Claimed: false } cosmetic)
-        {
-            return Do(session.ClaimRewardCosmetic(), $"claim cosmetic {cosmetic.Id}");
-        }
-
         _rewardsFinished++;
         return Do(session.FinishReward(), "finish reward");
     }
@@ -120,24 +128,25 @@ internal sealed class RunPolicy
     // Relic and item are usually exclusive; alternate which one is preferred so runs take both kinds.
     private string? TryClaimMajorSpoil(RunSession session, BattleRewardSnapshot reward)
     {
-        bool relicOpen = reward.Relic is { Claimed: false } && (reward.Item is not { Claimed: true } || reward.AllowBothMajorSpoils);
-        bool itemOpen = reward.Item is { Claimed: false } && (reward.Relic is not { Claimed: true } || reward.AllowBothMajorSpoils);
+        MajorSpoilsSnapshot spoils = reward.MajorSpoils;
+        bool relicOpen = spoils.Relic is { Claimed: false } && (spoils.Item is not { Claimed: true } || spoils.AllowBoth);
+        bool itemOpen = spoils.Item is { Claimed: false } && (spoils.Relic is not { Claimed: true } || spoils.AllowBoth);
         bool preferRelic = _rewardsFinished % 2 == 0;
         if (relicOpen && (preferRelic || !itemOpen))
         {
-            return Do(session.ClaimRewardRelic(), $"claim relic {reward.Relic?.Id}");
+            return Do(session.ClaimRewardRelic(), $"claim relic {spoils.Relic?.Id}");
         }
 
-        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {reward.Item?.Id}") : null;
+        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {spoils.Item?.Id}") : null;
     }
 
     private string UseForge(RunSession session, RunSnapshot snapshot)
     {
         const int forgeOptions = 3;
         int option = _forgeVisits++ % forgeOptions;
-        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
+        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.Loadout.UpgradeLevel == 0);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
+            c.Definition.Play.CardType is CardType.Unit or CardType.Banner && c.Loadout.Enchantment is null);
 
         if (option == 1 && unupgraded is not null)
         {
@@ -166,7 +175,7 @@ internal sealed class RunPolicy
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (choices[index].SalvageDelta >= 0 || snapshot.Inventory.Salvage >= -choices[index].SalvageDelta)
+            if (choices[index].Resources.IsAffordableWith(snapshot.Inventory.Salvage))
             {
                 return Do(session.ResolveAnomalyChoice(index), Describe($"anomaly choice {index}"));
             }

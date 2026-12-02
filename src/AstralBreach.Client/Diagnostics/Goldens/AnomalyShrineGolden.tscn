@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Diagnostics/Goldens/Shrine/AnomalyShrineGoldenScene.cs" id="1_shrine"]
+
+[node name="AnomalyShrineGolden" type="Node"]
+script = ExtResource("1_shrine")

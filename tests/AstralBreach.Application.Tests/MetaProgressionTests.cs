@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Application.Tests.GoldenMaster;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -19,6 +18,9 @@ public sealed class MetaProgressionTests
 
     /// <summary>A Breach Depth above 0, so a history entry that drops the depth shows.</summary>
     private const int LostRunDepth = 2;
+
+    private const int LostRunRotation = 7;
+    private const int WonRunRotation = 1;
 
     [Fact]
     public void LoadWithoutASaveStartsFromAnEmptyProfile()
@@ -53,11 +55,25 @@ public sealed class MetaProgressionTests
         Assert.Equal([Crown], repository.Saved!.UnlockedCosmeticIds);
     }
 
+    /// <summary>An unsaved progression keeps its changes, and nothing it changes reaches another.</summary>
+    [Fact]
+    public void AnUnsavedProgressionStartsEmptyAndKeepsItsChangesToItself()
+    {
+        MetaProgression unsaved = MetaProgression.Unsaved(Catalog);
+        AssertEmpty(unsaved.GetSnapshot());
+
+        unsaved.UnlockCosmetic(Crown);
+        unsaved.EquipCosmetic(Vaelis, Crown);
+
+        Assert.Equal(Crown, unsaved.GetSnapshot().Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
+        AssertEmpty(MetaProgression.Unsaved(Catalog).GetSnapshot());
+    }
+
     [Fact]
     public void LoadSnapshotsTheSavedRecordsHistoryAndCosmetics()
     {
         var repository = new InMemoryMetaRepository();
-        var entry = new RunHistoryEntry(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, "Vaelis", BattleModeKind.RealtimeBlitz, 3, true, 3, 9, 2, FinishedAt);
+        var entry = new RunHistoryEntry(new RunIdentity(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, BattleModeKind.RealtimeBlitz, 3), "Vaelis", new RunOutcome(true, 3, 9, 2), FinishedAt);
         repository.Save(MetaProfile.Empty.RecordRun(entry).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
 
         MetaSnapshot meta = MetaProgression.Load(repository, Catalog).Progression.GetSnapshot();
@@ -65,12 +81,21 @@ public sealed class MetaProgressionTests
         Assert.Equal(new RunRecordsSnapshot(1, 1, 3, meta.Records.HighestDepthByCommander), meta.Records);
         Assert.Equal(3, meta.Records.HighestDepthByCommander[Vaelis]);
         RunHistorySnapshot run = Assert.Single(meta.RecentRuns);
-        Assert.Equal(new RunSettingsSnapshot(entry.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
+        Assert.Equal(new RunSettingsSnapshot(entry.Identity.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
         Assert.Equal((Vaelis, "Vaelis", FinishedAt), (run.CommanderId, run.CommanderName, run.CompletedAtUtc));
         Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2), run.Outcome);
         Assert.Equal(RunActs.Total, meta.TotalActs);
         Assert.True(meta.Cosmetics.IsUnlocked(Crown));
         Assert.Equal(Crown, meta.Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
+    }
+
+    /// <summary>The snapshot names the profile's cap on its history, which the title's codex shows.</summary>
+    [Fact]
+    public void TheSnapshotSaysHowManyOfTheLatestRunsTheHistoryKeeps()
+    {
+        MetaSnapshot meta = MetaProgression.Unsaved(Catalog).GetSnapshot();
+
+        Assert.Equal(MetaProfile.MaxRecentRuns, meta.MaxRecentRuns);
     }
 
     [Fact]
@@ -146,15 +171,18 @@ public sealed class MetaProgressionTests
         Assert.Equal(0, repository.SaveCount);
     }
 
+    /// <summary>
+    /// Recording a run leaves the cosmetics alone: a victory's trophy is collected when its battle completes, and this run
+    /// completed its battles without the profile.
+    /// </summary>
     [Fact]
-    public void RecordingAWonRunAddsItToTheHistoryOnceAndUnlocksItsTrophy()
+    public void RecordingAWonRunAddsItToTheHistoryOnceAndUnlocksNothing()
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
-        RunSession session = PlayWonRun();
+        RunSession session = PlayWonRun(new RunPolicy(WonRunRotation));
         RunSnapshot won = session.GetSnapshot();
-        CosmeticDefId? trophy = won.PhaseState.VictoryCosmeticReward;
-        Assert.NotNull(trophy);
+        Assert.NotNull(won.PhaseState.VictoryCosmeticReward);
 
         progression.RecordFinishedRun(session, FinishedAt);
         progression.RecordFinishedRun(session, FinishedAt.AddMinutes(5));
@@ -168,23 +196,30 @@ public sealed class MetaProgressionTests
         Assert.Equal(
             new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated),
             run.Outcome);
-        Assert.True(meta.Cosmetics.IsUnlocked(trophy.Value));
+        Assert.Empty(meta.Cosmetics.UnlockedIds);
         Assert.Equal(1, repository.SaveCount);
     }
 
+    /// <summary>
+    /// The game completes each battle through <see cref="BattleCompleter"/>, so completing the last one collects the
+    /// victory's trophy.
+    /// </summary>
     [Fact]
-    public void RecordingAWonRunWhoseTrophyIsAlreadyUnlockedSavesOnce()
+    public void AWonRunsTrophyIsCollectedWhenItsLastBattleCompletesSoRecordingTheRunOnlyAddsTheRun()
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
-        RunSession session = PlayWonRun();
-        progression.UnlockCosmetic(session.GetSnapshot().PhaseState.VictoryCosmeticReward!.Value);
+        RunSession session = PlayWonRun(new RunPolicy(WonRunRotation, run => BattleCompleter.CompleteActiveBattle(run, progression)));
+        CosmeticDefId trophy = session.GetSnapshot().PhaseState.VictoryCosmeticReward!.Value;
+        Assert.True(progression.GetSnapshot().Cosmetics.IsUnlocked(trophy));
+        IReadOnlySet<CosmeticDefId> unlockedBefore = progression.GetSnapshot().Cosmetics.UnlockedIds;
         int savesBefore = repository.SaveCount;
 
         progression.RecordFinishedRun(session, FinishedAt);
 
         Assert.Equal(savesBefore + 1, repository.SaveCount);
         Assert.Single(progression.GetSnapshot().RecentRuns);
+        Assert.Equal(unlockedBefore, progression.GetSnapshot().Cosmetics.UnlockedIds);
     }
 
     [Fact]
@@ -192,7 +227,7 @@ public sealed class MetaProgressionTests
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
-        RunSession session = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
+        RunSession session = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, new RunPolicy(LostRunRotation), LostRunDepth);
         RunSnapshot lost = session.GetSnapshot();
         Assert.Equal(RunPhase.Defeat, lost.Phase);
         Assert.InRange(lost.Progress.ActNumber, 1, RunActs.Total - 1);
@@ -216,8 +251,8 @@ public sealed class MetaProgressionTests
     {
         var repository = new InMemoryMetaRepository();
         MetaProgression progression = MetaProgression.Load(repository, Catalog).Progression;
-        RunSession first = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
-        RunSession replay = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, rotationOffset: 7, LostRunDepth);
+        RunSession first = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, new RunPolicy(LostRunRotation), LostRunDepth);
+        RunSession replay = PlayToTheEnd(Catalog, BattleModeKind.RealtimeBlitz, 0x5EED2002UL, new RunPolicy(LostRunRotation), LostRunDepth);
 
         progression.RecordFinishedRun(first, FinishedAt);
         progression.RecordFinishedRun(replay, FinishedAt.AddHours(1));
@@ -245,21 +280,24 @@ public sealed class MetaProgressionTests
         Assert.Equal(0, repository.SaveCount);
     }
 
-    /// <summary>A Vaelis Tactical Clash run on the run golden master's seed, at another rotation, which wins all three acts.</summary>
-    private static RunSession PlayWonRun()
+    /// <summary>
+    /// A Vaelis Tactical Clash run on the run golden master's seed, played by <paramref name="policy"/>, which wins all
+    /// three acts.
+    /// </summary>
+    private static RunSession PlayWonRun(RunPolicy policy)
     {
         // Against fights the autopilot always wins, so the run is won whatever the shipped fights' difficulty is.
-        RunSession session = PlayToTheEnd(PushoverContent.Load(), BattleModeKind.TacticalClash, 0x5EED1001UL, rotationOffset: 1, breachDepth: 0);
+        RunSession session = PlayToTheEnd(PushoverContent.Load(), BattleModeKind.TacticalClash, 0x5EED1001UL, policy, breachDepth: 0);
         Assert.Equal(RunPhase.Victory, session.GetSnapshot().Phase);
         return session;
     }
 
     /// <summary>Autopilots a Vaelis run at the Breach Depth until it ends, as the run golden master plays it.</summary>
-    private static RunSession PlayToTheEnd(JsonContentCatalog catalog, BattleModeKind mode, ulong seed, int rotationOffset, int breachDepth)
+    private static RunSession PlayToTheEnd(JsonContentCatalog catalog, BattleModeKind mode, ulong seed, RunPolicy policy, int breachDepth)
     {
         var request = new NewRunRequest(Vaelis, mode, seed, breachDepth);
         RunSession session = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), new InMemoryRunRepository());
-        RunAutopilot.Play(session, rotationOffset);
+        RunAutopilot.Play(session, policy);
         return session;
     }
 
@@ -270,26 +308,5 @@ public sealed class MetaProgressionTests
         Assert.Empty(meta.RecentRuns);
         Assert.Empty(meta.Cosmetics.UnlockedIds);
         Assert.Empty(meta.Cosmetics.EquippedFor(Vaelis));
-    }
-
-    /// <summary>Keeps the latest profile in memory and counts the saves.</summary>
-    private sealed class InMemoryMetaRepository : IMetaRepository
-    {
-        private SaveLoadResult<MetaProfile> _stored = SaveLoadResult.NotFound<MetaProfile>();
-
-        public int SaveCount { get; private set; }
-
-        public MetaProfile? Saved => _stored.Value;
-
-        /// <summary>Makes loads find a save that can't be used.</summary>
-        public void HoldUnusableSave(string diagnostic) => _stored = SaveLoadResult.Unusable<MetaProfile>(SaveLoadStatus.Corrupt, diagnostic);
-
-        public SaveLoadResult<MetaProfile> Load(IContentDefinitions content) => _stored;
-
-        public void Save(MetaProfile profile)
-        {
-            _stored = SaveLoadResult.Loaded(profile);
-            SaveCount++;
-        }
     }
 }

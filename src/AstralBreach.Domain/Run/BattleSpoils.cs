@@ -40,16 +40,9 @@ internal static class BattleSpoils
         CosmeticDefId? cosmetic = elite ? EliteTrophy(stepped, content, rng, apex, ownedCosmeticIds) : null;
         var reward = new BattleRewardState(
             SalvageReward: salvage,
-            CardChoices: [.. cards.Cards.Select(static card => card.Id)],
-            RelicReward: relic,
-            CardClaimed: false,
-            RelicClaimed: false,
-            ItemReward: item,
-            ItemClaimed: false,
-            CardUpgradeLevels: upgradeLevels,
-            AllowBothMajorSpoils: apex,
-            CosmeticReward: cosmetic,
-            CosmeticClaimed: false);
+            CardDraft: new CardDraft([.. cards.Cards.Select(static card => card.Id)], upgradeLevels, Claimed: false),
+            MajorSpoils: new MajorSpoils(relic, RelicClaimed: false, item, ItemClaimed: false, AllowBoth: apex),
+            CosmeticReward: cosmetic);
         return (stepped with { Offers = cards.History }).In(new RewardRoom(reward));
     }
 

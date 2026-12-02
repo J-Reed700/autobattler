@@ -133,7 +133,7 @@ public sealed class EffectFieldCheckTests
 
         string at = $"cards.json: Cards[{cardId}].OrderEffects[0]{PathTo(part)}.{field}";
         Assert.Equal([new ContentProblem(kind, at, value)], content.Problems);
-        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).OrderEffects!);
+        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).Play.OrderEffects!);
     }
 
     /// <summary>
@@ -158,7 +158,7 @@ public sealed class EffectFieldCheckTests
         Assert.Equal(
             [new ContentProblem(kind, $"{at}.{field}", value), new ContentProblem(Unknown, $"{at}.{unknownField}", unknownKey)],
             content.Problems);
-        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).OrderEffects!);
+        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).Play.OrderEffects!);
     }
 
     [Theory]
@@ -171,7 +171,7 @@ public sealed class EffectFieldCheckTests
         (LoadedContent<JsonContentCatalog> content, string cardId) = ContentEdits.LoadWithOrderEffects($"[{Wrapped(Part.Action, action)}]");
 
         Assert.Empty(content.Problems);
-        Assert.Single(content.Catalog.GetCard(new CardDefId(cardId)).OrderEffects!);
+        Assert.Single(content.Catalog.GetCard(new CardDefId(cardId)).Play.OrderEffects!);
     }
 
     private static string Wrapped(Part part, string json) => part switch

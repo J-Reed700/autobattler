@@ -76,9 +76,9 @@ public sealed class RunStartTests : IClassFixture<RealContentFixture>, IDisposab
         RunSnapshot snapshot = Start(commanderId);
         CommanderDefinition commander = _content.Catalog.GetCommander(new CommanderDefId(commanderId));
 
-        Assert.Equal(commander.StarterDeckCardIds.Count, snapshot.Inventory.Deck.Count);
+        Assert.Equal(commander.StartingKit.DeckCardIds.Count, snapshot.Inventory.Deck.Count);
         Assert.Equal(
-            commander.StarterDeckCardIds,
+            commander.StartingKit.DeckCardIds,
             snapshot.Inventory.Deck.Select(c => c.Definition.Id).ToList());
     }
 
@@ -90,7 +90,7 @@ public sealed class RunStartTests : IClassFixture<RealContentFixture>, IDisposab
         CommanderDefinition commander = _content.Catalog.GetCommander(new CommanderDefId(commanderId));
 
         RelicDefinition relic = Assert.Single(snapshot.Inventory.Relics);
-        Assert.Equal(commander.StartingRelicId, relic.Id);
+        Assert.Equal(commander.StartingKit.RelicId, relic.Id);
     }
 
     [Theory]

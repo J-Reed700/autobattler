@@ -18,7 +18,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot()));
+        Assert.True(Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot()));
     }
 
     [Theory]
@@ -29,7 +29,7 @@ public sealed class SelfDamagePolicyTests
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
         UnitSnapshot commander = battle.View().Commander;
 
-        Assert.Equal(expected, Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithHealth(commander, commanderHp)));
+        Assert.Equal(expected, Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot().WithHealth(commander, commanderHp)));
     }
 
     [Theory]
@@ -48,7 +48,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact);
 
-        Assert.False(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot()));
+        Assert.False(Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot()));
     }
 
     // Hammer of Dawn costs one energy and one star.
@@ -59,7 +59,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact, "card_hammer_of_dawn");
 
-        Assert.Equal(expected, Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithStars(stars)));
+        Assert.Equal(expected, Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot().WithStars(stars)));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class SelfDamagePolicyTests
         // Starfall Barrage costs two energy and two stars.
         StagedBattle battle = StagedBattle.With(DarkPact, "card_starfall_barrage");
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0).WithStars(0)));
+        Assert.True(Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0).WithStars(0)));
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0)));
+        Assert.True(Allows(battle, Pact.Play.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0)));
     }
 
     private static bool Allows(StagedBattle battle, int selfDamage, BattleSnapshot snapshot) =>

@@ -15,26 +15,27 @@ internal static class RunRoomMapping
     /// (<see cref="MapContentAssignmentRule"/>), and resolving the event clears it.
     /// </summary>
     /// <exception cref="UnreachableStateException">The memento holds a room's state outside its phase, or not in it.</exception>
-    public static RunRoom FromMemento(RunMemento memento)
+    public static RunRoom FromMemento(RunPositionMemento position)
     {
-        RunPhase phase = memento.Phase;
+        RunPhase phase = position.Phase;
+        RunRoomMemento room = position.Room;
         RunRoom?[] stateRooms =
         [
-            HeldExactlyIn(phase, RunPhase.BattleReward, memento.PendingReward, "pending reward", static reward => new RewardRoom(reward)),
-            HeldExactlyIn(phase, RunPhase.VoidMarket, memento.ActiveShop, "open Void Market", static shop => new ShopRoom(shop)),
-            HeldExactlyIn(phase, RunPhase.TreasureVault, memento.ActiveVault, "open vault", static vault => new VaultRoom(vault)),
-            HeldExactlyIn(phase, RunPhase.ArmoryRelay, memento.ActiveArmory, "open armory", static armory => new ArmoryRoom(armory)),
+            HeldExactlyIn(phase, RunPhase.BattleReward, room.PendingReward, "pending reward", static reward => new RewardRoom(reward)),
+            HeldExactlyIn(phase, RunPhase.VoidMarket, room.ActiveShop, "open Void Market", static shop => new ShopRoom(shop)),
+            HeldExactlyIn(phase, RunPhase.TreasureVault, room.ActiveVault, "open vault", static vault => new VaultRoom(vault)),
+            HeldExactlyIn(phase, RunPhase.ArmoryRelay, room.ActiveArmory, "open armory", static armory => new ArmoryRoom(armory)),
             HeldExactlyIn(
-                phase, RunPhase.ActTransition, memento.PendingActTransition, "pending transition",
+                phase, RunPhase.ActTransition, room.PendingActTransition, "pending transition",
                 static transition => new ActTransitionRoom(transition))
         ];
         UnreachableStateException.ThrowUnless(
-            memento.LastEventSummary is null || phase == RunPhase.MapNavigation,
+            room.LastEventSummary is null || phase == RunPhase.MapNavigation,
             $"Saved run is in the {phase} phase but holds the last event's summary, which only the map shows.");
         UnreachableStateException.ThrowUnless(
-            memento.ActiveEventId is null || phase == RunPhase.AnomalyShrine,
+            room.ActiveEventId is null || phase == RunPhase.AnomalyShrine,
             $"Saved run is in the {phase} phase but holds an active event.");
-        return stateRooms.OfType<RunRoom>().SingleOrDefault() ?? RoomWithoutState(memento);
+        return stateRooms.OfType<RunRoom>().SingleOrDefault() ?? RoomWithoutState(phase, room);
     }
 
     /// <summary>
@@ -42,14 +43,14 @@ internal static class RunRoomMapping
     /// An ended run has no save and a phase no node holds isn't restored, both refused first by <see cref="RunPhaseRules"/>,
     /// so no other phase gets here.
     /// </summary>
-    private static RunRoom RoomWithoutState(RunMemento memento) => memento.Phase switch
+    private static RunRoom RoomWithoutState(RunPhase phase, RunRoomMemento room) => phase switch
     {
-        RunPhase.MapNavigation => new MapRoom(memento.LastEventSummary),
+        RunPhase.MapNavigation => new MapRoom(room.LastEventSummary),
         RunPhase.InBattle => BattleRoom.Entered,
         RunPhase.ForgeCamp => ForgeRoom.Entered,
         RunPhase.AnomalyShrine => new ShrineRoom(
-            memento.ActiveEventId ?? throw new UnreachableStateException("Saved run is at a shrine but holds no active event.")),
-        var phase => throw new UnreachableStateException($"Saved run is in the {phase} phase, which has no room a save restores.")
+            room.ActiveEventId ?? throw new UnreachableStateException("Saved run is at a shrine but holds no active event.")),
+        _ => throw new UnreachableStateException($"Saved run is in the {phase} phase, which has no room a save restores.")
     };
 
     private static RunRoom? HeldExactlyIn<TState>(

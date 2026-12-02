@@ -40,7 +40,7 @@ internal sealed class BattleBuilder
     private int _breachDepth;
     private SectorModifier _sectorModifier = SectorModifier.None;
     private int _commanderHp = UnitDefinitionBuilder.DefaultMaxHp;
-    private int? _commanderMaxHp;
+    private int? _commanderRunMaxHp;
     private IReadOnlyList<IStatusEffectHandler> _statusHandlers = [];
     private IRandomNumberGenerator? _rng;
     private DoctrineDefinition? _doctrine;
@@ -107,10 +107,11 @@ internal sealed class BattleBuilder
         return this;
     }
 
-    public BattleBuilder WithCommanderHp(int startingHp, int? maxHpOverride)
+    /// <summary>Has the commander bring <paramref name="startingHp"/> and, when given, <paramref name="runMaxHp"/> from the run.</summary>
+    public BattleBuilder WithCommanderHp(int startingHp, int? runMaxHp)
     {
         _commanderHp = startingHp;
-        _commanderMaxHp = maxHpOverride;
+        _commanderRunMaxHp = runMaxHp;
         return this;
     }
 
@@ -144,7 +145,7 @@ internal sealed class BattleBuilder
             new BattleSetup(
                 encounter,
                 new BattleSector(_actNumber, _floorIndex, _breachDepth, _sectorModifier),
-                new BattleCommander(_units[CommanderId], _commanderHp, _commanderMaxHp, _commanderItems),
+                new BattleCommander(_units[CommanderId], _commanderHp, _commanderRunMaxHp, _commanderItems),
                 _relics,
                 _units,
                 _augments,

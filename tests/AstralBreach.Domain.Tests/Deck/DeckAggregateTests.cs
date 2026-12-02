@@ -11,9 +11,11 @@ public sealed class DeckAggregateTests
             new CardDefId(id),
             id,
             "Test card",
-            cardType,
-            cost,
-            cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(cost),
+            new CardPlay(
+                cardType,
+                cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly));
 
     private static List<CardInstance> CreateSampleCards(int count, CardType type = CardType.Order)
     {

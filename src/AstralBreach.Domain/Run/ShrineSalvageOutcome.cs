@@ -7,5 +7,5 @@ namespace AstralBreach.Domain.Run;
 internal sealed class ShrineSalvageOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng) =>
-        state with { Resources = state.Resources with { Salvage = state.Resources.Salvage + choice.SalvageDelta } };
+        state with { Resources = state.Resources with { Salvage = state.Resources.Salvage + choice.Resources.SalvageDelta } };
 }

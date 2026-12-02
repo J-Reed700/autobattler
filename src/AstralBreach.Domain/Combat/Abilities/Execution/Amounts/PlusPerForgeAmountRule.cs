@@ -17,7 +17,7 @@ internal sealed class PlusPerForgeAmountRule : AmountRule<PlusPerForgeAmount>
     {
         IReadOnlyList<Unit> allies = run.Battle.GetAliveUnits(run.Context.SourceFaction);
         int forges = allies.Sum(ally => ally.ForgeCount);
-        bool hasForgeUnit = allies.Any(ally => ally.Definition.Traits?.Contains(UnitTrait.Forge) == true);
+        bool hasForgeUnit = allies.Any(ally => ally.Definition.Profile.HasTrait(UnitTrait.Forge));
         return forges == 0 && hasForgeUnit ? 1 : forges;
     }
 }

@@ -11,7 +11,7 @@ public sealed class UnitCardIdentificationTests
     private static ImmutableArray<CardDefinition> ShippedUnitCards =>
     [
         .. ShippedCatalog.Instance.Cards.Values
-            .Where(c => c.CardType is CardType.Unit or CardType.Banner)
+            .Where(c => c.Play.CardType is CardType.Unit or CardType.Banner)
             .OrderBy(c => c.Id.Value, StringComparer.Ordinal)
     ];
 
@@ -22,14 +22,14 @@ public sealed class UnitCardIdentificationTests
 
         var units = UnitCardIdentification.Identify(ShippedCatalog.Instance, cards);
 
-        Assert.Equal(cards.Select(c => c.DeployUnitDefId), units.Keys.Select(id => (UnitDefId?)id));
+        Assert.Equal(cards.Select(c => c.Play.DeployUnitDefId), units.Keys.Select(id => (UnitDefId?)id));
         foreach (CardDefinition card in cards)
         {
-            UnitIdentity identity = units[card.DeployUnitDefId!.Value];
-            Assert.Equal(card.DeployUnitDefId.Value.Value, identity.UnitDefId);
+            UnitIdentity identity = units[card.Play.DeployUnitDefId!.Value];
+            Assert.Equal(card.Play.DeployUnitDefId.Value.Value, identity.UnitDefId);
             Assert.Equal(card.FactionTag, identity.Faction);
-            Assert.Equal(card.EnergyCost, identity.Cost);
-            Assert.Equal(ShippedCatalog.Instance.GetUnit(card.DeployUnitDefId.Value).UnitClass, identity.Class);
+            Assert.Equal(card.Cost.Energy, identity.Cost);
+            Assert.Equal(ShippedCatalog.Instance.GetUnit(card.Play.DeployUnitDefId.Value).Profile.UnitClass, identity.Class);
         }
     }
 
@@ -44,13 +44,14 @@ public sealed class UnitCardIdentificationTests
 
         Assert.Contains($"'{first.Id}'", error.Message, StringComparison.Ordinal);
         Assert.Contains("'a_second_card_for_one_unit'", error.Message, StringComparison.Ordinal);
-        Assert.Contains($"'{first.DeployUnitDefId}'", error.Message, StringComparison.Ordinal);
+        Assert.Contains($"'{first.Play.DeployUnitDefId}'", error.Message, StringComparison.Ordinal);
     }
 
     [Fact]
     public void AUnitOrBannerCardDeployingNoUnitIsRefusedWithTheCardNamed()
     {
-        CardDefinition deploysNothing = ShippedUnitCards[0] with { DeployUnitDefId = null };
+        CardDefinition unitCard = ShippedUnitCards[0];
+        CardDefinition deploysNothing = unitCard with { Play = unitCard.Play with { DeployUnitDefId = null } };
 
         InvalidOperationException error = Assert.Throws<InvalidOperationException>(
             () => UnitCardIdentification.Identify(ShippedCatalog.Instance, [deploysNothing]));

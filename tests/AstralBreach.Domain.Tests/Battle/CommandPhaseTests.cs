@@ -12,7 +12,7 @@ public sealed class CommandPhaseTests
     [Fact]
     public void ACommandPhaseDealsTheHandItIsAskedFor()
     {
-        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", CardType.Order, 1, CardTargetRule.None, FactionTag: FactionTags.Neutral);
+        var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
         CardInstance[] deck = [.. Enumerable.Range(1, 8).Select(i => new CardInstance(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).Build();
         Assert.NotEqual(2, BattleAggregate.OpeningHandDrawCount);

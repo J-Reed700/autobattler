@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Content;
@@ -5,21 +6,18 @@ namespace AstralBreach.Domain.Content;
 /// <summary>
 /// Equippable cybernetic gear definition (The Last Flame style) attachable to Units, Banners, or the Commander.
 /// </summary>
+/// <param name="Id">The item's ID.</param>
+/// <param name="Name">The name the item is shown by.</param>
+/// <param name="Description">What the item does, in words.</param>
+/// <param name="Rarity">How rare the item is.</param>
+/// <param name="StatBonuses">The stats the item adds to its bearer's.</param>
+/// <param name="Opening">What the item gives its bearer as a battle opens.</param>
+/// <param name="Passives">What the item gives its bearer for the rest of the battle besides stats.</param>
 public sealed record ItemDefinition(
     ItemDefId Id,
     string Name,
     string Description,
     ItemRarity Rarity = ItemRarity.Common,
-    int BonusMaxHp = 0,
-    int BonusAttack = 0,
-    int BonusFlux = 0,
-    int BonusArmor = 0,
-    double BonusHaste = 0.0,
-    double BonusCritChance = 0.0,
-    double BonusLeech = 0.0,
-    double BonusManaRegen = 0.0,
-    int StartingShield = 0,
-    double StartingManaPercent = 0.0,
-    int ThornsDamage = 0,
-    double ExecuteThresholdPercent = 0.0,
-    AugmentDefId? GrantedAugmentId = null);
+    StatModifier StatBonuses = default,
+    LoadoutOpening Opening = default,
+    ItemPassives Passives = default);
