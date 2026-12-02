@@ -116,18 +116,34 @@ internal sealed class BattleSnapshotBuilder
                 IsFrozen: u.Statuses.IsFrozen,
                 Statuses: new Dictionary<StatusType, int>(u.Statuses.AllStacks),
                 CanReposition: _battle.CanRepositionUnit(u.Id)),
-            Stats: new UnitStatsSnapshot(
-                MaxHp: u.Stats.MaxHp,
-                MaxMana: u.Stats.Mana.Max,
-                Attack: u.Stats.Offense.Attack,
-                Flux: u.Stats.Offense.Flux,
-                Armor: u.Stats.Armor,
-                ThornsDamage: u.ThornsDamage),
-            Loadout: new UnitLoadoutSnapshot(
-                Tier: u.Tier,
-                UnlockedTierSummary: u.UnlockedTierSummary,
-                AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-                EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList()));
+            Stats: BuildStats(u),
+            Loadout: BuildLoadout(u));
+
+    private static UnitStatsSnapshot BuildStats(Unit u) =>
+        new(
+            MaxHp: u.Stats.MaxHp,
+            MaxMana: u.Stats.Mana.Max,
+            Attack: u.Stats.Offense.Attack,
+            Flux: u.Stats.Offense.Flux,
+            Armor: u.Stats.Armor,
+            ThornsDamage: u.ThornsDamage,
+            Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
+
+    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
+    {
+        UnitStats baseline = u.TierBaseline;
+        return new UnitLoadoutSnapshot(
+            Tier: u.Tier,
+            UnlockedTierSummary: u.UnlockedTierSummary,
+            TierBaseline: new UnitTierBaselineSnapshot(
+                Attack: baseline.Offense.Attack,
+                Flux: baseline.Offense.Flux,
+                Armor: baseline.Armor,
+                Range: baseline.Range,
+                Haste: baseline.Offense.Haste),
+            AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
+            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+    }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
     // from the grid the moment it dies.

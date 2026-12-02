@@ -102,7 +102,19 @@ internal sealed class BoardShowcase
             position,
             new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, profile.MovementArchetype, profile.TargetingPriority, profile.Traits, profile.IsLegendaryHero),
             condition,
-            new UnitStatsSnapshot(stats.MaxHp, stats.Mana.Max, stats.Offense.Attack, stats.Offense.Flux, stats.Armor, ThornsDamage: 0),
-            new UnitLoadoutSnapshot(tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: [])));
+            new UnitStatsSnapshot(
+                stats.MaxHp,
+                stats.Mana.Max,
+                stats.Offense.Attack,
+                stats.Offense.Flux,
+                stats.Armor,
+                ThornsDamage: 0,
+                new UnitStrikeSnapshot(stats.Range, stats.Offense.Haste)),
+            new UnitLoadoutSnapshot(
+                tier,
+                UnlockedTierSummary: null,
+                new UnitTierBaselineSnapshot(stats.Offense.Attack, stats.Offense.Flux, stats.Armor, stats.Range, stats.Offense.Haste),
+                AttachedAugments: [],
+                EquippedItemIds: [])));
     }
 }

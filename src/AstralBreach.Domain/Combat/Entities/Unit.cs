@@ -66,6 +66,13 @@ public sealed class Unit
     public double ExecuteThresholdPercent { get; private set; }
     public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
     public string? UnlockedTierSummary { get; private set; }
+
+    /// <summary>
+    /// The stats the unit's tier gives it: its definition's base stats with each promotion's bonuses, as
+    /// <see cref="Promote"/> applies them, before gear, sector scaling and anything the battle changes.
+    /// </summary>
+    public UnitStats TierBaseline => UnitTierBonus.BaselineAt(Tier, Definition);
+
     public int ForgeCount { get; private set; }
 
     public bool IsAlive => CurrentHp > 0;
@@ -152,10 +159,9 @@ public sealed class Unit
             return;
         }
 
-        ChangeStats(Stats.WithPromotionBonus());
         Tier++;
-
-        UnitTierBonus bonus = UnitTierBonus.For(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        UnitTierBonus bonus = UnitTierBonus.OnPromotionTo(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        // Neither bonus lowers Max HP, so one change heals by their summed gain exactly as one change per bonus would.
         ChangeStats(bonus.StatsAfter);
         ThornsDamage += bonus.ThornsGained;
         ExecuteThresholdPercent = bonus.ExecuteThresholdAfter;

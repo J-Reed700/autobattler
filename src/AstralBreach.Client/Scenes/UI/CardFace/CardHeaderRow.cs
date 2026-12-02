@@ -61,7 +61,7 @@ internal sealed class CardHeaderRow
         _starCostBadge.Visible = header.StarCost.HasValue;
         if (header.StarCost is CardStarCost starCost)
         {
-            ShowStarCost(starCost);
+            CardStarCostPill.Show(_starCostBadge, _starCostLabel, starCost);
         }
 
         // Compact uppercase mono type tag (Armament category WEAPON/ARMOR/AURA with distinct tint)
@@ -86,23 +86,5 @@ internal sealed class CardHeaderRow
         };
         AstralUiKit.StyleMonoLabel(label, fontSize, ink, bold: true);
         return label;
-    }
-
-    private void ShowStarCost(CardStarCost starCost)
-    {
-        StyleBoxFlat starStyle = AstralUiKit.MakeTacticalPanel(
-            starCost.Fill,
-            starCost.Accent,
-            cornerRadius: 2,
-            borderWidth: 1,
-            shadowSize: 0);
-        starStyle.ContentMarginLeft = 4.0f;
-        starStyle.ContentMarginRight = 4.0f;
-        starStyle.ContentMarginTop = 0.0f;
-        starStyle.ContentMarginBottom = 0.0f;
-        _starCostBadge.AddThemeStyleboxOverride("panel", starStyle);
-
-        AstralUiKit.StyleMonoLabel(_starCostLabel, 11, starCost.Accent, bold: true);
-        _starCostLabel.Text = starCost.Text;
     }
 }

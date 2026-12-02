@@ -5,16 +5,11 @@
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
 Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
 Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 35
-Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 16
-Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 25
-Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 39
 FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1104
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 956
-FileLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | (file) | 757
 FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 539
 FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 794
-FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1124
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildGlobalTheme(0) | 100
@@ -27,9 +22,6 @@ MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | Sect
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildToastBanner(1) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.BuildTopHudBar(1) | 150
 MethodLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | ActMapScreen.PopulateRelicStrip(1) | 44
-MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.BuildSlot(1) | 136
-MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.ShowSlot(6) | 43
-MethodLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.UpdateSlot(2) | 52
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 231
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 67
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCard(2) | 137
@@ -37,12 +29,6 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | Gloss
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildUiIfNeeded(0) | 108
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RebuildVisuals(1) | 55
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RefitAndCenterCards(0) | 45
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 49
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.BuildUiIfNeeded(0) | 47
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.MakeArmamentSubCard(5) | 55
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.MakeClickableKeywordBadge(3) | 48
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 207
-MethodLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 279
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
@@ -52,8 +38,3 @@ StaticMutableState | src/AstralBreach.Client/Presentation/GlossaryHub.cs | Gloss
 StaticMutableState | src/AstralBreach.Client/Presentation/GlossaryHub.cs | GlossaryHub.StackCloseAllRequested
 StaticMutableState | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.ByIdOrTitle
 StaticMutableState | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.CompiledEntries
-StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.BossTaunts
-StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderBarks
-StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderDefaultFactions
-StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderSpeakerTags
-StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.FallbackBossTaunts
