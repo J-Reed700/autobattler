@@ -63,52 +63,70 @@ public static partial class Designs
         CorruptorStoop(u);
         u.With(new Greathelm { Flat = true, Tee = false, Ridge = false, Visor = 0.04f, Metal = MaterialSlot.Gunmetal,
             Trim = MaterialSlot.Armor, Slit = MaterialSlot.Abyss, Glare = ("#9cff4a", "#eaffc8") },
-            new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Armor : null }, new PlatePauldrons(),
+            new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Armor : null },
+            new PlatePauldrons { Lames = elite ? 3 : 2, Size = elite ? 1.15f : 1f },
             new Gauntlets { Trim = MaterialSlot.Armor }, new Tassets { Trim = MaterialSlot.Armor },
-                new Greaves { Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor, Pointed = true },
-            new SporeChimneys { Girth = 1f + (0.25f * (int)tier), Both = tier == Tier.Champion,
-                Stalk = MaterialSlot.Skin, Vent = MaterialSlot.Crystal, Flesh = MaterialSlot.Hair },
+            new Greaves { Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor, Pointed = true },
+            new SporeChimneys
+            {
+                Girth = 1f + (0.25f * (int)tier), Scale = elite ? 1.18f : 1f, Both = tier == Tier.Champion,
+                Stalk = MaterialSlot.Skin, Vent = MaterialSlot.Crystal, Flesh = MaterialSlot.Hair,
+            },
             CorruptorWeapon(tier), CorruptorShield(tier));
         return u;
     }
 
     /// <summary>
-    /// The stoop: the collarbones squared, the shield arm hanging with its forearm brought forward, the weapon arm
-    /// hanging loose.
+    /// The stoop: the collarbones squared, the shield arm hanging with its forearm brought forward, and the weapon arm
+    /// held cleanly outward beside the body so the curled fist and raised weapon read clear of the torso.
     /// </summary>
     private static void CorruptorStoop(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.25f, -1f, 0.15f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.2f, 0.05f, 0.95f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.3f, -1f, 0f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.3f, -0.5f, 0.7f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.62f, -0.78f, 0.12f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.68f, 0.12f, 0.72f));
+        Hands.Curl(u, "hand.L", 75f);
     }
 
     /// <summary>
-    /// The weapon, a new one each tier: a steel flanged mace, a spiked flail, then a double-bitted greataxe burning
-    /// lime along its edges.
+    /// The weapon, a new one each tier, aimed upward and outward so the fist unmistakably grips the haft: a steel
+    /// flanged mace, a spiked flail, then a double-bitted greataxe burning lime along its edges.
     /// </summary>
-    private static IPart CorruptorWeapon(Tier tier) => tier switch
+    private static IPart CorruptorWeapon(Tier tier)
     {
-        Tier.Standard => new FlangedMace { Hand = "hand.L", Aim = new Vector3(0.2f, -1f, -0.45f), Reach = 0.95f,
-            Shaft = 2.2f, Heft = 1.8f, Flanges = 8, Head = MaterialSlot.Stone, Core = MaterialSlot.Gunmetal,
-            Grip = MaterialSlot.Gunmetal },
-        Tier.Elite => new Flail { Hand = "hand.L", Aim = new Vector3(0.45f, -0.35f, 0.6f), Haft = 0.42f, Ball = 0.11f,
-            Shaft = MaterialSlot.Gunmetal, Iron = MaterialSlot.Stone, Grip = MaterialSlot.Gunmetal },
-        _ => new WarAxe { Hand = "hand.L", Aim = new Vector3(0.45f, -1f, -0.1f), Size = 1.4f, Roll = 90f, Double = true,
-            Haft = MaterialSlot.Gunmetal, Bands = MaterialSlot.Trim, Head = MaterialSlot.Stone,
-            Edge = MaterialSlot.Crystal },
-    };
+        Vector3 aim = new(0.58f, 0.80f, 0.18f);
+        return tier switch
+        {
+            Tier.Standard => new FlangedMace
+            {
+                Hand = "hand.L", Aim = aim, Reach = 0.95f, Shaft = 1.6f, Heft = 1.7f, Flanges = 8,
+                Head = MaterialSlot.Stone, Core = MaterialSlot.Gunmetal, Haft = MaterialSlot.Gunmetal,
+                Grip = MaterialSlot.Wood,
+            },
+            Tier.Elite => new Flail
+            {
+                Hand = "hand.L", Aim = aim, Haft = 0.44f, Ball = 0.13f,
+                Shaft = MaterialSlot.Gunmetal, Iron = MaterialSlot.Stone, Grip = MaterialSlot.Wood,
+            },
+            _ => new WarAxe
+            {
+                Hand = "hand.L", Aim = new Vector3(0.76f, 0.68f, 0.18f), Size = 1.3f, Roll = 22f, Double = true,
+                Haft = MaterialSlot.Wood, Bands = MaterialSlot.Trim, Head = MaterialSlot.Stone,
+                Edge = MaterialSlot.Crystal,
+            },
+        };
+    }
 
     /// <summary>
     /// The fallen knight's colours: dulled cobalt plate under an iron helm, a dulled white shield, bone stalks, plum
     /// flesh and crust, and lime corruption burning in its vents, cracks and eyes.
     /// </summary>
     private static UnitBuild CorruptorPalette(UnitBuild u) => u
-            .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#9b6b8e")))
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#9b6b8e"))
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#41618f")))
-            .Style(MaterialSlot.Stone, SurfaceStyle.Metal(Rgb.FromHex("#868b96")))
+            .Style(MaterialSlot.Stone, MutedStyles.Dulled("#868b96"))
             .Style(MaterialSlot.Skin, SurfaceStyle.Matte(Rgb.FromHex("#bfb49c")))
             .Style(MaterialSlot.Hair, SurfaceStyle.Matte(Rgb.FromHex("#523660")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Matte(Rgb.FromHex("#b7bfc4")))
@@ -126,11 +144,11 @@ public static partial class Designs
     {
         bool elite = tier >= Tier.Elite;
         bool whole = tier == Tier.Champion;
-        Vector2 wide = new(elite ? 1.15f : 1f, 1f);
+        Vector2 wide = new(elite ? 1.2f : 1f, elite ? 1.08f : 1f);
         return new TowerShield
         {
-            Hand = "hand.R", Face = new Vector3(0.05f, 0f, 1f), Width = 0.56f * wide.X, Height = 0.85f, Ground = null,
-                Shift = -0.12f, Standoff = 0.15f, Lattice = null,
+            Hand = "hand.R", Face = new Vector3(0.05f, 0f, 1f), Width = 0.56f * wide.X, Height = 0.85f * wide.Y,
+            Ground = null, Shift = -0.12f, Standoff = 0.15f, Lattice = null,
             Rim = whole ? MaterialSlot.Trim : MaterialSlot.Gunmetal, RimWidth = 0.05f,
                 Break = whole ? null : [.. CorruptorBreak.Select(p => p * wide)], Stain = MaterialSlot.Wood,
             Backing = elite ? MaterialSlot.Hair : null, Overhang = 0.04f,
