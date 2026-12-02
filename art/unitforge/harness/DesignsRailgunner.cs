@@ -25,23 +25,38 @@ public static partial class Designs
             .Bones(1.22f, 1.06f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#3a5a94")))
+            .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#5f86b0")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c9d3dc")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#4a5262")))
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#d8a948"))
+            .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0a1018")))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(tier.Size());
         TokenStance.Square(u, headOn: true);
         RailAim(u);
         u.With(new Greathelm { Metal = MaterialSlot.Plate, Trim = MaterialSlot.Armor, Flat = true, Dome = 0.85f,
-            Ridge = false, Tee = false, Visor = 0.03f },
+            Brow = 0.01f, Ridge = false, Tee = false, Visor = 0.036f, Slit = MaterialSlot.Abyss,
+            Glare = ("#5ff2ff", "#e5fffc"), Squared = true },
             new Breastplate { Keel = null, Trim = MaterialSlot.Armor, Plackart = elite ? MaterialSlot.Plate : null },
             new LongCoat { Char = null, Kick = 26f, Opening = 14f, Girth = 1.2f },
-            new PlatePauldrons { Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2 },
+            new PlatePauldrons { Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2, Size = elite ? 1.18f : 1f },
             new Gauntlets { Trim = MaterialSlot.Gunmetal },
             new Greaves { Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Armor, Pointed = true },
-            new CapacitorPack { Mount = new Vector3(0f, 1.56f, -0.2f), Fin = MaterialSlot.Gunmetal,
-                Casing = MaterialSlot.Armor, Size = elite ? new Vector3(0.3f, 0.38f, 0.13f) : new Vector3(0.26f, 0.32f,
-                0.12f), Fins = elite ? 3 : 2, Armour = elite ? MaterialSlot.Plate : null },
-            new TwinRailCannon { Hand = "hand.L", Fore = "hand.R", Aim = RailLine, Gap = 0.17f + (0.015f * (int)tier),
-                Length = 1.05f + (0.1f * (int)tier), Rear = 0.24f, Shroud = elite ? MaterialSlot.Armor : null,
-                Coils = 3 + (int)tier });
+            new CapacitorPack
+            {
+                Mount = new Vector3(0f, elite ? 1.60f : 1.56f, -0.2f), Fin = MaterialSlot.Gunmetal,
+                Casing = MaterialSlot.Armor, Seam = MaterialSlot.Stone,
+                Size = elite ? new Vector3(0.36f, 0.46f, 0.16f) : new Vector3(0.24f, 0.30f, 0.11f),
+                Fins = elite ? 3 : 2, Armour = elite ? MaterialSlot.Plate : null,
+            },
+            new TwinRailCannon
+            {
+                Hand = "hand.L", Fore = "hand.R", Aim = RailLine,
+                Gap = elite ? 0.22f : 0.195f,
+                Length = tier switch { Tier.Standard => 0.98f, Tier.Elite => 1.24f, _ => 1.38f },
+                Rear = 0.24f, Shroud = elite ? MaterialSlot.Armor : null, Brake = elite,
+                Coils = 2 + (int)tier, Channel = MaterialSlot.Stone,
+            });
         if (tier == Tier.Champion) u.With(RailBanner);
         return u;
     }

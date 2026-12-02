@@ -3,17 +3,19 @@ using AstralBreach.Art.Units.Profile;
 using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
+using static MutedStyles;
 
 /// <summary>
-/// Chrono Warden: a teal time-knight standing square and broad, a polearm planted upright in its outflung right fist and
-/// a small gilt hourglass carried at its left hip, the dark gauntlet clasped round the glass's waist over glowing sand. A
-/// close helm flared over the throat and crested with a gold half-gear, a gilt brow over the visor slit and no keel down
-/// the face, level dome pauldrons, a deep-teal tabard cut above the knees so both gilt knee plates show whole. Each tier
-/// carries its own polearm, in steel over a gilt gear: a glaive; a halberd, spear point and back fluke, and a crescent axe
-/// whose steel blade has a bright honed edge and the haft running behind it; and the champion's spear with a glowing head
-/// cut like a clock's spade hand. The elite swells the pauldrons, plates the
-/// tabard and frames the hourglass heavier; the champion keeps the crest, caps the hourglass with a gilt ball finial at each end and hangs a gilt clock-face ring behind the helm,
-/// centred on the face and marked at the quarters, with no hands: hands reaching out beside the crest read as horns.
+/// Chrono Warden: a teal time-knight standing square and broad, a polearm planted upright in its outflung right fist
+/// and a small gilt hourglass carried at its left hip, the dark gauntlet clasped round the glass's waist over glowing
+/// sand. A close helm flared over the throat and crested with a gold half-gear, a gilt brow over the visor slit and no
+/// keel down the face, level dome pauldrons, a deep-teal tabard cut above the knees so both gilt knee plates show
+/// whole. Each tier carries its own polearm, in steel over a gilt gear: a glaive; a halberd, spear point and back
+/// fluke, and a crescent axe whose steel blade has a bright honed edge and the haft running behind it; and the
+/// champion's spear with a glowing head cut like a clock's spade hand. The elite adds a breastplate and greaves, swells
+/// the pauldrons and braces the hourglass; the champion keeps the crest and elite armour, adds a deep-teal cape, caps
+/// the hourglass with gilt ball finials and hangs a gilt clock-face ring behind the helm, centred on the face and
+/// marked at the quarters, with no hands: hands reaching out beside the crest read as horns.
 /// </summary>
 public static partial class Designs
 {
@@ -27,22 +29,49 @@ public static partial class Designs
             .Bones(1.08f, 1f, "spine.002", "spine.003")
             .Bone("head", 1.08f, 1.08f)
             .Tilt("forearm.L", 28f).Tilt("upper_arm.R", 0f, -45f, -35f)
-            .Style(MaterialSlot.Armor, SurfaceStyle.Metal(Rgb.FromHex("#3f8a86")))
-            .Style(MaterialSlot.Crystal, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#2f7d74"), RampStyle.Material), 0.9f, 30f, false))
-            .Style(MaterialSlot.Bone, SurfaceStyle.Metal(Rgb.FromHex("#9db0b8")))
-            .Style(MaterialSlot.Plate, SurfaceStyle.Metal(Rgb.FromHex("#e4f0f2")))
+            .Style(MaterialSlot.Armor, Dulled("#3f8a86"))
+            .Style(MaterialSlot.Trim, Dulled("#e0b452"))
+            .Style(MaterialSlot.Crystal, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#2f7d74"), RampStyle.Material), 0.9f, 30f, false))
+            .Style(MaterialSlot.Bone, SurfaceStyle.Satin(Rgb.FromHex("#9db0b8")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#e4f0f2")))
             .Scaled(tier.Size());
         ChestSquare.Level(u);
         TokenStance.Square(u);
         u.Paint(MaterialSlot.Gunmetal, ["shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R"]);
         u.Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")]);
-        u.With(new GearCrestHelm { Across = true }, Faces.Visor(),
-            new Tabard { Sweep = 54f, Hem = 0.6f, Trim = MaterialSlot.Cloth, Plated = elite ? MaterialSlot.Armor : null },
-            new DomePauldrons { Size = elite ? 1.15f : 1f },
-            new CarriedHourglass { Size = 0.4f, Braced = elite, Finials = king }, new KneePlates { Material = MaterialSlot.Trim },
+        u.With(new GearCrestHelm { Across = true }, WardenVisor(),
+            new Cuirass { Trim = MaterialSlot.Armor, Belt = MaterialSlot.Trim },
+            new Tabard { Sweep = 54f, Hem = 0.6f, Top = 1.02f,
+                Trim = MaterialSlot.Cloth, Plated = elite ? MaterialSlot.Armor : null },
+            new DomePauldrons { Size = elite ? 1.24f : 1f, Screen = true },
+            new CarriedHourglass { Size = elite ? 0.45f : 0.4f, Braced = elite, Finials = king },
+            new KneePlates { Material = MaterialSlot.Trim },
             Polearm(tier));
-        if (king) u.With(new ClockHalo { Centre = new Vector3(-0.1f, 1.72f, -0.2f), Radius = 0.3f, Hands = null });
+        if (elite)
+        {
+            u.With(new Breastplate { Keel = null, Plackart = MaterialSlot.Armor },
+                new Greaves { Trim = MaterialSlot.Trim, Knee = MaterialSlot.Trim, Pointed = true });
+        }
+        if (king)
+        {
+            u.With(
+                new ClockHalo { Centre = new Vector3(-0.08f, 1.73f, -0.2f), Radius = 0.31f, Hands = null },
+                new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Hem = 0.48f, Flare = 1.65f });
+        }
         return u;
+    }
+
+    /// <summary>
+    /// Two glowing eye slits centred in the dark visor band of <see cref="GearCrestHelm"/>, narrow enough that all
+    /// four ink pixels land cleanly on every tier in the three-quarter view.
+    /// </summary>
+    private static FaceSet WardenVisor()
+    {
+        var ink = Stamp.Palette(('G', "#e6fff6"), ('g', "#5fffd0"));
+        Vector3 slit = GearCrestHelm.Slit + new Vector3(0, 0, -0.008f);
+        return new FaceSet([new(slit, Vector3.UnitZ, Stamp.Mirrored(ink, 0, "Gg."),
+            Small: Stamp.Mirrored(ink, 0, "G.."))]);
     }
 
     /// <summary>
@@ -55,16 +84,19 @@ public static partial class Designs
         Tier.Standard => new GearPolearm
         {
             Above = 0.72f, Below = 0.83f, Head = new Vector2(0.38f, 0.13f),
-            Outline = [new(-0.5f, 0f), new(0.5f, 0f), new(0.95f, 0.35f), new(0.85f, 0.7f), new(0.3f, 0.92f), new(-0.55f, 1f), new(-0.6f, 0.6f)],
+            Outline = [new(-0.5f, 0f), new(0.5f, 0f), new(0.95f, 0.35f), new(0.85f, 0.7f),
+                new(0.3f, 0.92f), new(-0.55f, 1f), new(-0.6f, 0.6f)],
         },
         Tier.Elite => new GearPolearm
         {
-            Above = 0.8f, Below = 0.8f, Head = new Vector2(0.22f, 0.1f), Axe = new Vector2(0.42f, 0.19f), Fluke = 0.12f, Edge = MaterialSlot.Plate, HaftSink = 0.025f,
+            Above = 0.8f, Below = 0.8f, Head = new Vector2(0.24f, 0.11f), Axe = new Vector2(0.48f, 0.23f),
+            Fluke = 0.14f, Edge = MaterialSlot.Plate, HaftSink = 0.025f,
         },
         _ => new GearPolearm
         {
-            Above = 0.8f, Below = 0.78f, Head = new Vector2(0.48f, 0.22f), Point = MaterialSlot.Energy,
-            Outline = [new(0.3f, 0f), new(0.25f, 0.5f), new(1f, 0.7f), new(0f, 1f), new(-1f, 0.7f), new(-0.25f, 0.5f), new(-0.3f, 0f)],
+            Above = 0.8f, Below = 0.78f, Head = new Vector2(0.52f, 0.24f), Point = MaterialSlot.Energy,
+            Outline = [new(0.3f, 0f), new(0.25f, 0.5f), new(1f, 0.7f), new(0f, 1f), new(-1f, 0.7f),
+                new(-0.25f, 0.5f), new(-0.3f, 0f)],
         },
     };
 }

@@ -40,6 +40,9 @@ public sealed record TwinRailCannon : IPart
     /// <summary>An armour plate over each rail's rear half, when set.</summary>
     public MaterialSlot? Shroud { get; init; }
 
+    /// <summary>Flared muzzle accelerator fins at the barrel tip, when set.</summary>
+    public bool Brake { get; init; }
+
     public MaterialSlot Rails { get; init; } = MaterialSlot.Gunmetal;
 
     /// <summary>The coil windings, the breech and the clamps.</summary>
@@ -56,19 +59,20 @@ public sealed record TwinRailCannon : IPart
         u.Rigid(Hand, Box(Trim, 0.05f, 0.03f, 0.05f, 0.008f), At(0, -0.11f, 0) * fist);
         Matrix4x4 at = Barrel(u, fist, along);
         float mid = Gap / 2f;
-        u.Rigid(Hand, Tube(Rails, [new(0, -Rear, 0), new(0, Length, 0)], 0.02f, 8), at);
-        u.Rigid(Hand, Tube(Rails, [new(0, -Rear, Gap), new(0, Length, Gap)], 0.022f, 8), at);
-        u.Rigid(Hand, Tube(Channel, [new(0, -Rear * 0.5f, mid), new(0, Length - 0.04f, mid)], 0.011f, 6), at);
-        u.Rigid(Hand, Box(Trim, 0.07f, 0.08f, Gap + 0.09f, 0.012f), At(0, -Rear, mid) * at);
-        u.Rigid(Hand, Box(Rails, 0.06f, 0.05f, Gap + 0.07f, 0.01f), At(0, Length - 0.02f, mid) * at);
-        u.Rigid(Hand, Box(Rails, 0.07f, 0.2f, Gap + 0.03f, 0.01f), At(0, 0.0f, mid) * at);
+        u.Rigid(Hand, Tube(Rails, [new(0, -Rear, 0), new(0, Length, 0)], 0.025f, 8), at);
+        u.Rigid(Hand, Tube(Rails, [new(0, -Rear, Gap), new(0, Length, Gap)], 0.026f, 8), at);
+        u.Rigid(Hand, Tube(Channel, [new(0, -Rear * 0.5f, mid), new(0, Length - 0.03f, mid)], 0.021f, 6), at);
+        u.Rigid(Hand, Box(Trim, 0.075f, 0.085f, Gap + 0.095f, 0.012f), At(0, -Rear, mid) * at);
+        u.Rigid(Hand, Box(Rails, 0.065f, 0.06f, Gap + 0.075f, 0.01f), At(0, Length - 0.02f, mid) * at);
+        u.Rigid(Hand, Box(Rails, 0.075f, 0.22f, Gap + 0.04f, 0.01f), At(0, 0.0f, mid) * at);
         Stock(u, at, mid);
         for (int k = 0; k < Coils; k++)
         {
-            float y = Length * (0.25f + (0.7f * k / Math.Max(1, Coils - 1)));
-            u.Rigid(Hand, Torus.Of(Trim, mid + 0.026f, 0.013f, 14, 6), At(0, y, mid) * at);
+            float y = Length * (0.45f + (0.47f * k / Math.Max(1, Coils - 1)));
+            u.Rigid(Hand, Torus.Of(Trim, mid + 0.034f, 0.021f, 14, 6), At(0, y, mid) * at);
         }
         if (Shroud is { } plate) Shrouded(u, at, plate);
+        if (Brake) MuzzleBrake(u, at, mid);
         ForegripPost.Attach(u, new(Fore, Hand, at, Aim), Rails, Trim);
     }
 
@@ -90,13 +94,23 @@ public sealed record TwinRailCannon : IPart
         u.Rigid(Hand, Box(Trim, 0.07f, 0.03f, 0.17f, 0.008f), At(0, -Rear - 0.3f, mid * 0.6f) * at);
     }
 
-    /// <summary>A plate laid along the outside of each rail from the breech to the middle of the barrel.</summary>
+    /// <summary>A plate laid along the outside of each rail from the breech to before the first coil.</summary>
     private void Shrouded(UnitBuild u, Matrix4x4 at, MaterialSlot plate)
     {
-        float span = (Length * 0.5f) + Rear;
-        foreach (float z in new[] { 0f, Gap })
+        float span = (Length * 0.32f) + Rear;
+        foreach (float z in new[] { -0.015f, Gap + 0.015f })
         {
-            u.Rigid(Hand, Box(plate, 0.056f, span, 0.04f, 0.01f), At(0, (Length * 0.5f - Rear) / 2f, z) * at);
+            u.Rigid(Hand, Box(plate, 0.074f, span, 0.058f, 0.01f), At(0, (Length * 0.32f - Rear) / 2f, z) * at);
+        }
+    }
+
+    /// <summary>Flared accelerator prongs flanking the muzzle top and bottom.</summary>
+    private void MuzzleBrake(UnitBuild u, Matrix4x4 at, float mid)
+    {
+        foreach (float side in new[] { -1f, 1f })
+        {
+            u.Rigid(Hand, Box(Rails, 0.07f, 0.14f, 0.05f, 0.008f),
+                At(0, Length + 0.04f, mid + (side * (mid + 0.045f))) * at);
         }
     }
 }
