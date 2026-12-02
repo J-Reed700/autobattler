@@ -187,7 +187,34 @@ public static class MeshProto
 
     public static IEnumerable<Vector3> Points(IEnumerable<MeshTri> tris) => tris.SelectMany(t => new[] { t.A, t.B, t.C });
 
-    public static PixelCanvas Render(List<MeshTri> tris, OrthoCamera camera, Look look, bool ao, IReadOnlyList<PlacedMark>? marks = null)
+    /// <summary>Full shading + optional non-destructive override render returning only the final sprite canvas.</summary>
+    public static PixelCanvas Render(
+        List<MeshTri> tris,
+        OrthoCamera camera,
+        Look look,
+        bool ao,
+        IReadOnlyList<PlacedMark>? marks = null,
+        PixelOverrideSet? overrides = null) =>
+        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: false).Sprite;
+
+    /// <summary>Full shading + optional override render returning sprite, ToneMap, GBuffer, aligned camera, and face landings.</summary>
+    public static (PixelCanvas Sprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderDetailed(
+        List<MeshTri> tris,
+        OrthoCamera camera,
+        Look look,
+        bool ao,
+        IReadOnlyList<PlacedMark>? marks = null,
+        PixelOverrideSet? overrides = null) =>
+        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: true);
+
+    private static (PixelCanvas Sprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderCore(
+        List<MeshTri> tris,
+        OrthoCamera camera,
+        Look look,
+        bool ao,
+        IReadOnlyList<PlacedMark>? marks,
+        PixelOverrideSet? overrides,
+        bool auditFaces)
     {
         marks ??= [];
         var (cam, light, buffer) = Frame(tris, camera, look, marks);
@@ -196,12 +223,28 @@ public static class MeshProto
         EdgeLinePass.Standard(cam.PixelWorldSize).Apply(buffer, tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
         LineThinningPass.Apply(tones, look.Palette);
+        if (overrides is { IsEmpty: false })
+        {
+            OverridePass.ApplySemantic(tones, look.Palette, overrides, OverrideStage.PreOutline);
+        }
+
         new OutlinePass(look.Palette).Apply(tones);
         new GlowPass(look.Palette).Apply(tones);
         FacePass.Shade(tones, buffer, cam, marks);
+        if (overrides is { IsEmpty: false })
+        {
+            OverridePass.ApplySemantic(tones, look.Palette, overrides, OverrideStage.PostOutline);
+        }
+
         PixelCanvas sprite = new ToneResolver(look.Palette, light).Resolve(tones);
         FacePass.Ink(sprite, buffer, cam, marks);
-        return sprite;
+        if (overrides is { IsEmpty: false })
+        {
+            OverridePass.ApplyRgba(sprite, overrides);
+        }
+
+        FaceLanding[] faces = auditFaces ? [.. FacePass.Audit(buffer, cam, marks)] : [];
+        return (sprite, tones, buffer, cam, faces);
     }
 
     /// <summary>For checks: each face mark <see cref="Render"/> would draw, with its stamp's ink pixels and how many land.</summary>
