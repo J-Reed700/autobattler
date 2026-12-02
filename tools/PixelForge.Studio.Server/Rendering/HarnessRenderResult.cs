@@ -28,4 +28,7 @@ public sealed class HarnessRenderResult
 
     /// <summary>Face check audit summary.</summary>
     public FaceCheckDto FaceCheck { get; init; } = new();
+
+    /// <summary>Live pixel lint findings for this frame.</summary>
+    public IReadOnlyList<LintFlagDto> LintFlags { get; init; } = [];
 }

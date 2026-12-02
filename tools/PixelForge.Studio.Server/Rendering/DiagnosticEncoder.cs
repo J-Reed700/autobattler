@@ -76,8 +76,8 @@ public sealed class DiagnosticEncoder
         return (rgba, grid);
     }
 
-    /// <summary>Encodes <c>material</c>, <c>normal</c>, and <c>depth</c> RGBA8 channels from a <c>GBuffer</c>.</summary>
-    public (byte[] MaterialRgba, byte[] NormalRgba, byte[] DepthRgba) EncodeGBuffer(HarnessPipelineContext ctx, object gBuffer)
+    /// <summary>Encodes <c>material</c>, <c>group</c>, <c>normal</c>, <c>depth</c>, <c>occlusion</c>, and <c>shadow</c> RGBA8 channels from a <c>GBuffer</c>.</summary>
+    public GBufferChannels EncodeGBuffer(HarnessPipelineContext ctx, object gBuffer)
     {
         ArgumentNullException.ThrowIfNull(ctx);
         ArgumentNullException.ThrowIfNull(gBuffer);
@@ -87,16 +87,16 @@ public sealed class DiagnosticEncoder
         GBufferAccessors acc = new(ctx.GBufferType, texelType);
 
         (float minD, float maxD) = MeasureDepthRange(gBuffer, width, height, acc);
-        GBufferBuffers buffers = new(width * height, minD, maxD);
+        GBufferChannels channels = new(width * height, minD, maxD);
         for (int y = 0; y < height; y++)
         {
             for (int x = 0; x < width; x++)
             {
-                WriteGBufferPixel(gBuffer, acc, buffers, x, y, width);
+                WriteGBufferPixel(gBuffer, acc, channels, x, y, width);
             }
         }
 
-        return (buffers.Material, buffers.Normal, buffers.Depth);
+        return channels;
     }
 
     /// <summary>Extracts all populated <c>MaterialSlot</c> OKLCH color ramps from a <c>ScenePalette</c>.</summary>
@@ -233,7 +233,7 @@ public sealed class DiagnosticEncoder
     private static void WriteGBufferPixel(
         object gBuffer,
         GBufferAccessors acc,
-        GBufferBuffers buffers,
+        GBufferChannels channels,
         int x,
         int y,
         int width)
@@ -242,23 +242,36 @@ public sealed class DiagnosticEncoder
         object texel = acc.Indexer.GetValue(gBuffer, [x, y])!;
         if (!(bool)acc.Hit.GetValue(texel)!)
         {
-            SetBg(buffers.Material, o, 20, 22, 30);
-            SetBg(buffers.Normal, o, 16, 18, 24);
-            SetBg(buffers.Depth, o, 12, 14, 20);
+            SetBg(channels.Material, o, 20, 22, 30);
+            SetBg(channels.Group, o, 20, 22, 30);
+            SetBg(channels.Normal, o, 16, 18, 24);
+            SetBg(channels.Depth, o, 12, 14, 20);
+            SetBg(channels.Occlusion, o, 16, 18, 24);
+            SetBg(channels.Shadow, o, 16, 18, 24);
             return;
         }
 
         int matIdx = Convert.ToInt32(acc.Material.GetValue(texel)!, CultureInfo.InvariantCulture);
         (byte mr, byte mg, byte mb) = GroupColors[Math.Abs(matIdx) % GroupColors.Length];
-        SetBg(buffers.Material, o, mr, mg, mb);
+        SetBg(channels.Material, o, mr, mg, mb);
+
+        int grpIdx = (int)acc.GroupId.GetValue(texel)!;
+        (byte gr, byte gg, byte gb) = GroupColors[Math.Abs(grpIdx) % GroupColors.Length];
+        SetBg(channels.Group, o, gr, gg, gb);
 
         Vector3 n = (Vector3)acc.Normal.GetValue(texel)!;
-        SetBg(buffers.Normal, o, ToUnitByte((n.X * 0.5f) + 0.5f), ToUnitByte((n.Y * 0.5f) + 0.5f), ToUnitByte((n.Z * 0.5f) + 0.5f));
+        SetBg(channels.Normal, o, ToUnitByte((n.X * 0.5f) + 0.5f), ToUnitByte((n.Y * 0.5f) + 0.5f), ToUnitByte((n.Z * 0.5f) + 0.5f));
 
         float d = (float)acc.Depth.GetValue(texel)!;
-        float normD = buffers.MaxD > buffers.MinD ? 1f - ((d - buffers.MinD) / (buffers.MaxD - buffers.MinD)) : 1f;
+        float normD = channels.MaxDepth > channels.MinDepth ? 1f - ((d - channels.MinDepth) / (channels.MaxDepth - channels.MinDepth)) : 1f;
         byte dv = (byte)Math.Clamp((int)MathF.Round(40f + (normD * 210f)), 40, 250);
-        SetBg(buffers.Depth, o, dv, dv, dv);
+        SetBg(channels.Depth, o, dv, dv, dv);
+
+        byte occV = ToUnitByte(0.1f + (0.9f * Math.Clamp((float)acc.Occlusion.GetValue(texel)!, 0f, 1f)));
+        SetBg(channels.Occlusion, o, occV, occV, occV);
+
+        byte shdV = ToUnitByte(0.1f + (0.9f * Math.Clamp((float)acc.Shadow.GetValue(texel)!, 0f, 1f)));
+        SetBg(channels.Shadow, o, shdV, shdV, shdV);
     }
 
     private static void SetBg(byte[] dst, int offset, byte r, byte g, byte b)
@@ -320,15 +333,6 @@ public sealed class DiagnosticEncoder
         return maxX < minX ? [0, 0, 0, 0] : [minX, minY, maxX - minX + 1, maxY - minY + 1];
     }
 
-    private sealed class GBufferBuffers(int pixelCount, float minD, float maxD)
-    {
-        public byte[] Material { get; } = new byte[pixelCount * 4];
-        public byte[] Normal { get; } = new byte[pixelCount * 4];
-        public byte[] Depth { get; } = new byte[pixelCount * 4];
-        public float MinD { get; } = minD;
-        public float MaxD { get; } = maxD;
-    }
-
     private sealed class StyleAccessors
     {
         public StyleAccessors(HarnessPipelineContext ctx)
@@ -365,6 +369,9 @@ public sealed class DiagnosticEncoder
             Depth = texelType.GetProperty("Depth")!;
             Normal = texelType.GetProperty("Normal")!;
             Material = texelType.GetProperty("Material")!;
+            GroupId = texelType.GetProperty("GroupId")!;
+            Occlusion = texelType.GetProperty("Occlusion")!;
+            Shadow = texelType.GetProperty("Shadow")!;
         }
 
         public PropertyInfo Indexer { get; }
@@ -372,5 +379,8 @@ public sealed class DiagnosticEncoder
         public PropertyInfo Depth { get; }
         public PropertyInfo Normal { get; }
         public PropertyInfo Material { get; }
+        public PropertyInfo GroupId { get; }
+        public PropertyInfo Occlusion { get; }
+        public PropertyInfo Shadow { get; }
     }
 }

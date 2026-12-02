@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using PixelForge.Studio.Server.Assets;
+using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
 using PixelForge.Studio.Server.Rendering;
 using PixelForge.Studio.Server.Reviews;
@@ -54,6 +55,13 @@ public static class StudioEndpointMapper
             return Results.Ok(response);
         });
 
+        app.MapGet("/api/render/{frameId}/png", (
+            string frameId,
+            int? scale,
+            string? channel,
+            bool? download,
+            StudioRenderService render) => ExportRenderPng(frameId, scale, channel, download, render));
+
         app.MapGet("/api/render/{frameId}/{channel}", (string frameId, string channel, StudioRenderService render, HttpResponse res) =>
         {
             if (!render.TryGetChannel(frameId, channel, out CachedRenderFrame frame, out byte[] bytes))
@@ -67,20 +75,58 @@ public static class StudioEndpointMapper
         });
     }
 
+    private static IResult ExportRenderPng(
+        string frameId,
+        int? scale,
+        string? channel,
+        bool? download,
+        StudioRenderService render)
+    {
+        string ch = string.IsNullOrWhiteSpace(channel) ? "final" : channel;
+        if (!render.TryGetChannel(frameId, ch, out CachedRenderFrame frame, out byte[] bytes))
+        {
+            return Results.NotFound();
+        }
+
+        int clampedScale = Math.Clamp(scale ?? 1, 1, 8);
+        RgbaImage img = new(frame.Width, frame.Height, bytes);
+        if (clampedScale > 1)
+        {
+            img = img.ScaleNearest(clampedScale);
+        }
+
+        byte[] png = RawPngCodec.Encode(img);
+        return download == true
+            ? Results.File(png, "image/png", $"{frameId}_{ch}_{clampedScale}x.png")
+            : Results.Bytes(png, "image/png");
+    }
+
     private static void MapOverrideAndHarnessRoutes(WebApplication app)
     {
         app.MapGet("/api/overrides/{unitId}", (string unitId, OverrideStore store) =>
         {
             OverrideDocument? doc = store.Load(unitId);
-            return doc is null ? Results.NotFound() : Results.Ok(doc);
+            return doc is null ? Results.NoContent() : Results.Ok(doc);
         });
 
-        app.MapPut("/api/overrides/{unitId}", async (string unitId, OverrideDocument doc, OverrideStore store, StudioWebSocketHub ws) =>
+        app.MapPut("/api/overrides/{unitId}", async (
+            string unitId,
+            OverrideDocument doc,
+            OverrideStore store,
+            StudioWebSocketHub ws,
+            CancellationToken ct) =>
         {
             OverrideDocument saved = store.Save(unitId, doc);
-            await ws.BroadcastAsync("override_saved", new { unitId }).ConfigureAwait(false);
+            await ws.BroadcastAsync("override_saved", new { unitId }, ct).ConfigureAwait(false);
             return Results.Ok(saved);
         });
+
+        app.MapPost("/api/overrides/{unitId}/align", async (
+            string unitId,
+            AlignOverridesRequest req,
+            OverrideMigrator migrator,
+            StudioWebSocketHub ws,
+            CancellationToken ct) => await AlignOverridesAsync(unitId, req, migrator, ws, ct).ConfigureAwait(false));
 
         app.MapPost("/api/harness/rebuild", async (HarnessAssemblyHost harness, StudioWebSocketHub ws, CancellationToken ct) =>
         {
@@ -88,6 +134,23 @@ public static class StudioEndpointMapper
             await ws.BroadcastAsync("harness_reloaded", new { ok = result.Ok, elapsedMs = result.ElapsedMs }, ct).ConfigureAwait(false);
             return Results.Ok(result);
         });
+    }
+
+    private static async Task<IResult> AlignOverridesAsync(
+        string unitId,
+        AlignOverridesRequest req,
+        OverrideMigrator migrator,
+        StudioWebSocketHub ws,
+        CancellationToken ct)
+    {
+        OverrideDocument? aligned = migrator.AlignTier(unitId, req);
+        if (aligned is null)
+        {
+            return Results.NotFound();
+        }
+
+        await ws.BroadcastAsync("override_saved", new { unitId }, ct).ConfigureAwait(false);
+        return Results.Ok(aligned);
     }
 
     private static void MapReviewReadRoutes(WebApplication app)

@@ -79,7 +79,7 @@ export function BatchFilmstrip({
 
       <div className="batch-controls">
         <select
-          className="select-sm"
+          className="select-sm batch-select"
           value={selectedBatchId}
           onChange={(e) => onSelectBatch(e.target.value)}
           aria-label="Select review batch"

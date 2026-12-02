@@ -73,13 +73,15 @@ export function MarkupNotesPanel({
   return (
     <aside className="panel markup-panel">
       <div className="panel-header">
-        <div>
-          <div className="panel-title">{item.unitId}</div>
+        <div className="markup-header-info">
+          <div className="panel-title truncate">{item.unitId}</div>
           {item.designFile && (
-            <div className="panel-subtitle mono">{item.designFile}</div>
+            <div className="panel-subtitle mono truncate" title={item.designFile}>
+              {item.designFile}
+            </div>
           )}
         </div>
-        <span className="panel-meta">
+        <span className="panel-meta nowrap">
           {savingState ? "Saving…" : "Auto-saved"}
         </span>
       </div>
