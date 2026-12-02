@@ -7,6 +7,19 @@ using PixelForge.Sdf;
 public static partial class Faces
 {
     /// <summary>
+    /// For <c>ossuary_behemoth</c> (Coral Leviathan): glowing lime slit-eyes tucked inside dark armoured brow sockets
+    /// on either side of the heavy skull so every pixel lands cleanly across all tiers and at board size.
+    /// </summary>
+    public static FaceSet CoralLeviathan(Vector3 at, string glow = "#9cff4a", string core = "#e6ffc4")
+    {
+        var ink = Stamp.Palette(('k', "#0a0810"), ('g', glow), ('G', core));
+        Stamp near = Stamp.Of(ink, "kkk", "gGk");
+        Stamp small = Stamp.Of(ink, "kkk", "gGk");
+        return new FaceSet([new FaceMark(at, new Vector3(0.74f, 0.16f, 0.65f), near, Small: small,
+            Skin: MaterialSlot.Abyss, Reach: 0.14f, Paired: true)]);
+    }
+
+    /// <summary>
     /// For <c>ossuary_brood_mother</c> (Reef Matriarch): fierce glowing lime slit-eyes recessed inside the dark
     /// armoured crab-queen brow socket under the spiky carapace rim.
     /// </summary>
