@@ -6,7 +6,7 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// <summary>A schematic offer's tile: its badges, its art banner, its name and description, then its price and button.</summary>
 internal static class MarketCardOfferTile
 {
-    public static PanelContainer Build(MarketCardOfferModel offer, Action buy)
+    public static PanelContainer Build(ArtLibrary art, MarketCardOfferModel offer, Action buy)
     {
         ArgumentNullException.ThrowIfNull(offer);
         Color typeColor = AstralPalette.ForCardType(offer.Type);
@@ -20,8 +20,8 @@ internal static class MarketCardOfferTile
 
         col.AddChild(TopRow(offer, typeColor, rarityColor));
 
-        CardArtSubject art = offer.Face.Art;
-        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(art.Type, art.DeployUnit, null, art.Name, art.Description);
+        CardArtSubject subject = offer.Face.Art;
+        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
         col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, sold, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = offer.Face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };

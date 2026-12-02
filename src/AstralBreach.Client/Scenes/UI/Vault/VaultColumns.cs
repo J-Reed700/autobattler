@@ -8,13 +8,13 @@ namespace AstralBreach.Client.Scenes.UI.Vault;
 internal static class VaultColumns
 {
     /// <summary>The column offering <paramref name="gear"/>, whose CLAIM GEAR button calls <paramref name="claim"/>.</summary>
-    public static PanelContainer Gear(VaultGearModel gear, Action claim)
+    public static PanelContainer Gear(ArtLibrary art, VaultGearModel gear, Action claim)
     {
         ArgumentNullException.ThrowIfNull(gear);
         Color rarityColor = AstralUiKit.ForItemRarity(gear.Heading.Rarity);
         PanelContainer card = VaultColumnShell.Create(rarityColor, disabled: false, out VBoxContainer content);
 
-        GearCardHeading.Add(content, gear.Heading);
+        GearCardHeading.Add(art, content, gear.Heading);
         VaultColumnBody.AddDescription(content, gear.Description);
 
         Button claimBtn = AstralUiKit.CreatePrimaryButton("CLAIM GEAR", minHeight: 42f, fontSize: 13);
@@ -24,13 +24,13 @@ internal static class VaultColumns
     }
 
     /// <summary>The column offering <paramref name="relic"/>, whose CLAIM RELIC button calls <paramref name="claim"/>.</summary>
-    public static PanelContainer Relic(VaultRelicModel relic, Action claim)
+    public static PanelContainer Relic(ArtLibrary art, VaultRelicModel relic, Action claim)
     {
         ArgumentNullException.ThrowIfNull(relic);
         Color rarityColor = RelicRarityColor.For(relic.Rarity);
         PanelContainer card = VaultColumnShell.Create(rarityColor, disabled: false, out VBoxContainer content);
 
-        OfferHeading.AddTopRow(content, ArtRegistry.GetCardArt(relic.ArtKey), "ANCIENT RELIC", relic.RarityBadge, rarityColor);
+        OfferHeading.AddTopRow(content, art.GetCardArt(relic.ArtKey), "ANCIENT RELIC", relic.RarityBadge, rarityColor);
         OfferHeading.AddName(content, relic.Name);
         VaultColumnBody.AddDescription(content, relic.Description);
 
@@ -41,12 +41,12 @@ internal static class VaultColumns
     }
 
     /// <summary>The column offering <paramref name="cache"/>, whose EXTRACT CACHE button calls <paramref name="extract"/>.</summary>
-    public static PanelContainer Cache(VaultCacheModel cache, Action extract)
+    public static PanelContainer Cache(ArtLibrary art, VaultCacheModel cache, Action extract)
     {
         ArgumentNullException.ThrowIfNull(cache);
         PanelContainer card = VaultColumnShell.Create(AstralPalette.ShieldCyan, disabled: false, out VBoxContainer content);
 
-        OfferHeading.AddTopRow(content, ArtRegistry.GetMapIcon("map_icon_vault"), cache.Eyebrow, "CACHE", AstralPalette.ShieldCyan);
+        OfferHeading.AddTopRow(content, art.GetMapIcon("map_icon_vault"), cache.Eyebrow, "CACHE", AstralPalette.ShieldCyan);
         VaultColumnBody.AddTitle(content, cache.Headline, AstralPalette.AccentBrassBright);
         VaultColumnBody.AddDescription(content, cache.Description);
 

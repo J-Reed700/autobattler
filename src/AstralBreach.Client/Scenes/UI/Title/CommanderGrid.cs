@@ -8,6 +8,7 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 /// <summary>The title's commander picker: a heading over a grid of the commanders' cards, three to a row.</summary>
 internal sealed class CommanderGrid
 {
+    private readonly ArtLibrary _art;
     private readonly GridContainer _grid;
     private readonly Action<CommanderDefId> _select;
     private readonly List<CommanderCard> _cards = [];
@@ -16,8 +17,9 @@ internal sealed class CommanderGrid
     /// Builds the picker, with no cards yet, into the title's <paramref name="page"/>. A card's select button calls
     /// <paramref name="select"/> with its commander.
     /// </summary>
-    public CommanderGrid(VBoxContainer page, Action<CommanderDefId> select)
+    public CommanderGrid(ArtLibrary art, VBoxContainer page, Action<CommanderDefId> select)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(page);
         ArgumentNullException.ThrowIfNull(select);
         _select = select;
@@ -49,7 +51,7 @@ internal sealed class CommanderGrid
         _cards.Clear();
         foreach (CommanderCardModel model in cards)
         {
-            var card = new CommanderCard(model, _select);
+            var card = new CommanderCard(_art, model, _select);
             _grid.AddChild(card.Panel);
             _cards.Add(card);
         }

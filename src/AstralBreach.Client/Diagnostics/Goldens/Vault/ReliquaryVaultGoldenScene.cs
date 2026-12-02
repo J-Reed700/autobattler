@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -26,7 +27,7 @@ public sealed partial class ReliquaryVaultGoldenScene : Node
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
         IContentCatalog catalog = GameContent.Load();
-        var view = new ReliquaryVaultView { Name = "ReliquaryVaultView" };
+        var view = new ReliquaryVaultView(new ArtLibrary()) { Name = "ReliquaryVaultView" };
         var stage = new RoomStage(
             this, view, RoomEntrance.Walk(catalog, MapNodeType.TreasureVault), RunPhase.TreasureVault, snapshot => view.Refresh(snapshot, catalog));
         Listen(view, stage, new GoldenEvents(recording));

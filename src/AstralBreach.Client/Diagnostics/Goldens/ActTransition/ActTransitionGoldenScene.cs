@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -27,7 +28,7 @@ public sealed partial class ActTransitionGoldenScene : Node
     {
         IContentCatalog catalog = GameContent.Load();
         RoomEntrance transition = RoomEntrance.Walk(catalog, MapNodeType.Boss).AfterWinning();
-        var screen = new ActTransitionScreen { Name = "ActTransitionScreen" };
+        var screen = new ActTransitionScreen(new ArtLibrary()) { Name = "ActTransitionScreen" };
         var wardrobe = new RoomWardrobe(transition.Meta, catalog, screen.RefreshHeroCosmetics);
         var stage = new RoomStage(
             this, screen, transition, RunPhase.ActTransition, snapshot => screen.Refresh(snapshot, catalog, wardrobe.Cosmetics));

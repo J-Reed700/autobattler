@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Armory;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -14,6 +15,14 @@ public sealed partial class ArmoryRelayView : Control
 {
     private readonly ArmoryRelayState _state = new();
     private LiveArmoryRelay? _live;
+
+    private readonly ArtLibrary _art;
+
+    public ArmoryRelayView(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<ItemDefId>? ClaimGearRequested;
     public event Action<CardDefId>? ClaimCardRequested;
@@ -41,7 +50,7 @@ public sealed partial class ArmoryRelayView : Control
         Live.Show();
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveArmoryRelay(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveArmoryRelay(_art, this, _state, Signals());
 
     private ArmoryRelaySignals Signals() => new(
         itemId => ClaimGearRequested?.Invoke(itemId),

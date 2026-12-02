@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
-using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -98,7 +97,6 @@ internal sealed class TitleStage
     // GameApp's HideAllPrimaryScreens, as far as the title is concerned.
     private void HideScreens()
     {
-        GlossaryHub.CloseAll();
         _title.Visible = false;
     }
 

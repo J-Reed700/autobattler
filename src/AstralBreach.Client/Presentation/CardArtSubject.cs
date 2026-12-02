@@ -3,7 +3,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
-/// What a card's art is resolved from, as <see cref="CardArtResolver.ResolveCardArtwork"/> takes it: the card's type,
+/// What a card's art is resolved from, as <see cref="ArtLibrary.ResolveCardArtwork"/> takes it: the card's type,
 /// the unit it deploys, and the name and description an Order's art is keyed on.
 /// </summary>
 /// <param name="Type">The card's type.</param>

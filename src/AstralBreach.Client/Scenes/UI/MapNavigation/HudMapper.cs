@@ -33,7 +33,6 @@ internal static class HudMapper
 
     private static CommanderBadgeModel Commander(CommanderDefinition commander) => new(
         commander.UnitDefId,
-        NameInitialText.For(commander.Name),
         commander.Name,
         string.IsNullOrWhiteSpace(commander.Title) ? commander.Name : $"{commander.Name} — {commander.Title}");
 

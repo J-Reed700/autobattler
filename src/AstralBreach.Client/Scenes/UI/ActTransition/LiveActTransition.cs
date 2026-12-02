@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
@@ -20,7 +21,7 @@ internal sealed class LiveActTransition
     private readonly ProceedButtonRow _proceed;
 
     /// <summary>Builds the act transition's scene into <paramref name="screen"/>.</summary>
-    public LiveActTransition(Control screen, ActTransitionState state, ActTransitionSignals signals)
+    public LiveActTransition(ArtLibrary art, Control screen, ActTransitionState state, ActTransitionSignals signals)
     {
         ArgumentNullException.ThrowIfNull(screen);
         ArgumentNullException.ThrowIfNull(state);
@@ -29,13 +30,13 @@ internal sealed class LiveActTransition
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.46f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.46f);
         screen.AddChild(_backdrop.Host);
         _backdrop.Show("bg_act2_forge_spire");
 
         VBoxContainer rootCol = AddRootColumn(screen);
         _header = new TransitionHeader(rootCol);
-        _vault = new TransitionRelicVault(rootCol, signals.ClaimRelic);
+        _vault = new TransitionRelicVault(art, rootCol, signals.ClaimRelic);
 
         _cosmeticTrophy = new CosmeticTrophyShowcase { HeaderLabel = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)" };
         _cosmeticTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => signals.Equip(commander, slot, cosmetic);

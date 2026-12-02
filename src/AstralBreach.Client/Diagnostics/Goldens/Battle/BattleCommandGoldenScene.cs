@@ -1,6 +1,5 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
-using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 
@@ -8,7 +7,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// The root of Diagnostics/Goldens/BattleCommandGolden.tscn: a real <see cref="Scenes.UI.BattleScreen"/>, placed as
 /// GameApp places it, driven by real input through two battles of a seeded tactical run. See tools/client-goldens.sh.
 /// </summary>
-public sealed partial class BattleCommandGoldenScene : Node
+public sealed partial class BattleCommandGoldenScene : BattleGoldenScene
 {
     private GoldenSceneHost _host = null!;
 

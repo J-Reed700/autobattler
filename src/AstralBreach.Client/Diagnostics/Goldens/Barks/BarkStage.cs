@@ -1,4 +1,5 @@
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
 
@@ -55,5 +56,5 @@ internal sealed class BarkStage
 
     // The overlay picks each table's first line from its own generator, so the golden seeds it: a recording never depends
     // on when it ran.
-    private static CommanderBarkOverlay NewOverlay() => new(new Random(LineSeed));
+    private static CommanderBarkOverlay NewOverlay() => new(new ArtLibrary(), new Random(LineSeed));
 }

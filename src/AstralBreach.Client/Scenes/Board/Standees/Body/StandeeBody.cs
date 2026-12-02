@@ -13,6 +13,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 /// </summary>
 internal sealed class StandeeBody
 {
+    private readonly ArtLibrary _art;
     private readonly StandeePedestal _pedestal;
     private readonly StandeeCard _card;
     private readonly OmniLight3D _light;
@@ -21,8 +22,9 @@ internal sealed class StandeeBody
     private Texture2D? _portrait;
 
     /// <summary>Builds the body onto <paramref name="standee"/>: the pedestal, then the card, then the light.</summary>
-    public StandeeBody(Node3D standee)
+    public StandeeBody(ArtLibrary art, Node3D standee)
     {
+        _art = art;
         _pedestal = new StandeePedestal(standee);
         _card = new StandeeCard(standee);
         _light = AddLight(standee);
@@ -81,12 +83,12 @@ internal sealed class StandeeBody
         _card.Resize(size.CardSize);
     }
 
-    private Texture2D? PortraitOf(UnitDefId unit)
+    private Texture2D PortraitOf(UnitDefId unit)
     {
         if (_portrait is null || _portraitUnit != unit)
         {
             _portraitUnit = unit;
-            _portrait = ArtRegistry.GetUnitPortrait(unit);
+            _portrait = _art.GetUnitPortrait(unit);
         }
 
         return _portrait;

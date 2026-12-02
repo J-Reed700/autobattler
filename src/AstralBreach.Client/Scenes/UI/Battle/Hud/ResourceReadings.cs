@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -26,7 +27,7 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
         return new PillReading(
             $"★ {stars} STARS",
             BattleTone.ForgeMoltenGold,
-            $"Persistent Stars: {stars}\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex.");
+            CodexHint.AfterReading($"Persistent Stars: {stars}\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions."));
     }
 
     /// <summary>The Polarity pill, shown once the player has conduit or an Eclipse unit fields.</summary>
@@ -42,11 +43,11 @@ internal sealed record ResourceReadings(PillReading? Stars, PillReading? Polarit
             ? new PillReading(
                 $"☀ SOLAR · CONDUIT +{conduit}",
                 BattleTone.SolarAmber,
-                $"Polarity: SOLAR · Conduit +{conduit}\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex.")
+                CodexHint.AfterReading($"Polarity: SOLAR · Conduit +{conduit}\nRadiant offensive alignment empowering Plasma Burn and Solar abilities."))
             : new PillReading(
                 $"☾ UMBRAL · CONDUIT +{conduit}",
                 BattleTone.UmbralViolet,
-                $"Polarity: UMBRAL · Conduit +{conduit}\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex.");
+                CodexHint.AfterReading($"Polarity: UMBRAL · Conduit +{conduit}\nTwilight defensive alignment empowering Shields and Umbral abilities."));
     }
 
     // A trait the player's side has active, or that one of its units on the board carries.

@@ -1,6 +1,6 @@
 using AstralBreach.Domain.Primitives;
 
-namespace AstralBreach.Client.Scenes.UI.Inspector;
+namespace AstralBreach.Client.Presentation.Glossary;
 
 /// <summary>The glossary entries the dossier's badges open.</summary>
 internal static class DossierGlossaryIds

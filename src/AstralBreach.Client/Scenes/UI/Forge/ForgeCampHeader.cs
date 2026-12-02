@@ -11,11 +11,11 @@ internal sealed class ForgeCampHeader
     private readonly Label _salvage;
 
     /// <summary>Builds the header into the panel's <paramref name="headerRow"/>, with placeholder readouts.</summary>
-    public ForgeCampHeader(HBoxContainer headerRow)
+    public ForgeCampHeader(ArtLibrary art, HBoxContainer headerRow)
     {
         ArgumentNullException.ThrowIfNull(headerRow);
         headerRow.AddThemeConstantOverride("separation", 14);
-        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_forge"), AstralPalette.AccentBrass, 42f));
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetMapIcon("map_icon_forge"), AstralPalette.AccentBrass, 42f));
         AddTitle(headerRow);
 
         // Clean HP & Salvage Telemetry Cells

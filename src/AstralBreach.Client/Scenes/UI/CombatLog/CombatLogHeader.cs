@@ -74,10 +74,7 @@ internal sealed class CombatLogHeader
             MouseDefaultCursorShape = Control.CursorShape.PointingHand
         };
         btn.AddThemeFontSizeOverride("font_size", 10);
-        if (ArtRegistry.MonoBoldFont is not null)
-        {
-            btn.AddThemeFontOverride("font", new FontVariation { BaseFont = ArtRegistry.MonoBoldFont, SpacingGlyph = 1 });
-        }
+        btn.AddThemeFontOverride("font", new FontVariation { BaseFont = ClientFonts.MonoBoldFont, SpacingGlyph = 1 });
         return btn;
     }
 

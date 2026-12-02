@@ -1,6 +1,6 @@
 using Godot;
 
-namespace AstralBreach.Client.Presentation;
+namespace AstralBreach.Client.Presentation.Glossary;
 
 public sealed record GlossaryEntry(
     string Id,

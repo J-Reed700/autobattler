@@ -1,5 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using Godot;
@@ -15,7 +17,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.HandCard;
 /// In the game a card only ever stands in a <see cref="CardHandView"/>, which moves and scales it. The card never moves
 /// itself, so here it stands where the stage puts it.
 /// </remarks>
-public sealed partial class HandCardGoldenScene : Node
+public sealed partial class HandCardGoldenScene : Node, IGlossaryRequestHandler
 {
     // Where a hand of one card puts that card in the game's 1440 x 900 window: the hand stands at (286, 657), 920 x 243,
     // in BattleScreen's command dock, and centres a lone card 22 px above its bottom edge.
@@ -33,7 +35,8 @@ public sealed partial class HandCardGoldenScene : Node
 
     public override void _Process(double delta) => _host.Advance(delta);
 
-    public override void _ExitTree() => _glossary?.Dispose();
+    public void OpenGlossary(string keywordId) =>
+        (_glossary ?? throw new InvalidOperationException("The scene is not set up yet.")).Write(keywordId);
 
     private GoldenSceneRunner SetUp(GoldenRecording recording)
     {
@@ -57,7 +60,7 @@ public sealed partial class HandCardGoldenScene : Node
         stage.Size = StageSize;
 
         var events = new CardEvents(recording);
-        var card = new CardWidget { Name = "Card" };
+        var card = new CardWidget(new ArtLibrary()) { Name = "Card" };
         card.CardSelected += events.Of(nameof(CardWidget.CardSelected));
         card.CardHoverChanged += events.WithFlag(nameof(CardWidget.CardHoverChanged));
         stage.AddChild(card);

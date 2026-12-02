@@ -12,8 +12,8 @@ public sealed class DossierBadgesTests
         DossierBadges.Badge("THORNS 6", AstralPalette.FluxViolet, "thorns"));
 
     [Fact]
-    public void ABadgeOpeningNoEntryOnlySaysToClick() =>
-        Assert.Equal("Click to open Codex", DossierBadges.Badge("X", AstralPalette.FluxViolet, "no_such_entry").Tooltip);
+    public void ABadgeOpeningNoEntryThrows() =>
+        Assert.Throws<KeyNotFoundException>(() => DossierBadges.Badge("X", AstralPalette.FluxViolet, "no_such_entry"));
 
     [Fact]
     public void AUnitWithoutTraitsHasNoTraitBadges() => Assert.Empty(DossierBadges.Traits(null));
