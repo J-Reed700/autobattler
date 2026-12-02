@@ -32,19 +32,25 @@ public static partial class Designs
             .Style(MaterialSlot.Hide, SurfaceStyle.Satin(Rgb.FromHex("#2c2420")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Satin(Rgb.FromHex("#3a3c48")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#a81a2c")))
-                        .Style(MaterialSlot.Wood, SurfaceStyle.Matte(Rgb.FromHex("#7a5434")))
-            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Metal(Rgb.FromHex("#3e3a3a")))
-            .Style(MaterialSlot.Armor, SurfaceStyle.Metal(Rgb.FromHex("#8a5a3c")))
-            .Style(MaterialSlot.Plate, SurfaceStyle.Metal(Rgb.FromHex("#6a6460")))
-            .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#f0b440")))
-            .Style(MaterialSlot.Gold, SurfaceStyle.Metal(Rgb.FromHex("#e0b040")))
+            .Style(MaterialSlot.Wood, SurfaceStyle.Matte(Rgb.FromHex("#7a5434")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3e3a3a")))
+            .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#8a5a3c")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#6a6460")))
+            .Style(MaterialSlot.Trim, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#f0b440"), RampStyle.Metal with { HighlightLift = 0.12f }),
+                0f, 8f, false))
+            .Style(MaterialSlot.Gold, new SurfaceStyle(
+                PaletteRamp.Create(Rgb.FromHex("#e0b040"), RampStyle.Metal with { HighlightLift = 0.14f }),
+                0f, 8f, false))
             .Style(MaterialSlot.Lava, Kit.Ember("#ff7a1a"))
             .Glow(Rgb.FromHex("#ff8a2a"))
             .Backdropped(Rgb.FromHex("#2a140c"))
             .Scaled(tier.Size() * 1.1f);
         TokenStance.Square(u, headOn: true);
+        Posing.Mirror(u, ".R", "spine.003", "shoulder");
+        Hands.Curl(u, "hand.L", 85f);
         bool veteran = tier >= Tier.Elite, champion = tier == Tier.Champion;
-        u.With(head, Faces.Human(head, "#2b2422"), new StarCrown { Tall = champion ? 0.13f : 0.085f },
+        u.With(head, Faces.Human(head, "#2b2422", compact: true), new StarCrown { Tall = champion ? 0.13f : 0.085f },
             new Cape { Cloth = MaterialSlot.Cloth, Hem = champion ? 0.1f : veteran ? 0.3f : 0.55f,
                 Panels = champion ? 3 : 1, Flare = champion ? 1.15f : 1f },
             new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gold, Width = 1.05f,
