@@ -59,12 +59,12 @@ public static partial class Designs
     private static void AurelionPose(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.22f, -0.78f, 0.58f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.18f, -0.45f, 0.87f));
-        Vector3 swordDir = Vector3.Normalize(new Vector3(0.02f, -1f, 0.12f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.35f, -0.76f, 0.55f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.10f, -0.40f, 0.91f));
+        Vector3 swordDir = Vector3.Normalize(new Vector3(-0.02f, -1f, 0.15f));
         Vector3 rightGrip = StanceSpace.Posed(u, "hand.R", u.Rig.Head[u.Rig["hand.R"]]);
         Vector3 pommelTarget = rightGrip - (swordDir * 0.135f);
-        Limbs.Reach(u, ".L", pommelTarget, new Vector3(0.65f, -0.72f, 0.1f));
+        Limbs.Reach(u, ".L", pommelTarget, new Vector3(0.68f, -0.70f, 0.15f));
         Hands.Grip(u, "hand.L", swordDir);
     }
 
@@ -92,7 +92,7 @@ public static partial class Designs
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Gold },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gold, Knee = MaterialSlot.Gold,
                 Pointed = true, Sabatons = veteran ? 1.28f : 1.06f },
-            AurelionSword(veteran, champion));
+            AurelionSword(veteran, champion, ScreenPlane.Toward(u)));
         if (veteran)
         {
             u.With(new Rerebraces { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gold },
@@ -109,11 +109,11 @@ public static partial class Designs
         }
     }
 
-    private static StarGreatsword AurelionSword(bool veteran, bool champion) => new()
+    private static StarGreatsword AurelionSword(bool veteran, bool champion, Vector3 facing) => new()
     {
         Hand = "hand.R",
-        Aim = new(0.02f, -1f, 0.12f),
-        Facing = new(0.36f, 0f, 0.93f),
+        Aim = new(-0.02f, -1f, 0.15f),
+        Facing = facing,
         Blade = MaterialSlot.Plate,
         Edge = MaterialSlot.Lava,
         Guard = MaterialSlot.Gold,
