@@ -54,7 +54,7 @@ internal static class BreachDepthRules
                 ShopPriceMultiplier = VolatileEconomyShopPrice,
                 Start = depth.Start with { SalvageDelta = VolatileEconomyStartingSalvage }
             }),
-        // "Pulse 3+" restates the first spawn pulse BattleAggregate brings forward, which is not a value of this rule.
+        // "Pulse 3+" restates the first spawn pulse ReinforcementWaves brings forward, which is not a value of this rule.
         new(
             Title: "Accelerated Waves",
             Summary: $"Reinforcement waves (Pulse 3+) arrive {Amount(AcceleratedWavesPulseReduction)} Pulse sooner.",

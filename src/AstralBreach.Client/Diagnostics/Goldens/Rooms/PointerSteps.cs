@@ -43,6 +43,21 @@ internal sealed class PointerSteps
     /// <summary>A left click on a spot of the screen no control of its own claims.</summary>
     public IEnumerable<GoldenCue> ClickAt(Vector2 point, string label) => Then(_pointer.ClickAt(point), label);
 
+    /// <summary>A click of <paramref name="button"/> on whatever lies at <paramref name="point"/>.</summary>
+    public IEnumerable<GoldenCue> ClickAt(Vector2 point, MouseButton button, string label) =>
+        Then(_pointer.ClickAt(point, button), label);
+
+    /// <summary>The pointer moves to <paramref name="point"/>, over whatever lies there, and rests there.</summary>
+    public IEnumerable<GoldenCue> MoveTo(Vector2 point, string label)
+    {
+        _pointer.MoveTo(point);
+        yield return GoldenCue.Checkpoint(label);
+    }
+
+    /// <summary>A drag with <paramref name="button"/> along <paramref name="path"/>, each move a hashed frame after the last.</summary>
+    public IEnumerable<GoldenCue> Drag(MouseButton button, IReadOnlyList<Vector2> path, string label) =>
+        Then(_pointer.Drag(button, path), label);
+
     /// <summary>
     /// <paramref name="notches"/> notches of <paramref name="wheel"/> over <paramref name="control"/>, such as a scroll
     /// area, each pressed a hashed frame before its release.
