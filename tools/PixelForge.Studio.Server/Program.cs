@@ -1,0 +1,142 @@
+using System.Globalization;
+using System.Text.Json;
+using Microsoft.AspNetCore.Http.Json;
+using PixelForge.Studio.Server.Assets;
+using PixelForge.Studio.Server.PixelOverrides;
+using PixelForge.Studio.Server.Rendering;
+using PixelForge.Studio.Server.Reviews;
+using PixelForge.Studio.Server.Web;
+
+namespace PixelForge.Studio.Server;
+
+/// <summary>CLI and ASP.NET Core Kestrel host entry point for PixelForge Studio Server.</summary>
+public static class Program
+{
+    private const int DefaultPort = 4173;
+
+    /// <summary>Dispatches <c>serve</c> or <c>submit</c> subcommands.</summary>
+    public static async Task<int> Main(string[] args)
+    {
+        ArgumentNullException.ThrowIfNull(args);
+        if (args.Length == 0 || string.Equals(args[0], "serve", StringComparison.OrdinalIgnoreCase))
+        {
+            int port = ParsePort(args, DefaultPort);
+            await RunServerAsync(port).ConfigureAwait(false);
+            return 0;
+        }
+
+        if (string.Equals(args[0], "submit", StringComparison.OrdinalIgnoreCase))
+        {
+            return await RunSubmitAsync(args).ConfigureAwait(false);
+        }
+
+        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173]");
+        return 2;
+    }
+
+    private static async Task RunServerAsync(int port)
+    {
+        StudioPaths paths = new(StudioPaths.FindRepoRoot());
+        WebApplicationBuilder builder = WebApplication.CreateBuilder();
+        builder.WebHost.UseUrls($"http://127.0.0.1:{port}");
+        ConfigureServices(builder, paths);
+
+        WebApplication app = builder.Build();
+        app.UseCors("StudioDev");
+        app.UseWebSockets();
+        app.MapStudioEndpoints(paths);
+
+        HarnessAssemblyHost harness = app.Services.GetRequiredService<HarnessAssemblyHost>();
+        harness.TryPreload();
+
+        Console.WriteLine($"PixelForge Studio Server listening on http://127.0.0.1:{port}");
+        await app.RunAsync().ConfigureAwait(false);
+    }
+
+    private static void ConfigureServices(WebApplicationBuilder builder, StudioPaths paths)
+    {
+        builder.Services.Configure<JsonOptions>(opts =>
+            opts.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
+
+        builder.Services.AddCors(opts => opts.AddPolicy("StudioDev", policy =>
+            policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials()));
+
+        builder.Services.AddSingleton(paths);
+        builder.Services.AddSingleton<StudioWebSocketHub>();
+        builder.Services.AddSingleton<AssetCatalogService>();
+        builder.Services.AddSingleton<OverrideStore>();
+        builder.Services.AddSingleton<OverrideApplier>();
+        builder.Services.AddSingleton<DiagnosticEncoder>();
+        builder.Services.AddSingleton<HarnessAssemblyHost>();
+        builder.Services.AddSingleton<UnitForgeApiExecutor>();
+        builder.Services.AddSingleton<HarnessPipelineExecutor>();
+        builder.Services.AddSingleton<StudioRenderService>();
+        builder.Services.AddSingleton<ReviewQueueService>();
+        builder.Services.AddSingleton<FeedbackExporter>();
+    }
+
+    private static async Task<int> RunSubmitAsync(string[] args)
+    {
+        string? manifestPath = ParseFlagValue(args, "--manifest");
+        if (string.IsNullOrWhiteSpace(manifestPath))
+        {
+            Console.Error.WriteLine("Usage: submit --manifest <path> [--port 4173]");
+            return 2;
+        }
+
+        StudioPaths paths = new(StudioPaths.FindRepoRoot());
+        OverrideStore overrideStore = new(paths);
+        ReviewQueueService queue = new(paths, overrideStore);
+        ReviewManifest registered = queue.RegisterFromManifestFile(manifestPath);
+        Console.WriteLine($"Registered review batch '{registered.BatchId}' ({registered.Items.Count} units) in {paths.ReviewsInboxDir}.");
+
+        int port = ParsePort(args, DefaultPort);
+        await NotifyRunningServerAsync(port, registered).ConfigureAwait(false);
+        return 0;
+    }
+
+    private static async Task NotifyRunningServerAsync(int port, ReviewManifest manifest)
+    {
+        try
+        {
+            using HttpClient client = new() { Timeout = TimeSpan.FromSeconds(2) };
+            using HttpResponseMessage res = await client
+                .PostAsJsonAsync($"http://127.0.0.1:{port}/api/reviews/submit", new { manifest })
+                .ConfigureAwait(false);
+            if (res.IsSuccessStatusCode)
+            {
+                Console.WriteLine($"Notified running Studio server on port {port}.");
+            }
+        }
+        catch (HttpRequestException)
+        {
+        }
+        catch (TaskCanceledException)
+        {
+        }
+    }
+
+    private static int ParsePort(string[] args, int fallback)
+    {
+        string? raw = ParseFlagValue(args, "--port");
+        return int.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out int port) && port > 0
+            ? port
+            : fallback;
+    }
+
+    private static string? ParseFlagValue(string[] args, string flag)
+    {
+        for (int i = 0; i < args.Length - 1; i++)
+        {
+            if (string.Equals(args[i], flag, StringComparison.OrdinalIgnoreCase))
+            {
+                return args[i + 1];
+            }
+        }
+
+        return null;
+    }
+}
