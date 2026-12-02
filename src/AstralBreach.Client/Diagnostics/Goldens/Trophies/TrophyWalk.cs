@@ -49,7 +49,7 @@ internal sealed class TrophyWalk
                 throw new InvalidOperationException($"The trophy walk beat fewer than {Elites} elites in {MaxNodes} nodes.");
             }
 
-            Pass(run, meta, catalog);
+            Pass(run, meta);
         }
 
         return new TrophyWalk(run, meta);
@@ -57,7 +57,7 @@ internal sealed class TrophyWalk
 
     // Takes the next node towards an elite: the armory's first module, the vault's item and the last elite's spoils are
     // claimed, and every other room is passed as the room goldens pass it.
-    private static void Pass(RunSession run, MetaProgression meta, IContentCatalog catalog)
+    private static void Pass(RunSession run, MetaProgression meta)
     {
         ActMapSnapshot map = run.GetSnapshot().Map;
         MapNodeId next = RoomRoute.Next(map, MapNodeType.Elite);
@@ -73,7 +73,7 @@ internal sealed class TrophyWalk
         }
         else if (map.GetNode(next).NodeType == MapNodeType.Elite && room.Progress.ElitesDefeated == Elites - 1)
         {
-            TakeLastEliteSpoils(run, meta, catalog);
+            TakeLastEliteSpoils(run, meta);
         }
         else
         {
@@ -81,15 +81,12 @@ internal sealed class TrophyWalk
         }
     }
 
-    private static void TakeLastEliteSpoils(RunSession run, MetaProgression meta, IContentCatalog catalog)
+    private static void TakeLastEliteSpoils(RunSession run, MetaProgression meta)
     {
         RoomBattle.Fight(run, meta);
         BattleRewardSnapshot reward = run.GetSnapshot().PhaseState.PendingReward
             ?? throw new InvalidOperationException("The last elite left no reward.");
-        CardDefId hero = reward.CardChoices.Select(choice => choice.CardDefId)
-            .Where(card => catalog.GetCard(card).IsHero(catalog.Units))
-            .Cast<CardDefId?>()
-            .FirstOrDefault()
+        CardDefId hero = reward.CardChoices.FirstOrDefault(choice => choice.IsHero)?.CardDefId
             ?? throw new InvalidOperationException("The last elite's reward offers no hero card.");
         RoomRequire.Succeeded(run.ClaimRewardCard(hero), "claiming the last elite's hero card");
         RoomRequire.Succeeded(run.ClaimRewardRelic(), "claiming the last elite's relic");
