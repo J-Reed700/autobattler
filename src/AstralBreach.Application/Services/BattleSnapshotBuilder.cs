@@ -146,6 +146,7 @@ internal sealed class BattleSnapshotBuilder
                 Name: c.Definition.Name,
                 Description: c.Definition.Description,
                 Rarity: c.Definition.Rarity,
+                IsHero: c.Definition.IsHero(_unitCatalog),
                 Targeting: c.Definition.Play.Targeting()),
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),

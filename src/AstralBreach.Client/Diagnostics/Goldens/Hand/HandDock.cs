@@ -1,0 +1,40 @@
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI;
+using Godot;
+
+namespace AstralBreach.Client.Diagnostics.Goldens.Hand;
+
+/// <summary>
+/// BattleScreen's command dock around the hand, built the same way: a panel with a hairline top edge and a row
+/// holding the hand between stand-ins as wide as the energy core and the pulse controls BattleScreen puts beside it.
+/// </summary>
+internal static class HandDock
+{
+    // Where BattleScreen's layout puts the command dock in the game's 1440 x 900 window: the bottom 244 px.
+    public static readonly Vector2 DockPosition = new(0.0f, 656.0f);
+    public static readonly Vector2 DockSize = new(1440.0f, 244.0f);
+
+    // The widths BattleScreen's energy-core margin and pulse-control margin take beside the hand.
+    private const float EnergyCoreWidth = 274.0f;
+    private const float ControlsWidth = 222.0f;
+
+    public static PanelContainer Around(CardHandView hand)
+    {
+        ArgumentNullException.ThrowIfNull(hand);
+        var dock = new PanelContainer { Name = "CommandDock", CustomMinimumSize = new Vector2(0.0f, 244.0f) };
+        dock.AddThemeStyleboxOverride("panel", new StyleBoxFlat
+        {
+            BgColor = new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.90f),
+            BorderColor = AstralPalette.HairlineStrong,
+            BorderWidthTop = 1,
+        });
+
+        var row = new HBoxContainer { Name = "Row" };
+        row.AddThemeConstantOverride("separation", 12);
+        dock.AddChild(row);
+        row.AddChild(new MarginContainer { Name = "EnergyCoreStandIn", CustomMinimumSize = new Vector2(EnergyCoreWidth, 0.0f) });
+        row.AddChild(hand);
+        row.AddChild(new MarginContainer { Name = "ControlsStandIn", CustomMinimumSize = new Vector2(ControlsWidth, 0.0f) });
+        return dock;
+    }
+}
