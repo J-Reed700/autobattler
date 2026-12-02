@@ -56,19 +56,12 @@ public sealed record LongKnife : IPart
     /// </summary>
     public float Cup { get; init; }
 
-    /// <summary>
-    /// The material of a jagged shard hung a hand's width past the blade's tip, as if snapped off it; none by default.
-    /// </summary>
-    public MaterialSlot? Fragment { get; init; }
-
     /// <summary>An inlaid strip along the middle of the blade, when set.</summary>
     public MaterialSlot? Fuller { get; init; }
 
     public void Attach(UnitBuild u)
     {
         Matrix4x4 knife = Hold(u);
-        if (Fragment is { } shard) u.Rigid(Hand, Slab(shard, Thickness, Thickness * 0.3f, Shard(Root + Blade.X + 0.07f,
-            Blade.Y)), knife);
         if (Cup > 0f) u.Rigid(Hand, Ball(Fittings, Cup, 0.018f, Cup, 12, 5), At(0, Root - 0.03f, 0) * knife);
         u.Rigid(Hand, Tube(Grip, [new(0, -Handle, 0), new(0, Handle, 0)], 0.016f, 7), knife);
         u.Rigid(Hand, Ball(Fittings, 0.024f, 0.024f, 0.016f, 10, 5), At(0, -Handle - 0.018f, 0) * knife);
@@ -81,13 +74,6 @@ public sealed record LongKnife : IPart
             V(w * 0.42f, Root + 0.02f), V(w * 0.24f, Root + (Blade.X * 0.78f)), V(0f, Root + (Blade.X * 0.88f)),
             V(-w * 0.24f, Root + (Blade.X * 0.78f))), knife);
     }
-
-    /// <summary>
-    /// A snapped-off sliver: a jagged lozenge starting <paramref name="from"/> along the blade, as wide as the blade.
-    /// </summary>
-    private static Vector2[] Shard(float from, float width) =>
-        [V(-width * 0.4f, from), V(width * 0.5f, from + 0.03f), V(width * 0.2f, from + 0.1f), V(-width * 0.1f,
-            from + 0.14f), V(-width * 0.5f, from + 0.07f)];
 
     /// <summary>
     /// Closes <see cref="Hand"/> round the knife and turns the wrist to hold it, returning the knife's frame in the
