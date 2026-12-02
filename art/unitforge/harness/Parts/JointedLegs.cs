@@ -17,6 +17,9 @@ public sealed record JointedLegs : IPart
     /// <summary>The tibia's radius at the knee; it tapers to the ankle.</summary>
     public float Tibia { get; init; } = 0.022f;
 
+    /// <summary>First leg number to draw (1 up; set 3 when front legs are replaced by scythes or claws).</summary>
+    public int Start { get; init; } = 1;
+
     public MaterialSlot Slot { get; init; } = MaterialSlot.Gunmetal;
 
     /// <summary>Optional armour shell plated over the upper femur segments.</summary>
@@ -27,18 +30,18 @@ public sealed record JointedLegs : IPart
 
     public void Attach(UnitBuild u)
     {
-        for (int k = 1; k <= LegBones.Count(u.Rig); k++)
+        for (int k = Start; k <= LegBones.Count(u.Rig); k++)
         {
             string thigh = LegBones.Thigh(k), shin = LegBones.Shin(k), foot = LegBones.Foot(k);
-            Vector3 hip = u.Rig.Head[u.Rig[thigh]], knee = u.Rig.Head[u.Rig[shin]], ankle = u.Rig.Head[u.Rig[foot]],
-                toe = u.Rig.Tail[u.Rig[foot]];
-            u.Rigid(thigh, Tube(Slot, [hip, Vector3.Lerp(hip, knee, 0.55f), knee], [Femur * 0.7f, Femur, Femur * 0.75f],
-                7), Id);
+            Vector3 hip = u.Rig.Head[u.Rig[thigh]], knee = u.Rig.Head[u.Rig[shin]],
+                ankle = u.Rig.Head[u.Rig[foot]], toe = u.Rig.Tail[u.Rig[foot]];
+            u.Rigid(thigh, Tube(Slot, [hip, Vector3.Lerp(hip, knee, 0.55f), knee],
+                [Femur * 0.7f, Femur, Femur * 0.75f], 7), Id);
             if (Armour is { } plate)
             {
                 Vector3 a = Vector3.Lerp(hip, knee, 0.18f), b = Vector3.Lerp(hip, knee, 0.82f);
-                u.Rigid(thigh, Tube(plate, [a + new Vector3(0f, Femur * 0.35f, 0f), b + new Vector3(0f, Femur * 0.3f,
-                    0f)],
+                u.Rigid(thigh, Tube(plate, [a + new Vector3(0f, Femur * 0.35f, 0f),
+                    b + new Vector3(0f, Femur * 0.3f, 0f)],
                     [Femur * 1.15f, Femur * 0.95f], 6, flatten: 0.65f, up: Vector3.UnitY), Id);
             }
             u.Rigid(shin, Ball(Trim ?? Slot, Femur * (Trim is null ? 0.95f : 1.12f), 8), At(knee));
