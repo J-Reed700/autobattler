@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 /// the kind, and kept as the save it made on entering. Each entry continues that save, as the title screen's Continue
 /// does, so a golden can take one of the room's single-use choices, then come back to take another.
 /// </summary>
-internal sealed class RoomEntrance
+internal sealed class RoomEntrance : IRoomEntrance
 {
     private const ulong Seed = 7;
     private const int MaxNodes = 24;
@@ -53,11 +53,32 @@ internal sealed class RoomEntrance
         throw new InvalidOperationException($"The golden run met no {room} in {MaxNodes} nodes.");
     }
 
+    /// <summary>
+    /// The player's progression the walk collected its fights' cosmetics into, which every entry continues the run with.
+    /// A golden dresses the commander through it, as GameApp does through the player's profile.
+    /// </summary>
+    public MetaProgression Meta => _meta;
+
+    /// <summary>
+    /// The way into the room this entrance's battle leads to: the battle, entered from its save, won as
+    /// <see cref="RoomBattle.Fight"/> wins it, and the run kept as it saved on leaving the battle. After an act's boss,
+    /// that is the act's transition.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The save didn't resume, or the battle wasn't won.</exception>
+    public RoomEntrance AfterWinning()
+    {
+        KeptRunSave slot = KeptRunSave.Holding(_inRoom);
+        RoomBattle.Fight(Resume(slot), _meta);
+        return new RoomEntrance(_catalog, _meta, slot.Latest);
+    }
+
     /// <summary>A session continuing the run from its save on entering the room, as the walk left it.</summary>
     /// <exception cref="InvalidOperationException">The save didn't resume.</exception>
-    public RunSession Enter()
+    public RunSession Enter() => Resume(KeptRunSave.Holding(_inRoom));
+
+    private RunSession Resume(KeptRunSave slot)
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), KeptRunSave.Holding(_inRoom), _meta);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), slot, _meta);
         return resumed.IsLoaded
             ? resumed.Value
             : throw new InvalidOperationException($"The run saved in the room didn't resume: {resumed.Status}, {resumed.Diagnostic}.");

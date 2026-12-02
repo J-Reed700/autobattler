@@ -40,6 +40,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Progress.BattlesWon, actual.Progress.BattlesWon);
         Assert.Equal(expected.Progress.ElitesDefeated, actual.Progress.ElitesDefeated);
         Assert.Equal(expected.Progress.TotalActs, actual.Progress.TotalActs);
+        Assert.Equal(expected.Progress.FloorsCleared, actual.Progress.FloorsCleared);
     }
 
     private static void AssertRoute(RunSnapshot expected, RunSnapshot actual)
