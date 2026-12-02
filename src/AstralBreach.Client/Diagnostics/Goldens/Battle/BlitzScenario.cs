@@ -1,5 +1,7 @@
 using AstralBreach.Client.Diagnostics.Goldens.Board;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
@@ -27,12 +29,12 @@ internal sealed class BlitzScenario
 
     public IEnumerable<GoldenCue> Play() => RoomSteps.InOrder(
         Enter,
-        () => In.Click(In.Button("MODE: TACTICAL"), "the mode button: blitz"),
+        () => In.Click(In.Button(BattleModeText.TopBarReading(BattleModeKind.TacticalClash)), "the mode button: blitz"),
         () => BoardWatch.Frames("the battle restarted in blitz", Watch),
         RealtimePlay,
-        () => In.Click(In.Button("MODE: BLITZ"), "the mode button: tactical"),
+        () => In.Click(In.Button(BattleModeText.TopBarReading(BattleModeKind.RealtimeBlitz)), "the mode button: tactical"),
         () => BoardWatch.Frames("the battle restarted tactical", Watch),
-        () => In.Click(In.Button("MODE: TACTICAL"), "the mode button: blitz again"),
+        () => In.Click(In.Button(BattleModeText.TopBarReading(BattleModeKind.TacticalClash)), "the mode button: blitz again"),
         () => BattleWatch.End(_stage, "the battle lost in real time"),
         () => _stage.Readouts("the battle's readouts"));
 

@@ -44,7 +44,7 @@ internal static class CardDossierMapper
             starCost > 0
                 ? new CardStarCost(CardFaceText.StarCost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
                 : null,
-            card.Payload.IsLegendaryHero ? CardFaceText.HeroTag(typeTag) : typeTag,
+            CardFaceText.TypeTag(card, typeTag),
             typeColor.Lerp(AstralPalette.TextSecondary, 0.25f),
             CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
             card.Payload.DeployUnitDefId);
@@ -78,7 +78,7 @@ internal static class CardDossierMapper
             trailing.Add(DossierBadges.Badge(CardDossierText.Fractured, AstralPalette.EnemyAccent, DossierGlossaryIds.Fracture));
         }
 
-        return new DossierTagRowModel(leading, CardDossierText.TargetRuleTag(card.Profile.TargetRule), trailing);
+        return new DossierTagRowModel(leading, CardTargetRuleText.Tag(card.Profile.TargetRule), trailing);
     }
 
     private static IReadOnlyList<DossierBadgeModel> DeployedTraits(UnitDefId? deployedUnitId, IContentCatalog catalog) =>

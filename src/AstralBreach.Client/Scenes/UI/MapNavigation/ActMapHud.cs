@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
@@ -16,7 +17,7 @@ internal sealed class ActMapHud
     private readonly ActHeaderColumn _act;
     private readonly CommanderBadge _commander;
     private readonly RunTelemetry _telemetry;
-    private readonly RelicChips _relics;
+    private readonly RelicChipStrip _relics;
     private readonly CommandButtons _buttons;
 
     /// <summary>Builds the bar at the top of <paramref name="column"/>, its buttons raising <paramref name="signals"/>.</summary>
@@ -35,7 +36,7 @@ internal sealed class ActMapHud
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
         _telemetry = new RunTelemetry(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
-        _relics = new RelicChips(row);
+        _relics = new RelicChipStrip(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(RuleHeight));
         _buttons = new CommandButtons(row, signals);
     }

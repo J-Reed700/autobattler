@@ -10,15 +10,16 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// </summary>
 internal static class VoidMarketMapper
 {
-    /// <summary>The market for <paramref name="inventory"/>, with <paramref name="shop"/>'s stock or with none.</summary>
+    /// <summary>The market for <paramref name="commander"/> and <paramref name="inventory"/>, with <paramref name="shop"/>'s stock or with none.</summary>
     /// <exception cref="KeyNotFoundException">The market offers a schematic, gear module or relic the catalog lacks.</exception>
-    public static VoidMarketModel Map(RunInventorySnapshot inventory, ShopSnapshot? shop, IContentCatalog catalog)
+    public static VoidMarketModel Map(RunCommanderSnapshot commander, RunInventorySnapshot inventory, ShopSnapshot? shop, IContentCatalog catalog)
     {
+        ArgumentNullException.ThrowIfNull(commander);
         ArgumentNullException.ThrowIfNull(inventory);
         ArgumentNullException.ThrowIfNull(catalog);
         var offers = new MarketOfferMapper(catalog);
         return new VoidMarketModel(
-            new VoidMarketHeaderModel(Discount(shop), SalvageAmountText.For(inventory.Salvage)),
+            new VoidMarketHeaderModel(Discount(shop), HullSalvageMapper.For(commander.CurrentHp, commander.MaxHp, inventory.Salvage)),
             Restock(shop),
             shop is null ? [] : [.. shop.Cards.Select(offers.Card)],
             shop is null ? [] : [.. shop.Items.Select(offers.Gear)],

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
@@ -15,9 +16,9 @@ public sealed class VoidMarketMapperTests
     {
         var discounted = new MarketDiscountModel("DISCOUNT -25%", "Your relics take 25% off all Void Market and Chassis Purge prices.");
 
-        Assert.Equal(new VoidMarketHeaderModel(null, "80 ◈"), Map(Inventory(80, [], [_samples.Cipher]), EmptyShop).Header);
-        Assert.Equal(new VoidMarketHeaderModel(discounted, "80 ◈"), Map(Inventory(80, [], []), EmptyShop with { Discount = 0.25 }).Header);
-        Assert.Equal(new VoidMarketHeaderModel(null, "80 ◈"), Map(Inventory(80, [], [_samples.Cipher]), shop: null).Header);
+        Assert.Equal(new VoidMarketHeaderModel(null, Readout), Map(Inventory(80, [], [_samples.Cipher]), EmptyShop).Header);
+        Assert.Equal(new VoidMarketHeaderModel(discounted, Readout), Map(Inventory(80, [], []), EmptyShop with { Discount = 0.25 }).Header);
+        Assert.Equal(new VoidMarketHeaderModel(null, Readout), Map(Inventory(80, [], [_samples.Cipher]), shop: null).Header);
     }
 
     /// <summary>
@@ -73,5 +74,7 @@ public sealed class VoidMarketMapperTests
         Assert.Equal([1, 0], market.Relics.Select(static offer => offer.OfferIndex));
     }
 
-    private VoidMarketModel Map(RunInventorySnapshot inventory, ShopSnapshot? shop) => VoidMarketMapper.Map(inventory, shop, _samples.Catalog);
+    private VoidMarketModel Map(RunInventorySnapshot inventory, ShopSnapshot? shop) => VoidMarketMapper.Map(_samples.Commander, inventory, shop, _samples.Catalog);
+
+    private static HullSalvageModel Readout => HullSalvageMapper.For(62, 88, 80);
 }

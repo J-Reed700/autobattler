@@ -21751,13 +21751,47 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[5]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~
 == checkpoint 186 at frame 187: card: card_orbital_barrage, opening
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (306.0000, 339.0000)
+  minimum_size = (132.0000, 22.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (306.0000, 337.0000)
+  minimum_size = (132.0000, 20.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 12
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 12
+  theme_override_constants/margin_bottom = 10
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
+  position = (12.0000, 10.0000)
+  size = (282.0000, 317.0000)
+  minimum_size = (108.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (282.0000, 172.0000)
-  minimum_size = (89.0000, 172.0000)
+  minimum_size = (108.0000, 172.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (282.0000, 34.0000)
+  minimum_size = (108.0000, 34.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (18.0000, 18.0000)
@@ -21769,6 +21803,24 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "2"
   horizontal_alignment = 1
   vertical_alignment = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (32.0000, 0.0000)
+  size = (250.0000, 34.0000)
+  minimum_size = (76.0000, 34.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (250.0000, 13.0000)
+  minimum_size = (76.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6013, 0.5450, 0.7275, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "ORDER · HERO"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (250.0000, 20.0000)
@@ -21904,6 +21956,33 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[5]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[6]~
 == checkpoint 187 at frame 188: card: card_aegis_dome, opening
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (306.0000, 339.0000)
+  minimum_size = (113.0000, 22.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 0
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~ MarginContainer visible
+  position = (0.0000, 2.0000)
+  size = (306.0000, 337.0000)
+  minimum_size = (113.0000, 20.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/margin_left = 12
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 12
+  theme_override_constants/margin_bottom = 10
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
+  position = (12.0000, 10.0000)
+  size = (282.0000, 317.0000)
+  minimum_size = (89.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (282.0000, 157.0000)
@@ -21911,6 +21990,13 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
+  position = (0.0000, 0.0000)
+  size = (282.0000, 34.0000)
+  minimum_size = (64.0000, 34.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_constants/separation = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (18.0000, 18.0000)
@@ -21922,6 +22008,24 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "1"
   horizontal_alignment = 1
   vertical_alignment = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
+  position = (32.0000, 0.0000)
+  size = (250.0000, 34.0000)
+  minimum_size = (32.0000, 34.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 4
+  mouse_filter = 2
+  theme_override_constants/separation = 1
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (250.0000, 13.0000)
+  minimum_size = (32.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.6013, 0.5450, 0.7275, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "ORDER"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (250.0000, 20.0000)

@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -45,7 +46,7 @@ internal sealed class TopBar
         Encounter = new EncounterReadout(row);
         Telemetry = new TelemetryCells(row);
         Pills = new ResourcePills(row, state);
-        Relics = new RelicStrip(row);
+        Relics = new RelicChipStrip(row);
         Utilities = new UtilityButtons(row);
     }
 
@@ -57,7 +58,7 @@ internal sealed class TopBar
 
     public ResourcePills Pills { get; }
 
-    public RelicStrip Relics { get; }
+    public RelicChipStrip Relics { get; }
 
     public UtilityButtons Utilities { get; }
 
@@ -67,14 +68,13 @@ internal sealed class TopBar
         Portrait.Show(run.Commander.Definition.UnitDefId);
         ShowRun(run);
         Encounter.Show(battle);
-        Telemetry.ShowHull(HullReading.For(battle.Commander));
-        Telemetry.ShowSalvage(run.Inventory.Salvage);
-        Utilities.ShowDeck(UtilityReadings.DeckLabel(run.Inventory.Deck.Count, run.Inventory.ItemStash.Count));
-        Relics.Show(run.Inventory.Relics);
+        Telemetry.ShowHullSalvage(HullSalvageMapper.For(battle.Commander.CurrentHp, battle.Commander.MaxHp, run.Inventory.Salvage));
+        Utilities.ShowDeck(RunTelemetryMapper.Deck(run.Inventory));
+        Relics.Show([.. run.Inventory.Relics.Select(RunTelemetryMapper.Relic)]);
         Telemetry.ShowPhase(PhaseReading.For(battle.Flow));
         Pills.Show(ResourceReadings.For(battle));
         Telemetry.ShowWave(WaveReading.For(battle.Forecast));
-        Utilities.ShowMode(UtilityReadings.ModeLabel(battle.Flow.Mode));
+        Utilities.ShowMode(BattleModeText.TopBarReading(battle.Flow.Mode));
     }
 
     /// <summary>Shows how far <paramref name="run"/> has come: its act and its breach depth.</summary>

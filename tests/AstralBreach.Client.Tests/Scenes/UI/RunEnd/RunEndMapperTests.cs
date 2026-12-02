@@ -39,7 +39,6 @@ public sealed class RunEndMapperTests
     [InlineData(1, "bg_astral_breach")]
     [InlineData(2, "bg_act2_forge_spire")]
     [InlineData(3, "bg_act3_singularity")]
-    [InlineData(4, "bg_act3_singularity")]
     public void ALostRunShowsTheBackdropOfTheActItEndedIn(int actNumber, string backdropKey)
     {
         Assert.Equal(backdropKey, RunEndMapper.Map(_runs.Ended(RunPhase.Defeat, actNumber), fatalSummary: null, fatalLog: []).BackdropKey);
@@ -68,8 +67,8 @@ public sealed class RunEndMapperTests
             new RunEndCommanderModel(
                 Commander.Id,
                 Commander.UnitDefId,
-                $"{Commander.Name}  —  {Commander.Blurb.Title}",
-                $"{AstralPalette.FormatFactionLabel(Commander.FactionTag)}  ·  HP 60/75  ·  D0 {BreachDepthModifiers.ForDepth(0).Title.ToUpperInvariant()}  ·  2 ELITES SLAIN"),
+                CommanderText.NameAndTitle(Commander),
+                "AEGIS DIRECTORATE  ·  HP 60/75  ·  D0 STANDARD BREACH  ·  2 ELITES SLAIN"),
             commander);
     }
 

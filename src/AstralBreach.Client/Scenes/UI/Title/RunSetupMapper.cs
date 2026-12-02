@@ -32,8 +32,8 @@ internal static class RunSetupMapper
     {
         BreachDepthModifiers modifiers = BreachDepthModifiers.ForDepth(depth);
         return new BreachDepthModel(
-            $"DEPTH {modifiers.Depth} — {modifiers.Title.ToUpperInvariant()}",
-            $"Breach Depth {modifiers.Depth}: " + string.Join(" ", modifiers.ActiveRuleSummaries),
+            BreachDepthText.BadgeWithTitle(modifiers),
+            BreachDepthText.SetupRules(modifiers),
             Tier(depth),
             depth > BreachDepthModifiers.MinBreachDepth,
             depth < BreachDepthModifiers.MaxBreachDepth);

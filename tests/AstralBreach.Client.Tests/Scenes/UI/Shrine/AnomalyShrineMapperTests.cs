@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Shrine;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
@@ -18,7 +19,7 @@ public sealed class AnomalyShrineMapperTests
     {
         AnomalyShrineModel model = AnomalyShrineMapper.Map(Shrine(Broker));
 
-        Assert.Equal(new ShrineReadoutModel("60/75", 60, 75, "120 ◈"), model.Readout);
+        Assert.Equal(HullSalvageMapper.For(60, 75, 120), model.Readout);
         Assert.Equal(Broker.Title, model.Title);
         Assert.Equal(Broker.Description, model.Description);
         Assert.Equal([0, 1, 2], model.Choices.Select(choice => choice.Index));

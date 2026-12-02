@@ -30,8 +30,8 @@ internal sealed class CombatProtocolColumn
         modeBtnRow.AddThemeConstantOverride("separation", 8);
         modeCol.AddChild(modeBtnRow);
 
-        _tactical = AddModeButton(modeBtnRow, "Tactical Clash", BattleModeKind.TacticalClash, select);
-        _blitz = AddModeButton(modeBtnRow, "Real-Time Blitz", BattleModeKind.RealtimeBlitz, select);
+        _tactical = AddModeButton(modeBtnRow, BattleModeKind.TacticalClash, select);
+        _blitz = AddModeButton(modeBtnRow, BattleModeKind.RealtimeBlitz, select);
 
         _description = new Label
         {
@@ -51,9 +51,9 @@ internal sealed class CombatProtocolColumn
         _description.Text = protocol.Description;
     }
 
-    private static Button AddModeButton(HBoxContainer row, string text, BattleModeKind mode, Action<BattleModeKind> select)
+    private static Button AddModeButton(HBoxContainer row, BattleModeKind mode, Action<BattleModeKind> select)
     {
-        Button button = AstralUiKit.CreateSecondaryButton(text, minHeight: 36, fontSize: 12);
+        Button button = AstralUiKit.CreateSecondaryButton(BattleModeText.Name(mode), minHeight: 36, fontSize: 12);
         button.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         button.Pressed += () => select(mode);
         row.AddChild(button);

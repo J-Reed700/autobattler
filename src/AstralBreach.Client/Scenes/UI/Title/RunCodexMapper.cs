@@ -1,5 +1,5 @@
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Primitives;
+using AstralBreach.Client.Presentation;
 
 namespace AstralBreach.Client.Scenes.UI.Title;
 
@@ -32,7 +32,7 @@ internal static class RunCodexMapper
         records.TotalRuns.ToString(),
         records.TotalVictories.ToString(),
         $"{WinPercent(records)}%",
-        records.HighestBreachDepthCleared is int bestDepth ? $"DEPTH {bestDepth}" : "NONE");
+        records.HighestBreachDepthCleared is int bestDepth ? BreachDepthText.Badge(bestDepth) : "NONE");
 
     // The share of runs won, rounded to the nearest whole percent (a half to the even one).
     private static int WinPercent(RunRecordsSnapshot records) => records.TotalRuns > 0
@@ -44,9 +44,9 @@ internal static class RunCodexMapper
         run.Outcome.Victory ? "VICTORY" : "DEFEAT",
         run.CommanderName,
         new CodexRunFiguresModel(
-            $"DEPTH {run.Settings.BreachDepth}",
+            BreachDepthText.Badge(run.Settings.BreachDepth),
             $"ACT {run.Outcome.ActReached}/{totalActs}",
-            run.Settings.Mode == BattleModeKind.TacticalClash ? "TACTICAL" : "BLITZ",
+            BattleModeText.Badge(run.Settings.Mode),
             $"{run.Outcome.BattlesWon}W ({run.Outcome.ElitesDefeated}E)",
             $"SEED {run.Settings.Seed}"));
 }

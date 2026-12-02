@@ -1,6 +1,5 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
-using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
@@ -21,20 +20,5 @@ public sealed class ActMapPaletteTests
     public void AStatusThatIsNoneOfThemIsRefused()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => ActMapPalette.Status((ChartNodeStatus)99));
-    }
-
-    [Fact]
-    public void ARelicChipIsEdgedByTheHeadersOwnReadingOfRarity()
-    {
-        Assert.Equal(AstralPalette.EnemyAccent, ActMapPalette.RelicEdge(RelicRarity.Boss));
-        Assert.Equal(AstralPalette.AccentBrass, ActMapPalette.RelicEdge(RelicRarity.Rare));
-        Assert.Equal(AstralPalette.PlayerAccent, ActMapPalette.RelicEdge(RelicRarity.Common));
-        Assert.Equal(AstralPalette.HairlineStrong, ActMapPalette.RelicEdge(RelicRarity.Starter));
-    }
-
-    [Fact]
-    public void ARarityOfNoKnownKindHasNoEdge()
-    {
-        Assert.Throws<ArgumentOutOfRangeException>(() => ActMapPalette.RelicEdge((RelicRarity)99));
     }
 }

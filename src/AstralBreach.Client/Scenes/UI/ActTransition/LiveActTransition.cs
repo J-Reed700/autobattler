@@ -32,7 +32,8 @@ internal sealed class LiveActTransition
 
         _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.46f);
         screen.AddChild(_backdrop.Host);
-        _backdrop.Show("bg_act2_forge_spire");
+        // Until the first refresh, the backdrop of the first transition's target act.
+        _backdrop.Show(StarChartTheme.GetActBackdropKey(2));
 
         VBoxContainer rootCol = AddRootColumn(screen);
         _header = new TransitionHeader(rootCol);

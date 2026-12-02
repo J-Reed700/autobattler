@@ -76,17 +76,6 @@ public static class AstralPalette
     public static readonly Color ArmamentArmor = new(0.42f, 0.74f, 0.86f, 1.0f);       // Armament: Armor
     public static readonly Color ArmamentAura = new(0.74f, 0.52f, 0.96f, 1.0f);        // Armament: Aura
 
-    public static string FormatFactionLabel(string? factionTag) => (factionTag ?? string.Empty).ToLowerInvariant() switch
-    {
-        "aegis" => "AEGIS DIRECTORATE",
-        "ossuary" => "ABYSSAL VERDANCE",
-        "chrono" => "CHRONO-SYNDICATE",
-        "forge" => "STARFORGED CITADEL",
-        "eclipse" => "TWIN ECLIPSE",
-        "kinetic" => "KINETIC VANGUARD",
-        _ => string.IsNullOrWhiteSpace(factionTag) ? "NEUTRAL" : factionTag.ToUpperInvariant()
-    };
-
     public static Color ForFaction(string? factionTag) => (factionTag ?? string.Empty).ToLowerInvariant() switch
     {
         "aegis" => PlayerAccent,

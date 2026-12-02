@@ -6,6 +6,12 @@ namespace AstralBreach.Domain.Content;
 /// </summary>
 public static class ReinforcementWaves
 {
+    /// <summary>The first pulse whose wave a deep breach brings sooner; a wave due before it keeps its pulse.</summary>
+    public const int FirstHastenedPulse = 3;
+
+    /// <summary>The earliest pulse a hastened wave arrives on: the first after the opening pulse.</summary>
+    private const int EarliestHastenedArrival = 2;
+
     /// <summary>Whether <paramref name="spawn"/> arrives after the battle's opening pulse.</summary>
     public static bool IsReinforcement(EnemySpawnSpec spawn)
     {
@@ -15,7 +21,7 @@ public static class ReinforcementWaves
 
     /// <summary>
     /// The reinforcements among <paramref name="spawns"/> at a breach whose enemies <paramref name="enemies"/> describes:
-    /// a deep breach brings a wave due at pulse 3 or later sooner, though never before pulse 2.
+    /// a deep breach brings a wave due at <see cref="FirstHastenedPulse"/> or later sooner, though never before the pulse after the opening one.
     /// </summary>
     public static IReadOnlyList<EnemySpawnSpec> Of(IEnumerable<EnemySpawnSpec> spawns, BreachEnemyModifiers enemies)
     {
@@ -35,7 +41,7 @@ public static class ReinforcementWaves
     public static int Total(IEnumerable<EnemySpawnSpec> spawns, BreachEnemyModifiers enemies) => Total(Of(spawns, enemies));
 
     private static EnemySpawnSpec Hastened(EnemySpawnSpec spawn, int pulseReduction) =>
-        pulseReduction > 0 && spawn.SpawnPulse >= 3
-            ? spawn with { SpawnPulse = Math.Max(2, spawn.SpawnPulse - pulseReduction) }
+        pulseReduction > 0 && spawn.SpawnPulse >= FirstHastenedPulse
+            ? spawn with { SpawnPulse = Math.Max(EarliestHastenedArrival, spawn.SpawnPulse - pulseReduction) }
             : spawn;
 }

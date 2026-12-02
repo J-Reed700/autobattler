@@ -128,9 +128,9 @@ public sealed class ActTransitionMapperTests
 
         Assert.Equal("60/75  (+10 REPAIRED)", readiness.Hull);
         Assert.Equal(TransitionTone.HpGreen, readiness.HullTone);
-        Assert.Equal("120  (+25)", readiness.Salvage);
+        Assert.Equal("120 ◈  (+25 ◈)", readiness.Salvage);
         Assert.Equal("1 CARDS", readiness.Deck);
-        Assert.Equal($"D0 · {BreachDepthModifiers.ForDepth(0).Title.ToUpperInvariant()}", readiness.Depth);
+        Assert.Equal(BreachDepthText.Compact(BreachDepthModifiers.ForDepth(0)), readiness.Depth);
     }
 
     [Fact]
@@ -141,7 +141,7 @@ public sealed class ActTransitionMapperTests
         TransitionReadinessModel readiness = ActTransitionMapper.Readiness(_samples.Run(Inventory([]), armory: null), awards);
 
         Assert.Equal("60/75  (+10 HP, +5 MAX)", readiness.Hull);
-        Assert.Equal("120", readiness.Salvage);
+        Assert.Equal("120 ◈", readiness.Salvage);
     }
 
     [Fact]

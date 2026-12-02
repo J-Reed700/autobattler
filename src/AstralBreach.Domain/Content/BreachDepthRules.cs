@@ -1,12 +1,11 @@
 using System.Collections.Immutable;
-using static AstralBreach.Domain.Content.WholeFigureText;
 
 namespace AstralBreach.Domain.Content;
 
 /// <summary>
 /// The standard breach and the rule each deeper depth adds, each stated once: depth <c>d</c> is the standard breach
-/// with the first <c>d</c> rules applied. A summary's figures are written from its rule's values, except where an
-/// inline comment names a figure it restates from elsewhere.
+/// with the first <c>d</c> rules applied. A rule's figures are the values it sets in the modifiers; the Client words
+/// them.
 /// </summary>
 internal static class BreachDepthRules
 {
@@ -22,7 +21,6 @@ internal static class BreachDepthRules
     /// <summary>Depth 0: no modifier changes anything.</summary>
     public static BreachDepthModifiers Standard { get; } = new(
         Depth: BreachDepthModifiers.MinBreachDepth,
-        Title: "Standard Breach",
         Enemies: new BreachEnemyModifiers(
             HpMultiplier: 1.0,
             DamageMultiplier: 1.0,
@@ -31,39 +29,29 @@ internal static class BreachDepthRules
             WavePulseReduction: 0),
         Start: new BreachStartModifiers(SalvageDelta: 0, CommanderMaxHpDelta: 0),
         ShopPriceMultiplier: 1.0,
-        // "Acts 1–3" restates the run's act count, which the Run module owns and Content cannot reference.
-        ActiveRuleSummaries: ["Standard campaign rules across Acts 1–3."]);
+        ActiveRules: []);
 
     /// <summary>The rule each depth after the standard breach adds, in depth order.</summary>
     public static ImmutableArray<BreachDepthRule> Deeper { get; } =
     [
         new(
-            Title: "Reinforced Vanguard",
-            Summary: $"Enemies gain +{PercentOver(ReinforcedVanguardEnemyHp)}% Max HP.",
+            Kind: BreachDepthRuleKind.ReinforcedVanguard,
             Change: depth => depth with { Enemies = depth.Enemies with { HpMultiplier = ReinforcedVanguardEnemyHp } }),
         new(
-            Title: "Hardened Ordnance",
-            Summary: $"Enemies gain +{PercentOver(HardenedOrdnanceEnemyDamage)}% Attack & Flux.",
+            Kind: BreachDepthRuleKind.HardenedOrdnance,
             Change: depth => depth with { Enemies = depth.Enemies with { DamageMultiplier = HardenedOrdnanceEnemyDamage } }),
         new(
-            Title: "Volatile Economy",
-            Summary: $"Void Market prices +{PercentOver(VolatileEconomyShopPrice)}%; " +
-                     $"start with {Amount(VolatileEconomyStartingSalvage)} Salvage.",
+            Kind: BreachDepthRuleKind.VolatileEconomy,
             Change: depth => depth with
             {
                 ShopPriceMultiplier = VolatileEconomyShopPrice,
                 Start = depth.Start with { SalvageDelta = VolatileEconomyStartingSalvage }
             }),
-        // "Pulse 3+" restates the first spawn pulse ReinforcementWaves brings forward, which is not a value of this rule.
         new(
-            Title: "Accelerated Waves",
-            Summary: $"Reinforcement waves (Pulse 3+) arrive {Amount(AcceleratedWavesPulseReduction)} Pulse sooner.",
+            Kind: BreachDepthRuleKind.AcceleratedWaves,
             Change: depth => depth with { Enemies = depth.Enemies with { WavePulseReduction = AcceleratedWavesPulseReduction } }),
         new(
-            Title: "Astral Singularity",
-            Summary: $"Elites & Bosses gain +{PercentOver(AstralSingularityEliteBossHp)}% HP & " +
-                     $"{PercentUnder(AstralSingularityEliteBossCooldown)}% shorter attack cooldowns; " +
-                     $"Commander {Amount(AstralSingularityCommanderMaxHp)} Max HP.",
+            Kind: BreachDepthRuleKind.AstralSingularity,
             Change: depth => depth with
             {
                 Enemies = depth.Enemies with

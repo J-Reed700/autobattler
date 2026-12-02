@@ -1,18 +1,18 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
 /// <summary>
-/// The header bar's readouts, a rule between each: the commander's hull, the Salvage, the floor, and the breach depth,
-/// which shows on a breach run only.
+/// The header bar's readouts, a rule between each: the commander's hull and the Salvage, the floor, and the breach
+/// depth, which shows on a breach run only.
 /// </summary>
 internal sealed class RunTelemetry
 {
     private const int ValueFontSize = 14;
 
-    private readonly Label _hull;
-    private readonly Label _salvage;
+    private readonly HullSalvageReadout _hullSalvage;
     private readonly Label _floor;
     private readonly ColorRect _depthRule;
     private readonly VBoxContainer _depthCell;
@@ -21,9 +21,7 @@ internal sealed class RunTelemetry
     /// <summary>Builds the readouts at the end of <paramref name="row"/>, the breach depth hidden.</summary>
     public RunTelemetry(HBoxContainer row)
     {
-        row.AddChild(Cell("HULL HP", "75/75", AstralPalette.HpGreen, "Commander Hull Integrity (HP)", out _hull));
-        row.AddChild(AstralUiKit.CreateVerticalRule(ActMapHud.RuleHeight));
-        row.AddChild(Cell("SALVAGE", "80 ◈", AstralPalette.AccentBrass, "Salvage Currency", out _salvage));
+        _hullSalvage = new HullSalvageReadout(row, ValueFontSize, ActMapHud.RuleHeight);
         row.AddChild(AstralUiKit.CreateVerticalRule(ActMapHud.RuleHeight));
         row.AddChild(Cell("SECTOR", "FLOOR 0 / 12", AstralPalette.TextPrimary, "Current Act & Sector Floor Progress", out _floor));
 
@@ -31,23 +29,21 @@ internal sealed class RunTelemetry
         _depthRule.Visible = false;
         row.AddChild(_depthRule);
 
-        _depthCell = Cell("BREACH", "DEPTH 0", AstralPalette.AccentBrass, "Breach Depth Modifiers", out _depth);
+        _depthCell = Cell("BREACH", string.Empty, AstralPalette.AccentBrass, "Breach Depth Modifiers", out _depth);
         _depthCell.Visible = false;
         row.AddChild(_depthCell);
     }
 
-    /// <summary>Shows <paramref name="telemetry"/>, the hull colored by how much of it is left.</summary>
+    /// <summary>Shows <paramref name="telemetry"/>.</summary>
     public void Show(TelemetryModel telemetry)
     {
-        _hull.Text = telemetry.Hull.Text;
-        _hull.AddThemeColorOverride("font_color", HullColor.For(telemetry.Hull.CurrentHp, telemetry.Hull.MaxHp));
-        _salvage.Text = telemetry.Salvage;
+        _hullSalvage.Show(telemetry.HullSalvage);
         _floor.Text = telemetry.Floor;
         ShowDepth(telemetry.Depth);
     }
 
     // Off a breach run the depth readout and its rule hide, keeping what they last read.
-    private void ShowDepth(DepthReadout? depth)
+    private void ShowDepth(RunDepthReading? depth)
     {
         _depthCell.Visible = depth is not null;
         _depthRule.Visible = depth is not null;

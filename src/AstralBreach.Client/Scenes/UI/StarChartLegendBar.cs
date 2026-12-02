@@ -84,14 +84,14 @@ internal sealed partial class StarChartLegendBar : PanelContainer
 
     private void AddLegendEntries(HBoxContainer row)
     {
-        AddPill(row, MapNodeType.Skirmish, false, "SKIRMISH", "Hover or click to highlight Skirmish sectors.");
-        AddPill(row, MapNodeType.Elite, false, "ELITE", "Hover or click to highlight Elite sectors.");
-        AddPill(row, MapNodeType.ForgeCamp, false, "FORGE", "Hover or click to highlight Forge Campfires.");
-        AddPill(row, MapNodeType.VoidMarket, false, "MARKET", "Hover or click to highlight Void Markets.");
-        AddPill(row, MapNodeType.AnomalyShrine, false, "SHRINE", "Hover or click to highlight Anomaly Shrines.");
-        AddPill(row, MapNodeType.TreasureVault, false, "VAULT", "Hover or click to highlight Treasure Vaults.");
-        AddPill(row, MapNodeType.ArmoryRelay, false, "ARMORY", "Hover or click to highlight Armory Relays.");
-        AddPill(row, MapNodeType.Boss, false, "BOSS", "Hover or click to highlight the Act Boss.");
+        AddPill(row, MapNodeType.Skirmish, false, StarChartTheme.FormatNodeType(MapNodeType.Skirmish), "Hover or click to highlight Skirmish sectors.");
+        AddPill(row, MapNodeType.Elite, false, StarChartTheme.FormatNodeType(MapNodeType.Elite), "Hover or click to highlight Elite sectors.");
+        AddPill(row, MapNodeType.ForgeCamp, false, StarChartTheme.FormatNodeType(MapNodeType.ForgeCamp), "Hover or click to highlight Forge Campfires.");
+        AddPill(row, MapNodeType.VoidMarket, false, StarChartTheme.FormatNodeType(MapNodeType.VoidMarket), "Hover or click to highlight Void Markets.");
+        AddPill(row, MapNodeType.AnomalyShrine, false, StarChartTheme.FormatNodeType(MapNodeType.AnomalyShrine), "Hover or click to highlight Anomaly Shrines.");
+        AddPill(row, MapNodeType.TreasureVault, false, StarChartTheme.FormatNodeType(MapNodeType.TreasureVault), "Hover or click to highlight Treasure Vaults.");
+        AddPill(row, MapNodeType.ArmoryRelay, false, StarChartTheme.FormatNodeType(MapNodeType.ArmoryRelay), "Hover or click to highlight Armory Relays.");
+        AddPill(row, MapNodeType.Boss, false, StarChartTheme.FormatNodeType(MapNodeType.Boss), "Hover or click to highlight the Act Boss.");
         AddPill(row, null, true, "◆ HAZARD", "Hover or click to highlight Sector Hazard nodes.");
     }
 

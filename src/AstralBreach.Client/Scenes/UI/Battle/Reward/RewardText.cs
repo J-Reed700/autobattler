@@ -8,7 +8,7 @@ internal static class RewardText
 {
     /// <summary>The line under the modal's header: the salvage <paramref name="reward"/> brought, and where <paramref name="run"/> stands.</summary>
     public static string Summary(BattleRewardSnapshot reward, RunSnapshot run) =>
-        $"Salvage +{reward.SalvageReward} (Total {run.Inventory.Salvage})  ·  Commander HP {HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp)}  ·  Fractured Champions repaired.";
+        $"Salvage {SalvageAmountText.Delta(reward.SalvageReward)} (Total {SalvageAmountText.For(run.Inventory.Salvage)})  ·  Commander HP {HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp)}  ·  Fractured Champions repaired.";
 
     /// <summary>The title over the card draft, which says when the player has <paramref name="cardClaimed"/>.</summary>
     public static string DraftTitle(bool cardClaimed) =>

@@ -27,7 +27,7 @@ public sealed class MarketOfferMapperTests
 
         Assert.Equal(2, offer.OfferIndex);
         Assert.Equal((CardType.Unit, CardRarity.Starter, false), (offer.Type, offer.Rarity, offer.Exotic));
-        Assert.Equal(new MarketCardBadgesModel("3 ⚡", false, null, "STARTER", "UNIT"), offer.Badges);
+        Assert.Equal(new MarketCardBadgesModel("3 ⚡", false, null, null, "UNIT"), offer.Badges);
         Assert.Equal(
             new MarketCardFaceModel(
                 new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, "Astral Railgunner", _samples.Unit.Description),
@@ -54,7 +54,7 @@ public sealed class MarketOfferMapperTests
         ShopCardOfferSnapshot offer = CardOffer(0, _samples.Banner, InReach(60));
 
         Assert.Null(Offers().Card(offer).Badges.Faction);
-        Assert.Equal(new MarketFactionBadgeModel("AEGIS", "aegis"), Offers().Card(offer with { IsExotic = true }).Badges.Faction);
+        Assert.Equal(new MarketFactionBadgeModel("AEGIS DIRECTORATE", "aegis"), Offers().Card(offer with { IsExotic = true }).Badges.Faction);
     }
 
     [Fact]

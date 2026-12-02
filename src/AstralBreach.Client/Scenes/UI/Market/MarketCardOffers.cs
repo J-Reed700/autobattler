@@ -22,7 +22,7 @@ internal sealed class MarketCardOffers
         _buy = buy;
 
         // Section 1: Card Offers + Restock Action
-        _reroll = AstralUiKit.CreateSecondaryButton("RESTOCK — 25 ◈", minHeight: 30f, fontSize: 11);
+        _reroll = AstralUiKit.CreateSecondaryButton(string.Empty, minHeight: 30f, fontSize: 11);
         _reroll.CustomMinimumSize = new Vector2(180f, 30f);
         _reroll.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         _reroll.TooltipText = "Restock Void Market cards, gear, and relics. Cost increases each restock.";

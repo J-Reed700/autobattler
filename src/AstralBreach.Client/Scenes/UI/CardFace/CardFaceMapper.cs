@@ -18,7 +18,7 @@ internal static class CardFaceMapper
         Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, armamentSlot);
         return new CardFaceLook(
             Frame(typeColor, card.Cost.IsAffordable, card.Profile.IsHero, isSelected, isHovered),
-            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card.Profile.CardType, armamentSlot, typeColor, card.Profile.IsHero)),
+            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card, armamentSlot, typeColor)),
             new CardBodyLook(
                 CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
                 LoadoutLine(card.Loadout),
@@ -60,15 +60,15 @@ internal static class CardFaceMapper
         : null;
 
     // An augment's slot (AUGMENT/WEAPON/ARMOR/AURA) tags it in place of its type; no other card has one.
-    private static CardLine TypeTag(CardType type, ArmamentSlot? armamentSlot, Color typeColor, bool isHero)
+    private static CardLine TypeTag(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
-        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : CardFaceText.TypeTag(type);
-        Color tagColor = isHero
+        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : CardFaceText.TypeTag(card.Profile.CardType);
+        Color tagColor = card.Profile.IsHero
             ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
             : armamentSlot is not null
                 ? typeColor.Lerp(AstralPalette.TextPrimary, 0.20f)
                 : typeColor.Lerp(AstralPalette.TextSecondary, 0.38f);
-        return new CardLine(isHero ? CardFaceText.HeroTag(baseTag) : baseTag, tagColor);
+        return new CardLine(CardFaceText.TypeTag(card, baseTag), tagColor);
     }
 
     private static CardLine? LoadoutLine(CardLoadoutSnapshot loadout)
@@ -110,7 +110,7 @@ internal static class CardFaceMapper
             CardType.Unit when card.Payload.IsReforming => new CardLine(CardFaceText.Reforming, AstralPalette.HpGreen),
             CardType.Unit => new CardLine(CardFaceText.PromoteOrDeploy, AstralPalette.TextDim),
             CardType.Banner => new CardLine(CardFaceText.BannerOnce, AstralPalette.TextDim),
-            _ => new CardLine(CardFaceText.TargetRuleHint(card.Profile.TargetRule), AstralPalette.TextDim)
+            _ => new CardLine(CardTargetRuleText.Cue(card.Profile.TargetRule), AstralPalette.TextDim)
         };
     }
 

@@ -96,10 +96,10 @@ internal static class ActTransitionMapper
                 : string.Create(CultureInfo.InvariantCulture, $"{hull}  (+{awards.HpRestored} REPAIRED)"),
             HullColor.IsLow(commander.CurrentHp, commander.MaxHp) ? TransitionTone.EnemyAccent : TransitionTone.HpGreen,
             awards.SalvageAwarded > 0
-                ? string.Create(CultureInfo.InvariantCulture, $"{salvage}  (+{awards.SalvageAwarded})")
-                : salvage.ToString(CultureInfo.InvariantCulture),
+                ? $"{SalvageAmountText.For(salvage)}  ({SalvageAmountText.Delta(awards.SalvageAwarded)})"
+                : SalvageAmountText.For(salvage),
             string.Create(CultureInfo.InvariantCulture, $"{run.Inventory.Deck.Count} CARDS"),
-            string.Create(CultureInfo.InvariantCulture, $"D{depth} · {BreachDepthModifiers.ForDepth(depth).Title.ToUpperInvariant()}"));
+            BreachDepthText.Compact(BreachDepthModifiers.ForDepth(depth)));
     }
 
     // The act the transition follows, in Roman numerals. Only the first two acts end in a transition: the last ends the run.

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -31,18 +32,7 @@ public sealed class HudMapperTests
 
         Assert.Equal(commander.UnitDefId, badge.Portrait);
         Assert.Equal(commander.Name, badge.Name);
-        Assert.Equal($"{commander.Name} — {commander.Blurb.Title}", badge.Tooltip);
-    }
-
-    [Fact]
-    public void ACommanderWithoutATitleIsNamedAloneOnHover()
-    {
-        RunSnapshot run = _samples.Run with
-        {
-            Commander = _samples.Run.Commander with { Definition = _samples.Run.Commander.Definition with { Blurb = _samples.Run.Commander.Definition.Blurb with { Title = "  " } } }
-        };
-
-        Assert.Equal(run.Commander.Definition.Name, HudMapper.Map(run).Commander.Tooltip);
+        Assert.Equal(CommanderText.NameAndTitle(commander), badge.Tooltip);
     }
 
     [Fact]
@@ -56,10 +46,7 @@ public sealed class HudMapperTests
 
         TelemetryModel telemetry = HudMapper.Map(run).Telemetry;
 
-        Assert.Equal("62/88", telemetry.Hull.Text);
-        Assert.Equal(62, telemetry.Hull.CurrentHp);
-        Assert.Equal(88, telemetry.Hull.MaxHp);
-        Assert.Equal("135 ◈", telemetry.Salvage);
+        Assert.Equal(HullSalvageMapper.For(62, 88, 135), telemetry.HullSalvage);
     }
 
     [Fact]
@@ -84,21 +71,12 @@ public sealed class HudMapperTests
         Assert.Null(HudMapper.Map(_samples.Run).Telemetry.Depth);
     }
 
-    [Theory]
-    [InlineData(1, false)]
-    [InlineData(2, false)]
-    [InlineData(3, true)]
-    [InlineData(5, true)]
-    public void ADeepBreachReadsInTheEnemysRedFromDepthThree(int depth, bool harsh)
+    [Fact]
+    public void TheDepthReadsAsTheTopBarsShareIt()
     {
-        RunSnapshot run = _samples.Run with { Settings = _samples.Run.Settings with { BreachDepth = depth } };
-        BreachDepthModifiers modifiers = BreachDepthModifiers.ForDepth(depth);
+        RunSnapshot run = _samples.Run with { Settings = _samples.Run.Settings with { BreachDepth = 4 } };
 
-        DepthReadout readout = HudMapper.Map(run).Telemetry.Depth!;
-
-        Assert.Equal($"DEPTH {depth}", readout.Text);
-        Assert.Equal(harsh, readout.IsHarsh);
-        Assert.Equal($"{modifiers.Title}: {string.Join(" ", modifiers.ActiveRuleSummaries)}", readout.Tooltip);
+        Assert.Equal(RunTelemetryMapper.Depth(4), HudMapper.Map(run).Telemetry.Depth);
     }
 
     [Fact]
@@ -107,11 +85,7 @@ public sealed class HudMapperTests
         RelicDefinition[] relics = [.. _samples.Catalog.Relics.Values.Take(3)];
         RunSnapshot run = _samples.Run with { Inventory = _samples.Run.Inventory with { Relics = relics } };
 
-        IReadOnlyList<RelicChipModel> chips = HudMapper.Map(run).Relics;
-
-        Assert.Equal(relics.Select(relic => relic.Name), chips.Select(chip => chip.Name));
-        Assert.Equal(relics.Select(relic => relic.Rarity), chips.Select(chip => chip.Rarity));
-        Assert.Equal($"{relics[0].Name} [{relics[0].Rarity}]\n{relics[0].Description}", chips[0].Tooltip);
+        Assert.Equal([.. relics.Select(RunTelemetryMapper.Relic)], HudMapper.Map(run).Relics);
     }
 
     [Fact]
@@ -122,38 +96,16 @@ public sealed class HudMapperTests
         Assert.Empty(HudMapper.Map(run).Relics);
     }
 
-    [Fact]
-    public void WithoutGearInTheStashTheDeckButtonCountsOnlyTheDeck()
-    {
-        RunSnapshot run = _samples.Run with { Inventory = _samples.Run.Inventory with { ItemStash = [] } };
-
-        CommandButtonsModel buttons = HudMapper.Map(run).Buttons;
-
-        Assert.Equal($"DECK ({run.Inventory.Deck.Count})", buttons.Deck);
-        Assert.False(buttons.DeckHasGear);
-        Assert.Equal("Open Command Deck & Cybernetic Armory", buttons.DeckTooltip);
-    }
-
-    [Fact]
-    public void GearInTheStashIsCountedOnTheDeckButtonAndItsTip()
-    {
-        ItemDefId[] gear = [.. _samples.Catalog.Items.Keys.Take(2)];
-        RunSnapshot run = _samples.Run with { Inventory = _samples.Run.Inventory with { ItemStash = gear } };
-
-        CommandButtonsModel buttons = HudMapper.Map(run).Buttons;
-
-        Assert.Equal($"DECK ({run.Inventory.Deck.Count} · 2 GEAR)", buttons.Deck);
-        Assert.True(buttons.DeckHasGear);
-        Assert.Equal("Open Command Deck & Cybernetic Armory (2 unequipped gear item(s) in stash!)", buttons.DeckTooltip);
-    }
-
     [Theory]
-    [InlineData(BattleModeKind.TacticalClash, "MODE: CLASH")]
-    [InlineData(BattleModeKind.RealtimeBlitz, "MODE: BLITZ")]
-    public void TheModePillNamesTheRunsBattleMode(BattleModeKind mode, string expected)
+    [InlineData(BattleModeKind.TacticalClash)]
+    [InlineData(BattleModeKind.RealtimeBlitz)]
+    public void TheButtonsReadAsTheTopBarsShareThem(BattleModeKind mode)
     {
         RunSnapshot run = _samples.Run with { Settings = _samples.Run.Settings with { Mode = mode } };
 
-        Assert.Equal(expected, HudMapper.Map(run).Buttons.Mode);
+        CommandButtonsModel buttons = HudMapper.Map(run).Buttons;
+
+        Assert.Equal(BattleModeText.TopBarReading(mode), buttons.Mode);
+        Assert.Equal(RunTelemetryMapper.Deck(run.Inventory), buttons.Deck);
     }
 }

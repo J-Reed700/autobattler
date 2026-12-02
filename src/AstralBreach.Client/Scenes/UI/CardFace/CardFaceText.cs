@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.CardFace;
@@ -39,18 +40,12 @@ internal static class CardFaceText
     /// <summary>The type tag <paramref name="typeTag"/> of a hero's card.</summary>
     public static string HeroTag(string typeTag) => $"{typeTag} · HERO";
 
-    /// <summary>The cue of a card whose target follows <paramref name="rule"/>.</summary>
-    public static string TargetRuleHint(CardTargetRule rule) => rule switch
+    /// <summary>The type tag <paramref name="baseTag"/> of <paramref name="card"/>, which says so when the card is a hero.</summary>
+    public static string TypeTag(CardSnapshot card, string baseTag)
     {
-        CardTargetRule.DeployOrPromoteHex => "DEPLOY / PROMOTE",
-        CardTargetRule.EmptyDeployHex => "DEPLOY HEX",
-        CardTargetRule.AnyAlly => "TARGET ALLY",
-        CardTargetRule.AnyEnemy => "TARGET ENEMY",
-        CardTargetRule.AnyUnit => "TARGET UNIT",
-        CardTargetRule.AnyHex => "TARGET HEX",
-        CardTargetRule.OpenHexForCommander => "MOVE COMMANDER",
-        _ => "INSTANT"
-    };
+        ArgumentNullException.ThrowIfNull(card);
+        return card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
+    }
 
     /// <summary>A Star cost of <paramref name="stars"/>.</summary>
     public static string StarCost(int stars) => $"★{stars}";

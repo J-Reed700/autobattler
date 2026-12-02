@@ -15,7 +15,7 @@ public sealed class ForgeCampMapperTests
     {
         ForgeCampModel forge = _decks.Forge(hull: 30, salvage: 145, deck: []);
 
-        Assert.Equal(new ForgeHeaderModel("30/88", 30, 88, "145 ◈"), forge.Header);
+        Assert.Equal(HullSalvageMapper.For(30, 88, 145), forge.Header);
     }
 
     [Fact]

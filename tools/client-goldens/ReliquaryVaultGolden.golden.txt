@@ -108,6 +108,19 @@ resource FontFile#bf31b866a38f2505
 resource FontVariation#d0d6dfcdf3ca5137
   base_font = FontFile#bf31b866a38f2505
   spacing_glyph = 1
+resource StyleBoxFlat#dea31ae7fb6e8392
+  bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
+  border_width_left = 1
+  border_width_top = 1
+  border_width_right = 1
+  border_width_bottom = 1
+  border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
+  corner_radius_top_left = 1
+  corner_radius_top_right = 1
+  corner_radius_bottom_right = 1
+  corner_radius_bottom_left = 1
+  corner_detail = 4
+  shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
 resource StyleBoxFlat#e1a33318bffa983f
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.8600)
   border_width_left = 1
@@ -224,7 +237,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[3]~ ColorRec
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1066.0000, 54.0000)
+  minimum_size = (1066.0000, 58.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -233,15 +246,15 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~ VBoxContainer visi
   theme_override_constants/separation = 0
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (395.0000, 54.0000)
-  minimum_size = (395.0000, 54.0000)
+  size = (409.0000, 58.0000)
+  minimum_size = (409.0000, 58.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#e4815505749e0d3a
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (347.0000, 34.0000)
-  minimum_size = (347.0000, 34.0000)
+  size = (361.0000, 38.0000)
+  minimum_size = (361.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[0]~ Label visible
@@ -292,11 +305,12 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[2]~ Col
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 33.0000)
-  minimum_size = (44.0000, 33.0000)
+  size = (58.0000, 38.0000)
+  minimum_size = (58.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
   theme_override_constants/separation = 1
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[0]~ Label visible
   position = (0.0000, 0.0000)
@@ -309,13 +323,27 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[0]
   text = "HULL HP"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (43.0000, 19.0000)
-  minimum_size = (43.0000, 19.0000)
+  size = (1.0000, 19.0000)
+  minimum_size = (1.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "75/75"
+node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[2]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (58.0000, 4.0000)
+  minimum_size = (58.0000, 4.0000)
+  custom_minimum_size = (58.0000, 4.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#dea31ae7fb6e8392
+node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[2]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (58.0000, 4.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[4]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (1.0000, 24.0000)
@@ -327,11 +355,12 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[4]~ Col
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (44.0000, 34.0000)
-  minimum_size = (44.0000, 34.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~/[0]~ Label visible
   position = (0.0000, 0.0000)
@@ -344,13 +373,12 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~/[0]
   text = "SALVAGE"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (29.0000, 20.0000)
-  minimum_size = (29.0000, 20.0000)
+  size = (1.0000, 19.0000)
+  minimum_size = (1.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "0 ◈"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
@@ -737,7 +765,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (1060.0000, 54.0000)
+  minimum_size = (1060.0000, 58.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -746,20 +774,20 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~ VBoxContainer visi
   theme_override_constants/separation = 0
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (1440.0000, 54.0000)
-  minimum_size = (397.0000, 54.0000)
+  size = (1440.0000, 58.0000)
+  minimum_size = (411.0000, 58.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#e4815505749e0d3a
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (24.0000, 10.0000)
-  size = (1392.0000, 34.0000)
-  minimum_size = (349.0000, 34.0000)
+  size = (1392.0000, 38.0000)
+  minimum_size = (363.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 14
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[0]~ Label visible
-  position = (0.0000, 5.0000)
-  size = (1204.0000, 23.0000)
+  position = (0.0000, 7.0000)
+  size = (1190.0000, 23.0000)
   minimum_size = (161.0000, 23.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -769,7 +797,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[0]~ Lab
   text = "RELIQUARY VAULT"
   vertical_alignment = 1
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[1]~ VBoxContainer visible
-  position = (1218.0000, 0.0000)
+  position = (1204.0000, 2.0000)
   size = (26.0000, 33.0000)
   minimum_size = (26.0000, 33.0000)
   layout_mode = 2
@@ -795,7 +823,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[1]~/[1]
   theme_override_font_sizes/font_size = 14
   text = "1/3"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[2]~ ColorRect visible
-  position = (1258.0000, 5.0000)
+  position = (1244.0000, 7.0000)
   size = (1.0000, 24.0000)
   minimum_size = (1.0000, 24.0000)
   custom_minimum_size = (1.0000, 24.0000)
@@ -804,24 +832,49 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[2]~ Col
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~ VBoxContainer visible
-  position = (1273.0000, 0.0000)
-  size = (44.0000, 33.0000)
-  minimum_size = (44.0000, 33.0000)
+  position = (1259.0000, 0.0000)
+  size = (58.0000, 38.0000)
+  minimum_size = (58.0000, 38.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Commander Hull Integrity (HP)"
+  mouse_filter = 0
   theme_override_constants/separation = 1
+node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[0]~ Label visible
+  position = (0.0000, 0.0000)
+  size = (58.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 9
+  text = "HULL HP"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (44.0000, 19.0000)
+  size = (58.0000, 19.0000)
   minimum_size = (43.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
   text = "80/88"
+node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[2]~ PanelContainer visible
+  position = (0.0000, 34.0000)
+  size = (58.0000, 4.0000)
+  minimum_size = (58.0000, 4.0000)
+  custom_minimum_size = (58.0000, 4.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  theme_override_styles/panel = StyleBoxFlat#dea31ae7fb6e8392
+node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[3]~/[2]~/[0]~ ColorRect visible
+  position = (1.0000, 1.0000)
+  size = (56.0000, 2.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (1331.0000, 5.0000)
+  position = (1331.0000, 7.0000)
   size = (1.0000, 24.0000)
   minimum_size = (1.0000, 24.0000)
   custom_minimum_size = (1.0000, 24.0000)
@@ -830,12 +883,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[4]~ Col
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~ VBoxContainer visible
-  position = (1346.0000, 0.0000)
+  position = (1346.0000, 2.0000)
   size = (46.0000, 34.0000)
   minimum_size = (46.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
-  mouse_filter = 2
+  tooltip_text = "Salvage Currency"
+  mouse_filter = 0
   theme_override_constants/separation = 1
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~/[0]~ Label visible
   position = (0.0000, 0.0000)
@@ -856,8 +910,8 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[0]~/[0]~/[5]~/[1]
   theme_override_font_sizes/font_size = 14
   text = "264 ◈"
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~ ScrollContainer visible
-  position = (0.0000, 54.0000)
-  size = (1440.0000, 846.0000)
+  position = (0.0000, 58.0000)
+  size = (1440.0000, 842.0000)
   minimum_size = (1060.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -865,7 +919,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~ ScrollContain
   horizontal_scroll_mode = 0
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1440.0000, 846.0000)
+  size = (1440.0000, 842.0000)
   minimum_size = (1060.0000, 580.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -876,13 +930,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~ MarginCo
   theme_override_constants/margin_bottom = 32
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~ CenterContainer visible
   position = (40.0000, 28.0000)
-  size = (1360.0000, 786.0000)
+  size = (1360.0000, 782.0000)
   minimum_size = (980.0000, 520.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (190.0000, 133.0000)
+  position = (190.0000, 131.0000)
   size = (980.0000, 520.0000)
   minimum_size = (980.0000, 520.0000)
   custom_minimum_size = (980.0000, 0.0000)
@@ -1504,7 +1558,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #250d431b857a278f over 91 blocks
+-- checkpoint 3 at frame 4: #02fa3513bcc74e10 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1549,7 +1603,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #64acdb19276f360e over 91 blocks
+-- checkpoint 5 at frame 6: #75d29e483b49da13 over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1594,7 +1648,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #35be36dc812440ca over 91 blocks
+-- checkpoint 7 at frame 8: #5a464ebaa04ab74b over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1696,7 +1750,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #6db7410dd2be773c over 91 blocks
+-- checkpoint 10 at frame 11: #43a5e0d055ba6c01 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1798,7 +1852,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #7519c49e1e6a5715 over 91 blocks
+-- checkpoint 13 at frame 14: #38113d460630a8be over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -2272,7 +2326,7 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #2ceb03f88e82d49c over 89 blocks
+-- checkpoint 19 at frame 20: #27712190a551e62b over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)

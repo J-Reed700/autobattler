@@ -1,20 +1,19 @@
 using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
-namespace AstralBreach.Client.Scenes.UI.MapNavigation;
+namespace AstralBreach.Client.Scenes.UI.Parts;
 
 /// <summary>
-/// The header bar's relics: a chip per relic the run holds, edged in its rarity's color, in a horizontally scrollable
-/// strip.
+/// A top bar's relics: a chip per relic the run holds, edged in its rarity's color, in a horizontally scrollable strip.
 /// </summary>
-internal sealed class RelicChips
+public sealed class RelicChipStrip
 {
     private readonly HBoxContainer _strip;
 
     /// <summary>Builds the empty strip at the end of <paramref name="row"/>.</summary>
-    public RelicChips(HBoxContainer row)
+    public RelicChipStrip(HBoxContainer row)
     {
+        ArgumentNullException.ThrowIfNull(row);
         var scroll = new ScrollContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
@@ -30,17 +29,18 @@ internal sealed class RelicChips
     }
 
     /// <summary>Replaces the chips with one per relic of <paramref name="relics"/>.</summary>
-    public void Show(IReadOnlyList<RelicChipModel> relics)
+    public void Show(IReadOnlyList<RelicChipReading> relics)
     {
+        ArgumentNullException.ThrowIfNull(relics);
         NodeChildren.Clear(_strip);
-        foreach (RelicChipModel relic in relics)
+        foreach (RelicChipReading relic in relics)
         {
             _strip.AddChild(Chip(relic));
         }
     }
 
     // The relic's name in a hairline tray, edged on the left in its rarity's color, naming the relic in full on hover.
-    private static PanelContainer Chip(RelicChipModel relic)
+    private static PanelContainer Chip(RelicChipReading relic)
     {
         var chip = new PanelContainer
         {
@@ -54,7 +54,7 @@ internal sealed class RelicChips
         chipRow.AddThemeConstantOverride("separation", 0);
         chip.AddChild(chipRow);
 
-        chipRow.AddChild(AstralUiKit.CreateAccentStrip(ActMapPalette.RelicEdge(relic.Rarity), 2f, vertical: true));
+        chipRow.AddChild(AstralUiKit.CreateAccentStrip(RelicRarityColor.For(relic.Rarity), 2f, vertical: true));
 
         var margin = new MarginContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         margin.AddThemeConstantOverride("margin_left", 7);

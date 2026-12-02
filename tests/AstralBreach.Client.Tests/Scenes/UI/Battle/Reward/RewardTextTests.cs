@@ -22,7 +22,7 @@ public sealed class RewardTextTests
             Cosmetic: null);
 
         Assert.Equal(
-            "Salvage +25 (Total 140)  ·  Commander HP 61/80  ·  Fractured Champions repaired.",
+            "Salvage +25 ◈ (Total 140 ◈)  ·  Commander HP 61/80  ·  Fractured Champions repaired.",
             RewardText.Summary(reward, run));
     }
 

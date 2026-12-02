@@ -1,3 +1,5 @@
+using AstralBreach.Client.Presentation;
+
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
 /// <summary>What the act map's header bar shows, left to right.</summary>
@@ -10,5 +12,5 @@ internal sealed record HudModel(
     ActHeaderModel Act,
     CommanderBadgeModel Commander,
     TelemetryModel Telemetry,
-    IReadOnlyList<RelicChipModel> Relics,
+    IReadOnlyList<RelicChipReading> Relics,
     CommandButtonsModel Buttons);

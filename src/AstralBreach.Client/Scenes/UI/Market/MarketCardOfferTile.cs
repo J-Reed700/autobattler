@@ -64,12 +64,15 @@ internal static class MarketCardOfferTile
                 topRow.AddChild(AstralUiKit.CreateBadge(
                     faction.Text,
                     AstralPalette.ForFaction(faction.FactionTag),
-                    9,
-                    AstralPalette.FormatFactionLabel(faction.FactionTag)));
+                    9));
             }
         }
 
-        topRow.AddChild(AstralUiKit.CreateBadge(badges.Rarity, rarityColor, 9));
+        if (badges.Rarity is { } rarity)
+        {
+            topRow.AddChild(AstralUiKit.CreateBadge(rarity, rarityColor, 9));
+        }
+
         topRow.AddChild(AstralUiKit.CreateBadge(badges.Type, typeColor, 9));
         return topRow;
     }

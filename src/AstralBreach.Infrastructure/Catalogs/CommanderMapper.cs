@@ -20,7 +20,7 @@ internal static class CommanderMapper
         Name: fields.StatedText(nameof(commander.Name), commander.Name),
         FactionTag: fields.NonBlankText(nameof(commander.FactionTag), commander.FactionTag),
         Blurb: new CommanderBlurb(
-            fields.StatedText(nameof(commander.Title), commander.Title),
+            fields.NonBlankText(nameof(commander.Title), commander.Title),
             fields.StatedText(nameof(commander.Description), commander.Description)),
         StartingKit: new StartingKit(
             RelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),

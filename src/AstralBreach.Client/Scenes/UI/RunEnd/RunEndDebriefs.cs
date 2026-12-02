@@ -11,7 +11,7 @@ internal static class RunEndDebriefs
     // How many of the fatal log's last entries the post-mortem lists.
     private const int FatalLogEntriesShown = 6;
 
-    /// <summary>A won run's commendation, and the rules the breach depth put in force, if any.</summary>
+    /// <summary>A won run's commendation, and the rules the breach depth put in force.</summary>
     public static RunEndDebriefModel Commendation(RunSnapshot run, BreachDepthModifiers depth)
     {
         ArgumentNullException.ThrowIfNull(run);
@@ -20,15 +20,15 @@ internal static class RunEndDebriefs
         string commendation =
             string.Create(
                 CultureInfo.InvariantCulture,
-                $"Commander {run.Commander.Definition.Name} completed all {run.Progress.TotalActs} sectors at Breach Depth {run.Settings.BreachDepth} ({depth.Title}), ") +
+                $"Commander {run.Commander.Definition.Name} completed all {run.Progress.TotalActs} sectors at {BreachDepthText.Named(depth)}, ") +
             string.Create(
                 CultureInfo.InvariantCulture,
                 $"surviving with {hull} HP across {run.Progress.BattlesWon} engagements and {run.Progress.ElitesDefeated} elite eliminations.");
-        string? rules = depth.ActiveRuleSummaries.Count > 0
-            ? $"Active Depth Modifiers: {string.Join(" ", depth.ActiveRuleSummaries)}"
-            : null;
-
-        return new RunEndDebriefModel(true, "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE", commendation, rules);
+        return new RunEndDebriefModel(
+            true,
+            "EXPEDITION COMMENDATION  ·  OPERATION COMPLETE",
+            commendation,
+            BreachDepthText.ActiveModifiers(depth));
     }
 
     /// <summary>

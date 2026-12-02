@@ -1,5 +1,4 @@
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -28,8 +27,8 @@ internal sealed class UtilityButtons
         topRow.AddChild(row);
 
         _speed = Add(row, "1x");
-        _mode = Add(row, UtilityReadings.ModeLabel(BattleModeKind.TacticalClash));
-        _deck = Add(row, "DECK");
+        _mode = Add(row, string.Empty);
+        _deck = Add(row, string.Empty);
         _mute = AstralUiKit.CreateGhostButton(UtilityReadings.Sound(muted: false).Text, minHeight: Height, fontSize: FontSize);
         _mute.TooltipText = "Toggle combat and UI sound effects";
         row.AddChild(_mute);
@@ -50,7 +49,13 @@ internal sealed class UtilityButtons
 
     public void ShowMode(string mode) => _mode.Text = mode;
 
-    public void ShowDeck(string deck) => _deck.Text = deck;
+    /// <summary>Shows <paramref name="deck"/>, lit in brass while gear waits in the stash.</summary>
+    public void ShowDeck(DeckButtonReading deck)
+    {
+        _deck.Text = deck.Text;
+        _deck.AddThemeColorOverride("font_color", deck.HasGear ? AstralPalette.AccentBrass : AstralPalette.TextSecondary);
+        _deck.TooltipText = deck.Tooltip;
+    }
 
     /// <summary>Shows whether sound is on as <paramref name="sound"/> reads it, in its color.</summary>
     public void ShowSound(SoundReading sound)

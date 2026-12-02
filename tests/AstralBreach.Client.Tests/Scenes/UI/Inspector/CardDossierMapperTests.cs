@@ -46,7 +46,7 @@ public sealed class CardDossierMapperTests
     [Fact]
     public void ALegendaryHerosCardSaysSoFirst()
     {
-        CardDossierModel dossier = Map(Unit.AsLegendaryHero());
+        CardDossierModel dossier = Map(Unit.AsHero().AsLegendaryHero());
 
         Assert.Equal(CardFaceText.HeroTag("UNIT"), dossier.Header.Eyebrow);
         Assert.Equal(CardFaceText.HeroOnce, dossier.Tags.Leading[0].Text);

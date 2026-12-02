@@ -21,11 +21,7 @@ internal static class ForgeCampMapper
         ArgumentNullException.ThrowIfNull(inventory);
         ArgumentNullException.ThrowIfNull(catalog);
         return new ForgeCampModel(
-            new ForgeHeaderModel(
-                HullReadoutText.For(commander.CurrentHp, commander.MaxHp),
-                commander.CurrentHp,
-                commander.MaxHp,
-                SalvageAmountText.For(inventory.Salvage)),
+            HullSalvageMapper.For(commander.CurrentHp, commander.MaxHp, inventory.Salvage),
             new ForgeRestModel(ForgeCampText.RestTooltip(commander.ForgeRest), ForgeCampText.RestDetail(commander)),
             [.. inventory.Deck.Where(static card => card.Forge.Upgrade is not null).Select(card => UpgradeTile(card, catalog))],
             [.. inventory.Deck.Where(static card => card.Forge.CanTakeEnchantment).Select(card => EnchantCard(card, catalog))],
@@ -40,7 +36,7 @@ internal static class ForgeCampMapper
             CardUpgradeText.CostPreview(card),
             CardUpgradeText.UpgradedName(card),
             rarity,
-            rarity == CardRarity.Starter ? null : BadgeText.For(rarity),
+            BadgeText.ForCardRarity(rarity),
             ForgeSelectionText.UpgradeReady(card.Definition.Name, CardUpgradeText.CostChange(card)));
     }
 
