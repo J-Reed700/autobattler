@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.CardFace;
@@ -61,7 +62,7 @@ public sealed class CardFaceMapperTests
 
     [Fact]
     public void AnAugmentWearsItsSlotCategorysColor() =>
-        Assert.Equal(AstralPalette.ArmamentWeapon, Look(Augment.InSlot("weapon")).Frame.TypeColor);
+        Assert.Equal(AstralPalette.ArmamentWeapon, Look(Augment.InSlot(ArmamentSlot.Weapon)).Frame.TypeColor);
 
     [Fact]
     public void ASingleFigureCostSitsInTheRoundGem() => Assert.Equal(
@@ -108,15 +109,19 @@ public sealed class CardFaceMapperTests
     [Fact]
     public void AnAugmentIsTaggedWithItsSlotCategoryTintedTowardThePrimaryText() => Assert.Equal(
         new CardLine("WEAPON", AstralPalette.ArmamentWeapon.Lerp(AstralPalette.TextPrimary, 0.20f)),
-        Look(Augment.InSlot(" weapon ")).Header.TypeTag);
+        Look(Augment.InSlot(ArmamentSlot.Weapon)).Header.TypeTag);
 
     [Fact]
-    public void AnAugmentWithABlankSlotCategoryIsTaggedAsAnAugment() =>
-        Assert.Equal("AUGMENT", Look(Augment.InSlot("  ")).Header.TypeTag.Text);
+    public void AnAugmentInTheAugmentSlotIsTaggedAsAnAugment() =>
+        Assert.Equal("AUGMENT", Look(Augment.InSlot(ArmamentSlot.Augment)).Header.TypeTag.Text);
+
+    [Fact]
+    public void AnAugmentWithNoSlotFailsLoudly() =>
+        Assert.Throws<InvalidOperationException>(() => Look(Augment with { Payload = Augment.Payload with { AugmentSlot = null } }));
 
     [Fact]
     public void OnlyAnAugmentIsTaggedWithItsSlotCategory() =>
-        Assert.Equal("ORDER", Look(Order.InSlot("weapon")).Header.TypeTag.Text);
+        Assert.Equal("ORDER", Look(Order.InSlot(ArmamentSlot.Weapon)).Header.TypeTag.Text);
 
     [Fact]
     public void AHerosCardIsTaggedAsAHeroInBrass()
@@ -124,7 +129,7 @@ public sealed class CardFaceMapperTests
         Color brass = AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f);
 
         Assert.Equal(new CardLine("UNIT · HERO", brass), Look(Unit.AsHero()).Header.TypeTag);
-        Assert.Equal(new CardLine("AURA · HERO", brass), Look(Augment.InSlot("aura").AsHero()).Header.TypeTag);
+        Assert.Equal(new CardLine("AURA · HERO", brass), Look(Augment.InSlot(ArmamentSlot.Aura).AsHero()).Header.TypeTag);
     }
 
     [Fact]

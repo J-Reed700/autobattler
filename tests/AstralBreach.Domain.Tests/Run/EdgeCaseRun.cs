@@ -18,11 +18,11 @@ internal static class EdgeCaseRun
 
     public static CommanderDefinition Commander { get; } = new(
         new CommanderDefId("cmd_guard"),
+        0,
         new UnitDefId("unit_cmd_guard"),
         "Guard",
-        "Tester",
         "vanguard",
-        "Test commander.",
+        new CommanderBlurb("Tester", "Test commander."),
         new StartingKit(StarterRelicId, [UnitCardId, OrderCardId, UnitCardId, OrderCardId, UnitCardId, OrderCardId]));
 
     public static UnitDefinition CommanderUnit { get; } = new(

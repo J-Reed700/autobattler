@@ -13,6 +13,7 @@ internal sealed class TitleState
 {
     private IContentCatalog? _catalog;
     private MetaSnapshot? _meta;
+    private CommanderDefId? _commander;
 
     /// <summary>The content the title offers, as the latest configure gave it.</summary>
     /// <exception cref="InvalidOperationException">The title hasn't been configured yet.</exception>
@@ -28,7 +29,9 @@ internal sealed class TitleState
     public bool HasSavedRun { get; private set; }
 
     /// <summary>The commander the next run is led by.</summary>
-    public CommanderDefId Commander { get; private set; } = new("vaelis");
+    /// <exception cref="InvalidOperationException">No commander has been chosen, and the title hasn't been configured to offer any.</exception>
+    public CommanderDefId Commander =>
+        _commander ?? throw new InvalidOperationException("Configure the title screen with the content catalog before choosing a commander.");
 
     /// <summary>The battle mode the next run plays.</summary>
     public BattleModeKind Mode { get; private set; } = BattleModeKind.TacticalClash;
@@ -50,7 +53,7 @@ internal sealed class TitleState
         _catalog = catalog;
         HasSavedRun = hasSavedRun;
         _meta = meta;
-        Commander = CommanderRoster.KeptSelection(Commander, catalog);
+        _commander = CommanderRoster.KeptSelection(_commander, catalog);
     }
 
     /// <summary>Takes the player's progress as it now stands.</summary>
@@ -60,7 +63,7 @@ internal sealed class TitleState
         _meta = meta;
     }
 
-    public void SelectCommander(CommanderDefId commander) => Commander = commander;
+    public void SelectCommander(CommanderDefId commander) => _commander = commander;
 
     public void SelectMode(BattleModeKind mode) => Mode = mode;
 

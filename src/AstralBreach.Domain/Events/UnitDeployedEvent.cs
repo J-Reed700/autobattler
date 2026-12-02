@@ -7,7 +7,4 @@ public readonly record struct UnitDeployedEvent(
     UnitId UnitId,
     UnitDefId UnitDefId,
     Faction Faction,
-    HexCoord Position) : IDomainEvent
-{
-    public string EventKind => "UnitDeployed";
-}
+    HexCoord Position) : IDomainEvent;

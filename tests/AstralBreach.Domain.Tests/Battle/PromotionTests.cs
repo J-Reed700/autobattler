@@ -39,21 +39,33 @@ public sealed class PromotionTests
     }
 
     /// <summary>
-    /// The engine names the tier-2 unlock of each archetype and the tier-3 one; content that leaves them out promotes
-    /// the unit all the same, with no unlock.
+    /// A unit that names no unlock of its own takes the catalog's tier 2 unlock for its movement archetype, then its
+    /// tier 3 unlock.
     /// </summary>
     [Fact]
-    public void APromotionWhoseBuiltInUnlockTheContentLeavesOutFitsNothing()
+    public void APromotionFitsTheCatalogsUnlockForTheUnitsArchetypeThenTheApexUnlock()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build()).Build();
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build();
+        BattleBuilder builder = new BattleBuilder().WithUnit(ally);
+        TriggerDefinition[] unlocks = [.. PromotionUnlocks.Inert()];
+        foreach (TriggerDefinition unlock in unlocks)
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
         Unit? unit = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
         Assert.NotNull(unit);
 
         Assert.True(battle.PromoteUnit(unit.Id));
         Assert.True(battle.PromoteUnit(unit.Id));
 
-        Assert.Equal(3, unit.Tier);
-        Assert.Empty(unit.AttachedAugments);
+        Assert.Equal(
+            [
+                unlocks.Single(u => u.Attachment.Unlock is ArchetypeUnlock a && a.Archetype == ally.Profile.MovementArchetype).Id,
+                unlocks.Single(u => u.Attachment.Unlock is ApexUnlock).Id
+            ],
+            unit.AttachedAugments.Select(augment => augment.Id));
     }
 
     /// <summary>An unlock brings its stat bonuses with it: the unit gains the attack its unlock gives.</summary>
@@ -78,7 +90,7 @@ public sealed class PromotionTests
     private static (BattleAggregate Battle, Unit Unit) AnAllyNamingItsOwnUnlock(int bonusAttack = 0)
     {
         UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").UnlockingAtTier2(UnlockId).Build();
-        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
+        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", null, new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithAugment(UnlockId, unlock).Build();
         Unit? unit = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
         Assert.NotNull(unit);

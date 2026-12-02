@@ -8,7 +8,4 @@ public readonly record struct StatusAppliedEvent(
     UnitId TargetId,
     StatusType Status,
     int StacksAdded,
-    bool TriggeredFreeze) : IDomainEvent
-{
-    public string EventKind => "StatusApplied";
-}
+    bool TriggeredFreeze) : IDomainEvent;

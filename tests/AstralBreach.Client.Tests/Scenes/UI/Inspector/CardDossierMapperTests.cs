@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
@@ -34,10 +35,10 @@ public sealed class CardDossierMapperTests
     [Fact]
     public void AnArmamentIsNamedForItsSlotAndWearsItsColor()
     {
-        CardDossierModel dossier = Map(Augment.InSlot(" weapon "));
+        CardDossierModel dossier = Map(Augment.InSlot(ArmamentSlot.Weapon));
 
         Assert.Equal("ARMAMENT · WEAPON", dossier.Header.Eyebrow);
-        Assert.Equal(AstralPalette.ForCardType(CardType.Augment, " weapon "), dossier.Header.Accent);
+        Assert.Equal(AstralPalette.ForArmamentSlot(ArmamentSlot.Weapon), dossier.Header.Accent);
         DossierBadgeModel slot = Assert.Single(dossier.Tags.Leading);
         Assert.Equal(("WEAPON", "weapon"), (slot.Text, slot.GlossaryId));
     }

@@ -61,10 +61,10 @@ public sealed class ForgeCampTextTests
 
     private static CommanderDefinition Commander() => new(
         new CommanderDefId("commander_test"),
+        0,
         new UnitDefId("unit_test"),
         "Test Commander",
-        "Tester",
         FactionTags.Neutral,
-        "A test commander.",
+        new CommanderBlurb("Tester", "A test commander."),
         new StartingKit(new RelicDefId("relic_test"), DeckCardIds: []));
 }

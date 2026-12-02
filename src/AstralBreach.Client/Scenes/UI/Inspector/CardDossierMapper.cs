@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.CardFace;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -19,11 +20,11 @@ internal static class CardDossierMapper
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(catalog);
-        string? armamentCategory = CardFaceMapper.ArmamentCategory(card);
-        Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, card.Payload.AugmentSlotCategory);
+        ArmamentSlot? armamentSlot = CardSlot.Of(card);
+        Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, armamentSlot);
         return new CardDossierModel(
-            Header(card, armamentCategory, typeColor),
-            Tags(card, armamentCategory, typeColor),
+            Header(card, armamentSlot, typeColor),
+            Tags(card, armamentSlot, typeColor),
             DeployedTraits(card.Payload.DeployUnitDefId, catalog),
             Enchantment(card.Loadout, catalog),
             card.Profile.Description,
@@ -31,11 +32,11 @@ internal static class CardDossierMapper
             DossierBadges.Keywords(KeywordSource(card)));
     }
 
-    private static CardDossierHeaderModel Header(CardSnapshot card, string? armamentCategory, Color typeColor)
+    private static CardDossierHeaderModel Header(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
-        string typeTag = armamentCategory is null
-            ? CardFaceText.TypeTag(card.Profile.CardType)
-            : CardDossierText.ArmamentEyebrow(armamentCategory);
+        string typeTag = armamentSlot is { } slot
+            ? CardDossierText.ArmamentEyebrow(BadgeText.For(slot))
+            : CardFaceText.TypeTag(card.Profile.CardType);
         int starCost = card.Cost.StarCost;
         return new CardDossierHeaderModel(
             typeColor,
@@ -49,7 +50,7 @@ internal static class CardDossierMapper
             card.Payload.DeployUnitDefId);
     }
 
-    private static DossierTagRowModel Tags(CardSnapshot card, string? armamentCategory, Color typeColor)
+    private static DossierTagRowModel Tags(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
         List<DossierBadgeModel> leading = [];
         if (card.Payload.IsLegendaryHero)
@@ -57,9 +58,9 @@ internal static class CardDossierMapper
             leading.Add(DossierBadges.Badge(CardFaceText.HeroOnce, AstralPalette.AccentBrass, DossierGlossaryIds.LegendaryHero));
         }
 
-        if (armamentCategory is not null)
+        if (armamentSlot is { } slot)
         {
-            leading.Add(DossierBadges.Badge(armamentCategory, typeColor, DossierGlossaryIds.Slot(armamentCategory)));
+            leading.Add(DossierBadges.Badge(BadgeText.For(slot), typeColor, DossierGlossaryIds.Slot(slot)));
         }
 
         int starsGranted = card.Payload.StarsGranted;

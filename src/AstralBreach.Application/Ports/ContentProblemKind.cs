@@ -5,10 +5,14 @@ public enum ContentProblemKind
     /// <summary>An effect holds a kind of part that the effect executor has no rule for.</summary>
     UnsupportedEffectKind = 0,
 
-    /// <summary>A trigger listens for an event kind that no domain event declares.</summary>
+    /// <summary>An augment names an event kind that no domain event declares; the value is the name as stated.</summary>
     UnknownEventKind = 1,
 
-    /// <summary>A trigger has effects but no event kind, so the effects can never fire.</summary>
+    /// <summary>
+    /// An augment states effects, a priority or a scope but no event kind, so it can never fire; or a relic or a unit
+    /// carries as its trigger an augment that only grants stats, which answers nothing. The value is empty, or the
+    /// augment's ID for a carried one.
+    /// </summary>
     MissingEventKind = 2,
 
     /// <summary>An ID reference points at a definition that is not in the catalog.</summary>
@@ -117,5 +121,23 @@ public enum ContentProblemKind
     /// A second unit is stated to be a side's Swarm summon, though the synergy leaves exactly one; it lies at the second
     /// unit, and the value is the side.
     /// </summary>
-    DuplicateSwarmSummon = 26
+    DuplicateSwarmSummon = 26,
+
+    /// <summary>A trigger scoped to a unit or a side answers an event of a kind that is about no unit; the value is the scope.</summary>
+    ScopeWithoutActor = 27,
+
+    /// <summary>
+    /// No augment is the tier unlock a promotion needs: the tier 2 unlock of a movement archetype, or the tier 3 apex
+    /// unlock; the value names the archetype, or is <c>apex</c>.
+    /// </summary>
+    MissingTierUnlock = 28,
+
+    /// <summary>
+    /// More than one augment is the tier unlock a promotion needs, so which one a unit takes is unclear; the value names
+    /// the archetype, or is <c>apex</c>; it lies at each of the augments that repeat one.
+    /// </summary>
+    DuplicateTierUnlock = 29,
+
+    /// <summary>Two commanders stand at the same place in the roster; it lies at each of them, and the value is the place they share.</summary>
+    DuplicateRosterOrder = 30
 }

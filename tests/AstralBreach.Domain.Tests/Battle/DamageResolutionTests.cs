@@ -111,7 +111,7 @@ public sealed class DamageResolutionTests
             .Build();
         UnitDefinition leecher = commander with { BaseStats = commander.BaseStats with { Leech = 0.5 } };
         var executioner = new ItemDefinition(new ItemDefId("item_net_execute"), "Net Execute", "", Passives: new ItemPassives(ExecuteThresholdPercent: 0.35));
-        var thornGraft = new TriggerDefinition(thorns, "Net Thorns", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment(Thorns: 5));
+        var thornGraft = new TriggerDefinition(thorns, "Net Thorns", "", null, new TriggerAttachment(Thorns: 5));
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(leecher)
             .WithCommanderItem(executioner)

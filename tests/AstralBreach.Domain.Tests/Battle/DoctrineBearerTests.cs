@@ -2,6 +2,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Amounts;
@@ -32,10 +33,9 @@ public sealed class DoctrineBearerTests
                 "Net Shield Wall",
                 string.Empty,
                 new TriggerReaction(
-                    "PulseStarted",
+                    DomainEventKinds.For<PulseStartedEvent>(),
                     TriggerPriority.Doctrine,
-                    OwnerOnly: false,
-                    AlliedOnly: false,
+                    TriggerScope.Any,
                     [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])]),
                 new TriggerAttachment())
         ]);

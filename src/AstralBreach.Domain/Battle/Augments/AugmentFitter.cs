@@ -11,7 +11,7 @@ internal sealed class AugmentFitter(IBattleTriggers triggers)
     {
         unit.AttachAugment(augment);
         unit.ApplyEquipmentTriggerStats(augment);
-        if (augment.Reaction.AnswersEvents)
+        if (augment.Reaction is not null)
         {
             triggers.Register(augment, unit.Id, unit.Faction);
         }

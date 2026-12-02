@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Highlight;
@@ -24,15 +25,24 @@ public sealed class HoveredCueTests
     [Theory]
     [InlineData(CardType.Unit, null, "DEPLOY")]
     [InlineData(CardType.Banner, null, "ANCHOR")]
-    [InlineData(CardType.Augment, " weapon ", "EQUIP WEAPON")]
-    [InlineData(CardType.Augment, " ", "AUGMENT")]
+    [InlineData(CardType.Augment, ArmamentSlot.Weapon, "EQUIP WEAPON")]
+    [InlineData(CardType.Augment, ArmamentSlot.Augment, "EQUIP AUGMENT")]
     [InlineData(CardType.Order, null, "CAST")]
-    public void AValidTargetNamesWhatTheSelectedCardDoes(CardType cardType, string? augmentSlot, string text)
+    public void AValidTargetNamesWhatTheSelectedCardDoes(CardType cardType, ArmamentSlot? augmentSlot, string text)
     {
         CardSnapshot card = TestBattle.Card(cardType, CardTargetRule.AnyHex);
-        _selection.Select(card with { Payload = card.Payload with { AugmentSlotCategory = augmentSlot } }, false, null, null);
+        _selection.Select(card with { Payload = card.Payload with { AugmentSlot = augmentSlot } }, false, null, null);
 
         Assert.Equal(new HoveredCue(text, AstralPalette.PlayerAccent), HoveredCue.For(HexHighlightKind.ValidTarget, _selection, null));
+    }
+
+    [Fact]
+    public void AnAugmentCardWithNoSlotFailsLoudly()
+    {
+        CardSnapshot card = TestBattle.Card(CardType.Augment, CardTargetRule.AnyHex);
+        _selection.Select(card with { Payload = card.Payload with { AugmentSlot = null } }, false, null, null);
+
+        Assert.Throws<InvalidOperationException>(() => HoveredCue.For(HexHighlightKind.ValidTarget, _selection, null));
     }
 
     [Fact]

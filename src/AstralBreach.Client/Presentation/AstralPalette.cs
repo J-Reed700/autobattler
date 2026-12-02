@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -111,12 +112,13 @@ public static class AstralPalette
         _ => Gold
     };
 
-    public static Color ForArmamentCategory(string? slotCategory) => (slotCategory ?? string.Empty).Trim().ToLowerInvariant() switch
+    public static Color ForArmamentSlot(ArmamentSlot slot) => slot switch
     {
-        "weapon" => ArmamentWeapon,
-        "armor" => ArmamentArmor,
-        "aura" => ArmamentAura,
-        _ => ForCardType(CardType.Augment)
+        ArmamentSlot.Augment => ForCardType(CardType.Augment),
+        ArmamentSlot.Weapon => ArmamentWeapon,
+        ArmamentSlot.Armor => ArmamentArmor,
+        ArmamentSlot.Aura => ArmamentAura,
+        _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "The slot has no color.")
     };
 
     public static Color ForCardType(CardType type) => type switch
@@ -128,10 +130,8 @@ public static class AstralPalette
         _ => PanelBorder
     };
 
-    public static Color ForCardType(CardType type, string? augmentSlotCategory) =>
-        type == CardType.Augment && !string.IsNullOrWhiteSpace(augmentSlotCategory)
-            ? ForArmamentCategory(augmentSlotCategory)
-            : ForCardType(type);
+    public static Color ForCardType(CardType type, ArmamentSlot? augmentSlot) =>
+        augmentSlot is { } slot ? ForArmamentSlot(slot) : ForCardType(type);
 
     public static Color ForStatus(StatusType status) => status switch
     {

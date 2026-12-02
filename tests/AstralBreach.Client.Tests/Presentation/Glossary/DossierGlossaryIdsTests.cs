@@ -1,12 +1,11 @@
-using System.Collections.Immutable;
 using AstralBreach.Client.Presentation.Glossary;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Presentation.Glossary;
 
 public sealed class DossierGlossaryIdsTests
 {
-    private static readonly ImmutableArray<string> SlotCategories = ["Weapon", "Armor", "Aura", "Augment"];
 
     [Fact]
     public void EveryEntryTheDossierOpensIsInTheGlossary()
@@ -15,7 +14,7 @@ public sealed class DossierGlossaryIdsTests
         [
             DossierGlossaryIds.LegendaryHero, DossierGlossaryIds.Ascension, DossierGlossaryIds.Reforming, DossierGlossaryIds.Thorns,
             DossierGlossaryIds.Freeze, DossierGlossaryIds.Stars, DossierGlossaryIds.Fracture,
-            .. SlotCategories.Select(DossierGlossaryIds.Slot),
+            .. Enum.GetValues<ArmamentSlot>().Select(DossierGlossaryIds.Slot),
             .. Enum.GetValues<UnitTrait>().Select(DossierGlossaryIds.Trait),
             .. Enum.GetValues<StatusType>().Select(DossierGlossaryIds.Status),
             .. Enum.GetValues<MovementArchetype>().Select(DossierGlossaryIds.Archetype)
@@ -24,11 +23,12 @@ public sealed class DossierGlossaryIdsTests
         Assert.All(ids, id => GlossaryLookup.Get(id));
     }
 
-    [Fact]
-    public void ASlotIsReadWhateverItsCaseAndSpacing() => Assert.Equal("weapon", DossierGlossaryIds.Slot("  WEAPON "));
+    public static TheoryData<ArmamentSlot> Slots => [.. Enum.GetValues<ArmamentSlot>()];
 
-    [Fact]
-    public void AnyOtherSlotOpensTheAugmentEntry() => Assert.Equal("augment", DossierGlossaryIds.Slot("Banner"));
+    [Theory]
+    [MemberData(nameof(Slots))]
+    public void ASlotOpensTheEntryTitledForIt(ArmamentSlot slot) =>
+        Assert.Equal(slot.ToString(), GlossaryLookup.Get(DossierGlossaryIds.Slot(slot)).Title);
 
     [Fact]
     public void ATraitOpensItsTraitEntry() => Assert.Equal("trait_eclipse", DossierGlossaryIds.Trait(UnitTrait.Eclipse));

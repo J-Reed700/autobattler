@@ -56,8 +56,22 @@ internal sealed class EntryFields
     /// <summary>Reports a problem with the object as a whole, at its own location.</summary>
     public void Report(ContentProblemKind kind, string value) => _problems.Add(new ContentProblem(kind, Location, value));
 
+    /// <summary>Reports a problem with the object's <paramref name="field"/>, at the field's location.</summary>
+    public void ReportAt(string field, ContentProblemKind kind, string value) => _problems.Add(new ContentProblem(kind, At(field), value));
+
     /// <summary>A value the object must state, such as a card's cost; one left out or null is missing and reads as the type's default.</summary>
     public T Stated<T>(string field, T? value)
+        where T : struct
+    {
+        TryStated(field, value, out T stated);
+        return stated;
+    }
+
+    /// <summary>
+    /// As <see cref="Stated{T}"/>, for a caller that cannot go on without the value: whether <paramref name="field"/>
+    /// is stated, with <paramref name="stated"/> its value, or the type's default after a missing field is reported.
+    /// </summary>
+    public bool TryStated<T>(string field, T? value, out T stated)
         where T : struct
     {
         if (value is null)
@@ -65,7 +79,8 @@ internal sealed class EntryFields
             Missing(ContentProblemKind.MissingField, At(field));
         }
 
-        return value.GetValueOrDefault();
+        stated = value.GetValueOrDefault();
+        return value is not null;
     }
 
     /// <summary>

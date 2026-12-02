@@ -26,11 +26,11 @@ internal static class RestoreContent
 
     public static readonly CommanderDefinition Commander = new(
         new CommanderDefId("cmd_vanguard"),
+        0,
         new UnitDefId("unit_cmd_vanguard"),
         "Kael",
-        "Breach Captain",
         Faction,
-        "Test commander.",
+        new CommanderBlurb("Breach Captain", "Test commander."),
         new StartingKit(
             StartingRelic,
             [.. Enumerable.Repeat(StarterUnit, 4), .. Enumerable.Repeat(StarterOrder, 4), .. Enumerable.Repeat(StarterBanner, 4)]));

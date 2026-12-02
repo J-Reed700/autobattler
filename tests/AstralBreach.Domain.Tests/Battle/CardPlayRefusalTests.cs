@@ -2,6 +2,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
@@ -161,7 +162,7 @@ public sealed class CardPlayRefusalTests
                 AugmentInTheCatalog,
                 "Test Augment",
                 string.Empty,
-                new TriggerReaction("UnitDied", TriggerPriority.Augment, OwnerOnly: true, AlliedOnly: false, []),
+                new TriggerReaction(DomainEventKinds.For<UnitDiedEvent>(),TriggerPriority.Augment,TriggerScope.Owner,[]),
                 new TriggerAttachment()))
             .WithCards(new CardInstance(CardId, card))
             .WithCommanderHp(commanderHp, runMaxHp: null)

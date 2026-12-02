@@ -29,11 +29,11 @@ internal static class CommanderCardMapper
                 commander.UnitDefId,
                 commander.FactionTag,
                 commander.Name,
-                commander.Title),
+                commander.Blurb.Title),
             new CommanderStatsModel(
                 $"{MaxHp(commander.UnitDefId, catalog)} HP  ·  {commander.StartingKit.DeckCardIds.Count} CARDS",
                 records.HighestDepthByCommander.TryGetValue(commander.Id, out int clearedDepth) ? $"  ·  CLEARED D{clearedDepth}" : null),
-            commander.Description,
+            commander.Blurb.Description,
             Relic(commander.StartingKit.RelicId, catalog));
     }
 

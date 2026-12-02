@@ -84,7 +84,7 @@ internal static class RunEndMapper
         return new RunEndCommanderModel(
             commander.Id,
             commander.UnitDefId,
-            $"{commander.Name}  —  {commander.Title}",
+            $"{commander.Name}  —  {commander.Blurb.Title}",
             meta);
     }
 

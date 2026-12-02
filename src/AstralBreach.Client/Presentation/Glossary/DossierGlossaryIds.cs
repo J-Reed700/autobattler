@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Presentation.Glossary;
@@ -26,18 +27,15 @@ internal static class DossierGlossaryIds
     /// <summary>The entry on fractured cards.</summary>
     public const string Fracture = "fracture";
 
-    /// <summary>The entry on the armament slot <paramref name="slotCategory"/>: weapon, armor or aura, and augment for any other.</summary>
-    public static string Slot(string slotCategory)
+    /// <summary>The entry on the armament slot <paramref name="slot"/>.</summary>
+    public static string Slot(ArmamentSlot slot) => slot switch
     {
-        ArgumentNullException.ThrowIfNull(slotCategory);
-        return slotCategory.Trim().ToLowerInvariant() switch
-        {
-            "weapon" => "weapon",
-            "armor" => "armor",
-            "aura" => "aura",
-            _ => "augment"
-        };
-    }
+        ArmamentSlot.Augment => "augment",
+        ArmamentSlot.Weapon => "weapon",
+        ArmamentSlot.Armor => "armor",
+        ArmamentSlot.Aura => "aura",
+        _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "The slot has no glossary entry.")
+    };
 
     /// <summary>The entry on <paramref name="trait"/>, e.g. "trait_aegis".</summary>
     public static string Trait(UnitTrait trait) => $"trait_{trait.ToString().ToLowerInvariant()}";

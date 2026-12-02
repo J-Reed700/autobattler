@@ -22,11 +22,11 @@ public sealed class HeroCosmeticsTests
     private static CommanderDefinition CreateCommander() =>
         new(
             CmdId,
+            0,
             CmdUnitId,
             "Vaelis",
-            "Shield Marshal",
             "aegis",
-            "Test commander",
+            new CommanderBlurb("Shield Marshal", "Test commander"),
             new StartingKit(new RelicDefId("relic_starter"), [new CardDefId("card_starter")]));
 
     private static UnitDefinition CreateCommanderUnit() =>

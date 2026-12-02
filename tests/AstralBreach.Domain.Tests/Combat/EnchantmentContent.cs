@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -33,10 +34,9 @@ internal static class EnchantmentContent
             "Volatile Reactor",
             "On death, deal 20 Flux damage to adjacent enemies.",
             new TriggerReaction(
-                "UnitDied",
+                DomainEventKinds.For<UnitDiedEvent>(),
                 TriggerPriority.Augment,
-                OwnerOnly: true,
-                AlliedOnly: false,
+                TriggerScope.Owner,
                 Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)]),
             new TriggerAttachment()),
         [PulseBarrierId] = new TriggerDefinition(
@@ -44,10 +44,9 @@ internal static class EnchantmentContent
             "Pulse Barrier",
             "On PulseStarted, grant 12 shield to self.",
             new TriggerReaction(
-                "PulseStarted",
+                DomainEventKinds.For<PulseStartedEvent>(),
                 TriggerPriority.Augment,
-                OwnerOnly: false,
-                AlliedOnly: false,
+                TriggerScope.Any,
                 Effects: [TestSteps.ShieldSelf(12)]),
             new TriggerAttachment())
     };

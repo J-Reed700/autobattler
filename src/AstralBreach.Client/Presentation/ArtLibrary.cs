@@ -2,6 +2,7 @@ using AstralBreach.Art.Backdrops;
 using AstralBreach.Art.Props.Banners;
 using AstralBreach.Art.Props.Emblems;
 using AstralBreach.Art.Units;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 using PixelForge.Scenery;
@@ -90,7 +91,7 @@ public sealed class ArtLibrary
     public Texture2D ResolveCardArtwork(
         CardType cardType,
         UnitDefId? deployUnitDefId,
-        string? augmentSlotCategory,
+        ArmamentSlot? augmentSlot,
         string? cardName,
         string? description)
     {
@@ -107,7 +108,7 @@ public sealed class ArtLibrary
         string text = $"{cardName} {description}";
         return cardType switch
         {
-            CardType.Augment => GetCardArt(CardArtResolver.ResolveAugmentKey(augmentSlotCategory, text)),
+            CardType.Augment => GetCardArt(CardArtResolver.ResolveAugmentKey(augmentSlot, text)),
             CardType.Order => GetCardArt(CardArtResolver.ResolveOrderKey(cardName, description)),
             CardType.Banner => GetCardArt("card_art_relic_cache"),
             _ => throw new ArgumentOutOfRangeException(nameof(cardType), cardType, "No art is chosen for this card type."),

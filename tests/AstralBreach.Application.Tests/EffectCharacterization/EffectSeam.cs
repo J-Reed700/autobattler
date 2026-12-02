@@ -72,7 +72,7 @@ internal static class EffectSeam
         var addresses = new List<EffectAddress>();
         foreach (KeyValuePair<AugmentDefId, TriggerDefinition> augment in catalog.Augments.OrderBy(a => a.Key.Value, StringComparer.Ordinal))
         {
-            AddAll(addresses, EffectOwner.Augment, augment.Key.Value, augment.Value.Reaction.Effects.Count);
+            AddAll(addresses, EffectOwner.Augment, augment.Key.Value, augment.Value.Reaction?.Effects.Count ?? 0);
         }
 
         foreach (KeyValuePair<UnitDefId, UnitDefinition> unit in catalog.Units.OrderBy(u => u.Key.Value, StringComparer.Ordinal))
@@ -107,7 +107,7 @@ internal static class EffectSeam
 
     private static EffectStep Find(IContentCatalog catalog, EffectAddress address) => address.Owner switch
     {
-        EffectOwner.Augment => catalog.GetAugment(new AugmentDefId(address.OwnerId)).Reaction.Effects[address.Index],
+        EffectOwner.Augment => catalog.GetAugment(new AugmentDefId(address.OwnerId)).Reaction!.Effects[address.Index],
         EffectOwner.Unit => catalog.GetUnit(new UnitDefId(address.OwnerId)).Kit.ActiveAbility!.Effects[address.Index],
         EffectOwner.Card => catalog.GetCard(new CardDefId(address.OwnerId)).Play.OrderEffects![address.Index],
         _ => throw new HarnessFaultException($"The harness has no owner kind {address.Owner}.")

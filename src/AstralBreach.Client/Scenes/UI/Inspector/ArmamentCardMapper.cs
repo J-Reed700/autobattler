@@ -1,7 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.UI.CardFace;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -17,14 +16,10 @@ internal static class ArmamentCardMapper
         ArgumentNullException.ThrowIfNull(catalog);
         TriggerDefinition augment = catalog.GetAugment(augmentId);
 
-        // An augment's slot category (WEAPON/ARMOR/AURA) names its slot, unless the category is blank.
         TriggerAttachment attachment = augment.Attachment;
-        string slot = string.IsNullOrWhiteSpace(attachment.SlotCategory)
-            ? CardFaceText.TypeTag(CardType.Augment)
-            : attachment.SlotCategory.Trim().ToUpperInvariant();
-        Color accent = AstralPalette.ForArmamentCategory(attachment.SlotCategory);
+        Color accent = AstralPalette.ForArmamentSlot(attachment.Slot);
         return new ArmamentCardModel(
-            DossierBadges.Badge(DossierText.SlotBadge(slot), accent, DossierGlossaryIds.Slot(slot)),
+            DossierBadges.Badge(DossierText.SlotBadge(BadgeText.For(attachment.Slot)), accent, DossierGlossaryIds.Slot(attachment.Slot)),
             augment.Name.ToUpperInvariant(),
             AttachmentBonusText.For(attachment),
             string.IsNullOrWhiteSpace(augment.Description) ? null : augment.Description,

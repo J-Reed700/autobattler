@@ -35,6 +35,10 @@ internal sealed class SquadBattle
             .WithUnit(Unarmoured(PlainEnemyId, "Net Enemy").Build())
             .WithUnit(Unarmoured(MiteId, "Net Mite").SummonedBySwarmOf(Faction.Enemy).Build())
             .WithUnit(Unarmoured(DroneId, "Net Drone").SummonedBySwarmOf(Faction.Player).Build());
+        foreach (TriggerDefinition unlock in PromotionUnlocks.Inert())
+        {
+            Builder.WithAugment(unlock.Id, unlock);
+        }
     }
 
     /// <summary>The battle's builder, for what a test sets besides the squads.</summary>

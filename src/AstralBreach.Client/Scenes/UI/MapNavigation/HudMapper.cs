@@ -34,7 +34,7 @@ internal static class HudMapper
     private static CommanderBadgeModel Commander(CommanderDefinition commander) => new(
         commander.UnitDefId,
         commander.Name,
-        string.IsNullOrWhiteSpace(commander.Title) ? commander.Name : $"{commander.Name} — {commander.Title}");
+        string.IsNullOrWhiteSpace(commander.Blurb.Title) ? commander.Name : $"{commander.Name} — {commander.Blurb.Title}");
 
     private static TelemetryModel Telemetry(RunSnapshot run) => new(
         new HullReadout(HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp), run.Commander.CurrentHp, run.Commander.MaxHp),

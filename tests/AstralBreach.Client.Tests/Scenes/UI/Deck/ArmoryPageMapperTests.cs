@@ -19,7 +19,7 @@ public sealed class ArmoryPageMapperTests
         ArmoryCommanderModel panel = ArmoryPageMapper.Map(Shown(_samples.Source(run))).Commander;
 
         Assert.Equal(commander.UnitDefId, panel.Portrait);
-        Assert.Equal($"{commander.Name}  —  {commander.Title}", panel.Name);
+        Assert.Equal($"{commander.Name}  —  {commander.Blurb.Title}", panel.Name);
         Assert.Equal("COMMANDER SLOTS  1 / 2", panel.Slots);
         Assert.Equal([_samples.Fang.Id], panel.Mounted.Select(module => module.Item));
         Assert.Null(panel.Offer);

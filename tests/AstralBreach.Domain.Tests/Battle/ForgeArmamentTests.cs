@@ -36,7 +36,7 @@ public sealed class ForgeArmamentTests
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(commander)
             .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
-            .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment()))
+            .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", null, new TriggerAttachment()))
             .Build();
         Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
         return battle;

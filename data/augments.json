@@ -5,8 +5,8 @@
     "description": "At the start of each Clash Pulse, grant Shield equal to 25% of Vaelis's Flux and 15 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -58,8 +58,8 @@
     "description": "At the start of each Clash Pulse, grant 12 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -92,8 +92,8 @@
     "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -122,8 +122,8 @@
     "description": "Whenever the augmented unit casts its ability, grant 15 Shield to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -156,8 +156,8 @@
     "description": "Whenever the augmented unit gains Shield, deal 10 Flux damage to adjacent enemies.",
     "eventKind": "ShieldGained",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -192,8 +192,8 @@
     "description": "Whenever an allied unit casts an ability, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -228,8 +228,8 @@
     "description": "Whenever an allied unit dies, deal 6 Flux damage and apply 2 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -264,8 +264,8 @@
     "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allies within radius 2 of your Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -299,8 +299,8 @@
     "description": "Whenever an allied unit casts an ability, grant 10 Mana to allies adjacent to your Commander.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -329,8 +329,8 @@
     "description": "Whenever any unit dies, deal 8 Flux damage to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -358,8 +358,8 @@
     "description": "At the start of each Clash Pulse, apply 2 Blight to all living enemies and heal your Commander for 2 HP.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -399,8 +399,8 @@
     "description": "Whenever an allied unit dies, grant 8 Shield to adjacent allies and deal 4 Flux damage with 1 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -458,8 +458,8 @@
     "description": "When the augmented unit dies, deal 20 Flux damage and apply 2 Plasma Burn to adjacent enemies.",
     "eventKind": "UnitDied",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -501,8 +501,8 @@
     "description": "Whenever the augmented unit executes an attack, apply 2 Blight to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -525,8 +525,8 @@
     "description": "Whenever an allied unit dies, heal all living allies for 6 HP.",
     "eventKind": "UnitDied",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -553,8 +553,8 @@
     "description": "Whenever an allied unit deploys, deal 4 Flux damage and apply 2 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDeployed",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -589,8 +589,8 @@
     "description": "Whenever an allied unit dies, deal 5 Flux damage and apply 1 Blight to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -625,8 +625,8 @@
     "description": "At the start of each Clash Pulse, apply 3 Stasis to all enemies and grant 15 Mana to allies adjacent to your Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -669,8 +669,8 @@
     "description": "Whenever any unit dies, heal your Commander for 2 HP.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -696,8 +696,8 @@
     "description": "Whenever an allied unit casts an ability, deal 6 Flux damage and apply 2 Plasma Burn to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -732,8 +732,8 @@
     "description": "Whenever an allied unit gains Shield, deal 5 Flux damage to the lowest-HP enemy.",
     "eventKind": "ShieldGained",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -761,8 +761,8 @@
     "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer near your Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "summon",
@@ -783,8 +783,8 @@
     "description": "Whenever the equipped unit executes an attack, apply 2 Blight to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -807,8 +807,8 @@
     "description": "Whenever the equipped unit casts its ability, bank 1 Energy for the next Command Phase.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "bankEnergy",
@@ -822,8 +822,8 @@
     "description": "Whenever the equipped unit executes an attack, grant 8 Shield to self.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -849,8 +849,8 @@
     "description": "Whenever the equipped unit executes an attack, apply 2 Stasis to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -873,8 +873,8 @@
     "description": "At the start of each Clash Pulse, grant 14 Shield to allied units within radius 2.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -908,8 +908,8 @@
     "description": "Whenever VEX-9 casts Rift Guillotine, bank 1 Energy and grant 10 Shield to self.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "bankEnergy",
@@ -939,8 +939,8 @@
     "description": "At the start of each Clash Pulse, summon 1 Spore Skitterer and apply 2 Blight to all living enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "summon",
@@ -975,8 +975,8 @@
     "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 12 Mana to all allied units.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1013,8 +1013,8 @@
     "description": "At the start of each Clash Pulse, grant 15 Mana to adjacent allied units.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1043,8 +1043,8 @@
     "description": "Whenever Flux Siphon casts Siphon Overload, bank 1 Energy for the next Command Phase.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "bankEnergy",
@@ -1058,8 +1058,8 @@
     "description": "Whenever Abyssal Siphon casts Bio-Drain, bank 1 Energy and heal your Commander for 4 HP.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "bankEnergy",
@@ -1089,8 +1089,8 @@
     "description": "Whenever the augmented unit casts its ability, bank 1 Energy for the next Command Phase.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "bankEnergy",
@@ -1104,8 +1104,8 @@
     "description": "Whenever the augmented unit executes an attack, grant 8 Mana to adjacent allies and apply 1 Overload to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1147,8 +1147,8 @@
     "description": "At the start of each Clash Pulse, apply 1 Stasis to all enemies and grant 10 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1191,8 +1191,8 @@
     "description": "Whenever any unit dies, grant 15 Mana to allies adjacent to your Commander, deal 5 Flux damage, and apply 2 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1246,8 +1246,8 @@
     "description": "At the start of each Clash Pulse, deal 7 Flux damage and apply 2 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1282,8 +1282,8 @@
     "description": "Whenever the augmented unit executes an attack, apply 2 Rift Bleed and 1 Stasis to the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1319,8 +1319,8 @@
     "description": "At the start of each Clash Pulse, grant adjacent allies +3 Attack and +4 Flux.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1352,8 +1352,8 @@
     "description": "At the start of each Clash Pulse, deal 4 Flux damage and apply 2 Blight to all living enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1388,8 +1388,8 @@
     "description": "Whenever NYX-0 casts an ability, gain 20 Shield and bank 1 Energy for the next Command Phase.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1419,8 +1419,8 @@
     "description": "At the start of each Clash Pulse, deal 12 Flux damage and apply 1 Overload to the lowest-HP enemy.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1455,8 +1455,8 @@
     "description": "Whenever the augmented unit executes an attack, it gains 5 Shield and grants 6 Mana to adjacent allies.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1501,8 +1501,8 @@
     "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and 3 Plasma Burn to adjacent enemies, and grant +4 Flux.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1558,8 +1558,8 @@
     "description": "Whenever the augmented unit executes an attack, apply 2 Blight to the target and heal your Commander for 2 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1598,8 +1598,8 @@
     "description": "Whenever an allied unit dies, summon a Spore Skitterer and grant all allies +2 Attack.",
     "eventKind": "UnitDied",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "summon",
@@ -1638,8 +1638,8 @@
     "description": "At the start of each Clash Pulse, grant 25 Mana to adjacent allies and +0.12 Haste to the augmented unit.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1682,8 +1682,8 @@
     "description": "Whenever the augmented unit casts an ability, deal 18 (+40% Flux) Flux damage and apply 3 Rift Bleed to the lowest-HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1718,8 +1718,8 @@
     "description": "Whenever the augmented unit executes an attack, siphon 14 Mana from the target to nearby allies and gain 10 Shield.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1765,8 +1765,8 @@
     "description": "Whenever the augmented unit casts an ability, draw 1 card and bank 1 Energy for the next Command Phase.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "drawCards",
@@ -1784,8 +1784,8 @@
     "description": "At the start of each Clash Pulse, the augmented unit gains 20 Shield and +2 Armor.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1825,8 +1825,8 @@
     "description": "Whenever the augmented unit executes an attack, deal 8 Flux damage to the lowest-HP enemy and heal your Commander for 3 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1870,8 +1870,8 @@
     "description": "At the start of each Clash Pulse, gain 22 Shield and +1 Armor.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1903,7 +1903,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "Bulwark"
+    }
   },
   {
     "id": "tier2_vanguard_cleave",
@@ -1911,8 +1915,8 @@
     "description": "Whenever this unit executes an attack, deal 8 Flux damage to adjacent enemies.",
     "eventKind": "AttackExecuted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1939,7 +1943,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "Vanguard"
+    }
   },
   {
     "id": "tier2_skirmisher_volley",
@@ -1947,8 +1955,8 @@
     "description": "Whenever this unit casts its ability, grant 18 Mana to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -1969,7 +1977,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "Skirmisher"
+    }
   },
   {
     "id": "tier2_stalker_ambush",
@@ -1977,8 +1989,8 @@
     "description": "Whenever this unit executes an attack, apply 2 Rift Bleed to the target and gain 6 Shield.",
     "eventKind": "AttackExecuted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2009,7 +2021,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "PhaseStalker"
+    }
   },
   {
     "id": "tier2_swarm_brood",
@@ -2017,8 +2033,8 @@
     "description": "When this unit dies, deal 12 Flux damage to adjacent enemies.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2045,7 +2061,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "Swarm"
+    }
   },
   {
     "id": "tier2_banner_overdrive",
@@ -2053,8 +2073,8 @@
     "description": "At the start of each Clash Pulse, grant 12 Shield and +2 Attack to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2100,7 +2120,11 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 2,
+      "archetype": "Anchor"
+    }
   },
   {
     "id": "tier3_apex_surge",
@@ -2108,8 +2132,8 @@
     "description": "At the start of each Clash Pulse, gain 18 Shield and grant 15 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2146,7 +2170,10 @@
           }
         ]
       }
-    ]
+    ],
+    "unlocks": {
+      "tier": 3
+    }
   },
   {
     "id": "relic_starlight_anvil",
@@ -2154,8 +2181,8 @@
     "description": "Whenever an Augment or Armament attaches to an ally, gain 1 Star and grant 6 Shield.",
     "eventKind": "AugmentAttached",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "gainStars",
@@ -2185,8 +2212,8 @@
     "description": "Whenever an allied unit is promoted, gain 2 Stars and grant that ally 20 Shield.",
     "eventKind": "UnitPromoted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "gainStars",
@@ -2216,8 +2243,8 @@
     "description": "When Crucible Drone dies, gain 1 Star and deal 10 Flux damage to adjacent enemies.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "gainStars",
@@ -2256,8 +2283,8 @@
     "description": "At the start of each Clash Pulse, gain 1 Star and grant adjacent allies 14 Shield and +2 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "gainStars",
@@ -2315,8 +2342,7 @@
     "description": "Weapon: +4 Attack, +0.08 Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "bonusAttack": 4,
     "bonusHaste": 0.08,
@@ -2352,16 +2378,11 @@
     "id": "aug_arm_gilded_plate",
     "name": "Gilded Plate",
     "description": "Armor: +18 Max HP, +2 Armor, +3 Thorns, and 8 Shield on equip.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Armor",
     "bonusMaxHp": 18,
     "bonusArmor": 2,
     "bonusThorns": 3,
-    "grantShieldOnAttach": 8,
-    "effects": []
+    "grantShieldOnAttach": 8
   },
   {
     "id": "aug_arm_solar_aura_core",
@@ -2369,8 +2390,7 @@
     "description": "Aura: +22 Max HP, +6 Flux. Each Clash Pulse, grant adjacent allies 14 Shield and +3 Attack.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Aura",
     "bonusMaxHp": 22,
     "bonusFlux": 6,
@@ -2427,8 +2447,8 @@
     "description": "Whenever Polarity shifts, grant your Commander 6 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2454,8 +2474,8 @@
     "description": "Whenever Polarity shifts, grant 12 Mana to all allied units.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2478,8 +2498,8 @@
     "description": "When Corona Wisp dies, apply 2 Plasma Burn to adjacent enemies and gain +2 Conduit.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2514,8 +2534,8 @@
     "description": "At the start of each Clash Pulse, gain +3 Conduit and grant 16 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "gainConduit",
@@ -2548,8 +2568,7 @@
     "description": "Armor: +16 Max HP, +3 Flux, +2 Armor, +10 Shield. Gain 8 Shield whenever Polarity shifts.",
     "eventKind": "PolarityShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Armor",
     "bonusMaxHp": 16,
     "bonusFlux": 3,
@@ -2580,8 +2599,7 @@
     "description": "Weapon: +4 Attack, +12 Flux. Whenever the equipped unit casts its ability, deal 12 Flux damage and apply 3 Plasma Burn to adjacent enemies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "bonusAttack": 4,
     "bonusFlux": 12,
@@ -2626,8 +2644,8 @@
     "description": "Whenever an allied unit shifts hexes, it gains 4 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2653,8 +2671,8 @@
     "description": "Whenever an allied unit shifts hexes, deal 12 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2689,8 +2707,8 @@
     "description": "At the start of each Clash Pulse, knock back enemies within radius 2 for 12 collision damage and grant 14 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -2767,8 +2785,7 @@
     "description": "Weapon: +4 Attack, +1 Armor. Whenever this unit shifts hexes, deal 5 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "bonusAttack": 4,
     "bonusArmor": 1,
@@ -2806,8 +2823,7 @@
     "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Armor",
     "bonusMaxHp": 24,
     "bonusArmor": 3,
@@ -2836,30 +2852,20 @@
     "id": "aug_arm_rail_carbine",
     "name": "Rail Carbine",
     "description": "Weapon: +7 Attack, +1 Range, +0.10 Haste.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Weapon",
     "bonusAttack": 7,
     "bonusRange": 1,
-    "bonusHaste": 0.1,
-    "effects": []
+    "bonusHaste": 0.1
   },
   {
     "id": "aug_arm_aegis_carapace",
     "name": "Aegis Carapace",
     "description": "Armor: +38 Max HP, +4 Armor, +6 Thorns, and grant 20 Shield on attach.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Armor",
     "bonusMaxHp": 38,
     "bonusArmor": 4,
     "bonusThorns": 6,
-    "grantShieldOnAttach": 20,
-    "effects": []
+    "grantShieldOnAttach": 20
   },
   {
     "id": "aug_arm_war_banner_aura",
@@ -2867,8 +2873,7 @@
     "description": "Aura: +24 Max HP, +2 Armor. At the start of each Clash Pulse, grant adjacent allies +3 Attack and 12 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Aura",
     "bonusMaxHp": 24,
     "bonusArmor": 2,
@@ -2925,8 +2930,7 @@
     "description": "Weapon: +9 Attack, +20% Leech. Whenever this unit executes an attack, heal your Commander for 2 HP.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "bonusAttack": 9,
     "bonusLeech": 0.2,
@@ -2955,8 +2959,7 @@
     "description": "Aura: +10 Flux. Whenever this unit casts its ability, grant 14 Mana to adjacent allies.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Aura",
     "bonusFlux": 10,
     "effects": [
@@ -2987,8 +2990,7 @@
     "description": "Every Clash Pulse, deploys an Automated Scrap Turret near the Sovereign.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3010,8 +3012,7 @@
     "description": "Every Clash Pulse, blasts adjacent foes for 10 Flux + 2 Plasma Burn and shields itself for 18.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3070,8 +3071,7 @@
     "description": "On attack, deals 5 Kinetic splash around its target.",
     "eventKind": "AttackExecuted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3107,8 +3107,7 @@
     "description": "Each Clash Pulse, shields self and adjacent allies for 10.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3158,8 +3157,7 @@
     "description": "Weapon: +8 Attack, +15 Max HP. Each Clash Pulse generates +1 \u2605 Star.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Weapon",
     "effects": [
       {
@@ -3174,12 +3172,7 @@
     "id": "aug_arm_bastion_rivets",
     "name": "Slag-Iron Rivets",
     "description": "Armor: +28 Max HP, +3 Armor, +6 Thorns. Grants 16 Shield when equipped.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Armor",
-    "effects": [],
     "bonusMaxHp": 28,
     "bonusArmor": 3,
     "bonusThorns": 6,
@@ -3191,8 +3184,7 @@
     "description": "Aura: +10 Max HP, +8 Flux. Whenever this unit casts its ability, Forge your Colossus (+4/+10/+10).",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Aura",
     "effects": [
       {
@@ -3212,8 +3204,7 @@
     "description": "Weapon: +6 Attack, +8 Flux, +12% Leech. On attack, inflict 1 Plasma Burn.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "effects": [
       {
@@ -3240,8 +3231,7 @@
     "description": "Armor: +20 Max HP, +2 Armor. On Polarity Shift, gain 14 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Armor",
     "effects": [
       {
@@ -3270,8 +3260,7 @@
     "description": "Aura: +10 Flux, +0.10 Haste. Whenever Polarity shifts, gain +1 Conduit.",
     "eventKind": "PolarityShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Aura",
     "effects": [
       {
@@ -3288,8 +3277,7 @@
     "description": "Weapon: +6 Attack, +10 Max HP. Whenever this unit shifts hexes, gain +7 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "effects": [
       {
@@ -3318,8 +3306,7 @@
     "description": "Armor: +16 Max HP, +0.12 Haste. Whenever this unit shifts hexes, gain +1 Attack.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Armor",
     "effects": [
       {
@@ -3346,8 +3333,7 @@
     "description": "Aura: +14 Max HP, +2 Armor. On Shift, deals 7 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Aura",
     "effects": [
       {
@@ -3385,8 +3371,7 @@
     "description": "Weapon: +6 Attack, +0.16 Haste. On ability cast, gain +12 Shield.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "effects": [
       {
@@ -3415,8 +3400,7 @@
     "description": "Armor: +22 Max HP, +2 Armor, +0.10 Haste. Each Pulse, gain 10 Mana.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Armor",
     "effects": [
       {
@@ -3449,8 +3433,7 @@
     "description": "Weapon: +7 Attack, +15% Leech. Attacks inflict 1 Blight.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Weapon",
     "effects": [
       {
@@ -3476,8 +3459,7 @@
     "description": "Armor: +26 Max HP, +2 Armor, +4 Thorns. On death, inflicts 3 Blight on all enemies.",
     "eventKind": "UnitDied",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Armor",
     "effects": [
       {
@@ -3503,12 +3485,7 @@
     "id": "aug_arm_vanguard_pike",
     "name": "Vanguard Halberd",
     "description": "Weapon: +6 Attack, +1 Range, +12 Max HP. Grants 12 Shield on equip.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Weapon",
-    "effects": [],
     "bonusMaxHp": 12,
     "bonusAttack": 6,
     "bonusRange": 1,
@@ -3520,8 +3497,7 @@
     "description": "Armor: +22 Max HP, +3 Armor. Whenever this unit gains Shield, deal 5 Flux to adjacent enemies.",
     "eventKind": "ShieldGained",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Armor",
     "effects": [
       {
@@ -3557,12 +3533,7 @@
     "id": "aug_arm_longshot_optic",
     "name": "Longshot Telemetry Scope",
     "description": "Weapon: +5 Attack, +1 Range, +0.08 Haste.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Weapon",
-    "effects": [],
     "bonusAttack": 5,
     "bonusHaste": 0.08,
     "bonusRange": 1
@@ -3571,12 +3542,7 @@
     "id": "aug_arm_blood_reactor",
     "name": "Crimson Leech Injector",
     "description": "Weapon: +5 Attack, +22% Leech, +12 Max HP.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Weapon",
-    "effects": [],
     "bonusMaxHp": 12,
     "bonusAttack": 5,
     "bonusLeech": 0.22
@@ -3585,12 +3551,7 @@
     "id": "aug_arm_titan_plating",
     "name": "Titan Blast-Plating",
     "description": "Armor: +42 Max HP, +4 Armor, +5 Thorns.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Armor",
-    "effects": [],
     "bonusMaxHp": 42,
     "bonusArmor": 4,
     "bonusThorns": 5
@@ -3599,12 +3560,7 @@
     "id": "aug_arm_command_standard",
     "name": "Field Officer Standard",
     "description": "Aura: +16 Max HP, +5 Attack, +5 Flux. Grants 18 Shield and promotes target 1 Tier on equip.",
-    "eventKind": "",
-    "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
     "slotCategory": "Aura",
-    "effects": [],
     "bonusMaxHp": 16,
     "bonusAttack": 5,
     "bonusFlux": 5,
@@ -3617,8 +3573,7 @@
     "description": "Aura: +8 Flux, +0.15 Haste. Grants +12 Mana to adjacent allies on Pulse.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Aura",
     "effects": [
       {
@@ -3650,8 +3605,7 @@
     "description": "Each Clash Pulse, generates +1 \u2605 Star and Forges (+3/+8/+8).",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3673,8 +3627,7 @@
     "description": "Each Clash Pulse, shields allies around this banner per Forge stack.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3706,8 +3659,7 @@
     "description": "Whenever Polarity shifts, gains +1 Conduit and shields self for 10.",
     "eventKind": "PolarityShifted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3738,8 +3690,7 @@
     "description": "Every Clash Pulse, fires an Eclipse Polarity bolt at the lowest HP enemy.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3796,8 +3747,7 @@
     "description": "Whenever an ally shifts hexes, shields the shifted unit for 6.",
     "eventKind": "UnitShifted",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3824,8 +3774,7 @@
     "description": "Each Clash Pulse, grants all allies +0.05 Haste and +8 Mana.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3855,8 +3804,7 @@
     "description": "Each Clash Pulse, grants adjacent allies +20 Mana and +0.05 Haste.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3901,8 +3849,7 @@
     "description": "Each Clash Pulse, deploys a Bone Drone and inflicts 1 Blight on all enemies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3938,8 +3885,7 @@
     "description": "Each Clash Pulse, grants +2 Armor and 12 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -3998,8 +3944,7 @@
     "description": "Each Clash Pulse, grants +2 Attack and +10 Shield to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4038,8 +3983,7 @@
     "description": "Whenever an enemy dies, inflict 2 Blight on all surviving enemies.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4064,8 +4008,7 @@
     "description": "Whenever any allied Swarm unit dies, heal your Commander for 4 HP and draw 0 cards.",
     "eventKind": "UnitDied",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4092,8 +4035,7 @@
     "description": "Whenever an ally casts an ability, deal 5 Flux to the lowest HP enemy.",
     "eventKind": "AbilityCast",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4122,8 +4064,7 @@
     "description": "Each Clash Pulse, grant all allies +10 Mana.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4147,8 +4088,7 @@
     "description": "Whenever you gain Armor or Shield from Pulse start, Forge your Colossus (+4/+12/+12).",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4166,8 +4106,7 @@
     "description": "Whenever Polarity shifts, heal your Commander for 4 HP and shock enemies with an Eclipse pulse.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4212,8 +4151,7 @@
     "description": "Whenever an ally shifts hexes, grant them +6 Shield and +1 Attack.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4254,8 +4192,7 @@
     "description": "Each Clash Pulse, grant your lowest HP ally 12 Shield.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4290,8 +4227,7 @@
     "description": "Each Clash Pulse, restore 4 HP to all allies.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4319,8 +4255,7 @@
     "description": "Each Clash Pulse, grants +1 \u2605 Star.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4335,8 +4270,7 @@
     "description": "On Attack, deals 4 Kinetic damage around the target.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4372,8 +4306,7 @@
     "description": "On Polarity Shift, gains +1 Conduit and +8 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4404,8 +4337,7 @@
     "description": "Grants 14 Shield to self and 10 Mana to adjacent allies on Ability Cast.",
     "eventKind": "AbilityCast",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Owner",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4451,8 +4383,7 @@
     "description": "Each Clash Pulse, grants +1 \u2605 Star.",
     "eventKind": "PulseStarted",
     "priority": "Augment",
-    "ownerOnly": true,
-    "alliedOnly": true,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4467,8 +4398,8 @@
     "description": "At the start of each Clash Pulse, every ally gains 6 Shield plus 25% of the bearer's Flux.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4495,8 +4426,8 @@
     "description": "When an ally falls, every surviving ally gains 0.08 Haste for the rest of the battle.",
     "eventKind": "UnitDied",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4521,8 +4452,8 @@
     "description": "Whenever an ally casts an ability, the most hurt ally heals for 8 plus 50% of the bearer's Flux.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4549,8 +4480,8 @@
     "description": "Whenever the bearer takes damage, it gains 6 Mana.",
     "eventKind": "DamageDealt",
     "priority": "Doctrine",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4572,8 +4503,8 @@
     "description": "Whenever the polarity shifts, the most hurt ally gains 20 Shield plus 100% of the bearer's Flux.",
     "eventKind": "PolarityShifted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4600,8 +4531,8 @@
     "description": "The bearer's attacks mark their target with 2 Rift Bleed.",
     "eventKind": "AttackExecuted",
     "priority": "Doctrine",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4624,8 +4555,7 @@
     "description": "Whenever an allied unit dies, the Brood Mother heals for 4.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4652,8 +4582,7 @@
     "description": "Every Clash Pulse, shells the lowest-health enemy for 8 Kinetic damage.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4682,8 +4611,7 @@
     "description": "Whenever any unit dies, the Harvester heals for 6.",
     "eventKind": "UnitDied",
     "priority": "Innate",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
     "slotCategory": "Augment",
     "effects": [
       {
@@ -4710,8 +4638,8 @@
     "description": "At the start of each Clash Pulse, apply 1 Plasma Burn to every enemy.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4735,8 +4663,8 @@
     "description": "When an ally falls, the bearer and every ally adjacent to it gain 10 Shield.",
     "eventKind": "UnitDied",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4785,8 +4713,8 @@
     "description": "Whenever an ally attacks, the lowest-health enemy takes 2 True damage.",
     "eventKind": "AttackExecuted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4814,8 +4742,8 @@
     "description": "At the end of each Clash Pulse, summon 1 Chitin Scuttler near the bearer.",
     "eventKind": "PulseEnded",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "summon",
@@ -4836,8 +4764,8 @@
     "description": "Whenever the polarity shifts, apply 4 Stasis to the lowest-health enemy.",
     "eventKind": "PolarityShifted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4861,8 +4789,8 @@
     "description": "Whenever an ally casts an ability, apply 1 Overload to every enemy.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4886,8 +4814,8 @@
     "description": "Whenever an ally gains Shield, the lowest-health enemy takes 4 Flux damage.",
     "eventKind": "ShieldGained",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4915,8 +4843,8 @@
     "description": "When an ally falls, the bearer gains 8 Shield and +1 Attack for the rest of the battle.",
     "eventKind": "UnitDied",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4948,8 +4876,8 @@
     "description": "Whenever the bearer takes damage, the lowest-health enemy takes 3 Kinetic damage.",
     "eventKind": "DamageDealt",
     "priority": "Doctrine",
-    "ownerOnly": true,
-    "alliedOnly": false,
+    "scope": "Owner",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -4977,8 +4905,8 @@
     "description": "Whenever an ally moves to a new hex, apply 1 Stasis to the lowest-health enemy.",
     "eventKind": "UnitShifted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -5002,8 +4930,8 @@
     "description": "Whenever a commander loses health, every ally gains 0.02 Haste for the rest of the battle.",
     "eventKind": "CommanderDamaged",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -5028,8 +4956,8 @@
     "description": "At the start of each Clash Pulse, the lowest-health enemy takes 6 True damage.",
     "eventKind": "PulseStarted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": false,
+    "scope": "Any",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -5057,8 +4985,8 @@
     "description": "Whenever an ally attacks, apply 1 Blight to the lowest-health enemy.",
     "eventKind": "AttackExecuted",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",
@@ -5082,8 +5010,8 @@
     "description": "Whenever an ally casts an ability, every ally gains 6 Mana.",
     "eventKind": "AbilityCast",
     "priority": "Doctrine",
-    "ownerOnly": false,
-    "alliedOnly": true,
+    "scope": "Allied",
+    "slotCategory": "Augment",
     "effects": [
       {
         "kind": "targeted",

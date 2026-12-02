@@ -33,7 +33,7 @@ public sealed class CommanderCardMapperTests
                 "Hardlight Bastion & Orbital Mechs"),
             card.Identity);
         Assert.Equal(new CommanderStatsModel("88 HP  ·  12 CARDS", null), card.Stats);
-        Assert.Equal(_catalog.Commanders[new CommanderDefId("vaelis")].Description, card.Description);
+        Assert.Equal(_catalog.Commanders[new CommanderDefId("vaelis")].Blurb.Description, card.Description);
         Assert.Equal(
             new CommanderRelicModel(
                 "Vanguard Core",
@@ -82,10 +82,10 @@ public sealed class CommanderCardMapperTests
     // A commander the catalog doesn't know, on the unit and with the starting relic given.
     private static CommanderDefinition Stranger(string unit, string relic) => new(
         new CommanderDefId("stranger"),
+        99,
         new UnitDefId(unit),
         "Stranger",
-        "Envoy of Nowhere",
         "void",
-        "Not in the catalog.",
+        new CommanderBlurb("Envoy of Nowhere", "Not in the catalog."),
         new StartingKit(new RelicDefId(relic), []));
 }

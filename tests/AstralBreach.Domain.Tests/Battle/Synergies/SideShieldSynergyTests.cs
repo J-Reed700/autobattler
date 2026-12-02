@@ -98,7 +98,7 @@ public sealed class SideShieldSynergyTests
     {
         AugmentDefId plate = new("aug_net_plate");
         var squad = new SquadBattle().WithSquad(forgeSide, UnitTrait.Forge, 2);
-        squad.Builder.WithAugment(plate, new TriggerDefinition(plate, "Net Plate", "", new TriggerReaction("", TriggerPriority.Augment, false, false, []), new TriggerAttachment()));
+        squad.Builder.WithAugment(plate, new TriggerDefinition(plate, "Net Plate", "", null, new TriggerAttachment()));
         FieldedSquads squads = squad.Build();
         Unit fitted = squads.Plain(fittedSide);
         int before = fitted.Shield;

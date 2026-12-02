@@ -7,7 +7,4 @@ public readonly record struct AttackExecutedEvent(
     UnitId AttackerId,
     UnitId TargetId,
     int Damage,
-    bool IsCritical) : IDomainEvent
-{
-    public string EventKind => "AttackExecuted";
-}
+    bool IsCritical) : IDomainEvent;

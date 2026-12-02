@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Presentation.Glossary;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -13,10 +14,11 @@ internal static class CardFaceMapper
     public static CardFaceLook Map(CardSnapshot card, bool isSelected, bool isHovered)
     {
         ArgumentNullException.ThrowIfNull(card);
-        Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, card.Payload.AugmentSlotCategory);
+        ArmamentSlot? armamentSlot = CardSlot.Of(card);
+        Color typeColor = AstralPalette.ForCardType(card.Profile.CardType, armamentSlot);
         return new CardFaceLook(
             Frame(typeColor, card.Cost.IsAffordable, card.Profile.IsHero, isSelected, isHovered),
-            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card, typeColor, card.Profile.IsHero)),
+            new CardHeaderLook(CostGem(card.Cost), StarCost(card.Cost), TypeTag(card.Profile.CardType, armamentSlot, typeColor, card.Profile.IsHero)),
             new CardBodyLook(
                 CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
                 LoadoutLine(card.Loadout),
@@ -57,23 +59,17 @@ internal static class CardFaceMapper
             cost.HasEnoughStars ? CardFacePalette.StarCostFill : CardFacePalette.StarCostShortFill)
         : null;
 
-    private static CardLine TypeTag(CardSnapshot card, Color typeColor, bool isHero)
+    // An augment's slot (AUGMENT/WEAPON/ARMOR/AURA) tags it in place of its type; no other card has one.
+    private static CardLine TypeTag(CardType type, ArmamentSlot? armamentSlot, Color typeColor, bool isHero)
     {
-        string? armamentCategory = ArmamentCategory(card);
-        string baseTag = armamentCategory ?? CardFaceText.TypeTag(card.Profile.CardType);
+        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : CardFaceText.TypeTag(type);
         Color tagColor = isHero
             ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
-            : armamentCategory is not null
+            : armamentSlot is not null
                 ? typeColor.Lerp(AstralPalette.TextPrimary, 0.20f)
                 : typeColor.Lerp(AstralPalette.TextSecondary, 0.38f);
         return new CardLine(isHero ? CardFaceText.HeroTag(baseTag) : baseTag, tagColor);
     }
-
-    // An augment's slot category (WEAPON/ARMOR/AURA) tags it in place of its type, unless the category is blank.
-    internal static string? ArmamentCategory(CardSnapshot card) =>
-        card.Profile.CardType == CardType.Augment && !string.IsNullOrWhiteSpace(card.Payload.AugmentSlotCategory)
-            ? card.Payload.AugmentSlotCategory.Trim().ToUpperInvariant()
-            : null;
 
     private static CardLine? LoadoutLine(CardLoadoutSnapshot loadout)
     {

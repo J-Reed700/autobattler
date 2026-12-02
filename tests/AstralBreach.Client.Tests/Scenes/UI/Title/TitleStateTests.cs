@@ -7,9 +7,10 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Title;
 public sealed class TitleStateTests
 {
     [Fact]
-    public void ANewTitleOffersVaelisInTacticalClashAtTheSurfaceWithTheHouseSeed()
+    public void ANewTitleOffersTheFirstCommanderInTacticalClashAtTheSurfaceWithTheHouseSeed()
     {
         var state = new TitleState();
+        state.Configure(TestContent.LoadCatalog(), hasSavedRun: false, FreshMeta());
 
         Assert.Equal(new CommanderDefId("vaelis"), state.Commander);
         Assert.Equal(BattleModeKind.TacticalClash, state.Mode);
@@ -17,6 +18,10 @@ public sealed class TitleStateTests
         Assert.Equal(0, state.BreachDepth);
         Assert.False(state.HasSavedRun);
     }
+
+    [Fact]
+    public void AnUnconfiguredTitleHasNoCommanderToOffer() =>
+        Assert.Throws<InvalidOperationException>(() => new TitleState().Commander);
 
     [Fact]
     public void AnUnconfiguredTitleSaysWhatItLacks()

@@ -91,7 +91,7 @@ public sealed class SynchronousDomainEventBus : IDomainEventBus
     private string DescribeExhaustedBudget()
     {
         IEnumerable<string> pendingKinds = _queue
-            .GroupBy(e => e.EventKind, StringComparer.Ordinal)
+            .GroupBy(e => DomainEventKinds.ForType(e.GetType()).Name, StringComparer.Ordinal)
             .Select(g => $"{g.Key} x{g.Count()}");
         return $"Event flush processed {MaxEventsPerFlush} events with {_queue.Count} still queued " +
                $"(likely a trigger loop). Pending: {string.Join(", ", pendingKinds)}.";

@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Domain.Primitives;
@@ -46,8 +47,8 @@ internal static class HandCards
         card with { Payload = card.Payload with { IsReforming = true } };
 
     /// <summary><paramref name="card"/> fitting the <paramref name="slotCategory"/> slot.</summary>
-    public static CardSnapshot InSlot(this CardSnapshot card, string slotCategory) =>
-        card with { Payload = card.Payload with { AugmentSlotCategory = slotCategory } };
+    public static CardSnapshot InSlot(this CardSnapshot card, ArmamentSlot slotCategory) =>
+        card with { Payload = card.Payload with { AugmentSlot = slotCategory } };
 
     /// <summary><paramref name="card"/> granting <paramref name="stars"/> Stars when played.</summary>
     public static CardSnapshot GrantingStars(this CardSnapshot card, int stars) =>

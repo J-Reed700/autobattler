@@ -7,7 +7,4 @@ public readonly record struct ManaChangedEvent(
     UnitId? SourceId,
     UnitId TargetId,
     double Delta,
-    double NewMana) : IDomainEvent
-{
-    public string EventKind => "ManaChanged";
-}
+    double NewMana) : IDomainEvent;

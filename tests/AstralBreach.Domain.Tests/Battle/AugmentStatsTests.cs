@@ -19,7 +19,7 @@ public sealed class AugmentStatsTests
             OpticId,
             "Net Optic",
             "",
-            new TriggerReaction("", TriggerPriority.Augment, false, false, []),
+            null,
             new TriggerAttachment(StatBonuses: new StatModifier { Range = 1 }));
         BattleAggregate battle = new BattleBuilder().WithAugment(OpticId, optic).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));

@@ -41,6 +41,6 @@ internal static class DossierDefinitions
         new AugmentDefId("innate_test"),
         name,
         $"Does {name}.",
-        new TriggerReaction(string.Empty, TriggerPriority.Innate, OwnerOnly: true, AlliedOnly: false, []),
+        null,
         new TriggerAttachment());
 }
