@@ -1,0 +1,28 @@
+using System.Collections.Immutable;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Run;
+
+/// <summary>
+/// The relics the run owns, in the order it gained them, the items in its stash, and the items the commander carries.
+/// Items on deck cards ride with the cards; see <see cref="RunCardEntry.EquippedItemIds"/>.
+/// </summary>
+public sealed record RunLoadout(ImmutableArray<RelicDefId> Relics, ImmutableArray<ItemDefId> ItemStash, ImmutableArray<ItemDefId> CommanderItems)
+{
+    /// <summary>The commander and each card carry at most this many items.</summary>
+    public const int MaxItemsPerUnit = 2;
+
+    public static RunLoadout Starting(RelicDefId startingRelic, IEnumerable<ItemDefId> stash) => new([startingRelic], [.. stash], []);
+
+    public static bool HasFreeItemSlot(int itemsCarried) => itemsCarried < MaxItemsPerUnit;
+
+    /// <summary>A relic already owned is not owned twice.</summary>
+    public RunLoadout Gaining(RelicDefId relicId) => Relics.Contains(relicId) ? this : this with { Relics = Relics.Add(relicId) };
+
+    public RunLoadout Stashing(ItemDefId itemId) => this with { ItemStash = ItemStash.Add(itemId) };
+
+    public RunLoadout StashingAll(IEnumerable<ItemDefId> itemIds) => this with { ItemStash = ItemStash.AddRange(itemIds) };
+
+    /// <summary>One copy of <paramref name="itemId"/> leaves the stash.</summary>
+    public RunLoadout Unstashing(ItemDefId itemId) => this with { ItemStash = ItemStash.Remove(itemId) };
+}

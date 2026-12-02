@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\AstralBreach.Application\AstralBreach.Application.csproj" />
     <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
+    <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,71 +1,29 @@
-using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat.Entities;
+using System.Diagnostics.CodeAnalysis;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner;
 
 /// <summary>
-/// Mutable per-battle telemetry accumulator for a single player <see cref="UnitDefId"/>.
-/// </summary>
-internal sealed class UnitBattleTelemetry
-{
-    public UnitBattleTelemetry(UnitDefId unitDefId)
-    {
-        UnitDefId = unitDefId;
-    }
-
-    public UnitDefId UnitDefId { get; }
-    public int Deployments { get; set; }
-    public long TotalDamageDealt { get; set; }
-    public int TotalKills { get; set; }
-    public int TotalAbilityCasts { get; set; }
-    public long TotalShieldGranted { get; set; }
-    public long TotalHealApplied { get; set; }
-    public int TotalBlightApplied { get; set; }
-    public int TotalStasisApplied { get; set; }
-    public int TotalRiftBleedApplied { get; set; }
-    public int TotalBurnApplied { get; set; }
-    public long TotalDamageTaken { get; set; }
-    public int Deaths { get; set; }
-
-    public void AddFrom(UnitBattleTelemetry other)
-    {
-        Deployments += other.Deployments;
-        TotalDamageDealt += other.TotalDamageDealt;
-        TotalKills += other.TotalKills;
-        TotalAbilityCasts += other.TotalAbilityCasts;
-        TotalShieldGranted += other.TotalShieldGranted;
-        TotalHealApplied += other.TotalHealApplied;
-        TotalBlightApplied += other.TotalBlightApplied;
-        TotalStasisApplied += other.TotalStasisApplied;
-        TotalRiftBleedApplied += other.TotalRiftBleedApplied;
-        TotalBurnApplied += other.TotalBurnApplied;
-        TotalDamageTaken += other.TotalDamageTaken;
-        Deaths += other.Deaths;
-    }
-}
-
-/// <summary>
-/// Deterministic passive domain-event listener capturing per-unit combat telemetry,
+/// Deterministic passive reader of a battle's event stream capturing per-unit combat telemetry,
 /// unattributed enemy status DoT damage, and per-card play counts for a single battle.
 /// </summary>
-internal sealed class BattleTelemetryCollector : IDomainEventListener
+internal sealed class BattleTelemetryCollector
 {
-    private readonly BattleAggregate _battle;
     private readonly Dictionary<UnitId, (UnitDefId DefId, Faction Faction)> _knownUnits = [];
     private readonly Dictionary<UnitDefId, UnitBattleTelemetry> _unitTelemetry = [];
     private readonly Dictionary<CardDefId, int> _cardPlays = [];
 
-    public BattleTelemetryCollector(BattleAggregate battle)
+    /// <summary>Starts from the units on the opening board; every later unit arrives with its deploy event.</summary>
+    public BattleTelemetryCollector(BattleSnapshot opening)
     {
-        _battle = battle ?? throw new ArgumentNullException(nameof(battle));
-        SeedInitialUnits();
-        _battle.EventBus.RegisterListener(this);
+        ArgumentNullException.ThrowIfNull(opening);
+        foreach (UnitSnapshot unit in opening.Battlefield.Units)
+        {
+            RegisterUnit(unit.Id, unit.Profile.DefId, unit.Faction, countDeployment: true);
+        }
     }
-
-    public TriggerPriority Priority => TriggerPriority.Global;
-    public bool IsActive => true;
 
     public long UnattributedStatusDamage { get; private set; }
     public IReadOnlyDictionary<UnitDefId, UnitBattleTelemetry> UnitTelemetry => _unitTelemetry;
@@ -80,7 +38,17 @@ internal sealed class BattleTelemetryCollector : IDomainEventListener
     public int GetCardPlays(CardDefId cardDefId) =>
         _cardPlays.GetValueOrDefault(cardDefId, 0);
 
-    public void OnEvent(IDomainEvent domainEvent)
+    /// <summary>Reads events in the order the battle dispatched them.</summary>
+    public void Observe(IReadOnlyList<IDomainEvent> events)
+    {
+        ArgumentNullException.ThrowIfNull(events);
+        foreach (IDomainEvent domainEvent in events)
+        {
+            Observe(domainEvent);
+        }
+    }
+
+    private void Observe(IDomainEvent domainEvent)
     {
         switch (domainEvent)
         {
@@ -96,45 +64,21 @@ internal sealed class BattleTelemetryCollector : IDomainEventListener
                 HandleUnitDied(died);
                 break;
 
-            case AbilityCastEvent cast:
-                if (TryGetPlayerUnitDef(cast.CasterId, out UnitDefId casterDefId))
-                {
-                    GetOrCreateUnitTelemetry(casterDefId).TotalAbilityCasts++;
-                }
-
+            case AbilityCastEvent cast when TryGetPlayerTelemetry(cast.CasterId, out UnitBattleTelemetry? caster):
+                caster.TotalAbilityCasts++;
                 break;
 
-            case ShieldGainedEvent shield:
-                if (shield.SourceId is UnitId shieldSrcId &&
-                    TryGetPlayerUnitDef(shieldSrcId, out UnitDefId shieldDefId))
-                {
-                    GetOrCreateUnitTelemetry(shieldDefId).TotalShieldGranted += shield.Amount;
-                }
-
+            case ShieldGainedEvent shield when TryGetPlayerTelemetry(shield.SourceId, out UnitBattleTelemetry? shielder):
+                shielder.TotalShieldGranted += shield.Amount;
                 break;
 
-            case HealAppliedEvent heal:
-                if (heal.SourceId is UnitId healSrcId &&
-                    TryGetPlayerUnitDef(healSrcId, out UnitDefId healDefId))
-                {
-                    GetOrCreateUnitTelemetry(healDefId).TotalHealApplied += heal.Amount;
-                }
-
+            case HealAppliedEvent heal when TryGetPlayerTelemetry(heal.SourceId, out UnitBattleTelemetry? healer):
+                healer.TotalHealApplied += heal.Amount;
                 break;
 
             case StatusAppliedEvent status:
                 HandleStatusApplied(status);
                 break;
-        }
-    }
-
-    private void SeedInitialUnits()
-    {
-        IReadOnlyList<Unit> alive = _battle.GetAliveUnits();
-        for (int i = 0; i < alive.Count; i++)
-        {
-            Unit unit = alive[i];
-            RegisterUnit(unit.Id, unit.Definition.Id, unit.Faction, countDeployment: true);
         }
     }
 
@@ -163,8 +107,7 @@ internal sealed class BattleTelemetryCollector : IDomainEventListener
                 GetOrCreateUnitTelemetry(sourceDefId).TotalDamageDealt += dmg.FinalAmount;
             }
         }
-        else if (TryGetUnitInfo(dmg.TargetId, out (UnitDefId DefId, Faction Faction) targetInfo) &&
-                 targetInfo.Faction == Faction.Enemy)
+        else if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
         {
             UnattributedStatusDamage += dmg.FinalAmount;
         }
@@ -221,36 +164,31 @@ internal sealed class BattleTelemetryCollector : IDomainEventListener
         }
     }
 
+    // The player unit behind an event, if any, with the telemetry it is credited to.
+    private bool TryGetPlayerTelemetry(UnitId? sourceId, [NotNullWhen(true)] out UnitBattleTelemetry? telemetry)
+    {
+        if (sourceId is UnitId unitId && TryGetPlayerUnitDef(unitId, out UnitDefId unitDefId))
+        {
+            telemetry = GetOrCreateUnitTelemetry(unitDefId);
+            return true;
+        }
+
+        telemetry = null;
+        return false;
+    }
+
     private bool TryGetPlayerUnitDef(UnitId unitId, out UnitDefId unitDefId)
     {
-        if (TryGetUnitInfo(unitId, out (UnitDefId DefId, Faction Faction) info) &&
-            info.Faction == Faction.Player)
-        {
-            unitDefId = info.DefId;
-            return true;
-        }
-
-        unitDefId = default;
-        return false;
+        (UnitDefId DefId, Faction Faction) info = KnownUnit(unitId);
+        unitDefId = info.Faction == Faction.Player ? info.DefId : default;
+        return info.Faction == Faction.Player;
     }
 
-    private bool TryGetUnitInfo(UnitId unitId, out (UnitDefId DefId, Faction Faction) info)
-    {
-        if (_knownUnits.TryGetValue(unitId, out info))
-        {
-            return true;
-        }
-
-        Unit? unit = _battle.GetUnit(unitId);
-        if (unit is not null)
-        {
-            info = (unit.Definition.Id, unit.Faction);
-            _knownUnits[unitId] = info;
-            return true;
-        }
-
-        return false;
-    }
+    // Every unit is on the opening board or arrives with a deploy event that precedes any event about it.
+    private (UnitDefId DefId, Faction Faction) KnownUnit(UnitId unitId) =>
+        _knownUnits.TryGetValue(unitId, out (UnitDefId DefId, Faction Faction) info)
+            ? info
+            : throw new InvalidOperationException($"A battle event refers to unit {unitId}, which was never deployed.");
 
     private UnitBattleTelemetry GetOrCreateUnitTelemetry(UnitDefId unitDefId)
     {

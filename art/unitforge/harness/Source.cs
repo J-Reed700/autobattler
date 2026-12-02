@@ -1,0 +1,28 @@
+using System.Numerics;
+using PixelForge.Imaging;
+
+/// <summary>Something that can be posed at a clip phase and shaded: a raw glTF spec or an authored unit build.</summary>
+public sealed record Source(Func<float, List<MeshTri>> Pose, Func<float, List<PlacedMark>> Marks, MeshProto.Look Look, float Phase, bool Ao)
+{
+    /// <summary>"u:design:clip:phase" for an authored build, otherwise a MeshSpec string.</summary>
+    public static Source Parse(string spec)
+    {
+        if (spec.StartsWith("u:"))
+        {
+            string[] p = spec.Split(':');
+            UnitBuild build = Designs.Get(p[1]);
+            Matrix4x4 yaw = Matrix4x4.CreateRotationY(((p.Length > 4 ? float.Parse(p[4]) : 0f) + build.Facing) * MathF.PI / 180f);
+            return new Source(ph => Turned(build.Pose(p[2], ph), yaw), ph => build.Marks(p[2], ph).Select(m => m.Moved(yaw)).ToList(), build.Look(), p.Length > 3 ? float.Parse(p[3]) : 0f, false);
+        }
+        var ms = MeshSpec.Parse(spec);
+        List<MeshTri> first = MeshProto.Load(ms);
+        return new Source(ph => MeshProto.Load(ms with { Phase = ph }), _ => [], MeshProto.BuildLook(first, ms), ms.Phase, ms.Opts.ContainsKey("ao"));
+    }
+
+    /// <summary>A posed unit turned about the vertical axis for presentation (portraits); designs always face +Z.</summary>
+    private static List<MeshTri> Turned(List<MeshTri> tris, Matrix4x4 yaw) => yaw.IsIdentity ? tris : tris.Select(t => t with
+    {
+        A = Vector3.Transform(t.A, yaw), B = Vector3.Transform(t.B, yaw), C = Vector3.Transform(t.C, yaw),
+        NA = Vector3.TransformNormal(t.NA, yaw), NB = Vector3.TransformNormal(t.NB, yaw), NC = Vector3.TransformNormal(t.NC, yaw),
+    }).ToList();
+}

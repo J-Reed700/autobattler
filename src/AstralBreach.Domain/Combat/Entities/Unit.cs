@@ -1,7 +1,7 @@
 using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Combat.Entities;
 
@@ -63,7 +63,7 @@ public sealed class Unit
     public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems;
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
-    public double ApexAbilityMultiplier => Tier >= 4 ? 1.60 : Tier == 3 ? 1.35 : 1.0;
+    public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
     public string? UnlockedTierSummary { get; private set; }
     public int ForgeCount { get; private set; }
 
@@ -122,18 +122,7 @@ public sealed class Unit
     public void ApplyEquipmentTriggerStats(TriggerDefinition trigger)
     {
         ArgumentNullException.ThrowIfNull(trigger);
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithEquipmentTrigger(trigger);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
-        else if (CurrentHp > Stats.MaxHp)
-        {
-            CurrentHp = Stats.MaxHp;
-        }
-
+        ChangeStats(Stats.WithEquipmentTrigger(trigger));
         if (trigger.BonusThorns > 0)
         {
             ThornsDamage += trigger.BonusThorns;
@@ -147,67 +136,14 @@ public sealed class Unit
             return;
         }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithPromotionBonus();
+        ChangeStats(Stats.WithPromotionBonus());
         Tier++;
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
 
-        if (Tier == 2)
-        {
-            string defaultSummary;
-            switch (Definition.MovementArchetype)
-            {
-                case MovementArchetype.Bulwark:
-                    ThornsDamage += 6;
-                    defaultSummary = "★★ Veteran: +6 Thorns";
-                    break;
-                case MovementArchetype.Vanguard:
-                    Stats = Stats with { Leech = Math.Clamp(Stats.Leech + 0.12, 0.0, 0.95) };
-                    defaultSummary = "★★ Veteran: +12% Leech";
-                    break;
-                case MovementArchetype.Skirmisher:
-                    Stats = Stats with { Range = Math.Max(1, Stats.Range + 1) };
-                    defaultSummary = "★★ Veteran: +1 Range";
-                    break;
-                case MovementArchetype.PhaseStalker:
-                    ExecuteThresholdPercent = Math.Min(0.35, ExecuteThresholdPercent + 0.15);
-                    defaultSummary = "★★ Veteran: +15% Execute Threshold";
-                    break;
-                case MovementArchetype.Swarm:
-                    Stats = Stats with { Haste = Stats.Haste <= 0.0 ? Stats.Haste : Math.Round(Stats.Haste + 0.15, 3) };
-                    defaultSummary = "★★ Veteran: +0.15 Haste";
-                    break;
-                case MovementArchetype.Anchor:
-                    Stats = Stats with { MaxHp = Stats.MaxHp + 25 };
-                    CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + 25);
-                    defaultSummary = "★★ Veteran: +25 Max HP";
-                    break;
-                default:
-                    defaultSummary = "★★ Veteran";
-                    break;
-            }
-
-            UnlockedTierSummary = string.IsNullOrWhiteSpace(Definition.Tier2BonusSummary)
-                ? defaultSummary
-                : Definition.Tier2BonusSummary;
-        }
-        else if (Tier == 3)
-        {
-            Stats = Stats with
-            {
-                CritChance = Math.Clamp(Stats.CritChance + 0.10, 0.0, 1.0),
-                Armor = Stats.Armor + 2
-            };
-
-            string tier3Text = string.IsNullOrWhiteSpace(Definition.Tier3BonusSummary)
-                ? "★★★ Apex: +35% Ability Power & +25 Mana/Pulse"
-                : Definition.Tier3BonusSummary;
-
-            UnlockedTierSummary = string.IsNullOrWhiteSpace(UnlockedTierSummary)
-                ? tier3Text
-                : $"{UnlockedTierSummary} | {tier3Text}";
-        }
+        UnitTierBonus bonus = UnitTierBonus.For(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        ChangeStats(bonus.StatsAfter);
+        ThornsDamage += bonus.ThornsGained;
+        ExecuteThresholdPercent = bonus.ExecuteThresholdAfter;
+        UnlockedTierSummary = bonus.SummaryAfter;
     }
 
     public void ApplyEnchantmentStats(CardEnchantmentDefinition enchantment)
@@ -273,22 +209,22 @@ public sealed class Unit
         }
     }
 
-    public void ApplyCombatBuff(
-        int bonusAttack = 0,
-        int bonusFlux = 0,
-        int bonusArmor = 0,
-        double bonusHaste = 0.0,
-        int bonusMaxHp = 0)
+    /// <summary>A combat buff lasts the rest of the battle; a dead unit's stats no longer change.</summary>
+    public void ApplyStatModifier(StatModifier modifier)
     {
-        if (!IsAlive)
+        ArgumentNullException.ThrowIfNull(modifier);
+        if (IsAlive)
         {
-            return;
+            ChangeStats(Stats.With(modifier));
         }
+    }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithCombatBuff(bonusAttack, bonusFlux, bonusArmor, bonusHaste, bonusMaxHp);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (bonusMaxHp > 0 && hpGain > 0)
+    // A living unit gains the health its maximum gained; a lower maximum only caps current health.
+    private void ChangeStats(UnitStats changed)
+    {
+        int hpGain = Math.Max(0, changed.MaxHp - Stats.MaxHp);
+        Stats = changed;
+        if (IsAlive && hpGain > 0)
         {
             CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
         }

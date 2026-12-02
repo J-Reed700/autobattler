@@ -1,0 +1,66 @@
+using System.Diagnostics;
+using System.Globalization;
+using AstralBreach.Application.Ports;
+using AstralBreach.BalanceRunner.Progression;
+using AstralBreach.BalanceRunner.Reports;
+using AstralBreach.BalanceRunner.Scenarios;
+using AstralBreach.BalanceRunner.Simulation;
+using AstralBreach.BalanceRunner.Statistics;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.BalanceRunner.Suites;
+
+/// <summary>The card audit: how much extra copies of each card change a commander's results in the gauntlet.</summary>
+internal sealed class CardsSuite(
+    IContentCatalog catalog,
+    CommanderRoster roster,
+    ProgressionProfileBuilder profiles,
+    TextWriter output)
+{
+    public void Run(BalanceRunOptions options)
+    {
+        var stopwatch = Stopwatch.StartNew();
+        var gauntlet = new GauntletRunner(catalog, profiles, GauntletEncounters.Resolve(catalog));
+        List<CardDefinition> auditCards = catalog.Cards.Values
+            .Where(c => c.Rarity != CardRarity.Starter)
+            .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
+            .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
+            .ToList();
+
+        foreach (BattleModeKind mode in options.Modes)
+        {
+            var conditions = new TrialConditions(mode, options.Depth, options.Trials);
+            Dictionary<CommanderDefId, GauntletMetrics> baselines =
+                roster.Commanders.ToDictionary(c => c.Id, c => gauntlet.RunBaseline(c, conditions));
+
+            List<CardAuditRow> rows = [];
+            foreach (CardDefinition card in auditCards)
+            {
+                CommanderDefinition commander = roster.AuditCommanderFor(card.FactionTag);
+                GauntletMetrics variant = gauntlet.RunWithCard(commander, conditions, card.Id);
+                rows.Add(RowFor(card, baselines[commander.Id], variant));
+            }
+
+            CardAuditPrinter.Print(output, ModeLabel.Of(mode), options.Trials, stopwatch.Elapsed, rows);
+        }
+    }
+
+    private static CardAuditRow RowFor(CardDefinition card, GauntletMetrics baseline, GauntletMetrics variant)
+    {
+        double winDelta = variant.WinRatePercent - baseline.WinRatePercent;
+        double hpPercentDelta = variant.AvgHpLeftPercent - baseline.AvgHpLeftPercent;
+        double pulsesDelta = variant.AvgPulses - baseline.AvgPulses;
+        double impactScore = CardAuditVerdict.ImpactScore(winDelta, hpPercentDelta, pulsesDelta);
+        double playRate = variant.InjectedCardPlayRatePercent;
+
+        string costLabel = card.IsXCost
+            ? "X"
+            : card.EnergyCost.ToString(CultureInfo.InvariantCulture);
+
+        return new CardAuditRow(
+            new AuditedCard(card.Id.Value, card.FactionTag, card.CardType, card.Rarity, costLabel),
+            new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore),
+            CardAuditVerdict.Flag(playRate, impactScore, winDelta));
+    }
+}

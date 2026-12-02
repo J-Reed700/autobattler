@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Helpers shared by the test projects. It is a plain library, not a test project, and no src/ or tools/
+       project may reference it (the architecture tests check this). -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>false</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.assert" Version="2.9.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Its tests point GoldenFile at a temporary folder instead of a checked-in one. -->
+    <InternalsVisibleTo Include="AstralBreach.TestSupport.Tests" />
+  </ItemGroup>
+
+</Project>

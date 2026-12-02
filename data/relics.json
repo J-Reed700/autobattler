@@ -2,7 +2,7 @@
   {
     "id": "vanguard_core",
     "name": "Vanguard Core",
-    "description": "At the start of each Clash Pulse, grant 6 Shield to allied units within radius 2 of your Commander.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allied units within radius 2 of your Commander.",
     "triggerId": "relic_vanguard_core",
     "rarity": "Starter",
     "factionTag": "aegis"
@@ -242,7 +242,7 @@
   {
     "id": "lunar_astrolabe",
     "name": "Lunar Astrolabe",
-    "description": "Start battle with +2 Conduit. Whenever Polarity shifts, gain +1 Conduit and grant your Commander 5 Shield.",
+    "description": "Start battle with +2 Conduit. Whenever Polarity shifts, gain +1 Conduit and grant your Commander 6 Shield.",
     "triggerId": "relic_lunar_astrolabe",
     "rarity": "Starter",
     "factionTag": "eclipse",
@@ -254,19 +254,19 @@
   {
     "id": "eclipse_diadem",
     "name": "Eclipse Diadem",
-    "description": "Begin each battle with +6 Conduit and gain +4 Conduit whenever Polarity shifts. Shifting Polarity also grants 12 Mana to all allies.",
+    "description": "Begin each battle with +3 Conduit and gain +1 Conduit whenever Polarity shifts. Shifting Polarity also grants 12 Mana to all allies.",
     "triggerId": "relic_eclipse_diadem",
     "rarity": "Rare",
     "factionTag": "eclipse",
     "modifiers": {
       "startingConduit": 3,
-      "conduitOnPolarityShift": 2
+      "conduitOnPolarityShift": 1
     }
   },
   {
     "id": "vector_thrusters",
     "name": "Vector Thrusters",
-    "description": "Whenever an allied unit shifts hexes, it gains 5 Shield.",
+    "description": "Whenever an allied unit shifts hexes, it gains 4 Shield.",
     "triggerId": "relic_vector_thrusters",
     "rarity": "Starter",
     "factionTag": "kinetic"
@@ -274,7 +274,7 @@
   {
     "id": "seismic_gyroscope",
     "name": "Seismic Gyroscope",
-    "description": "Whenever an allied unit shifts hexes, deal 4 Kinetic damage to adjacent enemies.",
+    "description": "Whenever an allied unit shifts hexes, deal 12 Kinetic damage to adjacent enemies.",
     "triggerId": "relic_seismic_gyroscope",
     "rarity": "Rare",
     "factionTag": "kinetic"

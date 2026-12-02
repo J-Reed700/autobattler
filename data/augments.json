@@ -2,35 +2,53 @@
   {
     "id": "vaelis_pulse_aegis",
     "name": "Aegis Resonance",
-    "description": "At the start of each Clash Pulse, grant 8 Shield and 15 Mana to adjacent allies.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 25% of Vaelis's Flux and 15 Mana to adjacent allies.",
     "eventKind": "PulseStarted",
     "priority": "Innate",
     "ownerOnly": false,
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 0,
+              "fluxRatio": 0.25
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          }
+        ]
       }
     ]
   },
@@ -44,16 +62,27 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -67,16 +96,23 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 25,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
       }
     ]
   },
@@ -90,16 +126,27 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 15,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -113,16 +160,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -136,16 +196,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Overload",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -159,39 +232,64 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
   {
     "id": "relic_vanguard_core",
     "name": "Vanguard Core Trigger",
-    "description": "At the start of each Clash Pulse, grant 6 Shield to allies within radius 2 of your Commander.",
+    "description": "At the start of each Clash Pulse, grant Shield equal to 40% of your Commander's Flux to allies within radius 2 of your Commander.",
     "eventKind": "PulseStarted",
     "priority": "Relic",
     "ownerOnly": false,
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_cluster",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "PrimaryTarget"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 0,
+              "fluxRatio": 0.4
+            }
+          }
+        ]
       }
     ]
   },
@@ -205,16 +303,23 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ]
   },
@@ -228,16 +333,22 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -251,28 +362,34 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -286,28 +403,52 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -321,16 +462,36 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -344,16 +505,17 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -367,16 +529,21 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "heal_all_allies",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -390,16 +557,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -413,16 +593,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -436,28 +629,37 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          }
+        ]
       }
     ]
   },
@@ -471,16 +673,20 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "heal_commander",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -494,16 +700,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -517,16 +736,22 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -540,16 +765,15 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       }
     ]
   },
@@ -563,16 +787,17 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -586,16 +811,8 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ]
   },
@@ -609,16 +826,20 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -632,16 +853,17 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -655,16 +877,28 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self_cluster",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -678,28 +912,24 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -713,28 +943,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       },
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -748,28 +979,31 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
       }
     ]
   },
@@ -783,16 +1017,23 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          }
+        ]
       }
     ]
   },
@@ -806,16 +1047,8 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ]
   },
@@ -829,28 +1062,24 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -864,16 +1093,8 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ]
   },
@@ -887,28 +1108,36 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 8
+          }
+        ]
       },
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Overload",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Overload",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -922,28 +1151,37 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ]
   },
@@ -957,28 +1195,48 @@
     "alliedOnly": false,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          }
+        ]
       },
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -992,16 +1250,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -1015,28 +1286,30 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -1050,16 +1323,26 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 4,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 3,
+              "flux": 4
+            }
+          }
+        ]
       }
     ]
   },
@@ -1073,16 +1356,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_all_enemies",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -1096,28 +1392,24 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ]
   },
@@ -1131,16 +1423,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Overload",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -1154,28 +1459,39 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 6
+          }
+        ]
       }
     ]
   },
@@ -1189,28 +1505,50 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 18,
-        "fluxScaling": 0.4,
-        "radius": 1,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 4,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "flux": 4
+            }
+          }
+        ]
       }
     ]
   },
@@ -1224,28 +1562,33 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1259,28 +1602,33 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       },
       {
-        "effectKey": "buff_all_allies_attack",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Attack",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1294,28 +1642,37 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 25,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_haste",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.12
+            }
+          }
+        ]
       }
     ]
   },
@@ -1329,16 +1686,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 18,
-        "fluxScaling": 0.4,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 3
+          }
+        ]
       }
     ]
   },
@@ -1352,28 +1722,40 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "siphon_mana_to_adjacent",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "siphonMana",
+            "manaDrained": 14,
+            "minimumGrant": 7.0,
+            "recipients": 2,
+            "recipientsNear": {
+              "firstOf": [
+                "Commander",
+                "TargetHex"
+              ]
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1387,28 +1769,12 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       },
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ]
   },
@@ -1422,28 +1788,34 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 2
+            }
+          }
+        ]
       }
     ]
   },
@@ -1457,28 +1829,38 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1492,28 +1874,34 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 22,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 22,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 1
+            }
+          }
+        ]
       }
     ]
   },
@@ -1527,16 +1915,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1550,16 +1951,23 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 18
+          }
+        ]
       }
     ]
   },
@@ -1573,28 +1981,33 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1608,16 +2021,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1631,28 +2057,48 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 2
+            }
+          }
+        ]
       }
     ]
   },
@@ -1666,28 +2112,39 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 15
+          }
+        ]
       }
     ]
   },
@@ -1701,28 +2158,24 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       },
       {
-        "effectKey": "grant_shield_target",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1736,28 +2189,24 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 2
       },
       {
-        "effectKey": "grant_shield_target",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1771,28 +2220,33 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       },
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1806,47 +2260,59 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       },
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "aug_arm_starforged_glaive",
     "name": "Starforged Glaive",
-    "description": "Weapon: +4 Attack, +8% Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
+    "description": "Weapon: +4 Attack, +0.08 Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
     "eventKind": "AttackExecuted",
     "priority": "Augment",
     "ownerOnly": true,
@@ -1856,16 +2322,29 @@
     "bonusHaste": 0.08,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1897,51 +2376,75 @@
     "bonusFlux": 6,
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 3
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "relic_lunar_astrolabe",
     "name": "Lunar Astrolabe Trigger",
-    "description": "Whenever Polarity shifts, grant your Commander 5 Shield.",
+    "description": "Whenever Polarity shifts, grant your Commander 6 Shield.",
     "eventKind": "PolarityShifted",
     "priority": "Relic",
     "ownerOnly": false,
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -1955,16 +2458,17 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
       }
     ]
   },
@@ -1978,28 +2482,29 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "apply_status_adjacent_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
       },
       {
-        "effectKey": "gain_conduit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 1
       }
     ]
   },
@@ -2013,28 +2518,27 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "gain_conduit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 1
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ]
   },
@@ -2053,16 +2557,20 @@
     "grantShieldOnAttach": 10,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2079,62 +2587,99 @@
     "bonusFlux": 12,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
       }
     ]
   },
   {
     "id": "relic_vector_thrusters",
     "name": "Vector Thrusters Trigger",
-    "description": "Whenever an allied unit shifts hexes, it gains 5 Shield.",
+    "description": "Whenever an allied unit shifts hexes, it gains 4 Shield.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "ownerOnly": false,
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "grant_shield_target",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "relic_seismic_gyroscope",
     "name": "Seismic Gyroscope Trigger",
-    "description": "Whenever an allied unit shifts hexes, deal 4 Kinetic damage to adjacent enemies.",
+    "description": "Whenever an allied unit shifts hexes, deal 12 Kinetic damage to adjacent enemies.",
     "eventKind": "UnitShifted",
     "priority": "Relic",
     "ownerOnly": false,
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2148,28 +2693,71 @@
     "alliedOnly": true,
     "effects": [
       {
-        "effectKey": "knockback_adjacent_enemies",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 1,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "distance": 1,
+            "collisionDamage": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "half",
+              "of": {
+                "kind": "fluxScaled",
+                "base": 7,
+                "fluxRatio": 0.0
+              },
+              "atLeast": 6
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2186,23 +2774,36 @@
     "bonusArmor": 1,
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
   {
     "id": "aug_arm_inertial_plating",
     "name": "Inertial Plating",
-    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +12 Shield. Gain 7 Shield whenever this unit shifts hexes.",
+    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
     "eventKind": "UnitShifted",
     "priority": "Augment",
     "ownerOnly": true,
@@ -2211,19 +2812,23 @@
     "bonusMaxHp": 24,
     "bonusArmor": 3,
     "bonusThorns": 3,
-    "grantShieldOnAttach": 12,
+    "grantShieldOnAttach": 22,
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2269,28 +2874,48 @@
     "bonusArmor": 2,
     "effects": [
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 3
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2307,16 +2932,20 @@
     "bonusLeech": 0.2,
     "effects": [
       {
-        "effectKey": "heal_commander",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2332,16 +2961,23 @@
     "bonusFlux": 10,
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 14
+          }
+        ]
       }
     ]
   },
@@ -2356,16 +2992,15 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 1,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "enemy_scrap_turret",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "enemy_scrap_turret",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       }
     ]
   },
@@ -2380,28 +3015,52 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2416,16 +3075,29 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2440,28 +3112,43 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -2476,16 +3163,8 @@
     "slotCategory": "Weapon",
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       }
     ],
     "bonusMaxHp": 15,
@@ -2517,16 +3196,11 @@
     "slotCategory": "Aura",
     "effects": [
       {
-        "effectKey": "forge_construct",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 10,
-        "range": 10,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 4,
+        "maxHpBonus": 10,
+        "shieldBonus": 10
       }
     ],
     "bonusMaxHp": 10,
@@ -2543,16 +3217,17 @@
     "slotCategory": "Weapon",
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
       }
     ],
     "bonusAttack": 6,
@@ -2570,16 +3245,20 @@
     "slotCategory": "Armor",
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "bonusMaxHp": 20,
@@ -2596,16 +3275,8 @@
     "slotCategory": "Aura",
     "effects": [
       {
-        "effectKey": "gain_conduit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 1
       }
     ],
     "bonusFlux": 10,
@@ -2622,16 +3293,20 @@
     "slotCategory": "Weapon",
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "bonusMaxHp": 10,
@@ -2648,16 +3323,18 @@
     "slotCategory": "Armor",
     "effects": [
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
       }
     ],
     "bonusMaxHp": 16,
@@ -2674,16 +3351,29 @@
     "slotCategory": "Aura",
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "bonusMaxHp": 14,
@@ -2700,16 +3390,20 @@
     "slotCategory": "Weapon",
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "bonusAttack": 6,
@@ -2726,16 +3420,23 @@
     "slotCategory": "Armor",
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ],
     "bonusMaxHp": 22,
@@ -2753,16 +3454,17 @@
     "slotCategory": "Weapon",
     "effects": [
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
       }
     ],
     "bonusAttack": 7,
@@ -2779,16 +3481,18 @@
     "slotCategory": "Armor",
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 3
+          }
+        ]
       }
     ],
     "bonusMaxHp": 26,
@@ -2821,16 +3525,29 @@
     "slotCategory": "Armor",
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "bonusMaxHp": 22,
@@ -2905,16 +3622,23 @@
     "slotCategory": "Aura",
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
       }
     ],
     "bonusFlux": 8,
@@ -2931,28 +3655,15 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       },
       {
-        "effectKey": "forge_construct",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 8,
-        "range": 8,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 3,
+        "maxHpBonus": 8,
+        "shieldBonus": 8
       }
     ]
   },
@@ -2967,16 +3678,25 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "shield_all_allies_per_forge",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "plusPerForge",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 6,
+                "fluxRatio": 0.0
+              },
+              "bonusPerForge": 2
+            }
+          }
+        ]
       }
     ]
   },
@@ -2991,28 +3711,24 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "gain_conduit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 1
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3027,23 +3743,57 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "eclipse_polarity_strike",
-        "amount": 8,
-        "fluxScaling": 0.4,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "polarity",
+        "solar": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            }
+          ]
+        },
+        "umbral": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            }
+          ]
+        }
       }
     ]
   },
   {
     "id": "innate_banner_kinetic_pylon",
     "name": "Repulsor Field",
-    "description": "Whenever an ally shifts hexes, shields the shifted unit for 8.",
+    "description": "Whenever an ally shifts hexes, shields the shifted unit for 6.",
     "eventKind": "UnitShifted",
     "priority": "Innate",
     "ownerOnly": false,
@@ -3051,16 +3801,20 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_target",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3075,16 +3829,23 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "haste_and_mana_all_allies",
-        "amount": 8,
-        "fluxScaling": 0.05,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.05
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 8
+          }
+        ]
       }
     ]
   },
@@ -3099,28 +3860,38 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 20
+          }
+        ]
       },
       {
-        "effectKey": "haste_and_mana_all_allies",
-        "amount": 0,
-        "fluxScaling": 0.05,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.05
+            }
+          }
+        ]
       }
     ]
   },
@@ -3135,28 +3906,29 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       },
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
       }
     ]
   },
@@ -3171,28 +3943,52 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_adjacent_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_cluster_armor",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3207,16 +4003,32 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "buff_adjacent_allies_stats",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 10,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 2
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          }
+        ]
       }
     ]
   },
@@ -3231,16 +4043,18 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       }
     ]
   },
@@ -3255,16 +4069,20 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "heal_commander",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3279,16 +4097,22 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3303,16 +4127,17 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ]
   },
@@ -3327,16 +4152,11 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "forge_construct",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 12,
-        "range": 12,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 4,
+        "maxHpBonus": 12,
+        "shieldBonus": 12
       }
     ]
   },
@@ -3351,28 +4171,38 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "heal_commander",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "damage_lowest_hp_enemy",
-        "amount": 7,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3387,28 +4217,34 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_target",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
       }
     ]
   },
@@ -3423,16 +4259,28 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_cluster",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "PrimaryTarget"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3447,16 +4295,21 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "heal_all_allies",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3471,16 +4324,8 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
       }
     ]
   },
@@ -3495,16 +4340,29 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "damage_adjacent_enemies",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3519,28 +4377,24 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "gain_conduit",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 1
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ]
   },
@@ -3555,28 +4409,39 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "grant_shield_self",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 10
+          }
+        ]
       }
     ]
   },
@@ -3591,16 +4456,647 @@
     "slotCategory": "Augment",
     "effects": [
       {
-        "effectKey": "gain_stars_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainStars",
+        "stars": 1
+      }
+    ]
+  },
+  {
+    "id": "doctrine_shield_wall_pulse",
+    "name": "Shield Wall",
+    "description": "At the start of each Clash Pulse, every ally gains 6 Shield plus 25% of the bearer's Flux.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.25
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_vengeance_protocol_fall",
+    "name": "Vengeance Protocol",
+    "description": "When an ally falls, every surviving ally gains 0.08 Haste for the rest of the battle.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.08
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_field_triage_cast",
+    "name": "Field Triage",
+    "description": "Whenever an ally casts an ability, the most hurt ally heals for 8 plus 50% of the bearer's Flux.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealthRatio",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_feedback_loop_hit",
+    "name": "Feedback Loop",
+    "description": "Whenever the bearer takes damage, it gains 6 Mana.",
+    "eventKind": "DamageDealt",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 6
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_eclipse_liturgy_shift",
+    "name": "Eclipse Liturgy",
+    "description": "Whenever the polarity shifts, the most hurt ally gains 20 Shield plus 100% of the bearer's Flux.",
+    "eventKind": "PolarityShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealthRatio",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 1.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_umbral_mark_attack",
+    "name": "Umbral Mark",
+    "description": "The bearer's attacks mark their target with 2 Rift Bleed.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_brood_feast",
+    "name": "Brood Feast",
+    "description": "Whenever an allied unit dies, the Brood Mother heals for 4.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_dreadnought_shell",
+    "name": "Siege Shelling",
+    "description": "Every Clash Pulse, shells the lowest-health enemy for 8 Kinetic damage.",
+    "eventKind": "PulseStarted",
+    "priority": "Innate",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "innate_boss_harvester_feast",
+    "name": "Harvest of Souls",
+    "description": "Whenever any unit dies, the Harvester heals for 6.",
+    "eventKind": "UnitDied",
+    "priority": "Innate",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "slotCategory": "Augment",
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_slow_burn_pulse",
+    "name": "Slow Burn",
+    "description": "At the start of each Clash Pulse, apply 1 Plasma Burn to every enemy.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_martyrs_wake_fall",
+    "name": "Martyr's Wake",
+    "description": "When an ally falls, the bearer and every ally adjacent to it gain 10 Shield.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_blood_tithe_attack",
+    "name": "Blood Tithe",
+    "description": "Whenever an ally attacks, the lowest-health enemy takes 2 True damage.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "True",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_brood_call_pulse_end",
+    "name": "Brood Call",
+    "description": "At the end of each Clash Pulse, summon 1 Chitin Scuttler near the bearer.",
+    "eventKind": "PulseEnded",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "summon",
+        "unit": "enemy_chitin_scuttler",
+        "count": 1,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "doctrine_temporal_backlash_shift",
+    "name": "Temporal Backlash",
+    "description": "Whenever the polarity shifts, apply 4 Stasis to the lowest-health enemy.",
+    "eventKind": "PolarityShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 4
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_static_surge_cast",
+    "name": "Static Surge",
+    "description": "Whenever an ally casts an ability, apply 1 Overload to every enemy.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Overload",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_barbed_aegis_shield",
+    "name": "Barbed Aegis",
+    "description": "Whenever an ally gains Shield, the lowest-health enemy takes 4 Flux damage.",
+    "eventKind": "ShieldGained",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_last_stand_fall",
+    "name": "Last Stand",
+    "description": "When an ally falls, the bearer gains 8 Shield and +1 Attack for the rest of the battle.",
+    "eventKind": "UnitDied",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_spiteful_hull_hit",
+    "name": "Spiteful Hull",
+    "description": "Whenever the bearer takes damage, the lowest-health enemy takes 3 Kinetic damage.",
+    "eventKind": "DamageDealt",
+    "priority": "Doctrine",
+    "ownerOnly": true,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_skirmish_net_move",
+    "name": "Skirmish Net",
+    "description": "Whenever an ally moves to a new hex, apply 1 Stasis to the lowest-health enemy.",
+    "eventKind": "UnitShifted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_blood_in_the_water_wound",
+    "name": "Blood in the Water",
+    "description": "Whenever a commander loses health, every ally gains 0.02 Haste for the rest of the battle.",
+    "eventKind": "CommanderDamaged",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.02
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_cull_the_weak_pulse",
+    "name": "Cull the Weak",
+    "description": "At the start of each Clash Pulse, the lowest-health enemy takes 6 True damage.",
+    "eventKind": "PulseStarted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": false,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "True",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 6,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_venom_lash_attack",
+    "name": "Venom Lash",
+    "description": "Whenever an ally attacks, apply 1 Blight to the lowest-health enemy.",
+    "eventKind": "AttackExecuted",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "lowestHealth",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "doctrine_battle_hymn_cast",
+    "name": "Battle Hymn",
+    "description": "Whenever an ally casts an ability, every ally gains 6 Mana.",
+    "eventKind": "AbilityCast",
+    "priority": "Doctrine",
+    "ownerOnly": false,
+    "alliedOnly": true,
+    "effects": [
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 6
+          }
+        ]
       }
     ]
   }

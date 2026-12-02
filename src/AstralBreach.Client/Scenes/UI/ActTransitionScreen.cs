@@ -1,10 +1,9 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -18,22 +17,22 @@ public sealed partial class ActTransitionScreen : Control
 {
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
-    private string? _currentBackdropKey;
+    private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private bool _uiBuilt;
 
-    private Control? _backdropHost;
+    private SwitchableBackdrop? _backdrop;
     private Label? _eyebrowLabel;
     private Label? _titleLabel;
     private Label? _subtitleLabel;
     private Label? _vaultStatusLabel;
     private HBoxContainer? _relicColumns;
-    private VBoxContainer? _cosmeticTrophyHost;
+    private CosmeticTrophyShowcase? _cosmeticTrophy;
     private HBoxContainer? _readinessStrip;
     private Control? _proceedButtonHost;
 
     public event Action<RelicDefId>? RelicSelected;
     public event Action? ProceedToNextActRequested;
+    /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
     public override void _Ready()
@@ -46,19 +45,29 @@ public sealed partial class ActTransitionScreen : Control
     }
 
     /// <summary>
-    /// Refreshes the transition screen with the latest run snapshot, content catalog, and optional meta profile.
+    /// Refreshes the transition screen with the latest run snapshot, content catalog, and the Hero cosmetics the player
+    /// owns and wears.
     /// </summary>
-    public void Refresh(RunSnapshot snapshot, IContentCatalog catalog, MetaProfile? metaProfile = null)
+    public void Refresh(RunSnapshot snapshot, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(cosmetics);
 
         _snapshot = snapshot;
         _catalog = catalog;
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
+        _cosmetics = cosmetics;
 
         BuildUiIfNeeded();
         ApplySnapshot(snapshot, catalog);
+    }
+
+    /// <summary>Redraws the boss trophy as the commander now wears it.</summary>
+    public void RefreshHeroCosmetics(HeroCosmeticsSnapshot cosmetics)
+    {
+        ArgumentNullException.ThrowIfNull(cosmetics);
+        _cosmetics = cosmetics;
+        _cosmeticTrophy?.RefreshHeroCosmetics(cosmetics);
     }
 
     private void BuildUiIfNeeded()
@@ -72,10 +81,9 @@ public sealed partial class ActTransitionScreen : Control
         SetAnchorsPreset(LayoutPreset.FullRect);
         MouseFilter = MouseFilterEnum.Stop;
 
-        _backdropHost = new Control { MouseFilter = MouseFilterEnum.Ignore };
-        _backdropHost.SetAnchorsPreset(LayoutPreset.FullRect);
-        AddChild(_backdropHost);
-        UpdateBackdrop("bg_act2_forge_spire");
+        _backdrop = new SwitchableBackdrop("bg_act_map", scrimAlpha: 0.46f);
+        AddChild(_backdrop.Host);
+        _backdrop.Show("bg_act2_forge_spire");
 
         var scroll = new ScrollContainer
         {
@@ -170,14 +178,9 @@ public sealed partial class ActTransitionScreen : Control
         _relicColumns.AddThemeConstantOverride("separation", 16);
         vaultSection.AddChild(_relicColumns);
 
-        _cosmeticTrophyHost = new VBoxContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Pass,
-            Visible = false
-        };
-        _cosmeticTrophyHost.AddThemeConstantOverride("separation", 8);
-        rootCol.AddChild(_cosmeticTrophyHost);
+        _cosmeticTrophy = new CosmeticTrophyShowcase { HeaderLabel = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)" };
+        _cosmeticTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic);
+        rootCol.AddChild(_cosmeticTrophy);
 
         // Compact Act Readiness Strip
         var readinessTray = new PanelContainer
@@ -217,16 +220,11 @@ public sealed partial class ActTransitionScreen : Control
 
     private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
-        ActTransitionState transition = snapshot.PendingActTransition ?? new ActTransitionState(
-            CompletedActNumber: snapshot.ActNumber,
-            NextActNumber: Math.Min(snapshot.TotalActs, snapshot.ActNumber + 1),
-            SalvageAwarded: 0,
-            HpRestored: 0,
-            MaxHpBonus: 0,
-            RelicChoices: []);
+        ActTransitionSnapshot transition = snapshot.PhaseState.PendingActTransition ?? throw new InvalidOperationException(
+            $"The act transition screen needs a pending act transition, but the run is in {snapshot.Phase}.");
 
         ActMapScreen.ActThemeInfo nextTheme = ActMapScreen.GetActTheme(transition.NextActNumber);
-        UpdateBackdrop(nextTheme.BackdropKey);
+        _backdrop?.Show(nextTheme.BackdropKey);
 
         if (_eyebrowLabel is not null)
         {
@@ -241,82 +239,49 @@ public sealed partial class ActTransitionScreen : Control
         if (_subtitleLabel is not null)
         {
             _subtitleLabel.Text =
-                $"Act {transition.NextActNumber} of {snapshot.TotalActs} — {nextTheme.Subtitle}. " +
+                $"Act {transition.NextActNumber} of {snapshot.Progress.TotalActs} — {nextTheme.Subtitle}. " +
                 "Systems repaired and tactical manifest synchronized for descent.";
         }
 
         PopulateRelicVault(transition, catalog);
-        PopulateCosmeticTrophy(snapshot, transition, catalog);
+        _cosmeticTrophy?.ShowTrophy(transition.CosmeticReward, snapshot.Commander.Definition.Id, catalog, _cosmetics);
         PopulateReadinessStrip(snapshot, transition);
         RebuildProceedButton();
     }
 
-    private void PopulateCosmeticTrophy(RunSnapshot snapshot, ActTransitionState transition, IContentCatalog catalog)
-    {
-        if (_cosmeticTrophyHost is null)
-        {
-            return;
-        }
-
-        ClearChildren(_cosmeticTrophyHost);
-        if (!transition.CosmeticReward.HasValue ||
-            !catalog.Cosmetics.TryGetValue(transition.CosmeticReward.Value, out HeroCosmeticDefinition? cosmetic))
-        {
-            _cosmeticTrophyHost.Visible = false;
-            return;
-        }
-
-        _cosmeticTrophyHost.Visible = true;
-        _metaProfile = _metaProfile.UnlockCosmetic(cosmetic.Id);
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _metaProfile.GetEquippedCosmetics(snapshot.CommanderId);
-        bool isEquipped = equipped.TryGetValue(cosmetic.Slot, out CosmeticDefId eqId) && eqId == cosmetic.Id;
-
-        _cosmeticTrophyHost.AddChild(AstralUiKit.BuildCosmeticDropShowcase(
-            cosmetic: cosmetic,
-            isEquipped: isEquipped,
-            headerLabel: "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)",
-            onToggleEquip: () =>
-            {
-                CosmeticDefId? nextVal = isEquipped ? null : cosmetic.Id;
-                _metaProfile = _metaProfile.EquipCosmetic(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                EquipCosmeticRequested?.Invoke(snapshot.CommanderId, cosmetic.Slot, nextVal);
-                PopulateCosmeticTrophy(snapshot, transition, catalog);
-            }));
-    }
-
-    private void PopulateReadinessStrip(RunSnapshot snapshot, ActTransitionState transition)
+    private void PopulateReadinessStrip(RunSnapshot snapshot, ActTransitionSnapshot transition)
     {
         if (_readinessStrip is null)
         {
             return;
         }
 
-        ClearChildren(_readinessStrip);
+        NodeChildren.Clear(_readinessStrip);
 
-        string hpDetail = transition.MaxHpBonus > 0
-            ? $"{snapshot.CurrentHp}/{snapshot.MaxHp}  (+{transition.HpRestored} HP, +{transition.MaxHpBonus} MAX)"
-            : $"{snapshot.CurrentHp}/{snapshot.MaxHp}  (+{transition.HpRestored} REPAIRED)";
-        Color hpColor = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f
+        string hpDetail = transition.Awards.MaxHpBonus > 0
+            ? $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  (+{transition.Awards.HpRestored} HP, +{transition.Awards.MaxHpBonus} MAX)"
+            : $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}  (+{transition.Awards.HpRestored} REPAIRED)";
+        Color hpColor = snapshot.Commander.CurrentHp <= snapshot.Commander.MaxHp * 0.35f
             ? AstralPalette.EnemyAccent
             : AstralPalette.HpGreen;
 
         _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("COMMANDER HP", hpDetail, out _, hpColor, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        string salvageText = transition.SalvageAwarded > 0
-            ? $"{snapshot.Salvage}  (+{transition.SalvageAwarded})"
-            : snapshot.Salvage.ToString();
+        string salvageText = transition.Awards.SalvageAwarded > 0
+            ? $"{snapshot.Inventory.Salvage}  (+{transition.Awards.SalvageAwarded})"
+            : snapshot.Inventory.Salvage.ToString();
         _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", salvageText, out _, AstralPalette.AccentBrass, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("DECK SIZE", $"{snapshot.Deck.Count} CARDS", out _, AstralPalette.TextPrimary, valueFontSize: 13));
+        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("DECK SIZE", $"{snapshot.Inventory.Deck.Count} CARDS", out _, AstralPalette.TextPrimary, valueFontSize: 13));
         _readinessStrip.AddChild(AstralUiKit.CreateVerticalRule(28f));
 
-        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.BreachDepth);
-        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("BREACH DEPTH", $"D{snapshot.BreachDepth} · {depthMods.Title.ToUpperInvariant()}", out _, AstralPalette.TextSecondary, valueFontSize: 13));
+        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(snapshot.Settings.BreachDepth);
+        _readinessStrip.AddChild(AstralUiKit.CreateTelemetryCell("BREACH DEPTH", $"D{snapshot.Settings.BreachDepth} · {depthMods.Title.ToUpperInvariant()}", out _, AstralPalette.TextSecondary, valueFontSize: 13));
     }
 
-    private void PopulateRelicVault(ActTransitionState transition, IContentCatalog catalog)
+    private void PopulateRelicVault(ActTransitionSnapshot transition, IContentCatalog catalog)
     {
         bool anyClaimed = transition.ClaimedRelicId.HasValue;
 
@@ -337,7 +302,7 @@ public sealed partial class ActTransitionScreen : Control
             return;
         }
 
-        ClearChildren(_relicColumns);
+        NodeChildren.Clear(_relicColumns);
 
         if (transition.RelicChoices.Count == 0)
         {
@@ -392,8 +357,8 @@ public sealed partial class ActTransitionScreen : Control
         bool isDimmed)
     {
         StyleBoxFlat normalStyle = AstralUiKit.MakeTacticalPanel(
-            isThisClaimed ? AstralPalette.SurfaceElevated : AstralPalette.SurfaceBase,
-            isThisClaimed ? AstralPalette.AccentBrass : AstralPalette.Hairline,
+            isThisClaimed ? AstralPalette.SurfaceElevated : new Color(0.059f, 0.068f, 0.088f, 0.86f),
+            isThisClaimed ? AstralPalette.AccentBrass : AstralPalette.HairlineStrong,
             cornerRadius: 3,
             borderWidth: 1,
             shadowSize: isDimmed ? 4 : 14);
@@ -457,13 +422,8 @@ public sealed partial class ActTransitionScreen : Control
         var headerRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         headerRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(headerRow);
-
-        var rarityLbl = new Label
-        {
-            Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), AstralPalette.AccentBrass, 34f));
+        var rarityLbl = new Label { Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);
         headerRow.AddChild(rarityLbl);
 
@@ -524,33 +484,12 @@ public sealed partial class ActTransitionScreen : Control
             return;
         }
 
-        ClearChildren(_proceedButtonHost);
+        NodeChildren.Clear(_proceedButtonHost);
 
         Button proceedBtn = AstralUiKit.CreatePrimaryButton("ADVANCE TO NEXT ACT", minHeight: 48f, fontSize: 15);
         proceedBtn.CustomMinimumSize = new Vector2(340f, 48f);
         proceedBtn.Pressed += () => ProceedToNextActRequested?.Invoke();
         _proceedButtonHost.AddChild(proceedBtn);
-    }
-
-    private void UpdateBackdrop(string requestedKey)
-    {
-        if (_backdropHost is null)
-        {
-            return;
-        }
-
-        string resolvedKey = ArtRegistry.GetBackdrop(requestedKey) is not null
-            ? requestedKey
-            : "bg_act_map";
-
-        if (string.Equals(_currentBackdropKey, resolvedKey, StringComparison.Ordinal))
-        {
-            return;
-        }
-
-        _currentBackdropKey = resolvedKey;
-        ClearChildren(_backdropHost);
-        _backdropHost.AddChild(AstralUiKit.CreateBackdropLayer(resolvedKey, AstralPalette.VoidBg, scrimAlpha: 0.80f));
     }
 
     private static string ToRoman(int number) => number switch
@@ -563,12 +502,12 @@ public sealed partial class ActTransitionScreen : Control
         _ => number.ToString()
     };
 
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
-    }
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses the claim button of the offered relic <paramref name="relicId"/>.</summary>
+    internal void SmokeClaimRelic(RelicDefId relicId) => RelicSelected?.Invoke(relicId);
+
+    /// <summary>Presses the proceed-to-next-act button.</summary>
+    internal void SmokeProceed() => ProceedToNextActRequested?.Invoke();
 }

@@ -1,7 +1,10 @@
+using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
@@ -36,7 +39,7 @@ public sealed class StatusHandlerTests
                 MovementArchetype.Vanguard,
                 TargetingPriority.Nearest,
                 new UnitStats(maxHp, 15, 10, 1.0, armor, 100, 5.0, 0.0, 1.5, 0.0, 1, 10),
-                Reforming: false);
+                Reforming: false, InnateTriggers: []);
 
             var unit = new Unit(new UnitId(id), def, faction);
             _units[unit.Id] = unit;
@@ -105,16 +108,14 @@ public sealed class StatusHandlerTests
 
         public Unit? SummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor) => null;
 
-        public bool AttachAugment(UnitId targetUnitId, AugmentDefId augmentDefId) => false;
-
         public void AddPlayerEnergy(double amount) { }
 
         public void BankPlayerEnergy(int amount) { }
 
         public int DrawPlayerCards(int count) => 0;
 
-        public void BuffUnitStats(UnitId targetId, int bonusAttack = 0, int bonusFlux = 0, int bonusArmor = 0, double bonusHaste = 0.0, int bonusMaxHp = 0) =>
-            GetUnit(targetId)?.ApplyCombatBuff(bonusAttack, bonusFlux, bonusArmor, bonusHaste, bonusMaxHp);
+        public void BuffUnitStats(UnitId targetId, StatModifier modifier) =>
+            GetUnit(targetId)?.ApplyStatModifier(modifier);
 
         public bool PromoteUnit(UnitId unitId)
         {
@@ -138,7 +139,7 @@ public sealed class StatusHandlerTests
 
         public bool TrySpendStars(int amount)
         {
-            if (amount < 0 || Stars < amount)
+            if (amount < 0 || !StarAffordability.Covers(Stars, amount))
             {
                 return false;
             }

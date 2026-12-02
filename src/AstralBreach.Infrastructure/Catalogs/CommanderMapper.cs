@@ -1,0 +1,36 @@
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Infrastructure.Catalogs;
+
+/// <summary>Maps commanders.json to the catalog's commanders.</summary>
+internal static class CommanderMapper
+{
+    private const string Section = nameof(IContentDefinitions.Commanders);
+
+    public static Dictionary<CommanderDefId, CommanderDefinition> Map(ContentLoad load) =>
+        load.Entries<CommanderDto>(Section)
+            .Select(entry => ToDefinition(entry.Entry, entry.Fields))
+            .ToDictionary(commander => commander.Id);
+
+    private static CommanderDefinition ToDefinition(CommanderDto commander, EntryFields fields) => new(
+        Id: new CommanderDefId(commander.Id),
+        UnitDefId: fields.Id(nameof(commander.UnitDefId), commander.UnitDefId, id => new UnitDefId(id)),
+        Name: fields.StatedText(nameof(commander.Name), commander.Name),
+        Title: fields.StatedText(nameof(commander.Title), commander.Title),
+        FactionTag: fields.NonBlankText(nameof(commander.FactionTag), commander.FactionTag),
+        Description: fields.StatedText(nameof(commander.Description), commander.Description),
+        StartingRelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),
+        StarterDeckCardIds: fields.Ids(nameof(commander.StarterDeckCardIds), commander.StarterDeckCardIds, id => new CardDefId(id)));
+
+    private sealed class CommanderDto : ContentEntry
+    {
+        public string? UnitDefId { get; init; }
+        public string? Name { get; init; }
+        public string? Title { get; init; }
+        public string? FactionTag { get; init; }
+        public string? Description { get; init; }
+        public string? StartingRelicId { get; init; }
+        public List<string>? StarterDeckCardIds { get; init; }
+    }
+}

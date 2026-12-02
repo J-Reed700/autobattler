@@ -1,10 +1,10 @@
+using System.Globalization;
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -22,8 +22,12 @@ public sealed partial class TitleScreen : Control
     private readonly Dictionary<CommanderDefId, Color> _commanderFactionColors = [];
 
     private IContentCatalog? _catalog;
+    /// <summary>The content the screen offers, as <see cref="Configure"/> gave it.</summary>
+    private IContentCatalog Catalog => _catalog ?? throw new InvalidOperationException("Configure the title screen with the content catalog before showing it.");
     private bool _hasSavedRun;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private MetaSnapshot? _meta;
+    /// <summary>The player's progress, as <see cref="Configure"/> or <see cref="RefreshMeta"/> last gave it.</summary>
+    private MetaSnapshot Meta => _meta ?? throw new InvalidOperationException("Configure the title screen with the player's progress before showing it.");
     private bool _uiBuilt;
 
     private CommanderDefId _selectedCommanderId = new("vaelis");
@@ -57,22 +61,10 @@ public sealed partial class TitleScreen : Control
 
     public event Action<CommanderDefId, BattleModeKind, ulong, int>? StartRunRequested;
     public event Action? ContinueRunRequested;
+    /// <summary>Asks to dress a commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
-    public override void _Ready()
-    {
-        BuildUiIfNeeded();
-        if (_catalog is not null)
-        {
-            PopulateCommanders(_catalog);
-        }
-        RefreshModeButtons();
-        RefreshBreachDepthUi();
-        RefreshContinueButton();
-        RefreshCodexButton();
-        CloseCodexModal();
-        RefreshCodexModal();
-    }
+    public override void _Ready() => BuildUiIfNeeded();
 
     public override void _UnhandledInput(InputEvent @event)
     {
@@ -93,22 +85,32 @@ public sealed partial class TitleScreen : Control
         }
     }
 
-    public void Configure(IContentCatalog catalog, bool hasSavedRun, MetaProfile? metaProfile = null)
+    /// <summary>Sets the title screen up with the commanders to offer, whether a run can be continued, and the player's progress.</summary>
+    public void Configure(IContentCatalog catalog, bool hasSavedRun, MetaSnapshot meta)
     {
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(meta);
         _catalog = catalog;
         _hasSavedRun = hasSavedRun;
-        _metaProfile = metaProfile ?? MetaProfile.Empty;
+        _meta = meta;
 
         BuildUiIfNeeded();
         PopulateCommanders(catalog);
         RefreshModeButtons();
         RefreshBreachDepthUi();
         RefreshContinueButton();
-        RefreshCodexButton();
-        RefreshWardrobeButton();
         CloseCodexModal();
         CloseWardrobeModal();
+        RefreshMeta(meta);
+    }
+
+    /// <summary>Redraws the codex and wardrobe from the player's progress as it now stands.</summary>
+    public void RefreshMeta(MetaSnapshot meta)
+    {
+        ArgumentNullException.ThrowIfNull(meta);
+        _meta = meta;
+        RefreshCodexButton();
+        RefreshWardrobeButton();
         RefreshCodexModal();
         RefreshWardrobeModal();
     }
@@ -127,7 +129,7 @@ public sealed partial class TitleScreen : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_title_citadel",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.74f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
         var scroll = new ScrollContainer
@@ -423,7 +425,7 @@ public sealed partial class TitleScreen : Control
         _codexBtn.Pressed += OpenCodexModal;
         actionRow.AddChild(_codexBtn);
 
-        _wardrobeBtn = AstralUiKit.CreateGhostButton("WARDROBE (0/24)", minHeight: 46, fontSize: 12);
+        _wardrobeBtn = AstralUiKit.CreateGhostButton("WARDROBE", minHeight: 46, fontSize: 12);
         _wardrobeBtn.CustomMinimumSize = new Vector2(174.0f, 46.0f);
         _wardrobeBtn.Pressed += OpenWardrobeModal;
         actionRow.AddChild(_wardrobeBtn);
@@ -439,7 +441,7 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        ClearChildren(_commandersRow);
+        NodeChildren.Clear(_commandersRow);
         _commanderPanels.Clear();
         _commanderSelectButtons.Clear();
         _commanderFactionColors.Clear();
@@ -527,7 +529,7 @@ public sealed partial class TitleScreen : Control
             {
                 Texture = portrait,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+                StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
                 MouseFilter = MouseFilterEnum.Ignore
             };
             portraitFrame.AddChild(texRect);
@@ -536,7 +538,7 @@ public sealed partial class TitleScreen : Control
         {
             var fallbackLbl = new Label
             {
-                Text = cmd.Name.Length > 0 ? cmd.Name[0].ToString() : "?",
+                Text = NameInitialText.For(cmd.Name),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center,
                 MouseFilter = MouseFilterEnum.Ignore
@@ -605,8 +607,7 @@ public sealed partial class TitleScreen : Control
         AstralUiKit.StyleMonoLabel(baseStatsLbl, fontSize: 10, color: AstralPalette.TextMuted);
         statLineRow.AddChild(baseStatsLbl);
 
-        if (_metaProfile.HighestDepthByCommander.TryGetValue(cmd.Id.Value, out int clearedDepth) &&
-            clearedDepth >= 0)
+        if (Meta.Records.HighestDepthByCommander.TryGetValue(cmd.Id, out int clearedDepth))
         {
             var clearedLbl = new Label
             {
@@ -811,8 +812,8 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        _codexBtn.Text = _metaProfile.TotalRuns > 0
-            ? $"RUN CODEX ({_metaProfile.TotalVictories}W / {_metaProfile.TotalRuns})"
+        _codexBtn.Text = Meta.Records.TotalRuns > 0
+            ? $"RUN CODEX ({Meta.Records.TotalVictories}W / {Meta.Records.TotalRuns})"
             : "RUN CODEX";
     }
 
@@ -1038,19 +1039,20 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        _codexTotalRunsValue.Text = _metaProfile.TotalRuns.ToString();
-        _codexVictoriesValue.Text = _metaProfile.TotalVictories.ToString();
-        int winPct = _metaProfile.TotalRuns > 0
-            ? (int)Math.Round(_metaProfile.TotalVictories * 100.0 / _metaProfile.TotalRuns)
+        MetaSnapshot meta = Meta;
+        _codexTotalRunsValue.Text = meta.Records.TotalRuns.ToString();
+        _codexVictoriesValue.Text = meta.Records.TotalVictories.ToString();
+        int winPct = meta.Records.TotalRuns > 0
+            ? (int)Math.Round(meta.Records.TotalVictories * 100.0 / meta.Records.TotalRuns)
             : 0;
         _codexWinRateValue.Text = $"{winPct}%";
-        _codexBestDepthValue.Text = _metaProfile.HighestBreachDepthCleared < 0
-            ? "NONE"
-            : $"DEPTH {_metaProfile.HighestBreachDepthCleared}";
+        _codexBestDepthValue.Text = meta.Records.HighestBreachDepthCleared is int bestDepth
+            ? $"DEPTH {bestDepth}"
+            : "NONE";
 
-        ClearChildren(_codexRunsList);
+        NodeChildren.Clear(_codexRunsList);
 
-        if (_metaProfile.RecentRuns.Count == 0)
+        if (meta.RecentRuns.Count == 0)
         {
             var emptyPanel = new PanelContainer
             {
@@ -1077,17 +1079,15 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        int count = Math.Min(MetaProfile.MaxRecentRuns, _metaProfile.RecentRuns.Count);
-        for (int i = 0; i < count; i++)
+        foreach (RunHistorySnapshot run in meta.RecentRuns)
         {
-            RunHistoryEntry entry = _metaProfile.RecentRuns[i];
-            _codexRunsList.AddChild(BuildCodexRunRow(entry));
+            _codexRunsList.AddChild(BuildCodexRunRow(run, meta.TotalActs));
         }
     }
 
-    private static PanelContainer BuildCodexRunRow(RunHistoryEntry entry)
+    private static PanelContainer BuildCodexRunRow(RunHistorySnapshot entry, int totalActs)
     {
-        Color outcomeColor = entry.Victory ? AstralPalette.HpGreen : AstralPalette.EnemyAccent;
+        Color outcomeColor = entry.Outcome.Victory ? AstralPalette.HpGreen : AstralPalette.EnemyAccent;
         var rowPanel = new PanelContainer
         {
             SizeFlagsHorizontal = SizeFlags.ExpandFill
@@ -1116,7 +1116,7 @@ public sealed partial class TitleScreen : Control
 
         var outcomeLbl = new Label
         {
-            Text = entry.Victory ? "VICTORY" : "DEFEAT",
+            Text = entry.Outcome.Victory ? "VICTORY" : "DEFEAT",
             CustomMinimumSize = new Vector2(68.0f, 0.0f),
             VerticalAlignment = VerticalAlignment.Center
         };
@@ -1134,7 +1134,7 @@ public sealed partial class TitleScreen : Control
 
         var depthLbl = new Label
         {
-            Text = $"DEPTH {entry.BreachDepth}",
+            Text = $"DEPTH {entry.Settings.BreachDepth}",
             CustomMinimumSize = new Vector2(72.0f, 0.0f),
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1144,7 +1144,7 @@ public sealed partial class TitleScreen : Control
 
         var actLbl = new Label
         {
-            Text = $"ACT {entry.ActReached}/3",
+            Text = $"ACT {entry.Outcome.ActReached}/{totalActs}",
             CustomMinimumSize = new Vector2(64.0f, 0.0f),
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1154,7 +1154,7 @@ public sealed partial class TitleScreen : Control
 
         var modeLbl = new Label
         {
-            Text = entry.Mode == BattleModeKind.TacticalClash ? "TACTICAL" : "BLITZ",
+            Text = entry.Settings.Mode == BattleModeKind.TacticalClash ? "TACTICAL" : "BLITZ",
             CustomMinimumSize = new Vector2(72.0f, 0.0f),
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1164,7 +1164,7 @@ public sealed partial class TitleScreen : Control
 
         var winsLbl = new Label
         {
-            Text = $"{entry.BattlesWon}W ({entry.ElitesDefeated}E)",
+            Text = $"{entry.Outcome.BattlesWon}W ({entry.Outcome.ElitesDefeated}E)",
             CustomMinimumSize = new Vector2(80.0f, 0.0f),
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1174,7 +1174,7 @@ public sealed partial class TitleScreen : Control
 
         var seedLbl = new Label
         {
-            Text = $"SEED {entry.Seed}",
+            Text = $"SEED {entry.Settings.Seed}",
             CustomMinimumSize = new Vector2(130.0f, 0.0f),
             HorizontalAlignment = HorizontalAlignment.Right,
             VerticalAlignment = VerticalAlignment.Center
@@ -1233,9 +1233,7 @@ public sealed partial class TitleScreen : Control
             return;
         }
 
-        int unlocked = _metaProfile.SafeUnlockedCosmeticIds.Count;
-        int total = _catalog?.Cosmetics.Count ?? 24;
-        _wardrobeBtn.Text = $"WARDROBE ({unlocked}/{total})";
+        _wardrobeBtn.Text = $"WARDROBE ({Meta.Cosmetics.UnlockedIds.Count}/{Catalog.Cosmetics.Count})";
     }
 
     private void OpenWardrobeModal()
@@ -1377,28 +1375,28 @@ public sealed partial class TitleScreen : Control
 
     private void RefreshWardrobeModal()
     {
-        if (_wardrobeList is null || _catalog is null)
+        if (_wardrobeList is null)
         {
             return;
         }
 
-        ClearChildren(_wardrobeList);
-        string cmdName = _catalog.Commanders.TryGetValue(_selectedCommanderId, out CommanderDefinition? cmd)
+        NodeChildren.Clear(_wardrobeList);
+        string cmdName = Catalog.Commanders.TryGetValue(_selectedCommanderId, out CommanderDefinition? cmd)
             ? cmd.Name
             : _selectedCommanderId.Value;
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _metaProfile.GetEquippedCosmetics(_selectedCommanderId);
+        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = Meta.Cosmetics.EquippedFor(_selectedCommanderId);
 
         if (_wardrobeSubtitleLabel is not null)
         {
             _wardrobeSubtitleLabel.Text =
-                $"Customizing {cmdName} — {equipped.Count}/4 slots equipped, {_metaProfile.SafeUnlockedCosmeticIds.Count}/{_catalog.Cosmetics.Count} trophies unlocked (Elite & Boss bonus drops).";
+                $"Customizing {cmdName} — {equipped.Count}/4 slots equipped, {Meta.Cosmetics.UnlockedIds.Count}/{Catalog.Cosmetics.Count} trophies unlocked (Elite & Boss bonus drops).";
         }
 
         foreach (CosmeticSlot slot in Enum.GetValues<CosmeticSlot>())
         {
-            List<HeroCosmeticDefinition> items = _catalog.Cosmetics.Values
+            List<HeroCosmeticDefinition> items = Catalog.Cosmetics.Values
                 .Where(c => c.Slot == slot)
-                .OrderBy(c => _metaProfile.IsCosmeticUnlocked(c.Id) ? 0 : 1)
+                .OrderBy(c => Meta.Cosmetics.IsUnlocked(c.Id) ? 0 : 1)
                 .ThenByDescending(c => c.Rarity)
                 .ThenBy(c => c.Name, StringComparer.Ordinal)
                 .ToList();
@@ -1416,7 +1414,7 @@ public sealed partial class TitleScreen : Control
 
             foreach (HeroCosmeticDefinition cos in items)
             {
-                bool unlocked = _metaProfile.IsCosmeticUnlocked(cos.Id);
+                bool unlocked = Meta.Cosmetics.IsUnlocked(cos.Id);
                 bool isEq = unlocked && eqId == cos.Id;
                 Color primary = AstralUiKit.ParseHexSafe(cos.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
 
@@ -1470,25 +1468,32 @@ public sealed partial class TitleScreen : Control
                     b.SizeFlagsVertical = SizeFlags.ShrinkCenter;
                     CosmeticDefId cid = cos.Id;
                     CosmeticSlot cslot = cos.Slot;
-                    b.Pressed += () =>
-                    {
-                        CosmeticDefId? nextVal = isEq ? null : cid;
-                        _metaProfile = _metaProfile.EquipCosmetic(_selectedCommanderId, cslot, nextVal);
-                        EquipCosmeticRequested?.Invoke(_selectedCommanderId, cslot, nextVal);
-                        RefreshWardrobeModal();
-                    };
+                    b.Pressed += () => EquipCosmeticRequested?.Invoke(_selectedCommanderId, cslot, isEq ? null : cid);
                     r.AddChild(b);
                 }
             }
         }
     }
 
-    private static void ClearChildren(Node container)
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Types <paramref name="seed"/> into the seed field and presses EMBARK with the current selections.</summary>
+    internal void SmokeEmbark(ulong seed)
     {
-        foreach (Node child in container.GetChildren())
+        LineEdit seedEdit = _seedEdit ?? throw new InvalidOperationException("Title UI has not been built yet.");
+        seedEdit.Text = seed.ToString(CultureInfo.InvariantCulture);
+        OnEmbarkPressed();
+    }
+
+    /// <summary>Presses CONTINUE SAVED RUN; throws when that button is hidden because no save exists.</summary>
+    internal void SmokeContinue()
+    {
+        if (!_hasSavedRun)
         {
-            container.RemoveChild(child);
-            child.QueueFree();
+            throw new InvalidOperationException("CONTINUE SAVED RUN is unavailable: the title reports no saved run.");
         }
+
+        ContinueRunRequested?.Invoke();
     }
 }

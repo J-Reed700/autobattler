@@ -1,0 +1,115 @@
+# Content problems
+
+Every entry of every content file is checked when content loads. A defect comes back as a **content problem**
+naming the file, the entry and the field, such as `commanders.json: Commanders[vaelis].StartingRelicId`, and
+startup stops with the full list. The effect lists (`activeAbility.effects`, `orderEffects`, an augment's
+`effects`) have their own problems, described in [CONTENT-EFFECTS.md](CONTENT-EFFECTS.md); this page covers
+everything else in an entry.
+
+## Problems in an entry
+
+| Problem | When | Value reported |
+|---|---|---|
+| `UnknownField` | A key an entry, or an object it holds (an ability, `baseStats`, a spawn, a choice, a relic's `modifiers`), does not have. | the key, as spelled |
+| `MissingField` | A key the entry or object must state (see [What an entry must state](#what-an-entry-must-state)) is left out or `null`, or a text that must show or name something is blank. A `null` in a list of objects, such as a spawn or a choice, is missing at its index. | (empty) |
+| `MissingReference` | A reference the entry needs is left out, `null` or blank: a commander's `unitDefId` and `startingRelicId`, a spawn's `unitDefId`, a starter deck card, an innate trigger. A Unit or Banner card has no unit, or an Augment card no augment. Any other reference (`deployUnitDefId`, `augmentDefId`, a relic's `triggerId`, `tier2UnlockTriggerId`, `grantedAugmentId`) is blank: it is `null` for none. | (empty) |
+| `DanglingReference` | A reference names no definition of its kind. | the ID |
+| `TooFewEntries` | A starter deck under the least run deck (4 cards), an event with no choices, an encounter with no spawns, or a doctrine with no triggers. | the count and the minimum |
+| `ValueOutOfRange` | An encounter's `actNumber` outside the acts a run is played in (1–3), a spawn's `spawnPulse` below 1, or a unit's `critMultiplier` not above 0. | the number, as stated |
+| `RelicWithoutEffect` | A relic with neither a `triggerId` nor `modifiers`, which does nothing. | (empty) |
+| `SpawnOffBoard` | A spawn outside the battle's board: `col` 0–6, `row` 0–5. | the column and row, e.g. `7, 2` |
+| `NegativeCost` | A card's `energyCost` or `starCost` below 0. | the cost |
+| `NotADoctrineTrigger` | A doctrine's `triggerIds` names a trigger whose `priority` is not `Doctrine`. | the trigger's ID |
+| `DoctrineTriggerOffered` | A card's `augmentDefId`, a unit's `innateTriggerIds` or `tier2UnlockTriggerId`, an item's or enchantment's `grantedAugmentId` or a relic's `triggerId` names a doctrine trigger, which only an encounter's bearer may carry. | the trigger's ID |
+| `MissingDoctrineBearer` | An encounter names a `doctrineId` but marks no spawn `isDoctrineBearer`. | the doctrine's ID |
+| `DuplicateDoctrineBearer` | An encounter marks a second spawn `isDoctrineBearer`; it lies at that spawn. | the first bearer's spawn, e.g. `Spawns[2]` |
+| `BearerWithoutDoctrine` | An encounter with no `doctrineId` marks a spawn `isDoctrineBearer`; it lies at that spawn. | (empty) |
+| `MissingSwarmSummon` | `units.json` has no entry for the unit a side's Swarm synergy leaves where one of the side's units falls: `bone_drone` for the player, `enemy_swarm_mite` for the enemy. It lies at the entry the file lacks, as in `units.json: Units[bone_drone]`. | the side, `Player` or `Enemy` |
+| `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana` or `grantMana` |
+
+A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
+starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
+object an entry holds lies under it, as in `Encounters[enc_01_skirmish].Spawns[0].SpawnPulse`. A problem about the
+entry as a whole, such as `RelicWithoutEffect`, lies at the entry, and `SpawnOffBoard` at the spawn.
+
+A misspelled key, or one in the wrong case, is an `UnknownField`, and the key it was meant to be is then left out:
+a second problem when that key must be stated. A card whose `name` is spelled `nmae` gives
+`UnknownField at cards.json: Cards[card_x].Nmae` and `MissingField at cards.json: Cards[card_x].Name`.
+
+## What an entry must state
+
+Each of these keys is a `MissingField` when left out or `null`, unless noted:
+
+- **a unit:** `name`, `unitClass`, `movementArchetype`, `targetingPriority`, `reforming`, `baseStats` and each of
+  its twelve stats, `activeAbility` (`null` for a unit without one) and `innateTriggerIds` (`[]` for none);
+- **an ability:** `id`, which may not be blank either, `name` and `description`;
+- **a card:** `name`, `description`, `cardType`, `energyCost`, `targetRule`, `rarity`, `deployUnitDefId` and
+  `augmentDefId` (`null` for none), and `factionTag`;
+- **an augment:** `name`, `description`, `eventKind` (`""` for an augment that only grants stats) and `priority`;
+- **a relic:** `name`, `description`, `rarity` and `factionTag`;
+- **an encounter:** `name`, `isBossEncounter`, `tier`, `actNumber` and `spawns`, and each spawn's `col`, `row` and
+  `spawnPulse`; its `unitDefId` left out is a `MissingReference`;
+- **a commander:** `name`, `title`, `description`, `factionTag` and `starterDeckCardIds`; its `unitDefId` and
+  `startingRelicId` left out are `MissingReference`s;
+- **an event:** `title`, `description` and `choices`, and each choice's `label` and `resultText`;
+- **an enchantment:** `name` and `description`;
+- **an item:** `name`, `description` and `rarity`;
+- **a doctrine:** `name`, `description` and `triggerIds`, each a trigger in `augments.json` with `priority`
+  `Doctrine`;
+- **a cosmetic:** `name`, `description`, `slot`, `rarity`, `visualStyleKey`, `primaryColorHex`,
+  `secondaryColorHex` and `sourceHint`.
+
+A `factionTag` (`"neutral"` for a card, relic or commander that belongs to no faction), an ability's `id` and a
+cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
+[CONTENT-EFFECTS.md](CONTENT-EFFECTS.md) says.
+
+## What may be left out
+
+Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `commandPhaseEnergyBonus`,
+`tier2UnlockTriggerId`, `tier2BonusSummary` and `tier3BonusSummary`; a card's `isXCost`, `exhaustsOnPlay`,
+`starCost` and `starsGranted`; an augment's `ownerOnly`, `alliedOnly`, `slotCategory` and bonuses; a relic's
+`triggerId` and `modifiers`, and each modifier; an encounter's `doctrineId` and a spawn's `isDoctrineBearer`; an
+enchantment's and an item's bonuses and `grantedAugmentId`; a choice's changes and grants. A `slotCategory` left
+out is `"Augment"`; a reference, a bonus summary, `traits` and `modifiers` left out are none; every other number is
+0 and every other flag `false`.
+
+A key that may be left out is still checked when it is stated: a `slotCategory` or bonus summary stated blank shows
+nothing, so it is a `MissingField`, and a blank reference is a `MissingReference`. A unit's `traits` stated as
+`[]` count as none, as when left out.
+
+## One defect, one problem
+
+Each rule has one place:
+
+- **The load** reports what only the file shows: a key the entry does not have; a key, list, text or reference
+  left out, `null` or blank; a reference the definition holds as the definition itself rather than its ID (a
+  unit's innate triggers, a relic's trigger), which it leaves out so that nothing runs on it; and a relic that
+  names neither a trigger nor modifiers, since only the file tells a relic without a trigger from one whose
+  trigger was reported and left out.
+- **Validation** checks what the loaded catalog shows: the references held as IDs, a spawn on the board, the
+  least size of a starter deck, an event's choices and an encounter's spawns, the ranges of numbers, costs and
+  event kinds.
+
+A check never reports at or under a field the load found missing, blank or unreadable, since it would only see
+that defect again, through the stand-in the load put in its place: a blank `startingRelicId` is one
+`MissingReference`, not also a `DanglingReference`; a commander without `starterDeckCardIds` is one
+`MissingField`, not also `TooFewEntries`; an encounter without `actNumber`, a unit without `baseStats` and a `null`
+spawn are each one `MissingField`, not also a `ValueOutOfRange` or a `DanglingReference` for what they lack. Any
+other problem at the same field is still reported, such as an `UnknownField` for a stray key in the wrong case.
+
+## What stops the load
+
+These stop the load at once, with an error naming the file, and for a defect inside it the JSON path, such as
+`cards.json at $[5]` for the sixth card, and the line where the reader knows it:
+
+- a content file missing, or not a JSON array of entries;
+- an entry's `id` left out, `null`, blank or given to two entries of one file. An entry without its own ID cannot
+  be placed in the catalog, and a repeated one would replace the entry before it. The error for a repeated ID
+  names both entries;
+- a key repeated on an entry outside its effect lists. The serializer can only refuse a repeat or keep its last
+  value, so reporting it as a problem would take a second, raw read of every file, one that knew which keys hold
+  the effect lists whose repeats the effect reader reports itself;
+- a value the reader cannot take for its key at all: one of the wrong JSON type, such as `"energyCost": "two"`, a
+  `null` for a number or flag that may be left out, such as `"starCost": null`, or a `null` in `traits`; or a name
+  its enum does not have, such as `"cardType": "Unitt"`. Inside an effect list these are problems instead (see
+  [CONTENT-EFFECTS.md](CONTENT-EFFECTS.md)).

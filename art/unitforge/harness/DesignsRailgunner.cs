@@ -1,0 +1,73 @@
+using System.Numerics;
+using AstralBreach.Art.Units.Profile;
+using PixelForge.Palette;
+using PixelForge.Sdf;
+using PixelForge.Shading;
+
+/// <summary>
+/// Astral Railgunner: a slim, long-limbed gunner in a navy long coat with its tails kicked out behind, white plate over
+/// the shoulders and cobalt knee plates, under a closed white helm whose visor burns cyan, looking straight out. An
+/// open twin-rail cannon half again as long as he is rides at his hip, angled up toward the enemy: its stock at his
+/// side, the rear fist on the pistol grip and the front fist on a fore-grip, its channel burning cyan between brass
+/// coil rings, and a finned capacitor pack rides his back.
+/// </summary>
+public static partial class Designs
+{
+    private static UnitBuild Railgunner(Tier tier)
+    {
+        bool elite = tier >= Tier.Elite;
+        var u = new UnitBuild(Ual, UnitFaction.Aegis)
+            .Standing("Pistol_Aim_Neutral", 0.3f)
+            .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
+            .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.12f, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(0.95f, 1.08f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.22f, 1.06f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
+            .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#3a5a94")))
+            .Style(MaterialSlot.Stone, Hardlight.Style)
+            .Scaled(tier.Size());
+        TokenStance.Square(u, headOn: true);
+        RailAim(u);
+        u.With(new Greathelm { Metal = MaterialSlot.Plate, Trim = MaterialSlot.Armor, Flat = true, Dome = 0.85f,
+            Ridge = false, Tee = false, Visor = 0.03f },
+            new Breastplate { Keel = null, Trim = MaterialSlot.Armor, Plackart = elite ? MaterialSlot.Plate : null },
+            new LongCoat { Char = null, Kick = 26f, Opening = 14f, Girth = 1.2f },
+            new PlatePauldrons { Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2 },
+            new Gauntlets { Trim = MaterialSlot.Gunmetal },
+            new Greaves { Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Armor, Pointed = true },
+            new CapacitorPack { Mount = new Vector3(0f, 1.56f, -0.2f), Fin = MaterialSlot.Gunmetal,
+                Casing = MaterialSlot.Armor, Size = elite ? new Vector3(0.3f, 0.38f, 0.13f) : new Vector3(0.26f, 0.32f,
+                0.12f), Fins = elite ? 3 : 2, Armour = elite ? MaterialSlot.Plate : null },
+            new TwinRailCannon { Hand = "hand.L", Fore = "hand.R", Aim = RailLine, Gap = 0.17f + (0.015f * (int)tier),
+                Length = 1.05f + (0.1f * (int)tier), Rear = 0.24f, Shroud = elite ? MaterialSlot.Armor : null,
+                Coils = 3 + (int)tier });
+        if (tier == Tier.Champion) u.With(RailBanner);
+        return u;
+    }
+
+    /// <summary>
+    /// The champion's war banner: a white field charged with the cobalt hex, on a pole rising well over the helm.
+    /// </summary>
+    private static BackPole RailBanner => new()
+    {
+        Mount = new Vector3(-0.1f, 1.3f, -0.2f), Lean = new Vector3(-0.12f, 1f, 0f), Length = 0.98f,
+        Banner = new PoleBanner { Width = 0.24f, Height = 0.4f, Cloth = MaterialSlot.Plate,
+            Charge = MaterialSlot.Armor },
+    };
+
+    private static Vector3 RailLine => new(-1f, 0.3f, 0f);
+
+    /// <summary>
+    /// The stance: the collarbones squared, the rear fist at the hip on the pistol grip, the front arm reaching out
+    /// along the barrel to the fore-grip.
+    /// </summary>
+    private static void RailAim(UnitBuild u)
+    {
+        Posing.Mirror(u, ".R", "spine.003", "shoulder");
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.3f, -0.95f, 0.1f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.2f, -0.75f, 0.7f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.45f, -0.85f, 0.25f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.6f, -0.3f, 0.75f));
+    }
+}

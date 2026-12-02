@@ -1,0 +1,72 @@
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.Board.Effects.Cues;
+using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
+using Godot;
+using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
+
+namespace AstralBreach.Client.Scenes.Board.Effects.Handlers;
+
+/// <summary>
+/// An ability cast: the caster rises in a mana ring and flash, then cleaves an adjacent target or fires at a distant
+/// one. Bosses cast in their own color and shake the camera.
+/// </summary>
+internal sealed class AbilityCastEffect : BoardEventEffect<AbilityCastEvent>
+{
+    public override void Show(AbilityCastEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
+    {
+        if (!batch.Units.TryGetStandee(ev.CasterId, out BoardUnit caster))
+        {
+            return;
+        }
+
+        cues.Add(new AbilityCastCue(ev.CasterId));
+        WeaponVfxProfile profile = WeaponVfxProfiles.For(caster.Snapshot);
+        Color color = caster.IsBoss
+            ? AstralPalette.BossAccent
+            : (profile.IsBio ? profile.PrimaryColor : AstralPalette.FluxViolet);
+        ShowWindUp(caster, profile, color, cues);
+
+        if (ev.PrimaryTargetId.HasValue && batch.Units.TryLocate(ev.PrimaryTargetId.Value, out UnitLocation target))
+        {
+            ShowRelease(caster, target, profile, color, cues);
+        }
+    }
+
+    private static void ShowWindUp(BoardUnit caster, WeaponVfxProfile profile, Color color, ICollection<IBoardCue> cues)
+    {
+        cues.Add(new RingCue(Above(caster.Position, 0.10f), AstralPalette.ManaBlue, 0.50f, 1.55f, 0.42f));
+        cues.Add(new FlashCue(Above(caster.Position, 0.85f), color, 3.6f, 0.28f));
+        cues.Add(new ImpactBurstCue(Above(caster.Position, 0.88f), color, profile.ImpactBurstStyle, caster.IsBoss ? 1.85f : 1.45f, 0.28f));
+
+        if (caster.IsBoss)
+        {
+            cues.Add(new CameraShakeCue(0.65f));
+            cues.Add(new HitstopCue(0.065f));
+        }
+    }
+
+    private static void ShowRelease(BoardUnit caster, UnitLocation target, WeaponVfxProfile profile, Color color, ICollection<IBoardCue> cues)
+    {
+        HexCoord fromHex = caster.Snapshot.Position;
+        if (fromHex.DistanceTo(target.Hex) <= 1)
+        {
+            Color cleave = caster.IsBoss ? AstralPalette.BossAccent : AstralPalette.Gold.Lerp(AstralPalette.FluxViolet, 0.45f);
+            cues.Add(new SlashArcCue(caster.Position, target.Position, cleave, IsCritical: true));
+            return;
+        }
+
+        Vector3 from = Above(caster.Position, 0.85f);
+        Vector3 to = Above(target.Position, 0.78f);
+        if (profile.UsesDirectionalBolt)
+        {
+            cues.Add(new BoltCue(from, to, color, 0.14f, 1.65f, 0.56f));
+        }
+        else
+        {
+            cues.Add(new BeamCue(from, to, color, caster.IsBoss ? 0.62f : 0.48f, 0.24f));
+        }
+
+        cues.Add(new ImpactBurstCue(to, color, profile.ImpactBurstStyle, caster.IsBoss ? 1.75f : 1.45f, 0.26f));
+    }
+}

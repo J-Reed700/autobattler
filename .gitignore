@@ -13,3 +13,16 @@ export_presets.cfg
 
 # OS
 .DS_Store
+
+# Agent worktrees and golden-master/test scratch output
+.claude/worktrees/
+*.actual.txt
+
+# Godot script UIDs: scenes here reference scripts by path and screens are built in code,
+# so the generated *.uid files carry no references worth versioning.
+*.uid
+
+# Unit forge (art/unitforge): scratch renders, the frozen game assemblies freeze.sh makes, Python caches
+art/unitforge/renders/
+art/unitforge/lib/
+__pycache__/

@@ -81,6 +81,7 @@
     "id": "enc_03_obsidian_warden",
     "name": "Sanctum of the Obsidian Warden",
     "actNumber": 1,
+    "doctrineId": "doctrine_static_surge",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -88,7 +89,8 @@
         "unitDefId": "obsidian_warden",
         "col": 5,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "breach_trooper",
@@ -237,6 +239,7 @@
     "id": "enc_elite_iron_phalanx",
     "name": "Iron Phalanx",
     "actNumber": 1,
+    "doctrineId": "doctrine_shield_wall",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -256,7 +259,8 @@
         "unitDefId": "void_inquisitor",
         "col": 6,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "void_assassin",
@@ -282,6 +286,7 @@
     "id": "enc_elite_rift_stalkers",
     "name": "Rift Stalker Hunt",
     "actNumber": 1,
+    "doctrineId": "doctrine_vengeance_protocol",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -295,7 +300,8 @@
         "unitDefId": "void_assassin",
         "col": 5,
         "row": 5,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "rift_hound",
@@ -501,6 +507,7 @@
     "id": "enc_act2_elite_crucible_guard",
     "name": "Crucible Guard",
     "actNumber": 2,
+    "doctrineId": "doctrine_last_stand",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -508,7 +515,8 @@
         "unitDefId": "slag_juggernaut",
         "col": 4,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "slag_juggernaut",
@@ -538,7 +546,7 @@
         "unitDefId": "aegis_corruptor",
         "col": 5,
         "row": 3,
-        "spawnPulse": 3
+        "spawnPulse": 2
       }
     ]
   },
@@ -546,6 +554,7 @@
     "id": "enc_act2_elite_storm_conclave",
     "name": "Storm Conclave",
     "actNumber": 2,
+    "doctrineId": "doctrine_feedback_loop",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -559,7 +568,8 @@
         "unitDefId": "arc_conductor",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "arc_conductor",
@@ -597,6 +607,7 @@
     "id": "enc_act2_boss_forge_colossus",
     "name": "Crucible of the Forge Colossus",
     "actNumber": 2,
+    "doctrineId": "doctrine_last_stand",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -604,7 +615,8 @@
         "unitDefId": "forge_colossus",
         "col": 5,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "slag_juggernaut",
@@ -804,6 +816,7 @@
     "id": "enc_act3_elite_eclipse_order",
     "name": "Order of the Eclipse",
     "actNumber": 3,
+    "doctrineId": "doctrine_umbral_mark",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -817,7 +830,8 @@
         "unitDefId": "horizon_wraith",
         "col": 5,
         "row": 0,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "horizon_wraith",
@@ -855,6 +869,7 @@
     "id": "enc_act3_elite_abyssal_phalanx",
     "name": "Abyssal Phalanx",
     "actNumber": 3,
+    "doctrineId": "doctrine_martyrs_wake",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -874,7 +889,8 @@
         "unitDefId": "aegis_corruptor",
         "col": 4,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "arc_conductor",
@@ -912,6 +928,7 @@
     "id": "enc_boss_singularity_core",
     "name": "Heart of the Singularity",
     "actNumber": 3,
+    "doctrineId": "doctrine_temporal_backlash",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -919,7 +936,8 @@
         "unitDefId": "singularity_core",
         "col": 6,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "aegis_corruptor",
@@ -937,19 +955,25 @@
         "unitDefId": "void_assassin",
         "col": 5,
         "row": 4,
-        "spawnPulse": 2
+        "spawnPulse": 1
       },
       {
         "unitDefId": "rift_hound",
         "col": 4,
         "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 3,
         "spawnPulse": 2
       },
       {
-        "unitDefId": "aegis_corruptor",
-        "col": 5,
-        "row": 3,
-        "spawnPulse": 3
+        "unitDefId": "void_inquisitor",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1
       }
     ]
   },
@@ -1035,6 +1059,7 @@
     "id": "enc_elite_void_inquisition",
     "name": "Void Inquisition",
     "actNumber": 1,
+    "doctrineId": "doctrine_field_triage",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1054,7 +1079,8 @@
         "unitDefId": "void_inquisitor",
         "col": 6,
         "row": 4,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "breach_trooper",
@@ -1170,6 +1196,7 @@
     "id": "enc_act2_elite_reactor_wardens",
     "name": "Reactor Core Wardens",
     "actNumber": 2,
+    "doctrineId": "doctrine_blood_in_the_water",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1183,7 +1210,8 @@
         "unitDefId": "aegis_corruptor",
         "col": 4,
         "row": 0,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "aegis_corruptor",
@@ -1207,7 +1235,7 @@
         "unitDefId": "void_assassin",
         "col": 5,
         "row": 5,
-        "spawnPulse": 2
+        "spawnPulse": 1
       },
       {
         "unitDefId": "arc_conductor",
@@ -1264,7 +1292,7 @@
   },
   {
     "id": "enc_act3_obsidian_wall",
-    "name": "Singularity Bulwark",
+    "name": "Obsidian Wall",
     "actNumber": 3,
     "isBossEncounter": false,
     "tier": "Skirmish",
@@ -1311,6 +1339,7 @@
     "id": "enc_act3_elite_singularity_vanguard",
     "name": "Singularity Vanguard",
     "actNumber": 3,
+    "doctrineId": "doctrine_spiteful_hull",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1318,16 +1347,17 @@
         "unitDefId": "slag_juggernaut",
         "col": 4,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "enemy_hardlight_arc_sentinel",
         "col": 5,
         "row": 0,
         "spawnPulse": 1
       },
       {
-        "unitDefId": "horizon_wraith",
+        "unitDefId": "arc_conductor",
         "col": 5,
         "row": 5,
         "spawnPulse": 1
@@ -1336,12 +1366,6 @@
         "unitDefId": "arc_conductor",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
-      },
-      {
-        "unitDefId": "arc_conductor",
-        "col": 6,
-        "row": 4,
         "spawnPulse": 1
       },
       {
@@ -1355,12 +1379,6 @@
         "col": 6,
         "row": 2,
         "spawnPulse": 2
-      },
-      {
-        "unitDefId": "horizon_wraith",
-        "col": 5,
-        "row": 3,
-        "spawnPulse": 3
       }
     ]
   },
@@ -1368,6 +1386,7 @@
     "id": "enc_act1_boss_scrapyard_sovereign",
     "name": "Vault of the Scrapyard Sovereign",
     "actNumber": 1,
+    "doctrineId": "doctrine_spiteful_hull",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -1375,7 +1394,8 @@
         "unitDefId": "boss_scrapyard_sovereign",
         "col": 5,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_scrap_turret",
@@ -1413,6 +1433,7 @@
     "id": "enc_act2_boss_eclipse_archon",
     "name": "Spire of the Twin-Phase Archon",
     "actNumber": 2,
+    "doctrineId": "doctrine_eclipse_liturgy",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -1432,7 +1453,8 @@
         "unitDefId": "arc_conductor",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "void_assassin",
@@ -1464,6 +1486,7 @@
     "id": "enc_act3_boss_apex_leviathan",
     "name": "Cauldron of the Apex Leviathan",
     "actNumber": 3,
+    "doctrineId": "doctrine_blood_tithe",
     "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
@@ -1471,7 +1494,8 @@
         "unitDefId": "boss_apex_leviathan",
         "col": 5,
         "row": 2,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_kinetic_breacher",
@@ -1508,12 +1532,6 @@
         "col": 6,
         "row": 2,
         "spawnPulse": 3
-      },
-      {
-        "unitDefId": "horizon_wraith",
-        "col": 5,
-        "row": 0,
-        "spawnPulse": 3
       }
     ]
   },
@@ -1521,6 +1539,7 @@
     "id": "enc_act1_elite_scrap_turrets",
     "name": "Scrapyard Kill-Box",
     "actNumber": 1,
+    "doctrineId": "doctrine_slow_burn",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1534,7 +1553,8 @@
         "unitDefId": "enemy_scrap_turret",
         "col": 6,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_scrap_turret",
@@ -1566,6 +1586,7 @@
     "id": "enc_act2_elite_kinetic_breachers",
     "name": "Mach-9 Shock Column",
     "actNumber": 2,
+    "doctrineId": "doctrine_umbral_mark",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1573,7 +1594,8 @@
         "unitDefId": "enemy_kinetic_breacher",
         "col": 4,
         "row": 1,
-        "spawnPulse": 1
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
       },
       {
         "unitDefId": "enemy_kinetic_breacher",
@@ -1611,6 +1633,7 @@
     "id": "enc_act3_elite_starforged_guard",
     "name": "Obsidian High Guard",
     "actNumber": 3,
+    "doctrineId": "doctrine_venom_lash",
     "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
@@ -1642,18 +1665,1887 @@
         "unitDefId": "enemy_kinetic_breacher",
         "col": 5,
         "row": 2,
-        "spawnPulse": 2
+        "spawnPulse": 1
       },
       {
         "unitDefId": "aegis_corruptor",
         "col": 6,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_hive_sprawl",
+    "name": "Hive Sprawl",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_blight_hive_totem",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_salvage_picket",
+    "name": "Salvage Picket",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_blight_gallery",
+    "name": "Blight Gallery",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_aegis_bastion_knight",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_scrapgate_bastion",
+    "name": "Scrapgate Bastion",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_turret",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_shellfall_line",
+    "name": "Shellfall Line",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_mortar",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_phantom_cutthroats",
+    "name": "Phantom Cutthroats",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_knights_watch",
+    "name": "Knight's Watch",
+    "actNumber": 1,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_aegis_bastion_knight",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_mortar",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_elite_brood_nest",
+    "name": "Brood Nest",
+    "actNumber": 1,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_blight_hive_totem",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_blight_hive_totem",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_elite_scrap_garrison",
+    "name": "Scrap Garrison",
+    "actNumber": 1,
+    "doctrineId": "doctrine_martyrs_wake",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_turret",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_starforged_praetorian",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_elite_phantom_court",
+    "name": "Phantom Court",
+    "actNumber": 1,
+    "doctrineId": "doctrine_skirmish_net",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_aegis_bastion_knight",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_rift_phantom",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_elite_siege_park",
+    "name": "Siege Park",
+    "actNumber": 1,
+    "doctrineId": "doctrine_last_stand",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_kinetic_mortar",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_mortar",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_aegis_bastion_knight",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_aegis_bastion_knight",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act1_boss_brood_mother",
+    "name": "Hatchery of the Brood Mother",
+    "actNumber": 1,
+    "doctrineId": "doctrine_brood_call",
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_chitin_brood_queen",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_blight_spitter",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chitin_scuttler",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_blight_hive_totem",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_stasis_cordon",
+    "name": "Stasis Cordon",
+    "actNumber": 2,
+    "doctrineId": "doctrine_spiteful_hull",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_chrono_stasis_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "breach_trooper",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_cinder_swarm",
+    "name": "Cinder Swarm",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_slag_casting_furnace",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 5,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_railgun_gallery",
+    "name": "Railgun Gallery",
+    "actNumber": 2,
+    "doctrineId": "doctrine_blood_tithe",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_eclipse_dawn_oracle",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_tesla_yard",
+    "name": "Tesla Yard",
+    "actNumber": 2,
+    "doctrineId": "doctrine_barbed_aegis",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_forge_tesla_pylon",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_forge_tesla_pylon",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "plasma_marksman",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_dawnlight_choir",
+    "name": "Dawnlight Choir",
+    "actNumber": 2,
+    "doctrineId": "doctrine_field_triage",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_eclipse_dawn_oracle",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_slip_raiders",
+    "name": "Slip Raiders",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chrono_stasis_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_scrap_mender_drone",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_foundry_muster",
+    "name": "Foundry Muster",
+    "actNumber": 2,
+    "doctrineId": "doctrine_slow_burn",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_slag_casting_furnace",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_scrap_golem",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_eclipse_dawn_oracle",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_sentinel_wall",
+    "name": "Sentinel Wall",
+    "actNumber": 2,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_stasis_foundry",
+    "name": "Stasis Foundry",
+    "actNumber": 2,
+    "doctrineId": "doctrine_static_surge",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_chrono_stasis_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_stasis_weaver",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_casting_furnace",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_eclipse_dawn_oracle",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_railgun_battery",
+    "name": "Railgun Battery",
+    "actNumber": 2,
+    "doctrineId": "doctrine_feedback_loop",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_forge_tesla_pylon",
+        "col": 6,
+        "row": 4,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 6,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_eclipse_procession",
+    "name": "Eclipse Procession",
+    "actNumber": 2,
+    "doctrineId": "doctrine_martyrs_wake",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_eclipse_dawn_oracle",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chrono_slip_stalker",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_elite_dreadnought_escort",
+    "name": "Slag Convoy",
+    "actNumber": 2,
+    "doctrineId": "doctrine_shield_wall",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_forge_tesla_pylon",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "enemy_slag_casting_furnace",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act2_boss_kinetic_dreadnought",
+    "name": "Siege of the Kinetic Dreadnought",
+    "actNumber": 2,
+    "doctrineId": "doctrine_slow_burn",
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_kinetic_dreadnought",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_kinetic_railgun_sniper",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_forge_tesla_pylon",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_hardlight_arc_sentinel",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_kinetic_breacher",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_slag_cinder_drone",
+        "col": 4,
         "row": 3,
         "spawnPulse": 2
       },
       {
         "unitDefId": "slag_juggernaut",
         "col": 4,
+        "row": 1,
+        "spawnPulse": 3
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_gravity_well",
+    "name": "Gravity Well",
+    "actNumber": 3,
+    "doctrineId": "doctrine_blood_in_the_water",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "col": 6,
         "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_wisp_storm",
+    "name": "Wisp Storm",
+    "actNumber": 3,
+    "doctrineId": "doctrine_static_surge",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_blight_harvest",
+    "name": "Blight Harvest",
+    "actNumber": 3,
+    "doctrineId": "doctrine_shield_wall",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_temporal_mend",
+    "name": "Temporal Mend",
+    "actNumber": 3,
+    "doctrineId": "doctrine_slow_burn",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_assassin",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_moonlit_bulwark",
+    "name": "Moonlit Bulwark",
+    "actNumber": 3,
+    "doctrineId": "doctrine_last_stand",
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_ravager_pack",
+    "name": "Ravager Pack",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "rift_hound",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 0,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_rift_weaver_gate",
+    "name": "Rift Weaver Gate",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_reapers_rest",
+    "name": "Reaper's Rest",
+    "actNumber": 3,
+    "isBossEncounter": false,
+    "tier": "Skirmish",
+    "spawns": [
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 4,
+        "spawnPulse": 2
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_horizon_court",
+    "name": "Event Horizon Court",
+    "actNumber": 3,
+    "doctrineId": "doctrine_eclipse_liturgy",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "col": 6,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 1
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_plague_reapers",
+    "name": "Plague Reapers",
+    "actNumber": 3,
+    "doctrineId": "doctrine_cull_the_weak",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "aegis_corruptor",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_bulwark_legion",
+    "name": "Bulwark Legion",
+    "actNumber": 3,
+    "doctrineId": "doctrine_barbed_aegis",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "slag_juggernaut",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "arc_conductor",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "void_inquisitor",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_elite_umbral_menagerie",
+    "name": "Umbral Menagerie",
+    "actNumber": 3,
+    "doctrineId": "doctrine_battle_hymn",
+    "isBossEncounter": false,
+    "tier": "Elite",
+    "spawns": [
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_eclipse_penumbra_sentinel",
+        "col": 5,
+        "row": 1,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_horizon_gravity_obelisk",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 3
+      }
+    ]
+  },
+  {
+    "id": "enc_act3_boss_void_harvester",
+    "name": "Throne of the Void Harvester",
+    "actNumber": 3,
+    "doctrineId": "doctrine_skirmish_net",
+    "isBossEncounter": true,
+    "tier": "Boss",
+    "spawns": [
+      {
+        "unitDefId": "boss_void_harvester",
+        "col": 5,
+        "row": 2,
+        "spawnPulse": 1,
+        "isDoctrineBearer": true
+      },
+      {
+        "unitDefId": "enemy_plague_reaper",
+        "col": 5,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_singularity_bulwark",
+        "col": 4,
+        "row": 2,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_horizon_void_wisp",
+        "col": 4,
+        "row": 3,
+        "spawnPulse": 1
+      },
+      {
+        "unitDefId": "enemy_chrono_temporal_acolyte",
+        "col": 6,
+        "row": 2,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_rift_ravager",
+        "col": 4,
+        "row": 1,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "horizon_wraith",
+        "col": 4,
+        "row": 4,
+        "spawnPulse": 2
+      },
+      {
+        "unitDefId": "enemy_horizon_rift_weaver",
+        "col": 5,
+        "row": 1,
         "spawnPulse": 3
       }
     ]

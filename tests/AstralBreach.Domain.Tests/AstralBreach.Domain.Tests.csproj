@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\AstralBreach.Domain\AstralBreach.Domain.csproj" />
+    <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
   </ItemGroup>
 
 </Project>

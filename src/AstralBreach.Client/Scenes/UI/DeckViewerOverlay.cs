@@ -1,11 +1,9 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -37,7 +35,7 @@ public sealed partial class DeckViewerOverlay : Control
 
     private RunSnapshot? _snapshot;
     private IContentCatalog? _catalog;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private ItemDefId? _selectedStashItem;
     private int? _selectedStashIndex;
     private ManifestTab _activeTab = ManifestTab.Deck;
@@ -60,16 +58,10 @@ public sealed partial class DeckViewerOverlay : Control
     public event Action<int, ItemDefId>? UnequipItemFromCardRequested;
     public event Action<ItemDefId>? EquipItemOnCommanderRequested;
     public event Action<ItemDefId>? UnequipItemFromCommanderRequested;
+    /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
-    public override void _Ready()
-    {
-        BuildUiIfNeeded();
-        if (_snapshot is not null && _catalog is not null)
-        {
-            PopulateDeck(_snapshot, _catalog);
-        }
-    }
+    public override void _Ready() => BuildUiIfNeeded();
 
     public override void _UnhandledInput(InputEvent @event)
     {
@@ -86,19 +78,18 @@ public sealed partial class DeckViewerOverlay : Control
     }
 
     /// <summary>
-    /// Refreshes the drawer with the latest run snapshot and content catalog, then displays it.
+    /// Refreshes the drawer with the latest run snapshot, content catalog and the Hero cosmetics the player owns and
+    /// wears, then displays it.
     /// </summary>
-    public void ShowDeck(RunSnapshot snapshot, IContentCatalog catalog, MetaProfile? metaProfile = null)
+    public void ShowDeck(RunSnapshot snapshot, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
+        ArgumentNullException.ThrowIfNull(cosmetics);
 
         _snapshot = snapshot;
         _catalog = catalog;
-        if (metaProfile is not null)
-        {
-            _metaProfile = metaProfile;
-        }
+        _cosmetics = cosmetics;
 
         BuildUiIfNeeded();
         PopulateDeck(snapshot, catalog);
@@ -141,7 +132,7 @@ public sealed partial class DeckViewerOverlay : Control
         modalPanel.AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
-                AstralPalette.SurfaceBase,
+                new Color(0.059f, 0.068f, 0.088f, 0.90f),
                 AstralPalette.HairlineStrong,
                 cornerRadius: 3,
                 borderWidth: 1,
@@ -376,17 +367,17 @@ public sealed partial class DeckViewerOverlay : Control
     {
         ReconcileSelectedStashItem(snapshot);
 
-        int unitCount = snapshot.Deck.Count(c => c.CardType == CardType.Unit);
-        int bannerCount = snapshot.Deck.Count(c => c.CardType == CardType.Banner);
-        int orderCount = snapshot.Deck.Count(c => c.CardType == CardType.Order);
-        int augmentCount = snapshot.Deck.Count(c => c.CardType == CardType.Augment);
-        int stashCount = snapshot.ItemStash?.Count ?? 0;
-        int relicCount = snapshot.Relics.Count;
+        int unitCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Unit);
+        int bannerCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Banner);
+        int orderCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Order);
+        int augmentCount = snapshot.Inventory.Deck.Count(c => c.Definition.CardType == CardType.Augment);
+        int stashCount = snapshot.Inventory.ItemStash.Count;
+        int relicCount = snapshot.Inventory.Relics.Count;
 
         if (_summaryStrip is not null)
         {
-            ClearChildren(_summaryStrip);
-            AddSummaryCell(_summaryStrip, "DECK", snapshot.Deck.Count.ToString(), AstralPalette.TextPrimary);
+            NodeChildren.Clear(_summaryStrip);
+            AddSummaryCell(_summaryStrip, "DECK", snapshot.Inventory.Deck.Count.ToString(), AstralPalette.TextPrimary);
             _summaryStrip.AddChild(AstralUiKit.CreateVerticalRule(24f));
             AddSummaryCell(_summaryStrip, "UNITS", unitCount.ToString(), AstralPalette.TextSecondary);
             AddSummaryCell(_summaryStrip, "BANNERS", bannerCount.ToString(), AstralPalette.TextSecondary);
@@ -404,7 +395,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         if (_deckTabBtn is not null)
         {
-            _deckTabBtn.Text = $"DECK ({snapshot.Deck.Count})";
+            _deckTabBtn.Text = $"DECK ({snapshot.Inventory.Deck.Count})";
             AstralUiKit.ApplySegmentedState(_deckTabBtn, _activeTab == ManifestTab.Deck, AstralPalette.AccentBrass);
         }
 
@@ -422,7 +413,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         if (_wardrobeTabBtn is not null)
         {
-            int unlockedTrophies = _metaProfile.SafeUnlockedCosmeticIds.Count;
+            int unlockedTrophies = _cosmetics.UnlockedIds.Count;
             _wardrobeTabBtn.Text = $"WARDROBE ({unlockedTrophies}/{catalog.Cosmetics.Count})";
             AstralUiKit.ApplySegmentedState(_wardrobeTabBtn, _activeTab == ManifestTab.Wardrobe, AstralPalette.EclipseViolet);
         }
@@ -435,7 +426,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_contentHost);
+        NodeChildren.Clear(_contentHost);
 
         switch (_activeTab)
         {
@@ -466,7 +457,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_filterBar);
+        NodeChildren.Clear(_filterBar);
         bool showFilters = _activeTab == ManifestTab.Deck;
         _filterBar.Visible = showFilters;
         if (!showFilters)
@@ -474,7 +465,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        AddFilterChip("ALL", snapshot.Deck.Count, DeckFilter.All);
+        AddFilterChip("ALL", snapshot.Inventory.Deck.Count, DeckFilter.All);
         AddFilterChip("UNITS", unitCount, DeckFilter.Unit);
         AddFilterChip("BANNERS", bannerCount, DeckFilter.Banner);
         AddFilterChip("ORDERS", orderCount, DeckFilter.Order);
@@ -501,7 +492,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        ClearChildren(_armedItemBarContent);
+        NodeChildren.Clear(_armedItemBarContent);
 
         if (!_selectedStashItem.HasValue)
         {
@@ -555,13 +546,13 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        List<RunCardSnapshot> filtered = snapshot.Deck
+        List<RunCardSnapshot> filtered = snapshot.Inventory.Deck
             .Where(card => _activeFilter switch
             {
-                DeckFilter.Unit => card.CardType == CardType.Unit,
-                DeckFilter.Banner => card.CardType == CardType.Banner,
-                DeckFilter.Order => card.CardType == CardType.Order,
-                DeckFilter.Augment => card.CardType == CardType.Augment,
+                DeckFilter.Unit => card.Definition.CardType == CardType.Unit,
+                DeckFilter.Banner => card.Definition.CardType == CardType.Banner,
+                DeckFilter.Order => card.Definition.CardType == CardType.Order,
+                DeckFilter.Augment => card.Definition.CardType == CardType.Augment,
                 _ => true
             })
             .ToList();
@@ -583,7 +574,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         foreach (RunCardSnapshot card in filtered)
         {
-            grid.AddChild(BuildDeckCardTile(card, catalog));
+            grid.AddChild(BuildDeckCardTile(card, snapshot.Inventory.MaxItemsPerUnit, catalog));
         }
     }
 
@@ -598,7 +589,7 @@ public sealed partial class DeckViewerOverlay : Control
         _contentHost.AddChild(BuildCommanderArmoryPanel(snapshot, catalog));
 
         // Cybernetic Gear Stash Section
-        IReadOnlyList<ItemDefId> stash = snapshot.ItemStash ?? [];
+        IReadOnlyList<ItemDefId> stash = snapshot.Inventory.ItemStash;
 
         var stashHeaderRow = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         stashHeaderRow.AddThemeConstantOverride("separation", 12);
@@ -650,8 +641,8 @@ public sealed partial class DeckViewerOverlay : Control
         }
 
         // Direct Unit / Banner Loadout Table inside Armory Tab
-        List<RunCardSnapshot> equippableCards = snapshot.Deck
-            .Where(c => c.CardType is CardType.Unit or CardType.Banner)
+        List<RunCardSnapshot> equippableCards = snapshot.Inventory.Deck
+            .Where(c => c.Definition.CardType is CardType.Unit or CardType.Banner)
             .ToList();
 
         if (equippableCards.Count > 0)
@@ -674,7 +665,7 @@ public sealed partial class DeckViewerOverlay : Control
 
             foreach (RunCardSnapshot card in equippableCards)
             {
-                targetsGrid.AddChild(BuildArmoryTargetRow(card, catalog));
+                targetsGrid.AddChild(BuildArmoryTargetRow(card, snapshot.Inventory.MaxItemsPerUnit, catalog));
             }
         }
     }
@@ -686,7 +677,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        if (snapshot.Relics.Count == 0)
+        if (snapshot.Inventory.Relics.Count == 0)
         {
             _contentHost.AddChild(BuildEmptyTray("No relics recovered yet during this expedition."));
             return;
@@ -701,7 +692,7 @@ public sealed partial class DeckViewerOverlay : Control
         grid.AddThemeConstantOverride("v_separation", 12);
         _contentHost.AddChild(grid);
 
-        foreach (RelicDefinition relic in snapshot.Relics)
+        foreach (RelicDefinition relic in snapshot.Inventory.Relics)
         {
             grid.AddChild(BuildRelicCard(relic));
         }
@@ -750,9 +741,7 @@ public sealed partial class DeckViewerOverlay : Control
         portraitPad.AddThemeConstantOverride("margin_bottom", 4);
         portraitFrame.AddChild(portraitPad);
 
-        Texture2D? portrait = catalog.Commanders.TryGetValue(snapshot.CommanderId, out CommanderDefinition? cmd)
-            ? ArtRegistry.GetUnitPortrait(cmd.UnitDefId)
-            : null;
+        Texture2D? portrait = ArtRegistry.GetUnitPortrait(snapshot.Commander.Definition.UnitDefId);
 
         if (portrait is not null)
         {
@@ -767,7 +756,7 @@ public sealed partial class DeckViewerOverlay : Control
         {
             var initialLbl = new Label
             {
-                Text = snapshot.CommanderName.Length > 0 ? snapshot.CommanderName[0].ToString() : "?",
+                Text = NameInitialText.For(snapshot.Commander.Definition.Name),
                 HorizontalAlignment = HorizontalAlignment.Center,
                 VerticalAlignment = VerticalAlignment.Center
             };
@@ -783,14 +772,14 @@ public sealed partial class DeckViewerOverlay : Control
         infoCol.AddThemeConstantOverride("separation", 6);
         row.AddChild(infoCol);
 
-        IReadOnlyList<ItemDefId> equipped = snapshot.CommanderEquippedItemIds ?? [];
+        IReadOnlyList<ItemDefId> equipped = snapshot.Commander.EquippedItemIds;
         var hdrRow = new HBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         hdrRow.AddThemeConstantOverride("separation", 10);
         infoCol.AddChild(hdrRow);
 
         var nameLbl = new Label
         {
-            Text = $"{snapshot.CommanderName}  —  {snapshot.CommanderTitle}",
+            Text = $"{snapshot.Commander.Definition.Name}  —  {snapshot.Commander.Definition.Title}",
             SizeFlagsHorizontal = SizeFlags.ExpandFill
         };
         AstralUiKit.StyleDisplayLabel(nameLbl, 16, AstralPalette.TextPrimary, bold: true);
@@ -798,7 +787,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         var slotCountLbl = new Label
         {
-            Text = $"COMMANDER SLOTS  {equipped.Count} / {RunAggregate.MaxItemsPerUnit}",
+            Text = $"COMMANDER SLOTS  {equipped.Count} / {snapshot.Inventory.MaxItemsPerUnit}",
             SizeFlagsVertical = SizeFlags.ShrinkCenter
         };
         AstralUiKit.StyleMonoLabel(slotCountLbl, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 1);
@@ -817,10 +806,10 @@ public sealed partial class DeckViewerOverlay : Control
                 () => UnequipItemFromCommanderRequested?.Invoke(itemId)));
         }
 
-        if (_selectedStashItem.HasValue && equipped.Count < RunAggregate.MaxItemsPerUnit)
+        if (_selectedStashItem.HasValue && equipped.Count < snapshot.Inventory.MaxItemsPerUnit)
         {
             ItemDefId selectedId = _selectedStashItem.Value;
-            Button equipBtn = CreateEquipConfirmButton("+ EQUIP TO COMMANDER", selectedId, snapshot.CommanderName, catalog);
+            Button equipBtn = CreateEquipConfirmButton("+ EQUIP TO COMMANDER", selectedId, snapshot.Commander.Definition.Name, catalog);
             equipBtn.Pressed += () => EquipItemOnCommanderRequested?.Invoke(selectedId);
             slotsFlow.AddChild(equipBtn);
         }
@@ -840,9 +829,9 @@ public sealed partial class DeckViewerOverlay : Control
         RunSnapshot snapshot,
         IContentCatalog catalog)
     {
-        ItemDefinition? item = catalog.Items.TryGetValue(itemId, out ItemDefinition? found) ? found : null;
-        string name = item?.Name ?? itemId.Value;
-        ItemRarity rarity = item?.Rarity ?? ItemRarity.Common;
+        ItemDefinition item = catalog.GetItem(itemId);
+        string name = item.Name;
+        ItemRarity rarity = item.Rarity;
         Color rarityColor = AstralUiKit.ForItemRarity(rarity);
         bool isSelected = _selectedStashItem == itemId && _selectedStashIndex == index;
 
@@ -917,12 +906,12 @@ public sealed partial class DeckViewerOverlay : Control
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
         descRich.SetGlossaryText(
-            item?.Description ?? "Cybernetic combat module.",
+            item.Description,
             fontSize: 12,
             baseColor: AstralPalette.TextSecondary);
         col.AddChild(descRich);
 
-        string statSummary = BuildItemStatSummary(item);
+        string statSummary = ItemStatSummaryText.For(item);
         if (!string.IsNullOrEmpty(statSummary))
         {
             var statsLbl = new Label
@@ -957,10 +946,10 @@ public sealed partial class DeckViewerOverlay : Control
         return panel;
     }
 
-    private PanelContainer BuildArmoryTargetRow(RunCardSnapshot card, IContentCatalog catalog)
+    private PanelContainer BuildArmoryTargetRow(RunCardSnapshot card, int maxItemsPerUnit, IContentCatalog catalog)
     {
-        IReadOnlyList<ItemDefId> equipped = card.EquippedItemIds ?? [];
-        bool canEquip = _selectedStashItem.HasValue && equipped.Count < RunAggregate.MaxItemsPerUnit;
+        IReadOnlyList<ItemDefId> equipped = card.EquippedItemIds;
+        bool canEquip = _selectedStashItem.HasValue && equipped.Count < maxItemsPerUnit;
 
         var panel = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         panel.AddThemeStyleboxOverride(
@@ -975,7 +964,7 @@ public sealed partial class DeckViewerOverlay : Control
         var shell = new VBoxContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         shell.AddThemeConstantOverride("separation", 0);
         panel.AddChild(shell);
-        shell.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.ForCardType(card.CardType), 2.0f));
+        shell.AddChild(AstralUiKit.CreateAccentStrip(AstralPalette.ForCardType(card.Definition.CardType), 2.0f));
 
         var margin = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         margin.AddThemeConstantOverride("margin_left", 12);
@@ -992,7 +981,7 @@ public sealed partial class DeckViewerOverlay : Control
         hdrRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(hdrRow);
 
-        string displayName = card.UpgradeLevel > 0 ? $"{card.Name} +{card.UpgradeLevel}" : card.Name;
+        string displayName = CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel);
         var nameLbl = new Label
         {
             Text = displayName,
@@ -1003,7 +992,7 @@ public sealed partial class DeckViewerOverlay : Control
 
         var slotsLbl = new Label
         {
-            Text = $"{card.CardType.ToString().ToUpperInvariant()}  ·  SLOTS {equipped.Count}/{RunAggregate.MaxItemsPerUnit}"
+            Text = $"{card.Definition.CardType.ToString().ToUpperInvariant()}  ·  SLOTS {equipped.Count}/{maxItemsPerUnit}"
         };
         AstralUiKit.StyleMonoLabel(slotsLbl, 10, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         hdrRow.AddChild(slotsLbl);
@@ -1025,7 +1014,7 @@ public sealed partial class DeckViewerOverlay : Control
         if (canEquip)
         {
             ItemDefId selectedId = _selectedStashItem!.Value;
-            Button equipBtn = CreateEquipConfirmButton("+ EQUIP", selectedId, card.Name, catalog);
+            Button equipBtn = CreateEquipConfirmButton("+ EQUIP", selectedId, card.Definition.Name, catalog);
             equipBtn.Pressed += () => EquipItemOnCardRequested?.Invoke(runCardId, selectedId);
             gearFlow.AddChild(equipBtn);
         }
@@ -1039,13 +1028,13 @@ public sealed partial class DeckViewerOverlay : Control
         return panel;
     }
 
-    private PanelContainer BuildDeckCardTile(RunCardSnapshot card, IContentCatalog catalog)
+    private PanelContainer BuildDeckCardTile(RunCardSnapshot card, int maxItemsPerUnit, IContentCatalog catalog)
     {
-        Color typeColor = AstralPalette.ForCardType(card.CardType);
-        Color rarityColor = AstralUiKit.ForCardRarity(card.Rarity);
-        bool isHeroic = card.Rarity == CardRarity.Heroic;
+        Color typeColor = AstralPalette.ForCardType(card.Definition.CardType);
+        Color rarityColor = AstralUiKit.ForCardRarity(card.Definition.Rarity);
+        bool isHeroic = card.Definition.Rarity == CardRarity.Heroic;
         bool isUpgraded = card.UpgradeLevel > 0;
-        bool isEnchanted = card.EnchantmentId.HasValue && !string.IsNullOrEmpty(card.EnchantmentName);
+        bool isEnchanted = card.Enchantment is not null && !string.IsNullOrEmpty(card.Enchantment.Name);
 
         Color topStripColor = isHeroic ? AstralPalette.AccentBrass : typeColor;
 
@@ -1098,10 +1087,7 @@ public sealed partial class DeckViewerOverlay : Control
         topRow.AddThemeConstantOverride("separation", 6);
         col.AddChild(topRow);
 
-        string costText = card.IsXCost
-            ? (isUpgraded ? $"X+{card.UpgradeLevel} EN" : "X EN")
-            : $"{card.EffectiveCost} EN";
-        var costLbl = new Label { Text = costText };
+        var costLbl = new Label { Text = $"{CardCostText.For(card.Cost)} EN" };
         AstralUiKit.StyleMonoLabel(costLbl, 11, AstralPalette.AccentBrass, bold: true);
         topRow.AddChild(costLbl);
 
@@ -1109,15 +1095,15 @@ public sealed partial class DeckViewerOverlay : Control
 
         var typeLbl = new Label
         {
-            Text = card.CardType.ToString().ToUpperInvariant(),
+            Text = card.Definition.CardType.ToString().ToUpperInvariant(),
             SizeFlagsHorizontal = SizeFlags.ExpandFill
         };
         AstralUiKit.StyleMonoLabel(typeLbl, 10, typeColor, bold: true, letterSpacing: 1);
         topRow.AddChild(typeLbl);
 
-        if (card.Rarity != CardRarity.Common)
+        if (card.Definition.Rarity != CardRarity.Common)
         {
-            var rarityLbl = new Label { Text = card.Rarity.ToString().ToUpperInvariant() };
+            var rarityLbl = new Label { Text = card.Definition.Rarity.ToString().ToUpperInvariant() };
             AstralUiKit.StyleMonoLabel(rarityLbl, 9, rarityColor, bold: true, letterSpacing: 1);
             topRow.AddChild(rarityLbl);
         }
@@ -1129,22 +1115,17 @@ public sealed partial class DeckViewerOverlay : Control
             topRow.AddChild(upgLbl);
         }
 
-        // Framed Portrait + Unit Stats Strip for Units / Banners
-        if (catalog.Cards.TryGetValue(card.CardDefId, out CardDefinition? def) && def.DeployUnitDefId.HasValue)
+        // Framed Portrait + Unit Stats Strip for Units / Banners, or bespoke Banner for Orders / Augments
+        AddNonUnitDeckCardBanner(col, card, typeColor);
+        if (card.Definition.DeployUnitDefId is UnitDefId deployUnitId)
         {
-            Texture2D? portrait = ArtRegistry.GetUnitPortrait(def.DeployUnitDefId.Value);
-            catalog.Units.TryGetValue(def.DeployUnitDefId.Value, out UnitDefinition? unitDef);
+            Texture2D? portrait = ArtRegistry.GetUnitPortrait(deployUnitId);
+            catalog.Units.TryGetValue(deployUnitId, out UnitDefinition? unitDef);
 
             if (portrait is not null || unitDef is not null)
             {
-                var unitInset = new PanelContainer
-                {
-                    MouseFilter = MouseFilterEnum.Ignore,
-                    SizeFlagsHorizontal = SizeFlags.ExpandFill
-                };
-                unitInset.AddThemeStyleboxOverride(
-                    "panel",
-                    AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
+                var unitInset = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill };
+                unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
                 col.AddChild(unitInset);
 
                 var unitPad = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
@@ -1202,7 +1183,7 @@ public sealed partial class DeckViewerOverlay : Control
         }
 
         // Card Name
-        string displayName = isUpgraded ? $"{card.Name} +{card.UpgradeLevel}" : card.Name;
+        string displayName = CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel);
         var nameLbl = new Label
         {
             Text = displayName,
@@ -1221,7 +1202,7 @@ public sealed partial class DeckViewerOverlay : Control
             SizeFlagsHorizontal = SizeFlags.ExpandFill,
             SizeFlagsVertical = SizeFlags.ExpandFill
         };
-        descRich.SetGlossaryText(card.Description, 12, AstralPalette.TextSecondary);
+        descRich.SetGlossaryText(card.Definition.Description, 12, AstralPalette.TextSecondary);
         col.AddChild(descRich);
 
         // Enchantment Inset Tray
@@ -1253,29 +1234,29 @@ public sealed partial class DeckViewerOverlay : Control
             enchCol.AddThemeConstantOverride("separation", 2);
             enchMargin.AddChild(enchCol);
 
-            var enchNameLbl = new Label { Text = (card.EnchantmentName ?? string.Empty).ToUpperInvariant() };
+            var enchNameLbl = new Label { Text = (card.Enchantment?.Name ?? string.Empty).ToUpperInvariant() };
             AstralUiKit.StyleMonoLabel(enchNameLbl, 10, AstralPalette.FluxViolet, bold: true, letterSpacing: 1);
             enchCol.AddChild(enchNameLbl);
 
-            if (!string.IsNullOrEmpty(card.EnchantmentDescription))
+            if (!string.IsNullOrEmpty(card.Enchantment?.Description))
             {
                 var enchDescRich = new GlossaryRichText { SizeFlagsHorizontal = SizeFlags.ExpandFill };
-                enchDescRich.SetGlossaryText(card.EnchantmentDescription, 11, AstralPalette.TextPrimary);
+                enchDescRich.SetGlossaryText(card.Enchantment.Description, 11, AstralPalette.TextPrimary);
                 enchCol.AddChild(enchDescRich);
             }
         }
 
         // Gear Slots for Units & Banners
-        if (card.CardType is CardType.Unit or CardType.Banner)
+        if (card.Definition.CardType is CardType.Unit or CardType.Banner)
         {
-            IReadOnlyList<ItemDefId> equipped = card.EquippedItemIds ?? [];
-            bool canEquip = _selectedStashItem.HasValue && equipped.Count < RunAggregate.MaxItemsPerUnit;
+            IReadOnlyList<ItemDefId> equipped = card.EquippedItemIds;
+            bool canEquip = _selectedStashItem.HasValue && equipped.Count < maxItemsPerUnit;
 
             col.AddChild(new HSeparator());
 
             var gearHdr = new Label
             {
-                Text = $"GEAR SLOTS  {equipped.Count}/{RunAggregate.MaxItemsPerUnit}"
+                Text = $"GEAR SLOTS  {equipped.Count}/{maxItemsPerUnit}"
             };
             AstralUiKit.StyleMonoLabel(gearHdr, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
             col.AddChild(gearHdr);
@@ -1299,7 +1280,7 @@ public sealed partial class DeckViewerOverlay : Control
                 if (canEquip)
                 {
                     ItemDefId selectedId = _selectedStashItem!.Value;
-                    Button equipBtn = CreateEquipConfirmButton("+ EQUIP", selectedId, card.Name, catalog);
+                    Button equipBtn = CreateEquipConfirmButton("+ EQUIP", selectedId, card.Definition.Name, catalog);
                     equipBtn.Pressed += () => EquipItemOnCardRequested?.Invoke(runCardId, selectedId);
                     gearFlow.AddChild(equipBtn);
                 }
@@ -1317,7 +1298,7 @@ public sealed partial class DeckViewerOverlay : Control
 
     private static PanelContainer BuildRelicCard(RelicDefinition relic)
     {
-        Color rarityColor = ForRelicRarity(relic.Rarity);
+        Color rarityColor = RelicRarityColor.For(relic.Rarity);
 
         var panel = new PanelContainer
         {
@@ -1359,30 +1340,17 @@ public sealed partial class DeckViewerOverlay : Control
         var topRow = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
         topRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(topRow);
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relic.Name, relic.Description)), rarityColor, 34f));
 
-        var rarityLbl = new Label
-        {
-            Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var rarityLbl = new Label { Text = $"{relic.Rarity.ToString().ToUpperInvariant()} RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, rarityColor, bold: true, letterSpacing: 1);
         topRow.AddChild(rarityLbl);
 
-        var factionLbl = new Label
-        {
-            Text = AstralPalette.FormatFactionLabel(relic.FactionTag),
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var factionLbl = new Label { Text = AstralPalette.FormatFactionLabel(relic.FactionTag), VerticalAlignment = VerticalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(factionLbl, 9, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         topRow.AddChild(factionLbl);
 
-        var nameLbl = new Label
-        {
-            Text = relic.Name,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart,
-            MouseFilter = MouseFilterEnum.Ignore
-        };
+        var nameLbl = new Label { Text = relic.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart, MouseFilter = MouseFilterEnum.Ignore };
         AstralUiKit.StyleDisplayLabel(nameLbl, 15, AstralPalette.TextPrimary, bold: true);
         col.AddChild(nameLbl);
 
@@ -1395,6 +1363,22 @@ public sealed partial class DeckViewerOverlay : Control
         col.AddChild(descRich);
 
         return panel;
+    }
+
+    private static void AddNonUnitDeckCardBanner(VBoxContainer col, RunCardSnapshot card, Color typeColor)
+    {
+        if (card.Definition.DeployUnitDefId.HasValue)
+        {
+            return;
+        }
+
+        Texture2D? art = CardArtResolver.ResolveCardArtwork(
+            card.Definition.CardType,
+            null,
+            null,
+            card.Definition.Name,
+            card.Definition.Description);
+        col.AddChild(CardBannerBuilder.CreateArtBanner(art, typeColor, height: 54f, fadeColor: AstralPalette.SurfaceElevated));
     }
 
     private static PanelContainer BuildEmptyTray(string message)
@@ -1457,34 +1441,6 @@ public sealed partial class DeckViewerOverlay : Control
         strip.AddChild(cell);
     }
 
-    private static string BuildItemStatSummary(ItemDefinition? item)
-    {
-        if (item is null)
-        {
-            return string.Empty;
-        }
-
-        var parts = new List<string>();
-        if (item.BonusMaxHp != 0) parts.Add($"+{item.BonusMaxHp} HP");
-        if (item.BonusAttack != 0) parts.Add($"+{item.BonusAttack} ATK");
-        if (item.BonusFlux != 0) parts.Add($"+{item.BonusFlux} FLX");
-        if (item.BonusArmor != 0) parts.Add($"+{item.BonusArmor} ARM");
-        if (item.StartingShield != 0) parts.Add($"+{item.StartingShield} SHD");
-        if (item.BonusHaste > 0.0) parts.Add($"+{item.BonusHaste:0.##} HST");
-        if (item.BonusCritChance > 0.0) parts.Add($"+{item.BonusCritChance * 100:0}% CRIT");
-        if (item.BonusLeech > 0.0) parts.Add($"+{item.BonusLeech * 100:0}% LCH");
-        return string.Join(" · ", parts);
-    }
-
-    private static Color ForRelicRarity(RelicRarity rarity) => rarity switch
-    {
-        RelicRarity.Starter => AstralPalette.TextDim,
-        RelicRarity.Common => AstralPalette.TextSecondary,
-        RelicRarity.Rare => AstralPalette.PlayerAccent,
-        RelicRarity.Boss => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
-    };
-
     private void ReconcileSelectedStashItem(RunSnapshot snapshot)
     {
         if (!_selectedStashItem.HasValue)
@@ -1493,8 +1449,8 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        IReadOnlyList<ItemDefId>? stash = snapshot.ItemStash;
-        if (stash is null || stash.Count == 0)
+        IReadOnlyList<ItemDefId> stash = snapshot.Inventory.ItemStash;
+        if (stash.Count == 0)
         {
             _selectedStashItem = null;
             _selectedStashIndex = null;
@@ -1531,15 +1487,6 @@ public sealed partial class DeckViewerOverlay : Control
         }
     }
 
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
-    }
-
     private void PopulateWardrobeTab(RunSnapshot snapshot, IContentCatalog catalog)
     {
         if (_contentHost is null)
@@ -1547,7 +1494,7 @@ public sealed partial class DeckViewerOverlay : Control
             return;
         }
 
-        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _metaProfile.GetEquippedCosmetics(snapshot.CommanderId);
+        IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> equipped = _cosmetics.EquippedFor(snapshot.Commander.Definition.Id);
 
         var headerTray = new PanelContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill };
         headerTray.AddThemeStyleboxOverride(
@@ -1570,7 +1517,7 @@ public sealed partial class DeckViewerOverlay : Control
         infoCol.AddThemeConstantOverride("separation", 4);
         hdrRow.AddChild(infoCol);
 
-        var titleLbl = new Label { Text = $"{snapshot.CommanderName.ToUpperInvariant()} — HERO COSMETIC WARDROBE" };
+        var titleLbl = new Label { Text = $"{snapshot.Commander.Definition.Name.ToUpperInvariant()} — HERO COSMETIC WARDROBE" };
         AstralUiKit.StyleDisplayLabel(titleLbl, 16, AstralPalette.TextPrimary, bold: true);
         infoCol.AddChild(titleLbl);
 
@@ -1598,12 +1545,12 @@ public sealed partial class DeckViewerOverlay : Control
         {
             List<HeroCosmeticDefinition> slotItems = catalog.Cosmetics.Values
                 .Where(c => c.Slot == slot)
-                .OrderBy(c => _metaProfile.IsCosmeticUnlocked(c.Id) ? 0 : 1)
+                .OrderBy(c => _cosmetics.IsUnlocked(c.Id) ? 0 : 1)
                 .ThenByDescending(c => c.Rarity)
                 .ThenBy(c => c.Name, StringComparer.Ordinal)
                 .ToList();
 
-            var slotHdr = new Label { Text = $"{slot.ToString().ToUpperInvariant()} SLOT ({slotItems.Count(c => _metaProfile.IsCosmeticUnlocked(c.Id))}/{slotItems.Count} UNLOCKED)" };
+            var slotHdr = new Label { Text = $"{slot.ToString().ToUpperInvariant()} SLOT ({slotItems.Count(c => _cosmetics.IsUnlocked(c.Id))}/{slotItems.Count} UNLOCKED)" };
             AstralUiKit.StyleMonoLabel(slotHdr, 11, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);
             _contentHost.AddChild(slotHdr);
 
@@ -1616,7 +1563,7 @@ public sealed partial class DeckViewerOverlay : Control
 
             foreach (HeroCosmeticDefinition cos in slotItems)
             {
-                bool unlocked = _metaProfile.IsCosmeticUnlocked(cos.Id);
+                bool unlocked = _cosmetics.IsUnlocked(cos.Id);
                 bool isEq = unlocked && activeSlotId == cos.Id;
                 Color primary = AstralUiKit.ParseHexSafe(cos.PrimaryColorHex, AstralUiKit.ForCosmeticRarity(cos.Rarity));
 
@@ -1676,13 +1623,7 @@ public sealed partial class DeckViewerOverlay : Control
                     btn.SizeFlagsVertical = SizeFlags.ShrinkCenter;
                     CosmeticDefId cid = cos.Id;
                     CosmeticSlot cslot = cos.Slot;
-                    btn.Pressed += () =>
-                    {
-                        CosmeticDefId? nextVal = isEq ? null : cid;
-                        _metaProfile = _metaProfile.EquipCosmetic(snapshot.CommanderId, cslot, nextVal);
-                        EquipCosmeticRequested?.Invoke(snapshot.CommanderId, cslot, nextVal);
-                        PopulateDeck(snapshot, catalog);
-                    };
+                    btn.Pressed += () => EquipCosmeticRequested?.Invoke(snapshot.Commander.Definition.Id, cslot, isEq ? null : cid);
                     row.AddChild(btn);
                 }
             }
