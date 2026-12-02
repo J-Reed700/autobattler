@@ -7,9 +7,9 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 internal static class UnitDossierView
 {
     /// <summary>Adds <paramref name="dossier"/> to the end of the dossier's <paramref name="content"/>.</summary>
-    public static void Show(VBoxContainer content, UnitDossierModel dossier)
+    public static void Show(ArtLibrary art, VBoxContainer content, UnitDossierModel dossier)
     {
-        AddHeader(content, dossier.Header);
+        AddHeader(art, content, dossier.Header);
 
         // Micro-tags: Class / Hero / Archetype / Targeting / Traits / Special flags
         DossierTagRow.AddTo(content, dossier.Tags);
@@ -26,16 +26,12 @@ internal static class UnitDossierView
     }
 
     // Header: Inset Portrait + Mono Eyebrow + Chakra Petch Name
-    private static void AddHeader(VBoxContainer content, UnitDossierHeaderModel header)
+    private static void AddHeader(ArtLibrary art, VBoxContainer content, UnitDossierHeaderModel header)
     {
         HBoxContainer titleRow = DossierTitle.Row(10);
         content.AddChild(titleRow);
 
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(header.Portrait);
-        if (portrait is not null)
-        {
-            DossierPortrait.AddToTitleRow(titleRow, portrait);
-        }
+        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait));
 
         VBoxContainer headerCol = DossierTitle.Column(2);
         titleRow.AddChild(headerCol);

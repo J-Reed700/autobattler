@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -9,6 +10,7 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 /// </summary>
 internal sealed class ChartMedallions
 {
+    private readonly ArtLibrary _art;
     private readonly Control _layer;
     private readonly Action<MapNodeId> _select;
     private readonly Action<StarChartNodeView?> _hover;
@@ -18,8 +20,9 @@ internal sealed class ChartMedallions
     /// Keeps the medallions on <paramref name="layer"/>: a click selects a medallion's node through
     /// <paramref name="select"/>, and <paramref name="hover"/> hears of the node the pointer enters, or (with null) leaves.
     /// </summary>
-    public ChartMedallions(Control layer, Action<MapNodeId> select, Action<StarChartNodeView?> hover)
+    public ChartMedallions(ArtLibrary art, Control layer, Action<MapNodeId> select, Action<StarChartNodeView?> hover)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(layer);
         ArgumentNullException.ThrowIfNull(select);
         ArgumentNullException.ThrowIfNull(hover);
@@ -41,7 +44,7 @@ internal sealed class ChartMedallions
         _medallions.Clear();
         foreach (StarChartNodeView node in nodes)
         {
-            var medallion = new StarChartNodeWidget(node);
+            var medallion = new StarChartNodeWidget(_art, node);
             medallion.Clicked += _select;
             medallion.HoveredChanged += _hover;
             _layer.AddChild(medallion);

@@ -14,12 +14,12 @@ public static class GearCardHeading
     /// Adds <paramref name="heading"/> to <paramref name="content"/>, its emblem and badge in its rarity's color. A
     /// module granting no stats shows no stats line.
     /// </summary>
-    public static void Add(VBoxContainer content, GearCardHeadingModel heading)
+    public static void Add(ArtLibrary art, VBoxContainer content, GearCardHeadingModel heading)
     {
         ArgumentNullException.ThrowIfNull(content);
         ArgumentNullException.ThrowIfNull(heading);
         Color rarityColor = AstralUiKit.ForItemRarity(heading.Rarity);
-        OfferHeading.AddTopRow(content, ArtRegistry.GetMapIcon("map_icon_armory"), "CYBERNETIC GEAR", heading.RarityBadge, rarityColor);
+        OfferHeading.AddTopRow(content, art.GetMapIcon("map_icon_armory"), "CYBERNETIC GEAR", heading.RarityBadge, rarityColor);
         OfferHeading.AddName(content, heading.Name);
 
         if (heading.Stats is not null)

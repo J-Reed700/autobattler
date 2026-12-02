@@ -11,6 +11,14 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public partial class CardWidget : PanelContainer
 {
+    private readonly ArtLibrary _art;
+
+    public CardWidget(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
+
     public const float CardWidth = 152.0f;
     public const float CardHeight = 212.0f;
 
@@ -134,7 +142,7 @@ public partial class CardWidget : PanelContainer
         margin.AddChild(rootVBox);
 
         var header = new CardHeaderRow(rootVBox);
-        var body = new CardBodyStack(rootVBox);
+        var body = new CardBodyStack(_art, rootVBox);
         var footer = new CardFooterRow(rootVBox);
         _parts = new CardFaceParts(topStrip, header, body, footer);
     }

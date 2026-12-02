@@ -20,14 +20,11 @@ internal static class SegmentedNavButton
             MouseDefaultCursorShape = Control.CursorShape.PointingHand
         };
         btn.AddThemeFontSizeOverride("font_size", 11);
-        if (ArtRegistry.MonoBoldFont is not null)
+        btn.AddThemeFontOverride("font", new FontVariation
         {
-            btn.AddThemeFontOverride("font", new FontVariation
-            {
-                BaseFont = ArtRegistry.MonoBoldFont,
-                SpacingGlyph = 1
-            });
-        }
+            BaseFont = ClientFonts.MonoBoldFont,
+            SpacingGlyph = 1
+        });
         btn.Pressed += onPressed;
         return btn;
     }

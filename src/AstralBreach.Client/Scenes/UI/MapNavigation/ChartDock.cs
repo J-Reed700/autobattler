@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -13,7 +14,7 @@ internal static class ChartDock
     /// Docks the legend in <paramref name="area"/>'s bottom-left corner, driving <paramref name="sketch"/>'s pen and
     /// telling <paramref name="filter"/> of the node type, and whether modified sectors, it picks.
     /// </summary>
-    public static void AttachLegend(Control area, StarChartSketchCanvas sketch, Action<MapNodeType?, bool> filter)
+    public static void AttachLegend(ArtLibrary art, Control area, StarChartSketchCanvas sketch, Action<MapNodeType?, bool> filter)
     {
         ArgumentNullException.ThrowIfNull(area);
         ArgumentNullException.ThrowIfNull(sketch);
@@ -28,7 +29,7 @@ internal static class ChartDock
         legendHost.AddThemeConstantOverride("margin_left", 28);
         legendHost.AddThemeConstantOverride("margin_bottom", 22);
 
-        var legend = new StarChartLegendBar();
+        var legend = new StarChartLegendBar(art);
         legend.FilterChanged += filter;
         legend.SketchModeToggled += sketch.SetSketchMode;
         legend.InkColorSelected += sketch.SetInkColorIndex;
@@ -40,7 +41,7 @@ internal static class ChartDock
     }
 
     /// <summary>Docks the dossier of the hovered node in <paramref name="area"/>'s bottom-right corner.</summary>
-    public static StarChartDossierPanel AttachDossier(Control area)
+    public static StarChartDossierPanel AttachDossier(ArtLibrary art, Control area)
     {
         ArgumentNullException.ThrowIfNull(area);
         var dossierHost = new MarginContainer
@@ -52,7 +53,7 @@ internal static class ChartDock
         dossierHost.SetAnchorsPreset(Control.LayoutPreset.BottomRight);
         dossierHost.AddThemeConstantOverride("margin_right", 30);
         dossierHost.AddThemeConstantOverride("margin_bottom", 22);
-        var dossier = new StarChartDossierPanel();
+        var dossier = new StarChartDossierPanel(art);
         dossierHost.AddChild(dossier);
         area.AddChild(dossierHost);
         return dossier;

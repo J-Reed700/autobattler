@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 internal static class ArmoryRequisitionTile
 {
     /// <summary>Builds <paramref name="offer"/>'s tile, whose DRAFT SCHEMATIC button calls <paramref name="draft"/>.</summary>
-    public static PanelContainer Build(ArmoryRequisitionModel offer, Action draft)
+    public static PanelContainer Build(ArtLibrary art, ArmoryRequisitionModel offer, Action draft)
     {
         ArgumentNullException.ThrowIfNull(offer);
         ArgumentNullException.ThrowIfNull(draft);
@@ -29,8 +29,8 @@ internal static class ArmoryRequisitionTile
         topRow.AddChild(ArmoryEnergyCost.CreateEnergyCostSquare(face.Cost));
         AddBadges(topRow, face, typeColor, offer.UpgradedBadge);
 
-        CardArtSubject art = offer.Art;
-        Texture2D? cardArt = CardArtResolver.ResolveCardArtwork(art.Type, art.DeployUnit, null, art.Name, art.Description);
+        CardArtSubject subject = offer.Art;
+        Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
         content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, fadeColor: AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };

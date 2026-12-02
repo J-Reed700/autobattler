@@ -7,6 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 /// <summary>The upgrade tab's page: a grid of the deck cards that can still take an upgrade, over its confirm bar.</summary>
 internal sealed class ForgeUpgradePage
 {
+    private readonly ArtLibrary _art;
     private readonly Action<int> _pick;
     private readonly Label _empty;
     private readonly GridContainer _grid;
@@ -17,8 +18,9 @@ internal sealed class ForgeUpgradePage
     /// Builds the page into <paramref name="workspace"/> as the upgrade tab's. A tile's SELECT calls
     /// <paramref name="pick"/> with its card's run card id, and UPGRADE SCHEMATIC calls <paramref name="apply"/>.
     /// </summary>
-    public ForgeUpgradePage(Control workspace, SegmentedTabs<ForgeTab> tabs, Action<int> pick, Action apply)
+    public ForgeUpgradePage(ArtLibrary art, Control workspace, SegmentedTabs<ForgeTab> tabs, Action<int> pick, Action apply)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(workspace);
         ArgumentNullException.ThrowIfNull(tabs);
         ArgumentNullException.ThrowIfNull(pick);
@@ -59,7 +61,7 @@ internal sealed class ForgeUpgradePage
         _empty.Visible = tiles.Count == 0;
         foreach (ForgeUpgradeTileModel tile in tiles)
         {
-            (PanelContainer panel, Button select) = ForgeUpgradeTile.Build(tile, _pick);
+            (PanelContainer panel, Button select) = ForgeUpgradeTile.Build(_art, tile, _pick);
             _grid.AddChild(panel);
             _picks.Add(tile.Card.RunCardId, panel, select);
         }

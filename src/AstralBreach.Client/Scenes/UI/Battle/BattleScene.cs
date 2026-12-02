@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
 using AstralBreach.Client.Scenes.UI.Battle.Callouts;
 using AstralBreach.Client.Scenes.UI.Battle.Commands;
@@ -15,11 +16,12 @@ namespace AstralBreach.Client.Scenes.UI.Battle;
 internal sealed class BattleScene
 {
     /// <summary>Builds the views into <paramref name="screen"/>.</summary>
+    /// <param name="art">The art the views draw.</param>
     /// <param name="screen">The battle screen, which fills its parent.</param>
     /// <param name="state">What the screen keeps; the views that play a click take its sounds.</param>
     /// <param name="combatLog">The combat log, which the screen made before it was built.</param>
     /// <param name="newBoard">Builds the board.</param>
-    public BattleScene(Control screen, BattleScreenState state, CombatLogPanel combatLog, Func<HexBoard3DView> newBoard)
+    public BattleScene(ArtLibrary art, Control screen, BattleScreenState state, CombatLogPanel combatLog, Func<HexBoard3DView> newBoard)
     {
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
 
@@ -28,12 +30,12 @@ internal sealed class BattleScene
         root.AddThemeConstantOverride("separation", 0);
         screen.AddChild(root);
 
-        TopBar = new TopBar(root, state);
-        (Synergies, Board, Inspector) = AddArena(root, state, combatLog, newBoard);
+        TopBar = new TopBar(art, root, state);
+        (Synergies, Board, Inspector) = AddArena(art, root, state, combatLog, newBoard);
         CombatLog = combatLog;
-        Commands = new CommandDock(root);
+        Commands = new CommandDock(art, root);
 
-        Barks = new CommanderBarkOverlay();
+        Barks = new CommanderBarkOverlay(art);
         screen.AddChild(Barks);
         Callout = new MomentCallout(screen);
         Reward = new RewardModal(screen);
@@ -58,6 +60,7 @@ internal sealed class BattleScene
     public RewardModal Reward { get; }
 
     private static (SynergyDock Synergies, HexBoard3DView Board, UnitInspectorPanel Inspector) AddArena(
+        ArtLibrary art,
         VBoxContainer root,
         BattleScreenState state,
         CombatLogPanel combatLog,
@@ -85,7 +88,7 @@ internal sealed class BattleScene
         dock.AddThemeConstantOverride("separation", 4);
         arena.AddChild(dock);
 
-        var inspector = new UnitInspectorPanel
+        var inspector = new UnitInspectorPanel(art)
         {
             CustomMinimumSize = new Vector2(304, 0),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,

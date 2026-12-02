@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -14,6 +15,14 @@ public sealed partial class DeckViewerOverlay : Control
 {
     private readonly DeckViewerState _state = new();
     private LiveDeckViewer? _live;
+
+    private readonly ArtLibrary _art;
+
+    public DeckViewerOverlay(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action? CloseRequested;
     public event Action<int, ItemDefId>? EquipItemOnCardRequested;
@@ -57,7 +66,7 @@ public sealed partial class DeckViewerOverlay : Control
         Visible = true;
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveDeckViewer(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveDeckViewer(_art, this, _state, Signals());
 
     private DeckViewerSignals Signals() => new(
         () => CloseRequested?.Invoke(),

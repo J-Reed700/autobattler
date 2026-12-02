@@ -15,7 +15,7 @@ internal sealed class TopBar
     private readonly StyleBoxFlat _barStyle;
 
     /// <summary>Builds the bar at the end of <paramref name="root"/>.</summary>
-    public TopBar(VBoxContainer root, BattleScreenState state)
+    public TopBar(ArtLibrary art, VBoxContainer root, BattleScreenState state)
     {
         _accentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, thickness: 2.0f);
         root.AddChild(_accentStrip);
@@ -41,7 +41,7 @@ internal sealed class TopBar
         row.AddThemeConstantOverride("separation", 7);
         bar.AddChild(row);
 
-        Portrait = new CommanderPortrait(row);
+        Portrait = new CommanderPortrait(art, row);
         Encounter = new EncounterReadout(row);
         Telemetry = new TelemetryCells(row);
         Pills = new ResourcePills(row, state);

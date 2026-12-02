@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -30,7 +31,7 @@ internal sealed class ChartView
     private Dictionary<MapNodeId, Vector2> _positions = [];
 
     /// <summary>Builds the chart, empty, under the header bar in <paramref name="column"/>; a click on a medallion calls <paramref name="select"/>.</summary>
-    public ChartView(VBoxContainer column, Action<MapNodeId> select)
+    public ChartView(ArtLibrary art, VBoxContainer column, Action<MapNodeId> select)
     {
         ArgumentNullException.ThrowIfNull(column);
         ArgumentNullException.ThrowIfNull(select);
@@ -54,15 +55,15 @@ internal sealed class ChartView
         nodeLayer.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         _area.AddChild(nodeLayer);
 
-        _pin = new StarChartCommanderPin();
+        _pin = new StarChartCommanderPin(art);
         nodeLayer.AddChild(_pin);
-        _medallions = new ChartMedallions(nodeLayer, select, Hover);
+        _medallions = new ChartMedallions(art, nodeLayer, select, Hover);
 
         _sketch = new StarChartSketchCanvas();
         _area.AddChild(_sketch);
 
-        ChartDock.AttachLegend(_area, _sketch, Filter);
-        _dossier = ChartDock.AttachDossier(_area);
+        ChartDock.AttachLegend(art, _area, _sketch, Filter);
+        _dossier = ChartDock.AttachDossier(art, _area);
     }
 
     /// <summary>The area the chart fills, which the toast banner is laid over.</summary>

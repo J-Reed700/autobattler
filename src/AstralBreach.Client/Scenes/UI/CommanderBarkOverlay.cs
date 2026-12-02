@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -25,6 +26,7 @@ public sealed partial class CommanderBarkOverlay : Control
     private const float CommanderCooldownSeconds = 6.0f;
 
     private readonly BarkLineTurns _lineTurns = new();
+    private readonly ArtLibrary _art;
     private readonly Random _rng;
 
     private BarkSlot _commanderSlot = null!;
@@ -33,14 +35,15 @@ public sealed partial class CommanderBarkOverlay : Control
     private bool _built;
 
     /// <summary>An overlay that starts each table at a line of its own choosing.</summary>
-    public CommanderBarkOverlay()
-        : this(new Random())
+    public CommanderBarkOverlay(ArtLibrary art)
+        : this(art, new Random())
     {
     }
 
     /// <summary>An overlay that starts each table at the line <paramref name="rng"/> picks, so a golden can seed it.</summary>
-    internal CommanderBarkOverlay(Random rng)
+    internal CommanderBarkOverlay(ArtLibrary art, Random rng)
     {
+        _art = art;
         _rng = rng;
     }
 
@@ -128,7 +131,7 @@ public sealed partial class CommanderBarkOverlay : Control
         SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
         ZIndex = 40;
 
-        _commanderSlot = new BarkSlot(this, isRightAligned: false);
-        _bossSlot = new BarkSlot(this, isRightAligned: true);
+        _commanderSlot = new BarkSlot(_art, this, isRightAligned: false);
+        _bossSlot = new BarkSlot(_art, this, isRightAligned: true);
     }
 }

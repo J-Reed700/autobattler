@@ -9,6 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Barks;
 /// </summary>
 internal sealed class BarkSlot
 {
+    private readonly ArtLibrary _art;
     private readonly Control _anchorRoot;
     private readonly PanelContainer _panel;
     private readonly ColorRect _accentStrip;
@@ -20,8 +21,9 @@ internal sealed class BarkSlot
     private readonly BarkTimeline _timeline = new();
 
     /// <summary>Builds the slot, hidden, at the end of <paramref name="overlay"/>: upper-right when right-aligned, else upper-left.</summary>
-    public BarkSlot(Control overlay, bool isRightAligned)
+    public BarkSlot(ArtLibrary art, Control overlay, bool isRightAligned)
     {
+        _art = art;
         _isRightAligned = isRightAligned;
         _anchorRoot = BarkSlotNodes.AnchorRoot(BarkSlotLayout.For(isRightAligned));
         overlay.AddChild(_anchorRoot);
@@ -55,9 +57,7 @@ internal sealed class BarkSlot
     /// <summary>Shows <paramref name="cue"/> after <paramref name="delaySeconds"/>, in place of any bark showing.</summary>
     public void Show(BarkCue cue, float delaySeconds)
     {
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(cue.PortraitId);
-        _portraitRect.Texture = portrait;
-        _portraitFrame.Visible = portrait is not null;
+        _portraitRect.Texture = _art.GetUnitPortrait(cue.PortraitId);
 
         _panel.AddThemeStyleboxOverride("panel", PanelStyle(cue.Accent));
         _portraitFrame.AddThemeStyleboxOverride("panel", PortraitFrameStyle(cue.Accent));

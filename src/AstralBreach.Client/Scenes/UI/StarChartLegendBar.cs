@@ -19,6 +19,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         new(0.26f, 0.48f, 0.78f, 1.0f)
     ];
 
+    private readonly ArtLibrary _art;
     private readonly List<(PanelContainer Pill, MapNodeType? Type, bool Hazard)> _pills = [];
     private readonly List<Button> _swatchButtons = [];
     private Button? _sketchToggle;
@@ -38,8 +39,9 @@ internal sealed partial class StarChartLegendBar : PanelContainer
     public event Action? UndoSketchRequested;
     public event Action? ClearSketchRequested;
 
-    public StarChartLegendBar()
+    public StarChartLegendBar(ArtLibrary art)
     {
+        _art = art;
         MouseFilter = MouseFilterEnum.Stop;
         AddThemeStyleboxOverride(
             "panel",
@@ -111,7 +113,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         row.AddChild(pill);
     }
 
-    private static MarginContainer CreatePillContent(MapNodeType? type, bool hazard, string labelText)
+    private MarginContainer CreatePillContent(MapNodeType? type, bool hazard, string labelText)
     {
         var inner = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
         inner.AddThemeConstantOverride("margin_left", 5);
@@ -123,11 +125,11 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         cell.AddThemeConstantOverride("separation", 4);
         inner.AddChild(cell);
 
-        if (type.HasValue && ArtRegistry.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)) is { } icon)
+        if (type.HasValue)
         {
             cell.AddChild(new TextureRect
             {
-                Texture = icon,
+                Texture = _art.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)),
                 CustomMinimumSize = new Vector2(14f, 14f),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,

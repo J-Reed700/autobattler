@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
@@ -15,13 +16,13 @@ internal sealed class ActMapFrame
     private readonly SwitchableBackdrop _backdrop;
 
     /// <summary>Builds the frame into <paramref name="screen"/>, over the opening backdrop, with an empty column.</summary>
-    public ActMapFrame(Control screen)
+    public ActMapFrame(ArtLibrary art, Control screen)
     {
         ArgumentNullException.ThrowIfNull(screen);
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop(OpeningBackdrop, scrimAlpha: 0.62f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.62f);
         screen.AddChild(_backdrop.Host);
         _backdrop.Show(OpeningBackdrop);
 

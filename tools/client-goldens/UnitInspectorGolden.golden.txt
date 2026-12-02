@@ -1059,17 +1059,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
 == checkpoint 8 at frame 9: a bone drone deployed: tier 1, reforming, its mana passive: ★ TIER 1 scrolled into view
 -- checkpoint 9 at frame 10: #85e24dc00d6b9813 over 70 blocks
-event GlossaryHub.Open("ascension")
+event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 10 at frame 11: a bone drone deployed: tier 1, reforming, its mana passive: ★ TIER 1 clicked, the pointer gone
 == checkpoint 11 at frame 12: a bone drone deployed: tier 1, reforming, its mana passive: SWARM scrolled into view
 -- checkpoint 12 at frame 13: #f73d76cfc9e2bf15 over 70 blocks
-event GlossaryHub.Open("trait_swarm")
+event GlossaryRequested("trait_swarm")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 13 at frame 14: a bone drone deployed: tier 1, reforming, its mana passive: SWARM clicked, the pointer gone
 == checkpoint 14 at frame 15: a bone drone deployed: tier 1, reforming, its mana passive: REFORMING scrolled into view
 -- checkpoint 15 at frame 16: #2fc7a56a2e50e1ab over 70 blocks
-event GlossaryHub.Open("reforming")
+event GlossaryRequested("reforming")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 16 at frame 17: a bone drone deployed: tier 1, reforming, its mana passive: REFORMING clicked, the pointer gone
 == checkpoint 17 at frame 18: the bone drone promoted to tier 2: a Swarm veteran
@@ -1855,7 +1855,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 == checkpoint 18 at frame 19: the bone drone promoted to tier 2: a Swarm veteran: ★★ VETERAN scrolled into view
 -- checkpoint 19 at frame 20: #1df3906b93b9445a over 83 blocks
-event GlossaryHub.Open("ascension")
+event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 20 at frame 21: the bone drone promoted to tier 2: a Swarm veteran: ★★ VETERAN clicked, the pointer gone
 == checkpoint 21 at frame 22: the bone drone promoted to tier 3: Apex
@@ -2216,7 +2216,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 == checkpoint 22 at frame 23: the bone drone promoted to tier 3: Apex: ★★★ APEX scrolled into view
 -- checkpoint 23 at frame 24: #1453f80510c38d7c over 90 blocks
-event GlossaryHub.Open("ascension")
+event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 24 at frame 25: the bone drone promoted to tier 3: Apex: ★★★ APEX clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -2243,7 +2243,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 28 at frame 29: #fe49974411590826 over 90 blocks
-event GlossaryHub.Open("augment")
+event GlossaryRequested("augment")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 29 at frame 30: the bone drone promoted to tier 3: Apex: [AUGMENT] clicked, the pointer gone
 == checkpoint 30 at frame 31: a flux battery carrying an overclocked injector
@@ -2851,12 +2851,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 33 at frame 34: #96f3e7cc83abf1ba over 85 blocks
-event GlossaryHub.Open("skirmisher")
+event GlossaryRequested("skirmisher")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 34 at frame 35: a flux battery carrying an overclocked injector: SKIRMISHER clicked, the pointer gone
 == checkpoint 35 at frame 36: a flux battery carrying an overclocked injector: CHRONO scrolled into view
 -- checkpoint 36 at frame 37: #c236c2fe1153d5cf over 85 blocks
-event GlossaryHub.Open("trait_chrono")
+event GlossaryRequested("trait_chrono")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 37 at frame 38: a flux battery carrying an overclocked injector: CHRONO clicked, the pointer gone
 == checkpoint 38 at frame 39: the commander, Vaelis
@@ -3265,7 +3265,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 == checkpoint 39 at frame 40: the commander, Vaelis: AEGIS scrolled into view
 -- checkpoint 40 at frame 41: #6e2b654e61342014 over 84 blocks
-event GlossaryHub.Open("trait_aegis")
+event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 41 at frame 42: the commander, Vaelis: AEGIS clicked, the pointer gone
 == checkpoint 42 at frame 43: a breach trooper: an act 1 enemy
@@ -3705,12 +3705,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 == checkpoint 43 at frame 44: a breach trooper: an act 1 enemy: VANGUARD scrolled into view
 -- checkpoint 44 at frame 45: #ae0c2cd3f7ef1a33 over 78 blocks
-event GlossaryHub.Open("vanguard")
+event GlossaryRequested("vanguard")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 45 at frame 46: a breach trooper: an act 1 enemy: VANGUARD clicked, the pointer gone
 == checkpoint 46 at frame 47: a breach trooper: an act 1 enemy: KINETIC scrolled into view
 -- checkpoint 47 at frame 48: #1e571f8245fcd755 over 78 blocks
-event GlossaryHub.Open("trait_kinetic")
+event GlossaryRequested("trait_kinetic")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 48 at frame 49: a breach trooper: an act 1 enemy: KINETIC clicked, the pointer gone
 == checkpoint 49 at frame 50: a plasma marksman: it targets the lowest HP
@@ -7959,7 +7959,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
 == checkpoint 57 at frame 58: a bone drone in gilded plate: thorns and a shield from its armor slot: THORNS 3 scrolled into view
 -- checkpoint 58 at frame 59: #5894280483da5b47 over 85 blocks
-event GlossaryHub.Open("thorns")
+event GlossaryRequested("thorns")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 59 at frame 60: a bone drone in gilded plate: thorns and a shield from its armor slot: THORNS 3 clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -7986,7 +7986,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 63 at frame 64: #06fae81cb8b7a659 over 85 blocks
-event GlossaryHub.Open("armor")
+event GlossaryRequested("armor")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 64 at frame 65: a bone drone in gilded plate: thorns and a shield from its armor slot: [ARMOR] clicked, the pointer gone
 == checkpoint 65 at frame 66: a bone drone the hive surge raised
@@ -9456,7 +9456,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 72 at frame 73: #53e3ecfbc11b4e9f over 93 blocks
-event GlossaryHub.Open("aura")
+event GlossaryRequested("aura")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 73 at frame 74: the commander, Kaelen, with a solar aura core: [AURA] clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -9483,7 +9483,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 77 at frame 78: #98300d3d28d9badb over 93 blocks
-event GlossaryHub.Open("trait_blight")
+event GlossaryRequested("trait_blight")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 78 at frame 79: the commander, Kaelen, with a solar aura core: BLIGHT clicked, the pointer gone
 == checkpoint 79 at frame 80: the act 1 boss 25 ticks in: shielded and blighted
@@ -10309,12 +10309,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 82 at frame 83: #31df9b4d0fb2853b over 92 blocks
-event GlossaryHub.Open("bulwark")
+event GlossaryRequested("bulwark")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 83 at frame 84: the act 1 boss 25 ticks in: shielded and blighted: BULWARK clicked, the pointer gone
 == checkpoint 84 at frame 85: the act 1 boss 25 ticks in: shielded and blighted: FORGE scrolled into view
 -- checkpoint 85 at frame 86: #c32d24dcb9a27fed over 92 blocks
-event GlossaryHub.Open("trait_forge")
+event GlossaryRequested("trait_forge")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 86 at frame 87: the act 1 boss 25 ticks in: shielded and blighted: FORGE clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -10347,7 +10347,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 92 at frame 93: #27d3d5935e487dd5 over 92 blocks
-event GlossaryHub.Open("blight")
+event GlossaryRequested("blight")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 93 at frame 94: the act 1 boss 25 ticks in: shielded and blighted: BLG 2 clicked, the pointer gone
 == checkpoint 94 at frame 95: a scrap turret: a Swarm unit that anchors, shielded and blighted
@@ -10726,7 +10726,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~
 == checkpoint 95 at frame 96: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR scrolled into view
 -- checkpoint 96 at frame 97: #30ddfec36a1d3d86 over 77 blocks
-event GlossaryHub.Open("anchor")
+event GlossaryRequested("anchor")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 97 at frame 98: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR clicked, the pointer gone
 == checkpoint 98 at frame 99: the scrap turret the boss dropped
@@ -11954,7 +11954,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 == checkpoint 100 at frame 101: a breach trooper frozen by a stasis bolt: FROZEN scrolled into view
 -- checkpoint 101 at frame 102: #e38228746c9bdc57 over 79 blocks
-event GlossaryHub.Open("freeze")
+event GlossaryRequested("freeze")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 102 at frame 103: a breach trooper frozen by a stasis bolt: FROZEN clicked, the pointer gone
 == checkpoint 103 at frame 104: a breach trooper under four statuses
@@ -12261,17 +12261,17 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 107 at frame 108: #319e50c735b86f1c over 84 blocks
-event GlossaryHub.Open("plasma_burn")
+event GlossaryRequested("plasma_burn")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 108 at frame 109: a breach trooper under four statuses: BRN 3 clicked, the pointer gone
 == checkpoint 109 at frame 110: a breach trooper under four statuses: BLD 4 scrolled into view
 -- checkpoint 110 at frame 111: #6569082e0abbafd2 over 84 blocks
-event GlossaryHub.Open("rift_bleed")
+event GlossaryRequested("rift_bleed")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 111 at frame 112: a breach trooper under four statuses: BLD 4 clicked, the pointer gone
 == checkpoint 112 at frame 113: a breach trooper under four statuses: STA 5 scrolled into view
 -- checkpoint 113 at frame 114: #528551a9fbca5dbc over 84 blocks
-event GlossaryHub.Open("stasis")
+event GlossaryRequested("stasis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 114 at frame 115: a breach trooper under four statuses: STA 5 clicked, the pointer gone
 == checkpoint 115 at frame 116: a hardlight pylon: a banner
@@ -13019,12 +13019,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 == checkpoint 117 at frame 118: a void assassin: a phase stalker that hunts commanders: PHASE STALKER scrolled into view
 -- checkpoint 118 at frame 119: #4daea490b6a98701 over 78 blocks
-event GlossaryHub.Open("phase_stalker")
+event GlossaryRequested("phase_stalker")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 119 at frame 120: a void assassin: a phase stalker that hunts commanders: PHASE STALKER clicked, the pointer gone
 == checkpoint 120 at frame 121: a void assassin: a phase stalker that hunts commanders: REAPER scrolled into view
 -- checkpoint 121 at frame 122: #a46866eb19978731 over 78 blocks
-event GlossaryHub.Open("trait_reaper")
+event GlossaryRequested("trait_reaper")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 122 at frame 123: a void assassin: a phase stalker that hunts commanders: REAPER clicked, the pointer gone
 == checkpoint 123 at frame 124: a railgunner with two items and a starforged glaive
@@ -13650,7 +13650,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 == checkpoint 124 at frame 125: a railgunner with two items and a starforged glaive: THORNS 6 scrolled into view
 -- checkpoint 125 at frame 126: #b6c401b5c2c9cc46 over 100 blocks
-event GlossaryHub.Open("thorns")
+event GlossaryRequested("thorns")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 126 at frame 127: a railgunner with two items and a starforged glaive: THORNS 6 clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -13677,7 +13677,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 130 at frame 131: #c16b4dd86a55643a over 100 blocks
-event GlossaryHub.Open("weapon")
+event GlossaryRequested("weapon")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 131 at frame 132: a railgunner with two items and a starforged glaive: [WEAPON] clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
@@ -13701,7 +13701,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 134 at frame 135: #511715290378e2ee over 100 blocks
-event GlossaryHub.Open("trait_flux")
+event GlossaryRequested("trait_flux")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 135 at frame 136: a railgunner with two items and a starforged glaive: FLUX clicked, the pointer gone
 == checkpoint 136 at frame 137: Seraphina, a legendary hero
@@ -14251,7 +14251,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
 == checkpoint 137 at frame 138: Seraphina, a legendary hero: HERO scrolled into view
 -- checkpoint 138 at frame 139: #aeff1ac35d59b776 over 85 blocks
-event GlossaryHub.Open("legendary_hero")
+event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 139 at frame 140: Seraphina, a legendary hero: HERO clicked, the pointer gone
 == checkpoint 140 at frame 141: the act 2 boss, scaled to its sector
@@ -17846,7 +17846,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 -- checkpoint 151 at frame 152: #fd04912eb7c5ba00 over 84 blocks
-event GlossaryHub.Open("overload")
+event GlossaryRequested("overload")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 152 at frame 153: synthesized: the trooper with Overload added and its Blight spent: OVL 2 clicked, the pointer gone
 == checkpoint 153 at frame 154: synthesized: the trooper with no traits
@@ -18875,7 +18875,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[3]~
 == checkpoint 162 at frame 163: card_arm_starforged_glaive, opening: WEAPON scrolled into view
 -- checkpoint 163 at frame 164: #7ab7a683ae8c74ac over 30 blocks
-event GlossaryHub.Open("weapon")
+event GlossaryRequested("weapon")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 164 at frame 165: card_arm_starforged_glaive, opening: WEAPON clicked, the pointer gone
 == checkpoint 165 at frame 166: card: card_stoke_the_forge, opening
@@ -19113,12 +19113,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "PROMOTE"
 == checkpoint 166 at frame 167: card_stoke_the_forge, opening: +★1 STARS scrolled into view
 -- checkpoint 167 at frame 168: #4fbb3652f905c521 over 31 blocks
-event GlossaryHub.Open("stars")
+event GlossaryRequested("stars")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 168 at frame 169: card_stoke_the_forge, opening: +★1 STARS clicked, the pointer gone
 == checkpoint 169 at frame 170: card_stoke_the_forge, opening: PROMOTE scrolled into view
 -- checkpoint 170 at frame 171: #50e4747c20621f1a over 31 blocks
-event GlossaryHub.Open("promote")
+event GlossaryRequested("promote")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 171 at frame 172: card_stoke_the_forge, opening: PROMOTE clicked, the pointer gone
 == checkpoint 172 at frame 173: card: card_hardlight_pylon, opening
@@ -21311,12 +21311,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 == checkpoint 179 at frame 180: card_seraphina_solar_vanguard, opening: HERO · ONCE scrolled into view
 -- checkpoint 180 at frame 181: #b8bba6ad62bca078 over 39 blocks
-event GlossaryHub.Open("legendary_hero")
+event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 181 at frame 182: card_seraphina_solar_vanguard, opening: HERO · ONCE clicked, the pointer gone
 == checkpoint 182 at frame 183: card_seraphina_solar_vanguard, opening: AEGIS scrolled into view
 -- checkpoint 183 at frame 184: #25d4a3dae5b25c2b over 39 blocks
-event GlossaryHub.Open("trait_aegis")
+event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 184 at frame 185: card_seraphina_solar_vanguard, opening: AEGIS clicked, the pointer gone
 == checkpoint 185 at frame 186: card: card_solar_flare, opening
@@ -23209,7 +23209,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "SHIELD"
 == checkpoint 192 at frame 193: card_hardlight_link, opening: AUGMENT scrolled into view
 -- checkpoint 193 at frame 194: #b0926e83a10cfa48 over 28 blocks
-event GlossaryHub.Open("augment")
+event GlossaryRequested("augment")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 194 at frame 195: card_hardlight_link, opening: AUGMENT clicked, the pointer gone
 == checkpoint 195 at frame 196: card: card_forge_hyperion_dreadnought, opening
@@ -26464,7 +26464,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 == checkpoint 208 at frame 209: synthesized: the banner fractured: FRACTURED scrolled into view
 -- checkpoint 209 at frame 210: #d76ff791fed53adf over 35 blocks
-event GlossaryHub.Open("fracture")
+event GlossaryRequested("fracture")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 210 at frame 211: synthesized: the banner fractured: FRACTURED clicked, the pointer gone
 == checkpoint 211 at frame 212: card: synthesized: the hammer as an order for an empty deploy hex

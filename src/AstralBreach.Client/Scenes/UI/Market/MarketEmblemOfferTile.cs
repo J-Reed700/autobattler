@@ -9,13 +9,15 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// </summary>
 internal sealed class MarketEmblemOfferTile
 {
+    private readonly ArtLibrary _art;
     private readonly string _kindBadge;
     private readonly Color _kindColor;
     private readonly Func<string?, string?, string> _emblemKey;
 
     /// <summary>Builds tiles badged <paramref name="kindBadge"/>, whose emblem's art key comes from the offer's name and description.</summary>
-    public MarketEmblemOfferTile(string kindBadge, Color kindColor, Func<string?, string?, string> emblemKey)
+    public MarketEmblemOfferTile(ArtLibrary art, string kindBadge, Color kindColor, Func<string?, string?, string> emblemKey)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(kindBadge);
         ArgumentNullException.ThrowIfNull(emblemKey);
         _kindBadge = kindBadge;
@@ -51,7 +53,7 @@ internal sealed class MarketEmblemOfferTile
     {
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
-        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(_emblemKey(face.Name, face.Description)), rarityColor, 38f));
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(_art.GetCardArt(_emblemKey(face.Name, face.Description)), rarityColor, 38f));
 
         var titleCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         titleCol.AddThemeConstantOverride("separation", 3);

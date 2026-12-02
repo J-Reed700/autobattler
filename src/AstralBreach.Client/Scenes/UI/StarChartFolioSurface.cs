@@ -10,10 +10,8 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartFolioSurface : Control
 {
-    private const string FolioShaderPath = "res://Shaders/map_folio_surface.gdshader";
-
     private readonly ColorRect _paperRect;
-    private readonly ShaderMaterial? _material;
+    private readonly ShaderMaterial _material;
     private ICanvas _canvas;
 
     private int _actNumber = 1;
@@ -36,15 +34,8 @@ internal sealed partial class StarChartFolioSurface : Control
         };
         _paperRect.SetAnchorsPreset(LayoutPreset.FullRect);
 
-        if (ArtRegistry.LoadShaderSafe(FolioShaderPath) is { } shader)
-        {
-            _material = new ShaderMaterial { Shader = shader };
-            _paperRect.Material = _material;
-        }
-        else
-        {
-            _paperRect.Color = StarChartTheme.GetFolioPaperLight(1);
-        }
+        _material = new ShaderMaterial { Shader = ClientShaders.MapFolioSurface };
+        _paperRect.Material = _material;
 
         AddChild(_paperRect);
         ApplyThemeUniforms();
@@ -88,11 +79,6 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void ApplyThemeUniforms()
     {
-        if (_material is null)
-        {
-            return;
-        }
-
         float offset = (Math.Abs(_seedHash) % 97) + _actNumber * 7.3f;
         _material.SetShaderParameter("paper_light", StarChartTheme.GetFolioPaperLight(_actNumber));
         _material.SetShaderParameter("paper_dark", StarChartTheme.GetFolioPaperDark(_actNumber));
@@ -159,7 +145,7 @@ internal sealed partial class StarChartFolioSurface : Control
             _canvas.DrawColoredPolygon([center, tip, right], light);
         }
 
-        Font font = ArtRegistry.DisplayBoldFont ?? GetThemeDefaultFont();
+        Font font = ClientFonts.DisplayBoldFont;
         _canvas.DrawString(font, center + new Vector2(-5f, -radius - 6f), "N", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.34f));
         _canvas.DrawString(font, center + new Vector2(-5f, radius + 14f), "S", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.26f));
         _canvas.DrawString(font, center + new Vector2(radius + 6f, 4f), "E", HorizontalAlignment.Left, 12f, 9, WithAlpha(ink, 0.26f));
@@ -205,8 +191,8 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawEngravedTopScale(Rect2 folio, Color ink)
     {
-        Font displayFont = ArtRegistry.DisplayBoldFont ?? GetThemeDefaultFont();
-        Font monoFont = ArtRegistry.MonoBoldFont ?? GetThemeDefaultFont();
+        Font displayFont = ClientFonts.DisplayBoldFont;
+        Font monoFont = ClientFonts.MonoBoldFont;
         float railY = folio.Position.Y + 46f;
         _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), WithAlpha(ink, 0.26f), 1.0f, true);
 

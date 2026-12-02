@@ -13,13 +13,13 @@ internal static class ArmoryPage
     /// Builds the page into <paramref name="host"/>; a stash module's button calls <paramref name="toggle"/>, and the
     /// gear buttons raise <paramref name="signals"/>.
     /// </summary>
-    public static void Build(VBoxContainer host, ArmoryPageModel page, DeckViewerSignals signals, Action<StashPick> toggle)
+    public static void Build(ArtLibrary art, VBoxContainer host, ArmoryPageModel page, DeckViewerSignals signals, Action<StashPick> toggle)
     {
         ArgumentNullException.ThrowIfNull(host);
         ArgumentNullException.ThrowIfNull(page);
 
         // Commander Loadout Panel
-        host.AddChild(ArmoryCommanderPanel.Build(page.Commander, signals));
+        host.AddChild(ArmoryCommanderPanel.Build(art, page.Commander, signals));
 
         // Cybernetic Gear Stash Section
         AddStash(host, page.Stash, toggle);
