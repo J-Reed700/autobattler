@@ -29,8 +29,8 @@ public sealed class BattleOpeningTests
     public void ARelicCannotTakeTheEnergyCapBelowOneOnTheWay()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithRelic(new RelicPassiveModifiers(BonusMaxEnergy: -20))
-            .WithRelic(new RelicPassiveModifiers(BonusMaxEnergy: 5))
+            .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: -20)))
+            .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: 5)))
             .Build();
 
         Assert.Equal(6, battle.MaxEnergy);
@@ -40,8 +40,8 @@ public sealed class BattleOpeningTests
     public void ARelicsNegativeStartingStarsAndConduitCountForNothing()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithRelic(new RelicPassiveModifiers(StartingStars: -3, StartingConduit: -3, ConduitOnPolarityShift: -3))
-            .WithRelic(new RelicPassiveModifiers(StartingStars: 2, StartingConduit: 2, ConduitOnPolarityShift: 2))
+            .WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingStars: -3, StartingConduit: -3, ConduitOnPolarityShift: -3)))
+            .WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingStars: 2, StartingConduit: 2, ConduitOnPolarityShift: 2)))
             .Build();
 
         Assert.Equal(2, battle.Stars);
@@ -53,8 +53,8 @@ public sealed class BattleOpeningTests
     public void TheCommandersItemsShieldItBeforeItsRelicsDo()
     {
         var builder = new BattleBuilder()
-            .WithCommanderItem(new ItemDefinition(new ItemDefId("item_net_plate"), "Net Plate", "", StartingShield: 7))
-            .WithRelic(new RelicPassiveModifiers(StartingCommanderShield: 3));
+            .WithCommanderItem(new ItemDefinition(new ItemDefId("item_net_plate"), "Net Plate", "", Opening: new LoadoutOpening(StartingShield: 7)))
+            .WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingCommanderShield: 3)));
         RecordingEventListener recorder = RecordingEventListener.AttachTo(builder.Bus);
 
         BattleAggregate battle = builder.Build();

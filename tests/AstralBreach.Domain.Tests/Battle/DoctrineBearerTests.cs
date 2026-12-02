@@ -31,11 +31,13 @@ public sealed class DoctrineBearerTests
                 new AugmentDefId("doctrine_net_shield_wall_pulse"),
                 "Net Shield Wall",
                 string.Empty,
-                "PulseStarted",
-                TriggerPriority.Doctrine,
-                OwnerOnly: false,
-                AlliedOnly: false,
-                [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])])
+                new TriggerReaction(
+                    "PulseStarted",
+                    TriggerPriority.Doctrine,
+                    OwnerOnly: false,
+                    AlliedOnly: false,
+                    [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])]),
+                new TriggerAttachment())
         ]);
 
     [Fact]

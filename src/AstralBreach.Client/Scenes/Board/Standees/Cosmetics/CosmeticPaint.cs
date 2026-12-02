@@ -11,8 +11,8 @@ internal readonly record struct CosmeticPaint(Color Primary, Color Secondary)
     /// error, and throws.
     /// </summary>
     public static CosmeticPaint Of(HeroCosmeticDefinition cosmetic) => new(
-        ColorOf(cosmetic, cosmetic.PrimaryColorHex, "primary"),
-        ColorOf(cosmetic, cosmetic.SecondaryColorHex, "secondary"));
+        ColorOf(cosmetic, cosmetic.Look.PrimaryColorHex, "primary"),
+        ColorOf(cosmetic, cosmetic.Look.SecondaryColorHex, "secondary"));
 
     /// <summary>Metal in the primary color, glowing at <paramref name="energy"/>.</summary>
     public StandardMaterial3D PrimaryMetal(float energy) => Metal(Primary, energy);

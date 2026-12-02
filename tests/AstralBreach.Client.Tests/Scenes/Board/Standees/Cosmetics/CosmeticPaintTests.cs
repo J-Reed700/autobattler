@@ -32,8 +32,6 @@ public sealed class CosmeticPaintTests
         "A cosmetic for tests.",
         CosmeticSlot.Crown,
         CosmeticRarity.Rare,
-        "halo_torus",
-        primary,
-        secondary,
+        new CosmeticLook("halo_torus", primary, secondary),
         "Elite & Boss Trophy Drop");
 }

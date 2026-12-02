@@ -14,14 +14,14 @@ public sealed class StarterKitTests
     {
         var kit = new StarterKit(ShippedCatalog.Instance);
 
-        Assert.Equal(Commander.StarterDeckCardIds, kit.CardIds(Commander).ToArray());
-        Assert.Equal([Commander.StartingRelicId], kit.RelicIds(Commander).ToArray());
+        Assert.Equal(Commander.StartingKit.DeckCardIds, kit.CardIds(Commander).ToArray());
+        Assert.Equal([Commander.StartingKit.RelicId], kit.RelicIds(Commander).ToArray());
     }
 
     [Fact]
     public void AStarterCardTheCatalogLacksIsNamedInTheError()
     {
-        CardDefId missing = Commander.StarterDeckCardIds[0];
+        CardDefId missing = Commander.StartingKit.DeckCardIds[0];
         var kit = new StarterKit(new CatalogWithout(ShippedCatalog.Instance, missing.Value));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => kit.CardIds(Commander));
@@ -32,10 +32,10 @@ public sealed class StarterKitTests
     [Fact]
     public void AStartingRelicTheCatalogLacksIsNamedInTheError()
     {
-        var kit = new StarterKit(new CatalogWithout(ShippedCatalog.Instance, Commander.StartingRelicId.Value));
+        var kit = new StarterKit(new CatalogWithout(ShippedCatalog.Instance, Commander.StartingKit.RelicId.Value));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => kit.RelicIds(Commander));
 
-        Assert.Equal($"Unknown relic '{Commander.StartingRelicId.Value}'.", error.Message);
+        Assert.Equal($"Unknown relic '{Commander.StartingKit.RelicId.Value}'.", error.Message);
     }
 }

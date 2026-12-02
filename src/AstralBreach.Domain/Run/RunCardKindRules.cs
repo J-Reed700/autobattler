@@ -14,7 +14,7 @@ internal static class RunCardKindRules
     /// <exception cref="UnreachableStateException">A card breaks one of the rules.</exception>
     public static void Check(RunMemento memento, IContentDefinitions content)
     {
-        CheckGear(memento.Deck, content);
+        CheckGear(memento.Deck.Cards, content);
         CheckSpoils(memento, content);
     }
 
@@ -30,10 +30,10 @@ internal static class RunCardKindRules
 
             UnreachableStateException.ThrowUnless(
                 card.EquippedItemIds.Count == 0 || RunCardKinds.CanCarryItems(definition),
-                $"Saved deck card {card.RunCardId} carries items, but {definition.CardType} cards can't.");
+                $"Saved deck card {card.RunCardId} carries items, but {definition.Play.CardType} cards can't.");
             UnreachableStateException.ThrowUnless(
                 card.EnchantmentId is null || RunCardKinds.CanTakeEnchantment(definition),
-                $"Saved deck card {card.RunCardId} is enchanted, but {definition.CardType} cards can't be.");
+                $"Saved deck card {card.RunCardId} is enchanted, but {definition.Play.CardType} cards can't be.");
         }
     }
 
@@ -50,8 +50,8 @@ internal static class RunCardKindRules
 
         IEnumerable<(string Holder, CardDefId Card)> offered =
         [
-            .. (memento.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
-            .. (memento.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card))
+            .. (memento.Position.Room.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
+            .. (memento.Position.Room.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card))
         ];
         foreach ((string holder, CardDefId cardId) in offered)
         {

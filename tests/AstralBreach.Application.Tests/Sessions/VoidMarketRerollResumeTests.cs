@@ -27,7 +27,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
 
             Assert.Equal(RunOperationError.None, session.RerollShop().Error);
             _rerolledShop = session.GetSnapshot().PhaseState.ActiveShop!;
-            _recentOffersAfterReroll = TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds;
+            _recentOffersAfterReroll = TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered;
         }
         catch
         {
@@ -79,7 +79,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     {
         Resume().Save();
 
-        Assert.Equal(_recentOffersAfterReroll, TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds);
+        Assert.Equal(_recentOffersAfterReroll, TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered);
     }
 
     private RunSession Resume() => _content.Resume(_save.Reopen());

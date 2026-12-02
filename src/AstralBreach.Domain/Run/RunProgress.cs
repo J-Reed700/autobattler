@@ -4,7 +4,7 @@ namespace AstralBreach.Domain.Run;
 /// The run's counters. <see cref="StepCounter"/> counts the random steps taken, so each step draws from a seed of its
 /// own and a restored run draws exactly what the saved one would have.
 /// </summary>
-internal sealed record RunProgress(int BattlesWon, int ElitesDefeated, int StepCounter)
+public sealed record RunProgress(int BattlesWon, int ElitesDefeated, int StepCounter)
 {
     public static RunProgress Fresh { get; } = new(BattlesWon: 0, ElitesDefeated: 0, StepCounter: 0);
 

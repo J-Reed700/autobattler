@@ -189,20 +189,20 @@ public sealed partial class CombatLogPanel : PanelContainer
                 bool targetIsPlayer = IsPlayerUnit(dmg.TargetId);
                 string targetName = ResolveUnitName(dmg.TargetId);
                 string sourceName = dmg.SourceId.HasValue ? ResolveUnitName(dmg.SourceId.Value) : "Hazard";
-                string amountBb = FormatDamageBreakdownBb(dmg);
+                string amountBb = FormatDamageBreakdownBb(dmg.Damage);
 
                 bool isCommanderTarget = targetName.Contains("Commander", StringComparison.OrdinalIgnoreCase);
-                if (isCommanderTarget && dmg.HpDamage > 0)
+                if (isCommanderTarget && dmg.Damage.HpDamage > 0)
                 {
                     isCommanderHighlight = true;
                     isCommanderFocus = true;
-                    string plainBreakdown = FormatDamageBreakdownPlain(dmg);
-                    plainSummary = $"[{BattleTime.SecondsAt(evt.Tick):0.0}s] {sourceName} hit {targetName} for {plainBreakdown} ({dmg.DamageType})";
+                    string plainBreakdown = FormatDamageBreakdownPlain(dmg.Damage);
+                    plainSummary = $"[{BattleTime.SecondsAt(evt.Tick):0.0}s] {sourceName} hit {targetName} for {plainBreakdown} ({dmg.Damage.DamageType})";
                     return $"{timeTag} [b][color={HexDamage}]WARN[/color][/b] [color={HexActor}]{EscapeBb(sourceName)}[/color] [color={HexDim}]→[/color] [color={HexActor}]{EscapeBb(targetName)}[/color]: {amountBb}";
                 }
 
                 // Keep non-commander basic log concise so log stays readable without noise.
-                if (dmg.HpDamage >= 8 || dmg.IsAbilityDamage || !targetIsPlayer)
+                if (dmg.Damage.HpDamage >= 8 || dmg.Damage.IsAbilityDamage || !targetIsPlayer)
                 {
                     return $"{timeTag} [color={HexActor}]{EscapeBb(sourceName)}[/color] [color={HexDim}]→[/color] [color={HexActor}]{EscapeBb(targetName)}[/color]: {amountBb}";
                 }
@@ -253,31 +253,31 @@ public sealed partial class CombatLogPanel : PanelContainer
         }
     }
 
-    private static string FormatDamageBreakdownBb(DamageDealtEvent dmg)
+    private static string FormatDamageBreakdownBb(LandedDamage damage)
     {
-        if (dmg.ShieldAbsorbed > 0 && dmg.HpDamage > 0)
+        if (damage.ShieldAbsorbed > 0 && damage.HpDamage > 0)
         {
-            return $"[color={HexShield}]-{dmg.ShieldAbsorbed} shd[/color] [color={HexDamage}]-{dmg.HpDamage} HP[/color]";
+            return $"[color={HexShield}]-{damage.ShieldAbsorbed} shd[/color] [color={HexDamage}]-{damage.HpDamage} HP[/color]";
         }
 
-        if (dmg.ShieldAbsorbed > 0)
+        if (damage.ShieldAbsorbed > 0)
         {
-            return $"[color={HexShield}]-{dmg.ShieldAbsorbed} shd[/color]";
+            return $"[color={HexShield}]-{damage.ShieldAbsorbed} shd[/color]";
         }
 
-        return $"[color={HexDamage}]-{dmg.HpDamage} HP[/color]";
+        return $"[color={HexDamage}]-{damage.HpDamage} HP[/color]";
     }
 
-    private static string FormatDamageBreakdownPlain(DamageDealtEvent dmg)
+    private static string FormatDamageBreakdownPlain(LandedDamage damage)
     {
-        if (dmg.ShieldAbsorbed > 0 && dmg.HpDamage > 0)
+        if (damage.ShieldAbsorbed > 0 && damage.HpDamage > 0)
         {
-            return $"{dmg.FinalAmount} ({dmg.ShieldAbsorbed} shd, {dmg.HpDamage} HP)";
+            return $"{damage.FinalAmount} ({damage.ShieldAbsorbed} shd, {damage.HpDamage} HP)";
         }
 
-        return dmg.ShieldAbsorbed > 0
-            ? $"{dmg.ShieldAbsorbed} shd"
-            : $"{dmg.HpDamage} HP";
+        return damage.ShieldAbsorbed > 0
+            ? $"{damage.ShieldAbsorbed} shd"
+            : $"{damage.HpDamage} HP";
     }
 
     private string ResolveUnitName(UnitId id)
@@ -298,9 +298,9 @@ public sealed partial class CombatLogPanel : PanelContainer
         {
             foreach (UnitDefinition u in _catalog.Units.Values)
             {
-                if (u.ActiveAbility is not null && u.ActiveAbility.Id == abilityId)
+                if (u.Kit.ActiveAbility is not null && u.Kit.ActiveAbility.Id == abilityId)
                 {
-                    return u.ActiveAbility.Name;
+                    return u.Kit.ActiveAbility.Name;
                 }
             }
         }

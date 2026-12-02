@@ -19,9 +19,10 @@ internal static class CosmeticMapper
         Description: fields.StatedText(nameof(cosmetic.Description), cosmetic.Description),
         Slot: fields.Stated(nameof(cosmetic.Slot), cosmetic.Slot),
         Rarity: fields.Stated(nameof(cosmetic.Rarity), cosmetic.Rarity),
-        VisualStyleKey: fields.StatedText(nameof(cosmetic.VisualStyleKey), cosmetic.VisualStyleKey),
-        PrimaryColorHex: fields.StatedText(nameof(cosmetic.PrimaryColorHex), cosmetic.PrimaryColorHex),
-        SecondaryColorHex: fields.StatedText(nameof(cosmetic.SecondaryColorHex), cosmetic.SecondaryColorHex),
+        Look: new CosmeticLook(
+            VisualStyleKey: fields.StatedText(nameof(cosmetic.VisualStyleKey), cosmetic.VisualStyleKey),
+            PrimaryColorHex: fields.StatedText(nameof(cosmetic.PrimaryColorHex), cosmetic.PrimaryColorHex),
+            SecondaryColorHex: fields.StatedText(nameof(cosmetic.SecondaryColorHex), cosmetic.SecondaryColorHex)),
         SourceHint: fields.NonBlankText(nameof(cosmetic.SourceHint), cosmetic.SourceHint));
 
     private sealed class CosmeticDto : ContentEntry

@@ -11,15 +11,16 @@ internal sealed class ShrineMaxHpOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (choice.MaxHpDelta == 0)
+        AnomalyResourceChange change = choice.Resources;
+        if (change.MaxHpDelta == 0)
         {
             return state;
         }
 
         RunResources before = state.Resources;
-        int maxHp = Math.Max(RunResources.MinimumMaxHp, before.MaxHp + choice.MaxHpDelta);
-        int currentHp = choice.MaxHpDelta > 0 && choice.HpDelta == 0 ? Math.Min(maxHp, before.CurrentHp + (maxHp - before.MaxHp))
-            : choice.MaxHpDelta < 0 ? Math.Min(before.CurrentHp, maxHp)
+        int maxHp = Math.Max(RunResources.MinimumMaxHp, before.MaxHp + change.MaxHpDelta);
+        int currentHp = change.MaxHpDelta > 0 && change.HpDelta == 0 ? Math.Min(maxHp, before.CurrentHp + (maxHp - before.MaxHp))
+            : change.MaxHpDelta < 0 ? Math.Min(before.CurrentHp, maxHp)
             : before.CurrentHp;
         return state with { Resources = before with { MaxHp = maxHp, CurrentHp = currentHp } };
     }

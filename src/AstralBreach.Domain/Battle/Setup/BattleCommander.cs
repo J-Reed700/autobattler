@@ -9,10 +9,15 @@ namespace AstralBreach.Domain.Battle.Setup;
 public sealed record BattleCommander(
     UnitDefinition Definition,
     int StartingHp,
-    int? MaxHpOverride,
+    int? RunMaxHp,
     IReadOnlyList<ItemDefinition> Items)
 {
     public UnitDefinition Definition { get; } = Definition ?? throw new ArgumentNullException(nameof(Definition));
+
+    /// <summary>The Max HP the run has given the commander, which is at least 1, as every unit's is.</summary>
+    public int? RunMaxHp { get; } = RunMaxHp is null or >= 1
+        ? RunMaxHp
+        : throw new ArgumentOutOfRangeException(nameof(RunMaxHp), RunMaxHp, "A Max HP is at least 1.");
 
     public IReadOnlyList<ItemDefinition> Items { get; } = Items ?? throw new ArgumentNullException(nameof(Items));
 }

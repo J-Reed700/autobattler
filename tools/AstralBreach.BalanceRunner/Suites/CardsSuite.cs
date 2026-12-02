@@ -55,13 +55,13 @@ internal sealed class CardsSuite(
         double impactScore = CardAuditVerdict.ImpactScore(winDelta, hpPercentDelta, pulsesDelta);
         double playRate = variant.InjectedCardPlayRatePercent;
 
-        string costLabel = card.IsXCost
+        string costLabel = card.Cost.IsXCost
             ? "X"
-            : card.EnergyCost.ToString(CultureInfo.InvariantCulture);
+            : card.Cost.Energy.ToString(CultureInfo.InvariantCulture);
 
         return new MeasuredCard(
             commander,
-            new AuditedCard(card.Id.Value, card.FactionTag, card.CardType, card.Rarity, costLabel),
+            new AuditedCard(card.Id.Value, card.FactionTag, card.Play.CardType, card.Rarity, costLabel),
             new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore));
     }
 }

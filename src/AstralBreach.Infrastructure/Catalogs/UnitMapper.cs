@@ -20,31 +20,34 @@ internal static class UnitMapper
         new(
             Id: new UnitDefId(unit.Id),
             Name: fields.StatedText(nameof(unit.Name), unit.Name),
-            UnitClass: fields.Stated(nameof(unit.UnitClass), unit.UnitClass),
-            MovementArchetype: fields.Stated(nameof(unit.MovementArchetype), unit.MovementArchetype),
-            TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
+            Profile: new UnitProfile(
+                UnitClass: fields.Stated(nameof(unit.UnitClass), unit.UnitClass),
+                MovementArchetype: fields.Stated(nameof(unit.MovementArchetype), unit.MovementArchetype),
+                TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
+                Traits: unit.Traits is { Count: > 0 } ? unit.Traits : null,
+                IsLegendaryHero: unit.IsLegendaryHero),
             // A unit whose stats are missing loads with none; the problem holds it back.
             BaseStats: fields.StatedObject(nameof(unit.BaseStats), unit.BaseStats, Stats, unloaded: default),
             Reforming: fields.Stated(nameof(unit.Reforming), unit.Reforming),
-            ActiveAbility: ActiveAbility(unit, fields, effects),
-            InnateTriggers: fields.ResolveAll(nameof(unit.InnateTriggerIds), unit.InnateTriggerIds, id => new AugmentDefId(id), augments),
-            Traits: unit.Traits is { Count: > 0 } ? unit.Traits : null,
-            IsLegendaryHero: unit.IsLegendaryHero,
-            CommandPhaseEnergyBonus: unit.CommandPhaseEnergyBonus,
-            Tier2UnlockTriggerId: fields.OptionalId(nameof(unit.Tier2UnlockTriggerId), unit.Tier2UnlockTriggerId, id => new AugmentDefId(id)),
-            Tier2BonusSummary: fields.OptionalText(nameof(unit.Tier2BonusSummary), unit.Tier2BonusSummary),
-            Tier3BonusSummary: fields.OptionalText(nameof(unit.Tier3BonusSummary), unit.Tier3BonusSummary));
+            Kit: new UnitKit(
+                ActiveAbility: ActiveAbility(unit, fields, effects),
+                InnateTriggers: fields.ResolveAll(nameof(unit.InnateTriggerIds), unit.InnateTriggerIds, id => new AugmentDefId(id), augments),
+                CommandPhaseEnergyBonus: unit.CommandPhaseEnergyBonus),
+            Promotion: new UnitPromotionPath(
+                Tier2UnlockTriggerId: fields.OptionalId(nameof(unit.Tier2UnlockTriggerId), unit.Tier2UnlockTriggerId, id => new AugmentDefId(id)),
+                Tier2BonusSummary: fields.OptionalText(nameof(unit.Tier2BonusSummary), unit.Tier2BonusSummary),
+                Tier3BonusSummary: fields.OptionalText(nameof(unit.Tier3BonusSummary), unit.Tier3BonusSummary)));
 
     private static UnitStats Stats(UnitStatsDto stats, EntryFields fields) => new(
         MaxHp: fields.Stated(nameof(stats.MaxHp), stats.MaxHp),
-        Attack: fields.Stated(nameof(stats.Attack), stats.Attack),
-        Flux: fields.Stated(nameof(stats.Flux), stats.Flux),
-        Haste: fields.Stated(nameof(stats.Haste), stats.Haste),
+        Offense: new UnitOffense(
+            Attack: fields.Stated(nameof(stats.Attack), stats.Attack),
+            Flux: fields.Stated(nameof(stats.Flux), stats.Flux),
+            Haste: fields.Stated(nameof(stats.Haste), stats.Haste),
+            CritChance: fields.Stated(nameof(stats.CritChance), stats.CritChance),
+            CritMultiplier: fields.Stated(nameof(stats.CritMultiplier), stats.CritMultiplier)),
         Armor: fields.Stated(nameof(stats.Armor), stats.Armor),
-        MaxMana: fields.Stated(nameof(stats.MaxMana), stats.MaxMana),
-        ManaRegen: fields.Stated(nameof(stats.ManaRegen), stats.ManaRegen),
-        CritChance: fields.Stated(nameof(stats.CritChance), stats.CritChance),
-        CritMultiplier: fields.Stated(nameof(stats.CritMultiplier), stats.CritMultiplier),
+        Mana: new UnitMana(Max: fields.Stated(nameof(stats.MaxMana), stats.MaxMana), Regen: fields.Stated(nameof(stats.ManaRegen), stats.ManaRegen)),
         Leech: fields.Stated(nameof(stats.Leech), stats.Leech),
         Range: fields.Stated(nameof(stats.Range), stats.Range),
         MoveTicks: fields.Stated(nameof(stats.MoveTicks), stats.MoveTicks));

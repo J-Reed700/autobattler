@@ -186,7 +186,7 @@ internal sealed class RouteWalker
         for (int i = 0; i < anomaly.Choices.Count; i++)
         {
             AnomalyChoiceDefinition choice = anomaly.Choices[i];
-            if (choice.SalvageDelta >= -currentSalvage && choice.HpDelta >= 0 && choice.MaxHpDelta >= 0)
+            if (choice.Resources.SalvageDelta >= -currentSalvage && choice.Resources.HpDelta >= 0 && choice.Resources.MaxHpDelta >= 0)
             {
                 return i;
             }
@@ -194,7 +194,7 @@ internal sealed class RouteWalker
 
         for (int i = 0; i < anomaly.Choices.Count; i++)
         {
-            if (anomaly.Choices[i].SalvageDelta >= -currentSalvage)
+            if (anomaly.Choices[i].Resources.SalvageDelta >= -currentSalvage)
             {
                 return i;
             }

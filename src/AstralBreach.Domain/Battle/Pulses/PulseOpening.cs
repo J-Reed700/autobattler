@@ -76,7 +76,7 @@ internal sealed class PulseOpening(
         TraitSynergies bonuses = synergies.For(side);
         foreach (Unit ally in roster.GetAlive(side))
         {
-            int forgeShield = ally.Definition.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
+            int forgeShield = ally.Definition.Profile.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
             effects.GrantShield(sourceId, ally.Id, bonuses.PulseTeamShield + forgeShield);
         }
 
@@ -91,7 +91,7 @@ internal sealed class PulseOpening(
     {
         if (sectorScaling.PulseStartManaBonus > 0)
         {
-            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.Stats.MaxMana > 0))
+            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.Stats.Mana.Max > 0))
             {
                 effects.GrantMana(unit.Id, unit.Id, sectorScaling.PulseStartManaBonus);
             }

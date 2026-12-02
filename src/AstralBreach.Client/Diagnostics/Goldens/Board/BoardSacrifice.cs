@@ -26,7 +26,7 @@ internal sealed class BoardSacrifice
     {
         BattleSnapshot snapshot = _stage.Snapshot;
         CardSnapshot handCard = snapshot.Deck.Hand.FirstOrDefault() ?? throw new InvalidOperationException("The hand holds no card to aim.");
-        CardTargeting sacrifice = _stage.Catalog.Cards[SacrificeCard].Targeting();
+        CardTargeting sacrifice = _stage.Catalog.Cards[SacrificeCard].Play.Targeting();
         HexCoord commander = BoardHexes.Unit(snapshot, "commander", u => u.Faction == Faction.Player && u.Profile.UnitClass == UnitClass.Commander).Position;
         HexCoord ally = BoardHexes.Unit(snapshot, "ally", u => u.Faction == Faction.Player && u.Profile.UnitClass != UnitClass.Commander).Position;
 

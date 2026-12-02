@@ -89,9 +89,9 @@ public sealed class AbilityEffectTests
             ],
             army.ContextFor(army.Ally1));
 
-        Assert.Equal(15, army.Ally1.Stats.Attack);
-        Assert.Equal(15, army.Ally2.Stats.Attack);
-        Assert.Equal(1.2, army.Ally1.Stats.Haste, precision: 3);
+        Assert.Equal(15, army.Ally1.Stats.Offense.Attack);
+        Assert.Equal(15, army.Ally2.Stats.Offense.Attack);
+        Assert.Equal(1.2, army.Ally1.Stats.Offense.Haste, precision: 3);
     }
 
     [Fact]
@@ -108,8 +108,8 @@ public sealed class AbilityEffectTests
 
         Assert.Equal(2, army.Ally2.Tier);
         Assert.Equal(20, army.Ally2.Shield);
-        Assert.Equal(army.Ally2.Stats.MaxMana, army.Ally2.Mana, precision: 6);
-        Assert.True(army.Ally2.Stats.Flux >= 20);
+        Assert.Equal(army.Ally2.Stats.Mana.Max, army.Ally2.Mana, precision: 6);
+        Assert.True(army.Ally2.Stats.Offense.Flux >= 20);
     }
 
     [Fact]

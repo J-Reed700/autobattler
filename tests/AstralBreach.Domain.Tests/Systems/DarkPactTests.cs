@@ -40,15 +40,17 @@ public sealed class DarkPactTests
             new CardDefId("card_dark_pact"),
             "Dark Pact",
             "Lose 5 Commander HP. Gain 2 Energy and draw 2 cards.",
-            CardType.Order,
-            EnergyCost: 0,
-            CardTargetRule.None,
-            OrderEffects:
-            [
-                new PayCommanderHealthStep(SelfDamage),
-                new GrantEnergyStep(2),
-                new DrawCardsStep(2)
-            ], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 0),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.None,
+                OrderEffects:
+                [
+                    new PayCommanderHealthStep(SelfDamage),
+                    new GrantEnergyStep(2),
+                    new DrawCardsStep(2)
+                ]));
 
         List<CardInstance> cards = Enumerable.Range(1, 8)
             .Select(i => new CardInstance(new CardInstanceId(i), darkPactDef))

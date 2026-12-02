@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 
@@ -23,30 +24,23 @@ internal sealed class RunHistoryEntryDto
         ArgumentNullException.ThrowIfNull(entry);
         return new RunHistoryEntryDto
         {
-            RunId = entry.RunId,
-            Seed = entry.Seed,
-            CommanderId = entry.CommanderId,
+            RunId = entry.Identity.RunId,
+            Seed = entry.Identity.Seed,
+            CommanderId = entry.Identity.CommanderId,
             CommanderName = entry.CommanderName,
-            Mode = entry.Mode,
-            BreachDepth = entry.BreachDepth,
-            Victory = entry.Victory,
-            ActReached = entry.ActReached,
-            BattlesWon = entry.BattlesWon,
-            ElitesDefeated = entry.ElitesDefeated,
+            Mode = entry.Identity.Mode,
+            BreachDepth = entry.Identity.BreachDepth,
+            Victory = entry.Outcome.Victory,
+            ActReached = entry.Outcome.ActReached,
+            BattlesWon = entry.Outcome.BattlesWon,
+            ElitesDefeated = entry.Outcome.ElitesDefeated,
             CompletedAtUtc = entry.CompletedAtUtc
         };
     }
 
     public RunHistoryEntry ToDomain() => new(
-        RunId,
-        Seed,
-        CommanderId,
+        new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
         CommanderName,
-        Mode,
-        BreachDepth,
-        Victory,
-        ActReached,
-        BattlesWon,
-        ElitesDefeated,
+        new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated),
         CompletedAtUtc);
 }

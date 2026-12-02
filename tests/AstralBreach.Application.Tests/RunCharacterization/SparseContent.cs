@@ -40,7 +40,7 @@ internal static class SparseContent
             .Min(StringComparer.Ordinal)!;
         HashSet<CardDefId> cards =
         [
-            .. commander.StarterDeckCardIds,
+            .. commander.StartingKit.DeckCardIds,
             FirstCard(full, faction, CardType.Unit),
             FirstCard(full, FactionTags.Neutral, CardType.Order),
             FirstCard(full, foreign, CardType.Unit),
@@ -49,17 +49,18 @@ internal static class SparseContent
         catalog.RetainCards(card => cards.Contains(card.Id));
         HashSet<RelicDefId> relics =
         [
-            commander.StartingRelicId,
+            commander.StartingKit.RelicId,
             FirstRelic(full, relic => relic.Rarity == RelicRarity.Common && relic.FactionTag == faction),
             FirstRelic(full, relic => relic.Rarity == RelicRarity.Common && relic.FactionTag == foreign),
             FirstRelic(full, relic => relic.Rarity == RelicRarity.Rare && relic.FactionTag == foreign),
-            FirstRelic(full, relic => relic.Rarity == RelicRarity.Starter && relic.Id != commander.StartingRelicId),
+            FirstRelic(full, relic => relic.Rarity == RelicRarity.Starter && relic.Id != commander.StartingKit.RelicId),
         ];
         catalog.RetainRelics(relic => relics.Contains(relic.Id));
-        RelicDefinition starter = full.GetRelic(commander.StartingRelicId);
+        RelicDefinition starter = full.GetRelic(commander.StartingKit.RelicId);
+        RelicPassiveModifiers modifiers = starter.Modifiers ?? new RelicPassiveModifiers();
         catalog.Put(starter with
         {
-            Modifiers = (starter.Modifiers ?? new RelicPassiveModifiers()) with { ShopDiscountPercent = CutPriceDiscount },
+            Modifiers = modifiers with { Run = modifiers.Run with { ShopDiscountPercent = CutPriceDiscount } },
         });
         catalog.RetainItems(static item => item.Rarity == ItemRarity.Mythic);
         return catalog;
@@ -70,12 +71,12 @@ internal static class SparseContent
     {
         CommanderDefinition minimalDeck = commander with
         {
-            StarterDeckCardIds = [.. commander.StarterDeckCardIds.Take(RunDeck.MinimumSize)],
+            StartingKit = commander.StartingKit with { DeckCardIds = [.. commander.StartingKit.DeckCardIds.Take(RunDeck.MinimumSize)] }
         };
         SyntheticContentCatalog catalog = OnlyCommander(full, minimalDeck);
-        HashSet<CardDefId> deck = [.. minimalDeck.StarterDeckCardIds];
+        HashSet<CardDefId> deck = [.. minimalDeck.StartingKit.DeckCardIds];
         catalog.RetainCards(card => card.Rarity == CardRarity.Starter || deck.Contains(card.Id));
-        catalog.RetainRelics(relic => relic.Id == commander.StartingRelicId);
+        catalog.RetainRelics(relic => relic.Id == commander.StartingKit.RelicId);
         catalog.RetainItems(static _ => false);
         catalog.RetainCosmetics(static _ => false);
         return catalog;
@@ -91,7 +92,7 @@ internal static class SparseContent
 
     private static CardDefId FirstCard(IContentCatalog full, string faction, CardType type) =>
         full.Cards.Values
-            .Where(card => card.Rarity != CardRarity.Starter && card.FactionTag == faction && card.CardType == type)
+            .Where(card => card.Rarity != CardRarity.Starter && card.FactionTag == faction && card.Play.CardType == type)
             .MinBy(static card => card.Id.Value, StringComparer.Ordinal)!.Id;
 
     private static RelicDefId FirstRelic(IContentCatalog full, Func<RelicDefinition, bool> kind) =>

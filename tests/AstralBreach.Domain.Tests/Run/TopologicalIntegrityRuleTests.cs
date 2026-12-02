@@ -42,7 +42,7 @@ public sealed class TopologicalIntegrityRuleTests
             $"Edge {Id(0, 0)} (floor 0) -> {Id(2, 0)} (floor 2) must advance exactly one floor.",
             $"Non-Floor-0 node {Id(1, 0)} on floor 1 has no incoming parent edges."
         ]),
-        new("boss off its floor", static () => CraftedActMap.Standard().With(11, 2, static boss => boss with { Floor = 12 }).Build(),
+        new("boss off its floor", static () => CraftedActMap.Standard().With(11, 2, static boss => boss with { Placement = boss.Placement with { Floor = 12 } }).Build(),
         [
             $"Edge {Id(10, 0)} (floor 10) -> {Boss} (floor 12) must advance exactly one floor.",
             $"Edge {Id(10, 1)} (floor 10) -> {Boss} (floor 12) must advance exactly one floor.",
@@ -71,7 +71,7 @@ public sealed class TopologicalIntegrityRuleTests
         new("several faults", static () => CraftedActMap.Standard()
                 .WithNext(9, 2)
                 .WithNext(10, 2)
-                .With(11, 2, static boss => boss with { Floor = 12 })
+                .With(11, 2, static boss => boss with { Placement = boss.Placement with { Floor = 12 } })
                 .WithNext(0, 0, Id(1, 1))
                 .WithNext(0, 1, Id(1, 0))
                 .Build(13, CraftedActMap.BossId),

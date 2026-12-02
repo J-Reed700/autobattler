@@ -10,8 +10,8 @@ using AstralBreach.Domain.Tests.Combat;
 namespace AstralBreach.Domain.Tests.Battle;
 
 /// <summary>
-/// A battle is built from parts that refuse to be made without what they hold, naming what is missing, and from a
-/// sector that refuses a place no run reaches.
+/// A battle is built from parts that refuse to be made without what they hold, naming what is missing, from a sector
+/// that refuses a place no run reaches, and from a commander that refuses a Max HP no unit has.
 /// </summary>
 public sealed class BattlePartsTests
 {
@@ -57,6 +57,17 @@ public sealed class BattlePartsTests
         ArgumentNullException refusal = Assert.Throws<ArgumentNullException>(() => new BattleCommander(Commander(), 100, null, null!));
 
         Assert.Equal("Items", refusal.ParamName);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void TheCommanderRefusesARunMaxHpBelowOne(int runMaxHp)
+    {
+        ArgumentOutOfRangeException refusal = Assert.Throws<ArgumentOutOfRangeException>(() => new BattleCommander(Commander(), 100, runMaxHp, []));
+
+        Assert.Equal("RunMaxHp", refusal.ParamName);
+        Assert.Equal(runMaxHp, refusal.ActualValue);
     }
 
     [Fact]

@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -24,13 +25,23 @@ internal static class RestoreContent
     public static readonly EnchantmentDefId Enchantment = new("ench_reactive");
 
     public static readonly CommanderDefinition Commander = new(
-        new CommanderDefId("cmd_vanguard"), new UnitDefId("unit_cmd_vanguard"), "Kael", "Breach Captain", Faction, "Test commander.",
-        StartingRelic,
-        [.. Enumerable.Repeat(StarterUnit, 4), .. Enumerable.Repeat(StarterOrder, 4), .. Enumerable.Repeat(StarterBanner, 4)]);
+        new CommanderDefId("cmd_vanguard"),
+        new UnitDefId("unit_cmd_vanguard"),
+        "Kael",
+        "Breach Captain",
+        Faction,
+        "Test commander.",
+        new StartingKit(
+            StartingRelic,
+            [.. Enumerable.Repeat(StarterUnit, 4), .. Enumerable.Repeat(StarterOrder, 4), .. Enumerable.Repeat(StarterBanner, 4)]));
 
     public static readonly UnitDefinition CommanderUnit = new(
-        Commander.UnitDefId, "Kael", UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest,
-        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12), Reforming: false, InnateTriggers: []);
+        Commander.UnitDefId,
+        "Kael",
+        new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+        new UnitStats(100, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
+        Reforming: false,
+        new UnitKit(InnateTriggers: []));
 
     public static IReadOnlyList<CardDefinition> Cards { get; } =
     [
@@ -60,16 +71,16 @@ internal static class RestoreContent
 
     public static IReadOnlyList<ItemDefinition> Items { get; } =
     [
-        new(Item, "Plating", "Armor.", ItemRarity.Common, BonusMaxHp: 10),
-        new(new ItemDefId("item_scope"), "Scope", "Aim.", ItemRarity.Common, BonusAttack: 2),
-        new(new ItemDefId("item_core"), "Core", "Flux.", ItemRarity.Rare, BonusFlux: 3),
-        new(new ItemDefId("item_halo"), "Halo", "Armor.", ItemRarity.Mythic, BonusArmor: 4)
+        new(Item, "Plating", "Armor.", ItemRarity.Common, new StatModifier { MaxHp = 10 }),
+        new(new ItemDefId("item_scope"), "Scope", "Aim.", ItemRarity.Common, new StatModifier { Attack = 2 }),
+        new(new ItemDefId("item_core"), "Core", "Flux.", ItemRarity.Rare, new StatModifier { Flux = 3 }),
+        new(new ItemDefId("item_halo"), "Halo", "Armor.", ItemRarity.Mythic, new StatModifier { Armor = 4 })
     ];
 
     public static IReadOnlyList<HeroCosmeticDefinition> Cosmetics { get; } =
     [
-        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "test", "#FFFFFF", "#000000", "Elite & Boss Trophy Drop"),
-        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, "test", "#FFFFFF", "#000000", "Elite & Boss Trophy Drop")
+        new(new CosmeticDefId("cos_crown"), "Crown", "Test.", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop"),
+        new(new CosmeticDefId("cos_aura"), "Aura", "Test.", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("test", "#FFFFFF", "#000000"), "Elite & Boss Trophy Drop")
     ];
 
     /// <summary>A skirmish pair, an elite and a boss for each act, as the generator draws them.</summary>
@@ -105,8 +116,14 @@ internal static class RestoreContent
     }.WithEncounters(Encounters).WithEvents(Events);
 
     private static CardDefinition CardOf(CardDefId id, CardType type, CardRarity rarity) =>
-        new(id, id.Value, "Test card.", type, 1, type == CardType.Order ? CardTargetRule.AnyEnemy : CardTargetRule.EmptyDeployHex,
-            FactionTag: Faction, Rarity: rarity);
+        new(
+            id,
+            id.Value,
+            "Test card.",
+            FactionTag: Faction,
+            new CardCost(1),
+            new CardPlay(type, type == CardType.Order ? CardTargetRule.AnyEnemy : CardTargetRule.EmptyDeployHex),
+            Rarity: rarity);
 
     private static RelicDefinition RelicOf(RelicDefId id, RelicRarity rarity) =>
         new(id, id.Value, "Relic.", Faction, Trigger: null, rarity);

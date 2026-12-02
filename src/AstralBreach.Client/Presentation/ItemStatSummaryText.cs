@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 
 namespace AstralBreach.Client.Presentation;
 
@@ -13,18 +14,19 @@ public static class ItemStatSummaryText
     {
         ArgumentNullException.ThrowIfNull(item);
         var parts = new List<string>();
-        if (item.BonusMaxHp != 0) parts.Add($"+{item.BonusMaxHp} HP");
-        if (item.BonusAttack != 0) parts.Add($"+{item.BonusAttack} ATK");
-        if (item.BonusFlux != 0) parts.Add($"+{item.BonusFlux} FLX");
-        if (item.BonusArmor != 0) parts.Add($"+{item.BonusArmor} ARM");
-        if (item.StartingShield != 0) parts.Add($"+{item.StartingShield} SHD");
-        if (item.BonusHaste > 0.0) parts.Add($"+{item.BonusHaste:0.##} HST");
-        if (item.BonusCritChance > 0.0) parts.Add($"+{item.BonusCritChance * 100:0}% CRIT");
-        if (item.BonusLeech > 0.0) parts.Add($"+{item.BonusLeech * 100:0}% LCH");
-        if (item.BonusManaRegen > 0.0) parts.Add($"+{item.BonusManaRegen:0.##} MP/s");
-        if (item.StartingManaPercent > 0.0) parts.Add($"+{item.StartingManaPercent * 100:0}% START MP");
-        if (item.ThornsDamage != 0) parts.Add($"+{item.ThornsDamage} THRN");
-        if (item.ExecuteThresholdPercent > 0.0) parts.Add($"{item.ExecuteThresholdPercent * 100:0}% EXEC");
+        StatModifier bonuses = item.StatBonuses;
+        if (bonuses.MaxHp != 0) parts.Add($"+{bonuses.MaxHp} HP");
+        if (bonuses.Attack != 0) parts.Add($"+{bonuses.Attack} ATK");
+        if (bonuses.Flux != 0) parts.Add($"+{bonuses.Flux} FLX");
+        if (bonuses.Armor != 0) parts.Add($"+{bonuses.Armor} ARM");
+        if (item.Opening.StartingShield != 0) parts.Add($"+{item.Opening.StartingShield} SHD");
+        if (bonuses.Haste > 0.0) parts.Add($"+{bonuses.Haste:0.##} HST");
+        if (bonuses.CritChance > 0.0) parts.Add($"+{bonuses.CritChance * 100:0}% CRIT");
+        if (bonuses.Leech > 0.0) parts.Add($"+{bonuses.Leech * 100:0}% LCH");
+        if (bonuses.ManaRegen > 0.0) parts.Add($"+{bonuses.ManaRegen:0.##} MP/s");
+        if (item.Opening.StartingManaPercent > 0.0) parts.Add($"+{item.Opening.StartingManaPercent * 100:0}% START MP");
+        if (item.Passives.ThornsDamage != 0) parts.Add($"+{item.Passives.ThornsDamage} THRN");
+        if (item.Passives.ExecuteThresholdPercent > 0.0) parts.Add($"{item.Passives.ExecuteThresholdPercent * 100:0}% EXEC");
         return string.Join(" · ", parts);
     }
 }

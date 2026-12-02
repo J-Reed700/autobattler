@@ -16,7 +16,7 @@ public sealed class PassiveRelicTests
             new RelicDefId("execution_dynamo"),
             "Execution Dynamo",
             "First enemy kill each Clash Pulse banks +1 Energy.",
-            Modifiers: new RelicPassiveModifiers(FirstKillEnergyBankPerPulse: 1), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(FirstKillEnergyBankPerPulse: 1)), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = SystemsBattle.Create(new()
         {
@@ -86,7 +86,7 @@ public sealed class PassiveRelicTests
             new RelicDefId("aegis_aether_cell"),
             "Aegis Aether-Cell",
             "Commander starts battle with 20 Shield.",
-            Modifiers: new RelicPassiveModifiers(StartingCommanderShield: 20), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingCommanderShield: 20)), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Relics = [aetherCell] });
 
@@ -100,18 +100,17 @@ public sealed class PassiveRelicTests
             new RelicDefId("prismatic_lens"),
             "Prismatic Lens",
             "First Augment played each battle refunds 1 Energy and draws 1 card.",
-            Modifiers: new RelicPassiveModifiers(RefundFirstAugmentPerBattle: true), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(RefundFirstAugmentPerBattle: true)), FactionTag: FactionTags.Neutral);
 
         var augId = new AugmentDefId("aug_test_shell");
-        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", "PulseStarted", TriggerPriority.Augment, true, false, []);
+        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", new TriggerReaction("PulseStarted", TriggerPriority.Augment, true, false, []), new TriggerAttachment());
         var augCardDef = new CardDefinition(
             new CardDefId("card_aug_test"),
             "Test Shell",
             "Attach augment",
-            CardType.Augment,
-            EnergyCost: 2,
-            CardTargetRule.AnyAlly,
-            AugmentDefId: augId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 2),
+            new CardPlay(CardType.Augment, CardTargetRule.AnyAlly, AugmentDefId: augId));
 
         List<CardInstance> cards = Enumerable.Range(1, 10)
             .Select(i => new CardInstance(new CardInstanceId(i), augCardDef))

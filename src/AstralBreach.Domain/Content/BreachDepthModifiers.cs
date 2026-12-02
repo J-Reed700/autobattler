@@ -5,17 +5,18 @@ namespace AstralBreach.Domain.Content;
 /// <summary>
 /// Cumulative difficulty modifiers for Breach Depth ascension levels (0..5).
 /// </summary>
+/// <param name="Depth">The breach depth these modifiers are for.</param>
+/// <param name="Title">The depth's name.</param>
+/// <param name="Enemies">How much tougher and sooner the enemies come.</param>
+/// <param name="Start">How much less a run starts with.</param>
+/// <param name="ShopPriceMultiplier">What the Void Market's prices are multiplied by.</param>
+/// <param name="ActiveRuleSummaries">The rules in force at the depth, in words, one per rule in depth order.</param>
 public sealed record BreachDepthModifiers(
     int Depth,
     string Title,
-    double EnemyHpMultiplier,
-    double EnemyDamageMultiplier,
+    BreachEnemyModifiers Enemies,
+    BreachStartModifiers Start,
     double ShopPriceMultiplier,
-    int StartingSalvageDelta,
-    int WavePulseReduction,
-    double EliteBossHpBonusMultiplier,
-    double EliteBossCooldownMultiplier,
-    int StartingCommanderMaxHpDelta,
     IReadOnlyList<string> ActiveRuleSummaries)
 {
     public const int MinBreachDepth = 0;

@@ -57,7 +57,7 @@ internal sealed class CraftedActMap
             }
         }
 
-        nodes.Add(new MapNode(BossId, ActMapGenerator.BossFloor, BossLane, MapNodeType.Boss, BossEncounter, null, []));
+        nodes.Add(new MapNode(BossId, new MapNodePlacement(ActMapGenerator.BossFloor, BossLane), MapNodeType.Boss, BossEncounter, null, []));
         return new CraftedActMap(nodes.ToImmutable());
     }
 
@@ -76,7 +76,7 @@ internal sealed class CraftedActMap
         };
         AnomalyEventDefId? anomalyEvent = type == MapNodeType.AnomalyShrine ? ShrineEvent : null;
         SectorModifier modifier = (floor, lane, type) == (ApexFloor, ApexLane, MapNodeType.Elite) ? SectorModifier.Overclocked : SectorModifier.None;
-        return new MapNode(NodeId(floor, lane), floor, lane, type, encounter, anomalyEvent, next, modifier);
+        return new MapNode(NodeId(floor, lane), new MapNodePlacement(floor, lane), type, encounter, anomalyEvent, next, modifier);
     }
 
     /// <summary>The node at a place rebuilt as a <paramref name="type"/> node, keeping its links.</summary>

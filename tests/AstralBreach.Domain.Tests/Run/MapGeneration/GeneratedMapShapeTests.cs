@@ -97,14 +97,14 @@ public sealed class GeneratedMapShapeTests
 
         foreach (MapNode node in map.Nodes)
         {
-            if (node.Floor < ActMapGenerator.BossFloor)
+            if (node.Placement.Floor < ActMapGenerator.BossFloor)
             {
-                Assert.True(node.NextNodeIds.Count >= 1, $"Seed {seed}: Node {node.Id} on floor {node.Floor} has no outgoing edges.");
+                Assert.True(node.NextNodeIds.Count >= 1, $"Seed {seed}: Node {node.Id} on floor {node.Placement.Floor} has no outgoing edges.");
             }
 
             foreach (MapNodeId childId in node.NextNodeIds)
             {
-                Assert.Equal(node.Floor + 1, map.GetNode(childId).Floor);
+                Assert.Equal(node.Placement.Floor + 1, map.GetNode(childId).Placement.Floor);
             }
         }
     }
@@ -190,14 +190,14 @@ public sealed class GeneratedMapShapeTests
                 {
                     MapNode a = floorNodes[i];
                     MapNode b = floorNodes[j];
-                    Assert.True(a.Lane < b.Lane);
+                    Assert.True(a.Placement.Lane < b.Placement.Lane);
 
-                    int maxChildLaneA = a.NextNodeIds.Max(id => map.GetNode(id).Lane);
-                    int minChildLaneB = b.NextNodeIds.Min(id => map.GetNode(id).Lane);
+                    int maxChildLaneA = a.NextNodeIds.Max(id => map.GetNode(id).Placement.Lane);
+                    int minChildLaneB = b.NextNodeIds.Min(id => map.GetNode(id).Placement.Lane);
 
                     Assert.True(
                         maxChildLaneA <= minChildLaneB,
-                        $"Seed {seed} floor {f}: crossing edge between lane {a.Lane} (max child {maxChildLaneA}) and lane {b.Lane} (min child {minChildLaneB}).");
+                        $"Seed {seed} floor {f}: crossing edge between lane {a.Placement.Lane} (max child {maxChildLaneA}) and lane {b.Placement.Lane} (min child {minChildLaneB}).");
                 }
             }
         }

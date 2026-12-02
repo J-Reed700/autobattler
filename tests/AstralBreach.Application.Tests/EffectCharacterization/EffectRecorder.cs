@@ -118,5 +118,5 @@ internal static class EffectRecorder
     }
 
     private static string Describe(UnitStats s) => Invariant(
-        $"maxHp={s.MaxHp} attack={s.Attack} flux={s.Flux} haste={s.Haste:R} armor={s.Armor} maxMana={s.MaxMana} regen={s.ManaRegen:R} crit={s.CritChance:R}x{s.CritMultiplier:R} leech={s.Leech:R} range={s.Range} move={s.MoveTicks}");
+        $"maxHp={s.MaxHp} attack={s.Offense.Attack} flux={s.Offense.Flux} haste={s.Offense.Haste:R} armor={s.Armor} maxMana={s.Mana.Max} regen={s.Mana.Regen:R} crit={s.Offense.CritChance:R}x{s.Offense.CritMultiplier:R} leech={s.Leech:R} range={s.Range} move={s.MoveTicks}");
 }

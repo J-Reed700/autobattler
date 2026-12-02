@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Infrastructure.Catalogs;
@@ -18,19 +19,22 @@ internal static class ItemMapper
         Name: fields.StatedText(nameof(item.Name), item.Name),
         Description: fields.StatedText(nameof(item.Description), item.Description),
         Rarity: fields.Stated(nameof(item.Rarity), item.Rarity),
-        BonusMaxHp: item.BonusMaxHp,
-        BonusAttack: item.BonusAttack,
-        BonusFlux: item.BonusFlux,
-        BonusArmor: item.BonusArmor,
-        BonusHaste: item.BonusHaste,
-        BonusCritChance: item.BonusCritChance,
-        BonusLeech: item.BonusLeech,
-        BonusManaRegen: item.BonusManaRegen,
-        StartingShield: item.StartingShield,
-        StartingManaPercent: item.StartingManaPercent,
-        ThornsDamage: item.ThornsDamage,
-        ExecuteThresholdPercent: item.ExecuteThresholdPercent,
-        GrantedAugmentId: fields.OptionalId(nameof(item.GrantedAugmentId), item.GrantedAugmentId, id => new AugmentDefId(id)));
+        StatBonuses: new StatModifier
+        {
+            MaxHp = item.BonusMaxHp,
+            Attack = item.BonusAttack,
+            Flux = item.BonusFlux,
+            Armor = item.BonusArmor,
+            Haste = item.BonusHaste,
+            CritChance = item.BonusCritChance,
+            Leech = item.BonusLeech,
+            ManaRegen = item.BonusManaRegen
+        },
+        Opening: new LoadoutOpening(
+            StartingShield: item.StartingShield,
+            StartingManaPercent: item.StartingManaPercent,
+            GrantedAugmentId: fields.OptionalId(nameof(item.GrantedAugmentId), item.GrantedAugmentId, id => new AugmentDefId(id))),
+        Passives: new ItemPassives(ThornsDamage: item.ThornsDamage, ExecuteThresholdPercent: item.ExecuteThresholdPercent));
 
     private sealed class ItemDto : ContentEntry
     {
