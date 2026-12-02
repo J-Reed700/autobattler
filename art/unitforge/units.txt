@@ -160,3 +160,7 @@ u:enemy_chrono_stasis_weaver:Spell_Simple_Idle_Loop:0.3
 u:enemy_chrono_slip_stalker:Sword_Idle:0.3
 u:enemy_chrono_temporal_acolyte:Spell_Simple_Idle_Loop:0.3
 u:enemy_horizon_rift_weaver:Spell_Simple_Idle_Loop:0.3
+u:boss_apex_leviathan:Idle:0
+u:enemy_scrap_golem:Sword_Idle:0.3
+u:enemy_rift_phantom:Idle_Loop:0.3
+u:enemy_eclipse_penumbra_sentinel:Sword_Idle:0.3
