@@ -104,3 +104,16 @@ u:mana_relay:Idle:0
 u:aegis_overdrive_spire:Idle:0
 u:ossuary_mire_totem:Idle:0
 u:neutral_command_turret:Idle:0
+
+# Round 4 approved units
+u:forge_star_cannon:Idle:0:-22
+u:forge_ember_drone:Idle:0
+u:ossuary_blight_ravager:Idle:0.2:-28
+u:blight_spitter:Idle:0
+u:ossuary_behemoth:Idle:0.2:-28
+u:soul_furnace:Idle:0
+u:aether_extractor:Idle:0
+u:rift_obelisk:Idle:0
+u:forge_world_anvil:Idle:0
+u:eclipse_lunar_obelisk:Idle:0
+u:forge_anvil_foundry_banner:Idle:0
