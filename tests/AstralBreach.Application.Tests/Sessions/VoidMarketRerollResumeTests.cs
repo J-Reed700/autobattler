@@ -48,7 +48,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
     public void RerollingCountsTheRerollAndRaisesItsPrice()
     {
         Assert.Equal(1, _rerolledShop.RerollCount);
-        Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, _rerolledShop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice + ShopPricing.RerollIncrement, _rerolledShop.RerollPrice.Amount);
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class VoidMarketRerollResumeTests : IClassFixture<RealContentFixtu
         ShopSnapshot resumedShop = Resume().GetSnapshot().PhaseState.ActiveShop!;
 
         Assert.Equal(_rerolledShop.RerollCount, resumedShop.RerollCount);
-        Assert.Equal(_rerolledShop.RerollPrice, resumedShop.RerollPrice);
+        Assert.Equal(_rerolledShop.RerollPrice.Amount, resumedShop.RerollPrice.Amount);
     }
 
     [Fact]

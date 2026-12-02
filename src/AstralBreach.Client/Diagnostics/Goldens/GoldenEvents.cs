@@ -18,6 +18,8 @@ internal sealed class GoldenEvents
         _recording = recording;
     }
 
+    public Action Of(string eventName) => () => Write(eventName);
+
     public Action<T> Of<T>(string eventName) => arg => Write(eventName, arg);
 
     public Action<T1, T2> Of<T1, T2>(string eventName) => (arg1, arg2) => Write(eventName, arg1, arg2);

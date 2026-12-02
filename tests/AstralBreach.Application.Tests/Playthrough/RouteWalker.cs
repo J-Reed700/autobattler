@@ -140,7 +140,7 @@ internal sealed class RouteWalker
     {
         Assert.NotNull(room.PhaseState.ActiveShop);
         ShopCardOfferSnapshot? affordable = room.PhaseState.ActiveShop.Cards
-            .FirstOrDefault(o => !o.IsPurchased && o.Price <= room.Inventory.Salvage);
+            .FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= room.Inventory.Salvage);
         if (affordable is not null)
         {
             Assert.Equal(RunOperationError.None, session.BuyShopCard(affordable.OfferIndex).Error);

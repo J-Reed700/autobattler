@@ -7,7 +7,7 @@ namespace AstralBreach.Domain.Run;
 /// Which kinds of card a run lets carry gear, take an enchantment or a draft upgrade. The run's commands refuse or
 /// skip every other card, and a saved run is checked against the same answers.
 /// </summary>
-internal static class RunCardKinds
+public static class RunCardKinds
 {
     /// <summary>Only Unit and Banner cards carry items.</summary>
     public static bool CanCarryItems(CardDefinition card) => IsFielded(card.Play.CardType);

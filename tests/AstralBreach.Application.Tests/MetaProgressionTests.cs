@@ -55,6 +55,20 @@ public sealed class MetaProgressionTests
         Assert.Equal([Crown], repository.Saved!.UnlockedCosmeticIds);
     }
 
+    /// <summary>An unsaved progression keeps its changes, and nothing it changes reaches another.</summary>
+    [Fact]
+    public void AnUnsavedProgressionStartsEmptyAndKeepsItsChangesToItself()
+    {
+        MetaProgression unsaved = MetaProgression.Unsaved(Catalog);
+        AssertEmpty(unsaved.GetSnapshot());
+
+        unsaved.UnlockCosmetic(Crown);
+        unsaved.EquipCosmetic(Vaelis, Crown);
+
+        Assert.Equal(Crown, unsaved.GetSnapshot().Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
+        AssertEmpty(MetaProgression.Unsaved(Catalog).GetSnapshot());
+    }
+
     [Fact]
     public void LoadSnapshotsTheSavedRecordsHistoryAndCosmetics()
     {

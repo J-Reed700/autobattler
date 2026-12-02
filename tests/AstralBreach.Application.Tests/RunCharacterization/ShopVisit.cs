@@ -37,9 +37,9 @@ internal sealed class ShopVisit(ExplorationContext context)
 
     private void CollectRelics()
     {
-        BuyAffordable(static shop => shop.Relics.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: true);
+        BuyAffordable(static shop => shop.Relics.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: true);
         Reroll();
-        BuyAffordable(static shop => shop.Relics.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: false);
+        BuyAffordable(static shop => shop.Relics.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: false);
         RemoveCard(preferEquipped: true);
     }
 
@@ -47,14 +47,14 @@ internal sealed class ShopVisit(ExplorationContext context)
     {
         Reroll();
         ShopSnapshot shop = CurrentShop(out int salvage);
-        ShopCardOfferSnapshot[] affordable = [.. shop.Cards.Where(o => !o.IsPurchased && o.Price <= salvage)];
+        ShopCardOfferSnapshot[] affordable = [.. shop.Cards.Where(o => !o.IsPurchased && o.Price.Amount <= salvage)];
         if (affordable.Length > 0)
         {
             ShopCardOfferSnapshot card = affordable[_visits % affordable.Length];
-            Buy(ShopPurchaseKind.Card, card.OfferIndex, card.Price, repeat: true);
+            Buy(ShopPurchaseKind.Card, card.OfferIndex, card.Price.Amount, repeat: true);
         }
 
-        BuyAffordable(static s => s.Items.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Item, repeat: true);
+        BuyAffordable(static s => s.Items.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Item, repeat: true);
         RemoveCard(preferEquipped: false);
     }
 
@@ -62,9 +62,9 @@ internal sealed class ShopVisit(ExplorationContext context)
     {
         for (int reroll = 0; reroll < 2; reroll++)
         {
-            BuyAffordable(static s => s.Cards.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Card, repeat: false);
-            BuyAffordable(static s => s.Items.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Item, repeat: false);
-            BuyAffordable(static s => s.Relics.Select(static o => (o.OfferIndex, o.Price, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: false);
+            BuyAffordable(static s => s.Cards.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Card, repeat: false);
+            BuyAffordable(static s => s.Items.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Item, repeat: false);
+            BuyAffordable(static s => s.Relics.Select(static o => (o.OfferIndex, o.Price.Amount, o.IsPurchased)), ShopPurchaseKind.Relic, repeat: false);
             Reroll();
         }
     }
@@ -107,9 +107,9 @@ internal sealed class ShopVisit(ExplorationContext context)
     private void Reroll()
     {
         ShopSnapshot shop = CurrentShop(out int salvage);
-        if (shop.RerollPrice <= salvage)
+        if (shop.RerollPrice.Amount <= salvage)
         {
-            context.Recorder.Do($"reroll for {shop.RerollPrice}", s => s.RerollShop());
+            context.Recorder.Do($"reroll for {shop.RerollPrice.Amount}", s => s.RerollShop());
         }
     }
 
@@ -118,7 +118,7 @@ internal sealed class ShopVisit(ExplorationContext context)
         RunSnapshot snapshot = context.Snapshot();
         ShopSnapshot shop = RunPhaseState.Require(snapshot.PhaseState.ActiveShop, snapshot.Phase);
         IReadOnlyList<RunCardSnapshot> deck = snapshot.Inventory.Deck;
-        if (snapshot.Inventory.Salvage < shop.CardRemovalPrice || deck.Count <= snapshot.Inventory.MinimumDeckSize)
+        if (snapshot.Inventory.Salvage < shop.CardRemoval.Price.Amount || deck.Count <= snapshot.Inventory.MinimumDeckSize)
         {
             return;
         }
@@ -126,7 +126,7 @@ internal sealed class ShopVisit(ExplorationContext context)
         RunCardSnapshot removed = (preferEquipped ? deck.FirstOrDefault(static c => c.EquippedItemIds.Count > 0) : null)
             ?? deck.FirstOrDefault(static c => c.Definition.Rarity == CardRarity.Starter)
             ?? deck[^1];
-        context.Recorder.Do($"remove card {removed.RunCardId} for {shop.CardRemovalPrice}", s => s.RemoveShopCard(removed.RunCardId));
+        context.Recorder.Do($"remove card {removed.RunCardId} for {shop.CardRemoval.Price.Amount}", s => s.RemoveShopCard(removed.RunCardId));
         _probes.ProbeRemovalUsed(context.Snapshot());
     }
 
