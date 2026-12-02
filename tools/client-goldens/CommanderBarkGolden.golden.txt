@@ -3746,7 +3746,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Hope you bolted your boots to the floor.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Hull breach inbound. Prepare to scatter."
+event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Kill one scuttler, two more spill out. Feed the brood."
 == checkpoint 242 at frame 703: boss_chitin_brood_queen's entrance taunt as its battle opens
 resource Image#976510ee51a277d7
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #05509f032ced136c}
@@ -3825,7 +3825,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Hull breach inbound. Prepare to scatter.\""
+  text = "\"Kill one scuttler, two more spill out. Feed the brood.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -3838,7 +3838,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#206e9a42b9c448b0
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Target acquired. You picked the wrong sector."
+event bark shown in the boss slot: BLIGHT BROOD MOTHER says "The hive is waking. Every hatchling smells fresh meat."
 == checkpoint 243 at frame 704: boss_chitin_brood_queen's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -3871,10 +3871,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Target acquired. You picked the wrong sector.\""
+  text = "\"The hive is waking. Every hatchling smells fresh meat.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Stand your ground. It will not save you."
+event bark shown in the boss slot: BLIGHT BROOD MOTHER says "Breathe deep. The spore cloud settles in your lungs first."
 == checkpoint 244 at frame 705: boss_chitin_brood_queen's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -3934,7 +3934,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Stand your ground. It will not save you.\""
+  text = "\"Breathe deep. The spore cloud settles in your lungs first.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: TWIN-PHASE ARCHON says "Half sun, half razor. Pick whichever side kills you slower."
@@ -4128,7 +4128,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Light blinds. Dusk finishes. Hold still.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "Stand your ground. It will not save you."
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "Hold your formation if you want. My shells will scatter it."
 == checkpoint 248 at frame 709: boss_kinetic_dreadnought's entrance taunt as its battle opens
 resource Image#cbdf60f488d01e41
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #fa9ce424c70a02f2}
@@ -4207,7 +4207,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Stand your ground. It will not save you.\""
+  text = "\"Hold your formation if you want. My shells will scatter it.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -4220,7 +4220,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#683a590a06ed4db5
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "Hull breach inbound. Prepare to scatter."
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "Siege locks engaged. Nowhere on this deck is out of range."
 == checkpoint 249 at frame 710: boss_kinetic_dreadnought's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -4253,10 +4253,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Hull breach inbound. Prepare to scatter.\""
+  text = "\"Siege locks engaged. Nowhere on this deck is out of range.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: KINETIC DREADNOUGHT says "Target acquired. You picked the wrong sector."
+event bark shown in the boss slot: KINETIC DREADNOUGHT says "All batteries loaded. Brace for a full broadside."
 == checkpoint 250 at frame 711: boss_kinetic_dreadnought's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[0]~ Control visible
   position = (196.0000, 64.0000)
@@ -4316,7 +4316,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Target acquired. You picked the wrong sector.\""
+  text = "\"All batteries loaded. Brace for a full broadside.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: SCRAPYARD SOVEREIGN says "Welcome to the crusher pit. Wipe your boots on the turrets."
@@ -4466,7 +4466,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Drop chutes hot. Let's see how you dance around live rotary fire.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: VOID HARVESTER says "Target acquired. You picked the wrong sector."
+event bark shown in the boss slot: VOID HARVESTER says "Step back all you like. The sweep brings you to me."
 == checkpoint 254 at frame 715: boss_void_harvester's entrance taunt as its battle opens
 resource Image#889973c2f7a6f178
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #4eebcdf25ea330fe}
@@ -4523,7 +4523,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Target acquired. You picked the wrong sector.\""
+  text = "\"Step back all you like. The sweep brings you to me.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -4536,7 +4536,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   texture = ImageTexture#3ec9d657ae8d510d
   expand_mode = 1
   stretch_mode = 5
-event bark shown in the boss slot: VOID HARVESTER says "Stand your ground. It will not save you."
+event bark shown in the boss slot: VOID HARVESTER says "Every blade-mark bleeds the rift. Nothing leaves whole."
 == checkpoint 255 at frame 716: boss_void_harvester's entrance taunt as it arrives
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 16.0000)
@@ -4547,10 +4547,10 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Stand your ground. It will not save you.\""
+  text = "\"Every blade-mark bleeds the rift. Nothing leaves whole.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: VOID HARVESTER says "Hull breach inbound. Prepare to scatter."
+event bark shown in the boss slot: VOID HARVESTER says "Friend or foe, every soul that falls feeds the harvest."
 == checkpoint 256 at frame 717: boss_void_harvester's entrance taunt with no delay
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~ Control visible
   position = (772.0000, 64.0000)
@@ -4588,7 +4588,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Hull breach inbound. Prepare to scatter.\""
+  text = "\"Friend or foe, every soul that falls feeds the harvest.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 event bark shown in the boss slot: FORGE COLOSSUS says "Small hammers. Loud mouths. Feed the slag pit."
@@ -4966,7 +4966,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "\"Come closer. There is no escape velocity here.\""
   horizontal_alignment = 2
   autowrap_mode = 3
-event bark shown in the boss slot: VOID HARVESTER says "Target acquired. You picked the wrong sector."
+event bark shown in the boss slot: VOID HARVESTER says "Step back all you like. The sweep brings you to me."
 == checkpoint 266 at frame 727: synthesized: a taunt with a padded name: trimmed
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
@@ -4987,7 +4987,7 @@ node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#3482bda287f5251f
   theme_override_font_sizes/font_size = 12
-  text = "\"Target acquired. You picked the wrong sector.\""
+  text = "\"Step back all you like. The sweep brings you to me.\""
   horizontal_alignment = 2
   autowrap_mode = 3
 node /CommanderBarkGolden/[0]Main/[0]BattleScreen/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
