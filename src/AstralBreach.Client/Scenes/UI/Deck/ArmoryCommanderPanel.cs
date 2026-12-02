@@ -63,26 +63,12 @@ internal static class ArmoryCommanderPanel
         portraitPad.AddThemeConstantOverride("margin_bottom", 4);
         portraitFrame.AddChild(portraitPad);
 
-        Texture2D? portrait = art.GetUnitPortrait(commander.Portrait);
-        if (portrait is not null)
+        portraitPad.AddChild(new TextureRect
         {
-            portraitPad.AddChild(new TextureRect
-            {
-                Texture = portrait,
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
-            });
-            return;
-        }
-
-        var initialLbl = new Label
-        {
-            Text = commander.Initial,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleDisplayLabel(initialLbl, 24, AstralPalette.AccentBrass, bold: true);
-        portraitPad.AddChild(initialLbl);
+            Texture = art.GetUnitPortrait(commander.Portrait),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
+        });
     }
 
     private static void AddInfo(HBoxContainer row, ArmoryCommanderModel commander, DeckViewerSignals signals)

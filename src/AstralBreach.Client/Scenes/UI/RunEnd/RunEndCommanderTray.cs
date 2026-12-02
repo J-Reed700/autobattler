@@ -11,7 +11,6 @@ internal sealed class RunEndCommanderTray
 {
     private readonly ArtLibrary _art;
     private readonly TextureRect _portrait;
-    private readonly Label _initial;
     private readonly Label _name;
     private readonly Label _meta;
 
@@ -26,19 +25,9 @@ internal sealed class RunEndCommanderTray
         _portrait = new TextureRect
         {
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            Visible = false
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
         };
         portraitPad.AddChild(_portrait);
-
-        _initial = new Label
-        {
-            Text = "V",
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleDisplayLabel(_initial, 26, AstralPalette.AccentBrass, bold: true);
-        portraitPad.AddChild(_initial);
 
         VBoxContainer cmdInfoCol = AddInfoColumn(cmdRow);
         _name = new Label { Text = "Commander", AutowrapMode = TextServer.AutowrapMode.WordSmart };
@@ -54,12 +43,7 @@ internal sealed class RunEndCommanderTray
     public void Show(RunEndCommanderModel commander)
     {
         ArgumentNullException.ThrowIfNull(commander);
-        Texture2D? portrait = _art.GetUnitPortrait(commander.PortraitUnit);
-
-        _portrait.Texture = portrait;
-        _portrait.Visible = portrait is not null;
-        _initial.Visible = portrait is null;
-        _initial.Text = commander.Initial;
+        _portrait.Texture = _art.GetUnitPortrait(commander.PortraitUnit);
         _name.Text = commander.Name;
         _meta.Text = commander.Meta;
     }

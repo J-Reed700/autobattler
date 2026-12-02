@@ -7,22 +7,21 @@ public static class GlossaryRequests
 {
     /// <summary>
     /// Asks the nearest ancestor of <paramref name="source"/> that is an <see cref="IGlossaryRequestHandler"/> to open
-    /// the entry <paramref name="keywordId"/> names. A blank id asks for nothing.
+    /// the entry <paramref name="keywordId"/> names.
     /// </summary>
+    /// <exception cref="ArgumentException">The id is blank.</exception>
+    /// <exception cref="KeyNotFoundException">The glossary has no entry of that name.</exception>
     /// <exception cref="InvalidOperationException">No ancestor of <paramref name="source"/> answers glossary requests.</exception>
     public static void Open(Node source, string keywordId)
     {
         ArgumentNullException.ThrowIfNull(source);
-        if (string.IsNullOrWhiteSpace(keywordId))
-        {
-            return;
-        }
+        string entryId = GlossaryLookup.Get(keywordId).Id;
 
         for (Node? node = source.GetParent(); node is not null; node = node.GetParent())
         {
             if (node is IGlossaryRequestHandler handler)
             {
-                handler.OpenGlossary(keywordId.Trim());
+                handler.OpenGlossary(entryId);
                 return;
             }
         }

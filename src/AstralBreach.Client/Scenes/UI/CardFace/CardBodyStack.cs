@@ -139,16 +139,10 @@ internal sealed class CardBodyStack
             SizeFlagsVertical = Control.SizeFlags.ExpandFill,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
-        if (ClientFonts.BodyFont is not null)
-        {
-            descriptionLabel.AddThemeFontOverride("normal_font", ClientFonts.BodyFont);
-            descriptionLabel.AddThemeFontOverride("italics_font", ClientFonts.BodyFont);
-        }
-        if (ClientFonts.BodySemiBoldFont is not null)
-        {
-            descriptionLabel.AddThemeFontOverride("bold_font", ClientFonts.BodySemiBoldFont);
-            descriptionLabel.AddThemeFontOverride("bold_italics_font", ClientFonts.BodySemiBoldFont);
-        }
+        descriptionLabel.AddThemeFontOverride("normal_font", ClientFonts.BodyFont);
+        descriptionLabel.AddThemeFontOverride("italics_font", ClientFonts.BodyFont);
+        descriptionLabel.AddThemeFontOverride("bold_font", ClientFonts.BodySemiBoldFont);
+        descriptionLabel.AddThemeFontOverride("bold_italics_font", ClientFonts.BodySemiBoldFont);
         descriptionLabel.AddThemeFontSizeOverride("normal_font_size", 11);
         descriptionLabel.AddThemeFontSizeOverride("bold_font_size", 11);
         descriptionLabel.AddThemeFontSizeOverride("italics_font_size", 11);

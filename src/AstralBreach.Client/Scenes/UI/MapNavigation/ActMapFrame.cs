@@ -22,7 +22,7 @@ internal sealed class ActMapFrame
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop(art, OpeningBackdrop, scrimAlpha: 0.62f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.62f);
         screen.AddChild(_backdrop.Host);
         _backdrop.Show(OpeningBackdrop);
 

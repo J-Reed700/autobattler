@@ -57,9 +57,7 @@ internal sealed class BarkSlot
     /// <summary>Shows <paramref name="cue"/> after <paramref name="delaySeconds"/>, in place of any bark showing.</summary>
     public void Show(BarkCue cue, float delaySeconds)
     {
-        Texture2D? portrait = _art.GetUnitPortrait(cue.PortraitId);
-        _portraitRect.Texture = portrait;
-        _portraitFrame.Visible = portrait is not null;
+        _portraitRect.Texture = _art.GetUnitPortrait(cue.PortraitId);
 
         _panel.AddThemeStyleboxOverride("panel", PanelStyle(cue.Accent));
         _portraitFrame.AddThemeStyleboxOverride("panel", PortraitFrameStyle(cue.Accent));

@@ -24,30 +24,21 @@ public static class AstralUiKit
     {
         var theme = new Theme();
 
-        Font? bodyFont = ClientFonts.BodyFont;
-        Font? bodySemi = ClientFonts.BodySemiBoldFont;
-        Font? displayFont = ClientFonts.DisplayFont;
+        Font bodyFont = ClientFonts.BodyFont;
+        Font bodySemi = ClientFonts.BodySemiBoldFont;
+        Font displayFont = ClientFonts.DisplayFont;
 
-        if (bodyFont is not null)
-        {
-            theme.DefaultFont = bodyFont;
-            theme.SetFont("font", "Label", bodyFont);
-            theme.SetFont("font", "LineEdit", bodyFont);
-            theme.SetFont("normal_font", "RichTextLabel", bodyFont);
-            theme.SetFont("italics_font", "RichTextLabel", bodyFont);
-            theme.SetFont("font", "TooltipLabel", bodyFont);
-        }
+        theme.DefaultFont = bodyFont;
+        theme.SetFont("font", "Label", bodyFont);
+        theme.SetFont("font", "LineEdit", bodyFont);
+        theme.SetFont("normal_font", "RichTextLabel", bodyFont);
+        theme.SetFont("italics_font", "RichTextLabel", bodyFont);
+        theme.SetFont("font", "TooltipLabel", bodyFont);
 
-        if (bodySemi is not null)
-        {
-            theme.SetFont("bold_font", "RichTextLabel", bodySemi);
-            theme.SetFont("bold_italics_font", "RichTextLabel", bodySemi);
-        }
+        theme.SetFont("bold_font", "RichTextLabel", bodySemi);
+        theme.SetFont("bold_italics_font", "RichTextLabel", bodySemi);
 
-        if (displayFont is not null)
-        {
-            theme.SetFont("font", "Button", displayFont);
-        }
+        theme.SetFont("font", "Button", displayFont);
 
         theme.DefaultFontSize = 13;
 
@@ -133,16 +124,13 @@ public static class AstralUiKit
         bool bold = false,
         int letterSpacing = 1)
     {
-        Font? baseFont = bold ? ClientFonts.DisplayBoldFont : ClientFonts.DisplayFont;
+        Font baseFont = bold ? ClientFonts.DisplayBoldFont : ClientFonts.DisplayFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
-        if (baseFont is not null)
-        {
-            label.AddThemeFontOverride("font", letterSpacing != 0
-                ? new FontVariation { BaseFont = baseFont, SpacingGlyph = letterSpacing }
-                : baseFont);
-        }
+        label.AddThemeFontOverride("font", letterSpacing != 0
+            ? new FontVariation { BaseFont = baseFont, SpacingGlyph = letterSpacing }
+            : baseFont);
     }
 
     public static void StyleMonoLabel(
@@ -152,16 +140,13 @@ public static class AstralUiKit
         bool bold = false,
         int letterSpacing = 0)
     {
-        Font? baseFont = bold ? ClientFonts.MonoBoldFont : ClientFonts.MonoFont;
+        Font baseFont = bold ? ClientFonts.MonoBoldFont : ClientFonts.MonoFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
-        if (baseFont is not null)
-        {
-            label.AddThemeFontOverride("font", letterSpacing != 0
-                ? new FontVariation { BaseFont = baseFont, SpacingGlyph = letterSpacing }
-                : baseFont);
-        }
+        label.AddThemeFontOverride("font", letterSpacing != 0
+            ? new FontVariation { BaseFont = baseFont, SpacingGlyph = letterSpacing }
+            : baseFont);
     }
 
     public static void StyleBodyLabel(
@@ -170,14 +155,11 @@ public static class AstralUiKit
         Color? color = null,
         bool semiBold = false)
     {
-        Font? baseFont = semiBold ? ClientFonts.BodySemiBoldFont : ClientFonts.BodyFont;
+        Font baseFont = semiBold ? ClientFonts.BodySemiBoldFont : ClientFonts.BodyFont;
         label.AddThemeFontSizeOverride("font_size", fontSize);
         label.AddThemeColorOverride("font_color", color ?? AstralPalette.TextPrimary);
 
-        if (baseFont is not null)
-        {
-            label.AddThemeFontOverride("font", baseFont);
-        }
+        label.AddThemeFontOverride("font", baseFont);
     }
 
     public static void StyleEyebrowLabel(Label label, Color? color = null, int fontSize = 10)
@@ -830,39 +812,6 @@ public static class AstralUiKit
     }
 
     /// <summary>
-    /// Creates an ultra-subtle static architectural matte surface finish (1px top catch + grounding falloff).
-    /// Zero animated rainbow foil sweep.
-    /// </summary>
-    public static ColorRect CreateSheenOverlay(Color accent, float strength = 0.06f)
-    {
-        float clampedStrength = Math.Clamp(strength, 0.0f, 0.12f);
-        var overlay = new ColorRect
-        {
-            Color = Colors.White,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-
-        Shader? shader = ClientShaders.GlassSheen;
-        if (shader is not null)
-        {
-            var mat = new ShaderMaterial { Shader = shader };
-            mat.SetShaderParameter("tint_color", new Color(0.08f, 0.10f, 0.14f, 0.02f));
-            mat.SetShaderParameter("sheen_color", accent.Lerp(Colors.White, 0.70f));
-            mat.SetShaderParameter("sheen_strength", clampedStrength);
-            mat.SetShaderParameter("sheen_speed", 0.0f);
-            mat.SetShaderParameter("corner_vignette", 0.22f);
-            overlay.Material = mat;
-        }
-        else
-        {
-            overlay.Color = new Color(0.92f, 0.94f, 0.98f, 0.02f);
-        }
-
-        return overlay;
-    }
-
-    /// <summary>
     /// Returns the restrained semantic accent for an <see cref="ItemRarity"/>.
     /// </summary>
     public static Color ForItemRarity(ItemRarity rarity) => rarity switch
@@ -907,19 +856,16 @@ public static class AstralUiKit
 
     private static void ApplyButtonTypography(Button btn, int fontSize, bool mono, bool bold = false)
     {
-        Font? font = mono
+        Font font = mono
             ? (bold ? ClientFonts.MonoBoldFont : ClientFonts.MonoFont)
             : (bold ? ClientFonts.DisplayBoldFont : ClientFonts.DisplayFont);
 
         btn.AddThemeFontSizeOverride("font_size", fontSize);
-        if (font is not null)
+        btn.AddThemeFontOverride("font", new FontVariation
         {
-            btn.AddThemeFontOverride("font", new FontVariation
-            {
-                BaseFont = font,
-                SpacingGlyph = 1
-            });
-        }
+            BaseFont = font,
+            SpacingGlyph = 1
+        });
     }
 
     private static StyleBoxFlat BuildStyleBox(

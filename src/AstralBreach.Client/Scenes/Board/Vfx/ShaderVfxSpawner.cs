@@ -78,14 +78,11 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
     /// <summary>Spawns a stylized 2.5D impact starburst, bioluminescent spore burst or hex shield ripple.</summary>
     public void ImpactBurst(ImpactBurstCue cue)
     {
-        VfxMaterial material = VfxMaterial.Create(_shaders.ImpactBurst, cue.Color, renderPriority: 12);
-        if (material.Shader is not null)
-        {
-            material.Shader.SetShaderParameter("progress", 0.0f);
-            material.Shader.SetShaderParameter("burst_color", cue.Color);
-            material.Shader.SetShaderParameter("core_color", cue.Color.Lightened(0.65f));
-            material.Shader.SetShaderParameter("burst_style", (float)cue.Style);
-        }
+        VfxMaterial material = VfxMaterial.Create(_shaders.ImpactBurst, renderPriority: 12);
+        material.Material.SetShaderParameter("progress", 0.0f);
+        material.Material.SetShaderParameter("burst_color", cue.Color);
+        material.Material.SetShaderParameter("core_color", cue.Color.Lightened(0.65f));
+        material.Material.SetShaderParameter("burst_style", (float)cue.Style);
 
         var mesh = new MeshInstance3D
         {
@@ -107,17 +104,14 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
         float quadSize = isCritical ? 2.35f : 1.85f;
         float duration = isCritical ? 0.26f : 0.20f;
 
-        VfxMaterial material = VfxMaterial.Create(_shaders.SlashArc, color, renderPriority: 10);
-        if (material.Shader is not null)
-        {
-            Color coreCol = flipDir
-                ? AstralPalette.Gold.Lightened(0.45f)
-                : (isCritical ? Colors.White : color.Lightened(0.65f));
-            material.Shader.SetShaderParameter("progress", 0.0f);
-            material.Shader.SetShaderParameter("slash_color", color);
-            material.Shader.SetShaderParameter("core_color", coreCol);
-            material.Shader.SetShaderParameter("flip_dir", flipDir ? -1.0f : 1.0f);
-        }
+        VfxMaterial material = VfxMaterial.Create(_shaders.SlashArc, renderPriority: 10);
+        Color coreCol = flipDir
+            ? AstralPalette.Gold.Lightened(0.45f)
+            : (isCritical ? Colors.White : color.Lightened(0.65f));
+        material.Material.SetShaderParameter("progress", 0.0f);
+        material.Material.SetShaderParameter("slash_color", color);
+        material.Material.SetShaderParameter("core_color", coreCol);
+        material.Material.SetShaderParameter("flip_dir", flipDir ? -1.0f : 1.0f);
 
         Vector3 strikeDir = -offsetDir;
         float yawRad = Mathf.Clamp(strikeDir.X * 0.28f, -0.35f, 0.35f);
@@ -142,15 +136,12 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
     // Beams and bolts are both ribbons of the energy beam shader: a bolt is drawn as a dart, with a faster pulse.
     private VfxMaterial RibbonMaterial(Color color, float coreLightening, bool isBolt, float pulseSpeed)
     {
-        VfxMaterial material = VfxMaterial.Create(_shaders.EnergyBeam, color, renderPriority: 10);
-        if (material.Shader is not null)
-        {
-            material.Shader.SetShaderParameter("progress", 0.0f);
-            material.Shader.SetShaderParameter("beam_color", color);
-            material.Shader.SetShaderParameter("core_color", color.Lightened(coreLightening));
-            material.Shader.SetShaderParameter("is_bolt", isBolt ? 1.0f : 0.0f);
-            material.Shader.SetShaderParameter("pulse_speed", pulseSpeed);
-        }
+        VfxMaterial material = VfxMaterial.Create(_shaders.EnergyBeam, renderPriority: 10);
+        material.Material.SetShaderParameter("progress", 0.0f);
+        material.Material.SetShaderParameter("beam_color", color);
+        material.Material.SetShaderParameter("core_color", color.Lightened(coreLightening));
+        material.Material.SetShaderParameter("is_bolt", isBolt ? 1.0f : 0.0f);
+        material.Material.SetShaderParameter("pulse_speed", pulseSpeed);
 
         return material;
     }

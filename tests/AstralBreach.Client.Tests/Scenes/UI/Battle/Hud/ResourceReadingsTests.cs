@@ -29,7 +29,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "★ 2 STARS",
                 BattleTone.ForgeMoltenGold,
-                "Persistent Stars: 2\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex."),
+                "Persistent Stars: 2\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex"),
             ResourceReadings.For(battle).Stars);
     }
 
@@ -75,7 +75,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "☀ SOLAR · CONDUIT +2",
                 BattleTone.SolarAmber,
-                "Polarity: SOLAR · Conduit +2\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex."),
+                "Polarity: SOLAR · Conduit +2\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex"),
             ResourceReadings.For(WithConduit(2, BattlePolarity.Solar)).Polarity);
     }
 
@@ -86,7 +86,7 @@ public sealed class ResourceReadingsTests
             new PillReading(
                 "☾ UMBRAL · CONDUIT +2",
                 BattleTone.UmbralViolet,
-                "Polarity: UMBRAL · Conduit +2\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex."),
+                "Polarity: UMBRAL · Conduit +2\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex"),
             ResourceReadings.For(WithConduit(2, BattlePolarity.Umbral)).Polarity);
     }
 

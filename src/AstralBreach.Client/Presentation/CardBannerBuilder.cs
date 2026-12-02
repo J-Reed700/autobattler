@@ -9,7 +9,7 @@ namespace AstralBreach.Client.Presentation;
 public static class CardBannerBuilder
 {
     public static PanelContainer CreateArtBanner(
-        Texture2D? texture,
+        Texture2D texture,
         Color accentColor,
         float height = 74.0f,
         bool dimmed = false,
@@ -29,11 +29,9 @@ public static class CardBannerBuilder
         frameStyle.ContentMarginBottom = 0f;
         frame.AddThemeStyleboxOverride("panel", frameStyle);
 
-        Texture2D? art = texture is null ? null : ArtLibrary.WideVariant(texture);
         var rect = new TextureRect
         {
-            Texture = art,
-            Visible = art is not null,
+            Texture = ArtLibrary.WideVariant(texture),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
             TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
@@ -46,7 +44,7 @@ public static class CardBannerBuilder
     }
 
     public static TextureRect CreateEmblemBadge(
-        Texture2D? texture,
+        Texture2D texture,
         Color rimColor,
         float size = 40.0f,
         bool octagon = false)
@@ -63,16 +61,12 @@ public static class CardBannerBuilder
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
 
-        if (ClientShaders.MapMedallionClip is { } shader)
-        {
-            var mat = new ShaderMaterial { Shader = shader };
-            mat.SetShaderParameter("rim_color", rimColor);
-            mat.SetShaderParameter("glow_color", rimColor);
-            mat.SetShaderParameter("rim_width", 0.085f);
-            mat.SetShaderParameter("is_octagon", octagon ? 1.0f : 0.0f);
-            rect.Material = mat;
-        }
-
+        var mat = new ShaderMaterial { Shader = ClientShaders.MapMedallionClip };
+        mat.SetShaderParameter("rim_color", rimColor);
+        mat.SetShaderParameter("glow_color", rimColor);
+        mat.SetShaderParameter("rim_width", 0.085f);
+        mat.SetShaderParameter("is_octagon", octagon ? 1.0f : 0.0f);
+        rect.Material = mat;
         return rect;
     }
 
@@ -83,13 +77,8 @@ public static class CardBannerBuilder
         Color fadeColor)
     {
         ArgumentNullException.ThrowIfNull(rect);
-        if (ClientShaders.CardArtBanner is not { } shader)
-        {
-            return;
-        }
-
-        var mat = rect.Material as ShaderMaterial ?? new ShaderMaterial { Shader = shader };
-        mat.Shader = shader;
+        var mat = rect.Material as ShaderMaterial ?? new ShaderMaterial();
+        mat.Shader = ClientShaders.CardArtBanner;
         mat.SetShaderParameter("accent_color", accentColor);
         mat.SetShaderParameter("fade_color", fadeColor);
         mat.SetShaderParameter("desaturate", dimmed ? 0.72f : 0.0f);

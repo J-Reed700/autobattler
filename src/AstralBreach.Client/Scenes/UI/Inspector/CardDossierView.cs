@@ -108,11 +108,7 @@ internal static class CardDossierView
             return;
         }
 
-        Texture2D? portrait = art.GetUnitPortrait(unitId);
-        if (portrait is not null)
-        {
-            DossierPortrait.AddToColumn(content, portrait);
-        }
+        DossierPortrait.AddToColumn(content, art.GetUnitPortrait(unitId));
     }
 
     private static void AddKeywords(VBoxContainer content, IReadOnlyList<DossierBadgeModel>? keywords)

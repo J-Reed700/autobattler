@@ -12,7 +12,7 @@ public sealed class TraitRowLookTests
         TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Forge, 2, 1, 4, "+1 Star each pulse"));
 
         Assert.Equal(
-            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+1 Star each pulse\n\nClick to open Trait & Keyword Codex", "trait_forge"),
+            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+1 Star each pulse\n\nClick to open Codex", "trait_forge"),
             row);
         Assert.True(row.IsActive);
     }
@@ -22,7 +22,7 @@ public sealed class TraitRowLookTests
     {
         TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Eclipse, 1, 0, 2, " "));
 
-        Assert.Equal("Click to open Trait & Keyword Codex", row.Tooltip);
+        Assert.Equal("Click to open Codex", row.Tooltip);
         Assert.False(row.IsActive);
     }
 

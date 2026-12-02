@@ -112,31 +112,13 @@ internal sealed class CommanderCard
         portraitFrame.AddChild(PortraitFace(art, identity));
     }
 
-    // The unit's portrait, or the commander's initials where the unit has none.
-    private static Control PortraitFace(ArtLibrary art, CommanderIdentityModel identity)
+    private static TextureRect PortraitFace(ArtLibrary art, CommanderIdentityModel identity) => new()
     {
-        Texture2D? portrait = art.GetUnitPortrait(identity.Unit);
-        if (portrait is not null)
-        {
-            return new TextureRect
-            {
-                Texture = portrait,
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-                MouseFilter = Control.MouseFilterEnum.Ignore
-            };
-        }
-
-        var fallbackLbl = new Label
-        {
-            Text = identity.Initials,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        AstralUiKit.StyleDisplayLabel(fallbackLbl, 26, AstralPalette.TextSecondary, bold: true);
-        return fallbackLbl;
-    }
+        Texture = art.GetUnitPortrait(identity.Unit),
+        ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+        StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
+        MouseFilter = Control.MouseFilterEnum.Ignore
+    };
 
     private static void AddFactionAndName(VBoxContainer headerInfo, CommanderIdentityModel identity, Color factionColor)
     {
@@ -173,10 +155,7 @@ internal sealed class CommanderCard
         };
         titleLbl.AddThemeFontSizeOverride("font_size", 12);
         titleLbl.AddThemeColorOverride("font_color", AstralPalette.TextSecondary);
-        if (ClientFonts.BodyMediumFont is { } bodyMedFont)
-        {
-            titleLbl.AddThemeFontOverride("font", bodyMedFont);
-        }
+        titleLbl.AddThemeFontOverride("font", ClientFonts.BodyMediumFont);
         headerInfo.AddChild(titleLbl);
     }
 

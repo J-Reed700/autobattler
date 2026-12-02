@@ -55,19 +55,13 @@ public sealed partial class GlossaryRichText : RichTextLabel
         string? excludeKeywordId = null,
         HorizontalAlignment align = HorizontalAlignment.Left)
     {
-        Font? bodyFont = ClientFonts.BodyFont;
-        Font? boldFont = ClientFonts.BodySemiBoldFont;
-        if (bodyFont is not null)
-        {
-            AddThemeFontOverride("normal_font", bodyFont);
-            AddThemeFontOverride("italics_font", bodyFont);
-        }
+        Font bodyFont = ClientFonts.BodyFont;
+        Font boldFont = ClientFonts.BodySemiBoldFont;
+        AddThemeFontOverride("normal_font", bodyFont);
+        AddThemeFontOverride("italics_font", bodyFont);
 
-        if (boldFont is not null)
-        {
-            AddThemeFontOverride("bold_font", boldFont);
-            AddThemeFontOverride("bold_italics_font", boldFont);
-        }
+        AddThemeFontOverride("bold_font", boldFont);
+        AddThemeFontOverride("bold_italics_font", boldFont);
 
         AddThemeFontSizeOverride("normal_font_size", fontSize);
         AddThemeFontSizeOverride("bold_font_size", fontSize);

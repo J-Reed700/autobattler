@@ -83,7 +83,7 @@ internal sealed class StandeeBody
         _card.Resize(size.CardSize);
     }
 
-    private Texture2D? PortraitOf(UnitDefId unit)
+    private Texture2D PortraitOf(UnitDefId unit)
     {
         if (_portrait is null || _portraitUnit != unit)
         {

@@ -82,19 +82,16 @@ internal static class CardFrameStyler
             return;
         }
 
-        Texture2D? tex = art.ResolveCardArtwork(
+        Texture2D tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
             card.Payload.AugmentSlotCategory,
             card.Profile.Name,
             card.Profile.Description);
 
-        portraitRect.Texture = tex is null ? null : ArtLibrary.WideVariant(tex);
+        portraitRect.Texture = ArtLibrary.WideVariant(tex);
         portraitRect.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
-        portraitFrame.Visible = tex is not null;
-        if (tex is not null)
-        {
-            CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, !isAffordable, bodyBg);
-        }
+        portraitFrame.Visible = true;
+        CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, !isAffordable, bodyBg);
     }
 }

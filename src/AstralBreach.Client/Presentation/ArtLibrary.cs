@@ -28,21 +28,21 @@ public sealed class ArtLibrary
     private const string StripMeta = "pixelforge_strip";
 
     private readonly object _cacheLock = new();
-    private readonly Dictionary<string, Texture2D?> _textures = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, Texture2D> _textures = new(StringComparer.Ordinal);
     private readonly Dictionary<string, BackdropTextures> _backdrops = new(StringComparer.Ordinal);
 
     /// <summary>Returns the cached PixelForge portrait for a domain <see cref="UnitDefId"/>.</summary>
-    public Texture2D? GetUnitPortrait(UnitDefId unitDefId) =>
-        string.IsNullOrWhiteSpace(unitDefId.Value) ? null : GetUnitPortrait(unitDefId.Value);
+    public Texture2D GetUnitPortrait(UnitDefId unitDefId) => GetUnitPortrait(unitDefId.Value);
 
     /// <summary>
     /// Returns the cached PixelForge portrait for a raw unit definition id: the unit's 3D recipe raymarched and
-    /// shaded as 2.5D pixel art on its faction backdrop.
+    /// shaded as 2.5D pixel art on its faction backdrop. A blank id throws.
     /// </summary>
-    public Texture2D? GetUnitPortrait(string unitDefId) =>
-        string.IsNullOrWhiteSpace(unitDefId)
-            ? null
-            : GetOrGenerateTexture($"pixelforge:unit:{unitDefId.Trim()}", () => Portrait(unitDefId.Trim()));
+    public Texture2D GetUnitPortrait(string unitDefId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
+        return GetOrGenerateTexture($"pixelforge:unit:{unitDefId.Trim()}", () => Portrait(unitDefId.Trim()));
+    }
 
     /// <summary>
     /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers. The layers stay at
@@ -69,23 +69,25 @@ public sealed class ArtLibrary
         return textures;
     }
 
-    /// <summary>Returns the cached PixelForge medallion for a map node icon key: the node's 3D emblem on a coin face.</summary>
-    public Texture2D? GetMapIcon(string name) =>
-        string.IsNullOrWhiteSpace(name)
-            ? null
-            : GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => PixelArtTexture.From(MapEmblemRenderer.Render(name.Trim()), EmblemUpscale));
+    /// <summary>Returns the cached PixelForge medallion for a map node icon key: the node's 3D emblem on a coin face. A blank key throws.</summary>
+    public Texture2D GetMapIcon(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        return GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => PixelArtTexture.From(MapEmblemRenderer.Render(name.Trim()), EmblemUpscale));
+    }
 
-    /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key.</summary>
-    public Texture2D? GetCardArt(string name) =>
-        string.IsNullOrWhiteSpace(name)
-            ? null
-            : GetOrGenerateTexture($"pixelforge:card:{name.Trim()}", () => CardArt(name.Trim()));
+    /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key. A blank key throws.</summary>
+    public Texture2D GetCardArt(string name)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(name);
+        return GetOrGenerateTexture($"pixelforge:card:{name.Trim()}", () => CardArt(name.Trim()));
+    }
 
     /// <summary>
     /// Returns the art a card shows: its deployed unit's portrait, or else the diorama for its type, keyed on its
     /// name and description (see <see cref="CardArtResolver"/>).
     /// </summary>
-    public Texture2D? ResolveCardArtwork(
+    public Texture2D ResolveCardArtwork(
         CardType cardType,
         UnitDefId? deployUnitDefId,
         string? augmentSlotCategory,
@@ -94,11 +96,12 @@ public sealed class ArtLibrary
     {
         if (deployUnitDefId.HasValue)
         {
-            Texture2D? unitTex = GetUnitPortrait(deployUnitDefId.Value);
-            if (unitTex is not null)
-            {
-                return unitTex;
-            }
+            return GetUnitPortrait(deployUnitDefId.Value);
+        }
+
+        if (cardType == CardType.Unit)
+        {
+            throw new InvalidOperationException($"The unit card '{cardName}' deploys no unit, so it has no portrait.");
         }
 
         string text = $"{cardName} {description}";
@@ -106,7 +109,8 @@ public sealed class ArtLibrary
         {
             CardType.Augment => GetCardArt(CardArtResolver.ResolveAugmentKey(augmentSlotCategory, text)),
             CardType.Order => GetCardArt(CardArtResolver.ResolveOrderKey(cardName, description)),
-            _ => GetCardArt("card_art_relic_cache"),
+            CardType.Banner => GetCardArt("card_art_relic_cache"),
+            _ => throw new ArgumentOutOfRangeException(nameof(cardType), cardType, "No art is chosen for this card type."),
         };
     }
 
@@ -131,7 +135,7 @@ public sealed class ArtLibrary
         return texture;
     }
 
-    private Texture2D? GetOrGenerateTexture(string key, Func<Texture2D> factory)
+    private Texture2D GetOrGenerateTexture(string key, Func<Texture2D> factory)
     {
         lock (_cacheLock)
         {

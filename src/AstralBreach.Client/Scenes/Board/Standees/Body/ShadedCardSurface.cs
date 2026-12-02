@@ -5,10 +5,9 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
 /// A card drawn with the standee shader, which frames the portrait in the rim color and shows the unit's statuses,
-/// tier foil, shield and hit flash. A unit whose art is missing keeps the portrait the card showed before, none on a
-/// new card.
+/// tier foil, shield and hit flash.
 /// </summary>
-internal sealed class ShadedCardSurface : ICardSurface
+internal sealed class ShadedCardSurface
 {
     private readonly ShaderMaterial _material;
 
@@ -19,13 +18,9 @@ internal sealed class ShadedCardSurface : ICardSurface
 
     public Material Material => _material;
 
-    public void Paint(CardPaint paint, Texture2D? portrait)
+    public void Paint(CardPaint paint, Texture2D portrait)
     {
-        if (portrait is not null)
-        {
-            _material.SetShaderParameter("portrait_tex", portrait);
-        }
-
+        _material.SetShaderParameter("portrait_tex", portrait);
         _material.SetShaderParameter("rim_color", paint.Rim);
         _material.SetShaderParameter("inner_glow_color", paint.InnerGlow);
         _material.SetShaderParameter("frozen_amount", paint.Statuses.Frozen);

@@ -30,7 +30,7 @@ internal sealed class LiveActTransition
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
 
-        _backdrop = new SwitchableBackdrop(art, "bg_act_map", scrimAlpha: 0.46f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.46f);
         screen.AddChild(_backdrop.Host);
         _backdrop.Show("bg_act2_forge_spire");
 

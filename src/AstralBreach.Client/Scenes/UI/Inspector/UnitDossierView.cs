@@ -31,11 +31,7 @@ internal static class UnitDossierView
         HBoxContainer titleRow = DossierTitle.Row(10);
         content.AddChild(titleRow);
 
-        Texture2D? portrait = art.GetUnitPortrait(header.Portrait);
-        if (portrait is not null)
-        {
-            DossierPortrait.AddToTitleRow(titleRow, portrait);
-        }
+        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait));
 
         VBoxContainer headerCol = DossierTitle.Column(2);
         titleRow.AddChild(headerCol);

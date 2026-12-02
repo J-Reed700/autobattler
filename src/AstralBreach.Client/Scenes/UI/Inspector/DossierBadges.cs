@@ -10,7 +10,7 @@ internal static class DossierBadges
 {
     /// <summary>A badge reading <paramref name="text"/> that opens the entry <paramref name="glossaryId"/>.</summary>
     public static DossierBadgeModel Badge(string text, Color accent, string glossaryId) =>
-        new(text, accent, glossaryId, CodexHint.ForEntry(GlossaryLookup.FindById(glossaryId)));
+        new(text, accent, glossaryId, CodexHint.ForEntry(GlossaryLookup.Get(glossaryId)));
 
     /// <summary>A badge for each of <paramref name="traits"/>, in order; none for a unit without traits.</summary>
     public static IReadOnlyList<DossierBadgeModel> Traits(IReadOnlyList<UnitTrait>? traits) => traits is null

@@ -28,11 +28,8 @@ internal static class DossierBadge
         button.AddThemeStyleboxOverride("pressed", Pill(badge.Accent, 0.42f));
         button.AddThemeStyleboxOverride("focus", normal);
 
-        Font? monoFont = ClientFonts.MonoBoldFont ?? ClientFonts.MonoFont;
-        if (monoFont is not null)
-        {
-            button.AddThemeFontOverride("font", new FontVariation { BaseFont = monoFont, SpacingGlyph = 1 });
-        }
+        Font monoFont = ClientFonts.MonoBoldFont;
+        button.AddThemeFontOverride("font", new FontVariation { BaseFont = monoFont, SpacingGlyph = 1 });
 
         button.AddThemeFontSizeOverride("font_size", 9);
         button.AddThemeColorOverride("font_color", DossierPalette.AccentInk(badge.Accent));

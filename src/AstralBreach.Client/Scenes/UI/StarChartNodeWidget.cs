@@ -13,7 +13,7 @@ internal sealed partial class StarChartNodeWidget : Control
 {
     private readonly ArtLibrary _art;
     private readonly StarChartNodeView _node;
-    private readonly ShaderMaterial? _material;
+    private readonly ShaderMaterial _material;
     private readonly TextureRect _medallionRect;
     private float _hoverWeight;
     private bool _isHovered;
@@ -40,13 +40,9 @@ internal sealed partial class StarChartNodeWidget : Control
         };
         _medallionRect.SetAnchorsPreset(LayoutPreset.FullRect);
 
-        Shader? shader = ClientShaders.MapMedallionClip;
-        if (shader is not null)
-        {
-            _material = new ShaderMaterial { Shader = shader };
-            ConfigureMaterial(node);
-            _medallionRect.Material = _material;
-        }
+        _material = new ShaderMaterial { Shader = ClientShaders.MapMedallionClip };
+        ConfigureMaterial(node);
+        _medallionRect.Material = _material;
 
         AddChild(_medallionRect);
         AttachMicroBadges(node, diameter);
@@ -66,11 +62,8 @@ internal sealed partial class StarChartNodeWidget : Control
 
     public void SetVisualFocus(bool dimmed, bool spotlighted)
     {
-        if (_material is not null)
-        {
-            _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
-            _material.SetShaderParameter("hover_boost", spotlighted ? 0.65f : _isHovered ? 1.0f : 0.0f);
-        }
+        _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
+        _material.SetShaderParameter("hover_boost", spotlighted ? 0.65f : _isHovered ? 1.0f : 0.0f);
 
         Modulate = dimmed ? new Color(1f, 1f, 1f, 0.62f) : Colors.White;
     }
@@ -87,7 +80,7 @@ internal sealed partial class StarChartNodeWidget : Control
         float liftScale = _node.IsReachable ? 1.15f : 1.08f;
         float s = Mathf.Lerp(1.0f, liftScale, _hoverWeight);
         Scale = new Vector2(s, s);
-        _material?.SetShaderParameter("hover_boost", _hoverWeight);
+        _material.SetShaderParameter("hover_boost", _hoverWeight);
     }
 
     private static float GetDiameter(MapNodeType type) => type switch
@@ -97,27 +90,13 @@ internal sealed partial class StarChartNodeWidget : Control
         _ => 54f
     };
 
-    private Texture2D? ResolveTexture(StarChartNodeView node)
-    {
-        if (node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue)
-        {
-            Texture2D? bossPortrait = _art.GetUnitPortrait(node.BossUnitDefId.Value);
-            if (bossPortrait is not null)
-            {
-                return bossPortrait;
-            }
-        }
-
-        return _art.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
-    }
+    private Texture2D ResolveTexture(StarChartNodeView node) =>
+        node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue
+            ? _art.GetUnitPortrait(node.BossUnitDefId.Value)
+            : _art.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
 
     private void ConfigureMaterial(StarChartNodeView node)
     {
-        if (_material is null)
-        {
-            return;
-        }
-
         Color typeColor = StarChartTheme.GetNodeColor(node.NodeType);
         bool isActive = node.IsInLiveSubgraph || node.IsCurrent;
         bool isCompleted = node.IsVisited && !node.IsCurrent;

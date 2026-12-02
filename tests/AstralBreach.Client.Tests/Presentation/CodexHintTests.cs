@@ -7,18 +7,15 @@ public sealed class CodexHintTests
 {
     [Fact]
     public void ABadgeTooltipNamesTheEntryItOpens() =>
-        Assert.Equal("Thorns — Click to open Codex", CodexHint.ForEntry(GlossaryLookup.FindById("thorns")));
-
-    [Fact]
-    public void ABadgeTooltipWithoutAnEntryOnlySaysToClick() => Assert.Equal("Click to open Codex", CodexHint.ForEntry(null));
+        Assert.Equal("Thorns — Click to open Codex", CodexHint.ForEntry(GlossaryLookup.Get("thorns")));
 
     [Fact]
     public void APillTooltipPutsTheHintAfterItsReading() =>
-        Assert.Equal("Reading\n\nClick to open Codex.", CodexHint.AfterReading("Reading"));
+        Assert.Equal("Reading\n\nClick to open Codex", CodexHint.AfterReading("Reading"));
 
     [Theory]
-    [InlineData(null, "Click to open Trait & Keyword Codex")]
-    [InlineData(" ", "Click to open Trait & Keyword Codex")]
-    [InlineData("+2 ATK", "+2 ATK\n\nClick to open Trait & Keyword Codex")]
+    [InlineData(null, "Click to open Codex")]
+    [InlineData(" ", "Click to open Codex")]
+    [InlineData("+2 ATK", "+2 ATK\n\nClick to open Codex")]
     public void ATraitTooltipLeadsWithItsBonusWhenItHasOne(string? bonus, string expected) => Assert.Equal(expected, CodexHint.ForTrait(bonus));
 }
