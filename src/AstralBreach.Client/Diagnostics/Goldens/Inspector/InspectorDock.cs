@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.CombatLog;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using Godot;
 
@@ -15,7 +16,7 @@ internal sealed class InspectorDock
 {
     private readonly VBoxContainer _dock;
 
-    public InspectorDock(Node scene, IContentCatalog catalog)
+    public InspectorDock(ArtLibrary art, Node scene, IContentCatalog catalog)
     {
         Control app = WidgetWindow.AddMain(scene);
         _dock = new VBoxContainer { Name = "RightDock", CustomMinimumSize = new Vector2(308.0f, 0.0f), SizeFlagsVertical = Control.SizeFlags.ExpandFill };
@@ -25,7 +26,7 @@ internal sealed class InspectorDock
         _dock.Size = CombatLogDock.DockSize;
 
         // BattleScreen adds the inspector to the dock in the tree, then binds the catalog once a battle comes.
-        Inspector = NewInspector();
+        Inspector = NewInspector(art);
         _dock.AddChild(Inspector);
         Inspector.BindCatalog(catalog);
         _dock.AddChild(new Control
@@ -45,7 +46,7 @@ internal sealed class InspectorDock
     public Vector2 Away => _dock.GlobalPosition + new Vector2(-60.0f, 40.0f);
 
     // Built the way BattleScreen builds it.
-    private static UnitInspectorPanel NewInspector() => new()
+    private static UnitInspectorPanel NewInspector(ArtLibrary art) => new(art)
     {
         Name = "Inspector",
         CustomMinimumSize = new Vector2(304.0f, 0.0f),

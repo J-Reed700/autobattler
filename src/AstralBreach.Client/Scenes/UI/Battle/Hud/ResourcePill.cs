@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -30,7 +31,7 @@ internal sealed class ResourcePill
             if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
             {
                 state.Sfx?.PlayUiClick();
-                GlossaryHub.Open(glossaryId);
+                GlossaryRequests.Open(panel, glossaryId);
                 panel.AcceptEvent();
             }
         };

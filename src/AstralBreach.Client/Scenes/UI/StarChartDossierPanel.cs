@@ -10,6 +10,7 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartDossierPanel : PanelContainer
 {
+    private readonly ArtLibrary _art;
     private readonly ColorRect _accentStrip;
     private readonly HBoxContainer _badgeSlot;
     private readonly Label _titleLabel;
@@ -17,8 +18,9 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
     private readonly GlossaryRichText _detailText;
     private readonly Label _statusLabel;
 
-    public StarChartDossierPanel()
+    public StarChartDossierPanel(ArtLibrary art)
     {
+        _art = art;
         Visible = false;
         SizeFlagsHorizontal = SizeFlags.ShrinkEnd;
         CustomMinimumSize = new Vector2(410f, 0f);
@@ -112,12 +114,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         for (int i = 0; i < shown; i++)
         {
             UnitDefId unitId = node.SquadUnitDefIds[i];
-            Texture2D? tex = ArtRegistry.GetUnitPortrait(unitId);
-            if (tex is null)
-            {
-                continue;
-            }
-
+            Texture2D tex = _art.GetUnitPortrait(unitId);
             bool isLead = node.BossUnitDefId.HasValue && node.BossUnitDefId.Value == unitId;
             Color frameBorder = isLead ? AstralPalette.EnemyAccent : AstralPalette.HairlineStrong;
 

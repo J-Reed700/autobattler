@@ -7,12 +7,14 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 /// <summary>The top bar's crisp 36x36 framed commander avatar square, its frame tinted toward the commander's faction.</summary>
 internal sealed class CommanderPortrait
 {
+    private readonly ArtLibrary _art;
     private readonly StyleBoxFlat _frameStyle;
     private readonly TextureRect _avatar;
 
     /// <summary>Builds the portrait at the end of <paramref name="row"/>.</summary>
-    public CommanderPortrait(HBoxContainer row)
+    public CommanderPortrait(ArtLibrary art, HBoxContainer row)
     {
+        _art = art;
         var frame = new PanelContainer
         {
             CustomMinimumSize = new Vector2(36, 36),
@@ -37,7 +39,7 @@ internal sealed class CommanderPortrait
     }
 
     /// <summary>Shows the portrait of the commander's unit, <paramref name="unitDefId"/>.</summary>
-    public void Show(UnitDefId unitDefId) => _avatar.Texture = ArtRegistry.GetUnitPortrait(unitDefId);
+    public void Show(UnitDefId unitDefId) => _avatar.Texture = _art.GetUnitPortrait(unitDefId);
 
     /// <summary>Frames the portrait in <paramref name="faction"/>'s color.</summary>
     public void ApplyTheme(Color faction) => _frameStyle.BorderColor = BattleScreenPalette.PortraitBorder(faction);

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Client.Scenes.Board.Standees.Look;
@@ -14,12 +15,14 @@ namespace AstralBreach.Client.Scenes.Board.Standees;
 /// </summary>
 internal sealed class StandeeRoster
 {
+    private readonly ArtLibrary _art;
     private readonly Node3D _layer;
     private readonly RemovedUnits _removed;
     private readonly Dictionary<UnitId, UnitStandee3D> _standees = [];
 
-    public StandeeRoster(Node3D layer, RemovedUnits removed)
+    public StandeeRoster(ArtLibrary art, Node3D layer, RemovedUnits removed)
     {
+        _art = art;
         _layer = layer;
         _removed = removed;
     }
@@ -102,7 +105,7 @@ internal sealed class StandeeRoster
 
     private UnitStandee3D AddStandee(UnitId id)
     {
-        var standee = new UnitStandee3D { Name = $"Standee_{id.Value}" };
+        var standee = new UnitStandee3D(_art) { Name = $"Standee_{id.Value}" };
         _layer.AddChild(standee);
         _standees[id] = standee;
         return standee;

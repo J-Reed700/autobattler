@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Diagnostics.Goldens.Trophies;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -35,7 +36,7 @@ public sealed partial class DeckViewerGoldenScene : Node
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);
-        var drawer = new DeckViewerOverlay { Name = "DeckViewerOverlay", ZIndex = 200 };
+        var drawer = new DeckViewerOverlay(new ArtLibrary()) { Name = "DeckViewerOverlay", ZIndex = 200 };
         var stage = new DeckStage(this, drawer, walk.Run, walk.Meta, catalog);
         Listen(drawer, stage, new GoldenEvents(recording));
         var scenario = new DeckScenario(drawer, stage, new PointerSteps(new RoomPointer(GetViewport())), catalog);

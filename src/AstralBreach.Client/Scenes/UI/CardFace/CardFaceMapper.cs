@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -88,7 +89,7 @@ internal static class CardFaceMapper
     }
 
     private static CardLine Description(CardSnapshot card) => new(
-        KeywordGlossary.ToClickableBbCode(card.Profile.Description),
+        GlossaryBbCode.ToClickable(card.Profile.Description),
         card.Cost.IsAffordable ? AstralPalette.TextSecondary : AstralPalette.TextDim);
 
     private static CardLine Cue(CardSnapshot card)

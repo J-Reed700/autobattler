@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -33,7 +34,7 @@ public sealed partial class TitleGoldenScene : Node
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);
-        var title = new TitleScreen { Name = "TitleScreen" };
+        var title = new TitleScreen(new ArtLibrary()) { Name = "TitleScreen" };
         var stage = new TitleStage(this, title, catalog);
         Listen(title, stage, new GoldenEvents(recording));
         var scenario = new TitleScenario(

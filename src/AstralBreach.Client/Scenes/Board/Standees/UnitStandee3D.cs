@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees.Body;
 using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Client.Scenes.Board.Standees.Look;
@@ -16,6 +17,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees;
 /// </summary>
 public sealed partial class UnitStandee3D : Node3D
 {
+    private readonly ArtLibrary _art;
     private readonly StandeeMotion _motion = new();
     private readonly StandeeCosmetics _cosmetics;
     private StandeeBody? _body;
@@ -23,8 +25,9 @@ public sealed partial class UnitStandee3D : Node3D
     // Whether the standee has stood on its unit's hex yet; until it has, a sync puts it there at once.
     private bool _placed;
 
-    public UnitStandee3D()
+    public UnitStandee3D(ArtLibrary art)
     {
+        _art = art;
         _cosmetics = new StandeeCosmetics(this);
     }
 
@@ -134,7 +137,7 @@ public sealed partial class UnitStandee3D : Node3D
 
     // The standee's body, built the first time anything needs it: as the standee enters the tree, or when it is first
     // synced or dressed or flashed before that.
-    private StandeeBody Build() => _body ??= new StandeeBody(this);
+    private StandeeBody Build() => _body ??= new StandeeBody(_art, this);
 
     private void Show(UnitSnapshot unit) => Build().Show(StandeeLook.Of(unit, _cosmetics.Frame), unit.Profile.DefId);
 }

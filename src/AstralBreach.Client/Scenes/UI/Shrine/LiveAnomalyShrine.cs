@@ -17,17 +17,17 @@ internal sealed class LiveAnomalyShrine
     private readonly VBoxContainer _choicesCol;
 
     /// <summary>Builds the shrine's scene into <paramref name="shrine"/>, reporting a choice to <paramref name="choose"/>.</summary>
-    public LiveAnomalyShrine(Control shrine, AnomalyShrineState state, Action<int> choose)
+    public LiveAnomalyShrine(ArtLibrary art, Control shrine, AnomalyShrineState state, Action<int> choose)
     {
         ArgumentNullException.ThrowIfNull(shrine);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(choose);
         _state = state;
         _choose = choose;
-        AddBackdrop(shrine);
+        AddBackdrop(art, shrine);
 
         VBoxContainer rootCol = ShrineDossier.Create(shrine);
-        _header = new ShrineHeader(rootCol);
+        _header = new ShrineHeader(art, rootCol);
         rootCol.AddChild(new HSeparator());
         _narrative = AddNarrative(rootCol);
         _choicesCol = AddChoices(rootCol);
@@ -47,12 +47,13 @@ internal sealed class LiveAnomalyShrine
         }
     }
 
-    private static void AddBackdrop(Control shrine)
+    private static void AddBackdrop(ArtLibrary art, Control shrine)
     {
         shrine.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         shrine.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
             scrimAlpha: 0.44f);

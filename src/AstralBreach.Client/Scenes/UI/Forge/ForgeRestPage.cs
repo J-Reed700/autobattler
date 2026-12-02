@@ -10,7 +10,7 @@ internal sealed class ForgeRestPage
     private readonly Label _detail;
 
     /// <summary>Builds the page into <paramref name="workspace"/> as the rest tab's, REPAIR HULL calling <paramref name="rest"/>.</summary>
-    public ForgeRestPage(Control workspace, SegmentedTabs<ForgeTab> tabs, Action rest)
+    public ForgeRestPage(ArtLibrary art, Control workspace, SegmentedTabs<ForgeTab> tabs, Action rest)
     {
         ArgumentNullException.ThrowIfNull(workspace);
         ArgumentNullException.ThrowIfNull(tabs);
@@ -21,7 +21,7 @@ internal sealed class ForgeRestPage
         tabs.AddPage(ForgeTab.Rest, center);
 
         VBoxContainer box = AddRepairCard(center);
-        AddHeading(box);
+        AddHeading(art, box);
         box.AddChild(new HSeparator());
 
         _detail = new Label
@@ -72,7 +72,7 @@ internal sealed class ForgeRestPage
         return box;
     }
 
-    private static void AddHeading(VBoxContainer box)
+    private static void AddHeading(ArtLibrary art, VBoxContainer box)
     {
         var eyebrow = new Label
         {
@@ -85,7 +85,7 @@ internal sealed class ForgeRestPage
         var hdrRow = new HBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };
         hdrRow.AddThemeConstantOverride("separation", 10);
         box.AddChild(hdrRow);
-        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_forge"), AstralPalette.HpGreen, 34f));
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetMapIcon("map_icon_forge"), AstralPalette.HpGreen, 34f));
         var hdr = new Label { Text = "HULL REPAIR BAY" };
         AstralUiKit.StyleDisplayLabel(hdr, 22, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
         hdrRow.AddChild(hdr);

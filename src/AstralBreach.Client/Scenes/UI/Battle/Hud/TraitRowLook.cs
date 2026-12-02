@@ -1,4 +1,6 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation.Glossary;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -9,8 +11,6 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 /// </summary>
 internal sealed record TraitRowLook(UnitTrait Trait, int ActiveTier, string Name, string Count, string Tooltip, string GlossaryId)
 {
-    private const string OpenCodex = "Click to open Trait & Keyword Codex";
-
     /// <summary>Whether the synergy's first tier is active.</summary>
     public bool IsActive => ActiveTier >= 1;
 
@@ -19,6 +19,6 @@ internal sealed record TraitRowLook(UnitTrait Trait, int ActiveTier, string Name
         trait.ActiveTier,
         trait.Trait.ToString().ToUpperInvariant(),
         $"({trait.UniqueUnitCount}/{trait.NextThreshold})",
-        string.IsNullOrWhiteSpace(trait.ActiveBonusSummary) ? OpenCodex : $"{trait.ActiveBonusSummary}\n\n{OpenCodex}",
-        $"trait_{trait.Trait.ToString().ToLowerInvariant()}");
+        CodexHint.ForTrait(trait.ActiveBonusSummary),
+        DossierGlossaryIds.Trait(trait.Trait));
 }

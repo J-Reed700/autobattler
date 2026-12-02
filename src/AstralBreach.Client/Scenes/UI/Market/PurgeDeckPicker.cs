@@ -8,13 +8,15 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// <summary>The Chassis Purge's deck picker under the market's offers: a scrolling grid of the deck's cards, and CANCEL.</summary>
 internal sealed class PurgeDeckPicker
 {
+    private readonly ArtLibrary _art;
     private readonly PanelContainer _panel;
     private readonly GridContainer _grid;
     private readonly Action<int> _pick;
 
     /// <summary>Adds the picker, shut, to the market's <paramref name="body"/>.</summary>
-    public PurgeDeckPicker(VBoxContainer body, Action cancel, Action<int> pick)
+    public PurgeDeckPicker(ArtLibrary art, VBoxContainer body, Action cancel, Action<int> pick)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(body);
         ArgumentNullException.ThrowIfNull(cancel);
         ArgumentNullException.ThrowIfNull(pick);
@@ -106,12 +108,8 @@ internal sealed class PurgeDeckPicker
         btn.TooltipText = card.Tooltip;
         if (card.Portrait is UnitDefId deployUnitId)
         {
-            Texture2D? icon = ArtRegistry.GetUnitPortrait(deployUnitId);
-            if (icon is not null)
-            {
-                btn.Icon = icon;
-                btn.ExpandIcon = true;
-            }
+            btn.Icon = _art.GetUnitPortrait(deployUnitId);
+            btn.ExpandIcon = true;
         }
 
         int runCardId = card.RunCardId;

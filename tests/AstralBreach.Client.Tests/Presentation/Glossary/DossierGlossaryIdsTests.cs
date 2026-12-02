@@ -1,9 +1,8 @@
 using System.Collections.Immutable;
-using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.UI.Inspector;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Primitives;
 
-namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
+namespace AstralBreach.Client.Tests.Presentation.Glossary;
 
 public sealed class DossierGlossaryIdsTests
 {
@@ -22,7 +21,7 @@ public sealed class DossierGlossaryIdsTests
             .. Enum.GetValues<MovementArchetype>().Select(DossierGlossaryIds.Archetype)
         ];
 
-        Assert.All(ids, id => Assert.NotNull(KeywordGlossary.FindById(id)));
+        Assert.All(ids, id => GlossaryLookup.Get(id));
     }
 
     [Fact]

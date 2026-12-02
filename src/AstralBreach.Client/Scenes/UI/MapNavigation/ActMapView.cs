@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
@@ -14,13 +15,13 @@ internal sealed class ActMapView
     private readonly ToastBanner _toast;
 
     /// <summary>Builds the map into <paramref name="screen"/>, its controls raising <paramref name="signals"/>.</summary>
-    public ActMapView(Control screen, ActMapSignals signals)
+    public ActMapView(ArtLibrary art, Control screen, ActMapSignals signals)
     {
         ArgumentNullException.ThrowIfNull(screen);
         ArgumentNullException.ThrowIfNull(signals);
-        _frame = new ActMapFrame(screen);
-        _hud = new ActMapHud(_frame.Column, signals);
-        _chart = new ChartView(_frame.Column, signals.SelectNode);
+        _frame = new ActMapFrame(art, screen);
+        _hud = new ActMapHud(art, _frame.Column, signals);
+        _chart = new ChartView(art, _frame.Column, signals.SelectNode);
         _toast = new ToastBanner(_chart.Area, signals.DismissToast);
     }
 

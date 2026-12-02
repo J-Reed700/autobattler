@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
@@ -29,19 +30,11 @@ public sealed partial class GlossaryStackOverlay : Control
     private Control? _cardsLayer;
     private Tween? _pushTween;
     private bool _uiBuilt;
-    private bool _hubSubscribed;
     private bool _viewportResizeWired;
 
     public override void _Ready()
     {
         BuildUiIfNeeded();
-
-        if (!_hubSubscribed)
-        {
-            _hubSubscribed = true;
-            GlossaryHub.KeywordOpened += OnKeywordOpened;
-            GlossaryHub.StackCloseAllRequested += OnStackCloseAllRequested;
-        }
 
         if (!_viewportResizeWired && GetViewport() is Viewport vp)
         {
@@ -52,13 +45,6 @@ public sealed partial class GlossaryStackOverlay : Control
 
     public override void _ExitTree()
     {
-        if (_hubSubscribed)
-        {
-            _hubSubscribed = false;
-            GlossaryHub.KeywordOpened -= OnKeywordOpened;
-            GlossaryHub.StackCloseAllRequested -= OnStackCloseAllRequested;
-        }
-
         if (_viewportResizeWired && GetViewport() is Viewport vp)
         {
             _viewportResizeWired = false;
@@ -207,13 +193,12 @@ public sealed partial class GlossaryStackOverlay : Control
         _stackStage.AddChild(_cardsLayer);
     }
 
-    private void OnKeywordOpened(string keywordId)
+    /// <summary>Opens the entry <paramref name="keywordId"/> names on top of the stack.</summary>
+    /// <exception cref="ArgumentException">The id is blank.</exception>
+    /// <exception cref="KeyNotFoundException">The glossary has no entry of that name.</exception>
+    public void Open(string keywordId)
     {
-        GlossaryEntry? entry = KeywordGlossary.FindById(keywordId);
-        if (entry is null)
-        {
-            return;
-        }
+        GlossaryEntry entry = GlossaryLookup.Get(keywordId);
 
         BuildUiIfNeeded();
 
@@ -224,11 +209,6 @@ public sealed partial class GlossaryStackOverlay : Control
         bool animateTop = !string.Equals(previousTopId, _stack.Top?.KeywordId, StringComparison.OrdinalIgnoreCase);
         RebuildVisuals(animateTop);
         Visible = !_stack.IsEmpty;
-    }
-
-    private void OnStackCloseAllRequested()
-    {
-        CloseAll();
     }
 
     private void Pop()
@@ -257,7 +237,8 @@ public sealed partial class GlossaryStackOverlay : Control
         RebuildVisuals(animateTop: false);
     }
 
-    private void CloseAll()
+    /// <summary>Closes every card and hides the overlay.</summary>
+    public void CloseAll()
     {
         _stack.Reset();
         ClearVisuals();
@@ -309,12 +290,7 @@ public sealed partial class GlossaryStackOverlay : Control
 
         for (int i = startIndex; i < frames.Count; i++)
         {
-            GlossaryEntry? entry = KeywordGlossary.FindById(frames[i].KeywordId);
-            if (entry is null)
-            {
-                continue;
-            }
-
+            GlossaryEntry entry = GlossaryLookup.Get(frames[i].KeywordId);
             int depthFromTop = (frames.Count - 1) - i;
             PanelContainer card = BuildCard(entry, isTop: depthFromTop == 0);
             card.SetMeta("depth_from_top", depthFromTop);
@@ -438,13 +414,11 @@ public sealed partial class GlossaryStackOverlay : Control
                 _breadcrumbTrail.AddChild(chevron);
             }
 
-            GlossaryEntry? entry = KeywordGlossary.FindById(frames[i].KeywordId);
-            string title = entry?.Title ?? frames[i].KeywordId;
-            Color accent = entry?.Accent ?? AstralPalette.PlayerAccent;
+            GlossaryEntry entry = GlossaryLookup.Get(frames[i].KeywordId);
             bool isCurrent = i == frames.Count - 1;
 
             int targetIndex = i;
-            Button pill = MakeBreadcrumbPill(title, accent, isCurrent);
+            Button pill = MakeBreadcrumbPill(entry.Title, isCurrent);
             if (!isCurrent)
             {
                 pill.Pressed += () => PopTo(targetIndex);
@@ -585,7 +559,7 @@ public sealed partial class GlossaryStackOverlay : Control
                 if (isTop)
                 {
                     string targetId = related.Id;
-                    chip.Pressed += () => GlossaryHub.Open(targetId);
+                    chip.Pressed += () => Open(targetId);
                 }
 
                 flow.AddChild(chip);
@@ -699,8 +673,8 @@ public sealed partial class GlossaryStackOverlay : Control
         var list = new List<GlossaryEntry>(entry.RelatedIds.Count);
         for (int i = 0; i < entry.RelatedIds.Count; i++)
         {
-            GlossaryEntry? related = KeywordGlossary.FindById(entry.RelatedIds[i]);
-            if (related is not null && !string.Equals(related.Id, entry.Id, StringComparison.OrdinalIgnoreCase))
+            GlossaryEntry related = GlossaryLookup.Get(entry.RelatedIds[i]);
+            if (!string.Equals(related.Id, entry.Id, StringComparison.OrdinalIgnoreCase))
             {
                 list.Add(related);
             }
@@ -721,7 +695,7 @@ public sealed partial class GlossaryStackOverlay : Control
         return btn;
     }
 
-    private static Button MakeBreadcrumbPill(string title, Color accent, bool isCurrent)
+    private static Button MakeBreadcrumbPill(string title, bool isCurrent)
     {
         var btn = new Button
         {
@@ -770,10 +744,7 @@ public sealed partial class GlossaryStackOverlay : Control
         btn.AddThemeStyleboxOverride("disabled", normal);
         btn.AddThemeStyleboxOverride("focus", normal);
         btn.AddThemeFontSizeOverride("font_size", fontSize);
-        if (ArtRegistry.MonoFont is not null)
-        {
-            btn.AddThemeFontOverride("font", ArtRegistry.MonoFont);
-        }
+        btn.AddThemeFontOverride("font", ClientFonts.MonoFont);
         btn.AddThemeColorOverride("font_color", textColor);
         btn.AddThemeColorOverride("font_hover_color", AstralPalette.TextPrimary);
         btn.AddThemeColorOverride("font_pressed_color", AstralPalette.AccentBrassBright);

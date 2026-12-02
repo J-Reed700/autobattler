@@ -31,7 +31,6 @@ public sealed class HudMapperTests
 
         Assert.Equal(commander.UnitDefId, badge.Portrait);
         Assert.Equal(commander.Name, badge.Name);
-        Assert.Equal(commander.Name[..1].ToUpperInvariant(), badge.Initial);
         Assert.Equal($"{commander.Name} — {commander.Title}", badge.Tooltip);
     }
 

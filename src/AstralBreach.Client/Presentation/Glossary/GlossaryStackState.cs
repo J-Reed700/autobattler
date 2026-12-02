@@ -1,4 +1,4 @@
-namespace AstralBreach.Client.Presentation;
+namespace AstralBreach.Client.Presentation.Glossary;
 
 /// <summary>
 /// Pure C# stack state manager for multi-depth clickable keyword tooltips

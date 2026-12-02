@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -15,6 +16,14 @@ public sealed partial class RunEndScreen : Control
 {
     private readonly RunEndState _state = new();
     private LiveRunEnd? _live;
+
+    private readonly ArtLibrary _art;
+
+    public RunEndScreen(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action? PlayAgainRequested;
     public event Action? ReturnToTitleRequested;
@@ -64,7 +73,7 @@ public sealed partial class RunEndScreen : Control
         _live?.RefreshHeroCosmetics(cosmetics);
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveRunEnd(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveRunEnd(_art, this, _state, Signals());
 
     private RunEndSignals Signals() => new(
         () => PlayAgainRequested?.Invoke(),

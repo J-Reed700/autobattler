@@ -6,13 +6,6 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class DossierTextTests
 {
     [Fact]
-    public void ACodexTooltipNamesTheEntryItOpens() =>
-        Assert.Equal("Thorns — Click to open Codex", DossierText.CodexTooltip(KeywordGlossary.FindById("thorns")));
-
-    [Fact]
-    public void ACodexTooltipWithoutAnEntryOnlySaysToClick() => Assert.Equal("Click to open Codex", DossierText.CodexTooltip(null));
-
-    [Fact]
     public void ASlotBadgeBracketsItsSlot() => Assert.Equal("[WEAPON]", DossierText.SlotBadge("WEAPON"));
 
     [Fact]

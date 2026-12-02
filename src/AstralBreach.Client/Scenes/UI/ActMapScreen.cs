@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -15,6 +16,14 @@ public sealed partial class ActMapScreen : Control
 {
     private readonly ActMapState _state = new();
     private ActMapView? _view;
+
+    private readonly ArtLibrary _art;
+
+    public ActMapScreen(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<MapNodeId>? NodeSelected;
     public event Action? ViewDeckRequested;
@@ -40,6 +49,7 @@ public sealed partial class ActMapScreen : Control
     }
 
     private ActMapView BuildUiIfNeeded() => _view ??= new ActMapView(
+        _art,
         this,
         new ActMapSignals(RaiseNodeSelected, RaiseViewDeck, RaiseToggleMode, RaiseSaveAndReturnToTitle, DismissToast));
 
