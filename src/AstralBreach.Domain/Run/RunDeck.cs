@@ -1,0 +1,58 @@
+using System.Collections.Immutable;
+using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Domain.Run;
+
+/// <summary>
+/// The run's deck and the run-card ID the next card to join it takes. IDs count up from
+/// <see cref="RunCardEntry.FirstRunCardId"/> and are never given back, so each card in a run keeps an ID of its own.
+/// </summary>
+public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, int NextRunCardId)
+{
+    /// <summary>The run never removes a card from a deck this small.</summary>
+    public const int MinimumSize = 4;
+
+    /// <summary>A new run's deck: the commander's starter cards, unupgraded, in their listed order.</summary>
+    public static RunDeck Starting(IEnumerable<CardDefId> starterCardIds)
+    {
+        var deck = new RunDeck([], RunCardEntry.FirstRunCardId);
+        foreach (CardDefId cardId in starterCardIds)
+        {
+            deck = deck.Joining(cardId, upgradeLevel: 0);
+        }
+
+        return deck;
+    }
+
+    public bool CanLoseCard => Cards.Length > MinimumSize;
+
+    public RunCardEntry? Find(int runCardId) => Cards.FirstOrDefault(card => card.RunCardId == runCardId);
+
+    public RunDeck Joining(CardDefId cardId, int upgradeLevel) => Adding(RunCardEntry.Joining(NextRunCardId, cardId, upgradeLevel));
+
+    /// <summary>A copy of <paramref name="source"/> joins: the same card, upgrade and enchantment, but none of its items.</summary>
+    public RunDeck Replicating(RunCardEntry source) =>
+        Adding(new RunCardEntry(NextRunCardId, source.CardDefId, source.UpgradeLevel, source.EnchantmentId, EquippedItemIds: []));
+
+    /// <summary>The card with <paramref name="changed"/>'s run-card ID becomes <paramref name="changed"/>.</summary>
+    public RunDeck Replacing(RunCardEntry changed) =>
+        this with { Cards = Cards.Replace(Cards.First(card => card.RunCardId == changed.RunCardId), changed) };
+
+    public RunDeck Removing(RunCardEntry card) => this with { Cards = Cards.Remove(card) };
+
+    /// <summary>One card that can still be upgraded, drawn at random, takes its upgrade; none when every card has it.</summary>
+    public RunDeck UpgradingRandomCard(DeterministicRng rng)
+    {
+        ImmutableArray<RunCardEntry> upgradable = [.. Cards.Where(static card => card.CanBeUpgraded)];
+        if (upgradable.IsEmpty)
+        {
+            return this;
+        }
+
+        RunCardEntry chosen = upgradable[rng.NextInt(upgradable.Length)];
+        return Replacing(chosen with { UpgradeLevel = CardInstance.UpgradedLevel });
+    }
+
+    private RunDeck Adding(RunCardEntry card) => new(Cards.Add(card), NextRunCardId + 1);
+}

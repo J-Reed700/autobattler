@@ -1,33 +1,25 @@
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Battle;
 
-public readonly record struct CardPlayOutcome(bool Success, string? ErrorMessage = null, bool WasPromotion = false, UnitId? AffectedUnitId = null)
-{
-    public static CardPlayOutcome Ok(UnitId? affectedUnitId = null, bool wasPromotion = false) =>
-        new(true, null, wasPromotion, affectedUnitId);
-
-    public static CardPlayOutcome Fail(string error) => new(false, error);
-}
-
-public interface ICardPlayService
-{
-    CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex);
-}
-
 /// <summary>
-/// Domain Service validating and resolving Unit (Deploy/Promote), Banner, Order, and Augment card plays.
+/// Domain Service validating and resolving Unit (Deploy/Promote), Banner, Order, and Augment card plays. Where a card
+/// may land is <see cref="CardTargetJudge"/>'s to decide, after the card is found paid for and before its costs are spent.
+/// A play happens whole or changes nothing: everything that can refuse it is judged before its costs are spent, so
+/// nothing after the spend can fail. A play that happens is followed by the battle's judgement, once its events are
+/// delivered, so a play that decides the battle ends it.
 /// </summary>
 public sealed class CardPlayService : ICardPlayService
 {
-    private readonly IAbilityEffectRegistry _effects;
+    private readonly IEffectExecutor _effects;
 
-    public CardPlayService(IAbilityEffectRegistry effects)
+    public CardPlayService(IEffectExecutor effects)
     {
         _effects = effects ?? throw new ArgumentNullException(nameof(effects));
     }
@@ -38,305 +30,150 @@ public sealed class CardPlayService : ICardPlayService
 
         if (battle.Outcome != BattleOutcome.InProgress)
         {
-            return CardPlayOutcome.Fail("Battle has already ended.");
+            return CardPlayOutcome.Fail(BattleCommandError.BattleEnded);
         }
 
         CardInstance? card = battle.Deck.FindInHand(cardId);
         if (card is null)
         {
-            return CardPlayOutcome.Fail($"Card {cardId} is not in hand.");
+            return CardPlayOutcome.Fail(BattleCommandError.CardNotInHand);
         }
 
-        int cost;
-        int xValue = 0;
-        if (card.Definition.IsXCost)
+        RequireNamedContent(battle, card.Definition);
+        if (!EnergyAffordability.CanPayFor(battle.Energy, card.EnergyCost))
         {
-            int spentX = (int)Math.Floor(battle.Energy + 1e-9);
-            int effectiveX = spentX + card.UpgradeLevel;
-            if (effectiveX <= 0)
-            {
-                return CardPlayOutcome.Fail("X-Cost card requires at least 1 Energy.");
-            }
-
-            cost = spentX;
-            xValue = effectiveX;
-        }
-        else
-        {
-            cost = card.EffectiveCost;
-            if (battle.Energy + 1e-9 < cost)
-            {
-                return CardPlayOutcome.Fail($"Not enough Energy (need {cost}, have {battle.Energy:F1}).");
-            }
+            return CardPlayOutcome.Fail(card.Definition.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
         }
 
-        int starCost = Math.Max(0, card.Definition.StarCost);
-        if (starCost > battle.Stars)
+        if (!StarAffordability.CanPayFor(battle.Stars, card))
         {
-            return CardPlayOutcome.Fail($"Not enough Stars (need {starCost}, have {battle.Stars}).");
+            return CardPlayOutcome.Fail(BattleCommandError.NotEnoughStars);
         }
 
-        CardPlayOutcome outcome = card.Definition.CardType switch
-        {
-            CardType.Unit => ResolveUnitCard(battle, card, targetHex, cost, starCost),
-            CardType.Banner => ResolveBannerCard(battle, card, targetHex, cost, starCost),
-            CardType.Augment => ResolveAugmentCard(battle, card, targetHex, cost, starCost),
-            CardType.Order => ResolveOrderCard(battle, card, targetHex, cost, starCost, xValue),
-            _ => CardPlayOutcome.Fail($"Unsupported card type: {card.Definition.CardType}.")
-        };
-
-        if (outcome.Success && card.Definition.StarsGranted > 0)
+        CardTargetVerdict verdict = CardTargetJudge.Judge(battle, card.Definition.Targeting(), targetHex);
+        CardPlayOutcome outcome = verdict.IsAllowed ? Resolve(battle, card, targetHex, verdict) : CardPlayOutcome.Fail(verdict.Refusal);
+        if (outcome.Succeeded)
         {
             battle.AddStars(card.Definition.StarsGranted);
+            battle.EvaluateOutcome();
         }
 
         return outcome;
     }
 
-    private static bool TrySpendCardCosts(BattleAggregate battle, int energyCost, int starCost)
+    private CardPlayOutcome Resolve(BattleAggregate battle, CardInstance card, HexCoord? targetHex, CardTargetVerdict verdict) =>
+        card.Definition.CardType switch
+        {
+            CardType.Unit when verdict.Promotes => PromoteAlly(battle, card, AllowedUnit(verdict)),
+            CardType.Unit or CardType.Banner => DeployFromCard(battle, card, targetHex),
+            CardType.Augment => AttachAugment(battle, card, AllowedUnit(verdict)),
+            CardType.Order => ResolveOrderCard(battle, card, targetHex, verdict.Target),
+            _ => throw new InvalidOperationException($"Card {card.Definition.Id} has an unknown card type: {card.Definition.CardType}.")
+        };
+
+    // Content validation keeps every unit and augment a card names in the battle's catalogs, so one that is missing is a
+    // fault, raised before the play spends or moves anything.
+    private static void RequireNamedContent(BattleAggregate battle, CardDefinition card)
     {
-        if (energyCost < 0 || battle.Energy + 1e-9 < energyCost || starCost < 0 || battle.Stars < starCost)
+        if (card.DeployUnitDefId is UnitDefId unitDefId && !battle.HoldsUnit(unitDefId))
         {
-            return false;
+            throw new InvalidOperationException($"Card {card.Id} deploys unit '{unitDefId}', which is not in the battle's unit catalog.");
         }
 
-        if (!battle.TrySpendEnergy(energyCost))
+        if (card.AugmentDefId is AugmentDefId augmentDefId && !battle.HoldsAugment(augmentDefId))
         {
-            return false;
+            throw new InvalidOperationException($"Card {card.Id} attaches augment '{augmentDefId}', which is not in the battle's augment catalog.");
         }
-
-        if (starCost > 0 && !battle.TrySpendStars(starCost))
-        {
-            battle.AddEnergy(energyCost);
-            return false;
-        }
-
-        return true;
     }
 
-    private static CardPlayOutcome ResolveUnitCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, int cost, int starCost)
+    // PlayCard refuses a card unless the Energy and Stars cover its cost, and nothing between that check and this spend
+    // spends either, so a spend that fails here means the battle's state broke that promise.
+    private static void SpendCardCosts(BattleAggregate battle, CardInstance card)
     {
-        if (!card.Definition.DeployUnitDefId.HasValue || !targetHex.HasValue)
+        int energyCost = EnergyAffordability.CostToPlay(battle.Energy, card.EnergyCost);
+        if (!battle.TrySpendEnergy(energyCost))
         {
-            return CardPlayOutcome.Fail("Unit card requires a target hex and unit definition.");
+            throw new InvalidOperationException($"A card's {energyCost} Energy could not be spent after its play was allowed.");
         }
 
-        HexCoord hex = targetHex.Value;
-        UnitDefId unitDefId = card.Definition.DeployUnitDefId.Value;
-
-        // Play on existing matching allied unit => PROMOTE!
-        UnitId? existingOccupant = battle.Grid.GetOccupant(hex);
-        if (existingOccupant.HasValue)
+        int starCost = StarAffordability.CostToPlay(card);
+        if (!battle.TrySpendStars(starCost))
         {
-            Unit? existing = battle.GetUnit(existingOccupant.Value);
-            if (existing is not null &&
-                existing.IsAlive &&
-                existing.Faction == Faction.Player &&
-                existing.Definition.Id == unitDefId)
-            {
-                if (!TrySpendCardCosts(battle, cost, starCost))
-                {
-                    return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
-                }
+            throw new InvalidOperationException($"Energy was spent on a card whose {starCost} Stars the player no longer has.");
+        }
+    }
 
-                battle.PromoteUnit(existing.Id);
-                battle.Deck.MoveFromHandToExhausted(card.Id);
-                return CardPlayOutcome.Ok(existing.Id, wasPromotion: true);
-            }
+    private static CardPlayOutcome PromoteAlly(BattleAggregate battle, CardInstance card, Unit ally)
+    {
+        SpendCardCosts(battle, card);
 
-            return CardPlayOutcome.Fail("Target hex is occupied by a non-matching unit.");
+        if (!battle.PromoteUnit(ally.Id))
+        {
+            throw new InvalidOperationException($"Card {card.Definition.Id} was allowed to promote unit {ally.Id.Value}, which the battle then refused.");
         }
 
-        if (!battle.IsValidPlayerDeployHex(hex))
-        {
-            return CardPlayOutcome.Fail($"Hex {hex} is outside your valid deployment zone.");
-        }
+        battle.Deck.MoveFromHandToExhausted(card.Id);
+        return CardPlayOutcome.Promoted(ally.Id);
+    }
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
-        }
+    // The judge allowed the deploy only for a card that names its unit and an open hex in the deploy zone to put it on.
+    private static CardPlayOutcome DeployFromCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex)
+    {
+        UnitDefId unitDefId = card.Definition.DeployUnitDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a unit.");
+        HexCoord hex = targetHex ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a hex.");
 
-        Unit? deployed = battle.DeployUnitFromCard(
-            unitDefId,
-            Faction.Player,
-            hex,
-            card.Id,
-            card.UpgradeLevel,
-            card.Enchantment,
-            card.EquippedItems);
-        if (deployed is null)
-        {
-            return CardPlayOutcome.Fail("Failed to deploy unit on hex.");
-        }
+        SpendCardCosts(battle, card);
+
+        Unit deployed = battle.DeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, card.UpgradeLevel, card.Enchantment, card.EquippedItems)
+            ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy onto {hex}, which the board then refused.");
 
         battle.Deck.MoveFromHandToDeployed(card.Id, deployed.Id);
         return CardPlayOutcome.Ok(deployed.Id);
     }
 
-    private static CardPlayOutcome ResolveBannerCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, int cost, int starCost)
+    // The judge allowed the attach only for a card that carries an augment, onto a living ally.
+    private static CardPlayOutcome AttachAugment(BattleAggregate battle, CardInstance card, Unit ally)
     {
-        if (!card.Definition.DeployUnitDefId.HasValue || !targetHex.HasValue)
-        {
-            return CardPlayOutcome.Fail("Banner card requires an open target hex.");
-        }
+        AugmentDefId augmentId = card.Definition.AugmentDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed an attach without an augment.");
 
-        HexCoord hex = targetHex.Value;
-        if (!battle.IsValidPlayerDeployHex(hex))
-        {
-            return CardPlayOutcome.Fail($"Hex {hex} is not a valid open deployment hex.");
-        }
+        SpendCardCosts(battle, card);
 
-        if (!TrySpendCardCosts(battle, cost, starCost))
+        if (!battle.AttachAugment(ally.Id, augmentId))
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
-        }
-
-        Unit? banner = battle.DeployUnitFromCard(
-            card.Definition.DeployUnitDefId.Value,
-            Faction.Player,
-            hex,
-            card.Id,
-            card.UpgradeLevel,
-            card.Enchantment,
-            card.EquippedItems);
-        if (banner is null)
-        {
-            return CardPlayOutcome.Fail("Failed to deploy banner.");
-        }
-
-        battle.Deck.MoveFromHandToDeployed(card.Id, banner.Id);
-        return CardPlayOutcome.Ok(banner.Id);
-    }
-
-    private static CardPlayOutcome ResolveAugmentCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, int cost, int starCost)
-    {
-        if (!card.Definition.AugmentDefId.HasValue || !targetHex.HasValue)
-        {
-            return CardPlayOutcome.Fail("Augment card requires a target allied unit.");
-        }
-
-        UnitId? occ = battle.Grid.GetOccupant(targetHex.Value);
-        Unit? target = occ.HasValue ? battle.GetUnit(occ.Value) : null;
-        if (target is null || !target.IsAlive || target.Faction != Faction.Player)
-        {
-            return CardPlayOutcome.Fail("Augment must target a living allied unit.");
-        }
-
-        if (!TrySpendCardCosts(battle, cost, starCost))
-        {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
-        }
-
-        if (!battle.AttachAugment(target.Id, card.Definition.AugmentDefId.Value))
-        {
-            return CardPlayOutcome.Fail("Failed to attach augment.");
+            throw new InvalidOperationException($"Card {card.Definition.Id} was allowed onto unit {ally.Id.Value}, which then took no augment.");
         }
 
         battle.EventBus.Flush();
         battle.TryTriggerFirstAugmentRefund();
         battle.Deck.MoveFromHandToExhausted(card.Id);
-        return CardPlayOutcome.Ok(target.Id);
+        return CardPlayOutcome.Ok(ally.Id);
     }
 
-    private CardPlayOutcome ResolveOrderCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, int cost, int starCost, int xValue)
+    private CardPlayOutcome ResolveOrderCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, Unit? targetUnit)
     {
-        Unit? targetUnit = null;
-
-        switch (card.Definition.TargetRule)
+        // The commander must survive paying the card's health cost.
+        if (card.Definition.CommanderHealthCost() >= battle.PlayerCommander.CurrentHp)
         {
-            case CardTargetRule.AnyAlly:
-                targetUnit = ResolveTargetUnit(battle, targetHex, Faction.Player);
-                if (targetUnit is null)
-                {
-                    return CardPlayOutcome.Fail("Order requires a living allied unit target.");
-                }
-
-                if (targetUnit.IsCommander &&
-                    card.Definition.OrderEffects is not null &&
-                    card.Definition.OrderEffects.Any(e => string.Equals(e.EffectKey, "sacrifice_ally_for_burst", StringComparison.OrdinalIgnoreCase)))
-                {
-                    return CardPlayOutcome.Fail("Cannot sacrifice your Commander.");
-                }
-
-                break;
-
-            case CardTargetRule.AnyEnemy:
-                targetUnit = ResolveTargetUnit(battle, targetHex, Faction.Enemy);
-                if (targetUnit is null)
-                {
-                    return CardPlayOutcome.Fail("Order requires a living enemy unit target.");
-                }
-
-                break;
-
-            case CardTargetRule.AnyUnit:
-                targetUnit = ResolveTargetUnit(battle, targetHex, null);
-                if (targetUnit is null)
-                {
-                    return CardPlayOutcome.Fail("Order requires a living unit target.");
-                }
-
-                break;
-
-            case CardTargetRule.AnyHex:
-                if (!targetHex.HasValue || !battle.Grid.IsInBounds(targetHex.Value))
-                {
-                    return CardPlayOutcome.Fail("Order requires a valid hex on the board.");
-                }
-
-                break;
-
-            case CardTargetRule.OpenHexForCommander:
-                if (!targetHex.HasValue || !battle.Grid.IsInBounds(targetHex.Value) || battle.Grid.IsOccupied(targetHex.Value))
-                {
-                    return CardPlayOutcome.Fail("Order requires an open hex to blink the Commander.");
-                }
-
-                targetUnit = battle.PlayerCommander;
-                break;
+            return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
         }
 
-        if (card.Definition.OrderEffects is not null)
-        {
-            int selfDamage = 0;
-            for (int i = 0; i < card.Definition.OrderEffects.Count; i++)
-            {
-                EffectSpec eff = card.Definition.OrderEffects[i];
-                if (string.Equals(eff.EffectKey, "damage_commander_self", StringComparison.OrdinalIgnoreCase) && eff.Amount > 0)
-                {
-                    selfDamage += eff.Amount;
-                }
-            }
+        int xValue = EnergyAffordability.XValue(battle.Energy, card.EnergyCost);
+        SpendCardCosts(battle, card);
 
-            if (selfDamage >= battle.PlayerCommander.CurrentHp)
-            {
-                return CardPlayOutcome.Fail("Commander HP too low to pay self-damage cost.");
-            }
-        }
-
-        if (!TrySpendCardCosts(battle, cost, starCost))
+        if (card.Definition.OrderEffects is IReadOnlyList<EffectStep> orderEffects)
         {
-            return CardPlayOutcome.Fail("Insufficient Energy or Stars.");
-        }
-
-        if (card.Definition.OrderEffects is not null)
-        {
-            var ctx = new EffectExecutionContext(
+            var context = new EffectContext(
                 Battle: battle,
                 SourceUnit: battle.PlayerCommander,
                 SourceFaction: Faction.Player,
                 PrimaryTarget: targetUnit,
                 TargetHex: targetHex,
-                IsAbilityEffect: true,
                 SourceHex: card.Definition.TargetRule == CardTargetRule.AnyHex ? targetHex : null,
                 XValue: xValue);
 
-            _effects.ExecuteEffects(card.Definition.OrderEffects, ctx);
+            _effects.Execute(orderEffects, context);
         }
 
-        battle.EventBus.Flush();
-        battle.EvaluateOutcome();
         battle.EventBus.Flush();
         if (card.Definition.ExhaustsOnPlay)
         {
@@ -350,30 +187,7 @@ public sealed class CardPlayService : ICardPlayService
         return CardPlayOutcome.Ok(targetUnit?.Id);
     }
 
-    private static Unit? ResolveTargetUnit(BattleAggregate battle, HexCoord? hex, Faction? requiredFaction)
-    {
-        if (!hex.HasValue)
-        {
-            return null;
-        }
-
-        UnitId? occ = battle.Grid.GetOccupant(hex.Value);
-        if (!occ.HasValue)
-        {
-            return null;
-        }
-
-        Unit? unit = battle.GetUnit(occ.Value);
-        if (unit is null || !unit.IsAlive)
-        {
-            return null;
-        }
-
-        if (requiredFaction.HasValue && unit.Faction != requiredFaction.Value)
-        {
-            return null;
-        }
-
-        return unit;
-    }
+    // The unit a promotion or an augment lands on: the judge allows neither without one.
+    private static Unit AllowedUnit(CardTargetVerdict verdict) =>
+        verdict.Target ?? throw new InvalidOperationException("A card was allowed onto a unit its verdict doesn't name.");
 }

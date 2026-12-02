@@ -1,7 +1,8 @@
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.ValueObjects;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -13,7 +14,7 @@ namespace AstralBreach.Domain.Battle;
 public sealed class DomainTriggerListener : IDomainEventListener
 {
     private readonly IBattleCombatContext _battle;
-    private readonly IAbilityEffectRegistry _effects;
+    private readonly IEffectExecutor _effects;
     private readonly TriggerDefinition _definition;
     private readonly UnitId? _ownerUnitId;
     private readonly Faction _ownerFaction;
@@ -22,7 +23,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
     public DomainTriggerListener(
         IBattleCombatContext battle,
-        IAbilityEffectRegistry effects,
+        IEffectExecutor effects,
         TriggerDefinition definition,
         UnitId? ownerUnitId,
         Faction ownerFaction)
@@ -80,20 +81,20 @@ public sealed class DomainTriggerListener : IDomainEventListener
             : _battle.GetCommander(_ownerFaction);
 
         // Preserve dying unit's last hex position so on-death AoE augments (e.g. Volatile Reactor) fire centered on the corpse.
-        Spatial.HexCoord? sourceHex = domainEvent is UnitDiedEvent died && _ownerUnitId.HasValue && died.UnitId == _ownerUnitId.Value
+        HexCoord? sourceHex = domainEvent is UnitDiedEvent died && _ownerUnitId.HasValue && died.UnitId == _ownerUnitId.Value
             ? died.LastPosition
             : source is not null ? _battle.Grid.GetUnitPosition(source.Id) : null;
 
-        var ctx = new EffectExecutionContext(
+        var context = new EffectContext(
             Battle: _battle,
             SourceUnit: source,
             SourceFaction: _ownerFaction,
             PrimaryTarget: ResolveEventTarget(domainEvent),
             TargetHex: sourceHex,
-            IsAbilityEffect: true,
-            SourceHex: sourceHex);
+            SourceHex: sourceHex,
+            XValue: 0);
 
-        _effects.ExecuteEffects(_definition.Effects, ctx);
+        _effects.Execute(_definition.Effects, context);
     }
 
     private bool MatchesFilter(IDomainEvent domainEvent)

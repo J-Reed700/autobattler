@@ -1,11 +1,9 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Application.Services;
 
@@ -18,97 +16,72 @@ public sealed class RunSession
 
     private readonly BattleFactory _battleFactory;
     private readonly IActMapGenerator _mapGenerator;
-    private readonly IRunRepository? _repository;
-    private readonly List<CardDefinition> _cardPool;
-    private readonly List<RelicDefinition> _relicPool;
-    private readonly List<ItemDefinition> _itemPool;
-    private readonly List<HeroCosmeticDefinition> _cosmeticPool;
+    private readonly IRunRepository _repository;
 
     private RunSession(
         RunAggregate run,
         IContentCatalog catalog,
         BattleFactory battleFactory,
         IActMapGenerator mapGenerator,
-        IRunRepository? repository)
+        IRunRepository repository)
     {
         Run = run;
         Catalog = catalog;
         _battleFactory = battleFactory;
         _mapGenerator = mapGenerator;
         _repository = repository;
-        _cardPool = catalog.Cards.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).ToList();
-        _relicPool = catalog.Relics.Values.OrderBy(r => r.Id.Value, StringComparer.Ordinal).ToList();
-        _itemPool = catalog.Items.Values.OrderBy(i => i.Id.Value, StringComparer.Ordinal).ToList();
-        _cosmeticPool = catalog.Cosmetics.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).ToList();
     }
 
-    public RunAggregate Run { get; }
+    private RunAggregate Run { get; }
     public BattleSession? ActiveBattle { get; private set; }
     public IContentCatalog Catalog { get; }
 
-    public static RunSession StartNewRun(
-        CommanderDefId commanderId,
-        BattleModeKind mode,
-        ulong seed,
+    /// <summary>Starts a run under an ID no other run has, a replay of the same seed and commander included.</summary>
+    public static RunSession StartNewRun(NewRunRequest request, IContentCatalog catalog, BattleFactory battleFactory, IRunRepository repository) =>
+        StartNewRun(request, catalog, battleFactory, repository, new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps()), Guid.NewGuid());
+
+    /// <summary>
+    /// Starts a run whose acts come from <paramref name="mapGenerator"/> and whose ID carries <paramref name="runStamp"/>,
+    /// so tests can pin the map and the ID.
+    /// </summary>
+    internal static RunSession StartNewRun(
+        NewRunRequest request,
         IContentCatalog catalog,
         BattleFactory battleFactory,
-        IActMapGenerator? mapGenerator = null,
-        IRunRepository? repository = null,
-        int breachDepth = 0)
+        IRunRepository repository,
+        IActMapGenerator mapGenerator,
+        Guid runStamp)
     {
+        ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(battleFactory);
+        ArgumentNullException.ThrowIfNull(repository);
+        ArgumentNullException.ThrowIfNull(mapGenerator);
 
-        IActMapGenerator generator = mapGenerator ?? new ActMapGenerator();
-        CommanderDefinition commander = catalog.GetCommander(commanderId);
-        UnitDefinition commanderUnit = catalog.GetUnit(commander.UnitDefId);
+        CommanderDefinition commander = catalog.GetCommander(request.CommanderId);
+        ActMap map = GenerateActMap(mapGenerator, RunActs.First, request.Seed, catalog);
+        RunAggregate run = RunAggregate.StartNew(commander, request.Mode, request.Seed, request.BreachDepth, map, catalog, runStamp);
 
-        ActMap map = GenerateActMap(generator, actNumber: 1, seed, catalog);
-
-        var commonItems = catalog.Items.Values
-            .Where(i => i.Rarity == ItemRarity.Common)
-            .OrderBy(i => i.Id.Value, StringComparer.Ordinal)
-            .ToList();
-        ItemDefId? startingItemId = commonItems.Count > 0
-            ? commonItems[new DeterministicRng(seed ^ 0x7777UL).NextInt(commonItems.Count)].Id
-            : null;
-
-        RunAggregate run = RunAggregate.StartNew(
-            commander,
-            commanderUnit,
-            mode,
-            seed,
-            map,
-            startingItemId: startingItemId,
-            breachDepth: breachDepth);
-
-        var session = new RunSession(run, catalog, battleFactory, generator, repository);
+        var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         session.Save();
         return session;
     }
 
-    public static RunSession? LoadSavedRun(
+    /// <summary>
+    /// Rebuilds a session from a save, starting the battle when it was saved mid-battle, exactly as
+    /// <see cref="SavedRunResumer"/> both inspects and resumes it.
+    /// </summary>
+    /// <exception cref="UnreachableStateException">The save holds a state no run can reach.</exception>
+    /// <exception cref="UnknownContentException">The save refers to content <paramref name="catalog"/> doesn't define.</exception>
+    internal static RunSession Restore(
+        SavedRun savedRun,
         IContentCatalog catalog,
         BattleFactory battleFactory,
-        IRunRepository repository,
-        IActMapGenerator? mapGenerator = null)
+        IActMapGenerator mapGenerator,
+        IRunRepository repository)
     {
-        ArgumentNullException.ThrowIfNull(catalog);
-        ArgumentNullException.ThrowIfNull(battleFactory);
-        ArgumentNullException.ThrowIfNull(repository);
-
-        RunMemento? memento = repository.Load();
-        if (memento is null)
-        {
-            return null;
-        }
-
-        IActMapGenerator generator = mapGenerator ?? new ActMapGenerator();
-        CommanderDefinition commander = catalog.GetCommander(memento.CommanderId);
-        ActMap map = GenerateActMap(generator, memento.ActNumber, memento.Seed, catalog);
-        RunAggregate run = RunAggregate.FromMemento(memento, commander, map);
-
-        var session = new RunSession(run, catalog, battleFactory, generator, repository);
+        RunAggregate run = RunAggregate.FromMemento(savedRun.Memento, savedRun.Map, catalog);
+        var session = new RunSession(run, catalog, battleFactory, mapGenerator, repository);
         if (run.Phase == RunPhase.InBattle)
         {
             session.CreateBattleForCurrentNode();
@@ -117,84 +90,12 @@ public sealed class RunSession
         return session;
     }
 
-    public RunSnapshot GetSnapshot()
-    {
-        var visited = Run.VisitedNodeIds.OrderBy(id => id).ToList();
-        var reachable = Run.Phase == RunPhase.MapNavigation
-            ? Run.Map.GetReachableNodes(Run.CurrentNodeId).Select(n => n.Id).ToList()
-            : [];
-
-        var deck = new List<RunCardSnapshot>(Run.Deck.Count);
-        foreach (RunCardEntry entry in Run.Deck)
-        {
-            CardDefinition cardDef = Catalog.GetCard(entry.CardDefId);
-            CardEnchantmentDefinition? enchantment = entry.EnchantmentId.HasValue
-                ? Catalog.GetEnchantment(entry.EnchantmentId.Value)
-                : null;
-            int effectiveCost = cardDef.IsXCost
-                ? 0
-                : Math.Max(0, cardDef.EnergyCost - (entry.UpgradeLevel > 0 ? 1 : 0));
-
-            deck.Add(new RunCardSnapshot(
-                RunCardId: entry.RunCardId,
-                CardDefId: entry.CardDefId,
-                Name: cardDef.Name,
-                Description: cardDef.Description,
-                CardType: cardDef.CardType,
-                EffectiveCost: effectiveCost,
-                UpgradeLevel: entry.UpgradeLevel,
-                EnchantmentId: entry.EnchantmentId,
-                EnchantmentName: enchantment?.Name,
-                EnchantmentDescription: enchantment?.Description,
-                EquippedItemIds: entry.EquippedItemIds is { Count: > 0 } ? [.. entry.EquippedItemIds] : [],
-                Rarity: cardDef.Rarity,
-                IsXCost: cardDef.IsXCost));
-        }
-
-        var relics = Run.Relics.Select(Catalog.GetRelic).ToList();
-        AnomalyEventDefinition? activeEvent = Run.ActiveEventId.HasValue
-            ? Catalog.GetAnomalyEvent(Run.ActiveEventId.Value)
-            : null;
-
-        return new RunSnapshot(
-            RunId: Run.RunId,
-            Seed: Run.Seed,
-            CommanderId: Run.Commander.Id,
-            CommanderName: Run.Commander.Name,
-            CommanderTitle: Run.Commander.Title,
-            FactionTag: Run.Commander.FactionTag,
-            Mode: Run.Mode,
-            ActNumber: Run.ActNumber,
-            CurrentHp: Run.CurrentHp,
-            MaxHp: Run.MaxHp,
-            Salvage: Run.Salvage,
-            Phase: Run.Phase,
-            CurrentNodeId: Run.CurrentNodeId,
-            VisitedNodeIds: visited,
-            ReachableNodeIds: reachable,
-            Map: Run.Map,
-            Deck: deck,
-            Relics: relics,
-            PendingReward: Run.PendingReward,
-            ActiveShop: Run.ActiveShop,
-            ActiveEvent: activeEvent,
-            LastEventSummary: Run.LastEventSummary,
-            BattlesWon: Run.BattlesWon,
-            ElitesDefeated: Run.ElitesDefeated,
-            ItemStash: [.. Run.ItemStash],
-            CommanderEquippedItemIds: [.. Run.CommanderEquippedItemIds],
-            PendingActTransition: Run.PendingActTransition,
-            TotalActs: RunAggregate.TotalActs,
-            BreachDepth: Run.BreachDepth,
-            ActiveVault: Run.ActiveVault,
-            ActiveArmory: Run.ActiveArmory,
-            VictoryCosmeticReward: Run.VictoryCosmeticReward);
-    }
+    public RunSnapshot GetSnapshot() => RunSnapshotBuilder.Build(Run, Catalog);
 
     public RunOperationResult SetMode(BattleModeKind mode)
     {
-        RunOperationResult result = Run.SetMode(mode);
-        if (!result.Success)
+        RunOperationResult result = new(Run.SetMode(mode));
+        if (!result.Succeeded)
         {
             return result;
         }
@@ -210,8 +111,8 @@ public sealed class RunSession
 
     public RunOperationResult SelectMapNode(MapNodeId nodeId)
     {
-        RunOperationResult result = Run.SelectNode(nodeId, _cardPool, _relicPool, _itemPool);
-        if (!result.Success)
+        RunOperationResult result = new(Run.SelectNode(nodeId));
+        if (!result.Succeeded)
         {
             return result;
         }
@@ -225,28 +126,23 @@ public sealed class RunSession
         return result;
     }
 
-    public RunOperationResult CompleteActiveBattle(IReadOnlySet<CosmeticDefId>? ownedCosmeticIds = null)
+    /// <summary>Settles the finished battle into the run and rolls its spoils.</summary>
+    /// <param name="ownedCosmeticIds">The cosmetics the player already owns; the spoils never drop one of them.</param>
+    public RunOperationResult CompleteActiveBattle(IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {
         if (ActiveBattle is null)
         {
-            return RunOperationResult.Fail("There is no active battle to complete.");
+            return new RunOperationResult(RunOperationError.NoActiveBattle);
         }
 
-        if (ActiveBattle.Battle.Outcome == BattleOutcome.InProgress)
+        BattleSnapshot battleEnd = ActiveBattle.GetSnapshot();
+        if (battleEnd.Flow.Outcome == BattleOutcome.InProgress)
         {
-            return RunOperationResult.Fail("Cannot complete battle while it is still in progress.");
+            return new RunOperationResult(RunOperationError.BattleStillInProgress);
         }
 
-        int remainingHp = ActiveBattle.Battle.PlayerCommander.CurrentHp;
-        RunOperationResult result = Run.CompleteBattle(
-            ActiveBattle.Battle.Outcome,
-            remainingHp,
-            _cardPool,
-            _relicPool,
-            _itemPool,
-            _cosmeticPool,
-            ownedCosmeticIds);
-        if (!result.Success)
+        RunOperationResult result = new(Run.CompleteBattle(battleEnd.Flow.Outcome, battleEnd.Commander.CurrentHp, ownedCosmeticIds));
+        if (!result.Succeeded)
         {
             return result;
         }
@@ -257,7 +153,7 @@ public sealed class RunSession
     }
 
     public RunOperationResult ClaimRewardCard(CardDefId cardId) =>
-        ExecuteAndPersist(() => Run.ClaimRewardCard(cardId, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.ClaimRewardCard(cardId));
 
     public RunOperationResult ClaimRewardRelic() =>
         ExecuteAndPersist(Run.ClaimRewardRelic);
@@ -278,12 +174,12 @@ public sealed class RunSession
     {
         if (Run.Phase != RunPhase.ActTransition)
         {
-            return RunOperationResult.Fail($"Cannot advance to next act during phase '{Run.Phase}'.");
+            return new RunOperationResult(RunOperationError.WrongPhase);
         }
 
-        if (Run.ActNumber >= RunAggregate.TotalActs)
+        if (!RunActs.HasNext(Run.ActNumber))
         {
-            return RunOperationResult.Fail($"Already at final Act {Run.ActNumber}.");
+            return new RunOperationResult(RunOperationError.InvalidNextAct);
         }
 
         ActMap nextMap = GenerateActMap(_mapGenerator, Run.ActNumber + 1, Run.Seed, Catalog);
@@ -296,18 +192,11 @@ public sealed class RunSession
     public RunOperationResult UseForgeUpgrade(int runCardId) =>
         ExecuteAndPersist(() => Run.UseForgeUpgrade(runCardId));
 
-    public RunOperationResult UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId)
-    {
-        if (!Catalog.Enchantments.ContainsKey(enchantmentId))
-        {
-            return RunOperationResult.Fail($"Unknown enchantment '{enchantmentId}'.");
-        }
-
-        return ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId, Catalog.Cards));
-    }
+    public RunOperationResult UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId) =>
+        ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId));
 
     public RunOperationResult BuyShopCard(int offerIndex) =>
-        ExecuteAndPersist(() => Run.BuyShopCard(offerIndex, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.BuyShopCard(offerIndex));
 
     public RunOperationResult BuyShopRelic(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopRelic(offerIndex));
@@ -315,28 +204,14 @@ public sealed class RunSession
     public RunOperationResult BuyShopItem(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopItem(offerIndex));
 
-    public RunOperationResult EquipItemOnCard(int runCardId, ItemDefId itemId)
-    {
-        if (!Catalog.Items.ContainsKey(itemId))
-        {
-            return RunOperationResult.Fail($"Unknown item '{itemId}'.");
-        }
-
-        return ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId, Catalog.Cards));
-    }
+    public RunOperationResult EquipItemOnCard(int runCardId, ItemDefId itemId) =>
+        ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId));
 
     public RunOperationResult UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCard(runCardId, itemId));
 
-    public RunOperationResult EquipItemOnCommander(ItemDefId itemId)
-    {
-        if (!Catalog.Items.ContainsKey(itemId))
-        {
-            return RunOperationResult.Fail($"Unknown item '{itemId}'.");
-        }
-
-        return ExecuteAndPersist(() => Run.EquipItemOnCommander(itemId));
-    }
+    public RunOperationResult EquipItemOnCommander(ItemDefId itemId) =>
+        ExecuteAndPersist(() => Run.EquipItemOnCommander(itemId));
 
     public RunOperationResult UnequipItemFromCommander(ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCommander(itemId));
@@ -345,7 +220,7 @@ public sealed class RunSession
         ExecuteAndPersist(() => Run.RemoveCardAtShop(runCardId));
 
     public RunOperationResult RerollShop() =>
-        ExecuteAndPersist(() => Run.RerollShop(_cardPool, _relicPool, _itemPool));
+        ExecuteAndPersist(Run.RerollShop);
 
     public RunOperationResult LeaveShop() =>
         ExecuteAndPersist(Run.LeaveShop);
@@ -363,7 +238,7 @@ public sealed class RunSession
         ExecuteAndPersist(() => Run.ClaimArmoryGear(itemId));
 
     public RunOperationResult ClaimArmoryCard(CardDefId cardId) =>
-        ExecuteAndPersist(() => Run.ClaimArmoryCard(cardId, _relicPool, Catalog.Cards));
+        ExecuteAndPersist(() => Run.ClaimArmoryCard(cardId));
 
     public RunOperationResult ReplicateDeckCardAtArmory(int runCardId) =>
         ExecuteAndPersist(() => Run.ReplicateDeckCardAtArmory(runCardId));
@@ -371,41 +246,27 @@ public sealed class RunSession
     public RunOperationResult LeaveArmoryRelay() =>
         ExecuteAndPersist(Run.LeaveArmoryRelay);
 
-    public RunOperationResult ResolveAnomalyChoice(int choiceIndex)
-    {
-        if (Run.Phase != RunPhase.AnomalyShrine || !Run.ActiveEventId.HasValue)
-        {
-            return RunOperationResult.Fail($"Cannot resolve anomaly choice during phase '{Run.Phase}'.");
-        }
-
-        if (!Catalog.AnomalyEvents.TryGetValue(Run.ActiveEventId.Value, out AnomalyEventDefinition? evt))
-        {
-            return RunOperationResult.Fail($"Unknown anomaly event '{Run.ActiveEventId.Value}'.");
-        }
-
-        return ExecuteAndPersist(() => Run.ResolveAnomalyChoice(choiceIndex, evt, _cardPool, _relicPool, _itemPool));
-    }
+    public RunOperationResult ResolveAnomalyChoice(int choiceIndex) =>
+        ExecuteAndPersist(() => Run.ResolveAnomalyChoice(choiceIndex));
 
     public void Save()
     {
-        if (_repository is null)
-        {
-            return;
-        }
-
         if (Run.Phase is RunPhase.Victory or RunPhase.Defeat)
         {
             _repository.DeleteSave();
             return;
         }
 
-        _repository.Save(Run.ToMemento());
+        _repository.Save(ToSavedRun());
     }
 
-    private RunOperationResult ExecuteAndPersist(Func<RunOperationResult> action)
+    /// <summary>The run as a save holds it, whatever its phase; <see cref="Save"/> writes it only while the run goes on.</summary>
+    private SavedRun ToSavedRun() => new(Run.ToMemento(), Run.Map);
+
+    private RunOperationResult ExecuteAndPersist(Func<RunOperationError> action)
     {
-        RunOperationResult result = action();
-        if (result.Success)
+        RunOperationResult result = new(action());
+        if (result.Succeeded)
         {
             Save();
         }
@@ -430,30 +291,29 @@ public sealed class RunSession
                            ((ulong)Run.ActNumber * 0x9E3779B97F4A7C15UL) ^
                            ((ulong)currentNode.Id.Value * BattleSeedSalt);
 
-        var deckCardIds = Run.Deck.Select(e => e.CardDefId).ToList();
         var config = new BattleSetupConfig(
-            EncounterId: currentNode.EncounterId.Value,
-            CommanderUnitId: Run.Commander.UnitDefId,
-            CommanderCurrentHp: Run.CurrentHp,
-            DeckCardIds: deckCardIds,
-            Seed: battleSeed,
-            Mode: Run.Mode,
+            Encounter: new BattleEncounterSetup(
+                currentNode.EncounterId.Value,
+                Run.ActNumber,
+                currentNode.Floor,
+                Run.BreachDepth,
+                currentNode.Modifier),
+            Commander: new BattleCommanderSetup(Run.Commander.UnitDefId, Run.CurrentHp, Run.MaxHp, Run.CommanderEquippedItemIds),
+            Deck: Run.Deck.Select(c => new BattleDeckCard(c.CardDefId, c.UpgradeLevel, c.EnchantmentId, c.EquippedItemIds)).ToList(),
             RelicIds: Run.Relics,
-            RunDeckCards: Run.Deck,
-            CommanderMaxHpOverride: Run.MaxHp,
-            CommanderEquippedItemIds: Run.CommanderEquippedItemIds,
-            BreachDepth: Run.BreachDepth,
-            ActNumber: Run.ActNumber,
-            FloorIndex: currentNode.Floor,
-            SectorModifier: currentNode.Modifier);
+            Mode: Run.Mode,
+            PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
+            Seed: battleSeed);
 
         ActiveBattle = _battleFactory.CreateBattle(config);
     }
 
     private static ActMap GenerateActMap(IActMapGenerator generator, int actNumber, ulong seed, IContentCatalog catalog)
     {
-        var encounters = catalog.Encounters.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
-        var events = catalog.AnomalyEvents.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).ToList();
-        return generator.Generate(actNumber, seed, encounters, events);
+        return generator.Generate(
+            actNumber,
+            seed,
+            ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
+            ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value));
     }
 }

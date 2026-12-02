@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Tests.Spatial;

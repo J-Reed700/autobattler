@@ -1,12 +1,10 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Diagnostics;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Items;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
-using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
 using Godot;
 
@@ -21,8 +19,7 @@ public sealed partial class GameApp : Control
     private IContentCatalog _catalog = null!;
     private BattleFactory _battleFactory = null!;
     private IRunRepository _runRepository = null!;
-    private IMetaRepository _metaRepository = null!;
-    private MetaProfile _metaProfile = MetaProfile.Empty;
+    private MetaProgression _metaProgression = null!;
     private SfxManager _sfx = null!;
     private RunSession? _runSession;
 
@@ -39,27 +36,35 @@ public sealed partial class GameApp : Control
     private DeckViewerOverlay _deckOverlay = null!;
     private GlossaryStackOverlay _glossaryOverlay = null!;
 
+    /// <summary>The Hero cosmetics the player owns and wears, as they now stand.</summary>
+    private HeroCosmeticsSnapshot HeroCosmetics => _metaProgression.GetSnapshot().Cosmetics;
+
     public override void _Ready()
     {
         SetAnchorsPreset(LayoutPreset.FullRect);
         Theme = AstralUiKit.BuildGlobalTheme();
 
-        string dataDir = ResolveDataDirectory();
-        _catalog = JsonContentCatalog.LoadFromDirectory(dataDir);
+        _catalog = GameContent.Load();
         _battleFactory = new BattleFactory(_catalog);
 
         string savePath = ProjectSettings.GlobalizePath("user://astral_breach_run_save.json");
         _runRepository = new JsonRunRepository(savePath);
 
         string metaPath = ProjectSettings.GlobalizePath("user://astral_breach_meta_profile.json");
-        _metaRepository = new JsonMetaRepository(metaPath);
-        _metaProfile = _metaRepository.Load();
+        MetaProgressionLoad meta = MetaProgression.Load(new JsonMetaRepository(metaPath), _catalog);
+        if (meta.SaveStatus is SaveLoadStatus.Incompatible or SaveLoadStatus.Corrupt)
+        {
+            GD.PushWarning($"Meta profile unusable ({meta.SaveStatus}), starting fresh: {meta.Diagnostic}");
+        }
+
+        _metaProgression = meta.Progression;
 
         _sfx = new SfxManager { Name = "SfxManager" };
         AddChild(_sfx);
 
         BuildScreens();
         ShowTitleScreen();
+        SmokeTestDriver.AttachIfRequested(this, () => _runSession);
     }
 
     private void BuildScreens()
@@ -80,7 +85,7 @@ public sealed partial class GameApp : Control
         _battleScreen.ReturnToMapRequested += SyncCurrentPhaseScreen;
         _battleScreen.RunEndedRequested += SyncCurrentPhaseScreen;
         _battleScreen.SaveAndMenuRequested += OnSaveAndReturnToTitle;
-        _battleScreen.CosmeticUnlockedInBattle += OnCosmeticUnlocked;
+        _battleScreen.CosmeticUnlockedInBattle += OnCosmeticUnlockedInBattle;
         _battleScreen.EquipCosmeticRequested += OnEquipCosmeticRequested;
 
         _forgeCampView = AddScreen(new ForgeCampView { Name = "ForgeCampView" });
@@ -110,7 +115,7 @@ public sealed partial class GameApp : Control
         _voidMarketView.BuyCardRequested += idx =>
         {
             if (_runSession is null) return;
-            if (_runSession.BuyShopCard(idx).Success)
+            if (_runSession.BuyShopCard(idx).Succeeded)
             {
                 _sfx.PlayPurchase();
                 SyncCurrentPhaseScreen();
@@ -119,7 +124,7 @@ public sealed partial class GameApp : Control
         _voidMarketView.BuyItemRequested += idx =>
         {
             if (_runSession is null) return;
-            if (_runSession.BuyShopItem(idx).Success)
+            if (_runSession.BuyShopItem(idx).Succeeded)
             {
                 _sfx.PlayPurchase();
                 SyncCurrentPhaseScreen();
@@ -128,7 +133,7 @@ public sealed partial class GameApp : Control
         _voidMarketView.BuyRelicRequested += idx =>
         {
             if (_runSession is null) return;
-            if (_runSession.BuyShopRelic(idx).Success)
+            if (_runSession.BuyShopRelic(idx).Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -137,7 +142,7 @@ public sealed partial class GameApp : Control
         _voidMarketView.RemoveCardRequested += runCardId =>
         {
             if (_runSession is null) return;
-            if (_runSession.RemoveShopCard(runCardId).Success)
+            if (_runSession.RemoveShopCard(runCardId).Succeeded)
             {
                 _sfx.PlayUiClick();
                 SyncCurrentPhaseScreen();
@@ -146,7 +151,7 @@ public sealed partial class GameApp : Control
         _voidMarketView.RerollShopRequested += () =>
         {
             if (_runSession is null) return;
-            if (_runSession.RerollShop().Success)
+            if (_runSession.RerollShop().Succeeded)
             {
                 _sfx.PlayUiClick();
                 SyncCurrentPhaseScreen();
@@ -164,7 +169,7 @@ public sealed partial class GameApp : Control
         _anomalyShrineView.ChoiceSelected += choiceIdx =>
         {
             if (_runSession is null) return;
-            if (_runSession.ResolveAnomalyChoice(choiceIdx).Success)
+            if (_runSession.ResolveAnomalyChoice(choiceIdx).Succeeded)
             {
                 _sfx.PlayAbilityCast();
                 SyncCurrentPhaseScreen();
@@ -175,7 +180,7 @@ public sealed partial class GameApp : Control
         _reliquaryVaultView.ClaimItemRequested += () =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimVaultItem().Success)
+            if (_runSession.ClaimVaultItem().Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -184,7 +189,7 @@ public sealed partial class GameApp : Control
         _reliquaryVaultView.ClaimRelicRequested += () =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimVaultRelic().Success)
+            if (_runSession.ClaimVaultRelic().Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -193,7 +198,7 @@ public sealed partial class GameApp : Control
         _reliquaryVaultView.ClaimSalvageCacheRequested += () =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimVaultSalvageCache().Success)
+            if (_runSession.ClaimVaultSalvageCache().Succeeded)
             {
                 _sfx.PlayPurchase();
                 SyncCurrentPhaseScreen();
@@ -204,7 +209,7 @@ public sealed partial class GameApp : Control
         _armoryRelayView.ClaimGearRequested += itemId =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimArmoryGear(itemId).Success)
+            if (_runSession.ClaimArmoryGear(itemId).Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -213,7 +218,7 @@ public sealed partial class GameApp : Control
         _armoryRelayView.ClaimCardRequested += cardId =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimArmoryCard(cardId).Success)
+            if (_runSession.ClaimArmoryCard(cardId).Succeeded)
             {
                 _sfx.PlayPurchase();
                 SyncCurrentPhaseScreen();
@@ -222,7 +227,7 @@ public sealed partial class GameApp : Control
         _armoryRelayView.ReplicateDeckCardRequested += runCardId =>
         {
             if (_runSession is null) return;
-            if (_runSession.ReplicateDeckCardAtArmory(runCardId).Success)
+            if (_runSession.ReplicateDeckCardAtArmory(runCardId).Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -241,7 +246,7 @@ public sealed partial class GameApp : Control
         _actTransitionScreen.RelicSelected += relicId =>
         {
             if (_runSession is null) return;
-            if (_runSession.ClaimActTransitionRelic(relicId).Success)
+            if (_runSession.ClaimActTransitionRelic(relicId).Succeeded)
             {
                 _sfx.PlayPromote();
                 SyncCurrentPhaseScreen();
@@ -250,7 +255,7 @@ public sealed partial class GameApp : Control
         _actTransitionScreen.ProceedToNextActRequested += () =>
         {
             if (_runSession is null) return;
-            if (_runSession.ProceedToNextAct().Success)
+            if (_runSession.ProceedToNextAct().Succeeded)
             {
                 _sfx.PlayDeploy();
                 SyncCurrentPhaseScreen();
@@ -262,10 +267,10 @@ public sealed partial class GameApp : Control
         _runEndScreen.PlayAgainRequested += () =>
         {
             _sfx.PlayUiClick();
-            if (_runSession is not null)
+            if (_runSession?.GetSnapshot() is { } finished)
             {
                 ulong nextSeed = (ulong)Time.GetTicksMsec() ^ 0xA57A1B3EUL;
-                OnStartNewRun(_runSession.Run.Commander.Id, _runSession.Run.Mode, nextSeed, _runSession.Run.BreachDepth);
+                OnStartNewRun(finished.Commander.Definition.Id, finished.Settings.Mode, nextSeed, finished.Settings.BreachDepth);
             }
             else
             {
@@ -325,35 +330,41 @@ public sealed partial class GameApp : Control
     private void ShowTitleScreen()
     {
         HideAllPrimaryScreens();
-        _titleScreen.Configure(_catalog, _runRepository.HasSavedRun(), _metaProfile);
+        _titleScreen.Configure(_catalog, HasLoadableSavedRun(), _metaProgression.GetSnapshot());
         _titleScreen.Visible = true;
+    }
+
+    private bool HasLoadableSavedRun()
+    {
+        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _battleFactory, _runRepository);
+        if (inspection.IsUnusable)
+        {
+            GD.PushWarning($"Saved run can't be continued ({inspection.Status}): {inspection.Diagnostic}");
+        }
+
+        return inspection.IsLoaded;
     }
 
     private void OnStartNewRun(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
     {
         _sfx.PlayDeploy();
-        _runSession = RunSession.StartNewRun(
-            commanderId: commanderId,
-            mode: mode,
-            seed: seed,
-            catalog: _catalog,
-            battleFactory: _battleFactory,
-            repository: _runRepository,
-            breachDepth: breachDepth);
+        _runSession = RunSession.StartNewRun(new NewRunRequest(commanderId, mode, seed, breachDepth), _catalog, _battleFactory, _runRepository);
         SyncCurrentPhaseScreen();
     }
 
     private void OnContinueRun()
     {
         _sfx.PlayUiClick();
-        RunSession? loaded = RunSession.LoadSavedRun(_catalog, _battleFactory, _runRepository);
-        if (loaded is null)
+        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, _runRepository);
+        if (!resume.IsLoaded)
         {
-            ShowTitleScreen();
+            // Only reachable if the file changed since the title screen inspected it; stay there with Continue disabled.
+            GD.PushWarning($"Saved run could not be continued ({resume.Status}): {resume.Diagnostic}");
+            _titleScreen.Configure(_catalog, hasSavedRun: false, _metaProgression.GetSnapshot());
             return;
         }
 
-        _runSession = loaded;
+        _runSession = resume.Value;
         SyncCurrentPhaseScreen();
     }
 
@@ -365,7 +376,7 @@ public sealed partial class GameApp : Control
         }
 
         RunOperationResult res = _runSession.SelectMapNode(nodeId);
-        if (res.Success)
+        if (res.Succeeded)
         {
             _sfx.PlayDeploy();
             SyncCurrentPhaseScreen();
@@ -380,7 +391,7 @@ public sealed partial class GameApp : Control
         }
 
         _sfx.PlayUiClick();
-        BattleModeKind next = _runSession.Run.Mode == BattleModeKind.TacticalClash
+        BattleModeKind next = _runSession.GetSnapshot().Settings.Mode == BattleModeKind.TacticalClash
             ? BattleModeKind.RealtimeBlitz
             : BattleModeKind.TacticalClash;
         _runSession.SetMode(next);
@@ -394,48 +405,42 @@ public sealed partial class GameApp : Control
         ShowTitleScreen();
     }
 
+    /// <summary>Shows the deck drawer drawn from the run as it now stands; a drawer that is open already is redrawn.</summary>
     private void OpenDeckViewer()
     {
-        if (_runSession is null)
+        if (_runSession is not null)
         {
-            return;
-        }
-
-        _deckOverlay.ShowDeck(_runSession.GetSnapshot(), _catalog, _metaProfile);
-        _deckOverlay.Visible = true;
-    }
-
-    private void OnCosmeticUnlocked(CosmeticDefId cosmeticId)
-    {
-        MetaProfile updated = _metaProfile.UnlockCosmetic(cosmeticId);
-        if (!ReferenceEquals(updated, _metaProfile))
-        {
-            _metaProfile = updated;
-            _metaRepository.Save(_metaProfile);
+            _deckOverlay.ShowDeck(_runSession.GetSnapshot(), _catalog, HeroCosmetics);
         }
     }
 
     private void OnEquipCosmeticRequested(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId)
     {
-        if (cosmeticId.HasValue)
-        {
-            _metaProfile = _metaProfile.UnlockCosmetic(cosmeticId.Value);
-        }
-
-        _metaProfile = _metaProfile.EquipCosmetic(commanderId, slot, cosmeticId);
-        _metaRepository.Save(_metaProfile);
+        ChangeMetaProgress(meta => CosmeticRequest.Apply(meta, _catalog, commanderId, slot, cosmeticId));
         _sfx.PlayUiClick();
-        _battleScreen.RefreshHeroCosmetics(_metaProfile);
+    }
 
-        if (_runSession is not null && _deckOverlay.Visible)
+    private void OnCosmeticUnlockedInBattle(CosmeticDefId cosmeticId) =>
+        ChangeMetaProgress(meta => meta.UnlockCosmetic(cosmeticId));
+
+    /// <summary>Applies a change to the player's progress, then shows every screen the progress as it now stands.</summary>
+    private void ChangeMetaProgress(Action<MetaProgression> change)
+    {
+        change(_metaProgression);
+        MetaSnapshot meta = _metaProgression.GetSnapshot();
+        _titleScreen.RefreshMeta(meta);
+        _battleScreen.RefreshHeroCosmetics(meta.Cosmetics);
+        _actTransitionScreen.RefreshHeroCosmetics(meta.Cosmetics);
+        _runEndScreen.RefreshHeroCosmetics(meta.Cosmetics);
+        if (_deckOverlay.Visible)
         {
-            _deckOverlay.ShowDeck(_runSession.GetSnapshot(), _catalog, _metaProfile);
+            OpenDeckViewer();
         }
     }
 
     private void HandleArmoryMutation(Func<RunSession, RunOperationResult> operation, bool isEquip)
     {
-        if (_runSession is null || !operation(_runSession).Success)
+        if (_runSession is null || !operation(_runSession).Succeeded)
         {
             return;
         }
@@ -450,7 +455,7 @@ public sealed partial class GameApp : Control
         }
 
         RunSnapshot snap = _runSession.GetSnapshot();
-        _deckOverlay.ShowDeck(snap, _catalog, _metaProfile);
+        _deckOverlay.ShowDeck(snap, _catalog, HeroCosmetics);
         if (_actMapScreen.Visible)
         {
             _actMapScreen.Refresh(snap, _catalog);
@@ -478,11 +483,11 @@ public sealed partial class GameApp : Control
 
             case RunPhase.InBattle:
             case RunPhase.BattleReward:
-                if (snap.PendingReward?.CosmeticReward is CosmeticDefId rewardCosmetic)
+                if (snap.PhaseState.PendingReward?.Cosmetic?.Id is CosmeticDefId rewardCosmetic)
                 {
-                    OnCosmeticUnlocked(rewardCosmetic);
+                    ChangeMetaProgress(meta => meta.UnlockCosmetic(rewardCosmetic));
                 }
-                _battleScreen.BindRunBattle(_runSession, _catalog, _sfx, _metaProfile);
+                _battleScreen.BindRunBattle(_runSession, _catalog, _sfx, HeroCosmetics);
                 _battleScreen.Visible = true;
                 break;
 
@@ -517,75 +522,22 @@ public sealed partial class GameApp : Control
                     _sfx.PlayActClear();
                 }
 
-                if (snap.PendingActTransition?.CosmeticReward is CosmeticDefId bossCosmetic)
+                if (snap.PhaseState.PendingActTransition?.CosmeticReward is CosmeticDefId bossCosmetic)
                 {
-                    OnCosmeticUnlocked(bossCosmetic);
+                    ChangeMetaProgress(meta => meta.UnlockCosmetic(bossCosmetic));
                 }
 
-                _actTransitionScreen.Refresh(snap, _catalog, _metaProfile);
+                _actTransitionScreen.Refresh(snap, _catalog, HeroCosmetics);
                 _actTransitionScreen.Visible = true;
                 break;
 
             case RunPhase.Victory:
             case RunPhase.Defeat:
-                if (snap.VictoryCosmeticReward is CosmeticDefId victoryCosmetic)
-                {
-                    _metaProfile = _metaProfile.UnlockCosmetic(victoryCosmetic);
-                }
-
-                MetaProfile updatedMeta = _metaProfile.RecordRun(new RunHistoryEntry(
-                    RunId: snap.RunId,
-                    Seed: snap.Seed,
-                    CommanderId: snap.CommanderId,
-                    CommanderName: snap.CommanderName,
-                    Mode: snap.Mode,
-                    BreachDepth: snap.BreachDepth,
-                    Victory: snap.Phase == RunPhase.Victory,
-                    ActReached: snap.ActNumber,
-                    BattlesWon: snap.BattlesWon,
-                    ElitesDefeated: snap.ElitesDefeated,
-                    CompletedAtUtc: DateTimeOffset.UtcNow));
-                if (!ReferenceEquals(updatedMeta, _metaProfile))
-                {
-                    _metaProfile = updatedMeta;
-                    _metaRepository.Save(_metaProfile);
-                }
-
+                ChangeMetaProgress(meta => meta.RecordFinishedRun(_runSession, DateTimeOffset.UtcNow));
                 _runEndScreen.ShowSummary(
-                    snap,
-                    _catalog,
-                    _battleScreen.LastKillingBlowSummary,
-                    _battleScreen.LastCommanderDamageEvents,
-                    _metaProfile);
+                    snap, _catalog, HeroCosmetics, _battleScreen.LastKillingBlowSummary, _battleScreen.LastCommanderDamageEvents);
                 _runEndScreen.Visible = true;
                 break;
         }
-    }
-
-    private static string ResolveDataDirectory()
-    {
-        string[] roots =
-        [
-            ProjectSettings.GlobalizePath("res://"),
-            AppContext.BaseDirectory,
-            Directory.GetCurrentDirectory()
-        ];
-
-        foreach (string root in roots)
-        {
-            var dir = new DirectoryInfo(root);
-            while (dir is not null)
-            {
-                string candidate = Path.Combine(dir.FullName, "data");
-                if (File.Exists(Path.Combine(candidate, "units.json")))
-                {
-                    return candidate;
-                }
-
-                dir = dir.Parent;
-            }
-        }
-
-        throw new DirectoryNotFoundException("Could not locate 'data/units.json' relative to the Godot project.");
     }
 }

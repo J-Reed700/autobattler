@@ -1,10 +1,9 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Items;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -19,9 +18,7 @@ public sealed partial class ReliquaryVaultView : Control
     private IContentCatalog? _catalog;
     private bool _uiBuilt;
 
-    private Label? _actLabel;
-    private Label? _hpLabel;
-    private Label? _salvageLabel;
+    private RunTopBar? _topBar;
     private HBoxContainer? _columnsRow;
 
     public event Action? ClaimItemRequested;
@@ -63,7 +60,7 @@ public sealed partial class ReliquaryVaultView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.78f);
+            scrimAlpha: 0.42f);
         AddChild(backdrop);
 
         var outerCol = new VBoxContainer
@@ -110,7 +107,7 @@ public sealed partial class ReliquaryVaultView : Control
         };
         dossierPanel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 18));
+            AstralUiKit.MakeTacticalPanel(new Color(0.059f, 0.068f, 0.088f, 0.86f), AstralPalette.HairlineStrong, 3, 1, 18));
         center.AddChild(dossierPanel);
 
         var shellCol = new VBoxContainer();
@@ -162,67 +159,28 @@ public sealed partial class ReliquaryVaultView : Control
 
     private PanelContainer BuildTopBar()
     {
-        var bar = new PanelContainer
-        {
-            SizeFlagsHorizontal = SizeFlags.ExpandFill
-        };
-        bar.AddThemeStyleboxOverride("panel", CreateTopBarStyle());
-
-        var row = new HBoxContainer();
-        row.AddThemeConstantOverride("separation", 14);
-        bar.AddChild(row);
-
-        var barTitle = new Label
-        {
-            Text = "RELIQUARY VAULT",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
-        AstralUiKit.StyleDisplayLabel(barTitle, 17, AstralPalette.TextPrimary, bold: true, letterSpacing: 1);
-        row.AddChild(barTitle);
-
-        row.AddChild(AstralUiKit.CreateTelemetryCell("ACT", "1/3", out _actLabel, AstralPalette.TextPrimary, 14));
-        row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        row.AddChild(AstralUiKit.CreateTelemetryCell("HULL HP", "75/75", out _hpLabel, AstralPalette.HpGreen, 14));
-        row.AddChild(AstralUiKit.CreateVerticalRule(24f));
-        row.AddChild(AstralUiKit.CreateTelemetryCell("SALVAGE", "0 ◈", out _salvageLabel, AstralPalette.AccentBrass, 14));
-
-        return bar;
+        _topBar = new RunTopBar("RELIQUARY VAULT");
+        return _topBar.Panel;
     }
 
     private void ApplySnapshot(RunSnapshot snapshot, IContentCatalog catalog)
     {
-        if (_actLabel is not null)
-        {
-            _actLabel.Text = $"{snapshot.ActNumber}/{snapshot.TotalActs}";
-        }
-
-        if (_hpLabel is not null)
-        {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
-            _hpLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
-            _hpLabel.AddThemeColorOverride("font_color", lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen);
-        }
-
-        if (_salvageLabel is not null)
-        {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
-        }
+        _topBar?.Show(snapshot);
 
         if (_columnsRow is null)
         {
             return;
         }
 
-        ClearChildren(_columnsRow);
+        NodeChildren.Clear(_columnsRow);
 
-        VaultCacheState? vault = snapshot.ActiveVault;
+        VaultCacheSnapshot? vault = snapshot.PhaseState.ActiveVault;
         _columnsRow.AddChild(BuildGearColumn(vault, catalog));
         _columnsRow.AddChild(BuildRelicColumn(vault, catalog));
-        _columnsRow.AddChild(BuildSalvageCacheColumn(vault));
+        _columnsRow.AddChild(BuildSalvageCacheColumn(vault, snapshot.Inventory.Deck));
     }
 
-    private PanelContainer BuildGearColumn(VaultCacheState? vault, IContentCatalog catalog)
+    private PanelContainer BuildGearColumn(VaultCacheSnapshot? vault, IContentCatalog catalog)
     {
         if (vault?.OfferedItemId is not ItemDefId itemId)
         {
@@ -234,12 +192,12 @@ public sealed partial class ReliquaryVaultView : Control
                 buttonText: "UNAVAILABLE");
         }
 
-        ItemDefinition? item = catalog.Items.TryGetValue(itemId, out ItemDefinition? found) ? found : null;
-        ItemRarity rarity = item?.Rarity ?? ItemRarity.Common;
+        ItemDefinition item = catalog.GetItem(itemId);
+        ItemRarity rarity = item.Rarity;
         Color rarityColor = AstralUiKit.ForItemRarity(rarity);
-        string itemName = item?.Name ?? itemId.Value;
-        string itemDesc = item?.Description ?? "Cybernetic gear module ready for unit or Commander loadout.";
-        string statSummary = BuildItemStatSummary(item);
+        string itemName = item.Name;
+        string itemDesc = item.Description;
+        string statSummary = ItemStatSummaryText.For(item);
 
         PanelContainer card = CreateColumnShell(rarityColor, disabled: false, out VBoxContainer content);
 
@@ -247,22 +205,14 @@ public sealed partial class ReliquaryVaultView : Control
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
 
-        var eyebrow = new Label
-        {
-            Text = "CYBERNETIC GEAR",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_armory"), rarityColor, 34f));
+        var eyebrow = new Label { Text = "CYBERNETIC GEAR", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
 
-        var nameLbl = new Label
-        {
-            Text = itemName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = itemName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 18, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
@@ -290,7 +240,7 @@ public sealed partial class ReliquaryVaultView : Control
         return card;
     }
 
-    private PanelContainer BuildRelicColumn(VaultCacheState? vault, IContentCatalog catalog)
+    private PanelContainer BuildRelicColumn(VaultCacheSnapshot? vault, IContentCatalog catalog)
     {
         if (vault?.OfferedRelicId is not RelicDefId relicId)
         {
@@ -304,7 +254,7 @@ public sealed partial class ReliquaryVaultView : Control
 
         RelicDefinition? relic = catalog.Relics.TryGetValue(relicId, out RelicDefinition? found) ? found : null;
         RelicRarity rarity = relic?.Rarity ?? RelicRarity.Common;
-        Color rarityColor = ForRelicRarity(rarity);
+        Color rarityColor = RelicRarityColor.For(rarity);
         string relicName = relic?.Name ?? relicId.Value;
         string relicDesc = relic?.Description ?? "Ancient pre-Breach artifact granting a persistent tactical effect.";
 
@@ -313,23 +263,14 @@ public sealed partial class ReliquaryVaultView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
-
-        var eyebrow = new Label
-        {
-            Text = "ANCIENT RELIC",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(CardArtResolver.ResolveRelicKey(relicName, relicDesc)), rarityColor, 34f));
+        var eyebrow = new Label { Text = "ANCIENT RELIC", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge(rarity.ToString().ToUpperInvariant(), rarityColor, 9));
 
-        var nameLbl = new Label
-        {
-            Text = relicName,
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var nameLbl = new Label { Text = relicName, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 18, AstralPalette.TextPrimary, bold: true);
         content.AddChild(nameLbl);
 
@@ -346,12 +287,12 @@ public sealed partial class ReliquaryVaultView : Control
         return card;
     }
 
-    private PanelContainer BuildSalvageCacheColumn(VaultCacheState? vault)
+    private PanelContainer BuildSalvageCacheColumn(VaultCacheSnapshot? vault, IReadOnlyList<RunCardSnapshot> deck)
     {
         if (vault is null)
         {
             return BuildUnavailableColumn(
-                eyebrow: "SALVAGE & CALIBRATION",
+                eyebrow: SalvageCacheText.Eyebrow(deck),
                 badgeText: "UNAVAILABLE",
                 title: "VAULT SEALED",
                 description: "No active Reliquary Cache is currently unlocked.",
@@ -364,29 +305,18 @@ public sealed partial class ReliquaryVaultView : Control
         var hdrRow = new HBoxContainer();
         hdrRow.AddThemeConstantOverride("separation", 8);
         content.AddChild(hdrRow);
-
-        var eyebrow = new Label
-        {
-            Text = "SALVAGE & CALIBRATION",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        hdrRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_vault"), AstralPalette.ShieldCyan, 34f));
+        var eyebrow = new Label { Text = SalvageCacheText.Eyebrow(deck), SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrow, AstralPalette.TextDim, 10);
         hdrRow.AddChild(eyebrow);
 
         hdrRow.AddChild(AstralUiKit.CreateBadge("CACHE", AstralPalette.ShieldCyan, 9));
 
-        var headlineLbl = new Label
-        {
-            Text = $"+{salvageOffer} ◈ SALVAGE + UPGRADE 1 RANDOM CARD",
-            AutowrapMode = TextServer.AutowrapMode.WordSmart
-        };
+        var headlineLbl = new Label { Text = SalvageCacheText.Headline(salvageOffer, deck), AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(headlineLbl, 17, AstralPalette.AccentBrassBright, bold: true);
         content.AddChild(headlineLbl);
 
-        string desc =
-            $"Inject +{salvageOffer} Salvage into your operational reserves and calibrate 1 random unupgraded schematic in your deck (-1 Energy cost or X+1).";
-        content.AddChild(BuildDescriptionTray(desc));
+        content.AddChild(BuildDescriptionTray(SalvageCacheText.Description(salvageOffer, deck)));
 
         var spacer = new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore };
         content.AddChild(spacer);
@@ -518,60 +448,9 @@ public sealed partial class ReliquaryVaultView : Control
         return tray;
     }
 
-    private static StyleBoxFlat CreateTopBarStyle()
-    {
-        return new StyleBoxFlat
-        {
-            BgColor = AstralPalette.SurfaceElevated,
-            BorderColor = AstralPalette.Hairline,
-            BorderWidthBottom = 1,
-            ContentMarginLeft = 24f,
-            ContentMarginRight = 24f,
-            ContentMarginTop = 10f,
-            ContentMarginBottom = 10f,
-            AntiAliasing = true,
-            AntiAliasingSize = 1.0f
-        };
-    }
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
 
-    private static string BuildItemStatSummary(ItemDefinition? item)
-    {
-        if (item is null)
-        {
-            return string.Empty;
-        }
-
-        var parts = new List<string>();
-        if (item.BonusMaxHp != 0) parts.Add($"+{item.BonusMaxHp} HP");
-        if (item.BonusAttack != 0) parts.Add($"+{item.BonusAttack} ATK");
-        if (item.BonusFlux != 0) parts.Add($"+{item.BonusFlux} FLX");
-        if (item.BonusArmor != 0) parts.Add($"+{item.BonusArmor} ARM");
-        if (item.StartingShield != 0) parts.Add($"+{item.StartingShield} SHD");
-        if (item.BonusHaste > 0.0) parts.Add($"+{item.BonusHaste:0.##} HST");
-        if (item.BonusCritChance > 0.0) parts.Add($"+{item.BonusCritChance * 100:0}% CRIT");
-        if (item.BonusLeech > 0.0) parts.Add($"+{item.BonusLeech * 100:0}% LCH");
-        if (item.BonusManaRegen > 0.0) parts.Add($"+{item.BonusManaRegen:0.##} MP/s");
-        if (item.StartingManaPercent > 0.0) parts.Add($"+{item.StartingManaPercent * 100:0}% START MP");
-        if (item.ThornsDamage != 0) parts.Add($"+{item.ThornsDamage} THRN");
-        if (item.ExecuteThresholdPercent > 0.0) parts.Add($"{item.ExecuteThresholdPercent * 100:0}% EXEC");
-        return string.Join(" · ", parts);
-    }
-
-    private static Color ForRelicRarity(RelicRarity rarity) => rarity switch
-    {
-        RelicRarity.Starter => AstralPalette.TextDim,
-        RelicRarity.Common => AstralPalette.TextSecondary,
-        RelicRarity.Rare => AstralPalette.PlayerAccent,
-        RelicRarity.Boss => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
-    };
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
-    }
+    /// <summary>Presses the salvage cache's extract button.</summary>
+    internal void SmokeClaimSalvageCache() => ClaimSalvageCacheRequested?.Invoke();
 }

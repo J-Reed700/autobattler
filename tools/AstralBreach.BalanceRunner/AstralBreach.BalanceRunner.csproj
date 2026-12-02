@@ -11,4 +11,9 @@
     <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
   </ItemGroup>
 
+  <!-- Tests check the option parser, the report statistics and the scenario lookups, which are internal. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="AstralBreach.BalanceRunner.Tests" />
+  </ItemGroup>
+
 </Project>

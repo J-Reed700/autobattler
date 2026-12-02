@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 
-uniform sampler2D portrait_tex : source_color, filter_linear_mipmap;
+uniform sampler2D portrait_tex : source_color, filter_nearest;
 uniform vec4 rim_color : source_color = vec4(0.18, 0.85, 0.98, 1.0);
 uniform vec4 inner_glow_color : source_color = vec4(0.18, 0.85, 0.98, 0.4);
 uniform float hit_flash : hint_range(0.0, 1.0) = 0.0;
@@ -14,6 +14,8 @@ uniform float overload_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float tier_glow : hint_range(0.0, 1.0) = 0.0;
 uniform float shield_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float is_commander : hint_range(0.0, 1.0) = 0.0;
+// Mirrors the portrait left to right: unit art faces left, and the player's units face right, toward the enemy.
+uniform bool mirrored = false;
 
 float sdHexagon(vec2 p, float r) {
 	// Pointy-top hexagon signed distance field (r = circumradius).
@@ -55,6 +57,9 @@ void fragment() {
 
 	float aa = max(fwidth(d), 0.0015);
 	vec2 p_uv = (centered / 1.14) + 0.5;
+	if (mirrored) {
+		p_uv.x = 1.0 - p_uv.x;
+	}
 	vec3 portrait = texture(portrait_tex, clamp(p_uv, 0.002, 0.998)).rgb;
 
 	// Real-time 3x3 Sobel luminance gradient for armor/highlight relief normal mapping.
@@ -79,7 +84,7 @@ void fragment() {
 	// Outward hex gradient for beveled metallic frame normal.
 	vec2 hex_grad = normalize(vec2(dFdx(d), dFdy(d)) + vec2(1e-5));
 	float bevel_profile = sin(clamp((d + 0.055) / 0.055, 0.0, 1.0) * 3.14159265);
-	vec2 portrait_grad = vec2(-sobel_x, -sobel_y) * 2.1;
+	vec2 portrait_grad = vec2(-sobel_x, -sobel_y) * 0.35;
 	vec2 frame_grad = -hex_grad * bevel_profile * 0.85;
 	vec2 combined_grad = mix(portrait_grad, frame_grad, border_mask);
 
@@ -191,7 +196,7 @@ void fragment() {
 	// HDR Emission: rim glow, bioluminescent portrait highlights, status & shield accents.
 	vec3 rim_emit = rim_color.rgb * border_mask * (0.45 + 1.15 * (inner_ridge + outer_ridge));
 	vec3 inner_emit = inner_glow_color.rgb * inner_rim_band * inner_glow_color.a * 0.9;
-	vec3 portrait_emit = portrait * biolum_mask * (1.0 - border_mask) * 0.85;
+	vec3 portrait_emit = portrait * biolum_mask * (1.0 - border_mask) * 0.22;
 	vec3 frost_emit = vec3(0.32, 0.78, 1.0) * frozen_amount * border_mask * 0.45;
 	vec3 final_emit = rim_emit + inner_emit + portrait_emit + gold_emit + shield_emit + blight_emit + burn_emit + bleed_emit + overload_emit + frost_emit;
 

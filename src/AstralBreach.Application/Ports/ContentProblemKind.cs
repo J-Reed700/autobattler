@@ -1,0 +1,115 @@
+namespace AstralBreach.Application.Ports;
+
+public enum ContentProblemKind
+{
+    /// <summary>An effect holds a kind of part that the effect executor has no rule for.</summary>
+    UnsupportedEffectKind = 0,
+
+    /// <summary>A trigger listens for an event kind that no domain event declares.</summary>
+    UnknownEventKind = 1,
+
+    /// <summary>A trigger has effects but no event kind, so the effects can never fire.</summary>
+    MissingEventKind = 2,
+
+    /// <summary>An ID reference points at a definition that is not in the catalog.</summary>
+    DanglingReference = 3,
+
+    /// <summary>
+    /// A definition lacks a reference its type requires (e.g. a Unit card without a unit), or gives a reference as
+    /// blank text, which names nothing; the value is empty.
+    /// </summary>
+    MissingReference = 4,
+
+    /// <summary>A catalog entry is stored under a key that differs from its definition's own ID.</summary>
+    KeyMismatch = 5,
+
+    /// <summary>A card prints a negative Energy or Star cost, which the cost floor in play would otherwise hide.</summary>
+    NegativeCost = 6,
+
+    /// <summary>
+    /// A list holds fewer entries than the rules that use it need (e.g. a starter deck smaller than a run's least
+    /// deck, or an ability with no effect steps).
+    /// </summary>
+    TooFewEntries = 7,
+
+    /// <summary>An effect part in the content files names a kind the loader does not know.</summary>
+    UnknownEffectKind = 8,
+
+    /// <summary>An effect part, an entry, or an object an entry holds, such as a spawn, has a field it does not have.</summary>
+    UnknownField = 9,
+
+    /// <summary>
+    /// An effect part lacks a field its kind requires, or a definition that holds effects lacks its effect list;
+    /// an order card without order effects is one.
+    /// </summary>
+    MissingEffectField = 10,
+
+    /// <summary>An effect field in the content files holds the wrong type of value, or a name its type does not have.</summary>
+    WrongEffectFieldType = 11,
+
+    /// <summary>An effect field in the content files holds a value outside the range its kind allows.</summary>
+    EffectValueOutOfRange = 12,
+
+    /// <summary>An effect part in the content files names one field twice, so which value counts is unclear.</summary>
+    DuplicateEffectField = 13,
+
+    /// <summary>A card that is not an order card has order effects, which only an order card runs; the value is its card type.</summary>
+    OrderEffectsOnNonOrderCard = 14,
+
+    /// <summary>
+    /// An entry, or an object it holds, lacks a field it must state, other than an effect field or a blank
+    /// reference: the field is left out or null, such as a card's cost, a unit's base stats or a spawn in an
+    /// encounter's list, or is a text stated blank where it must name or show something, such as a card's faction
+    /// tag. The value is empty.
+    /// </summary>
+    MissingField = 15,
+
+    /// <summary>A relic has neither a trigger nor passive modifiers, so it does nothing; the value is empty.</summary>
+    RelicWithoutEffect = 16,
+
+    /// <summary>An encounter spawns an enemy on a hex outside the battle's board; the value is its column and row, e.g. <c>7, 2</c>.</summary>
+    SpawnOffBoard = 17,
+
+    /// <summary>
+    /// A number in an entry, other than an effect field, lies outside the range the rules that use it allow, such as
+    /// an encounter in an act no run is played in; the value is the number as stated.
+    /// </summary>
+    ValueOutOfRange = 18,
+
+    /// <summary>
+    /// A doctrine names a trigger that is not a doctrine trigger, whose priority is not <c>Doctrine</c>; the value is
+    /// the trigger's ID.
+    /// </summary>
+    NotADoctrineTrigger = 19,
+
+    /// <summary>
+    /// A card, item, enchantment, relic or unit names a doctrine trigger, which only an encounter's doctrine bearer
+    /// may carry, so the player could be offered it; the value is the trigger's ID.
+    /// </summary>
+    DoctrineTriggerOffered = 20,
+
+    /// <summary>An encounter names a doctrine but marks no spawn its bearer; the value is the doctrine's ID.</summary>
+    MissingDoctrineBearer = 21,
+
+    /// <summary>
+    /// An encounter marks a second spawn its doctrine's bearer, where one carries the doctrine; the value names the
+    /// first bearer's spawn, e.g. <c>Spawns[2]</c>.
+    /// </summary>
+    DuplicateDoctrineBearer = 22,
+
+    /// <summary>An encounter that names no doctrine marks a spawn its bearer; the value is empty.</summary>
+    BearerWithoutDoctrine = 23,
+
+    /// <summary>
+    /// The units lack the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the entry
+    /// they lack, and the value is the side.
+    /// </summary>
+    MissingSwarmSummon = 24,
+
+    /// <summary>
+    /// A unit's active ability refills a whole mana pool for free, so it can recast without end: it uses
+    /// <c>fillMana</c>, or it grants at least the unit's max mana, whatever its targets; it lies at the action and the
+    /// value is the action's kind.
+    /// </summary>
+    UnitManaLoop = 25
+}

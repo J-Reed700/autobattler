@@ -1,0 +1,24 @@
+# Sound-effect golden: every cue as SfxRenderer synthesizes it, one line per cue in cue-table order.
+# A deliberate change to a sound updates this file in the same commit: rerun the Audio tests with ASTRAL_UPDATE_GOLDEN=1.
+# tools/sfx-golden.sh bakes every cue inside Godot and must agree with these lines exactly.
+# cue | samples | mix_rate | bits | channels | volume_db | cooldown_ms | sha256 of the PCM bytes
+ui_click | samples 794 | mix_rate 44100 | bits 16 | channels 1 | volume_db -12 | cooldown_ms 25 | sha256 e6015615796295ca8023e20abc59c3cd83316c05e6eb1a8d8e787e569e2a3376
+card_select | samples 1852 | mix_rate 44100 | bits 16 | channels 1 | volume_db -11 | cooldown_ms 35 | sha256 43d0e9afa7a673eb1aff323b9d3ae046f9aad012e90809d906718b5b172fe8ec
+deploy | samples 6394 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 45 | sha256 e86b4a8256e5f6cb967302f6d7277f7ce682585a7c277cf2b256fc02bd8b4379
+promote | samples 9482 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7 | cooldown_ms 80 | sha256 0d6f63bbe4be690ee09a304d657842e3515bf458e8df364714497a4e4a3c24be
+attack | samples 4851 | mix_rate 44100 | bits 16 | channels 1 | volume_db -8 | cooldown_ms 45 | sha256 3d95851f04b12fa5207422608ce913f0c1d2fcd84710930a2bce465fb8217b43
+ability_cast | samples 9702 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 65 | sha256 8cd2d5e856975aaf54412e1d836cdbeb2886aab43079884bfe32e0ca3aace41a
+shield | samples 4851 | mix_rate 44100 | bits 16 | channels 1 | volume_db -9 | cooldown_ms 50 | sha256 427a7a0d728136ef77ac627cb27ea894a82499b38147a0e7148516ea28ed44b4
+damage | samples 4190 | mix_rate 44100 | bits 16 | channels 1 | volume_db -8 | cooldown_ms 45 | sha256 399da6eded98024c5c6746e206e22e8dd903fb2793a3b395740ba7c3ee34c5b1
+purchase | samples 3969 | mix_rate 44100 | bits 16 | channels 1 | volume_db -9 | cooldown_ms 50 | sha256 b87032f9af0b7ef34b7333ad08c1be34f92c4eec393ba3d7322ee3a86dbcb5e5
+victory | samples 15876 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 200 | sha256 ea1d8fa8e7a270c5c1953cbebc3e219d0796e47819e52a46793f960886187523
+defeat | samples 18522 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 200 | sha256 d07698f7bb0bf07ba4c77b3e071a3909fa91e6cb9ab31d74d686a5271964371f
+critical_hit | samples 7938 | mix_rate 44100 | bits 16 | channels 1 | volume_db -6.5 | cooldown_ms 55 | sha256 0dc1c5eaaa03442310dad0d0b6e42681322a6ca80351be9209f68a1937480d6f
+shield_break | samples 7497 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 60 | sha256 fb1fe5b9243420c4ae2e3faad6f6b6102f17368964daa44c3a7a3b22c1db9f83
+unit_death | samples 10584 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 60 | sha256 e2cbb43e7795488185ab0220c29143000aa7beeb028d6ef9e7c2f75d7c4b569d
+hero_deploy | samples 16758 | mix_rate 44100 | bits 16 | channels 1 | volume_db -6.5 | cooldown_ms 120 | sha256 10e50bc47b28a99abff5741a5cc09fe50294b4e69f70f9b137ef7e977b8f5d84
+wave_horn | samples 21168 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7 | cooldown_ms 180 | sha256 a7290fbf205ca17e95aecceecff00bea3405e2b7315e078df402d73de11ad053
+act_clear | samples 21168 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7 | cooldown_ms 200 | sha256 d6dc44678f6fe3080b1f3e7fb534a23275b310ebc94c5b219bac03d348eb2c96
+status_proc | samples 3749 | mix_rate 44100 | bits 16 | channels 1 | volume_db -9 | cooldown_ms 45 | sha256 439dd81bb82a4f0885fb9c341ab67ddbf75aef5b65ebb073f128bb1875351782
+knockback_collision | samples 6174 | mix_rate 44100 | bits 16 | channels 1 | volume_db -7.5 | cooldown_ms 50 | sha256 caba6e234eade5c91a65f208204b4ebe3554ffa2f8acf6d4b635837c770e47d0
+polarity_shift | samples 5512 | mix_rate 44100 | bits 16 | channels 1 | volume_db -8.5 | cooldown_ms 50 | sha256 c1f507fe1ede56d45c79b80a22219a8c64f9bc11fe8adf59ae8407a368ad45d2

@@ -1,4 +1,5 @@
-using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 
 namespace AstralBreach.Application.Ports;
 
@@ -7,6 +8,11 @@ namespace AstralBreach.Application.Ports;
 /// </summary>
 public interface IMetaRepository
 {
-    MetaProfile Load();
+    /// <summary>
+    /// Reads the saved profile without side effects, restoring it against <paramref name="content"/>. Never throws for a
+    /// missing, outdated, damaged or content-mismatched file.
+    /// </summary>
+    SaveLoadResult<MetaProfile> Load(IContentDefinitions content);
+
     void Save(MetaProfile profile);
 }

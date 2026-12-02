@@ -5,25 +5,6 @@ using Godot;
 
 namespace AstralBreach.Client.Presentation;
 
-public enum GlossaryKind
-{
-    Status,
-    Mechanic,
-    Trait,
-    Archetype,
-    Stat,
-    Resource
-}
-
-public sealed record GlossaryEntry(
-    string Id,
-    string Title,
-    GlossaryKind Kind,
-    string Meta,
-    Color Accent,
-    string Body,
-    IReadOnlyList<string> RelatedIds);
-
 /// <summary>
 /// Cross-linked multi-depth codex and BBCode linker for combat statuses, mechanics, traits, stats, and archetypes.
 /// </summary>
@@ -262,7 +243,7 @@ public static class KeywordGlossary
             meta: "ENCOUNTER TIER • HIGH RISK",
             accent: AstralPalette.EnemyAccent,
             pattern: @"Elite(?:s)?",
-            body: "High-risk combat node fielding bolstered enemy squads and richer rewards. At Breach Depth 5, Elites gain +15% HP and faster attack cooldowns.",
+            body: "High-risk combat node fielding bolstered enemy squads and richer rewards. At Breach Depth 5, Elites gain +15% HP and 15% shorter attack cooldowns.",
             relatedIds: ["boss", "breach_depth", "salvage"]),
 
         Entry(
@@ -272,7 +253,7 @@ public static class KeywordGlossary
             meta: "ACT FINALE • APEX ENCOUNTER",
             accent: AstralPalette.BossAccent,
             pattern: @"Boss(?:es)?",
-            body: "Act-ending apex encounter guarding progression through Acts 1–3. Execute thresholds are halved against Bosses, and Breach Depth 5 grants +15% HP & Attack Speed.",
+            body: "Act-ending apex encounter guarding progression through Acts 1–3. Execute thresholds are halved against Bosses, and at Breach Depth 5 Bosses gain +15% HP and 15% shorter attack cooldowns.",
             relatedIds: ["elite", "execute", "breach_depth"]),
 
         Entry(

@@ -1,0 +1,51 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <!-- Compiles the function-pointer call in Compiled/NativeCallSamples.cs, the positive control for unsafe code. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <!--
+      Microsoft.NET.Test.Sdk brings in Microsoft.CodeCoverage, the "Code Coverage" collector; this switches it off,
+      and coverlet (the "XPlat Code Coverage" collector) is not referenced. These tests read the metadata of the
+      assemblies they reference, and a collector rewrites those copies with references of its own, so a coverage
+      run would judge the collector instead of the layers. With no collector, a run asked for coverage reports that
+      it found none and runs the tests as they are. Asked for "Code Coverage", the SDK also warns to update
+      Microsoft.NET.Test.Sdk to collect coverage: that comes from this switch, not from the version.
+    -->
+    <PackageReference Include="Microsoft.CodeCoverage" Version="17.14.1" ExcludeAssets="all" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Every project under src/ and tools/ is referenced so its assembly is built fresh, in this run's configuration,
+      and read: all of them by the TestSupport boundary rule; Domain, Application, Audio and Art also by the
+      pure-layer rules, and Application by the published-language rule. The TestSupport rule loads each assembly they reference
+      as this project resolves it, so a package version that differs between projects is not seen. The client is
+      referenced as Client.Tests references it. The rules in Rules/ read source text instead, every *.cs under src/,
+      tools/ and tests/.
+    -->
+    <ProjectReference Include="..\..\src\AstralBreach.Application\AstralBreach.Application.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Art\AstralBreach.Art.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Audio\AstralBreach.Audio.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Client\AstralBreach.Client.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Domain\AstralBreach.Domain.csproj" />
+    <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\tools\AstralBreach.Art.Sheet\AstralBreach.Art.Sheet.csproj" />
+    <ProjectReference Include="..\..\tools\AstralBreach.BalanceRunner\AstralBreach.BalanceRunner.csproj" />
+    <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
+  </ItemGroup>
+
+</Project>

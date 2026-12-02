@@ -1,0 +1,66 @@
+using System.Numerics;
+using AstralBreach.Art.Units.Profile;
+using PixelForge.Palette;
+using PixelForge.Sdf;
+using PixelForge.Shading;
+using static Kit;
+
+/// <summary>Human-authored unit designs: each reads like its brief and is built only from kit parts on the shared rig.</summary>
+public static partial class Designs
+{
+    public const string Ual = "../assets/AnimationLibrary_Godot_Standard.glb";
+
+    private static Dictionary<string, Func<Tier, UnitBuild>> All => new()
+    {
+        ["probe"] = _ => Probe(),
+        ["skeleton"] = MarrowRavager,
+        ["wizard"] = SolarArcanist,
+        ["goblin"] = ScrapGoblin,
+        ["hound"] = RiftHound,
+        ["acolyte"] = HollowAcolyte,
+        ["forge_anvil_smith"] = StarlightArtificer,
+        ["forge_bastion_knight"] = GildedParagon,
+        ["forge_cinder_artificer"] = CinderArtificer,
+        ["forge_crucible_engineer"] = CrucibleEngineer,
+        ["forge_sunblade_duelist"] = SunbladeDuelist,
+        ["slag_juggernaut"] = SlagJuggernaut,
+        ["commander_solarius"] = Solarius,
+        ["enemy_starforged_praetorian"] = StarforgedPraetorian,
+        ["chrono_warden"] = ChronoWarden,
+        ["chrono_paradox_blade"] = ParadoxDuelist,
+        ["chrono_lancer"] = ChronoLancer,
+        ["chrono_sniper"] = ParadoxMarksman,
+        ["temporal_executioner"] = TemporalExecutioner,
+        ["phase_stalker"] = PhaseStalker,
+        ["chrono_vanguard"] = ChronoVanguard,
+        ["chrono_rift_weaver"] = SlipstreamWeaver,
+        ["aegis_bulwark"] = AegisBulwark,
+        ["aegis_bulwark_bearer"] = ShieldBearerInitiate,
+        ["aegis_corruptor"] = AegisCorruptor,
+        ["arc_sentinel"] = ArcSentinel,
+        ["aegis_arc_dragoon"] = ArcDragoon,
+        ["railgunner"] = Railgunner,
+        ["aegis_siege_mortar"] = SiegeMortar,
+        ["commander_vaelis"] = CommanderVaelis,
+        ["hardlight_pylon"] = HardlightPylon,
+        ["flux_battery"] = FluxBattery,
+        ["bone_drone"] = SporeSkitterer,
+        ["nanite_wisp"] = LuminescentPolype,
+    };
+
+    /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
+    public static UnitBuild Get(string name)
+    {
+        string[] p = name.Split('@');
+        Tier tier = p.Length > 1 ? Enum.Parse<Tier>(p[1], ignoreCase: true) : Tier.Standard;
+        return All[p[0]](tier).Ranked(tier);
+    }
+
+    private static UnitBuild Probe()
+    {
+        var u = new UnitBuild(Ual, UnitFaction.Aegis).Body(("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal));
+        u.Rigid("hand.R", Rod(MaterialSlot.Energy, 0.5f), Matrix4x4.CreateRotationX(MathF.PI / 2) * u.Rig.Place("hand.R", 0.5f, new(0, 0, 0)));
+        u.Rigid("hand.R", Rod(MaterialSlot.Trim, 0.3f), Matrix4x4.CreateRotationZ(MathF.PI / 2) * u.Rig.Place("hand.R", 0.5f, new(0, 0, 0)));
+        return u;
+    }
+}

@@ -1,7 +1,8 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Run;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -56,7 +57,7 @@ public sealed partial class AnomalyShrineView : Control
         Control backdrop = AstralUiKit.CreateBackdropLayer(
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
-            scrimAlpha: 0.80f);
+            scrimAlpha: 0.44f);
         AddChild(backdrop);
 
         var scroll = new ScrollContainer
@@ -91,7 +92,7 @@ public sealed partial class AnomalyShrineView : Control
         };
         shrinePanel.AddThemeStyleboxOverride(
             "panel",
-            AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceBase, AstralPalette.Hairline, 3, 1, 18));
+            AstralUiKit.MakeTacticalPanel(new Color(0.059f, 0.068f, 0.088f, 0.88f), AstralPalette.HairlineStrong, 3, 1, 18));
         center.AddChild(shrinePanel);
 
         var shellCol = new VBoxContainer();
@@ -117,13 +118,8 @@ public sealed partial class AnomalyShrineView : Control
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 12);
         rootCol.AddChild(topRow);
-
-        var eyebrowLbl = new Label
-        {
-            Text = "SECTOR ANOMALY // SIGNAL INTERCEPT",
-            SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_shrine"), shrineAccent, 36f));
+        var eyebrowLbl = new Label { Text = "SECTOR ANOMALY // SIGNAL INTERCEPT", SizeFlagsHorizontal = SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrowLbl, shrineAccent, 10);
         topRow.AddChild(eyebrowLbl);
 
@@ -174,18 +170,17 @@ public sealed partial class AnomalyShrineView : Control
     {
         if (_hpLabel is not null)
         {
-            bool lowHp = snapshot.CurrentHp <= snapshot.MaxHp * 0.35f;
-            Color hpColor = lowHp ? AstralPalette.HpRed : AstralPalette.HpGreen;
-            _hpLabel.Text = $"{snapshot.CurrentHp}/{snapshot.MaxHp}";
+            Color hpColor = HullColor.For(snapshot.Commander.CurrentHp, snapshot.Commander.MaxHp);
+            _hpLabel.Text = $"{snapshot.Commander.CurrentHp}/{snapshot.Commander.MaxHp}";
             _hpLabel.AddThemeColorOverride("font_color", hpColor);
         }
 
         if (_salvageLabel is not null)
         {
-            _salvageLabel.Text = $"{snapshot.Salvage} ◈";
+            _salvageLabel.Text = $"{snapshot.Inventory.Salvage} ◈";
         }
 
-        AnomalyEventDefinition? evt = snapshot.ActiveEvent;
+        AnomalyEventDefinition? evt = snapshot.PhaseState.ActiveEvent;
         if (_titleLabel is not null)
         {
             _titleLabel.Text = evt?.Title ?? "Dormant Shrine";
@@ -202,7 +197,7 @@ public sealed partial class AnomalyShrineView : Control
             return;
         }
 
-        ClearChildren(_choicesCol);
+        NodeChildren.Clear(_choicesCol);
 
         if (evt is null)
         {
@@ -213,7 +208,7 @@ public sealed partial class AnomalyShrineView : Control
         {
             AnomalyChoiceDefinition choice = evt.Choices[i];
             int choiceIndex = i;
-            bool insufficientSalvage = choice.SalvageDelta < 0 && snapshot.Salvage < -choice.SalvageDelta;
+            bool insufficientSalvage = choice.SalvageDelta < 0 && snapshot.Inventory.Salvage < -choice.SalvageDelta;
 
             _choicesCol.AddChild(BuildChoiceCard(choice, choiceIndex, insufficientSalvage));
         }
@@ -403,12 +398,9 @@ public sealed partial class AnomalyShrineView : Control
         return tokens;
     }
 
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
-    }
+    // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.
+    // Keep them working when this screen is refactored; tools/smoke.sh depends on them.
+
+    /// <summary>Presses CHOOSE on the choice at <paramref name="choiceIndex"/>.</summary>
+    internal void SmokeChoose(int choiceIndex) => ChoiceSelected?.Invoke(choiceIndex);
 }

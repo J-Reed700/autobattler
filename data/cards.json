@@ -153,28 +153,53 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_shield_cluster",
-        "amount": 24,
-        "fluxScaling": 0.5,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "PrimaryTarget"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 24,
+              "fluxRatio": 0.5
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_cluster_armor",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -191,28 +216,28 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "siphon_mana_to_adjacent",
-        "amount": 40,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "siphonMana",
+            "manaDrained": 40,
+            "minimumGrant": 20.0,
+            "recipients": 2,
+            "recipientsNear": {
+              "firstOf": [
+                "Commander",
+                "TargetHex"
+              ]
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -229,40 +254,38 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target",
-        "amount": 24,
-        "fluxScaling": 0.6,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 24,
+              "fluxRatio": 0.6
+            }
+          }
+        ]
       },
       {
-        "effectKey": "apply_status_target",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 10,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 10
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -279,40 +302,35 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "blink_unit",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTargetOrCommander"
+        },
+        "actions": [
+          {
+            "kind": "blink"
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_self",
-        "amount": 16,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "self"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 16,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -329,16 +347,34 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_hex_line_kill_refund",
-        "amount": 36,
-        "fluxScaling": 1.0,
-        "radius": 0,
-        "range": 1,
-        "status": "Overload",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "hexLine",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 36,
+              "fluxRatio": 1.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 3
+          },
+          {
+            "kind": "rewardOnKill",
+            "energy": 1,
+            "cards": 0
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -459,16 +495,18 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "detonate_blight_target",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "detonateBlight",
+            "damagePerStack": 6,
+            "damageType": "Flux",
+            "splashRadius": 1
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -485,28 +523,33 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "sacrifice_ally_for_burst",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 7,
-        "status": "Blight",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetNonCommanderAlly"
+        },
+        "actions": [
+          {
+            "kind": "sacrifice",
+            "commanderHeal": 7,
+            "burstDamageType": "Flux",
+            "burstDamage": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -523,28 +566,45 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies",
-        "amount": 12,
-        "fluxScaling": 0.4,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -561,16 +621,15 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 2,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       }
     ],
     "factionTag": "ossuary",
@@ -614,28 +673,12 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "grantEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -652,52 +695,61 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "cleanse_target_ally",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "cleanse"
+          }
+        ]
       },
       {
-        "effectKey": "heal_target",
-        "amount": 38,
-        "fluxScaling": 0.5,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 38,
+              "fluxRatio": 0.5
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_target",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_stats",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "armor": 2
+            }
+          }
+        ]
       }
     ],
     "factionTag": "neutral",
@@ -806,40 +858,16 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_commander_self",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "True",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "payCommanderHealth",
+        "health": 6
       },
       {
-        "effectKey": "grant_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "grantEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -857,40 +885,30 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "sacrifice_ally_for_burst",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 4,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetNonCommanderAlly"
+        },
+        "actions": [
+          {
+            "kind": "sacrifice",
+            "commanderHeal": 4,
+            "burstDamageType": "Flux",
+            "burstDamage": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "grantEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -907,28 +925,12 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 2
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -946,16 +948,32 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies_x",
-        "amount": 18,
-        "fluxScaling": 0.8,
-        "radius": 0,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "perX",
+              "perX": 18,
+              "fluxRatio": 0.8
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "requireX"
+          },
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -973,28 +991,44 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_shield_all_allies_x",
-        "amount": 16,
-        "fluxScaling": 0.6,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "perX",
+              "perX": 16,
+              "fluxRatio": 0.6
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "requireX"
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_armor",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -1011,28 +1045,21 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 25,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "aegis",
@@ -1076,28 +1103,25 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_energy_player",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "grantEnergy",
+        "energy": 2
       }
     ],
     "factionTag": "neutral",
@@ -1114,40 +1138,26 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -1216,28 +1226,47 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target",
-        "amount": 28,
-        "fluxScaling": 0.8,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 4,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 28,
+              "fluxRatio": 0.8
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 4
+          }
+        ]
       },
       {
-        "effectKey": "execute_low_hp_target",
-        "amount": 30,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 1,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "True",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "execute",
+            "healthThreshold": 0.3
+          }
+        ],
+        "riders": [
+          {
+            "kind": "rewardOnKill",
+            "energy": 1,
+            "cards": 1
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -1254,40 +1283,46 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 5,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 5
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 35,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 35
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_haste",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.15
+            }
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -1590,40 +1625,41 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "buff_all_allies_attack",
-        "amount": 4,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Attack",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 4,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_haste",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.15
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "aegis",
@@ -1640,16 +1676,32 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "strip_shield_and_damage_all_enemies",
-        "amount": 18,
-        "fluxScaling": 0.6,
-        "radius": 0,
-        "range": 0,
-        "status": "Overload",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "stripShield"
+          },
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.6
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 3
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -1666,16 +1718,22 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "promote_target_ally",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetNonCommanderAlly"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 20
+            }
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -1692,40 +1750,60 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies",
-        "amount": 42,
-        "fluxScaling": 1.2,
-        "radius": 0,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 4,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 42,
+              "fluxRatio": 1.2
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 4
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_armor",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 30,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 30
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -1742,40 +1820,54 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "buff_all_allies_attack",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Attack",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 5,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_haste",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.15
+            }
+          }
+        ]
       },
       {
-        "effectKey": "heal_all_allies",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -1792,28 +1884,40 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_cluster_enemies",
-        "amount": 10,
-        "fluxScaling": 0.4,
-        "radius": 1,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -1830,40 +1934,51 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "summon_unit",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "bone_drone",
-        "augmentDefId": null
+        "kind": "summon",
+        "unit": "bone_drone",
+        "count": 2,
+        "at": {
+          "firstOf": [
+            "SourceHex",
+            "TargetHex"
+          ]
+        }
       },
       {
-        "effectKey": "buff_all_allies_attack",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Attack",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_flux",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -1880,40 +1995,48 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 4,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 4
+          }
+        ]
       },
       {
-        "effectKey": "detonate_blight_all_enemies",
-        "amount": 6,
-        "fluxScaling": 0.4,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "burstBlight",
+            "damagePerStack": 6,
+            "damageType": "Flux"
+          }
+        ]
       },
       {
-        "effectKey": "heal_commander",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "commander"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -1930,28 +2053,35 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "fill_mana_target_ally",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "fillMana"
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "flux": 10
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_target_ally_haste",
-        "amount": 25,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.25
+            }
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -1968,28 +2098,40 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_cluster_enemies",
-        "amount": 16,
-        "fluxScaling": 0.5,
-        "radius": 1,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 5,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 16,
+              "fluxRatio": 0.5
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Stasis",
+            "stacks": 5
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "chrono",
@@ -2006,40 +2148,25 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 25,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 25
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "chrono",
@@ -2056,16 +2183,34 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies",
-        "amount": 20,
-        "fluxScaling": 0.6,
-        "radius": 0,
-        "range": 1,
-        "status": "RiftBleed",
-        "statusStacks": 4,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 20,
+              "fluxRatio": 0.6
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 4
+          },
+          {
+            "kind": "rewardOnKill",
+            "energy": 1,
+            "cards": 0
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -2082,40 +2227,49 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Stasis",
-        "statusStacks": 10,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Stasis",
+            "stacks": 10
+          }
+        ]
       },
       {
-        "effectKey": "damage_all_enemies",
-        "amount": 32,
-        "fluxScaling": 1.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 32,
+              "fluxRatio": 1.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_all_allies",
-        "amount": 40,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 40
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -2132,16 +2286,33 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target_kill_refund",
-        "amount": 18,
-        "fluxScaling": 0.6,
-        "radius": 1,
-        "range": 1,
-        "status": "Overload",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.6
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 2
+          },
+          {
+            "kind": "rewardOnKill",
+            "energy": 1,
+            "cards": 1
+          }
+        ]
       }
     ],
     "factionTag": "neutral",
@@ -2158,28 +2329,35 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "cleanse_and_fortify_allies",
-        "amount": 18,
-        "fluxScaling": 0.3,
-        "radius": 0,
-        "range": 14,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "cleanse"
+          },
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 18,
+              "fluxRatio": 0.3
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -2279,7 +2457,7 @@
   {
     "id": "card_arm_starforged_glaive",
     "name": "Starforged Glaive",
-    "description": "Weapon: +4 Attack, +8% Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
+    "description": "Weapon: +4 Attack, +0.08 Haste. On attack, cleave adjacent enemies for 4 Kinetic damage.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -2326,16 +2504,11 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "forge_construct",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 8,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "forge_colossus_construct",
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 2,
+        "maxHpBonus": 4,
+        "shieldBonus": 8
       }
     ],
     "factionTag": "forge",
@@ -2353,16 +2526,8 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "forge",
@@ -2381,28 +2546,28 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 15,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "forge_construct",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 8,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": "forge_colossus_construct",
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 2,
+        "maxHpBonus": 4,
+        "shieldBonus": 8
       }
     ],
     "factionTag": "forge",
@@ -2420,28 +2585,27 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "promote_and_shield_ally",
-        "amount": 24,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 24,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "forge",
@@ -2459,16 +2623,31 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies_per_star",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 4,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerStar",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.0
+              },
+              "bonusPerStar": 4
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "spendAllStars"
+          }
+        ]
       }
     ],
     "factionTag": "forge",
@@ -2584,22 +2763,14 @@
     "name": "Phase Shift",
     "description": "Shift Battlefield Polarity (Solar <-> Umbral) and gain +2 Conduit.",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 0,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "shift_polarity",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 2
       }
     ],
     "factionTag": "eclipse",
@@ -2608,24 +2779,69 @@
   {
     "id": "card_solar_flare",
     "name": "Solar Flare",
-    "description": "Solar: Deal 12 (+Conduit) Flux damage and 2 Plasma Burn to target enemy. Umbral: Grant 12 (+Conduit) Shield and 12 Mana to an ally.",
+    "description": "Solar: Deal 16 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 16 (+40% Flux + Conduit) Shield and 16 Mana to an ally.",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyEnemy",
+    "targetRule": "AnyUnit",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "eclipse_polarity_strike",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 12,
-        "status": "PlasmaBurn",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "polarity",
+        "solar": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 16,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        },
+        "umbral": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 16,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 16
+            }
+          ]
+        }
       }
     ],
     "factionTag": "eclipse",
@@ -2634,7 +2850,7 @@
   {
     "id": "card_eclipse_convergence",
     "name": "Eclipse Convergence",
-    "description": "Solar: Deal 9 (+Conduit) Flux damage and 1 Plasma Burn to all enemies. Umbral: Grant 9 (+Conduit) Shield and 10 Mana to all allies.",
+    "description": "Solar: Deal 14 (+35% Flux + Conduit) Flux damage and 2 Plasma Burn to ALL enemies. Umbral: Grant 14 (+35% Flux + Conduit) Shield and 14 Mana to ALL allies.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -2642,16 +2858,61 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "eclipse_polarity_nova",
-        "amount": 9,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 10,
-        "status": "PlasmaBurn",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "polarity",
+        "solar": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.35
+                },
+                "bonusPerConduit": 1
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        },
+        "umbral": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "all",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.35
+                },
+                "bonusPerConduit": 1
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 14
+            }
+          ]
+        }
       }
     ],
     "factionTag": "eclipse",
@@ -2660,7 +2921,7 @@
   {
     "id": "card_corona_detonation",
     "name": "Corona Detonation",
-    "description": "Detonate all Plasma Burn stacks on an enemy for 6 (+50% Conduit) Flux damage per stack, splashing 50% damage within radius 1.",
+    "description": "Inflict 2 Plasma Burn on target enemy, then detonate all Plasma Burn stacks for 6 (+50% Conduit) Flux damage per stack, splashing 50% damage within radius 1.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -2668,16 +2929,34 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "detonate_plasma_burn",
-        "amount": 6,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetOrMostStacks",
+          "side": "Enemies",
+          "status": "PlasmaBurn"
+        },
+        "actions": [
+          {
+            "kind": "detonatePlasmaBurn",
+            "damagePerStack": 6,
+            "conduitPerBonusDamage": 2,
+            "damageType": "Flux",
+            "splashRadius": 1
+          }
+        ]
       }
     ],
     "factionTag": "eclipse",
@@ -2686,48 +2965,20 @@
   {
     "id": "card_conduit_surge",
     "name": "Conduit Surge",
-    "description": "Gain +2 Conduit, grant 14 Mana to allies near target, and draw 1 card.",
+    "description": "Gain +3 Conduit and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyAlly",
+    "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "gain_conduit",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "gainConduit",
+        "conduit": 3
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
-      },
-      {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "eclipse",
@@ -2736,7 +2987,7 @@
   {
     "id": "card_twilight_ascension",
     "name": "Twilight Ascension",
-    "description": "Shift Polarity (+3 Conduit), promote an allied unit to the next Tier, and grant it 20 Shield.",
+    "description": "Shift Polarity (+2 Conduit), promote an ally to the next Tier with 22 (+30% Flux) Shield, and grant all allies +14 Mana.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -2744,28 +2995,40 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "shift_polarity",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 2
       },
       {
-        "effectKey": "promote_and_shield_ally",
-        "amount": 20,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 22,
+              "fluxRatio": 0.3
+            }
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 14
+          }
+        ]
       }
     ],
     "factionTag": "eclipse",
@@ -2852,7 +3115,7 @@
   {
     "id": "card_arm_inertial_plating",
     "name": "Inertial Plating",
-    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +12 Shield. Gain 7 Shield whenever this unit shifts hexes.",
+    "description": "Armor: +24 Max HP, +3 Armor, +3 Thorns, +22 Shield. Gain 12 Shield whenever this unit shifts hexes.",
     "cardType": "Augment",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -2865,7 +3128,7 @@
   {
     "id": "card_vector_swap",
     "name": "Vector Swap",
-    "description": "Swap target ally with your Commander (or another ally). Both shift, gain 10 Shield and +1 Attack, and draw 1 card.",
+    "description": "Swap target ally with your Commander (or another ally). Both shift, gain 8 Shield and +1 Attack, and draw 1 card.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -2873,28 +3136,25 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "swap_allies_and_buff",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 1,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "swap",
+            "shield": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.0
+            },
+            "attackBonus": 1
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "kinetic",
@@ -2903,7 +3163,7 @@
   {
     "id": "card_kinetic_ram",
     "name": "Kinetic Ram",
-    "description": "Target ally dashes toward the nearest enemy, cleaving for 11 Kinetic damage, knocking back 1 hex, and gaining 8 Shield.",
+    "description": "Target ally dashes toward the nearest enemy, cleaving for 10 Kinetic damage, knocking back 1 hex, and gaining 7 Shield.",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -2911,28 +3171,40 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "dash_and_cleave",
-        "amount": 11,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 2,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "dashAndCleave",
+            "dashDistance": 2,
+            "cleaveRadius": 1,
+            "damageType": "Kinetic",
+            "damage": {
+              "kind": "fluxScaled",
+              "base": 10,
+              "fluxRatio": 0.0
+            },
+            "knockbackDistance": 1
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_target",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 7,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -2949,16 +3221,48 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "knockback_target",
-        "amount": 15,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 2,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "SourceHex",
+                "Commander"
+              ],
+              "fallback": {
+                "col": 0,
+                "row": 2
+              }
+            },
+            "distance": 2,
+            "collisionDamage": {
+              "kind": "fluxScaled",
+              "base": 15,
+              "fluxRatio": 0.0
+            },
+            "collisionStatus": {
+              "status": "Stasis",
+              "stacks": 1
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "half",
+              "of": {
+                "kind": "fluxScaled",
+                "base": 15,
+                "fluxRatio": 0.0
+              },
+              "atLeast": 6
+            }
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -2975,16 +3279,42 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "pull_enemy_and_expose",
-        "amount": 16,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 2,
-        "status": "Overload",
-        "statusStacks": 2,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "pull",
+            "toward": {
+              "firstOf": [
+                "SourceHex",
+                "Commander"
+              ],
+              "fallback": {
+                "col": 1,
+                "row": 2
+              }
+            },
+            "distance": 2
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 16,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Overload",
+            "stacks": 2
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -2993,7 +3323,7 @@
   {
     "id": "card_momentum_overdrive",
     "name": "Momentum Overdrive",
-    "description": "Promote an allied unit to the next Tier, grant it 18 Shield, and permanently grant +0.15 Haste.",
+    "description": "Promote an allied unit to the next Tier, grant it 28 Shield, and permanently grant +0.25 Haste.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",
@@ -3001,16 +3331,29 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "promote_and_shield_ally",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 15,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 28,
+              "fluxRatio": 0.0
+            }
+          },
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.25
+            }
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -3019,7 +3362,7 @@
   {
     "id": "card_orbital_impact",
     "name": "Orbital Impact",
-    "description": "Blast enemies within radius 2 of the target hex away for 22 Kinetic collision damage and 2 Stasis.",
+    "description": "Blast enemies within radius 2 of the target hex away for 34 Kinetic collision damage and 2 Stasis.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyHex",
@@ -3027,16 +3370,52 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "knockback_adjacent_enemies",
-        "amount": 22,
-        "fluxScaling": 0.0,
-        "radius": 2,
-        "range": 1,
-        "status": "Stasis",
-        "statusStacks": 2,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 2
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "distance": 1,
+            "collisionDamage": {
+              "kind": "fluxScaled",
+              "base": 34,
+              "fluxRatio": 0.0
+            },
+            "collisionStatus": {
+              "status": "Stasis",
+              "stacks": 2
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "half",
+              "of": {
+                "kind": "fluxScaled",
+                "base": 34,
+                "fluxRatio": 0.0
+              },
+              "atLeast": 6
+            }
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -3053,16 +3432,23 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "promote_and_shield_ally",
-        "amount": 16,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 16,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "neutral",
@@ -3263,16 +3649,25 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "shield_all_allies_per_forge",
-        "amount": 10,
-        "fluxScaling": 0.0,
-        "radius": 3,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "plusPerForge",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 10,
+                "fluxRatio": 0.0
+              },
+              "bonusPerForge": 3
+            }
+          }
+        ]
       }
     ],
     "factionTag": "forge",
@@ -3290,16 +3685,26 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies_per_star",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 5,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerStar",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.0
+              },
+              "bonusPerStar": 5
+            }
+          }
+        ]
       }
     ],
     "factionTag": "forge",
@@ -3317,28 +3722,27 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "promote_and_shield_ally",
-        "amount": 30,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "promote"
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 30,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "forge",
@@ -3348,7 +3752,7 @@
   {
     "id": "card_forge_stoke_bellows",
     "name": "Stoke the Bellows",
-    "description": "Gain +2 \u2605 Stars and +1 Energy. Exhausts.",
+    "description": "Gain +2 \u2605 Stars and bank +1 Energy for next Command Phase. Exhausts.",
     "cardType": "Order",
     "energyCost": 0,
     "targetRule": "None",
@@ -3356,16 +3760,8 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "gain_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ],
     "factionTag": "forge",
@@ -3384,28 +3780,29 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "forge_construct",
-        "amount": 5,
-        "fluxScaling": 0.0,
-        "radius": 14,
-        "range": 18,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "forgeConstruct",
+        "construct": "forge_colossus_construct",
+        "attackBonus": 5,
+        "maxHpBonus": 14,
+        "shieldBonus": 18
       },
       {
-        "effectKey": "buff_all_allies_armor",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "forge",
@@ -3531,7 +3928,7 @@
   {
     "id": "card_eclipse_conduit_surge",
     "name": "Conduit Discharge",
-    "description": "Deal 12 + 3 per Conduit Flux damage to all enemies, then shift Polarity.",
+    "description": "Deal 14 (+40% Flux + 2 per Conduit) Flux damage and 2 Plasma Burn to ALL enemies, then shift Polarity.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "None",
@@ -3539,16 +3936,37 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "conduit_surge_damage_all",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 3,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerConduit",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 14,
+                "fluxRatio": 0.4
+              },
+              "bonusPerConduit": 2
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          },
+          {
+            "kind": "shiftPolarityAfter",
+            "bonusConduit": 0
+          }
+        ]
       }
     ],
     "factionTag": "eclipse",
@@ -3557,7 +3975,7 @@
   {
     "id": "card_eclipse_solar_scourge",
     "name": "Solar Scourge",
-    "description": "Shift Polarity (+2 Conduit) and ignite 3 Plasma Burn on all enemies.",
+    "description": "Deal 8 (+30% Flux) Flux damage and inflict 3 Plasma Burn on ALL enemies, then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "None",
@@ -3565,28 +3983,33 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "shift_polarity",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 8,
+              "fluxRatio": 0.3
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "PlasmaBurn",
+            "stacks": 3
+          }
+        ]
       },
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "PlasmaBurn",
-        "statusStacks": 3,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3595,7 +4018,7 @@
   {
     "id": "card_eclipse_umbral_triage",
     "name": "Umbral Veil",
-    "description": "Grant target ally 22 Shield, +18 Mana, and shift Polarity (+1 Conduit).",
+    "description": "Grant target ally 22 (+40% Flux) Shield, grant all allies +12 Mana, and shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyAlly",
@@ -3603,40 +4026,37 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_shield_target",
-        "amount": 22,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 22,
+              "fluxRatio": 0.4
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 18,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 12
+          }
+        ]
       },
       {
-        "effectKey": "shift_polarity",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3645,36 +4065,73 @@
   {
     "id": "card_eclipse_twin_alignment",
     "name": "Equinox Strike",
-    "description": "Hit target enemy with Solar/Umbral Strike (22 dmg), then shift Polarity.",
+    "description": "Solar: Deal 18 (+40% Flux + Conduit) Flux damage and 2 Plasma Burn to an enemy. Umbral: Grant 18 (+40% Flux + Conduit) Shield and 16 Mana to an ally. Then shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
-    "targetRule": "AnyEnemy",
+    "targetRule": "AnyUnit",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "eclipse_polarity_strike",
-        "amount": 22,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "polarity",
+        "solar": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Enemies"
+          },
+          "actions": [
+            {
+              "kind": "damage",
+              "damageType": "Flux",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            }
+          ],
+          "riders": [
+            {
+              "kind": "statusOnHit",
+              "status": "PlasmaBurn",
+              "stacks": 2
+            }
+          ]
+        },
+        "umbral": {
+          "kind": "targeted",
+          "targets": {
+            "kind": "targetOrLowestHealth",
+            "side": "Allies"
+          },
+          "actions": [
+            {
+              "kind": "grantShield",
+              "amount": {
+                "kind": "plusPerConduit",
+                "base": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.4
+                },
+                "bonusPerConduit": 1
+              }
+            },
+            {
+              "kind": "grantMana",
+              "mana": 16
+            }
+          ]
+        }
       },
       {
-        "effectKey": "shift_polarity",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3683,7 +4140,7 @@
   {
     "id": "card_eclipse_corona_detonation",
     "name": "Corona Blast",
-    "description": "Detonate Plasma Burn on target enemy (8/stack + Conduit/2) splashing 1 hex.",
+    "description": "Inflict 2 Plasma Burn on target enemy, detonate all stacks for 8 (+50% Conduit) Flux damage per stack (50% splash radius 1), and shift Polarity (+1 Conduit).",
     "cardType": "Order",
     "energyCost": 1,
     "targetRule": "AnyEnemy",
@@ -3691,16 +4148,38 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "detonate_plasma_burn",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "PlasmaBurn",
+            "stacks": 2
+          }
+        ]
+      },
+      {
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetOrMostStacks",
+          "side": "Enemies",
+          "status": "PlasmaBurn"
+        },
+        "actions": [
+          {
+            "kind": "detonatePlasmaBurn",
+            "damagePerStack": 8,
+            "conduitPerBonusDamage": 2,
+            "damageType": "Flux",
+            "splashRadius": 1
+          }
+        ]
+      },
+      {
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3709,48 +4188,24 @@
   {
     "id": "card_eclipse_solstice_vow",
     "name": "Solstice Alignment",
-    "description": "Shift Polarity twice (+3 Conduit total) and draw 2 cards. Exhausts.",
+    "description": "Shift Polarity twice (+3 Conduit total) and draw 1 card. Exhausts.",
     "cardType": "Order",
-    "energyCost": 1,
+    "energyCost": 0,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "shift_polarity",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 2
       },
       {
-        "effectKey": "shift_polarity",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "shiftPolarity",
+        "bonusConduit": 1
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "eclipse",
@@ -3885,16 +4340,55 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "pull_all_enemies_to_center",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 2,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "nearestFirst",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex",
+              "Commander"
+            ],
+            "fallback": {
+              "col": 3,
+              "row": 2
+            }
+          }
+        },
+        "actions": [
+          {
+            "kind": "pull",
+            "toward": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex",
+                "Commander"
+              ],
+              "fallback": {
+                "col": 3,
+                "row": 2
+              }
+            },
+            "distance": 2
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -3911,16 +4405,42 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "pull_enemy_and_expose",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 3,
-        "status": "RiftBleed",
-        "statusStacks": 2,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "pull",
+            "toward": {
+              "firstOf": [
+                "SourceHex",
+                "Commander"
+              ],
+              "fallback": {
+                "col": 1,
+                "row": 2
+              }
+            },
+            "distance": 3
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "RiftBleed",
+            "stacks": 2
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -3937,28 +4457,25 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "swap_allies_and_buff",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 2,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "swap",
+            "shield": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            },
+            "attackBonus": 2
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "kinetic",
@@ -3975,16 +4492,35 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "dash_and_cleave",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 3,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "dashAndCleave",
+            "dashDistance": 3,
+            "cleaveRadius": 1,
+            "damageType": "Kinetic",
+            "damage": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            },
+            "knockbackDistance": 1,
+            "collisionStatus": {
+              "status": "Stasis",
+              "stacks": 1
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Stasis",
+            "stacks": 1
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -4001,16 +4537,52 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "knockback_adjacent_enemies",
-        "amount": 13,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 2,
-        "status": "Stasis",
-        "statusStacks": 1,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "withinRadius",
+          "side": "Enemies",
+          "center": {
+            "firstOf": [
+              "TargetHex",
+              "SourceHex"
+            ]
+          },
+          "radius": 1
+        },
+        "actions": [
+          {
+            "kind": "knockback",
+            "awayFrom": {
+              "firstOf": [
+                "TargetHex",
+                "SourceHex"
+              ]
+            },
+            "distance": 2,
+            "collisionDamage": {
+              "kind": "fluxScaled",
+              "base": 13,
+              "fluxRatio": 0.0
+            },
+            "collisionStatus": {
+              "status": "Stasis",
+              "stacks": 1
+            }
+          },
+          {
+            "kind": "damage",
+            "damageType": "Kinetic",
+            "amount": {
+              "kind": "half",
+              "of": {
+                "kind": "fluxScaled",
+                "base": 13,
+                "fluxRatio": 0.0
+              },
+              "atLeast": 6
+            }
+          }
+        ]
       }
     ],
     "factionTag": "kinetic",
@@ -4027,28 +4599,27 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "haste_and_mana_all_allies",
-        "amount": 14,
-        "fluxScaling": 0.12,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.12
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 14
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "kinetic",
@@ -4122,48 +4693,20 @@
   {
     "id": "card_chrono_time_bank",
     "name": "Borrow Tomorrow",
-    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Draw 1 card. Exhausts.",
+    "description": "Gain +1 Energy now and bank +1 Energy for next Command Phase. Exhausts.",
     "cardType": "Order",
-    "energyCost": 0,
+    "energyCost": 1,
     "targetRule": "None",
     "deployUnitDefId": null,
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "gain_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "grantEnergy",
+        "energy": 1
       },
       {
-        "effectKey": "bank_energy_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
-      },
-      {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "bankEnergy",
+        "energy": 1
       }
     ],
     "factionTag": "chrono",
@@ -4181,16 +4724,30 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "haste_and_mana_all_allies",
-        "amount": 15,
-        "fluxScaling": 0.15,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 10,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "haste": 0.15
+            }
+          },
+          {
+            "kind": "grantMana",
+            "mana": 15
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 10
+            }
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -4207,16 +4764,33 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target_kill_refund",
-        "amount": 16,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 1,
-        "status": "Stasis",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 16,
+              "fluxRatio": 0.0
+            }
+          }
+        ],
+        "riders": [
+          {
+            "kind": "statusOnHit",
+            "status": "Stasis",
+            "stacks": 2
+          },
+          {
+            "kind": "rewardOnKill",
+            "energy": 1,
+            "cards": 0
+          }
+        ]
       }
     ],
     "factionTag": "chrono",
@@ -4298,16 +4872,27 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_all_enemies_per_blight",
-        "amount": 8,
-        "fluxScaling": 0.0,
-        "radius": 3,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "damage",
+            "damageType": "Flux",
+            "amount": {
+              "kind": "plusPerTargetStatus",
+              "base": {
+                "kind": "fluxScaled",
+                "base": 8,
+                "fluxRatio": 0.0
+              },
+              "status": "Blight",
+              "bonusPerStack": 3
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -4324,16 +4909,27 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "buff_target_crit_and_leech",
-        "amount": 5,
-        "fluxScaling": 0.15,
-        "radius": 0,
-        "range": 15,
-        "status": null,
-        "statusStacks": 12,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 5,
+              "haste": 0.15,
+              "leech": 0.15
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 12
+            }
+          }
+        ]
       }
     ],
     "factionTag": "ossuary",
@@ -4350,40 +4946,36 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "Blight",
-        "statusStacks": 2,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "Blight",
+            "stacks": 2
+          }
+        ]
       },
       {
-        "effectKey": "apply_status_all_enemies",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": "RiftBleed",
-        "statusStacks": 1,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Enemies"
+        },
+        "actions": [
+          {
+            "kind": "applyStatus",
+            "status": "RiftBleed",
+            "stacks": 1
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "ossuary",
@@ -4465,16 +5057,18 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "damage_target_per_shield",
-        "amount": 10,
-        "fluxScaling": 0.8,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Kinetic",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "shieldBash",
+            "baseDamage": 10,
+            "shieldRatio": 0.8,
+            "damageType": "Kinetic"
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -4491,40 +5085,57 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "buff_all_allies_armor",
-        "amount": 2,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Armor",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 2,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "buff_all_allies_attack",
-        "amount": 3,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "buffStat",
+            "stat": "Attack",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 3,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_cluster",
-        "amount": 12,
-        "fluxScaling": 0.0,
-        "radius": 1,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 12,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -4541,40 +5152,50 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "cleanse_target_ally",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "cleanse"
+          }
+        ]
       },
       {
-        "effectKey": "grant_shield_target",
-        "amount": 24,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 24,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "grant_mana_adjacent_allies",
-        "amount": 35,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "adjacent",
+          "side": "Allies",
+          "center": {
+            "firstOf": [
+              "SourceHex",
+              "TargetHex"
+            ]
+          }
+        },
+        "actions": [
+          {
+            "kind": "grantMana",
+            "mana": 35
+          }
+        ]
       }
     ],
     "factionTag": "aegis",
@@ -4708,40 +5329,36 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "cleanse_target_ally",
-        "amount": 0,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "cleanse"
+          }
+        ]
       },
       {
-        "effectKey": "heal_all_allies",
-        "amount": 14,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "all",
+          "side": "Allies"
+        },
+        "actions": [
+          {
+            "kind": "heal",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 14,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",
@@ -4758,16 +5375,28 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "buff_target_crit_and_leech",
-        "amount": 6,
-        "fluxScaling": 0.15,
-        "radius": 5,
-        "range": 15,
-        "status": null,
-        "statusStacks": 14,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "targetAllyOrSelf"
+        },
+        "actions": [
+          {
+            "kind": "buff",
+            "modifier": {
+              "attack": 6,
+              "flux": 5,
+              "haste": 0.15,
+              "leech": 0.15
+            }
+          },
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "flat",
+              "value": 14
+            }
+          }
+        ]
       }
     ],
     "factionTag": "neutral",
@@ -4784,28 +5413,24 @@
     "augmentDefId": null,
     "orderEffects": [
       {
-        "effectKey": "grant_shield_target",
-        "amount": 26,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "targeted",
+        "targets": {
+          "kind": "primaryTarget"
+        },
+        "actions": [
+          {
+            "kind": "grantShield",
+            "amount": {
+              "kind": "fluxScaled",
+              "base": 26,
+              "fluxRatio": 0.0
+            }
+          }
+        ]
       },
       {
-        "effectKey": "draw_cards_player",
-        "amount": 1,
-        "fluxScaling": 0.0,
-        "radius": 0,
-        "range": 0,
-        "status": null,
-        "statusStacks": 0,
-        "damageType": "Flux",
-        "summonUnitDefId": null,
-        "augmentDefId": null
+        "kind": "drawCards",
+        "cards": 1
       }
     ],
     "factionTag": "neutral",

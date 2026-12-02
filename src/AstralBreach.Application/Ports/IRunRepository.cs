@@ -1,5 +1,3 @@
-using AstralBreach.Domain.Run;
-
 namespace AstralBreach.Application.Ports;
 
 /// <summary>
@@ -7,8 +5,10 @@ namespace AstralBreach.Application.Ports;
 /// </summary>
 public interface IRunRepository
 {
-    bool HasSavedRun();
-    void Save(RunMemento memento);
-    RunMemento? Load();
+    void Save(SavedRun savedRun);
+
+    /// <summary>Reads the current save. Never throws for a missing, unreadable, outdated or malformed file.</summary>
+    SaveLoadResult<SavedRun> Load();
+
     void DeleteSave();
 }

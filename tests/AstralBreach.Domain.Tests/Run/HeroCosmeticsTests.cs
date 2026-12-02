@@ -1,7 +1,5 @@
-using AstralBreach.Domain.Battle.Modes;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Deck;
-using AstralBreach.Domain.Items;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -16,8 +14,8 @@ public sealed class HeroCosmeticsTests
 
     private static IReadOnlyList<HeroCosmeticDefinition> CreateCosmeticPool() =>
     [
-        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "halo_torus", "#FF8C3B", "#B8C4D4"),
-        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, "corona_rings", "#FFB347", "#A66BFF")
+        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "halo_torus", "#FF8C3B", "#B8C4D4", "Elite & Boss Trophy Drop"),
+        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, "corona_rings", "#FFB347", "#A66BFF", "Elite & Boss Trophy Drop")
     ];
 
     private static CommanderDefinition CreateCommander() =>
@@ -39,21 +37,21 @@ public sealed class HeroCosmeticsTests
             MovementArchetype.Bulwark,
             TargetingPriority.Nearest,
             new UnitStats(120, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 15),
-            Reforming: false);
+            Reforming: false, InnateTriggers: []);
 
     private static IReadOnlyList<CardDefinition> CreateCardPool() =>
     [
         new(new CardDefId("card_starter"), "Strike", "Starter", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Starter),
         new(new CardDefId("card_c1"), "Guard", "Common", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: "aegis", Rarity: CardRarity.Common),
-        new(new CardDefId("card_c2"), "Pulse", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "neutral", Rarity: CardRarity.Common),
+        new(new CardDefId("card_c2"), "Pulse", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
         new(new CardDefId("card_c3"), "Wave", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Rare)
     ];
 
     private static IReadOnlyList<RelicDefinition> CreateRelicPool() =>
     [
-        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", Trigger: null, RelicRarity.Starter, "aegis", new RelicPassiveModifiers(StartingCommanderShield: 10)),
-        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", Trigger: null, RelicRarity.Common, "aegis", new RelicPassiveModifiers(BonusMaxEnergy: 1)),
-        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", Trigger: null, RelicRarity.Boss, "neutral", new RelicPassiveModifiers(BonusEnergyPerPhase: 1))
+        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", "aegis", Trigger: null, RelicRarity.Starter, new RelicPassiveModifiers(StartingCommanderShield: 10)),
+        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", "aegis", Trigger: null, RelicRarity.Common, new RelicPassiveModifiers(BonusMaxEnergy: 1)),
+        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss, new RelicPassiveModifiers(BonusEnergyPerPhase: 1))
     ];
 
     private static IReadOnlyList<ItemDefinition> CreateItemPool() =>
@@ -61,28 +59,31 @@ public sealed class HeroCosmeticsTests
         new(new ItemDefId("item_armor"), "Alloy Plate", "Desc", ItemRarity.Common, BonusMaxHp: 20)
     ];
 
-    private static ActMap CreateNodeTestMap()
+    private static ActMap CreateNodeTestMap(int actNumber = 1)
     {
         var nodes = new List<MapNode>
         {
             new(new MapNodeId(1), 0, 0, MapNodeType.Elite, EncounterId: new EncounterDefId("enc_elite"), EventId: null, NextNodeIds: [new MapNodeId(2)], Modifier: SectorModifier.Overclocked),
             new(new MapNodeId(2), 1, 0, MapNodeType.Boss, EncounterId: new EncounterDefId("enc_boss"), EventId: null, NextNodeIds: [], Modifier: SectorModifier.None)
         };
-        return new ActMap(1, 2, 1, nodes, new MapNodeId(2));
+        return new ActMap(actNumber, 2, 1, nodes, new MapNodeId(2));
     }
+
+    private static TestContent CreateContent(params ActMap[] maps) =>
+        TestContent.ForRun(CreateCommander(), CreateCommanderUnit(), CreateCardPool(), CreateRelicPool(), maps) with
+        {
+            Items = CreateItemPool().ToDictionary(static item => item.Id),
+            Cosmetics = CreateCosmeticPool().ToDictionary(static cosmetic => cosmetic.Id)
+        };
 
     [Fact]
     public void EliteDropRewardsCosmeticOnTopWithoutCompetingWithRelicOrGear()
     {
         ActMap map = CreateNodeTestMap();
-        RunAggregate run = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(), BattleModeKind.TacticalClash, 42UL, map);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<ItemDefinition> items = CreateItemPool();
-        IReadOnlyList<HeroCosmeticDefinition> cosmetics = CreateCosmeticPool();
+        RunAggregate run = TestRuns.Start(CreateCommander(), map, 42UL, CreateContent(map));
 
-        Assert.True(run.SelectNode(new MapNodeId(1), cards, relics, items).Success);
-        Assert.True(run.CompleteBattle(BattleOutcome.Victory, 100, cards, relics, items, cosmetics).Success);
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 100, TestRuns.NoCosmetics));
 
         BattleRewardState? reward = run.PendingReward;
         Assert.NotNull(reward);
@@ -91,52 +92,50 @@ public sealed class HeroCosmeticsTests
         Assert.NotNull(reward.CosmeticReward);
 
         // Claiming Cosmetic must NEVER lock out Relic or Gear.
-        Assert.True(run.ClaimRewardCosmetic().Success);
-        Assert.True(run.ClaimRewardRelic().Success);
-        Assert.True(run.ClaimRewardItem().Success);
-        Assert.True(run.FinishRewardAndReturnToMap().Success);
+        Assert.Equal(RunOperationError.None, run.ClaimRewardCosmetic());
+        Assert.Equal(RunOperationError.None, run.ClaimRewardRelic());
+        Assert.Equal(RunOperationError.None, run.ClaimRewardItem());
+        Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
     }
 
     [Fact]
     public void BossVictoriesGuaranteeAdditiveCosmeticTrophyDrops()
     {
         ActMap map = CreateNodeTestMap();
-        RunAggregate baseRun = RunAggregate.StartNew(CreateCommander(), CreateCommanderUnit(), BattleModeKind.TacticalClash, 77UL, map);
-        IReadOnlyList<CardDefinition> cards = CreateCardPool();
-        IReadOnlyList<RelicDefinition> relics = CreateRelicPool();
-        IReadOnlyList<HeroCosmeticDefinition> cosmetics = CreateCosmeticPool();
+        RunAggregate run = TestRuns.Start(CreateCommander(), map, 77UL, CreateContent(map));
 
-        RunAggregate bossRun = RunAggregate.FromMemento(
-            baseRun.ToMemento() with { CurrentNodeId = new MapNodeId(2), Phase = RunPhase.InBattle },
-            CreateCommander(),
-            map);
-        Assert.True(bossRun.CompleteBattle(BattleOutcome.Victory, 95, cards, relics, cosmeticPool: cosmetics).Success);
-        Assert.Equal(RunPhase.ActTransition, bossRun.Phase);
-        Assert.NotNull(bossRun.PendingActTransition?.CosmeticReward);
+        WinTheActsBoss(run);
+        Assert.Equal(RunPhase.ActTransition, run.Phase);
+        Assert.NotNull(run.PendingActTransition?.CosmeticReward);
 
         // Final Act 3 boss drops VictoryCosmeticReward cleanly.
-        RunMemento act3Memento = bossRun.ToMemento() with { ActNumber = RunAggregate.TotalActs, Phase = RunPhase.InBattle };
-        RunAggregate act3Run = RunAggregate.FromMemento(act3Memento, CreateCommander(), map);
-        Assert.True(act3Run.CompleteBattle(BattleOutcome.Victory, 90, cards, relics, cosmeticPool: cosmetics).Success);
-        Assert.Equal(RunPhase.Victory, act3Run.Phase);
-        Assert.NotNull(act3Run.VictoryCosmeticReward);
+        for (int act = 2; act <= RunActs.Total; act++)
+        {
+            Assert.Equal(RunOperationError.None, run.AdvanceToNextAct(CreateNodeTestMap(act)));
+            WinTheActsBoss(run);
+        }
+
+        Assert.Equal(RunPhase.Victory, run.Phase);
+        Assert.NotNull(run.VictoryCosmeticReward);
     }
 
     [Fact]
     public void MetaProfileCosmeticUnlockEquipAndUnequipMaintainImmutability()
     {
+        HeroCosmeticDefinition crown = CreateCosmeticPool()[0];
+        HeroCosmeticDefinition aura = CreateCosmeticPool()[1];
         MetaProfile profile = MetaProfile.Empty
             .UnlockCosmetic(CrownId)
-            .UnlockCosmetic(CrownId) // idempotent
-            .EquipCosmetic(CmdId, CosmeticSlot.Aura, AuraId); // cannot equip locked cosmetic
+            .UnlockCosmetic(CrownId); // idempotent
 
-        Assert.Single(profile.SafeUnlockedCosmeticIds);
+        Assert.Single(profile.UnlockedCosmeticIds);
+        Assert.Throws<InvalidOperationException>(() => profile.EquipCosmetic(CmdId, aura)); // still locked
         Assert.Empty(profile.GetEquippedCosmetics(CmdId));
 
         profile = profile
             .UnlockCosmetic(AuraId)
-            .EquipCosmetic(CmdId, CosmeticSlot.Crown, CrownId)
-            .EquipCosmetic(CmdId, CosmeticSlot.Aura, AuraId);
+            .EquipCosmetic(CmdId, crown)
+            .EquipCosmetic(CmdId, aura);
 
         Assert.True(profile.IsCosmeticUnlocked(CrownId));
         Assert.True(profile.IsCosmeticUnlocked(AuraId));
@@ -144,8 +143,30 @@ public sealed class HeroCosmeticsTests
         Assert.Equal(CrownId, eq[CosmeticSlot.Crown]);
         Assert.Equal(AuraId, eq[CosmeticSlot.Aura]);
 
-        MetaProfile unequipped = profile.EquipCosmetic(CmdId, CosmeticSlot.Crown, null);
+        MetaProfile unequipped = profile.ClearCosmetic(CmdId, CosmeticSlot.Crown);
         Assert.False(unequipped.GetEquippedCosmetics(CmdId).ContainsKey(CosmeticSlot.Crown));
         Assert.Equal(AuraId, unequipped.GetEquippedCosmetics(CmdId)[CosmeticSlot.Aura]);
+    }
+
+    [Fact]
+    public void EquippingWhatASlotAlreadyHoldsLeavesTheProfileAsItIs()
+    {
+        HeroCosmeticDefinition crown = CreateCosmeticPool()[0];
+        MetaProfile dressed = MetaProfile.Empty.UnlockCosmetic(CrownId).EquipCosmetic(CmdId, crown);
+
+        Assert.Same(dressed, dressed.EquipCosmetic(CmdId, crown));
+        Assert.Same(dressed, dressed.ClearCosmetic(CmdId, CosmeticSlot.Aura));
+        MetaProfile undressed = MetaProfile.Empty;
+        Assert.Same(undressed, undressed.ClearCosmetic(CmdId, CosmeticSlot.Crown));
+    }
+
+    /// <summary>Wins the act's elite, leaves its spoils, then wins its boss.</summary>
+    private static void WinTheActsBoss(RunAggregate run)
+    {
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, TestRuns.NoCosmetics));
+        Assert.Equal(RunOperationError.None, run.FinishRewardAndReturnToMap());
+        Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(2)));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, run.CurrentHp, TestRuns.NoCosmetics));
     }
 }

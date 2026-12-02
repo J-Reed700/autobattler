@@ -1,0 +1,66 @@
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Run;
+
+namespace AstralBreach.Application.Services;
+
+/// <summary>Copies a run into a <see cref="RunSnapshot"/>, resolving the content its ids name from the catalog.</summary>
+internal static class RunSnapshotBuilder
+{
+    public static RunSnapshot Build(RunAggregate run, IContentCatalog catalog) => new(
+        Phase: run.Phase,
+        Settings: new RunSettingsSnapshot(run.RunId, run.Seed, run.Mode, run.BreachDepth),
+        Commander: Commander(run),
+        Progress: new RunProgressSnapshot(
+            ActNumber: run.ActNumber,
+            TotalActs: RunActs.Total,
+            BattlesWon: run.BattlesWon,
+            ElitesDefeated: run.ElitesDefeated,
+            LastEventSummary: run.LastEventSummary),
+        Map: ActMapSnapshotBuilder.Build(run, catalog),
+        Inventory: Inventory(run, catalog),
+        PhaseState: PhaseState(run, catalog));
+
+    private static RunCommanderSnapshot Commander(RunAggregate run) => new(
+        run.Commander,
+        run.CurrentHp,
+        run.MaxHp,
+        [.. run.CommanderEquippedItemIds],
+        new ForgeRestSnapshot(
+            ForgeRest.MaxHpPercent, ForgeRest.Heal(run.MaxHp), ForgeRest.HpAfter(run.CurrentHp, run.MaxHp)));
+
+    private static RunInventorySnapshot Inventory(RunAggregate run, IContentCatalog catalog) => new(
+        Salvage: run.Salvage,
+        Deck: [.. run.Deck.Select(entry => ToSnapshot(entry, catalog))],
+        Relics: [.. run.Relics.Select(catalog.GetRelic)],
+        ItemStash: [.. run.ItemStash],
+        MinimumDeckSize: RunDeck.MinimumSize,
+        MaxItemsPerUnit: RunLoadout.MaxItemsPerUnit);
+
+    private static RunCardSnapshot ToSnapshot(RunCardEntry entry, IContentCatalog catalog)
+    {
+        CardDefinition cardDef = catalog.GetCard(entry.CardDefId);
+        CardEnchantmentDefinition? enchantment = entry.EnchantmentId.HasValue
+            ? catalog.GetEnchantment(entry.EnchantmentId.Value)
+            : null;
+
+        return new RunCardSnapshot(
+            RunCardId: entry.RunCardId,
+            Definition: cardDef,
+            Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
+            Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
+            UpgradeLevel: entry.UpgradeLevel,
+            Enchantment: enchantment,
+            EquippedItemIds: [.. entry.EquippedItemIds]);
+    }
+
+    private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
+        PendingReward: run.PendingReward is { } reward ? RunPhaseStateMapper.ToSnapshot(reward, catalog) : null,
+        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, catalog) : null,
+        ActiveEvent: run.ActiveEventId is { } eventId ? catalog.GetAnomalyEvent(eventId) : null,
+        ActiveVault: run.ActiveVault is { } vault ? RunPhaseStateMapper.ToSnapshot(vault) : null,
+        ActiveArmory: run.ActiveArmory is { } armory ? RunPhaseStateMapper.ToSnapshot(armory, catalog) : null,
+        PendingActTransition: run.PendingActTransition is { } transition ? RunPhaseStateMapper.ToSnapshot(transition) : null,
+        VictoryCosmeticReward: run.VictoryCosmeticReward);
+}

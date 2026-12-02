@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -12,7 +13,7 @@ public sealed class DeckAggregateTests
             "Test card",
             cardType,
             cost,
-            cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly);
+            cardType == CardType.Unit ? CardTargetRule.DeployOrPromoteHex : CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
 
     private static List<CardInstance> CreateSampleCards(int count, CardType type = CardType.Order)
     {
@@ -142,8 +143,6 @@ public sealed class DeckAggregateTests
     {
         var rng = new DeterministicRng(23);
         var augment = new CardInstance(new CardInstanceId(1), MakeDef("aug", CardType.Augment, cost: 1));
-        augment.Upgrade();
-        Assert.Equal(0, augment.EffectiveCost);
 
         var deck = new DeckAggregate([augment], rng);
         deck.Draw(1, rng);

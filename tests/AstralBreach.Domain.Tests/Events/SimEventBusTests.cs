@@ -35,12 +35,12 @@ public sealed class SimEventBusTests
         }
     }
 
-    [Fact]
-    public void FlushExecutesListenersInStrictPriorityThenRegistrationOrder()
+    /// <summary>
+    /// Registers one listener per priority, with two at Status and an inactive one at Innate, in an order that is
+    /// not the priority order. Returns the first Status listener.
+    /// </summary>
+    private static RecordingListener RegisterListenersOutOfPriorityOrder(SynchronousDomainEventBus bus, List<string> log)
     {
-        var bus = new SynchronousDomainEventBus();
-        var log = new List<string>();
-
         var global = new RecordingListener("Global", TriggerPriority.Global, log);
         var status1 = new RecordingListener("Status1", TriggerPriority.Status, log);
         var innate = new RecordingListener("Innate", TriggerPriority.Innate, log);
@@ -49,7 +49,6 @@ public sealed class SimEventBusTests
         var augment = new RecordingListener("Augment", TriggerPriority.Augment, log);
         var relic = new RecordingListener("Relic", TriggerPriority.Relic, log);
 
-        // Register out of priority order.
         bus.RegisterListener(global);
         bus.RegisterListener(status1);
         bus.RegisterListener(innate);
@@ -57,6 +56,15 @@ public sealed class SimEventBusTests
         bus.RegisterListener(inactive);
         bus.RegisterListener(augment);
         bus.RegisterListener(relic);
+        return status1;
+    }
+
+    [Fact]
+    public void FlushExecutesListenersInStrictPriorityThenRegistrationOrder()
+    {
+        var bus = new SynchronousDomainEventBus();
+        var log = new List<string>();
+        RecordingListener status1 = RegisterListenersOutOfPriorityOrder(bus, log);
 
         bus.Publish(new PulseStartedEvent(0, 1));
         bus.Flush();
@@ -105,78 +113,68 @@ public sealed class SimEventBusTests
 
         bus.RegisterListener(first);
         bus.RegisterListener(second);
+        RecordingEventListener recorded = RecordingEventListener.AttachTo(bus);
 
         bus.Publish(new PulseStartedEvent(0, 1));
         bus.Flush();
 
         // Both listeners finish PulseStarted before ShieldGained, and ShieldGained finishes before HealApplied.
         string[] expectedOrder =
-        [
-            "A:PulseStarted",
-            "B:PulseStarted",
-            "A:ShieldGained",
-            "B:ShieldGained",
-            "A:HealApplied",
-            "B:HealApplied"
-        ];
+            ["A:PulseStarted", "B:PulseStarted", "A:ShieldGained", "B:ShieldGained", "A:HealApplied", "B:HealApplied"];
         Assert.Equal(expectedOrder, log);
-        Assert.Equal(3, bus.EventHistory.Count);
-        Assert.IsType<PulseStartedEvent>(bus.EventHistory[0]);
-        Assert.IsType<ShieldGainedEvent>(bus.EventHistory[1]);
-        Assert.IsType<HealAppliedEvent>(bus.EventHistory[2]);
+        Assert.Equal(
+            [typeof(PulseStartedEvent), typeof(ShieldGainedEvent), typeof(HealAppliedEvent)],
+            recorded.Events.Select(e => e.GetType()));
     }
 
     [Fact]
-    public void FlushEnforcesMaxChainDepthInfiniteLoopGuard()
+    public void FlushThrowsNamingPendingEventKindsWhenTheEventBudgetIsExhausted()
     {
-        const int maxDepth = 5;
-        var bus = new SynchronousDomainEventBus(maxChainDepth: maxDepth);
+        const int budget = 5;
+        var bus = new SynchronousDomainEventBus(maxEventsPerFlush: budget);
         var log = new List<string>();
 
+        // Each event re-publishes one of its own kind, so two interleaved loops keep two events queued.
         var looper = new RecordingListener("Looper", TriggerPriority.Innate, log, onEvent: evt =>
         {
-            bus.Publish(new PulseStartedEvent(evt.Tick + 1, 1));
+            bus.Publish(evt is PulseStartedEvent
+                ? new PulseStartedEvent(evt.Tick + 1, 1)
+                : new ShieldGainedEvent(evt.Tick + 1, null, new UnitId(1), 1));
         });
-
         bus.RegisterListener(looper);
+        RecordingEventListener recorded = RecordingEventListener.AttachTo(bus);
         bus.Publish(new PulseStartedEvent(0, 1));
-        bus.Flush();
+        bus.Publish(new ShieldGainedEvent(0, null, new UnitId(1), 1));
 
-        Assert.Equal(maxDepth, log.Count);
-        Assert.Equal(maxDepth, bus.EventHistory.Count);
+        InvalidOperationException error = Assert.Throws<InvalidOperationException>(bus.Flush);
 
-        // Overflow queue was cleared so a subsequent clean flush starts fresh without leftover events.
+        Assert.Equal(budget, recorded.Events.Count);
+        Assert.Contains("PulseStarted", error.Message, StringComparison.Ordinal);
+        Assert.Contains("ShieldGained", error.Message, StringComparison.Ordinal);
+
+        // Nothing was dropped: once the loop stops, the next flush delivers the events still queued.
         looper.IsActive = false;
-        bus.Publish(new PulseEndedEvent(100, 1));
         bus.Flush();
 
-        Assert.Equal(maxDepth + 1, bus.EventHistory.Count);
-        Assert.IsType<PulseEndedEvent>(bus.EventHistory[^1]);
+        IDomainEvent[] delivered = recorded.Events.Skip(budget).ToArray();
+        Assert.Equal(2, delivered.Length);
+        Assert.Contains(delivered, e => e is PulseStartedEvent);
+        Assert.Contains(delivered, e => e is ShieldGainedEvent);
     }
 
     [Fact]
-    public void DrainPendingVisualEventsClearsVisualBufferWhilePreservingHistory()
+    public void FlushAcceptsExactlyTheEventBudget()
     {
-        var bus = new SynchronousDomainEventBus();
+        const int budget = 3;
+        var bus = new SynchronousDomainEventBus(maxEventsPerFlush: budget);
+        RecordingEventListener recorded = RecordingEventListener.AttachTo(bus);
+        for (int tick = 0; tick < budget; tick++)
+        {
+            bus.Publish(new PulseStartedEvent(tick, 1));
+        }
 
-        bus.Publish(new PulseStartedEvent(0, 1));
-        bus.Publish(new ShieldGainedEvent(1, null, new UnitId(1), 15));
         bus.Flush();
 
-        IReadOnlyList<IDomainEvent> firstDrain = bus.DrainPendingVisualEvents();
-        Assert.Equal(2, firstDrain.Count);
-        Assert.IsType<PulseStartedEvent>(firstDrain[0]);
-        Assert.IsType<ShieldGainedEvent>(firstDrain[1]);
-
-        Assert.Empty(bus.DrainPendingVisualEvents());
-        Assert.Equal(2, bus.EventHistory.Count);
-
-        bus.Publish(new PulseEndedEvent(20, 1));
-        bus.Flush();
-
-        IReadOnlyList<IDomainEvent> secondDrain = bus.DrainPendingVisualEvents();
-        IDomainEvent single = Assert.Single(secondDrain);
-        Assert.IsType<PulseEndedEvent>(single);
-        Assert.Equal(3, bus.EventHistory.Count);
+        Assert.Equal(budget, recorded.Events.Count);
     }
 }
