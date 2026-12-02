@@ -126,7 +126,7 @@ internal sealed class RouteWalker
     /// <summary>Upgrades the first card that has no upgrade, or rests when every card has one.</summary>
     private static void UseForge(RunSession session, RunSnapshot room)
     {
-        RunCardSnapshot? upgradable = room.Inventory.Deck.FirstOrDefault(static c => c.UpgradeLevel == 0);
+        RunCardSnapshot? upgradable = room.Inventory.Deck.FirstOrDefault(static c => c.Loadout.UpgradeLevel == 0);
         RunOperationResult used = upgradable is not null
             ? session.UseForgeUpgrade(upgradable.RunCardId)
             : session.UseForgeRest();

@@ -60,7 +60,7 @@ internal sealed class ContentPicks
         ArgumentNullException.ThrowIfNull(snapshot);
         return ItemNotIn(snapshot.Inventory.ItemStash
             .Concat(snapshot.Commander.EquippedItemIds)
-            .Concat(snapshot.Inventory.Deck.SelectMany(static card => card.EquippedItemIds)));
+            .Concat(snapshot.Inventory.Deck.SelectMany(static card => card.Loadout.Gear.EquippedItemIds)));
     }
 
     /// <summary>Whether <paramref name="card"/> can carry items and take an enchantment.</summary>

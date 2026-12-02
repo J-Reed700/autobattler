@@ -1,16 +1,14 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 
 /// <summary>
-/// GameApp's part in a room golden. It stands in for Main.tscn's GameApp: the full-rect Control with the game's global
-/// theme that every screen sits in, with the room's screen added as GameApp's AddScreen adds it. It holds the run the
-/// room belongs to and syncs the screen as GameApp's SyncCurrentPhaseScreen does: hidden, then refreshed and shown
-/// while the run is in the room.
+/// GameApp's part in a room golden. It places the room's screen as GameApp does (see <see cref="ScreenPlacement"/>),
+/// holds the run the room belongs to and syncs the screen as GameApp's SyncCurrentPhaseScreen does: hidden, then
+/// refreshed and shown while the run is in the room.
 /// </summary>
 internal sealed class RoomStage
 {
@@ -36,22 +34,7 @@ internal sealed class RoomStage
         _phase = phase;
         _refresh = refresh;
 
-        // The game opens its window at the project's size, which GameApp fills; a headless run's window is whatever its
-        // display server makes, so the stage opens it at the game's.
-        scene.GetWindow().Size = new Vector2I(
-            ProjectSettings.GetSetting("display/window/size/viewport_width").AsInt32(),
-            ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
-
-        // As Main.tscn roots GameApp and its _Ready themes it.
-        var app = new Control { Name = "Main", GrowHorizontal = Control.GrowDirection.Both, GrowVertical = Control.GrowDirection.Both };
-        app.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        scene.AddChild(app);
-        app.Theme = AstralUiKit.BuildGlobalTheme();
-
-        // As GameApp's AddScreen adds a screen.
-        screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        screen.Visible = false;
-        app.AddChild(screen);
+        ScreenPlacement.Place(scene, screen);
     }
 
     /// <summary>The run of the room's latest visit.</summary>

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Armory;
@@ -24,7 +25,7 @@ internal static class ArmorySnapshots
             {
                 ActiveArmory = relay with { RequisitionCards = [cards[0] with { UpgradeLevel = 1 }, .. cards.Skip(1)] }
             },
-            Inventory = armory.Inventory with { Deck = [deck[0] with { Enchantment = enchantment }, .. deck.Skip(1)] }
+            Inventory = armory.Inventory with { Deck = [RoomCards.Enchanted(deck[0], enchantment), .. deck.Skip(1)] }
         };
     }
 

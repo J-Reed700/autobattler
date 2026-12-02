@@ -33,7 +33,8 @@ public sealed partial class VoidMarketGoldenScene : Node
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);
-        var scenario = new MarketScenario(view, stage, new RoomSteps(stage, new RoomPointer(GetViewport())), catalog);
+        var pointer = new PointerSteps(new RoomPointer(GetViewport()));
+        var scenario = new MarketScenario(view, stage, new RoomSteps(stage), pointer, catalog);
         var dump = new NodeTreeDump();
         return new GoldenSceneRunner(recording, scenario.Play(), () => dump.Capture(this));
     }

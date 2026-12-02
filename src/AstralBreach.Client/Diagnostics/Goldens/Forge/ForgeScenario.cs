@@ -26,13 +26,15 @@ internal sealed class ForgeScenario
     private readonly ForgeCampView _view;
     private readonly RoomStage _stage;
     private readonly RoomSteps _steps;
+    private readonly PointerSteps _pointer;
     private readonly IContentCatalog _catalog;
 
-    public ForgeScenario(ForgeCampView view, RoomStage stage, RoomSteps steps, IContentCatalog catalog)
+    public ForgeScenario(ForgeCampView view, RoomStage stage, RoomSteps steps, PointerSteps pointer, IContentCatalog catalog)
     {
         _view = view;
         _stage = stage;
         _steps = steps;
+        _pointer = pointer;
         _catalog = catalog;
     }
 
@@ -40,41 +42,41 @@ internal sealed class ForgeScenario
 
     private IEnumerable<GoldenCue> Rest() => RoomSteps.InOrder(
         () => _steps.Enter("entered the forge, on the rest tab"),
-        () => _steps.ClickAt(Backdrop, "a click on the backdrop beside the panel"),
-        () => _steps.Key(Key.Escape, "Escape, which the forge leaves alone"),
-        () => _steps.Click(Button(UpgradeTab, 0), "the upgrade tab"),
-        () => _steps.Click(Button(EnchantTab, 0), "the enchant tab"),
-        () => _steps.Click(Button(RestTab, 0), "back to the rest tab"),
-        () => _steps.Click(Button(RestTab, 1), "REPAIR HULL: rested and back on the map"));
+        () => _pointer.ClickAt(Backdrop, "a click on the backdrop beside the panel"),
+        () => _pointer.Key(Key.Escape, "Escape, which the forge leaves alone"),
+        () => _pointer.Click(Button(UpgradeTab, 0), "the upgrade tab"),
+        () => _pointer.Click(Button(EnchantTab, 0), "the enchant tab"),
+        () => _pointer.Click(Button(RestTab, 0), "back to the rest tab"),
+        () => _pointer.Click(Button(RestTab, 1), "REPAIR HULL: rested and back on the map"));
 
     private IEnumerable<GoldenCue> Upgrade() => RoomSteps.InOrder(
         () => _steps.Enter("entered again, still on the rest tab"),
-        () => _steps.Click(Button(UpgradeTab, 0), "the upgrade tab"),
-        () => _steps.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC with nothing selected: disabled"),
-        () => _steps.Click(Pick(1), "the second card selected"),
-        () => _steps.Click(Pick(3), "the fourth card selected instead"),
-        () => _steps.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 1, "the schematics a notch down"),
-        () => _steps.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 7, "the schematics a row down"),
-        () => _steps.Click(Pick(5), "the sixth card selected"),
-        () => _steps.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC: upgraded and back on the map"));
+        () => _pointer.Click(Button(UpgradeTab, 0), "the upgrade tab"),
+        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC with nothing selected: disabled"),
+        () => _pointer.Click(Pick(1), "the second card selected"),
+        () => _pointer.Click(Pick(3), "the fourth card selected instead"),
+        () => _pointer.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 1, "the schematics a notch down"),
+        () => _pointer.Wheel(RoomControls.Scroll(_view, 0), MouseButton.WheelDown, 7, "the schematics a row down"),
+        () => _pointer.Click(Pick(5), "the sixth card selected"),
+        () => _pointer.Click(Button(UpgradeTab, 1), "UPGRADE SCHEMATIC: upgraded and back on the map"));
 
     private IEnumerable<GoldenCue> Enchant() => RoomSteps.InOrder(
         () => _steps.Enter("entered a third time, on the upgrade tab"),
-        () => _steps.Click(Button(EnchantTab, 0), "the enchant tab"),
-        () => _steps.Click(Button(ApplyEnchantment, 0), "APPLY ENCHANTMENT with nothing selected: disabled"),
-        () => _steps.Click(Pick(0), "the first unit selected, no enchantment yet"),
-        () => _steps.Click(Pick(EnchantmentPick(1)), "the second enchantment selected: ready"),
-        () => _steps.Wheel(RoomControls.Scroll(_view, 1), MouseButton.WheelDown, 1, "the enchantments a notch down"),
-        () => _steps.Click(Pick(EnchantmentPick(3)), "the fourth enchantment selected instead"),
-        () => _steps.Click(Pick(1), "the second unit selected instead"),
-        () => _steps.Click(Button(ApplyEnchantment, 0), "APPLY ENCHANTMENT: enchanted and back on the map"));
+        () => _pointer.Click(Button(EnchantTab, 0), "the enchant tab"),
+        () => _pointer.Click(Button(ApplyEnchantment, 0), "APPLY ENCHANTMENT with nothing selected: disabled"),
+        () => _pointer.Click(Pick(0), "the first unit selected, no enchantment yet"),
+        () => _pointer.Click(Pick(EnchantmentPick(1)), "the second enchantment selected: ready"),
+        () => _pointer.Wheel(RoomControls.Scroll(_view, 1), MouseButton.WheelDown, 1, "the enchantments a notch down"),
+        () => _pointer.Click(Pick(EnchantmentPick(3)), "the fourth enchantment selected instead"),
+        () => _pointer.Click(Pick(1), "the second unit selected instead"),
+        () => _pointer.Click(Button(ApplyEnchantment, 0), "APPLY ENCHANTMENT: enchanted and back on the map"));
 
     private IEnumerable<GoldenCue> MadeStates() => RoomSteps.InOrder(
         () => _steps.Enter("entered a fourth time, on the enchant tab"),
         () => _steps.Show(ForgeSnapshots.FirstCardEnchanted(_stage.Run.GetSnapshot(), _catalog.GetEnchantment(ShownEnchantment)), "made: the first card enchanted"),
-        () => _steps.Click(Button(UpgradeTab, 0), "the upgrade tab, showing the enchantment"),
+        () => _pointer.Click(Button(UpgradeTab, 0), "the upgrade tab, showing the enchantment"),
         () => _steps.Show(ForgeSnapshots.NothingUpgradable(_stage.Run.GetSnapshot()), "made: every card upgraded as far as it goes"),
-        () => _steps.Click(Button(EnchantTab, 0), "the enchant tab"),
+        () => _pointer.Click(Button(EnchantTab, 0), "the enchant tab"),
         () => _steps.Show(ForgeSnapshots.NoUnitOrBanner(_stage.Run.GetSnapshot()), "made: no unit or banner in the deck"),
         () => RoomSteps.Call(_view.SmokeRest, "the smoke test's rest: rested and back on the map"));
 

@@ -21,7 +21,7 @@ public sealed class ArmoryRelayStateTests
     [Fact]
     public void TheLatestRefreshIsShownWithTheRunItWasGiven()
     {
-        RunInventorySnapshot inventory = Inventory([DeckCard(4, _samples.Banner)]);
+        RunInventorySnapshot inventory = Inventory([_samples.Catalog.DeckCard(4, _samples.Banner)]);
         RunSnapshot left = _samples.Run(inventory, armory: null);
         RunSnapshot arrived = _samples.Run(inventory, new ArmoryRelaySnapshot([], []));
         ArmoryRelayModel shown = ArmoryRelayMapper.Map(inventory, arrived.PhaseState.ActiveArmory, _samples.Catalog);

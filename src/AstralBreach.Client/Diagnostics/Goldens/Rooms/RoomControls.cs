@@ -26,6 +26,19 @@ internal static class RoomControls
             : throw new InvalidOperationException($"Only {buttons.Count} visible buttons read '{label}', not {index + 1}.");
     }
 
+    /// <summary>
+    /// The <paramref name="index"/>th visible button under <paramref name="root"/> whose label starts with
+    /// <paramref name="prefix"/>, for a button whose label ends in a count, such as a tab's "DECK (12)".
+    /// </summary>
+    /// <exception cref="InvalidOperationException">Fewer such buttons show.</exception>
+    public static Button ButtonStarting(Node root, string prefix, int index)
+    {
+        IReadOnlyList<Button> buttons = [.. Visible<Button>(root).Where(button => button.Text.StartsWith(prefix, StringComparison.Ordinal))];
+        return index < buttons.Count
+            ? buttons[index]
+            : throw new InvalidOperationException($"Only {buttons.Count} visible buttons start with '{prefix}', not {index + 1}.");
+    }
+
     /// <summary>The <paramref name="index"/>th visible scroll area under <paramref name="root"/>, in tree order.</summary>
     /// <exception cref="InvalidOperationException">Fewer scroll areas show.</exception>
     public static ScrollContainer Scroll(Node root, int index)

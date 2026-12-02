@@ -98,7 +98,7 @@ internal static class RunStepFormatter
         {
             hash.Add(string.Create(
                 CultureInfo.InvariantCulture,
-                $"{card.RunCardId}:{card.Definition.Id}:{card.UpgradeLevel}:{card.Enchantment?.Id}:{Join(card.EquippedItemIds)}"));
+                $"{card.RunCardId}:{card.Definition.Id}:{card.Loadout.UpgradeLevel}:{card.Loadout.Enchantment?.Id}:{Join(card.Loadout.Gear.EquippedItemIds)}"));
         }
 
         return hash.Value;

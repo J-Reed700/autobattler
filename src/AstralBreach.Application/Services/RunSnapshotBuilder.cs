@@ -48,13 +48,17 @@ internal static class RunSnapshotBuilder
         return new RunCardSnapshot(
             RunCardId: entry.RunCardId,
             Definition: cardDef,
+            IsHero: cardDef.IsHero(catalog.Units),
             Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
             Forge: new RunCardForgeSnapshot(
                 Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
                 CanTakeEnchantment: RunCardKinds.CanTakeEnchantment(cardDef)),
-            UpgradeLevel: entry.UpgradeLevel,
-            Enchantment: enchantment,
-            EquippedItemIds: [.. entry.EquippedItemIds]);
+            Loadout: new RunCardLoadoutSnapshot(
+                UpgradeLevel: entry.UpgradeLevel,
+                Enchantment: enchantment,
+                Gear: new RunCardGearSnapshot(
+                    CanCarryItems: RunCardKinds.CanCarryItems(cardDef),
+                    EquippedItemIds: [.. entry.EquippedItemIds])));
     }
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(

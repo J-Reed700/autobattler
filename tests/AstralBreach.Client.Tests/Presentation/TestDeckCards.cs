@@ -26,9 +26,11 @@ internal static class TestDeckCards
         id,
         new CardDefinition(new CardDefId($"card_test_{id}"), "Test Card", "A test card.", FactionTags.Neutral, new CardCost(cost.EffectiveCost, IsXCost: cost.IsXCost),
             new CardPlay(CardType.Order, CardTargetRule.None)),
+        IsHero: false,
         cost,
         new RunCardForgeSnapshot(upgraded is null ? null : new CardUpgradeSnapshot(UpgradedLevel, upgraded), CanTakeEnchantment: false),
-        UpgradeLevel: upgraded is null ? UpgradedLevel : 0,
-        Enchantment: null,
-        EquippedItemIds: []);
+        new RunCardLoadoutSnapshot(
+            UpgradeLevel: upgraded is null ? UpgradedLevel : 0,
+            Enchantment: null,
+            new RunCardGearSnapshot(CanCarryItems: false, EquippedItemIds: [])));
 }

@@ -123,7 +123,7 @@ internal sealed class ShopVisit(ExplorationContext context)
             return;
         }
 
-        RunCardSnapshot removed = (preferEquipped ? deck.FirstOrDefault(static c => c.EquippedItemIds.Count > 0) : null)
+        RunCardSnapshot removed = (preferEquipped ? deck.FirstOrDefault(static c => c.Loadout.Gear.EquippedItemIds.Count > 0) : null)
             ?? deck.FirstOrDefault(static c => c.Definition.Rarity == CardRarity.Starter)
             ?? deck[^1];
         context.Recorder.Do($"remove card {removed.RunCardId} for {shop.CardRemoval.Price.Amount}", s => s.RemoveShopCard(removed.RunCardId));

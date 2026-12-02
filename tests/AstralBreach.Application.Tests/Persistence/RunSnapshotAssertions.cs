@@ -64,8 +64,9 @@ internal static class RunSnapshotAssertions
         {
             RunCardSnapshot expectedCard = expected.Inventory.Deck[i];
             RunCardSnapshot actualCard = actual.Inventory.Deck[i];
-            Assert.Equal(expectedCard, actualCard with { EquippedItemIds = expectedCard.EquippedItemIds });
-            Assert.Equal(expectedCard.EquippedItemIds, actualCard.EquippedItemIds);
+            RunCardGearSnapshot actualGear = actualCard.Loadout.Gear with { EquippedItemIds = expectedCard.Loadout.Gear.EquippedItemIds };
+            Assert.Equal(expectedCard, actualCard with { Loadout = actualCard.Loadout with { Gear = actualGear } });
+            Assert.Equal(expectedCard.Loadout.Gear.EquippedItemIds, actualCard.Loadout.Gear.EquippedItemIds);
         }
 
         Assert.Equal(expected.Inventory.Relics, actual.Inventory.Relics);
