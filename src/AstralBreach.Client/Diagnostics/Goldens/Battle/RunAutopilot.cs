@@ -3,7 +3,6 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Board;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
@@ -11,7 +10,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// <summary>
 /// Settles the rooms the campaign golden does not show, through the Application API that GameApp's screens call, as
 /// the probe that planned the route settled them. A battle is played by the greedy hand with no screen bound, its
-/// spoils taken as the item, then the X-cost card, else a heroic unit, else the first card offered; a market is left,
+/// spoils taken as the item, then the X-cost card, else a hero card, else the first card offered; a market is left,
 /// a camp rested at, a vault's cache claimed. A battle plays one command phase, or a few dozen ticks, a frame, inside
 /// the golden's allocation budget for a frame.
 /// </summary>
@@ -171,10 +170,8 @@ internal sealed class RunAutopilot
 
     private OfferedCardSnapshot DraftPick(BattleRewardSnapshot reward) =>
         reward.CardChoices.FirstOrDefault(choice => choice.Cost.IsXCost)
-        ?? reward.CardChoices.FirstOrDefault(choice => IsHeroicUnit(_stage.Catalog.GetCard(choice.CardDefId)))
+        ?? reward.CardChoices.FirstOrDefault(choice => choice.IsHero)
         ?? reward.CardChoices[0];
-
-    private static bool IsHeroicUnit(CardDefinition card) => card.Rarity == CardRarity.Heroic && card.Play.CardType == CardType.Unit;
 
     private static void Must(CommandResult result, string what)
     {

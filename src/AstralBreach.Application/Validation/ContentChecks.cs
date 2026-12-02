@@ -44,6 +44,10 @@ internal sealed class ContentChecks
     // reference System.Runtime.InteropServices (PureLayerAssemblyTests).
     public ContentValidationReport ToReport() => new(_loadProblems.Concat(_problems).ToList());
 
+    /// <summary>The location of <paramref name="section"/>, naming the file it came from.</summary>
+    /// <exception cref="KeyNotFoundException">The loaded content does not say where the section came from.</exception>
+    public string Section(string section) => ContentLocation.Of(_sources[section], section);
+
     /// <summary>The location of definition <paramref name="id"/> in <paramref name="section"/>, naming the file it came from.</summary>
     /// <exception cref="KeyNotFoundException">The loaded content does not say where the section came from.</exception>
     public string Owner(string section, string id) => ContentLocation.Of(_sources[section], section, id);

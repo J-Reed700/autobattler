@@ -18,6 +18,9 @@ namespace AstralBreach.Application.Validation;
 /// </summary>
 public sealed class ContentValidator
 {
+    // A run starts with a commander, so a catalog with none can never start a run.
+    private const int LeastCommanders = 1;
+
     // An event is left by picking one of its choices, so one with none could never be left.
     private const int LeastEventChoices = 1;
 
@@ -206,6 +209,7 @@ public sealed class ContentValidator
 
     private static void CheckCommanders(IContentCatalog catalog, ContentChecks checks)
     {
+        checks.AtLeast(checks.Section(nameof(catalog.Commanders)), catalog.Commanders.Count, LeastCommanders);
         foreach (CommanderDefinition commander in Ordered(catalog.Commanders.Values, c => c.Id.Value))
         {
             string at = checks.Owner(nameof(catalog.Commanders), commander.Id.Value);

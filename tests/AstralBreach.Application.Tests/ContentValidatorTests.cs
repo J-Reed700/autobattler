@@ -104,6 +104,38 @@ public sealed class ContentValidatorTests
         Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
     }
 
+    [Fact]
+    public void ACatalogWithNoCommandersIsReportedAndNeverHandedOut()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        catalog.RetainCommanders(_ => false);
+        var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
+        ContentValidator validator = ContentValidator.CreateDefault();
+        var expected = new ContentProblem(ContentProblemKind.TooFewEntries, "commanders.json: Commanders", "0, under the minimum of 1");
+
+        ContentValidationReport report = validator.Validate(content);
+        ContentValidationException error = Assert.Throws<ContentValidationException>(() => validator.ValidCatalog(content));
+
+        Assert.Equal([expected], report.Problems);
+        Assert.Equal([expected], error.Problems);
+    }
+
+    [Fact]
+    public void ACatalogWithOneCommanderPasses()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        CommanderDefId first = catalog.Commanders.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
+        catalog.RetainCommanders(commander => commander.Id == first);
+        var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
+        ContentValidator validator = ContentValidator.CreateDefault();
+
+        ContentValidationReport report = validator.Validate(content);
+        SyntheticContentCatalog valid = validator.ValidCatalog(content);
+
+        Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
+        Assert.Same(catalog, valid);
+    }
+
     /// <summary>
     /// A load problem hides no check: what the checks find at the place the loader reported, or under it, is
     /// reported after it. Only a check at a field the loader found missing, blank or unreadable stays quiet, since it
