@@ -103,8 +103,8 @@ public sealed class RunRestoreRulesTests
         Assert.Equal(RunResources.MinimumMaxHp, RestoreFixture.StartedFrail().MaxHp);
         Assert.Equal(BreachDepthModifiers.MaxBreachDepth, RestoreFixture.StartedAt(BreachDepthModifiers.MaxBreachDepth).BreachDepth);
         Assert.Equal(MapNodeType.Elite, RestoreFixture.Map.GetNode(RestoreFixture.InBattleOnElite().CurrentNodeId!.Value).NodeType);
-        Assert.True(RestoreFixture.AtApexReward().PendingReward is { RelicClaimed: true, ItemClaimed: true, AllowBothMajorSpoils: true });
-        Assert.True(RestoreFixture.AtEliteReward().PendingReward is { RelicReward: not null, ItemReward: not null, AllowBothMajorSpoils: false });
+        Assert.True(RestoreFixture.AtApexReward().PendingReward?.MajorSpoils is { RelicClaimed: true, ItemClaimed: true, AllowBoth: true });
+        Assert.True(RestoreFixture.AtEliteReward().PendingReward?.MajorSpoils is { Relic: not null, Item: not null, AllowBoth: false });
         Assert.Equal(1, RestoreFixture.AtShopRerolled().ActiveShop!.RerollCount);
         Assert.Contains(RestoreFixture.AtShop().ActiveShop!.Cards, static offer => offer.IsExotic);
         RunMemento geared = RestoreFixture.OnTheBoss();

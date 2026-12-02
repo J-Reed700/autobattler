@@ -26,17 +26,18 @@ internal static class RunRewardRules
     /// </summary>
     private static void CheckDrops(BattleRewardState reward, MapNode battleNode)
     {
+        CardDraft cards = reward.CardDraft;
         UnreachableStateException.ThrowUnless(
-            reward.CardUpgradeLevels.Count == reward.CardChoices.Count,
-            $"Saved reward has {reward.CardUpgradeLevels.Count} upgrade levels for {reward.CardChoices.Count} card choices.");
+            cards.UpgradeLevels.Count == cards.Choices.Count,
+            $"Saved reward has {cards.UpgradeLevels.Count} upgrade levels for {cards.Choices.Count} card choices.");
         UnreachableStateException.ThrowUnless(
             reward.SalvageReward >= 0,
             $"Saved reward pays {reward.SalvageReward} Salvage; a reward never takes Salvage away.");
         UnreachableStateException.ThrowUnless(
-            !reward.AllowBothMajorSpoils || battleNode.IsApex,
+            !reward.MajorSpoils.AllowBoth || battleNode.IsApex,
             $"Saved reward allows both major spoils after a battle on node {battleNode.Id}, which is not an apex.");
         UnreachableStateException.ThrowUnless(
-            reward.AllowBothMajorSpoils || !battleNode.IsApex,
+            reward.MajorSpoils.AllowBoth || !battleNode.IsApex,
             $"Saved reward refuses both major spoils after a battle on apex node {battleNode.Id}.");
     }
 
@@ -45,12 +46,12 @@ internal static class RunRewardRules
     /// </summary>
     private static void CheckClaims(BattleRewardState reward)
     {
-        RequireDropped(reward.CardClaimed, reward.CardChoices.Count > 0, "card");
-        RequireDropped(reward.RelicClaimed, reward.RelicReward.HasValue, "relic");
-        RequireDropped(reward.ItemClaimed, reward.ItemReward.HasValue, "item");
-        RequireDropped(reward.CosmeticClaimed, reward.CosmeticReward.HasValue, "cosmetic");
+        MajorSpoils spoils = reward.MajorSpoils;
+        RequireDropped(reward.CardDraft.Claimed, reward.CardDraft.Choices.Count > 0, "card");
+        RequireDropped(spoils.RelicClaimed, spoils.Relic.HasValue, "relic");
+        RequireDropped(spoils.ItemClaimed, spoils.Item.HasValue, "item");
         UnreachableStateException.ThrowUnless(
-            !(reward.RelicClaimed && reward.ItemClaimed) || reward.AllowBothMajorSpoils,
+            spoils.ClaimsKeepRelicOrItem,
             "Saved reward has both its relic and its item claimed, but only one of them was allowed.");
     }
 

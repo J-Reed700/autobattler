@@ -25,6 +25,7 @@ public sealed partial class BattleScreen : Control
     private BattleSession? _session;
     private HeroCosmeticsSnapshot _cosmetics = HeroCosmeticsSnapshot.Empty;
     private SfxManager? _sfx;
+    private Func<RunOperationResult> _completeBattle = null!;
     private bool _uiBuilt;
 
     // Interactive state
@@ -100,7 +101,6 @@ public sealed partial class BattleScreen : Control
     public event Action? ReturnToMapRequested;
     public event Action? RunEndedRequested;
     public event Action? SaveAndMenuRequested;
-    public event Action<CosmeticDefId>? CosmeticUnlockedInBattle;
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
     public string? LastKillingBlowSummary => _combatLogPanel.KillingBlowSummary;
@@ -111,13 +111,21 @@ public sealed partial class BattleScreen : Control
         EnsureUiBuilt();
     }
 
-    public void BindRunBattle(RunSession runSession, IContentCatalog catalog, SfxManager? sfx, HeroCosmeticsSnapshot cosmetics)
+    /// <summary>Shows the run's battle, or the reward it left; <paramref name="completeBattle"/> settles the battle once it ends.</summary>
+    public void BindRunBattle(
+        RunSession runSession,
+        IContentCatalog catalog,
+        SfxManager? sfx,
+        HeroCosmeticsSnapshot cosmetics,
+        Func<RunOperationResult> completeBattle)
     {
+        ArgumentNullException.ThrowIfNull(completeBattle);
         EnsureUiBuilt();
         _runSession = runSession;
         _catalog = catalog;
         _sfx = sfx;
         _cosmetics = cosmetics;
+        _completeBattle = completeBattle;
         _session = runSession.ActiveBattle;
         RunSnapshot runSnap = runSession.GetSnapshot();
         _inspectorPanel.BindCatalog(catalog);
@@ -140,56 +148,52 @@ public sealed partial class BattleScreen : Control
         ApplyCommanderTheme(runSnap.Commander.Definition.FactionTag);
         SyncMuteButtonVisuals();
         _barkOverlay.ResetForBattle();
-
         _boardView.SetActTheme(runSnap.Progress.ActNumber);
         UpdateRunReadouts(runSnap);
 
         if (_session is not null)
         {
-            _ = _session.DrainVisualEvents();
-            BattleSnapshot initialSnap = _session.GetSnapshot();
-            _combatLogPanel.ResetForBattle(catalog, initialSnap);
-
-            UnitSnapshot? bossUnit = initialSnap.Battlefield.Units.FirstOrDefault(
-                u => u.Faction == Faction.Enemy && u.Profile.UnitClass == UnitClass.Boss);
-            bool isBossFight = initialSnap.Encounter.IsBossEncounter || bossUnit is not null;
-
-            if (isBossFight)
-            {
-                _sfx?.PlayWaveHorn();
-            }
-
-            ShowToast($"Entered {initialSnap.Encounter.Name}.");
-            RefreshAll(resetActors: true);
-
-            CommanderDefinition commander = runSnap.Commander.Definition;
-            if (isBossFight)
-            {
-                ShowMomentCallout("BOSS CONTACT", AstralPalette.EnemyAccent);
-                _boardView.TriggerBossArrivalImpact();
-                _barkOverlay.TryTriggerCommanderBark(
-                    commander.UnitDefId,
-                    commander.FactionTag,
-                    CommanderBarkOverlay.BarkTrigger.BossStart,
-                    force: true);
-
-                if (bossUnit is not null)
-                {
-                    _barkOverlay.ShowBossEntranceTaunt(bossUnit.Profile.DefId, bossUnit.Profile.Name, delaySeconds: 0.45f);
-                }
-            }
-            else
-            {
-                _barkOverlay.TryTriggerCommanderBark(
-                    commander.UnitDefId,
-                    commander.FactionTag,
-                    CommanderBarkOverlay.BarkTrigger.BattleStart,
-                    force: true);
-            }
+            OpenBattle(_session, runSnap.Commander.Definition, catalog);
         }
         else if (runSnap.Phase == RunPhase.BattleReward)
         {
             ShowRunRewardModal();
+        }
+    }
+
+    /// <summary>Opens the bound battle: its log and board, and the horn, callout and barks that announce it.</summary>
+    private void OpenBattle(BattleSession battle, CommanderDefinition commander, IContentCatalog catalog)
+    {
+        _ = battle.DrainVisualEvents();
+        BattleSnapshot initialSnap = battle.GetSnapshot();
+        _combatLogPanel.ResetForBattle(catalog, initialSnap);
+
+        UnitSnapshot? bossUnit = initialSnap.Battlefield.Units.FirstOrDefault(
+            u => u.Faction == Faction.Enemy && u.Profile.UnitClass == UnitClass.Boss);
+        bool isBossFight = initialSnap.Encounter.IsBossEncounter || bossUnit is not null;
+
+        if (isBossFight)
+        {
+            _sfx?.PlayWaveHorn();
+        }
+
+        ShowToast($"Entered {initialSnap.Encounter.Name}.");
+        RefreshAll(resetActors: true);
+
+        if (isBossFight)
+        {
+            ShowMomentCallout("BOSS CONTACT", AstralPalette.EnemyAccent);
+            _boardView.TriggerBossArrivalImpact();
+        }
+
+        _barkOverlay.TryTriggerCommanderBark(
+            commander.UnitDefId,
+            commander.FactionTag,
+            isBossFight ? CommanderBarkOverlay.BarkTrigger.BossStart : CommanderBarkOverlay.BarkTrigger.BattleStart,
+            force: true);
+        if (bossUnit is not null)
+        {
+            _barkOverlay.ShowBossEntranceTaunt(bossUnit.Profile.DefId, bossUnit.Profile.Name, delaySeconds: 0.45f);
         }
     }
 
@@ -213,7 +217,7 @@ public sealed partial class BattleScreen : Control
             if (!_battleCompletionHandled)
             {
                 _battleCompletionHandled = true;
-                HandleBattleEnded(snap);
+                HandleBattleEnded(snap, _runSession);
             }
 
             return;
@@ -874,12 +878,7 @@ public sealed partial class BattleScreen : Control
 
         _modeButton.Text = snap.Flow.Mode == BattleModeKind.TacticalClash ? "MODE: TACTICAL" : "MODE: BLITZ";
 
-        _energyCoreWidget.UpdateEnergy(
-            snap.Resources.ShownEnergy,
-            snap.Resources.MaxEnergy,
-            snap.Flow.Mode == BattleModeKind.RealtimeBlitz,
-            snap.Resources.BankedEnergy,
-            snap.Resources.PreserveUnspentEnergy);
+        _energyCoreWidget.UpdateEnergy(snap.Resources, snap.Flow.Mode == BattleModeKind.RealtimeBlitz);
         _energyCoreWidget.UpdatePiles(
             snap.Deck.DrawPileCount,
             snap.Deck.DiscardPileCount,
@@ -1701,7 +1700,7 @@ public sealed partial class BattleScreen : Control
             ? BattleModeKind.RealtimeBlitz
             : BattleModeKind.TacticalClash;
         _runSession.SetMode(nextMode);
-        BindRunBattle(_runSession, _catalog, _sfx, _cosmetics);
+        BindRunBattle(_runSession, _catalog, _sfx, _cosmetics, _completeBattle);
     }
 
     private void OnToggleMute()
@@ -1754,27 +1753,17 @@ public sealed partial class BattleScreen : Control
         }
     }
 
-    /// <summary>The cosmetic the battle just dropped: the battle's spoils, the boss's act-transition drop, or the victory award.</summary>
-    private static CosmeticDefId? DroppedCosmetic(RunPhaseStateSnapshot phaseState) =>
-        phaseState.PendingReward?.Cosmetic?.Id ?? phaseState.PendingActTransition?.CosmeticReward ?? phaseState.VictoryCosmeticReward;
-
-    private void HandleBattleEnded(BattleSnapshot snap)
+    /// <summary>Completes the ended battle, then plays its end and shows what follows; a refused completion stops here.</summary>
+    private void HandleBattleEnded(BattleSnapshot snap, RunSession run)
     {
-        if (_runSession is null)
+        if (_completeBattle() is { Succeeded: false } refused)
         {
+            GD.PushError($"The run refused to complete its ended battle ({refused.Error}), so the battle screen stays on it.");
             return;
         }
 
-        _runSession.CompleteActiveBattle(_cosmetics.UnlockedIds);
         _session = null;
-
-        RunSnapshot afterBattle = _runSession.GetSnapshot();
-        CosmeticDefId? droppedCosmetic = DroppedCosmetic(afterBattle.PhaseState);
-        if (droppedCosmetic.HasValue)
-        {
-            CosmeticUnlockedInBattle?.Invoke(droppedCosmetic.Value);
-        }
-
+        RunSnapshot afterBattle = run.GetSnapshot();
         RunPhase phase = afterBattle.Phase;
         if (snap.Flow.Outcome == BattleOutcome.Victory)
         {
@@ -1945,8 +1934,8 @@ public sealed partial class BattleScreen : Control
             _modalContent.AddChild(gearCard);
         }
 
-        if (reward.Cosmetic is { } cosmeticReward &&
-            _catalog.Cosmetics.TryGetValue(cosmeticReward.Id, out HeroCosmeticDefinition? cosmeticDef))
+        if (reward.Cosmetic is { } cosmeticId &&
+            _catalog.Cosmetics.TryGetValue(cosmeticId, out HeroCosmeticDefinition? cosmeticDef))
         {
             IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> cmdEquipped = _cosmetics.EquippedFor(runSnap.Commander.Definition.Id);
             bool isEquipped = cmdEquipped.TryGetValue(cosmeticDef.Slot, out CosmeticDefId eqId) && eqId == cosmeticDef.Id;
@@ -1960,11 +1949,6 @@ public sealed partial class BattleScreen : Control
                     _sfx?.PlayPromote();
                     CosmeticDefId? nextVal = isEquipped ? null : cosmeticDef.Id;
                     EquipCosmeticRequested?.Invoke(runSnap.Commander.Definition.Id, cosmeticDef.Slot, nextVal);
-                    if (!cosmeticReward.Claimed)
-                    {
-                        _runSession.ClaimRewardCosmetic();
-                    }
-
                     ShowRunRewardModal();
                 });
             _modalContent.AddChild(cosCard);

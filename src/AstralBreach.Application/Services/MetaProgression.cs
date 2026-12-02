@@ -26,7 +26,7 @@ public sealed class MetaProgression
 
     /// <summary>
     /// Loads the player's saved progress, checked against <paramref name="catalog"/>. When the save exists but can't be
-    /// used the player starts afresh, and their first change replaces it.
+    /// used, the repository sets it aside, where the player's first change can't replace it, and the player starts afresh.
     /// </summary>
     public static MetaProgressionLoad Load(IMetaRepository repository, IContentCatalog catalog)
     {
@@ -39,8 +39,27 @@ public sealed class MetaProgression
 
     public MetaSnapshot GetSnapshot() => _snapshot;
 
-    /// <summary>Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing.</summary>
-    public void UnlockCosmetic(CosmeticDefId cosmeticId) => Apply(_profile.UnlockCosmetic(cosmeticId));
+    /// <summary>
+    /// Adds the cosmetic the run's last won fight dropped to the player's collection: the one place the game unlocks a
+    /// cosmetic. Completing the battle collects it (<see cref="BattleCompleter"/>), and so does continuing the saved run
+    /// (<see cref="SavedRunResumer"/>), because the run is saved before the profile; the final victory leaves no saved
+    /// run, so only its completion collects its drop. A drop the player owns already, or a run showing none, changes and
+    /// saves nothing.
+    /// </summary>
+    internal void CollectDrop(RunSession run)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        if (run.CosmeticDrop is { } drop)
+        {
+            UnlockCosmetic(drop);
+        }
+    }
+
+    /// <summary>
+    /// Adds the cosmetic to the player's collection; a cosmetic they own already changes nothing. The game unlocks
+    /// cosmetics only through <see cref="CollectDrop"/>.
+    /// </summary>
+    internal void UnlockCosmetic(CosmeticDefId cosmeticId) => Apply(_profile.UnlockCosmetic(cosmeticId));
 
     /// <summary>
     /// Dresses the commander in the cosmetic, in the slot the catalog says it is made for. Putting on what the commander
@@ -56,8 +75,9 @@ public sealed class MetaProgression
         Apply(_profile.ClearCosmetic(commanderId, slot));
 
     /// <summary>
-    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history and records, and
-    /// unlocks the cosmetic its victory awards. Recording the same run again changes nothing.
+    /// Adds the session's run, finished at <paramref name="completedAtUtc"/>, to the player's history and records.
+    /// Recording the same run again changes nothing. The cosmetic a victory awards is already the player's: like every
+    /// fight's drop, it was collected when its battle completed (<see cref="CollectDrop"/>).
     /// </summary>
     /// <exception cref="ArgumentException">The run has not ended in victory or defeat.</exception>
     public void RecordFinishedRun(RunSession session, DateTimeOffset completedAtUtc)
@@ -69,8 +89,7 @@ public sealed class MetaProgression
             throw new ArgumentException($"Only a finished run can be recorded, but this one is in {run.Phase}.", nameof(session));
         }
 
-        MetaProfile withTrophy = run.PhaseState.VictoryCosmeticReward is { } trophy ? _profile.UnlockCosmetic(trophy) : _profile;
-        Apply(withTrophy.RecordRun(ToHistoryEntry(run, completedAtUtc)));
+        Apply(_profile.RecordRun(ToHistoryEntry(run, completedAtUtc)));
     }
 
     private static RunHistoryEntry ToHistoryEntry(RunSnapshot run, DateTimeOffset completedAtUtc) => new(

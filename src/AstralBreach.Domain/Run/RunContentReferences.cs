@@ -99,9 +99,9 @@ internal static class RunContentReferences
             return;
         }
 
-        check.RequireAll(content.Cards, reward.CardChoices, "reward card choice");
-        check.Require(content.Relics, reward.RelicReward, "reward relic");
-        check.Require(content.Items, reward.ItemReward, "reward item");
+        check.RequireAll(content.Cards, reward.CardDraft.Choices, "reward card choice");
+        check.Require(content.Relics, reward.MajorSpoils.Relic, "reward relic");
+        check.Require(content.Items, reward.MajorSpoils.Item, "reward item");
         check.Require(content.Cosmetics, reward.CosmeticReward, "reward cosmetic");
     }
 

@@ -162,7 +162,7 @@ public sealed class PolicyTests
         Assert.True(retreatHex.DistanceTo(meleeEnemyPos) > 1);
 
         // When dash is on cooldown and target is in range (3), Skirmisher holds position.
-        skirmisher.Unit.SkirmishDashCooldownTicks = 20;
+        skirmisher.Unit.StartDashCooldown(20);
         MovementDecision holdOnCooldown = board.Decide(skirmisher, meleeEnemy, allies: []);
 
         Assert.Equal(MovementActionType.Stay, holdOnCooldown.Action);

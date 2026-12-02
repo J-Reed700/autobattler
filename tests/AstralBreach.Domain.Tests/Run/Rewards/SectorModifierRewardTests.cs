@@ -34,7 +34,7 @@ public sealed class SectorModifierRewardTests
     {
         // Apex Elite: allows claiming BOTH Relic and Gear.
         Assert.NotNull(_run.PendingReward);
-        Assert.True(_run.PendingReward!.AllowBothMajorSpoils);
+        Assert.True(_run.PendingReward!.MajorSpoils.AllowBoth);
         Assert.Equal(RunOperationError.None, _run.ClaimRewardRelic());
         Assert.Equal(RunOperationError.None, _run.ClaimRewardItem());
         Assert.Equal(RunOperationError.None, _run.FinishRewardAndReturnToMap());
@@ -54,8 +54,8 @@ public sealed class SectorModifierRewardTests
         // Flux Surge: guarantees all reward cards drop pre-upgraded (+1).
         WinTheSurgeSkirmishAfterTheApexElite();
 
-        Assert.NotNull(_run.PendingReward?.CardUpgradeLevels);
-        Assert.All(_run.PendingReward!.CardUpgradeLevels!, static lvl => Assert.Equal(1, lvl));
+        Assert.NotNull(_run.PendingReward?.CardDraft.UpgradeLevels);
+        Assert.All(_run.PendingReward!.CardDraft.UpgradeLevels!, static lvl => Assert.Equal(1, lvl));
     }
 
     [Fact]
@@ -63,7 +63,7 @@ public sealed class SectorModifierRewardTests
     {
         WinTheSurgeSkirmishAfterTheApexElite();
 
-        CardDefId picked = _run.PendingReward!.CardChoices[0];
+        CardDefId picked = _run.PendingReward!.CardDraft.Choices[0];
         Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(picked));
         Assert.Equal(1, _run.Deck[^1].UpgradeLevel);
     }

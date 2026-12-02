@@ -16,8 +16,8 @@ internal static class GeneratedSaveSet
     private const string MetaFileName = "meta.json";
 
     /// <summary>
-    /// A campaign victory, an early defeat in the other mode, a run on a raised Breach Depth, and a run that seeks
-    /// out apex elites. Seeds and rotation offsets are the golden master's for the same commanders.
+    /// A run that reaches act 3 before its defeat, an early defeat in the other mode, a run on a raised Breach Depth,
+    /// and a run that seeks out apex elites. Seeds and rotation offsets are the golden master's for the same commanders.
     /// </summary>
     public static readonly ImmutableArray<RecordedRun> Runs =
     [

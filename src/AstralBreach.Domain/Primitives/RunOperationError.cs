@@ -29,8 +29,6 @@ public enum RunOperationError
     RelicAlreadyClaimed,
     ItemRewardUnavailable,
     ItemAlreadyClaimed,
-    CosmeticRewardUnavailable,
-    CosmeticAlreadyClaimed,
 
     /// <summary>The encounter allows only one of its major spoils (relic or gear), and the other was taken.</summary>
     MajorSpoilAlreadyChosen,

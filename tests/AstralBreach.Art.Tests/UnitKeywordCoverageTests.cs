@@ -1,3 +1,4 @@
+using System.Collections.Frozen;
 using AstralBreach.Art.Units.Profile;
 
 namespace AstralBreach.Art.Tests;
@@ -6,14 +7,14 @@ namespace AstralBreach.Art.Tests;
 public sealed class UnitKeywordCoverageTests
 {
     /// <summary>Units that are deliberately factionless. Anything else without a faction keyword is a typo.</summary>
-    private static readonly HashSet<string> FactionlessUnits =
-    [
+    private static readonly FrozenSet<string> FactionlessUnits = new[]
+    {
         "breach_trooper",
         "plasma_marksman",
         "neutral_command_turret",
         "neutral_tactician_standard",
         "enemy_swarm_mite",
-    ];
+    }.ToFrozenSet(StringComparer.Ordinal);
 
     public static TheoryData<string> UnitIds() => UnitPortraitTests.UnitIds();
 

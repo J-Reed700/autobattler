@@ -8,40 +8,38 @@ Complexity | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | AnomalyShr
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ProcessCombatJuiceAndSfx(2) | 62
 Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 33
-Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 46
+Complexity | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 45
 Complexity | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.RecalculateTargets(0) | 33
 Complexity | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | CardWidget.RefreshVisuals(0) | 48
 Complexity | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | CombatLogPanel.FormatEvent(4) | 31
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.BuildDeckCardTile(3) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | DeckViewerOverlay.PopulateWardrobeTab(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 35
-Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | RunEndScreen.ApplySummary(2) | 20
 Complexity | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | TitleScreen.RefreshWardrobeModal(0) | 18
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.AddAscensionSection(2) | 16
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowCard(1) | 25
 Complexity | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | UnitInspectorPanel.ShowUnit(2) | 42
 Complexity | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.ApplySnapshot(2) | 20
-FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1105
+FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1104
 FileLength | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | (file) | 875
 FileLength | src/AstralBreach.Client/Scenes/UI/ActMapScreen.cs | (file) | 956
 FileLength | src/AstralBreach.Client/Scenes/UI/ActTransitionScreen.cs | (file) | 513
 FileLength | src/AstralBreach.Client/Scenes/UI/AnomalyShrineView.cs | (file) | 406
 FileLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | (file) | 683
-FileLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | (file) | 2484
+FileLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | (file) | 2468
 FileLength | src/AstralBreach.Client/Scenes/UI/CardWidget.cs | (file) | 593
 FileLength | src/AstralBreach.Client/Scenes/UI/CombatLogPanel.cs | (file) | 507
 FileLength | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | (file) | 757
 FileLength | src/AstralBreach.Client/Scenes/UI/DeckViewerOverlay.cs | (file) | 1632
 FileLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | (file) | 870
-FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 543
+FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 539
 FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 794
 FileLength | src/AstralBreach.Client/Scenes/UI/ReliquaryVaultView.cs | (file) | 456
 FileLength | src/AstralBreach.Client/Scenes/UI/RunEndScreen.cs | (file) | 723
 FileLength | src/AstralBreach.Client/Scenes/UI/TitleScreen.cs | (file) | 1499
 FileLength | src/AstralBreach.Client/Scenes/UI/UnitInspectorPanel.cs | (file) | 1157
 FileLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | (file) | 742
-FolderNamespace | tools/AstralBreach.Art.Sheet/Program.cs | (namespace)
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 101
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildGlobalTheme(0) | 100
@@ -66,17 +64,15 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | ArmoryRela
 MethodLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | ArmoryRelayView.BuildRequisitionCardTile(2) | 61
 MethodLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | ArmoryRelayView.BuildUiIfNeeded(0) | 148
 MethodLength | src/AstralBreach.Client/Scenes/UI/ArmoryRelayView.cs | ArmoryRelayView.CreateCardShell(4) | 44
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BindRunBattle(4) | 78
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildMomentCalloutOverlay(0) | 56
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 57
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.EnsureUiBuilt(0) | 476
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.HandleBattleEnded(1) | 47
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnCardClicked(1) | 55
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.OnHexClicked(1) | 59
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ProcessCombatJuiceAndSfx(2) | 253
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RebuildTraitTracker(1) | 97
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 146
-MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 345
+MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.RefreshAll(1) | 141
+MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.ShowRunRewardModal(0) | 340
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.UpdateMomentCallout(1) | 48
 MethodLength | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.UpdateTacticalResourcePills(1) | 43
 MethodLength | src/AstralBreach.Client/Scenes/UI/CardHandView.cs | CardHandView.RecalculateTargets(0) | 105
@@ -108,8 +104,8 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | ForgeCampVie
 MethodLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | ForgeCampView.BuildUpgradeCardTile(2) | 95
 MethodLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | ForgeCampView.BuildUpgradeTab(1) | 60
 MethodLength | src/AstralBreach.Client/Scenes/UI/ForgeCampView.cs | ForgeCampView.RefreshEnchantSelectionVisuals(0) | 57
-MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 232
-MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 75
+MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 231
+MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 67
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCard(2) | 137
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCardHeader(2) | 64
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildUiIfNeeded(0) | 108
@@ -143,9 +139,6 @@ MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketV
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildItemOfferTile(3) | 46
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildRelicOfferTile(3) | 46
 MethodLength | src/AstralBreach.Client/Scenes/UI/VoidMarketView.cs | VoidMarketView.BuildUiIfNeeded(0) | 215
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.AllCrossReferencesAcrossCardsUnitsRelicsAndEncountersResolveCleanly(0) | 74
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.LoadFromDirectoryLoadsExpectedEntityCounts(0) | 45
-MethodLength | tests/AstralBreach.Application.Tests/ContentCatalogTests.cs | ContentCatalogTests.VexiaChronoReaperCatalogEntriesLoadCleanly(0) | 47
 ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
 ParameterCount | src/AstralBreach.Client/Presentation/KeywordGlossary.cs | KeywordGlossary.Entry(8) | 8
 ParameterCount | src/AstralBreach.Client/Scenes/UI/BattleScreen.cs | BattleScreen.BuildSpoilChoiceCard(10) | 10
@@ -164,7 +157,6 @@ ParameterCount | src/AstralBreach.Domain/Content/UnitStats.cs | UnitStats.ctor(p
 ParameterCount | src/AstralBreach.Domain/Events/DamageDealtEvent.cs | DamageDealtEvent.ctor(primary) | 9
 ParameterCount | src/AstralBreach.Domain/Meta/RunHistoryEntry.cs | RunHistoryEntry.ctor(primary) | 11
 ParameterCount | src/AstralBreach.Domain/Run/ActTransitionState.cs | ActTransitionState.ctor(primary) | 8
-ParameterCount | src/AstralBreach.Domain/Run/BattleRewardState.cs | BattleRewardState.ctor(primary) | 11
 ParameterCount | src/AstralBreach.Domain/Run/MapNode.cs | MapNode.ctor(primary) | 10
 ParameterCount | src/AstralBreach.Domain/Run/RunMemento.cs | RunMemento.ctor(primary) | 29
 StaticMutableState | src/AstralBreach.Client/Presentation/ArtRegistry.cs | ArtRegistry.FontCache
@@ -179,4 +171,3 @@ StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs |
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderDefaultFactions
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.CommanderSpeakerTags
 StaticMutableState | src/AstralBreach.Client/Scenes/UI/CommanderBarkOverlay.cs | CommanderBarkOverlay.FallbackBossTaunts
-StaticMutableState | tests/AstralBreach.Art.Tests/UnitKeywordCoverageTests.cs | UnitKeywordCoverageTests.FactionlessUnits

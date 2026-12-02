@@ -54,7 +54,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
         BattleSession battle = session.ActiveBattle
             ?? throw new InvalidOperationException("Run is in battle but has no active battle session.");
         BattleRecord record = BattleAutopilot.Play(battle);
-        return RunPolicy.Do(session.CompleteActiveBattle(meta.GetSnapshot().Cosmetics.UnlockedIds), "battle " + record.Describe());
+        return RunPolicy.Do(BattleCompleter.CompleteActiveBattle(session, meta), "battle " + record.Describe());
     }
 
     private void OfferMapActions(RunSession session, RunSnapshot snapshot)
@@ -112,7 +112,6 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
 
         Offer("claim relic", session.ClaimRewardRelic);
         Offer("claim item", session.ClaimRewardItem);
-        Offer("claim cosmetic", session.ClaimRewardCosmetic);
         OfferLeaving("finish reward", session.FinishReward, usuallyLast: 0.7);
     }
 

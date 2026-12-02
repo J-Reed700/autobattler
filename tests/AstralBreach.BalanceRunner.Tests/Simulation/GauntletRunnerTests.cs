@@ -1,8 +1,11 @@
+using System.Collections.Concurrent;
 using System.Collections.Immutable;
+using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
@@ -62,5 +65,67 @@ public sealed class GauntletRunnerTests
             .RunBaseline(RealBattle.Vaelis, new TrialConditions(RealBattle.Mode, RealBattle.Depth, 2));
 
         Assert.True(metrics.AvgPulses > 0);
+    }
+
+    [Fact]
+    public void ForTheSameSeedTheBaselineAndTheCardsDecksHaveTheSameSizeAndDifferOnlyInTheInjectedSlots()
+    {
+        const int InjectedSlots = 2;
+        var card = new CardDefId("card_arm_solar_aura_core");
+        var oneTrial = new TrialConditions(RealBattle.Mode, RealBattle.Depth, trials: 1);
+
+        List<BattleRunRequest> baseline = Fought(runner => runner.RunBaseline(RealBattle.Vaelis, oneTrial));
+        List<BattleRunRequest> injected = Fought(runner => runner.RunWithCard(RealBattle.Vaelis, oneTrial, card));
+
+        Assert.Equal(Gauntlet.Length, baseline.Count);
+        Assert.Equal(baseline.Count, injected.Count);
+        for (int i = 0; i < baseline.Count; i++)
+        {
+            Assert.Equal(baseline[i].Seed, injected[i].Seed);
+            Assert.Equal(baseline[i].Deck.Count, injected[i].Deck.Count);
+
+            int shared = baseline[i].Deck.Count - InjectedSlots;
+            Assert.Equal(baseline[i].Deck.Take(shared), injected[i].Deck.Take(shared));
+            Assert.All(baseline[i].Deck.Skip(shared), c => Assert.Equal(DudCardCatalog.Dud.Id, c.CardId));
+            Assert.All(injected[i].Deck.Skip(shared), c => Assert.Equal(card, c.CardId));
+        }
+    }
+
+    [Fact]
+    public void TheBaselinesDudCopiesAreDealtButNeverPlayed()
+    {
+        var oneTrial = new TrialConditions(RealBattle.Mode, RealBattle.Depth, trials: 1);
+        int dealt = 0;
+        int played = 0;
+
+        new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
+        {
+            BattleTrialOutcome outcome = BotBattleRunner.Run(catalog, request);
+            Interlocked.Add(ref dealt, request.Deck.Count(c => c.CardId == DudCardCatalog.Dud.Id));
+            Interlocked.Add(ref played, outcome.Telemetry.GetCardPlays(DudCardCatalog.Dud.Id));
+            return outcome;
+        }).RunBaseline(RealBattle.Vaelis, oneTrial);
+
+        Assert.True(dealt > 0);
+        Assert.Equal(0, played);
+    }
+
+    private static List<BattleRunRequest> Fought(Action<GauntletRunner> run)
+    {
+        var requests = new ConcurrentQueue<BattleRunRequest>();
+        run(new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
+        {
+            requests.Enqueue(request);
+            return BotBattleRunner.Run(catalog, request);
+        }));
+        return [.. requests];
+    }
+
+    [Fact]
+    public void TheDudCannotReplaceACardTheContentAlreadyHas()
+    {
+        var withDud = new DudCardCatalog(ShippedCatalog.Instance);
+
+        Assert.Throws<InvalidOperationException>(() => new DudCardCatalog(withDud));
     }
 }
