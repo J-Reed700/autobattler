@@ -45,6 +45,7 @@
     <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" />
     <ProjectReference Include="..\..\tools\AstralBreach.Art.Sheet\AstralBreach.Art.Sheet.csproj" />
     <ProjectReference Include="..\..\tools\AstralBreach.BalanceRunner\AstralBreach.BalanceRunner.csproj" />
+    <ProjectReference Include="..\..\tools\PixelForge.Studio.Server\PixelForge.Studio.Server.csproj" />
     <ProjectReference Include="..\AstralBreach.TestSupport\AstralBreach.TestSupport.csproj" />
   </ItemGroup>
 
