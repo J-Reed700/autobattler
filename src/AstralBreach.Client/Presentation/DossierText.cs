@@ -21,10 +21,6 @@ public static class DossierText
     /// <summary>The heading over the keywords a card's text names.</summary>
     public const string KeywordsHeader = "CODEX KEYWORDS";
 
-    /// <summary>The tooltip of a badge that opens <paramref name="entry"/> in the Codex, naming the entry when there is one.</summary>
-    public static string CodexTooltip(GlossaryEntry? entry) =>
-        entry is not null ? $"{entry.Title} — Click to open Codex" : "Click to open Codex";
-
     /// <summary>The badge naming an augment's armament slot, <paramref name="slot"/>, e.g. "[WEAPON]".</summary>
     public static string SlotBadge(string slot) => $"[{slot}]";
 

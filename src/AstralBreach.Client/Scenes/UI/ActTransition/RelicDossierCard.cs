@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.ActTransition;
 internal static class RelicDossierCard
 {
     /// <summary>Builds <paramref name="relic"/>'s dossier, whose CLAIM RELIC button calls <paramref name="claim"/> with the relic's id.</summary>
-    public static PanelContainer Build(RelicDossierModel relic, Action<RelicDefId> claim)
+    public static PanelContainer Build(ArtLibrary art, RelicDossierModel relic, Action<RelicDefId> claim)
     {
         ArgumentNullException.ThrowIfNull(relic);
         ArgumentNullException.ThrowIfNull(claim);
@@ -40,7 +40,7 @@ internal static class RelicDossierCard
         }
 
         VBoxContainer col = AddShell(dossier, dimmed);
-        AddHeaderRow(col, relic, claimed);
+        AddHeaderRow(art, col, relic, claimed);
         AddNameAndDescription(col, relic);
         col.AddChild(BuildClaimButton(relic, claim));
         return dossier;
@@ -97,12 +97,12 @@ internal static class RelicDossierCard
         return col;
     }
 
-    private static void AddHeaderRow(VBoxContainer col, RelicDossierModel relic, bool claimed)
+    private static void AddHeaderRow(ArtLibrary art, VBoxContainer col, RelicDossierModel relic, bool claimed)
     {
         var headerRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
         headerRow.AddThemeConstantOverride("separation", 8);
         col.AddChild(headerRow);
-        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(relic.ArtKey), AstralPalette.AccentBrass, 34f));
+        headerRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(relic.ArtKey), AstralPalette.AccentBrass, 34f));
         var rarityLbl = new Label { Text = relic.RarityLabel, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center, MouseFilter = Control.MouseFilterEnum.Ignore };
         AstralUiKit.StyleMonoLabel(rarityLbl, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);
         headerRow.AddChild(rarityLbl);

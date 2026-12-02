@@ -23,7 +23,7 @@ internal sealed class LiveTitle
     private readonly HeroWardrobeModal _wardrobe;
 
     /// <summary>Builds the title's scene into <paramref name="title"/>, with no commanders yet and both modals closed.</summary>
-    public LiveTitle(Control title, TitleState state, TitleSignals signals)
+    public LiveTitle(ArtLibrary art, Control title, TitleState state, TitleSignals signals)
     {
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(state);
@@ -34,6 +34,7 @@ internal sealed class LiveTitle
         title.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_title_citadel",
             AstralPalette.VoidBg,
             scrimAlpha: 0.42f);
@@ -41,7 +42,7 @@ internal sealed class LiveTitle
 
         VBoxContainer page = new TitlePage(title).Column;
         TitleBanner.AddTo(page);
-        _commanders = new CommanderGrid(page, SelectCommander);
+        _commanders = new CommanderGrid(art, page, SelectCommander);
         var config = new RunConfigPanel(page);
         _protocol = new CombatProtocolColumn(config.Strip, SelectMode);
         config.AddRule();

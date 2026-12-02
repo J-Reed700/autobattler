@@ -7,16 +7,17 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// <summary>The market's gear offers in a row under their heading, or a line saying there are none.</summary>
 internal sealed class MarketGearOffers
 {
-    private readonly MarketEmblemOfferTile _tile = new("GEAR", AstralPalette.TextSecondary, CardArtResolver.ResolveGearKey);
+    private readonly MarketEmblemOfferTile _tile;
     private readonly HBoxContainer _row;
     private readonly Action<int> _buy;
 
     /// <summary>Adds the section to the market's <paramref name="body"/>, with no offers yet.</summary>
-    public MarketGearOffers(VBoxContainer body, Action<int> buy)
+    public MarketGearOffers(ArtLibrary art, VBoxContainer body, Action<int> buy)
     {
         ArgumentNullException.ThrowIfNull(body);
         ArgumentNullException.ThrowIfNull(buy);
         _buy = buy;
+        _tile = new MarketEmblemOfferTile(art, "GEAR", AstralPalette.TextSecondary, CardArtResolver.ResolveGearKey);
 
         // Section 2: Cybernetic Gear Offers
         body.AddChild(MarketSectionHeader.Create("CYBERNETIC GEAR"));

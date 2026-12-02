@@ -13,7 +13,7 @@ internal static class SpoilCard
     /// Builds the card <paramref name="model"/> describes, in its rarity's <paramref name="rarityColor"/>, whose claim
     /// button calls <paramref name="onClaim"/>. The card is not added anywhere.
     /// </summary>
-    public static PanelContainer Build(SpoilCardModel model, Color rarityColor, Action onClaim)
+    public static PanelContainer Build(ArtLibrary art, SpoilCardModel model, Color rarityColor, Action onClaim)
     {
         bool forfeited = model.State == SpoilState.Forfeited;
         var panel = new PanelContainer
@@ -35,7 +35,7 @@ internal static class SpoilCard
         margin.AddChild(row);
 
         string artKey = CardArtResolver.ResolveSpoilKey(model.Eyebrow, model.Title, model.Description);
-        row.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetCardArt(artKey), rarityColor, size: 44f));
+        row.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetCardArt(artKey), rarityColor, size: 44f));
         AddInfo(row, model, rarityColor);
         row.AddChild(ClaimButton(model, onClaim));
         return panel;

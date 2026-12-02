@@ -1,7 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Startup;
-using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 
@@ -12,14 +12,15 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 internal static class BattleGoldenRun
 {
     public static GoldenSceneRunner Start(
-        Node scene,
+        BattleGoldenScene scene,
         GoldenRecording recording,
         NewRunRequest request,
         Func<BattleStage, IEnumerable<GoldenCue>> scenario)
     {
         IContentCatalog catalog = GameContent.Load();
-        var overlay = new BattleBoardOverlay();
-        BattleStage stage = BattleStage.StartRun(scene, recording, overlay, catalog, request);
+        var art = new ArtLibrary();
+        var overlay = new BattleBoardOverlay(art);
+        BattleStage stage = BattleStage.StartRun(art, scene, recording, overlay, catalog, request);
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         scene.AddChild(sentinel);

@@ -1,4 +1,4 @@
-namespace AstralBreach.Client.Presentation;
+namespace AstralBreach.Client.Presentation.Glossary;
 
 public enum GlossaryKind
 {

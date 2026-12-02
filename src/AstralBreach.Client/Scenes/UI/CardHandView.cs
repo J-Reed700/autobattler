@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.HandFan;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -18,6 +19,14 @@ public partial class CardHandView : Control
 
     private CardInstanceId? _selectedCardId;
     private CardInstanceId? _hoveredCardId;
+
+    private readonly ArtLibrary _art;
+
+    public CardHandView(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
 
     public event Action<CardSnapshot>? CardClicked;
     public event Action<CardSnapshot?>? CardHovered;
@@ -66,7 +75,7 @@ public partial class CardHandView : Control
 
     private void AddSlot(CardInstanceId cardId)
     {
-        var widget = new CardWidget();
+        var widget = new CardWidget(_art);
         widget.CardSelected += OnCardWidgetSelected;
         widget.CardHoverChanged += OnCardWidgetHoverChanged;
         AddChild(widget);

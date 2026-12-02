@@ -11,7 +11,7 @@ internal sealed class ShrineHeader
     private readonly Label _title;
 
     /// <summary>Builds the header into <paramref name="rootCol"/>, with placeholder readouts and title.</summary>
-    public ShrineHeader(VBoxContainer rootCol)
+    public ShrineHeader(ArtLibrary art, VBoxContainer rootCol)
     {
         ArgumentNullException.ThrowIfNull(rootCol);
 
@@ -19,7 +19,7 @@ internal sealed class ShrineHeader
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 12);
         rootCol.AddChild(topRow);
-        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(ArtRegistry.GetMapIcon("map_icon_shrine"), AnomalyShrinePalette.Accent, 36f));
+        topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(art.GetMapIcon("map_icon_shrine"), AnomalyShrinePalette.Accent, 36f));
         var eyebrowLbl = new Label { Text = "SECTOR ANOMALY // SIGNAL INTERCEPT", SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, VerticalAlignment = VerticalAlignment.Center };
         AstralUiKit.StyleEyebrowLabel(eyebrowLbl, AnomalyShrinePalette.Accent, 10);
         topRow.AddChild(eyebrowLbl);

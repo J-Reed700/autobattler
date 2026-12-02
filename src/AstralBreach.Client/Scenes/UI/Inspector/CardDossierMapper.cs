@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.CardFace;
 using AstralBreach.Domain.Primitives;

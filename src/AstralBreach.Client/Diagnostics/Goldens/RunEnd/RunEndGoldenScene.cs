@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
@@ -27,7 +28,7 @@ public sealed partial class RunEndGoldenScene : Node
     {
         IContentCatalog catalog = GameContent.Load();
         LostRun lost = LostRun.Play(catalog);
-        var screen = new RunEndScreen { Name = "RunEndScreen" };
+        var screen = new RunEndScreen(new ArtLibrary()) { Name = "RunEndScreen" };
         var wardrobe = new RoomWardrobe(lost.Meta, catalog, screen.RefreshHeroCosmetics);
         var log = new LastBattleLog(lost.KillingBlowSummary, lost.CommanderBlows);
 

@@ -15,6 +15,15 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public sealed partial class BattleScreen : Control
 {
+    private readonly ArtLibrary _art;
+
+    public BattleScreen(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+        NewBoard = () => new HexBoard3DView(art);
+    }
+
     private readonly CombatLogPanel _combatLogPanel = new()
     {
         SizeFlagsVertical = SizeFlags.ExpandFill,
@@ -33,7 +42,7 @@ public sealed partial class BattleScreen : Control
     public IReadOnlyList<string> LastCommanderDamageEvents => _combatLogPanel.RecentCommanderEvents;
 
     /// <summary>Builds the board: the board of play, or the battle golden's, which records what its overlay draws.</summary>
-    internal Func<HexBoard3DView> NewBoard { private get; init; } = () => new HexBoard3DView();
+    internal Func<HexBoard3DView> NewBoard { private get; init; }
 
     private LiveBattle Live => _live ?? throw new InvalidOperationException("The battle screen has not been built yet.");
 
@@ -80,6 +89,7 @@ public sealed partial class BattleScreen : Control
     public void ShowMomentCallout(string headline, Color accent) => _live?.ShowMomentCallout(headline, accent);
 
     private void EnsureUiBuilt() => _live ??= new LiveBattle(
+        _art,
         this,
         _combatLogPanel,
         NewBoard,

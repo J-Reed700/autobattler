@@ -23,7 +23,7 @@ internal sealed class LiveRunEnd
     private readonly RunEndRelicShelf _relics;
 
     /// <summary>Builds the run end's scene into <paramref name="screen"/>.</summary>
-    public LiveRunEnd(Control screen, RunEndState state, RunEndSignals signals)
+    public LiveRunEnd(ArtLibrary art, Control screen, RunEndState state, RunEndSignals signals)
     {
         ArgumentNullException.ThrowIfNull(screen);
         ArgumentNullException.ThrowIfNull(state);
@@ -31,7 +31,7 @@ internal sealed class LiveRunEnd
         _state = state;
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         screen.MouseFilter = Control.MouseFilterEnum.Stop;
-        _backdrop = new SwitchableBackdrop(RunEndMapper.BreachBackdropKey, scrimAlpha: 0.46f);
+        _backdrop = new SwitchableBackdrop(art, scrimAlpha: 0.46f);
         screen.AddChild(_backdrop.Host);
 
         VBoxContainer panelShell = AddSummaryPanel(AddCenteredScroll(screen));
@@ -40,7 +40,7 @@ internal sealed class LiveRunEnd
         VBoxContainer rootCol = AddRootColumn(panelShell);
 
         _header = new RunEndHeader(rootCol);
-        _commander = new RunEndCommanderTray(rootCol);
+        _commander = new RunEndCommanderTray(art, rootCol);
         _stats = new RunEndStatGrid(rootCol);
         _debrief = new RunEndDebrief(rootCol);
 

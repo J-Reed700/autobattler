@@ -10,20 +10,22 @@ namespace AstralBreach.Client.Scenes.UI.Vault;
 /// </summary>
 internal sealed class LiveReliquaryVault
 {
+    private readonly ArtLibrary _art;
     private readonly ReliquaryVaultState _state;
     private readonly ReliquaryVaultSignals _signals;
     private readonly RunTopBar _topBar;
     private readonly HBoxContainer _columnsRow;
 
     /// <summary>Builds the vault's scene into <paramref name="vault"/>.</summary>
-    public LiveReliquaryVault(Control vault, ReliquaryVaultState state, ReliquaryVaultSignals signals)
+    public LiveReliquaryVault(ArtLibrary art, Control vault, ReliquaryVaultState state, ReliquaryVaultSignals signals)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(vault);
         ArgumentNullException.ThrowIfNull(state);
         ArgumentNullException.ThrowIfNull(signals);
         _state = state;
         _signals = signals;
-        VBoxContainer outerCol = AddBackdropAndColumn(vault);
+        VBoxContainer outerCol = AddBackdropAndColumn(art, vault);
 
         _topBar = new RunTopBar("RELIQUARY VAULT");
         outerCol.AddChild(_topBar.Panel);
@@ -40,20 +42,21 @@ internal sealed class LiveReliquaryVault
         NodeChildren.Clear(_columnsRow);
         _columnsRow.AddChild(vault.Gear is null
             ? VaultColumns.Closed(VaultClosedColumns.Gear)
-            : VaultColumns.Gear(vault.Gear, _signals.ClaimItem));
+            : VaultColumns.Gear(_art, vault.Gear, _signals.ClaimItem));
         _columnsRow.AddChild(vault.Relic is null
             ? VaultColumns.Closed(VaultClosedColumns.Relic)
-            : VaultColumns.Relic(vault.Relic, _signals.ClaimRelic));
-        _columnsRow.AddChild(VaultColumns.Cache(vault.Cache, _signals.ClaimSalvageCache));
+            : VaultColumns.Relic(_art, vault.Relic, _signals.ClaimRelic));
+        _columnsRow.AddChild(VaultColumns.Cache(_art, vault.Cache, _signals.ClaimSalvageCache));
     }
 
     // The screen's backdrop, and over it the column the top bar and the dossier stack in.
-    private static VBoxContainer AddBackdropAndColumn(Control vault)
+    private static VBoxContainer AddBackdropAndColumn(ArtLibrary art, Control vault)
     {
         vault.SetAnchorsPreset(Control.LayoutPreset.FullRect);
         vault.MouseFilter = Control.MouseFilterEnum.Stop;
 
         Control backdrop = AstralUiKit.CreateBackdropLayer(
+            art,
             "bg_anomaly_shrine",
             AstralPalette.VoidBg,
             scrimAlpha: 0.42f);

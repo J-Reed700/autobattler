@@ -13,7 +13,7 @@ public static class OfferHeading
     /// Adds the top row to <paramref name="content"/>: <paramref name="emblem"/> framed in <paramref name="accent"/>,
     /// <paramref name="eyebrow"/>, and <paramref name="badge"/> in <paramref name="accent"/>.
     /// </summary>
-    public static void AddTopRow(VBoxContainer content, Texture2D? emblem, string eyebrow, string badge, Color accent)
+    public static void AddTopRow(VBoxContainer content, Texture2D emblem, string eyebrow, string badge, Color accent)
     {
         HBoxContainer topRow = AddRow(content);
         topRow.AddChild(CardBannerBuilder.CreateEmblemBadge(emblem, accent, 34f));

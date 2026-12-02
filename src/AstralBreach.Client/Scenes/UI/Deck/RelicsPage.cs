@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Deck;
@@ -6,7 +7,7 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 internal static class RelicsPage
 {
     /// <summary>Builds the page into <paramref name="host"/>.</summary>
-    public static void Build(VBoxContainer host, IReadOnlyList<RelicCardModel> relics)
+    public static void Build(ArtLibrary art, VBoxContainer host, IReadOnlyList<RelicCardModel> relics)
     {
         ArgumentNullException.ThrowIfNull(host);
         ArgumentNullException.ThrowIfNull(relics);
@@ -27,7 +28,7 @@ internal static class RelicsPage
 
         foreach (RelicCardModel relic in relics)
         {
-            grid.AddChild(DeckRelicCard.Build(relic));
+            grid.AddChild(DeckRelicCard.Build(art, relic));
         }
     }
 }

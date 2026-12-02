@@ -16,6 +16,14 @@ public sealed partial class ForgeCampView : Control
     private readonly ForgeCampState _state = new();
     private LiveForgeCamp? _live;
 
+    private readonly ArtLibrary _art;
+
+    public ForgeCampView(ArtLibrary art)
+    {
+        ArgumentNullException.ThrowIfNull(art);
+        _art = art;
+    }
+
     public event Action? RestRequested;
     public event Action<int>? UpgradeCardRequested;
     public event Action<int, EnchantmentDefId>? EnchantCardRequested;
@@ -41,7 +49,7 @@ public sealed partial class ForgeCampView : Control
         Live.Show();
     }
 
-    private void EnsureSceneBuilt() => _live ??= new LiveForgeCamp(this, _state, Signals());
+    private void EnsureSceneBuilt() => _live ??= new LiveForgeCamp(_art, this, _state, Signals());
 
     private ForgeCampSignals Signals() => new(
         () => RestRequested?.Invoke(),

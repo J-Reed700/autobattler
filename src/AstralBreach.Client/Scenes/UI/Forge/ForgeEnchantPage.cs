@@ -11,6 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 /// </summary>
 internal sealed class ForgeEnchantPage
 {
+    private readonly ArtLibrary _art;
     private readonly Action<int> _pickCard;
     private readonly Action<EnchantmentDefId> _pickEnchantment;
     private readonly VBoxContainer _cards;
@@ -24,13 +25,14 @@ internal sealed class ForgeEnchantPage
     /// <paramref name="pickCard"/> with its run card id, an enchantment's calls <paramref name="pickEnchantment"/>, and
     /// APPLY ENCHANTMENT calls <paramref name="apply"/>.
     /// </summary>
-    public ForgeEnchantPage(
+    public ForgeEnchantPage(ArtLibrary art, 
         Control workspace,
         SegmentedTabs<ForgeTab> tabs,
         Action<int> pickCard,
         Action<EnchantmentDefId> pickEnchantment,
         Action apply)
     {
+        _art = art;
         ArgumentNullException.ThrowIfNull(workspace);
         ArgumentNullException.ThrowIfNull(tabs);
         ArgumentNullException.ThrowIfNull(pickCard);
@@ -79,7 +81,7 @@ internal sealed class ForgeEnchantPage
 
         foreach (ForgeEnchantCardModel card in cards)
         {
-            (PanelContainer panel, Button select) = ForgeEnchantCardRow.Build(card, _pickCard);
+            (PanelContainer panel, Button select) = ForgeEnchantCardRow.Build(_art, card, _pickCard);
             _cards.AddChild(panel);
             _cardPicks.Add(card.Card.RunCardId, panel, select);
         }
