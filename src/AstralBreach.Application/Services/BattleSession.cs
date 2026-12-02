@@ -105,5 +105,5 @@ public sealed class BattleSession
 
     public ulong ComputeStateHash() => StateHasher.ComputeHash(_battle);
 
-    public BattleSnapshot GetSnapshot() => _snapshotBuilder.Build(_modeController.ModeKind);
+    public BattleSnapshot GetSnapshot() => _snapshotBuilder.Build(_modeController);
 }

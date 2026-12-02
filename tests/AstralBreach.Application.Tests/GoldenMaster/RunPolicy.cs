@@ -128,15 +128,16 @@ internal sealed class RunPolicy
     // Relic and item are usually exclusive; alternate which one is preferred so runs take both kinds.
     private string? TryClaimMajorSpoil(RunSession session, BattleRewardSnapshot reward)
     {
-        bool relicOpen = reward.Relic is { Claimed: false } && (reward.Item is not { Claimed: true } || reward.AllowBothMajorSpoils);
-        bool itemOpen = reward.Item is { Claimed: false } && (reward.Relic is not { Claimed: true } || reward.AllowBothMajorSpoils);
+        MajorSpoilsSnapshot spoils = reward.MajorSpoils;
+        bool relicOpen = spoils.Relic is { Claimed: false } && (spoils.Item is not { Claimed: true } || spoils.AllowBoth);
+        bool itemOpen = spoils.Item is { Claimed: false } && (spoils.Relic is not { Claimed: true } || spoils.AllowBoth);
         bool preferRelic = _rewardsFinished % 2 == 0;
         if (relicOpen && (preferRelic || !itemOpen))
         {
-            return Do(session.ClaimRewardRelic(), $"claim relic {reward.Relic?.Id}");
+            return Do(session.ClaimRewardRelic(), $"claim relic {spoils.Relic?.Id}");
         }
 
-        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {reward.Item?.Id}") : null;
+        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {spoils.Item?.Id}") : null;
     }
 
     private string UseForge(RunSession session, RunSnapshot snapshot)

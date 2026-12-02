@@ -51,6 +51,9 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
 
     public bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
 
+    // Blitz fights one endless clash, so no clash pulse ever starts.
+    public bool CanStartClashPulse(BattleAggregate battle) => false;
+
     public bool StartClashPulse(BattleAggregate battle) => false;
 
     public void AdvanceTicks(BattleAggregate battle, int tickCount)

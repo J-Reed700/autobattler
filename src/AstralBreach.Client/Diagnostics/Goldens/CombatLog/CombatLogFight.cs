@@ -48,7 +48,7 @@ internal sealed class CombatLogFight
     {
         for (int i = 0; i < pulses && _battle.Snapshot.Flow.Outcome == BattleOutcome.InProgress; i++)
         {
-            int pulse = _battle.Snapshot.Flow.PulseNumber + 1;
+            int pulse = _battle.Snapshot.Flow.Pulse.Number + 1;
             if (pulse > MaxPulses)
             {
                 throw new InvalidOperationException($"{_name} lasted more than {MaxPulses} pulses.");

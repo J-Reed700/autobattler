@@ -44,7 +44,7 @@ internal static class BattleAutopilot
 
     private static void PlayTactical(BattleSession session, Fnv1aHash pulseHashes)
     {
-        while (IsInProgress(session) && session.GetSnapshot().Flow.PulseNumber < MaxTacticalPulses)
+        while (IsInProgress(session) && session.GetSnapshot().Flow.Pulse.Number < MaxTacticalPulses)
         {
             PlayAffordableCards(session);
             if (!IsInProgress(session))
@@ -65,13 +65,13 @@ internal static class BattleAutopilot
 
     private static void PlayBlitz(BattleSession session, Fnv1aHash pulseHashes)
     {
-        int pulse = session.GetSnapshot().Flow.PulseNumber;
+        int pulse = session.GetSnapshot().Flow.Pulse.Number;
         while (IsInProgress(session) && session.GetSnapshot().Flow.CurrentTick < MaxBlitzTicks)
         {
             PlayAffordableCards(session);
             Require(session.Execute(new AdvanceTicksCommand(BlitzDecisionTicks)), "advance realtime ticks");
 
-            int currentPulse = session.GetSnapshot().Flow.PulseNumber;
+            int currentPulse = session.GetSnapshot().Flow.Pulse.Number;
             if (currentPulse != pulse)
             {
                 pulseHashes.Add(session.ComputeStateHash());

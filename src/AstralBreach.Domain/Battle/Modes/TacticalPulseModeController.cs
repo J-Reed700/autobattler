@@ -67,10 +67,16 @@ public sealed class TacticalPulseModeController : IBattleModeController
         return battle.TryRepositionUnit(unitId, destination);
     }
 
-    public bool StartClashPulse(BattleAggregate battle)
+    /// <summary>A clash pulse starts from a Command Phase of a battle still in progress.</summary>
+    public bool CanStartClashPulse(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Outcome != BattleOutcome.InProgress || battle.Phase != BattlePhase.Command)
+        return battle.Outcome == BattleOutcome.InProgress && battle.Phase == BattlePhase.Command;
+    }
+
+    public bool StartClashPulse(BattleAggregate battle)
+    {
+        if (!CanStartClashPulse(battle))
         {
             return false;
         }

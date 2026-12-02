@@ -76,9 +76,9 @@ internal static class RunSnapshotAssertions
     {
         Assert.Equal(expected.SalvageReward, actual.SalvageReward);
         Assert.Equal(expected.CardChoices, actual.CardChoices);
-        Assert.Equal(expected.Relic, actual.Relic);
+        Assert.Equal(expected.MajorSpoils.Relic, actual.MajorSpoils.Relic);
         Assert.Equal(expected.CardClaimed, actual.CardClaimed);
-        Assert.Equal(expected.Item, actual.Item);
+        Assert.Equal(expected.MajorSpoils.Item, actual.MajorSpoils.Item);
     }
 
     private static void AssertShopEquivalent(ShopSnapshot expected, ShopSnapshot actual)

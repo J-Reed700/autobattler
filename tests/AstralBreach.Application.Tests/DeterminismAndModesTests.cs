@@ -71,7 +71,7 @@ public sealed class DeterminismAndModesTests
         BattleSnapshot initial = session.GetSnapshot();
         Assert.Equal(BattleModeKind.RealtimeBlitz, initial.Flow.Mode);
         Assert.Equal(BattlePhase.ClashPulse, initial.Flow.Phase);
-        Assert.Equal(1, initial.Flow.PulseNumber);
+        Assert.Equal(1, initial.Flow.Pulse.Number);
         Assert.Equal((double)BattleAggregate.OpeningCommandEnergy, initial.Resources.Energy);
         Assert.Equal(BattleAggregate.OpeningHandDrawCount, initial.Deck.Hand.Count);
 
@@ -151,15 +151,15 @@ public sealed class DeterminismAndModesTests
             TestHelpers.LoadRealCatalog(),
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId)
                 with { Mode = BattleModeKind.RealtimeBlitz, PulseDurationTicks = pulseDurationTicks });
-        int openingPulse = session.GetSnapshot().Flow.PulseNumber;
+        int openingPulse = session.GetSnapshot().Flow.Pulse.Number;
 
         Assert.True(session.Execute(new AdvanceTicksCommand(pulseDurationTicks - 1)).Succeeded);
-        Assert.Equal(openingPulse, session.GetSnapshot().Flow.PulseNumber);
+        Assert.Equal(openingPulse, session.GetSnapshot().Flow.Pulse.Number);
 
         Assert.True(session.Execute(new AdvanceTicksCommand(1)).Succeeded);
         BattleSnapshot afterWave = session.GetSnapshot();
         Assert.Equal(BattleOutcome.InProgress, afterWave.Flow.Outcome);
-        Assert.Equal(openingPulse + 1, afterWave.Flow.PulseNumber);
+        Assert.Equal(openingPulse + 1, afterWave.Flow.Pulse.Number);
     }
 
     [Fact]
@@ -192,7 +192,7 @@ public sealed class DeterminismAndModesTests
 
         BattleSnapshot afterWave = session.GetSnapshot();
         Assert.Equal(BattleOutcome.InProgress, afterWave.Flow.Outcome);
-        Assert.Equal(2, afterWave.Flow.PulseNumber);
+        Assert.Equal(2, afterWave.Flow.Pulse.Number);
         PendingBreachSnapshot pulse3Breach = Assert.Single(afterWave.Forecast.UpcomingBreaches);
         Assert.Equal(3, pulse3Breach.SpawnPulse);
     }
