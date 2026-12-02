@@ -1,0 +1,44 @@
+# Every unit built so far, one render spec per line: u:<design id>:<clip>:<phase>[:<extra yaw>], in the clip and phase
+# its design stands in. scripts/regress.sh renders them all at every tier. Append each new unit at the end, so the
+# sheets already rendered keep their contents.
+
+# Wave 1: the showcase units and the acolyte
+u:skeleton:Sword_Idle:0.3
+u:wizard:Spell_Simple_Idle_Loop:0.3
+u:goblin:Sword_Idle:0.3
+u:hound:Idle:0.2:-28
+u:acolyte:Spell_Simple_Idle_Loop:0.3
+
+# The Forge
+u:forge_anvil_smith:Sword_Idle:0.3
+u:forge_bastion_knight:Sword_Idle:0.3
+u:forge_cinder_artificer:Pistol_Aim_Neutral:0.3
+u:forge_crucible_engineer:Idle_Loop:0.3
+u:enemy_starforged_praetorian:Sword_Idle:0.3
+
+# Chrono
+u:chrono_warden:Sword_Idle:0.3
+u:temporal_executioner:Sword_Idle:0.3
+u:phase_stalker:Jump_Land:0.3
+u:chrono_vanguard:Sword_Attack:0.08
+u:chrono_rift_weaver:Idle_Loop:0.3
+
+# Aegis
+u:aegis_bulwark:Sword_Idle:0.3
+u:aegis_bulwark_bearer:Sword_Idle:0.3
+u:aegis_corruptor:Sword_Idle:0.3
+u:arc_sentinel:Sword_Idle:0.3
+u:commander_vaelis:Sword_Idle:0.3
+u:hardlight_pylon:Idle:0
+u:flux_battery:Idle:0
+u:bone_drone:Idle:0:-28
+u:nanite_wisp:Idle:0
+u:forge_sunblade_duelist:Sword_Idle:0.3
+u:slag_juggernaut:Sword_Idle:0.3
+u:commander_solarius:Sword_Idle:0.3
+u:aegis_arc_dragoon:Sword_Idle:0.3
+u:railgunner:Pistol_Aim_Neutral:0.3
+u:aegis_siege_mortar:Sword_Idle:0.3
+u:chrono_paradox_blade:Sword_Idle:0.3
+u:chrono_lancer:Sword_Idle:0.3
+u:chrono_sniper:Sword_Idle:0.3
