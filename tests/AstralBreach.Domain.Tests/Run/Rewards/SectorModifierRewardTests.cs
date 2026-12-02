@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
@@ -18,10 +19,10 @@ public sealed class SectorModifierRewardTests
     public SectorModifierRewardTests()
     {
         CommanderDefinition commander = VanguardWorld.Commander();
-        var item = new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, BonusAttack: 8);
-        var apex = new MapNode(_apexNode, 0, 0, MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [_surgeNode], SectorModifier.Overclocked);
-        var surge = new MapNode(_surgeNode, 1, 0, MapNodeType.Skirmish, new EncounterDefId("enc_skirm"), null, [new MapNodeId(3)], SectorModifier.FluxSurge);
-        var boss = new MapNode(new MapNodeId(3), 2, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
+        var item = new ItemDefinition(new ItemDefId("item_mythic"), "Apex Core", "Mythic", ItemRarity.Mythic, new StatModifier { Attack = 8 });
+        var apex = new MapNode(_apexNode, new MapNodePlacement(0, 0), MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [_surgeNode], SectorModifier.Overclocked);
+        var surge = new MapNode(_surgeNode, new MapNodePlacement(1, 0), MapNodeType.Skirmish, new EncounterDefId("enc_skirm"), null, [new MapNodeId(3)], SectorModifier.FluxSurge);
+        var boss = new MapNode(new MapNodeId(3), new MapNodePlacement(2, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         var map = new ActMap(2, 3, 1, [apex, surge, boss], boss.Id);
         TestContent content = VanguardWorld.Content(commander, map) with { Items = new Dictionary<ItemDefId, ItemDefinition> { [item.Id] = item } };
         _run = Start(commander, map, 0x5151UL, content);
@@ -34,7 +35,7 @@ public sealed class SectorModifierRewardTests
     {
         // Apex Elite: allows claiming BOTH Relic and Gear.
         Assert.NotNull(_run.PendingReward);
-        Assert.True(_run.PendingReward!.AllowBothMajorSpoils);
+        Assert.True(_run.PendingReward!.MajorSpoils.AllowBoth);
         Assert.Equal(RunOperationError.None, _run.ClaimRewardRelic());
         Assert.Equal(RunOperationError.None, _run.ClaimRewardItem());
         Assert.Equal(RunOperationError.None, _run.FinishRewardAndReturnToMap());
@@ -54,8 +55,8 @@ public sealed class SectorModifierRewardTests
         // Flux Surge: guarantees all reward cards drop pre-upgraded (+1).
         WinTheSurgeSkirmishAfterTheApexElite();
 
-        Assert.NotNull(_run.PendingReward?.CardUpgradeLevels);
-        Assert.All(_run.PendingReward!.CardUpgradeLevels!, static lvl => Assert.Equal(1, lvl));
+        Assert.NotNull(_run.PendingReward?.CardDraft.UpgradeLevels);
+        Assert.All(_run.PendingReward!.CardDraft.UpgradeLevels!, static lvl => Assert.Equal(1, lvl));
     }
 
     [Fact]
@@ -63,7 +64,7 @@ public sealed class SectorModifierRewardTests
     {
         WinTheSurgeSkirmishAfterTheApexElite();
 
-        CardDefId picked = _run.PendingReward!.CardChoices[0];
+        CardDefId picked = _run.PendingReward!.CardDraft.Choices[0];
         Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(picked));
         Assert.Equal(1, _run.Deck[^1].UpgradeLevel);
     }

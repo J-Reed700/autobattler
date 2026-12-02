@@ -14,6 +14,8 @@ internal sealed partial class StarChartLanesCanvas : Control
     private const float DashLengthPx = 7.5f;
     private const float GapLengthPx = 7.0f;
 
+    private ICanvas _canvas;
+
     private IReadOnlyList<StarChartNodeView> _nodes = [];
     private IReadOnlyList<StarChartEdgeView> _edges = [];
     private Dictionary<MapNodeId, Vector2> _positions = [];
@@ -29,7 +31,18 @@ internal sealed partial class StarChartLanesCanvas : Control
 
     public StarChartLanesCanvas()
     {
+        _canvas = new ItemCanvas(this);
         MouseFilter = MouseFilterEnum.Ignore;
+    }
+
+    /// <summary>
+    /// Makes the lanes draw through <paramref name="canvas"/> instead of straight onto itself: the act map golden's,
+    /// which records each call before passing it on.
+    /// </summary>
+    internal void DrawOn(ICanvas canvas)
+    {
+        ArgumentNullException.ThrowIfNull(canvas);
+        _canvas = canvas;
     }
 
     public void SetGraph(
@@ -101,10 +114,10 @@ internal sealed partial class StarChartLanesCanvas : Control
         Color ink = StarChartTheme.GetFolioInkColor(_actNumber);
         Color brass = new(0.76f, 0.54f, 0.14f, 0.85f);
 
-        DrawArc(origin, 22f, 0f, Mathf.Tau, 32, new Color(ink.R, ink.G, ink.B, 0.42f), 1.4f, true);
-        DrawArc(origin, 16f, 0f, Mathf.Tau, 28, brass, 1.3f, true);
+        _canvas.DrawArc(new CanvasArc(origin, 22f, 0f, Mathf.Tau, 32), new Color(ink.R, ink.G, ink.B, 0.42f), 1.4f, true);
+        _canvas.DrawArc(new CanvasArc(origin, 16f, 0f, Mathf.Tau, 28), brass, 1.3f, true);
         DrawCardinalTicks(origin, 22f, 28f, new Color(ink.R, ink.G, ink.B, 0.48f));
-        DrawString(font, origin + new Vector2(-36f, 34f), "EMBARK", HorizontalAlignment.Center, 72f, 9, new Color(ink.R, ink.G, ink.B, 0.72f));
+        _canvas.DrawString(font, origin + new Vector2(-36f, 34f), "EMBARK", HorizontalAlignment.Center, 72f, 9, new Color(ink.R, ink.G, ink.B, 0.72f));
 
         if (_currentFloor >= 0)
         {
@@ -134,7 +147,7 @@ internal sealed partial class StarChartLanesCanvas : Control
         Color crimson = new(0.66f, 0.14f, 0.16f, 1.0f);
         for (int r = 0; r < 3; r++)
         {
-            DrawCircle(center, 66f + r * 20f, new Color(crimson.R, crimson.G, crimson.B, 0.08f - r * 0.02f), true, -1f, true);
+            _canvas.DrawCircle(center, 66f + r * 20f, new Color(crimson.R, crimson.G, crimson.B, 0.08f - r * 0.02f), true, -1f, true);
         }
 
         float spin = _pulseTime * 0.16f;
@@ -148,7 +161,7 @@ internal sealed partial class StarChartLanesCanvas : Control
         float step = Mathf.Tau / segments;
         for (int i = 0; i < segments; i += 2)
         {
-            DrawArc(center, radius, rot + i * step + 0.06f, rot + (i + 1) * step - 0.06f, 14, color, 1.5f, true);
+            _canvas.DrawArc(new CanvasArc(center, radius, rot + i * step + 0.06f, rot + (i + 1) * step - 0.06f, 14), color, 1.5f, true);
         }
     }
 
@@ -158,7 +171,7 @@ internal sealed partial class StarChartLanesCanvas : Control
         {
             float a = i * Mathf.Pi * 0.5f;
             Vector2 dir = new(Mathf.Cos(a), Mathf.Sin(a));
-            DrawLine(center + dir * innerR, center + dir * outerR, col, 1.4f, true);
+            _canvas.DrawLine(center + dir * innerR, center + dir * outerR, col, 1.4f, true);
         }
     }
 
@@ -217,8 +230,8 @@ internal sealed partial class StarChartLanesCanvas : Control
         DrawSolidCurve(from, to, new Color(0.56f, 0.11f, 0.11f, a), 2.5f, seed);
         (Vector2 c1, Vector2 c2) = StarChartTrailMath.GetBezierControls(from, to, seed);
         Color brass = new(0.84f, 0.62f, 0.20f, a);
-        DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.34f), 2.4f, brass, true, -1f, true);
-        DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.66f), 2.4f, brass, true, -1f, true);
+        _canvas.DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.34f), 2.4f, brass, true, -1f, true);
+        _canvas.DrawCircle(StarChartTrailMath.EvalBezier(from, c1, c2, to, 0.66f), 2.4f, brass, true, -1f, true);
     }
 
     private void DrawPreviewEdge(StarChartEdgeView edge, Vector2 from, Vector2 to, uint seed)
@@ -257,8 +270,8 @@ internal sealed partial class StarChartLanesCanvas : Control
 
             float r = GetNodeBaseRadius(node.NodeType);
             Vector2 off = pos + new Vector2(2.0f, 4.0f);
-            DrawCircle(off, r + 3.5f, new Color(ink.R, ink.G, ink.B, 0.22f), true, -1f, true);
-            DrawCircle(off, r + 1.0f, new Color(ink.R, ink.G, ink.B, 0.30f), true, -1f, true);
+            _canvas.DrawCircle(off, r + 3.5f, new Color(ink.R, ink.G, ink.B, 0.22f), true, -1f, true);
+            _canvas.DrawCircle(off, r + 1.0f, new Color(ink.R, ink.G, ink.B, 0.30f), true, -1f, true);
         }
     }
 
@@ -281,28 +294,28 @@ internal sealed partial class StarChartLanesCanvas : Control
         if (node.Modifier == SectorModifier.Overclocked && !node.IsVisited)
         {
             float p = 0.5f + 0.5f * Mathf.Sin(_pulseTime * 3.2f);
-            DrawArc(pos, baseRadius + 6f + p * 3f, 0f, Mathf.Tau, 32, new Color(0.76f, 0.16f, 0.16f, 0.55f + 0.28f * p), 2.1f, true);
+            _canvas.DrawArc(new CanvasArc(pos, baseRadius + 6f + p * 3f, 0f, Mathf.Tau, 32), new Color(0.76f, 0.16f, 0.16f, 0.55f + 0.28f * p), 2.1f, true);
         }
 
         if (node.IsReachable)
         {
             float pulse = 0.5f + 0.5f * Mathf.Sin(_pulseTime * 2.8f);
             DrawArcRing(pos, baseRadius + 6.5f, _pulseTime * 0.45f, 10, new Color(0.78f, 0.22f, 0.12f, 0.85f));
-            DrawArc(pos, baseRadius + 8f + pulse * 4f, 0f, Mathf.Tau, 40, new Color(0.86f, 0.62f, 0.16f, 0.34f + 0.36f * (1f - pulse)), 1.8f, true);
+            _canvas.DrawArc(new CanvasArc(pos, baseRadius + 8f + pulse * 4f, 0f, Mathf.Tau, 40), new Color(0.86f, 0.62f, 0.16f, 0.34f + 0.36f * (1f - pulse)), 1.8f, true);
         }
 
         if (node.IsCurrent || _hoveredNodeId == node.Id)
         {
             Color focus = node.IsCurrent ? new Color(0.68f, 0.14f, 0.14f, 0.90f) : new Color(0.24f, 0.18f, 0.12f, 0.85f);
-            DrawArc(pos, baseRadius + 5f, 0f, Mathf.Tau, 40, focus, 2.0f, true);
+            _canvas.DrawArc(new CanvasArc(pos, baseRadius + 5f, 0f, Mathf.Tau, 40), focus, 2.0f, true);
             DrawCardinalTicks(pos, baseRadius + 2f, baseRadius + 9f, focus);
         }
 
         if (MatchesFilter(node))
         {
             float glow = 0.55f + 0.45f * Mathf.Sin(_pulseTime * 4.0f);
-            DrawArc(pos, baseRadius + 9.5f, 0f, Mathf.Tau, 40, new Color(0.92f, 0.68f, 0.18f, 0.72f * glow), 2.4f, true);
-            DrawArc(pos, baseRadius + 13f, 0f, Mathf.Tau, 40, new Color(0.74f, 0.22f, 0.14f, 0.54f * glow), 1.6f, true);
+            _canvas.DrawArc(new CanvasArc(pos, baseRadius + 9.5f, 0f, Mathf.Tau, 40), new Color(0.92f, 0.68f, 0.18f, 0.72f * glow), 2.4f, true);
+            _canvas.DrawArc(new CanvasArc(pos, baseRadius + 13f, 0f, Mathf.Tau, 40), new Color(0.74f, 0.22f, 0.14f, 0.54f * glow), 1.6f, true);
         }
     }
 
@@ -319,7 +332,7 @@ internal sealed partial class StarChartLanesCanvas : Control
 
     private void DrawSolidCurve(Vector2 from, Vector2 to, Color color, float width, uint seed)
     {
-        DrawPolyline(StarChartTrailMath.SampleBezier(from, to, seed), color, width, true);
+        _canvas.DrawPolyline(StarChartTrailMath.SampleBezier(from, to, seed), color, width, true);
     }
 
     private void DrawHandInkedFootsteps(Vector2 from, Vector2 to, Color color, uint seed)
@@ -356,11 +369,11 @@ internal sealed partial class StarChartLanesCanvas : Control
                 Vector2 p1 = a.Lerp(b, (local + step) / segLen) + perp * jit;
                 if (segIdx % 3 == 0)
                 {
-                    DrawCircle(p0.Lerp(p1, 0.5f), 1.8f, color, true, -1f, true);
+                    _canvas.DrawCircle(p0.Lerp(p1, 0.5f), 1.8f, color, true, -1f, true);
                 }
                 else
                 {
-                    DrawLine(p0, p1, color, 2.1f, true);
+                    _canvas.DrawLine(p0, p1, color, 2.1f, true);
                 }
             }
 
@@ -378,8 +391,8 @@ internal sealed partial class StarChartLanesCanvas : Control
             float t = (_pulseTime * 0.42f + m * 0.333f) % 1.0f;
             Vector2 p = StarChartTrailMath.EvalBezier(from, c1, c2, to, t);
             float env = Mathf.Sin(t * Mathf.Pi);
-            DrawCircle(p, 4.6f, new Color(baseColor.R, baseColor.G, baseColor.B, 0.28f * env), true, -1f, true);
-            DrawCircle(p, 2.3f, new Color(baseColor.R, baseColor.G, baseColor.B, 0.94f * env), true, -1f, true);
+            _canvas.DrawCircle(p, 4.6f, new Color(baseColor.R, baseColor.G, baseColor.B, 0.28f * env), true, -1f, true);
+            _canvas.DrawCircle(p, 2.3f, new Color(baseColor.R, baseColor.G, baseColor.B, 0.94f * env), true, -1f, true);
         }
     }
 }

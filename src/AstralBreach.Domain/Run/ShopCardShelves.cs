@@ -24,9 +24,9 @@ internal sealed record ShopCardShelves(
         ImmutableArray<CardDefinition> nonStarter = [.. cardPool.Where(static card => card.Rarity != CardRarity.Starter)];
         ImmutableArray<CardDefinition> factionCards = [.. nonStarter.Where(card => faction.Fits(card.FactionTag))];
         return new ShopCardShelves(
-            FactionUnits: [.. factionCards.Where(static card => card.CardType == CardType.Unit)],
-            FactionOrders: [.. factionCards.Where(static card => card.CardType == CardType.Order)],
-            FactionSupport: [.. factionCards.Where(static card => card.CardType is CardType.Banner or CardType.Augment)],
+            FactionUnits: [.. factionCards.Where(static card => card.Play.CardType == CardType.Unit)],
+            FactionOrders: [.. factionCards.Where(static card => card.Play.CardType == CardType.Order)],
+            FactionSupport: [.. factionCards.Where(static card => card.Play.CardType is CardType.Banner or CardType.Augment)],
             FactionNonStarter: factionCards,
             Exotic: [.. nonStarter.Where(card => !faction.Fits(card.FactionTag))],
             AllNonStarter: nonStarter,

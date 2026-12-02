@@ -34,19 +34,20 @@ internal sealed class CardsSuite(
             Dictionary<CommanderDefId, GauntletMetrics> baselines =
                 roster.Commanders.ToDictionary(c => c.Id, c => gauntlet.RunBaseline(c, conditions));
 
-            List<CardAuditRow> rows = [];
+            List<MeasuredCard> measured = [];
             foreach (CardDefinition card in auditCards)
             {
                 CommanderDefinition commander = roster.AuditCommanderFor(card.FactionTag);
                 GauntletMetrics variant = gauntlet.RunWithCard(commander, conditions, card.Id);
-                rows.Add(RowFor(card, baselines[commander.Id], variant));
+                measured.Add(Measure(card, commander.Id, baselines[commander.Id], variant));
             }
 
+            List<CardAuditRow> rows = PeerFlagging.Flag(measured);
             CardAuditPrinter.Print(output, ModeLabel.Of(mode), options.Trials, stopwatch.Elapsed, rows);
         }
     }
 
-    private static CardAuditRow RowFor(CardDefinition card, GauntletMetrics baseline, GauntletMetrics variant)
+    private static MeasuredCard Measure(CardDefinition card, CommanderDefId commander, GauntletMetrics baseline, GauntletMetrics variant)
     {
         double winDelta = variant.WinRatePercent - baseline.WinRatePercent;
         double hpPercentDelta = variant.AvgHpLeftPercent - baseline.AvgHpLeftPercent;
@@ -54,13 +55,13 @@ internal sealed class CardsSuite(
         double impactScore = CardAuditVerdict.ImpactScore(winDelta, hpPercentDelta, pulsesDelta);
         double playRate = variant.InjectedCardPlayRatePercent;
 
-        string costLabel = card.IsXCost
+        string costLabel = card.Cost.IsXCost
             ? "X"
-            : card.EnergyCost.ToString(CultureInfo.InvariantCulture);
+            : card.Cost.Energy.ToString(CultureInfo.InvariantCulture);
 
-        return new CardAuditRow(
-            new AuditedCard(card.Id.Value, card.FactionTag, card.CardType, card.Rarity, costLabel),
-            new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore),
-            CardAuditVerdict.Flag(playRate, impactScore, winDelta));
+        return new MeasuredCard(
+            commander,
+            new AuditedCard(card.Id.Value, card.FactionTag, card.Play.CardType, card.Rarity, costLabel),
+            new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore));
     }
 }

@@ -95,7 +95,8 @@ internal sealed class BattleTelemetryCollector
 
     private void HandleDamageDealt(DamageDealtEvent dmg)
     {
-        if (dmg.FinalAmount <= 0)
+        int amount = dmg.Damage.FinalAmount;
+        if (amount <= 0)
         {
             return;
         }
@@ -104,17 +105,17 @@ internal sealed class BattleTelemetryCollector
         {
             if (TryGetPlayerUnitDef(sourceId, out UnitDefId sourceDefId))
             {
-                GetOrCreateUnitTelemetry(sourceDefId).TotalDamageDealt += dmg.FinalAmount;
+                GetOrCreateUnitTelemetry(sourceDefId).TotalDamageDealt += amount;
             }
         }
         else if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
         {
-            UnattributedStatusDamage += dmg.FinalAmount;
+            UnattributedStatusDamage += amount;
         }
 
         if (TryGetPlayerUnitDef(dmg.TargetId, out UnitDefId targetDefId))
         {
-            GetOrCreateUnitTelemetry(targetDefId).TotalDamageTaken += dmg.FinalAmount;
+            GetOrCreateUnitTelemetry(targetDefId).TotalDamageTaken += amount;
         }
     }
 

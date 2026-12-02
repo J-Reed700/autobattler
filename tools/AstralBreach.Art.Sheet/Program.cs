@@ -1,67 +1,89 @@
 using System.Diagnostics;
+using System.Globalization;
 using System.Text.Json;
 using AstralBreach.Art.Backdrops;
 using AstralBreach.Art.Props.Banners;
 using AstralBreach.Art.Props.Emblems;
-using AstralBreach.Art.Sheet;
 using AstralBreach.Art.Units;
 using PixelForge.Imaging;
 
-if (args.Length < 1)
+namespace AstralBreach.Art.Sheet;
+
+/// <summary>Renders contact sheets of every unit portrait, emblem, card, strip and backdrop for a visual check.</summary>
+internal static class Program
 {
-    Console.Error.WriteLine("usage: <out-dir> [id-filter] [scale]");
-    return 2;
-}
-
-string outDir = args[0];
-string filter = args.Length > 1 ? args[1] : string.Empty;
-int scale = args.Length > 2 ? int.Parse(args[2], System.Globalization.CultureInfo.InvariantCulture) : 2;
-Directory.CreateDirectory(outDir);
-
-string repoRoot = FindRepoRoot(AppContext.BaseDirectory);
-using JsonDocument units = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "units.json")));
-List<string> ids = [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.Ordinal))];
-
-var timer = Stopwatch.StartNew();
-var tiles = new List<PixelCanvas>();
-foreach (string id in ids)
-{
-    PixelCanvas portrait = UnitPortraitRenderer.RenderPortrait(id);
-    tiles.Add(portrait.Upscale(scale));
-}
-
-if (tiles.Count > 0)
-{
-    File.WriteAllBytes(Path.Combine(outDir, "units.png"), PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
-}
-
-Console.WriteLine($"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {Path.Combine(outDir, "units.png")}");
-Console.WriteLine(string.Join(", ", ids));
-
-List<PixelCanvas> emblems = [.. MapEmblemRenderer.KnownKeys.Select(k => MapEmblemRenderer.Render(k).Upscale(scale * 2))];
-File.WriteAllBytes(Path.Combine(outDir, "emblems.png"), PngEncoder.Encode(ContactSheet.Build(emblems, emblems.Count)));
-List<PixelCanvas> cards = [.. CardArtRenderer.KnownKeys.Select(k => CardArtRenderer.Render(k).Upscale(scale * 2))];
-File.WriteAllBytes(Path.Combine(outDir, "cards.png"), PngEncoder.Encode(ContactSheet.Build(cards, 2)));
-List<PixelCanvas> strips = [.. CardArtRenderer.KnownKeys.Select(k => CardArtRenderer.Render(k, CardArtFormat.Strip).Upscale(scale * 2))];
-strips.AddRange(ids.Take(6).Select(id => UnitPortraitRenderer.RenderStrip(id).Upscale(scale * 2)));
-File.WriteAllBytes(Path.Combine(outDir, "strips.png"), PngEncoder.Encode(ContactSheet.Build(strips, 2)));
-var backdropTimer = Stopwatch.StartNew();
-List<PixelCanvas> backdrops = [.. BackdropRenderer.KnownKeys.Select(k => BackdropRenderer.Render(k).Flatten().Upscale(scale))];
-File.WriteAllBytes(Path.Combine(outDir, "backdrops.png"), PngEncoder.Encode(ContactSheet.Build(backdrops, 2)));
-
-Console.WriteLine($"backdrops in {backdropTimer.ElapsedMilliseconds} ms");
-Console.WriteLine($"emblems: {string.Join(", ", MapEmblemRenderer.KnownKeys)}; cards: {string.Join(", ", CardArtRenderer.KnownKeys)}");
-return 0;
-
-static string FindRepoRoot(string start)
-{
-    for (DirectoryInfo? dir = new(start); dir is not null; dir = dir.Parent)
+    private static int Main(string[] args)
     {
-        if (File.Exists(Path.Combine(dir.FullName, "AstralBreach.slnx")))
+        if (args.Length < 1)
         {
-            return dir.FullName;
+            Console.Error.WriteLine("usage: <out-dir> [id-filter] [scale]");
+            return 2;
         }
+
+        string outDir = args[0];
+        string filter = args.Length > 1 ? args[1] : string.Empty;
+        int scale = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 2;
+        Directory.CreateDirectory(outDir);
+
+        List<string> ids = ReadUnitIds(filter);
+        RenderUnits(outDir, ids, scale);
+        RenderProps(outDir, ids, scale);
+        return 0;
     }
 
-    throw new DirectoryNotFoundException("AstralBreach.slnx not found above " + start);
+    private static List<string> ReadUnitIds(string filter)
+    {
+        string repoRoot = FindRepoRoot(AppContext.BaseDirectory);
+        using JsonDocument units = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "units.json")));
+        return [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.Ordinal))];
+    }
+
+    private static void RenderUnits(string outDir, List<string> ids, int scale)
+    {
+        var timer = Stopwatch.StartNew();
+        var tiles = new List<PixelCanvas>();
+        foreach (string id in ids)
+        {
+            PixelCanvas portrait = UnitPortraitRenderer.RenderPortrait(id);
+            tiles.Add(portrait.Upscale(scale));
+        }
+
+        if (tiles.Count > 0)
+        {
+            File.WriteAllBytes(Path.Combine(outDir, "units.png"), PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
+        }
+
+        Console.WriteLine($"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {Path.Combine(outDir, "units.png")}");
+        Console.WriteLine(string.Join(", ", ids));
+    }
+
+    private static void RenderProps(string outDir, List<string> ids, int scale)
+    {
+        List<PixelCanvas> emblems = [.. MapEmblemRenderer.KnownKeys.Select(k => MapEmblemRenderer.Render(k).Upscale(scale * 2))];
+        File.WriteAllBytes(Path.Combine(outDir, "emblems.png"), PngEncoder.Encode(ContactSheet.Build(emblems, emblems.Count)));
+        List<PixelCanvas> cards = [.. CardArtRenderer.KnownKeys.Select(k => CardArtRenderer.Render(k).Upscale(scale * 2))];
+        File.WriteAllBytes(Path.Combine(outDir, "cards.png"), PngEncoder.Encode(ContactSheet.Build(cards, 2)));
+        List<PixelCanvas> strips = [.. CardArtRenderer.KnownKeys.Select(k => CardArtRenderer.Render(k, CardArtFormat.Strip).Upscale(scale * 2))];
+        strips.AddRange(ids.Take(6).Select(id => UnitPortraitRenderer.RenderStrip(id).Upscale(scale * 2)));
+        File.WriteAllBytes(Path.Combine(outDir, "strips.png"), PngEncoder.Encode(ContactSheet.Build(strips, 2)));
+        var backdropTimer = Stopwatch.StartNew();
+        List<PixelCanvas> backdrops = [.. BackdropRenderer.KnownKeys.Select(k => BackdropRenderer.Render(k).Flatten().Upscale(scale))];
+        File.WriteAllBytes(Path.Combine(outDir, "backdrops.png"), PngEncoder.Encode(ContactSheet.Build(backdrops, 2)));
+
+        Console.WriteLine($"backdrops in {backdropTimer.ElapsedMilliseconds} ms");
+        Console.WriteLine($"emblems: {string.Join(", ", MapEmblemRenderer.KnownKeys)}; cards: {string.Join(", ", CardArtRenderer.KnownKeys)}");
+    }
+
+    private static string FindRepoRoot(string start)
+    {
+        for (DirectoryInfo? dir = new(start); dir is not null; dir = dir.Parent)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "AstralBreach.slnx")))
+            {
+                return dir.FullName;
+            }
+        }
+
+        throw new DirectoryNotFoundException("AstralBreach.slnx not found above " + start);
+    }
 }

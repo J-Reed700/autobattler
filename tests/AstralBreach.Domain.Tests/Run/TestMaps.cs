@@ -16,7 +16,7 @@ internal static class TestMaps
         {
             var id = new MapNodeId(i + 1);
             IReadOnlyList<MapNodeId> next = i < specs.Length - 1 ? [new MapNodeId(i + 2)] : [];
-            nodes.Add(new MapNode(id, i, 0, specs[i].Type, specs[i].EncounterId, specs[i].EventId, next));
+            nodes.Add(new MapNode(id, new MapNodePlacement(i, 0), specs[i].Type, specs[i].EncounterId, specs[i].EventId, next));
         }
 
         return new ActMap(actNumber, specs.Length, 1, nodes, new MapNodeId(specs.Length));
@@ -53,11 +53,11 @@ internal static class TestMaps
     /// <summary>Two floor-0 skirmishes, each leading to a floor-1 room (an elite, a forge camp) and on to the boss.</summary>
     public static ActMap BranchingFloorZero()
     {
-        var n1 = new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(3)]);
-        var n2 = new MapNode(new MapNodeId(2), 0, 1, MapNodeType.Skirmish, new EncounterDefId("enc_2"), null, [new MapNodeId(4)]);
-        var n3 = new MapNode(new MapNodeId(3), 1, 0, MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [new MapNodeId(5)]);
-        var n4 = new MapNode(new MapNodeId(4), 1, 1, MapNodeType.ForgeCamp, null, null, [new MapNodeId(5)]);
-        var n5 = new MapNode(new MapNodeId(5), 2, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
+        var n1 = new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(3)]);
+        var n2 = new MapNode(new MapNodeId(2), new MapNodePlacement(0, 1), MapNodeType.Skirmish, new EncounterDefId("enc_2"), null, [new MapNodeId(4)]);
+        var n3 = new MapNode(new MapNodeId(3), new MapNodePlacement(1, 0), MapNodeType.Elite, new EncounterDefId("enc_elite"), null, [new MapNodeId(5)]);
+        var n4 = new MapNode(new MapNodeId(4), new MapNodePlacement(1, 1), MapNodeType.ForgeCamp, null, null, [new MapNodeId(5)]);
+        var n5 = new MapNode(new MapNodeId(5), new MapNodePlacement(2, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         return new ActMap(1, 3, 2, [n1, n2, n3, n4, n5], new MapNodeId(5));
     }
 }

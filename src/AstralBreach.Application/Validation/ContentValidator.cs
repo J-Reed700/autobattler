@@ -68,7 +68,7 @@ public sealed class ContentValidator
         CheckCards(catalog, checks);
         CheckEncounters(catalog, checks);
         CheckCommanders(catalog, checks);
-        CheckGrantedAugments(catalog, checks);
+        CheckOpenings(catalog, checks);
         CheckAnomalyEvents(catalog, checks);
         CheckDoctrines(catalog, checks);
         CheckRelics(catalog, checks);
@@ -96,7 +96,7 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.Augments), augment.Id.Value);
             checks.EventKind(at, augment);
-            checks.Effects($"{at}.Effects", augment.Effects);
+            checks.Effects($"{at}.Effects", augment.Reaction.Effects);
         }
     }
 
@@ -106,22 +106,39 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.Units), unit.Id.Value);
 
-            // A critical hit multiplies the unit's damage by this, so it must be positive.
-            double critMultiplier = unit.BaseStats.CritMultiplier;
-            checks.InRange($"{at}.BaseStats.CritMultiplier", critMultiplier > 0, critMultiplier);
-            if (unit.ActiveAbility is not null)
+            CheckBaseStats($"{at}.BaseStats", unit.BaseStats, checks);
+            if (unit.Kit.ActiveAbility is not null)
             {
-                checks.Effects($"{at}.ActiveAbility.Effects", unit.ActiveAbility.Effects);
+                checks.Effects($"{at}.ActiveAbility.Effects", unit.Kit.ActiveAbility.Effects);
             }
 
             checks.NoManaLoop($"{at}.ActiveAbility.Effects", unit);
-            checks.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId, catalog.Augments);
-            checks.NotOffered($"{at}.Tier2UnlockTriggerId", unit.Tier2UnlockTriggerId);
-            foreach (TriggerDefinition innate in unit.InnateTriggers)
+            checks.OptionalReference($"{at}.Tier2UnlockTriggerId", unit.Promotion.Tier2UnlockTriggerId, catalog.Augments);
+            checks.NotOffered($"{at}.Tier2UnlockTriggerId", unit.Promotion.Tier2UnlockTriggerId);
+            foreach (TriggerDefinition innate in unit.Kit.InnateTriggers)
             {
                 checks.NotOffered($"{at}.InnateTriggerIds", innate);
             }
         }
+    }
+
+    // A unit is stated within the bounds a stat change keeps its stats in, so none shifts at its first change, a tier's
+    // bonus among them: at least 1 HP; no attack, flux, armor, mana regeneration or range below none; its haste and
+    // leech in their ranges; and a critical chance from 0 to 1. A critical hit multiplies the unit's damage by its
+    // multiplier, so that must be positive.
+    private static void CheckBaseStats(string at, UnitStats stats, ContentChecks checks)
+    {
+        UnitOffense offense = stats.Offense;
+        checks.InRange($"{at}.MaxHp", stats.MaxHp >= 1, stats.MaxHp);
+        checks.InRange($"{at}.Attack", offense.Attack >= 0, offense.Attack);
+        checks.InRange($"{at}.Flux", offense.Flux >= 0, offense.Flux);
+        checks.InRange($"{at}.Haste", offense.IsHasteInRange, offense.Haste);
+        checks.InRange($"{at}.CritChance", offense.CritChance is >= 0 and <= 1, offense.CritChance);
+        checks.InRange($"{at}.CritMultiplier", offense.CritMultiplier > 0, offense.CritMultiplier);
+        checks.InRange($"{at}.Armor", stats.Armor >= 0, stats.Armor);
+        checks.InRange($"{at}.ManaRegen", stats.Mana.Regen >= 0, stats.Mana.Regen);
+        checks.InRange($"{at}.Leech", stats.IsLeechInRange, stats.Leech);
+        checks.InRange($"{at}.Range", stats.Range >= 0, stats.Range);
     }
 
     // A battle summons each side's Swarm summon from the units, whichever side's synergy is in play.
@@ -138,30 +155,30 @@ public sealed class ContentValidator
             string at = checks.Owner(nameof(catalog.Cards), card.Id.Value);
             string deployAt = $"{at}.DeployUnitDefId";
             string augmentAt = $"{at}.AugmentDefId";
-            checks.NotNegativeCost($"{at}.EnergyCost", card.EnergyCost);
-            checks.NotNegativeCost($"{at}.StarCost", card.StarCost);
+            checks.NotNegativeCost($"{at}.EnergyCost", card.Cost.Energy);
+            checks.NotNegativeCost($"{at}.StarCost", card.Cost.Stars);
 
             // Unit and Banner cards deploy their unit and Augment cards attach their augment; without the
             // reference the card can never be played.
-            if (card.CardType is CardType.Unit or CardType.Banner)
+            if (card.Play.CardType is CardType.Unit or CardType.Banner)
             {
-                checks.RequiredReference(deployAt, card.DeployUnitDefId, catalog.Units);
+                checks.RequiredReference(deployAt, card.Play.DeployUnitDefId, catalog.Units);
             }
             else
             {
-                checks.OptionalReference(deployAt, card.DeployUnitDefId, catalog.Units);
+                checks.OptionalReference(deployAt, card.Play.DeployUnitDefId, catalog.Units);
             }
 
-            if (card.CardType == CardType.Augment)
+            if (card.Play.CardType == CardType.Augment)
             {
-                checks.RequiredReference(augmentAt, card.AugmentDefId, catalog.Augments);
+                checks.RequiredReference(augmentAt, card.Play.AugmentDefId, catalog.Augments);
             }
             else
             {
-                checks.OptionalReference(augmentAt, card.AugmentDefId, catalog.Augments);
+                checks.OptionalReference(augmentAt, card.Play.AugmentDefId, catalog.Augments);
             }
 
-            checks.NotOffered(augmentAt, card.AugmentDefId);
+            checks.NotOffered(augmentAt, card.Play.AugmentDefId);
 
             checks.OrderEffects($"{at}.OrderEffects", card);
         }
@@ -193,32 +210,36 @@ public sealed class ContentValidator
         {
             string at = checks.Owner(nameof(catalog.Commanders), commander.Id.Value);
             checks.Reference($"{at}.UnitDefId", commander.UnitDefId, catalog.Units);
-            checks.Reference($"{at}.StartingRelicId", commander.StartingRelicId, catalog.Relics);
+            checks.Reference($"{at}.StartingRelicId", commander.StartingKit.RelicId, catalog.Relics);
             // A run's deck never drops below the minimum and restore refuses a save that does, so a smaller
             // starter deck would start runs whose first save cannot be loaded.
-            checks.AtLeast($"{at}.StarterDeckCardIds", commander.StarterDeckCardIds.Count, RunDeck.MinimumSize);
-            for (int i = 0; i < commander.StarterDeckCardIds.Count; i++)
+            checks.AtLeast($"{at}.StarterDeckCardIds", commander.StartingKit.DeckCardIds.Count, RunDeck.MinimumSize);
+            for (int i = 0; i < commander.StartingKit.DeckCardIds.Count; i++)
             {
-                checks.Reference($"{at}.StarterDeckCardIds[{i}]", commander.StarterDeckCardIds[i], catalog.Cards);
+                checks.Reference($"{at}.StarterDeckCardIds[{i}]", commander.StartingKit.DeckCardIds[i], catalog.Cards);
             }
         }
     }
 
-    private static void CheckGrantedAugments(IContentCatalog catalog, ContentChecks checks)
+    private static void CheckOpenings(IContentCatalog catalog, ContentChecks checks)
     {
         foreach (CardEnchantmentDefinition enchantment in Ordered(catalog.Enchantments.Values, e => e.Id.Value))
         {
-            string at = checks.Owner(nameof(catalog.Enchantments), enchantment.Id.Value);
-            checks.OptionalReference($"{at}.GrantedAugmentId", enchantment.GrantedAugmentId, catalog.Augments);
-            checks.NotOffered($"{at}.GrantedAugmentId", enchantment.GrantedAugmentId);
+            CheckOpening(checks.Owner(nameof(catalog.Enchantments), enchantment.Id.Value), enchantment.Opening, catalog, checks);
         }
 
         foreach (ItemDefinition item in Ordered(catalog.Items.Values, i => i.Id.Value))
         {
-            string at = checks.Owner(nameof(catalog.Items), item.Id.Value);
-            checks.OptionalReference($"{at}.GrantedAugmentId", item.GrantedAugmentId, catalog.Augments);
-            checks.NotOffered($"{at}.GrantedAugmentId", item.GrantedAugmentId);
+            CheckOpening(checks.Owner(nameof(catalog.Items), item.Id.Value), item.Opening, catalog, checks);
         }
+    }
+
+    // What an item or an enchantment gives its unit as a battle opens: the augment it attaches is one the catalog
+    // holds, and one the player can be given.
+    private static void CheckOpening(string at, LoadoutOpening opening, IContentCatalog catalog, ContentChecks checks)
+    {
+        checks.OptionalReference($"{at}.GrantedAugmentId", opening.GrantedAugmentId, catalog.Augments);
+        checks.NotOffered($"{at}.GrantedAugmentId", opening.GrantedAugmentId);
     }
 
     private static void CheckAnomalyEvents(IContentCatalog catalog, ContentChecks checks)

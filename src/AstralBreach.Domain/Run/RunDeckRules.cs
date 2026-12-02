@@ -21,8 +21,8 @@ internal static class RunDeckRules
     /// </summary>
     private static void CheckDeckSize(RunMemento memento) =>
         UnreachableStateException.ThrowUnless(
-            memento.Deck.Count >= RunDeck.MinimumSize,
-            $"Saved deck holds {memento.Deck.Count} cards; a deck never drops below {RunDeck.MinimumSize}.");
+            memento.Deck.Cards.Length >= RunDeck.MinimumSize,
+            $"Saved deck holds {memento.Deck.Cards.Length} cards; a deck never drops below {RunDeck.MinimumSize}.");
 
     /// <summary>
     /// Each card joining the deck takes the next run-card ID, counting up from <see cref="RunCardEntry.FirstRunCardId"/>,
@@ -31,17 +31,17 @@ internal static class RunDeckRules
     private static void CheckRunCardIds(RunMemento memento)
     {
         UnreachableStateException.ThrowUnless(
-            memento.NextRunCardId >= RunCardEntry.FirstRunCardId,
-            $"Saved run's next run-card ID is {memento.NextRunCardId}; IDs count up from {RunCardEntry.FirstRunCardId}.");
+            memento.Deck.NextRunCardId >= RunCardEntry.FirstRunCardId,
+            $"Saved run's next run-card ID is {memento.Deck.NextRunCardId}; IDs count up from {RunCardEntry.FirstRunCardId}.");
         var seen = new HashSet<int>();
-        foreach (RunCardEntry card in memento.Deck)
+        foreach (RunCardEntry card in memento.Deck.Cards)
         {
             UnreachableStateException.ThrowUnless(
                 card.RunCardId >= RunCardEntry.FirstRunCardId,
                 $"Saved deck card {card.RunCardId} has an ID below {RunCardEntry.FirstRunCardId}, the first one given out.");
             UnreachableStateException.ThrowUnless(
-                card.RunCardId < memento.NextRunCardId,
-                $"Saved deck card {card.RunCardId} has an ID not yet given out; the next one is {memento.NextRunCardId}.");
+                card.RunCardId < memento.Deck.NextRunCardId,
+                $"Saved deck card {card.RunCardId} has an ID not yet given out; the next one is {memento.Deck.NextRunCardId}.");
             UnreachableStateException.ThrowUnless(seen.Add(card.RunCardId), $"Saved deck holds run-card ID {card.RunCardId} twice.");
         }
     }
@@ -50,9 +50,9 @@ internal static class RunDeckRules
     private static void CheckItems(RunMemento memento)
     {
         UnreachableStateException.ThrowUnless(
-            memento.CommanderEquippedItemIds.Count <= RunLoadout.MaxItemsPerUnit,
-            $"Saved commander carries {memento.CommanderEquippedItemIds.Count} items; a unit carries at most {RunLoadout.MaxItemsPerUnit}.");
-        foreach (RunCardEntry card in memento.Deck)
+            memento.Loadout.CommanderItems.Length <= RunLoadout.MaxItemsPerUnit,
+            $"Saved commander carries {memento.Loadout.CommanderItems.Length} items; a unit carries at most {RunLoadout.MaxItemsPerUnit}.");
+        foreach (RunCardEntry card in memento.Deck.Cards)
         {
             UnreachableStateException.ThrowUnless(
                 card.EquippedItemIds.Count <= RunLoadout.MaxItemsPerUnit,
@@ -67,13 +67,13 @@ internal static class RunDeckRules
     private static void CheckRelicsAndOffers(RunMemento memento)
     {
         UnreachableStateException.ThrowUnless(
-            memento.Relics.Distinct().Count() == memento.Relics.Count,
+            memento.Loadout.Relics.Distinct().Count() == memento.Loadout.Relics.Length,
             "Saved run owns a relic twice.");
         UnreachableStateException.ThrowUnless(
-            memento.RecentlyOfferedCardIds.Distinct().Count() == memento.RecentlyOfferedCardIds.Count,
+            memento.Offers.RecentlyOffered.Distinct().Count() == memento.Offers.RecentlyOffered.Length,
             "Saved offer history holds a card twice.");
         UnreachableStateException.ThrowUnless(
-            memento.RecentlyOfferedCardIds.Count <= CardOfferHistory.MaxRecentlyOffered,
-            $"Saved offer history holds {memento.RecentlyOfferedCardIds.Count} cards; it keeps the latest {CardOfferHistory.MaxRecentlyOffered}.");
+            memento.Offers.RecentlyOffered.Length <= CardOfferHistory.MaxRecentlyOffered,
+            $"Saved offer history holds {memento.Offers.RecentlyOffered.Length} cards; it keeps the latest {CardOfferHistory.MaxRecentlyOffered}.");
     }
 }

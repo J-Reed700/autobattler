@@ -91,7 +91,7 @@ internal sealed class RunRecorder
 
     private void CheckResumes(string saved)
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, _battleFactory, _repository);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, _battleFactory, _repository, TestHelpers.NewPlayer(_catalog));
         if (!resumed.IsLoaded)
         {
             Note($"!! save does not resume: {resumed.Status} {resumed.Diagnostic}");

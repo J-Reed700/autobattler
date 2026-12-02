@@ -101,20 +101,7 @@ public sealed class CombatTickService : ICombatTickService
             battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
         }
 
-        if (unit.AttackCooldownTicks > 0)
-        {
-            unit.AttackCooldownTicks = Math.Max(0.0, unit.AttackCooldownTicks - 1.0);
-        }
-
-        if (unit.MoveCooldownTicks > 0)
-        {
-            unit.MoveCooldownTicks--;
-        }
-
-        if (unit.SkirmishDashCooldownTicks > 0)
-        {
-            unit.SkirmishDashCooldownTicks--;
-        }
+        unit.CountCooldownsDown();
     }
 
     /// <summary>Step 2: one unit's turn: pick a target, then cast, else move, else basic attack.</summary>
@@ -145,7 +132,7 @@ public sealed class CombatTickService : ICombatTickService
         }
 
         // Cast active Mana ability if ready!
-        if (unit.CanCastAbility && unit.Definition.ActiveAbility is not null)
+        if (unit.CanCastAbility && unit.Definition.Kit.ActiveAbility is not null)
         {
             ExecuteAbilityCast(battle, unit, target.Unit, target.Pos);
             battle.EventBus.Flush();
@@ -188,11 +175,11 @@ public sealed class CombatTickService : ICombatTickService
 
         if (decision.Action == MovementActionType.Retreat)
         {
-            unit.SkirmishDashCooldownTicks = SkirmishDashCooldownTicks;
+            unit.StartDashCooldown(SkirmishDashCooldownTicks);
         }
 
         // The timers are set before the shift notice, so listeners see the cooldowns after the move.
-        unit.MoveCooldownTicks = Math.Max(1, unit.Stats.MoveTicks);
+        unit.StartMoveCooldown(Math.Max(1, unit.Stats.MoveTicks));
         battle.NotifyUnitShifted(unit.Id, actor.Pos, destination, wasForced: false);
         battle.EventBus.Flush();
         return true;
@@ -202,7 +189,7 @@ public sealed class CombatTickService : ICombatTickService
     private static void TryBasicAttack(BattleAggregate battle, PositionedUnit actor, PositionedUnit target)
     {
         Unit unit = actor.Unit;
-        bool ready = unit.Stats.Attack > 0 && unit.Stats.Range > 0 && unit.AttackCooldownTicks <= 0.0;
+        bool ready = unit.Stats.Offense.Attack > 0 && unit.Stats.Range > 0 && unit.AttackCooldownTicks <= 0.0;
         if (!ready)
         {
             return;
@@ -219,7 +206,7 @@ public sealed class CombatTickService : ICombatTickService
 
     private void ExecuteAbilityCast(BattleAggregate battle, Unit caster, Unit target, HexCoord targetPos)
     {
-        var ability = caster.Definition.ActiveAbility!;
+        var ability = caster.Definition.Kit.ActiveAbility!;
         caster.ConsumeManaForCast();
 
         battle.EventBus.Publish(new AbilityCastEvent(battle.CurrentTick, caster.Id, ability.Id, target.Id));
@@ -240,7 +227,7 @@ public sealed class CombatTickService : ICombatTickService
     {
         TraitSynergies synergies = battle.SynergiesOf(attacker.Faction);
         int attackDamage = attacker.EffectiveAttack;
-        if (attacker.Definition.HasTrait(UnitTrait.Swarm))
+        if (attacker.Definition.Profile.HasTrait(UnitTrait.Swarm))
         {
             attackDamage += synergies.SwarmAttackBonus;
         }
@@ -261,9 +248,9 @@ public sealed class CombatTickService : ICombatTickService
 
         double haste = attacker.EffectiveHaste * synergies.HasteMultiplier;
         double ticksPerAttack = BattleAggregate.TicksPerSecond / Math.Max(0.1, haste);
-        attacker.AttackCooldownTicks = ticksPerAttack;
+        attacker.StartAttackCooldown(ticksPerAttack);
 
-        if (attacker.IsAlive && attacker.Stats.MaxMana > 0)
+        if (attacker.IsAlive && attacker.Stats.Mana.Max > 0)
         {
             battle.GrantMana(attacker.Id, attacker.Id, ManaGainPerBasicAttack);
         }

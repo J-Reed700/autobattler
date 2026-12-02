@@ -16,8 +16,8 @@ public sealed class KeywordGlossaryTests
         string body = KeywordGlossary.FindById(id)?.Body ?? throw new InvalidOperationException($"No glossary entry '{id}'.");
 
         Assert.Contains($"Breach Depth {deepest.Depth}", body, StringComparison.Ordinal);
-        Assert.Contains($"+{Percent(deepest.EliteBossHpBonusMultiplier - 1)}% HP", body, StringComparison.Ordinal);
-        Assert.Contains($"{Percent(1 - deepest.EliteBossCooldownMultiplier)}% shorter attack cooldowns", body, StringComparison.Ordinal);
+        Assert.Contains($"+{Percent(deepest.Enemies.EliteBossHpBonusMultiplier - 1)}% HP", body, StringComparison.Ordinal);
+        Assert.Contains($"{Percent(1 - deepest.Enemies.EliteBossCooldownMultiplier)}% shorter attack cooldowns", body, StringComparison.Ordinal);
     }
 
     private static string Percent(double share) =>

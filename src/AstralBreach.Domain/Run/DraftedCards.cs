@@ -11,7 +11,7 @@ internal static class DraftedCards
 {
     public static RunState Joining(RunState state, RunContent content, CardDefId cardId, int offeredLevel)
     {
-        bool relicUpgrades = DraftedCardUpgrade.Applies(content.Cards[cardId].CardType, content.OwnedRelics(state.Loadout));
+        bool relicUpgrades = DraftedCardUpgrade.Applies(content.Cards[cardId].Play.CardType, content.OwnedRelics(state.Loadout));
         int level = Math.Max(offeredLevel, relicUpgrades ? CardInstance.UpgradedLevel : 0);
         return state with { Deck = state.Deck.Joining(cardId, level) };
     }

@@ -82,27 +82,27 @@ internal sealed class ContentChecks
     /// </summary>
     public void OrderEffects(string location, CardDefinition card)
     {
-        bool isOrder = card.CardType == CardType.Order;
-        if (isOrder && card.OrderEffects is null)
+        bool isOrder = card.Play.CardType == CardType.Order;
+        if (isOrder && card.Play.OrderEffects is null)
         {
             Report(ContentProblemKind.MissingEffectField, location, string.Empty);
         }
-        else if (!isOrder && card.OrderEffects is not null)
+        else if (!isOrder && card.Play.OrderEffects is not null)
         {
-            Report(ContentProblemKind.OrderEffectsOnNonOrderCard, location, card.CardType.ToString());
+            Report(ContentProblemKind.OrderEffectsOnNonOrderCard, location, card.Play.CardType.ToString());
         }
 
-        Effects(location, card.OrderEffects ?? []);
+        Effects(location, card.Play.OrderEffects ?? []);
     }
 
     public void EventKind(string location, TriggerDefinition trigger)
     {
         string at = $"{location}.EventKind";
-        if (string.IsNullOrWhiteSpace(trigger.EventKind))
+        if (string.IsNullOrWhiteSpace(trigger.Reaction.EventKind))
         {
             // Stat-only equipment augments legitimately have no event kind; effects without one never fire. A list
             // with a step the loader could not read loads no steps, so a problem in a step says the file has some.
-            if (trigger.Effects.Count > 0 || LoaderReportedInStepOf($"{location}.Effects"))
+            if (trigger.Reaction.Effects.Count > 0 || LoaderReportedInStepOf($"{location}.Effects"))
             {
                 Report(ContentProblemKind.MissingEventKind, at, string.Empty);
             }
@@ -110,9 +110,9 @@ internal sealed class ContentChecks
             return;
         }
 
-        if (!_knownEventKinds.Contains(trigger.EventKind))
+        if (!_knownEventKinds.Contains(trigger.Reaction.EventKind))
         {
-            Report(ContentProblemKind.UnknownEventKind, at, trigger.EventKind);
+            Report(ContentProblemKind.UnknownEventKind, at, trigger.Reaction.EventKind);
         }
     }
 
@@ -158,7 +158,7 @@ internal sealed class ContentChecks
             AtLeast(location, triggers.Count, minimum: 1);
         }
 
-        foreach (TriggerDefinition trigger in triggers.Where(trigger => trigger.Priority != TriggerPriority.Doctrine))
+        foreach (TriggerDefinition trigger in triggers.Where(trigger => trigger.Reaction.Priority != TriggerPriority.Doctrine))
         {
             Report(ContentProblemKind.NotADoctrineTrigger, location, trigger.Id.Value);
         }
@@ -167,7 +167,7 @@ internal sealed class ContentChecks
     /// <summary>What the player can be given never names a doctrine trigger: only an encounter's bearer carries one.</summary>
     public void NotOffered(string location, TriggerDefinition? trigger)
     {
-        if (trigger?.Priority == TriggerPriority.Doctrine)
+        if (trigger?.Reaction.Priority == TriggerPriority.Doctrine)
         {
             Report(ContentProblemKind.DoctrineTriggerOffered, location, trigger.Id.Value);
         }

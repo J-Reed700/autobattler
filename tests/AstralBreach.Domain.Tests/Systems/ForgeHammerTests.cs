@@ -9,9 +9,12 @@ namespace AstralBreach.Domain.Tests.Systems;
 
 public sealed class ForgeHammerTests
 {
-    private static readonly CardDefinition UnitCard = new(new CardDefId("c_unit"), "Unit", "Desc", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
-    private static readonly CardDefinition BannerCard = new(new CardDefId("c_banner"), "Banner", "Desc", CardType.Banner, 2, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
-    private static readonly CardDefinition OrderCard = new(new CardDefId("c_order"), "Order", "Desc", CardType.Order, 1, CardTargetRule.None, Rarity: CardRarity.Common, FactionTag: FactionTags.Neutral);
+    private static readonly CardDefinition UnitCard = new(new CardDefId("c_unit"), "Unit", "Desc", FactionTags.Neutral, new CardCost(1),
+        new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId), Rarity: CardRarity.Common);
+    private static readonly CardDefinition BannerCard = new(new CardDefId("c_banner"), "Banner", "Desc", FactionTags.Neutral, new CardCost(2),
+        new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, DeployUnitDefId: AetherExtractorId), Rarity: CardRarity.Common);
+    private static readonly CardDefinition OrderCard = new(new CardDefId("c_order"), "Order", "Desc", FactionTags.Neutral, new CardCost(1),
+        new CardPlay(CardType.Order, CardTargetRule.None), Rarity: CardRarity.Common);
 
     private static readonly FrozenDictionary<CardDefId, CardDefinition> CardMap =
         new[] { UnitCard, BannerCard, OrderCard }.ToFrozenDictionary(c => c.Id);
@@ -31,7 +34,7 @@ public sealed class ForgeHammerTests
     public void ABoughtOrderCardIsLeftUnupgraded()
     {
         RunAggregate run = RunAtVoidMarket();
-        ShopCardOffer orderOffer = run.ActiveShop!.Cards.First(o => CardMap[o.CardDefId].CardType == CardType.Order);
+        ShopCardOffer orderOffer = run.ActiveShop!.Cards.First(o => CardMap[o.CardDefId].Play.CardType == CardType.Order);
 
         Assert.Equal(RunOperationError.None, run.BuyShopCard(orderOffer.OfferIndex));
 
@@ -42,7 +45,7 @@ public sealed class ForgeHammerTests
     public void ABoughtBannerCardEntersTheDeckUpgraded()
     {
         RunAggregate run = RunAtVoidMarket();
-        ShopCardOffer bannerOffer = run.ActiveShop!.Cards.First(o => CardMap[o.CardDefId].CardType == CardType.Banner);
+        ShopCardOffer bannerOffer = run.ActiveShop!.Cards.First(o => CardMap[o.CardDefId].Play.CardType == CardType.Banner);
 
         Assert.Equal(RunOperationError.None, run.BuyShopCard(bannerOffer.OfferIndex));
 
@@ -56,20 +59,25 @@ public sealed class ForgeHammerTests
             "Forge Hammer",
             "Auto-upgrades newly drafted Unit and Banner cards.",
             Rarity: RelicRarity.Rare,
-            Modifiers: new RelicPassiveModifiers(UpgradeDraftedUnits: true), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(UpgradeDraftedUnits: true)), FactionTag: FactionTags.Neutral);
 
         var commander = new CommanderDefinition(
-            new CommanderDefId("cmd_test"), CommanderUnitId, "Vaelis", "Commander", "aegis", "Desc", forgeHammer.Id,
-            [UnitCard.Id, OrderCard.Id, UnitCard.Id, OrderCard.Id]);
+            new CommanderDefId("cmd_test"),
+            CommanderUnitId,
+            "Vaelis",
+            "Commander",
+            "aegis",
+            "Desc",
+            new StartingKit(forgeHammer.Id, [UnitCard.Id, OrderCard.Id, UnitCard.Id, OrderCard.Id]));
 
         // A shrine on the way to the shop pays for both purchases, whatever a run starts with and a skirmish pays.
         var salvageCache = new AnomalyEventDefinition(
-            new AnomalyEventDefId("evt_salvage_cache"), "Salvage Cache", "Desc", [new AnomalyChoiceDefinition("Take", "Taken.", SalvageDelta: 1000)]);
+            new AnomalyEventDefId("evt_salvage_cache"), "Salvage Cache", "Desc", [new AnomalyChoiceDefinition("Take", "Taken.", new AnomalyResourceChange(SalvageDelta: 1000))]);
         MapNode[] nodes =
         [
-            new MapNode(new MapNodeId(1), 0, 0, MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(2)]),
-            new MapNode(new MapNodeId(2), 1, 0, MapNodeType.AnomalyShrine, null, salvageCache.Id, [new MapNodeId(3)]),
-            new MapNode(new MapNodeId(3), 2, 0, MapNodeType.VoidMarket, null, null, [])
+            new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.Skirmish, new EncounterDefId("enc_1"), null, [new MapNodeId(2)]),
+            new MapNode(new MapNodeId(2), new MapNodePlacement(1, 0), MapNodeType.AnomalyShrine, null, salvageCache.Id, [new MapNodeId(3)]),
+            new MapNode(new MapNodeId(3), new MapNodePlacement(2, 0), MapNodeType.VoidMarket, null, null, [])
         ];
         var map = new ActMap(1, nodes.Length, 1, nodes, nodes[^1].Id);
 
@@ -82,7 +90,7 @@ public sealed class ForgeHammerTests
     {
         Assert.Equal(RunOperationError.None, run.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 90, TestRuns.NoCosmetics));
-        CardDefId unitRewardChoice = run.PendingReward!.CardChoices.First(id => CardMap[id].CardType == CardType.Unit);
+        CardDefId unitRewardChoice = run.PendingReward!.CardDraft.Choices.First(id => CardMap[id].Play.CardType == CardType.Unit);
         Assert.Equal(RunOperationError.None, run.ClaimRewardCard(unitRewardChoice));
     }
 

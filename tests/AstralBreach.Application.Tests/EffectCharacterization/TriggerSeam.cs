@@ -34,14 +34,14 @@ internal static class TriggerSeam
         ArgumentNullException.ThrowIfNull(content);
         return content.Units.Values
             .OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)
-            .SelectMany(unit => unit.InnateTriggers.Select(innate => (innate.Id, unit.Id)));
+            .SelectMany(unit => unit.Kit.InnateTriggers.Select(innate => (innate.Id, unit.Id)));
     }
 
     /// <summary>The triggers that items grant to the commander who carries them.</summary>
     public static IEnumerable<AugmentDefId> ItemTriggers(IContentCatalog content)
     {
         ArgumentNullException.ThrowIfNull(content);
-        return content.Items.Values.Select(item => item.GrantedAugmentId).OfType<AugmentDefId>();
+        return content.Items.Values.Select(item => item.Opening.GrantedAugmentId).OfType<AugmentDefId>();
     }
 
     /// <summary>The triggers that doctrines attach to the enemy that bears them.</summary>
@@ -54,18 +54,18 @@ internal static class TriggerSeam
     // A passive trigger names no event. Content names events as the battle's events do, in any case.
     private static TriggerEvent EventOf(TriggerDefinition definition)
     {
-        if (definition.EventKind.Length == 0)
+        if (definition.Reaction.EventKind.Length == 0)
         {
             return TriggerEvent.None;
         }
 
-        return Enum.TryParse(definition.EventKind, ignoreCase: true, out TriggerEvent kind) && Enum.IsDefined(kind)
+        return Enum.TryParse(definition.Reaction.EventKind, ignoreCase: true, out TriggerEvent kind) && Enum.IsDefined(kind)
             ? kind
-            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {definition.EventKind}, which the harness cannot raise.");
+            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {definition.Reaction.EventKind}, which the harness cannot raise.");
     }
 
     private static TriggerFilter FilterOf(TriggerDefinition definition) =>
-        definition.OwnerOnly ? TriggerFilter.Owner
-        : definition.AlliedOnly ? TriggerFilter.Allies
+        definition.Reaction.OwnerOnly ? TriggerFilter.Owner
+        : definition.Reaction.AlliedOnly ? TriggerFilter.Allies
         : TriggerFilter.Anyone;
 }

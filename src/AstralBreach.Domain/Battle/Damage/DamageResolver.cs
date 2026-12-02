@@ -40,8 +40,8 @@ internal sealed class DamageResolver(
         DamageResult result = target.ApplyDamage(critical ?? amount, damageType, critical.HasValue);
         if (result.FinalAmount > 0)
         {
-            bus.Publish(new DamageDealtEvent(
-                timeline.CurrentTick, sourceId, targetId, targetHex, result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, isAbilityDamage));
+            var landed = new LandedDamage(result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, isAbilityDamage);
+            bus.Publish(new DamageDealtEvent(timeline.CurrentTick, sourceId, targetId, targetHex, landed));
             AfterLanding(sourceId, source, target, result);
         }
 
@@ -62,7 +62,7 @@ internal sealed class DamageResolver(
     /// <summary>A landed hit fills the target's mana, heals a leeching source, and reports the commander's wounds.</summary>
     private void AfterLanding(UnitId? sourceId, Unit? source, Unit target, DamageResult result)
     {
-        if (target.IsAlive && target.Stats.MaxMana > 0)
+        if (target.IsAlive && target.Stats.Mana.Max > 0)
         {
             effects.GrantMana(sourceId, target.Id, Math.Min(MaxManaPerHit, result.FinalAmount * ManaPerDamage));
         }

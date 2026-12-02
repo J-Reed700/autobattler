@@ -12,5 +12,5 @@ internal static class RunSaveRestore
         SavedRunResumer.Inspect(catalog, new BattleFactory(catalog), new JsonRunRepository(path));
 
     public static SaveLoadResult<RunSession> Resume(JsonContentCatalog catalog, string path) =>
-        SavedRunResumer.Resume(catalog, new BattleFactory(catalog), new JsonRunRepository(path));
+        SavedRunResumer.Resume(catalog, new BattleFactory(catalog), new JsonRunRepository(path), TestHelpers.NewPlayer(catalog));
 }

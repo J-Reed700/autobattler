@@ -29,14 +29,14 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
         {
             content.StartRun(_save.Repository, seed: 55555UL);
             _savedDeck = [.. Enumerable.Range(1, 6).Select(static i => RunCardEntry.Joining(i, BulwarkCardId, upgradeLevel: 1) with { EnchantmentId = BastionEnchantmentId })];
-            TestHelpers.SaveEditedRun(_save.Repository, m => m with { NextRunCardId = _savedDeck.Count + 1, Deck = _savedDeck });
+            TestHelpers.SaveEditedRun(_save.Repository, m => m with { Deck = new RunDeck([.. _savedDeck], NextRunCardId: _savedDeck.Count + 1) });
             _resumedRun = content.Resume(_save.Reopen()).GetSnapshot();
 
             CommanderDefinition commander = content.Catalog.GetCommander(new CommanderDefId("vaelis"));
             var setup = new BattleSetupConfig(
                 Encounter: TestHelpers.FirstFloorOfActOne(TestHelpers.SkirmishEncounterId),
                 Commander: new BattleCommanderSetup(commander.UnitDefId, _resumedRun.Commander.CurrentHp, _resumedRun.Commander.MaxHp, EquippedItemIds: []),
-                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id, c.EquippedItemIds))],
+                Deck: [.. _resumedRun.Inventory.Deck.Select(c => new BattleDeckCard(c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.Enchantment?.Id, c.Loadout.Gear.EquippedItemIds))],
                 RelicIds: [.. _resumedRun.Inventory.Relics.Select(r => r.Id)],
                 Mode: BattleModeKind.TacticalClash,
                 PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
@@ -62,8 +62,8 @@ public sealed class UpgradedCardsInBattleTests : IClassFixture<RealContentFixtur
     {
         Assert.Equal(
             _savedDeck.Select(c => (c.RunCardId, c.CardDefId, c.UpgradeLevel, c.EnchantmentId)),
-            _resumedRun.Inventory.Deck.Select(c => (c.RunCardId, c.Definition.Id, c.UpgradeLevel, c.Enchantment?.Id)));
-        Assert.All(_resumedRun.Inventory.Deck, card => Assert.Empty(card.EquippedItemIds));
+            _resumedRun.Inventory.Deck.Select(c => (c.RunCardId, c.Definition.Id, c.Loadout.UpgradeLevel, c.Loadout.Enchantment?.Id)));
+        Assert.All(_resumedRun.Inventory.Deck, card => Assert.Empty(card.Loadout.Gear.EquippedItemIds));
     }
 
     [Fact]

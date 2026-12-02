@@ -98,33 +98,4 @@ public static class CardBannerBuilder
         mat.SetShaderParameter("desaturate", dimmed ? 0.72f : 0.0f);
         rect.Material = mat;
     }
-
-    public static Control CreateHullBar(int currentHp, int maxHp, float width = 92.0f, float height = 5.0f)
-    {
-        float ratio = maxHp > 0 ? Mathf.Clamp(currentHp / (float)maxHp, 0.0f, 1.0f) : 0.0f;
-        Color fillCol = ratio <= 0.35f ? AstralPalette.HpRed : AstralPalette.HpGreen;
-
-        var track = new PanelContainer
-        {
-            CustomMinimumSize = new Vector2(width, height),
-            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-            MouseFilter = Control.MouseFilterEnum.Ignore
-        };
-        StyleBoxFlat trackStyle = AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceInset, AstralPalette.Hairline, cornerRadius: 2, borderWidth: 1, shadowSize: 0);
-        trackStyle.ContentMarginLeft = 1f;
-        trackStyle.ContentMarginRight = 1f;
-        trackStyle.ContentMarginTop = 1f;
-        trackStyle.ContentMarginBottom = 1f;
-        track.AddThemeStyleboxOverride("panel", trackStyle);
-
-        var fillHost = new Control { MouseFilter = Control.MouseFilterEnum.Ignore };
-        fillHost.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        track.AddChild(fillHost);
-
-        var fill = new ColorRect { Color = fillCol, MouseFilter = Control.MouseFilterEnum.Ignore };
-        fill.SetAnchorsPreset(Control.LayoutPreset.LeftWide);
-        fill.AnchorRight = ratio;
-        fillHost.AddChild(fill);
-        return track;
-    }
 }

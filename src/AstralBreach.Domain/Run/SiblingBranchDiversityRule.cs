@@ -17,7 +17,7 @@ public sealed class SiblingBranchDiversityRule : IActMapRule
 
         foreach (MapNode parent in map.Nodes)
         {
-            if (parent.NextNodeIds.Count >= 2 && parent.Floor < ActMapLayout.PreBossForgeFloor - 1)
+            if (parent.NextNodeIds.Count >= 2 && parent.Placement.Floor < ActMapLayout.PreBossForgeFloor - 1)
             {
                 CheckBranch(map, parent, violations);
             }
@@ -38,7 +38,7 @@ public sealed class SiblingBranchDiversityRule : IActMapRule
         {
             violations.Add(new ActMapRuleViolation(
                 Name,
-                $"Node {parent.Id} on floor {parent.Floor} branches into {children.Count} identical {firstType} nodes."));
+                $"Node {parent.Id} on floor {parent.Placement.Floor} branches into {children.Count} identical {firstType} nodes."));
         }
     }
 }

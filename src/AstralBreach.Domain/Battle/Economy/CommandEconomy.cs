@@ -46,7 +46,7 @@ internal sealed class CommandEconomy(
         bool isOpening = timeline.PulseNumber == 0;
         int baseEnergy = energyRefill ?? (isOpening ? OpeningCommandEnergy : BaseCommandEnergy);
         int baseDraw = drawCount ?? (isOpening ? OpeningHandDrawCount : BaseHandDrawCount);
-        int unitEnergyBonus = roster.GetAlive(Faction.Player).Sum(unit => unit.Definition.CommandPhaseEnergyBonus);
+        int unitEnergyBonus = roster.GetAlive(Faction.Player).Sum(unit => unit.Definition.Kit.CommandPhaseEnergyBonus);
 
         double carried = relics.PreserveUnspentEnergy ? Energy : 0.0;
         Energy = Math.Clamp(carried + baseEnergy + relics.BonusEnergyPerPhase + BankedForNextPhase + unitEnergyBonus, 0.0, MaxEnergy);

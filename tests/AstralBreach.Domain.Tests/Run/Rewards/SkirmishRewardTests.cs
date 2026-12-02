@@ -31,8 +31,8 @@ public sealed class SkirmishRewardTests
     public void AWonSkirmishOffersThreeCardsAndNoRelic()
     {
         Assert.NotNull(_run.PendingReward);
-        Assert.Equal(3, _run.PendingReward.CardChoices.Count);
-        Assert.Null(_run.PendingReward.RelicReward);
+        Assert.Equal(3, _run.PendingReward.CardDraft.Choices.Count);
+        Assert.Null(_run.PendingReward.MajorSpoils.Relic);
     }
 
     [Fact]
@@ -50,19 +50,19 @@ public sealed class SkirmishRewardTests
     [Fact]
     public void AnOfferedCardIsClaimedIntoTheDeck()
     {
-        CardDefId chosenCard = _run.PendingReward!.CardChoices[0];
+        CardDefId chosenCard = _run.PendingReward!.CardDraft.Choices[0];
         int deckCountBefore = _run.Deck.Count;
 
         Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(chosenCard));
         Assert.Equal(deckCountBefore + 1, _run.Deck.Count);
         Assert.Equal(chosenCard, _run.Deck[^1].CardDefId);
-        Assert.True(_run.PendingReward.CardClaimed);
+        Assert.True(_run.PendingReward.CardDraft.Claimed);
     }
 
     [Fact]
     public void OnlyOneCardCanBeClaimedFromAReward()
     {
-        CardDefId chosenCard = _run.PendingReward!.CardChoices[0];
+        CardDefId chosenCard = _run.PendingReward!.CardDraft.Choices[0];
         Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(chosenCard));
         int deckCountAfterClaim = _run.Deck.Count;
 
@@ -73,7 +73,7 @@ public sealed class SkirmishRewardTests
     [Fact]
     public void FinishingTheRewardReturnsToTheMap()
     {
-        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardChoices[0]));
+        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardDraft.Choices[0]));
 
         Assert.Equal(RunOperationError.None, _run.FinishRewardAndReturnToMap());
         Assert.Equal(RunPhase.MapNavigation, _run.Phase);
@@ -83,7 +83,7 @@ public sealed class SkirmishRewardTests
     [Fact]
     public void AFinishedRewardCannotBeFinishedAgain()
     {
-        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardChoices[0]));
+        Assert.Equal(RunOperationError.None, _run.ClaimRewardCard(_run.PendingReward!.CardDraft.Choices[0]));
         Assert.Equal(RunOperationError.None, _run.FinishRewardAndReturnToMap());
 
         Assert.Equal(RunOperationError.WrongPhase, _run.FinishRewardAndReturnToMap());

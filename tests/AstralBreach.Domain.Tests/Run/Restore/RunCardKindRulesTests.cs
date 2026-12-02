@@ -19,16 +19,13 @@ public sealed class RunCardKindRulesTests
         RestoreCase.OnMap("Order card enchanted", $"Saved deck card {FirstOrderCard} is enchanted, but Order cards can't be.",
             static () => WithFirstOrderCard(static card => card with { EnchantmentId = RestoreContent.Enchantment })),
         RestoreCase.OnMap("starter card as a reward choice", $"Saved reward card choice {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
-            static () => RestoreFixture.AtReward(static reward => reward with { CardChoices = [RestoreContent.StarterUnit, .. reward.CardChoices.Skip(1)] })),
+            static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [RestoreContent.StarterUnit, .. reward.CardDraft.Choices.Skip(1)] } })),
         RestoreCase.OnMap("starter card as an armory requisition", $"Saved armory requisition card {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
-            static () => RestoreFixture.AtArmory() with
-            {
-                ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] }
-            })
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] } }))
     ];
 
     /// <summary>The run-card ID of the first Order card in the started run's deck.</summary>
-    private static int FirstOrderCard => RestoreFixture.Started().Deck.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
+    private static int FirstOrderCard => RestoreFixture.Started().Deck.Cards.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
 
@@ -51,13 +48,10 @@ public sealed class RunCardKindRulesTests
 
         RunAggregate restored = RunAggregate.FromMemento(memento, RestoreFixture.Map, RestoreContent.Holding(starters, RestoreFixture.Map));
 
-        Assert.NotEmpty(memento.PendingReward!.CardChoices);
-        Assert.Equal(memento.PendingReward.CardChoices, restored.ToMemento().PendingReward!.CardChoices);
+        Assert.NotEmpty(memento.Position.Room.PendingReward!.CardDraft.Choices);
+        Assert.Equal(memento.Position.Room.PendingReward.CardDraft.Choices, restored.ToMemento().Position.Room.PendingReward!.CardDraft.Choices);
     }
 
-    private static RunMemento WithFirstOrderCard(Func<RunCardEntry, RunCardEntry> change)
-    {
-        RunMemento started = RestoreFixture.Started();
-        return started with { Deck = [.. started.Deck.Select(card => card.RunCardId == FirstOrderCard ? change(card) : card)] };
-    }
+    private static RunMemento WithFirstOrderCard(Func<RunCardEntry, RunCardEntry> change) => RestoreFixture.Started()
+        .WithDeck(deck => deck with { Cards = [.. deck.Cards.Select(card => card.RunCardId == FirstOrderCard ? change(card) : card)] });
 }

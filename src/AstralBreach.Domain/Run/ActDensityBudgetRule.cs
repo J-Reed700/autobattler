@@ -40,8 +40,8 @@ public sealed class ActDensityBudgetRule : IActMapRule
 
     /// <summary>The boss floor's node is no budgeted room, and neither are the pre-boss floor's forges, which every path passes.</summary>
     private static IEnumerable<MapNode> BudgetedNodes(ActMap map) =>
-        map.Nodes.Where(static node => node.Floor != ActMapLayout.BossFloor
-            && !(node.NodeType == MapNodeType.ForgeCamp && node.Floor == ActMapLayout.PreBossForgeFloor));
+        map.Nodes.Where(static node => node.Placement.Floor != ActMapLayout.BossFloor
+            && !(node.NodeType == MapNodeType.ForgeCamp && node.Placement.Floor == ActMapLayout.PreBossForgeFloor));
 
     private static int Count(ActMap map, MapNodeType type) => BudgetedNodes(map).Count(node => node.NodeType == type);
 

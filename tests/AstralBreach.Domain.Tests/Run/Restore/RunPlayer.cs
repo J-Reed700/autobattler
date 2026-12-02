@@ -94,7 +94,7 @@ internal sealed class RunPlayer
             return [node];
         }
 
-        if (node.Floor < target.Floor && !deadEnds.Contains(node.Id))
+        if (node.Placement.Floor < target.Placement.Floor && !deadEnds.Contains(node.Id))
         {
             foreach (MapNodeId nextId in node.NextNodeIds)
             {
@@ -118,8 +118,8 @@ internal sealed class RunPlayer
         {
             case RunPhase.InBattle:
                 WinBattle();
-                Do(Run.ClaimRewardCard(Run.PendingReward!.CardChoices[0]));
-                if (Run.PendingReward.ItemReward is not null)
+                Do(Run.ClaimRewardCard(Run.PendingReward!.CardDraft.Choices[0]));
+                if (Run.PendingReward.MajorSpoils.Item is not null)
                 {
                     Do(Run.ClaimRewardItem());
                 }

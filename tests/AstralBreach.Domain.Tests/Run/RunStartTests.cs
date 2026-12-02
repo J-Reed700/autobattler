@@ -59,9 +59,9 @@ public sealed class RunStartTests
         var bossId = new MapNodeId(3);
         MapNode[] nodes =
         [
-            new(FirstRoomId, 0, 0, MapNodeType.Skirmish, new EncounterDefId("enc_missing"), null, [shrineId]),
-            new(shrineId, 1, 0, MapNodeType.AnomalyShrine, null, new AnomalyEventDefId("evt_missing"), [bossId]),
-            new(bossId, 2, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, [])
+            new(FirstRoomId, new MapNodePlacement(0, 0), MapNodeType.Skirmish, new EncounterDefId("enc_missing"), null, [shrineId]),
+            new(shrineId, new MapNodePlacement(1, 0), MapNodeType.AnomalyShrine, null, new AnomalyEventDefId("evt_missing"), [bossId]),
+            new(bossId, new MapNodePlacement(2, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, [])
         ];
         var map = new ActMap(1, nodes.Length, 1, nodes, bossId);
 

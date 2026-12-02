@@ -42,7 +42,7 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     [Fact]
     public void TheShopOpensWithAnUnusedRerollAtItsBasePrice()
     {
-        Assert.Equal(ShopPricing.RerollBasePrice, _shop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice, _shop.RerollPrice.Amount);
         Assert.Equal(0, _shop.RerollCount);
     }
 
@@ -65,6 +65,6 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     [Fact]
     public void TheSavedRunRecordsTheSixOffersAsRecentlyOffered()
     {
-        Assert.Equal(6, TestHelpers.LoadSavedRun(_save.Repository).Memento.RecentlyOfferedCardIds?.Count);
+        Assert.Equal(6, TestHelpers.LoadSavedRun(_save.Repository).Memento.Offers.RecentlyOffered.Length);
     }
 }

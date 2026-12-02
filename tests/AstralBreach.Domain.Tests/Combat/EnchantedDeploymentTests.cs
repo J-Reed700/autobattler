@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Combat.EnchantmentContent;
@@ -19,14 +20,8 @@ public sealed class EnchantedDeploymentTests
             new EnchantmentDefId("ench_barrier"),
             "Barrier Core",
             "Grants stats, starting shield, and Pulse Barrier.",
-            BonusMaxHp: 25,
-            BonusAttack: 5,
-            BonusFlux: 10,
-            BonusArmor: 4,
-            BonusHaste: 0.20,
-            BonusLeech: 0.15,
-            StartingShield: 18,
-            GrantedAugmentId: PulseBarrierId);
+            new StatModifier { MaxHp = 25, Attack = 5, Flux = 10, Armor = 4, Haste = 0.20, Leech = 0.15 },
+            new LoadoutOpening(StartingShield: 18, GrantedAugmentId: PulseBarrierId));
 
         HexCoord deployHex = HexCoord.FromOffset(1, 2);
         Unit? unit = battle.DeployUnitFromCard(
@@ -40,10 +35,10 @@ public sealed class EnchantedDeploymentTests
         Assert.NotNull(unit);
         Assert.Equal(140, unit.Stats.MaxHp); // 100 * 1.15 + 25
         Assert.Equal(140, unit.CurrentHp);
-        Assert.Equal(28, unit.Stats.Attack); // 20 * 1.15 + 5
-        Assert.Equal(33, unit.Stats.Flux);   // 20 * 1.15 + 10
+        Assert.Equal(28, unit.Stats.Offense.Attack); // 20 * 1.15 + 5
+        Assert.Equal(33, unit.Stats.Offense.Flux);   // 20 * 1.15 + 10
         Assert.Equal(4, unit.Stats.Armor);
-        Assert.Equal(1.20, unit.Stats.Haste, precision: 3);
+        Assert.Equal(1.20, unit.Stats.Offense.Haste, precision: 3);
         Assert.Equal(0.15, unit.Stats.Leech, precision: 3);
         Assert.Equal(18, unit.Shield);
 
@@ -104,7 +99,7 @@ public sealed class EnchantedDeploymentTests
             new EnchantmentDefId("ench_reactor"),
             "Volatile Core",
             "Attaches Volatile Reactor",
-            GrantedAugmentId: VolatileReactorId);
+            Opening: new LoadoutOpening(GrantedAugmentId: VolatileReactorId));
 
         Unit? reactorUnit = battle.DeployUnitFromCard(
             TrooperDefId,

@@ -45,10 +45,9 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_phase_shift"),
             "Phase Shift",
             "Shift Polarity and gain 3 Conduit.",
-            CardType.Order,
-            EnergyCost: 0,
-            CardTargetRule.None,
-            OrderEffects: [new ShiftPolarityStep(3)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 0),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [new ShiftPolarityStep(3)]));
 
         var shift1 = new CardInstance(new CardInstanceId(1), shiftCardDef);
         var shift2 = new CardInstance(new CardInstanceId(2), shiftCardDef);
@@ -134,10 +133,12 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_corona_detonation"),
             "Corona Detonation",
             "Detonate Plasma Burn and splash.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyEnemy,
+                OrderEffects: [TestSteps.DetonateMostBurnedEnemy(6, conduitPerBonusDamage: 2, splashRadius: 1)]));
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateDef);
         BattleAggregate battle = _fixture.CreateBattle([detonateCard], encounter);
@@ -166,13 +167,15 @@ public sealed class EclipsePolarityTests
             new CardDefId("card_test_solar_flare"),
             "Solar Flare",
             "Solar: Flux damage + Plasma Burn. Umbral: Shield + Mana.",
-            CardType.Order,
-            EnergyCost: 1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects:
-            [
-                TestSteps.EclipseStrike(16, plasmaBurn: 3, mana: 18)
-            ], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyEnemy,
+                OrderEffects:
+                [
+                    TestSteps.EclipseStrike(16, plasmaBurn: 3, mana: 18)
+                ]));
 
         var strike = new CardInstance(new CardInstanceId(1), strikeCardDef);
         BattleAggregate battle = _fixture.CreateBattle([strike]);

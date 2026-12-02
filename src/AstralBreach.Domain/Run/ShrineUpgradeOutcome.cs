@@ -7,5 +7,5 @@ namespace AstralBreach.Domain.Run;
 internal sealed class ShrineUpgradeOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng) =>
-        choice.UpgradeRandomCard ? state with { Deck = state.Deck.UpgradingRandomCard(rng) } : state;
+        choice.Deck.UpgradeRandomCard ? state with { Deck = state.Deck.UpgradingRandomCard(rng) } : state;
 }

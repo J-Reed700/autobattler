@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Tests.Run;
 using AstralBreach.Domain.Tests.Run.Restore;
 
 namespace AstralBreach.Domain.Tests.Systems;
@@ -14,7 +15,7 @@ public sealed class ItemSlotTests
         ItemDefId item3 = RestoreContent.Items[2].Id;
 
         // A run played to the Void Market, holding a stash to equip from.
-        RunMemento atShop = RestoreFixture.AtShop() with { ItemStash = [item1, item2, item3, item1, item2, item3] };
+        RunMemento atShop = RestoreFixture.AtShop().WithLoadout(loadout => loadout with { ItemStash = [item1, item2, item3, item1, item2, item3] });
         RunAggregate run = RestoreFixture.Restore(atShop, RestoreFixture.Map);
 
         int unitRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;

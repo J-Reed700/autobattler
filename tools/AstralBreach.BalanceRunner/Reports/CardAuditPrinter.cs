@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.BalanceRunner.Statistics;
 
 namespace AstralBreach.BalanceRunner.Reports;
 
@@ -13,6 +14,10 @@ internal static class CardAuditPrinter
         output.WriteLine();
         output.WriteLine(
             $"# Card A/B Marginal Power Audit ({modeLabel}, {trials} paired seeds/encounter, {elapsed.TotalSeconds:F2}s)");
+        output.WriteLine(
+            "DEAD: played in under 15% of battles, or no better than a card the bot never plays. " +
+            "OP: impact is a modified z-score outlier (Iglewicz-Hoaglin, 3.5) above the median of the played cards audited with the same commander. " +
+            $"n/a: that commander has fewer than {ImpactPeers.MinimumPeers} played cards, or more than half of them share one impact (a MAD of 0), so there is nothing to judge OP against.");
 
         PrintSection(
             output,

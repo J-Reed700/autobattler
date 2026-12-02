@@ -48,15 +48,15 @@ internal sealed class RelicPassives
 
     private void Add(RelicPassiveModifiers m)
     {
-        BonusEnergyPerPhase += m.BonusEnergyPerPhase;
-        BonusDrawPerPhase += m.BonusDrawPerPhase;
-        MaxEnergy = Math.Max(1, MaxEnergy + m.BonusMaxEnergy);
-        PreserveUnspentEnergy |= m.PreserveUnspentEnergy;
-        FirstKillEnergyBankPerPulse += m.FirstKillEnergyBankPerPulse;
-        RefundFirstAugmentPerBattle |= m.RefundFirstAugmentPerBattle;
-        StartingCommanderShield += m.StartingCommanderShield;
-        StartingStars += Math.Max(0, m.StartingStars);
-        StartingConduit += Math.Max(0, m.StartingConduit);
-        ConduitOnPolarityShift += Math.Max(0, m.ConduitOnPolarityShift);
+        BonusEnergyPerPhase += m.Command.BonusEnergyPerPhase;
+        BonusDrawPerPhase += m.Command.BonusDrawPerPhase;
+        MaxEnergy = Math.Max(1, MaxEnergy + m.Command.BonusMaxEnergy);
+        PreserveUnspentEnergy |= m.Command.PreserveUnspentEnergy;
+        FirstKillEnergyBankPerPulse += m.Command.FirstKillEnergyBankPerPulse;
+        RefundFirstAugmentPerBattle |= m.Command.RefundFirstAugmentPerBattle;
+        StartingCommanderShield += m.Battle.StartingCommanderShield;
+        StartingStars += Math.Max(0, m.Battle.StartingStars);
+        StartingConduit += Math.Max(0, m.Battle.StartingConduit);
+        ConduitOnPolarityShift += Math.Max(0, m.Battle.ConduitOnPolarityShift);
     }
 }

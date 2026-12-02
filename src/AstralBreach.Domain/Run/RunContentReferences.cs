@@ -18,8 +18,8 @@ internal static class RunContentReferences
         var check = new ReferenceCheck();
         check.Require(content.Commanders, commander.Id, "commander");
         check.Require(content.Units, commander.UnitDefId, "commander unit");
-        check.RequireAll(content.Cards, commander.StarterDeckCardIds.Distinct(), "starter deck card");
-        check.Require(content.Relics, commander.StartingRelicId, "starting relic");
+        check.RequireAll(content.Cards, commander.StartingKit.DeckCardIds.Distinct(), "starter deck card");
+        check.Require(content.Relics, commander.StartingKit.RelicId, "starting relic");
         CheckMap(check, map, content.Encounters, content.AnomalyEvents);
         check.ThrowIfMissing("A new run refers to content that doesn't exist");
     }
@@ -45,17 +45,17 @@ internal static class RunContentReferences
 
     private static void CheckMemento(ReferenceCheck check, RunMemento memento, IContentDefinitions content)
     {
-        check.Require(content.Commanders, memento.CommanderId, "commander");
-        check.RequireAll(content.Relics, memento.Relics, "relic");
-        check.RequireAll(content.Items, memento.ItemStash, "stashed item");
-        check.RequireAll(content.Items, memento.CommanderEquippedItemIds, "commander item");
-        check.Require(content.AnomalyEvents, memento.ActiveEventId, "active event");
+        check.Require(content.Commanders, memento.Identity.CommanderId, "commander");
+        check.RequireAll(content.Relics, memento.Loadout.Relics, "relic");
+        check.RequireAll(content.Items, memento.Loadout.ItemStash, "stashed item");
+        check.RequireAll(content.Items, memento.Loadout.CommanderItems, "commander item");
+        check.Require(content.AnomalyEvents, memento.Position.Room.ActiveEventId, "active event");
 
-        // RecentlyOfferedCardIds is deliberately skipped: it only lowers the odds of re-offering a card, so a
+        // The offer history's recent cards are deliberately skipped: they only lower the odds of re-offering a card, so a
         // removed card there is harmless and must not block the player from continuing.
-        CheckDeck(check, memento.Deck, content);
-        CheckPendingReward(check, memento.PendingReward, content);
-        CheckShop(check, memento.ActiveShop, content);
+        CheckDeck(check, memento.Deck.Cards, content);
+        CheckPendingReward(check, memento.Position.Room.PendingReward, content);
+        CheckShop(check, memento.Position.Room.ActiveShop, content);
         CheckRoomStates(check, memento, content);
     }
 
@@ -72,20 +72,20 @@ internal static class RunContentReferences
     /// <summary>Offers held by the act transition, vault and armory screens.</summary>
     private static void CheckRoomStates(ReferenceCheck check, RunMemento memento, IContentDefinitions content)
     {
-        if (memento.PendingActTransition is { } transition)
+        if (memento.Position.Room.PendingActTransition is { } transition)
         {
             check.RequireAll(content.Relics, transition.RelicChoices, "act transition relic choice");
             check.Require(content.Relics, transition.ClaimedRelicId, "act transition claimed relic");
             check.Require(content.Cosmetics, transition.CosmeticReward, "act transition cosmetic");
         }
 
-        if (memento.ActiveVault is { } vault)
+        if (memento.Position.Room.ActiveVault is { } vault)
         {
             check.Require(content.Items, vault.OfferedItemId, "vault item");
             check.Require(content.Relics, vault.OfferedRelicId, "vault relic");
         }
 
-        if (memento.ActiveArmory is { } armory)
+        if (memento.Position.Room.ActiveArmory is { } armory)
         {
             check.RequireAll(content.Items, armory.GearChoices, "armory item");
             check.RequireAll(content.Cards, armory.RequisitionCards, "armory card");
@@ -99,9 +99,9 @@ internal static class RunContentReferences
             return;
         }
 
-        check.RequireAll(content.Cards, reward.CardChoices, "reward card choice");
-        check.Require(content.Relics, reward.RelicReward, "reward relic");
-        check.Require(content.Items, reward.ItemReward, "reward item");
+        check.RequireAll(content.Cards, reward.CardDraft.Choices, "reward card choice");
+        check.Require(content.Relics, reward.MajorSpoils.Relic, "reward relic");
+        check.Require(content.Items, reward.MajorSpoils.Item, "reward item");
         check.Require(content.Cosmetics, reward.CosmeticReward, "reward cosmetic");
     }
 

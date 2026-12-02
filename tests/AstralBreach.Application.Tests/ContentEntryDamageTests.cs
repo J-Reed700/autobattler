@@ -119,6 +119,30 @@ public sealed class ContentEntryDamageTests
     [InlineData(Skirmish + " set /spawns/0/spawnPulse 0", "ValueOutOfRange at " + SkirmishAt + ".Spawns[0].SpawnPulse: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0.25")]
+    // A unit's stat outside the bounds a stat change keeps it in, so it would shift at the unit's first change: a Max
+    // HP below 1; an attack, flux, armor, mana regeneration or range below 0; a haste below 0.1 or finer than a
+    // thousandth, or of 0 on a unit with an attack; a critical chance outside 0 to 1; and a leech outside 0 to 0.95.
+    // The bounds themselves are in range, and so is a haste of 0 on a unit with no attack, which never attacks.
+    [InlineData(Lancer + " set /baseStats/maxHp 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.MaxHp: '0'")]
+    [InlineData(Lancer + " set /baseStats/maxHp 1")]
+    [InlineData(Lancer + " set /baseStats/attack -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Attack: '-1'")]
+    [InlineData(Lancer + " set /baseStats/flux -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Flux: '-1'")]
+    [InlineData(Lancer + " set /baseStats/armor -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Armor: '-1'")]
+    [InlineData(Lancer + " set /baseStats/attack 0 | " + Lancer + " set /baseStats/flux 0 | " + Lancer + " set /baseStats/armor 0")]
+    [InlineData(Lancer + " set /baseStats/haste 0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '0.05'")]
+    [InlineData(Lancer + " set /baseStats/haste -0.5", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '-0.5'")]
+    [InlineData(Lancer + " set /baseStats/haste 1.2345", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '1.2345'")]
+    [InlineData(Lancer + " set /baseStats/haste 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '0'")]
+    [InlineData(Lancer + " set /baseStats/haste 0.1")]
+    [InlineData(Lancer + " set /baseStats/haste 0 | " + Lancer + " set /baseStats/attack 0")]
+    [InlineData(Lancer + " set /baseStats/critChance -0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritChance: '-0.05'")]
+    [InlineData(Lancer + " set /baseStats/critChance 1.25", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritChance: '1.25'")]
+    [InlineData(Lancer + " set /baseStats/critChance 1 | " + Lancer + " set /baseStats/manaRegen 0 | " + Lancer + " set /baseStats/range 0")]
+    [InlineData(Lancer + " set /baseStats/manaRegen -0.5", "ValueOutOfRange at " + LancerAt + ".BaseStats.ManaRegen: '-0.5'")]
+    [InlineData(Lancer + " set /baseStats/leech -0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.Leech: '-0.05'")]
+    [InlineData(Lancer + " set /baseStats/leech 0.96", "ValueOutOfRange at " + LancerAt + ".BaseStats.Leech: '0.96'")]
+    [InlineData(Lancer + " set /baseStats/leech 0.95")]
+    [InlineData(Lancer + " set /baseStats/range -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Range: '-1'")]
     // A text stated blank where it shows something, which loaded as its default or as none; left out, it keeps it.
     [InlineData(Plate + " set /slotCategory \"\"", "MissingField at " + PlateAt + ".SlotCategory")]
     [InlineData(Plate + " remove /slotCategory")]

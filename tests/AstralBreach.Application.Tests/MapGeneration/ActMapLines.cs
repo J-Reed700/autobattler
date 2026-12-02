@@ -23,7 +23,7 @@ internal static class ActMapLines
 
     /// <summary>A position is written round-trip, so the line changes whenever the float does.</summary>
     private static string NodeLine(MapNode node) => string.Create(CultureInfo.InvariantCulture,
-        $"  {node.Id.Value} f{node.Floor} l{node.Lane} x={node.JitterX:R} y={node.JitterY:R} {node.NodeType} {node.Modifier} " +
+        $"  {node.Id.Value} f{node.Placement.Floor} l{node.Placement.Lane} x={node.Placement.JitterX:R} y={node.Placement.JitterY:R} {node.NodeType} {node.Modifier} " +
         $"encounter={node.EncounterId?.Value ?? None} event={node.EventId?.Value ?? None} " +
         $"next=[{string.Join(',', node.NextNodeIds.Select(static id => id.Value.ToString(CultureInfo.InvariantCulture)))}]");
 }

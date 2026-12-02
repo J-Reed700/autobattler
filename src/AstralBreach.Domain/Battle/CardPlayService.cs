@@ -42,7 +42,7 @@ public sealed class CardPlayService : ICardPlayService
         RequireNamedContent(battle, card.Definition);
         if (!EnergyAffordability.CanPayFor(battle.Energy, card.EnergyCost))
         {
-            return CardPlayOutcome.Fail(card.Definition.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
+            return CardPlayOutcome.Fail(card.Definition.Cost.IsXCost ? BattleCommandError.XCostNeedsEnergy : BattleCommandError.NotEnoughEnergy);
         }
 
         if (!StarAffordability.CanPayFor(battle.Stars, card))
@@ -50,11 +50,11 @@ public sealed class CardPlayService : ICardPlayService
             return CardPlayOutcome.Fail(BattleCommandError.NotEnoughStars);
         }
 
-        CardTargetVerdict verdict = CardTargetJudge.Judge(battle, card.Definition.Targeting(), targetHex);
+        CardTargetVerdict verdict = CardTargetJudge.Judge(battle, card.Definition.Play.Targeting(), targetHex);
         CardPlayOutcome outcome = verdict.IsAllowed ? Resolve(battle, card, targetHex, verdict) : CardPlayOutcome.Fail(verdict.Refusal);
         if (outcome.Succeeded)
         {
-            battle.AddStars(card.Definition.StarsGranted);
+            battle.AddStars(card.Definition.Play.StarsGranted);
             battle.EvaluateOutcome();
         }
 
@@ -62,25 +62,25 @@ public sealed class CardPlayService : ICardPlayService
     }
 
     private CardPlayOutcome Resolve(BattleAggregate battle, CardInstance card, HexCoord? targetHex, CardTargetVerdict verdict) =>
-        card.Definition.CardType switch
+        card.Definition.Play.CardType switch
         {
             CardType.Unit when verdict.Promotes => PromoteAlly(battle, card, AllowedUnit(verdict)),
             CardType.Unit or CardType.Banner => DeployFromCard(battle, card, targetHex),
             CardType.Augment => AttachAugment(battle, card, AllowedUnit(verdict)),
             CardType.Order => ResolveOrderCard(battle, card, targetHex, verdict.Target),
-            _ => throw new InvalidOperationException($"Card {card.Definition.Id} has an unknown card type: {card.Definition.CardType}.")
+            _ => throw new InvalidOperationException($"Card {card.Definition.Id} has an unknown card type: {card.Definition.Play.CardType}.")
         };
 
     // Content validation keeps every unit and augment a card names in the battle's catalogs, so one that is missing is a
     // fault, raised before the play spends or moves anything.
     private static void RequireNamedContent(BattleAggregate battle, CardDefinition card)
     {
-        if (card.DeployUnitDefId is UnitDefId unitDefId && !battle.HoldsUnit(unitDefId))
+        if (card.Play.DeployUnitDefId is UnitDefId unitDefId && !battle.HoldsUnit(unitDefId))
         {
             throw new InvalidOperationException($"Card {card.Id} deploys unit '{unitDefId}', which is not in the battle's unit catalog.");
         }
 
-        if (card.AugmentDefId is AugmentDefId augmentDefId && !battle.HoldsAugment(augmentDefId))
+        if (card.Play.AugmentDefId is AugmentDefId augmentDefId && !battle.HoldsAugment(augmentDefId))
         {
             throw new InvalidOperationException($"Card {card.Id} attaches augment '{augmentDefId}', which is not in the battle's augment catalog.");
         }
@@ -119,7 +119,7 @@ public sealed class CardPlayService : ICardPlayService
     // The judge allowed the deploy only for a card that names its unit and an open hex in the deploy zone to put it on.
     private static CardPlayOutcome DeployFromCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex)
     {
-        UnitDefId unitDefId = card.Definition.DeployUnitDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a unit.");
+        UnitDefId unitDefId = card.Definition.Play.DeployUnitDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a unit.");
         HexCoord hex = targetHex ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy without a hex.");
 
         SpendCardCosts(battle, card);
@@ -134,7 +134,7 @@ public sealed class CardPlayService : ICardPlayService
     // The judge allowed the attach only for a card that carries an augment, onto a living ally.
     private static CardPlayOutcome AttachAugment(BattleAggregate battle, CardInstance card, Unit ally)
     {
-        AugmentDefId augmentId = card.Definition.AugmentDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed an attach without an augment.");
+        AugmentDefId augmentId = card.Definition.Play.AugmentDefId ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed an attach without an augment.");
 
         SpendCardCosts(battle, card);
 
@@ -152,7 +152,7 @@ public sealed class CardPlayService : ICardPlayService
     private CardPlayOutcome ResolveOrderCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, Unit? targetUnit)
     {
         // The commander must survive paying the card's health cost.
-        if (card.Definition.CommanderHealthCost() >= battle.PlayerCommander.CurrentHp)
+        if (card.Definition.Play.CommanderHealthCost() >= battle.PlayerCommander.CurrentHp)
         {
             return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
         }
@@ -160,7 +160,7 @@ public sealed class CardPlayService : ICardPlayService
         int xValue = EnergyAffordability.XValue(battle.Energy, card.EnergyCost);
         SpendCardCosts(battle, card);
 
-        if (card.Definition.OrderEffects is IReadOnlyList<EffectStep> orderEffects)
+        if (card.Definition.Play.OrderEffects is IReadOnlyList<EffectStep> orderEffects)
         {
             var context = new EffectContext(
                 Battle: battle,
@@ -168,14 +168,14 @@ public sealed class CardPlayService : ICardPlayService
                 SourceFaction: Faction.Player,
                 PrimaryTarget: targetUnit,
                 TargetHex: targetHex,
-                SourceHex: card.Definition.TargetRule == CardTargetRule.AnyHex ? targetHex : null,
+                SourceHex: card.Definition.Play.TargetRule == CardTargetRule.AnyHex ? targetHex : null,
                 XValue: xValue);
 
             _effects.Execute(orderEffects, context);
         }
 
         battle.EventBus.Flush();
-        if (card.Definition.ExhaustsOnPlay)
+        if (card.Definition.Play.ExhaustsOnPlay)
         {
             battle.Deck.MoveFromHandToExhausted(card.Id);
         }

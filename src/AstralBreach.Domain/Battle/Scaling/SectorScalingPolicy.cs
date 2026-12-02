@@ -18,7 +18,7 @@ public static class SectorScalingPolicy
     {
         int clampedAct = Math.Max(1, actNumber);
         int clampedFloor = Math.Max(0, floorIndex);
-        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(breachDepth);
+        BreachEnemyModifiers depthEnemies = BreachDepthModifiers.ForDepth(breachDepth).Enemies;
 
         // Act-level power jump calibrated for 3E/4E Champion pacing and Boss Relic (+1 Energy / +Draw) power spikes.
         (double actHp, double actDmg, int actArmor, double actHaste) = clampedAct switch
@@ -34,18 +34,18 @@ public static class SectorScalingPolicy
 
         SectorModifierEffect effect = EffectOf(modifier, clampedAct);
 
-        double totalHp = actHp * floorHp * effect.HpMultiplier * depthMods.EnemyHpMultiplier *
-                         (isEliteOrBoss ? depthMods.EliteBossHpBonusMultiplier : 1.0);
-        double totalDmg = actDmg * floorDmg * effect.DamageMultiplier * depthMods.EnemyDamageMultiplier;
+        double totalHp = actHp * floorHp * effect.HpMultiplier * depthEnemies.HpMultiplier *
+                         depthEnemies.EliteBossHpBonusFor(isEliteOrBoss);
+        double totalDmg = actDmg * floorDmg * effect.DamageMultiplier * depthEnemies.DamageMultiplier;
 
         return new SectorCombatScaling(
-            EnemyHpMultiplier: Math.Round(totalHp, 4),
-            EnemyDamageMultiplier: Math.Round(totalDmg, 4),
-            EnemyBonusArmor: actArmor,
-            EnemyBonusHaste: actHaste,
-            EliteBossCooldownMultiplier: isEliteOrBoss ? depthMods.EliteBossCooldownMultiplier : 1.0,
-            EnemyStartingShieldFlat: effect.EnemyShieldFlat,
-            EnemyStartingShieldPercent: effect.EnemyShieldPercent,
+            EnemyStats: new EnemyStatScaling(
+                HpMultiplier: Math.Round(totalHp, 4),
+                DamageMultiplier: Math.Round(totalDmg, 4),
+                BonusArmor: actArmor,
+                BonusHaste: actHaste,
+                EliteBossCooldownMultiplier: depthEnemies.EliteBossCooldownFor(isEliteOrBoss)),
+            EnemyStartingShield: new EnemyStartingShield(Flat: effect.EnemyShieldFlat, Percent: effect.EnemyShieldPercent),
             PlayerOffenseMultiplier: effect.PlayerOffenseMultiplier,
             PulseStartManaBonus: effect.PulseManaBonus,
             OpeningFrontlineStasis: effect.OpeningStasis);

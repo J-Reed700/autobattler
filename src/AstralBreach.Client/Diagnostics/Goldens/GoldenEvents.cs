@@ -18,9 +18,17 @@ internal sealed class GoldenEvents
         _recording = recording;
     }
 
+    public Action Of(string eventName) => () => Write(eventName);
+
     public Action<T> Of<T>(string eventName) => arg => Write(eventName, arg);
 
     public Action<T1, T2> Of<T1, T2>(string eventName) => (arg1, arg2) => Write(eventName, arg1, arg2);
+
+    public Action<T1, T2, T3> Of<T1, T2, T3>(string eventName) =>
+        (arg1, arg2, arg3) => Write(eventName, arg1, arg2, arg3);
+
+    public Action<T1, T2, T3, T4> Of<T1, T2, T3, T4>(string eventName) =>
+        (arg1, arg2, arg3, arg4) => Write(eventName, arg1, arg2, arg3, arg4);
 
     /// <summary>The canonical text of one event argument.</summary>
     private static string Argument(object? value) => value switch

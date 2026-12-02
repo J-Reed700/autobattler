@@ -44,14 +44,11 @@ public sealed class RunRestoreRulesTests
     /// </summary>
     private static readonly ImmutableArray<(string Name, Func<RunMemento> Memento)> BoundaryStates =
     [
-        ("at 1 HP", static () => RestoreFixture.Started() with { CurrentHp = 1 }),
-        ("every Salvage spent", static () => RestoreFixture.Started() with { Salvage = 0 }),
-        ("rare pity at its cap", static () => RestoreFixture.Started() with { RarePityOffset = CardOfferHistory.MaxRarePityOffset }),
-        ("deck at its smallest", static () => RestoreFixture.Started() with { Deck = [.. RestoreFixture.Started().Deck.Take(RunDeck.MinimumSize)] }),
-        ("offer history full", static () => RestoreFixture.Started() with
-        {
-            RecentlyOfferedCardIds = [.. Enumerable.Range(0, CardOfferHistory.MaxRecentlyOffered).Select(static i => new CardDefId($"card_offered_{i}"))]
-        }),
+        ("at 1 HP", static () => RestoreFixture.Started().WithResources(static resources => resources with { CurrentHp = 1 })),
+        ("every Salvage spent", static () => RestoreFixture.Started().WithResources(static resources => resources with { Salvage = 0 })),
+        ("rare pity at its cap", static () => RestoreFixture.Started().WithOffers(static offers => offers with { RarePityOffset = CardOfferHistory.MaxRarePityOffset })),
+        ("deck at its smallest", static () => RestoreFixture.Started().WithDeck(static deck => deck with { Cards = [.. deck.Cards.Take(RunDeck.MinimumSize)] })),
+        ("offer history full", static () => RestoreFixture.Started().WithOffers(static offers => offers with { RecentlyOffered = [.. Enumerable.Range(0, CardOfferHistory.MaxRecentlyOffered).Select(static i => new CardDefId($"card_offered_{i}"))] })),
         ("Void Market at its lowest prices", static () => RestoreFixture.AtShop(static shop => shop with
         {
             Cards = [.. shop.Cards.Select(static offer => offer with { Price = ShopPricing.MinimumPrice })],
@@ -61,12 +58,10 @@ public sealed class RunRestoreRulesTests
             RerollPrice = ShopPricing.MinimumPrice
         })),
         ("reward of no Salvage", static () => RestoreFixture.AtReward(static reward => reward with { SalvageReward = 0 })),
-        ("vault of no Salvage", static () => RestoreFixture.AtVault() with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = 0 } }),
+        ("vault of no Salvage", static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = 0 } })),
         ("transition awarding nothing", static () => RestoreFixture.AtTransition(static transition => transition with
         {
-            SalvageAwarded = 0,
-            HpRestored = 0,
-            MaxHpBonus = 0
+            Awards = transition.Awards with { SalvageAwarded = 0, HpRestored = 0, MaxHpBonus = 0 }
         }))
     ];
 
@@ -100,18 +95,18 @@ public sealed class RunRestoreRulesTests
     [Fact]
     public void ThePlayedStatesReachWhatTheyAreNamedFor()
     {
-        Assert.Equal(RunResources.MinimumMaxHp, RestoreFixture.StartedFrail().MaxHp);
-        Assert.Equal(BreachDepthModifiers.MaxBreachDepth, RestoreFixture.StartedAt(BreachDepthModifiers.MaxBreachDepth).BreachDepth);
-        Assert.Equal(MapNodeType.Elite, RestoreFixture.Map.GetNode(RestoreFixture.InBattleOnElite().CurrentNodeId!.Value).NodeType);
-        Assert.True(RestoreFixture.AtApexReward().PendingReward is { RelicClaimed: true, ItemClaimed: true, AllowBothMajorSpoils: true });
-        Assert.True(RestoreFixture.AtEliteReward().PendingReward is { RelicReward: not null, ItemReward: not null, AllowBothMajorSpoils: false });
-        Assert.Equal(1, RestoreFixture.AtShopRerolled().ActiveShop!.RerollCount);
-        Assert.Contains(RestoreFixture.AtShop().ActiveShop!.Cards, static offer => offer.IsExotic);
+        Assert.Equal(RunResources.MinimumMaxHp, RestoreFixture.StartedFrail().Resources.MaxHp);
+        Assert.Equal(BreachDepthModifiers.MaxBreachDepth, RestoreFixture.StartedAt(BreachDepthModifiers.MaxBreachDepth).Identity.BreachDepth);
+        Assert.Equal(MapNodeType.Elite, RestoreFixture.Map.GetNode(RestoreFixture.InBattleOnElite().Position.CurrentNodeId!.Value).NodeType);
+        Assert.True(RestoreFixture.AtApexReward().Position.Room.PendingReward?.MajorSpoils is { RelicClaimed: true, ItemClaimed: true, AllowBoth: true });
+        Assert.True(RestoreFixture.AtEliteReward().Position.Room.PendingReward?.MajorSpoils is { Relic: not null, Item: not null, AllowBoth: false });
+        Assert.Equal(1, RestoreFixture.AtShopRerolled().Position.Room.ActiveShop!.RerollCount);
+        Assert.Contains(RestoreFixture.AtShop().Position.Room.ActiveShop!.Cards, static offer => offer.IsExotic);
         RunMemento geared = RestoreFixture.OnTheBoss();
-        Assert.Equal(RunLoadout.MaxItemsPerUnit, geared.CommanderEquippedItemIds.Count);
-        Assert.Contains(geared.Deck, static card => card.EquippedItemIds.Count == RunLoadout.MaxItemsPerUnit && card.EnchantmentId is not null);
-        ActTransitionState intoLastAct = RestoreFixture.AtTransitionIntoLastAct().Memento.PendingActTransition!;
+        Assert.Equal(RunLoadout.MaxItemsPerUnit, geared.Loadout.CommanderItems.Length);
+        Assert.Contains(geared.Deck.Cards, static card => card.EquippedItemIds.Count == RunLoadout.MaxItemsPerUnit && card.EnchantmentId is not null);
+        ActTransitionState intoLastAct = RestoreFixture.AtTransitionIntoLastAct().Memento.Position.Room.PendingActTransition!;
         Assert.Equal((2, RunActs.Total), (intoLastAct.CompletedActNumber, intoLastAct.NextActNumber));
-        Assert.Equal(RunActs.Total, RestoreFixture.OnTheLastBoss().Memento.ActNumber);
+        Assert.Equal(RunActs.Total, RestoreFixture.OnTheLastBoss().Memento.Position.ActNumber);
     }
 }

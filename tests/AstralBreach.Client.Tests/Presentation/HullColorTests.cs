@@ -20,4 +20,14 @@ public sealed class HullColorTests
     {
         Assert.Equal(AstralPalette.HpRed, HullColor.For(currentHp, maxHp));
     }
+
+    [Theory]
+    [InlineData(35, 100, true)]
+    [InlineData(0, 100, true)]
+    [InlineData(36, 100, false)]
+    [InlineData(100, 100, false)]
+    public void CountsAHullAtOrUnderTheLowHullShareAsLow(int currentHp, int maxHp, bool low)
+    {
+        Assert.Equal(low, HullColor.IsLow(currentHp, maxHp));
+    }
 }

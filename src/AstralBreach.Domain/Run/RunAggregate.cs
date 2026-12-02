@@ -49,9 +49,25 @@ public sealed class RunAggregate
     public string? LastEventSummary => _state.Position.LastEventSummary;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
+    public CosmeticDefId? CosmeticDrop => _state.Position.CosmeticDrop;
     public int BattlesWon => _state.Progress.BattlesWon;
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
+
+    /// <summary>
+    /// How many floors the run has cleared across its acts. A node's floor is cleared once its battle is won or its room
+    /// is left for the map, so the node the commander fell on doesn't count.
+    /// </summary>
+    public int FloorsCleared => _state.Position.FloorsCleared;
+
+    /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
+    public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
+
+    /// <summary>
+    /// How the Void Market prices its stock for the run as it stands: the breach depth's multiplier, less the discount
+    /// the owned relics give.
+    /// </summary>
+    public ShopPricing ShopPricing => ShopStock.Pricing(_state, _content);
 
     /// <summary>
     /// Starts a run on the first act's <paramref name="map"/>, drawing from <paramref name="content"/>, with an ID that
@@ -86,11 +102,14 @@ public sealed class RunAggregate
     public static RunAggregate FromMemento(RunMemento memento, ActMap map, IContentDefinitions content)
     {
         RunRoom room = RunRestoreRules.CheckedRoom(memento, map, content);
-        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.CommanderId]);
+        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.Identity.CommanderId]);
         return new RunAggregate(state, RunContent.From(content));
     }
 
     public RunMemento ToMemento() => RunMementoMapping.ToMemento(_state);
+
+    /// <summary>Whether the run's Salvage covers <paramref name="price"/>.</summary>
+    public bool CanAfford(int price) => _state.Resources.CanAfford(price);
 
     public RunOperationError SetMode(BattleModeKind mode) => Apply(BattleModeChoice.Choose(_state, mode));
 
@@ -119,8 +138,6 @@ public sealed class RunAggregate
     public RunOperationError ClaimRewardRelic() => Apply(RewardClaims.ClaimRelic(_state));
 
     public RunOperationError ClaimRewardItem() => Apply(RewardClaims.ClaimItem(_state));
-
-    public RunOperationError ClaimRewardCosmetic() => Apply(RewardClaims.ClaimCosmetic(_state));
 
     public RunOperationError FinishRewardAndReturnToMap() => Apply(RewardClaims.Finish(_state));
 

@@ -33,12 +33,10 @@ public sealed class DomainTriggerListener : IDomainEventListener
         _definition = definition ?? throw new ArgumentNullException(nameof(definition));
         _ownerUnitId = ownerUnitId;
         _ownerFaction = ownerFaction;
-        _isOwnerDeathTrigger = _ownerUnitId.HasValue &&
-            _definition.OwnerOnly &&
-            string.Equals(_definition.EventKind, "UnitDied", StringComparison.OrdinalIgnoreCase);
+        _isOwnerDeathTrigger = _ownerUnitId.HasValue && _definition.Reaction.AnswersOwnerDeath;
     }
 
-    public TriggerPriority Priority => _definition.Priority;
+    public TriggerPriority Priority => _definition.Reaction.Priority;
 
     public bool IsActive
     {
@@ -61,7 +59,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
 
     public void OnEvent(IDomainEvent domainEvent)
     {
-        if (!string.Equals(domainEvent.EventKind, _definition.EventKind, StringComparison.OrdinalIgnoreCase))
+        if (!string.Equals(domainEvent.EventKind, _definition.Reaction.EventKind, StringComparison.OrdinalIgnoreCase))
         {
             return;
         }
@@ -94,7 +92,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
             SourceHex: sourceHex,
             XValue: 0);
 
-        _effects.Execute(_definition.Effects, context);
+        _effects.Execute(_definition.Reaction.Effects, context);
     }
 
     private bool MatchesFilter(IDomainEvent domainEvent)
@@ -105,12 +103,12 @@ public sealed class DomainTriggerListener : IDomainEventListener
         }
 
         UnitId? actorId = ExtractActorId(domainEvent);
-        if (_definition.OwnerOnly)
+        if (_definition.Reaction.OwnerOnly)
         {
             return _ownerUnitId.HasValue && actorId.HasValue && actorId.Value == _ownerUnitId.Value;
         }
 
-        if (_definition.AlliedOnly && actorId.HasValue)
+        if (_definition.Reaction.AlliedOnly && actorId.HasValue)
         {
             Unit? actor = _battle.GetUnit(actorId.Value);
             return actor is not null && actor.Faction == _ownerFaction;

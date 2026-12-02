@@ -54,7 +54,7 @@ internal static class ShopStock
     }
 
     /// <summary>The breach depth's price multiplier, less the shop discounts of the owned relics.</summary>
-    private static ShopPricing Pricing(RunState state, RunContent content) => ShopPricing.For(
-        content.OwnedRelics(state.Loadout).Aggregate(0.0, static (discount, relic) => discount + (relic.Modifiers?.ShopDiscountPercent ?? 0.0)),
+    public static ShopPricing Pricing(RunState state, RunContent content) => ShopPricing.For(
+        content.OwnedRelics(state.Loadout).Aggregate(0.0, static (discount, relic) => discount + (relic.Modifiers?.Run.ShopDiscountPercent ?? 0.0)),
         state.Setup.DepthModifiers.ShopPriceMultiplier);
 }

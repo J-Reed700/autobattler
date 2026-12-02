@@ -22,7 +22,7 @@ internal sealed record BattleRecord(
         return new BattleRecord(
             snapshot.Flow.Outcome,
             snapshot.Flow.CurrentTick,
-            snapshot.Flow.PulseNumber,
+            snapshot.Flow.Pulse.Number,
             snapshot.Commander.CurrentHp,
             Survivors.Count(snapshot),
             session.ComputeStateHash(),

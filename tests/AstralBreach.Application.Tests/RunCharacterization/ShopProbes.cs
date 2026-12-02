@@ -34,27 +34,27 @@ internal sealed class ShopProbes(ExplorationContext context)
     private void ProbeUnaffordable(int salvage, ShopSnapshot shop)
     {
         RunRecorder recorder = context.Recorder;
-        if (shop.Cards.FirstOrDefault(o => o.Price > salvage) is { } card)
+        if (shop.Cards.FirstOrDefault(o => o.Price.Amount > salvage) is { } card)
         {
-            recorder.Refused($"buy card #{card.OfferIndex} for {card.Price}", RunOperationError.InsufficientSalvage,
+            recorder.Refused($"buy card #{card.OfferIndex} for {card.Price.Amount}", RunOperationError.InsufficientSalvage,
                 s => s.BuyShopCard(card.OfferIndex));
         }
 
-        if (shop.Relics.FirstOrDefault(o => o.Price > salvage) is { } relic)
+        if (shop.Relics.FirstOrDefault(o => o.Price.Amount > salvage) is { } relic)
         {
-            recorder.Refused($"buy relic #{relic.OfferIndex} for {relic.Price}", RunOperationError.InsufficientSalvage,
+            recorder.Refused($"buy relic #{relic.OfferIndex} for {relic.Price.Amount}", RunOperationError.InsufficientSalvage,
                 s => s.BuyShopRelic(relic.OfferIndex));
         }
 
-        if (shop.Items.FirstOrDefault(o => o.Price > salvage) is { } item)
+        if (shop.Items.FirstOrDefault(o => o.Price.Amount > salvage) is { } item)
         {
-            recorder.Refused($"buy item #{item.OfferIndex} for {item.Price}", RunOperationError.InsufficientSalvage,
+            recorder.Refused($"buy item #{item.OfferIndex} for {item.Price.Amount}", RunOperationError.InsufficientSalvage,
                 s => s.BuyShopItem(item.OfferIndex));
         }
 
-        if (shop.RerollPrice > salvage)
+        if (shop.RerollPrice.Amount > salvage)
         {
-            recorder.Refused($"reroll for {shop.RerollPrice}", RunOperationError.InsufficientSalvage, s => s.RerollShop());
+            recorder.Refused($"reroll for {shop.RerollPrice.Amount}", RunOperationError.InsufficientSalvage, s => s.RerollShop());
         }
     }
 
@@ -63,9 +63,9 @@ internal sealed class ShopProbes(ExplorationContext context)
         const int noCard = ContentPicks.MissingRunCardId;
         RunOperationError expected = snapshot.Inventory.Deck.Count <= snapshot.Inventory.MinimumDeckSize
             ? RunOperationError.DeckAtMinimumSize
-            : snapshot.Inventory.Salvage < shop.CardRemovalPrice
+            : snapshot.Inventory.Salvage < shop.CardRemoval.Price.Amount
                 ? RunOperationError.InsufficientSalvage
                 : RunOperationError.RunCardNotFound;
-        context.Recorder.Refused($"remove card {noCard} for {shop.CardRemovalPrice}", expected, s => s.RemoveShopCard(noCard));
+        context.Recorder.Refused($"remove card {noCard} for {shop.CardRemoval.Price.Amount}", expected, s => s.RemoveShopCard(noCard));
     }
 }

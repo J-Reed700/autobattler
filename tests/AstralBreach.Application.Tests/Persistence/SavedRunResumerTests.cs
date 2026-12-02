@@ -72,6 +72,7 @@ public sealed class SavedRunResumerTests : IDisposable
             _catalog,
             new BattleFactory(_catalog),
             _repository,
+            TestHelpers.NewPlayer(_catalog),
             new ThrowingMapGenerator());
 
         Assert.True(resumed.IsLoaded, resumed.Diagnostic);
@@ -98,7 +99,7 @@ public sealed class SavedRunResumerTests : IDisposable
     {
         var removed = new CommanderDefId("commander_removed_from_content");
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = removed, RunId = RunIds.For(m.Seed, removed, TestHelpers.RunStamp) });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Identity = m.Identity with { CommanderId = removed, RunId = RunIds.For(m.Identity.Seed, removed, TestHelpers.RunStamp) } });
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -109,7 +110,7 @@ public sealed class SavedRunResumerTests : IDisposable
     public void MapFromAnotherActIsCorrupt()
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { ActNumber = m.ActNumber + 1 });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Position = m.Position with { ActNumber = m.Position.ActNumber + 1 } });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
     }
@@ -238,7 +239,7 @@ public sealed class SavedRunResumerTests : IDisposable
     public void RemovedCardInRecentOffersDoesNotBlockResume()
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { RecentlyOfferedCardIds = [new CardDefId(MissingId)] });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Offers = m.Offers with { RecentlyOffered = [new CardDefId(MissingId)] } });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
     }

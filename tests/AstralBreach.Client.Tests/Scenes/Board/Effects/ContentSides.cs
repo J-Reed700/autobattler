@@ -21,9 +21,9 @@ internal sealed class ContentSides
     {
         _content = content;
         EnemyUnits = WithSummons(content.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId)
-            .Concat(content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).SelectMany(trigger => trigger.Effects).SelectMany(SummonsIn))
+            .Concat(content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).SelectMany(trigger => trigger.Reaction.Effects).SelectMany(SummonsIn))
             .Append(SwarmMite));
-        PlayerUnits = WithSummons(content.Cards.Values.Select(card => card.DeployUnitDefId).OfType<UnitDefId>()
+        PlayerUnits = WithSummons(content.Cards.Values.Select(card => card.Play.DeployUnitDefId).OfType<UnitDefId>()
             .Concat(content.Commanders.Values.Select(commander => commander.UnitDefId))
             .Concat(PlayerEffects().SelectMany(SummonsIn))
             .Append(BoneDrone));
@@ -58,19 +58,19 @@ internal sealed class ContentSides
     }
 
     private IEnumerable<EffectStep> PlayerEffects() =>
-        _content.Cards.Values.SelectMany(card => (card.OrderEffects ?? []).Concat(AugmentEffects(card.AugmentDefId)))
-            .Concat(_content.Relics.Values.SelectMany(relic => relic.Trigger?.Effects ?? []))
-            .Concat(_content.Items.Values.SelectMany(item => AugmentEffects(item.GrantedAugmentId)))
-            .Concat(_content.Enchantments.Values.SelectMany(enchantment => AugmentEffects(enchantment.GrantedAugmentId)));
+        _content.Cards.Values.SelectMany(card => (card.Play.OrderEffects ?? []).Concat(AugmentEffects(card.Play.AugmentDefId)))
+            .Concat(_content.Relics.Values.SelectMany(relic => relic.Trigger?.Reaction.Effects ?? []))
+            .Concat(_content.Items.Values.SelectMany(item => AugmentEffects(item.Opening.GrantedAugmentId)))
+            .Concat(_content.Enchantments.Values.SelectMany(enchantment => AugmentEffects(enchantment.Opening.GrantedAugmentId)));
 
     private IEnumerable<EffectStep> UnitEffects(UnitDefId unit)
     {
         UnitDefinition definition = _content.Units[unit];
-        return (definition.ActiveAbility?.Effects ?? [])
-            .Concat(definition.InnateTriggers.SelectMany(trigger => trigger.Effects))
-            .Concat(AugmentEffects(definition.Tier2UnlockTriggerId));
+        return (definition.Kit.ActiveAbility?.Effects ?? [])
+            .Concat(definition.Kit.InnateTriggers.SelectMany(trigger => trigger.Reaction.Effects))
+            .Concat(AugmentEffects(definition.Promotion.Tier2UnlockTriggerId));
     }
 
     private IEnumerable<EffectStep> AugmentEffects(AugmentDefId? augment) =>
-        augment is { } id ? _content.Augments[id].Effects : [];
+        augment is { } id ? _content.Augments[id].Reaction.Effects : [];
 }

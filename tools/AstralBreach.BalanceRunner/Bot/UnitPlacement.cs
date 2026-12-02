@@ -41,7 +41,7 @@ internal sealed class UnitPlacement(IContentCatalog catalog, DeployHexChoice dep
     }
 
     private static bool IsFrontliner(UnitDefinition unit) =>
-        unit.MovementArchetype is MovementArchetype.Bulwark or MovementArchetype.Vanguard or MovementArchetype.Swarm &&
+        unit.Profile.MovementArchetype is MovementArchetype.Bulwark or MovementArchetype.Vanguard or MovementArchetype.Swarm &&
         unit.BaseStats.Range < FrontlinerRangeLimit;
 
     // The copy of the highest tier, the healthiest of those.

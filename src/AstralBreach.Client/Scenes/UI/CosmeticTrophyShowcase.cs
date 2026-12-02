@@ -10,7 +10,8 @@ namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
 /// The Hero cosmetic a run just awarded, shown as the commander wears it, with a button that asks to put it on or take
-/// it off. Hidden while there is no trophy to show.
+/// it off. Whether it is worn, and what its button asks for, it reads from <see cref="WardrobeShelf"/> as the wardrobes
+/// do. Hidden while there is no trophy to show.
 /// </summary>
 public sealed partial class CosmeticTrophyShowcase : VBoxContainer
 {
@@ -56,11 +57,12 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
         }
 
         HeroCosmeticDefinition trophy = _trophy;
-        bool isEquipped = cosmetics.EquippedFor(_commanderId).TryGetValue(trophy.Slot, out CosmeticDefId worn) && worn == trophy.Id;
+        CosmeticDefId? worn = cosmetics.EquippedFor(_commanderId).TryGetValue(trophy.Slot, out CosmeticDefId id) ? id : null;
+        WardrobeWear wear = WardrobeShelf.Wear(trophy, cosmetics, worn);
         AddChild(AstralUiKit.BuildCosmeticDropShowcase(
             cosmetic: trophy,
-            isEquipped: isEquipped,
+            isEquipped: wear == WardrobeWear.Worn,
             headerLabel: HeaderLabel,
-            onToggleEquip: () => EquipCosmeticRequested?.Invoke(_commanderId, trophy.Slot, isEquipped ? null : trophy.Id)));
+            onToggleEquip: () => EquipCosmeticRequested?.Invoke(_commanderId, trophy.Slot, WardrobeShelf.Request(trophy, wear))));
     }
 }

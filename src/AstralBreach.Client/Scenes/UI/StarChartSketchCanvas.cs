@@ -18,6 +18,7 @@ internal sealed partial class StarChartSketchCanvas : Control
     ];
 
     private readonly List<(Color Color, List<Vector2> Points)> _strokes = [];
+    private ICanvas _canvas;
     private List<Vector2>? _activeStroke;
     private Rect2 _bounds;
     private int _colorIndex;
@@ -27,12 +28,21 @@ internal sealed partial class StarChartSketchCanvas : Control
 
     public StarChartSketchCanvas()
     {
+        _canvas = new ItemCanvas(this);
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsPreset(LayoutPreset.FullRect);
         GuiInput += OnGuiInput;
     }
 
-    public int StrokeCount => _strokes.Count;
+    /// <summary>
+    /// Makes the sketch layer draw through <paramref name="canvas"/> instead of straight onto itself: the act map golden's,
+    /// which records each call before passing it on.
+    /// </summary>
+    internal void DrawOn(ICanvas canvas)
+    {
+        ArgumentNullException.ThrowIfNull(canvas);
+        _canvas = canvas;
+    }
 
     public void SetBounds(Rect2 bounds)
     {
@@ -104,16 +114,16 @@ internal sealed partial class StarChartSketchCanvas : Control
             Color bleed = new(col.R, col.G, col.B, 0.20f);
             if (pts.Count == 1)
             {
-                DrawCircle(pts[0], 3.4f, bleed, true, -1f, true);
-                DrawCircle(pts[0], 1.8f, col, true, -1f, true);
+                _canvas.DrawCircle(pts[0], 3.4f, bleed, true, -1f, true);
+                _canvas.DrawCircle(pts[0], 1.8f, col, true, -1f, true);
                 continue;
             }
 
             Vector2[] arr = pts.ToArray();
-            DrawPolyline(arr, bleed, 6.2f, true);
-            DrawPolyline(arr, col, 3.0f, true);
-            DrawCircle(arr[0], 1.6f, col, true, -1f, true);
-            DrawCircle(arr[^1], 1.6f, col, true, -1f, true);
+            _canvas.DrawPolyline(arr, bleed, 6.2f, true);
+            _canvas.DrawPolyline(arr, col, 3.0f, true);
+            _canvas.DrawCircle(arr[0], 1.6f, col, true, -1f, true);
+            _canvas.DrawCircle(arr[^1], 1.6f, col, true, -1f, true);
         }
     }
 

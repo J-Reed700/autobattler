@@ -39,8 +39,8 @@ internal sealed class DamageBonuses(BattleSynergies synergies, IRandomNumberGene
         }
 
         TraitSynergies side = synergies.For(source.Faction);
-        double chance = Math.Clamp(source.Stats.CritChance + side.BonusCritChance, 0.0, 1.0);
-        double multiplier = Math.Max(1.0, source.Stats.CritMultiplier) + side.BonusCritMultiplier;
+        double chance = Math.Clamp(source.Stats.Offense.CritChance + side.BonusCritChance, 0.0, 1.0);
+        double multiplier = Math.Max(1.0, source.Stats.Offense.CritMultiplier) + side.BonusCritMultiplier;
         return chance > 0.0 && rng.NextDouble() < chance ? (int)Math.Round(amount * multiplier) : null;
     }
 }
