@@ -111,6 +111,14 @@ public static partial class Designs
         ["forge_world_anvil"] = AstralFoundry,
         ["eclipse_lunar_obelisk"] = EclipseSundial,
         ["forge_anvil_foundry_banner"] = FoundryBellowsBanner,
+        ["forge_starlight_beacon"] = StarlightBeacon,
+        ["eclipse_twin_moon_totem"] = TwinMoonTotem,
+        ["eclipse_helios_prism"] = HeliosPrism,
+        ["kinetic_repulsor_pylon"] = RepulsorPylon,
+        ["chrono_dilation_spire"] = DilationSpire,
+        ["ossuary_brood_hive"] = BroodHive,
+        ["singularity_core"] = SingularityCore,
+        ["boss_eclipse_archon"] = EclipseArchon,
     };
 
     /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
