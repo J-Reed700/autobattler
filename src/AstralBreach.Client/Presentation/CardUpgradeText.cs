@@ -40,7 +40,7 @@ public static class CardUpgradeText
     public static bool AnyCardCanTakeOne(IEnumerable<RunCardSnapshot> deck)
     {
         ArgumentNullException.ThrowIfNull(deck);
-        return deck.Any(static card => card.Upgrade is not null);
+        return deck.Any(static card => card.Forge.Upgrade is not null);
     }
 
     /// <summary>
@@ -51,7 +51,7 @@ public static class CardUpgradeText
     {
         ArgumentNullException.ThrowIfNull(deck);
         List<string> changes = [.. deck
-            .Where(static card => card.Upgrade is not null)
+            .Where(static card => card.Forge.Upgrade is not null)
             .Select(CostChange)
             .Distinct(StringComparer.Ordinal)];
         return changes.Count > 0 ? string.Join(" or ", changes) : null;
@@ -60,7 +60,7 @@ public static class CardUpgradeText
     private static CardUpgradeSnapshot RequireUpgrade(RunCardSnapshot card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return card.Upgrade ?? throw new ArgumentException(
+        return card.Forge.Upgrade ?? throw new ArgumentException(
             $"{card.Definition.Name} (run card {card.RunCardId}) can take no upgrade.", nameof(card));
     }
 

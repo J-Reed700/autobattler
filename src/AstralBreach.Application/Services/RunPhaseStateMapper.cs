@@ -5,7 +5,11 @@ using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
-/// <summary>Copies the Domain state of the run's current phase (reward, shop, vault, armory, act transition) into snapshots.</summary>
+/// <summary>
+/// Copies the Domain state of the run's current phase (reward, shop, vault, armory, act transition) into snapshots. The
+/// shop's carries the run's answers to it: which of its prices the Salvage covers, whether the deck can lose a card to
+/// the purge, and the discount the owned relics give.
+/// </summary>
 internal static class RunPhaseStateMapper
 {
     public static BattleRewardSnapshot ToSnapshot(BattleRewardState reward, IContentCatalog catalog)
@@ -22,15 +26,15 @@ internal static class RunPhaseStateMapper
             spoils.AllowBoth);
     }
 
-    public static ShopSnapshot ToSnapshot(ShopState shop, IContentCatalog catalog) => new(
+    public static ShopSnapshot ToSnapshot(ShopState shop, RunAggregate run, IContentCatalog catalog) => new(
         [.. shop.Cards.Select(o => new ShopCardOfferSnapshot(
-            o.OfferIndex, o.CardDefId, o.Price, o.IsPurchased, o.IsExotic, o.UpgradeLevel, CostAt(o.CardDefId, o.UpgradeLevel, catalog)))],
-        [.. shop.Relics.Select(o => new ShopRelicOfferSnapshot(o.OfferIndex, o.RelicDefId, o.Price, o.IsPurchased))],
-        [.. shop.Items.Select(o => new ShopItemOfferSnapshot(o.OfferIndex, o.ItemDefId, o.Price, o.IsPurchased))],
-        shop.CardRemovalPrice,
-        shop.CardRemovalUsed,
-        shop.RerollPrice,
-        shop.RerollCount);
+            o.OfferIndex, o.CardDefId, Price(o.Price, run), o.IsPurchased, o.IsExotic, o.UpgradeLevel, CostAt(o.CardDefId, o.UpgradeLevel, catalog)))],
+        [.. shop.Relics.Select(o => new ShopRelicOfferSnapshot(o.OfferIndex, o.RelicDefId, Price(o.Price, run), o.IsPurchased))],
+        [.. shop.Items.Select(o => new ShopItemOfferSnapshot(o.OfferIndex, o.ItemDefId, Price(o.Price, run), o.IsPurchased))],
+        new ShopCardRemovalSnapshot(Price(shop.CardRemovalPrice, run), shop.CardRemovalUsed, run.DeckCanLoseCard),
+        Price(shop.RerollPrice, run),
+        shop.RerollCount,
+        run.ShopPricing.Discount);
 
     public static VaultCacheSnapshot ToSnapshot(VaultCacheState vault) =>
         new(vault.OfferedItemId, vault.OfferedRelicId, vault.SalvageOffer);
@@ -46,6 +50,8 @@ internal static class RunPhaseStateMapper
         [.. transition.RelicChoices],
         transition.ClaimedRelicId,
         transition.CosmeticReward);
+
+    private static ShopPriceSnapshot Price(int price, RunAggregate run) => new(price, run.CanAfford(price));
 
     private static OfferedCardSnapshot Offer(CardDefId cardId, int upgradeLevel, IContentCatalog catalog) =>
         new(cardId, upgradeLevel, CostAt(cardId, upgradeLevel, catalog));

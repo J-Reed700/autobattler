@@ -63,7 +63,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
     [Fact]
     public void BuyingAnItemCostsItsPrice()
     {
-        Assert.Equal(_salvageBeforeBuying - _firstOffer.Price, _afterFirstPurchase.Inventory.Salvage);
+        Assert.Equal(_salvageBeforeBuying - _firstOffer.Price.Amount, _afterFirstPurchase.Inventory.Salvage);
     }
 
     [Fact]

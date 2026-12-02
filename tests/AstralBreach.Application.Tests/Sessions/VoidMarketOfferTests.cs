@@ -42,7 +42,7 @@ public sealed class VoidMarketOfferTests : IClassFixture<RealContentFixture>, ID
     [Fact]
     public void TheShopOpensWithAnUnusedRerollAtItsBasePrice()
     {
-        Assert.Equal(ShopPricing.RerollBasePrice, _shop.RerollPrice);
+        Assert.Equal(ShopPricing.RerollBasePrice, _shop.RerollPrice.Amount);
         Assert.Equal(0, _shop.RerollCount);
     }
 

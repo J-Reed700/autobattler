@@ -37,9 +37,9 @@ public sealed class CardCostSnapshotTests
         RunSnapshot armory = ResumedInAnArmoryRequisitioningTheUpgrade(card);
 
         Assert.Equal(unupgraded, deck.Inventory.Deck[^2].Cost);
-        Assert.Equal(new CardUpgradeSnapshot(CardInstance.UpgradedLevel, upgraded), deck.Inventory.Deck[^2].Upgrade);
+        Assert.Equal(new CardUpgradeSnapshot(CardInstance.UpgradedLevel, upgraded), deck.Inventory.Deck[^2].Forge.Upgrade);
         Assert.Equal(upgraded, deck.Inventory.Deck[^1].Cost);
-        Assert.Null(deck.Inventory.Deck[^1].Upgrade);
+        Assert.Null(deck.Inventory.Deck[^1].Forge.Upgrade);
         Assert.Equal([unupgraded, upgraded], reward.PhaseState.PendingReward!.CardChoices.Select(c => c.Cost));
         Assert.Equal([unupgraded, upgraded], shop.PhaseState.ActiveShop!.Cards.Select(c => c.Cost));
         Assert.Equal(upgraded, Assert.Single(armory.PhaseState.ActiveArmory!.RequisitionCards).Cost);
@@ -58,14 +58,14 @@ public sealed class CardCostSnapshotTests
         RunCardSnapshot upgraded = forge.GetSnapshot().Inventory.Deck[0];
         RunCardSnapshot unupgraded = forge.GetSnapshot().Inventory.Deck[1];
 
-        Assert.Null(upgraded.Upgrade);
+        Assert.Null(upgraded.Forge.Upgrade);
         Assert.Equal(RunOperationError.CardAlreadyUpgraded, forge.UseForgeUpgrade(upgraded.RunCardId).Error);
 
         Assert.Equal(RunOperationError.None, forge.UseForgeUpgrade(unupgraded.RunCardId).Error);
         RunCardSnapshot nowUpgraded = forge.GetSnapshot().Inventory.Deck.Single(c => c.RunCardId == unupgraded.RunCardId);
-        Assert.Equal(unupgraded.Upgrade!.Cost, nowUpgraded.Cost);
-        Assert.Equal(unupgraded.Upgrade.Level, nowUpgraded.UpgradeLevel);
-        Assert.Null(nowUpgraded.Upgrade);
+        Assert.Equal(unupgraded.Forge.Upgrade!.Cost, nowUpgraded.Cost);
+        Assert.Equal(unupgraded.Forge.Upgrade.Level, nowUpgraded.UpgradeLevel);
+        Assert.Null(nowUpgraded.Forge.Upgrade);
     }
 
     [Fact]
