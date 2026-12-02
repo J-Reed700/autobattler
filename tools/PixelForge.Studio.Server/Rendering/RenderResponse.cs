@@ -47,8 +47,8 @@ public sealed class RenderResponse
     /// <summary>Face mark landing summary.</summary>
     public FaceCheckDto FaceCheck { get; init; } = new();
 
-    /// <summary>Optional automated lint flags.</summary>
-    public IReadOnlyList<string> LintFlags { get; init; } = [];
+    /// <summary>Automated pixel lint flags with native coordinates.</summary>
+    public IReadOnlyList<LintFlagDto> LintFlags { get; init; } = [];
 
     /// <summary>Anchor drift comparison against saved overrides.</summary>
     public DriftInfoDto DriftInfo { get; init; } = new();

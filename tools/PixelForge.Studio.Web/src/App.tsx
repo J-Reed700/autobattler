@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { studioApi } from "./api/client";
 import { connectStudioWs, type WsConnectionStatus } from "./api/ws";
+import { ShortcutsModal } from "./components/ShortcutsModal";
 import { ToastBar, type ToastMessage } from "./components/ToastBar";
 import { TopNavBar } from "./components/TopNavBar";
 import { StudioEditorWorkspace } from "./editor/StudioEditorWorkspace";
@@ -28,6 +29,7 @@ export function App() {
 
   const [reviews, setReviews] = useState<ReviewBatchSummary[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [shortcutsOpen, setShortcutsOpen] = useState(false);
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const toastIdRef = useRef(0);
@@ -75,6 +77,25 @@ export function App() {
     void fetchAssets();
     void fetchReviews();
   }, [fetchAssets, fetchReviews]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement) {
+        const tag = e.target.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable) {
+          return;
+        }
+      }
+      if (e.key === "?") {
+        e.preventDefault();
+        setShortcutsOpen((v) => !v);
+      } else if (e.key === "Escape" && shortcutsOpen) {
+        setShortcutsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [shortcutsOpen]);
 
   useEffect(() => {
     const handleEvent = (ev: WsStudioEvent) => {
@@ -152,6 +173,7 @@ export function App() {
         wsStatus={wsStatus}
         rebuilding={rebuilding}
         onRebuildHarness={() => void handleRebuildHarness()}
+        onOpenShortcuts={() => setShortcutsOpen(true)}
       />
 
       <div className="studio-body">
@@ -193,6 +215,7 @@ export function App() {
         toasts={toasts}
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
+      <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
     </div>
   );
 }

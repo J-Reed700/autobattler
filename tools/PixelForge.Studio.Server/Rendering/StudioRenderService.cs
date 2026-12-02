@@ -13,7 +13,7 @@ public sealed class StudioRenderService
 {
     private const int MaxCachedFrames = 64;
     private static readonly ImmutableArray<string> ChannelNames =
-        ["final", "base", "composite", "cutout", "tonemap", "material", "normal", "depth"];
+        ["final", "base", "composite", "cutout", "tonemap", "material", "group", "normal", "depth", "occlusion", "shadow"];
 
     private readonly HarnessAssemblyHost _harness;
     private readonly UnitForgeApiExecutor _apiExecutor;
@@ -97,7 +97,7 @@ public sealed class StudioRenderService
             Palette = main.Palette,
             ToneGridBase64 = Convert.ToBase64String(main.ToneGrid),
             FaceCheck = main.FaceCheck,
-            LintFlags = [],
+            LintFlags = main.LintFlags,
             DriftInfo = _encoder.ComputeDrift(main.Anchor, savedAnchor),
         };
 
@@ -143,13 +143,28 @@ public sealed class StudioRenderService
         PfoProceduralTweaks? tweaks,
         PfoTierData? tierOverride)
     {
-        bool hasProceduralTweaks = tweaks is not null && (MathF.Abs(tweaks.ExtraYawDeg) > 0.001f || tweaks.PosePhase is not null);
+        bool hasProceduralTweaks = HasProceduralTweaks(tweaks);
         if (!hasProceduralTweaks && _apiExecutor.TryRenderFrame(ctx, unitId, spec, tier, size, tierOverride) is { } apiResult)
         {
             return apiResult;
         }
 
         return _executor.RenderFrame(ctx, spec, tier, size, tweaks, tierOverride);
+    }
+
+    private static bool HasProceduralTweaks(PfoProceduralTweaks? tweaks)
+    {
+        if (tweaks is null)
+        {
+            return false;
+        }
+
+        bool nonDefaultMood = !string.IsNullOrWhiteSpace(tweaks.LightMood) &&
+            !string.Equals(tweaks.LightMood, "Portrait", StringComparison.OrdinalIgnoreCase);
+        return MathF.Abs(tweaks.ExtraYawDeg) > 0.001f ||
+            tweaks.PosePhase is not null ||
+            tweaks.PaletteOverrides.Count > 0 ||
+            nonDefaultMood;
     }
 
     private string StoreFrame(HarnessRenderResult result)

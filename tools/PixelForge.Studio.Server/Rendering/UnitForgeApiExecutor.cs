@@ -16,12 +16,15 @@ public sealed class UnitForgeApiExecutor
     };
 
     private readonly DiagnosticEncoder _encoder;
+    private readonly LintAnalyzer _lintAnalyzer;
 
     /// <summary>Initializes the <c>UnitForgeApi</c> executor.</summary>
-    public UnitForgeApiExecutor(DiagnosticEncoder encoder)
+    public UnitForgeApiExecutor(DiagnosticEncoder encoder, LintAnalyzer lintAnalyzer)
     {
         ArgumentNullException.ThrowIfNull(encoder);
+        ArgumentNullException.ThrowIfNull(lintAnalyzer);
         _encoder = encoder;
+        _lintAnalyzer = lintAnalyzer;
     }
 
     /// <summary>
@@ -77,9 +80,10 @@ public sealed class UnitForgeApiExecutor
 
         byte[] composite = _encoder.ExtractCanvasRgba(ctx, GetProp(frame, "Composite"));
         (byte[] toneRgba, byte[] toneGrid) = _encoder.EncodeToneMap(ctx, tones);
-        (byte[] matRgba, byte[] normRgba, byte[] depthRgba) = _encoder.EncodeGBuffer(ctx, buffer);
+        GBufferChannels gbuf = _encoder.EncodeGBuffer(ctx, buffer);
         FaceCheckDto faceCheck = ReadFaces((IEnumerable)GetProp(frame, "Faces"));
         PfoAnchorData anchor = ReadAnchor(ctx, GetProp(frame, "Anchor"), camera);
+        IReadOnlyList<LintFlagDto> lintFlags = _lintAnalyzer.Analyze(finalSprite, width, height, faceCheck.Boxes);
 
         return new HarnessRenderResult
         {
@@ -90,6 +94,7 @@ public sealed class UnitForgeApiExecutor
             Palette = _encoder.ExtractPalette(ctx, palette),
             Anchor = anchor,
             FaceCheck = faceCheck,
+            LintFlags = lintFlags,
             Channels = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase)
             {
                 ["final"] = finalSprite,
@@ -97,9 +102,12 @@ public sealed class UnitForgeApiExecutor
                 ["composite"] = composite,
                 ["cutout"] = _encoder.BuildCutout(finalSprite),
                 ["tonemap"] = toneRgba,
-                ["material"] = matRgba,
-                ["normal"] = normRgba,
-                ["depth"] = depthRgba,
+                ["material"] = gbuf.Material,
+                ["group"] = gbuf.Group,
+                ["normal"] = gbuf.Normal,
+                ["depth"] = gbuf.Depth,
+                ["occlusion"] = gbuf.Occlusion,
+                ["shadow"] = gbuf.Shadow,
             },
         };
     }

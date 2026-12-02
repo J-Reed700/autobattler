@@ -11,8 +11,11 @@ export type ChannelId =
   | "cutout"
   | "tonemap"
   | "material"
+  | "group"
   | "normal"
-  | "depth";
+  | "depth"
+  | "occlusion"
+  | "shadow";
 
 export type EditorTool =
   | "pencil"
@@ -20,7 +23,13 @@ export type EditorTool =
   | "ramp"
   | "eyedropper"
   | "fill"
-  | "line";
+  | "line"
+  | "rect"
+  | "ellipse"
+  | "marquee"
+  | "lasso"
+  | "wand"
+  | "move";
 
 export type ReviewTool = "select" | "lasso" | "box" | "arrow" | "pin";
 
@@ -36,6 +45,15 @@ export type AnnotationCategory =
   | "Other";
 
 export type AnnotationSeverity = "Critical" | "Major" | "Polish";
+
+export type MaterialFinish = "Matte" | "Satin" | "Metal" | "Glow";
+
+export type OnionSkinSource =
+  | "none"
+  | "standard"
+  | "elite"
+  | "champion"
+  | "base";
 
 export interface AssetSummary {
   assetKind: string;
@@ -72,6 +90,7 @@ export interface FaceBoxDto {
   landed: number;
   inks: number;
   dropped: number;
+  droppedCoords?: [number, number][];
 }
 
 export interface FaceCheckDto {
@@ -83,6 +102,14 @@ export interface FaceCheckDto {
   boxes: FaceBoxDto[];
 }
 
+export interface LintFlagDto {
+  kind: "isolated" | "thin" | "detached" | string;
+  severity: string;
+  x: number;
+  y: number;
+  message: string;
+}
+
 export interface DriftInfo {
   hasDrift: boolean;
   dx: number;
@@ -90,11 +117,16 @@ export interface DriftInfo {
   scaleDeltaPct: number;
 }
 
+export interface PaletteSlotOverride {
+  hex: string;
+  finish?: MaterialFinish;
+}
+
 export interface ProceduralTweaks {
   extraYawDeg: number;
   posePhase: number;
   lightMood: string;
-  paletteOverrides?: Record<string, { hex: string; finish?: string }>;
+  paletteOverrides?: Record<string, PaletteSlotOverride>;
 }
 
 export interface SemanticOp {
@@ -178,8 +210,15 @@ export interface RenderResponse {
   palette: PaletteRampDto[];
   toneGridBase64: string | null;
   faceCheck: FaceCheckDto | null;
-  lintFlags: string[];
+  lintFlags: (LintFlagDto | string)[];
   driftInfo: DriftInfo | null;
+}
+
+export interface AlignOverrideRequest {
+  tier: PfoTierKey;
+  dx: number;
+  dy: number;
+  newAnchor?: AnchorInfo | null;
 }
 
 export interface HarnessRebuildResponse {
@@ -287,4 +326,13 @@ export interface WsStudioEvent {
     | "batch_exported"
     | string;
   payload?: Record<string, unknown>;
+}
+
+export interface WorkspacePreferences {
+  gridOverride: boolean | null;
+  pixelPerfect: boolean;
+  symmetryX: boolean;
+  checkerboard: boolean;
+  dither2x2: boolean;
+  channelOpacity: number;
 }
