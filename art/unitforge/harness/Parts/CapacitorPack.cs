@@ -34,17 +34,17 @@ public sealed record CapacitorPack : IPart
     {
         Matrix4x4 frame = LimbFrame.Square(u, Bone, Mount, Vector3.UnitZ, Vector3.UnitY);
         u.Rigid(Bone, Box(Casing, Size.X, Size.Y, Size.Z, 0.016f), frame);
-        u.Rigid(Bone, Box(Fin, Size.X * 0.8f, 0.03f, Size.Z * 1.15f, 0.006f), At(0, Size.Y * 0.5f, 0) * frame);
-        u.Rigid(Bone, Box(Seam, 0.03f, Size.Y * 0.8f, 0.012f, 0.004f), At(0, 0, Size.Z * 0.5f) * frame);
+        u.Rigid(Bone, Box(Fin, Size.X * 0.85f, 0.042f, Size.Z * 1.15f, 0.008f), At(0, Size.Y * 0.5f, 0) * frame);
+        u.Rigid(Bone, Box(Seam, 0.04f, Size.Y * 0.78f, 0.014f, 0.004f), At(0, 0, Size.Z * 0.5f) * frame);
         foreach (float side in new[] { -1f, 1f })
         {
             for (int k = 0; k < Fins; k++)
             {
-                float y = Size.Y * (0.38f - (0.76f * k / Math.Max(1, Fins - 1)));
-                u.Rigid(Bone, Box(Fin, 0.07f, 0.035f, Size.Z * 1.1f, 0.006f), At(side * ((Size.X / 2f) + 0.025f), y,
+                float y = Size.Y * (0.36f - (0.72f * k / Math.Max(1, Fins - 1)));
+                u.Rigid(Bone, Box(Fin, 0.075f, 0.048f, Size.Z * 1.1f, 0.008f), At(side * ((Size.X / 2f) + 0.025f), y,
                     0) * frame);
             }
-            if (Armour is { } plate) u.Rigid(Bone, Box(plate, 0.03f, Size.Y * 1.05f, Size.Z * 1.2f, 0.01f),
+            if (Armour is { } plate) u.Rigid(Bone, Box(plate, 0.036f, Size.Y * 1.05f, Size.Z * 1.2f, 0.01f),
                 At(side * ((Size.X / 2f) + 0.012f), 0, 0) * frame);
         }
     }

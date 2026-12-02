@@ -49,11 +49,17 @@ public static partial class Designs
             new Cuirass { Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim, Width = 0.78f },
                 new CrossedStraps { Standoff = 0.045f, Width = 0.78f, Girth = 1.5f },
                 new Gauntlets { Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Armor });
-        if (elite) u.With(new DomePauldrons { Size = 0.85f });
-        u.With([.. StalkerBlades(u, tier), new Cape { Trim = MaterialSlot.Cloth, Torn = true, Hem = 0.35f,
-            Flare = 2f }]);
-        if (king) u.With(new HandCrest { Seat = hood, Hub = new Vector3(0, 1.76f, -0.08f), Length = 0.21f, Spread = 34f,
-            Sweep = 30f });
+        if (elite) u.With(new DomePauldrons { Size = 1.12f, Screen = true });
+        u.With([.. StalkerBlades(u, tier), new Cape
+        {
+            Trim = MaterialSlot.Cloth, Torn = true,
+            Hem = king ? 0.30f : (elite ? 0.36f : 0.46f),
+            Flare = king ? 2.65f : (elite ? 2.15f : 1.55f),
+        }]);
+        if (king) u.With(new HandCrest
+        {
+            Seat = hood, Hub = new Vector3(0, 1.77f, -0.08f), Length = 0.27f, Spread = 36f, Sweep = 28f,
+        });
         return u;
     }
 
@@ -72,9 +78,9 @@ public static partial class Designs
         {
             string arm = side > 0f ? ".L" : ".R";
             Vector3 shoulder = Limbs.Head(u, "upper_arm" + arm);
-            float rise = ScreenPlane.Lift(u, shoulder - chest) - 0.36f;
-            Vector3 fist = shoulder + ScreenPlane.Mirrored(u, side, 0.17f, rise) + (ScreenPlane.Toward(u) * 0.3f);
-            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.3f, -0.6f));
+            float rise = ScreenPlane.Lift(u, shoulder - chest) - 0.34f;
+            Vector3 fist = shoulder + ScreenPlane.Mirrored(u, side, 0.21f, rise) + (ScreenPlane.Toward(u) * 0.3f);
+            Limbs.Reach(u, arm, fist, ScreenPlane.Mirrored(u, side, 0.32f, -0.6f));
         }
     }
 
@@ -92,13 +98,16 @@ public static partial class Designs
         return [.. new[] { 1f, -1f }.Select(side => new LongKnife
         {
             Hand = side > 0f ? "hand.L" : "hand.R", Point = ScreenPlane.Mirrored(u, side, 0.6f, 1f),
-                Face = ScreenPlane.Toward(u),
-            Fittings = MaterialSlot.Trim,
-            Blade = tier switch { Tier.Standard => new Vector2(0.28f, 0.07f), Tier.Elite => new Vector2(0.42f, 0.13f),
-                _ => new Vector2(0.5f, 0.12f) },
+            Face = ScreenPlane.Toward(u), Fittings = MaterialSlot.Trim,
+            Blade = tier switch
+            {
+                Tier.Standard => new Vector2(0.28f, 0.07f),
+                Tier.Elite => new Vector2(0.46f, 0.145f),
+                _ => new Vector2(0.58f, 0.16f),
+            },
             Outline = tier switch { Tier.Standard => LongKnife.Knife, Tier.Elite => falchion, _ => spade },
             Steel = tier == Tier.Champion ? MaterialSlot.Energy : MaterialSlot.Bone,
-                Thickness = tier == Tier.Standard ? 0.016f : 0.022f,
+            Thickness = tier == Tier.Standard ? 0.016f : 0.022f,
         })];
     }
 }

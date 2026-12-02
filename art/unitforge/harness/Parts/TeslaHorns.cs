@@ -4,9 +4,9 @@ using static Kit;
 
 /// <summary>
 /// A pair of Tesla coil horns splayed out from a body's top, left and right as the viewer sees them, with a frozen
-/// lightning arc jumping between the steel knobs on their tips: the bolt is a solid bar of light with bold kinks, fattest
-/// mid-stroke and thinning where it leaves a knob, never loose sparks. With <see cref="Via"/> the arc leaps through a
-/// lightning rod's tip on its way across, so rod and bolt read as one shape.
+/// lightning arc jumping between the steel knobs on their tips: the bolt is a solid bar of light with bold kinks,
+/// fattest mid-stroke and thinning where it leaves a knob, never loose sparks. With <see cref="Via"/> the arc leaps
+/// through a lightning rod's tip on its way across, so rod and bolt read as one shape.
 /// </summary>
 public sealed record TeslaHorns : IPart
 {
@@ -29,6 +29,9 @@ public sealed record TeslaHorns : IPart
     /// <summary>A point the arc leaps through between the tips, in bind space, or none.</summary>
     public Vector3? Via { get; init; }
 
+    /// <summary>Peak height of each arc stroke as a share of the span between endpoints.</summary>
+    public float ArcRise { get; init; } = 0.28f;
+
     public MaterialSlot Spark { get; init; } = MaterialSlot.Energy;
 
     /// <summary>The knobs on the horns' tips.</summary>
@@ -48,24 +51,24 @@ public sealed record TeslaHorns : IPart
         float[] stroke = [Bolt * 0.5f, Bolt * 1.2f, Bolt * 1.2f, Bolt * 0.5f];
         if (Via is Vector3 via)
         {
-            u.Rigid(Bone, Tube(Spark, Jag(left.End, via), stroke, 6), Id);
-            u.Rigid(Bone, Tube(Spark, Jag(via, right.End), stroke, 6), Id);
+            u.Rigid(Bone, Tube(Spark, Jag(left.End, via, ArcRise), stroke, 6), Id);
+            u.Rigid(Bone, Tube(Spark, Jag(via, right.End, ArcRise), stroke, 6), Id);
         }
         else
         {
-            u.Rigid(Bone, Tube(Spark, Jag(left.End, right.End), stroke, 6), Id);
+            u.Rigid(Bone, Tube(Spark, Jag(left.End, right.End, ArcRise), stroke, 6), Id);
         }
     }
 
     /// <summary>
-    /// A lightning stroke from one point to another in three bold strokes: a steep climb to a peak, a long cut down below
-    /// the line between the ends, and a climb to the far end. Lopsided on purpose; an even zigzag reads as a letter, and
-    /// small kinks vanish at board size into a bar.
+    /// A lightning stroke from one point to another in three bold strokes: a steep climb to a peak, a long cut down
+    /// below the line between the ends, and a climb to the far end. Lopsided on purpose; an even zigzag reads as a
+    /// letter, and small kinks vanish at board size into a bar.
     /// </summary>
-    private static Vector3[] Jag(Vector3 from, Vector3 to)
+    private static Vector3[] Jag(Vector3 from, Vector3 to, float rise)
     {
         float span = Vector3.Distance(from, to);
-        (float T, float Rise)[] points = [(0f, 0f), (0.34f, 0.28f), (0.66f, -0.08f), (1f, 0f)];
+        (float T, float Rise)[] points = [(0f, 0f), (0.34f, rise), (0.66f, -0.08f), (1f, 0f)];
         return [.. points.Select(p => Vector3.Lerp(from, to, p.T) + new Vector3(0, span * p.Rise, 0))];
     }
 }

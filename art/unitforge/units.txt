@@ -125,3 +125,26 @@ u:chrono_dilation_spire:Idle:0
 u:ossuary_brood_hive:Idle:0
 u:singularity_core:Idle:0
 u:boss_eclipse_archon:Sword_Idle:0.3
+
+# Wave 5 approved units (21 new: structures/bosses/enemies)
+u:kinetic_slipstream_beacon:Idle:0
+u:aegis_bastion_relay:Idle:0
+u:neutral_tactician_standard:Idle:0
+u:obsidian_warden:Sword_Idle:0.3
+u:forge_colossus:Sword_Idle:0.3
+u:boss_scrapyard_sovereign:Sword_Idle:0.3
+u:boss_chitin_brood_queen:Idle:0
+u:boss_kinetic_dreadnought:Sword_Idle:0.3
+u:boss_void_harvester:Sword_Idle:0.3
+u:enemy_chitin_scuttler:Idle:0
+u:enemy_swarm_mite:Idle:0
+u:enemy_scrap_mender_drone:Idle:0
+u:enemy_slag_cinder_drone:Idle:0
+u:enemy_horizon_void_wisp:Idle:0
+u:enemy_forge_tesla_pylon:Idle:0
+u:enemy_horizon_gravity_obelisk:Idle:0
+u:enemy_slag_casting_furnace:Idle:0
+u:enemy_blight_hive_totem:Idle:0
+u:enemy_singularity_bulwark:Sword_Idle:0.3
+u:enemy_plague_reaper:Sword_Idle:0.3
+u:enemy_rift_ravager:Sword_Idle:0.3

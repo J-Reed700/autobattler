@@ -16,7 +16,8 @@ public sealed record SensorLens : IPart
     /// <summary>The way the lens looks: level toward the viewer.</summary>
     private static Vector3 Look => Faceted.Normal(1, Faceted.Viewer, 0);
 
-    private const float Radius = 0.05f;
+    /// <summary>The glowing ball's radius.</summary>
+    public float Radius { get; init; } = 0.05f;
 
     private const int Sides = 6;
 
@@ -31,8 +32,10 @@ public sealed record SensorLens : IPart
     {
         Vector3 look = Vector3.Normalize(Look);
         Matrix4x4 turn = Matrix4x4.CreateFromQuaternion(Between(Vector3.UnitY, look)) * At(Centre);
-        u.Rigid(Bone, Faceted.Band(Bezel, Sides, 90f, Radius * 0.92f, Radius * 1.55f, -Radius * 0.6f, Radius * 0.35f), turn);
-        u.Rigid(Bone, Faceted.Band(Edge, Sides, 90f, Radius * 1.4f, Radius * 1.62f, -Radius * 0.6f, Radius * 0.2f), turn);
+        u.Rigid(Bone, Faceted.Band(Bezel, Sides, 90f, Radius * 0.85f, Radius * 1.45f,
+            -Radius * 0.6f, Radius * 0.35f), turn);
+        u.Rigid(Bone, Faceted.Band(Edge, Sides, 90f, Radius * 1.32f, Radius * 1.75f,
+            -Radius * 0.6f, Radius * 0.25f), turn);
         u.Rigid(Bone, Ball(Lens, Radius, 10), At(Centre + (look * (Radius * 0.15f))));
     }
 }
