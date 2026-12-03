@@ -47,6 +47,7 @@ internal sealed class UnitDefinitionBuilder
     private IReadOnlyList<UnitTrait>? _traits;
     private IReadOnlyList<TriggerDefinition> _innateTriggers = [];
     private AugmentDefId? _tier2Unlock;
+    private Faction? _swarmSummonFor;
 
     public UnitDefinitionBuilder Named(UnitDefId id, string name)
     {
@@ -145,10 +146,17 @@ internal sealed class UnitDefinitionBuilder
         return this;
     }
 
+    /// <summary>Makes the unit the one <paramref name="side"/>'s Swarm synergy summons.</summary>
+    public UnitDefinitionBuilder SummonedBySwarmOf(Faction side)
+    {
+        _swarmSummonFor = side;
+        return this;
+    }
+
     public UnitDefinition Build() => new(
         _id,
         _name,
-        new UnitProfile(_unitClass, _movement, _targeting, _traits),
+        new UnitProfile(_unitClass, _movement, _targeting, _traits, SwarmSummonFor: _swarmSummonFor),
         _stats,
         Reforming: false,
         new UnitKit(_innateTriggers, _ability),

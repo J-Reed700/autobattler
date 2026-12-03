@@ -1,7 +1,7 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Tests;
@@ -22,7 +22,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
     /// enemy's synergies.
     /// </summary>
     [Fact]
-    public void TheSnapshotCarriesTheEnemysSynergiesDescribedFromTheEnemysTable()
+    public void TheSnapshotCarriesTheEnemysSynergiesBackedByTheEnemysTable()
     {
         BattlefieldSnapshot battlefield = Battle(ScrapTurrets).GetSnapshot().Battlefield;
 
@@ -30,8 +30,8 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
             [(UnitTrait.Forge, 2, 1), (UnitTrait.Aegis, 1, 0)],
             battlefield.EnemyActiveTraits.Select(trait => (trait.Trait, trait.UniqueUnitCount, trait.ActiveTier)));
         TraitSynergySnapshot forge = battlefield.EnemyActiveTraits[0];
-        Assert.Equal(TraitSynergyService.DescribeTraitBonus(Faction.Enemy, UnitTrait.Forge, 1), forge.ActiveBonusSummary);
-        Assert.NotEqual(TraitSynergyService.DescribeTraitBonus(Faction.Player, UnitTrait.Forge, 1), forge.ActiveBonusSummary);
+        Assert.Equal(TraitBonusTable.For(Faction.Enemy), forge.Bonuses);
+        Assert.NotEqual(TraitBonusTable.For(Faction.Player), forge.Bonuses);
         Assert.Equal([UnitTrait.Aegis, UnitTrait.Flux], battlefield.ActiveTraits.Select(trait => trait.Trait).Order());
     }
 

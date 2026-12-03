@@ -33,8 +33,8 @@ internal sealed class SquadBattle
         Builder
             .WithUnit(Unarmoured(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build())
             .WithUnit(Unarmoured(PlainEnemyId, "Net Enemy").Build())
-            .WithUnit(Unarmoured(MiteId, "Net Mite").Build())
-            .WithUnit(Unarmoured(DroneId, "Net Drone").Build());
+            .WithUnit(Unarmoured(MiteId, "Net Mite").SummonedBySwarmOf(Faction.Enemy).Build())
+            .WithUnit(Unarmoured(DroneId, "Net Drone").SummonedBySwarmOf(Faction.Player).Build());
     }
 
     /// <summary>The battle's builder, for what a test sets besides the squads.</summary>

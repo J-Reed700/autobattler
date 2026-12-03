@@ -2,6 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
 using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
@@ -49,7 +50,7 @@ public sealed class ResourceReadingsTests
     {
         BattleSnapshot synergy = TestBattle.With() with
         {
-            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, string.Empty)], [])
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, TraitBonusTable.For(Faction.Player))], [])
         };
 
         Assert.NotNull(ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Forge))).Stars);
@@ -61,7 +62,7 @@ public sealed class ResourceReadingsTests
     {
         BattleSnapshot empty = TestBattle.With() with
         {
-            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, string.Empty)], [])
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, TraitBonusTable.For(Faction.Player))], [])
         };
 
         Assert.Null(ResourceReadings.For(TestBattle.With(Carrying(Faction.Enemy, UnitTrait.Forge))).Stars);

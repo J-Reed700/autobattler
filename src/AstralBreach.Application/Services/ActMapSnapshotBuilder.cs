@@ -50,6 +50,6 @@ internal static class ActMapSnapshotBuilder
         int totalWaves = encounter is null
             ? 0
             : ReinforcementWaves.Total(encounter.Spawns, BreachDepthModifiers.ForDepth(run.BreachDepth).Enemies);
-        return new SectorThreatSnapshot(node.Modifier, scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier, totalWaves);
+        return new SectorThreatSnapshot(SectorModifierRules.For(node.Modifier), scaling.EnemyStats.HpMultiplier, scaling.EnemyStats.DamageMultiplier, totalWaves);
     }
 }

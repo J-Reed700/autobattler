@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -89,7 +90,7 @@ internal sealed class BoardThemes
         {
             Battlefield = battle.Battlefield with
             {
-                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, ActiveBonusSummary: "")],
+                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, Bonuses: TraitBonusTable.For(Faction.Player))],
             },
         };
 }

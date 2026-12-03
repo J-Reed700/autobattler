@@ -1,10 +1,10 @@
-using System.Text;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
+using System.Text;
 using static System.FormattableString;
 
 namespace AstralBreach.Application.Tests.EffectCharacterization;
@@ -78,7 +78,7 @@ internal static class EffectRecorder
             $"battle: hash={StateHasher.ComputeHash(battle):x16} tick={battle.CurrentTick} phase={battle.Phase} outcome={battle.Outcome} energy={battle.Energy:R}/{battle.MaxEnergy} banked={battle.BankedEnergyForNextPhase} stars={battle.Stars} polarity={battle.Polarity} conduit={battle.Conduit}"));
         text.AppendLine(Invariant($"deck: hand=[{Pile(battle.Deck.Hand)}] draw=[{Pile(battle.Deck.DrawPile)}] discard=[{Pile(battle.Deck.DiscardPile)}]"));
         text.AppendLine(Invariant($"  piles: deployed=[{Pile(battle.Deck.DeployedPile)}] exhausted=[{Pile(battle.Deck.ExhaustedPile)}] fractured=[{Pile(battle.Deck.FracturedPile)}]"));
-        text.AppendLine(Invariant($"traits: [{string.Join(" ", battle.SynergiesOf(Faction.Player).Active)}]"));
+        text.AppendLine(Invariant($"traits: [{string.Join(" ", battle.SynergiesOf(Faction.Player).Active.Select(t => $"{t.Trait}:{t.UniqueUnitCount}/{t.ActiveTier}/{t.NextThreshold}"))}]"));
     }
 
     private static string Pile(IReadOnlyList<CardInstance> cards) =>
@@ -114,7 +114,7 @@ internal static class EffectRecorder
         text.AppendLine(Invariant(
             $"  stats: {Describe(unit.Stats)} thorns={unit.ThornsDamage} execute={unit.ExecuteThresholdPercent:R} forges={unit.ForgeCount} escalation={unit.EscalationMultiplier:R} augments=[{augments}] items={unit.EquippedItems.Count}"));
         text.AppendLine(Invariant(
-            $"  timers: attack={unit.AttackCooldownTicks:R} move={unit.MoveCooldownTicks} dash={unit.SkirmishDashCooldownTicks} blinked={unit.HasPerformedOpeningBlink} unlocked={unit.UnlockedTierSummary ?? "-"}"));
+            $"  timers: attack={unit.AttackCooldownTicks:R} move={unit.MoveCooldownTicks} dash={unit.SkirmishDashCooldownTicks} blinked={unit.HasPerformedOpeningBlink} unlocked={UnlockedTierText.Of(unit.UnlockedTierBonuses, unit.Definition.Promotion)}"));
     }
 
     private static string Describe(UnitStats s) => Invariant(

@@ -1,8 +1,9 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
+using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
@@ -50,7 +51,7 @@ public sealed class EncounterBadgesTests
     [Fact]
     public void AModifiedSectorReadsItsModifier()
     {
-        SectorModifierInfo storm = SectorModifierInfo.For(SectorModifier.IonStorm);
+        SectorModifierInfo storm = SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.IonStorm));
 
         Assert.Equal(
             new EncounterBadge(
@@ -58,16 +59,16 @@ public sealed class EncounterBadgesTests
                 BattleTone.AccentBrass,
                 0.13f,
                 $"{storm.Title}\n{storm.CombatRule}\nBonus: {storm.RewardBonus}\nHostile Scaling: +0% HP, +0% ATK"),
-            EncounterBadges.SectorOf(_encounter with { SectorModifier = SectorModifier.IonStorm }));
+            EncounterBadges.SectorOf(_encounter with { Sector = SectorModifierRules.For(SectorModifier.IonStorm) }));
     }
 
     [Fact]
     public void TheApexModifierReadsInTheEnemysColorWithItsScaling()
     {
-        SectorModifierInfo apex = SectorModifierInfo.For(SectorModifier.Overclocked);
+        SectorModifierInfo apex = SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.Overclocked));
         EncounterSnapshot encounter = _encounter with
         {
-            SectorModifier = SectorModifier.Overclocked,
+            Sector = SectorModifierRules.For(SectorModifier.Overclocked),
             EnemyHpBonusPercent = 25,
             EnemyDamageBonusPercent = 15
         };

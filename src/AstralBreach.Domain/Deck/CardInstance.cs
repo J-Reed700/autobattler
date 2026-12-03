@@ -9,7 +9,7 @@ public sealed class CardInstance
     /// The level an upgrade takes a card to, and the highest it goes: a card is upgraded once. The forge refuses an
     /// upgraded card and the vault's calibration passes over it.
     /// </summary>
-    public const int UpgradedLevel = 1;
+    public const int UpgradedLevel = CardUpgradeLevel.Upgraded;
 
     public CardInstance(
         CardInstanceId id,

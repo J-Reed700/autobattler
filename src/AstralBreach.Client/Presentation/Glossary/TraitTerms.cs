@@ -1,92 +1,101 @@
-using System.Collections.Immutable;
+using AstralBreach.Application.Rules;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
+using System.Collections.Immutable;
+using static AstralBreach.Client.Presentation.FigureText;
 
 namespace AstralBreach.Client.Presentation.Glossary;
 
 /// <summary>The glossary's terms for trait synergies.</summary>
 internal static class TraitTerms
 {
+    private static readonly RuleFigures Rules = RuleFigures.Current;
+    private static readonly TraitBonusTable Bonuses = Rules.PlayerTraits;
+    private static readonly string T1 = Amount(Rules.Tier1Threshold);
+    private static readonly string T2 = Amount(Rules.Tier2Threshold);
+    private static readonly string Badge = $"TRAIT SYNERGY • ({T1} / {T2} UNIQUE ALLIES)";
+
     public static ImmutableArray<GlossaryTerm> All { get; } =
     [
         GlossaryTerm.Of(
             id: "trait_aegis",
             title: "Aegis Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.ShieldCyan),
+            badge: new GlossaryBadge(Badge, AstralPalette.ShieldCyan),
             pattern: @"Aegis(?:\s+Trait)?",
-            body: "(2) +25% Shielding, (4) +60% Shielding & +12 Team Shield at the start of every Clash Pulse.",
+            body: $"({T1}) +{PercentOver(Bonuses.Aegis.Shielding.Tier1)}% Shielding, ({T2}) +{PercentOver(Bonuses.Aegis.Shielding.Tier2)}% Shielding & +{Amount(Bonuses.Aegis.PulseTeamShield.Tier2)} Team Shield at the start of every Clash Pulse.",
             relatedIds: ["shield", "clash_pulse", "bulwark"]),
 
         GlossaryTerm.Of(
             id: "trait_flux",
             title: "Flux Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.FluxViolet),
+            badge: new GlossaryBadge(Badge, AstralPalette.FluxViolet),
             pattern: @"Flux\s+Trait",
-            body: "(2) +30% Mana Regen & +15% Flux Power, (4) +65% Mana Regen & +35% Flux damage across your squad.",
+            body: $"({T1}) +{PercentOver(Bonuses.Flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(Bonuses.Flux.FluxPower.Tier1)}% Flux Power, ({T2}) +{PercentOver(Bonuses.Flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(Bonuses.Flux.FluxPower.Tier2)}% Flux damage across your squad.",
             relatedIds: ["mana", "flux", "overload"]),
 
         GlossaryTerm.Of(
             id: "trait_swarm",
             title: "Swarm Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.HpGreen),
+            badge: new GlossaryBadge(Badge, AstralPalette.HpGreen),
             pattern: @"Swarm(?:\s+Trait)?",
-            body: "(2) +4 Swarm ATK & 2 Spore Skitterer spawns/pulse, (4) +10 Swarm ATK & 4 Spore Skitterer spawns/pulse with Reforming reef hive pressure.",
+            body: $"({T1}) +{Amount(Bonuses.Swarm.Attack.Tier1)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier1)} Spore Skitterer spawns/pulse, ({T2}) +{Amount(Bonuses.Swarm.Attack.Tier2)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier2)} Spore Skitterer spawns/pulse with Reforming reef hive pressure.",
             relatedIds: ["reforming", "deploy", "fracture"]),
 
         GlossaryTerm.Of(
             id: "trait_blight",
             title: "Blight Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.ForStatus(StatusType.Blight)),
+            badge: new GlossaryBadge(Badge, AstralPalette.ForStatus(StatusType.Blight)),
             pattern: @"Blight\s+Trait",
-            body: "(2) Enemy Blight bio-spores burn for 3 Flux/stack every 1.0s, (4) Burns for 7 Flux/stack every 1.0s.",
+            body: $"({T1}) Enemy Blight bio-spores burn for {Amount(Bonuses.Blight.DamagePerStack.Tier1)} Flux/stack every {Seconds(Rules.Statuses.Blight.TraitBurnIntervalSeconds)}s, ({T2}) Burns for {Amount(Bonuses.Blight.DamagePerStack.Tier2)} Flux/stack every {Seconds(Rules.Statuses.Blight.TraitBurnIntervalSeconds)}s.",
             relatedIds: ["blight", "flux", "plasma_burn"]),
 
         GlossaryTerm.Of(
             id: "trait_chrono",
             title: "Chrono Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.Gold),
+            badge: new GlossaryBadge(Badge, AstralPalette.Gold),
             pattern: @"Chrono(?:\s+Trait)?",
-            body: "(2) +15% Team Haste, (4) +30% Team Haste & inflicts 2 Stasis on all enemies at the start of each Clash Pulse.",
+            body: $"({T1}) +{PercentOver(Bonuses.Chrono.Haste.Tier1)}% Team Haste, ({T2}) +{PercentOver(Bonuses.Chrono.Haste.Tier2)}% Team Haste & inflicts {Amount(Bonuses.Chrono.PulseFoeStasis.Tier2)} Stasis on all enemies at the start of each Clash Pulse.",
             relatedIds: ["haste", "stasis", "clash_pulse", "freeze"]),
 
         GlossaryTerm.Of(
             id: "trait_reaper",
             title: "Reaper Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.EnemyAccent),
+            badge: new GlossaryBadge(Badge, AstralPalette.EnemyAccent),
             pattern: @"Reaper(?:\s+Trait)?",
-            body: "(2) +20% Crit Chance & +25% Crit Damage, (4) +40% Crit Chance & +50% Crit Damage to pair lethally with Execute.",
+            body: $"({T1}) +{Percent(Bonuses.Reaper.CritChance.Tier1)}% Crit Chance & +{Percent(Bonuses.Reaper.CritMultiplier.Tier1)}% Crit Damage, ({T2}) +{Percent(Bonuses.Reaper.CritChance.Tier2)}% Crit Chance & +{Percent(Bonuses.Reaper.CritMultiplier.Tier2)}% Crit Damage to pair lethally with Execute.",
             relatedIds: ["crit", "execute", "rift_bleed"]),
 
         GlossaryTerm.Of(
             id: "trait_forge",
             title: "Forge",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.ForgeMoltenGold),
+            badge: new GlossaryBadge(Badge, AstralPalette.ForgeMoltenGold),
             pattern: @"Forge(?:\s+Trait)?(?!\s+Camp)",
-            body: "(2) +8 Shield on attaching an Armament & +1 Star per Clash Pulse, (4) +2 Stars per Pulse & +15% ATK/Flux for Tier 2+ ascended allies.",
+            body: $"({T1}) +{Amount(Bonuses.Forge.ArmamentShield.Tier1)} Shield on attaching an Armament & +{Amount(Bonuses.Forge.PulseGiftAmount.Tier1)} Star per Clash Pulse, ({T2}) +{Amount(Bonuses.Forge.PulseGiftAmount.Tier2)} Stars per Pulse & +{PercentOver(Bonuses.Forge.Offense.Tier2)}% ATK/Flux for Tier {Amount(Bonuses.Forge.OffenseFromUnitTier)}+ ascended allies.",
             relatedIds: ["stars", "armament", "ascension", "shield"]),
 
         GlossaryTerm.Of(
             id: "trait_eclipse",
             title: "Eclipse",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.EclipseViolet),
+            badge: new GlossaryBadge(Badge, AstralPalette.EclipseViolet),
             pattern: @"Eclipse(?:\s+Trait)?",
-            body: "(2) Gain +4 Conduit on Polarity Shift, (4) Gain +8 Conduit on Shift plus +2 Solar Plasma Burn or +12 Umbral Shield.",
+            body: $"({T1}) Gain +{Amount(Bonuses.Eclipse.ShiftConduit.Tier1)} Conduit on Polarity Shift, ({T2}) Gain +{Amount(Bonuses.Eclipse.ShiftConduit.Tier2)} Conduit on Shift plus +{Amount(Bonuses.Eclipse.SolarBurn.Tier2)} Solar Plasma Burn or +{Amount(Bonuses.Eclipse.UmbralShield.Tier2)} Umbral Shield.",
             relatedIds: ["polarity", "solar", "umbral", "conduit", "shift"]),
 
         GlossaryTerm.Of(
             id: "trait_kinetic",
             title: "Kinetic Trait",
             kind: GlossaryKind.Trait,
-            badge: new GlossaryBadge("TRAIT SYNERGY • (2 / 4 UNIQUE ALLIES)", AstralPalette.KineticCrimson),
+            badge: new GlossaryBadge(Badge, AstralPalette.KineticCrimson),
             pattern: @"Kinetic\s+Trait",
-            body: "(2) +6 Shield & +1 ATK whenever an ally Shifts, (4) +12 Shield & +2 ATK on Shift plus +50% Knockback collision damage.",
+            body: $"({T1}) +{Amount(Bonuses.Kinetic.ShiftShield.Tier1)} Shield & +{Amount(Bonuses.Kinetic.ShiftAttack.Tier1)} ATK whenever an ally Shifts, ({T2}) +{Amount(Bonuses.Kinetic.ShiftShield.Tier2)} Shield & +{Amount(Bonuses.Kinetic.ShiftAttack.Tier2)} ATK on Shift plus +{PercentOver(Bonuses.Kinetic.CollisionDamage.Tier2)}% Knockback collision damage.",
             relatedIds: ["shift", "knockback", "kinetic", "shield"])
     ];
 }

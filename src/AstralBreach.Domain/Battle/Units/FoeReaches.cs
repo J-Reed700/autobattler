@@ -1,5 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Units;

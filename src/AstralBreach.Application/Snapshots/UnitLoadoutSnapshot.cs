@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
@@ -8,7 +9,7 @@ namespace AstralBreach.Application.Snapshots;
 /// </summary>
 public sealed record UnitLoadoutSnapshot(
     int Tier,
-    string? UnlockedTierSummary,
+    UnlockedTierBonuses UnlockedTierBonuses,
     UnitTierBaselineSnapshot TierBaseline,
     IReadOnlyList<AugmentDefId> AttachedAugments,
     IReadOnlyList<ItemDefId> EquippedItemIds);

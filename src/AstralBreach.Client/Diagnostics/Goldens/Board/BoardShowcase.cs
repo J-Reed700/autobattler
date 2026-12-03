@@ -1,9 +1,10 @@
-using System.Collections.Frozen;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
+using System.Collections.Frozen;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
@@ -112,7 +113,7 @@ internal sealed class BoardShowcase
                 new UnitStrikeSnapshot(stats.Range, stats.Offense.Haste)),
             new UnitLoadoutSnapshot(
                 tier,
-                UnlockedTierSummary: null,
+                UnlockedTierBonuses: UnlockedTierBonuses.None,
                 new UnitTierBaselineSnapshot(stats.Offense.Attack, stats.Offense.Flux, stats.Armor, stats.Range, stats.Offense.Haste),
                 AttachedAugments: [],
                 EquippedItemIds: [])));

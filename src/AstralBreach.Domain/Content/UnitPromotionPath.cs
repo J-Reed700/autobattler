@@ -14,11 +14,4 @@ namespace AstralBreach.Domain.Content;
 public readonly record struct UnitPromotionPath(
     AugmentDefId? Tier2UnlockTriggerId = null,
     string? Tier2BonusSummary = null,
-    string? Tier3BonusSummary = null)
-{
-    /// <summary>What reaching tier 2 adds, in words: the unit's own summary, or <paramref name="standard"/> where it has none.</summary>
-    public string Tier2SummaryOr(string standard) => string.IsNullOrWhiteSpace(Tier2BonusSummary) ? standard : Tier2BonusSummary;
-
-    /// <summary>What reaching tier 3 adds, in words: the unit's own summary, or <paramref name="standard"/> where it has none.</summary>
-    public string Tier3SummaryOr(string standard) => string.IsNullOrWhiteSpace(Tier3BonusSummary) ? standard : Tier3BonusSummary;
-}
+    string? Tier3BonusSummary = null);

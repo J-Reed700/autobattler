@@ -25,7 +25,8 @@ internal static class UnitMapper
                 MovementArchetype: fields.Stated(nameof(unit.MovementArchetype), unit.MovementArchetype),
                 TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
                 Traits: unit.Traits is { Count: > 0 } ? unit.Traits : null,
-                IsLegendaryHero: unit.IsLegendaryHero),
+                IsLegendaryHero: unit.IsLegendaryHero,
+                SwarmSummonFor: unit.SwarmSummonFor),
             // A unit whose stats are missing loads with none; the problem holds it back.
             BaseStats: fields.StatedObject(nameof(unit.BaseStats), unit.BaseStats, Stats, unloaded: default),
             Reforming: fields.Stated(nameof(unit.Reforming), unit.Reforming),
@@ -96,6 +97,7 @@ internal static class UnitMapper
         public List<string>? InnateTriggerIds { get; init; }
         public List<UnitTrait>? Traits { get; init; }
         public bool IsLegendaryHero { get; init; }
+        public Faction? SwarmSummonFor { get; init; }
         public int CommandPhaseEnergyBonus { get; init; }
         public string? Tier2UnlockTriggerId { get; init; }
         public string? Tier2BonusSummary { get; init; }

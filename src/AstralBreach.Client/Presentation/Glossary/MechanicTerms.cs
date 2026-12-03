@@ -1,12 +1,17 @@
 using System.Collections.Immutable;
+using AstralBreach.Application.Rules;
 using AstralBreach.Domain.Primitives;
 using Godot;
+using static AstralBreach.Client.Presentation.FigureText;
 
 namespace AstralBreach.Client.Presentation.Glossary;
 
 /// <summary>The glossary's terms for rules and mechanics.</summary>
 internal static class MechanicTerms
 {
+    private static readonly RuleFigures Rules = RuleFigures.Current;
+    private static readonly PromotionFigures Promotion = Rules.Promotion;
+
     public static ImmutableArray<GlossaryTerm> All { get; } =
     [
         GlossaryTerm.Of(
@@ -33,16 +38,16 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("UNIT UPGRADE • TIER MERGE", AstralPalette.Gold),
             pattern: @"Promote(?:d|s|ing)?",
-            body: "Play a Unit card onto an identical allied unit to Promote it (+1 Tier, +45% Max HP, +35% ATK & Flux, +2 Armor, +10% Haste) and exhaust the card.",
+            body: $"Play a Unit card onto an identical allied unit to Promote it (+1 Tier, +{PercentOver(Promotion.MaxHpMultiplier)}% Max HP, +{PercentOver(Promotion.OffenseMultiplier)}% ATK & Flux, +{Amount(Promotion.Armor)} Armor, +{PercentOver(Promotion.HasteMultiplier)}% Haste) and exhaust the card.",
             relatedIds: ["deploy", "legendary_hero", "armor", "haste"]),
 
         GlossaryTerm.Of(
             id: "taunt",
             title: "Taunt",
             kind: GlossaryKind.Mechanic,
-            badge: new GlossaryBadge("TARGETING CONTROL • 2-HEX AURA", AstralPalette.Gold),
+            badge: new GlossaryBadge($"TARGETING CONTROL • {Amount(Rules.TauntRadius)}-HEX AURA", AstralPalette.Gold),
             pattern: @"Taunt(?:ed|s|ing)?",
-            body: "Compels enemies within 2 hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
+            body: $"Compels enemies within {Amount(Rules.TauntRadius)} hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
             relatedIds: ["bulwark", "armor", "shield"]),
 
         GlossaryTerm.Of(
@@ -51,7 +56,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("DEFENSE LAYER • ABSORPTION BARRIER", AstralPalette.ShieldCyan),
             pattern: @"Shield(?:s|ed|ing)?",
-            body: "Absorbs incoming damage—including True Damage—before HP is lost. Shield gains are reduced by 35% while afflicted with Blight.",
+            body: $"Absorbs incoming damage—including True Damage—before HP is lost. Shield gains are reduced by {PercentUnder(Rules.Statuses.Blight.HealingMultiplier)}% while afflicted with Blight.",
             relatedIds: ["blight", "true_damage", "trait_aegis"]),
 
         GlossaryTerm.Of(

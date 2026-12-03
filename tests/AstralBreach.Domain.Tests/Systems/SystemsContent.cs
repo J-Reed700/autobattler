@@ -36,11 +36,12 @@ internal static class SystemsContent
         UnitStats? stats = null,
         IReadOnlyList<UnitTrait>? traits = null,
         int commandPhaseEnergyBonus = 0,
-        bool reforming = false) =>
+        bool reforming = false,
+        Faction? swarmSummonFor = null) =>
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: traits),
+            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: traits, SwarmSummonFor: swarmSummonFor),
             stats ?? DefaultStats,
             Reforming: reforming,
             Kit: new UnitKit(InnateTriggers: [], CommandPhaseEnergyBonus: commandPhaseEnergyBonus));
@@ -67,7 +68,8 @@ internal static class SystemsContent
             UnitClass.Swarm,
             DefaultStats with { MaxHp = 30, Offense = DefaultStats.Offense with { Attack = 8 }, Mana = DefaultStats.Mana with { Max = 0 } },
             traits: [UnitTrait.Swarm],
-            reforming: true),
+            reforming: true,
+            swarmSummonFor: Faction.Player),
         [EnemyDummyId] = UnitDef(EnemyDummyId, UnitClass.Champion, InertStats),
         [EnemyBossId] = UnitDef(EnemyBossId, UnitClass.Boss, InertStats)
     };

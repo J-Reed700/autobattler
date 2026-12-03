@@ -22,19 +22,31 @@ public readonly record struct UnitStats(
     /// <summary>The largest share of the damage it deals that a stat change lets heal a unit.</summary>
     private const double MaxLeech = 0.95;
 
+    /// <summary>What a promotion multiplies the unit's Max HP by.</summary>
+    public const double PromotionMaxHpMultiplier = 1.45;
+
+    /// <summary>What a promotion multiplies the unit's attack and Flux by.</summary>
+    public const double PromotionOffenseMultiplier = 1.35;
+
+    /// <summary>What a promotion multiplies the unit's Haste by.</summary>
+    public const double PromotionHasteMultiplier = 1.10;
+
+    /// <summary>The armor a promotion adds.</summary>
+    public const int PromotionArmor = 2;
+
     /// <summary>Whether the leech is in its range, from 0 to 0.95, as a stat change keeps it.</summary>
     public bool IsLeechInRange => Leech is >= 0.0 and <= MaxLeech;
 
     public UnitStats WithPromotionBonus() => this with
     {
-        MaxHp = (int)Math.Round(MaxHp * 1.45),
+        MaxHp = (int)Math.Round(MaxHp * PromotionMaxHpMultiplier),
         Offense = Offense with
         {
-            Attack = (int)Math.Round(Offense.Attack * 1.35),
-            Flux = (int)Math.Round(Offense.Flux * 1.35),
-            Haste = Math.Round(Offense.Haste * 1.10, 3)
+            Attack = (int)Math.Round(Offense.Attack * PromotionOffenseMultiplier),
+            Flux = (int)Math.Round(Offense.Flux * PromotionOffenseMultiplier),
+            Haste = Math.Round(Offense.Haste * PromotionHasteMultiplier, 3)
         },
-        Armor = Armor + 2
+        Armor = Armor + PromotionArmor
     };
 
     public UnitStats WithCardUpgradeBonus(int upgradeLevel)

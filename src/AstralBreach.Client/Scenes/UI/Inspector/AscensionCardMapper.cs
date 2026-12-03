@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 
 namespace AstralBreach.Client.Scenes.UI.Inspector;
 
@@ -14,20 +15,34 @@ internal static class AscensionCardMapper
     /// The ascension card of a unit with <paramref name="loadout"/>; null when a tier 1 unit's path says nothing to
     /// preview.
     /// </summary>
-    /// <exception cref="InvalidOperationException">A promoted unit has no tier summary unlocked.</exception>
+    /// <exception cref="InvalidOperationException">A promoted unit has no tier bonus unlocked.</exception>
     public static DossierSubCardModel? Map(UnitLoadoutSnapshot loadout, UnitPromotionPath promotion) =>
         loadout.Tier >= 2 ? Ascended(loadout, promotion) : Preview(promotion);
 
     private static DossierSubCardModel Ascended(UnitLoadoutSnapshot loadout, UnitPromotionPath promotion)
     {
         int tier = loadout.Tier;
-        string unlocked = Stated(loadout.UnlockedTierSummary)
-            ?? throw new InvalidOperationException($"The tier {tier} unit has no tier summary unlocked, though every promotion unlocks one.");
+        string unlocked = UnlockedText(loadout.UnlockedTierBonuses, promotion)
+            ?? throw new InvalidOperationException($"The tier {tier} unit has no tier bonus unlocked, though every promotion unlocks one.");
         string? apexNext = tier == 2 ? Stated(promotion.Tier3BonusSummary) : null;
         string body = apexNext is null ? unlocked : UnitDossierText.UnlockedAndNext(unlocked, apexNext);
         return tier >= 3
             ? DossierSubCardModel.Titled(UnitDossierText.ApexAscension, body, AstralPalette.TierApexGold)
             : DossierSubCardModel.Titled(UnitDossierText.VeteranAscension, body, AstralPalette.ForgeMoltenGold);
+    }
+
+    // What the promotions unlocked, in the unit's own words where its data gives them and the standard words where it doesn't.
+    private static string? UnlockedText(UnlockedTierBonuses unlocked, UnitPromotionPath promotion)
+    {
+        if (unlocked.Veteran is not VeteranBonus veteran)
+        {
+            return null;
+        }
+
+        string veteranText = Stated(promotion.Tier2BonusSummary) ?? TierBonusText.Veteran(veteran);
+        return unlocked.Apex is ApexBonus apex
+            ? $"{veteranText} | {Stated(promotion.Tier3BonusSummary) ?? TierBonusText.Apex(apex)}"
+            : veteranText;
     }
 
     // Tier 1 unit: show next Tier Ascension preview if defined on the unit

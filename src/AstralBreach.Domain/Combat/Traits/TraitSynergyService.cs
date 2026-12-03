@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Traits;
@@ -6,7 +7,7 @@ namespace AstralBreach.Domain.Combat.Traits;
 /// <summary>
 /// Pure domain service evaluating auto-battler Trait Synergies: a trait reaches its first tier at
 /// <see cref="Tier1Threshold"/> unique allied units and its second at <see cref="Tier2Threshold"/>. The bonuses
-/// each tier grants, and the text that describes them, come from the side's own <see cref="TraitBonusTable"/>, which
+/// each tier grants come from the side's own <see cref="TraitBonusTable"/>, which
 /// <see cref="TraitSynergies"/> reads.
 /// </summary>
 public static class TraitSynergyService
@@ -14,7 +15,7 @@ public static class TraitSynergyService
     public const int Tier1Threshold = 2;
     public const int Tier2Threshold = 4;
 
-    /// <summary>The traits <paramref name="aliveAllies"/> carry for <paramref name="side"/>, strongest first, each described by the side's table.</summary>
+    /// <summary>The traits <paramref name="aliveAllies"/> carry for <paramref name="side"/>, strongest first, each carrying the side's table.</summary>
     public static IReadOnlyList<ActiveTraitSynergy> ComputeActiveTraits(Faction side, IReadOnlyList<Unit> aliveAllies)
     {
         ArgumentNullException.ThrowIfNull(aliveAllies);
@@ -42,15 +43,6 @@ public static class TraitSynergyService
 
         return 0;
     }
-
-    /// <exception cref="ArgumentOutOfRangeException">
-    /// <paramref name="side"/> is neither the player nor the enemy, or <paramref name="trait"/> is not a <see cref="UnitTrait"/> member.
-    /// </exception>
-    public static string DescribeTraitBonus(Faction side, UnitTrait trait, int tier) => TraitBonusTable.For(side).TextOf(trait).At(tier);
-
-    /// <summary>The unit <paramref name="side"/>'s Swarm synergy leaves where one of the side's units falls.</summary>
-    /// <exception cref="ArgumentOutOfRangeException"><paramref name="side"/> is neither the player nor the enemy.</exception>
-    public static UnitDefId SwarmSummonOf(Faction side) => TraitBonusTable.For(side).Swarm.DeathSummon;
 
     /// <summary>Each trait the living allies carry, with the distinct unit definitions that carry it.</summary>
     private static Dictionary<UnitTrait, HashSet<UnitDefId>> UniqueUnitsByTrait(IReadOnlyList<Unit> aliveAllies)
@@ -89,7 +81,7 @@ public static class TraitSynergyService
             UniqueUnitCount: uniqueUnitCount,
             ActiveTier: tier,
             NextThreshold: tier == 0 ? Tier1Threshold : Tier2Threshold,
-            ActiveBonusSummary: DescribeTraitBonus(side, trait, tier));
+            Bonuses: TraitBonusTable.For(side));
     }
 
     private static int TierFor(int uniqueUnitCount) =>

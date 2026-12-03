@@ -40,19 +40,15 @@ public sealed class TraitSynergyRankingTests
             synergies.Select(s => (s.Trait, s.UniqueUnitCount, s.ActiveTier, s.NextThreshold)));
     }
 
-    [Fact]
-    public void EachSynergyCarriesTheBonusTextOfItsTier()
+    [Theory]
+    [InlineData(Faction.Player)]
+    [InlineData(Faction.Enemy)]
+    public void EachSynergyCarriesItsSidesBonusTable(Faction side)
     {
-        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(Faction.Player,
+        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(side,
             [.. Carrying(4, UnitTrait.Flux), .. Carrying(2, UnitTrait.Aegis), .. Carrying(1, UnitTrait.Reaper)]);
 
-        Assert.Equal(
-            [
-                "+65% Mana Regen & +35% Flux Power",
-                "+25% Allied Shielding",
-                "(2) +20% Crit/+25% DMG  (4) +40%/+50%",
-            ],
-            synergies.Select(s => s.ActiveBonusSummary));
+        Assert.All(synergies, synergy => Assert.Equal(side, synergy.Bonuses.Side));
     }
 
     [Fact]

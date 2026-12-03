@@ -21,15 +21,15 @@ internal static class EncounterBadges
     /// </summary>
     public static EncounterBadge? SectorOf(EncounterSnapshot encounter)
     {
-        bool hasSectorMod = encounter.SectorModifier != SectorModifier.None;
+        bool hasSectorMod = encounter.Sector.Modifier != SectorModifier.None;
         bool hasThreatScale = encounter.EnemyHpBonusPercent > 0 || encounter.EnemyDamageBonusPercent > 0;
         if (!hasSectorMod && !hasThreatScale)
         {
             return null;
         }
 
-        SectorModifierInfo modInfo = SectorModifierInfo.For(encounter.SectorModifier);
-        bool isApex = encounter.SectorModifier == SectorModifier.Overclocked;
+        SectorModifierInfo modInfo = SectorModifierInfo.For(encounter.Sector);
+        bool isApex = encounter.Sector.IsApex;
         BattleTone tone = isApex ? BattleTone.EnemyAccent : hasSectorMod ? BattleTone.AccentBrass : BattleTone.TextSecondary;
         string threatPart = hasThreatScale ? $"+{encounter.EnemyHpBonusPercent}% HP" : string.Empty;
         string text = hasSectorMod

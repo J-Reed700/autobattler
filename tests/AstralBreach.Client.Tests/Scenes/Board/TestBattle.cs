@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.Board;
@@ -18,7 +19,7 @@ internal static class TestBattle
         new DeckSnapshot([], 0, 0, 0, 0, 0),
         new BattlefieldSnapshot(units, [], []),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
-        new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBossEncounter: false, SectorModifier.None, 0, 0, Doctrine: null));
+        new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBossEncounter: false, SectorModifierRules.For(SectorModifier.None), 0, 0, Doctrine: null));
 
     /// <summary>
     /// A railgunner champion of <paramref name="faction"/> on <paramref name="position"/>, unhurt, with no statuses and
@@ -33,7 +34,7 @@ internal static class TestBattle
         new UnitStatsSnapshot(MaxHp: 20, MaxMana: 0, Attack: 5, Flux: 0, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range: 1, Haste: 1.0)),
         new UnitLoadoutSnapshot(
             Tier: 1,
-            UnlockedTierSummary: null,
+            UnlockedTierBonuses: UnlockedTierBonuses.None,
             new UnitTierBaselineSnapshot(Attack: 5, Flux: 0, Armor: 0, Range: 1, Haste: 1.0),
             AttachedAugments: [],
             EquippedItemIds: []));

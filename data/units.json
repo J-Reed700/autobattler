@@ -381,6 +381,7 @@
     "movementArchetype": "Swarm",
     "targetingPriority": "Nearest",
     "reforming": true,
+    "swarmSummonFor": "player",
     "traits": [
       "Swarm"
     ],
@@ -1356,6 +1357,7 @@
     "movementArchetype": "Swarm",
     "targetingPriority": "Nearest",
     "reforming": false,
+    "swarmSummonFor": "enemy",
     "traits": [
       "Swarm"
     ],

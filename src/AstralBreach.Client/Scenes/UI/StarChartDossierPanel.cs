@@ -93,7 +93,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
 
         if (node.Modifier != SectorModifier.None)
         {
-            SectorModifierInfo modInfo = SectorModifierInfo.For(node.Modifier);
+            SectorModifierInfo modInfo = SectorModifierInfo.For(node.Sector);
             Color modColor = StarChartTheme.GetModifierColor(node.Modifier);
             PanelContainer modBadge = AstralUiKit.CreateBadge(modInfo.Title, modColor, 10);
             modBadge.MouseFilter = MouseFilterEnum.Ignore;

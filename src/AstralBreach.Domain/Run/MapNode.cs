@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -20,5 +21,5 @@ public sealed record MapNode(
     SectorModifier Modifier = SectorModifier.None)
 {
     /// <summary>An Overclocked node is an apex: winning its battle lets the player claim both the relic and the item.</summary>
-    public bool IsApex => Modifier == SectorModifier.Overclocked;
+    public bool IsApex => SectorModifierRules.For(Modifier).IsApex;
 }

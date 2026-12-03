@@ -1,5 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -49,7 +50,7 @@ internal sealed class BoardGallery
             new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range, Haste)),
             new UnitLoadoutSnapshot(
                 unit.Tier,
-                UnlockedTierSummary: null,
+                UnlockedTierBonuses: UnlockedTierBonuses.None,
                 new UnitTierBaselineSnapshot(Attack, Flux: Attack, Armor: 0, Range, Haste),
                 AttachedAugments: [],
                 EquippedItemIds: []));
