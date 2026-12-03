@@ -26,9 +26,9 @@ internal sealed class ActMapSamples
     /// <summary>The run on <paramref name="map"/>.</summary>
     public RunSnapshot On(ActMapSnapshot map) => Run with { Map = map };
 
-    /// <summary>The run, its last event reading <paramref name="news"/>.</summary>
-    public ActMapSource Reporting(string? news) =>
-        new(Run with { Progress = Run.Progress with { LastEventSummary = news } }, Catalog);
+    /// <summary>The run, its last room outcome <paramref name="outcome"/>.</summary>
+    public ActMapSource Reporting(RoomOutcomeSnapshot? outcome) =>
+        new(Run with { Progress = Run.Progress with { LastOutcome = outcome } }, Catalog);
 
     /// <summary>The run, standing in act <paramref name="act"/>.</summary>
     public ActMapSource InAct(int act) =>

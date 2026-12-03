@@ -4,7 +4,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -46,7 +45,7 @@ internal static class BotInjectedCardBattles
             var card = new CardDefId(injection.Card);
             ProgressionProfile profile = built with
             {
-                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card), new BattleDeckCard(card, CardInstance.UpgradedLevel, null, [])],
+                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card), new BattleDeckCard(card, CardUpgradeLevel.Upgraded, null, [])],
             };
             string key = string.Create(
                 CultureInfo.InvariantCulture,

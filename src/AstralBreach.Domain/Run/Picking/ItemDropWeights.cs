@@ -12,7 +12,7 @@ internal static class ItemDropWeights
     private const int MythicBoost = 4;
 
     public static int For(ItemRarity rarity, ItemDraw draw) => draw.PreferHighRarity
-        ? HighRarityWeight(rarity, draw.ActNumber) + (draw.BoostMythic && rarity == ItemRarity.Mythic ? MythicBoost : 0)
+        ? HighRarityWeight(rarity, draw.ActNumber) + (draw.BoostsMythic && rarity == ItemRarity.Mythic ? MythicBoost : 0)
         : Act1Weight(rarity);
 
     /// <summary>A high-rarity draw's weights by act: a mythic's grows each act and a rare's eases in act 3, so later draws lean mythic.</summary>

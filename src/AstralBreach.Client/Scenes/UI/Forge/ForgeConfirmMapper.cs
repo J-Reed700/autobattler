@@ -15,7 +15,7 @@ internal static class ForgeConfirmMapper
     {
         ArgumentNullException.ThrowIfNull(forge);
         ArgumentNullException.ThrowIfNull(selection);
-        if (selection.UpgradeCard is not int picked)
+        if (selection.UpgradeCard is not RunCardId picked)
         {
             return new ForgeConfirmModel(false, ForgeSelectionText.UpgradeWaiting);
         }
@@ -31,7 +31,7 @@ internal static class ForgeConfirmMapper
     {
         ArgumentNullException.ThrowIfNull(forge);
         ArgumentNullException.ThrowIfNull(selection);
-        if (selection.EnchantCard is not int card || selection.Enchantment is not EnchantmentDefId enchantment)
+        if (selection.EnchantCard is not RunCardId card || selection.Enchantment is not EnchantmentDefId enchantment)
         {
             return new ForgeConfirmModel(false, ForgeSelectionText.EnchantWaiting);
         }

@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
@@ -37,7 +36,7 @@ public sealed class CardCostSnapshotTests
         RunSnapshot armory = ResumedInAnArmoryRequisitioningTheUpgrade(card);
 
         Assert.Equal(unupgraded, deck.Inventory.Deck[^2].Cost);
-        Assert.Equal(new CardUpgradeSnapshot(CardInstance.UpgradedLevel, upgraded), deck.Inventory.Deck[^2].Forge.Upgrade);
+        Assert.Equal(new CardUpgradeSnapshot(CardUpgradeLevel.Upgraded, upgraded), deck.Inventory.Deck[^2].Forge.Upgrade);
         Assert.Equal(upgraded, deck.Inventory.Deck[^1].Cost);
         Assert.Null(deck.Inventory.Deck[^1].Forge.Upgrade);
         Assert.Equal([unupgraded, upgraded], reward.PhaseState.PendingReward!.CardChoices.Select(c => c.Cost));
@@ -52,7 +51,7 @@ public sealed class CardCostSnapshotTests
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
             Position = m.Position with { Phase = RunPhase.ForgeCamp },
-            Deck = m.Deck with { Cards = [m.Deck.Cards[0] with { UpgradeLevel = CardInstance.UpgradedLevel }, .. m.Deck.Cards.Skip(1)] },
+            Deck = m.Deck with { Cards = [m.Deck.Cards[0] with { UpgradeLevel = CardUpgradeLevel.Upgraded }, .. m.Deck.Cards.Skip(1)] },
         });
         RunSession forge = Resume();
         RunCardSnapshot upgraded = forge.GetSnapshot().Inventory.Deck[0];
@@ -98,9 +97,9 @@ public sealed class CardCostSnapshotTests
                 [
                     .. m.Deck.Cards,
                     RunCardEntry.Joining(m.Deck.NextRunCardId, card, upgradeLevel: 0),
-                    RunCardEntry.Joining(m.Deck.NextRunCardId + 1, card, upgradeLevel: 1),
+                    RunCardEntry.Joining(m.Deck.NextRunCardId.Next(), card, upgradeLevel: 1),
                 ],
-                NextRunCardId: m.Deck.NextRunCardId + 2),
+                NextRunCardId: m.Deck.NextRunCardId.Next().Next()),
         });
         return Resume().GetSnapshot();
     }

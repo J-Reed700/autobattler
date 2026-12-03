@@ -25,7 +25,7 @@ internal static class BattleCompletion
         int hp = Math.Clamp(remainingCommanderHp, 0, state.Resources.MaxHp);
         if (outcome == BattleOutcome.Defeat || hp <= 0)
         {
-            return RunChange.To(state.Lost(lastEventSummary: null));
+            return RunChange.To(state.Lost(outcome: null));
         }
 
         MapNode node = state.Position.CurrentNode;

@@ -20,22 +20,22 @@ public sealed class ForgeSelectionTests
     [Fact]
     public void EachPickReplacesTheLastOfItsKindAndLeavesTheOthers()
     {
-        _selection.PickUpgradeCard(5);
-        _selection.PickEnchantCard(7);
+        _selection.PickUpgradeCard(new RunCardId(5));
+        _selection.PickEnchantCard(new RunCardId(7));
         _selection.PickEnchantment(Bastion);
 
-        _selection.PickUpgradeCard(6);
+        _selection.PickUpgradeCard(new RunCardId(6));
 
-        Assert.Equal(6, _selection.UpgradeCard);
-        Assert.Equal(7, _selection.EnchantCard);
+        Assert.Equal(new RunCardId(6), _selection.UpgradeCard);
+        Assert.Equal(new RunCardId(7), _selection.EnchantCard);
         Assert.Equal(Bastion, _selection.Enchantment);
     }
 
     [Fact]
     public void ClearingDropsEveryPick()
     {
-        _selection.PickUpgradeCard(5);
-        _selection.PickEnchantCard(7);
+        _selection.PickUpgradeCard(new RunCardId(5));
+        _selection.PickEnchantCard(new RunCardId(7));
         _selection.PickEnchantment(Bastion);
 
         _selection.Clear();

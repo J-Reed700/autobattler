@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
@@ -51,13 +52,13 @@ public static class TraitSynergyService
         for (int i = 0; i < aliveAllies.Count; i++)
         {
             Unit unit = aliveAllies[i];
-            IReadOnlyList<UnitTrait>? traits = unit.Definition.Profile.Traits;
-            if (!unit.IsAlive || traits is null || traits.Count == 0)
+            ImmutableArray<UnitTrait> traits = unit.Definition.Profile.Traits;
+            if (!unit.IsAlive || traits.IsEmpty)
             {
                 continue;
             }
 
-            for (int t = 0; t < traits.Count; t++)
+            for (int t = 0; t < traits.Length; t++)
             {
                 UnitTrait trait = traits[t];
                 if (!uniqueUnitsByTrait.TryGetValue(trait, out HashSet<UnitDefId>? set))

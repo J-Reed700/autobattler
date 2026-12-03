@@ -113,7 +113,6 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                     CommanderId: Vaelis,
                     Mode: BattleModeKind.TacticalClash,
                     BreachDepth: 3),
-                CommanderName: "Vaelis",
                 new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 11, ElitesDefeated: 2),
                 CompletedAtUtc: completedAt))
             .RecordRun(new RunHistoryEntry(
@@ -123,7 +122,6 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                     CommanderId: Kaelen,
                     Mode: BattleModeKind.RealtimeBlitz,
                     BreachDepth: 5),
-                CommanderName: "Kaelen",
                 new RunOutcome(Victory: false, ActReached: 2, BattlesWon: 5, ElitesDefeated: 1),
                 CompletedAtUtc: completedAt.AddHours(1)));
     }

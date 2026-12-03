@@ -27,7 +27,7 @@ internal sealed class ShopProbes(ExplorationContext context)
     public void ProbeRemovalUsed(RunSnapshot snapshot)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
-        int card = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId card = snapshot.Inventory.Deck[0].RunCardId;
         context.Recorder.Refused($"remove card {card} (removal used)", RunOperationError.CardRemovalAlreadyUsed, s => s.RemoveShopCard(card));
     }
 
@@ -60,7 +60,7 @@ internal sealed class ShopProbes(ExplorationContext context)
 
     private void ProbeRemovalOfMissingCard(RunSnapshot snapshot, ShopSnapshot shop)
     {
-        const int noCard = ContentPicks.MissingRunCardId;
+        RunCardId noCard = ContentPicks.MissingRunCardId;
         RunOperationError expected = snapshot.Inventory.Deck.Count <= snapshot.Inventory.MinimumDeckSize
             ? RunOperationError.DeckAtMinimumSize
             : snapshot.Inventory.Salvage < shop.CardRemoval.Price.Amount

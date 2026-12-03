@@ -1,5 +1,4 @@
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Tests.Run.Restore;
@@ -74,7 +73,7 @@ public sealed class RunAggregateEdgeCaseTests
         {
             Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [reactive] = new(reactive, "Reactive", "Test.") }
         });
-        int unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
 
         Assert.Equal(RunOperationError.UnknownEnchantment, run.UseForgeEnchant(unitCard, unknown));
         Assert.Equal(RunOperationError.WrongPhase, run.UseForgeEnchant(unitCard, reactive));
@@ -91,11 +90,11 @@ public sealed class RunAggregateEdgeCaseTests
     public void EquippingACardWithAnItemTheContentDoesNotDefineIsRefusedAsUnknownBeforeAnythingElse()
     {
         RunAggregate run = StartDefiningAnItem();
-        int unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
 
         Assert.Equal(RunOperationError.ItemNotInStash, run.EquipItemOnCard(unitCard, DefinedItemId));
         Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(unitCard, UnknownItemId));
-        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(runCardId: -1, UnknownItemId));
+        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(new RunCardId(int.MaxValue), UnknownItemId));
         Assert.All(run.Deck, static card => Assert.Empty(card.EquippedItemIds));
     }
 
@@ -125,6 +124,16 @@ public sealed class RunAggregateEdgeCaseTests
         Assert.Equal(RunDeck.MinimumSize + 1, oneAbove.Deck.Count);
     }
 
+    [Fact]
+    public void ABattleRewardFromContentWithTooFewCardsOfTheFactionIsRefused()
+    {
+        ActMap map = MapOf(1, MapNodeType.Skirmish);
+        RunAggregate run = Start(map, ContentFor(map, Cards));
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
+
+        Assert.Throws<InvalidOperationException>(() => run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
+    }
+
     [Theory]
     [MemberData(nameof(Seeds))]
     public void ARerollWithTooFewRelicsLeftMakesUpTheOfferFromTheRelicsJustOfferedNeverTheFreshOneTwice(ulong seed)
@@ -133,7 +142,7 @@ public sealed class RunAggregateEdgeCaseTests
         // two just offered.
         RelicDefinition[] relics = [.. Relics, CommonRelic("relic_a"), CommonRelic("relic_b"), CommonRelic("relic_c")];
         ActMap map = MapOf(1, MapNodeType.VoidMarket);
-        RunAggregate run = Start(map, TestContent.ForRun(Commander, CommanderUnit, Cards, relics, map), seed);
+        RunAggregate run = Start(map, TestContent.ForRun(Commander, CommanderUnit, Cards, relics, map).WithStockedShelves(Commander.FactionTag), seed);
         Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
         RelicDefId[] offered = [.. run.ActiveShop!.Relics.Select(static offer => offer.RelicDefId)];
         RelicDefId leftOver = relics.Select(static relic => relic.Id).Except([StarterRelicId, .. offered]).Single();
@@ -172,7 +181,7 @@ public sealed class RunAggregateEdgeCaseTests
     {
         RunMemento upgraded = RestoreFixture.AtVault().WithDeck(static deck => deck with
         {
-            Cards = [.. deck.Cards.Select(static card => card with { UpgradeLevel = CardInstance.UpgradedLevel })],
+            Cards = [.. deck.Cards.Select(static card => card with { UpgradeLevel = CardUpgradeLevel.Upgraded })],
         });
         RunAggregate run = RestoreFixture.Restore(upgraded, RestoreFixture.Map);
         int salvage = run.Salvage;
@@ -181,7 +190,7 @@ public sealed class RunAggregateEdgeCaseTests
         Assert.Equal(RunOperationError.None, run.ClaimVaultSalvageCache());
 
         Assert.Equal(salvage + offer, run.Salvage);
-        Assert.All(run.Deck, static card => Assert.Equal(CardInstance.UpgradedLevel, card.UpgradeLevel));
+        Assert.All(run.Deck, static card => Assert.Equal(CardUpgradeLevel.Upgraded, card.UpgradeLevel));
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
     }
 

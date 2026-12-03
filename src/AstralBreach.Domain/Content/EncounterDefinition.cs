@@ -9,16 +9,17 @@ namespace AstralBreach.Domain.Content;
 public sealed record EncounterDefinition(
     EncounterDefId Id,
     string Name,
-    bool IsBossEncounter,
     IReadOnlyList<EnemySpawnSpec> Spawns,
     EncounterTier Tier = EncounterTier.Skirmish,
     int ActNumber = 1,
     DoctrineDefId? DoctrineId = null)
 {
+    /// <summary>Whether the encounter is a boss fight: the one tier whose battle ends on the boss and escalates sooner.</summary>
+    public bool IsBoss => Tier == EncounterTier.Boss;
+
     /// <summary>
-    /// Whether the encounter is an elite or boss fight, which the sector scales harder: a boss encounter, or one of the
-    /// elite or boss tier. The battle and the map's threat preview both scale by this, never by the node the encounter
-    /// is met on.
+    /// Whether the encounter is an elite or boss fight, which the sector scales harder. The battle and the map's threat
+    /// preview both scale by this, never by the node the encounter is met on.
     /// </summary>
-    public bool IsEliteOrBoss => IsBossEncounter || Tier is EncounterTier.Elite or EncounterTier.Boss;
+    public bool IsEliteOrBoss => Tier is EncounterTier.Elite or EncounterTier.Boss;
 }

@@ -1,6 +1,5 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -20,6 +19,6 @@ internal sealed class DraftedCardLevels(IContentCatalog catalog)
         CardType cardType = catalog.GetCard(cardId).Play.CardType;
         RelicDefinition[] relics = [.. ownedRelics.Select(catalog.GetRelic)];
 
-        return DraftedCardUpgrade.Applies(cardType, relics) ? CardInstance.UpgradedLevel : 0;
+        return DraftedCardUpgrade.Applies(cardType, relics) ? CardUpgradeLevel.Upgraded : 0;
     }
 }

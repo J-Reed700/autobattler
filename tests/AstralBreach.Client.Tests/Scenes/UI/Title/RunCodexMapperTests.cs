@@ -60,11 +60,11 @@ public sealed class RunCodexMapperTests
     public void EachRunIsARowOfItsOutcomeItsCommanderAndItsFigures()
     {
         RunHistorySnapshot won = Run(
-            new RunSettingsSnapshot("run-1", 424242UL, BattleModeKind.TacticalClash, 2),
+            new RunSettingsSnapshot(new RunId("run-1"), 424242UL, BattleModeKind.TacticalClash, 2),
             "Vaelis, The Aegis-Conduit",
             new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2));
         RunHistorySnapshot lost = Run(
-            new RunSettingsSnapshot("run-2", 7UL, BattleModeKind.RealtimeBlitz, 0),
+            new RunSettingsSnapshot(new RunId("run-2"), 7UL, BattleModeKind.RealtimeBlitz, 0),
             "Selene, The Eclipse Weaver",
             new RunOutcomeSnapshot(Victory: false, ActReached: 1, BattlesWon: 2, ElitesDefeated: 0));
 

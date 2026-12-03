@@ -1,0 +1,89 @@
+using AstralBreach.Application.Ports;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
+
+namespace AstralBreach.Application.Validation.Checks;
+
+/// <summary>
+/// Checks the content a run draws on without a fallback: every act's tiers, the boss of a boss fight, the Void Market's
+/// shelves for each faction, and the text a map preview shows.
+/// </summary>
+internal sealed class RunPlayabilityChecks
+{
+    private readonly ContentProblemLog _log;
+    private readonly IContentCatalog _catalog;
+
+    public RunPlayabilityChecks(ContentProblemLog log, IContentCatalog catalog)
+    {
+        _log = log;
+        _catalog = catalog;
+    }
+
+    /// <summary>Each act of a run has a skirmish, an elite and a boss to draw its battles from.</summary>
+    public void EveryActHasEveryTier()
+    {
+        string section = _log.Section(nameof(IContentCatalog.Encounters));
+        for (int act = RunActs.First; act <= RunActs.Total; act++)
+        {
+            foreach (EncounterTier tier in Enum.GetValues<EncounterTier>())
+            {
+                if (!_catalog.Encounters.Values.Any(encounter => encounter.ActNumber == act && encounter.Tier == tier))
+                {
+                    _log.Report(ContentProblemKind.ActWithoutTier, section, $"Act {act} {tier}");
+                }
+            }
+        }
+    }
+
+    /// <summary>A boss-tier encounter spawns a unit of the boss class. A spawn of an unknown unit is the reference check's to report.</summary>
+    public void BossFieldsBoss(EncounterDefinition encounter, string at)
+    {
+        if (!encounter.IsBoss)
+        {
+            return;
+        }
+
+        bool fieldsBoss = encounter.Spawns.Any(spawn =>
+            _catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? unit) && unit.Profile.UnitClass == UnitClass.Boss);
+        bool unknownUnit = encounter.Spawns.Any(spawn => !_catalog.Units.ContainsKey(spawn.UnitDefId));
+        if (!fieldsBoss && !unknownUnit)
+        {
+            _log.Report(ContentProblemKind.BossEncounterWithoutBoss, at, encounter.Name);
+        }
+    }
+
+    /// <summary>The card pool stocks every shelf of the Void Market for the faction of each commander.</summary>
+    public void ShopShelvesFilled()
+    {
+        string section = _log.Section(nameof(IContentCatalog.Commanders));
+        IEnumerable<string> factions = _catalog.Commanders.Values
+            .Select(static commander => commander.FactionTag)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .Order(StringComparer.Ordinal);
+        foreach (string faction in factions)
+        {
+            foreach (ShopShelf shelf in ShopShelfCoverage.ShortShelves(_catalog.Cards.Values, faction))
+            {
+                _log.Report(ContentProblemKind.ThinShopShelf, section, $"{faction} {shelf}");
+            }
+        }
+    }
+
+    /// <summary>An anomaly event describes itself, as its map preview shows, and each choice states its result, as the map's toast shows.</summary>
+    public void AnomalyDescribed(AnomalyEventDefinition anomaly, string at)
+    {
+        if (string.IsNullOrWhiteSpace(anomaly.Description))
+        {
+            _log.Report(ContentProblemKind.BlankAnomalyText, $"{at}.Description", anomaly.Title);
+        }
+
+        for (int i = 0; i < anomaly.Choices.Count; i++)
+        {
+            if (string.IsNullOrWhiteSpace(anomaly.Choices[i].ResultText))
+            {
+                _log.Report(ContentProblemKind.BlankAnomalyText, $"{at}.Choices[{i}].ResultText", anomaly.Choices[i].Label);
+            }
+        }
+    }
+}

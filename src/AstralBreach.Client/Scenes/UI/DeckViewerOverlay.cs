@@ -25,8 +25,8 @@ public sealed partial class DeckViewerOverlay : Control
     }
 
     public event Action? CloseRequested;
-    public event Action<int, ItemDefId>? EquipItemOnCardRequested;
-    public event Action<int, ItemDefId>? UnequipItemFromCardRequested;
+    public event Action<RunCardId, ItemDefId>? EquipItemOnCardRequested;
+    public event Action<RunCardId, ItemDefId>? UnequipItemFromCardRequested;
     public event Action<ItemDefId>? EquipItemOnCommanderRequested;
     public event Action<ItemDefId>? UnequipItemFromCommanderRequested;
     /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>

@@ -51,7 +51,7 @@ public sealed class SpawnScalingTests
     {
         Unit enemy = SpawnedEnemy(
             Enemy().WithAttack(0).WithHaste(0.0),
-            b => b.InEncounter(tier, isBossEncounter: false).AtSector(3, 0, DeepestDepth, SectorModifier.None));
+            b => b.InEncounter(tier).AtSector(3, 0, DeepestDepth, SectorModifier.None));
 
         Assert.Equal(0.0, enemy.Stats.Offense.Haste);
     }
@@ -102,19 +102,18 @@ public sealed class SpawnScalingTests
     {
         Unit enemy = SpawnedEnemy(
             Enemy(),
-            b => b.InEncounter(EncounterTier.Skirmish, isBossEncounter: true).AtSector(1, 0, DeepestDepth, SectorModifier.None));
+            b => b.InEncounter(EncounterTier.Boss).AtSector(1, 0, DeepestDepth, SectorModifier.None));
 
         Assert.Equal(129, enemy.Stats.MaxHp);
     }
 
     [Theory]
-    [InlineData(EncounterTier.Skirmish, true)]
-    [InlineData(EncounterTier.Elite, false)]
-    [InlineData(EncounterTier.Boss, false)]
-    public void TheBattleOfAnEliteOrBossEncounterIsScaledAsOne(EncounterTier tier, bool isBossEncounter)
+    [InlineData(EncounterTier.Elite)]
+    [InlineData(EncounterTier.Boss)]
+    public void TheBattleOfAnEliteOrBossEncounterIsScaledAsOne(EncounterTier tier)
     {
         BattleAggregate battle = new BattleBuilder()
-            .InEncounter(tier, isBossEncounter)
+            .InEncounter(tier)
             .AtSector(1, 0, DeepestDepth, SectorModifier.None)
             .Build();
 
@@ -127,7 +126,7 @@ public sealed class SpawnScalingTests
     {
         Unit enemy = SpawnedEnemy(
             Enemy().WithHaste(3.0),
-            b => b.InEncounter(EncounterTier.Elite, isBossEncounter: false).AtSector(1, 0, DeepestDepth, SectorModifier.None));
+            b => b.InEncounter(EncounterTier.Elite).AtSector(1, 0, DeepestDepth, SectorModifier.None));
 
         Assert.Equal(3.333, enemy.Stats.Offense.Haste);
     }
@@ -137,7 +136,7 @@ public sealed class SpawnScalingTests
     {
         Unit enemy = SpawnedEnemy(
             Enemy().WithHaste(4.0),
-            b => b.InEncounter(EncounterTier.Elite, isBossEncounter: false).AtSector(1, 0, DeepestDepth, SectorModifier.None));
+            b => b.InEncounter(EncounterTier.Elite).AtSector(1, 0, DeepestDepth, SectorModifier.None));
 
         Assert.Equal(4.0, enemy.Stats.Offense.Haste);
     }

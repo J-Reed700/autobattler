@@ -61,10 +61,12 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void Put(DoctrineDefinition doctrine) => _doctrines[doctrine.Id] = doctrine;
     public void Put(UnitDefinition unit) => _units[unit.Id] = unit;
     public void Put(ItemDefinition item) => _items[item.Id] = item;
+    public void Put(AnomalyEventDefinition anomaly) => _anomalyEvents[anomaly.Id] = anomaly;
     public void Put(CardEnchantmentDefinition enchantment) => _enchantments[enchantment.Id] = enchantment;
 
     public void RetainCards(Func<CardDefinition, bool> keep) => Retain(_cards, keep);
     public void RetainRelics(Func<RelicDefinition, bool> keep) => Retain(_relics, keep);
+    public void RetainEncounters(Func<EncounterDefinition, bool> keep) => Retain(_encounters, keep);
     public void RetainItems(Func<ItemDefinition, bool> keep) => Retain(_items, keep);
     public void RetainCosmetics(Func<HeroCosmeticDefinition, bool> keep) => Retain(_cosmetics, keep);
     public void RetainCommanders(Func<CommanderDefinition, bool> keep) => Retain(_commanders, keep);

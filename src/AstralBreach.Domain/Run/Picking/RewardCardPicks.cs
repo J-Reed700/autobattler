@@ -4,33 +4,21 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run.Picking;
 
 /// <summary>
-/// Picks the distinct cards a reward offers: non-starter cards that fit the commander's faction first, widening to any
-/// non-starter card and then to any card when too few fit, and steering away from a third card of one type.
+/// Picks the distinct cards a reward offers from the non-starter cards that fit the commander's faction, steering away
+/// from a third card of one type. Content stocks every faction with more such cards than a reward offers (the validator
+/// checks it), so too few candidates is broken content and refused.
 /// </summary>
 internal static class RewardCardPicks
 {
     private const int DiversityFromOfferSize = 3;
 
-    /// <summary>
-    /// Battle spoils and armory requisitions offer cards from beyond the starter decks; the picker only falls back on
-    /// starter cards when <see cref="ContentOffersSpoils"/> is false.
-    /// </summary>
-    public static bool IsOfferedAsSpoil(CardDefinition card) => card.Rarity != CardRarity.Starter;
-
-    /// <summary>
-    /// Whether any of <paramref name="cards"/> is offered as a spoil. When none is, the spoils picker offers starter
-    /// cards instead, so a saved offer of starter cards is only reachable then.
-    /// </summary>
-    public static bool ContentOffersSpoils(IEnumerable<CardDefinition> cards) => cards.Any(IsOfferedAsSpoil);
-
     public static CardPicks Pick(CardOfferPicker picker, IReadOnlyList<CardDefinition> pool, RewardCardDraw draw)
     {
         List<CardDefinition> candidates = Candidates(picker, pool, draw.Count);
-        int pickCount = Math.Min(draw.Count, candidates.Count);
-        var picked = new List<CardDefinition>(pickCount);
+        var picked = new List<CardDefinition>(draw.Count);
         CardOfferHistory history = picker.History;
 
-        for (int k = 0; k < pickCount && candidates.Count > 0; k++)
+        for (int k = 0; k < draw.Count; k++)
         {
             bool heroicGuaranteed = k == 0 && draw.HeroicFirst && candidates.Exists(static c => c.Rarity == CardRarity.Heroic);
             CardRarity targetRarity = heroicGuaranteed
@@ -47,39 +35,15 @@ internal static class RewardCardPicks
             }
         }
 
-        if (picked.Count > 0)
-        {
-            history = history.Recording(picked.Select(static c => c.Id));
-        }
-
-        return new CardPicks([.. picked], history);
+        return new CardPicks([.. picked], history.Recording(picked.Select(static c => c.Id)));
     }
 
     private static List<CardDefinition> Candidates(CardOfferPicker picker, IReadOnlyList<CardDefinition> pool, int count)
     {
-        var candidates = pool.Where(card => IsOfferedAsSpoil(card) && picker.Fits(card)).ToList();
-        if (candidates.Count < count)
-        {
-            AddMissing(candidates, pool, IsOfferedAsSpoil);
-        }
-
-        if (!ContentOffersSpoils(pool))
-        {
-            AddMissing(candidates, pool, static _ => true);
-        }
-
-        return candidates;
-    }
-
-    private static void AddMissing(List<CardDefinition> target, IReadOnlyList<CardDefinition> source, Func<CardDefinition, bool> predicate)
-    {
-        foreach (CardDefinition candidate in source)
-        {
-            if (predicate(candidate) && !target.Exists(card => card.Id == candidate.Id))
-            {
-                target.Add(candidate);
-            }
-        }
+        var candidates = pool.Where(card => !card.IsStarter && picker.Fits(card)).ToList();
+        return candidates.Count >= count
+            ? candidates
+            : throw new InvalidOperationException($"A reward offers {count} cards but only {candidates.Count} fit; content must stock every faction.");
     }
 
     /// <summary>

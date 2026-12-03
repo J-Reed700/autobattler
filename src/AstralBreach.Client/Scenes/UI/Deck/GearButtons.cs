@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Deck;
@@ -15,7 +16,7 @@ internal static class GearButtons
         ArgumentNullException.ThrowIfNull(flow);
         ArgumentNullException.ThrowIfNull(gear);
         ArgumentNullException.ThrowIfNull(signals);
-        int runCardId = gear.RunCardId;
+        RunCardId runCardId = gear.RunCardId;
         foreach (MountedModuleModel module in gear.Mounted)
         {
             flow.AddChild(Mounted(module, () => signals.UnequipFromCard(runCardId, module.Item)));

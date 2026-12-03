@@ -84,7 +84,6 @@ internal static class GeneratedMetaProfiles
                 CommanderId: commander.Id,
                 Mode: index % 2 == 0 ? BattleModeKind.TacticalClash : BattleModeKind.RealtimeBlitz,
                 BreachDepth: index % 6),
-            CommanderName: commander.Name,
             new RunOutcome(
                 Victory: victory,
                 ActReached: victory ? RunActs.Total : 1 + (index % 2),

@@ -69,7 +69,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
         if (stash.Count > 0 && Chance(0.7))
         {
             ItemDefId item = Pick(stash);
-            int runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
+            RunCardId runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
             Offer($"equip {item} on commander", () => session.EquipItemOnCommander(item));
             Offer($"equip {item} on card {runCardId}", () => session.EquipItemOnCard(runCardId, item));
         }
@@ -117,7 +117,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
 
     private void OfferForge(RunSession session, RunSnapshot snapshot)
     {
-        int runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
+        RunCardId runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
         EnchantmentDefId enchantment = Pick(session.Catalog.Enchantments.Keys.OrderBy(static id => id.Value, StringComparer.Ordinal).ToList());
         Offer($"forge upgrade card {runCardId}", () => session.UseForgeUpgrade(runCardId));
         Offer($"forge enchant card {runCardId} with {enchantment}", () => session.UseForgeEnchant(runCardId, enchantment));
@@ -142,7 +142,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"buy item offer {offer}", () => session.BuyShopItem(offer));
         }
 
-        int runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
+        RunCardId runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
         Offer($"remove card {runCardId}", () => session.RemoveShopCard(runCardId));
         if (Chance(0.5))
         {
@@ -181,7 +181,7 @@ internal sealed class RandomRunPolicy(DeterministicRng rng, MetaProgression meta
             Offer($"armory card {card}", () => session.ClaimArmoryCard(card));
         }
 
-        int runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
+        RunCardId runCardId = Pick(snapshot.Inventory.Deck).RunCardId;
         Offer($"armory replicate card {runCardId}", () => session.ReplicateDeckCardAtArmory(runCardId));
         OfferLeaving("armory leave", session.LeaveArmoryRelay, usuallyLast: 0.6);
     }

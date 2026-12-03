@@ -30,12 +30,12 @@ internal static class TitleSnapshots
             : throw new ArgumentException("The progress holds no expedition to keep.", nameof(meta));
         RunHistorySnapshot seleneWin = Won(
             catalog.GetCommander(Selene),
-            new RunSettingsSnapshot("made-selene-victory", Seed: 777, BattleModeKind.RealtimeBlitz, BreachDepth: 3),
+            new RunSettingsSnapshot(new RunId("made-selene-victory"), Seed: 777, BattleModeKind.RealtimeBlitz, BreachDepth: 3),
             new RunOutcomeSnapshot(Victory: true, meta.TotalActs, BattlesWon: 15, ElitesDefeated: 4),
             new DateTimeOffset(2026, 10, 27, 9, 0, 0, TimeSpan.Zero));
         RunHistorySnapshot solariusWin = Won(
             catalog.GetCommander(Solarius),
-            new RunSettingsSnapshot("made-solarius-victory", Seed: 31337, BattleModeKind.TacticalClash, BreachDepth: 1),
+            new RunSettingsSnapshot(new RunId("made-solarius-victory"), Seed: 31337, BattleModeKind.TacticalClash, BreachDepth: 1),
             new RunOutcomeSnapshot(Victory: true, meta.TotalActs, BattlesWon: 13, ElitesDefeated: 3),
             new DateTimeOffset(2026, 10, 20, 9, 0, 0, TimeSpan.Zero));
         return meta with

@@ -1,10 +1,11 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// Every card in a run, in the deck or on an offer, is unupgraded or at <see cref="CardInstance.UpgradedLevel"/>: the
+/// Every card in a run, in the deck or on an offer, is unupgraded or at <see cref="CardUpgradeLevel.Upgraded"/>: the
 /// forge, the drops and the offers only ever set those levels. See <see cref="RunRestoreRules"/>.
 /// </summary>
 internal static class RunUpgradeLevelRules
@@ -19,7 +20,7 @@ internal static class RunUpgradeLevelRules
         {
             UnreachableStateException.ThrowUnless(
                 CardInstance.IsUpgradeLevel(level),
-                $"Saved {holder} is at upgrade level {level}; a card is at 0 to {CardInstance.UpgradedLevel}.");
+                $"Saved {holder} is at upgrade level {level}; a card is at 0 to {CardUpgradeLevel.Upgraded}.");
         }
     }
 

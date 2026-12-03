@@ -11,10 +11,10 @@ internal sealed class PurgeDeckPicker
     private readonly ArtLibrary _art;
     private readonly PanelContainer _panel;
     private readonly GridContainer _grid;
-    private readonly Action<int> _pick;
+    private readonly Action<RunCardId> _pick;
 
     /// <summary>Adds the picker, shut, to the market's <paramref name="body"/>.</summary>
-    public PurgeDeckPicker(ArtLibrary art, VBoxContainer body, Action cancel, Action<int> pick)
+    public PurgeDeckPicker(ArtLibrary art, VBoxContainer body, Action cancel, Action<RunCardId> pick)
     {
         _art = art;
         ArgumentNullException.ThrowIfNull(body);
@@ -112,7 +112,7 @@ internal sealed class PurgeDeckPicker
             btn.ExpandIcon = true;
         }
 
-        int runCardId = card.RunCardId;
+        RunCardId runCardId = card.RunCardId;
         btn.Pressed += () => _pick(runCardId);
         return btn;
     }

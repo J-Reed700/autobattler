@@ -3,7 +3,6 @@
     "id": "enc_01_skirmish",
     "name": "Breach Perimeter",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -36,7 +35,6 @@
     "id": "enc_02_ambush",
     "name": "Rift Ambush",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -82,7 +80,6 @@
     "name": "Sanctum of the Obsidian Warden",
     "actNumber": 1,
     "doctrineId": "doctrine_static_surge",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -128,7 +125,6 @@
     "id": "enc_04_hound_pack",
     "name": "Rift Hound Pack",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -167,7 +163,6 @@
     "id": "enc_05_corrupted_vanguard",
     "name": "Corrupted Vanguard",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -200,7 +195,6 @@
     "id": "enc_06_void_choir",
     "name": "Void Choir",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -240,7 +234,6 @@
     "name": "Iron Phalanx",
     "actNumber": 1,
     "doctrineId": "doctrine_shield_wall",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -287,7 +280,6 @@
     "name": "Rift Stalker Hunt",
     "actNumber": 1,
     "doctrineId": "doctrine_vengeance_protocol",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -345,7 +337,6 @@
     "id": "enc_act2_slag_foundry",
     "name": "Slag Foundry Patrol",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -384,7 +375,6 @@
     "id": "enc_act2_arc_relay",
     "name": "Voltaic Relay",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -423,7 +413,6 @@
     "id": "enc_act2_molten_vanguard",
     "name": "Molten Vanguard",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -462,7 +451,6 @@
     "id": "enc_act2_furnace_pack",
     "name": "Furnace Hound Run",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -508,7 +496,6 @@
     "name": "Crucible Guard",
     "actNumber": 2,
     "doctrineId": "doctrine_last_stand",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -555,7 +542,6 @@
     "name": "Storm Conclave",
     "actNumber": 2,
     "doctrineId": "doctrine_feedback_loop",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -608,7 +594,6 @@
     "name": "Crucible of the Forge Colossus",
     "actNumber": 2,
     "doctrineId": "doctrine_last_stand",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -660,7 +645,6 @@
     "id": "enc_act3_horizon_patrol",
     "name": "Horizon Vanguard",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -699,7 +683,6 @@
     "id": "enc_act3_void_covenant",
     "name": "Void Covenant",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -738,7 +721,6 @@
     "id": "enc_act3_astral_wardens",
     "name": "Astral Revenants",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -777,7 +759,6 @@
     "id": "enc_act3_rift_choir",
     "name": "Singularity Choir",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -817,7 +798,6 @@
     "name": "Order of the Eclipse",
     "actNumber": 3,
     "doctrineId": "doctrine_umbral_mark",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -870,7 +850,6 @@
     "name": "Abyssal Phalanx",
     "actNumber": 3,
     "doctrineId": "doctrine_martyrs_wake",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -929,7 +908,6 @@
     "name": "Heart of the Singularity",
     "actNumber": 3,
     "doctrineId": "doctrine_temporal_backlash",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -981,7 +959,6 @@
     "id": "enc_07_sniper_cordon",
     "name": "Orbital Sniper Cordon",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1020,7 +997,6 @@
     "id": "enc_08_flank_raiders",
     "name": "Perimeter Flank Raiders",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1060,7 +1036,6 @@
     "name": "Void Inquisition",
     "actNumber": 1,
     "doctrineId": "doctrine_field_triage",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1106,7 +1081,6 @@
     "id": "enc_act2_crucible_battery",
     "name": "Crucible Artillery Battery",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1151,7 +1125,6 @@
     "id": "enc_act2_iron_stampede",
     "name": "Slag Stampede",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1197,7 +1170,6 @@
     "name": "Reactor Core Wardens",
     "actNumber": 2,
     "doctrineId": "doctrine_blood_in_the_water",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1249,7 +1221,6 @@
     "id": "enc_act3_wraith_coven",
     "name": "Event Horizon Ambush",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1294,7 +1265,6 @@
     "id": "enc_act3_obsidian_wall",
     "name": "Obsidian Wall",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1340,7 +1310,6 @@
     "name": "Singularity Vanguard",
     "actNumber": 3,
     "doctrineId": "doctrine_spiteful_hull",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1387,7 +1356,6 @@
     "name": "Vault of the Scrapyard Sovereign",
     "actNumber": 1,
     "doctrineId": "doctrine_spiteful_hull",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -1434,7 +1402,6 @@
     "name": "Spire of the Twin-Phase Archon",
     "actNumber": 2,
     "doctrineId": "doctrine_eclipse_liturgy",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -1487,7 +1454,6 @@
     "name": "Cauldron of the Apex Leviathan",
     "actNumber": 3,
     "doctrineId": "doctrine_blood_tithe",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -1540,7 +1506,6 @@
     "name": "Scrapyard Kill-Box",
     "actNumber": 1,
     "doctrineId": "doctrine_slow_burn",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1587,7 +1552,6 @@
     "name": "Mach-9 Shock Column",
     "actNumber": 2,
     "doctrineId": "doctrine_umbral_mark",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1634,7 +1598,6 @@
     "name": "Obsidian High Guard",
     "actNumber": 3,
     "doctrineId": "doctrine_venom_lash",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -1686,7 +1649,6 @@
     "id": "enc_act1_hive_sprawl",
     "name": "Hive Sprawl",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1731,7 +1693,6 @@
     "id": "enc_act1_salvage_picket",
     "name": "Salvage Picket",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1770,7 +1731,6 @@
     "id": "enc_act1_blight_gallery",
     "name": "Blight Gallery",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1809,7 +1769,6 @@
     "id": "enc_act1_scrapgate_bastion",
     "name": "Scrapgate Bastion",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1848,7 +1807,6 @@
     "id": "enc_act1_shellfall_line",
     "name": "Shellfall Line",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1887,7 +1845,6 @@
     "id": "enc_act1_phantom_cutthroats",
     "name": "Phantom Cutthroats",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1932,7 +1889,6 @@
     "id": "enc_act1_knights_watch",
     "name": "Knight's Watch",
     "actNumber": 1,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -1972,7 +1928,6 @@
     "name": "Brood Nest",
     "actNumber": 1,
     "doctrineId": "doctrine_blood_in_the_water",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2025,7 +1980,6 @@
     "name": "Scrap Garrison",
     "actNumber": 1,
     "doctrineId": "doctrine_martyrs_wake",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2078,7 +2032,6 @@
     "name": "Phantom Court",
     "actNumber": 1,
     "doctrineId": "doctrine_skirmish_net",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2131,7 +2084,6 @@
     "name": "Siege Park",
     "actNumber": 1,
     "doctrineId": "doctrine_last_stand",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2190,7 +2142,6 @@
     "name": "Hatchery of the Brood Mother",
     "actNumber": 1,
     "doctrineId": "doctrine_brood_call",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -2237,7 +2188,6 @@
     "name": "Stasis Cordon",
     "actNumber": 2,
     "doctrineId": "doctrine_spiteful_hull",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2277,7 +2227,6 @@
     "id": "enc_act2_cinder_swarm",
     "name": "Cinder Swarm",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2329,7 +2278,6 @@
     "name": "Railgun Gallery",
     "actNumber": 2,
     "doctrineId": "doctrine_blood_tithe",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2370,7 +2318,6 @@
     "name": "Tesla Yard",
     "actNumber": 2,
     "doctrineId": "doctrine_barbed_aegis",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2417,7 +2364,6 @@
     "name": "Dawnlight Choir",
     "actNumber": 2,
     "doctrineId": "doctrine_field_triage",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2463,7 +2409,6 @@
     "id": "enc_act2_slip_raiders",
     "name": "Slip Raiders",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2509,7 +2454,6 @@
     "name": "Foundry Muster",
     "actNumber": 2,
     "doctrineId": "doctrine_slow_burn",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2561,7 +2505,6 @@
     "id": "enc_act2_sentinel_wall",
     "name": "Sentinel Wall",
     "actNumber": 2,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2607,7 +2550,6 @@
     "name": "Stasis Foundry",
     "actNumber": 2,
     "doctrineId": "doctrine_static_surge",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2666,7 +2608,6 @@
     "name": "Railgun Battery",
     "actNumber": 2,
     "doctrineId": "doctrine_feedback_loop",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2725,7 +2666,6 @@
     "name": "Eclipse Procession",
     "actNumber": 2,
     "doctrineId": "doctrine_martyrs_wake",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2784,7 +2724,6 @@
     "name": "Slag Convoy",
     "actNumber": 2,
     "doctrineId": "doctrine_shield_wall",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -2843,7 +2782,6 @@
     "name": "Siege of the Kinetic Dreadnought",
     "actNumber": 2,
     "doctrineId": "doctrine_slow_burn",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {
@@ -2902,7 +2840,6 @@
     "name": "Gravity Well",
     "actNumber": 3,
     "doctrineId": "doctrine_blood_in_the_water",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2943,7 +2880,6 @@
     "name": "Wisp Storm",
     "actNumber": 3,
     "doctrineId": "doctrine_static_surge",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -2990,7 +2926,6 @@
     "name": "Blight Harvest",
     "actNumber": 3,
     "doctrineId": "doctrine_shield_wall",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3031,7 +2966,6 @@
     "name": "Temporal Mend",
     "actNumber": 3,
     "doctrineId": "doctrine_slow_burn",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3078,7 +3012,6 @@
     "name": "Moonlit Bulwark",
     "actNumber": 3,
     "doctrineId": "doctrine_last_stand",
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3124,7 +3057,6 @@
     "id": "enc_act3_ravager_pack",
     "name": "Ravager Pack",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3169,7 +3101,6 @@
     "id": "enc_act3_rift_weaver_gate",
     "name": "Rift Weaver Gate",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3214,7 +3145,6 @@
     "id": "enc_act3_reapers_rest",
     "name": "Reaper's Rest",
     "actNumber": 3,
-    "isBossEncounter": false,
     "tier": "Skirmish",
     "spawns": [
       {
@@ -3266,7 +3196,6 @@
     "name": "Event Horizon Court",
     "actNumber": 3,
     "doctrineId": "doctrine_eclipse_liturgy",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -3325,7 +3254,6 @@
     "name": "Plague Reapers",
     "actNumber": 3,
     "doctrineId": "doctrine_cull_the_weak",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -3384,7 +3312,6 @@
     "name": "Bulwark Legion",
     "actNumber": 3,
     "doctrineId": "doctrine_barbed_aegis",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -3443,7 +3370,6 @@
     "name": "Umbral Menagerie",
     "actNumber": 3,
     "doctrineId": "doctrine_battle_hymn",
-    "isBossEncounter": false,
     "tier": "Elite",
     "spawns": [
       {
@@ -3496,7 +3422,6 @@
     "name": "Throne of the Void Harvester",
     "actNumber": 3,
     "doctrineId": "doctrine_skirmish_net",
-    "isBossEncounter": true,
     "tier": "Boss",
     "spawns": [
       {

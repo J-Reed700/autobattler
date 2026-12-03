@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -26,7 +27,7 @@ public sealed partial class VoidMarketView : Control
     public event Action<int>? BuyCardRequested;
     public event Action<int>? BuyItemRequested;
     public event Action<int>? BuyRelicRequested;
-    public event Action<int>? RemoveCardRequested;
+    public event Action<RunCardId>? RemoveCardRequested;
     public event Action? RerollShopRequested;
     public event Action? LeaveShopRequested;
 

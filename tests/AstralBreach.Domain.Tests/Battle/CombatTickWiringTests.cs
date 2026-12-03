@@ -188,7 +188,6 @@ public sealed class CombatTickWiringTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_wiring"),
             "Wiring Encounter",
-            IsBossEncounter: false,
             enemies.Select(e => new EnemySpawnSpec(EnemyDef, e.Col, e.Row)).ToList(),
             EncounterTier.Skirmish);
         var battle = new BattleAggregate(

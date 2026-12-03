@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 /// <param name="Description">The card's description, with its glossary terms.</param>
 /// <param name="EnchantmentBadge">The badge of the enchantment the card carries; null when it carries none.</param>
 internal sealed record ForgeCardModel(
-    int RunCardId,
+    RunCardId RunCardId,
     CardType Type,
     string TypeBadge,
     CardArtSubject Portrait,

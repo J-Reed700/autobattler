@@ -42,7 +42,7 @@ internal static class RunMementoMapping
                     position.PendingReward,
                     position.ActiveShop,
                     position.ActiveEventId,
-                    position.LastEventSummary,
+                    position.LastOutcome,
                     position.PendingActTransition,
                     position.ActiveVault,
                     position.ActiveArmory)));

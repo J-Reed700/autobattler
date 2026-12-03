@@ -219,7 +219,7 @@ internal sealed class RunPolicy
 
         if (option == 2 && snapshot.Inventory.Deck.Count > 0)
         {
-            int runCardId = snapshot.Inventory.Deck[0].RunCardId;
+            RunCardId runCardId = snapshot.Inventory.Deck[0].RunCardId;
             return Do(session.ReplicateDeckCardAtArmory(runCardId), Describe($"armory replicate card {runCardId}"));
         }
 

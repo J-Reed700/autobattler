@@ -63,7 +63,6 @@ public sealed class KineticShiftTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_knockback_collisions"),
             "Knockback Collisions",
-            false,
             [
                 new EnemySpawnSpec(EnemyDummyDefId, 6, 3), // On right board edge (col 6 of 0..6)
                 new EnemySpawnSpec(EnemyDummyDefId, 4, 3), // Will be pushed East into (5, 3)

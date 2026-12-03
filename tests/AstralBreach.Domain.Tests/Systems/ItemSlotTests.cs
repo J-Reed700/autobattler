@@ -18,8 +18,8 @@ public sealed class ItemSlotTests
         RunMemento atShop = RestoreFixture.AtShop().WithLoadout(loadout => loadout with { ItemStash = [item1, item2, item3, item1, item2, item3] });
         RunAggregate run = RestoreFixture.Restore(atShop, RestoreFixture.Map);
 
-        int unitRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
-        int orderRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
+        RunCardId unitRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
+        RunCardId orderRunCardId = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
 
         // Order cards cannot equip items.
         Assert.Equal(RunOperationError.CardCannotEquipItems, run.EquipItemOnCard(orderRunCardId, item1));

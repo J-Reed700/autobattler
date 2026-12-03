@@ -44,8 +44,8 @@ public sealed partial class ForgeCampGoldenScene : Node
     private static void Listen(ForgeCampView view, RoomStage stage, GoldenEvents events)
     {
         view.RestRequested += events.Of(nameof(ForgeCampView.RestRequested));
-        view.UpgradeCardRequested += events.Of<int>(nameof(ForgeCampView.UpgradeCardRequested));
-        view.EnchantCardRequested += events.Of<int, EnchantmentDefId>(nameof(ForgeCampView.EnchantCardRequested));
+        view.UpgradeCardRequested += events.Of<RunCardId>(nameof(ForgeCampView.UpgradeCardRequested));
+        view.EnchantCardRequested += events.Of<RunCardId, EnchantmentDefId>(nameof(ForgeCampView.EnchantCardRequested));
         view.RestRequested += () =>
         {
             stage.Run.UseForgeRest();

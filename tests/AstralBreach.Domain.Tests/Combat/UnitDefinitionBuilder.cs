@@ -156,7 +156,7 @@ internal sealed class UnitDefinitionBuilder
     public UnitDefinition Build() => new(
         _id,
         _name,
-        new UnitProfile(_unitClass, _movement, _targeting, _traits, SwarmSummonFor: _swarmSummonFor),
+        new UnitProfile(_unitClass, _movement, _targeting, [.. _traits ?? []], SwarmSummonFor: _swarmSummonFor),
         _stats,
         Reforming: false,
         new UnitKit(_innateTriggers, _ability),

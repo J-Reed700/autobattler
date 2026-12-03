@@ -26,8 +26,7 @@ internal static class SectorPreviewMapper
         if (node.EventId is { } eventId)
         {
             AnomalyEventDefinition anomaly = catalog.GetAnomalyEvent(eventId);
-            string detail = string.IsNullOrWhiteSpace(anomaly.Description) ? "Unresolved Astral Anomaly signal." : anomaly.Description;
-            return new SectorPreview(anomaly.Title, detail);
+            return new SectorPreview(anomaly.Title, anomaly.Description);
         }
 
         // A battle without an encounter or a shrine without an event can't be in a map: the map is checked against that on

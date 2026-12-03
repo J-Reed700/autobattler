@@ -17,7 +17,7 @@ public sealed class EncounterBadgesTests
     {
         Assert.Equal(
             new EncounterBadge("BOSS", BattleTone.EnemyAccent, 0.18f, Tooltip: null),
-            EncounterBadges.TierOf(_encounter with { Tier = EncounterTier.Boss }));
+            EncounterBadges.TierOf(_encounter with { IsBoss = true }));
     }
 
     [Fact]

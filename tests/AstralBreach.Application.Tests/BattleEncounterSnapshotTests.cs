@@ -21,7 +21,7 @@ public sealed class BattleEncounterSnapshotTests
 
         Assert.Equal(definition.Name, encounter.Name);
         Assert.Equal(definition.Tier, encounter.Tier);
-        Assert.Equal(definition.IsBossEncounter, encounter.IsBossEncounter);
+        Assert.Equal(definition.IsBoss, encounter.IsBoss);
     }
 
     [Fact]
@@ -32,7 +32,7 @@ public sealed class BattleEncounterSnapshotTests
 
         EncounterSnapshot encounter = session.GetSnapshot().Encounter;
 
-        Assert.True(encounter.IsBossEncounter);
+        Assert.True(encounter.IsBoss);
         Assert.Equal(EncounterTier.Boss, encounter.Tier);
     }
 }

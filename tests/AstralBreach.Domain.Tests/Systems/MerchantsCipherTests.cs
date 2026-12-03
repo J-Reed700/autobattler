@@ -102,7 +102,7 @@ public sealed class MerchantsCipherTests
             [new MapNode(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.VoidMarket, null, null, [])],
             new MapNodeId(1));
 
-        TestContent content = TestContent.ForRun(commander, UnitDef(CommanderUnitId, UnitClass.Commander), cardPool, RelicPool(), map)
+        TestContent content = TestContent.ForRun(commander, UnitDef(CommanderUnitId, UnitClass.Commander), cardPool, RelicPool(), map).WithStockedShelves(commander.FactionTag)
             with { Items = ItemPool().ToDictionary(static item => item.Id) };
         RunAggregate fullPriceRun = TestRuns.Start(commander with { StartingKit = commander.StartingKit with { RelicId = DummyOwnedRelic.Id } }, map, 4242UL, content);
         RunAggregate discountedRun = TestRuns.Start(commander with { StartingKit = commander.StartingKit with { RelicId = Cipher.Id } }, map, 4242UL, content);

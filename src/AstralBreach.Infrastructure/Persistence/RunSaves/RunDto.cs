@@ -10,7 +10,7 @@ namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 /// </summary>
 internal sealed class RunDto
 {
-    public required string RunId { get; init; }
+    public required RunId RunId { get; init; }
     public required ulong Seed { get; init; }
     public required CommanderDefId CommanderId { get; init; }
     public required BattleModeKind Mode { get; init; }
@@ -18,7 +18,7 @@ internal sealed class RunDto
     public required int CurrentHp { get; init; }
     public required int MaxHp { get; init; }
     public required int Salvage { get; init; }
-    public required int NextRunCardId { get; init; }
+    public required RunCardId NextRunCardId { get; init; }
     public required int StepCounter { get; init; }
     public required int BattlesWon { get; init; }
     public required int ElitesDefeated { get; init; }
@@ -30,7 +30,7 @@ internal sealed class RunDto
     public required BattleRewardDto? PendingReward { get; init; }
     public required ShopDto? ActiveShop { get; init; }
     public required AnomalyEventDefId? ActiveEventId { get; init; }
-    public required string? LastEventSummary { get; init; }
+    public required RoomOutcomeDto? LastOutcome { get; init; }
     public required IReadOnlyList<ItemDefId> ItemStash { get; init; }
     public required IReadOnlyList<ItemDefId> CommanderEquippedItemIds { get; init; }
     public required ActTransitionDto? PendingActTransition { get; init; }
@@ -65,7 +65,7 @@ internal sealed class RunDto
             PendingReward = memento.Position.Room.PendingReward is null ? null : BattleRewardDto.FromDomain(memento.Position.Room.PendingReward),
             ActiveShop = memento.Position.Room.ActiveShop is null ? null : ShopDto.FromDomain(memento.Position.Room.ActiveShop),
             ActiveEventId = memento.Position.Room.ActiveEventId,
-            LastEventSummary = memento.Position.Room.LastEventSummary,
+            LastOutcome = memento.Position.Room.LastOutcome is null ? null : RoomOutcomeDto.FromDomain(memento.Position.Room.LastOutcome),
             ItemStash = memento.Loadout.ItemStash,
             CommanderEquippedItemIds = memento.Loadout.CommanderItems,
             PendingActTransition = memento.Position.Room.PendingActTransition is null ? null : ActTransitionDto.FromDomain(memento.Position.Room.PendingActTransition),
@@ -94,7 +94,7 @@ internal sealed class RunDto
                 PendingReward?.ToDomain(),
                 ActiveShop?.ToDomain(),
                 ActiveEventId,
-                LastEventSummary,
+                LastOutcome?.ToDomain(),
                 PendingActTransition?.ToDomain(),
                 ActiveVault?.ToDomain(),
                 ActiveArmory?.ToDomain())));

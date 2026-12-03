@@ -34,10 +34,10 @@ public sealed class EquippedItemsInBattleTests : IClassFixture<RealContentFixtur
             content.StartRun(_save.Repository, seed: 314159UL);
 
             // The deck is six Bulwark cards, all drawn into the opening hand, so the card that carries items is in it.
-            List<RunCardEntry> deck = [.. Enumerable.Range(1, 6).Select(static i => RunCardEntry.Joining(i, BulwarkCardId, upgradeLevel: 0))];
+            List<RunCardEntry> deck = [.. Enumerable.Range(1, 6).Select(static i => RunCardEntry.Joining(new RunCardId(i), BulwarkCardId, upgradeLevel: 0))];
             TestHelpers.SaveEditedRun(_save.Repository, m => m with
             {
-                Deck = new RunDeck([.. deck], NextRunCardId: deck.Count + 1),
+                Deck = new RunDeck([.. deck], NextRunCardId: new RunCardId(deck.Count + 1)),
                 Loadout = m.Loadout with { ItemStash = [AegisCoreId, ManaPrismId, ThornsCarapaceId], CommanderItems = [] },
             });
 

@@ -8,12 +8,17 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 internal static class EncounterBadges
 {
     /// <summary>The BOSS or ELITE tag; null for an encounter of a lesser tier.</summary>
-    public static EncounterBadge? TierOf(EncounterSnapshot encounter) => encounter.Tier switch
+    public static EncounterBadge? TierOf(EncounterSnapshot encounter)
     {
-        EncounterTier.Boss => new EncounterBadge("BOSS", BattleTone.EnemyAccent, 0.18f, Tooltip: null),
-        EncounterTier.Elite => new EncounterBadge("ELITE", BattleTone.AccentBrass, 0.16f, Tooltip: null),
-        _ => null
-    };
+        if (encounter.IsBoss)
+        {
+            return new EncounterBadge("BOSS", BattleTone.EnemyAccent, 0.18f, Tooltip: null);
+        }
+
+        return encounter.Tier == EncounterTier.Elite
+            ? new EncounterBadge("ELITE", BattleTone.AccentBrass, 0.16f, Tooltip: null)
+            : null;
+    }
 
     /// <summary>
     /// The sector tag: the modifier's short tag, with the enemies' extra hull when they are scaled up, or just THREAT

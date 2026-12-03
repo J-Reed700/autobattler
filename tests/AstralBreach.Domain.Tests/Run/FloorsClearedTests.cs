@@ -83,6 +83,6 @@ public sealed class FloorsClearedTests
     private static RunAggregate RunOn(MapNodeType firstRoom)
     {
         ActMap map = MapOf(1, firstRoom);
-        return Start(map, ContentFor(map, Cards));
+        return Start(map, ContentFor(map, Cards).WithStockedShelves(Commander.FactionTag));
     }
 }

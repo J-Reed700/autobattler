@@ -1,6 +1,6 @@
 using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
@@ -11,7 +11,7 @@ public sealed class DraftedCardLevelsTests
     private static readonly DraftedCardLevels Levels = new(ShippedCatalog.Instance);
 
     private static RelicDefId[] UpgradingRelics =>
-        [.. ShippedCatalog.Instance.Relics.Values.Where(r => r.Modifiers?.Run.UpgradeDraftedUnits == true).Select(r => r.Id)];
+        [.. ShippedCatalog.Instance.Relics.Values.Where(r => r.Modifiers.Run.UpgradeDraftedUnits == true).Select(r => r.Id)];
 
     private static CardDefId CardOf(CardType type) =>
         ShippedCatalog.Instance.Cards.Values.First(c => c.Play.CardType == type).Id;
@@ -23,8 +23,8 @@ public sealed class DraftedCardLevelsTests
 
         foreach (RelicDefId relic in UpgradingRelics)
         {
-            Assert.Equal(CardInstance.UpgradedLevel, Levels.LevelFor(CardOf(CardType.Unit), [relic]));
-            Assert.Equal(CardInstance.UpgradedLevel, Levels.LevelFor(CardOf(CardType.Banner), [relic]));
+            Assert.Equal(CardUpgradeLevel.Upgraded, Levels.LevelFor(CardOf(CardType.Unit), [relic]));
+            Assert.Equal(CardUpgradeLevel.Upgraded, Levels.LevelFor(CardOf(CardType.Banner), [relic]));
         }
     }
 
@@ -38,7 +38,7 @@ public sealed class DraftedCardLevelsTests
     [Fact]
     public void WithoutAnUpgradingRelicACardIsNotUpgraded()
     {
-        RelicDefId plain = ShippedCatalog.Instance.Relics.Values.First(r => r.Modifiers?.Run.UpgradeDraftedUnits != true).Id;
+        RelicDefId plain = ShippedCatalog.Instance.Relics.Values.First(r => r.Modifiers.Run.UpgradeDraftedUnits != true).Id;
 
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), []));
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), [plain]));

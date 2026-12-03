@@ -58,11 +58,11 @@ public sealed class UnitItemTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_exec_test"),
             "Execute Test",
-            IsBossEncounter: true,
             [
                 new EnemySpawnSpec(EnemyDummyId, 5, 1),
                 new EnemySpawnSpec(EnemyBossId, 5, 3)
-            ]);
+            ],
+            EncounterTier.Boss);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Encounter = encounter, CommanderItems = [execEdge] });
         Unit commander = battle.PlayerCommander;

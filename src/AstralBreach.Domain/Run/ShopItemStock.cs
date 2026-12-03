@@ -16,19 +16,15 @@ internal static class ShopItemStock
 
     public static ImmutableArray<ShopItemOffer> Stock(ImmutableArray<ItemDefinition> itemPool, int actNumber, DeterministicRng rng, ShopPricing pricing)
     {
-        bool late = actNumber >= LateStockFromAct;
-        var remaining = new List<ItemDefinition>(itemPool);
-        int offerCount = Math.Min(late ? LateOfferCount : EarlyOfferCount, remaining.Count);
-        var draw = new ItemDraw(AlwaysPreferHighRarity: false, actNumber, BoostMythic: false);
-        ImmutableArray<ShopItemOffer>.Builder offers = ImmutableArray.CreateBuilder<ShopItemOffer>(offerCount);
-        for (int i = 0; i < offerCount; i++)
+        int offerCount = actNumber >= LateStockFromAct ? LateOfferCount : EarlyOfferCount;
+        var draw = new ItemDraw(DropLean.Ordinary, actNumber);
+        ImmutableArray<ShopItemOffer>.Builder offers = ImmutableArray.CreateBuilder<ShopItemOffer>(Math.Min(offerCount, itemPool.Length));
+        foreach (ItemDefinition item in WeightedDraw.PickDistinct(itemPool, offerCount, remaining => ItemPicker.PickWeighted(remaining, rng, draw)))
         {
-            ItemDefinition item = ItemPicker.PickWeighted(remaining, rng, draw);
-            remaining.Remove(item);
             int basePrice = ShopPriceRanges.ForItem(item.Rarity).Roll(rng);
-            offers.Add(new ShopItemOffer(i, item.Id, pricing.Price(basePrice), IsPurchased: false));
+            offers.Add(new ShopItemOffer(offers.Count, item.Id, pricing.Price(basePrice), IsPurchased: false));
         }
 
-        return offers.MoveToImmutable();
+        return offers.ToImmutable();
     }
 }

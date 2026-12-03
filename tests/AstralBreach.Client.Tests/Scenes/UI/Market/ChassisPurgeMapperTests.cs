@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Market;
+using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
@@ -59,8 +60,8 @@ public sealed class ChassisPurgeMapperTests
 
         Assert.Equal(
             [
-                new PurgeDeckCardModel(7, "[3⚡] Astral Railgunner\n(Unit)\n✦ Bastion Plating", _samples.Unit.Description, _samples.Unit.Play.DeployUnitDefId),
-                new PurgeDeckCardModel(8, "[1⚡] Siphon Surge\n(Order)", _samples.Order.Description, null),
+                new PurgeDeckCardModel(new RunCardId(7), "[3⚡] Astral Railgunner\n(Unit)\n✦ Bastion Plating", _samples.Unit.Description, _samples.Unit.Play.DeployUnitDefId),
+                new PurgeDeckCardModel(new RunCardId(8), "[1⚡] Siphon Surge\n(Order)", _samples.Order.Description, null),
             ],
             purge.Deck);
     }

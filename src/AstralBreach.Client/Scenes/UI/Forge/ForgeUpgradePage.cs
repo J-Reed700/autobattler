@@ -1,5 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Forge;
@@ -8,17 +9,17 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal sealed class ForgeUpgradePage
 {
     private readonly ArtLibrary _art;
-    private readonly Action<int> _pick;
+    private readonly Action<RunCardId> _pick;
     private readonly Label _empty;
     private readonly GridContainer _grid;
-    private readonly ForgePicks<int> _picks = new();
+    private readonly ForgePicks<RunCardId> _picks = new();
     private readonly ForgeConfirmBar _confirm;
 
     /// <summary>
     /// Builds the page into <paramref name="workspace"/> as the upgrade tab's. A tile's SELECT calls
     /// <paramref name="pick"/> with its card's run card id, and UPGRADE SCHEMATIC calls <paramref name="apply"/>.
     /// </summary>
-    public ForgeUpgradePage(ArtLibrary art, Control workspace, SegmentedTabs<ForgeTab> tabs, Action<int> pick, Action apply)
+    public ForgeUpgradePage(ArtLibrary art, Control workspace, SegmentedTabs<ForgeTab> tabs, Action<RunCardId> pick, Action apply)
     {
         _art = art;
         ArgumentNullException.ThrowIfNull(workspace);

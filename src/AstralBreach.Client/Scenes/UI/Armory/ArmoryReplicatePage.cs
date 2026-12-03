@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Armory;
@@ -8,7 +9,7 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 /// </summary>
 internal sealed class ArmoryReplicatePage
 {
-    private readonly Action<int> _replicate;
+    private readonly Action<RunCardId> _replicate;
     private readonly Label _empty;
     private readonly GridContainer _grid;
 
@@ -16,7 +17,7 @@ internal sealed class ArmoryReplicatePage
     /// Adds the page to <paramref name="workspace"/> as the REPLICATE CARD tab's. A card's REPLICATE calls
     /// <paramref name="replicate"/> with the card's run card id.
     /// </summary>
-    public ArmoryReplicatePage(Control workspace, SegmentedTabs<ArmoryTab> tabs, Action<int> replicate)
+    public ArmoryReplicatePage(Control workspace, SegmentedTabs<ArmoryTab> tabs, Action<RunCardId> replicate)
     {
         ArgumentNullException.ThrowIfNull(replicate);
         _replicate = replicate;

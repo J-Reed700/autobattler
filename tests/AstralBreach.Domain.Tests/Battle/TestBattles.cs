@@ -30,7 +30,6 @@ internal static class TestBattles
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_test"),
             "Test Encounter",
-            IsBossEncounter: false,
             [new EnemySpawnSpec(EnemyId, 5, 2)],
             tier);
 
@@ -49,7 +48,7 @@ internal static class TestBattles
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
             new UnitStats(
                 MaxHp: 100,
                 Offense: new UnitOffense(Attack: 10, Flux: 10, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),

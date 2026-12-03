@@ -20,7 +20,7 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     {
         _content = content;
         _encounter = content.Catalog.Encounters.Values
-            .First(e => (e.Tier is EncounterTier.Elite or EncounterTier.Boss || e.IsBossEncounter) &&
+            .First(e => e.IsEliteOrBoss &&
                         e.Spawns.Any(s => s.SpawnPulse >= 3));
 
         CommanderDefinition commander = content.Catalog.GetCommander(new CommanderDefId("vaelis"));

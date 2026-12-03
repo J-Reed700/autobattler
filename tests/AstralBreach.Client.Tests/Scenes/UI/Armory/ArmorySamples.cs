@@ -47,9 +47,9 @@ internal sealed class ArmorySamples
     /// <summary>A run in act 1 of 3 with an empty map, at the armory <paramref name="armory"/>.</summary>
     public RunSnapshot Run(RunInventorySnapshot inventory, ArmoryRelaySnapshot? armory) => new(
         RunPhase.ArmoryRelay,
-        new RunSettingsSnapshot("run_test", Seed: 1, BattleModeKind.TacticalClash, BreachDepth: 0),
+        new RunSettingsSnapshot(new RunId("run_test"), Seed: 1, BattleModeKind.TacticalClash, BreachDepth: 0),
         new RunCommanderSnapshot(Commander, CurrentHp: 60, MaxHp: 75, EquippedItemIds: [], new ForgeRestSnapshot(MaxHpPercent: 25, Heal: 19, HpAfter: 75)),
-        new RunProgressSnapshot(ActNumber: 1, TotalActs: 3, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastEventSummary: null),
+        new RunProgressSnapshot(ActNumber: 1, TotalActs: 3, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastOutcome: null),
         new ActMapSnapshot(ActNumber: 1, TotalFloors: 1, LanesPerFloor: 1, Nodes: [], BossNodeId: new MapNodeId(1), new MapRouteSnapshot(CurrentNodeId: null, VisitedNodeIds: [], ReachableNodeIds: [])),
         inventory,
         new RunPhaseStateSnapshot(null, null, null, null, armory, null, null));

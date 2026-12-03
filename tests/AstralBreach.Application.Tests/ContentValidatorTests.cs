@@ -234,8 +234,7 @@ public sealed class ContentValidatorTests
     {
         SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
         UnitDefId someUnit = catalog.Units.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", false,
-            [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -277,8 +276,7 @@ public sealed class ContentValidatorTests
             FactionTags.Neutral,
             new CardCost(EnergyCost),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, someUnit.Id, OrderEffects: [Strike()])));
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", false,
-            [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
         return catalog;
     }
 

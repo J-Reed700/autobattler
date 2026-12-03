@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.Picking;
 
@@ -11,7 +12,7 @@ public sealed class RunProgressRulesTests
     private static readonly ImmutableArray<RestoreCase> Cases =
     [
         RestoreCase.OnMap("run ID not named for its seed and commander", "Saved run ID 'run-renamed' is not the ID of a run with its seed and commander",
-            static () => RestoreFixture.Started().WithIdentity(static identity => identity with { RunId = "run-renamed" })),
+            static () => RestoreFixture.Started().WithIdentity(static identity => identity with { RunId = new RunId("run-renamed") })),
         RestoreCase.OnMap("act before the first", $"Saved run is in Act {RunActs.First - 1}; {RunActs.PlayedRange}.",
             static () => RestoreFixture.Started().WithPosition(static position => position with { ActNumber = RunActs.First - 1 })),
         RestoreCase.OnMap("act after the last", $"Saved run is in Act {RunActs.Total + 1}; {RunActs.PlayedRange}.",

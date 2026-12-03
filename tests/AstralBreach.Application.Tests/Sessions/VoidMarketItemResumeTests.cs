@@ -13,7 +13,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
 {
     private readonly RunSaveFile _save = new();
     private readonly ItemDefId _starterItem;
-    private readonly int _unitCardId;
+    private readonly RunCardId _unitCardId;
     private readonly int _salvageBeforeBuying;
     private readonly ShopItemOfferSnapshot _firstOffer;
     private readonly ShopItemOfferSnapshot _secondOffer;

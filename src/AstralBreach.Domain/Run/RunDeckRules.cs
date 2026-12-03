@@ -25,20 +25,15 @@ internal static class RunDeckRules
             $"Saved deck holds {memento.Deck.Cards.Length} cards; a deck never drops below {RunDeck.MinimumSize}.");
 
     /// <summary>
-    /// Each card joining the deck takes the next run-card ID, counting up from <see cref="RunCardEntry.FirstRunCardId"/>,
-    /// so IDs are unique and all below the next one; a card leaving the deck never gives its ID back.
+    /// Each card joining the deck takes the next run-card ID, counting up from <see cref="RunCardId.First"/>, so IDs are
+    /// unique and all below the next one; a card leaving the deck never gives its ID back. An ID below the first is no
+    /// <see cref="RunCardId"/>, so the type already refuses one.
     /// </summary>
     private static void CheckRunCardIds(RunMemento memento)
     {
-        UnreachableStateException.ThrowUnless(
-            memento.Deck.NextRunCardId >= RunCardEntry.FirstRunCardId,
-            $"Saved run's next run-card ID is {memento.Deck.NextRunCardId}; IDs count up from {RunCardEntry.FirstRunCardId}.");
-        var seen = new HashSet<int>();
+        var seen = new HashSet<RunCardId>();
         foreach (RunCardEntry card in memento.Deck.Cards)
         {
-            UnreachableStateException.ThrowUnless(
-                card.RunCardId >= RunCardEntry.FirstRunCardId,
-                $"Saved deck card {card.RunCardId} has an ID below {RunCardEntry.FirstRunCardId}, the first one given out.");
             UnreachableStateException.ThrowUnless(
                 card.RunCardId < memento.Deck.NextRunCardId,
                 $"Saved deck card {card.RunCardId} has an ID not yet given out; the next one is {memento.Deck.NextRunCardId}.");

@@ -139,5 +139,29 @@ public enum ContentProblemKind
     DuplicateTierUnlock = 29,
 
     /// <summary>Two commanders stand at the same place in the roster; it lies at each of them, and the value is the place they share.</summary>
-    DuplicateRosterOrder = 30
+    DuplicateRosterOrder = 30,
+
+    /// <summary>
+    /// An act has no encounter of a tier its map draws battles from, so the map could not be filled; it lies at the
+    /// encounters, and the value names the act and the tier.
+    /// </summary>
+    ActWithoutTier = 31,
+
+    /// <summary>
+    /// A boss-tier encounter spawns no unit of the boss class, so its battle has no boss to name or to end on; it lies at
+    /// the encounter, and the value is the encounter's name.
+    /// </summary>
+    BossEncounterWithoutBoss = 32,
+
+    /// <summary>
+    /// The card pool leaves a shelf of the Void Market too thin for a commander's faction, so a slot could not be filled; it
+    /// lies at the commanders, and the value names the faction and the shelf.
+    /// </summary>
+    ThinShopShelf = 33,
+
+    /// <summary>
+    /// An anomaly event leaves blank a text the map shows: its description, which the preview shows, or a choice's result,
+    /// which the toast shows. It lies at that text; the value is the event's title or the choice's label.
+    /// </summary>
+    BlankAnomalyText = 34
 }

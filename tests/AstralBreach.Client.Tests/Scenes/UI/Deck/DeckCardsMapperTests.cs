@@ -139,7 +139,7 @@ public sealed class DeckCardsMapperTests
         DeckCardTileModel tile = Single(Carrying(_samples.Catalog.DeckCard(2, _samples.Banner), _samples.Fang.Id));
 
         CardGearModel gear = Assert.IsType<CardGearModel>(tile.Gear);
-        Assert.Equal((2, "GEAR SLOTS  1/2"), (gear.RunCardId, gear.Header));
+        Assert.Equal((2, "GEAR SLOTS  1/2"), (gear.RunCardId.Value, gear.Header));
         Assert.Equal([_samples.Fang.Id], gear.Mounted.Select(module => module.Item));
         Assert.Null(gear.Offer);
     }

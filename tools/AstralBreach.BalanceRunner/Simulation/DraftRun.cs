@@ -1,5 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Scenarios;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -60,7 +61,7 @@ internal sealed class DraftRun
         }
 
         int chosenIndex = eligibleIndices[rng.NextInt(eligibleIndices.Count)];
-        _deck[chosenIndex] = _deck[chosenIndex] with { UpgradeLevel = CardInstance.UpgradedLevel };
+        _deck[chosenIndex] = _deck[chosenIndex] with { UpgradeLevel = CardUpgradeLevel.Upgraded };
     }
 
     public void RestoreFullHp() => CurrentHp = MaxHp;

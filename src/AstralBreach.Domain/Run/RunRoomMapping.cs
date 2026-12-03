@@ -10,7 +10,7 @@ internal static class RunRoomMapping
 {
     /// <summary>
     /// Each room's state is created on entering its phase and cleared on the only ways out of it, so it is held exactly
-    /// while the run is in that phase. The last event summary is written on the way back to the map and cleared when the
+    /// while the run is in that phase. The last room outcome is written on the way back to the map and cleared when the
     /// next node is selected. Entering a shrine opens the event on its node, which every shrine names
     /// (<see cref="MapContentAssignmentRule"/>), and resolving the event clears it.
     /// </summary>
@@ -30,8 +30,11 @@ internal static class RunRoomMapping
                 static transition => new ActTransitionRoom(transition))
         ];
         UnreachableStateException.ThrowUnless(
-            room.LastEventSummary is null || phase == RunPhase.MapNavigation,
-            $"Saved run is in the {phase} phase but holds the last event's summary, which only the map shows.");
+            room.LastOutcome is null || phase == RunPhase.MapNavigation,
+            $"Saved run is in the {phase} phase but holds the last room's outcome, which only the map shows.");
+        UnreachableStateException.ThrowUnless(
+            room.LastOutcome is null or { IsWellFormed: true },
+            $"Saved run holds a room outcome ({room.LastOutcome}) whose amounts don't fit its kind.");
         UnreachableStateException.ThrowUnless(
             room.ActiveEventId is null || phase == RunPhase.AnomalyShrine,
             $"Saved run is in the {phase} phase but holds an active event.");
@@ -39,13 +42,13 @@ internal static class RunRoomMapping
     }
 
     /// <summary>
-    /// A room whose state, if any, the memento keeps beside the room fields: the map's summary and the shrine's event.
+    /// A room whose state, if any, the memento keeps beside the room fields: the map's outcome and the shrine's event.
     /// An ended run has no save and a phase no node holds isn't restored, both refused first by <see cref="RunPhaseRules"/>,
     /// so no other phase gets here.
     /// </summary>
     private static RunRoom RoomWithoutState(RunPhase phase, RunRoomMemento room) => phase switch
     {
-        RunPhase.MapNavigation => new MapRoom(room.LastEventSummary),
+        RunPhase.MapNavigation => new MapRoom(room.LastOutcome),
         RunPhase.InBattle => BattleRoom.Entered,
         RunPhase.ForgeCamp => ForgeRoom.Entered,
         RunPhase.AnomalyShrine => new ShrineRoom(

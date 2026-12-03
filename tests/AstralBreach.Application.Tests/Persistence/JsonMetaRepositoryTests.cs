@@ -168,7 +168,6 @@ public sealed class JsonMetaRepositoryTests : IDisposable
             CommanderId: Vaelis,
             Mode: BattleModeKind.TacticalClash,
             BreachDepth: 2),
-        CommanderName: "Vaelis",
         new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 1),
         new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
 }

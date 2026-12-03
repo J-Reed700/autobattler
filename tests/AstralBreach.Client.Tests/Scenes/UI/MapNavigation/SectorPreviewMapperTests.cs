@@ -47,7 +47,7 @@ public sealed class SectorPreviewMapperTests
     public void ALoneWaveAndALoneHostileAreSingular()
     {
         var encounter = new EncounterDefinition(
-            new EncounterDefId("lone_hostile"), "Lone Drone", IsBossEncounter: false, [new EnemySpawnSpec(new UnitDefId("drone"), 0, 0)]);
+            new EncounterDefId("lone_hostile"), "Lone Drone", [new EnemySpawnSpec(new UnitDefId("drone"), 0, 0)]);
 
         SectorPreview preview = SectorPreviewMapper.Battle(new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), 1.0, 1.0, 1), encounter);
 

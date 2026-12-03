@@ -16,8 +16,10 @@ public sealed class ForgeHammerTests
     private static readonly CardDefinition OrderCard = new(new CardDefId("c_order"), "Order", "Desc", FactionTags.Neutral, new CardCost(1),
         new CardPlay(CardType.Order, CardTargetRule.None), Rarity: CardRarity.Common);
 
+    private const string CommanderFaction = "aegis";
+
     private static readonly FrozenDictionary<CardDefId, CardDefinition> CardMap =
-        new[] { UnitCard, BannerCard, OrderCard }.ToFrozenDictionary(c => c.Id);
+        ShelfFillers.With([UnitCard, BannerCard, OrderCard], CommanderFaction).ToFrozenDictionary(c => c.Id);
 
     [Fact]
     public void ADraftedUnitRewardCardEntersTheDeckUpgraded()
@@ -66,7 +68,7 @@ public sealed class ForgeHammerTests
             0,
             CommanderUnitId,
             "Vaelis",
-            "aegis",
+            CommanderFaction,
             new CommanderBlurb("Commander", "Desc"),
             new StartingKit(forgeHammer.Id, [UnitCard.Id, OrderCard.Id, UnitCard.Id, OrderCard.Id]));
 
@@ -82,6 +84,7 @@ public sealed class ForgeHammerTests
         var map = new ActMap(1, nodes.Length, 1, nodes, nodes[^1].Id);
 
         TestContent content = TestContent.ForRun(commander, UnitDef(CommanderUnitId, UnitClass.Commander), [UnitCard, BannerCard, OrderCard], [forgeHammer], map)
+            .WithStockedShelves(commander.FactionTag)
             .WithEvents([salvageCache]);
         return TestRuns.Start(commander, map, 777UL, content);
     }

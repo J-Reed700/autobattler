@@ -132,7 +132,6 @@ public sealed class OssuaryTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_sacrifice"),
             "Sacrifice Test",
-            false,
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 5, 2), // Lower HP: 80
                 new EnemySpawnSpec(EnemyTankDefId, 6, 4)   // Higher HP: 160

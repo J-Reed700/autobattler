@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Domain.Tests.Run.Restore;
 
@@ -16,8 +15,8 @@ public sealed class RunMapRulesTests
 
     private static readonly ImmutableArray<RestoreCase> Cases =
     [
-        new("map with too few lanes", $"[MapNodePlacement] Act map must have {ActMapGenerator.DefaultLanesPerFloor} lanes per floor, found {ActMapGenerator.DefaultLanesPerFloor - 1}.",
-            static () => (RestoreFixture.Started(), WithLanes(RestoreFixture.Map, ActMapGenerator.DefaultLanesPerFloor - 1))),
+        new("map with too few lanes", $"[MapNodePlacement] Act map must have {ActMapLayout.LanesPerFloor} lanes per floor, found {ActMapLayout.LanesPerFloor - 1}.",
+            static () => (RestoreFixture.Started(), WithLanes(RestoreFixture.Map, ActMapLayout.LanesPerFloor - 1))),
         RestoreCase.OnMapWithNode("node before the first floor", $"[MapNodePlacement] Node {NodeId(MapNodeType.Skirmish)} is on floor -1; an Act's floors are 0 to {LastFloor}.",
             RestoreFixture.Started, MapNodeType.Skirmish, static node => node with { Placement = node.Placement with { Floor = -1 } }),
         RestoreCase.OnMapWithNode("node past the last floor", $"[MapNodePlacement] Node {NodeId(MapNodeType.Boss)} is on floor {LastFloor + 1}; an Act's floors are 0 to {LastFloor}.",
@@ -68,7 +67,7 @@ public sealed class RunMapRulesTests
             static () => RestoreFixture.BackOnTheMap().WithPosition(static position => position with { CurrentNodeId = RestoreFixture.BackOnTheMap().Position.VisitedNodeIds[0] }))
     ];
 
-    private static int LastFloor => ActMapGenerator.DefaultTotalFloors - 1;
+    private static int LastFloor => ActMapLayout.TotalFloors - 1;
 
     /// <summary>The first room, by floor then lane, short of the floors before the boss, so it leads to an ordinary node.</summary>
     private static MapNode RoomMidAct => MidAct(static node => node.NodeType is MapNodeType.ForgeCamp or MapNodeType.VoidMarket or MapNodeType.AnomalyShrine or MapNodeType.ArmoryRelay);
@@ -76,7 +75,7 @@ public sealed class RunMapRulesTests
     /// <summary>The first node, by floor then lane, that branches where the sibling-diversity rule judges its branches.</summary>
     private static MapNode BranchMidAct => MidAct(static node => node.NextNodeIds.Count >= 2);
 
-    private static int LastLane => ActMapGenerator.DefaultLanesPerFloor - 1;
+    private static int LastLane => ActMapLayout.LanesPerFloor - 1;
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
 
@@ -91,7 +90,7 @@ public sealed class RunMapRulesTests
 
     private static MapNode MidAct(Func<MapNode, bool> match) => RestoreFixture.Map.Nodes
         .OrderBy(static node => (node.Placement.Floor, node.Placement.Lane))
-        .First(node => node.Placement.Floor < ActMapGenerator.PreBossForgeFloor - 1 && match(node));
+        .First(node => node.Placement.Floor < ActMapLayout.PreBossForgeFloor - 1 && match(node));
 
     private static MapNode CopyOfRoomMidAct(MapNode node) =>
         node with { NodeType = RoomMidAct.NodeType, EncounterId = null, EventId = RoomMidAct.EventId };

@@ -4,7 +4,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -178,7 +177,7 @@ internal static class BotSituationBattles
 
     private static BattleDeckCard Plain(string cardId) => BattleDeckCard.Unmodified(new CardDefId(cardId));
 
-    private static BattleDeckCard Upgraded(string cardId) => new(new CardDefId(cardId), CardInstance.UpgradedLevel, null, []);
+    private static BattleDeckCard Upgraded(string cardId) => new(new CardDefId(cardId), CardUpgradeLevel.Upgraded, null, []);
 
     private sealed record Battle(Staging Staging, string Commander, string Encounter, int Depth, BattleModeKind Mode, ulong Seed);
 }

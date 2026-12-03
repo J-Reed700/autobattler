@@ -116,15 +116,14 @@ internal sealed class EntryFields
 
     /// <summary>
     /// The object the object may state at <paramref name="field"/>, such as a relic's modifiers, each field of which
-    /// may be left out: none when the field is left out or null. The keys it does not have are reported under it.
+    /// may be left out: <paramref name="absent"/> when the field is left out or null. The keys it does not have are reported under it.
     /// </summary>
-    public TResult? OptionalObject<TRead, TResult>(string field, TRead? read, Func<TRead, TResult> map)
+    public TResult OptionalObject<TRead, TResult>(string field, TRead? read, Func<TRead, TResult> map, TResult absent)
         where TRead : KeyCheckedObject
-        where TResult : class
     {
         if (read is null)
         {
-            return null;
+            return absent;
         }
 
         ReportUnknownKeys(At(field), read, _problems);

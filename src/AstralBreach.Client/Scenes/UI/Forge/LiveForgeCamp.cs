@@ -73,13 +73,13 @@ internal sealed class LiveForgeCamp
         ShowEnchantPicks();
     }
 
-    private void PickUpgradeCard(int runCardId)
+    private void PickUpgradeCard(RunCardId runCardId)
     {
         _state.Selection.PickUpgradeCard(runCardId);
         ShowUpgradePicks();
     }
 
-    private void PickEnchantCard(int runCardId)
+    private void PickEnchantCard(RunCardId runCardId)
     {
         _state.Selection.PickEnchantCard(runCardId);
         ShowEnchantPicks();
@@ -99,7 +99,7 @@ internal sealed class LiveForgeCamp
 
     private void ApplyUpgrade()
     {
-        if (_state.Selection.UpgradeCard is int runCardId)
+        if (_state.Selection.UpgradeCard is RunCardId runCardId)
         {
             _signals.UpgradeCard(runCardId);
         }
@@ -107,7 +107,7 @@ internal sealed class LiveForgeCamp
 
     private void ApplyEnchant()
     {
-        if (_state.Selection.EnchantCard is int runCardId && _state.Selection.Enchantment is EnchantmentDefId enchantment)
+        if (_state.Selection.EnchantCard is RunCardId runCardId && _state.Selection.Enchantment is EnchantmentDefId enchantment)
         {
             _signals.EnchantCard(runCardId, enchantment);
         }

@@ -5,7 +5,6 @@ using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -52,7 +51,7 @@ internal static class BotBattleMatrix
             ProgressionProfile built = profiles.Build(commander, InjectionAct);
             ProgressionProfile profile = built with
             {
-                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card.Id), new BattleDeckCard(card.Id, CardInstance.UpgradedLevel, null, [])],
+                Deck = [.. built.Deck, BattleDeckCard.Unmodified(card.Id), new BattleDeckCard(card.Id, CardUpgradeLevel.Upgraded, null, [])],
             };
             cases.AddRange(Fights(commander, InjectionAct, profile, injectionEncounter, $" | +{card.Id.Value}", [Seeds[0]]));
         }

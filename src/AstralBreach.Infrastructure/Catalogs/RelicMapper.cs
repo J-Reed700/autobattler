@@ -23,7 +23,7 @@ internal static class RelicMapper
             FactionTag: fields.NonBlankText(nameof(relic.FactionTag), relic.FactionTag),
             Trigger: fields.Resolve(nameof(relic.TriggerId), relic.TriggerId, id => new AugmentDefId(id), augments),
             Rarity: fields.Stated(nameof(relic.Rarity), relic.Rarity),
-            Modifiers: fields.OptionalObject(nameof(relic.Modifiers), relic.Modifiers, Modifiers));
+            Modifiers: fields.OptionalObject(nameof(relic.Modifiers), relic.Modifiers, Modifiers, RelicPassiveModifiers.None));
 
         // Only the file tells a relic that names no trigger from one whose trigger was reported and left out, so
         // this rule lies here rather than with the validator's checks of the loaded relic.

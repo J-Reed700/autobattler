@@ -10,5 +10,5 @@ namespace AstralBreach.Client.Scenes.UI.Armory;
 internal sealed record ArmoryRelaySignals(
     Action<ItemDefId> ClaimGear,
     Action<CardDefId> ClaimCard,
-    Action<int> ReplicateCard,
+    Action<RunCardId> ReplicateCard,
     Action Leave);

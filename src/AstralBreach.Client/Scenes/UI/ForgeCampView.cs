@@ -25,8 +25,8 @@ public sealed partial class ForgeCampView : Control
     }
 
     public event Action? RestRequested;
-    public event Action<int>? UpgradeCardRequested;
-    public event Action<int, EnchantmentDefId>? EnchantCardRequested;
+    public event Action<RunCardId>? UpgradeCardRequested;
+    public event Action<RunCardId, EnchantmentDefId>? EnchantCardRequested;
 
     private LiveForgeCamp Live => _live ?? throw new InvalidOperationException("The forge's scene has not been built yet.");
 

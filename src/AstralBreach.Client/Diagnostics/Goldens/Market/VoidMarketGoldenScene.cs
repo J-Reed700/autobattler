@@ -47,7 +47,7 @@ public sealed partial class VoidMarketGoldenScene : Node
         view.BuyCardRequested += events.Of<int>(nameof(VoidMarketView.BuyCardRequested));
         view.BuyItemRequested += events.Of<int>(nameof(VoidMarketView.BuyItemRequested));
         view.BuyRelicRequested += events.Of<int>(nameof(VoidMarketView.BuyRelicRequested));
-        view.RemoveCardRequested += events.Of<int>(nameof(VoidMarketView.RemoveCardRequested));
+        view.RemoveCardRequested += events.Of<RunCardId>(nameof(VoidMarketView.RemoveCardRequested));
         view.RerollShopRequested += events.Of(nameof(VoidMarketView.RerollShopRequested));
         view.LeaveShopRequested += events.Of(nameof(VoidMarketView.LeaveShopRequested));
         view.BuyCardRequested += offerIndex => stage.SyncWhenTaken(stage.Run.BuyShopCard(offerIndex));

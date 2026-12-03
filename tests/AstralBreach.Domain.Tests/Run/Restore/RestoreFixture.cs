@@ -154,7 +154,7 @@ internal static class RestoreFixture
     {
         RunPlayer player = Start().SelectVia(NodeOf(MapNodeType.ForgeCamp));
         RunAggregate run = player.Run;
-        int unitCard = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
         player.Do(run.UseForgeEnchant(unitCard, RestoreContent.Enchantment));
         player.SelectVia(run.Map.GetNode(run.Map.BossNodeId));
         ItemDefId[] gear = [.. run.ItemStash];

@@ -1,4 +1,6 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
 
@@ -29,8 +31,10 @@ public sealed class ActMapMapperTests
         Assert.True(ActMapMapper.Map(state).ClearsSketch);
     }
 
+    private static RoomOutcomeSnapshot Shrine(string text) => new(RoomOutcomeKind.ShrineChoice, Salvage: 0, text);
+
     [Fact]
-    public void ARunThatReportsNoEventShowsNoToast()
+    public void ARunThatReportsNoOutcomeShowsNoToast()
     {
         var state = new ActMapState();
         state.Show(_samples.Reporting(null));
@@ -39,54 +43,45 @@ public sealed class ActMapMapperTests
     }
 
     [Fact]
-    public void ABlankEventShowsNoToast()
+    public void TheRunsLastOutcomeIsToldAsTheToast()
     {
         var state = new ActMapState();
-        state.Show(_samples.Reporting("   "));
-
-        Assert.Null(ActMapMapper.Map(state).Toast);
-    }
-
-    [Fact]
-    public void TheRunsLastEventIsTheToast()
-    {
-        var state = new ActMapState();
-        state.Show(_samples.Reporting("The shrine offered a relic."));
+        state.Show(_samples.Reporting(Shrine("The shrine offered a relic.")));
 
         Assert.Equal("The shrine offered a relic.", ActMapMapper.Map(state).Toast);
     }
 
     [Fact]
-    public void ADismissedEventStaysDismissedWhileTheRunReportsIt()
+    public void ADismissedOutcomeStaysDismissedWhileTheRunReportsIt()
     {
         var state = new ActMapState();
-        state.Show(_samples.Reporting("The shrine offered a relic."));
+        state.Show(_samples.Reporting(Shrine("The shrine offered a relic.")));
         state.DismissToast();
-        state.Show(_samples.Reporting("The shrine offered a relic."));
+        state.Show(_samples.Reporting(Shrine("The shrine offered a relic.")));
 
         Assert.Null(ActMapMapper.Map(state).Toast);
     }
 
     [Fact]
-    public void ANewEventShowsTheToastAgainAfterOneWasDismissed()
+    public void ANewOutcomeShowsTheToastAgainAfterOneWasDismissed()
     {
         var state = new ActMapState();
-        state.Show(_samples.Reporting("The shrine offered a relic."));
+        state.Show(_samples.Reporting(Shrine("The shrine offered a relic.")));
         state.DismissToast();
-        state.Show(_samples.Reporting("The vault opened."));
+        state.Show(_samples.Reporting(new RoomOutcomeSnapshot(RoomOutcomeKind.VaultGear, Salvage: 0, ResultText: "")));
 
-        Assert.Equal("The vault opened.", ActMapMapper.Map(state).Toast);
+        Assert.Equal("Recovered Cybernetic Gear from the Reliquary Vault.", ActMapMapper.Map(state).Toast);
     }
 
     [Fact]
-    public void TheComparisonOfEventsKeepsTheirCase()
+    public void TheSameKindOfOutcomeWithAnotherAmountIsNewAfterOneWasDismissed()
     {
         var state = new ActMapState();
-        state.Show(_samples.Reporting("the vault opened."));
+        state.Show(_samples.Reporting(new RoomOutcomeSnapshot(RoomOutcomeKind.VaultSalvageCache, Salvage: 10, ResultText: "")));
         state.DismissToast();
-        state.Show(_samples.Reporting("The vault opened."));
+        state.Show(_samples.Reporting(new RoomOutcomeSnapshot(RoomOutcomeKind.VaultSalvageCache, Salvage: 12, ResultText: "")));
 
-        Assert.Equal("The vault opened.", ActMapMapper.Map(state).Toast);
+        Assert.Equal("Extracted +12 Salvage & calibrated a random deck schematic.", ActMapMapper.Map(state).Toast);
     }
 
     [Theory]

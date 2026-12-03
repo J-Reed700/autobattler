@@ -24,7 +24,7 @@ public sealed class ArmoryRelayMapperTests
         Assert.Equal("2", model.DeckCount);
         Assert.Equal([_samples.Injector.Id, _samples.Fang.Id], model.Gear.Select(gear => gear.Id));
         Assert.Equal([_samples.RareOrder.Id, _samples.Banner.Id, _samples.Unit.Id], model.Requisitions.Select(offer => offer.Id));
-        Assert.Equal([4, 9], model.Replicate.Deck.Select(card => card.RunCardId));
+        Assert.Equal([new RunCardId(4), new RunCardId(9)], model.Replicate.Deck.Select(card => card.RunCardId));
         Assert.True(model.Replicate.Enabled);
     }
 
@@ -35,7 +35,7 @@ public sealed class ArmoryRelayMapperTests
 
         Assert.Empty(model.Gear);
         Assert.Empty(model.Requisitions);
-        Assert.Equal([4], model.Replicate.Deck.Select(card => card.RunCardId));
+        Assert.Equal([new RunCardId(4)], model.Replicate.Deck.Select(card => card.RunCardId));
         Assert.False(model.Replicate.Enabled);
     }
 
@@ -101,7 +101,7 @@ public sealed class ArmoryRelayMapperTests
     {
         ArmoryDeckCardModel card = ArmoryRelayMapper.DeckCard(_samples.Catalog.DeckCard(4, _samples.Banner));
 
-        Assert.Equal(4, card.RunCardId);
+        Assert.Equal(new RunCardId(4), card.RunCardId);
         Assert.Equal(
             new ArmoryCardFaceModel(CardType.Banner, CardRarity.Common, "1", "BANNER", "COMMON", "Mana Relay", _samples.Banner.Description),
             card.Face);

@@ -22,7 +22,7 @@ public sealed class MetaProgression
         _repository = repository;
         _catalog = catalog;
         _profile = profile;
-        _snapshot = MetaSnapshotBuilder.Build(profile);
+        _snapshot = MetaSnapshotBuilder.Build(profile, catalog);
     }
 
     /// <summary>
@@ -110,7 +110,6 @@ public sealed class MetaProgression
             CommanderId: run.Commander.Definition.Id,
             Mode: run.Settings.Mode,
             BreachDepth: run.Settings.BreachDepth),
-        CommanderName: run.Commander.Definition.Name,
         Outcome: new RunOutcome(
             Victory: run.Phase == RunPhase.Victory,
             ActReached: run.Progress.ActNumber,
@@ -126,7 +125,7 @@ public sealed class MetaProgression
         }
 
         _profile = updated;
-        _snapshot = MetaSnapshotBuilder.Build(updated);
+        _snapshot = MetaSnapshotBuilder.Build(updated, _catalog);
         _repository.Save(updated);
     }
 }

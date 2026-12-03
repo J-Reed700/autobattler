@@ -25,12 +25,12 @@ internal sealed class ForgeVisit(ExplorationContext context)
         RunCardSnapshot[] enchantable = [.. deck.Where(static c => c.Forge.CanTakeEnchantment)];
         if (option == 1 && upgradable.Length > 0)
         {
-            int card = upgradable[_visits % upgradable.Length].RunCardId;
+            RunCardId card = upgradable[_visits % upgradable.Length].RunCardId;
             context.Recorder.Do($"forge upgrade card {card}", s => s.UseForgeUpgrade(card));
         }
         else if (option == 2 && enchantable.Length > 0)
         {
-            int card = enchantable[_visits % enchantable.Length].RunCardId;
+            RunCardId card = enchantable[_visits % enchantable.Length].RunCardId;
             EnchantmentDefId enchantment = context.Picks.Enchantments[_visits % context.Picks.Enchantments.Count];
             context.Recorder.Do($"forge enchant card {card} with {enchantment}", s => s.UseForgeEnchant(card, enchantment));
         }
@@ -43,10 +43,10 @@ internal sealed class ForgeVisit(ExplorationContext context)
     private void Probe(RunSnapshot snapshot)
     {
         RunRecorder recorder = context.Recorder;
-        const int noCard = ContentPicks.MissingRunCardId;
+        RunCardId noCard = ContentPicks.MissingRunCardId;
         EnchantmentDefId enchantment = context.Picks.Enchantments[0];
         EnchantmentDefId missing = ContentPicks.MissingEnchantment;
-        int firstCard = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId firstCard = snapshot.Inventory.Deck[0].RunCardId;
         recorder.Refused($"forge upgrade card {noCard}", RunOperationError.RunCardNotFound, s => s.UseForgeUpgrade(noCard));
         recorder.Refused($"forge enchant card {noCard} with {enchantment}", RunOperationError.RunCardNotFound,
             s => s.UseForgeEnchant(noCard, enchantment));

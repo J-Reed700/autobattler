@@ -26,7 +26,7 @@ public sealed class BattleIntroTests
     public void ABossEncounterOpensAsABossFight()
     {
         BattleSnapshot battle = TestBattle.With();
-        battle = battle with { Encounter = battle.Encounter with { IsBossEncounter = true } };
+        battle = battle with { Encounter = battle.Encounter with { IsBoss = true } };
 
         BattleIntro intro = BattleIntro.For(battle);
 
@@ -41,7 +41,9 @@ public sealed class BattleIntroTests
     {
         UnitSnapshot boss = TestBattle.Unit(1, Faction.Enemy, Hex).AsClass(UnitClass.Boss).AsDefinition("obsidian_warden");
 
-        BattleIntro intro = BattleIntro.For(TestBattle.With(boss));
+        BattleSnapshot battle = TestBattle.With(boss);
+
+        BattleIntro intro = BattleIntro.For(battle with { Encounter = battle.Encounter with { IsBoss = true } });
 
         Assert.True(intro.IsBossFight);
         Assert.Equal(new BossArrival(new UnitDefId("obsidian_warden"), "Test Unit"), intro.Boss);
