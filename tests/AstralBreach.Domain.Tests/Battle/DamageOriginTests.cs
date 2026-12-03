@@ -94,4 +94,21 @@ public sealed class DamageOriginTests
 
         Assert.False(hit.BrokeShield);
     }
+
+    [Fact]
+    public void AnExecuteReportsTheHealthAndShieldItTookAndNothingMore()
+    {
+        var edge = new ItemDefinition(new ItemDefId("item_net_edge"), "Net Edge", "", Passives: new ItemPassives(ExecuteThresholdPercent: 0.3));
+        BattleAggregate battle = new BattleBuilder().WithCommanderItem(edge).Build();
+        Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
+        battle.GrantShield(null, enemy.Id, 5);
+        RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);
+
+        battle.DealDamage(battle.PlayerCommanderId, enemy.Id, 75, DamageType.True, DamageOrigin.Ability);
+        battle.EventBus.Flush();
+
+        LandedDamage finisher = Assert.Single(events.Events.OfType<DamageDealtEvent>(), e => e.Damage.Origin == DamageOrigin.Lethal).Damage;
+        Assert.Equal(30, finisher.FinalAmount);
+        Assert.False(enemy.IsAlive);
+    }
 }

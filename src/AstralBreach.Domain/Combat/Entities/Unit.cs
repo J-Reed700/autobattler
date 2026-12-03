@@ -166,13 +166,7 @@ public sealed class Unit
     public void ApplyEnchantmentStats(CardEnchantmentDefinition enchantment)
     {
         ArgumentNullException.ThrowIfNull(enchantment);
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.With(enchantment.StatBonuses);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
+        ChangeStats(Stats.With(enchantment.StatBonuses));
     }
 
     public void ApplyCardUpgradeStats(int upgradeLevel)
@@ -182,13 +176,7 @@ public sealed class Unit
             return;
         }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithCardUpgradeBonus(upgradeLevel);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
+        ChangeStats(Stats.WithCardUpgradeBonus(upgradeLevel));
     }
 
     public void AttachAugment(TriggerDefinition augment)
@@ -202,13 +190,7 @@ public sealed class Unit
         ArgumentNullException.ThrowIfNull(item);
         _equippedItems.Add(item);
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.With(item.StatBonuses);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
+        ChangeStats(Stats.With(item.StatBonuses));
 
         if (item.Passives.ThornsDamage > 0)
         {

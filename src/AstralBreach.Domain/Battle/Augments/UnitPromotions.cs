@@ -19,9 +19,8 @@ internal sealed class UnitPromotions(
     IDomainEventBus bus)
 {
     /// <summary>
-    /// Promotes a living unit on the board and reports it. The report is delivered at once, with every event before
-    /// it, even when the promotion happens inside another command (an augment that promotes, or every second
-    /// reforging), because the battle has always delivered them there and its records keep that order.
+    /// Promotes a living unit on the board and reports it, queued with the events of the command it happens in and
+    /// delivered with them.
     /// </summary>
     public bool TryPromote(UnitId unitId)
     {
@@ -35,7 +34,6 @@ internal sealed class UnitPromotions(
         unit.Promote();
         UnlockTier(unit);
         bus.Publish(new UnitPromotedEvent(timeline.CurrentTick, unit.Id, unit.Tier, hex.Value));
-        bus.Flush();
         return true;
     }
 

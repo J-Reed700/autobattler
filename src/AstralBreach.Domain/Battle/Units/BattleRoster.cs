@@ -79,16 +79,17 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
 
     /// <summary>
     /// Places a new unit on <paramref name="arrival"/>'s hex with <paramref name="stats"/>, the stats it enters with, and
-    /// returns it; returns null when the hex is off the board or taken. The id is spent even when the hex is refused, so
-    /// the ids of later units, which battle records and replays carry, stay as they have always been numbered.
+    /// returns it; returns null when the hex is off the board or taken. An id is issued only to a unit that is placed.
     /// </summary>
     public Unit? TryPlace(UnitArrival arrival, UnitStats stats)
     {
-        var unitId = new UnitId(_nextUnitIdValue++);
+        var unitId = new UnitId(_nextUnitIdValue);
         if (!Grid.TryPlace(unitId, arrival.Position))
         {
             return null;
         }
+
+        _nextUnitIdValue++;
 
         var unit = new Unit(unitId, arrival.Definition, arrival.Faction, arrival.SourceCardId, arrival.StartingHp, stats);
         _units[unitId] = unit;

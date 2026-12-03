@@ -718,11 +718,11 @@ battle kaelen | act 1 | enc_01_skirmish | RealtimeBlitz | seed 1
   card card_ritual_sacrifice plays=1
   card card_blight_capacitor plays=1
   card card_blight_detonation plays=1
-  unit commander_ossuary deployments=1 damageDealt=182 kills=3 casts=1 shield=0 heal=0 blight=9 stasis=0 riftBleed=0 burn=0 damageTaken=6 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=172 kills=3 casts=1 shield=0 heal=0 blight=9 stasis=0 riftBleed=0 burn=0 damageTaken=6 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=1 casts=0 shield=32 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=14 deaths=0
   unit nanite_wisp deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit blight_spitter deployments=1 damageDealt=65 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=30 deaths=0
-  unit bone_drone deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=50 deaths=1
+  unit bone_drone deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=40 deaths=1
 battle kaelen | act 1 | enc_01_skirmish | RealtimeBlitz | seed 2
   won=True hpLeft=82 maxHp=82 hpLeftPercent=100 pulses=2
   unattributedStatusDamage=54
@@ -734,11 +734,11 @@ battle kaelen | act 1 | enc_01_skirmish | RealtimeBlitz | seed 2
   card card_ritual_sacrifice plays=1
   card card_bone_drone plays=1
   card card_blight_detonation plays=1
-  unit commander_ossuary deployments=1 damageDealt=130 kills=0 casts=0 shield=0 heal=6 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=120 kills=0 casts=0 shield=0 heal=6 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=32 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=28 deaths=1
   unit blight_spitter deployments=1 damageDealt=96 kills=3 casts=1 shield=0 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=35 deaths=0
-  unit bone_drone deployments=2 damageDealt=20 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=50 deaths=1
+  unit bone_drone deployments=2 damageDealt=20 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=40 deaths=1
 battle kaelen | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=2
   unattributedStatusDamage=95
@@ -764,9 +764,9 @@ battle kaelen | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 2
   card card_bone_drone plays=3
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=2
-  unit commander_ossuary deployments=1 damageDealt=383 kills=8 casts=2 shield=0 heal=24 blight=53 stasis=0 riftBleed=0 burn=0 damageTaken=81 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=363 kills=8 casts=2 shield=0 heal=24 blight=53 stasis=0 riftBleed=0 burn=0 damageTaken=81 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=8 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
-  unit nanite_wisp deployments=4 damageDealt=141 kills=3 casts=2 shield=0 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=128 deaths=4
+  unit nanite_wisp deployments=4 damageDealt=141 kills=3 casts=2 shield=0 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=4
   unit blight_spitter deployments=1 damageDealt=137 kills=3 casts=2 shield=0 heal=0 blight=9 stasis=0 riftBleed=0 burn=0 damageTaken=86 deaths=1
   unit bone_drone deployments=6 damageDealt=281 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=267 deaths=5
   unit plague_harvester deployments=1 damageDealt=179 kills=5 casts=2 shield=93 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=109 deaths=0
@@ -781,11 +781,11 @@ battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 1
   card card_blight_detonation plays=1
   card card_dark_pact plays=1
   card card_bone_drone plays=1
-  unit commander_ossuary deployments=1 damageDealt=238 kills=3 casts=1 shield=0 heal=11 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=97 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=228 kills=3 casts=1 shield=0 heal=11 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=97 deaths=1
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=8 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
   unit nanite_wisp deployments=1 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=27 deaths=1
   unit blight_spitter deployments=2 damageDealt=120 kills=2 casts=2 shield=0 heal=0 blight=10 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=1
-  unit bone_drone deployments=4 damageDealt=44 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=2
+  unit bone_drone deployments=4 damageDealt=44 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=2
 battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=5
   unattributedStatusDamage=185
@@ -798,12 +798,12 @@ battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 2
   card card_bone_drone plays=3
   card card_blight_detonation plays=2
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=540 kills=6 casts=3 shield=0 heal=22 blight=46 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=520 kills=6 casts=3 shield=0 heal=22 blight=46 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=1
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=8 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=71 deaths=1
   unit nanite_wisp deployments=2 damageDealt=69 kills=2 casts=1 shield=0 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=2
   unit blight_spitter deployments=2 damageDealt=138 kills=3 casts=2 shield=0 heal=0 blight=10 stasis=0 riftBleed=0 burn=0 damageTaken=125 deaths=2
-  unit bone_drone deployments=7 damageDealt=182 kills=3 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=271 deaths=7
-  unit plague_harvester deployments=1 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=152 deaths=1
+  unit bone_drone deployments=7 damageDealt=182 kills=3 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=261 deaths=7
+  unit plague_harvester deployments=1 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=142 deaths=1
 battle kaelen | act 1 | enc_03_obsidian_warden | TacticalClash | seed 1
   won=True hpLeft=76 maxHp=82 hpLeftPercent=92.6829268292683 pulses=4
   unattributedStatusDamage=228
@@ -831,9 +831,9 @@ battle kaelen | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   card card_bone_drone plays=4
   card card_ritual_sacrifice plays=2
   card card_blight_detonation plays=2
-  unit commander_ossuary deployments=1 damageDealt=348 kills=3 casts=2 shield=0 heal=15 blight=36 stasis=0 riftBleed=0 burn=0 damageTaken=116 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=328 kills=3 casts=2 shield=0 heal=15 blight=36 stasis=0 riftBleed=0 burn=0 damageTaken=116 deaths=1
   unit soul_furnace deployments=1 damageDealt=32 kills=1 casts=0 shield=48 heal=0 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
-  unit nanite_wisp deployments=3 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=3
+  unit nanite_wisp deployments=3 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=3
   unit blight_spitter deployments=1 damageDealt=106 kills=0 casts=1 shield=0 heal=0 blight=9 stasis=0 riftBleed=0 burn=0 damageTaken=103 deaths=1
   unit bone_drone deployments=9 damageDealt=169 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=375 deaths=7
 battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
@@ -846,10 +846,10 @@ battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   card card_blight_capacitor plays=1
   card card_blight_detonation plays=1
   card card_dark_pact plays=1
-  unit commander_ossuary deployments=1 damageDealt=280 kills=1 casts=1 shield=0 heal=0 blight=16 stasis=0 riftBleed=0 burn=0 damageTaken=124 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=270 kills=1 casts=1 shield=0 heal=0 blight=16 stasis=0 riftBleed=0 burn=0 damageTaken=124 deaths=1
   unit soul_furnace deployments=1 damageDealt=20 kills=0 casts=0 shield=72 heal=0 blight=5 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=8 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=29 deaths=1
-  unit blight_spitter deployments=2 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=80 deaths=1
+  unit blight_spitter deployments=2 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
   unit bone_drone deployments=3 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=107 deaths=2
 battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=3
@@ -862,8 +862,8 @@ battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 2
   card card_ritual_sacrifice plays=1
   card card_bone_drone plays=2
   card card_blight_detonation plays=1
-  unit commander_ossuary deployments=1 damageDealt=248 kills=1 casts=1 shield=0 heal=8 blight=23 stasis=0 riftBleed=0 burn=0 damageTaken=114 deaths=1
-  unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=40 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=238 kills=1 casts=1 shield=0 heal=8 blight=23 stasis=0 riftBleed=0 burn=0 damageTaken=114 deaths=1
+  unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=40 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=1
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=26 deaths=1
   unit blight_spitter deployments=2 damageDealt=145 kills=1 casts=2 shield=0 heal=0 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=0
   unit bone_drone deployments=4 damageDealt=32 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=176 deaths=4
@@ -879,9 +879,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1
   card card_blight_capacitor plays=1
   card card_blight_detonation plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=186 kills=1 casts=1 shield=0 heal=17 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=176 kills=1 casts=1 shield=0 heal=17 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=24 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
-  unit bone_drone deployments=3 damageDealt=84 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=105 deaths=1
+  unit bone_drone deployments=3 damageDealt=84 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=95 deaths=1
   unit plague_harvester deployments=1 damageDealt=273 kills=2 casts=2 shield=95 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 damageTaken=337 deaths=1
   unit nanite_wisp deployments=1 damageDealt=5 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=1
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=11 deaths=0
@@ -896,10 +896,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 2
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=232 kills=0 casts=1 shield=0 heal=31 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=93 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=212 kills=0 casts=1 shield=0 heal=31 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=93 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=69 deaths=1
   unit blight_spitter deployments=1 damageDealt=74 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=118 deaths=1
-  unit bone_drone deployments=4 damageDealt=194 kills=3 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=180 deaths=3
+  unit bone_drone deployments=4 damageDealt=194 kills=3 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=160 deaths=3
   unit ossuary_behemoth deployments=1 damageDealt=75 kills=0 casts=1 shield=23 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=212 deaths=1
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit plague_harvester deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=0
@@ -913,9 +913,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1
   card card_ritual_sacrifice plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=248 kills=3 casts=1 shield=0 heal=7 blight=22 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=238 kills=3 casts=1 shield=0 heal=7 blight=22 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=0
   unit soul_furnace deployments=1 damageDealt=21 kills=1 casts=0 shield=37 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=49 deaths=0
-  unit bone_drone deployments=3 damageDealt=85 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=133 deaths=2
+  unit bone_drone deployments=3 damageDealt=85 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=123 deaths=2
   unit plague_harvester deployments=2 damageDealt=116 kills=0 casts=2 shield=70 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=317 deaths=1
   unit blight_spitter deployments=2 damageDealt=70 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=81 deaths=1
   unit nanite_wisp deployments=1 damageDealt=25 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=1
@@ -930,10 +930,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 2
   card card_blight_detonation plays=1
   card card_plague_harvester plays=1
   card card_plague_miasma plays=1
-  unit commander_ossuary deployments=1 damageDealt=221 kills=0 casts=1 shield=0 heal=19 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=190 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=211 kills=0 casts=1 shield=0 heal=19 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=190 deaths=1
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=24 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit blight_spitter deployments=1 damageDealt=163 kills=3 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=97 deaths=0
-  unit bone_drone deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=42 deaths=1
+  unit bone_drone deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit plague_harvester deployments=1 damageDealt=65 kills=1 casts=1 shield=22 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=192 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
@@ -946,9 +946,9 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   card card_nanite_wisp plays=1
   card card_blight_capacitor plays=1
   card card_blight_detonation plays=1
-  unit commander_ossuary deployments=1 damageDealt=220 kills=0 casts=1 shield=0 heal=10 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=172 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=210 kills=0 casts=1 shield=0 heal=10 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=172 deaths=1
   unit soul_furnace deployments=1 damageDealt=24 kills=0 casts=0 shield=32 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=1
-  unit bone_drone deployments=3 damageDealt=30 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=159 deaths=3
+  unit bone_drone deployments=3 damageDealt=30 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=149 deaths=3
   unit plague_harvester deployments=1 damageDealt=108 kills=0 casts=1 shield=57 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=296 deaths=1
   unit nanite_wisp deployments=1 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=28 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
@@ -960,10 +960,10 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   card card_bone_drone plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=188 kills=1 casts=1 shield=0 heal=10 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=169 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=178 kills=1 casts=1 shield=0 heal=10 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=169 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=73 deaths=1
   unit blight_spitter deployments=1 damageDealt=123 kills=0 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=50 deaths=0
-  unit bone_drone deployments=3 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=114 deaths=3
+  unit bone_drone deployments=3 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=104 deaths=3
   unit ossuary_behemoth deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=188 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=4
@@ -978,9 +978,9 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   card card_plague_miasma plays=1
   card card_blight_detonation plays=1
   card card_blight_capacitor plays=1
-  unit commander_ossuary deployments=1 damageDealt=476 kills=3 casts=3 shield=0 heal=25 blight=45 stasis=0 riftBleed=0 burn=0 damageTaken=204 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=466 kills=3 casts=3 shield=0 heal=25 blight=45 stasis=0 riftBleed=0 burn=0 damageTaken=204 deaths=1
   unit soul_furnace deployments=1 damageDealt=21 kills=0 casts=0 shield=56 heal=0 blight=5 stasis=0 riftBleed=0 burn=0 damageTaken=69 deaths=1
-  unit bone_drone deployments=5 damageDealt=30 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=234 deaths=5
+  unit bone_drone deployments=5 damageDealt=30 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=224 deaths=5
   unit plague_harvester deployments=2 damageDealt=102 kills=0 casts=1 shield=35 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=368 deaths=2
   unit blight_spitter deployments=1 damageDealt=222 kills=1 casts=4 shield=0 heal=0 blight=12 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=0
   unit nanite_wisp deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=45 deaths=1
@@ -994,10 +994,10 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 2
   card card_ritual_sacrifice plays=1
   card card_blight_detonation plays=1
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=186 kills=0 casts=1 shield=0 heal=8 blight=21 stasis=0 riftBleed=0 burn=0 damageTaken=166 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=176 kills=0 casts=1 shield=0 heal=8 blight=21 stasis=0 riftBleed=0 burn=0 damageTaken=166 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=73 deaths=1
   unit blight_spitter deployments=1 damageDealt=104 kills=0 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=54 deaths=0
-  unit bone_drone deployments=2 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=80 deaths=2
+  unit bone_drone deployments=2 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=2
   unit plague_harvester deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=173 deaths=1
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   won=True hpLeft=28 maxHp=117 hpLeftPercent=23.931623931623932 pulses=7
@@ -1012,11 +1012,11 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   card card_blight_detonation plays=5
   card card_ossuary_behemoth plays=1
   card card_blight_spitter plays=2
-  unit commander_ossuary deployments=1 damageDealt=916 kills=2 casts=4 shield=0 heal=105 blight=77 stasis=0 riftBleed=0 burn=0 damageTaken=271 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=856 kills=2 casts=4 shield=0 heal=105 blight=77 stasis=0 riftBleed=0 burn=0 damageTaken=271 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=24 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=64 deaths=1
-  unit bone_drone deployments=11 damageDealt=212 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=502 deaths=10
+  unit bone_drone deployments=11 damageDealt=212 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=492 deaths=10
   unit plague_harvester deployments=1 damageDealt=210 kills=1 casts=2 shield=95 heal=0 blight=10 stasis=0 riftBleed=0 burn=0 damageTaken=385 deaths=1
-  unit nanite_wisp deployments=10 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=333 deaths=9
+  unit nanite_wisp deployments=10 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=283 deaths=9
   unit ossuary_behemoth deployments=1 damageDealt=90 kills=0 casts=1 shield=36 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=214 deaths=1
   unit blight_spitter deployments=1 damageDealt=92 kills=1 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=92 deaths=1
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
@@ -1028,10 +1028,10 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   card card_bone_drone plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=181 kills=0 casts=1 shield=0 heal=6 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=157 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=171 kills=0 casts=1 shield=0 heal=6 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=157 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
   unit blight_spitter deployments=1 damageDealt=76 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=67 deaths=0
-  unit bone_drone deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=131 deaths=3
+  unit bone_drone deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=121 deaths=3
   unit ossuary_behemoth deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=136 deaths=0
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=3
@@ -1045,9 +1045,9 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   card card_nanite_wisp plays=1
   card card_plague_miasma plays=1
   card card_blight_detonation plays=1
-  unit commander_ossuary deployments=1 damageDealt=411 kills=1 casts=2 shield=0 heal=31 blight=41 stasis=0 riftBleed=0 burn=0 damageTaken=202 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=401 kills=1 casts=2 shield=0 heal=31 blight=41 stasis=0 riftBleed=0 burn=0 damageTaken=202 deaths=1
   unit soul_furnace deployments=1 damageDealt=21 kills=0 casts=0 shield=72 heal=0 blight=5 stasis=0 riftBleed=0 burn=0 damageTaken=83 deaths=1
-  unit bone_drone deployments=4 damageDealt=72 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=199 deaths=4
+  unit bone_drone deployments=4 damageDealt=72 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=189 deaths=4
   unit plague_harvester deployments=2 damageDealt=114 kills=0 casts=2 shield=70 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=408 deaths=1
   unit blight_spitter deployments=2 damageDealt=50 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=144 deaths=2
   unit nanite_wisp deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=47 deaths=1
@@ -1061,10 +1061,10 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 2
   card card_ritual_sacrifice plays=1
   card card_blight_detonation plays=1
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=179 kills=0 casts=1 shield=0 heal=8 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=166 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=169 kills=0 casts=1 shield=0 heal=8 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=166 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
   unit blight_spitter deployments=1 damageDealt=75 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=117 deaths=1
-  unit bone_drone deployments=2 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=2
+  unit bone_drone deployments=2 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=64 deaths=2
   unit plague_harvester deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=131 deaths=0
 battle kaelen | act 3 | enc_act3_astral_wardens | TacticalClash | seed 1
   won=True hpLeft=127 maxHp=127 hpLeftPercent=100 pulses=2
@@ -1076,11 +1076,11 @@ battle kaelen | act 3 | enc_act3_astral_wardens | TacticalClash | seed 1
   card card_bone_drone plays=2
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=206 kills=0 casts=1 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=6 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=196 kills=0 casts=1 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=6 deaths=0
   unit morthos_ossuary_sovereign deployments=1 damageDealt=135 kills=0 casts=1 shield=0 heal=0 blight=14 stasis=0 riftBleed=0 burn=0 damageTaken=97 deaths=0
   unit soul_furnace deployments=1 damageDealt=28 kills=0 casts=0 shield=40 heal=0 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=0
   unit blight_spitter deployments=2 damageDealt=32 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=1
-  unit bone_drone deployments=6 damageDealt=107 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=283 deaths=6
+  unit bone_drone deployments=6 damageDealt=107 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=273 deaths=6
   unit plague_harvester deployments=1 damageDealt=75 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=109 deaths=0
 battle kaelen | act 3 | enc_act3_astral_wardens | TacticalClash | seed 2
   won=True hpLeft=127 maxHp=127 hpLeftPercent=100 pulses=3
@@ -1132,9 +1132,9 @@ battle kaelen | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 2
   card card_plague_miasma plays=1
   card card_blight_detonation plays=1
   card card_soul_furnace plays=1
-  unit commander_ossuary deployments=1 damageDealt=400 kills=1 casts=2 shield=0 heal=10 blight=43 stasis=0 riftBleed=0 burn=0 damageTaken=198 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=390 kills=1 casts=2 shield=0 heal=10 blight=43 stasis=0 riftBleed=0 burn=0 damageTaken=198 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=95 kills=0 casts=1 shield=0 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 damageTaken=133 deaths=1
-  unit blight_spitter deployments=1 damageDealt=19 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=100 deaths=1
+  unit blight_spitter deployments=1 damageDealt=19 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=90 deaths=1
   unit nanite_wisp deployments=1 damageDealt=3 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=35 deaths=1
   unit bone_drone deployments=9 damageDealt=153 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=375 deaths=8
   unit plague_harvester deployments=2 damageDealt=62 kills=0 casts=1 shield=35 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=392 deaths=2
@@ -1154,14 +1154,14 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   card card_blight_capacitor plays=1
   card card_blight_detonation plays=1
   card card_bone_tide plays=1
-  unit commander_ossuary deployments=1 damageDealt=512 kills=4 casts=3 shield=0 heal=21 blight=60 stasis=0 riftBleed=0 burn=0 damageTaken=215 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=492 kills=4 casts=3 shield=0 heal=21 blight=60 stasis=0 riftBleed=0 burn=0 damageTaken=215 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=123 kills=0 casts=1 shield=0 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 damageTaken=155 deaths=1
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=32 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=95 deaths=1
   unit blight_spitter deployments=2 damageDealt=53 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=139 deaths=2
-  unit bone_drone deployments=11 damageDealt=354 kills=2 casts=0 shield=39 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=464 deaths=8
+  unit bone_drone deployments=11 damageDealt=354 kills=2 casts=0 shield=39 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=454 deaths=8
   unit plague_harvester deployments=1 damageDealt=210 kills=0 casts=1 shield=46 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=304 deaths=1
   unit ossuary_behemoth deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=179 deaths=1
-  unit nanite_wisp deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=68 deaths=2
+  unit nanite_wisp deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=58 deaths=2
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=3
   unattributedStatusDamage=247
@@ -1207,9 +1207,9 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   card card_nanite_wisp plays=1
   card card_ritual_sacrifice plays=1
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=249 kills=0 casts=1 shield=0 heal=6 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=170 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=239 kills=0 casts=1 shield=0 heal=6 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=170 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=86 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=136 deaths=1
-  unit blight_spitter deployments=1 damageDealt=21 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=100 deaths=1
+  unit blight_spitter deployments=1 damageDealt=21 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=90 deaths=1
   unit nanite_wisp deployments=1 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=1
   unit bone_drone deployments=5 damageDealt=32 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=88 deaths=2
   unit plague_harvester deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -1229,11 +1229,11 @@ battle kaelen | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 1
   card card_blight_detonation plays=1
   card card_bone_tide plays=1
   card card_plague_miasma plays=1
-  unit commander_ossuary deployments=1 damageDealt=593 kills=2 casts=3 shield=0 heal=9 blight=71 stasis=0 riftBleed=0 burn=0 damageTaken=162 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=583 kills=2 casts=3 shield=0 heal=9 blight=71 stasis=0 riftBleed=0 burn=0 damageTaken=162 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=84 kills=0 casts=1 shield=0 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 damageTaken=138 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=88 deaths=1
   unit blight_spitter deployments=1 damageDealt=54 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=101 deaths=1
-  unit bone_drone deployments=15 damageDealt=98 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=412 deaths=10
+  unit bone_drone deployments=15 damageDealt=98 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=402 deaths=10
   unit plague_harvester deployments=1 damageDealt=202 kills=0 casts=1 shield=60 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=301 deaths=1
   unit ossuary_behemoth deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=204 deaths=1
   unit nanite_wisp deployments=1 damageDealt=8 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=35 deaths=1
@@ -1276,9 +1276,9 @@ battle kaelen | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 2
   card card_nanite_wisp plays=1
   card card_ritual_sacrifice plays=1
   card card_plague_harvester plays=1
-  unit commander_ossuary deployments=1 damageDealt=258 kills=0 casts=1 shield=0 heal=0 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=152 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=248 kills=0 casts=1 shield=0 heal=0 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=152 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=69 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=176 deaths=1
-  unit blight_spitter deployments=1 damageDealt=17 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=100 deaths=1
+  unit blight_spitter deployments=1 damageDealt=17 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=90 deaths=1
   unit nanite_wisp deployments=1 damageDealt=2 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit bone_drone deployments=4 damageDealt=30 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=206 deaths=4
   unit plague_harvester deployments=1 damageDealt=8 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=173 deaths=1
@@ -1290,7 +1290,7 @@ battle vexia | act 1 | enc_01_skirmish | TacticalClash | seed 1
   card card_chrono_lancer plays=1
   card card_rift_obelisk plays=1
   unit commander_vexia deployments=1 damageDealt=107 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=10 burn=0 damageTaken=7 deaths=0
-  unit temporal_executioner deployments=2 damageDealt=158 kills=4 casts=2 shield=0 heal=11 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=32 deaths=0
+  unit temporal_executioner deployments=2 damageDealt=148 kills=4 casts=2 shield=0 heal=10 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=32 deaths=0
   unit bone_drone deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=34 deaths=1
   unit chrono_lancer deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -1352,7 +1352,7 @@ battle vexia | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 2
   card card_chrono_reaper_edge plays=1
   card card_reapers_toll plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=383 kills=6 casts=3 shield=0 heal=0 blight=0 stasis=30 riftBleed=36 burn=0 damageTaken=83 deaths=1
+  unit commander_vexia deployments=1 damageDealt=373 kills=6 casts=3 shield=0 heal=0 blight=0 stasis=30 riftBleed=36 burn=0 damageTaken=83 deaths=1
   unit chrono_lancer deployments=2 damageDealt=126 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=93 deaths=2
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=56 deaths=1
   unit bone_drone deployments=2 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=35 deaths=1
@@ -1370,8 +1370,8 @@ battle vexia | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 1
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=425 kills=7 casts=3 shield=0 heal=0 blight=0 stasis=10 riftBleed=38 burn=0 damageTaken=38 deaths=0
-  unit temporal_executioner deployments=2 damageDealt=118 kills=1 casts=1 shield=0 heal=7 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=121 deaths=2
+  unit commander_vexia deployments=1 damageDealt=415 kills=7 casts=3 shield=0 heal=0 blight=0 stasis=10 riftBleed=38 burn=0 damageTaken=38 deaths=0
+  unit temporal_executioner deployments=2 damageDealt=108 kills=1 casts=1 shield=0 heal=6 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=121 deaths=2
   unit bone_drone deployments=2 damageDealt=64 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=52 deaths=1
   unit chrono_lancer deployments=2 damageDealt=239 kills=3 casts=3 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=77 deaths=1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -1388,7 +1388,7 @@ battle vexia | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 2
   card card_temporal_battery plays=2
   card card_temporal_executioner plays=2
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=616 kills=12 casts=3 shield=0 heal=0 blight=0 stasis=27 riftBleed=58 burn=0 damageTaken=35 deaths=0
+  unit commander_vexia deployments=1 damageDealt=606 kills=12 casts=3 shield=0 heal=0 blight=0 stasis=27 riftBleed=58 burn=0 damageTaken=35 deaths=0
   unit chrono_lancer deployments=2 damageDealt=195 kills=1 casts=3 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=87 deaths=2
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=58 deaths=1
   unit bone_drone deployments=3 damageDealt=69 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=79 deaths=2
@@ -1414,7 +1414,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   card card_bone_drone plays=2
   card card_temporal_executioner plays=2
   card card_stasis_bolt plays=1
-  unit commander_vexia deployments=1 damageDealt=245 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=29 riftBleed=20 burn=0 damageTaken=86 deaths=1
+  unit commander_vexia deployments=1 damageDealt=235 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=29 riftBleed=20 burn=0 damageTaken=86 deaths=1
   unit chrono_lancer deployments=2 damageDealt=87 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=87 deaths=2
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=56 deaths=1
   unit bone_drone deployments=2 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=55 deaths=1
@@ -1429,7 +1429,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   card card_reapers_toll plays=1
   card card_temporal_battery plays=1
   card card_chrono_lancer plays=1
-  unit commander_vexia deployments=1 damageDealt=182 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=16 riftBleed=12 burn=0 damageTaken=90 deaths=1
+  unit commander_vexia deployments=1 damageDealt=172 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=16 riftBleed=12 burn=0 damageTaken=90 deaths=1
   unit temporal_executioner deployments=2 damageDealt=247 kills=0 casts=2 shield=0 heal=10 blight=0 stasis=2 riftBleed=10 burn=0 damageTaken=157 deaths=2
   unit bone_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=40 deaths=1
   unit chrono_lancer deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=10 deaths=0
@@ -1444,7 +1444,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 2
   card card_reapers_toll plays=1
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=1
-  unit commander_vexia deployments=1 damageDealt=298 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=23 riftBleed=32 burn=0 damageTaken=85 deaths=1
+  unit commander_vexia deployments=1 damageDealt=288 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=23 riftBleed=32 burn=0 damageTaken=85 deaths=1
   unit chrono_lancer deployments=2 damageDealt=71 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=95 deaths=2
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=65 deaths=1
   unit bone_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=37 deaths=1
@@ -1460,8 +1460,8 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1
   card card_stasis_bolt plays=2
   card card_temporal_battery plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=265 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=38 riftBleed=16 burn=0 damageTaken=0 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=228 kills=3 casts=2 shield=18 heal=15 blight=0 stasis=7 riftBleed=21 burn=0 damageTaken=57 deaths=0
+  unit commander_vexia deployments=1 damageDealt=255 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=38 riftBleed=16 burn=0 damageTaken=0 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=208 kills=3 casts=2 shield=18 heal=13 blight=0 stasis=7 riftBleed=21 burn=0 damageTaken=57 deaths=0
   unit chrono_lancer deployments=2 damageDealt=75 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=1
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=24 deaths=0
   unit bone_drone deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -1477,10 +1477,10 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 2
   card card_bone_drone plays=1
   card card_phase_stalker plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=321 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=28 riftBleed=22 burn=0 damageTaken=68 deaths=0
+  unit commander_vexia deployments=1 damageDealt=311 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=28 riftBleed=22 burn=0 damageTaken=68 deaths=0
   unit chrono_lancer deployments=2 damageDealt=90 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=5 riftBleed=6 burn=0 damageTaken=102 deaths=2
   unit rift_obelisk deployments=1 damageDealt=21 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=43 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=85 kills=2 casts=0 shield=18 heal=1 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=17 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=75 kills=2 casts=0 shield=18 heal=1 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=17 deaths=0
   unit chrono_warden deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=92 deaths=1
   unit bone_drone deployments=1 damageDealt=5 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit phase_stalker deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -1494,7 +1494,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1
   card card_reapers_toll plays=1
   card card_bone_drone plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=363 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=3 riftBleed=24 burn=0 damageTaken=10 deaths=0
+  unit commander_vexia deployments=1 damageDealt=333 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=3 riftBleed=24 burn=0 damageTaken=10 deaths=0
   unit temporal_executioner deployments=2 damageDealt=76 kills=0 casts=0 shield=0 heal=4 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=80 deaths=1
   unit chrono_lancer deployments=2 damageDealt=108 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=91 deaths=2
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=22 deaths=0
@@ -1511,10 +1511,10 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 2
   card card_temporal_executioner plays=1
   card card_phase_stalker plays=1
   card card_time_fracture plays=1
-  unit commander_vexia deployments=1 damageDealt=338 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=13 riftBleed=26 burn=0 damageTaken=93 deaths=0
+  unit commander_vexia deployments=1 damageDealt=328 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=13 riftBleed=26 burn=0 damageTaken=93 deaths=0
   unit chrono_lancer deployments=2 damageDealt=47 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=99 deaths=2
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=60 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=80 kills=1 casts=1 shield=0 heal=7 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=35 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=70 kills=1 casts=1 shield=0 heal=6 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=35 deaths=0
   unit phase_stalker deployments=1 damageDealt=72 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=3
@@ -1529,7 +1529,7 @@ battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   card card_chrono_warden plays=1
   card card_phase_stalker plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=358 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=40 riftBleed=24 burn=0 damageTaken=140 deaths=1
+  unit commander_vexia deployments=1 damageDealt=348 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=40 riftBleed=24 burn=0 damageTaken=140 deaths=1
   unit temporal_executioner deployments=2 damageDealt=156 kills=0 casts=1 shield=0 heal=9 blight=0 stasis=5 riftBleed=13 burn=0 damageTaken=126 deaths=2
   unit chrono_lancer deployments=2 damageDealt=32 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=2
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=69 deaths=1
@@ -1551,7 +1551,7 @@ battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   unit commander_vexia deployments=1 damageDealt=277 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=27 riftBleed=24 burn=0 damageTaken=164 deaths=1
   unit chrono_lancer deployments=2 damageDealt=226 kills=0 casts=4 shield=0 heal=0 blight=0 stasis=21 riftBleed=26 burn=0 damageTaken=98 deaths=2
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=60 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=225 kills=1 casts=1 shield=39 heal=13 blight=0 stasis=0 riftBleed=15 burn=0 damageTaken=140 deaths=1
+  unit temporal_executioner deployments=1 damageDealt=215 kills=1 casts=1 shield=39 heal=13 blight=0 stasis=0 riftBleed=15 burn=0 damageTaken=140 deaths=1
   unit chrono_warden deployments=1 damageDealt=54 kills=0 casts=1 shield=22 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=103 deaths=0
   unit bone_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit phase_stalker deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -1601,8 +1601,8 @@ battle vexia | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   card card_time_fracture plays=1
   card card_chrono_warden plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=530 kills=2 casts=3 shield=0 heal=0 blight=0 stasis=46 riftBleed=38 burn=0 damageTaken=128 deaths=0
-  unit temporal_executioner deployments=2 damageDealt=293 kills=3 casts=4 shield=0 heal=19 blight=0 stasis=5 riftBleed=22 burn=0 damageTaken=162 deaths=2
+  unit commander_vexia deployments=1 damageDealt=510 kills=2 casts=3 shield=0 heal=0 blight=0 stasis=46 riftBleed=38 burn=0 damageTaken=128 deaths=0
+  unit temporal_executioner deployments=2 damageDealt=283 kills=3 casts=4 shield=0 heal=18 blight=0 stasis=5 riftBleed=22 burn=0 damageTaken=162 deaths=2
   unit chrono_lancer deployments=2 damageDealt=130 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=122 deaths=2
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=58 deaths=1
   unit bone_drone deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=45 deaths=1
@@ -1617,10 +1617,10 @@ battle vexia | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   card card_temporal_executioner plays=2
   card card_chrono_warden plays=1
   card card_stasis_bolt plays=1
-  unit commander_vexia deployments=1 damageDealt=267 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=25 riftBleed=18 burn=0 damageTaken=144 deaths=1
+  unit commander_vexia deployments=1 damageDealt=257 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=25 riftBleed=18 burn=0 damageTaken=144 deaths=1
   unit chrono_lancer deployments=2 damageDealt=69 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=8 burn=0 damageTaken=128 deaths=2
   unit rift_obelisk deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=56 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=131 kills=2 casts=1 shield=30 heal=7 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=27 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=111 kills=2 casts=1 shield=30 heal=5 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=27 deaths=0
   unit chrono_warden deployments=1 damageDealt=59 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=114 deaths=1
 battle vexia | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
@@ -1665,10 +1665,10 @@ battle vexia | act 3 | enc_act3_astral_wardens | TacticalClash | seed 1
   card card_chronos4_temporal_archon plays=1
   card card_stasis_bolt plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=318 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=31 riftBleed=28 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=298 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=31 riftBleed=28 burn=0 damageTaken=0 deaths=0
   unit vex9_rift_phantom deployments=1 damageDealt=117 kills=0 casts=1 shield=10 heal=17 blight=0 stasis=6 riftBleed=15 burn=0 damageTaken=132 deaths=1
   unit chrono_lancer deployments=1 damageDealt=45 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
-  unit temporal_executioner deployments=2 damageDealt=141 kills=2 casts=1 shield=0 heal=9 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=88 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=131 kills=2 casts=1 shield=0 heal=8 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=88 deaths=1
   unit chrono_warden deployments=1 damageDealt=71 kills=0 casts=1 shield=23 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=33 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=57 deaths=1
   unit bone_drone deployments=2 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=2
@@ -1685,8 +1685,8 @@ battle vexia | act 3 | enc_act3_astral_wardens | TacticalClash | seed 2
   card card_chrono_reaper_edge plays=1
   card card_temporal_battery plays=1
   card card_time_fracture plays=1
-  unit commander_vexia deployments=1 damageDealt=162 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=23 riftBleed=12 burn=0 damageTaken=0 deaths=0
-  unit vex9_rift_phantom deployments=1 damageDealt=224 kills=2 casts=1 shield=10 heal=27 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=37 deaths=0
+  unit commander_vexia deployments=1 damageDealt=152 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=23 riftBleed=12 burn=0 damageTaken=0 deaths=0
+  unit vex9_rift_phantom deployments=1 damageDealt=214 kills=2 casts=1 shield=10 heal=27 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=37 deaths=0
   unit temporal_executioner deployments=2 damageDealt=142 kills=0 casts=2 shield=0 heal=7 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=87 deaths=1
   unit chrono_lancer deployments=1 damageDealt=261 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -1703,10 +1703,10 @@ battle vexia | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 1
   card card_chronos4_temporal_archon plays=1
   card card_chrono_warden plays=1
   card card_rift_obelisk plays=1
-  unit commander_vexia deployments=1 damageDealt=269 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=20 burn=0 damageTaken=81 deaths=0
+  unit commander_vexia deployments=1 damageDealt=259 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=20 burn=0 damageTaken=81 deaths=0
   unit vex9_rift_phantom deployments=1 damageDealt=215 kills=0 casts=2 shield=20 heal=32 blight=0 stasis=7 riftBleed=20 burn=0 damageTaken=167 deaths=1
   unit chrono_lancer deployments=1 damageDealt=45 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=103 kills=1 casts=0 shield=6 heal=9 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=113 deaths=1
+  unit temporal_executioner deployments=1 damageDealt=93 kills=1 casts=0 shield=6 heal=8 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=113 deaths=1
   unit chronos4_temporal_archon deployments=1 damageDealt=88 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=3 riftBleed=0 burn=0 damageTaken=74 deaths=0
   unit chrono_warden deployments=1 damageDealt=62 kills=0 casts=1 shield=23 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=50 deaths=0
   unit rift_obelisk deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -1721,8 +1721,8 @@ battle vexia | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 2
   card card_time_fracture plays=1
   card card_rift_obelisk plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=232 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=16 burn=0 damageTaken=0 deaths=0
-  unit vex9_rift_phantom deployments=1 damageDealt=295 kills=1 casts=2 shield=20 heal=52 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=67 deaths=0
+  unit commander_vexia deployments=1 damageDealt=222 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=16 burn=0 damageTaken=0 deaths=0
+  unit vex9_rift_phantom deployments=1 damageDealt=285 kills=1 casts=2 shield=20 heal=50 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=67 deaths=0
   unit temporal_executioner deployments=1 damageDealt=106 kills=0 casts=1 shield=0 heal=8 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=82 deaths=1
   unit chrono_lancer deployments=1 damageDealt=223 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=17 deaths=0
   unit bone_drone deployments=1 damageDealt=1 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=42 deaths=1
@@ -1738,7 +1738,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   card card_chrono_warden plays=1
   card card_rift_obelisk plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=240 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=19 riftBleed=16 burn=0 damageTaken=166 deaths=1
+  unit commander_vexia deployments=1 damageDealt=230 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=19 riftBleed=16 burn=0 damageTaken=166 deaths=1
   unit vex9_rift_phantom deployments=1 damageDealt=164 kills=0 casts=1 shield=10 heal=23 blight=0 stasis=5 riftBleed=13 burn=0 damageTaken=134 deaths=1
   unit chrono_lancer deployments=1 damageDealt=151 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=92 deaths=1
   unit temporal_executioner deployments=2 damageDealt=64 kills=0 casts=0 shield=0 heal=1 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=58 deaths=1
@@ -1759,9 +1759,9 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   card card_stasis_bolt plays=1
   card card_chrono_warden plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=434 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=39 riftBleed=28 burn=0 damageTaken=150 deaths=1
+  unit commander_vexia deployments=1 damageDealt=414 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=39 riftBleed=28 burn=0 damageTaken=150 deaths=1
   unit vex9_rift_phantom deployments=1 damageDealt=177 kills=0 casts=1 shield=10 heal=31 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=150 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=227 kills=1 casts=2 shield=21 heal=11 blight=0 stasis=4 riftBleed=22 burn=0 damageTaken=124 deaths=1
+  unit temporal_executioner deployments=1 damageDealt=217 kills=1 casts=2 shield=21 heal=10 blight=0 stasis=4 riftBleed=22 burn=0 damageTaken=124 deaths=1
   unit chrono_lancer deployments=1 damageDealt=311 kills=1 casts=3 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=110 deaths=1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=63 deaths=1
   unit phase_stalker deployments=1 damageDealt=70 kills=0 casts=0 shield=0 heal=9 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=82 deaths=1
@@ -1781,7 +1781,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   unit commander_vexia deployments=1 damageDealt=194 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=5 riftBleed=16 burn=0 damageTaken=163 deaths=1
   unit vex9_rift_phantom deployments=1 damageDealt=197 kills=0 casts=1 shield=10 heal=29 blight=0 stasis=6 riftBleed=15 burn=0 damageTaken=161 deaths=1
   unit chrono_lancer deployments=1 damageDealt=162 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=88 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=99 kills=1 casts=1 shield=12 heal=8 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=132 deaths=1
+  unit temporal_executioner deployments=1 damageDealt=89 kills=1 casts=1 shield=12 heal=7 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=132 deaths=1
   unit chronos4_temporal_archon deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=3
@@ -1794,8 +1794,8 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   card card_time_fracture plays=1
   card card_rift_obelisk plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=426 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=26 riftBleed=30 burn=0 damageTaken=153 deaths=1
-  unit vex9_rift_phantom deployments=1 damageDealt=349 kills=1 casts=2 shield=20 heal=54 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=169 deaths=1
+  unit commander_vexia deployments=1 damageDealt=406 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=26 riftBleed=30 burn=0 damageTaken=153 deaths=1
+  unit vex9_rift_phantom deployments=1 damageDealt=339 kills=1 casts=2 shield=20 heal=52 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=169 deaths=1
   unit temporal_executioner deployments=2 damageDealt=114 kills=0 casts=1 shield=0 heal=4 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=61 deaths=1
   unit chrono_lancer deployments=1 damageDealt=236 kills=0 casts=3 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=84 deaths=1
   unit bone_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=40 deaths=1
@@ -1841,7 +1841,7 @@ battle vexia | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 1
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
   card card_chronos4_temporal_archon plays=1
-  unit commander_vexia deployments=1 damageDealt=232 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=5 riftBleed=18 burn=0 damageTaken=168 deaths=1
+  unit commander_vexia deployments=1 damageDealt=212 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=5 riftBleed=18 burn=0 damageTaken=168 deaths=1
   unit vex9_rift_phantom deployments=1 damageDealt=102 kills=0 casts=1 shield=10 heal=18 blight=0 stasis=3 riftBleed=9 burn=0 damageTaken=128 deaths=1
   unit chrono_lancer deployments=1 damageDealt=34 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=68 deaths=1
   unit temporal_executioner deployments=1 damageDealt=49 kills=0 casts=0 shield=12 heal=4 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=141 deaths=1
@@ -1858,7 +1858,7 @@ battle vexia | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 2
   card card_rift_obelisk plays=1
   card card_time_fracture plays=1
   card card_phase_stalker plays=1
-  unit commander_vexia deployments=1 damageDealt=320 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=30 riftBleed=24 burn=0 damageTaken=150 deaths=1
+  unit commander_vexia deployments=1 damageDealt=310 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=30 riftBleed=24 burn=0 damageTaken=150 deaths=1
   unit vex9_rift_phantom deployments=1 damageDealt=82 kills=0 casts=0 shield=0 heal=14 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=110 deaths=1
   unit temporal_executioner deployments=1 damageDealt=41 kills=0 casts=0 shield=0 heal=2 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
   unit chrono_lancer deployments=1 damageDealt=135 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=99 deaths=1
@@ -4947,7 +4947,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_c
   card card_reapers_toll plays=2
   card card_phase_stalker plays=1
   card card_stasis_bolt plays=1
-  unit commander_vexia deployments=1 damageDealt=299 kills=4 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=22 burn=0 damageTaken=70 deaths=0
+  unit commander_vexia deployments=1 damageDealt=279 kills=4 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=22 burn=0 damageTaken=70 deaths=0
   unit chrono_lancer deployments=2 damageDealt=151 kills=0 casts=3 shield=0 heal=0 blight=0 stasis=12 riftBleed=12 burn=0 damageTaken=99 deaths=2
   unit temporal_executioner deployments=2 damageDealt=26 kills=0 casts=0 shield=0 heal=1 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=58 deaths=1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -4966,7 +4966,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_c
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=190 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=3 riftBleed=20 burn=0 damageTaken=40 deaths=0
   unit chrono_lancer deployments=2 damageDealt=55 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=100 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=300 kills=4 casts=2 shield=0 heal=17 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=280 kills=4 casts=2 shield=0 heal=15 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_execution_matrix
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
@@ -4998,7 +4998,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_e
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=190 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=3 riftBleed=20 burn=0 damageTaken=40 deaths=0
   unit chrono_lancer deployments=2 damageDealt=55 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=100 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=300 kills=4 casts=2 shield=0 heal=17 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=280 kills=4 casts=2 shield=0 heal=15 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_kinetic_core
   won=True hpLeft=123 maxHp=123 hpLeftPercent=100 pulses=3
@@ -5116,10 +5116,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=230 kills=1 casts=1 shield=0 heal=25 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=220 kills=1 casts=1 shield=0 heal=25 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=24 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=0
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=2 damageDealt=73 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=64 deaths=1
+  unit bone_drone deployments=2 damageDealt=73 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=54 deaths=1
   unit plague_harvester deployments=1 damageDealt=281 kills=3 casts=2 shield=84 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=289 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=76 deaths=0
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=1
@@ -5223,10 +5223,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=205 kills=1 casts=1 shield=0 heal=25 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=131 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=195 kills=1 casts=1 shield=0 heal=25 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=131 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=3 damageDealt=163 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=82 deaths=2
+  unit bone_drone deployments=3 damageDealt=163 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=2
   unit plague_harvester deployments=1 damageDealt=102 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=29 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_venom_glands
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=1
@@ -5364,10 +5364,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_blig
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=247 kills=1 casts=1 shield=0 heal=25 blight=35 stasis=0 riftBleed=0 burn=0 damageTaken=160 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=237 kills=1 casts=1 shield=0 heal=25 blight=35 stasis=0 riftBleed=0 burn=0 damageTaken=160 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=2 damageDealt=135 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=67 deaths=1
+  unit bone_drone deployments=2 damageDealt=135 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=57 deaths=1
   unit plague_harvester deployments=1 damageDealt=199 kills=2 casts=1 shield=82 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=141 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5392,10 +5392,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_blig
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=147 kills=0 casts=2 shield=0 heal=25 blight=23 stasis=0 riftBleed=0 burn=0 damageTaken=105 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=137 kills=0 casts=2 shield=0 heal=25 blight=23 stasis=0 riftBleed=0 burn=0 damageTaken=105 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=1
   unit blight_spitter deployments=1 damageDealt=264 kills=1 casts=2 shield=72 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=88 deaths=0
-  unit bone_drone deployments=2 damageDealt=47 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=42 deaths=1
+  unit bone_drone deployments=2 damageDealt=47 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit plague_harvester deployments=1 damageDealt=172 kills=1 casts=1 shield=82 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=162 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_blight_spitter
@@ -5455,10 +5455,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_bone
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=141 kills=0 casts=0 shield=0 heal=12 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=45 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=131 kills=0 casts=0 shield=0 heal=12 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=45 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=1 casts=0 shield=40 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit blight_spitter deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=1
-  unit bone_drone deployments=5 damageDealt=247 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=139 deaths=2
+  unit bone_drone deployments=5 damageDealt=247 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=129 deaths=2
   unit plague_harvester deployments=1 damageDealt=70 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=69 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_bone_tide
   won=True hpLeft=12 maxHp=117 hpLeftPercent=10.256410256410257 pulses=2
@@ -5522,11 +5522,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chit
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=187 kills=0 casts=1 shield=0 heal=0 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=21 deaths=0
-  unit chitin_reaver deployments=1 damageDealt=223 kills=3 casts=1 shield=48 heal=4 blight=2 stasis=0 riftBleed=10 burn=0 damageTaken=28 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=177 kills=0 casts=1 shield=0 heal=0 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=21 deaths=0
+  unit chitin_reaver deployments=1 damageDealt=213 kills=3 casts=1 shield=48 heal=4 blight=2 stasis=0 riftBleed=10 burn=0 damageTaken=28 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=24 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=81 deaths=1
   unit blight_spitter deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
-  unit bone_drone deployments=2 damageDealt=107 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=56 deaths=1
+  unit bone_drone deployments=2 damageDealt=107 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=1
   unit plague_harvester deployments=1 damageDealt=92 kills=1 casts=0 shield=44 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=84 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5539,7 +5539,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chit
   card card_blight_detonation plays=1
   card card_plague_harvester plays=1
   unit commander_ossuary deployments=1 damageDealt=129 kills=1 casts=1 shield=0 heal=5 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
-  unit chitin_reaver deployments=1 damageDealt=253 kills=3 casts=2 shield=48 heal=34 blight=4 stasis=0 riftBleed=10 burn=0 damageTaken=80 deaths=0
+  unit chitin_reaver deployments=1 damageDealt=243 kills=3 casts=2 shield=48 heal=32 blight=4 stasis=0 riftBleed=10 burn=0 damageTaken=80 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=0
   unit blight_spitter deployments=2 damageDealt=62 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=122 deaths=1
   unit bone_drone deployments=1 damageDealt=127 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=26 deaths=0
@@ -5572,7 +5572,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=214 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=16 burn=0 damageTaken=71 deaths=0
+  unit commander_vexia deployments=1 damageDealt=204 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=16 burn=0 damageTaken=71 deaths=0
   unit chrono_lancer deployments=2 damageDealt=112 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=100 deaths=2
   unit temporal_executioner deployments=2 damageDealt=214 kills=1 casts=1 shield=0 heal=3 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=36 deaths=0
   unit chrono_warden deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5589,7 +5589,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_bone_drone plays=1
   card card_reapers_toll plays=1
   card card_time_fracture plays=1
-  unit commander_vexia deployments=1 damageDealt=270 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=17 riftBleed=22 burn=0 damageTaken=85 deaths=0
+  unit commander_vexia deployments=1 damageDealt=250 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=17 riftBleed=22 burn=0 damageTaken=85 deaths=0
   unit chrono_lancer deployments=2 damageDealt=84 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=8 riftBleed=12 burn=0 damageTaken=91 deaths=2
   unit temporal_executioner deployments=1 damageDealt=154 kills=2 casts=2 shield=0 heal=6 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=31 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
@@ -5607,7 +5607,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=199 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=3 riftBleed=20 burn=0 damageTaken=36 deaths=0
   unit chrono_lancer deployments=2 damageDealt=55 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=100 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=300 kills=4 casts=1 shield=0 heal=17 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=96 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=290 kills=4 casts=1 shield=0 heal=16 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=96 deaths=1
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_chronarch_weaver
   won=True hpLeft=113 maxHp=113 hpLeftPercent=100 pulses=2
@@ -5617,7 +5617,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=110 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=8 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=100 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=8 burn=0 damageTaken=0 deaths=0
   unit chrono_chronarch_weaver deployments=2 damageDealt=437 kills=1 casts=4 shield=0 heal=5 blight=0 stasis=8 riftBleed=0 burn=0 damageTaken=99 deaths=0
   unit chrono_lancer deployments=1 damageDealt=92 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit temporal_executioner deployments=1 damageDealt=17 kills=1 casts=0 shield=6 heal=1 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=8 deaths=0
@@ -5632,7 +5632,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=192 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=172 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=0 deaths=0
   unit chrono_chronarch_weaver deployments=2 damageDealt=335 kills=0 casts=3 shield=0 heal=10 blight=0 stasis=9 riftBleed=4 burn=0 damageTaken=87 deaths=0
   unit chrono_lancer deployments=1 damageDealt=121 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit temporal_executioner deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=14 deaths=0
@@ -5665,10 +5665,10 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=220 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=3 riftBleed=18 burn=0 damageTaken=90 deaths=0
+  unit commander_vexia deployments=1 damageDealt=210 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=3 riftBleed=18 burn=0 damageTaken=90 deaths=0
   unit chrono_dilation_spire deployments=2 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=142 deaths=0
   unit chrono_lancer deployments=1 damageDealt=119 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=14 burn=0 damageTaken=72 deaths=1
-  unit temporal_executioner deployments=2 damageDealt=203 kills=1 casts=1 shield=0 heal=2 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=64 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=193 kills=1 casts=1 shield=0 heal=2 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=64 deaths=1
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_flux_sync
   won=True hpLeft=44 maxHp=113 hpLeftPercent=38.93805309734513 pulses=2
@@ -5697,7 +5697,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_reapers_toll plays=1
   card card_chrono_flux_sync plays=2
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=217 kills=3 casts=2 shield=70 heal=0 blight=0 stasis=2 riftBleed=16 burn=0 damageTaken=35 deaths=0
+  unit commander_vexia deployments=1 damageDealt=207 kills=3 casts=2 shield=70 heal=0 blight=0 stasis=2 riftBleed=16 burn=0 damageTaken=35 deaths=0
   unit chrono_lancer deployments=2 damageDealt=113 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=8 riftBleed=12 burn=0 damageTaken=124 deaths=2
   unit temporal_executioner deployments=2 damageDealt=242 kills=2 casts=2 shield=0 heal=11 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=38 deaths=0
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5735,9 +5735,9 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_chrono_warden plays=1
   card card_bone_drone plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=178 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=14 burn=0 damageTaken=72 deaths=0
+  unit commander_vexia deployments=1 damageDealt=168 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=14 burn=0 damageTaken=72 deaths=0
   unit chrono_lancer deployments=2 damageDealt=162 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=10 riftBleed=12 burn=0 damageTaken=103 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=170 kills=1 casts=2 shield=0 heal=12 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=70 deaths=0
+  unit temporal_executioner deployments=2 damageDealt=160 kills=1 casts=2 shield=0 heal=11 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=70 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
   unit chrono_warden deployments=1 damageDealt=29 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit bone_drone deployments=1 damageDealt=25 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
@@ -5750,9 +5750,9 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=157 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=65 deaths=0
+  unit commander_vexia deployments=1 damageDealt=147 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=65 deaths=0
   unit chrono_lancer deployments=2 damageDealt=209 kills=1 casts=3 shield=0 heal=0 blight=0 stasis=14 riftBleed=20 burn=0 damageTaken=57 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=182 kills=2 casts=2 shield=6 heal=10 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=32 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=172 kills=2 casts=2 shield=6 heal=9 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=32 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_paradox_blade
   won=True hpLeft=91 maxHp=113 hpLeftPercent=80.53097345132744 pulses=2
   unattributedStatusDamage=30
@@ -5764,7 +5764,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   unit commander_vexia deployments=1 damageDealt=130 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=12 burn=0 damageTaken=47 deaths=0
   unit chrono_lancer deployments=1 damageDealt=238 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=12 deaths=0
   unit chrono_paradox_blade deployments=1 damageDealt=186 kills=2 casts=1 shield=30 heal=9 blight=0 stasis=1 riftBleed=6 burn=0 damageTaken=74 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=97 kills=1 casts=0 shield=12 heal=4 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=10 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=87 kills=1 casts=0 shield=12 heal=4 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=10 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chrono_paradox_blade
   won=True hpLeft=113 maxHp=113 hpLeftPercent=100 pulses=2
@@ -5776,9 +5776,9 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=160 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=10 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=150 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=10 burn=0 damageTaken=0 deaths=0
   unit chrono_lancer deployments=1 damageDealt=187 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=27 deaths=0
-  unit chrono_paradox_blade deployments=1 damageDealt=259 kills=2 casts=1 shield=42 heal=13 blight=0 stasis=3 riftBleed=14 burn=0 damageTaken=82 deaths=0
+  unit chrono_paradox_blade deployments=1 damageDealt=239 kills=2 casts=1 shield=42 heal=11 blight=0 stasis=3 riftBleed=14 burn=0 damageTaken=82 deaths=0
   unit temporal_executioner deployments=1 damageDealt=36 kills=1 casts=0 shield=6 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit chrono_warden deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_reaper_edge
@@ -5793,9 +5793,9 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_bone_drone plays=1
   card card_reapers_toll plays=1
   card card_time_fracture plays=1
-  unit commander_vexia deployments=1 damageDealt=210 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=17 riftBleed=22 burn=0 damageTaken=85 deaths=0
+  unit commander_vexia deployments=1 damageDealt=200 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=17 riftBleed=22 burn=0 damageTaken=85 deaths=0
   unit chrono_lancer deployments=2 damageDealt=110 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=13 riftBleed=18 burn=0 damageTaken=106 deaths=2
-  unit temporal_executioner deployments=1 damageDealt=160 kills=3 casts=2 shield=0 heal=13 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=25 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=150 kills=3 casts=2 shield=0 heal=12 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=25 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
   unit chrono_warden deployments=1 damageDealt=45 kills=0 casts=1 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=0
   unit bone_drone deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=50 deaths=1
@@ -5808,7 +5808,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=270 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=18 burn=0 damageTaken=80 deaths=0
+  unit commander_vexia deployments=1 damageDealt=250 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=18 burn=0 damageTaken=80 deaths=0
   unit chrono_lancer deployments=2 damageDealt=70 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=14 riftBleed=24 burn=0 damageTaken=100 deaths=2
   unit temporal_executioner deployments=2 damageDealt=164 kills=1 casts=1 shield=0 heal=8 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=40 deaths=0
   unit chrono_warden deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5820,10 +5820,10 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_rift_obelisk plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=239 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=16 burn=0 damageTaken=18 deaths=0
+  unit commander_vexia deployments=1 damageDealt=229 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=16 burn=0 damageTaken=18 deaths=0
   unit chrono_rift_weaver deployments=2 damageDealt=203 kills=0 casts=3 shield=0 heal=0 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=182 deaths=1
   unit chrono_lancer deployments=1 damageDealt=74 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=75 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=92 kills=1 casts=0 shield=18 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=0 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=82 kills=1 casts=0 shield=18 heal=0 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=0 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=22 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chrono_rift_weaver
   won=True hpLeft=113 maxHp=113 hpLeftPercent=100 pulses=2
@@ -5834,7 +5834,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=183 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=10 deaths=0
+  unit commander_vexia deployments=1 damageDealt=173 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=10 deaths=0
   unit chrono_rift_weaver deployments=2 damageDealt=252 kills=2 casts=4 shield=0 heal=0 blight=0 stasis=5 riftBleed=16 burn=0 damageTaken=93 deaths=0
   unit chrono_lancer deployments=2 damageDealt=111 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=49 deaths=1
   unit temporal_executioner deployments=1 damageDealt=96 kills=2 casts=0 shield=18 heal=2 blight=0 stasis=0 riftBleed=4 burn=0 damageTaken=10 deaths=0
@@ -5846,10 +5846,10 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_chrono_reaper_edge plays=1
   card card_temporal_executioner plays=2
   card card_rift_obelisk plays=1
-  unit commander_vexia deployments=1 damageDealt=148 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=10 burn=0 damageTaken=47 deaths=0
+  unit commander_vexia deployments=1 damageDealt=138 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=10 burn=0 damageTaken=47 deaths=0
   unit chrono_lancer deployments=2 damageDealt=156 kills=1 casts=3 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=89 deaths=1
   unit chrono_sniper deployments=1 damageDealt=244 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=10 riftBleed=12 burn=0 damageTaken=41 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=56 kills=1 casts=0 shield=6 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=46 kills=1 casts=0 shield=6 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chrono_sniper
   won=True hpLeft=100 maxHp=113 hpLeftPercent=88.49557522123894 pulses=2
@@ -5861,7 +5861,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=183 kills=4 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=38 deaths=0
+  unit commander_vexia deployments=1 damageDealt=163 kills=4 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=38 deaths=0
   unit chrono_lancer deployments=2 damageDealt=208 kills=1 casts=3 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=51 deaths=0
   unit chrono_sniper deployments=1 damageDealt=185 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=9 riftBleed=10 burn=0 damageTaken=0 deaths=0
   unit temporal_executioner deployments=1 damageDealt=36 kills=0 casts=0 shield=6 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -5874,7 +5874,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_temporal_executioner plays=2
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=105 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=12 burn=0 damageTaken=71 deaths=0
+  unit commander_vexia deployments=1 damageDealt=95 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=12 burn=0 damageTaken=71 deaths=0
   unit chrono_sovereign_valkyrie deployments=1 damageDealt=357 kills=2 casts=1 shield=20 heal=14 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=24 deaths=0
   unit chrono_lancer deployments=1 damageDealt=173 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 damageTaken=83 deaths=1
   unit temporal_executioner deployments=1 damageDealt=43 kills=1 casts=0 shield=6 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -5891,7 +5891,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_reapers_toll plays=1
   card card_chrono_warden plays=1
   card card_rift_obelisk plays=1
-  unit commander_vexia deployments=1 damageDealt=246 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=20 deaths=0
+  unit commander_vexia deployments=1 damageDealt=236 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=14 burn=0 damageTaken=20 deaths=0
   unit chrono_sovereign_valkyrie deployments=1 damageDealt=207 kills=1 casts=1 shield=20 heal=12 blight=0 stasis=3 riftBleed=6 burn=0 damageTaken=24 deaths=0
   unit chrono_lancer deployments=1 damageDealt=122 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=92 deaths=1
   unit temporal_executioner deployments=1 damageDealt=72 kills=1 casts=0 shield=12 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=10 deaths=0
@@ -5911,7 +5911,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_reapers_toll plays=1
   unit commander_vexia deployments=1 damageDealt=148 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=14 riftBleed=14 burn=0 damageTaken=102 deaths=0
   unit chrono_lancer deployments=2 damageDealt=188 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=11 riftBleed=18 burn=0 damageTaken=88 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=194 kills=3 casts=1 shield=6 heal=14 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=42 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=184 kills=3 casts=1 shield=6 heal=13 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=42 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
   unit chrono_warden deployments=1 damageDealt=29 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit bone_drone deployments=1 damageDealt=15 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=28 deaths=0
@@ -5927,7 +5927,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=214 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=14 burn=0 damageTaken=35 deaths=0
   unit chrono_lancer deployments=2 damageDealt=77 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=10 burn=0 damageTaken=104 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=262 kills=3 casts=2 shield=0 heal=14 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=72 deaths=0
+  unit temporal_executioner deployments=2 damageDealt=252 kills=3 casts=2 shield=0 heal=13 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=72 deaths=0
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_time_bank
   won=True hpLeft=44 maxHp=113 hpLeftPercent=38.93805309734513 pulses=2
@@ -5941,7 +5941,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chron
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
   card card_bone_drone plays=1
-  unit commander_vexia deployments=1 damageDealt=205 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=20 burn=0 damageTaken=94 deaths=0
+  unit commander_vexia deployments=1 damageDealt=195 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=20 burn=0 damageTaken=94 deaths=0
   unit chrono_lancer deployments=2 damageDealt=164 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=10 riftBleed=16 burn=0 damageTaken=68 deaths=1
   unit temporal_executioner deployments=1 damageDealt=192 kills=2 casts=1 shield=18 heal=13 blight=0 stasis=0 riftBleed=7 burn=0 damageTaken=42 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
@@ -5959,7 +5959,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=190 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=3 riftBleed=20 burn=0 damageTaken=40 deaths=0
   unit chrono_lancer deployments=2 damageDealt=55 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=4 riftBleed=8 burn=0 damageTaken=100 deaths=2
-  unit temporal_executioner deployments=2 damageDealt=300 kills=4 casts=2 shield=0 heal=17 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=280 kills=4 casts=2 shield=0 heal=15 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=96 deaths=1
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_vanguard
   won=True hpLeft=90 maxHp=113 hpLeftPercent=79.64601769911505 pulses=2
@@ -5984,10 +5984,10 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=192 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=14 burn=0 damageTaken=50 deaths=0
+  unit commander_vexia deployments=1 damageDealt=182 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=14 burn=0 damageTaken=50 deaths=0
   unit chrono_lancer deployments=2 damageDealt=257 kills=2 casts=4 shield=0 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit chrono_vanguard deployments=1 damageDealt=65 kills=0 casts=1 shield=32 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=173 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=122 kills=2 casts=1 shield=12 heal=4 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=10 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=102 kills=2 casts=1 shield=12 heal=3 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=10 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_warden
   won=True hpLeft=117 maxHp=123 hpLeftPercent=95.1219512195122 pulses=3
   unattributedStatusDamage=0
@@ -6196,12 +6196,12 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_dark
   card card_bone_drone plays=2
   card card_nanite_wisp plays=1
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=100 kills=2 casts=1 shield=0 heal=3 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=90 kills=2 casts=1 shield=0 heal=3 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=24 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=10 deaths=0
   unit blight_spitter deployments=1 damageDealt=155 kills=0 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=58 deaths=0
   unit plague_harvester deployments=1 damageDealt=160 kills=0 casts=2 shield=81 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=240 deaths=0
   unit bone_drone deployments=2 damageDealt=103 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
-  unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=1
+  unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=26 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_dark_pact
   won=True hpLeft=113 maxHp=117 hpLeftPercent=96.58119658119658 pulses=3
   unattributedStatusDamage=136
@@ -7910,10 +7910,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_hive
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=151 kills=0 casts=0 shield=0 heal=17 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=68 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=141 kills=0 casts=0 shield=0 heal=17 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=68 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=24 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit blight_spitter deployments=1 damageDealt=26 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=1
-  unit bone_drone deployments=5 damageDealt=316 kills=3 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=89 deaths=1
+  unit bone_drone deployments=5 damageDealt=316 kills=3 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=79 deaths=1
   unit plague_harvester deployments=1 damageDealt=46 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=7 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_hive_surge
   won=True hpLeft=73 maxHp=117 hpLeftPercent=62.39316239316239 pulses=2
@@ -8691,11 +8691,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_mort
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=108 kills=0 casts=0 shield=0 heal=17 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=98 kills=0 casts=0 shield=0 heal=17 blight=17 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=0
   unit morthos_ossuary_sovereign deployments=1 damageDealt=159 kills=2 casts=1 shield=0 heal=0 blight=12 stasis=0 riftBleed=0 burn=0 damageTaken=101 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=32 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=0
   unit blight_spitter deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=1
-  unit bone_drone deployments=5 damageDealt=226 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=75 deaths=1
+  unit bone_drone deployments=5 damageDealt=226 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=65 deaths=1
   unit plague_harvester deployments=1 damageDealt=16 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_morthos_ossuary_sovereign
   won=True hpLeft=73 maxHp=117 hpLeftPercent=62.39316239316239 pulses=2
@@ -8723,11 +8723,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_nani
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=294 kills=3 casts=1 shield=0 heal=29 blight=29 stasis=0 riftBleed=0 burn=0 damageTaken=141 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=284 kills=3 casts=1 shield=0 heal=29 blight=29 stasis=0 riftBleed=0 burn=0 damageTaken=141 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=48 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=76 deaths=1
   unit nanite_wisp deployments=2 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=45 deaths=1
   unit blight_spitter deployments=1 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
-  unit bone_drone deployments=3 damageDealt=78 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=142 deaths=3
+  unit bone_drone deployments=3 damageDealt=78 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=132 deaths=3
   unit plague_harvester deployments=1 damageDealt=118 kills=2 casts=1 shield=82 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=24 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_nanite_wisp
@@ -8755,10 +8755,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_necr
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=230 kills=1 casts=1 shield=0 heal=25 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=220 kills=1 casts=1 shield=0 heal=25 blight=30 stasis=0 riftBleed=0 burn=0 damageTaken=91 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=24 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=43 deaths=0
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=2 damageDealt=73 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=64 deaths=1
+  unit bone_drone deployments=2 damageDealt=73 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=54 deaths=1
   unit plague_harvester deployments=1 damageDealt=281 kills=3 casts=2 shield=84 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=289 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=76 deaths=0
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=1
@@ -9063,7 +9063,7 @@ battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_neut
   card card_flux_battery plays=2
   card card_aegis_dome plays=1
   unit commander_vaelis deployments=1 damageDealt=151 kills=1 casts=2 shield=557 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=117 deaths=0
-  unit neutral_void_ronin deployments=2 damageDealt=173 kills=2 casts=7 shield=0 heal=5 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=203 deaths=0
+  unit neutral_void_ronin deployments=2 damageDealt=163 kills=2 casts=7 shield=0 heal=5 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=203 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=13 deaths=0
   unit aegis_bulwark deployments=1 damageDealt=97 kills=1 casts=1 shield=45 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=265 deaths=0
   unit railgunner deployments=1 damageDealt=198 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=2 damageTaken=20 deaths=0
@@ -9079,7 +9079,7 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_neut
   card card_hardlight_pylon plays=1
   card card_phase_step plays=1
   unit commander_vaelis deployments=1 damageDealt=81 kills=0 casts=1 shield=124 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=209 deaths=1
-  unit neutral_void_ronin deployments=2 damageDealt=122 kills=1 casts=2 shield=0 heal=7 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=15 deaths=0
+  unit neutral_void_ronin deployments=2 damageDealt=112 kills=1 casts=2 shield=0 heal=6 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=15 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit flux_battery deployments=1 damageDealt=32 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=66 deaths=1
   unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -9188,11 +9188,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=217 kills=0 casts=1 shield=0 heal=8 blight=18 stasis=0 riftBleed=0 burn=0 damageTaken=86 deaths=0
-  unit ossuary_acid_stalker deployments=1 damageDealt=236 kills=4 casts=1 shield=42 heal=6 blight=2 stasis=0 riftBleed=8 burn=0 damageTaken=30 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=207 kills=0 casts=1 shield=0 heal=8 blight=18 stasis=0 riftBleed=0 burn=0 damageTaken=86 deaths=0
+  unit ossuary_acid_stalker deployments=1 damageDealt=216 kills=4 casts=1 shield=42 heal=6 blight=2 stasis=0 riftBleed=8 burn=0 damageTaken=30 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=24 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
-  unit bone_drone deployments=2 damageDealt=64 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=56 deaths=1
+  unit bone_drone deployments=2 damageDealt=64 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=1
   unit plague_harvester deployments=1 damageDealt=78 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=57 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_acid_stalker
   won=True hpLeft=116 maxHp=117 hpLeftPercent=99.14529914529915 pulses=2
@@ -9203,7 +9203,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   card card_blight_detonation plays=1
   card card_plague_harvester plays=1
   unit commander_ossuary deployments=1 damageDealt=134 kills=1 casts=1 shield=0 heal=6 blight=7 stasis=0 riftBleed=0 burn=0 damageTaken=40 deaths=0
-  unit ossuary_acid_stalker deployments=1 damageDealt=257 kills=3 casts=2 shield=48 heal=35 blight=4 stasis=0 riftBleed=14 burn=0 damageTaken=92 deaths=0
+  unit ossuary_acid_stalker deployments=1 damageDealt=237 kills=3 casts=2 shield=48 heal=31 blight=4 stasis=0 riftBleed=14 burn=0 damageTaken=92 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=24 deaths=0
   unit blight_spitter deployments=2 damageDealt=32 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
   unit bone_drone deployments=1 damageDealt=99 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=26 deaths=0
@@ -9245,10 +9245,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=365 kills=4 casts=1 shield=0 heal=25 blight=32 stasis=0 riftBleed=0 burn=0 damageTaken=178 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=355 kills=4 casts=1 shield=0 heal=25 blight=32 stasis=0 riftBleed=0 burn=0 damageTaken=178 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=3 damageDealt=86 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=88 deaths=2
+  unit bone_drone deployments=3 damageDealt=86 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=2
   unit plague_harvester deployments=1 damageDealt=79 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=15 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_arm_spore_carapace
   won=True hpLeft=36 maxHp=169 hpLeftPercent=21.301775147928993 pulses=3
@@ -9276,11 +9276,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=192 kills=0 casts=1 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=182 kills=0 casts=1 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=179 kills=3 casts=2 shield=62 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=225 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=42 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=0
   unit blight_spitter deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
-  unit bone_drone deployments=2 damageDealt=57 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=64 deaths=1
+  unit bone_drone deployments=2 damageDealt=57 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=54 deaths=1
   unit plague_harvester deployments=1 damageDealt=162 kills=2 casts=1 shield=82 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=138 deaths=0
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=38 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_behemoth
@@ -9326,10 +9326,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   card card_bone_drone plays=2
   card card_dark_pact plays=1
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=246 kills=3 casts=1 shield=0 heal=25 blight=33 stasis=0 riftBleed=6 burn=0 damageTaken=175 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=236 kills=3 casts=1 shield=0 heal=25 blight=33 stasis=0 riftBleed=6 burn=0 damageTaken=175 deaths=1
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=1
   unit blight_spitter deployments=1 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=1
-  unit bone_drone deployments=5 damageDealt=70 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=118 deaths=3
+  unit bone_drone deployments=5 damageDealt=70 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=3
   unit plague_harvester deployments=1 damageDealt=92 kills=0 casts=1 shield=35 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=250 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossuary_blight_ravager
   won=True hpLeft=95 maxHp=117 hpLeftPercent=81.19658119658119 pulses=2
@@ -9341,11 +9341,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=99 kills=1 casts=0 shield=0 heal=23 blight=16 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=89 kills=1 casts=0 shield=0 heal=23 blight=16 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=0
   unit ossuary_blight_ravager deployments=2 damageDealt=273 kills=0 casts=2 shield=0 heal=36 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=177 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=76 deaths=1
   unit blight_spitter deployments=1 damageDealt=83 kills=1 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
-  unit bone_drone deployments=2 damageDealt=29 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=42 deaths=1
+  unit bone_drone deployments=2 damageDealt=29 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit plague_harvester deployments=1 damageDealt=84 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_blight_ravager
   won=True hpLeft=90 maxHp=117 hpLeftPercent=76.92307692307692 pulses=2
@@ -9371,11 +9371,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=158 kills=2 casts=1 shield=0 heal=23 blight=19 stasis=0 riftBleed=0 burn=0 damageTaken=147 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=148 kills=2 casts=1 shield=0 heal=23 blight=19 stasis=0 riftBleed=0 burn=0 damageTaken=147 deaths=0
   unit ossuary_brood_hive deployments=2 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=14 stasis=0 riftBleed=0 burn=0 damageTaken=152 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=48 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=63 deaths=1
-  unit bone_drone deployments=5 damageDealt=264 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=100 deaths=2
+  unit bone_drone deployments=5 damageDealt=264 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=90 deaths=2
   unit plague_harvester deployments=1 damageDealt=38 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_brood_hive
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
@@ -9399,11 +9399,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=173 kills=0 casts=1 shield=0 heal=11 blight=18 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=163 kills=0 casts=1 shield=0 heal=11 blight=18 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit ossuary_brood_mother deployments=1 damageDealt=135 kills=0 casts=2 shield=0 heal=126 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=128 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=81 deaths=0
   unit blight_spitter deployments=1 damageDealt=66 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
-  unit bone_drone deployments=4 damageDealt=118 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=42 deaths=1
+  unit bone_drone deployments=4 damageDealt=118 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=1
   unit plague_harvester deployments=1 damageDealt=104 kills=1 casts=1 shield=60 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=127 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_brood_mother
   won=True hpLeft=117 maxHp=117 hpLeftPercent=100 pulses=2
@@ -9430,10 +9430,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=248 kills=2 casts=1 shield=24 heal=23 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=130 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=238 kills=2 casts=1 shield=24 heal=23 blight=26 stasis=0 riftBleed=0 burn=0 damageTaken=130 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=30 kills=0 casts=0 shield=0 heal=4 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=96 deaths=1
-  unit bone_drone deployments=2 damageDealt=132 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=80 deaths=1
+  unit bone_drone deployments=2 damageDealt=132 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
   unit plague_harvester deployments=1 damageDealt=146 kills=1 casts=1 shield=60 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=69 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_frenzy_graft
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
@@ -9485,10 +9485,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=265 kills=1 casts=1 shield=0 heal=29 blight=32 stasis=0 riftBleed=0 burn=0 damageTaken=130 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=255 kills=1 casts=1 shield=0 heal=29 blight=32 stasis=0 riftBleed=0 burn=0 damageTaken=130 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=4 damageDealt=41 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=137 deaths=3
+  unit bone_drone deployments=4 damageDealt=41 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=127 deaths=3
   unit plague_harvester deployments=1 damageDealt=186 kills=2 casts=1 shield=82 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=142 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_rot_harvest
@@ -9514,11 +9514,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_bone_drone plays=1
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=169 kills=1 casts=0 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=52 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=159 kills=1 casts=0 shield=0 heal=0 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=52 deaths=0
   unit ossuary_spore_carrier deployments=2 damageDealt=40 kills=0 casts=0 shield=0 heal=1 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=176 deaths=2
   unit soul_furnace deployments=1 damageDealt=16 kills=0 casts=0 shield=40 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=0
   unit blight_spitter deployments=1 damageDealt=99 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=0
-  unit bone_drone deployments=2 damageDealt=60 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=94 deaths=2
+  unit bone_drone deployments=2 damageDealt=60 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=84 deaths=2
   unit plague_harvester deployments=1 damageDealt=66 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_spore_carrier
   won=True hpLeft=100 maxHp=117 hpLeftPercent=85.47008547008546 pulses=2
@@ -9728,11 +9728,11 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_plag
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=174 kills=1 casts=1 shield=0 heal=5 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=164 kills=1 casts=1 shield=0 heal=5 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=0
   unit soul_furnace deployments=1 damageDealt=8 kills=0 casts=0 shield=16 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit blight_spitter deployments=1 damageDealt=15 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=72 deaths=1
   unit plague_harvester deployments=1 damageDealt=351 kills=3 casts=2 shield=140 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=321 deaths=0
-  unit bone_drone deployments=1 damageDealt=40 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=56 deaths=1
+  unit bone_drone deployments=1 damageDealt=40 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=1
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=21 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_plague_harvester
@@ -9821,7 +9821,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_reape
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
   card card_bone_drone plays=1
-  unit commander_vexia deployments=1 damageDealt=205 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=20 burn=0 damageTaken=94 deaths=0
+  unit commander_vexia deployments=1 damageDealt=195 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=12 riftBleed=20 burn=0 damageTaken=94 deaths=0
   unit chrono_lancer deployments=2 damageDealt=164 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=10 riftBleed=16 burn=0 damageTaken=68 deaths=1
   unit temporal_executioner deployments=1 damageDealt=192 kills=2 casts=1 shield=18 heal=13 blight=0 stasis=0 riftBleed=7 burn=0 damageTaken=42 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=38 deaths=0
@@ -9836,9 +9836,9 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_reape
   card card_temporal_battery plays=1
   card card_temporal_executioner plays=2
   card card_chrono_warden plays=1
-  unit commander_vexia deployments=1 damageDealt=245 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=22 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=235 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=22 burn=0 damageTaken=0 deaths=0
   unit chrono_lancer deployments=2 damageDealt=106 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=10 burn=0 damageTaken=80 deaths=1
-  unit temporal_executioner deployments=1 damageDealt=209 kills=2 casts=1 shield=36 heal=0 blight=0 stasis=0 riftBleed=11 burn=0 damageTaken=22 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=199 kills=2 casts=1 shield=36 heal=0 blight=0 stasis=0 riftBleed=11 burn=0 damageTaken=22 deaths=0
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_recycle_protocol
   won=True hpLeft=117 maxHp=117 hpLeftPercent=100 pulses=3
@@ -9853,12 +9853,12 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_recy
   card card_nanite_wisp plays=1
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=237 kills=0 casts=0 shield=0 heal=0 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=16 deaths=0
-  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
-  unit bone_drone deployments=4 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=138 deaths=3
+  unit commander_ossuary deployments=1 damageDealt=207 kills=0 casts=0 shield=0 heal=0 blight=25 stasis=0 riftBleed=0 burn=0 damageTaken=16 deaths=0
+  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=1
+  unit bone_drone deployments=4 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=128 deaths=3
   unit blight_spitter deployments=1 damageDealt=203 kills=4 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=32 deaths=0
   unit plague_harvester deployments=1 damageDealt=210 kills=1 casts=2 shield=81 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=317 deaths=1
-  unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=1
+  unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=26 deaths=1
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_recycle_protocol
   won=True hpLeft=117 maxHp=117 hpLeftPercent=100 pulses=3
@@ -9870,9 +9870,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_recy
   card card_blight_detonation plays=1
   card card_bone_drone plays=1
   card card_plague_miasma plays=1
-  unit commander_ossuary deployments=1 damageDealt=342 kills=3 casts=1 shield=0 heal=5 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=30 deaths=0
-  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
-  unit bone_drone deployments=2 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=80 deaths=2
+  unit commander_ossuary deployments=1 damageDealt=322 kills=3 casts=1 shield=0 heal=5 blight=20 stasis=0 riftBleed=0 burn=0 damageTaken=30 deaths=0
+  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=1
+  unit bone_drone deployments=2 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=2
   unit blight_spitter deployments=1 damageDealt=65 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=111 deaths=1
   unit plague_harvester deployments=1 damageDealt=237 kills=1 casts=2 shield=87 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=304 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_rift_obelisk
@@ -9883,7 +9883,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_rift_
   card card_temporal_executioner plays=2
   card card_reapers_toll plays=1
   card card_bone_drone plays=1
-  unit commander_vexia deployments=1 damageDealt=307 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=16 burn=0 damageTaken=96 deaths=0
+  unit commander_vexia deployments=1 damageDealt=287 kills=3 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=16 burn=0 damageTaken=96 deaths=0
   unit chrono_lancer deployments=1 damageDealt=131 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=69 deaths=1
   unit rift_obelisk deployments=3 damageDealt=35 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=10 burn=0 damageTaken=24 deaths=0
   unit temporal_executioner deployments=1 damageDealt=120 kills=2 casts=1 shield=24 heal=6 blight=0 stasis=0 riftBleed=7 burn=0 damageTaken=46 deaths=0
@@ -9912,9 +9912,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ritu
   card card_bone_drone plays=3
   card card_plague_harvester plays=2
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=300 kills=1 casts=2 shield=0 heal=29 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=133 deaths=0
-  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
-  unit bone_drone deployments=4 damageDealt=89 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=173 deaths=4
+  unit commander_ossuary deployments=1 damageDealt=280 kills=1 casts=2 shield=0 heal=29 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=133 deaths=0
+  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=1
+  unit bone_drone deployments=4 damageDealt=89 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=163 deaths=4
   unit blight_spitter deployments=1 damageDealt=67 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=105 deaths=1
   unit plague_harvester deployments=1 damageDealt=203 kills=2 casts=1 shield=82 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=192 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=48 deaths=0
@@ -9927,9 +9927,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ritu
   card card_blight_detonation plays=1
   card card_plague_harvester plays=2
   card card_bone_drone plays=1
-  unit commander_ossuary deployments=1 damageDealt=343 kills=2 casts=2 shield=0 heal=27 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=139 deaths=0
-  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=70 deaths=1
-  unit bone_drone deployments=3 damageDealt=120 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=94 deaths=2
+  unit commander_ossuary deployments=1 damageDealt=313 kills=2 casts=2 shield=0 heal=27 blight=24 stasis=0 riftBleed=0 burn=0 damageTaken=139 deaths=0
+  unit soul_furnace deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=60 deaths=1
+  unit bone_drone deployments=3 damageDealt=120 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=2
   unit blight_spitter deployments=1 damageDealt=56 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=109 deaths=1
   unit plague_harvester deployments=2 damageDealt=127 kills=1 casts=1 shield=22 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 damageTaken=235 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_sanguine_harvest
@@ -10123,7 +10123,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_singu
   card card_singularity_collapse plays=2
   unit commander_vexia deployments=1 damageDealt=343 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=52 riftBleed=10 burn=0 damageTaken=0 deaths=0
   unit chrono_lancer deployments=2 damageDealt=177 kills=0 casts=4 shield=0 heal=0 blight=0 stasis=11 riftBleed=6 burn=0 damageTaken=0 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=118 kills=2 casts=2 shield=6 heal=10 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=53 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=98 kills=2 casts=2 shield=6 heal=8 blight=0 stasis=0 riftBleed=5 burn=0 damageTaken=53 deaths=0
 battle vaelis | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_siphon_surge
   won=True hpLeft=122 maxHp=123 hpLeftPercent=99.1869918699187 pulses=3
   unattributedStatusDamage=6
@@ -10206,10 +10206,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_soul
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=135 kills=0 casts=1 shield=0 heal=27 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=107 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=125 kills=0 casts=1 shield=0 heal=27 blight=27 stasis=0 riftBleed=0 burn=0 damageTaken=107 deaths=0
   unit soul_furnace deployments=3 damageDealt=44 kills=0 casts=0 shield=229 heal=0 blight=11 stasis=0 riftBleed=0 burn=0 damageTaken=190 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=78 deaths=1
-  unit bone_drone deployments=3 damageDealt=56 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=87 deaths=2
+  unit bone_drone deployments=3 damageDealt=56 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=77 deaths=2
   unit plague_harvester deployments=1 damageDealt=208 kills=2 casts=1 shield=60 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 damageTaken=197 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -10236,10 +10236,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_soul
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
   card card_nanite_wisp plays=1
-  unit commander_ossuary deployments=1 damageDealt=247 kills=0 casts=2 shield=0 heal=27 blight=35 stasis=0 riftBleed=0 burn=0 damageTaken=176 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=237 kills=0 casts=2 shield=0 heal=27 blight=35 stasis=0 riftBleed=0 burn=0 damageTaken=176 deaths=0
   unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=16 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit blight_spitter deployments=1 damageDealt=67 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 damageTaken=121 deaths=1
-  unit bone_drone deployments=2 damageDealt=39 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=2
+  unit bone_drone deployments=2 damageDealt=39 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=88 deaths=2
   unit plague_harvester deployments=1 damageDealt=135 kills=1 casts=1 shield=82 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=119 deaths=0
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit nanite_wisp deployments=1 damageDealt=21 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -10340,7 +10340,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_stasi
   card card_reapers_toll plays=1
   card card_time_fracture plays=1
   unit commander_vexia deployments=1 damageDealt=202 kills=2 casts=2 shield=0 heal=0 blight=0 stasis=14 riftBleed=12 burn=0 damageTaken=47 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=186 kills=2 casts=2 shield=0 heal=10 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=51 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=166 kills=2 casts=2 shield=0 heal=8 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=51 deaths=0
   unit chrono_lancer deployments=1 damageDealt=148 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=10 riftBleed=12 burn=0 damageTaken=83 deaths=1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
   unit chrono_warden deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -10357,7 +10357,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_stasi
   card card_rift_obelisk plays=1
   card card_chrono_warden plays=1
   unit commander_vexia deployments=1 damageDealt=207 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=13 riftBleed=16 burn=0 damageTaken=15 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=248 kills=5 casts=1 shield=42 heal=0 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=27 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=238 kills=5 casts=1 shield=42 heal=0 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=27 deaths=0
   unit chrono_lancer deployments=1 damageDealt=134 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=8 riftBleed=12 burn=0 damageTaken=92 deaths=1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -10501,7 +10501,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_tempo
   card card_rift_obelisk plays=1
   card card_reapers_toll plays=1
   card card_bone_drone plays=1
-  unit commander_vexia deployments=1 damageDealt=253 kills=4 casts=2 shield=0 heal=0 blight=0 stasis=5 riftBleed=14 burn=0 damageTaken=25 deaths=0
+  unit commander_vexia deployments=1 damageDealt=243 kills=4 casts=2 shield=0 heal=0 blight=0 stasis=5 riftBleed=14 burn=0 damageTaken=25 deaths=0
   unit chrono_lancer deployments=1 damageDealt=155 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=68 deaths=1
   unit temporal_executioner deployments=2 damageDealt=170 kills=1 casts=1 shield=48 heal=7 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=84 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -10514,9 +10514,9 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_tempo
   card card_chrono_reaper_edge plays=1
   card card_temporal_battery plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=146 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=2 riftBleed=10 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=136 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=2 riftBleed=10 burn=0 damageTaken=0 deaths=0
   unit chrono_lancer deployments=1 damageDealt=162 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=27 deaths=0
-  unit temporal_executioner deployments=1 damageDealt=363 kills=4 casts=1 shield=83 heal=28 blight=0 stasis=1 riftBleed=10 burn=0 damageTaken=76 deaths=0
+  unit temporal_executioner deployments=1 damageDealt=343 kills=4 casts=1 shield=83 heal=26 blight=0 stasis=1 riftBleed=10 burn=0 damageTaken=76 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_temporal_shift
   won=True hpLeft=57 maxHp=113 hpLeftPercent=50.442477876106196 pulses=2
   unattributedStatusDamage=76
@@ -10564,7 +10564,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_time_
   card card_chrono_warden plays=1
   card card_bone_drone plays=1
   card card_reapers_toll plays=1
-  unit commander_vexia deployments=1 damageDealt=161 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=24 riftBleed=10 burn=0 damageTaken=53 deaths=0
+  unit commander_vexia deployments=1 damageDealt=141 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=24 riftBleed=10 burn=0 damageTaken=53 deaths=0
   unit chrono_lancer deployments=2 damageDealt=344 kills=1 casts=6 shield=0 heal=0 blight=0 stasis=21 riftBleed=18 burn=0 damageTaken=43 deaths=0
   unit temporal_executioner deployments=1 damageDealt=86 kills=1 casts=1 shield=0 heal=7 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=34 deaths=0
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 damageTaken=0 deaths=0
@@ -10581,7 +10581,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_time_
   card card_reapers_toll plays=1
   unit commander_vexia deployments=1 damageDealt=145 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=32 riftBleed=14 burn=0 damageTaken=16 deaths=0
   unit chrono_lancer deployments=2 damageDealt=308 kills=2 casts=6 shield=0 heal=0 blight=0 stasis=18 riftBleed=16 burn=0 damageTaken=39 deaths=0
-  unit temporal_executioner deployments=2 damageDealt=144 kills=1 casts=1 shield=0 heal=9 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=70 deaths=1
+  unit temporal_executioner deployments=2 damageDealt=134 kills=1 casts=1 shield=0 heal=8 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=70 deaths=1
 battle selene | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_twilight_ascension
   won=True hpLeft=88 maxHp=111 hpLeftPercent=79.27927927927928 pulses=2
   unattributedStatusDamage=48
@@ -10667,7 +10667,7 @@ battle vaelis | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_vex9
   card card_phase_step plays=1
   card card_railgunner plays=1
   unit commander_vaelis deployments=1 damageDealt=146 kills=1 casts=2 shield=206 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=77 deaths=0
-  unit vex9_rift_phantom deployments=1 damageDealt=270 kills=2 casts=3 shield=26 heal=28 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=118 deaths=0
+  unit vex9_rift_phantom deployments=1 damageDealt=260 kills=2 casts=3 shield=26 heal=27 blight=0 stasis=0 riftBleed=9 burn=0 damageTaken=118 deaths=0
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=13 deaths=0
   unit flux_battery deployments=2 damageDealt=47 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=183 deaths=2
   unit hardlight_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=33 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
@@ -10703,10 +10703,10 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_viru
   card card_bone_drone plays=2
   card card_dark_pact plays=1
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=269 kills=0 casts=1 shield=0 heal=29 blight=28 stasis=0 riftBleed=0 burn=0 damageTaken=116 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=259 kills=0 casts=1 shield=0 heal=29 blight=28 stasis=0 riftBleed=0 burn=0 damageTaken=116 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 damageTaken=74 deaths=1
   unit blight_spitter deployments=1 damageDealt=27 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=98 deaths=1
-  unit bone_drone deployments=3 damageDealt=178 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=118 deaths=2
+  unit bone_drone deployments=3 damageDealt=178 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=108 deaths=2
   unit plague_harvester deployments=2 damageDealt=96 kills=3 casts=1 shield=22 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 damageTaken=256 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_void_leech
   won=True hpLeft=98 maxHp=117 hpLeftPercent=83.76068376068376 pulses=3
@@ -10860,7 +10860,7 @@ battle FloodedWithBanners | vexia | enc_act3_boss_apex_leviathan | depth 0 | Tac
   card card_forge_world_anvil plays=2
   card card_forge_anvil_foundry_banner plays=1
   card card_kinetic_repulsor_pylon plays=2
-  unit commander_vexia deployments=1 damageDealt=1166 kills=4 casts=10 shield=829 heal=0 blight=0 stasis=25 riftBleed=60 burn=0 damageTaken=459 deaths=0
+  unit commander_vexia deployments=1 damageDealt=1156 kills=4 casts=10 shield=829 heal=0 blight=0 stasis=25 riftBleed=60 burn=0 damageTaken=459 deaths=0
   unit aegis_overdrive_spire deployments=2 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=253 deaths=1
   unit aether_extractor deployments=2 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=155 deaths=1
   unit mana_relay deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=152 deaths=1
@@ -11006,7 +11006,7 @@ battle FloodedWithUnitsAndBanners | selene | enc_act3_boss_apex_leviathan | dept
   unit temporal_executioner deployments=1 damageDealt=61 kills=1 casts=1 shield=0 heal=1 blight=0 stasis=0 riftBleed=3 burn=0 damageTaken=73 deaths=1
   unit chrono_vanguard deployments=1 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=173 deaths=1
   unit flux_siphon deployments=1 damageDealt=184 kills=0 casts=4 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=53 deaths=0
-  unit neutral_void_ronin deployments=1 damageDealt=248 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
+  unit neutral_void_ronin deployments=1 damageDealt=238 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit forge_anvil_foundry_banner deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit chrono_paradox_blade deployments=1 damageDealt=127 kills=0 casts=2 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=0 deaths=0
   unit aegis_siege_mortar deployments=1 damageDealt=77 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=3 damageTaken=0 deaths=0
@@ -11063,7 +11063,7 @@ battle BetweenWaves | vexia | enc_02_ambush | depth 0 | TacticalClash | seed 2
   card card_bone_drone plays=1
   card card_vex9_rift_phantom plays=1
   card card_aegis_bastion_patch plays=1
-  unit commander_vexia deployments=1 damageDealt=94 kills=1 casts=1 shield=24 heal=0 blight=0 stasis=18 riftBleed=8 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=84 kills=1 casts=1 shield=24 heal=0 blight=0 stasis=18 riftBleed=8 burn=0 damageTaken=0 deaths=0
   unit chronos4_temporal_archon deployments=1 damageDealt=45 kills=1 casts=2 shield=0 heal=0 blight=0 stasis=12 riftBleed=4 burn=0 damageTaken=8 deaths=0
   unit temporal_executioner deployments=1 damageDealt=145 kills=2 casts=2 shield=0 heal=9 blight=0 stasis=0 riftBleed=6 burn=0 damageTaken=24 deaths=0
   unit chrono_lancer deployments=1 damageDealt=105 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 damageTaken=11 deaths=0
@@ -11165,7 +11165,7 @@ battle DarkPact | vexia | enc_02_ambush | depth 0 | TacticalClash | seed 1
   card card_bone_drone plays=1
   card card_chrono_lancer plays=2
   card card_temporal_battery plays=1
-  unit commander_vexia deployments=1 damageDealt=158 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=10 burn=0 damageTaken=18 deaths=0
+  unit commander_vexia deployments=1 damageDealt=148 kills=3 casts=1 shield=0 heal=0 blight=0 stasis=7 riftBleed=10 burn=0 damageTaken=18 deaths=0
   unit chrono_warden deployments=1 damageDealt=69 kills=0 casts=1 shield=22 heal=0 blight=0 stasis=6 riftBleed=12 burn=0 damageTaken=6 deaths=0
   unit temporal_executioner deployments=1 damageDealt=172 kills=3 casts=2 shield=24 heal=13 blight=0 stasis=0 riftBleed=10 burn=0 damageTaken=35 deaths=0
   unit bone_drone deployments=1 damageDealt=8 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=12 deaths=0
@@ -11213,7 +11213,7 @@ battle FluxWeaponsOnSwarms | vexia | enc_02_ambush | depth 0 | TacticalClash | s
   card card_eclipse_arm_solstice_edge plays=2
   card card_arm_corona_rod plays=2
   card card_eclipse_star_moth plays=1
-  unit commander_vexia deployments=1 damageDealt=196 kills=2 casts=1 shield=0 heal=9 blight=0 stasis=6 riftBleed=10 burn=4 damageTaken=9 deaths=0
+  unit commander_vexia deployments=1 damageDealt=186 kills=2 casts=1 shield=0 heal=9 blight=0 stasis=6 riftBleed=10 burn=4 damageTaken=9 deaths=0
   unit bone_drone deployments=2 damageDealt=59 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=46 deaths=1
   unit forge_ember_drone deployments=1 damageDealt=82 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=24 deaths=0
   unit kinetic_thruster_drone deployments=1 damageDealt=74 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=20 deaths=0
@@ -11227,7 +11227,7 @@ battle FluxWeaponsOnSwarms | vexia | enc_02_ambush | depth 0 | TacticalClash | s
   card card_kinetic_thruster_drone plays=1
   card card_eclipse_arm_solstice_edge plays=2
   card card_arm_corona_rod plays=2
-  unit commander_vexia deployments=1 damageDealt=133 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=8 burn=0 damageTaken=0 deaths=0
+  unit commander_vexia deployments=1 damageDealt=123 kills=2 casts=1 shield=0 heal=0 blight=0 stasis=6 riftBleed=8 burn=0 damageTaken=0 deaths=0
   unit bone_drone deployments=1 damageDealt=108 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=36 deaths=0
   unit forge_ember_drone deployments=1 damageDealt=66 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=16 deaths=0
   unit eclipse_star_moth deployments=1 damageDealt=106 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 damageTaken=0 deaths=0
