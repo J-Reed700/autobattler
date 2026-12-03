@@ -37,7 +37,7 @@ internal sealed class BoardEffects
         // A refresh with a reset drops every effect still alive, rings included, as starting a battle does.
         _stage.Show(showcase.Snapshot, [.. combat.MoreHitsThanTheBoardKeeps(HitsPastTheCaps), .. units.AbilityCasts()]);
         yield return GoldenCue.Checkpoint($"{HitsPastTheCaps} hits and the ability casts at once, more than the board keeps effects for");
-        _stage.Refresh(resetActors: true);
+        _stage.RefreshAfresh();
         yield return GoldenCue.Checkpoint("rebound to the battle with a reset while effects lived");
     }
 

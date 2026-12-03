@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Armory;
@@ -19,10 +20,8 @@ internal static class ArmoryReplicateTile
         ArmoryCardFaceModel face = card.Face;
         Color typeColor = AstralPalette.ForCardType(face.Type);
 
-        PanelContainer tile = ArmoryCardShell.CreateCardShell(
-            typeColor,
-            new Vector2(0f, 196f),
-            expandHorizontal: true,
+        PanelContainer tile = CardShell.Create(
+            new CardShellModel(typeColor, new Vector2(0f, 196f), CardShellWidth.Fill, CardShellPadding.Snug, CardShellState.Open),
             out VBoxContainer content);
 
         AddTopRow(content, face, typeColor);
@@ -70,7 +69,7 @@ internal static class ArmoryReplicateTile
         topRow.AddThemeConstantOverride("separation", 6);
         content.AddChild(topRow);
 
-        topRow.AddChild(ArmoryEnergyCost.CreateEnergyCostSquare(face.Cost));
+        topRow.AddChild(CostSquare.Create(face.Cost, CostTone.Printed));
 
         var spacer = new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);

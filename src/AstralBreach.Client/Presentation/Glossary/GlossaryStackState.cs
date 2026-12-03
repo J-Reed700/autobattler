@@ -23,12 +23,10 @@ public sealed class GlossaryStackState
     /// If already present, pops down to that frame (cycle guard).
     /// If already at <see cref="MaxDepth"/>, replaces the top frame.
     /// </summary>
+    /// <exception cref="ArgumentException">The id is blank.</exception>
     public void Push(string keywordId, long nowMs)
     {
-        if (string.IsNullOrWhiteSpace(keywordId))
-        {
-            return;
-        }
+        ArgumentException.ThrowIfNullOrWhiteSpace(keywordId);
 
         string normalized = keywordId.Trim().ToLowerInvariant();
 

@@ -1,15 +1,17 @@
 using AstralBreach.Client.Presentation;
 using Godot;
 
-namespace AstralBreach.Client.Scenes.UI.Deck;
+namespace AstralBreach.Client.Scenes.UI.Parts;
 
 /// <summary>
-/// A relic's card on the relics tab: its emblem, rarity and faction, its name and its description. The run-end
-/// screen's relic card differs from it; the two are kept apart.
+/// A relic's card: its emblem, rarity and faction, its name and its description, in a strip of its rarity's color.
 /// </summary>
-internal static class DeckRelicCard
+internal static class RelicCard
 {
-    /// <summary>Builds <paramref name="relic"/>'s card.</summary>
+    /// <summary>How tall a relic's card stands, on every screen that shows one.</summary>
+    public const float Height = 116f;
+
+    /// <summary>Builds <paramref name="relic"/>'s card, which fills the width it is given.</summary>
     public static PanelContainer Build(ArtLibrary art, RelicCardModel relic)
     {
         ArgumentNullException.ThrowIfNull(relic);
@@ -18,7 +20,7 @@ internal static class DeckRelicCard
         var panel = new PanelContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            CustomMinimumSize = new Vector2(0f, 116f),
+            CustomMinimumSize = new Vector2(0f, Height),
             MouseFilter = Control.MouseFilterEnum.Pass,
             TooltipText = relic.Tooltip
         };

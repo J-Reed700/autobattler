@@ -24,7 +24,7 @@ public sealed class CardDossierMapperTests
         Color orderColor = AstralPalette.ForCardType(CardType.Order);
 
         Assert.Equal(
-            new CardDossierHeaderModel(orderColor, "1", null, "ORDER", orderColor.Lerp(AstralPalette.TextSecondary, 0.25f), "Test Card", null),
+            new CardDossierHeaderModel(orderColor, new EnergyCostSnapshot(1, false, 0), null, "ORDER", orderColor.Lerp(AstralPalette.TextSecondary, 0.25f), "Test Card", null),
             Map(Order).Header);
     }
 

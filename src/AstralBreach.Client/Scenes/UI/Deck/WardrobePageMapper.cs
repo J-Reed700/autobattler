@@ -2,6 +2,7 @@ using System.Globalization;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -39,15 +40,6 @@ internal static class WardrobePageMapper
         int unlocked = shelf.Count(cosmetic => owned.IsUnlocked(cosmetic.Id));
         return new WardrobeShelfModel(
             string.Create(CultureInfo.InvariantCulture, $"{BadgeText.For(slot)} SLOT ({unlocked}/{shelf.Count} UNLOCKED)"),
-            [.. shelf.Select(cosmetic => Trophy(cosmetic, WardrobeShelf.Wear(cosmetic, owned, wornId)))]);
+            [.. shelf.Select(cosmetic => CosmeticCardMapper.For(cosmetic, WardrobeShelf.Wear(cosmetic, owned, wornId)))]);
     }
-
-    private static WardrobeTrophyModel Trophy(HeroCosmeticDefinition cosmetic, WardrobeWear wear) => new(
-        cosmetic.Slot,
-        WardrobeShelf.Request(cosmetic, wear),
-        cosmetic.Look.PrimaryColorHex,
-        cosmetic.Rarity,
-        $"{cosmetic.Name}  [{BadgeText.For(cosmetic.Rarity)}]",
-        wear == WardrobeWear.Locked ? $"LOCKED — {cosmetic.SourceHint}" : cosmetic.Description,
-        wear);
 }

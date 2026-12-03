@@ -81,7 +81,7 @@ internal sealed class TopBar
     public void ShowRun(RunSnapshot run) => Telemetry.ShowRun(RunReadings.For(run));
 
     /// <summary>Tints the bar toward the commander's faction, <paramref name="factionTag"/>.</summary>
-    public void ApplyTheme(string? factionTag)
+    public void ApplyTheme(string factionTag)
     {
         Color faction = AstralPalette.ForFaction(factionTag);
         _accentStrip.Color = faction;

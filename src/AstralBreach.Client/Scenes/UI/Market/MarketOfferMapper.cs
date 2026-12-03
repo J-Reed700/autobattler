@@ -31,7 +31,7 @@ internal sealed class MarketOfferMapper
             card.Rarity,
             offer.IsExotic,
             new MarketCardBadgesModel(
-                VoidMarketText.OfferCost(offer.Cost),
+                offer.Cost,
                 offer.Cost.IsBelowPrintedCost(card),
                 offer.IsExotic ? Faction(card) : null,
                 BadgeText.ForCardRarity(card.Rarity),

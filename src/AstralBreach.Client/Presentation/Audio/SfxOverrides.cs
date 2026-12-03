@@ -6,6 +6,7 @@ namespace AstralBreach.Client.Presentation.Audio;
 public static class SfxOverrides
 {
     /// <summary>The recorded stream for <paramref name="overrideName"/>, or null when the project ships none.</summary>
+    /// <exception cref="InvalidOperationException">The project ships a file for it that does not load as audio.</exception>
     public static AudioStream? TryLoad(string overrideName)
     {
         foreach (string path in SfxOverridePaths.CandidatesFor(overrideName))
@@ -15,11 +16,8 @@ public static class SfxOverrides
                 continue;
             }
 
-            AudioStream? stream = ResourceLoader.Load<AudioStream>(path);
-            if (stream is not null)
-            {
-                return stream;
-            }
+            return ResourceLoader.Load<AudioStream>(path)
+                ?? throw new InvalidOperationException($"The sound override '{path}' exists but does not load as audio.");
         }
 
         return null;

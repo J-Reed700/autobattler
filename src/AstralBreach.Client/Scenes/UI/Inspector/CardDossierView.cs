@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.CardFace;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -47,7 +48,7 @@ internal static class CardDossierView
         HBoxContainer titleRow = DossierTitle.Row(6);
         content.AddChild(titleRow);
 
-        AddCostSquare(titleRow, header.Cost);
+        titleRow.AddChild(CostSquare.Create(header.Cost, CostTone.Printed));
         if (header.StarCost is CardStarCost starCost)
         {
             AddStarCost(titleRow, starCost);
@@ -57,25 +58,6 @@ internal static class CardDossierView
         titleRow.AddChild(titleCol);
         titleCol.AddChild(DossierLabels.Eyebrow(header.Eyebrow, header.EyebrowInk));
         titleCol.AddChild(DossierLabels.Name(header.Name));
-    }
-
-    private static void AddCostSquare(HBoxContainer titleRow, string cost)
-    {
-        PanelContainer costPanel = Badge(new Vector2(26, 26));
-        StyleBoxFlat costStyle = AstralUiKit.MakeTacticalPanel(
-            AstralPalette.AccentBrass,
-            AstralPalette.AccentBrass,
-            cornerRadius: 2,
-            borderWidth: 0,
-            shadowSize: 0);
-        costStyle.ContentMarginLeft = 4.0f;
-        costStyle.ContentMarginRight = 4.0f;
-        costStyle.ContentMarginTop = 0.0f;
-        costStyle.ContentMarginBottom = 0.0f;
-        costPanel.AddThemeStyleboxOverride("panel", costStyle);
-        titleRow.AddChild(costPanel);
-
-        costPanel.AddChild(Centered(DossierLabels.Mono(cost, 13, AstralPalette.TextOnBrass, bold: true, letterSpacing: 0)));
     }
 
     private static void AddStarCost(HBoxContainer titleRow, CardStarCost starCost)

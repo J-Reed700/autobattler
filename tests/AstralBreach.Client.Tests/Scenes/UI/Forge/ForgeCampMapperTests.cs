@@ -44,7 +44,7 @@ public sealed class ForgeCampMapperTests
 
         ForgeUpgradeTileModel tile = Assert.Single(_decks.Forge([relay]).UpgradeTiles);
 
-        Assert.Equal("1 → 0 ⚡", tile.CostPreview);
+        Assert.Equal((new EnergyCostSnapshot(1, false, 0), new EnergyCostSnapshot(0, false, 0)), (tile.CostNow, tile.CostAfter));
         Assert.Equal("Mana Relay +1", tile.UpgradedName);
         Assert.Equal(CardRarity.Common, tile.Rarity);
         Assert.Equal("COMMON", tile.RarityBadge);

@@ -48,7 +48,7 @@ internal static class DossierGlossaryIds
         StatusType.Stasis => "stasis",
         StatusType.Overload => "overload",
         StatusType.Blight => "blight",
-        _ => "stasis"
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "The status has no glossary entry.")
     };
 
     /// <summary>The entry on <paramref name="archetype"/>; a Swarm unit's opens the Swarm trait's.</summary>
@@ -60,6 +60,6 @@ internal static class DossierGlossaryIds
         MovementArchetype.PhaseStalker => "phase_stalker",
         MovementArchetype.Anchor => "anchor",
         MovementArchetype.Swarm => "trait_swarm",
-        _ => "vanguard"
+        _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "The archetype has no glossary entry.")
     };
 }

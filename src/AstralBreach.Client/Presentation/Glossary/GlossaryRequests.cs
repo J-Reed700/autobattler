@@ -28,4 +28,23 @@ public static class GlossaryRequests
 
         throw new InvalidOperationException($"No ancestor of {source.GetPath()} answers glossary requests, so '{keywordId}' cannot be opened.");
     }
+
+    /// <summary>
+    /// Makes a left press on <paramref name="source"/> run <paramref name="onPress"/>, then open the entry
+    /// <paramref name="glossaryId"/> names as <see cref="Open"/> does, and keep the press from reaching what lies beneath.
+    /// </summary>
+    public static void OpenOnClick(Control source, string glossaryId, Action onPress)
+    {
+        ArgumentNullException.ThrowIfNull(source);
+        ArgumentNullException.ThrowIfNull(onPress);
+        source.GuiInput += @event =>
+        {
+            if (@event is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left })
+            {
+                onPress();
+                Open(source, glossaryId);
+                source.AcceptEvent();
+            }
+        };
+    }
 }

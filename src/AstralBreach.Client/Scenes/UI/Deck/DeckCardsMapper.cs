@@ -54,7 +54,7 @@ internal static class DeckCardsMapper
         CardRarity rarity = card.Definition.Rarity;
         int upgradeLevel = card.Loadout.UpgradeLevel;
         return new DeckCardBadges(
-            $"{CardCostText.For(card.Cost)} EN",
+            CardCostText.For(card.Cost),
             BadgeText.For(card.Definition.Play.CardType),
             BadgeText.ForCardRarity(rarity),
             upgradeLevel > 0 ? string.Create(CultureInfo.InvariantCulture, $"+{upgradeLevel}") : null);
@@ -91,7 +91,7 @@ internal static class DeckCardsMapper
         }
 
         string? description = string.IsNullOrEmpty(enchantment.Description) ? null : enchantment.Description;
-        return new DeckEnchantmentModel(enchantment.Name.ToUpperInvariant(), description);
+        return new DeckEnchantmentModel(EnchantmentBadgeText.For(enchantment.Name), description);
     }
 
     private static CardGearModel Gear(RunCardSnapshot card, StashPick? armed, int slots, IContentCatalog catalog)

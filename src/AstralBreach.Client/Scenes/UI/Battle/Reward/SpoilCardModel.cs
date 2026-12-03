@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -29,7 +30,7 @@ internal sealed record SpoilCardModel(
         MajorSpoilsOffer offer) =>
         new(
             "ELITE RELIC",
-            definition.Rarity.ToString().ToUpperInvariant(),
+            BadgeText.For(definition.Rarity),
             definition.Name,
             definition.Description,
             ClaimText(StateOf(relic), offer, "CHOOSE RELIC", "CLAIM RELIC"),
@@ -42,7 +43,7 @@ internal sealed record SpoilCardModel(
         MajorSpoilsOffer offer) =>
         new(
             "CYBERNETIC GEAR",
-            definition.Rarity.ToString().ToUpperInvariant(),
+            BadgeText.For(definition.Rarity),
             definition.Name,
             definition.Description,
             ClaimText(StateOf(item), offer, "CHOOSE GEAR", "CLAIM GEAR"),

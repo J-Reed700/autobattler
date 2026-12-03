@@ -114,6 +114,6 @@ internal sealed class CardTargeting
 
         _toast(feedback.Toast);
         _state.Selection.DeselectCard();
-        _refresh.Refresh(resetActors: false);
+        _refresh.Refresh();
     }
 }

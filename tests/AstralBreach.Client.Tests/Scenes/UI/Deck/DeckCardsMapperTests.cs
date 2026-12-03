@@ -42,7 +42,7 @@ public sealed class DeckCardsMapperTests
         DeckCardTileModel tile = Single(_samples.Catalog.DeckCard(3, _samples.RareOrder));
 
         Assert.Equal(new DeckCardLook(CardType.Order, CardRarity.Rare, IsHero: false), tile.Look);
-        Assert.Equal(new DeckCardBadges("1 EN", "ORDER", "RARE", Upgrade: null), tile.Badges);
+        Assert.Equal(new DeckCardBadges("1", "ORDER", "RARE", Upgrade: null), tile.Badges);
         Assert.Equal(
             new DeckCardArtModel(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description), Unit: null),
             tile.Art);
@@ -104,13 +104,13 @@ public sealed class DeckCardsMapperTests
     }
 
     [Fact]
-    public void AnEnchantedCardNamesItsEnchantmentInCapitalsWithWhatItDoes()
+    public void AnEnchantedCardNamesItsEnchantmentAsEveryScreenMarksItWithWhatItDoes()
     {
         RunCardSnapshot printed = _samples.Catalog.DeckCard(2, _samples.Banner);
 
         DeckCardTileModel tile = Single(printed with { Loadout = printed.Loadout with { Enchantment = _samples.Bastion } });
 
-        Assert.Equal(new DeckEnchantmentModel(_samples.Bastion.Name.ToUpperInvariant(), _samples.Bastion.Description), tile.Enchantment);
+        Assert.Equal(new DeckEnchantmentModel(EnchantmentBadgeText.For(_samples.Bastion.Name), _samples.Bastion.Description), tile.Enchantment);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
 
@@ -66,7 +67,7 @@ public sealed class HeroWardrobeMapperTests
                 "Twin-Phase Crescent Horns · RARE",
                 "Void-Glass Tri-Spire · RARE",
             ],
-            crowns.Cosmetics.Select(cosmetic => cosmetic.Name));
+            crowns.Cosmetics.Select(cosmetic => cosmetic.Title));
         Assert.Equal(
             [
                 WardrobeWear.Owned,
@@ -82,17 +83,17 @@ public sealed class HeroWardrobeMapperTests
     [Fact]
     public void AWornCosmeticReadsItsNameItsRarityAndWhatItIs()
     {
-        WardrobeCosmeticModel laurel = Find(HeroWardrobeMapper.Map(_catalog, Owned(), Kaelen), LaurelName);
+        CosmeticCardModel laurel = Find(HeroWardrobeMapper.Map(_catalog, Owned(), Kaelen), LaurelName);
 
         Assert.Equal(
-            new WardrobeCosmeticModel(
+            new CosmeticCardModel(
                 CosmeticSlot.Crown,
                 Request: null,
-                WardrobeWear.Worn,
+                "#E3B857",
+                CosmeticRarity.Uncommon,
                 LaurelName,
                 "Hardlight command chevrons braided into an arched officer's wreath. Pure brass parade swagger.",
-                "#E3B857",
-                CosmeticRarity.Uncommon),
+                WardrobeWear.Worn),
             laurel);
     }
 
@@ -108,16 +109,16 @@ public sealed class HeroWardrobeMapperTests
     [Fact]
     public void ALockedCosmeticSaysWhereItDrops()
     {
-        WardrobeCosmeticModel crown = Find(HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, Kaelen), "Singularity Crown · MYTHIC");
+        CosmeticCardModel crown = Find(HeroWardrobeMapper.Map(_catalog, HeroCosmeticsSnapshot.Empty, Kaelen), "Singularity Crown · MYTHIC");
 
         Assert.Equal(WardrobeWear.Locked, crown.Wear);
-        Assert.Equal("LOCKED — Act Boss Trophy Drop", crown.Text);
+        Assert.Equal("LOCKED — Act Boss Trophy Drop", crown.Description);
     }
 
     [Fact]
     public void WhatAnotherCommanderWearsIsOnlyOwnedForThisOne()
     {
-        WardrobeCosmeticModel laurel = Find(HeroWardrobeMapper.Map(_catalog, Owned(), new CommanderDefId("selene")), LaurelName);
+        CosmeticCardModel laurel = Find(HeroWardrobeMapper.Map(_catalog, Owned(), new CommanderDefId("selene")), LaurelName);
 
         Assert.Equal((Laurel, WardrobeWear.Owned), (laurel.Request, laurel.Wear));
     }
@@ -130,6 +131,6 @@ public sealed class HeroWardrobeMapperTests
             [Kaelen] = new Dictionary<CosmeticSlot, CosmeticDefId> { [CosmeticSlot.Crown] = Laurel },
         });
 
-    private static WardrobeCosmeticModel Find(HeroWardrobeModel wardrobe, string name) =>
-        wardrobe.Slots.SelectMany(slot => slot.Cosmetics).Single(candidate => candidate.Name == name);
+    private static CosmeticCardModel Find(HeroWardrobeModel wardrobe, string name) =>
+        wardrobe.Slots.SelectMany(slot => slot.Cosmetics).Single(candidate => candidate.Title == name);
 }

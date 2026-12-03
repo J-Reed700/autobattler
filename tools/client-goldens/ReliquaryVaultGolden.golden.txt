@@ -503,7 +503,7 @@ resource StyleBoxFlat#14659d767d2d787f
   shadow_offset = (0.0000, 3.0000)
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
-resource ShaderMaterial#b4a9b8d2414a521a
+resource ShaderMaterial#7b7ef9a8d5332366
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -512,7 +512,7 @@ resource ShaderMaterial#b4a9b8d2414a521a
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -627,7 +627,7 @@ resource ImageTexture#6996f4413a5d9692
 resource ImageTexture#572c376413f5112a
   image = Image#6ae50f35a0a7c48c
   metadata/pixelforge_strip = ImageTexture#6996f4413a5d9692
-resource ShaderMaterial#da1668be94c30a9e
+resource ShaderMaterial#cc655a50be11e171
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -636,7 +636,7 @@ resource ShaderMaterial#da1668be94c30a9e
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -1070,7 +1070,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1258,7 +1258,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1436,7 +1436,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#da1668be94c30a9e
+  material = ShaderMaterial#cc655a50be11e171
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1558,7 +1558,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #02fa3513bcc74e10 over 93 blocks
+-- checkpoint 3 at frame 4: #d64fad6baa241a89 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1603,7 +1603,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #75d29e483b49da13 over 93 blocks
+-- checkpoint 5 at frame 6: #9ed18daa416a905a over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1648,7 +1648,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #5a464ebaa04ab74b over 93 blocks
+-- checkpoint 7 at frame 8: #2523fa05201acc97 over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1750,7 +1750,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #43a5e0d055ba6c01 over 93 blocks
+-- checkpoint 10 at frame 11: #4d5be24e964dcbf7 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1852,7 +1852,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #38113d460630a8be over 93 blocks
+-- checkpoint 13 at frame 14: #e979314f7844c0ca over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -2326,7 +2326,7 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #27712190a551e62b over 91 blocks
+-- checkpoint 19 at frame 20: #66be96005154cfe7 over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2497,7 +2497,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -3077,7 +3077,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4

@@ -36,11 +36,11 @@ internal static class CardDossierMapper
     {
         string typeTag = armamentSlot is { } slot
             ? CardDossierText.ArmamentEyebrow(BadgeText.For(slot))
-            : CardFaceText.TypeTag(card.Profile.CardType);
+            : BadgeText.For(card.Profile.CardType);
         int starCost = card.Cost.StarCost;
         return new CardDossierHeaderModel(
             typeColor,
-            CardCostText.For(card.Cost.Energy),
+            card.Cost.Energy,
             starCost > 0
                 ? new CardStarCost(CardFaceText.StarCost(starCost), AstralPalette.ForgeMoltenGold, CardFacePalette.StarCostFill)
                 : null,

@@ -1,4 +1,3 @@
-using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 
 namespace AstralBreach.Client.Tests.Presentation;
@@ -10,13 +9,6 @@ public sealed class VoidMarketTextTests
     {
         Assert.Equal("RESTOCK — 25 ◈", VoidMarketText.Restock(25));
         Assert.Equal("RESTOCK — N/A", VoidMarketText.RestockUnavailable);
-    }
-
-    [Fact]
-    public void AnOffersCostIsItsEnergy()
-    {
-        Assert.Equal("2 ⚡", VoidMarketText.OfferCost(new EnergyCostSnapshot(2, IsXCost: false, XBonus: 0)));
-        Assert.Equal("X+1 ⚡", VoidMarketText.OfferCost(new EnergyCostSnapshot(0, IsXCost: true, XBonus: 1)));
     }
 
     [Fact]

@@ -38,15 +38,15 @@ internal sealed class BoardThemes
 
     private IEnumerable<GoldenCue> Polarities()
     {
-        _stage.Board.SetPolarityTheme(BattlePolarity.Solar, active: true, instant: true);
+        _stage.Board.SnapPolarityTheme(BattlePolarity.Solar, active: true);
         yield return GoldenCue.Checkpoint("Solar polarity lighting, set at once");
-        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: true, instant: false);
+        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: true);
         foreach (GoldenCue cue in BoardWatch.Frames("Umbral polarity lighting, eased to", SettleFrames))
         {
             yield return cue;
         }
 
-        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: false, instant: true);
+        _stage.Board.SnapPolarityTheme(BattlePolarity.Umbral, active: false);
         yield return GoldenCue.Checkpoint("polarity lighting off, set at once");
     }
 

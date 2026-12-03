@@ -107,7 +107,7 @@ resource StyleBoxFlat#61002ab28e1e30f8
   shadow_offset = (0.0000, 3.0000)
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
-resource ShaderMaterial#f4ebb335a0e2f387
+resource ShaderMaterial#a67cf6a425a99f99
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -116,7 +116,7 @@ resource ShaderMaterial#f4ebb335a0e2f387
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -333,7 +333,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   size = (192.0000, 192.0000)
   minimum_size = (36.0000, 36.0000)
   texture_filter = 1
-  material = ShaderMaterial#f4ebb335a0e2f387
+  material = ShaderMaterial#a67cf6a425a99f99
   custom_minimum_size = (36.0000, 36.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -690,7 +690,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   size = (36.0000, 36.0000)
   minimum_size = (36.0000, 36.0000)
   texture_filter = 1
-  material = ShaderMaterial#f4ebb335a0e2f387
+  material = ShaderMaterial#a67cf6a425a99f99
   custom_minimum_size = (36.0000, 36.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1067,7 +1067,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CHOOSE"
--- checkpoint 3 at frame 4: #5d18241f0f04029d over 60 blocks
+-- checkpoint 3 at frame 4: #fc64ed9dff454f0f over 60 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1112,7 +1112,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #84a274c7e96a0949 over 60 blocks
+-- checkpoint 5 at frame 6: #462d040c3b7e8e2b over 60 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the shrine leaves alone
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1326,7 +1326,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
 event unhandled input: WheelDown press at (720.0000, 533.5000)
--- checkpoint 10 at frame 11: #804055b0945aca68 over 60 blocks
+-- checkpoint 10 at frame 11: #88a38d491bfb86f6 over 60 blocks
 event unhandled input: WheelDown release at (720.0000, 533.5000)
 == checkpoint 11 at frame 12: a wheel notch over the first choice's card: lit again, the second dark, nothing chosen
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1438,7 +1438,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 13 at frame 14: #1848866c42f9e8ee over 60 blocks
+-- checkpoint 13 at frame 14: #593cd942c4533462 over 60 blocks
 event ChoiceSelected(1)
 == checkpoint 14 at frame 15: CHOOSE on the second choice: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -1541,7 +1541,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   expand_mode = 1
   stretch_mode = 6
 event ChoiceSelected(0)
--- checkpoint 16 at frame 17: #4eb4219f089f6a17 over 60 blocks
+-- checkpoint 16 at frame 17: #fba720b941649fa8 over 60 blocks
 event unhandled input: Left release at (720.0000, 533.5000)
 == checkpoint 17 at frame 18: a click on the first choice's card: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -2147,7 +2147,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~
 event ChoiceSelected(2)
--- checkpoint 22 at frame 23: #670f3e5297d3f4c1 over 68 blocks
+-- checkpoint 22 at frame 23: #34e2c20e8f372f7e over 68 blocks
 == checkpoint 23 at frame 24: a click on its third choice's card, which the run refuses, its own event having two: GameApp ignores it, the screen stays
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -2425,7 +2425,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 26 at frame 27: #613c581197aefe6e over 68 blocks
+-- checkpoint 26 at frame 27: #1c9f309988e8c1b9 over 68 blocks
 == checkpoint 27 at frame 28: a click on its card, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -2469,7 +2469,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#ab0b67f5d9d1df4b
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 28 at frame 29: #5c217b8c1d49b487 over 68 blocks
+-- checkpoint 28 at frame 29: #eda5a3cd61b1e338 over 68 blocks
 == checkpoint 29 at frame 30: its disabled NEED button, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)

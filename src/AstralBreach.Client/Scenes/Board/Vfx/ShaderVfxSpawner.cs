@@ -25,7 +25,7 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
     }
 
     /// <summary>Spawns a Hades-style 2.5D crescent slash arc over the target impact zone (plus X-cross on crit).</summary>
-    public void SlashArc(SlashArcCue cue) => Slash(cue.AttackerPosition, cue.TargetPosition, cue.Color, cue.IsCritical, flipDir: false);
+    public void SlashArc(SlashArcCue cue) => Slash(cue.AttackerPosition, cue.TargetPosition, cue.Color, cue.IsCritical, SlashPass.Strike);
 
     /// <summary>Spawns a camera-oriented 2.5D energy/rail/chrono ribbon beam stretched from source to target.</summary>
     public void Beam(BeamCue cue)
@@ -94,7 +94,7 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
         Add(mesh, material, cue.Duration, VfxMotion.Still);
     }
 
-    private void Slash(Vector3 attackerPos, Vector3 targetPos, Color color, bool isCritical, bool flipDir)
+    private void Slash(Vector3 attackerPos, Vector3 targetPos, Color color, bool isCritical, SlashPass pass)
     {
         Vector3 toAttacker = attackerPos - targetPos;
         toAttacker.Y = 0.0f;
@@ -105,17 +105,18 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
         float duration = isCritical ? 0.26f : 0.20f;
 
         VfxMaterial material = VfxMaterial.Create(_shaders.SlashArc, renderPriority: 10);
-        Color coreCol = flipDir
+        bool isEcho = pass == SlashPass.CriticalEcho;
+        Color coreCol = isEcho
             ? AstralPalette.Gold.Lightened(0.45f)
             : (isCritical ? Colors.White : color.Lightened(0.65f));
         material.Material.SetShaderParameter("progress", 0.0f);
         material.Material.SetShaderParameter("slash_color", color);
         material.Material.SetShaderParameter("core_color", coreCol);
-        material.Material.SetShaderParameter("flip_dir", flipDir ? -1.0f : 1.0f);
+        material.Material.SetShaderParameter("flip_dir", isEcho ? -1.0f : 1.0f);
 
         Vector3 strikeDir = -offsetDir;
         float yawRad = Mathf.Clamp(strikeDir.X * 0.28f, -0.35f, 0.35f);
-        float strikeRollRad = Mathf.Atan2(-strikeDir.Z, strikeDir.X) + (flipDir ? -0.65f : 0.35f);
+        float strikeRollRad = Mathf.Atan2(-strikeDir.Z, strikeDir.X) + (isEcho ? -0.65f : 0.35f);
 
         var mesh = new MeshInstance3D
         {
@@ -127,9 +128,9 @@ internal sealed class ShaderVfxSpawner : IShaderVfxStage
         mesh.RotateObjectLocal(Vector3.Back, strikeRollRad);
         Add(mesh, material, duration, VfxMotion.Swelling(0.90f, 1.08f));
 
-        if (isCritical && !flipDir)
+        if (isCritical && !isEcho)
         {
-            Slash(attackerPos, targetPos, AstralPalette.Gold, isCritical: true, flipDir: true);
+            Slash(attackerPos, targetPos, AstralPalette.Gold, isCritical: true, SlashPass.CriticalEcho);
         }
     }
 

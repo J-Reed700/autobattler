@@ -16,7 +16,7 @@ resource Environment#3423d781ca76152f
   fog_density = 0.0180
 resource Shader#97b8c8a1b5cd1939
   code = text[3777] #33bae84d1988e3b7
-resource ShaderMaterial#702033eadae20c43
+resource ShaderMaterial#d6d82a55d2336032
   shader = Shader#97b8c8a1b5cd1939
   render_priority = 0
   next_pass = null
@@ -24,9 +24,9 @@ resource ShaderMaterial#702033eadae20c43
   shader_parameter/nebula_intensity: Float = Float 0.9500
   shader_parameter/star_density: Float = Float 1.1000
   shader_parameter/uv_scale: Float = Float 3.8000
-  shader_parameter/palette_indigo: Color = never set, shader default vec3(0.055, 0.075, 0.195)
-  shader_parameter/palette_violet: Color = never set, shader default vec3(0.240, 0.105, 0.420)
-  shader_parameter/palette_cyan: Color = never set, shader default vec3(0.095, 0.440, 0.660)
+  shader_parameter/palette_indigo: Color = Vector3 (0.0550, 0.0750, 0.1950)
+  shader_parameter/palette_violet: Color = Vector3 (0.2400, 0.1050, 0.4200)
+  shader_parameter/palette_cyan: Color = Vector3 (0.0950, 0.4400, 0.6600)
 resource PlaneMesh#d5876088a30de5ff
   size = (54.0000, 40.0000)
 resource StandardMaterial3D#15185a09fc3a4586
@@ -168,7 +168,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[4]EnemyCr
   omni_range = 12.0000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[5]AbyssalVoidPlane MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, -1.6000, -1.0000)]
-  material_override = ShaderMaterial#702033eadae20c43
+  material_override = ShaderMaterial#d6d82a55d2336032
   mesh = PlaneMesh#d5876088a30de5ff
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths Node3D visible
@@ -504,17 +504,6 @@ node /BoardGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
 overlay draw calls of Board: 0
 event HitstopRequested(0.0600)
 == checkpoint 2 at frame 3: battle bound, the boss arrives
-resource ShaderMaterial#d6d82a55d2336032
-  shader = Shader#97b8c8a1b5cd1939
-  render_priority = 0
-  next_pass = null
-  shader_parameter/drift_speed: Float = Float 0.0250
-  shader_parameter/nebula_intensity: Float = Float 0.9500
-  shader_parameter/star_density: Float = Float 1.1000
-  shader_parameter/uv_scale: Float = Float 3.8000
-  shader_parameter/palette_indigo: Color = Vector3 (0.0550, 0.0750, 0.1950)
-  shader_parameter/palette_violet: Color = Vector3 (0.2400, 0.1050, 0.4200)
-  shader_parameter/palette_cyan: Color = Vector3 (0.0950, 0.4400, 0.6600)
 resource ShaderMaterial#4dd85289c3ffc734
   shader = Shader#1405bf9314c9eed3
   render_priority = 0
@@ -813,11 +802,6 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleC
   transform = [x:(1.0000, 0.0000, -0.0033) y:(-0.0025, 0.6479, -0.7617) z:(0.0021, 0.7617, 0.6479) o:(0.0275, 9.5167, 8.6995)]
   current = true
   fov = 37.4060
-node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[5]AbyssalVoidPlane MeshInstance3D visible
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, -1.6000, -1.0000)]
-  material_override = ShaderMaterial#d6d82a55d2336032
-  mesh = PlaneMesh#d5876088a30de5ff
-  surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[0]Monolith_0 Node3D visible
   transform = [x:(-0.4151, -0.0782, 0.9064) y:(-0.1119, 0.9931, 0.0344) z:(-0.9029, -0.0872, -0.4210) o:(-7.3411, -0.5466, -2.3667)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[6]Monoliths/[1]Monolith_1 Node3D visible
@@ -54107,6 +54091,12 @@ resource ShaderMaterial#dd01926b5b3cd35a
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
+resource StandardMaterial3D#087fcacfebd9508c
+  albedo_color = rgba(0.3347, 0.4582, 0.2697, 1.0000)
+  roughness = 0.3000
+  emission_enabled = true
+  emission = rgba(0.5150, 0.7050, 0.4150, 1.0000)
+  emission_energy_multiplier = 1.8500
 resource Image#86a97ff2b908d64d
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #946d5c78b2c57620}
 resource Image#fab7e2b7b766efdd
@@ -54116,13 +54106,13 @@ resource ImageTexture#e93799c801f8d625
 resource ImageTexture#47ddd8cdb0ceaed9
   image = Image#86a97ff2b908d64d
   metadata/pixelforge_strip = ImageTexture#e93799c801f8d625
-resource ShaderMaterial#337074486b9e4f70
+resource ShaderMaterial#a0c0d6875939c1cc
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#47ddd8cdb0ceaed9
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.5150, 0.7050, 0.4150, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.5150, 0.7050, 0.4150, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -54593,7 +54583,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_309/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#087fcacfebd9508c
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_309/[2]ApexHaloRing MeshInstance3D hidden
@@ -54603,12 +54593,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_309/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#337074486b9e4f70
+  material_override = ShaderMaterial#a0c0d6875939c1cc
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_309/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.5150, 0.7050, 0.4150, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_310 Node3D (UnitStandee3D) visible
@@ -55249,6 +55239,24 @@ resource ShaderMaterial#97e0ef79f3753e42
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#86daf5c48665019b
+  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#337074486b9e4f70
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#47ddd8cdb0ceaed9
   shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000

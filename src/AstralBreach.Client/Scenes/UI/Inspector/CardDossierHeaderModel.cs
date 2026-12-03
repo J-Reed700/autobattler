@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.CardFace;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -14,7 +15,7 @@ namespace AstralBreach.Client.Scenes.UI.Inspector;
 /// <param name="Portrait">The unit the card deploys, whose portrait shows under the header; null for a card that deploys none.</param>
 internal sealed record CardDossierHeaderModel(
     Color Accent,
-    string Cost,
+    EnergyCostSnapshot Cost,
     CardStarCost? StarCost,
     string Eyebrow,
     Color EyebrowInk,

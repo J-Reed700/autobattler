@@ -12,6 +12,10 @@ namespace AstralBreach.Client.Scenes.UI.RunEnd;
 /// </summary>
 internal sealed class LiveRunEnd
 {
+    // The summary's top and bottom padding, small enough that the tightest debrief, with its shelf of
+    // RelicCard.Height cards, fits on one screen without scrolling.
+    private const int SummaryPaddingVertical = 25;
+
     private readonly RunEndState _state;
     private readonly SwitchableBackdrop _backdrop;
     private readonly ColorRect _topAccentBar;
@@ -44,11 +48,11 @@ internal sealed class LiveRunEnd
         _stats = new RunEndStatGrid(rootCol);
         _debrief = new RunEndDebrief(rootCol);
 
-        _victoryTrophy = new CosmeticTrophyShowcase { HeaderLabel = "FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)" };
+        _victoryTrophy = new CosmeticTrophyShowcase("FINAL BOSS COSMETIC TROPHY (0 STATS · ADDED ON TOP)");
         _victoryTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => signals.Equip(commander, slot, cosmetic);
         rootCol.AddChild(_victoryTrophy);
 
-        _relics = new RunEndRelicShelf(rootCol);
+        _relics = new RunEndRelicShelf(art, rootCol);
         rootCol.AddChild(AstralUiKit.CreateFiligreeDivider(AstralPalette.HairlineStrong, 0.65f));
         RunEndActions.Add(rootCol, signals.PlayAgain, signals.ReturnToTitle);
     }
@@ -134,8 +138,8 @@ internal sealed class LiveRunEnd
         var innerMargin = new MarginContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
         innerMargin.AddThemeConstantOverride("margin_left", 36);
         innerMargin.AddThemeConstantOverride("margin_right", 36);
-        innerMargin.AddThemeConstantOverride("margin_top", 28);
-        innerMargin.AddThemeConstantOverride("margin_bottom", 28);
+        innerMargin.AddThemeConstantOverride("margin_top", SummaryPaddingVertical);
+        innerMargin.AddThemeConstantOverride("margin_bottom", SummaryPaddingVertical);
         panelShell.AddChild(innerMargin);
 
         var rootCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };

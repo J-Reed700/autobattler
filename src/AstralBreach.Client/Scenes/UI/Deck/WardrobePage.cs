@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -32,9 +33,9 @@ internal static class WardrobePage
             grid.AddThemeConstantOverride("v_separation", 10);
             host.AddChild(grid);
 
-            foreach (WardrobeTrophyModel trophy in shelf.Trophies)
+            foreach (CosmeticCardModel trophy in shelf.Trophies)
             {
-                WardrobeTrophyCard.Add(grid, trophy, request => dress(wardrobe.Commander, trophy.Slot, request));
+                CosmeticCard.Add(grid, trophy, request => dress(wardrobe.Commander, trophy.Slot, request));
             }
         }
     }

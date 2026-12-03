@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Armory;
@@ -16,22 +17,20 @@ internal static class ArmoryRequisitionTile
         ArmoryCardFaceModel face = offer.Face;
         Color typeColor = AstralPalette.ForCardType(face.Type);
 
-        PanelContainer card = ArmoryCardShell.CreateCardShell(
-            typeColor,
-            new Vector2(292f, 330f),
-            expandHorizontal: false,
+        PanelContainer card = CardShell.Create(
+            new CardShellModel(typeColor, new Vector2(292f, 330f), CardShellWidth.Centered, CardShellPadding.Snug, CardShellState.Open),
             out VBoxContainer content);
 
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 6);
         content.AddChild(topRow);
 
-        topRow.AddChild(ArmoryEnergyCost.CreateEnergyCostSquare(face.Cost));
+        topRow.AddChild(CostSquare.Create(face.Cost, CostTone.Printed));
         AddBadges(topRow, face, typeColor, offer.UpgradedBadge);
 
         CardArtSubject subject = offer.Art;
         Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
-        content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, fadeColor: AstralPalette.SurfaceElevated));
+        content.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 60f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 16, AstralPalette.TextPrimary, bold: true);

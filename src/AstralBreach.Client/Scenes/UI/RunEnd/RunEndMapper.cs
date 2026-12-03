@@ -1,6 +1,7 @@
 using System.Globalization;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -82,12 +83,5 @@ internal static class RunEndMapper
 
     private static RunEndRelicsModel Relics(IReadOnlyList<RelicDefinition> relics) => new(
         relics.Count == 1 ? "1 RELIC" : string.Create(CultureInfo.InvariantCulture, $"{relics.Count} RELICS"),
-        [.. relics.Select(Relic)]);
-
-    private static RunEndRelicModel Relic(RelicDefinition relic) => new(
-        relic.Rarity,
-        relic.Name,
-        BadgeText.For(relic.Rarity),
-        relic.Description,
-        RelicText.Tooltip(relic));
+        [.. relics.Select(RelicCardMapper.For)]);
 }

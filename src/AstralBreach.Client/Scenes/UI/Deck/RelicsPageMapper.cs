@@ -1,4 +1,4 @@
-using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Client.Scenes.UI.Deck;
@@ -10,14 +10,6 @@ internal static class RelicsPageMapper
     public static IReadOnlyList<RelicCardModel> Map(IReadOnlyList<RelicDefinition> relics)
     {
         ArgumentNullException.ThrowIfNull(relics);
-        return [.. relics.Select(Card)];
+        return [.. relics.Select(RelicCardMapper.For)];
     }
-
-    private static RelicCardModel Card(RelicDefinition relic) => new(
-        relic.Rarity,
-        $"{relic.Name} [{relic.Rarity}]\n{relic.Description}",
-        $"{BadgeText.For(relic.Rarity)} RELIC",
-        relic.FactionTag,
-        relic.Name,
-        relic.Description);
 }

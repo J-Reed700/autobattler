@@ -27,7 +27,7 @@ public sealed class MarketOfferMapperTests
 
         Assert.Equal(2, offer.OfferIndex);
         Assert.Equal((CardType.Unit, CardRarity.Starter, false), (offer.Type, offer.Rarity, offer.Exotic));
-        Assert.Equal(new MarketCardBadgesModel("3 ⚡", false, null, null, "UNIT"), offer.Badges);
+        Assert.Equal(new MarketCardBadgesModel(new EnergyCostSnapshot(3, false, 0), false, null, null, "UNIT"), offer.Badges);
         Assert.Equal(
             new MarketCardFaceModel(
                 new CardArtSubject(CardType.Unit, _samples.Unit.Play.DeployUnitDefId, "Astral Railgunner", _samples.Unit.Description),
@@ -44,7 +44,7 @@ public sealed class MarketOfferMapperTests
 
         MarketCardOfferModel offer = Offers().Card(upgraded);
 
-        Assert.Equal(("0 ⚡", true), (offer.Badges.Cost, offer.Badges.CostBelowPrinted));
+        Assert.Equal((new EnergyCostSnapshot(0, false, 0), true), (offer.Badges.Cost, offer.Badges.CostBelowPrinted));
         Assert.Equal(("Mana Relay +1", true), (offer.Face.Name, offer.Face.Upgraded));
     }
 

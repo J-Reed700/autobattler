@@ -83,9 +83,9 @@ internal sealed class HeroWardrobeModal
         grid.AddThemeConstantOverride("v_separation", 8);
         _shelves.AddChild(grid);
 
-        foreach (WardrobeCosmeticModel cosmetic in slot.Cosmetics)
+        foreach (CosmeticCardModel cosmetic in slot.Cosmetics)
         {
-            WardrobeCosmeticCard.AddTo(grid, cosmetic, _dress);
+            CosmeticCard.Add(grid, cosmetic, request => _dress(cosmetic.Slot, request));
         }
     }
 }

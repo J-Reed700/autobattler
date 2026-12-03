@@ -74,7 +74,7 @@ internal static class ActTransitionMapper
             : claimed == relic.Id ? RelicDossierState.Claimed : RelicDossierState.Unavailable;
         return new RelicDossierModel(
             relic.Id,
-            BadgeText.For(relic.Rarity) + " RELIC",
+            RelicText.RarityLine(relic.Rarity),
             relic.Name,
             relic.Description,
             CardArtResolver.ResolveRelicKey(relic.Name, relic.Description),

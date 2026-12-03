@@ -71,7 +71,7 @@ public sealed class ArmoryRelayMapperTests
 
         Assert.Equal(_samples.RareOrder.Id, offer.Id);
         Assert.Equal(
-            new ArmoryCardFaceModel(CardType.Order, CardRarity.Rare, "1", "ORDER", "RARE", "Orbital Lance", _samples.RareOrder.Description),
+            new ArmoryCardFaceModel(CardType.Order, CardRarity.Rare, new EnergyCostSnapshot(1, false, 0), "ORDER", "RARE", "Orbital Lance", _samples.RareOrder.Description),
             offer.Face);
         Assert.Null(offer.UpgradedBadge);
         Assert.Equal(new CardArtSubject(CardType.Order, null, "Orbital Lance", _samples.RareOrder.Description), offer.Art);
@@ -84,7 +84,7 @@ public sealed class ArmoryRelayMapperTests
 
         ArmoryRequisitionModel offer = ArmoryRelayMapper.Requisition(upgraded, _samples.Catalog);
 
-        Assert.Equal(("0", "Mana Relay +1", "+1 UPGRADED"), (offer.Face.Cost, offer.Face.Name, offer.UpgradedBadge));
+        Assert.Equal((new EnergyCostSnapshot(0, false, 0), "Mana Relay +1", "+1 UPGRADED"), (offer.Face.Cost, offer.Face.Name, offer.UpgradedBadge));
         Assert.Equal(new CardArtSubject(CardType.Banner, _samples.Banner.Play.DeployUnitDefId, "Mana Relay +1", _samples.Banner.Description), offer.Art);
     }
 
@@ -103,7 +103,7 @@ public sealed class ArmoryRelayMapperTests
 
         Assert.Equal(new RunCardId(4), card.RunCardId);
         Assert.Equal(
-            new ArmoryCardFaceModel(CardType.Banner, CardRarity.Common, "1", "BANNER", "COMMON", "Mana Relay", _samples.Banner.Description),
+            new ArmoryCardFaceModel(CardType.Banner, CardRarity.Common, new EnergyCostSnapshot(1, false, 0), "BANNER", "COMMON", "Mana Relay", _samples.Banner.Description),
             card.Face);
         Assert.Null(card.EnchantmentBadge);
     }
@@ -129,7 +129,7 @@ public sealed class ArmoryRelayMapperTests
 
         ArmoryDeckCardModel tile = ArmoryRelayMapper.DeckCard(card);
 
-        Assert.Equal(("0", "Mana Relay +2"), (tile.Face.Cost, tile.Face.Name));
+        Assert.Equal((new EnergyCostSnapshot(0, false, 0), "Mana Relay +2"), (tile.Face.Cost, tile.Face.Name));
         Assert.Equal("✦ Bastion Plating", tile.EnchantmentBadge);
     }
 }
