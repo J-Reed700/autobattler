@@ -1,8 +1,12 @@
 import type {
   AlignOverrideRequest,
+  AnimRenderRequest,
+  AnimRenderResponse,
   AssetSummary,
   ChannelId,
   ExportBundleResponse,
+  ExportSpritesRequest,
+  ExportSpritesResponse,
   HarnessRebuildResponse,
   PfoDocument,
   RenderRequest,
@@ -27,6 +31,14 @@ async function jsonRequest<T>(url: string, init?: RequestInit): Promise<T> {
   return (await res.json()) as T;
 }
 
+function overrideUrl(unitId: string, assetKind?: string): string {
+  const base = `/api/overrides/${encodeURIComponent(unitId)}`;
+  if (assetKind && assetKind !== "unitforge") {
+    return `${base}?assetKind=${encodeURIComponent(assetKind)}`;
+  }
+  return base;
+}
+
 export const studioApi = {
   listAssets(): Promise<AssetSummary[]> {
     return jsonRequest<AssetSummary[]>("/api/assets");
@@ -34,6 +46,20 @@ export const studioApi = {
 
   renderFrame(req: RenderRequest): Promise<RenderResponse> {
     return jsonRequest<RenderResponse>("/api/render", {
+      method: "POST",
+      body: JSON.stringify(req),
+    });
+  },
+
+  renderAnim(req: AnimRenderRequest): Promise<AnimRenderResponse> {
+    return jsonRequest<AnimRenderResponse>("/api/render/anim", {
+      method: "POST",
+      body: JSON.stringify(req),
+    });
+  },
+
+  exportSprites(req: ExportSpritesRequest): Promise<ExportSpritesResponse> {
+    return jsonRequest<ExportSpritesResponse>("/api/export/sprites", {
       method: "POST",
       body: JSON.stringify(req),
     });
@@ -59,13 +85,18 @@ export const studioApi = {
     };
   },
 
-  pngExportUrl(frameId: string, scale = 1, channel: ChannelId = "final", download = true): string {
+  pngExportUrl(
+    frameId: string,
+    scale = 1,
+    channel: ChannelId = "final",
+    download = true
+  ): string {
     const clamped = Math.max(1, Math.min(8, Math.round(scale)));
     return `/api/render/${encodeURIComponent(frameId)}/png?scale=${clamped}&channel=${encodeURIComponent(channel)}&download=${download ? 1 : 0}`;
   },
 
-  async getOverride(unitId: string): Promise<PfoDocument | null> {
-    const res = await fetch(`/api/overrides/${encodeURIComponent(unitId)}`);
+  async getOverride(unitId: string, assetKind?: string): Promise<PfoDocument | null> {
+    const res = await fetch(overrideUrl(unitId, assetKind));
     if (res.status === 404 || res.status === 204) return null;
     if (!res.ok) {
       const text = await res.text().catch(() => "");
@@ -76,24 +107,31 @@ export const studioApi = {
     return JSON.parse(text) as PfoDocument;
   },
 
-  saveOverride(unitId: string, doc: PfoDocument): Promise<PfoDocument> {
-    return jsonRequest<PfoDocument>(
-      `/api/overrides/${encodeURIComponent(unitId)}`,
-      {
-        method: "PUT",
-        body: JSON.stringify(doc),
-      }
-    );
+  saveOverride(
+    unitId: string,
+    doc: PfoDocument,
+    assetKind?: string
+  ): Promise<PfoDocument> {
+    return jsonRequest<PfoDocument>(overrideUrl(unitId, assetKind ?? doc.assetKind), {
+      method: "PUT",
+      body: JSON.stringify(doc),
+    });
   },
 
-  alignOverride(unitId: string, req: AlignOverrideRequest): Promise<PfoDocument> {
-    return jsonRequest<PfoDocument>(
-      `/api/overrides/${encodeURIComponent(unitId)}/align`,
-      {
-        method: "POST",
-        body: JSON.stringify(req),
-      }
-    );
+  alignOverride(
+    unitId: string,
+    req: AlignOverrideRequest,
+    assetKind?: string
+  ): Promise<PfoDocument> {
+    const base = `/api/overrides/${encodeURIComponent(unitId)}/align`;
+    const url =
+      assetKind && assetKind !== "unitforge"
+        ? `${base}?assetKind=${encodeURIComponent(assetKind)}`
+        : base;
+    return jsonRequest<PfoDocument>(url, {
+      method: "POST",
+      body: JSON.stringify(req),
+    });
   },
 
   rebuildHarness(): Promise<HarnessRebuildResponse> {

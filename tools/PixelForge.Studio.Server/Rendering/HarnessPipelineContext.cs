@@ -16,6 +16,7 @@ public sealed class HarnessPipelineContext
         LoadContext = loadContext;
         HarnessAssembly = harnessAssembly;
         PixelForgeAssembly = loadContext.LoadFromAssemblyName(new AssemblyName("PixelForge"));
+        ArtAssembly = loadContext.LoadFromAssemblyName(new AssemblyName("AstralBreach.Art"));
         UnitForgeApiType = harnessAssembly.GetType("UnitForgeApi", throwOnError: false);
         LadderRowType = harnessAssembly.GetType("LadderRow", throwOnError: true)!;
         MeshProtoType = harnessAssembly.GetType("MeshProto", throwOnError: true)!;
@@ -38,6 +39,10 @@ public sealed class HarnessPipelineContext
         GlowPassType = PixelForgeAssembly.GetType("PixelForge.Passes.GlowPass", throwOnError: true)!;
         ToneResolverType = PixelForgeAssembly.GetType("PixelForge.Passes.ToneResolver", throwOnError: true)!;
         PortraitComposerType = PixelForgeAssembly.GetType("PixelForge.Composition.PortraitComposer", throwOnError: true)!;
+        MapEmblemRendererType = ArtAssembly.GetType("AstralBreach.Art.Props.Emblems.MapEmblemRenderer", throwOnError: true)!;
+        CardArtRendererType = ArtAssembly.GetType("AstralBreach.Art.Props.Banners.CardArtRenderer", throwOnError: true)!;
+        CardArtFormatType = ArtAssembly.GetType("AstralBreach.Art.Props.Banners.CardArtFormat", throwOnError: true)!;
+        BackdropRendererType = ArtAssembly.GetType("AstralBreach.Art.Backdrops.BackdropRenderer", throwOnError: true)!;
         ShadowMapType = harnessAssembly.GetType("ShadowMap", throwOnError: true)!;
         MeshRasterType = harnessAssembly.GetType("MeshRaster", throwOnError: true)!;
     }
@@ -50,6 +55,9 @@ public sealed class HarnessPipelineContext
 
     /// <summary>Loaded <c>PixelForge</c> assembly.</summary>
     public Assembly PixelForgeAssembly { get; }
+
+    /// <summary>Loaded <c>AstralBreach.Art</c> assembly.</summary>
+    public Assembly ArtAssembly { get; }
 
     /// <summary>Optional <c>UnitForgeApi</c> type when compiled into <c>Harness.dll</c>.</summary>
     public Type? UnitForgeApiType { get; }
@@ -116,6 +124,18 @@ public sealed class HarnessPipelineContext
 
     /// <summary><c>PixelForge.Composition.PortraitComposer</c>.</summary>
     public Type PortraitComposerType { get; }
+
+    /// <summary><c>AstralBreach.Art.Props.Emblems.MapEmblemRenderer</c>.</summary>
+    public Type MapEmblemRendererType { get; }
+
+    /// <summary><c>AstralBreach.Art.Props.Banners.CardArtRenderer</c>.</summary>
+    public Type CardArtRendererType { get; }
+
+    /// <summary><c>AstralBreach.Art.Props.Banners.CardArtFormat</c>.</summary>
+    public Type CardArtFormatType { get; }
+
+    /// <summary><c>AstralBreach.Art.Backdrops.BackdropRenderer</c>.</summary>
+    public Type BackdropRendererType { get; }
 
     /// <summary><c>ShadowMap</c> type in <c>Harness.dll</c>.</summary>
     public Type ShadowMapType { get; }

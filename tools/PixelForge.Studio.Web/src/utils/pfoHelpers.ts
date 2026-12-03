@@ -4,16 +4,22 @@ import type {
   PfoDocument,
   PfoTierData,
   PfoTierKey,
+  RenderTier,
   RgbaLayer,
   RgbaPixel,
   SemanticLayer,
   SemanticOp,
-  TierId,
 } from "../types/studio";
 import { colorDistanceSq, parseHexRgba, toHexRgba } from "./pixelMath";
 
-export function tierToPfoKey(tier: TierId | "board"): PfoTierKey {
+export function tierToPfoKey(tier: RenderTier): PfoTierKey {
   return tier === "board" ? "board_96" : tier;
+}
+
+export function getTierKeysForAsset(assetKind: string): PfoTierKey[] {
+  if (assetKind === "backdrop") return ["composite", "sky", "far", "near"];
+  if (assetKind === "emblem" || assetKind === "card") return ["default"];
+  return ["standard", "elite", "champion"];
 }
 
 export function createEmptyTierData(
@@ -51,24 +57,30 @@ export function createEmptyTierData(
 export function createEmptyPfoDocument(
   unitId: string,
   spec: string,
-  assetKind = "unitforge"
+  assetKind = "unitforge",
+  defaultWidth = 150,
+  defaultHeight = 150
 ): PfoDocument {
+  const keys = getTierKeysForAsset(assetKind);
+  const tiers: Partial<Record<PfoTierKey, PfoTierData>> = {};
+  for (const key of keys) {
+    tiers[key] = createEmptyTierData(defaultWidth, defaultHeight);
+  }
   return {
     schemaVersion: 1,
     assetKind,
     unitId,
     spec,
     updatedAt: new Date().toISOString(),
-    proceduralTweaks: {
-      extraYawDeg: 0,
-      posePhase: 0.3,
-      lightMood: "Portrait",
-    },
-    tiers: {
-      standard: createEmptyTierData(150, 150),
-      elite: createEmptyTierData(150, 150),
-      champion: createEmptyTierData(150, 150),
-    },
+    proceduralTweaks:
+      assetKind === "unitforge"
+        ? {
+            extraYawDeg: 0,
+            posePhase: 0.3,
+            lightMood: "Portrait",
+          }
+        : undefined,
+    tiers,
   };
 }
 
@@ -76,17 +88,22 @@ export function normalizePfoDocument(
   doc: PfoDocument | null,
   unitId: string,
   spec: string,
-  assetKind = "unitforge"
+  assetKind = "unitforge",
+  defaultWidth = 150,
+  defaultHeight = 150
 ): PfoDocument {
-  if (!doc) return createEmptyPfoDocument(unitId, spec, assetKind);
+  if (!doc) {
+    return createEmptyPfoDocument(unitId, spec, assetKind, defaultWidth, defaultHeight);
+  }
+  const keys = getTierKeysForAsset(assetKind);
   const tiers: Partial<Record<PfoTierKey, PfoTierData>> = { ...doc.tiers };
-  for (const key of ["standard", "elite", "champion"] as const) {
+  for (const key of keys) {
     const existing = tiers[key];
     if (!existing) {
-      tiers[key] = createEmptyTierData(150, 150);
+      tiers[key] = createEmptyTierData(defaultWidth, defaultHeight);
     } else {
       tiers[key] = {
-        canvasSize: existing.canvasSize ?? [150, 150],
+        canvasSize: existing.canvasSize ?? [defaultWidth, defaultHeight],
         anchor: existing.anchor,
         semanticLayers:
           existing.semanticLayers && existing.semanticLayers.length > 0
@@ -99,7 +116,7 @@ export function normalizePfoDocument(
                 locked: l.locked ?? false,
                 ops: [...(l.ops ?? [])],
               }))
-            : createEmptyTierData().semanticLayers,
+            : createEmptyTierData(defaultWidth, defaultHeight).semanticLayers,
         rgbaLayers:
           existing.rgbaLayers && existing.rgbaLayers.length > 0
             ? existing.rgbaLayers.map((l, i) => ({
@@ -112,7 +129,7 @@ export function normalizePfoDocument(
                 blendMode: l.blendMode ?? "normal",
                 pixels: [...(l.pixels ?? [])],
               }))
-            : createEmptyTierData().rgbaLayers,
+            : createEmptyTierData(defaultWidth, defaultHeight).rgbaLayers,
       };
     }
   }
@@ -127,7 +144,7 @@ export function normalizePfoDocument(
   };
 }
 
-export function getTierData(doc: PfoDocument, tier: TierId): PfoTierData {
+export function getTierData(doc: PfoDocument, tier: PfoTierKey): PfoTierData {
   return doc.tiers[tier] ?? createEmptyTierData(150, 150);
 }
 
