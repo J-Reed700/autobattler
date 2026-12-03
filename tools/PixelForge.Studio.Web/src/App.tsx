@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { studioApi } from "./api/client";
 import { connectStudioWs, type WsConnectionStatus } from "./api/ws";
+import { ArenaLineupWorkspace } from "./arena/ArenaLineupWorkspace";
 import { ShortcutsModal } from "./components/ShortcutsModal";
 import { ToastBar, type ToastMessage } from "./components/ToastBar";
 import { TopNavBar } from "./components/TopNavBar";
@@ -18,6 +19,7 @@ export function App() {
   const [mode, setMode] = useState<WorkspaceMode>("editor");
   const [wsStatus, setWsStatus] = useState<WsConnectionStatus>("connecting");
   const [rebuilding, setRebuilding] = useState(false);
+  const [exportingSprites, setExportingSprites] = useState(false);
   const [reloadTrigger, setReloadTrigger] = useState(0);
   const [reviewRefreshSignal, setReviewRefreshSignal] = useState(0);
 
@@ -25,6 +27,7 @@ export function App() {
   const [assetsLoading, setAssetsLoading] = useState(true);
   const [assetsError, setAssetsError] = useState<string | null>(null);
   const [selectedUnitId, setSelectedUnitId] = useState("");
+  const [selectedAssetKind, setSelectedAssetKind] = useState("unitforge");
   const [selectedTier, setSelectedTier] = useState<TierId>("standard");
 
   const [reviews, setReviews] = useState<ReviewBatchSummary[]>([]);
@@ -52,6 +55,7 @@ export function App() {
       const list = await studioApi.listAssets();
       setAssets(list);
       setSelectedUnitId((prev) => prev || list[0]?.unitId || "");
+      setSelectedAssetKind((prev) => prev || list[0]?.assetKind || "unitforge");
     } catch (err) {
       setAssetsError(
         err instanceof Error ? err.message : "Failed to load /api/assets"
@@ -67,7 +71,7 @@ export function App() {
       const list = await studioApi.listReviews();
       setReviews(list);
     } catch {
-      // Server may not be started yet during standalone frontend check
+      // Server may not be running during standalone build checks
     } finally {
       setReviewsLoading(false);
     }
@@ -82,7 +86,12 @@ export function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLElement) {
         const tag = e.target.tagName;
-        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.target.isContentEditable) {
+        if (
+          tag === "INPUT" ||
+          tag === "TEXTAREA" ||
+          tag === "SELECT" ||
+          e.target.isContentEditable
+        ) {
           return;
         }
       }
@@ -112,9 +121,14 @@ export function App() {
           break;
         case "override_saved": {
           const uid = String(ev.payload?.unitId ?? "");
+          const kind = String(ev.payload?.assetKind ?? "unitforge");
           if (uid) {
             setAssets((prev) =>
-              prev.map((a) => (a.unitId === uid ? { ...a, hasOverride: true } : a))
+              prev.map((a) =>
+                a.unitId === uid && (a.assetKind || "unitforge") === kind
+                  ? { ...a, hasOverride: true }
+                  : a
+              )
             );
           }
           break;
@@ -153,6 +167,30 @@ export function App() {
     }
   };
 
+  const handleExportSprites = async (scope: "current" | "overridden" | "all") => {
+    setExportingSprites(true);
+    try {
+      const req =
+        scope === "current"
+          ? { unitId: selectedUnitId }
+          : scope === "overridden"
+            ? { onlyOverridden: true }
+            : {};
+      const res = await studioApi.exportSprites(req);
+      pushToast(
+        "success",
+        `Exported ${res.exportedUnits} unit(s) (${res.files.length} PNGs) → ${res.exportDir}`
+      );
+    } catch (err) {
+      pushToast(
+        "error",
+        err instanceof Error ? err.message : "Sprite export failed"
+      );
+    } finally {
+      setExportingSprites(false);
+    }
+  };
+
   const pendingReviewCount = useMemo(
     () => reviews.reduce((sum, b) => sum + (b.pending ?? 0), 0),
     [reviews]
@@ -160,6 +198,7 @@ export function App() {
 
   const handleOpenInEditor = useCallback((unitId: string, tier: TierId) => {
     setSelectedUnitId(unitId);
+    setSelectedAssetKind("unitforge");
     setSelectedTier(tier);
     setMode("editor");
   }, []);
@@ -172,12 +211,20 @@ export function App() {
         pendingReviewCount={pendingReviewCount}
         wsStatus={wsStatus}
         rebuilding={rebuilding}
+        exportingSprites={exportingSprites}
+        currentUnitId={selectedUnitId}
+        currentAssetKind={selectedAssetKind}
         onRebuildHarness={() => void handleRebuildHarness()}
+        onExportSprites={(scope) => void handleExportSprites(scope)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
       />
 
       <div className="studio-body">
-        <div className={mode === "editor" ? "workspace-pane active" : "workspace-pane hidden"}>
+        <div
+          className={
+            mode === "editor" ? "workspace-pane active" : "workspace-pane hidden"
+          }
+        >
           <StudioEditorWorkspace
             active={mode === "editor"}
             assets={assets}
@@ -185,12 +232,20 @@ export function App() {
             assetsError={assetsError}
             onRetryAssets={() => void fetchAssets()}
             selectedUnitId={selectedUnitId}
+            selectedAssetKind={selectedAssetKind}
             selectedTier={selectedTier}
-            onSelectUnitId={setSelectedUnitId}
+            onSelectAsset={(unitId, assetKind) => {
+              setSelectedUnitId(unitId);
+              setSelectedAssetKind(assetKind);
+            }}
             onSelectTier={setSelectedTier}
-            onOverrideSaved={(unitId, hasOverride) => {
+            onOverrideSaved={(unitId, assetKind, hasOverride) => {
               setAssets((prev) =>
-                prev.map((a) => (a.unitId === unitId ? { ...a, hasOverride } : a))
+                prev.map((a) =>
+                  a.unitId === unitId && (a.assetKind || "unitforge") === assetKind
+                    ? { ...a, hasOverride }
+                    : a
+                )
               );
             }}
             onToast={pushToast}
@@ -198,7 +253,11 @@ export function App() {
           />
         </div>
 
-        <div className={mode === "review" ? "workspace-pane active" : "workspace-pane hidden"}>
+        <div
+          className={
+            mode === "review" ? "workspace-pane active" : "workspace-pane hidden"
+          }
+        >
           <ReviewWorkspace
             active={mode === "review"}
             batches={reviews}
@@ -207,6 +266,19 @@ export function App() {
             onOpenInEditor={handleOpenInEditor}
             onToast={pushToast}
             refreshSignal={reviewRefreshSignal}
+          />
+        </div>
+
+        <div
+          className={
+            mode === "arena" ? "workspace-pane active" : "workspace-pane hidden"
+          }
+        >
+          <ArenaLineupWorkspace
+            active={mode === "arena"}
+            assets={assets}
+            onOpenInEditor={handleOpenInEditor}
+            onToast={pushToast}
           />
         </div>
       </div>

@@ -22,7 +22,9 @@ export_presets.cfg
 # so the generated *.uid files carry no references worth versioning.
 *.uid
 
-# Unit forge (art/unitforge): scratch renders, the frozen game assemblies freeze.sh makes, Python caches
+# Unit forge (art/unitforge): scratch renders, the frozen game assemblies freeze.sh makes, exported sprites, review inboxes, Python caches
 art/unitforge/renders/
 art/unitforge/lib/
+art/unitforge/exports/
+art/unitforge/reviews/
 __pycache__/

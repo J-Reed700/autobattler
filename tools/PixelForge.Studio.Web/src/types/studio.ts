@@ -1,8 +1,11 @@
-export type WorkspaceMode = "editor" | "review";
+export type WorkspaceMode = "editor" | "review" | "arena";
+
+export type AssetKind = "unitforge" | "emblem" | "card" | "backdrop";
 
 export type TierId = "standard" | "elite" | "champion";
-export type RenderTier = TierId | "board";
-export type PfoTierKey = TierId | "board_96";
+export type BackdropTierId = "composite" | "sky" | "far" | "near";
+export type RenderTier = TierId | "board" | "default" | BackdropTierId;
+export type PfoTierKey = TierId | "board_96" | "default" | BackdropTierId;
 
 export type ChannelId =
   | "final"
@@ -15,7 +18,10 @@ export type ChannelId =
   | "normal"
   | "depth"
   | "occlusion"
-  | "shadow";
+  | "shadow"
+  | "sky"
+  | "far"
+  | "near";
 
 export type EditorTool =
   | "pencil"
@@ -56,7 +62,7 @@ export type OnionSkinSource =
   | "base";
 
 export interface AssetSummary {
-  assetKind: string;
+  assetKind: AssetKind | string;
   unitId: string;
   name: string;
   spec: string;
@@ -64,6 +70,9 @@ export interface AssetSummary {
   unitClass: string;
   tags: string[];
   hasOverride: boolean;
+  width?: number;
+  height?: number;
+  layers?: string[];
 }
 
 export interface PaletteRampDto {
@@ -212,6 +221,40 @@ export interface RenderResponse {
   faceCheck: FaceCheckDto | null;
   lintFlags: (LintFlagDto | string)[];
   driftInfo: DriftInfo | null;
+}
+
+export interface AnimRenderRequest {
+  unitId: string;
+  spec?: string;
+  tier?: TierId;
+  clip?: string;
+  frames?: number;
+  size?: number;
+}
+
+export interface AnimRenderResponse {
+  unitId: string;
+  tier: TierId;
+  clip: string;
+  width: number;
+  height: number;
+  frames?: number;
+  frameIds: string[];
+  phases: number[];
+  availableClips: string[];
+  warning?: string | null;
+}
+
+export interface ExportSpritesRequest {
+  unitId?: string;
+  onlyOverridden?: boolean;
+}
+
+export interface ExportSpritesResponse {
+  exportDir: string;
+  manifestPath: string;
+  exportedUnits: number;
+  files: string[];
 }
 
 export interface AlignOverrideRequest {

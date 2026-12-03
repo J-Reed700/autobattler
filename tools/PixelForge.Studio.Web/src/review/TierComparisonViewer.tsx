@@ -16,10 +16,11 @@ import type {
   ReviewAnnotation,
   ReviewBatchItem,
   ReviewTool,
+  TierId,
 } from "../types/studio";
 import { computePointsBbox, simplifyRdp } from "../utils/pixelMath";
 
-const TIERS: { id: RenderTier; label: string; size: number }[] = [
+const TIERS: { id: TierId | "board"; label: string; size: number }[] = [
   { id: "standard", label: "Standard", size: 150 },
   { id: "elite", label: "Elite", size: 150 },
   { id: "champion", label: "Champion", size: 150 },
