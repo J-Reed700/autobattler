@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Forge;
@@ -10,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal static class ForgeUpgradeTile
 {
     /// <summary>The tile, its SELECT button calling <paramref name="pick"/> with the card's run card id.</summary>
-    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeUpgradeTileModel tile, Action<int> pick)
+    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeUpgradeTileModel tile, Action<RunCardId> pick)
     {
         ArgumentNullException.ThrowIfNull(tile);
         ArgumentNullException.ThrowIfNull(pick);
@@ -42,7 +43,7 @@ internal static class ForgeUpgradeTile
         }
 
         Button selectBtn = AstralUiKit.CreateSecondaryButton(ForgeSelectionText.Pick(picked: false), minHeight: 32f, fontSize: 11);
-        int runCardId = card.RunCardId;
+        RunCardId runCardId = card.RunCardId;
         selectBtn.Pressed += () => pick(runCardId);
         col.AddChild(selectBtn);
         return (panel, selectBtn);

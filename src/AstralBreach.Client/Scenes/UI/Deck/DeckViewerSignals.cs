@@ -11,8 +11,8 @@ namespace AstralBreach.Client.Scenes.UI.Deck;
 /// <param name="DressCommander">The player dressed the commander's slot in the cosmetic, or (with null) emptied it.</param>
 internal sealed record DeckViewerSignals(
     Action Close,
-    Action<int, ItemDefId> EquipOnCard,
-    Action<int, ItemDefId> UnequipFromCard,
+    Action<RunCardId, ItemDefId> EquipOnCard,
+    Action<RunCardId, ItemDefId> UnequipFromCard,
     Action<ItemDefId> EquipOnCommander,
     Action<ItemDefId> UnequipFromCommander,
     Action<CommanderDefId, CosmeticSlot, CosmeticDefId?> DressCommander);

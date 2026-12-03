@@ -38,7 +38,7 @@ internal static class RestoreContent
     public static readonly UnitDefinition CommanderUnit = new(
         Commander.UnitDefId,
         "Kael",
-        new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+        new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
         new UnitStats(100, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
         Reforming: false,
         new UnitKit(InnateTriggers: []));
@@ -88,10 +88,10 @@ internal static class RestoreContent
     [
         .. Enumerable.Range(1, RunActs.Total).SelectMany(static act => new EncounterDefinition[]
         {
-            new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", false, [], EncounterTier.Skirmish, act),
-            new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", false, [], EncounterTier.Skirmish, act),
-            new(new EncounterDefId($"enc_a{act}_elite"), "Elite", false, [], EncounterTier.Elite, act),
-            new(new EncounterDefId($"enc_a{act}_boss"), "Boss", true, [], EncounterTier.Boss, act)
+            new(new EncounterDefId($"enc_a{act}_skirmish_1"), "Skirmish", [], EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_skirmish_2"), "Skirmish", [], EncounterTier.Skirmish, act),
+            new(new EncounterDefId($"enc_a{act}_elite"), "Elite", [], EncounterTier.Elite, act),
+            new(new EncounterDefId($"enc_a{act}_boss"), "Boss", [], EncounterTier.Boss, act)
         })
     ];
 

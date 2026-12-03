@@ -6,8 +6,8 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Flow;
 
 /// <summary>How a battle opens: the toast that names its encounter, whether it is a boss fight, and the callout and bark it opens with.</summary>
 /// <param name="Toast">The toast that names the encounter.</param>
-/// <param name="IsBossFight">Whether the encounter is a boss's, or a boss already stands on the field.</param>
-/// <param name="Boss">The boss on the field at the start, whose entrance taunt plays; null when there is none yet.</param>
+/// <param name="IsBossFight">Whether the encounter is a boss's.</param>
+/// <param name="Boss">The boss on the field at the start, whose entrance taunt plays; null when there is none yet. Only names the arrival: whether it is a boss fight is the encounter's.</param>
 internal sealed record BattleIntro(string Toast, bool IsBossFight, BossArrival? Boss)
 {
     /// <summary>What the commander barks as the battle opens.</summary>
@@ -24,7 +24,7 @@ internal sealed record BattleIntro(string Toast, bool IsBossFight, BossArrival? 
             unit => unit.Faction == Faction.Enemy && unit.Profile.UnitClass == UnitClass.Boss);
         return new BattleIntro(
             $"Entered {battle.Encounter.Name}.",
-            battle.Encounter.IsBossEncounter || boss is not null,
+            battle.Encounter.IsBoss,
             boss is null ? null : new BossArrival(boss.Profile.DefId, boss.Profile.Name));
     }
 }

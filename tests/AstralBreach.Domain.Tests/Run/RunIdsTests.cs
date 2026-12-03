@@ -29,7 +29,7 @@ public sealed class RunIdsTests
     [Fact]
     public void ARunsIdNamesNoOtherSeedOrCommander()
     {
-        string runId = RunIds.For(Seed, Commander, Stamp);
+        RunId runId = RunIds.For(Seed, Commander, Stamp);
 
         Assert.False(RunIds.Names(runId, Seed + 1, Commander));
         Assert.False(RunIds.Names(runId, Seed, new CommanderDefId("cmd_other")));
@@ -37,7 +37,7 @@ public sealed class RunIdsTests
 
     public static TheoryData<string> IdsNotInTheFormARunStartsUnder()
     {
-        string runId = RunIds.For(Seed, Commander, Stamp);
+        string runId = RunIds.For(Seed, Commander, Stamp).Value;
         string unstamped = runId[..^32].TrimEnd('-');
         return new TheoryData<string>
         {
@@ -56,6 +56,6 @@ public sealed class RunIdsTests
     [MemberData(nameof(IdsNotInTheFormARunStartsUnder))]
     public void AnIdNotInTheFormARunStartsUnderNamesNoRun(string runId)
     {
-        Assert.False(RunIds.Names(runId, Seed, Commander));
+        Assert.False(RunIds.Names(new RunId(runId), Seed, Commander));
     }
 }

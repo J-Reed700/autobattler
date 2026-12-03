@@ -10,19 +10,19 @@ internal static class ArmoryClaims
 {
     public static RunChange ClaimGear(RunState state, ItemDefId itemId) => WithArmory(state, armory => armory.GearChoices.Contains(itemId)
         ? RunChange.To((state with { Loadout = state.Loadout.Stashing(itemId) })
-            .BackOnMap("Requisitioned Cybernetic Gear module from Armory Relay."))
+            .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.ArmoryGear)))
         : RunChange.Refused(RunOperationError.ItemNotOffered));
 
     public static RunChange ClaimCard(RunState state, RunContent content, CardDefId cardId) => WithArmory(state, armory =>
         armory.RequisitionCards.Contains(cardId)
             ? RunChange.To(DraftedCards.Joining(state, content, cardId, armory.RequisitionUpgradeLevel)
-                .BackOnMap("Drafted high-tier tactical schematic at Armory Relay."))
+                .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.ArmoryDraft)))
             : RunChange.Refused(RunOperationError.CardNotOffered));
 
     /// <summary>The copy keeps the card's upgrade and enchantment, but none of its items.</summary>
-    public static RunChange Replicate(RunState state, int runCardId) => WithArmory(state, _ => state.Deck.Find(runCardId) is { } source
+    public static RunChange Replicate(RunState state, RunCardId runCardId) => WithArmory(state, _ => state.Deck.Find(runCardId) is { } source
         ? RunChange.To((state with { Deck = state.Deck.Replicating(source) })
-            .BackOnMap("Replicated a combat schematic at the Armory Relay."))
+            .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.ArmoryReplicate)))
         : RunChange.Refused(RunOperationError.RunCardNotFound));
 
     public static RunChange Leave(RunState state) => state.Position.Phase == RunPhase.ArmoryRelay

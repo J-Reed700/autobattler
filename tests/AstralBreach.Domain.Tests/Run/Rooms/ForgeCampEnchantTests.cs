@@ -10,10 +10,10 @@ namespace AstralBreach.Domain.Tests.Run.Rooms;
 public sealed class ForgeCampEnchantTests
 {
     private readonly RunAggregate _run;
-    private readonly int _unitRunCardId;
-    private readonly int _bannerRunCardId;
-    private readonly int _orderRunCardId;
-    private readonly int _augmentRunCardId;
+    private readonly RunCardId _unitRunCardId;
+    private readonly RunCardId _bannerRunCardId;
+    private readonly RunCardId _orderRunCardId;
+    private readonly RunCardId _augmentRunCardId;
 
     public ForgeCampEnchantTests()
     {

@@ -106,9 +106,9 @@ public sealed class BattleAggregate : IBattleCombatContext
         var deaths = new UnitDeaths(_roster, _repositioning, _economy, swarm, _synergies, _timeline, bus);
         _damage = new DamageResolver(_roster, new DamageBonuses(_synergies, services.Rng), _effects, deaths, _timeline, bus);
         _knockback = new UnitKnockback(_roster, _synergies, _shifts, _effects, _damage);
-        _pulseOpening = new PulseOpening(setup.Encounter.IsBossEncounter, SectorScaling, _roster, _synergies, reaches, _effects, _timeline);
+        _pulseOpening = new PulseOpening(setup.Encounter.IsBoss, SectorScaling, _roster, _synergies, reaches, _effects, _timeline);
         _pulseStart = new PulseStart([_economy, swarm, _shifts], _tide, _economy, _synergies, _waves, _pulseOpening, _timeline);
-        _endConditions = new EndConditions(setup.Encounter.IsBossEncounter, _roster, _waves, _timeline, bus);
+        _endConditions = new EndConditions(setup.Encounter.IsBoss, _roster, _waves, _timeline, bus);
         triggers.RegisterStanding(services.StatusHandlers, setup.Relics);
         PlayerCommanderId = _spawner.DeployCommander(setup.Commander, _zone.CommanderStart).Id;
         OpenBattle();

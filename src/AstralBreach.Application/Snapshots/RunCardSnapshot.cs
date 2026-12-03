@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
@@ -7,7 +8,7 @@ namespace AstralBreach.Application.Snapshots;
 /// costs to play now, what the forge can do to it, and how the run has built it up.
 /// </summary>
 public sealed record RunCardSnapshot(
-    int RunCardId,
+    RunCardId RunCardId,
     CardDefinition Definition,
     bool IsHero,
     EnergyCostSnapshot Cost,

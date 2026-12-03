@@ -59,7 +59,6 @@ internal sealed record MetaProfileParts(
     /// <summary>A run of the commander, named for its seed as a finished run is.</summary>
     public static RunHistoryEntry Entry(ulong seed, bool victory, int actReached, int breachDepth = 0) => new(
         new RunIdentity(RunIds.For(seed, Commander, Stamp), seed, Commander, BattleModeKind.TacticalClash, breachDepth),
-        "Kael",
         new RunOutcome(victory, actReached, BattlesWon: 4, ElitesDefeated: 1),
         new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero));
 

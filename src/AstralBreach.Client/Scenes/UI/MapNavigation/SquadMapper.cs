@@ -6,8 +6,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
 /// <summary>
-/// The squad a node's dossier shows: each unit its encounter spawns, once, and the boss among them. A boss node whose
-/// encounter fields no unit of the boss class shows its first unit as the boss.
+/// The squad a node's dossier shows: each unit its encounter spawns, once, and the boss among them. Content makes
+/// every boss encounter field a unit of the boss class, so a boss is named only by its class.
 /// </summary>
 internal static class SquadMapper
 {
@@ -41,12 +41,6 @@ internal static class SquadMapper
                 bossId = spawn.UnitDefId;
                 bossName = def.Name;
             }
-        }
-
-        if (node.NodeType == MapNodeType.Boss && !bossId.HasValue && squad.Count > 0)
-        {
-            bossId = squad[0];
-            bossName = catalog.GetUnit(bossId.Value).Name;
         }
 
         return new SquadPreview(bossName, bossId, squad);

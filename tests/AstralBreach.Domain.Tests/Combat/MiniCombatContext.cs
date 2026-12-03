@@ -56,7 +56,7 @@ internal sealed class MiniCombatContext : IBattleCombatContext
         var def = new UnitDefinition(
             new UnitDefId($"u_{id}"),
             $"U{id}",
-            new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+            new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
             new UnitStats(maxHp, new UnitOffense(10, 10, 1.0, 0, 1.5), armor, new UnitMana(maxMana, 0), 0, 3, 10),
             Reforming: false,
             new UnitKit(InnateTriggers: []));

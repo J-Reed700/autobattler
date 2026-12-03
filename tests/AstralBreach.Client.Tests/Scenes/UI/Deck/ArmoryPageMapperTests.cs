@@ -95,7 +95,7 @@ public sealed class ArmoryPageMapperTests
         Assert.Equal("UNIT & BANNER GEAR SLOTS  (2 DEPLOYABLES)", deployables.Title);
         Assert.Equal(
             [(CardType.Unit, "Astral Railgunner", 1, "UNIT  ·  SLOTS 0/2"), (CardType.Banner, "Mana Relay", 3, "BANNER  ·  SLOTS 1/2")],
-            deployables.Rows.Select(row => (row.Type, row.Name, row.Gear.RunCardId, row.Gear.Header)));
+            deployables.Rows.Select(row => (row.Type, row.Name, row.Gear.RunCardId.Value, row.Gear.Header)));
     }
 
     [Fact]

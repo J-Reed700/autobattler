@@ -33,7 +33,7 @@ public sealed class HeroCosmeticsTests
         new(
             CmdUnitId,
             "Vaelis",
-            new UnitProfile(UnitClass.Commander, MovementArchetype.Bulwark, TargetingPriority.Nearest),
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Bulwark, TargetingPriority.Nearest, Traits: []),
             new UnitStats(120, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 15),
             Reforming: false,
             new UnitKit(InnateTriggers: []));

@@ -1,3 +1,5 @@
+using AstralBreach.Domain.Primitives;
+
 namespace AstralBreach.Client.Scenes.UI.Market;
 
 /// <summary>What the market tells its screen, as the screen's public events do.</summary>
@@ -11,6 +13,6 @@ internal sealed record VoidMarketSignals(
     Action<int> BuyCard,
     Action<int> BuyItem,
     Action<int> BuyRelic,
-    Action<int> RemoveCard,
+    Action<RunCardId> RemoveCard,
     Action Reroll,
     Action Leave);

@@ -24,7 +24,7 @@ internal static class VaultCache
         bool rarer = actNumber >= RarerFindsFromAct;
         ItemDefId? item = content.ItemPool.IsEmpty
             ? null
-            : ItemPicker.PickWeighted(content.ItemPool, rng, new ItemDraw(AlwaysPreferHighRarity: true, actNumber, BoostMythic: rarer)).Id;
+            : ItemPicker.PickWeighted(content.ItemPool, rng, new ItemDraw(rarer ? DropLean.Mythic : DropLean.Rare, actNumber)).Id;
         List<RelicDefinition> relics = RunPickers.UnownedRelics(stepped, content).Pick(count: 1, rng, preferRare: rarer);
         RelicDefId? relic = relics.Count > 0 ? relics[0].Id : null;
         int salvage = BaseSalvageOffer + ((actNumber - 1) * SalvageOfferRisePerAct);

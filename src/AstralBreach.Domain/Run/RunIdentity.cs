@@ -8,7 +8,7 @@ namespace AstralBreach.Domain.Run;
 /// <param name="CommanderId">The commander leading the run.</param>
 /// <param name="Mode">The battle mode the run is played in.</param>
 /// <param name="BreachDepth">The breach depth the run is played at.</param>
-public sealed record RunIdentity(string RunId, ulong Seed, CommanderDefId CommanderId, BattleModeKind Mode, int BreachDepth)
+public sealed record RunIdentity(RunId RunId, ulong Seed, CommanderDefId CommanderId, BattleModeKind Mode, int BreachDepth)
 {
     /// <summary>Whether the run's ID is exactly the ID of a run of its seed and commander, as every run this build starts is.</summary>
     public bool IsNamedForSeedAndCommander => RunIds.Names(RunId, Seed, CommanderId);

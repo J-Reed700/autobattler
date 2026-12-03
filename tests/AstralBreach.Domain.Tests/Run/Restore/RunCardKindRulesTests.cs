@@ -1,5 +1,4 @@
 using System.Collections.Immutable;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -7,8 +6,7 @@ namespace AstralBreach.Domain.Tests.Run.Restore;
 
 /// <summary>
 /// One case per clause in RunCardKindRules: only cards that take gear carry it, and spoils never offer starter cards.
-/// The geared unit card on <see cref="RestoreFixture.OnTheBoss"/> is the accepted side of the gear clauses, and
-/// <see cref="StarterSpoilsFromContentOfferingNoOtherCardRestore"/> the accepted side of the spoils clause.
+/// The geared unit card on <see cref="RestoreFixture.OnTheBoss"/> is the accepted side of the gear clauses.
 /// </summary>
 public sealed class RunCardKindRulesTests
 {
@@ -25,32 +23,13 @@ public sealed class RunCardKindRulesTests
     ];
 
     /// <summary>The run-card ID of the first Order card in the started run's deck.</summary>
-    private static int FirstOrderCard => RestoreFixture.Started().Deck.Cards.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
+    private static RunCardId FirstOrderCard => RestoreFixture.Started().Deck.Cards.First(static card => card.CardDefId == RestoreContent.StarterOrder).RunCardId;
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
 
     [Theory]
     [MemberData(nameof(CaseNames))]
     public void TheRestoreRefusesAStateNoRunReaches(string caseName) => Cases.Single(c => c.Name == caseName).AssertRefused();
-
-    /// <summary>
-    /// The accepted side of the spoils clause: content offering no spoil makes the picker fall back on starter cards,
-    /// and the restore, asking the same question of the same cards, accepts them.
-    /// </summary>
-    [Fact]
-    public void StarterSpoilsFromContentOfferingNoOtherCardRestore()
-    {
-        CardDefinition[] starters = [.. RestoreContent.Cards.Where(static card => card.Rarity == CardRarity.Starter)];
-        RunMemento memento = RunPlayer.Start(RestoreFixture.Seed, RestoreContent.CommanderUnit, breachDepth: 0, starters)
-            .SelectVia(RestoreFixture.NodeOf(MapNodeType.Skirmish))
-            .WinBattle()
-            .Memento();
-
-        RunAggregate restored = RunAggregate.FromMemento(memento, RestoreFixture.Map, RestoreContent.Holding(starters, RestoreFixture.Map));
-
-        Assert.NotEmpty(memento.Position.Room.PendingReward!.CardDraft.Choices);
-        Assert.Equal(memento.Position.Room.PendingReward.CardDraft.Choices, restored.ToMemento().Position.Room.PendingReward!.CardDraft.Choices);
-    }
 
     private static RunMemento WithFirstOrderCard(Func<RunCardEntry, RunCardEntry> change) => RestoreFixture.Started()
         .WithDeck(deck => deck with { Cards = [.. deck.Cards.Select(card => card.RunCardId == FirstOrderCard ? change(card) : card)] });

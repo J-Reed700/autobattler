@@ -19,6 +19,6 @@ internal static class CosmeticDropPicker
             return null;
         }
 
-        return unowned[WeightedPick.Index(unowned, cosmetic => CosmeticDropWeights.For(cosmetic.Rarity, preferMythic, isBoss), rng)].Id;
+        return WeightedDraw.Pick(unowned, cosmetic => CosmeticDropWeights.For(cosmetic.Rarity, preferMythic, isBoss), rng).Id;
     }
 }

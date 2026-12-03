@@ -83,7 +83,7 @@ internal sealed class BattleSnapshotBuilder
         new(
             Name: _battle.Encounter.Name,
             Tier: _battle.Encounter.Tier,
-            IsBossEncounter: _battle.Encounter.IsBossEncounter,
+            IsBoss: _battle.Encounter.IsBoss,
             Sector: SectorModifierRules.For(_battle.SectorModifier),
             EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
             EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0),

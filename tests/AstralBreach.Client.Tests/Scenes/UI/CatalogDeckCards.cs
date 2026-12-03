@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Client.Tests.Scenes.UI;
@@ -13,11 +14,11 @@ internal static class CatalogDeckCards
 {
     /// <summary>The card in the deck at its printed cost, with no upgrade, enchantment or gear, and none to take.</summary>
     public static RunCardSnapshot DeckCard(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(runCardId, card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
 
     /// <summary>The card at its printed cost, able to take an upgrade that lowers that cost by 1 Energy.</summary>
     public static RunCardSnapshot Upgradable(this IContentCatalog catalog, int runCardId, CardDefinition card) => new(
-        runCardId,
+        new RunCardId(runCardId),
         card,
         IsHero(catalog, card),
         PrintedCost(card),
@@ -26,7 +27,7 @@ internal static class CatalogDeckCards
 
     /// <summary>The card once upgraded, able to take no further upgrade.</summary>
     public static RunCardSnapshot Upgraded(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(runCardId, card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
 
     private static bool IsHero(IContentCatalog catalog, CardDefinition card) => card.IsHero(catalog.Units);
 

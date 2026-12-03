@@ -59,10 +59,10 @@ internal sealed record RunPosition(ActMap Map, MapNodeId? CurrentNodeId, Immutab
         _ => null
     };
 
-    public string? LastEventSummary => Room switch
+    public RoomOutcome? LastOutcome => Room switch
     {
-        MapRoom map => map.LastEventSummary,
-        DefeatRoom defeat => defeat.LastEventSummary,
+        MapRoom map => map.LastOutcome,
+        DefeatRoom defeat => defeat.LastOutcome,
         _ => null
     };
 

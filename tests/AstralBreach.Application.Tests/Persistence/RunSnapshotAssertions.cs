@@ -36,7 +36,7 @@ internal static class RunSnapshotAssertions
     {
         Assert.Equal(expected.Progress.ActNumber, actual.Progress.ActNumber);
         Assert.Equal(expected.Phase, actual.Phase);
-        Assert.Equal(expected.Progress.LastEventSummary, actual.Progress.LastEventSummary);
+        Assert.Equal(expected.Progress.LastOutcome, actual.Progress.LastOutcome);
         Assert.Equal(expected.Progress.BattlesWon, actual.Progress.BattlesWon);
         Assert.Equal(expected.Progress.ElitesDefeated, actual.Progress.ElitesDefeated);
         Assert.Equal(expected.Progress.TotalActs, actual.Progress.TotalActs);

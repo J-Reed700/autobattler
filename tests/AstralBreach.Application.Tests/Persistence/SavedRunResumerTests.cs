@@ -4,7 +4,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
@@ -204,7 +203,7 @@ public sealed class SavedRunResumerTests : IDisposable
         foreach (UpgradeLevelCase holder in UpgradeLevelHolders)
         {
             cases.Add(holder.Name, -1);
-            cases.Add(holder.Name, CardInstance.UpgradedLevel + 1);
+            cases.Add(holder.Name, CardUpgradeLevel.Upgraded + 1);
         }
 
         return cases;

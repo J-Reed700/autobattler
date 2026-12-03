@@ -6,7 +6,7 @@ namespace AstralBreach.Domain.Tests.Run.Restore;
 
 /// <summary>
 /// One case per clause in RunPhaseRules: the phase against the node the run is on, one case for each phase a node
-/// type leads to; the room state each phase holds; the map's event summary; and the shrine's event.
+/// type leads to; the room state each phase holds; the map's room outcome; and the shrine's event.
 /// </summary>
 public sealed class RunPhaseRulesTests
 {
@@ -50,8 +50,10 @@ public sealed class RunPhaseRulesTests
             static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory })),
         RestoreCase.OnMap("transition held on the map", "Saved run is in the MapNavigation phase but holds the ActTransition phase's pending transition.",
             static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { PendingActTransition = RestoreFixture.Transition })),
-        RestoreCase.OnMap("event summary off the map", "Saved run is in the ForgeCamp phase but holds the last event's summary, which only the map shows.",
-            static () => RestoreFixture.AtForge().WithRoom(static room => room with { LastEventSummary = "Rested." })),
+        RestoreCase.OnMap("room outcome off the map", "Saved run is in the ForgeCamp phase but holds the last room's outcome, which only the map shows.",
+            static () => RestoreFixture.AtForge().WithRoom(static room => room with { LastOutcome = RoomOutcome.Of(RoomOutcomeKind.VaultGear) })),
+        RestoreCase.OnMap("room outcome with an amount its kind lacks", "Saved run holds a room outcome (",
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { LastOutcome = RoomOutcome.Of(RoomOutcomeKind.VaultGear) with { Salvage = 4 } })),
         RestoreCase.OnMap("active event off the shrine", "Saved run is in the MapNavigation phase but holds an active event.",
             static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveEventId = ShrineEvent })),
         RestoreCase.OnMap("shrine holding no event", "Saved run is at a shrine but holds no active event.",

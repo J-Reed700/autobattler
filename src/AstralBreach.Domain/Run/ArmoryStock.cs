@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run.Picking;
 
@@ -35,23 +34,13 @@ internal static class ArmoryStock
         var armory = new ArmoryRelayState(
             gear,
             [.. cards.Cards.Select(static card => card.Id)],
-            upgraded ? CardInstance.UpgradedLevel : 0);
+            upgraded ? CardUpgradeLevel.Upgraded : 0);
         return (stepped with { Offers = cards.History }, new ArmoryRoom(armory));
     }
 
     private static ImmutableArray<ItemDefId> Gear(ImmutableArray<ItemDefinition> itemPool, DeterministicRng rng, int actNumber)
     {
-        var remaining = new List<ItemDefinition>(itemPool);
-        int gearCount = Math.Min(GearChoiceCount, remaining.Count);
-        var draw = new ItemDraw(AlwaysPreferHighRarity: true, actNumber, BoostMythic: actNumber >= MythicGearFromAct);
-        ImmutableArray<ItemDefId>.Builder gear = ImmutableArray.CreateBuilder<ItemDefId>(gearCount);
-        for (int i = 0; i < gearCount && remaining.Count > 0; i++)
-        {
-            ItemDefId picked = ItemPicker.PickWeighted(remaining, rng, draw).Id;
-            gear.Add(picked);
-            remaining.RemoveAll(item => item.Id == picked);
-        }
-
-        return gear.ToImmutable();
+        var draw = new ItemDraw(actNumber >= MythicGearFromAct ? DropLean.Mythic : DropLean.Rare, actNumber);
+        return [.. WeightedDraw.PickDistinct(itemPool, GearChoiceCount, remaining => ItemPicker.PickWeighted(remaining, rng, draw)).Select(static item => item.Id)];
     }
 }

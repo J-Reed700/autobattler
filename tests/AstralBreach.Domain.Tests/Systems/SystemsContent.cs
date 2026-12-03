@@ -41,7 +41,7 @@ internal static class SystemsContent
         new(
             id,
             id.Value,
-            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: traits, SwarmSummonFor: swarmSummonFor),
+            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: [.. traits ?? []], SwarmSummonFor: swarmSummonFor),
             stats ?? DefaultStats,
             Reforming: reforming,
             Kit: new UnitKit(InnateTriggers: [], CommandPhaseEnergyBonus: commandPhaseEnergyBonus));
@@ -88,6 +88,5 @@ internal static class SystemsContent
         new(
             new EncounterDefId(id),
             id,
-            IsBossEncounter: false,
             hexes.Select(hex => new EnemySpawnSpec(EnemyDummyId, hex.Col, hex.Row)).ToList());
 }

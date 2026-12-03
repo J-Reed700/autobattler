@@ -8,14 +8,8 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 /// </summary>
 internal sealed class SpecialNodeTally
 {
-    private readonly Dictionary<MapNodeType, int> _counts = new()
-    {
-        [MapNodeType.VoidMarket] = 0,
-        [MapNodeType.ForgeCamp] = 0,
-        [MapNodeType.Elite] = 0,
-        [MapNodeType.AnomalyShrine] = 0,
-        [MapNodeType.ArmoryRelay] = 0
-    };
+    private readonly Dictionary<MapNodeType, int> _counts =
+        Enum.GetValues<MapNodeType>().Where(ActMapNodeClassification.IsSpecial).ToDictionary(static type => type, static _ => 0);
 
     public int Of(MapNodeType type) => _counts[type];
 
@@ -25,16 +19,17 @@ internal sealed class SpecialNodeTally
 
     public void Add(MapNodeType type)
     {
-        switch (type)
+        if (type == MapNodeType.Skirmish)
         {
-            case MapNodeType.Skirmish:
-                break;
-            case MapNodeType.VoidMarket or MapNodeType.ForgeCamp or MapNodeType.Elite or MapNodeType.AnomalyShrine or MapNodeType.ArmoryRelay:
-                _counts[type]++;
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(type), type, "Only rolled rooms are tallied.");
+            return;
         }
+
+        if (!ActMapNodeClassification.IsSpecial(type))
+        {
+            throw new ArgumentOutOfRangeException(nameof(type), type, "Only rolled rooms are tallied.");
+        }
+
+        _counts[type]++;
     }
 
     private static (int Min, int Max) Budget(MapNodeType type) => type switch

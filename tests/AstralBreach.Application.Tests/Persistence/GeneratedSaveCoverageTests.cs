@@ -27,7 +27,7 @@ public sealed class GeneratedSaveCoverageTests
         "run.pendingReward",
         "run.activeShop",
         "run.activeEventId",
-        "run.lastEventSummary",
+        "run.lastOutcome",
         "run.itemStash",
         "run.commanderEquippedItemIds",
         "run.pendingActTransition",

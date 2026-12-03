@@ -33,7 +33,7 @@ public sealed class MetaProfileRulesTests
         ("run recorded twice", "records a run twice",
             static () => MetaProfileParts.Recorded with { TotalRuns = 3, TotalVictories = 2, RecentRuns = [MetaProfileParts.Victory, MetaProfileParts.Victory] }),
         ("entry not named for its seed and commander", "'run-renamed' is not named for its seed and commander",
-            static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { RunId = "run-renamed" } })),
+            static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { RunId = new RunId("run-renamed") } })),
         ("entry below the least breach depth", $"was played at breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { BreachDepth = BreachDepthModifiers.MinBreachDepth - 1 } })),
         ("entry above the greatest breach depth", $"was played at breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",

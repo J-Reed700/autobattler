@@ -34,7 +34,7 @@ public sealed class ForgeCampMapperTests
         ForgeCampModel forge = _decks.Forge(
             [_decks.Catalog.Upgradable(7, _decks.Unit), _decks.Catalog.Upgraded(3, _decks.Order), _decks.Catalog.Upgradable(5, _decks.Banner)]);
 
-        Assert.Equal([7, 5], forge.UpgradeTiles.Select(static tile => tile.Card.RunCardId));
+        Assert.Equal([new RunCardId(7), new RunCardId(5)], forge.UpgradeTiles.Select(static tile => tile.Card.RunCardId));
     }
 
     [Fact]
@@ -65,7 +65,7 @@ public sealed class ForgeCampMapperTests
     {
         ForgeCardModel card = Assert.Single(_decks.Forge([_decks.Catalog.Upgradable(7, _decks.Unit)]).UpgradeTiles).Card;
 
-        Assert.Equal(7, card.RunCardId);
+        Assert.Equal(new RunCardId(7), card.RunCardId);
         Assert.Equal(CardType.Unit, card.Type);
         Assert.Equal("UNIT", card.TypeBadge);
         Assert.Equal(_decks.Unit.Description, card.Description);
@@ -116,7 +116,7 @@ public sealed class ForgeCampMapperTests
             WithEnchantAnswer(_decks.Catalog.Upgradable(4, _decks.Unit), canTake: false),
         ]);
 
-        Assert.Equal([1, 2], forge.EnchantCards.Select(static card => card.Card.RunCardId));
+        Assert.Equal([new RunCardId(1), new RunCardId(2)], forge.EnchantCards.Select(static card => card.Card.RunCardId));
     }
 
     [Fact]

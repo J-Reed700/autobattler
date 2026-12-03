@@ -19,7 +19,7 @@ internal static class TestBattle
         new DeckSnapshot([], 0, 0, 0, 0, 0),
         new BattlefieldSnapshot(units, [], []),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
-        new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBossEncounter: false, SectorModifierRules.For(SectorModifier.None), 0, 0, Doctrine: null));
+        new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBoss: false, SectorModifierRules.For(SectorModifier.None), 0, 0, Doctrine: null));
 
     /// <summary>
     /// A railgunner champion of <paramref name="faction"/> on <paramref name="position"/>, unhurt, with no statuses and

@@ -15,26 +15,22 @@ public sealed class MetaProfileRecordRunTests
     private static readonly CommanderDefId Kaelen = new("kaelen");
 
     private static readonly RunHistoryEntry VaelisDefeat = new(
-        new RunIdentity("run-1", 1UL, Vaelis, BattleModeKind.TacticalClash, 2),
-        "Vaelis",
+        new RunIdentity(new RunId("run-1"), 1UL, Vaelis, BattleModeKind.TacticalClash, 2),
         new RunOutcome(false, 2, 3, 1),
         T0);
 
     private static readonly RunHistoryEntry VaelisWin = new(
-        new RunIdentity("run-2", 2UL, Vaelis, BattleModeKind.TacticalClash, 2),
-        "Vaelis",
+        new RunIdentity(new RunId("run-2"), 2UL, Vaelis, BattleModeKind.TacticalClash, 2),
         new RunOutcome(true, 3, 9, 2),
         T0.AddMinutes(10));
 
     private static readonly RunHistoryEntry KaelenDeepWin = new(
-        new RunIdentity("run-3", 3UL, Kaelen, BattleModeKind.RealtimeBlitz, 4),
-        "Kaelen",
+        new RunIdentity(new RunId("run-3"), 3UL, Kaelen, BattleModeKind.RealtimeBlitz, 4),
         new RunOutcome(true, 3, 10, 3),
         T0.AddMinutes(20));
 
     private static readonly RunHistoryEntry KaelenShallowWin = new(
-        new RunIdentity("run-4", 4UL, Kaelen, BattleModeKind.TacticalClash, 1),
-        "Kaelen",
+        new RunIdentity(new RunId("run-4"), 4UL, Kaelen, BattleModeKind.TacticalClash, 1),
         new RunOutcome(true, 3, 8, 1),
         T0.AddMinutes(30));
 
@@ -112,16 +108,15 @@ public sealed class MetaProfileRecordRunTests
         for (int i = 5; i <= 25; i++)
         {
             profile = profile.RecordRun(new RunHistoryEntry(
-                new RunIdentity($"run-{i}", (ulong)i, Vaelis, BattleModeKind.TacticalClash, 0),
-                "Vaelis",
+                new RunIdentity(new RunId($"run-{i}"), (ulong)i, Vaelis, BattleModeKind.TacticalClash, 0),
                 new RunOutcome(false, 1, 1, 0),
                 T0.AddMinutes(i)));
         }
 
         Assert.Equal(25, profile.TotalRuns);
         Assert.Equal(MetaProfile.MaxRecentRuns, profile.RecentRuns.Count);
-        Assert.Equal("run-25", profile.RecentRuns[0].Identity.RunId);
-        Assert.Equal("run-6", profile.RecentRuns[^1].Identity.RunId);
+        Assert.Equal(new RunId("run-25"), profile.RecentRuns[0].Identity.RunId);
+        Assert.Equal(new RunId("run-6"), profile.RecentRuns[^1].Identity.RunId);
     }
 
     private static MetaProfile AfterTheDefeatAndTheWin() => MetaProfile.Empty.RecordRun(VaelisDefeat).RecordRun(VaelisWin);

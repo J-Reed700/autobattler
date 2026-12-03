@@ -48,8 +48,8 @@ public sealed partial class DeckViewerGoldenScene : Node
     private static void Listen(DeckViewerOverlay drawer, DeckStage stage, GoldenEvents events)
     {
         drawer.CloseRequested += events.Of(nameof(DeckViewerOverlay.CloseRequested));
-        drawer.EquipItemOnCardRequested += events.Of<int, ItemDefId>(nameof(DeckViewerOverlay.EquipItemOnCardRequested));
-        drawer.UnequipItemFromCardRequested += events.Of<int, ItemDefId>(nameof(DeckViewerOverlay.UnequipItemFromCardRequested));
+        drawer.EquipItemOnCardRequested += events.Of<RunCardId, ItemDefId>(nameof(DeckViewerOverlay.EquipItemOnCardRequested));
+        drawer.UnequipItemFromCardRequested += events.Of<RunCardId, ItemDefId>(nameof(DeckViewerOverlay.UnequipItemFromCardRequested));
         drawer.EquipItemOnCommanderRequested += events.Of<ItemDefId>(nameof(DeckViewerOverlay.EquipItemOnCommanderRequested));
         drawer.UnequipItemFromCommanderRequested += events.Of<ItemDefId>(nameof(DeckViewerOverlay.UnequipItemFromCommanderRequested));
         drawer.EquipCosmeticRequested +=

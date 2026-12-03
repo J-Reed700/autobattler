@@ -1,4 +1,4 @@
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -16,16 +16,16 @@ internal static class ForgeActions
             .BackOnMap());
     });
 
-    public static RunChange Upgrade(RunState state, int runCardId) => AtForge(state, () => state.Deck.Find(runCardId) switch
+    public static RunChange Upgrade(RunState state, RunCardId runCardId) => AtForge(state, () => state.Deck.Find(runCardId) switch
     {
         null => RunChange.Refused(RunOperationError.RunCardNotFound),
         { CanBeUpgraded: false } => RunChange.Refused(RunOperationError.CardAlreadyUpgraded),
-        var card => RunChange.To((state with { Deck = state.Deck.Replacing(card with { UpgradeLevel = CardInstance.UpgradedLevel }) })
+        var card => RunChange.To((state with { Deck = state.Deck.Replacing(card with { UpgradeLevel = CardUpgradeLevel.Upgraded }) })
             .BackOnMap())
     });
 
     /// <summary>An enchantment the content doesn't define is refused before anything else, wherever the run is.</summary>
-    public static RunChange Enchant(RunState state, RunContent content, int runCardId, EnchantmentDefId enchantmentId) =>
+    public static RunChange Enchant(RunState state, RunContent content, RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         !content.Enchantments.ContainsKey(enchantmentId) ? RunChange.Refused(RunOperationError.UnknownEnchantment) : AtForge(state, () =>
             state.Deck.Find(runCardId) switch
             {

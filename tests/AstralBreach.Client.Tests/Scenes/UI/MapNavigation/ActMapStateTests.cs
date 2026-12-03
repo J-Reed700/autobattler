@@ -1,4 +1,6 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
 
@@ -60,12 +62,13 @@ public sealed class ActMapStateTests
     }
 
     [Fact]
-    public void DismissingTheToastRemembersTheEventTheRunReports()
+    public void DismissingTheToastRemembersTheOutcomeTheRunReports()
     {
         var state = new ActMapState();
-        state.Show(_samples.Reporting("A relic was found."));
+        var outcome = new RoomOutcomeSnapshot(RoomOutcomeKind.VaultRelic, Salvage: 0, ResultText: "");
+        state.Show(_samples.Reporting(outcome));
         state.DismissToast();
 
-        Assert.Equal("A relic was found.", state.DismissedSummary);
+        Assert.Equal(outcome, state.DismissedOutcome);
     }
 }

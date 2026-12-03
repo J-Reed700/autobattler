@@ -89,7 +89,6 @@ public sealed class EnchantedDeploymentTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_reactor"),
             "Reactor Test",
-            false,
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 3, 2), // Adjacent to (2, 2)
                 new EnemySpawnSpec(EnemyTankDefId, 6, 5)   // Distant from (2, 2)

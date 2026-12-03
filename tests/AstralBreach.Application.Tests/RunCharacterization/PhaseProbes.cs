@@ -50,7 +50,7 @@ internal sealed class PhaseProbes(ExplorationContext context, ISet<RunPhase> pro
     private void ProbeLoadout(RunSnapshot snapshot, ItemDefId item)
     {
         RunRecorder recorder = context.Recorder;
-        int card = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId card = snapshot.Inventory.Deck[0].RunCardId;
         const RunOperationError ended = RunOperationError.WrongPhase;
         recorder.Refused($"equip {item} on commander", ended, s => s.EquipItemOnCommander(item));
         recorder.Refused($"equip {item} on card {card}", ended, s => s.EquipItemOnCard(card, item));

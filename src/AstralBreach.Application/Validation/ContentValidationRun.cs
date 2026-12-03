@@ -31,6 +31,7 @@ internal sealed class ContentValidationRun
     private readonly RosterOrderChecks _rosterOrders;
     private readonly SwarmSummonChecks _swarmSummons;
     private readonly PassiveChecks _passives;
+    private readonly RunPlayabilityChecks _playability;
 
     public ContentValidationRun(
         IContentCatalog catalog,
@@ -48,6 +49,7 @@ internal sealed class ContentValidationRun
         _rosterOrders = new RosterOrderChecks(_log);
         _swarmSummons = new SwarmSummonChecks(_log, catalog);
         _passives = new PassiveChecks(_values);
+        _playability = new RunPlayabilityChecks(_log, catalog);
     }
 
     /// <summary>The load's problems, then the checks on its catalog.</summary>
@@ -179,6 +181,7 @@ internal sealed class ContentValidationRun
 
     private void CheckEncounters()
     {
+        _playability.EveryActHasEveryTier();
         foreach (EncounterDefinition encounter in Ordered(_catalog.Encounters.Values, e => e.Id.Value))
         {
             string at = _log.Owner(nameof(_catalog.Encounters), encounter.Id.Value);
@@ -186,6 +189,7 @@ internal sealed class ContentValidationRun
             _values.AtLeast($"{at}.Spawns", encounter.Spawns.Count, LeastSpawns);
             _references.OptionalReference($"{at}.DoctrineId", encounter.DoctrineId, _catalog.Doctrines);
             _triggers.DoctrineBearers(at, encounter);
+            _playability.BossFieldsBoss(encounter, at);
             for (int i = 0; i < encounter.Spawns.Count; i++)
             {
                 EnemySpawnSpec spawn = encounter.Spawns[i];
@@ -201,6 +205,7 @@ internal sealed class ContentValidationRun
     {
         _values.AtLeast(_log.Section(nameof(_catalog.Commanders)), _catalog.Commanders.Count, LeastCommanders);
         _rosterOrders.Unshared(_catalog.Commanders.Values);
+        _playability.ShopShelvesFilled();
         foreach (CommanderDefinition commander in Ordered(_catalog.Commanders.Values, c => c.Id.Value))
         {
             string at = _log.Owner(nameof(_catalog.Commanders), commander.Id.Value);
@@ -245,6 +250,7 @@ internal sealed class ContentValidationRun
         {
             string at = _log.Owner(nameof(_catalog.AnomalyEvents), anomalyEvent.Id.Value);
             _values.AtLeast($"{at}.Choices", anomalyEvent.Choices.Count, LeastEventChoices);
+            _playability.AnomalyDescribed(anomalyEvent, at);
         }
     }
 
@@ -265,10 +271,7 @@ internal sealed class ContentValidationRun
             string owner = _log.Owner(nameof(_catalog.Relics), relic.Id.Value);
             _triggers.Answers($"{owner}.TriggerId", relic.Trigger);
             _triggers.NotOffered($"{owner}.TriggerId", relic.Trigger);
-            if (relic.Modifiers is not null)
-            {
-                _passives.Relic($"{owner}.Modifiers", relic.Modifiers);
-            }
+            _passives.Relic($"{owner}.Modifiers", relic.Modifiers);
         }
     }
 

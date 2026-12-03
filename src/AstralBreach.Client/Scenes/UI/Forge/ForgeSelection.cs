@@ -9,10 +9,10 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal sealed class ForgeSelection
 {
     /// <summary>The run card id of the card picked to upgrade, if one is.</summary>
-    public int? UpgradeCard { get; private set; }
+    public RunCardId? UpgradeCard { get; private set; }
 
     /// <summary>The run card id of the card picked to enchant, if one is.</summary>
-    public int? EnchantCard { get; private set; }
+    public RunCardId? EnchantCard { get; private set; }
 
     /// <summary>The enchantment picked to bind, if one is.</summary>
     public EnchantmentDefId? Enchantment { get; private set; }
@@ -25,9 +25,9 @@ internal sealed class ForgeSelection
         Enchantment = null;
     }
 
-    public void PickUpgradeCard(int runCardId) => UpgradeCard = runCardId;
+    public void PickUpgradeCard(RunCardId runCardId) => UpgradeCard = runCardId;
 
-    public void PickEnchantCard(int runCardId) => EnchantCard = runCardId;
+    public void PickEnchantCard(RunCardId runCardId) => EnchantCard = runCardId;
 
     public void PickEnchantment(EnchantmentDefId enchantment) => Enchantment = enchantment;
 }

@@ -71,9 +71,8 @@ public sealed class ContentEntryDamageTests
     [InlineData(Skirmish + " remove /tier", "MissingField at " + SkirmishAt + ".Tier")]
     [InlineData(Skirmish + " remove /actNumber", "MissingField at " + SkirmishAt + ".ActNumber")]
     [InlineData(Skirmish + " remove /name", "MissingField at " + SkirmishAt + ".Name")]
-    [InlineData("encounters.json enc_03_obsidian_warden rename /isBossEncounter IsBossEncounter",
-        "UnknownField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter: 'IsBossEncounter'",
-        "MissingField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter")]
+    [InlineData("encounters.json enc_03_obsidian_warden set /isBossEncounter true",
+        "UnknownField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter: 'isBossEncounter'")]
     [InlineData(Skirmish + " set /spawns/0/elite true", "UnknownField at " + SkirmishAt + ".Spawns[0].Elite: 'elite'")]
     [InlineData(Skirmish + " remove /spawns/0/col", "MissingField at " + SkirmishAt + ".Spawns[0].Col")]
     [InlineData(Skirmish + " remove /spawns/0/spawnPulse", "MissingField at " + SkirmishAt + ".Spawns[0].SpawnPulse")]

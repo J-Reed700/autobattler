@@ -36,10 +36,7 @@ internal sealed class RelicPassives
         var passives = new RelicPassives(baseMaxEnergy);
         foreach (RelicDefinition relic in relics)
         {
-            if (relic.Modifiers is not null)
-            {
-                passives.Add(relic.Modifiers);
-            }
+            passives.Add(relic.Modifiers);
         }
 
         return passives;

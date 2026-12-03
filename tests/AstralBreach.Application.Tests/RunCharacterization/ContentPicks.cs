@@ -11,7 +11,7 @@ namespace AstralBreach.Application.Tests.RunCharacterization;
 internal sealed class ContentPicks
 {
     /// <summary>A run card id no deck reaches: runs hand out ids from 1, one per card joining the deck.</summary>
-    public const int MissingRunCardId = 9999;
+    public static readonly RunCardId MissingRunCardId = new(9999);
 
     private readonly CardDefId[] _cards;
     private readonly RelicDefId[] _relics;

@@ -47,7 +47,7 @@ internal static class ShrineResolution
         (RunState stepped, DeterministicRng rng) = state.Step(ShrineSalt);
         RunState resolved = Outcomes.Aggregate(stepped, (current, outcome) => outcome.Apply(current, choice, content, rng));
         return RunChange.To(resolved.Resources.CurrentHp <= 0
-            ? resolved.Lost(choice.ResultText)
-            : resolved.BackOnMap(choice.ResultText));
+            ? resolved.Lost(RoomOutcome.ShrineChoice(choice.ResultText))
+            : resolved.BackOnMap(RoomOutcome.ShrineChoice(choice.ResultText)));
     }
 }

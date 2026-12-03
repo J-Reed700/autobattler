@@ -1,5 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Market;
@@ -81,7 +82,7 @@ internal sealed class LiveVoidMarket
         ShowPicker();
     }
 
-    private void PickToPurge(int runCardId)
+    private void PickToPurge(RunCardId runCardId)
     {
         ClosePicker();
         _signals.RemoveCard(runCardId);

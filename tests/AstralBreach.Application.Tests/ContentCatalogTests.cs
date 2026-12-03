@@ -66,7 +66,7 @@ public sealed class ContentCatalogTests
             var actEncounters = catalog.Encounters.Values.Where(e => e.ActNumber == act).ToList();
             Assert.Contains(actEncounters, e => e.Tier == EncounterTier.Skirmish);
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Elite) >= 4, $"Act {act} needs >=4 Elites.");
-            Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Boss || e.IsBossEncounter) >= 2, $"Act {act} needs >=2 Bosses.");
+            Assert.True(actEncounters.Count(e => e.IsBoss) >= 2, $"Act {act} needs >=2 Bosses.");
         }
     }
 
@@ -158,7 +158,7 @@ public sealed class ContentCatalogTests
             Assert.Same(relic, catalog.GetRelic(relicId));
             Assert.False(string.IsNullOrWhiteSpace(relic.Name));
             Assert.True(
-                relic.Trigger is not null || relic.Modifiers is not null,
+                relic.Trigger is not null || relic.Modifiers != RelicPassiveModifiers.None,
                 $"Relic '{relicId}' must define either a Trigger or passive Modifiers.");
 
             if (relic.Trigger is not null)
@@ -247,7 +247,6 @@ public sealed class ContentCatalogTests
 
         UnitDefinition commanderUnit = catalog.GetUnit(vexia.UnitDefId);
         Assert.Equal(UnitClass.Commander, commanderUnit.Profile.UnitClass);
-        Assert.NotNull(commanderUnit.Profile.Traits);
         Assert.Contains(UnitTrait.Chrono, commanderUnit.Profile.Traits);
         Assert.Contains(UnitTrait.Reaper, commanderUnit.Profile.Traits);
         Assert.NotNull(commanderUnit.Kit.ActiveAbility);
@@ -269,7 +268,6 @@ public sealed class ContentCatalogTests
         RelicDefinition hourglassScythe = catalog.GetRelic(new RelicDefId("hourglass_scythe"));
         Assert.Equal("chrono", hourglassScythe.FactionTag);
         Assert.Equal(RelicRarity.Rare, hourglassScythe.Rarity);
-        Assert.NotNull(hourglassScythe.Modifiers);
         Assert.Equal(1, hourglassScythe.Modifiers.Command.FirstKillEnergyBankPerPulse);
         Assert.Equal(1, hourglassScythe.Modifiers.Command.BonusDrawPerPhase);
     }
@@ -334,7 +332,7 @@ public sealed class ContentCatalogTests
         RelicDefinition startingRelic = catalog.GetRelic(commander.StartingKit.RelicId);
         Assert.Equal(RelicRarity.Starter, startingRelic.Rarity);
         Assert.Equal(expectedFactionTag, startingRelic.FactionTag);
-        Assert.True(startingRelic.Trigger is not null || startingRelic.Modifiers is not null);
+        Assert.True(startingRelic.Trigger is not null || startingRelic.Modifiers != RelicPassiveModifiers.None);
         if (startingRelic.Trigger is not null)
         {
             Assert.Equal(startingRelic.Trigger.Id, catalog.GetAugment(startingRelic.Trigger.Id).Id);

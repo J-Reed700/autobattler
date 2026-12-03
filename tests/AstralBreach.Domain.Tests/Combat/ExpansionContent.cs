@@ -113,7 +113,7 @@ internal static class ExpansionContent
         new(
             id,
             name,
-            new UnitProfile(unitClass, archetype, TargetingPriority.Nearest, Traits: traits),
+            new UnitProfile(unitClass, archetype, TargetingPriority.Nearest, Traits: [.. traits ?? []]),
             stats,
             Reforming: false,
             new UnitKit(InnateTriggers: []));

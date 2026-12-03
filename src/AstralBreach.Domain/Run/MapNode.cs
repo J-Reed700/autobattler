@@ -20,6 +20,6 @@ public sealed record MapNode(
     IReadOnlyList<MapNodeId> NextNodeIds,
     SectorModifier Modifier = SectorModifier.None)
 {
-    /// <summary>An Overclocked node is an apex: winning its battle lets the player claim both the relic and the item.</summary>
+    /// <summary>Whether the node's sector modifier makes its battle an apex one, whose win lets the player claim both the relic and the item.</summary>
     public bool IsApex => SectorModifierRules.For(Modifier).IsApex;
 }

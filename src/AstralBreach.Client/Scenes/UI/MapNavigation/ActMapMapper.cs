@@ -4,7 +4,7 @@ namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
 /// <summary>
 /// Turns the run the act map was last asked to show into what it shows: the act's backdrop, the header bar, the toast of
-/// the run's last event and the star chart.
+/// what the run's last room did and the star chart.
 /// </summary>
 internal static class ActMapMapper
 {
@@ -18,11 +18,18 @@ internal static class ActMapMapper
         return new ActMapModel(
             StarChartTheme.GetActBackdropKey(progress.ActNumber),
             HudMapper.Map(source.Run),
-            Toast(progress.LastEventSummary, state.DismissedSummary),
+            Toast(progress.LastOutcome, state.DismissedOutcome),
             state.ShowsNewAct,
             ChartMapper.Map(source));
     }
 
-    private static string? Toast(string? summary, string? dismissed) =>
-        string.IsNullOrWhiteSpace(summary) || string.Equals(summary, dismissed, StringComparison.Ordinal) ? null : summary;
+    private static string? Toast(RoomOutcomeSnapshot? outcome, RoomOutcomeSnapshot? dismissed)
+    {
+        if (outcome is null || outcome == dismissed)
+        {
+            return null;
+        }
+
+        return RoomOutcomeText.Of(outcome);
+    }
 }

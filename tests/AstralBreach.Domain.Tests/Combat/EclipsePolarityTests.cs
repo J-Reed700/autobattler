@@ -122,7 +122,6 @@ public sealed class EclipsePolarityTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_plasma_detonate"),
             "Plasma Detonate",
-            false,
             [
                 new EnemySpawnSpec(EnemyDummyDefId, 4, 2), // Primary target
                 new EnemySpawnSpec(EnemyDummyDefId, 5, 2), // Adjacent (distance 1)

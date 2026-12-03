@@ -12,8 +12,6 @@ namespace AstralBreach.Application.Services;
 /// </summary>
 public sealed class RunSession
 {
-    private const ulong BattleSeedSalt = 0xBADC0FFEEUL;
-
     private readonly BattleFactory _battleFactory;
     private readonly IActMapGenerator _mapGenerator;
     private readonly IRunRepository _repository;
@@ -179,27 +177,23 @@ public sealed class RunSession
 
     public RunOperationResult ProceedToNextAct()
     {
-        if (Run.Phase != RunPhase.ActTransition)
+        RunOperationError refusal = Run.NextAct(out int nextActNumber);
+        if (refusal != RunOperationError.None)
         {
-            return new RunOperationResult(RunOperationError.WrongPhase);
+            return new RunOperationResult(refusal);
         }
 
-        if (!RunActs.HasNext(Run.ActNumber))
-        {
-            return new RunOperationResult(RunOperationError.InvalidNextAct);
-        }
-
-        ActMap nextMap = GenerateActMap(_mapGenerator, Run.ActNumber + 1, Run.Seed, Catalog);
+        ActMap nextMap = GenerateActMap(_mapGenerator, nextActNumber, Run.Seed, Catalog);
         return ExecuteAndPersist(() => Run.AdvanceToNextAct(nextMap));
     }
 
     public RunOperationResult UseForgeRest() =>
         ExecuteAndPersist(Run.UseForgeRest);
 
-    public RunOperationResult UseForgeUpgrade(int runCardId) =>
+    public RunOperationResult UseForgeUpgrade(RunCardId runCardId) =>
         ExecuteAndPersist(() => Run.UseForgeUpgrade(runCardId));
 
-    public RunOperationResult UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId) =>
+    public RunOperationResult UseForgeEnchant(RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         ExecuteAndPersist(() => Run.UseForgeEnchant(runCardId, enchantmentId));
 
     public RunOperationResult BuyShopCard(int offerIndex) =>
@@ -211,10 +205,10 @@ public sealed class RunSession
     public RunOperationResult BuyShopItem(int offerIndex) =>
         ExecuteAndPersist(() => Run.BuyShopItem(offerIndex));
 
-    public RunOperationResult EquipItemOnCard(int runCardId, ItemDefId itemId) =>
+    public RunOperationResult EquipItemOnCard(RunCardId runCardId, ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.EquipItemOnCard(runCardId, itemId));
 
-    public RunOperationResult UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
+    public RunOperationResult UnequipItemFromCard(RunCardId runCardId, ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCard(runCardId, itemId));
 
     public RunOperationResult EquipItemOnCommander(ItemDefId itemId) =>
@@ -223,7 +217,7 @@ public sealed class RunSession
     public RunOperationResult UnequipItemFromCommander(ItemDefId itemId) =>
         ExecuteAndPersist(() => Run.UnequipItemFromCommander(itemId));
 
-    public RunOperationResult RemoveShopCard(int runCardId) =>
+    public RunOperationResult RemoveShopCard(RunCardId runCardId) =>
         ExecuteAndPersist(() => Run.RemoveCardAtShop(runCardId));
 
     public RunOperationResult RerollShop() =>
@@ -247,7 +241,7 @@ public sealed class RunSession
     public RunOperationResult ClaimArmoryCard(CardDefId cardId) =>
         ExecuteAndPersist(() => Run.ClaimArmoryCard(cardId));
 
-    public RunOperationResult ReplicateDeckCardAtArmory(int runCardId) =>
+    public RunOperationResult ReplicateDeckCardAtArmory(RunCardId runCardId) =>
         ExecuteAndPersist(() => Run.ReplicateDeckCardAtArmory(runCardId));
 
     public RunOperationResult LeaveArmoryRelay() =>
@@ -294,10 +288,6 @@ public sealed class RunSession
             throw new InvalidOperationException($"Map node '{currentNode.Id}' ({currentNode.NodeType}) has no encounter assigned.");
         }
 
-        ulong battleSeed = Run.Seed ^
-                           ((ulong)Run.ActNumber * 0x9E3779B97F4A7C15UL) ^
-                           ((ulong)currentNode.Id.Value * BattleSeedSalt);
-
         var config = new BattleSetupConfig(
             Encounter: new BattleEncounterSetup(
                 currentNode.EncounterId.Value,
@@ -310,7 +300,7 @@ public sealed class RunSession
             RelicIds: Run.Relics,
             Mode: Run.Mode,
             PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
-            Seed: battleSeed);
+            Seed: RunSeeds.ForBattle(Run, currentNode));
 
         ActiveBattle = _battleFactory.CreateBattle(config);
     }

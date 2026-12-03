@@ -9,15 +9,15 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 public static class RunIds
 {
-    public static string For(ulong seed, CommanderDefId commanderId, Guid stamp) => $"{NamePrefix(seed, commanderId)}{stamp:N}";
+    public static RunId For(ulong seed, CommanderDefId commanderId, Guid stamp) => new($"{NamePrefix(seed, commanderId)}{stamp:N}");
 
     /// <summary>Whether <paramref name="runId"/> is exactly the ID of a run of <paramref name="seed"/> and <paramref name="commanderId"/>.</summary>
-    public static bool Names(string runId, ulong seed, CommanderDefId commanderId)
+    public static bool Names(RunId runId, ulong seed, CommanderDefId commanderId)
     {
-        ArgumentNullException.ThrowIfNull(runId);
+        string name = runId.Value;
         string prefix = NamePrefix(seed, commanderId);
-        return runId.StartsWith(prefix, StringComparison.Ordinal) &&
-               Guid.TryParseExact(runId[prefix.Length..], "N", out Guid stamp) &&
+        return name.StartsWith(prefix, StringComparison.Ordinal) &&
+               Guid.TryParseExact(name[prefix.Length..], "N", out Guid stamp) &&
                runId == For(seed, commanderId, stamp);
     }
 

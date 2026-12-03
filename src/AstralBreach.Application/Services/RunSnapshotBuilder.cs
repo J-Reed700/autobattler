@@ -18,10 +18,13 @@ internal static class RunSnapshotBuilder
             FloorsCleared: run.FloorsCleared,
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
-            LastEventSummary: run.LastEventSummary),
+            LastOutcome: LastOutcome(run.LastOutcome)),
         Map: ActMapSnapshotBuilder.Build(run, catalog),
         Inventory: Inventory(run, catalog),
         PhaseState: PhaseState(run, catalog));
+
+    private static RoomOutcomeSnapshot? LastOutcome(RoomOutcome? outcome) =>
+        outcome is null ? null : new RoomOutcomeSnapshot(outcome.Kind, outcome.Salvage, outcome.ResultText);
 
     private static RunCommanderSnapshot Commander(RunAggregate run) => new(
         run.Commander,

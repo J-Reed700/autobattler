@@ -7,4 +7,4 @@ namespace AstralBreach.Client.Scenes.UI.Market;
 /// <param name="Label">The button's label: the card's cost and title, its type and its enchantment.</param>
 /// <param name="Tooltip">The card's description.</param>
 /// <param name="Portrait">The unit whose portrait the button shows; null for a card that deploys none.</param>
-internal sealed record PurgeDeckCardModel(int RunCardId, string Label, string Tooltip, UnitDefId? Portrait);
+internal sealed record PurgeDeckCardModel(RunCardId RunCardId, string Label, string Tooltip, UnitDefId? Portrait);

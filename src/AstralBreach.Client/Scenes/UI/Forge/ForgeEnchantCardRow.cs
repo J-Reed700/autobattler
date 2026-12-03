@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Forge;
@@ -10,7 +11,7 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal static class ForgeEnchantCardRow
 {
     /// <summary>The row, its SELECT button calling <paramref name="pick"/> with the card's run card id.</summary>
-    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeEnchantCardModel row, Action<int> pick)
+    public static (PanelContainer Panel, Button Select) Build(ArtLibrary art, ForgeEnchantCardModel row, Action<RunCardId> pick)
     {
         ArgumentNullException.ThrowIfNull(row);
         ArgumentNullException.ThrowIfNull(pick);
@@ -28,7 +29,7 @@ internal static class ForgeEnchantCardRow
         descRich.SetGlossaryText(card.Description, fontSize: 12, baseColor: AstralPalette.TextSecondary);
         textCol.AddChild(descRich);
 
-        int runCardId = card.RunCardId;
+        RunCardId runCardId = card.RunCardId;
         Button selectBtn = ForgeListRow.AddSelect(content, () => pick(runCardId));
         return (panel, selectBtn);
     }

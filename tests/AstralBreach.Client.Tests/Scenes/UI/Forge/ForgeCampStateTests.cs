@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.UI.Forge;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
@@ -29,10 +30,10 @@ public sealed class ForgeCampStateTests
     public void PicksLastUntilTheNextRefreshDropsThem()
     {
         _state.Refresh(_decks.Forge(deck: []));
-        _state.Selection.PickUpgradeCard(5);
-        _state.Selection.PickEnchantCard(7);
+        _state.Selection.PickUpgradeCard(new RunCardId(5));
+        _state.Selection.PickEnchantCard(new RunCardId(7));
         _state.Selection.PickEnchantment(_decks.Bastion.Id);
-        Assert.Equal(5, _state.Selection.UpgradeCard);
+        Assert.Equal(new RunCardId(5), _state.Selection.UpgradeCard);
 
         _state.Refresh(_decks.Forge(deck: []));
 

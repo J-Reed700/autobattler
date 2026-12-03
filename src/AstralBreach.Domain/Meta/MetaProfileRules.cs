@@ -42,7 +42,7 @@ internal static class MetaProfileRules
             profile.TotalRuns - profile.TotalVictories >= recentDefeats,
             $"Saved profile counts {profile.TotalRuns} runs and {profile.TotalVictories} victories but recent runs hold {recentDefeats} defeats.");
         UnreachableStateException.ThrowUnless(
-            profile.RecentRuns.Select(static entry => entry.Identity.RunId).Distinct(StringComparer.Ordinal).Count() == profile.RecentRuns.Count,
+            profile.RecentRuns.Select(static entry => entry.Identity.RunId).Distinct().Count() == profile.RecentRuns.Count,
             "Saved profile records a run twice.");
     }
 

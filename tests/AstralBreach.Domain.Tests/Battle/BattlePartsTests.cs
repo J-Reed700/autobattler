@@ -103,7 +103,7 @@ public sealed class BattlePartsTests
     }
 
     private static BattleSetup SetupWithout(string missing) => new(
-        missing == "Encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", false, []),
+        missing == "Encounter" ? null! : new EncounterDefinition(new EncounterDefId("enc_net"), "Net", []),
         missing == "Sector" ? null! : new BattleSector(1, 0, 0, SectorModifier.None),
         missing == "Commander" ? null! : new BattleCommander(Commander(), 100, null, []),
         missing == "Relics" ? null! : [],

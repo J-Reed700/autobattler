@@ -12,11 +12,11 @@ namespace AstralBreach.Client.Scenes.UI.Forge;
 internal sealed class ForgeEnchantPage
 {
     private readonly ArtLibrary _art;
-    private readonly Action<int> _pickCard;
+    private readonly Action<RunCardId> _pickCard;
     private readonly Action<EnchantmentDefId> _pickEnchantment;
     private readonly VBoxContainer _cards;
     private readonly VBoxContainer _enchantments;
-    private readonly ForgePicks<int> _cardPicks = new();
+    private readonly ForgePicks<RunCardId> _cardPicks = new();
     private readonly ForgePicks<EnchantmentDefId> _enchantmentPicks = new();
     private readonly ForgeConfirmBar _confirm;
 
@@ -28,7 +28,7 @@ internal sealed class ForgeEnchantPage
     public ForgeEnchantPage(ArtLibrary art, 
         Control workspace,
         SegmentedTabs<ForgeTab> tabs,
-        Action<int> pickCard,
+        Action<RunCardId> pickCard,
         Action<EnchantmentDefId> pickEnchantment,
         Action apply)
     {

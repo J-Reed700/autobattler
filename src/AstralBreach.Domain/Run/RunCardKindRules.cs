@@ -38,16 +38,11 @@ internal static class RunCardKindRules
     }
 
     /// <summary>
-    /// A battle reward's card choices and an armory's requisition cards come from the spoils picker, which only offers a
-    /// starter card when the content has no other.
+    /// A battle reward's card choices and an armory's requisition cards come from the spoils picker, which never offers
+    /// a starter card.
     /// </summary>
     private static void CheckSpoils(RunMemento memento, IContentDefinitions content)
     {
-        if (!RewardCardPicks.ContentOffersSpoils(content.Cards.Values))
-        {
-            return;
-        }
-
         IEnumerable<(string Holder, CardDefId Card)> offered =
         [
             .. (memento.Position.Room.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
@@ -56,7 +51,7 @@ internal static class RunCardKindRules
         foreach ((string holder, CardDefId cardId) in offered)
         {
             UnreachableStateException.ThrowUnless(
-                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || RewardCardPicks.IsOfferedAsSpoil(definition),
+                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || !definition.IsStarter,
                 $"Saved {holder} {cardId} is a starter card, which spoils never offer.");
         }
     }

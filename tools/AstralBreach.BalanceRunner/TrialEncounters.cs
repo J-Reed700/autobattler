@@ -1,7 +1,7 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run.MapGeneration;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner;
 
@@ -26,7 +26,7 @@ internal static class TrialEncounters
 
     private static int TierFloor(EncounterTier tier) => tier switch
     {
-        EncounterTier.Boss => ActMapGenerator.BossFloor,
+        EncounterTier.Boss => ActMapLayout.BossFloor,
         EncounterTier.Elite => EliteFloor,
         _ => SkirmishFloor
     };

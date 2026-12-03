@@ -71,7 +71,6 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
         EncounterDefinition encounter = new(
             new EncounterDefId("zz_frail_bearer_encounter"),
             "Frail Bearer",
-            IsBossEncounter: false,
             [new EnemySpawnSpec(frail.Id, 1, 3, IsDoctrineBearer: true), new EnemySpawnSpec(new UnitDefId("aegis_corruptor"), 6, 0)],
             EncounterTier.Elite,
             DoctrineId: new DoctrineDefId("doctrine_feedback_loop"));

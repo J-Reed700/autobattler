@@ -24,7 +24,7 @@ internal static class UnitMapper
                 UnitClass: fields.Stated(nameof(unit.UnitClass), unit.UnitClass),
                 MovementArchetype: fields.Stated(nameof(unit.MovementArchetype), unit.MovementArchetype),
                 TargetingPriority: fields.Stated(nameof(unit.TargetingPriority), unit.TargetingPriority),
-                Traits: unit.Traits is { Count: > 0 } ? unit.Traits : null,
+                Traits: [.. unit.Traits ?? []],
                 IsLegendaryHero: unit.IsLegendaryHero,
                 SwarmSummonFor: unit.SwarmSummonFor),
             // A unit whose stats are missing loads with none; the problem holds it back.

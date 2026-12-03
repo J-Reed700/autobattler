@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Content;
@@ -6,7 +7,7 @@ namespace AstralBreach.Domain.Content;
 /// <param name="UnitClass">The unit's class.</param>
 /// <param name="MovementArchetype">How the unit moves on the board.</param>
 /// <param name="TargetingPriority">Which enemy the unit picks to attack.</param>
-/// <param name="Traits">The unit's traits; null for a unit with none.</param>
+/// <param name="Traits">The unit's traits; empty for a unit with none.</param>
 /// <param name="IsLegendaryHero">Whether the unit is a legendary hero.</param>
 /// <param name="SwarmSummonFor">
 /// The side whose Swarm synergy leaves this unit where one of the side's units falls; null for a unit that is no
@@ -16,10 +17,10 @@ public sealed record UnitProfile(
     UnitClass UnitClass,
     MovementArchetype MovementArchetype,
     TargetingPriority TargetingPriority,
-    IReadOnlyList<UnitTrait>? Traits = null,
+    ImmutableArray<UnitTrait> Traits,
     bool IsLegendaryHero = false,
     Faction? SwarmSummonFor = null)
 {
     /// <summary>Whether the unit carries <paramref name="trait"/>.</summary>
-    public bool HasTrait(UnitTrait trait) => Traits is not null && Traits.Contains(trait);
+    public bool HasTrait(UnitTrait trait) => Traits.Contains(trait);
 }

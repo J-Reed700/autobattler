@@ -61,15 +61,14 @@ public sealed class SquadMapperTests
     }
 
     [Fact]
-    public void ABossNodeWithoutABossClassUnitNamesItsFirstUnitTheBoss()
+    public void AnEncounterWithoutABossClassUnitNamesNoBossWhateverTheNodeType()
     {
         EncounterDefinition encounter = _samples.Catalog.Encounters.Values.First(candidate => !HasBoss(candidate));
-        UnitDefId lead = encounter.Spawns[0].UnitDefId;
 
         SquadPreview squad = Squad(encounter, MapNodeType.Boss);
 
-        Assert.Equal(lead, squad.BossUnitId);
-        Assert.Equal(_samples.Catalog.Units[lead].Name, squad.BossName);
+        Assert.Null(squad.BossUnitId);
+        Assert.Null(squad.BossName);
     }
 
     [Fact]

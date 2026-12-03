@@ -7,10 +7,9 @@ namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 /// <summary>Save-file shape of one finished run in the meta profile's history (<see cref="RunHistoryEntry"/>).</summary>
 internal sealed class RunHistoryEntryDto
 {
-    public required string RunId { get; init; }
+    public required RunId RunId { get; init; }
     public required ulong Seed { get; init; }
     public required CommanderDefId CommanderId { get; init; }
-    public required string CommanderName { get; init; }
     public required BattleModeKind Mode { get; init; }
     public required int BreachDepth { get; init; }
     public required bool Victory { get; init; }
@@ -27,7 +26,6 @@ internal sealed class RunHistoryEntryDto
             RunId = entry.Identity.RunId,
             Seed = entry.Identity.Seed,
             CommanderId = entry.Identity.CommanderId,
-            CommanderName = entry.CommanderName,
             Mode = entry.Identity.Mode,
             BreachDepth = entry.Identity.BreachDepth,
             Victory = entry.Outcome.Victory,
@@ -40,7 +38,6 @@ internal sealed class RunHistoryEntryDto
 
     public RunHistoryEntry ToDomain() => new(
         new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
-        CommanderName,
         new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated),
         CompletedAtUtc);
 }

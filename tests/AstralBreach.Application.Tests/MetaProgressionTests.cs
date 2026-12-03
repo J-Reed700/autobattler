@@ -73,7 +73,7 @@ public sealed class MetaProgressionTests
     public void LoadSnapshotsTheSavedRecordsHistoryAndCosmetics()
     {
         var repository = new InMemoryMetaRepository();
-        var entry = new RunHistoryEntry(new RunIdentity(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, BattleModeKind.RealtimeBlitz, 3), "Vaelis", new RunOutcome(true, 3, 9, 2), FinishedAt);
+        var entry = new RunHistoryEntry(new RunIdentity(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, BattleModeKind.RealtimeBlitz, 3), new RunOutcome(true, 3, 9, 2), FinishedAt);
         repository.Save(MetaProfile.Empty.RecordRun(entry).UnlockCosmetic(Crown).EquipCosmetic(Vaelis, Catalog.GetCosmetic(Crown)));
 
         MetaSnapshot meta = MetaProgression.Load(repository, Catalog).Progression.GetSnapshot();
@@ -82,7 +82,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(3, meta.Records.HighestDepthByCommander[Vaelis]);
         RunHistorySnapshot run = Assert.Single(meta.RecentRuns);
         Assert.Equal(new RunSettingsSnapshot(entry.Identity.RunId, 42UL, BattleModeKind.RealtimeBlitz, 3), run.Settings);
-        Assert.Equal((Vaelis, "Vaelis", FinishedAt), (run.CommanderId, run.CommanderName, run.CompletedAtUtc));
+        Assert.Equal((Vaelis, FinishedAt), (run.CommanderId, run.CompletedAtUtc));
         Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2), run.Outcome);
         Assert.Equal(RunActs.Total, meta.TotalActs);
         Assert.True(meta.Cosmetics.IsUnlocked(Crown));
@@ -192,7 +192,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(0, meta.Records.HighestDepthByCommander[Vaelis]);
         RunHistorySnapshot run = Assert.Single(meta.RecentRuns);
         Assert.Equal(won.Settings, run.Settings);
-        Assert.Equal((Vaelis, won.Commander.Definition.Name, FinishedAt), (run.CommanderId, run.CommanderName, run.CompletedAtUtc));
+        Assert.Equal((Vaelis, FinishedAt), (run.CommanderId, run.CompletedAtUtc));
         Assert.Equal(
             new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated),
             run.Outcome);

@@ -21,6 +21,6 @@ internal static class EnergyCostMapper
     /// <summary>The upgrade a card at <paramref name="upgradeLevel"/> can still take; null once it can take none.</summary>
     public static CardUpgradeSnapshot? UpgradeFrom(CardDefinition definition, int upgradeLevel) =>
         CardInstance.CanBeUpgradedFrom(upgradeLevel)
-            ? new CardUpgradeSnapshot(CardInstance.UpgradedLevel, AtUpgradeLevel(definition, CardInstance.UpgradedLevel))
+            ? new CardUpgradeSnapshot(CardUpgradeLevel.Upgraded, AtUpgradeLevel(definition, CardUpgradeLevel.Upgraded))
             : null;
 }

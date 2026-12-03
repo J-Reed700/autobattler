@@ -17,7 +17,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
         ArgumentNullException.ThrowIfNull(snapshot);
         RunRecorder recorder = context.Recorder;
         ItemDefId missing = ContentPicks.MissingItem;
-        int firstCard = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId firstCard = snapshot.Inventory.Deck[0].RunCardId;
         recorder.Refused($"equip {missing} on commander", RunOperationError.UnknownItem, s => s.EquipItemOnCommander(missing));
         recorder.Refused($"equip {missing} on card {firstCard}", RunOperationError.UnknownItem, s => s.EquipItemOnCard(firstCard, missing));
         if (context.Picks.ItemHeldNowhere(snapshot) is { } nowhere)
@@ -29,7 +29,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
     private void ProbeItemHeldNowhere(RunSnapshot snapshot, ItemDefId nowhere)
     {
         RunRecorder recorder = context.Recorder;
-        const int noCard = ContentPicks.MissingRunCardId;
+        RunCardId noCard = ContentPicks.MissingRunCardId;
         bool commanderFull = snapshot.Commander.EquippedItemIds.Count >= snapshot.Inventory.MaxItemsPerUnit;
         recorder.Refused($"equip {nowhere} on commander",
             commanderFull ? RunOperationError.ItemSlotsFull : RunOperationError.ItemNotInStash, s => s.EquipItemOnCommander(nowhere));

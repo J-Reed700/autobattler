@@ -120,7 +120,7 @@ public sealed record MetaProfile
 
         for (int i = 0; i < RecentRuns.Count; i++)
         {
-            if (string.Equals(RecentRuns[i].Identity.RunId, entry.Identity.RunId, StringComparison.Ordinal))
+            if (RecentRuns[i].Identity.RunId == entry.Identity.RunId)
             {
                 return this;
             }

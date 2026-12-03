@@ -64,9 +64,9 @@ public sealed class ActMapGeneratorTests
     {
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
-        ActMap seed1Act1 = generator.Generate(1, 1001UL, TestEncounters, TestEvents);
-        ActMap seed2Act1 = generator.Generate(1, 2002UL, TestEncounters, TestEvents);
-        ActMap seed1Act2 = generator.Generate(2, 1001UL, TestEncounters, TestEvents);
+        ActMap seed1Act1 = generator.Generate(1, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap seed2Act1 = generator.Generate(1, 2002UL, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap seed1Act2 = generator.Generate(2, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
 
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed2Act1));
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed1Act2));

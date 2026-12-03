@@ -116,7 +116,7 @@ public sealed class DoctrineBearerTests
     public void ASetupRefusesADoctrineItsEncounterDoesNotName()
     {
         EncounterDefinition encounter = new(
-            new EncounterDefId("enc_net"), "Net Encounter", false, [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
+            new EncounterDefId("enc_net"), "Net Encounter", [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
             DoctrineId: new DoctrineDefId("doctrine_net_other"));
         UnitDefinition commander = new UnitDefinitionBuilder().Named(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build();
 

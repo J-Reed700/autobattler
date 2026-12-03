@@ -59,13 +59,17 @@ public sealed class VoidMarketStockTests
     }
 
     [Fact]
-    public void APoolWithoutOffFactionCardsFallsBackToSixCardsNoneExotic()
+    public void APoolWithoutOffFactionCardsCannotStockAMarket()
     {
-        // Synthetic pool with no off-faction cards falls back gracefully with IsExotic = false.
-        RunAggregate monoRun = Start(_commander, _map, 0xCAFE02UL, VanguardWorld.Content(_commander, _map));
-        Assert.Equal(RunOperationError.None, monoRun.SelectNode(new MapNodeId(1)));
+        // Content must stock the exotic shelf; a pool with none is refused rather than quietly stocking five cards or a starter.
+        TestContent monoPool = VanguardWorld.Content(_commander, _map) with
+        {
+            Cards = VanguardWorld.Content(_commander, _map).Cards.Values
+                .Where(static card => card.FactionTag != ShelfFillers.ForeignFaction)
+                .ToDictionary(static card => card.Id)
+        };
+        RunAggregate run = Start(_commander, _map, 0xCAFE02UL, monoPool);
 
-        Assert.Equal(6, monoRun.ActiveShop!.Cards.Count);
-        Assert.All(monoRun.ActiveShop.Cards, static offer => Assert.False(offer.IsExotic));
+        Assert.Throws<InvalidOperationException>(() => run.SelectNode(new MapNodeId(1)));
     }
 }

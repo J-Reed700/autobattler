@@ -1,10 +1,11 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Run.MapGeneration;
 
 /// <summary>
-/// Slay-the-Spire-style random walks from the first floor up to the pre-boss floor, one lane at most aside per floor.
+/// Random walks from the first floor up to the pre-boss floor, one lane at most aside per floor.
 /// No step crosses one taken before it, so the paths never cross; the walks branch and merge where they meet.
 /// </summary>
 internal sealed class RandomWalkCarver
@@ -70,5 +71,5 @@ internal sealed class RandomWalkCarver
 
     private int Step(int lane, IReadOnlyList<int> targets) => targets.Count == 1
         ? targets[0]
-        : WeightedRoll.Pick([.. targets.Select(target => new Weighted<int>(target, target == lane ? StraightStepWeight : DiagonalStepWeight))], _rng);
+        : WeightedDraw.PickByFraction([.. targets.Select(target => new Weighted<int>(target, target == lane ? StraightStepWeight : DiagonalStepWeight))], _rng);
 }

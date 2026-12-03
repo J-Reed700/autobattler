@@ -152,21 +152,6 @@ public sealed class RunAggregateThresholdTests
         Assert.Equal(drops, run.PendingReward!.CosmeticReward is not null);
     }
 
-    [Fact]
-    public void AShopFillsAnOpenSlotWithAnotherFactionsCardBeforeAStarter()
-    {
-        // Three cards stock three slots, short of the exotic one, and no card of the commander's faction is left for the
-        // first, so it takes the other faction's card; drawing from the whole pool instead, a common roll finds no
-        // common and could land on a starter.
-        CardDefinition foreign = OrderCard("card_foreign", CardRarity.Rare, factionTag: "aegis");
-        ActMap map = MapOf(1, MapNodeType.VoidMarket);
-        RunAggregate run = Start(map, ContentFor(map, [.. Cards, foreign]));
-
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
-
-        Assert.Equal(foreign.Id, run.ActiveShop!.Cards[0].CardDefId);
-    }
-
     private static void AssertCostsExactly(
         RunMemento memento, ActMap map, IContentDefinitions content, int cost, Func<RunAggregate, RunOperationError> pay)
     {

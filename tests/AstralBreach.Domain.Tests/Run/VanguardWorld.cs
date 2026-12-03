@@ -45,7 +45,7 @@ internal static class VanguardWorld
         new(
             CommanderUnitId,
             "Kael",
-            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest),
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
             new UnitStats(maxHp, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
             Reforming: false,
             new UnitKit(InnateTriggers: []));
@@ -109,12 +109,12 @@ internal static class VanguardWorld
         new ItemDefinition(new ItemDefId("item_c"), "Singularity Coil", "Mythic boost", ItemRarity.Mythic, new StatModifier { Flux = 12 })
     ];
 
-    /// <summary>Content of <paramref name="commander"/> with a unit of <see cref="StartingMaxHp"/>, the card and relic pools, on <paramref name="map"/>.</summary>
+    /// <summary>Content of <paramref name="commander"/> with a unit of <see cref="StartingMaxHp"/>, the card and relic pools (the cards stocking every shop shelf too), on <paramref name="map"/>.</summary>
     public static TestContent Content(CommanderDefinition commander, ActMap map) => Content(commander, map, StartingMaxHp);
 
     /// <summary>Content of <paramref name="commander"/> with a unit of <paramref name="maxHp"/>, the card and relic pools, on <paramref name="map"/>.</summary>
     public static TestContent Content(CommanderDefinition commander, ActMap map, int maxHp) =>
-        TestContent.ForRun(commander, CommanderUnit(maxHp), CardPool(), RelicPool(), map) with
+        TestContent.ForRun(commander, CommanderUnit(maxHp), CardPool(), RelicPool(), map).WithStockedShelves(commander.FactionTag) with
         {
             Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [EnchantmentId] = new(EnchantmentId, "Reactive", "Test.") }
         };

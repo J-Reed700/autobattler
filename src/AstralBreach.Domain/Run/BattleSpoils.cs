@@ -1,6 +1,5 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run.Picking;
 
@@ -8,8 +7,8 @@ namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// The spoils of a won skirmish or elite: its Salvage, paid at once, and a reward to claim from. The reward offers
-/// cards, which can drop upgraded, and may add an item; an elite adds a relic and may add a hero trophy. A battle in
-/// an Overclocked sector is an apex battle: its first card is heroic when one can be, and both its relic and item can
+/// cards, which can drop upgraded, and may add an item; an elite adds a relic and may add a hero trophy. An apex
+/// battle (see <see cref="MapNode.IsApex"/>) leads with a heroic card when one can be, and both its relic and item can
 /// be claimed.
 /// </summary>
 internal static class BattleSpoils
@@ -17,6 +16,9 @@ internal static class BattleSpoils
     private const ulong RewardSalt = 0x243F6A8885A308D3UL;
     private const int CardChoiceCount = 3;
     private const double EliteCosmeticChance = 0.80;
+
+    /// <summary>Before <see cref="ItemEveryWinFromAct"/>, an ordinary battle drops an item on the first win and then on each one this many wins after the last.</summary>
+    private const int AlternateWins = 2;
 
     /// <summary>From this act on, relic and trophy drops lean rarer.</summary>
     private const int RarerDropsFromAct = 2;
@@ -49,24 +51,16 @@ internal static class BattleSpoils
     /// <summary>A Flux Surge sector upgrades every card; elsewhere the chance of each grows with the act.</summary>
     private static ImmutableArray<int> UpgradeLevels(int cardCount, SectorModifierRule sector, int actNumber, DeterministicRng rng)
     {
-        double chance = sector.UpgradesEveryRewardCard ? 1.0 : UpgradeChance(actNumber);
+        double chance = sector.UpgradesEveryRewardCard ? 1.0 : CardUpgradeOdds.ForReward(actNumber);
         ImmutableArray<int>.Builder levels = ImmutableArray.CreateBuilder<int>(cardCount);
         for (int i = 0; i < cardCount; i++)
         {
             bool upgraded = chance >= 1.0 || (chance > 0.0 && rng.NextDouble() < chance);
-            levels.Add(upgraded ? CardInstance.UpgradedLevel : 0);
+            levels.Add(upgraded ? CardUpgradeLevel.Upgraded : 0);
         }
 
         return levels.MoveToImmutable();
     }
-
-    /// <summary>The chance a reward card comes upgraded outside a Flux Surge sector, by act: none in act 1, then growing with the act.</summary>
-    private static double UpgradeChance(int actNumber) => actNumber switch
-    {
-        1 => 0.0,
-        2 => 0.25,
-        _ => 0.50
-    };
 
     private static RelicDefId? EliteRelic(RunState state, RunContent content, DeterministicRng rng, bool apex)
     {
@@ -76,22 +70,28 @@ internal static class BattleSpoils
     }
 
     /// <summary>
-    /// An elite or a Bounty Signal sector always drops an item, leaning rare, and an apex one leans mythic. Other battles
-    /// drop one on every odd-numbered win, and on every win late in the run.
+    /// An elite or a sector that guarantees an item always drops one, leaning rare, and an apex one leans mythic. Other
+    /// battles drop one on alternate wins, and on every win late in the run.
     /// </summary>
     private static ItemDefId? ItemDrop(RunState state, RunContent content, MapNode node, DeterministicRng rng)
     {
-        int actNumber = state.ActNumber;
-        ItemDraw? draw = content.ItemPool.IsEmpty ? null
-            : node.NodeType == MapNodeType.Elite || SectorModifierRules.For(node.Modifier).GuaranteesItem
-                ? new ItemDraw(AlwaysPreferHighRarity: true, actNumber, BoostMythic: node.IsApex)
-                : state.Progress.BattlesWon % 2 == 1 || actNumber >= ItemEveryWinFromAct
-                    ? new ItemDraw(AlwaysPreferHighRarity: false, actNumber, BoostMythic: false)
-                    : null;
+        ItemDraw? draw = content.ItemPool.IsEmpty ? null : ItemDrawFor(state, node);
         return draw is null ? null : ItemPicker.PickWeighted(content.ItemPool, rng, draw).Id;
     }
 
-    // Elite battles roll a strictly cosmetic hero trophy ON TOP OF normal spoils (never competes with Relic or Gear).
+    private static ItemDraw? ItemDrawFor(RunState state, MapNode node)
+    {
+        int actNumber = state.ActNumber;
+        if (node.NodeType == MapNodeType.Elite || SectorModifierRules.For(node.Modifier).GuaranteesItem)
+        {
+            return new ItemDraw(node.IsApex ? DropLean.Mythic : DropLean.Rare, actNumber);
+        }
+
+        bool drops = state.Progress.BattlesWon % AlternateWins == 1 || actNumber >= ItemEveryWinFromAct;
+        return drops ? new ItemDraw(DropLean.Ordinary, actNumber) : null;
+    }
+
+    /// <summary>An elite's hero trophy is cosmetic, so it comes on top of the other spoils and never competes with the relic or the gear.</summary>
     private static CosmeticDefId? EliteTrophy(
         RunState state, RunContent content, DeterministicRng rng, bool apex, IReadOnlySet<CosmeticDefId> ownedCosmeticIds)
     {

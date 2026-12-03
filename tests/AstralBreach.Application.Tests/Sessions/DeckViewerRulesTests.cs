@@ -38,7 +38,7 @@ public sealed class DeckViewerRulesTests : IClassFixture<RealContentFixture>
         _content.StartRun(repository, Seed);
         TestHelpers.SaveEditedRun(repository, memento => memento with
         {
-            Deck = new RunDeck([.. deck.Select((id, index) => RunCardEntry.Joining(index + 1, new CardDefId(id), upgradeLevel: 0))], NextRunCardId: deck.Length + 1)
+            Deck = new RunDeck([.. deck.Select((id, index) => RunCardEntry.Joining(new RunCardId(index + 1), new CardDefId(id), upgradeLevel: 0))], NextRunCardId: new RunCardId(deck.Length + 1))
         });
 
         RunSnapshot run = _content.Resume(repository).GetSnapshot();

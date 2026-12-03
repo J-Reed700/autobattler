@@ -46,7 +46,7 @@ public sealed partial class ArmoryRelayGoldenScene : Node
     {
         view.ClaimGearRequested += events.Of<ItemDefId>(nameof(ArmoryRelayView.ClaimGearRequested));
         view.ClaimCardRequested += events.Of<CardDefId>(nameof(ArmoryRelayView.ClaimCardRequested));
-        view.ReplicateDeckCardRequested += events.Of<int>(nameof(ArmoryRelayView.ReplicateDeckCardRequested));
+        view.ReplicateDeckCardRequested += events.Of<RunCardId>(nameof(ArmoryRelayView.ReplicateDeckCardRequested));
         view.LeaveRequested += events.Of(nameof(ArmoryRelayView.LeaveRequested));
         view.ClaimGearRequested += itemId => stage.SyncWhenTaken(stage.Run.ClaimArmoryGear(itemId));
         view.ClaimCardRequested += cardId => stage.SyncWhenTaken(stage.Run.ClaimArmoryCard(cardId));

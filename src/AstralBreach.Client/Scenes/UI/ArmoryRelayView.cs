@@ -26,7 +26,7 @@ public sealed partial class ArmoryRelayView : Control
 
     public event Action<ItemDefId>? ClaimGearRequested;
     public event Action<CardDefId>? ClaimCardRequested;
-    public event Action<int>? ReplicateDeckCardRequested;
+    public event Action<RunCardId>? ReplicateDeckCardRequested;
     public event Action? LeaveRequested;
 
     private LiveArmoryRelay Live => _live ?? throw new InvalidOperationException("The armory's scene has not been built yet.");

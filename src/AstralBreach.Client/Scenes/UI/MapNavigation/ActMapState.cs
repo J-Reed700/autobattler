@@ -1,7 +1,9 @@
+using AstralBreach.Application.Snapshots;
+
 namespace AstralBreach.Client.Scenes.UI.MapNavigation;
 
 /// <summary>
-/// What the act map keeps whether or not its scene is built: the run it was last asked to show, and the event summary
+/// What the act map keeps whether or not its scene is built: the run it was last asked to show, and the room outcome
 /// whose toast the player dismissed.
 /// </summary>
 internal sealed class ActMapState
@@ -18,8 +20,8 @@ internal sealed class ActMapState
     /// <summary>Whether the last run the map was asked to show stands in another act than the one before it.</summary>
     public bool ShowsNewAct { get; private set; }
 
-    /// <summary>The event summary whose toast the player dismissed: it shows no toast while the run reports it.</summary>
-    public string? DismissedSummary { get; private set; }
+    /// <summary>The room outcome whose toast the player dismissed: it shows no toast while the run reports it.</summary>
+    public RoomOutcomeSnapshot? DismissedOutcome { get; private set; }
 
     /// <summary>Takes what the map is asked to show.</summary>
     public void Show(ActMapSource source)
@@ -29,7 +31,7 @@ internal sealed class ActMapState
         _source = source;
     }
 
-    /// <summary>Dismisses the toast of the event summary the run now reports.</summary>
+    /// <summary>Dismisses the toast of the room outcome the run now reports.</summary>
     /// <exception cref="InvalidOperationException">The map hasn't been asked to show a run yet.</exception>
-    public void DismissToast() => DismissedSummary = Source.Run.Progress.LastEventSummary;
+    public void DismissToast() => DismissedOutcome = Source.Run.Progress.LastOutcome;
 }
