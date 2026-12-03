@@ -1,6 +1,8 @@
 import { useState } from "react";
 import {
+  Blocks,
   ChevronDown,
+  Gamepad2,
   HelpCircle,
   PackageCheck,
   RefreshCw,
@@ -18,10 +20,13 @@ interface TopNavBarProps {
   wsStatus: WsConnectionStatus;
   rebuilding: boolean;
   exportingSprites: boolean;
+  syncingGodot: boolean;
   currentUnitId: string;
   currentAssetKind: string;
   onRebuildHarness: () => void;
   onExportSprites: (scope: "current" | "overridden" | "all") => void;
+  onSyncGodot: (scope: "current" | "overridden" | "all") => void;
+  onOpenPartsKit: () => void;
   onOpenShortcuts: () => void;
 }
 
@@ -32,13 +37,17 @@ export function TopNavBar({
   wsStatus,
   rebuilding,
   exportingSprites,
+  syncingGodot,
   currentUnitId,
   currentAssetKind,
   onRebuildHarness,
   onExportSprites,
+  onSyncGodot,
+  onOpenPartsKit,
   onOpenShortcuts,
 }: TopNavBarProps) {
   const [exportMenuOpen, setExportMenuOpen] = useState(false);
+  const [godotMenuOpen, setGodotMenuOpen] = useState(false);
 
   return (
     <header className="topbar">
@@ -144,6 +153,70 @@ export function TopNavBar({
             </div>
           )}
         </div>
+
+        <div className="dropdown-wrap">
+          <button
+            type="button"
+            className={`btn btn-secondary btn-sm ${syncingGodot ? "is-busy" : ""}`}
+            disabled={syncingGodot}
+            onClick={() => setGodotMenuOpen((v) => !v)}
+            title="Bake UnitForge portraits + strips into src/AstralBreach.Client/Assets/Units"
+          >
+            <Gamepad2 size={13} />
+            <span>{syncingGodot ? "Syncing…" : "Sync Godot"}</span>
+            <ChevronDown size={11} />
+          </button>
+
+          {godotMenuOpen && (
+            <div
+              className="dropdown-menu"
+              onMouseLeave={() => setGodotMenuOpen(false)}
+            >
+              {currentUnitId && currentAssetKind === "unitforge" && (
+                <button
+                  type="button"
+                  className="dropdown-item"
+                  onClick={() => {
+                    setGodotMenuOpen(false);
+                    onSyncGodot("current");
+                  }}
+                >
+                  Sync Current ({currentUnitId})
+                </button>
+              )}
+              <button
+                type="button"
+                className="dropdown-item"
+                onClick={() => {
+                  setGodotMenuOpen(false);
+                  onSyncGodot("overridden");
+                }}
+              >
+                Sync Overridden (.pfo.json)
+              </button>
+              <button
+                type="button"
+                className="dropdown-item"
+                onClick={() => {
+                  setGodotMenuOpen(false);
+                  onSyncGodot("all");
+                }}
+              >
+                Sync All 141 Units
+              </button>
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={onOpenPartsKit}
+          title="Browse UnitForge reusable Parts/*.cs kit"
+        >
+          <Blocks size={13} />
+          <span>Parts Kit</span>
+        </button>
 
         <button
           type="button"
