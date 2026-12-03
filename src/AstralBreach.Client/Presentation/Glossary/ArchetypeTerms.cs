@@ -25,7 +25,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • KITING RANGER", AstralPalette.PlayerAccent),
             pattern: @"Skirmisher",
-            body: "Fights at range and dashes 1 hex away when threatened in melee while dash is off cooldown.",
+            body: $"Fights at range and dashes {Amount(RuleFigures.Current.Combat.SkirmisherDashHexes)} hex away when threatened in melee while dash is off cooldown.",
             relatedIds: ["phase_stalker", "vanguard", "haste"]),
 
         GlossaryTerm.Of(

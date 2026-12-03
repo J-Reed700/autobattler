@@ -38,8 +38,8 @@ public static class CardTargetJudge
 
         if (battle.Grid.GetOccupant(at) is { } occupantId)
         {
-            Unit? occupant = battle.GetUnit(occupantId);
-            return occupant is not null && occupant.IsAlive && occupant.Faction == Faction.Player && occupant.Definition.Id == unitDefId
+            Unit occupant = battle.GetUnit(occupantId);
+            return occupant.IsAlive && occupant.Faction == Faction.Player && occupant.Definition.Id == unitDefId
                 ? CardTargetVerdict.Promoting(occupant)
                 : CardTargetVerdict.Refused(BattleCommandError.HexHeldByOtherUnit);
         }

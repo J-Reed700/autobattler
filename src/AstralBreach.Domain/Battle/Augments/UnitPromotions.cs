@@ -23,7 +23,7 @@ internal sealed class UnitPromotions(
     /// it, even when the promotion happens inside another command (an augment that promotes, or every second
     /// reforging), because the battle has always delivered them there and its records keep that order.
     /// </summary>
-    public bool Promote(UnitId unitId)
+    public bool TryPromote(UnitId unitId)
     {
         Unit? unit = roster.FindLiving(unitId);
         HexCoord? hex = roster.PositionOf(unitId);

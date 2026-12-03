@@ -41020,54 +41020,54 @@ overlay draw calls of Board: 141
 -- checkpoint 531 at frame 1758: #a6f3a87ba31657d3 over 268 blocks
 -- checkpoint 532 at frame 1759: #1eb5aea41fe2a3cf over 268 blocks
 -- checkpoint 533 at frame 1760: #32b6e3b4dd03f690 over 276 blocks
--- checkpoint 534 at frame 1761: #23ca6730d4a2d98e over 298 blocks
--- checkpoint 535 at frame 1762: #0298a01eb7278ba5 over 304 blocks
--- checkpoint 536 at frame 1763: #79a26ffa2c351f1e over 302 blocks
+-- checkpoint 534 at frame 1761: #75cc1cf05c11d2c1 over 298 blocks
+-- checkpoint 535 at frame 1762: #de2b4490474b1477 over 304 blocks
+-- checkpoint 536 at frame 1763: #ff83e67cc5305a66 over 302 blocks
 event HitstopRequested(0.0650)
--- checkpoint 537 at frame 1764: #0e73bb4635dbf4e6 over 308 blocks
--- checkpoint 538 at frame 1765: #ae618be87b41af63 over 311 blocks
--- checkpoint 539 at frame 1766: #3ea6826cf8895ce7 over 303 blocks
--- checkpoint 540 at frame 1767: #59f545e5b5ba4fc2 over 312 blocks
--- checkpoint 541 at frame 1768: #ef1d507ff31c908d over 308 blocks
--- checkpoint 542 at frame 1769: #8b7af66952b34638 over 305 blocks
+-- checkpoint 537 at frame 1764: #15a0b59ef6e36a00 over 308 blocks
+-- checkpoint 538 at frame 1765: #d48009be7206f2c2 over 311 blocks
+-- checkpoint 539 at frame 1766: #77665bdd2e37300f over 303 blocks
+-- checkpoint 540 at frame 1767: #5ee285208fe3b177 over 312 blocks
+-- checkpoint 541 at frame 1768: #204b8596c9753105 over 308 blocks
+-- checkpoint 542 at frame 1769: #c4ebb5f341016ba8 over 305 blocks
 event HitstopRequested(0.0550)
--- checkpoint 543 at frame 1770: #29ec4661669d02b1 over 304 blocks
--- checkpoint 544 at frame 1771: #1eb876368678a73a over 304 blocks
--- checkpoint 545 at frame 1772: #5f6d346af66eb046 over 290 blocks
--- checkpoint 546 at frame 1773: #2f93e651cd0f78b3 over 274 blocks
--- checkpoint 547 at frame 1774: #a3341c849a2c7532 over 262 blocks
--- checkpoint 548 at frame 1775: #4b8bc1871325e98c over 261 blocks
--- checkpoint 549 at frame 1776: #ef7a0f75210ceb58 over 256 blocks
--- checkpoint 550 at frame 1777: #782483667fdb9e50 over 250 blocks
--- checkpoint 551 at frame 1778: #01ba58cdcf5318ee over 252 blocks
--- checkpoint 552 at frame 1779: #511869c7ff939f7d over 250 blocks
--- checkpoint 553 at frame 1780: #f8653a7917c1ee07 over 269 blocks
--- checkpoint 554 at frame 1781: #67cebbe79051d561 over 278 blocks
+-- checkpoint 543 at frame 1770: #f991701192589bcd over 304 blocks
+-- checkpoint 544 at frame 1771: #6012ad875ac4708d over 304 blocks
+-- checkpoint 545 at frame 1772: #16ee37d99e97384b over 290 blocks
+-- checkpoint 546 at frame 1773: #44ad9d09174a97c1 over 274 blocks
+-- checkpoint 547 at frame 1774: #a57b761c1072ed34 over 262 blocks
+-- checkpoint 548 at frame 1775: #31b5e3c50c556204 over 261 blocks
+-- checkpoint 549 at frame 1776: #39b5fdd2e0bffc65 over 256 blocks
+-- checkpoint 550 at frame 1777: #e0082fb56da7ff77 over 250 blocks
+-- checkpoint 551 at frame 1778: #a3bf5f18c3826a7b over 252 blocks
+-- checkpoint 552 at frame 1779: #a303ebf16ff25355 over 250 blocks
+-- checkpoint 553 at frame 1780: #7a783abb288e4d15 over 269 blocks
+-- checkpoint 554 at frame 1781: #9bd07326a240c081 over 278 blocks
 event HitstopRequested(0.0320)
--- checkpoint 555 at frame 1782: #412174eb3fd4ac7b over 271 blocks
--- checkpoint 556 at frame 1783: #389196cd1c46bfcc over 269 blocks
--- checkpoint 557 at frame 1784: #667b829d592638d8 over 269 blocks
--- checkpoint 558 at frame 1785: #5b3c767070308d64 over 265 blocks
--- checkpoint 559 at frame 1786: #d44ce0281d758c9a over 259 blocks
--- checkpoint 560 at frame 1787: #3f60d77b14d19c4a over 253 blocks
+-- checkpoint 555 at frame 1782: #400a881ada2978d1 over 271 blocks
+-- checkpoint 556 at frame 1783: #dedceb166015da4e over 269 blocks
+-- checkpoint 557 at frame 1784: #dfe391c4ddafb679 over 269 blocks
+-- checkpoint 558 at frame 1785: #0528b4a81230e66b over 265 blocks
+-- checkpoint 559 at frame 1786: #4d075e3d4b43988e over 259 blocks
+-- checkpoint 560 at frame 1787: #27af5dcce5107a21 over 253 blocks
 event HitstopRequested(0.0550)
--- checkpoint 561 at frame 1788: #d8630d3abbddc7ff over 265 blocks
--- checkpoint 562 at frame 1789: #60ce26bd80c76638 over 262 blocks
--- checkpoint 563 at frame 1790: #b372a8c25284b129 over 260 blocks
--- checkpoint 564 at frame 1791: #fbc24eb37d635cd8 over 255 blocks
--- checkpoint 565 at frame 1792: #f038e5b8f728ea92 over 253 blocks
--- checkpoint 566 at frame 1793: #a8639c6d00eb1eef over 246 blocks
--- checkpoint 567 at frame 1794: #fc3adae9960a1980 over 247 blocks
+-- checkpoint 561 at frame 1788: #ccfe96568140a5a3 over 265 blocks
+-- checkpoint 562 at frame 1789: #95460f4c4b2c468e over 262 blocks
+-- checkpoint 563 at frame 1790: #4fb93bdcdab834bf over 260 blocks
+-- checkpoint 564 at frame 1791: #61b7a85175642bc4 over 255 blocks
+-- checkpoint 565 at frame 1792: #cd9fdf29d3f7d753 over 253 blocks
+-- checkpoint 566 at frame 1793: #7034bbdad82bf4b0 over 246 blocks
+-- checkpoint 567 at frame 1794: #ff48bdf6b09bc1d3 over 247 blocks
 event HitstopRequested(0.0320)
--- checkpoint 568 at frame 1795: #7141ce13a68d3ea7 over 259 blocks
--- checkpoint 569 at frame 1796: #2157ce6497277f48 over 254 blocks
--- checkpoint 570 at frame 1797: #cda0868af334559c over 262 blocks
--- checkpoint 571 at frame 1798: #1a0daf64855677d9 over 255 blocks
--- checkpoint 572 at frame 1799: #ce22da0278a7bba3 over 248 blocks
--- checkpoint 573 at frame 1800: #a598c20133673130 over 267 blocks
--- checkpoint 574 at frame 1801: #617caabd29c56962 over 259 blocks
--- checkpoint 575 at frame 1802: #b6958621e295878d over 268 blocks
--- checkpoint 576 at frame 1803: #ba455b896076b59b over 265 blocks
+-- checkpoint 568 at frame 1795: #61f1cc8b166d10ed over 259 blocks
+-- checkpoint 569 at frame 1796: #429119be5d59b015 over 254 blocks
+-- checkpoint 570 at frame 1797: #3e66f09a8e5f6168 over 262 blocks
+-- checkpoint 571 at frame 1798: #16f975a4c1b47603 over 255 blocks
+-- checkpoint 572 at frame 1799: #661a669f5b79e2a4 over 248 blocks
+-- checkpoint 573 at frame 1800: #a69d49257170f22a over 267 blocks
+-- checkpoint 574 at frame 1801: #5ad05eb861f00c8b over 259 blocks
+-- checkpoint 575 at frame 1802: #80f2521cbf79da1b over 268 blocks
+-- checkpoint 576 at frame 1803: #e1797cd2dadbe905 over 265 blocks
 == checkpoint 577 at frame 1804: pulse 2 over after 50 steps, Command
 resource ShaderMaterial#58dcc7df595d7ddb
   shader = Shader#b644ded61e4d05e3
@@ -42518,8 +42518,6 @@ overlay draw calls of Board: 341
   string fallback-font (514.8807, 132.0333) "-3" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.1852)
   string fallback-font (264.9447, 2.3028) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1667)
   string fallback-font (263.9447, 1.3028) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.1852)
-  string fallback-font (261.5304, -20.4191) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2400)
-  string fallback-font (260.5304, -21.4191) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2667)
   string fallback-font (515.8807, 133.0333) "-13" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1667)
   string fallback-font (514.8807, 132.0333) "-13" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1852)
   string fallback-font (457.5345, 66.7156) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1667)
@@ -42532,6 +42530,8 @@ overlay draw calls of Board: 341
   string fallback-font (263.9447, 1.3028) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.1852)
   string fallback-font (264.9447, 2.3028) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1667)
   string fallback-font (263.9447, 1.3028) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.1852)
+  string fallback-font (261.5304, -20.4191) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2400)
+  string fallback-font (260.5304, -21.4191) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2667)
   string fallback-font (291.5636, 5.2490) "-10" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1833)
   string fallback-font (290.5636, 4.2490) "-10" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.2037)
   string fallback-font (396.2513, 137.1776) "(-6 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2167)
@@ -42692,9 +42692,9 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_11/[2]ApexHaloRing
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_11/[3]StandeeCard
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_11/[4]HeroAuraLight
--- checkpoint 578 at frame 1805: #0bc4b665b54167b2 over 245 blocks
+-- checkpoint 578 at frame 1805: #69edfe3ea93c734f over 245 blocks
 event HexClicked((1,0))
--- checkpoint 579 at frame 1806: #3e56346e16d8f91c over 247 blocks
+-- checkpoint 579 at frame 1806: #dd56fdc61146e6de over 247 blocks
 == checkpoint 580 at frame 1807: card_railgunner played on (1,0)
 resource ShaderMaterial#5dbcec15414180fb
   shader = Shader#b644ded61e4d05e3
@@ -43829,8 +43829,6 @@ overlay draw calls of Board: 337
   string fallback-font (514.9075, 130.5991) "-3" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.1296)
   string fallback-font (265.7874, -0.1561) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (264.7874, -1.1561) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.1296)
-  string fallback-font (262.3743, -22.8170) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1950)
-  string fallback-font (261.3743, -23.8170) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2167)
   string fallback-font (515.9075, 131.5991) "-13" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (514.9075, 130.5991) "-13" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1296)
   string fallback-font (457.9654, 64.8143) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1167)
@@ -43843,6 +43841,8 @@ overlay draw calls of Board: 337
   string fallback-font (264.7874, -1.1561) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.1296)
   string fallback-font (265.7874, -0.1561) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (264.7874, -1.1561) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.1296)
+  string fallback-font (262.3743, -22.8170) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1950)
+  string fallback-font (261.3743, -23.8170) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2167)
   string fallback-font (292.3770, 2.7956) "-10" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1333)
   string fallback-font (291.3770, 1.7956) "-10" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.1481)
   string fallback-font (396.5195, 135.5256) "(-6 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1667)
@@ -43979,10 +43979,10 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[97]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[98]~
 event HexHovered((3,2))
--- checkpoint 581 at frame 1808: #ca9c13c6df36dec5 over 232 blocks
+-- checkpoint 581 at frame 1808: #eaff6e497076ab92 over 232 blocks
 event HexClicked((3,2))
--- checkpoint 582 at frame 1809: #bbb67d337586d66e over 225 blocks
--- checkpoint 583 at frame 1810: #25cc43429dfa199a over 214 blocks
+-- checkpoint 582 at frame 1809: #f39e4061c5a36178 over 225 blocks
+-- checkpoint 583 at frame 1810: #c88d33f5341604cb over 214 blocks
 == checkpoint 584 at frame 1811: pulse 3 started
 resource ShaderMaterial#2bc50b7a85ce092b
   shader = Shader#b644ded61e4d05e3
@@ -44877,8 +44877,6 @@ overlay draw calls of Board: 239
   string fallback-font (515.7744, 125.1913) "-3" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.0556)
   string fallback-font (264.9770, -5.1672) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (263.9770, -6.1672) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.0556)
-  string fallback-font (261.5494, -28.1542) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1350)
-  string fallback-font (260.5494, -29.1542) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1500)
   string fallback-font (516.7744, 126.1913) "-13" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (515.7744, 125.1913) "-13" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0556)
   string fallback-font (458.3929, 59.7776) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.0500)
@@ -44891,6 +44889,8 @@ overlay draw calls of Board: 239
   string fallback-font (263.9770, -6.1672) "(-3 SHD)" Center width=100.0000 size=17 rgba(0.7650, 0.3100, 0.3550, 0.0556)
   string fallback-font (264.9770, -5.1672) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (263.9770, -6.1672) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.0556)
+  string fallback-font (261.5494, -28.1542) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1350)
+  string fallback-font (260.5494, -29.1542) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1500)
   string fallback-font (291.7480, -2.1053) "-10" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.0667)
   string fallback-font (290.7480, -3.1053) "-10" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.0741)
   string fallback-font (396.3509, 130.0976) "(-6 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1000)
@@ -45033,15 +45033,15 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DL
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[73]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[74]~
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[75]~
--- checkpoint 585 at frame 1812: #4b537434ed6cbd1c over 236 blocks
--- checkpoint 586 at frame 1813: #5fe9380f3b846611 over 236 blocks
--- checkpoint 587 at frame 1814: #9b6a861c4abdba5f over 246 blocks
--- checkpoint 588 at frame 1815: #f7fa1cac41746172 over 268 blocks
--- checkpoint 589 at frame 1816: #46d0887876e4d2ff over 271 blocks
--- checkpoint 590 at frame 1817: #32efb9b4178ff1ce over 279 blocks
--- checkpoint 591 at frame 1818: #dfb92d6b1b05b33d over 281 blocks
--- checkpoint 592 at frame 1819: #466cb2fcd474d6e8 over 285 blocks
--- checkpoint 593 at frame 1820: #198d3a1189084b05 over 283 blocks
+-- checkpoint 585 at frame 1812: #6ef57733ac177fa9 over 236 blocks
+-- checkpoint 586 at frame 1813: #8f1bfc8ee356c627 over 236 blocks
+-- checkpoint 587 at frame 1814: #8e0c4c9412d8b2fc over 246 blocks
+-- checkpoint 588 at frame 1815: #0c9b4f38fd905fb4 over 268 blocks
+-- checkpoint 589 at frame 1816: #b021101ebb445399 over 271 blocks
+-- checkpoint 590 at frame 1817: #6f9aff5f6ff26e46 over 279 blocks
+-- checkpoint 591 at frame 1818: #73f0aed8ddb30e5f over 281 blocks
+-- checkpoint 592 at frame 1819: #719bba9a1b351ddd over 285 blocks
+-- checkpoint 593 at frame 1820: #8b3062bdef89012e over 283 blocks
 -- checkpoint 594 at frame 1821: #04df72296f5996d8 over 289 blocks
 -- checkpoint 595 at frame 1822: #7a5fbce90c44be48 over 287 blocks
 event HitstopRequested(0.0550)

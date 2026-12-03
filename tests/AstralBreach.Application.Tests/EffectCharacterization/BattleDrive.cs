@@ -11,7 +11,7 @@ namespace AstralBreach.Application.Tests.EffectCharacterization;
 internal static class BattleDrive
 {
     // One second of battle, so work the battle does once a second, such as a status's damage over time, runs.
-    public const int Ticks = BattleAggregate.TicksPerSecond;
+    public const int Ticks = BattleTempo.TicksPerSecond;
 
     public static void Run(BattleAggregate battle, ICombatTickService ticks)
     {

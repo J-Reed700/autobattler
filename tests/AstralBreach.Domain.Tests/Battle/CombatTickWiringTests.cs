@@ -44,7 +44,7 @@ public sealed class CombatTickWiringTests
     public void ACommanderWithALivingNonBannerAllyHoldsItsHex()
     {
         BattleAggregate battle = ClashPulseBattle(CommanderWith(ability: null), [(6, 2)]);
-        Assert.NotNull(battle.DeployUnitFromCard(AllyDef, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1)));
+        Assert.NotNull(battle.TryDeployUnitFromCard(AllyDef, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []));
         HexCoord start = PositionOf(battle, battle.PlayerCommanderId);
 
         TickOnce(battle);
@@ -138,7 +138,7 @@ public sealed class CombatTickWiringTests
     /// <summary>A ranged skirmisher that targets the furthest enemy, deployed ready to move.</summary>
     private static Unit DeploySkirmisher(BattleAggregate battle, HexCoord at)
     {
-        Unit skirmisher = battle.DeployUnitFromCard(SkirmisherDef, Faction.Player, at, new CardInstanceId(1))
+        Unit skirmisher = battle.TryDeployUnitFromCard(SkirmisherDef, Faction.Player, at, new CardInstanceId(1), 0, null, [])
             ?? throw new InvalidOperationException($"The skirmisher could not be deployed onto {at}.");
         skirmisher.StartMoveCooldown(0);
         return skirmisher;

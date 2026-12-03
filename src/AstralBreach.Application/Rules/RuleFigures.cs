@@ -1,4 +1,3 @@
-using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -33,8 +32,8 @@ public sealed record RuleFigures(
             PlasmaBurn: new PlasmaBurnFigures(PlasmaBurnHandler.DamagePerStack, Seconds(PlasmaBurnHandler.TickInterval), PlasmaBurnHandler.StacksShedPerTick),
             RiftBleedDamagePerStack: RiftBleedHandler.DamagePerStack,
             Stasis: new StasisFigures(
-                Unit.StasisSlowPerStack,
-                1.0 - Unit.StasisSlowFloor,
+                StatusContainer.StasisSlowPerStack,
+                StatusContainer.StasisDeepestSlow,
                 StatusContainer.StasisFreezeThreshold,
                 Seconds(StatusContainer.StasisFreezeDurationTicks)),
             Overload: new OverloadFigures(Unit.OverloadDamageMultiplier, OverloadHandler.ArcDamagePerStack, OverloadHandler.MaxArcTargets),
@@ -49,7 +48,7 @@ public sealed record RuleFigures(
             UnitStats.PromotionHasteMultiplier,
             UnitStats.PromotionArmor),
         new TraitFigures(TraitBonusTable.For(Faction.Player), TraitSynergyService.Tier1Threshold, TraitSynergyService.Tier2Threshold),
-        new CombatFigures(TargetingPolicyResolver.BulwarkTauntRadius, ExecuteRule.BossThresholdShare),
+        new CombatFigures(TargetingPolicyResolver.BulwarkTauntRadius, ExecuteRule.BossThresholdShare, SkirmisherMovementPolicy.DashHexes),
         new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()));
 
     private static BreachFigures BreachFiguresNow()
@@ -69,5 +68,5 @@ public sealed record RuleFigures(
             eliteBoss.EliteBossCooldownMultiplier);
     }
 
-    private static double Seconds(int ticks) => (double)ticks / BattleAggregate.TicksPerSecond;
+    private static double Seconds(int ticks) => (double)ticks / BattleTempo.TicksPerSecond;
 }

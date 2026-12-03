@@ -1,169 +1,18 @@
-using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
-using AstralBreach.Domain.Combat.ValueObjects;
-using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Spatial;
 
 namespace AstralBreach.Domain.Tests.Combat;
 
 public sealed class StatusHandlerTests
 {
-    private sealed class FakeBattleCombatContext : IBattleCombatContext
-    {
-        private readonly Dictionary<UnitId, Unit> _units = [];
-        private readonly BattlefieldGrid _grid = new();
-        private readonly SynchronousDomainEventBus _eventBus = new();
-        private readonly DeterministicRng _rng = new(42);
-
-        public List<(UnitId? SourceId, UnitId TargetId, int RawAmount, DamageType DamageType, bool IsAbilityDamage)> DamageCalls { get; } = [];
-
-        public int CurrentTick { get; set; }
-        public int Stars { get; private set; }
-        public BattlePolarity Polarity { get; private set; } = BattlePolarity.Solar;
-        public int Conduit { get; private set; }
-        public IHexGridReadOnly Grid => _grid;
-        public IDomainEventBus EventBus => _eventBus;
-        public IRandomNumberGenerator Rng => _rng;
-
-        public Unit AddUnit(int id, Faction faction, HexCoord pos, int maxHp = 100, int armor = 0)
-        {
-            var def = new UnitDefinition(
-                new UnitDefId($"unit_{id}"),
-                $"Unit {id}",
-                new UnitProfile(UnitClass.Champion, MovementArchetype.Vanguard, TargetingPriority.Nearest),
-                new UnitStats(maxHp, new UnitOffense(15, 10, 1.0, 0.0, 1.5), armor, new UnitMana(100, 5.0), 0.0, 1, 10),
-                Reforming: false,
-                new UnitKit(InnateTriggers: []));
-
-            var unit = new Unit(new UnitId(id), def, faction);
-            _units[unit.Id] = unit;
-            Assert.True(_grid.TryPlace(unit.Id, pos));
-            return unit;
-        }
-
-        public Unit? GetUnit(UnitId id) => _units.TryGetValue(id, out Unit? unit) ? unit : null;
-
-        public IReadOnlyList<Unit> GetAliveUnits(Faction? faction = null) =>
-            _units.Values
-                .Where(u => u.IsAlive && (!faction.HasValue || u.Faction == faction.Value))
-                .ToList();
-
-        public Unit? GetCommander(Faction faction) =>
-            _units.Values.FirstOrDefault(u => u.IsCommander && u.Faction == faction);
-
-        public DamageResult DealDamage(
-            UnitId? sourceId,
-            UnitId targetId,
-            int rawAmount,
-            DamageType damageType,
-            bool isAbilityDamage = false,
-            bool allowCrit = false)
-        {
-            DamageCalls.Add((sourceId, targetId, rawAmount, damageType, isAbilityDamage));
-            Unit? target = GetUnit(targetId);
-            if (target is null)
-            {
-                return new DamageResult(rawAmount, 0, 0, 0, false, false);
-            }
-
-            DamageResult result = target.ApplyDamage(rawAmount, damageType);
-            _eventBus.Publish(new DamageDealtEvent(
-                CurrentTick,
-                sourceId,
-                targetId,
-                _grid.GetUnitPosition(targetId) ?? new HexCoord(0, 0),
-                new LandedDamage(result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, isAbilityDamage)));
-            return result;
-        }
-
-        public int GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount) =>
-            GetUnit(targetId)?.AddShield(rawAmount) ?? 0;
-
-        public int HealUnit(UnitId? sourceId, UnitId targetId, int rawAmount) =>
-            GetUnit(targetId)?.Heal(rawAmount) ?? 0;
-
-        public double GrantMana(UnitId? sourceId, UnitId targetId, double amount) =>
-            GetUnit(targetId)?.AddMana(amount) ?? 0.0;
-
-        public double DrainMana(UnitId? sourceId, UnitId targetId, double amount) =>
-            GetUnit(targetId)?.DrainMana(amount) ?? 0.0;
-
-        public void ApplyStatus(UnitId? sourceId, UnitId targetId, StatusType status, int stacks) =>
-            GetUnit(targetId)?.Statuses.AddStacks(status, stacks);
-
-        public bool BlinkUnit(UnitId unitId, HexCoord destination) =>
-            _grid.TryMove(unitId, destination);
-
-        public void RemoveFromGrid(UnitId unitId) => _grid.Remove(unitId);
-
-        public Unit? SummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor) => null;
-
-        public void AddPlayerEnergy(double amount) { }
-
-        public void BankPlayerEnergy(int amount) { }
-
-        public int DrawPlayerCards(int count) => 0;
-
-        public void BuffUnitStats(UnitId targetId, StatModifier modifier) =>
-            GetUnit(targetId)?.ApplyStatModifier(modifier);
-
-        public bool PromoteUnit(UnitId unitId)
-        {
-            Unit? unit = GetUnit(unitId);
-            if (unit is null || !unit.IsAlive)
-            {
-                return false;
-            }
-
-            unit.Promote();
-            return true;
-        }
-
-        public int StripShield(UnitId targetId, int maxAmount = 0) =>
-            GetUnit(targetId)?.StripShield(maxAmount) ?? 0;
-
-        public void CleanseUnitStatuses(UnitId targetId) =>
-            GetUnit(targetId)?.CleanseNegativeStatuses();
-
-        public void AddStars(int amount) => Stars += Math.Max(0, amount);
-
-        public bool TrySpendStars(int amount)
-        {
-            if (amount < 0 || !StarAffordability.Covers(Stars, amount))
-            {
-                return false;
-            }
-
-            Stars -= amount;
-            return true;
-        }
-
-        public void AddConduit(int amount) => Conduit += Math.Max(0, amount);
-
-        public void ShiftPolarity(int bonusConduit = 0)
-        {
-            Polarity = Polarity == BattlePolarity.Solar ? BattlePolarity.Umbral : BattlePolarity.Solar;
-            Conduit += Math.Max(0, bonusConduit);
-        }
-
-        public bool SwapUnits(UnitId unitA, UnitId unitB) => _grid.TrySwap(unitA, unitB);
-        public bool DashUnitToward(UnitId unitId, HexCoord towardHex, int maxSteps) => false;
-        public int KnockbackUnit(UnitId? sourceId, UnitId targetId, HexCoord awayFromHex, int distance, int collisionDamage, StatusType? collisionStatus = null, int collisionStatusStacks = 0) => 0;
-        public bool PullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => false;
-        public Unit? ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) => null;
-    }
-
     [Fact]
     public void PlasmaBurnHandlerTicksEvery20TicksDealsFluxDamageAndDecaysOneStack()
     {
-        var context = new FakeBattleCombatContext();
+        var context = new MiniCombatContext();
         Unit target = context.AddUnit(1, Faction.Enemy, HexCoord.FromOffset(4, 2), maxHp: 100, armor: 10);
-        target.Statuses.AddStacks(StatusType.PlasmaBurn, 4);
+        target.AddStatusStacks(StatusType.PlasmaBurn, 4);
 
         var handler = new PlasmaBurnHandler();
 
@@ -192,10 +41,10 @@ public sealed class StatusHandlerTests
     [Fact]
     public void RiftBleedHandlerTriggersTrueDamageOnMoveAndAttack()
     {
-        var context = new FakeBattleCombatContext();
+        var context = new MiniCombatContext();
         Unit afflicted = context.AddUnit(1, Faction.Enemy, HexCoord.FromOffset(4, 2), maxHp: 100, armor: 20);
         Unit defender = context.AddUnit(2, Faction.Player, HexCoord.FromOffset(2, 2), maxHp: 100);
-        afflicted.Statuses.AddStacks(StatusType.RiftBleed, 3);
+        afflicted.AddStatusStacks(StatusType.RiftBleed, 3);
 
         var handler = new RiftBleedHandler();
 
@@ -218,11 +67,11 @@ public sealed class StatusHandlerTests
     [Fact]
     public void OverloadHandlerConsumesStacksOnAbilityDamageAndArcsToUpTo2AdjacentAllies()
     {
-        var context = new FakeBattleCombatContext();
+        var context = new MiniCombatContext();
         HexCoord center = HexCoord.FromOffset(4, 2);
         Unit caster = context.AddUnit(1, Faction.Player, HexCoord.FromOffset(1, 2));
         Unit primaryTarget = context.AddUnit(2, Faction.Enemy, center, maxHp: 100);
-        primaryTarget.Statuses.AddStacks(StatusType.Overload, 2); // 2 * 8 = 16 arc damage
+        primaryTarget.AddStatusStacks(StatusType.Overload, 2); // 2 * 8 = 16 arc damage
 
         // Place 3 adjacent Enemy allies around primaryTarget (sorted by UnitId -> 3, 4 hit; 5 skipped).
         List<HexCoord> neighbors = context.Grid.GetValidNeighbors(center).ToList();
@@ -235,13 +84,13 @@ public sealed class StatusHandlerTests
         var handler = new OverloadHandler();
 
         // Non-ability damage must NOT consume Overload or arc.
-        handler.OnDomainEvent(context, new DamageDealtEvent(5, caster.Id, primaryTarget.Id, center, new LandedDamage(10, 0, 10, DamageType.Kinetic, IsAbilityDamage: false)));
+        handler.OnDomainEvent(context, new DamageDealtEvent(5, caster.Id, primaryTarget.Id, center, new LandedDamage(10, 0, 10, DamageType.Kinetic, DamageOrigin.Attack, false, false)));
         Assert.Equal(2, primaryTarget.Statuses.GetStacks(StatusType.Overload));
         Assert.Empty(context.DamageCalls);
 
         // Ability damage consumes Overload and arcs to lowest-ID 2 adjacent allies,
         // even if the primary target was already removed from the grid upon dying.
-        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(20, 0, 20, DamageType.Flux, IsAbilityDamage: true)));
+        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(20, 0, 20, DamageType.Flux, DamageOrigin.Ability, false, false)));
 
         Assert.Equal(0, primaryTarget.Statuses.GetStacks(StatusType.Overload));
         Assert.Equal(2, context.DamageCalls.Count);
@@ -251,7 +100,7 @@ public sealed class StatusHandlerTests
         {
             Assert.Equal(16, c.RawAmount);
             Assert.Equal(DamageType.Flux, c.DamageType);
-            Assert.False(c.IsAbilityDamage);
+            Assert.Equal(DamageOrigin.OverloadArc, c.Origin);
         });
         Assert.Equal(84, adjEnemyA.CurrentHp);
         Assert.Equal(84, adjEnemyB.CurrentHp);
@@ -262,11 +111,11 @@ public sealed class StatusHandlerTests
     [Fact]
     public void OverloadHandlerStillArcsWhenTriggeringAbilityKillsAndRemovesPrimaryTargetFromGrid()
     {
-        var context = new FakeBattleCombatContext();
+        var context = new MiniCombatContext();
         HexCoord center = HexCoord.FromOffset(4, 2);
         Unit caster = context.AddUnit(1, Faction.Player, HexCoord.FromOffset(1, 2));
         Unit primaryTarget = context.AddUnit(2, Faction.Enemy, center, maxHp: 10);
-        primaryTarget.Statuses.AddStacks(StatusType.Overload, 2);
+        primaryTarget.AddStatusStacks(StatusType.Overload, 2);
 
         List<HexCoord> neighbors = context.Grid.GetValidNeighbors(center).ToList();
         Unit adjEnemy = context.AddUnit(3, Faction.Enemy, neighbors[0], maxHp: 100);
@@ -276,7 +125,7 @@ public sealed class StatusHandlerTests
         context.RemoveFromGrid(primaryTarget.Id);
 
         var handler = new OverloadHandler();
-        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(50, 0, 10, DamageType.Flux, IsAbilityDamage: true)));
+        handler.OnDomainEvent(context, new DamageDealtEvent(6, caster.Id, primaryTarget.Id, center, new LandedDamage(50, 0, 10, DamageType.Flux, DamageOrigin.Ability, false, false)));
 
         Assert.Equal(84, adjEnemy.CurrentHp);
     }
@@ -284,10 +133,10 @@ public sealed class StatusHandlerTests
     [Fact]
     public void BlightHandlerDetonatesOnDeathDamagingAdjacentAlliesOnly()
     {
-        var context = new FakeBattleCombatContext();
+        var context = new MiniCombatContext();
         HexCoord deathPos = HexCoord.FromOffset(4, 2);
         Unit dyingUnit = context.AddUnit(1, Faction.Enemy, deathPos, maxHp: 100);
-        dyingUnit.Statuses.AddStacks(StatusType.Blight, 5); // 5 * 3 = 15 Flux detonation
+        dyingUnit.AddStatusStacks(StatusType.Blight, 5); // 5 * 3 = 15 Flux detonation
 
         List<HexCoord> neighbors = context.Grid.GetValidNeighbors(deathPos).ToList();
         Unit adjAllyA = context.AddUnit(2, Faction.Enemy, neighbors[0], maxHp: 100);

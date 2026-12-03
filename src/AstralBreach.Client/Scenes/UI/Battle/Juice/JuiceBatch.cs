@@ -57,8 +57,5 @@ internal sealed class JuiceBatch
     /// <summary>Whether <paramref name="unitId"/> is on the player's side; false once it has left the battlefield.</summary>
     public bool IsPlayerUnit(UnitId unitId) => UnitOf(unitId) is { Faction: Faction.Player };
 
-    /// <summary>Whether <paramref name="unitId"/> has no shield left, as a unit that has left the battlefield has none.</summary>
-    public bool IsShieldDepleted(UnitId unitId) => UnitOf(unitId) is not { } unit || unit.Condition.Shield == 0;
-
     private UnitSnapshot? UnitOf(UnitId unitId) => _battle.Battlefield.Units.FirstOrDefault(unit => unit.Id == unitId);
 }

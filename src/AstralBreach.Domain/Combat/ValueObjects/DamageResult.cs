@@ -6,4 +6,5 @@ public readonly record struct DamageResult(
     int ShieldAbsorbed,
     int HpDamage,
     bool WasCritical,
+    bool BrokeShield,
     bool KilledTarget);

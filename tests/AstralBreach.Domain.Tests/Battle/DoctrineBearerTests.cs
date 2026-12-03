@@ -63,7 +63,7 @@ public sealed class DoctrineBearerTests
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         int shielded = guard.Shield;
 
-        battle.DealDamage(null, bearer.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, bearer.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         Assert.Equal(shielded, guard.Shield);

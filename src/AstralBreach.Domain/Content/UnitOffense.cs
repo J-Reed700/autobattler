@@ -10,8 +10,11 @@ namespace AstralBreach.Domain.Content;
 /// <param name="CritMultiplier">What a critical hit multiplies the attack's damage by.</param>
 public readonly record struct UnitOffense(int Attack, int Flux, double Haste, double CritChance, double CritMultiplier)
 {
-    /// <summary>The least haste a stat change leaves a unit that attacks.</summary>
-    private const double MinimumHaste = 0.1;
+    /// <summary>The least haste a stat change or a slow leaves a unit that attacks.</summary>
+    public const double MinimumHaste = 0.1;
+
+    /// <summary>The least a critical hit multiplies its damage by: a critical hit never hits softer than a normal one.</summary>
+    public const double MinimumCritMultiplier = 1.0;
 
     /// <summary>The decimal places a stat change keeps haste to: a thousandth.</summary>
     private const int HasteDecimals = 3;

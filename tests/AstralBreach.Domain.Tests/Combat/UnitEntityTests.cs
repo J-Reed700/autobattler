@@ -57,13 +57,13 @@ public sealed class UnitEntityTests
     public void ApplyDamageOverloadAmplifiesNonTrueDamageBy20Percent()
     {
         var kineticVictim = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
-        kineticVictim.Statuses.AddStacks(StatusType.Overload, 2);
+        kineticVictim.AddStatusStacks(StatusType.Overload, 2);
 
         var fluxVictim = new Unit(new UnitId(2), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
-        fluxVictim.Statuses.AddStacks(StatusType.Overload, 1);
+        fluxVictim.AddStatusStacks(StatusType.Overload, 1);
 
         var trueVictim = new Unit(new UnitId(3), new UnitDefinitionBuilder().WithMaxHp(100).WithArmor(0).Build(), Faction.Enemy);
-        trueVictim.Statuses.AddStacks(StatusType.Overload, 3);
+        trueVictim.AddStatusStacks(StatusType.Overload, 3);
 
         DamageResult kineticRes = kineticVictim.ApplyDamage(25, DamageType.Kinetic);
         DamageResult fluxRes = fluxVictim.ApplyDamage(25, DamageType.Flux);
@@ -78,7 +78,7 @@ public sealed class UnitEntityTests
     public void BlightReducesHealingAndShieldingBy35Percent()
     {
         var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithMaxHp(200).WithArmor(0).Build(), Faction.Player, startingHp: 50);
-        unit.Statuses.AddStacks(StatusType.Blight, 1);
+        unit.AddStatusStacks(StatusType.Blight, 1);
 
         int healed = unit.Heal(100);
         int shielded = unit.AddShield(100);
@@ -97,15 +97,15 @@ public sealed class UnitEntityTests
         unit.AddMana(50);
         Assert.True(unit.CanCastAbility);
 
-        bool frozeAtFive = unit.Statuses.AddStacks(StatusType.Stasis, 5);
-        Assert.False(frozeAtFive);
+        Assert.False(unit.Statuses.WouldFreeze(StatusType.Stasis, 5));
+        unit.AddStatusStacks(StatusType.Stasis, 5);
         Assert.False(unit.Statuses.IsFrozen);
         // 5 stacks * 6% = 30% slow -> 0.70 multiplier
         Assert.Equal(1.4, unit.EffectiveHaste, precision: 6);
         Assert.Equal(7.0, unit.EffectiveManaRegen, precision: 6);
 
-        bool frozeAtTen = unit.Statuses.AddStacks(StatusType.Stasis, 5);
-        Assert.True(frozeAtTen);
+        Assert.True(unit.Statuses.WouldFreeze(StatusType.Stasis, 5));
+        unit.AddStatusStacks(StatusType.Stasis, 5);
         Assert.True(unit.Statuses.IsFrozen);
         Assert.Equal(0, unit.Statuses.GetStacks(StatusType.Stasis));
         Assert.Equal(StatusContainer.StasisFreezeDurationTicks, unit.Statuses.FreezeRemainingTicks);
@@ -115,7 +115,7 @@ public sealed class UnitEntityTests
 
         for (int i = 0; i < StatusContainer.StasisFreezeDurationTicks; i++)
         {
-            unit.Statuses.TickFreeze();
+            unit.TickFreeze();
         }
 
         Assert.False(unit.Statuses.IsFrozen);
@@ -142,7 +142,7 @@ public sealed class UnitEntityTests
         // Dead units do not promote.
         unit.ApplyDamage(500, DamageType.True);
         Assert.False(unit.IsAlive);
-        unit.Promote();
+        Assert.Throws<InvalidOperationException>(unit.Promote);
         Assert.Equal(2, unit.Tier);
     }
 
@@ -169,5 +169,36 @@ public sealed class UnitEntityTests
 
         Assert.Equal(0.0, noManaUnit.AddMana(30), precision: 6);
         Assert.False(noManaUnit.CanCastAbility);
+    }
+
+    /// <summary>
+    /// However stacks arrive, Stasis is spent on a freeze the moment it reaches the threshold, so no unit ever bears the
+    /// threshold, and the slowest a unit is ever slowed is the deepest slow the rule states.
+    /// </summary>
+    [Fact]
+    public void StasisNeverRestsAtTheFreezeThresholdSoTheDeepestSlowIsNeverPassed()
+    {
+        for (int step = 1; step <= StatusContainer.StasisFreezeThreshold + 2; step++)
+        {
+            var unit = new Unit(new UnitId(1), new UnitDefinitionBuilder().WithHaste(1000.0).Build(), Faction.Player);
+            double slowest = 1.0;
+            for (int round = 0; round < 40; round++)
+            {
+                unit.AddStatusStacks(StatusType.Stasis, step);
+                Assert.True(unit.Statuses.GetStacks(StatusType.Stasis) < StatusContainer.StasisFreezeThreshold);
+                slowest = Math.Min(slowest, unit.Statuses.StasisSlowFactor);
+                unit.TickFreeze();
+                while (unit.Statuses.IsFrozen)
+                {
+                    unit.TickFreeze();
+                }
+            }
+
+            Assert.True(slowest >= 1.0 - StatusContainer.StasisDeepestSlow - 1e-9);
+        }
+
+        var deepest = new Unit(new UnitId(2), new UnitDefinitionBuilder().Build(), Faction.Player);
+        deepest.AddStatusStacks(StatusType.Stasis, StatusContainer.StasisFreezeThreshold - 1);
+        Assert.Equal(1.0 - StatusContainer.StasisDeepestSlow, deepest.Statuses.StasisSlowFactor, precision: 9);
     }
 }

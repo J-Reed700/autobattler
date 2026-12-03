@@ -41,13 +41,13 @@ internal static class TriggerEvents
                 notes.Add(Invariant($"{trigger.Event}"));
                 return;
             case TriggerEvent.PolarityShifted:
-                battle.ShiftPolarity();
+                battle.ShiftPolarity(0);
                 battle.EventBus.Flush();
                 notes.Add(Invariant($"{trigger.Event}"));
                 return;
             case TriggerEvent.CommanderDamaged:
                 // Whoever the trigger's filter names, the event is the player's commander losing health.
-                battle.DealDamage(null, battle.PlayerCommanderId, ProbeDamage, DamageType.Kinetic);
+                battle.DealDamage(null, battle.PlayerCommanderId, ProbeDamage, DamageType.Kinetic, DamageOrigin.Attack);
                 battle.EventBus.Flush();
                 notes.Add(Invariant($"{trigger.Event}"));
                 return;
@@ -88,19 +88,19 @@ internal static class TriggerEvents
                 ArenaPlacement.Kill(battle, actor);
                 break;
             case TriggerEvent.DamageDealt:
-                battle.DealDamage(null, actor.Id, ProbeDamage, DamageType.Kinetic);
+                battle.DealDamage(null, actor.Id, ProbeDamage, DamageType.Kinetic, DamageOrigin.Attack);
                 break;
             case TriggerEvent.ShieldGained:
                 battle.GrantShield(null, actor.Id, ProbeShield);
                 break;
             case TriggerEvent.UnitPromoted:
-                outcome = battle.PromoteUnit(actor.Id) ? "" : " refused";
+                outcome = battle.TryPromoteUnit(actor.Id) ? "" : " refused";
                 break;
             case TriggerEvent.UnitShifted:
                 outcome = TryShift(arena, actor) ? "" : " without room";
                 break;
             case TriggerEvent.UnitDeployed:
-                outcome = battle.SummonUnitNear(ArenaUnits.Frail, actor.Faction, arena.PositionOf(actor)) is null
+                outcome = battle.TrySummonUnitNear(ArenaUnits.Frail, actor.Faction, arena.PositionOf(actor)) is null
                     ? " without room"
                     : "";
                 break;
@@ -141,7 +141,7 @@ internal static class TriggerEvents
         HexCoord from = arena.PositionOf(actor);
         foreach (HexCoord to in battle.Grid.GetValidNeighbors(from))
         {
-            if (!battle.Grid.IsOccupied(to) && battle.BlinkUnit(actor.Id, to))
+            if (!battle.Grid.IsOccupied(to) && battle.TryBlinkUnit(actor.Id, to))
             {
                 battle.NotifyUnitShifted(actor.Id, from, to, wasForced: false);
                 return true;

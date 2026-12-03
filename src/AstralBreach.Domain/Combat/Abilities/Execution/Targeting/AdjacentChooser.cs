@@ -14,15 +14,6 @@ internal sealed class AdjacentChooser : TargetChooser<AdjacentSelector>
             return [];
         }
 
-        IBattleCombatContext battle = run.Battle;
-        Faction faction = run.Context.FactionOf(selector.Side);
-        return
-        [
-            .. battle.Grid.GetValidNeighbors(center)
-                .Select(hex => battle.Grid.GetOccupant(hex) is UnitId id ? battle.GetUnit(id) : null)
-                .OfType<Unit>()
-                .Where(unit => unit.IsAlive && unit.Faction == faction)
-                .OrderBy(unit => unit.Id),
-        ];
+        return run.Battle.LivingNeighbours(center, run.Context.FactionOf(selector.Side));
     }
 }

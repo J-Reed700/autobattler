@@ -32,7 +32,7 @@ public sealed class CardPlayRefusalTests
     public void ACardPlayedOnceTheBattleHasEndedIsRefusedForThat()
     {
         BattleAggregate battle = BattleHolding(CardOf(CardType.Unit, UnitInTheCatalog));
-        battle.DealDamage(null, battle.GetAliveUnits(Faction.Enemy)[0].Id, 10_000, DamageType.True);
+        battle.DealDamage(null, battle.GetAliveUnits(Faction.Enemy)[0].Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
 
         Assert.Equal(BattleCommandError.BattleEnded, PlayChangingNothing(battle, PlayerZoneHex).Error);
@@ -194,7 +194,7 @@ public sealed class CardPlayRefusalTests
     /// <summary>What a play spends or moves: the Energy, the Stars and every card's pile.</summary>
     private static string Ledger(BattleAggregate battle)
     {
-        DeckAggregate deck = battle.Deck;
+        IDeckView deck = battle.Deck;
         return $"energy {battle.Energy} stars {battle.Stars} hand {Ids(deck.Hand)} draw {Ids(deck.DrawPile)} " +
                $"discard {Ids(deck.DiscardPile)} deployed {Ids(deck.DeployedPile)} exhausted {Ids(deck.ExhaustedPile)} " +
                $"fractured {Ids(deck.FracturedPile)}";

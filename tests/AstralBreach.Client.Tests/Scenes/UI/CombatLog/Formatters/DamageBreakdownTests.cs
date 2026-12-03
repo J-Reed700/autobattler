@@ -39,5 +39,5 @@ public sealed class DamageBreakdownTests
         Assert.Throws<ArgumentOutOfRangeException>(() => DamageBreakdown.Plain(Landed(shield, hp: 0)));
 
     private static LandedDamage Landed(int shield, int hp) =>
-        new(shield + hp, shield, hp, DamageType.Kinetic, IsAbilityDamage: false);
+        new(shield + hp, shield, hp, DamageType.Kinetic, DamageOrigin.Attack, false, false);
 }

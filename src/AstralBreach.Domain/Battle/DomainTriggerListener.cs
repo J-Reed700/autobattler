@@ -54,8 +54,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
                 return !_hasFiredOwnerDeath;
             }
 
-            Unit? owner = _battle.GetUnit(_ownerUnitId.Value);
-            return owner is not null && owner.IsAlive;
+            return _battle.GetUnit(_ownerUnitId.Value).IsAlive;
         }
     }
 
@@ -106,8 +105,7 @@ public sealed class DomainTriggerListener : IDomainEventListener
             case TriggerScope.Owner:
                 return _ownerUnitId.HasValue && DomainEventKinds.ActorOf(_reaction.Event, domainEvent) == _ownerUnitId.Value;
             case TriggerScope.Allied:
-                Unit? actor = _battle.GetUnit(DomainEventKinds.ActorOf(_reaction.Event, domainEvent));
-                return actor is not null && actor.Faction == _ownerFaction;
+                return _battle.GetUnit(DomainEventKinds.ActorOf(_reaction.Event, domainEvent)).Faction == _ownerFaction;
             default:
                 throw new InvalidOperationException($"The trigger's scope {_reaction.Scope} is not one the listener knows.");
         }

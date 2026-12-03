@@ -6,7 +6,7 @@ namespace AstralBreach.Application.Tests;
 public sealed class BattleClockTests
 {
     // One fixed step. Halving it is exact in binary, so two half steps bank exactly one step.
-    private const double OneTick = 1.0 / BattlePacing.TicksPerSecond;
+    private const double OneTick = 1.0 / BattleTempo.TicksPerSecond;
     private const double HalfTick = OneTick / 2;
 
     [Fact]
@@ -14,7 +14,7 @@ public sealed class BattleClockTests
     {
         var clock = new BattleClock();
 
-        Assert.Equal(20, BattlePacing.TicksPerSecond);
+        Assert.Equal(20, BattleTempo.TicksPerSecond);
         Assert.Equal(1, clock.Advance(OneTick, 1.0f, BattleModeKind.TacticalClash, cardFocused: false));
         Assert.Equal(0, clock.Advance(0.0, 1.0f, BattleModeKind.TacticalClash, cardFocused: false));
     }

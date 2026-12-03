@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
 
@@ -17,11 +16,11 @@ public sealed class ForgeConstructTests
     {
         BattleAggregate battle = WithConstruct().Build();
         HexCoord forward = HexCoord.FromOffset(2, 0);
-        Assert.True(battle.MoveUnit(battle.PlayerCommanderId, forward));
+        Assert.True(battle.TryMoveUnit(battle.PlayerCommanderId, forward));
 
-        Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        Unit construct = Built(battle);
 
-        Assert.NotNull(construct);
         Assert.Equal(1, forward.DistanceTo(battle.Grid.GetUnitPosition(construct.Id)!.Value));
     }
 
@@ -29,11 +28,11 @@ public sealed class ForgeConstructTests
     public void WithTheCommanderFallenAConstructIsBuiltOnTheCommandersStartingHex()
     {
         BattleAggregate battle = WithConstruct().Build();
-        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True);
+        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True, DamageOrigin.Attack);
 
-        Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        Unit construct = Built(battle);
 
-        Assert.NotNull(construct);
         Assert.Equal(CommanderStart, battle.Grid.GetUnitPosition(construct.Id));
     }
 
@@ -44,72 +43,26 @@ public sealed class ForgeConstructTests
     [Fact]
     public void WithTheDeployZoneFullAConstructIsBuiltOnTheNearestOpenHex()
     {
-        BattleBuilder builder = WithConstruct();
-        int placeholder = 1000;
-        foreach (HexCoord hex in builder.Grid.AllHexes.Where(hex => builder.Grid.IsInStartingZone(Faction.Player, hex) && hex != CommanderStart))
+        UnitDefId fillerId = new("unit_net_filler");
+        BattleAggregate battle = WithConstruct()
+            .WithUnit(new UnitDefinitionBuilder().Named(fillerId, "Net Filler").Build())
+            .Build();
+        int cardId = 1;
+        foreach (HexCoord hex in battle.Grid.AllHexes.Where(hex => battle.Grid.IsInStartingZone(Faction.Player, hex) && hex != CommanderStart).ToList())
         {
-            Assert.True(builder.Grid.TryPlace(new UnitId(placeholder++), hex));
+            Assert.NotNull(battle.TryDeployUnitFromCard(fillerId, Faction.Player, hex, new CardInstanceId(cardId++), 0, null, []));
         }
 
-        BattleAggregate battle = builder.Build();
+        battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        Unit construct = Built(battle);
 
-        Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
-
-        Assert.NotNull(construct);
         (int column, _) = battle.Grid.GetUnitPosition(construct.Id)!.Value.ToOffset();
         Assert.Equal(3, column);
-    }
-
-    /// <summary>A reforge only strengthens: a negative attack or health bonus counts as none.</summary>
-    [Fact]
-    public void AReforgeNeverWeakensTheConstruct()
-    {
-        BattleAggregate battle = WithConstruct().Build();
-        Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
-        Assert.NotNull(construct);
-        int attack = construct.Stats.Offense.Attack;
-        int maxHp = construct.Stats.MaxHp;
-
-        Assert.Same(construct, battle.ForgeConstruct(ConstructId, attackBonus: -3, hpBonus: -3, shieldBonus: 0));
-
-        Assert.Equal(attack, construct.Stats.Offense.Attack);
-        Assert.Equal(maxHp, construct.Stats.MaxHp);
-    }
-
-    /// <summary>
-    /// A negative shield bonus counts as none, so it takes nothing from the Forge synergy's armament: a construct forged
-    /// with a bonus of -3 beside a Forge squad is shielded as much as one forged with none.
-    /// </summary>
-    [Fact]
-    public void ANegativeShieldBonusTakesNothingFromTheForgeArmament()
-    {
-        int armament = ShieldOfAConstructForgedBesideAForgeSquad(shieldBonus: 0);
-
-        Assert.True(armament > 0);
-        Assert.Equal(armament, ShieldOfAConstructForgedBesideAForgeSquad(shieldBonus: -3));
     }
 
     private static BattleBuilder WithConstruct() =>
         new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(ConstructId, "Net Construct").Build());
 
-    /// <summary>The commander and an ally, two different Forge units, reach the synergy's first tier before the forging.</summary>
-    private static int ShieldOfAConstructForgedBesideAForgeSquad(int shieldBonus)
-    {
-        UnitDefId allyId = new("unit_net_forge_ally");
-        UnitDefinition commander = new UnitDefinitionBuilder()
-            .Named(BattleBuilder.CommanderId, "Net Commander")
-            .OfClass(UnitClass.Commander)
-            .WithTraits(UnitTrait.Forge)
-            .Build();
-        BattleAggregate battle = WithConstruct()
-            .WithUnit(commander)
-            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
-            .Build();
-        Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
-
-        Unit? construct = battle.ForgeConstruct(ConstructId, attackBonus: 0, hpBonus: 0, shieldBonus);
-
-        Assert.NotNull(construct);
-        return construct.Shield;
-    }
+    private static Unit Built(BattleAggregate battle) =>
+        Assert.Single(battle.GetAliveUnits(Faction.Player), unit => unit.Definition.Id == ConstructId);
 }

@@ -12,11 +12,13 @@ internal sealed class DetonatePlasmaBurnRunner : ActionRunner<DetonatePlasmaBurn
 {
     protected override void Apply(DetonatePlasmaBurnAction action, StepRun run, Unit target)
     {
-        int stacks = target.Statuses.ConsumeAll(StatusType.PlasmaBurn);
+        int stacks = target.Statuses.GetStacks(StatusType.PlasmaBurn);
         if (stacks <= 0)
         {
             return;
         }
+
+        target.ClearStatus(StatusType.PlasmaBurn);
 
         HexCoord? center = run.Context.PositionOf(target) ?? run.Context.TargetHex;
         int perStack = action.DamagePerStack + (run.StartConduit / action.ConduitPerBonusDamage);

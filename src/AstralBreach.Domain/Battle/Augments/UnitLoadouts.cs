@@ -38,7 +38,10 @@ internal sealed class UnitLoadouts(UnitEffects effects, AugmentAttachments attac
         effects.GrantShield(unit.Id, unit.Id, opening.StartingShield);
         if (opening.GrantedAugmentId is AugmentDefId augmentId)
         {
-            attachments.Attach(unit, augmentId);
+            if (!attachments.TryAttach(unit, augmentId))
+            {
+                throw new InvalidOperationException($"Unit {unit.Id.Value} could not take the augment {augmentId.Value} its loadout grants.");
+            }
         }
     }
 }

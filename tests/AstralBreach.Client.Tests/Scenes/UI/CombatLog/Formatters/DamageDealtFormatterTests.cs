@@ -38,7 +38,7 @@ public sealed class DamageDealtFormatterTests
             LoggedEvent.Line(
                 $"{CombatLogMarkup.TimeTag(406)} [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Astral Railgunner[/color]: [color=#C85360]-{hp} HP[/color]",
                 isCommanderFocus: false),
-            _formatter.Format(Hit(LogUnits.Hound.Id, LogUnits.Railgunner, Landed(shield: 0, hp) with { IsAbilityDamage = isAbilityDamage }), _names));
+            _formatter.Format(Hit(LogUnits.Hound.Id, LogUnits.Railgunner, Landed(shield: 0, hp) with { Origin = isAbilityDamage ? DamageOrigin.Ability : DamageOrigin.Attack }), _names));
 
     [Fact]
     public void AnyHitOnAnEnemyIsAPlainLine() =>
@@ -56,5 +56,5 @@ public sealed class DamageDealtFormatterTests
         new(406, source, target.Id, new HexCoord(0, 0), damage);
 
     private static LandedDamage Landed(int shield, int hp) =>
-        new(shield + hp, shield, hp, DamageType.Kinetic, IsAbilityDamage: false);
+        new(shield + hp, shield, hp, DamageType.Kinetic, DamageOrigin.Attack, false, false);
 }

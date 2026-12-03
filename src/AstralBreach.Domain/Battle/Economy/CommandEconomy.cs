@@ -38,14 +38,14 @@ internal sealed class CommandEconomy(
 
     /// <summary>
     /// Refills energy and deals a fresh hand for a Command Phase: the opening phase's allowance before the first
-    /// pulse, the usual one after, unless the caller names its own. Unspent energy carries over only with a relic
+    /// pulse, the usual one after. Unspent energy carries over only with a relic
     /// that preserves it; banked energy and the player units' bonuses are added, and the total is capped.
     /// </summary>
-    public void BeginCommandPhase(int? energyRefill, int? drawCount)
+    public void BeginCommandPhase()
     {
         bool isOpening = timeline.PulseNumber == 0;
-        int baseEnergy = energyRefill ?? (isOpening ? OpeningCommandEnergy : BaseCommandEnergy);
-        int baseDraw = drawCount ?? (isOpening ? OpeningHandDrawCount : BaseHandDrawCount);
+        int baseEnergy = isOpening ? OpeningCommandEnergy : BaseCommandEnergy;
+        int baseDraw = isOpening ? OpeningHandDrawCount : BaseHandDrawCount;
         int unitEnergyBonus = roster.GetAlive(Faction.Player).Sum(unit => unit.Definition.Kit.CommandPhaseEnergyBonus);
 
         double carried = relics.PreserveUnspentEnergy ? Energy : 0.0;
@@ -60,6 +60,15 @@ internal sealed class CommandEconomy(
     {
         Energy = Math.Clamp(startingEnergy + relics.BonusEnergyPerPhase, 0.0, MaxEnergy);
         deck.Draw(OpeningHandDrawCount + relics.BonusDrawPerPhase, rng);
+    }
+
+    /// <summary>A real-time hand below its draw size is dealt one card.</summary>
+    public void RefillRealtimeHand()
+    {
+        if (deck.Hand.Count < BaseHandDrawCount + relics.BonusDrawPerPhase)
+        {
+            deck.Draw(1, rng);
+        }
     }
 
     public void BeginPulse() => _firstKillBankedThisPulse = false;
@@ -143,8 +152,16 @@ internal sealed class CommandEconomy(
     /// <summary>Pays <paramref name="amount"/> Stars, which the caller has checked the player can afford.</summary>
     public void SpendStars(int amount) => Stars -= amount;
 
-    public int DrawCards(int count) => count <= 0 ? 0 : deck.Draw(count, rng).Count;
+    /// <summary>Deals <paramref name="count"/> cards into the hand, as many as the deck has.</summary>
+    public void DrawCards(int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegative(count);
+        if (count > 0)
+        {
+            deck.Draw(count, rng);
+        }
+    }
 
     /// <summary>A fallen unit's card goes back to the deck as the unit's kind decides: to the discard pile, or out of the battle.</summary>
-    public void ReturnCardOf(Unit fallen) => deck.HandleDeployedUnitDeath(fallen.Id, fallen.Definition.Reforming);
+    public void ReturnCardOf(Unit fallen) => deck.TryHandleDeployedUnitDeath(fallen.Id, fallen.Definition.Reforming);
 }

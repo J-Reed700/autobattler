@@ -29,8 +29,7 @@ internal sealed class RelicPassives
 
     /// <summary>
     /// Adds up <paramref name="relics"/>' modifiers onto a battle whose energy cap is <paramref name="baseMaxEnergy"/>.
-    /// Each relic's change to the cap is applied in turn and the cap never drops below 1 on the way, so the order of
-    /// the relics can matter. A relic's starting Stars and Conduit count only when positive.
+    /// Content validation keeps every modifier from taking anything away, so the sums only grow.
     /// </summary>
     public static RelicPassives Of(IReadOnlyList<RelicDefinition> relics, int baseMaxEnergy)
     {
@@ -50,13 +49,13 @@ internal sealed class RelicPassives
     {
         BonusEnergyPerPhase += m.Command.BonusEnergyPerPhase;
         BonusDrawPerPhase += m.Command.BonusDrawPerPhase;
-        MaxEnergy = Math.Max(1, MaxEnergy + m.Command.BonusMaxEnergy);
+        MaxEnergy += m.Command.BonusMaxEnergy;
         PreserveUnspentEnergy |= m.Command.PreserveUnspentEnergy;
         FirstKillEnergyBankPerPulse += m.Command.FirstKillEnergyBankPerPulse;
         RefundFirstAugmentPerBattle |= m.Command.RefundFirstAugmentPerBattle;
         StartingCommanderShield += m.Battle.StartingCommanderShield;
-        StartingStars += Math.Max(0, m.Battle.StartingStars);
-        StartingConduit += Math.Max(0, m.Battle.StartingConduit);
-        ConduitOnPolarityShift += Math.Max(0, m.Battle.ConduitOnPolarityShift);
+        StartingStars += m.Battle.StartingStars;
+        StartingConduit += m.Battle.StartingConduit;
+        ConduitOnPolarityShift += m.Battle.ConduitOnPolarityShift;
     }
 }

@@ -25,7 +25,7 @@ internal static class SplashDamage
         List<Unit> nearby = UnitQueries.WithinRadius(run.Battle, run.Context.EnemyFaction, hex, radius);
         foreach (Unit victim in nearby.Where(unit => unit.Id != detonated.Id && unit.IsAlive))
         {
-            run.Battle.DealDamage(run.Context.SourceId, victim.Id, splash, damageType, isAbilityDamage: true);
+            run.Battle.DealDamage(run.Context.SourceId, victim.Id, splash, damageType, DamageOrigin.Ability);
         }
     }
 }

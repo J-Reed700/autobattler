@@ -3,8 +3,8 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle.Modes;
 
 /// <summary>
-/// Strategy interface governing battle pacing (Mode 1: Tactical Clash vs Mode 2: Real-Time Blitz).
-/// Both modes operate over the exact same BattleAggregate and CombatTickService (OCP/LSP).
+/// How a battle is paced: Tactical Clash plays in pulses with Command Phases between them, Real-Time Blitz plays one
+/// long clash. Both modes run over the same <see cref="BattleAggregate"/> and combat tick service.
 /// </summary>
 public interface IBattleModeController
 {

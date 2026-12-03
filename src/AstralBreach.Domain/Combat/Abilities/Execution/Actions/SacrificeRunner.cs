@@ -14,7 +14,7 @@ internal sealed class SacrificeRunner : ActionRunner<SacrificeAction>
     {
         IBattleCombatContext battle = run.Battle;
         EffectContext context = run.Context;
-        battle.DealDamage(context.SourceId, target.Id, LethalDamage.For(target), DamageType.True, isAbilityDamage: true);
+        battle.DealDamage(context.SourceId, target.Id, LethalDamage.For(target), DamageType.True, DamageOrigin.Lethal);
         if (battle.GetCommander(context.SourceFaction) is { IsAlive: true } commander && action.CommanderHeal > 0)
         {
             battle.HealUnit(context.SourceId, commander.Id, action.CommanderHeal);

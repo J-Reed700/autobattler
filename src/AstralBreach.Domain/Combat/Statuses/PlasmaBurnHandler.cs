@@ -6,7 +6,9 @@ namespace AstralBreach.Domain.Combat.Statuses;
 
 public sealed class PlasmaBurnHandler : IStatusEffectHandler
 {
-    public const int TickInterval = 20; // Once per second at 20Hz
+    /// <summary>The ticks between one burn and the next.</summary>
+    public static readonly int TickInterval = BattleTempo.Ticks(1.0);
+
     public const int DamagePerStack = 3;
     public const int StacksShedPerTick = 1;
 
@@ -25,8 +27,8 @@ public sealed class PlasmaBurnHandler : IStatusEffectHandler
             return;
         }
 
-        context.DealDamage(null, unit.Id, stacks * DamagePerStack, DamageType.Flux, isAbilityDamage: false);
-        unit.Statuses.ConsumeStacks(StatusType.PlasmaBurn, StacksShedPerTick);
+        context.DealDamage(null, unit.Id, stacks * DamagePerStack, DamageType.Flux, DamageOrigin.PlasmaBurn);
+        unit.ConsumeStatusStacks(StatusType.PlasmaBurn, StacksShedPerTick);
     }
 
     public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent) { }

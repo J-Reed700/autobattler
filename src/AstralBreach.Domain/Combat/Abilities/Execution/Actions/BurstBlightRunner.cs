@@ -18,7 +18,7 @@ internal sealed class BurstBlightRunner : ActionRunner<BurstBlightAction>
             return;
         }
 
-        target.Statuses.ConsumeStacks(StatusType.Blight, (stacks + SpentDivisor - 1) / SpentDivisor);
+        target.ConsumeStatusStacks(StatusType.Blight, (stacks + SpentDivisor - 1) / SpentDivisor);
         run.Strike(run.Context.SourceId, target, stacks * action.DamagePerStack, action.DamageType);
     }
 }

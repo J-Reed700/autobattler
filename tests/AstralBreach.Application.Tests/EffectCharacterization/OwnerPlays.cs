@@ -124,7 +124,7 @@ internal sealed class OwnerPlays
             : arena.Caster;
         if (bearer is not null)
         {
-            arena.Battle.AttachAugment(bearer.Id, trigger);
+            arena.Battle.TryAttachAugment(bearer.Id, trigger);
         }
 
         return bearer;
@@ -151,6 +151,6 @@ internal sealed class OwnerPlays
         HexCoord near = beside is not null ? arena.PositionOf(beside)
             : faction == Faction.Player ? PlayerSpawnHex
             : EnemySpawnHex;
-        return arena.Battle.SummonUnitNear(unit, faction, near);
+        return arena.Battle.TrySummonUnitNear(unit, faction, near);
     }
 }

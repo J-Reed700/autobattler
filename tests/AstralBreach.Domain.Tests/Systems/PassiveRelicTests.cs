@@ -30,11 +30,11 @@ public sealed class PassiveRelicTests
         List<Unit> enemies = battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).ToList();
 
         // First kill in Pulse 1 banks +1 Energy.
-        battle.DealDamage(battle.PlayerCommanderId, enemies[0].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[0].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
 
         // Second kill in Pulse 1 must NOT bank additional Energy.
-        battle.DealDamage(battle.PlayerCommanderId, enemies[1].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[1].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
 
         // Transition to Pulse 2 Command Phase -> Energy is 4 + 1 = 5, Banked resets to 0.
@@ -44,7 +44,7 @@ public sealed class PassiveRelicTests
 
         // Start Pulse 2 -> first kill in Pulse 2 banks +1 Energy again.
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
-        battle.DealDamage(battle.PlayerCommanderId, enemies[2].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[2].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
     }
 

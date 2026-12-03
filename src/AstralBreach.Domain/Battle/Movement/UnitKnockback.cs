@@ -16,8 +16,8 @@ internal sealed class UnitKnockback(
     UnitEffects effects,
     DamageResolver damage)
 {
-    /// <summary>Knocks a living unit back away from <paramref name="awayFromHex"/>; returns 1 when it collided, else 0.</summary>
-    public int Knockback(
+    /// <summary>Knocks a living unit back away from <paramref name="awayFromHex"/>; a collision hurts it and the unit it hits.</summary>
+    public void Knockback(
         UnitId? sourceId,
         UnitId targetId,
         HexCoord awayFromHex,
@@ -30,7 +30,7 @@ internal sealed class UnitKnockback(
         HexCoord? origin = roster.PositionOf(targetId);
         if (target is null || !origin.HasValue || distance <= 0)
         {
-            return 0;
+            return;
         }
 
         HexCoord direction = PushDirection(awayFromHex, origin.Value, target.Faction);
@@ -38,7 +38,7 @@ internal sealed class UnitKnockback(
         shifts.Notify(targetId, origin.Value, stoppedAt, wasForced: true);
         if (!collided)
         {
-            return 0;
+            return;
         }
 
         int damageEach = CollisionDamage(sourceId, target, collisionDamage);
@@ -47,8 +47,6 @@ internal sealed class UnitKnockback(
         {
             Collide(sourceId, blocker, damageEach, collisionStatus, collisionStatusStacks);
         }
-
-        return 1;
     }
 
     /// <summary>Slides the unit hex by hex; it stops short of a wall or a unit, which it has collided with.</summary>
@@ -86,7 +84,7 @@ internal sealed class UnitKnockback(
     /// </summary>
     private int CollisionDamage(UnitId? sourceId, Unit target, int collisionDamage)
     {
-        Unit? source = sourceId.HasValue ? roster.Find(sourceId.Value) : null;
+        Unit? source = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
         Faction causedBy = source?.Faction ?? target.Faction.Opposing();
         double multiplier = synergies.For(causedBy).KineticCollisionMultiplier;
         return collisionDamage > 0 ? (int)Math.Round(collisionDamage * multiplier) : 0;
@@ -95,8 +93,8 @@ internal sealed class UnitKnockback(
     /// <summary>The collision hurts a unit that is still standing and then afflicts it if it still stands.</summary>
     private void Collide(UnitId? sourceId, Unit unit, int collisionDamage, StatusType? status, int stacks)
     {
-        damage.Deal(sourceId, unit.Id, collisionDamage, DamageType.Kinetic, isAbilityDamage: true, allowCrit: false);
-        if (status.HasValue)
+        damage.Deal(sourceId, unit.Id, collisionDamage, DamageType.Kinetic, DamageOrigin.Collision);
+        if (status.HasValue && stacks > 0)
         {
             effects.ApplyStatus(sourceId, unit.Id, status.Value, stacks);
         }

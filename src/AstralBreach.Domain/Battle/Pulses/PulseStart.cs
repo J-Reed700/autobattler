@@ -3,6 +3,7 @@ using AstralBreach.Domain.Battle.Polarity;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Pulses;
@@ -25,7 +26,7 @@ internal sealed class PulseStart(
     public void Start(UnitId commanderId)
     {
         RenewAllowances();
-        if (timeline.PulseNumber > 1)
+        if (timeline.PulseNumber > ReinforcementWaves.OpeningPulse)
         {
             tide.Shift(bonusConduit: 0, commanderId);
         }

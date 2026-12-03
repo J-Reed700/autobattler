@@ -85,7 +85,7 @@ public sealed class SwarmSummonTests
         Unit fallen = battle.GetAliveUnits(Faction.Enemy)[0];
 
         InvalidOperationException error =
-            Assert.Throws<InvalidOperationException>(() => battle.DealDamage(null, fallen.Id, 10_000, DamageType.True));
+            Assert.Throws<InvalidOperationException>(() => battle.DealDamage(null, fallen.Id, 10_000, DamageType.True, DamageOrigin.Attack));
 
         Assert.Contains(nameof(Faction.Enemy), error.Message, StringComparison.Ordinal);
     }

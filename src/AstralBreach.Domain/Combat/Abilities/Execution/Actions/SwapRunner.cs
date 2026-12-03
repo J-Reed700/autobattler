@@ -20,7 +20,7 @@ internal sealed class SwapRunner : ActionRunner<SwapAction>
 
         IBattleCombatContext battle = run.Battle;
         UnitId? sourceId = run.Context.SourceId;
-        battle.SwapUnits(target.Id, partner.Id);
+        battle.TrySwapUnits(target.Id, partner.Id);
         int shield = run.Evaluate(action.Shield, target);
         if (shield > 0)
         {

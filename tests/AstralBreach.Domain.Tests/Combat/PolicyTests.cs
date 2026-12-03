@@ -138,7 +138,7 @@ public sealed class PolicyTests
         Assert.Equal(6, blink.Destination.Value.ToOffset().Col);
 
         // After opening blink is consumed, PhaseStalker steps normally.
-        stalker.Unit.HasPerformedOpeningBlink = true;
+        stalker.Unit.MarkOpeningBlink();
         MovementDecision postBlink = board.DecideAmong(stalker, frontline, enemies, allies: []);
         Assert.Equal(MovementActionType.Step, postBlink.Action);
     }
@@ -158,7 +158,7 @@ public sealed class PolicyTests
         MovementDecision retreat = board.Decide(skirmisher, meleeEnemy, allies: []);
 
         HexCoord retreatHex = AssertDestination(retreat, MovementActionType.Retreat);
-        Assert.Equal(1, skirmisherPos.DistanceTo(retreatHex));
+        Assert.Equal(SkirmisherMovementPolicy.DashHexes, skirmisherPos.DistanceTo(retreatHex));
         Assert.True(retreatHex.DistanceTo(meleeEnemyPos) > 1);
 
         // When dash is on cooldown and target is in range (3), Skirmisher holds position.

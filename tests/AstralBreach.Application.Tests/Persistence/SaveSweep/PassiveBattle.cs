@@ -10,7 +10,7 @@ internal static class PassiveBattle
 {
     // An undefended commander falls within a few pulses; the caps only stop a battle that can't be lost from looping.
     private const int MaxTacticalPulses = 40;
-    private const int MaxBlitzTicks = BattlePacing.TicksPerSecond * 300;
+    private const int MaxBlitzTicks = BattleTempo.TicksPerSecond * 300;
     private const int TacticalAdvanceTicks = BattlePacing.StandardPulseDurationTicks * 10;
 
     /// <summary>Loses the battle and completes it as the game completes it for the player.</summary>
@@ -51,7 +51,7 @@ internal static class PassiveBattle
     {
         while (battle.GetSnapshot().Flow is { Outcome: BattleOutcome.InProgress, CurrentTick: < MaxBlitzTicks })
         {
-            Require(battle.Execute(new AdvanceTicksCommand(BattlePacing.TicksPerSecond)), "advance realtime ticks");
+            Require(battle.Execute(new AdvanceTicksCommand(BattleTempo.TicksPerSecond)), "advance realtime ticks");
         }
     }
 

@@ -94,7 +94,7 @@ public sealed class OssuaryTests
 
         var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = _fixture.CreateBattle([boneTideCard]);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
 
         HexCoord commanderPos = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         HexCoord clickedTargetHex = HexCoord.FromOffset(5, 2);
@@ -142,10 +142,10 @@ public sealed class OssuaryTests
         var sacrificeCard = new CardInstance(new CardInstanceId(2), SacrificeCardDef());
 
         BattleAggregate battle = _fixture.CreateBattle([swarmCard, sacrificeCard], encounter);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
 
         // Damage Commander so heal is observable (120 -> 100).
-        battle.DealDamage(null, battle.PlayerCommanderId, 20, DamageType.True);
+        battle.DealDamage(null, battle.PlayerCommanderId, 20, DamageType.True, DamageOrigin.Attack);
         battle.EventBus.Flush();
         Assert.Equal(100, battle.PlayerCommander.CurrentHp);
 

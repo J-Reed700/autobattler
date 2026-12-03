@@ -20,7 +20,7 @@ public readonly record struct EffectContext(
 {
     public UnitId? SourceId => SourceUnit?.Id;
 
-    public Faction EnemyFaction => SourceFaction == Faction.Player ? Faction.Enemy : Faction.Player;
+    public Faction EnemyFaction => SourceFaction.Opposing();
 
     public Faction FactionOf(TargetSide side) => side == TargetSide.Allies ? SourceFaction : EnemyFaction;
 

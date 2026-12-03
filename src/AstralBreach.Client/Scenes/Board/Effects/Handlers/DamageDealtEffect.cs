@@ -1,4 +1,3 @@
-using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
 using AstralBreach.Domain.Events;
@@ -20,18 +19,16 @@ internal sealed class DamageDealtEffect : BoardEventEffect<DamageDealtEvent>
     public override void Show(DamageDealtEvent ev, EffectBatch batch, ICollection<IBoardCue> cues)
     {
         Vector3 hit = Above(batch.Units.LocateOr(ev.TargetId, ev.TargetPosition), 0.75f);
-        bool isCritical = ev.SourceId.HasValue && batch.IsCriticalHit(ev.Tick, ev.SourceId.Value, ev.TargetId);
+        bool isCritical = ev.Damage.IsCritical;
         ShowFlinch(ev, batch, isCritical, cues);
 
-        UnitSnapshot? victim = batch.SnapshotOf(ev.TargetId);
-        bool isBioHit = IsBioHit(ev, batch, victim);
+        bool isBioHit = IsBioHit(ev, batch);
         Color color = isCritical ? AstralPalette.Gold : DamageColor(ev.Damage.DamageType, isBioHit);
         ShowAmount(ev.Damage, hit, color, isCritical, cues);
         ShowImpact(ev.Damage, hit, color, isCritical, isBioHit, cues);
 
-        if (ev.Damage.ShieldAbsorbed > 0 && (victim is null || victim.Condition.Shield <= 0) && !batch.IsShieldBroken(ev.TargetId))
+        if (ev.Damage.BrokeShield)
         {
-            batch.BreakShield(ev.TargetId);
             ShowShieldBreak(hit, cues);
         }
 
@@ -52,12 +49,12 @@ internal sealed class DamageDealtEffect : BoardEventEffect<DamageDealtEvent>
         }
     }
 
-    private static bool IsBioHit(DamageDealtEvent ev, EffectBatch batch, UnitSnapshot? victim)
+    private static bool IsBioHit(DamageDealtEvent ev, EffectBatch batch)
     {
         if (!ev.SourceId.HasValue)
         {
-            // Blight's flux ticks have no source unit, yet still burst as spores.
-            return ev.Damage.DamageType == DamageType.Flux && victim?.Condition.Statuses.ContainsKey(StatusType.Blight) == true;
+            // Blight's ticks have no source unit, yet still burst as spores.
+            return ev.Damage.Origin.IsBlight();
         }
 
         // A source with no standee shows no weapon, so its hit bursts plain.

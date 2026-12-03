@@ -21,9 +21,6 @@ internal sealed class ContentValidationRun
     // A battle is won once no enemy is left to fight, so an encounter with none would be won before it began.
     private const int LeastSpawns = 1;
 
-    // Pulses are counted from the battle's first; an enemy due by then is on the board when the battle starts.
-    private const int FirstSpawnPulse = 1;
-
     private readonly IContentCatalog _catalog;
     private readonly ContentProblemLog _log;
     private readonly ReferenceChecks _references;
@@ -33,6 +30,7 @@ internal sealed class ContentValidationRun
     private readonly TierUnlockChecks _tierUnlocks;
     private readonly RosterOrderChecks _rosterOrders;
     private readonly SwarmSummonChecks _swarmSummons;
+    private readonly PassiveChecks _passives;
 
     public ContentValidationRun(
         IContentCatalog catalog,
@@ -49,6 +47,7 @@ internal sealed class ContentValidationRun
         _tierUnlocks = new TierUnlockChecks(_log);
         _rosterOrders = new RosterOrderChecks(_log);
         _swarmSummons = new SwarmSummonChecks(_log, catalog);
+        _passives = new PassiveChecks(_values);
     }
 
     /// <summary>The load's problems, then the checks on its catalog.</summary>
@@ -119,7 +118,7 @@ internal sealed class ContentValidationRun
     // A unit is stated within the bounds a stat change keeps its stats in, so none shifts at its first change, a tier's
     // bonus among them: at least 1 HP; no attack, flux, armor, mana regeneration or range below none; its haste and
     // leech in their ranges; and a critical chance from 0 to 1. A critical hit multiplies the unit's damage by its
-    // multiplier, so that must be positive.
+    // multiplier, so that must be at least 1: a critical hit never hits softer than a normal one.
     private void CheckBaseStats(string at, UnitStats stats)
     {
         UnitOffense offense = stats.Offense;
@@ -128,7 +127,7 @@ internal sealed class ContentValidationRun
         _values.InRange($"{at}.Flux", offense.Flux >= 0, offense.Flux);
         _values.InRange($"{at}.Haste", offense.IsHasteInRange, offense.Haste);
         _values.InRange($"{at}.CritChance", offense.CritChance is >= 0 and <= 1, offense.CritChance);
-        _values.InRange($"{at}.CritMultiplier", offense.CritMultiplier > 0, offense.CritMultiplier);
+        _values.InRange($"{at}.CritMultiplier", offense.CritMultiplier >= UnitOffense.MinimumCritMultiplier, offense.CritMultiplier);
         _values.InRange($"{at}.Armor", stats.Armor >= 0, stats.Armor);
         _values.InRange($"{at}.ManaRegen", stats.Mana.Regen >= 0, stats.Mana.Regen);
         _values.InRange($"{at}.Leech", stats.IsLeechInRange, stats.Leech);
@@ -193,7 +192,7 @@ internal sealed class ContentValidationRun
                 string spawnAt = $"{at}.Spawns[{i}]";
                 _references.Reference($"{spawnAt}.UnitDefId", spawn.UnitDefId, _catalog.Units);
                 _values.OnBoard(spawnAt, spawn);
-                _values.InRange($"{spawnAt}.SpawnPulse", spawn.SpawnPulse >= FirstSpawnPulse, spawn.SpawnPulse);
+                _values.InRange($"{spawnAt}.SpawnPulse", spawn.SpawnPulse >= ReinforcementWaves.OpeningPulse, spawn.SpawnPulse);
             }
         }
     }
@@ -226,7 +225,9 @@ internal sealed class ContentValidationRun
 
         foreach (ItemDefinition item in Ordered(_catalog.Items.Values, i => i.Id.Value))
         {
-            CheckOpening(_log.Owner(nameof(_catalog.Items), item.Id.Value), item.Opening);
+            string at = _log.Owner(nameof(_catalog.Items), item.Id.Value);
+            CheckOpening(at, item.Opening);
+            _passives.Item($"{at}.Passives", item.Passives);
         }
     }
 
@@ -261,9 +262,13 @@ internal sealed class ContentValidationRun
     {
         foreach (RelicDefinition relic in Ordered(_catalog.Relics.Values, r => r.Id.Value))
         {
-            string at = $"{_log.Owner(nameof(_catalog.Relics), relic.Id.Value)}.TriggerId";
-            _triggers.Answers(at, relic.Trigger);
-            _triggers.NotOffered(at, relic.Trigger);
+            string owner = _log.Owner(nameof(_catalog.Relics), relic.Id.Value);
+            _triggers.Answers($"{owner}.TriggerId", relic.Trigger);
+            _triggers.NotOffered($"{owner}.TriggerId", relic.Trigger);
+            if (relic.Modifiers is not null)
+            {
+                _passives.Relic($"{owner}.Modifiers", relic.Modifiers);
+            }
         }
     }
 

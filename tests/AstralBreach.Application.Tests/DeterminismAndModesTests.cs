@@ -133,12 +133,12 @@ public sealed class DeterminismAndModesTests
     /// <summary>One tick past HandRefillIntervalTicks: Energy has regenerated continuously and one card has auto-drawn.</summary>
     private static void AssertEnergyRegeneratedAndOneCardAutoDrew(BattleSnapshot afterTicks, double energyAfterPlay)
     {
-        const int ticksAdvanced = RealtimeBlitzModeController.HandRefillIntervalTicks + 1;
+        int ticksAdvanced = RealtimeBlitzModeController.HandRefillIntervalTicks + 1;
         Assert.Equal(ticksAdvanced, afterTicks.Flow.CurrentTick);
         Assert.True(afterTicks.Resources.Energy > energyAfterPlay);
         double expectedEnergy = Math.Min(
             afterTicks.Resources.MaxEnergy,
-            energyAfterPlay + (ticksAdvanced * (RealtimeBlitzModeController.EnergyPerSecond / BattleAggregate.TicksPerSecond)));
+            energyAfterPlay + (ticksAdvanced * (RealtimeBlitzModeController.EnergyPerSecond / BattleTempo.TicksPerSecond)));
         Assert.Equal(expectedEnergy, afterTicks.Resources.Energy, precision: 6);
         Assert.Equal(5, afterTicks.Deck.Hand.Count);
     }

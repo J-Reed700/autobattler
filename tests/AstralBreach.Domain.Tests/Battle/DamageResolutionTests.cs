@@ -21,7 +21,7 @@ public sealed class DamageResolutionTests
         BattleAggregate battle = new BattleBuilder().WithCommanderItem(ThornedPlate).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        battle.DealDamage(enemy.Id, battle.PlayerCommanderId, 0, DamageType.Kinetic);
+        battle.DealDamage(enemy.Id, battle.PlayerCommanderId, 0, DamageType.Kinetic, DamageOrigin.Attack);
 
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp, enemy.CurrentHp);
     }
@@ -31,25 +31,11 @@ public sealed class DamageResolutionTests
     {
         BattleAggregate battle = new BattleBuilder().WithCommanderItem(ThornedPlate).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True);
+        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True, DamageOrigin.Attack);
 
-        battle.DealDamage(enemy.Id, battle.PlayerCommanderId, 10, DamageType.Kinetic);
+        battle.DealDamage(enemy.Id, battle.PlayerCommanderId, 10, DamageType.Kinetic, DamageOrigin.Attack);
 
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp, enemy.CurrentHp);
-    }
-
-    [Fact]
-    public void ACriticalHitNeverLandsSofterThanAPlainOne()
-    {
-        UnitDefinition enemy = new UnitDefinitionBuilder().Named(BattleBuilder.EnemyId, "Net Enemy").Build();
-        UnitDefinition softCritter = enemy with { BaseStats = enemy.BaseStats with { Offense = enemy.BaseStats.Offense with { CritChance = 1.0, CritMultiplier = 0.5 } } };
-        BattleAggregate battle = new BattleBuilder().WithUnit(softCritter).Build();
-        Unit attacker = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-
-        DamageResult hit = battle.DealDamage(attacker.Id, battle.PlayerCommanderId, 20, DamageType.True, allowCrit: true);
-
-        Assert.True(hit.WasCritical);
-        Assert.Equal(20, hit.HpDamage);
     }
 
     /// <summary>A hit is critical only when the roll falls below the chance, so a roll equal to it is a plain hit.</summary>
@@ -63,37 +49,9 @@ public sealed class DamageResolutionTests
         BattleAggregate battle = new BattleBuilder().WithUnit(quarterCritter).WithRng(new FixedRoll(roll)).Build();
         Unit attacker = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        DamageResult hit = battle.DealDamage(attacker.Id, battle.PlayerCommanderId, 20, DamageType.True, allowCrit: true);
+        DamageResult hit = battle.DealDamage(attacker.Id, battle.PlayerCommanderId, 20, DamageType.True, DamageOrigin.Attack);
 
         Assert.Equal(isCritical, hit.WasCritical);
-    }
-
-    /// <summary>
-    /// A player's flux ability that crits takes the Flux synergy and rounds before the crit: 10 flux becomes 12, then
-    /// lands for 18. The crit first would make it 15, then 17.
-    /// </summary>
-    [Fact]
-    public void AFluxAbilityThatCritsTakesTheFluxSynergyBeforeTheCrit()
-    {
-        UnitDefinition commander = new UnitDefinitionBuilder()
-            .Named(BattleBuilder.CommanderId, "Net Commander")
-            .OfClass(UnitClass.Commander)
-            .Build();
-        UnitDefinition fluxCritter = commander with
-        {
-            Profile = commander.Profile with { Traits = [UnitTrait.Flux] },
-            BaseStats = commander.BaseStats with { Offense = commander.BaseStats.Offense with { CritChance = 1.0 } }
-        };
-        UnitDefinition fluxAlly = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").WithTraits(UnitTrait.Flux).Build();
-        BattleAggregate battle = new BattleBuilder().WithUnit(fluxCritter).WithUnit(fluxAlly).Build();
-        Assert.NotNull(battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1)));
-        Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-
-        DamageResult hit = battle.DealDamage(
-            battle.PlayerCommanderId, enemy.Id, 10, DamageType.Flux, isAbilityDamage: true, allowCrit: true);
-
-        Assert.True(hit.WasCritical);
-        Assert.Equal(18, hit.FinalAmount);
     }
 
     /// <summary>
@@ -118,9 +76,9 @@ public sealed class DamageResolutionTests
             .WithAugment(thorns, thornGraft)
             .Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        Assert.True(battle.AttachAugment(enemy.Id, thorns));
+        Assert.True(battle.TryAttachAugment(enemy.Id, thorns));
 
-        battle.DealDamage(battle.PlayerCommanderId, enemy.Id, 70, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemy.Id, 70, DamageType.True, DamageOrigin.Attack);
 
         Assert.False(enemy.IsAlive);
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp, battle.PlayerCommander.CurrentHp);

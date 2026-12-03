@@ -10,7 +10,7 @@ internal sealed class PromoteRunner : ActionRunner<PromoteAction>
     {
         if (!target.IsCommander)
         {
-            run.Battle.PromoteUnit(target.Id);
+            run.Battle.TryPromoteUnit(target.Id);
         }
     }
 }

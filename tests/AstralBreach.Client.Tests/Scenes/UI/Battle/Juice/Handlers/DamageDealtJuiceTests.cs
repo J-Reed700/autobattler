@@ -31,13 +31,13 @@ public sealed class DamageDealtJuiceTests
     [Fact]
     public void DamageThatEmptiesAShieldBreaksIt()
     {
-        Assert.Equal<SfxCueId>([SfxCueId.ShieldBreak], Hit(TargetShielded(0), amount: 8, absorbed: 3).Sounds);
+        Assert.Equal<SfxCueId>([SfxCueId.ShieldBreak], Hit(TargetShielded(0), amount: 8, absorbed: 3, brokeShield: true).Sounds);
     }
 
     [Fact]
     public void AShieldedUnitThatLeftTheFieldHadItsShieldBroken()
     {
-        Assert.Equal<SfxCueId>([SfxCueId.ShieldBreak], Hit(TestBattle.With(), amount: 8, absorbed: 3).Sounds);
+        Assert.Equal<SfxCueId>([SfxCueId.ShieldBreak], Hit(TestBattle.With(), amount: 8, absorbed: 3, brokeShield: true).Sounds);
     }
 
     [Theory]
@@ -54,14 +54,14 @@ public sealed class DamageDealtJuiceTests
     [Fact]
     public void AHeavyHitFromNoUnitIsNoBigHit()
     {
-        var damage = new DamageDealtEvent(5, SourceId: null, Target, TargetHex, new LandedDamage(30, 0, 30, DamageType.True, IsAbilityDamage: true));
+        var damage = new DamageDealtEvent(5, SourceId: null, Target, TargetHex, new LandedDamage(30, 0, 30, DamageType.True, DamageOrigin.Ability, false, false));
 
         Assert.Null(_juices.Plan(TestBattle.With(), damage).Bark);
     }
 
-    private JuicePlan Hit(BattleSnapshot battle, int amount, int absorbed) => _juices.Plan(
+    private JuicePlan Hit(BattleSnapshot battle, int amount, int absorbed, bool brokeShield = false) => _juices.Plan(
         battle,
-        new DamageDealtEvent(5, Source, Target, TargetHex, new LandedDamage(amount, absorbed, amount - absorbed, DamageType.Kinetic, IsAbilityDamage: false)));
+        new DamageDealtEvent(5, Source, Target, TargetHex, new LandedDamage(amount, absorbed, amount - absorbed, DamageType.Kinetic, DamageOrigin.Attack, false, brokeShield)));
 
     private static BattleSnapshot TargetShielded(int shield)
     {

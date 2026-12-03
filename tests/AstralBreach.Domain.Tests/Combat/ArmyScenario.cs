@@ -37,8 +37,8 @@ internal sealed class ArmyScenario
 
         enemy1.AddShield(40);
         enemy2.AddShield(25);
-        ally1.Statuses.AddStacks(StatusType.Blight, 4);
-        ally1.Statuses.AddStacks(StatusType.Stasis, 10);
+        ally1.AddStatusStacks(StatusType.Blight, 4);
+        ally1.AddStatusStacks(StatusType.Stasis, 10);
         Assert.True(ally1.Statuses.IsFrozen);
         ally1.ApplyDamage(30, DamageType.True);
 

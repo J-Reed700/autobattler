@@ -20,7 +20,7 @@ internal static class BossVictory
     {
         int actNumber = state.ActNumber;
         int salvage = BattleSalvage.ForBoss(actNumber);
-        // Boss rewards reset rare pity timer cleanly like Slay the Spire.
+        // A boss victory resets the rare-card pity timer.
         RunState paid = state.Earning(salvage) with { Offers = state.Offers.WithPityReset() };
         (RunState stepped, DeterministicRng rng) = paid.Step(TransitionSalt);
         bool lastAct = !RunActs.HasNext(actNumber);

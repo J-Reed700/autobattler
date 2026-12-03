@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -26,17 +27,23 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     /// <summary>The unit with <paramref name="id"/>, alive or dead.</summary>
     /// <exception cref="KeyNotFoundException">The battle never gave out <paramref name="id"/>.</exception>
     public Unit Get(UnitId id) =>
-        Find(id) ?? throw new KeyNotFoundException($"The battle has no unit {id.Value}.");
+        _units.TryGetValue(id, out Unit? unit) ? unit : throw new KeyNotFoundException($"The battle has no unit {id.Value}.");
 
-    /// <summary>The unit with <paramref name="id"/>, alive or dead; null for an id the battle never gave out.</summary>
-    public Unit? Find(UnitId id) => _units.TryGetValue(id, out Unit? unit) ? unit : null;
-
-    /// <summary>The unit with <paramref name="id"/> while it is alive; null for a dead unit or an id the battle never gave out.</summary>
+    /// <summary>The unit with <paramref name="id"/> while it is alive; null for a dead unit.</summary>
+    /// <exception cref="KeyNotFoundException">The battle never gave out <paramref name="id"/>.</exception>
     public Unit? FindLiving(UnitId id)
     {
-        Unit? unit = Find(id);
-        return unit is not null && unit.IsAlive ? unit : null;
+        Unit unit = Get(id);
+        return unit.IsAlive ? unit : null;
     }
+
+    /// <summary>
+    /// The living units of <paramref name="faction"/> on the six hexes around <paramref name="hex"/>, in id order.
+    /// </summary>
+    public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => FactionNeighbours.Living(Grid, Get, hex, faction);
+
+    /// <summary>Every unit the battle has placed, alive or dead, in id order.</summary>
+    public IReadOnlyList<Unit> GetAll() => [.. _units.Values.OrderBy(unit => unit.Id)];
 
     /// <summary>The living units of <paramref name="faction"/>, or of both sides when it is null, in arrival order.</summary>
     public IReadOnlyList<Unit> GetAlive(Faction? faction)

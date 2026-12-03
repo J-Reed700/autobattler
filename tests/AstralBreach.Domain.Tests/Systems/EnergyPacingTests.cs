@@ -131,7 +131,7 @@ public sealed class EnergyPacingTests
 
         // Kill Aether Extractor -> Pulse 3 Command Phase refills to base 4 Energy only.
         Unit extractor = battle.GetUnit(extractorId)!;
-        battle.DealDamage(null, extractorId, extractor.CurrentHp + 50, DamageType.True, isAbilityDamage: true);
+        battle.DealDamage(null, extractorId, extractor.CurrentHp + 50, DamageType.True, DamageOrigin.Ability);
         Assert.False(extractor.IsAlive);
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);

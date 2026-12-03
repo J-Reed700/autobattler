@@ -107,12 +107,12 @@ public sealed class CardPlayService : ICardPlayService
     {
         SpendCardCosts(battle, card);
 
-        if (!battle.PromoteUnit(ally.Id))
+        if (!battle.TryPromoteUnit(ally.Id))
         {
             throw new InvalidOperationException($"Card {card.Definition.Id} was allowed to promote unit {ally.Id.Value}, which the battle then refused.");
         }
 
-        battle.Deck.MoveFromHandToExhausted(card.Id);
+        battle.PlayableDeck.MoveFromHandToExhausted(card.Id);
         return CardPlayOutcome.Promoted(ally.Id);
     }
 
@@ -124,10 +124,10 @@ public sealed class CardPlayService : ICardPlayService
 
         SpendCardCosts(battle, card);
 
-        Unit deployed = battle.DeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, card.UpgradeLevel, card.Enchantment, card.EquippedItems)
+        Unit deployed = battle.TryDeployUnitFromCard(unitDefId, Faction.Player, hex, card.Id, card.UpgradeLevel, card.Enchantment, card.EquippedItems)
             ?? throw new InvalidOperationException($"Card {card.Definition.Id} was allowed a deploy onto {hex}, which the board then refused.");
 
-        battle.Deck.MoveFromHandToDeployed(card.Id, deployed.Id);
+        battle.PlayableDeck.MoveFromHandToDeployed(card.Id, deployed.Id);
         return CardPlayOutcome.Ok(deployed.Id);
     }
 
@@ -138,14 +138,14 @@ public sealed class CardPlayService : ICardPlayService
 
         SpendCardCosts(battle, card);
 
-        if (!battle.AttachAugment(ally.Id, augmentId))
+        if (!battle.TryAttachAugment(ally.Id, augmentId))
         {
             throw new InvalidOperationException($"Card {card.Definition.Id} was allowed onto unit {ally.Id.Value}, which then took no augment.");
         }
 
         battle.EventBus.Flush();
         battle.TryTriggerFirstAugmentRefund();
-        battle.Deck.MoveFromHandToExhausted(card.Id);
+        battle.PlayableDeck.MoveFromHandToExhausted(card.Id);
         return CardPlayOutcome.Ok(ally.Id);
     }
 
@@ -177,11 +177,11 @@ public sealed class CardPlayService : ICardPlayService
         battle.EventBus.Flush();
         if (card.Definition.Play.ExhaustsOnPlay)
         {
-            battle.Deck.MoveFromHandToExhausted(card.Id);
+            battle.PlayableDeck.MoveFromHandToExhausted(card.Id);
         }
         else
         {
-            battle.Deck.MoveFromHandToDiscard(card.Id);
+            battle.PlayableDeck.MoveFromHandToDiscard(card.Id);
         }
 
         return CardPlayOutcome.Ok(targetUnit?.Id);

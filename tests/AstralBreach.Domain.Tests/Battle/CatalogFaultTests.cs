@@ -23,7 +23,7 @@ public sealed class CatalogFaultTests
         int unitsBefore = battle.GetAliveUnits().Count;
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(
-            () => battle.DeployUnitFromCard(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1)));
+            () => battle.TryDeployUnitFromCard(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []));
 
         Assert.Contains($"'{MissingUnitId}'", fault.Message, StringComparison.Ordinal);
         Assert.Equal(unitsBefore, battle.GetAliveUnits().Count);
@@ -36,7 +36,7 @@ public sealed class CatalogFaultTests
         int augmentsBefore = battle.PlayerCommander.AttachedAugments.Count;
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(
-            () => battle.AttachAugment(battle.PlayerCommanderId, MissingAugmentId));
+            () => battle.TryAttachAugment(battle.PlayerCommanderId, MissingAugmentId));
 
         Assert.Contains($"'{MissingAugmentId}'", fault.Message, StringComparison.Ordinal);
         Assert.Equal(augmentsBefore, battle.PlayerCommander.AttachedAugments.Count);
@@ -58,7 +58,7 @@ public sealed class CatalogFaultTests
         BattleAggregate battle = new BattleBuilder().Build();
 
         InvalidOperationException fault = Assert.Throws<InvalidOperationException>(
-            () => battle.SummonUnitNear(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2)));
+            () => battle.TrySummonUnitNear(MissingUnitId, Faction.Player, HexCoord.FromOffset(0, 2)));
 
         Assert.Contains($"'{MissingUnitId}'", fault.Message, StringComparison.Ordinal);
     }
@@ -80,10 +80,10 @@ public sealed class CatalogFaultTests
         UnitDefId allyId = new("unit_net_ally");
         UnitDefinition ally = new UnitDefinitionBuilder().Named(allyId, "Net Ally").UnlockingAtTier2(MissingAugmentId).Build();
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).Build();
-        Unit? unit = battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
+        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
         Assert.NotNull(unit);
 
-        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.PromoteUnit(unit.Id));
+        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.TryPromoteUnit(unit.Id));
 
         Assert.Contains($"'{MissingAugmentId}'", fault.Message, StringComparison.Ordinal);
     }
@@ -93,10 +93,10 @@ public sealed class CatalogFaultTests
     {
         UnitDefId allyId = new("unit_net_ally");
         BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Ally").Build()).Build();
-        Unit? unit = battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
+        Unit? unit = battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
         Assert.NotNull(unit);
 
-        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.PromoteUnit(unit.Id));
+        InvalidOperationException fault = Assert.Throws<InvalidOperationException>(() => battle.TryPromoteUnit(unit.Id));
 
         Assert.Contains("tier 2 unlock", fault.Message, StringComparison.Ordinal);
     }

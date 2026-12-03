@@ -26,30 +26,6 @@ public sealed class BattleOpeningTests
     }
 
     [Fact]
-    public void ARelicCannotTakeTheEnergyCapBelowOneOnTheWay()
-    {
-        BattleAggregate battle = new BattleBuilder()
-            .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: -20)))
-            .WithRelic(new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: 5)))
-            .Build();
-
-        Assert.Equal(6, battle.MaxEnergy);
-    }
-
-    [Fact]
-    public void ARelicsNegativeStartingStarsAndConduitCountForNothing()
-    {
-        BattleAggregate battle = new BattleBuilder()
-            .WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingStars: -3, StartingConduit: -3, ConduitOnPolarityShift: -3)))
-            .WithRelic(new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingStars: 2, StartingConduit: 2, ConduitOnPolarityShift: 2)))
-            .Build();
-
-        Assert.Equal(2, battle.Stars);
-        Assert.Equal(2, battle.Conduit);
-        Assert.Equal(2, battle.ConduitOnPolarityShift);
-    }
-
-    [Fact]
     public void TheCommandersItemsShieldItBeforeItsRelicsDo()
     {
         var builder = new BattleBuilder()

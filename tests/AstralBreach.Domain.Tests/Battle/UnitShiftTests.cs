@@ -16,7 +16,7 @@ public sealed class UnitShiftTests
     {
         BattleAggregate battle = new BattleBuilder().Build();
 
-        Assert.False(battle.SwapUnits(battle.PlayerCommanderId, battle.PlayerCommanderId));
+        Assert.False(battle.TrySwapUnits(battle.PlayerCommanderId, battle.PlayerCommanderId));
     }
 
     /// <summary>A unit whose definition gives it no health enters the board already fallen; a swap leaves it where it lies.</summary>
@@ -27,7 +27,7 @@ public sealed class UnitShiftTests
         BattleAggregate battle = new BattleBuilder().WithUnit(fallen).Build();
         UnitId enemyId = battle.Grid.GetOccupant(EnemyHex)!.Value;
 
-        bool swapped = battle.SwapUnits(battle.PlayerCommanderId, enemyId);
+        bool swapped = battle.TrySwapUnits(battle.PlayerCommanderId, enemyId);
 
         Assert.False(swapped);
         Assert.Equal(EnemyHex, battle.Grid.GetUnitPosition(enemyId));
@@ -54,7 +54,7 @@ public sealed class UnitShiftTests
         BattleAggregate battle = new BattleBuilder().Build();
         HexCoord commanderHex = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
 
-        bool dashed = battle.DashUnitToward(battle.PlayerCommanderId, commanderHex, maxSteps: 3);
+        bool dashed = battle.TryDashUnitToward(battle.PlayerCommanderId, commanderHex, maxSteps: 3);
 
         Assert.False(dashed);
         Assert.Equal(commanderHex, battle.Grid.GetUnitPosition(battle.PlayerCommanderId));

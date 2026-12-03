@@ -22,9 +22,9 @@ public sealed class SideShieldSynergyTests
     {
         FieldedSquads squads = new SquadBattle().WithSquad(side, UnitTrait.Aegis, 2).Build();
 
-        Assert.Equal(scaled, squads.Battle.GrantShield(null, squads.Squad(side)[0].Id, RawShield));
-        Assert.Equal(scaled, squads.Battle.GrantShield(null, squads.Plain(side).Id, RawShield));
-        Assert.Equal(RawShield, squads.Battle.GrantShield(null, squads.Plain(side.Opposing()).Id, RawShield));
+        Assert.Equal(scaled, squads.Battle.GrantedShield(null, squads.Squad(side)[0].Id, RawShield));
+        Assert.Equal(scaled, squads.Battle.GrantedShield(null, squads.Plain(side).Id, RawShield));
+        Assert.Equal(RawShield, squads.Battle.GrantedShield(null, squads.Plain(side.Opposing()).Id, RawShield));
     }
 
     [Theory]
@@ -103,7 +103,7 @@ public sealed class SideShieldSynergyTests
         Unit fitted = squads.Plain(fittedSide);
         int before = fitted.Shield;
 
-        Assert.True(squads.Battle.AttachAugment(fitted.Id, plate));
+        Assert.True(squads.Battle.TryAttachAugment(fitted.Id, plate));
 
         Assert.Equal(before + armament, fitted.Shield);
     }
@@ -119,9 +119,9 @@ public sealed class SideShieldSynergyTests
         squad.Builder.WithUnit(new UnitDefinitionBuilder().Named(constructId, "Net Construct").Build());
         FieldedSquads squads = squad.Build();
 
-        Unit? construct = squads.Battle.ForgeConstruct(constructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
+        squads.Battle.ForgeConstruct(constructId, attackBonus: 0, hpBonus: 0, shieldBonus: 0);
 
-        Assert.NotNull(construct);
+        Unit construct = Assert.Single(squads.Battle.GetAliveUnits(Faction.Player), unit => unit.Definition.Id == constructId);
         Assert.Equal(armament, construct.Shield);
     }
 
@@ -133,7 +133,7 @@ public sealed class SideShieldSynergyTests
         FieldedSquads squads = new SquadBattle().WithSquad(side, UnitTrait.Eclipse, squadSize).Build();
         Dictionary<Unit, int> before = ShieldsOf(squads.Battle);
 
-        squads.Battle.ShiftPolarity();
+        squads.Battle.ShiftPolarity(0);
 
         Assert.Equal(BattlePolarity.Umbral, squads.Battle.Polarity);
         Assert.All(squads.Battle.GetAliveUnits(side), unit => Assert.Equal(before[unit] + shield, unit.Shield));

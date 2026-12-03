@@ -24,7 +24,7 @@ public sealed class TierAscensionTests
         Assert.Equal(0, bulwark.ThornsDamage);
         Assert.Empty(bulwark.AttachedAugments);
 
-        bool promoted = battle.PromoteUnit(bulwark.Id);
+        bool promoted = battle.TryPromoteUnit(bulwark.Id);
         Assert.True(promoted);
 
         // Veteran Bulwark bonus: +6 Thorns, Tier == 2, veteran bonus unlocked.
@@ -39,7 +39,7 @@ public sealed class TierAscensionTests
         BattleAggregate battle = _fixture.CreateBattle([]);
         Unit bulwark = DeployBulwark(battle);
 
-        battle.PromoteUnit(bulwark.Id);
+        battle.TryPromoteUnit(bulwark.Id);
 
         // Silent tier2_bulwark_bastion passive attached without emitting AugmentAttachedEvent.
         Assert.Contains(bulwark.AttachedAugments, a => a.Id == Tier2BulwarkId);
@@ -108,16 +108,16 @@ public sealed class TierAscensionTests
     public void PromoteToTier3SetsApexAbilityMultiplierAndScalesActiveAbilityDamage()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit caster = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(60))!;
+        Unit caster = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(60), 0, null, [])!;
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(6, 3))!.Value)!;
 
         Assert.Equal(1.0, caster.ApexAbilityMultiplier, precision: 6);
 
-        Assert.True(battle.PromoteUnit(caster.Id)); // Tier 2
+        Assert.True(battle.TryPromoteUnit(caster.Id)); // Tier 2
         Assert.Equal(2, caster.Tier);
         Assert.Equal(1.0, caster.ApexAbilityMultiplier, precision: 6);
 
-        Assert.True(battle.PromoteUnit(caster.Id)); // Tier 3
+        Assert.True(battle.TryPromoteUnit(caster.Id)); // Tier 3
         Assert.Equal(3, caster.Tier);
         Assert.Equal(1.35, caster.ApexAbilityMultiplier, precision: 6);
         Assert.Contains(caster.AttachedAugments, a => a.Id == Tier3ApexSurgeId);
@@ -144,7 +144,7 @@ public sealed class TierAscensionTests
     public void AttachingArmamentImmediatelyRaisesUnitStatsThornsAndShield()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit target = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(70))!;
+        Unit target = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(70), 0, null, [])!;
 
         int baseAtk = target.Stats.Offense.Attack;
         int baseArmor = target.Stats.Armor;
@@ -153,7 +153,7 @@ public sealed class TierAscensionTests
         int baseThorns = target.ThornsDamage;
         int baseShield = target.Shield;
 
-        bool attached = battle.AttachAugment(target.Id, ArmamentGildedPlateId);
+        bool attached = battle.TryAttachAugment(target.Id, ArmamentGildedPlateId);
         battle.EventBus.Flush();
 
         Assert.True(attached);
@@ -169,7 +169,7 @@ public sealed class TierAscensionTests
     }
 
     private static Unit DeployBulwark(BattleAggregate battle) =>
-        battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(50))!;
+        battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(50), 0, null, [])!;
 
     private static Unit Promoted(int id, MovementArchetype archetype, UnitStats? stats = null)
     {
