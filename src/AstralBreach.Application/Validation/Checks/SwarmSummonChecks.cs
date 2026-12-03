@@ -23,9 +23,7 @@ internal sealed class SwarmSummonChecks
     /// </summary>
     public void ExactlyOneFor(Faction side)
     {
-        List<UnitDefinition> summons = [.. _catalog.Units.Values
-            .Where(unit => unit.Profile.SwarmSummonFor == side)
-            .OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)];
+        IReadOnlyList<UnitDefinition> summons = SwarmSummonUnits.NamedFor(_catalog.Units.Values, side);
         if (summons.Count == 0)
         {
             _log.Report(ContentProblemKind.MissingSwarmSummon, _log.Section(nameof(_catalog.Units)), side.ToString());

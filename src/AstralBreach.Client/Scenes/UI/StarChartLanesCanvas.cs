@@ -289,7 +289,7 @@ internal sealed partial class StarChartLanesCanvas : Control
 
     private void DrawSingleNodeHalo(StarChartNodeView node, Vector2 pos, float baseRadius)
     {
-        if (node.Modifier == SectorModifier.Overclocked && !node.IsVisited)
+        if (node.Sector.IsApex && !node.IsVisited)
         {
             float p = 0.5f + 0.5f * Mathf.Sin(_pulseTime * 3.2f);
             _canvas.DrawArc(new CanvasArc(pos, baseRadius + 6f + p * 3f, 0f, Mathf.Tau, 32), new Color(0.76f, 0.16f, 0.16f, 0.55f + 0.28f * p), 2.1f, true);

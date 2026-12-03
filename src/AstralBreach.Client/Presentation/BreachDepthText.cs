@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.Application.Rules;
 using AstralBreach.Domain.Content;
 using static AstralBreach.Client.Presentation.FigureText;
 
@@ -7,9 +8,9 @@ namespace AstralBreach.Client.Presentation;
 /// <summary>What every screen calls a breach depth and the rules it puts in force.</summary>
 public static class BreachDepthText
 {
-    // The standard breach has no rule of its own, so its line says the campaign is unchanged. The act count restates
-    // the run's, which the Client reads from a run's snapshot where it has one, and a depth is shown without a run.
-    private const string StandardRules = "Standard campaign rules across Acts 1–3.";
+    // The standard breach has no rule of its own, so its line says the campaign is unchanged; the acts it names are the run's.
+    private static readonly string StandardRules =
+        $"Standard campaign rules across Acts {Amount(RuleFigures.Current.Run.FirstAct)}–{Amount(RuleFigures.Current.Run.LastAct)}.";
 
     /// <summary>The depth's name: the standard breach, or the rule the depth added last.</summary>
     public static string Title(BreachDepthModifiers depth)

@@ -35,8 +35,11 @@ public sealed class SwarmSummonContentTests
         ContentValidationReport report = ContentEdits.ValidateEdited("units.json bone_drone set /swarmSummonFor \"enemy\"");
 
         Assert.Equal(
-            [ContentProblemKind.MissingSwarmSummon, ContentProblemKind.DuplicateSwarmSummon],
-            report.Problems.Select(problem => problem.Kind).Order());
+            [
+                "DuplicateSwarmSummon at units.json: Units[enemy_swarm_mite]: 'Enemy'",
+                "MissingSwarmSummon at units.json: Units: 'Player'",
+            ],
+            report.Problems.Select(problem => problem.ToString()).Order(StringComparer.Ordinal));
     }
 
     [Fact]

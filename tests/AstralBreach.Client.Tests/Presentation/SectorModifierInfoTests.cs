@@ -31,6 +31,48 @@ public sealed class SectorModifierInfoTests
     }
 
     [Fact]
+    public void EachRewardFlagAddsItsOwnClauseWhateverTheModifier()
+    {
+        SectorModifierRule plain = SectorModifierRules.For(SectorModifier.None);
+
+        Assert.Equal("+30% Bonus Salvage on victory.", Reward(plain with { Salvage = new SalvageBonus(1.3, 0) }));
+        Assert.Equal("+7 Bonus Salvage.", Reward(plain with { Salvage = new SalvageBonus(1.0, 7) }));
+        Assert.Equal("Guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.", Reward(plain with { IsApex = true }));
+        Assert.Equal("Guaranteed Cybernetic Gear drop.", Reward(plain with { GuaranteesItem = true }));
+        Assert.Equal(
+            $"All drafted reward cards drop pre-upgraded (+{CardUpgradeLevel.Upgraded}).",
+            Reward(plain with { UpgradesEveryRewardCard = true }));
+    }
+
+    [Fact]
+    public void RewardClausesReadAsAListWithTheLastAfterAnAmpersand() =>
+        Assert.Equal(
+            "+15% Salvage, +7 Bonus Salvage, guaranteed Cybernetic Gear drop & all drafted reward cards drop pre-upgraded (+1).",
+            Reward(SectorModifierRules.For(SectorModifier.None) with
+            {
+                Salvage = new SalvageBonus(1.15, 7),
+                GuaranteesItem = true,
+                UpgradesEveryRewardCard = true,
+            }));
+
+    [Fact]
+    public void ASalvageMultiplierAmongOtherClausesIsShortenedToItsFigure() =>
+        Assert.Equal(
+            "+30% Salvage & guaranteed Cybernetic Gear drop.",
+            Reward(SectorModifierRules.For(SectorModifier.None) with { Salvage = new SalvageBonus(1.3, 0), GuaranteesItem = true }));
+
+    [Fact]
+    public void FluxSurgeCannotSayAllUnitsWhenEnemyAndPlayerDealDifferentDamage()
+    {
+        SectorModifierRule surge = SectorModifierRules.For(SectorModifier.FluxSurge);
+        SectorModifierRule lopsided = surge with { Combat = surge.Combat with { PlayerOffenseMultiplier = 1.25 } };
+
+        Assert.Throws<InvalidOperationException>(() => SectorModifierInfo.For(lopsided));
+    }
+
+    private static string Reward(SectorModifierRule rule) => SectorModifierInfo.For(rule).RewardBonus;
+
+    [Fact]
     public void ARuleOfNoModifierIsRefused() =>
         Assert.Throws<ArgumentOutOfRangeException>(() => SectorModifierInfo.For(SectorModifierRules.For(SectorModifier.None) with { Modifier = (SectorModifier)99 }));
 }

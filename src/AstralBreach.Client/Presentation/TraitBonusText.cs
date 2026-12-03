@@ -1,4 +1,3 @@
-using AstralBreach.Application.Rules;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
@@ -16,79 +15,77 @@ public static class TraitBonusText
     public static string For(TraitSynergySnapshot trait)
     {
         ArgumentNullException.ThrowIfNull(trait);
-        return Describe(trait.Trait, trait.ActiveTier, trait.Bonuses);
+        return Describe(trait.Trait, trait.ActiveTier, trait.Bonuses, trait.Figures);
     }
 
-    /// <summary>The text of <paramref name="trait"/>'s bonus at <paramref name="tier"/>, from <paramref name="bonuses"/>.</summary>
+    /// <summary>The text of <paramref name="trait"/>'s bonus at <paramref name="tier"/>, from the figures given.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="trait"/> is not a <see cref="UnitTrait"/> member.</exception>
-    public static string Describe(UnitTrait trait, int tier, TraitBonusTable bonuses)
+    public static string Describe(UnitTrait trait, int tier, TraitBonusTable bonuses, TraitSynergyFigures figures)
     {
         ArgumentNullException.ThrowIfNull(bonuses);
+        ArgumentNullException.ThrowIfNull(figures);
         TieredBonus<string> text = trait switch
         {
-            UnitTrait.Aegis => Aegis(bonuses.Aegis),
-            UnitTrait.Flux => Flux(bonuses.Flux),
-            UnitTrait.Swarm => Swarm(bonuses.Swarm, SummonName(bonuses.Side)),
-            UnitTrait.Blight => Blight(bonuses.Blight),
-            UnitTrait.Chrono => Chrono(bonuses.Chrono),
-            UnitTrait.Reaper => Reaper(bonuses.Reaper),
-            UnitTrait.Forge => Forge(bonuses.Forge),
-            UnitTrait.Eclipse => Eclipse(bonuses.Eclipse),
-            UnitTrait.Kinetic => Kinetic(bonuses.Kinetic),
+            UnitTrait.Aegis => Aegis(bonuses.Aegis, figures),
+            UnitTrait.Flux => Flux(bonuses.Flux, figures),
+            UnitTrait.Swarm => Swarm(bonuses.Swarm, figures),
+            UnitTrait.Blight => Blight(bonuses.Blight, figures),
+            UnitTrait.Chrono => Chrono(bonuses.Chrono, figures),
+            UnitTrait.Reaper => Reaper(bonuses.Reaper, figures),
+            UnitTrait.Forge => Forge(bonuses.Forge, figures),
+            UnitTrait.Eclipse => Eclipse(bonuses.Eclipse, figures),
+            UnitTrait.Kinetic => Kinetic(bonuses.Kinetic, figures),
             _ => throw new ArgumentOutOfRangeException(nameof(trait), trait, $"{trait} is not a unit trait."),
         };
         return text.At(tier);
     }
 
     /// <summary>The text for a trait below its first tier: what each tier grants, after the unit count that reaches it.</summary>
-    private static string Preview(string tier1, string tier2) =>
-        $"({Amount(RuleFigures.Current.Tier1Threshold)}) {tier1}  ({Amount(RuleFigures.Current.Tier2Threshold)}) {tier2}";
+    private static string Preview(TraitSynergyFigures figures, string tier1, string tier2) =>
+        $"({Amount(figures.Tier1Threshold)}) {tier1}  ({Amount(figures.Tier2Threshold)}) {tier2}";
 
-    /// <summary>The short name of the unit a side's Swarm synergy leaves where one of its units falls.</summary>
-    private static string SummonName(Faction side) => side switch
-    {
-        Faction.Player => "Drone",
-        Faction.Enemy => "Mite",
-        _ => throw new ArgumentOutOfRangeException(nameof(side), side, "A unit fights for the player or the enemy."),
-    };
-
-    private static TieredBonus<string> Aegis(AegisBonuses aegis) => new(
+    private static TieredBonus<string> Aegis(AegisBonuses aegis, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             $"+{PercentOver(aegis.Shielding.Tier1)}% Shield",
             $"+{PercentOver(aegis.Shielding.Tier2)}% & +{Amount(aegis.PulseTeamShield.Tier2)} Pulse Shield"),
         Tier1: $"+{PercentOver(aegis.Shielding.Tier1)}% Allied Shielding",
         Tier2: $"+{PercentOver(aegis.Shielding.Tier2)}% Shielding & +{Amount(aegis.PulseTeamShield.Tier2)} Team Shield/Pulse");
 
-    private static TieredBonus<string> Flux(FluxBonuses flux) => new(
+    private static TieredBonus<string> Flux(FluxBonuses flux, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana/+{PercentOver(flux.FluxPower.Tier1)}% Flux",
             $"+{PercentOver(flux.ManaRegen.Tier2)}%/+{PercentOver(flux.FluxPower.Tier2)}%"),
         Tier1: $"+{PercentOver(flux.ManaRegen.Tier1)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier1)}% Flux Power",
         Tier2: $"+{PercentOver(flux.ManaRegen.Tier2)}% Mana Regen & +{PercentOver(flux.FluxPower.Tier2)}% Flux Power");
 
-    private static TieredBonus<string> Swarm(SwarmBonuses swarm, string summon) => new(
+    private static TieredBonus<string> Swarm(SwarmBonuses swarm, TraitSynergyFigures figures) => new(
         Inactive: Preview(
-            $"+{Amount(swarm.Attack.Tier1)} ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {Plural(summon, swarm.DeathSummonsPerPulse.Tier1)}",
-            $"+{Amount(swarm.Attack.Tier2)} ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {Plural(summon, swarm.DeathSummonsPerPulse.Tier2)}"),
-        Tier1: $"+{Amount(swarm.Attack.Tier1)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {summon} Respawns/Pulse",
-        Tier2: $"+{Amount(swarm.Attack.Tier2)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {summon} Respawns/Pulse");
+            figures,
+            $"+{Amount(swarm.Attack.Tier1)} ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier1)}",
+            $"+{Amount(swarm.Attack.Tier2)} ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {Plural(figures.SwarmSummonName, swarm.DeathSummonsPerPulse.Tier2)}"),
+        Tier1: $"+{Amount(swarm.Attack.Tier1)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier1)} {figures.SwarmSummonName} Respawns/Pulse",
+        Tier2: $"+{Amount(swarm.Attack.Tier2)} Swarm ATK & {Amount(swarm.DeathSummonsPerPulse.Tier2)} {figures.SwarmSummonName} Respawns/Pulse");
 
     private static string Plural(string name, int count) => count == 1 ? name : $"{name}s";
 
-    // The "/s" restates the burn interval, which BlightBonuses keeps as a whole number of seconds.
-    private static TieredBonus<string> Blight(BlightBonuses blight)
+    private static TieredBonus<string> Blight(BlightBonuses blight, TraitSynergyFigures figures)
     {
-        int shed = RuleFigures.Current.Statuses.Blight.TraitStacksShedPerBurn;
+        string every = figures.BlightBurnIntervalSeconds == 1 ? "s" : $"{Amount(figures.BlightBurnIntervalSeconds)}s";
+        string shed = Amount(figures.BlightStacksShedPerBurn);
         return new(
             Inactive: Preview(
+                figures,
                 $"{Amount(blight.DamagePerStack.Tier1)} Flux/stack DoT",
                 $"{Amount(blight.DamagePerStack.Tier2)} Flux/stack DoT"),
-            Tier1: $"Blight burns {Amount(blight.DamagePerStack.Tier1)} Flux/stack/s (decays {Amount(shed)}/s)",
-            Tier2: $"Blight burns {Amount(blight.DamagePerStack.Tier2)} Flux/stack/s (decays {Amount(shed)}/s)");
+            Tier1: $"Blight burns {Amount(blight.DamagePerStack.Tier1)} Flux/stack/{every} (decays {shed}/{every})",
+            Tier2: $"Blight burns {Amount(blight.DamagePerStack.Tier2)} Flux/stack/{every} (decays {shed}/{every})");
     }
 
-    private static TieredBonus<string> Chrono(ChronoBonuses chrono) => new(
+    private static TieredBonus<string> Chrono(ChronoBonuses chrono, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             $"+{PercentOver(chrono.Haste.Tier1)}% Haste",
             $"+{PercentOver(chrono.Haste.Tier2)}% Haste & {Amount(chrono.PulseFoeStasis.Tier2)} Stasis"),
         Tier1: $"+{PercentOver(chrono.Haste.Tier1)}% Team Haste",
@@ -102,23 +99,26 @@ public static class TraitBonusText
         _ => throw new ArgumentOutOfRangeException(nameof(reach), reach, $"{reach} is not a reach."),
     };
 
-    private static TieredBonus<string> Reaper(ReaperBonuses reaper) => new(
+    private static TieredBonus<string> Reaper(ReaperBonuses reaper, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             $"+{Percent(reaper.CritChance.Tier1)}% Crit/+{Percent(reaper.CritMultiplier.Tier1)}% DMG",
             $"+{Percent(reaper.CritChance.Tier2)}%/+{Percent(reaper.CritMultiplier.Tier2)}%"),
         Tier1: $"+{Percent(reaper.CritChance.Tier1)}% Crit Chance & +{Percent(reaper.CritMultiplier.Tier1)}% Crit Damage",
         Tier2: $"+{Percent(reaper.CritChance.Tier2)}% Crit Chance & +{Percent(reaper.CritMultiplier.Tier2)}% Crit Damage");
 
-    private static TieredBonus<string> Forge(ForgeBonuses forge) => forge.PulseGift switch
+    private static TieredBonus<string> Forge(ForgeBonuses forge, TraitSynergyFigures figures) => forge.PulseGift switch
     {
         ForgePulseGift.Stars => new(
             Inactive: Preview(
+                figures,
                 $"+{Amount(forge.ArmamentShield.Tier1)} Forge Shield/+{Amount(forge.PulseGiftAmount.Tier1)} Star",
                 $"+{Amount(forge.PulseGiftAmount.Tier2)} Stars & {ForgeOffense(forge)}"),
             Tier1: $"+{Amount(forge.ArmamentShield.Tier1)} Shield on Armament/Forge & +{Amount(forge.PulseGiftAmount.Tier1)} Star/Pulse",
             Tier2: $"+{Amount(forge.ArmamentShield.Tier2)} Forge Shield, +{Amount(forge.PulseGiftAmount.Tier2)} Stars/Pulse & {ForgeOffense(forge)}"),
         ForgePulseGift.ForgeUnitShield => new(
             Inactive: Preview(
+                figures,
                 $"+{Amount(forge.PulseGiftAmount.Tier1)} Forge Unit Shield",
                 $"+{Amount(forge.PulseGiftAmount.Tier2)} Shield & {ForgeOffense(forge)}"),
             Tier1: $"+{Amount(forge.PulseGiftAmount.Tier1)} Shield/Pulse on Forge Units",
@@ -130,8 +130,9 @@ public static class TraitBonusText
         ? $"+{PercentOver(forge.Offense.Tier2)}% Tier {Amount(forge.OffenseFromUnitTier)}+ ATK/Flux"
         : $"+{PercentOver(forge.Offense.Tier2)}% ATK/Flux";
 
-    private static TieredBonus<string> Eclipse(EclipseBonuses eclipse) => new(
+    private static TieredBonus<string> Eclipse(EclipseBonuses eclipse, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             EclipsePreview(eclipse.ShiftConduit.Tier1, eclipse.SolarBurn.Tier1, eclipse.UmbralShield.Tier1),
             EclipsePreview(eclipse.ShiftConduit.Tier2, eclipse.SolarBurn.Tier2, eclipse.UmbralShield.Tier2)),
         Tier1: EclipseTier(eclipse.ShiftConduit.Tier1, eclipse.SolarBurn.Tier1, eclipse.UmbralShield.Tier1),
@@ -153,8 +154,9 @@ public static class TraitBonusText
 
     private static string EclipseTide(int burn, int shield) => $"+{Amount(burn)} Solar Burn / +{Amount(shield)} Umbral Shield";
 
-    private static TieredBonus<string> Kinetic(KineticBonuses kinetic) => new(
+    private static TieredBonus<string> Kinetic(KineticBonuses kinetic, TraitSynergyFigures figures) => new(
         Inactive: Preview(
+            figures,
             $"+{Amount(kinetic.ShiftShield.Tier1)} Shield/+{Amount(kinetic.ShiftAttack.Tier1)} ATK on Shift",
             $"+{Amount(kinetic.ShiftShield.Tier2)}/+{Amount(kinetic.ShiftAttack.Tier2)} & +{PercentOver(kinetic.CollisionDamage.Tier2)}% Collision DMG"),
         Tier1: $"+{Amount(kinetic.ShiftShield.Tier1)} Shield & +{Amount(kinetic.ShiftAttack.Tier1)} ATK on Shift",

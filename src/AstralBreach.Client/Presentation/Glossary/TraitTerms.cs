@@ -10,9 +10,9 @@ namespace AstralBreach.Client.Presentation.Glossary;
 internal static class TraitTerms
 {
     private static readonly RuleFigures Rules = RuleFigures.Current;
-    private static readonly TraitBonusTable Bonuses = Rules.PlayerTraits;
-    private static readonly string T1 = Amount(Rules.Tier1Threshold);
-    private static readonly string T2 = Amount(Rules.Tier2Threshold);
+    private static readonly TraitBonusTable Bonuses = Rules.Traits.Player;
+    private static readonly string T1 = Amount(Rules.Traits.Tier1Threshold);
+    private static readonly string T2 = Amount(Rules.Traits.Tier2Threshold);
     private static readonly string Badge = $"TRAIT SYNERGY • ({T1} / {T2} UNIQUE ALLIES)";
 
     public static ImmutableArray<GlossaryTerm> All { get; } =
@@ -41,7 +41,7 @@ internal static class TraitTerms
             kind: GlossaryKind.Trait,
             badge: new GlossaryBadge(Badge, AstralPalette.HpGreen),
             pattern: @"Swarm(?:\s+Trait)?",
-            body: $"({T1}) +{Amount(Bonuses.Swarm.Attack.Tier1)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier1)} Spore Skitterer spawns/pulse, ({T2}) +{Amount(Bonuses.Swarm.Attack.Tier2)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier2)} Spore Skitterer spawns/pulse with Reforming reef hive pressure.",
+            body: $"({T1}) +{Amount(Bonuses.Swarm.Attack.Tier1)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier1)} summons/pulse, ({T2}) +{Amount(Bonuses.Swarm.Attack.Tier2)} Swarm ATK & {Amount(Bonuses.Swarm.DeathSummonsPerPulse.Tier2)} summons/pulse with Reforming reef hive pressure.",
             relatedIds: ["reforming", "deploy", "fracture"]),
 
         GlossaryTerm.Of(

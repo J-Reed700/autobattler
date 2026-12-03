@@ -9,9 +9,6 @@ namespace AstralBreach.Domain.Content.Traits;
 /// </summary>
 public sealed class TraitBonusTable
 {
-    /// <summary>The side the table's bonuses are earned by.</summary>
-    public required Faction Side { get; init; }
-
     public required AegisBonuses Aegis { get; init; }
 
     public required FluxBonuses Flux { get; init; }

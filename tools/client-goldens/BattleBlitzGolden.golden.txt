@@ -7290,7 +7290,7 @@ overlay draw calls of the battle board: 41
   polyline [(502.0000, 565.6400), (481.0833, 536.8807), (460.1667, 508.5728), (439.2500, 480.7163), (418.3333, 453.3111), (397.4167, 426.3574), (376.5000, 399.8550), (355.5834, 373.8041), (334.6666, 348.2044), (313.7500, 323.0562), (292.8334, 298.3595), (271.9167, 274.1140), (251.0000, 250.3200), (230.0833, 226.9774), (209.1667, 204.0861), (188.2500, 181.6463), (167.3333, 159.6578), (146.4167, 138.1207), (125.5000, 117.0350), (104.5833, 96.4007), (83.6667, 76.2178), (62.7500, 56.4863), (41.8333, 37.2061), (20.9167, 18.3774), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 32 at frame 107: #e97c29fe29c3f93c over 474 blocks
+-- checkpoint 32 at frame 107: #f1b7f0c17c9d1732 over 474 blocks
 == checkpoint 33 at frame 108: the drone deployed in real time
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -7433,7 +7433,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0
   size = (150.0000, 28.0000)
   minimum_size = (91.0000, 28.0000)
   layout_mode = 2
-  tooltip_text = text[66] #4da2bfe5cff8329a
+  tooltip_text = text[86] #a8f02bd8387134eb
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#35549f4e693731db
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[2]~/[0]~ MarginContainer visible
@@ -8346,14 +8346,14 @@ overlay draw calls of the battle board: 43
   string fallback-font (169.2717, 77.0835) "48" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 35 at frame 114: #7c6b0f48e8f35d1f over 482 blocks
--- checkpoint 36 at frame 119: #e5a0f4667a16f2fe over 481 blocks
+-- checkpoint 35 at frame 114: #4797c35141a19823 over 482 blocks
+-- checkpoint 36 at frame 119: #c3461d1dbcaeac4c over 481 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 37 at frame 124: #8d49a79d968465c5 over 485 blocks
--- checkpoint 38 at frame 129: #5c664e50a42eb264 over 484 blocks
--- checkpoint 39 at frame 134: #0ed4c9e5b6e29a4a over 482 blocks
--- checkpoint 40 at frame 137: #f917c8542b131424 over 478 blocks
+-- checkpoint 37 at frame 124: #3068cedd4a79bd98 over 485 blocks
+-- checkpoint 38 at frame 129: #1edc9249338548bb over 484 blocks
+-- checkpoint 39 at frame 134: #4831e74430b662e2 over 482 blocks
+-- checkpoint 40 at frame 137: #0e44f513181c8b3d over 478 blocks
 == checkpoint 41 at frame 138: the clock back to speed, frame 30
 resource StandardMaterial3D#feff96c179466367
   transparency = 1
@@ -8638,7 +8638,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (178.5613, 158.5091) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
   string fallback-font (177.5613, 157.5091) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
 event unhandled input: "Space"
--- checkpoint 42 at frame 139: #6c1b5be40afc5d83 over 478 blocks
+-- checkpoint 42 at frame 139: #ab7609442b32eb45 over 478 blocks
 event unhandled input: "Space"
 == checkpoint 43 at frame 140: Space in blitz: no pulse to start
 resource StandardMaterial3D#733e4bb41f7cc118
@@ -8797,7 +8797,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (148.8331, -20.1323) "-9" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
   string fallback-font (178.0161, 156.5871) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
   string fallback-font (177.0161, 155.5871) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
--- checkpoint 44 at frame 141: #bbc7909bfe61fb0f over 478 blocks
+-- checkpoint 44 at frame 141: #384c1e9b4ef770d5 over 478 blocks
 event sfx UiClick
 == checkpoint 45 at frame 142: the mode button: tactical
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible

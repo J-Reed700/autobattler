@@ -1,5 +1,3 @@
-using AstralBreach.Domain.Primitives;
-
 namespace AstralBreach.Domain.Content.Traits;
 
 /// <summary>The trait synergy bonuses the player's squad earns.</summary>
@@ -7,7 +5,6 @@ internal static class PlayerTraitBonuses
 {
     public static TraitBonusTable Table { get; } = new()
     {
-        Side = Faction.Player,
         Aegis = new(
             shielding: new(Inactive: 1.0, Tier1: 1.25, Tier2: 1.60),
             pulseTeamShield: TieredBonus.FromTier2(inactive: 0, value: 12)),

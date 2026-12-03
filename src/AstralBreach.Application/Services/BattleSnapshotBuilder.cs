@@ -3,7 +3,9 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
+using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -194,15 +196,22 @@ internal sealed class BattleSnapshotBuilder
                 s.SpawnPulse))
             .ToList();
 
-    private List<TraitSynergySnapshot> BuildActiveTraits(Faction side) =>
-        _battle.SynergiesOf(side).Active
-            .Select(t => new TraitSynergySnapshot(
-                t.Trait,
-                t.UniqueUnitCount,
-                t.ActiveTier,
-                t.NextThreshold,
-                t.Bonuses))
-            .ToList();
+    private List<TraitSynergySnapshot> BuildActiveTraits(Faction side)
+    {
+        IReadOnlyList<ActiveTraitSynergy> active = _battle.SynergiesOf(side).Active;
+        if (active.Count == 0)
+        {
+            return [];
+        }
+
+        var figures = new TraitSynergyFigures(
+            TraitSynergyService.Tier1Threshold,
+            TraitSynergyService.Tier2Threshold,
+            BlightBonuses.BurnIntervalSeconds,
+            BlightBonuses.StacksShedPerBurn,
+            SwarmSummonUnits.Of(_unitCatalog.Values, side).Name);
+        return [.. active.Select(t => new TraitSynergySnapshot(t.Trait, t.UniqueUnitCount, t.ActiveTier, t.NextThreshold, t.Bonuses, figures))];
+    }
 
     private DoctrineSnapshot? BuildDoctrine() =>
         _battle.Doctrine is DoctrineDefinition doctrine

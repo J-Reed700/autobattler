@@ -34,7 +34,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • FRONTLINE TANK", AstralPalette.Gold),
             pattern: @"Bulwark",
-            body: $"Armored frontline defender with high Armor that projects Taunt on enemies within {Amount(RuleFigures.Current.TauntRadius)} hexes to target it first.",
+            body: $"Armored frontline defender with high Armor that projects Taunt on enemies within {Amount(RuleFigures.Current.Combat.TauntRadius)} hexes to target it first.",
             relatedIds: ["taunt", "armor", "shield", "trait_aegis"]),
 
         GlossaryTerm.Of(

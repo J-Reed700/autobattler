@@ -20,12 +20,9 @@ public sealed class BreachDepthTextTests
 
     [Fact]
     public void TheStandardBreachStatesTheCampaignRulesUnchanged() =>
-        Assert.Equal("Standard campaign rules across Acts 1–3.", BreachDepthText.Rules(BreachDepthModifiers.ForDepth(0)));
-
-    // The Client may not read the run's act count, so the sentence restates it; this keeps the two together.
-    [Fact]
-    public void TheStandardSentenceNamesTheActsARunHas() =>
-        Assert.Contains($"Acts {RunActs.First}–{RunActs.Total}", BreachDepthText.Rules(BreachDepthModifiers.ForDepth(0)), StringComparison.Ordinal);
+        Assert.Equal(
+            $"Standard campaign rules across Acts {RunActs.First}–{RunActs.Total}.",
+            BreachDepthText.Rules(BreachDepthModifiers.ForDepth(0)));
 
     [Theory]
     [InlineData(0, "Standard Breach")]
