@@ -7,7 +7,10 @@ import type {
   ExportBundleResponse,
   ExportSpritesRequest,
   ExportSpritesResponse,
+  GodotExportRequest,
+  GodotExportResponse,
   HarnessRebuildResponse,
+  PartSummary,
   PfoDocument,
   RenderRequest,
   RenderResponse,
@@ -44,6 +47,10 @@ export const studioApi = {
     return jsonRequest<AssetSummary[]>("/api/assets");
   },
 
+  listParts(): Promise<PartSummary[]> {
+    return jsonRequest<PartSummary[]>("/api/parts");
+  },
+
   renderFrame(req: RenderRequest): Promise<RenderResponse> {
     return jsonRequest<RenderResponse>("/api/render", {
       method: "POST",
@@ -60,6 +67,13 @@ export const studioApi = {
 
   exportSprites(req: ExportSpritesRequest): Promise<ExportSpritesResponse> {
     return jsonRequest<ExportSpritesResponse>("/api/export/sprites", {
+      method: "POST",
+      body: JSON.stringify(req),
+    });
+  },
+
+  exportGodot(req: GodotExportRequest): Promise<GodotExportResponse> {
+    return jsonRequest<GodotExportResponse>("/api/export/godot", {
       method: "POST",
       body: JSON.stringify(req),
     });
