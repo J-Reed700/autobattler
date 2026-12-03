@@ -1,5 +1,7 @@
 using System.Numerics;
+using PixelForge.Composition;
 using PixelForge.Imaging;
+using PixelForge.Palette;
 using PixelForge.Passes;
 using PixelForge.Rendering;
 using PixelForge.Shading;
@@ -33,6 +35,13 @@ public sealed record StudioRenderFrame(
     OrthoCamera BoardCamera,
     FaceLanding[] Faces,
     StudioAnchorInfo Anchor);
+
+/// <summary>Baked Godot game asset bundle: 3 opaque 150x150 tokens (Standard/Elite/Champion) + 160x80 wide card strip.</summary>
+public sealed record GodotUnitPack(
+    PixelCanvas StandardToken,
+    PixelCanvas EliteToken,
+    PixelCanvas ChampionToken,
+    PixelCanvas WideStrip);
 
 /// <summary>Public in-process entry point for PixelForge Studio hosting <c>Harness.dll</c> directly.</summary>
 public static class UnitForgeApi
@@ -106,6 +115,60 @@ public static class UnitForgeApi
             boardCam,
             faces,
             anchor);
+    }
+
+    /// <summary>Renders all three opaque unit tokens (<c>150x150</c>) plus a framed <c>160x80</c> wide card strip on one shared camera.</summary>
+    public static GodotUnitPack RenderGodotPack(
+        string unitId,
+        string spec,
+        PixelOverrideSet? standardOverride = null,
+        PixelOverrideSet? eliteOverride = null,
+        PixelOverrideSet? championOverride = null)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
+
+        string resolvedSpec = ResolveBaseSpec(unitId, spec);
+        LadderRow row = LadderRow.Of(resolvedSpec, 150);
+
+        (PixelCanvas standardSprite, PixelCanvas standardToken, Source standardSrc) = RenderPackTier(row, Tier.Standard, unitId, standardOverride);
+        (_, PixelCanvas eliteToken, _) = RenderPackTier(row, Tier.Elite, unitId, eliteOverride);
+        (_, PixelCanvas championToken, _) = RenderPackTier(row, Tier.Champion, unitId, championOverride);
+        PixelCanvas strip = ComposeWideStrip(standardSprite, standardSrc.Look.Backdrop, standardSrc.Look.Energy);
+
+        return new GodotUnitPack(standardToken, eliteToken, championToken, strip);
+    }
+
+    /// <summary>Composes a <c>160x80</c> wide card banner with upper-body head framing on the unit's faction halo backdrop.</summary>
+    public static PixelCanvas ComposeWideStrip(PixelCanvas sprite, Rgb backdrop, Rgb energy, int width = 160, int height = 80)
+    {
+        ArgumentNullException.ThrowIfNull(sprite);
+        PixelCanvas strip = PortraitComposer.Compose(new PixelCanvas(width, height), backdrop, energy);
+        SilhouetteBbox bbox = ComputeSilhouetteBbox(sprite);
+        if (bbox.Width > 0 && bbox.Height > 0)
+        {
+            int centerX = bbox.X + (bbox.Width / 2);
+            int dstX = (width / 2) - centerX;
+            int idealTop = bbox.Height <= height - 8 ? (height - bbox.Height) / 2 : 4;
+            int dstY = idealTop - bbox.Y;
+            strip.Blit(sprite, dstX, dstY);
+        }
+
+        return strip;
+    }
+
+    private static (PixelCanvas Sprite, PixelCanvas Token, Source Src) RenderPackTier(
+        LadderRow row,
+        Tier tier,
+        string unitId,
+        PixelOverrideSet? overrideSet)
+    {
+        Source src = row.Tiers[(int)tier];
+        List<MeshTri> tris = src.Pose(src.Phase);
+        List<PlacedMark> marks = src.Marks(src.Phase);
+        PixelOverrideSet? effective = overrideSet ?? OverrideLoader.LoadForTier(unitId, tier, 150);
+        PixelCanvas sprite = MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks, effective);
+        PixelCanvas token = Token.ComposeFromSprite(sprite, src, tris, row.Camera);
+        return (sprite, token, src);
     }
 
     private static (PixelCanvas Sprite, PixelCanvas Composite, OrthoCamera Camera) RenderBoardPreview(

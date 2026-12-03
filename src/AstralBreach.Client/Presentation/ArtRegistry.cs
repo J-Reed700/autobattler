@@ -41,22 +41,39 @@ public static class ArtRegistry
     public static Font? MonoFont => LoadFontSafe("IBMPlexMono-Medium.ttf");
     public static Font? MonoBoldFont => LoadFontSafe("IBMPlexMono-SemiBold.ttf");
 
-    /// <summary>Returns the cached PixelForge portrait for a domain <see cref="UnitDefId"/>.</summary>
+    /// <summary>Returns the cached PixelForge portrait for a domain <see cref="UnitDefId"/> at standard tier.</summary>
     public static Texture2D? GetUnitPortrait(UnitDefId unitDefId) =>
-        string.IsNullOrWhiteSpace(unitDefId.Value) ? null : GetUnitPortrait(unitDefId.Value);
+        GetUnitPortrait(unitDefId, tier: 1);
+
+    /// <summary>Returns the cached PixelForge portrait for a domain <see cref="UnitDefId"/> and <paramref name="tier"/>.</summary>
+    public static Texture2D? GetUnitPortrait(UnitDefId unitDefId, int tier) =>
+        string.IsNullOrWhiteSpace(unitDefId.Value) ? null : GetUnitPortrait(unitDefId.Value, tier);
 
     /// <summary>
-    /// Returns the cached PixelForge portrait for a raw unit definition id: the unit's 3D recipe raymarched and
-    /// shaded as 2.5D pixel art on its faction backdrop.
+    /// Returns the cached PixelForge portrait for a raw unit definition id at standard tier: prefers baked
+    /// UnitForge assets under <c>res://Assets/Units</c>, falling back to the runtime SDF renderer.
     /// </summary>
     public static Texture2D? GetUnitPortrait(string unitDefId) =>
-        string.IsNullOrWhiteSpace(unitDefId)
-            ? null
-            : GetOrGenerateTexture($"pixelforge:unit:{unitDefId.Trim()}", () => Portrait(unitDefId.Trim()));
+        GetUnitPortrait(unitDefId, tier: 1);
 
     /// <summary>
-    /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers. The layers stay at
-    /// native resolution; <see cref="ProceduralBackdropLibrary"/> draws them with nearest filtering.
+    /// Returns the cached PixelForge portrait for a raw unit definition id and <paramref name="tier"/> (<c>1..3</c>).
+    /// </summary>
+    public static Texture2D? GetUnitPortrait(string unitDefId, int tier)
+    {
+        if (string.IsNullOrWhiteSpace(unitDefId))
+        {
+            return null;
+        }
+
+        string id = unitDefId.Trim();
+        int clampedTier = Math.Clamp(tier, 1, 3);
+        return GetOrGenerateTexture($"pixelforge:unit:{id}:t{clampedTier}", () => Portrait(id, clampedTier));
+    }
+
+    /// <summary>
+    /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers (with any saved
+    /// Studio <c>.pfo.json</c> overrides applied).
     /// </summary>
     public static BackdropTextures GetBackdrop(string key)
     {
@@ -70,6 +87,9 @@ public static class ArtRegistry
         }
 
         PixelBackdrop backdrop = BackdropRenderer.Render(key);
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Sky, "backdrop", key, "sky");
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Far, "backdrop", key, "far");
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Near, "backdrop", key, "near");
         var textures = new BackdropTextures(PixelArtTexture.From(backdrop.Sky, 1), PixelArtTexture.From(backdrop.Far, 1), PixelArtTexture.From(backdrop.Near, 1));
         lock (CacheLock)
         {
@@ -81,13 +101,13 @@ public static class ArtRegistry
         return textures;
     }
 
-    /// <summary>Returns the cached PixelForge medallion for a map node icon key: the node's 3D emblem on a coin face.</summary>
+    /// <summary>Returns the cached PixelForge medallion for a map node icon key (with optional overrides).</summary>
     public static Texture2D? GetMapIcon(string name) =>
         string.IsNullOrWhiteSpace(name)
             ? null
-            : GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => PixelArtTexture.From(MapEmblemRenderer.Render(name.Trim()), EmblemUpscale));
+            : GetOrGenerateTexture($"pixelforge:map:{name.Trim()}", () => MapEmblem(name.Trim()));
 
-    /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key.</summary>
+    /// <summary>Returns the cached PixelForge diorama banner for a card or relic art key (with optional overrides).</summary>
     public static Texture2D? GetCardArt(string name) =>
         string.IsNullOrWhiteSpace(name)
             ? null
@@ -100,17 +120,38 @@ public static class ArtRegistry
         return texture.HasMeta(StripMeta) ? texture.GetMeta(StripMeta).As<Texture2D>() : texture;
     }
 
-    private static Texture2D Portrait(string unitDefId)
+    private static Texture2D Portrait(string unitDefId, int tier)
     {
-        ImageTexture texture = PixelArtTexture.From(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
-        texture.SetMeta(StripMeta, PixelArtTexture.From(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
-        return texture;
+        ImageTexture? baked = LoadPixelArtTextureUncached(UnitForgeAssetPaths.PortraitResPath(unitDefId, tier), PortraitUpscale)
+            ?? (tier != 1 ? LoadPixelArtTextureUncached(UnitForgeAssetPaths.PortraitResPath(unitDefId, 1), PortraitUpscale) : null);
+        if (baked is not null)
+        {
+            ImageTexture strip = LoadPixelArtTextureUncached(UnitForgeAssetPaths.StripResPath(unitDefId), BannerUpscale) ?? baked;
+            baked.SetMeta(StripMeta, strip);
+            return baked;
+        }
+
+        ImageTexture fallback = PixelArtTexture.From(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
+        fallback.SetMeta(StripMeta, PixelArtTexture.From(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
+        return fallback;
+    }
+
+    private static Texture2D MapEmblem(string key)
+    {
+        PixelForge.Imaging.PixelCanvas canvas = MapEmblemRenderer.Render(key);
+        SdfOverrideApplier.ApplyIfPresent(canvas, "emblem", key, "default");
+        return PixelArtTexture.From(canvas, EmblemUpscale);
     }
 
     private static Texture2D CardArt(string key)
     {
-        ImageTexture texture = PixelArtTexture.From(CardArtRenderer.Render(key), BannerUpscale);
-        texture.SetMeta(StripMeta, PixelArtTexture.From(CardArtRenderer.Render(key, CardArtFormat.Strip), BannerUpscale));
+        PixelForge.Imaging.PixelCanvas banner = CardArtRenderer.Render(key);
+        SdfOverrideApplier.ApplyIfPresent(banner, "card", key, "default");
+        ImageTexture texture = PixelArtTexture.From(banner, BannerUpscale);
+
+        PixelForge.Imaging.PixelCanvas strip = CardArtRenderer.Render(key, CardArtFormat.Strip);
+        SdfOverrideApplier.ApplyIfPresent(strip, "card", key, "strip");
+        texture.SetMeta(StripMeta, PixelArtTexture.From(strip, BannerUpscale));
         return texture;
     }
 
@@ -204,6 +245,28 @@ public static class ArtRegistry
             ShaderCache[resPath] = loaded;
             return loaded;
         }
+    }
+
+    private static ImageTexture? LoadPixelArtTextureUncached(string resPath, int upscale)
+    {
+        string absPath = ProjectSettings.GlobalizePath(resPath);
+        if (string.IsNullOrEmpty(absPath) || !File.Exists(absPath))
+        {
+            return null;
+        }
+
+        var img = new Image();
+        if (img.Load(absPath) != Error.Ok)
+        {
+            return null;
+        }
+
+        if (upscale > 1)
+        {
+            img.Resize(img.GetWidth() * upscale, img.GetHeight() * upscale, Image.Interpolation.Nearest);
+        }
+
+        return ImageTexture.CreateFromImage(img);
     }
 
     private static Shader? LoadShaderUncached(string resPath)

@@ -169,6 +169,17 @@ public static class StudioEndpointMapper
             await ws.BroadcastAsync("sprites_exported", new { result.ExportedUnits, result.ManifestPath }, ct).ConfigureAwait(false);
             return Results.Ok(result);
         });
+
+        app.MapPost("/api/export/godot", async (
+            GodotExportRequest req,
+            GodotAssetExportService exporter,
+            StudioWebSocketHub ws,
+            CancellationToken ct) =>
+        {
+            GodotExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
+            await ws.BroadcastAsync("godot_exported", new { result.ExportedUnits, result.ManifestPath }, ct).ConfigureAwait(false);
+            return Results.Ok(result);
+        });
     }
 
     private static async Task<IResult> AlignOverridesAsync(
