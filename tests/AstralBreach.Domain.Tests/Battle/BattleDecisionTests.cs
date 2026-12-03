@@ -99,7 +99,7 @@ public sealed class BattleDecisionTests
     {
         int strike = (UnitDefinitionBuilder.DefaultMaxHp / 2) + 1;
         BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<PulseStartedEvent>(), strike)).WithCards(FreeOrder()).Build();
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
         Assert.Equal(BattleOutcome.InProgress, battle.Outcome);
 
         battle.AdvanceRealtimeWavePulse();
@@ -127,7 +127,7 @@ public sealed class BattleDecisionTests
     {
         BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<UnitDeployedEvent>(), Lethal)).WithCards(FreeOrder()).Build();
 
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         AssertLost(battle);
         Assert.Equal(BattleCommandError.BattleEnded, Play(battle, targetHex: null).Error);
@@ -159,7 +159,7 @@ public sealed class BattleDecisionTests
             .WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build())
             .Build();
         battle.BeginCommandPhase();
-        Unit? ally = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9));
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), 0, null, []);
         Assert.NotNull(ally);
 
         Assert.True(battle.TryRepositionUnit(ally.Id, PlayerZoneHex));
@@ -182,7 +182,7 @@ public sealed class BattleDecisionTests
             new CardCost(Energy: 1),
             new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(new CardInstance(CardId, card)).Build();
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         Assert.True(Play(battle, PlayerZoneHex).Succeeded);
 

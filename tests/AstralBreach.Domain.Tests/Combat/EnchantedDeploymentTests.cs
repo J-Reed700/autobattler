@@ -24,13 +24,14 @@ public sealed class EnchantedDeploymentTests
             new LoadoutOpening(StartingShield: 18, GrantedAugmentId: PulseBarrierId));
 
         HexCoord deployHex = HexCoord.FromOffset(1, 2);
-        Unit? unit = battle.DeployUnitFromCard(
+        Unit? unit = battle.TryDeployUnitFromCard(
             TrooperDefId,
             Faction.Player,
             deployHex,
             new CardInstanceId(1),
             cardUpgradeLevel: 1,
-            enchantment: enchantment);
+            enchantment: enchantment,
+            equippedItems: []);
 
         Assert.NotNull(unit);
         Assert.Equal(140, unit.Stats.MaxHp); // 100 * 1.15 + 25
@@ -101,12 +102,14 @@ public sealed class EnchantedDeploymentTests
             "Attaches Volatile Reactor",
             Opening: new LoadoutOpening(GrantedAugmentId: VolatileReactorId));
 
-        Unit? reactorUnit = battle.DeployUnitFromCard(
+        Unit? reactorUnit = battle.TryDeployUnitFromCard(
             TrooperDefId,
             Faction.Player,
             ReactorHex,
             new CardInstanceId(1),
-            enchantment: enchantment);
+            cardUpgradeLevel: 0,
+            enchantment: enchantment,
+            equippedItems: []);
 
         Assert.NotNull(reactorUnit);
         return (battle, reactorUnit);
@@ -115,7 +118,7 @@ public sealed class EnchantedDeploymentTests
     private static void KillReactor(BattleAggregate battle, Unit reactorUnit)
     {
         Unit adjacentEnemy = EnchantmentFixture.UnitAt(battle, 3, 2);
-        battle.DealDamage(adjacentEnemy.Id, reactorUnit.Id, reactorUnit.CurrentHp + 50, DamageType.True);
+        battle.DealDamage(adjacentEnemy.Id, reactorUnit.Id, reactorUnit.CurrentHp + 50, DamageType.True, DamageOrigin.Attack);
         battle.EventBus.Flush();
     }
 }

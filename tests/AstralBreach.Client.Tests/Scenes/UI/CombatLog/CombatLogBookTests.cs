@@ -65,7 +65,7 @@ public sealed class CombatLogBookTests
             LogUnits.OnField(LogUnits.Hound, new HexCoord(5, 0)));
         _book.Reset(TestContent.LoadCatalog(), battle);
 
-        _book.Record(battle, [new DamageDealtEvent(406, LogUnits.Hound.Id, kaelen.Id, new HexCoord(0, 0), new LandedDamage(9, 0, 9, DamageType.Kinetic, IsAbilityDamage: false))]);
+        _book.Record(battle, [new DamageDealtEvent(406, LogUnits.Hound.Id, kaelen.Id, new HexCoord(0, 0), new LandedDamage(9, 0, 9, DamageType.Kinetic, DamageOrigin.Attack, false, false))]);
 
         string warning = $"{CombatLogMarkup.TimeTag(406)} [b][color=#C85360]WARN[/color][/b] [color=#ECEFF4]Rift Hound[/color] [color=#636E80]→[/color] [color=#ECEFF4]Kaelen, The Reef Symbiont[/color]: [color=#C85360]-9 HP[/color]";
         Assert.Equal(new CombatLogDisplay(string.Join("\n", Opening, warning), "2/2"), _book.Display(commanderOnly: true));

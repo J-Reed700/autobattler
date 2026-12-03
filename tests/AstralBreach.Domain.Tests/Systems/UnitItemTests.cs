@@ -38,7 +38,7 @@ public sealed class UnitItemTests
 
         // Enemy basic attack (isAbilityDamage: false) hits playerBulwark for 12 Kinetic -> mitigated to 3 HP damage (12 - 9 Armor).
         // PlayerBulwark's Thorns reflects 6 Flux back to enemy WITHOUT triggering enemy's Thorns in an infinite loop!
-        battle.DealDamage(enemy.Id, playerBulwark.Id, 12, DamageType.Kinetic, isAbilityDamage: false);
+        battle.DealDamage(enemy.Id, playerBulwark.Id, 12, DamageType.Kinetic, DamageOrigin.Attack);
 
         Assert.Equal(playerHpBefore - 3, playerBulwark.CurrentHp);
         Assert.Equal(enemyHpBefore - 6, enemy.CurrentHp);
@@ -72,17 +72,17 @@ public sealed class UnitItemTests
         Unit boss = battle.GetAliveUnits(Faction.Enemy).First(u => u.IsBoss);
 
         // Non-boss (100 MaxHp): hit for 82 -> 18 HP (18% <= 18%) -> executed immediately!
-        battle.DealDamage(commander.Id, nonBoss.Id, 82, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, nonBoss.Id, 82, DamageType.True, DamageOrigin.Ability);
         Assert.False(nonBoss.IsAlive);
         Assert.Equal(0, nonBoss.CurrentHp);
 
         // Boss (100 MaxHp, half threshold = 9%): hit for 85 -> 15 HP (15% > 9%) -> NOT executed!
-        battle.DealDamage(commander.Id, boss.Id, 85, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, boss.Id, 85, DamageType.True, DamageOrigin.Ability);
         Assert.True(boss.IsAlive);
         Assert.Equal(15, boss.CurrentHp);
 
         // Boss hit for 6 more -> 9 HP (9% <= 9%) -> executed immediately!
-        battle.DealDamage(commander.Id, boss.Id, 6, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, boss.Id, 6, DamageType.True, DamageOrigin.Ability);
         Assert.False(boss.IsAlive);
         Assert.Equal(0, boss.CurrentHp);
     }

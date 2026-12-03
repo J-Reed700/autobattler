@@ -14,7 +14,7 @@ public sealed class MovementResolverTests
     {
         var board = new MovementScenario();
         Unit frozenUnit = NewUnit(1, Faction.Player).Moving(MovementArchetype.Vanguard).WithRange(1).Build();
-        frozenUnit.Statuses.AddStacks(StatusType.Stasis, 10);
+        frozenUnit.AddStatusStacks(StatusType.Stasis, 10);
         Assert.True(frozenUnit.Statuses.IsFrozen);
         var actor = board.Place(frozenUnit, HexCoord.FromOffset(0, 2));
         var target = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(5, 2));
@@ -27,7 +27,7 @@ public sealed class MovementResolverTests
     {
         var board = new MovementScenario();
         Unit frozenCommander = NewUnit(1, Faction.Player).Moving(MovementArchetype.Skirmisher).OfClass(UnitClass.Commander).WithRange(3).Build();
-        frozenCommander.Statuses.AddStacks(StatusType.Stasis, 10);
+        frozenCommander.AddStatusStacks(StatusType.Stasis, 10);
         Assert.True(frozenCommander.Statuses.IsFrozen);
         var commander = board.Place(frozenCommander, HexCoord.FromOffset(0, 2));
         var enemy = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(6, 2));

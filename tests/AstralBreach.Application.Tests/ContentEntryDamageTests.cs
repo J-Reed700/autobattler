@@ -33,6 +33,8 @@ public sealed class ContentEntryDamageTests
     private const string VaelisAt = "commanders.json: Commanders[vaelis]";
     private const string Fang = "items.json item_vampiric_fang";
     private const string FangAt = "items.json: Items[item_vampiric_fang]";
+    private const string Warhead = "items.json item_apex_warhead";
+    private const string WarheadAt = "items.json: Items[item_apex_warhead]";
     private const string Vampiric = "enchantments.json ench_vampiric";
     private const string VampiricAt = "enchantments.json: Enchantments[ench_vampiric]";
     private const string Monolith = "events.json evt_fractured_monolith";
@@ -113,12 +115,27 @@ public sealed class ContentEntryDamageTests
     [InlineData(Lancer + " rename /activeAbility activeAbilty",
         "UnknownField at " + LancerAt + ".ActiveAbilty: 'activeAbilty'", "MissingField at " + LancerAt + ".ActiveAbility")]
     // A number outside its range, which loaded as the lowest one in range: an act before the first or after the
-    // last, a spawn before the first pulse and a critical multiplier of 0.
+    // last, a spawn before the first pulse and a critical multiplier below 1.
     [InlineData(Skirmish + " set /actNumber 0", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '0'")]
     [InlineData(Skirmish + " set /actNumber 4", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '4'")]
     [InlineData(Skirmish + " set /spawns/0/spawnPulse 0", "ValueOutOfRange at " + SkirmishAt + ".Spawns[0].SpawnPulse: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0'")]
-    [InlineData(Lancer + " set /baseStats/critMultiplier 0.25")]
+    [InlineData(Lancer + " set /baseStats/critMultiplier 0.99", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0.99'")]
+    [InlineData(Lancer + " set /baseStats/critMultiplier 1")]
+    // A relic's or an item's passive outside the range its rule keeps it in, which was clamped where it was used: a
+    // relic that takes energy, cards, shield, stars or conduit away, an item with negative thorns or an execute
+    // threshold over the cap.
+    [InlineData(Reactor + " set /modifiers/bonusEnergyPerPhase -1", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusEnergyPerPhase: '-1'")]
+    [InlineData(Reactor + " set /modifiers/startingConduit -2", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingConduit: '-2'")]
+    [InlineData(Reactor + " set /modifiers/bonusDrawPerPhase -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusDrawPerPhase: '-3'")]
+    [InlineData(Reactor + " set /modifiers/bonusMaxEnergy -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusMaxEnergy: '-3'")]
+    [InlineData(Reactor + " set /modifiers/firstKillEnergyBankPerPulse -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.FirstKillEnergyBankPerPulse: '-3'")]
+    [InlineData(Reactor + " set /modifiers/startingCommanderShield -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingCommanderShield: '-3'")]
+    [InlineData(Reactor + " set /modifiers/startingStars -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingStars: '-3'")]
+    [InlineData(Reactor + " set /modifiers/conduitOnPolarityShift -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ConduitOnPolarityShift: '-3'")]
+    [InlineData(Warhead + " set /executeThresholdPercent 0.36", "ValueOutOfRange at " + WarheadAt + ".Passives.ExecuteThresholdPercent: '0.36'")]
+    [InlineData(Warhead + " set /executeThresholdPercent 0.35")]
+    [InlineData(Warhead + " set /thornsDamage -1", "ValueOutOfRange at " + WarheadAt + ".Passives.ThornsDamage: '-1'")]
     // A unit's stat outside the bounds a stat change keeps it in, so it would shift at the unit's first change: a Max
     // HP below 1; an attack, flux, armor, mana regeneration or range below 0; a haste below 0.1 or finer than a
     // thousandth, or of 0 on a unit with an attack; a critical chance outside 0 to 1; and a leech outside 0 to 0.95.

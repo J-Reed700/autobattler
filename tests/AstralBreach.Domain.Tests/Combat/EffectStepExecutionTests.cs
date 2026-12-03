@@ -17,7 +17,7 @@ public sealed class EffectStepExecutionTests
     public void DamageTargetPerShieldScalesWithShieldWithoutMixingFlux()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(80))!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(80), 0, null, [])!;
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         battle.GrantShield(ally.Id, ally.Id, 40);
 
@@ -53,7 +53,7 @@ public sealed class EffectStepExecutionTests
     public void HasteManaAndShieldAllAlliesRaisesEveryAlly()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(81))!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(81), 0, null, [])!;
         double hasteBefore = ally.Stats.Offense.Haste;
 
         Execute(battle, TestSteps.HasteManaAndShieldAllAllies(haste: 0.2, mana: 25, shield: 10));
@@ -82,7 +82,7 @@ public sealed class EffectStepExecutionTests
     public void ShieldAllAlliesPerForgeScalesWithTheForgeCount()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(82))!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(82), 0, null, [])!;
         battle.ForgeConstruct(ForgeColossusDefId, 3, 10, 10);
         battle.ForgeConstruct(ForgeColossusDefId, 3, 10, 10);
         int allyShieldBefore = ally.Shield;
@@ -96,7 +96,7 @@ public sealed class EffectStepExecutionTests
     public void PullEnemiesToCenterDoesNotMoveThemFartherFromTheCenter()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(82));
+        battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(82), 0, null, []);
         Unit enemy = battle.GetAliveUnits(Faction.Enemy)[0];
         HexCoord farHex = battle.Grid.GetUnitPosition(enemy.Id)!.Value;
         HexCoord center = HexCoord.FromOffset(2, 2);
@@ -111,7 +111,7 @@ public sealed class EffectStepExecutionTests
     public void BuffAndShieldTargetAllyAppliesTheStatModifier()
     {
         BattleAggregate battle = _fixture.CreateBattle([]);
-        Unit ally = battle.DeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(83))!;
+        Unit ally = battle.TryDeployUnitFromCard(AllyBulwarkDefId, Faction.Player, HexCoord.FromOffset(2, 2), new CardInstanceId(83), 0, null, [])!;
         int atkBefore = ally.Stats.Offense.Attack;
         double leechBefore = ally.Stats.Leech;
 

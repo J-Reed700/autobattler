@@ -1,7 +1,6 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Battle;
@@ -14,7 +13,7 @@ public sealed class UnitEffectTests
     {
         BattleAggregate battle = new BattleBuilder().Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
 
         battle.ApplyStatus(null, enemy.Id, StatusType.Blight, 3);
 
@@ -28,7 +27,7 @@ public sealed class UnitEffectTests
         BattleAggregate battle = new BattleBuilder().Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
         battle.ApplyStatus(null, enemy.Id, StatusType.Blight, 2);
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
 
         battle.CleanseUnitStatuses(enemy.Id);
 
@@ -42,25 +41,21 @@ public sealed class UnitEffectTests
         var augment = new TriggerDefinition(plain, "Net Plain", "", null, new TriggerAttachment());
         BattleAggregate battle = new BattleBuilder().WithAugment(plain, augment).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
 
-        bool attached = battle.AttachAugment(enemy.Id, plain);
+        bool attached = battle.TryAttachAugment(enemy.Id, plain);
 
         Assert.False(attached);
         Assert.Empty(enemy.AttachedAugments);
     }
 
-    /// <summary>A status of no stacks is no status: nothing is applied, so nothing is reported.</summary>
+    /// <summary>A status of no stacks is a fault in the caller, not a quiet nothing.</summary>
     [Fact]
-    public void AStatusOfNoStacksIsNotReported()
+    public void AStatusOfNoStacksIsAFault()
     {
         BattleAggregate battle = new BattleBuilder().Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);
 
-        battle.ApplyStatus(null, enemy.Id, StatusType.Blight, 0);
-        battle.EventBus.Flush();
-
-        Assert.DoesNotContain(events.Events, e => e is StatusAppliedEvent);
+        Assert.Throws<ArgumentOutOfRangeException>(() => battle.ApplyStatus(null, enemy.Id, StatusType.Blight, 0));
     }
 }

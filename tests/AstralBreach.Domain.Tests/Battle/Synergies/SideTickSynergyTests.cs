@@ -16,7 +16,7 @@ namespace AstralBreach.Domain.Tests.Battle.Synergies;
 /// </summary>
 public sealed class SideTickSynergyTests
 {
-    private const double ManaPerTick = 10.0 / BattleAggregate.TicksPerSecond;
+    private const double ManaPerTick = 10.0 / BattleTempo.TicksPerSecond;
     private const int Attack = 20;
 
     private readonly CombatTickService _ticks =
@@ -48,8 +48,8 @@ public sealed class SideTickSynergyTests
 
         _ticks.StepTick(squads.Battle);
 
-        Assert.Equal(BattleAggregate.TicksPerSecond / haste, chrono.AttackCooldownTicks, precision: 9);
-        Assert.Equal(BattleAggregate.TicksPerSecond, foe.AttackCooldownTicks, precision: 9);
+        Assert.Equal(BattleTempo.TicksPerSecond / haste, chrono.AttackCooldownTicks, precision: 9);
+        Assert.Equal(BattleTempo.TicksPerSecond, foe.AttackCooldownTicks, precision: 9);
     }
 
     /// <summary>The foe is a Swarm unit too, alone on its side, so its side has no Swarm synergy to sharpen it.</summary>
@@ -103,7 +103,7 @@ public sealed class SideTickSynergyTests
         {
             _ticks.StepTick(squads.Battle);
         }
-        while (squads.Battle.CurrentTick % BattleAggregate.TicksPerSecond != 0);
+        while (squads.Battle.CurrentTick % BattleTempo.TicksPerSecond != 0);
 
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp - 6, foe.CurrentHp);
         Assert.Equal(1, foe.Statuses.GetStacks(StatusType.Blight));

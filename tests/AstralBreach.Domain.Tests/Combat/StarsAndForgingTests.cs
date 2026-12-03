@@ -157,7 +157,7 @@ public sealed class StarsAndForgingTests
         var spendCard = new CardInstance(new CardInstanceId(2), starSpendCardDef);
 
         BattleAggregate battle = _fixture.CreateBattle([hoardCard, spendCard]);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(EnemyHex)!.Value)!;
         return (battle, hoardCard, spendCard, enemy);
     }
@@ -178,7 +178,7 @@ public sealed class StarsAndForgingTests
 
         CardInstance[] forges = Enumerable.Range(1, 3).Select(id => new CardInstance(new CardInstanceId(id), forgeCardDef)).ToArray();
         BattleAggregate battle = _fixture.CreateBattle(forges);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
         return (battle, forges);
     }
 

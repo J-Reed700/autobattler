@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Battle.Scaling;
 using AstralBreach.Domain.Battle.Setup;
-using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
@@ -100,9 +99,9 @@ internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEl
         double cooldownMultiplier = scaling.EliteBossCooldownMultiplier;
         if (cooldownMultiplier is > 0.0 and < 1.0)
         {
-            double baseTicks = BattleTimeline.TicksPerSecond / hasted;
+            double baseTicks = BattleTempo.TicksPerSecond / hasted;
             double targetTicks = Math.Max(MinScaledCooldownTicks, baseTicks * cooldownMultiplier);
-            hasted = Math.Max(hasted, Math.Round(BattleTimeline.TicksPerSecond / targetTicks, 3));
+            hasted = Math.Max(hasted, Math.Round(BattleTempo.TicksPerSecond / targetTicks, 3));
         }
 
         return Math.Round(hasted, 3);

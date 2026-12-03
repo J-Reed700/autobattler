@@ -38,7 +38,7 @@ public sealed class EndedBattleTests
     public void AnEndedRealtimeBattleAdvancesNoWave()
     {
         BattleAggregate battle = new BattleBuilder().Build();
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
         Win(battle);
 
         battle.AdvanceRealtimeWavePulse();
@@ -55,7 +55,7 @@ public sealed class EndedBattleTests
         battle.EventBus.Flush();
         RecordingEventListener events = RecordingEventListener.AttachTo(battle.EventBus);
 
-        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True);
+        battle.DealDamage(null, battle.PlayerCommanderId, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
         battle.EventBus.Flush();
 
@@ -66,7 +66,7 @@ public sealed class EndedBattleTests
     private static void Win(BattleAggregate battle)
     {
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
         Assert.Equal(BattleOutcome.Victory, battle.Outcome);
     }

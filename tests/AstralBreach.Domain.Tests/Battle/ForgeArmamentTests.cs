@@ -19,7 +19,7 @@ public sealed class ForgeArmamentTests
         Assert.True(battle.SynergiesOf(Faction.Player).ForgeArmamentShield > 0);
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        Assert.True(battle.AttachAugment(enemy.Id, PlainId));
+        Assert.True(battle.TryAttachAugment(enemy.Id, PlainId));
 
         Assert.Equal(0, enemy.Shield);
     }
@@ -38,7 +38,7 @@ public sealed class ForgeArmamentTests
             .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .WithAugment(PlainId, new TriggerDefinition(PlainId, "Net Plain", "", null, new TriggerAttachment()))
             .Build();
-        Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
+        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), 0, null, []));
         return battle;
     }
 }

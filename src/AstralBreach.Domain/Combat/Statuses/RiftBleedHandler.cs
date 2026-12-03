@@ -26,8 +26,8 @@ public sealed class RiftBleedHandler : IStatusEffectHandler
             return;
         }
 
-        Unit? unit = context.GetUnit(afflictedId.Value);
-        if (unit is null || !unit.IsAlive)
+        Unit unit = context.GetUnit(afflictedId.Value);
+        if (!unit.IsAlive)
         {
             return;
         }
@@ -35,8 +35,8 @@ public sealed class RiftBleedHandler : IStatusEffectHandler
         int stacks = unit.Statuses.GetStacks(StatusType.RiftBleed);
         if (stacks > 0)
         {
-            context.DealDamage(null, unit.Id, stacks * DamagePerStack, DamageType.True, isAbilityDamage: false);
-            unit.Statuses.ConsumeStacks(StatusType.RiftBleed, 1);
+            context.DealDamage(null, unit.Id, stacks * DamagePerStack, DamageType.True, DamageOrigin.RiftBleed);
+            unit.ConsumeStatusStacks(StatusType.RiftBleed, 1);
         }
     }
 }

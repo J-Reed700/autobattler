@@ -53,7 +53,7 @@ public sealed class EclipsePolarityTests
         var shift2 = new CardInstance(new CardInstanceId(2), shiftCardDef);
 
         BattleAggregate battle = _fixture.CreateBattle([shift1, shift2]);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
 
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
         Assert.Equal(0, battle.Conduit);
@@ -142,7 +142,7 @@ public sealed class EclipsePolarityTests
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateDef);
         BattleAggregate battle = _fixture.CreateBattle([detonateCard], encounter);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
         battle.AddConduit(4); // perStack = 6 + (4 / 2) = 8
 
         Unit primary = battle.GetUnit(battle.Grid.GetOccupant(HexCoord.FromOffset(4, 2))!.Value)!;
@@ -179,7 +179,7 @@ public sealed class EclipsePolarityTests
 
         var strike = new CardInstance(new CardInstanceId(1), strikeCardDef);
         BattleAggregate battle = _fixture.CreateBattle([strike]);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
         battle.AddConduit(5);
 
         Unit enemy = battle.GetUnit(battle.Grid.GetOccupant(StrikeHex)!.Value)!;

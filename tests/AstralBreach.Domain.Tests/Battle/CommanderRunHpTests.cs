@@ -51,7 +51,7 @@ public sealed class CommanderRunHpTests
             RestoreFixture.Map);
         BattleAggregate battle = BattleAt(SectorModifier.FluxSurge, run.CurrentHp, run.MaxHp);
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
 
         Assert.Equal(RunOperationError.None, run.CompleteBattle(battle.Outcome, battle.PlayerCommander.CurrentHp, TestRuns.NoCosmetics));

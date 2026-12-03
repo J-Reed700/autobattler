@@ -4,6 +4,7 @@ using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -11,11 +12,12 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Battle;
 
 /// <summary>
-/// Executes one deterministic fixed-timestep (20Hz / 50ms) combat tick across all units.
+/// Executes one deterministic fixed-timestep combat tick across all units.
 /// </summary>
 public sealed class CombatTickService : ICombatTickService
 {
-    public const int SkirmishDashCooldownTicks = 80; // 4.0 seconds at 20Hz
+    /// <summary>The ticks a skirmisher's dash takes to ready again.</summary>
+    public static readonly int SkirmishDashCooldownTicks = BattleTempo.Ticks(4.0);
     public const double ManaGainPerBasicAttack = 10.0;
 
     private readonly ITargetingPolicy _targeting;
@@ -47,7 +49,7 @@ public sealed class CombatTickService : ICombatTickService
         var aliveUnits = battle.GetAliveUnits().OrderBy(u => u.Id).ToList();
 
         TickTimersAndMana(battle, aliveUnits);
-        BurnBlightEachSecond(battle);
+        BurnBlightOnInterval(battle);
 
         foreach (Unit unit in aliveUnits)
         {
@@ -68,9 +70,9 @@ public sealed class CombatTickService : ICombatTickService
     }
 
     /// <summary>Step 1b: every <see cref="BlightBonuses.BurnIntervalSeconds"/> second each side's Blight burns, which can kill units; then the bus flushes.</summary>
-    private static void BurnBlightEachSecond(BattleAggregate battle)
+    private static void BurnBlightOnInterval(BattleAggregate battle)
     {
-        if (battle.CurrentTick % (BattleAggregate.TicksPerSecond * BlightBonuses.BurnIntervalSeconds) == 0)
+        if (battle.CurrentTick % (BattleTempo.TicksPerSecond * BlightBonuses.BurnIntervalSeconds) == 0)
         {
             BurnBlight(battle, Faction.Enemy);
             BurnBlight(battle, Faction.Player);
@@ -99,7 +101,7 @@ public sealed class CombatTickService : ICombatTickService
         if (unit.EffectiveManaRegen > 0.0)
         {
             double manaRegen = unit.EffectiveManaRegen * battle.SynergiesOf(unit.Faction).ManaRegenMultiplier;
-            battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleAggregate.TicksPerSecond);
+            battle.GrantMana(unit.Id, unit.Id, manaRegen / BattleTempo.TicksPerSecond);
         }
 
         unit.CountCooldownsDown();
@@ -119,7 +121,7 @@ public sealed class CombatTickService : ICombatTickService
             return;
         }
 
-        Faction enemyFaction = unit.Faction == Faction.Player ? Faction.Enemy : Faction.Player;
+        Faction enemyFaction = unit.Faction.Opposing();
         var enemies = GetPositionedAliveUnits(battle, enemyFaction);
         if (enemies.Count == 0)
         {
@@ -160,8 +162,8 @@ public sealed class CombatTickService : ICombatTickService
         Unit unit = actor.Unit;
         bool moved = decision.Action switch
         {
-            MovementActionType.Blink => battle.BlinkUnit(unit.Id, destination),
-            MovementActionType.Step or MovementActionType.Retreat => battle.MoveUnit(unit.Id, destination),
+            MovementActionType.Blink => battle.TryBlinkUnit(unit.Id, destination),
+            MovementActionType.Step or MovementActionType.Retreat => battle.TryMoveUnit(unit.Id, destination),
             _ => false
         };
         if (!moved)
@@ -171,7 +173,7 @@ public sealed class CombatTickService : ICombatTickService
 
         if (decision.Action == MovementActionType.Blink)
         {
-            unit.HasPerformedOpeningBlink = true;
+            unit.MarkOpeningBlink();
         }
 
         if (decision.Action == MovementActionType.Retreat)
@@ -239,16 +241,10 @@ public sealed class CombatTickService : ICombatTickService
             attackDamage = (int)Math.Round(attackDamage * forgeMult);
         }
 
-        var dmg = battle.DealDamage(
-            attacker.Id,
-            target.Id,
-            attackDamage,
-            DamageType.Kinetic,
-            isAbilityDamage: false,
-            allowCrit: true);
+        var dmg = battle.DealDamage(attacker.Id, target.Id, attackDamage, DamageType.Kinetic, DamageOrigin.Attack);
 
         double haste = attacker.EffectiveHaste * synergies.HasteMultiplier;
-        double ticksPerAttack = BattleAggregate.TicksPerSecond / Math.Max(0.1, haste);
+        double ticksPerAttack = BattleTempo.TicksPerSecond / Math.Max(UnitOffense.MinimumHaste, haste);
         attacker.StartAttackCooldown(ticksPerAttack);
 
         if (attacker.IsAlive && attacker.Stats.Mana.Max > 0)
@@ -281,8 +277,8 @@ public sealed class CombatTickService : ICombatTickService
             int stacks = unit.Statuses.GetStacks(StatusType.Blight);
             if (stacks > 0)
             {
-                battle.DealDamage(sourceId: null, unit.Id, stacks * blightDot, DamageType.Flux, isAbilityDamage: false);
-                unit.Statuses.ConsumeStacks(StatusType.Blight, BlightBonuses.StacksShedPerBurn);
+                battle.DealDamage(sourceId: null, unit.Id, stacks * blightDot, DamageType.Flux, DamageOrigin.BlightBurn);
+                unit.ConsumeStatusStacks(StatusType.Blight, BlightBonuses.StacksShedPerBurn);
             }
         }
     }

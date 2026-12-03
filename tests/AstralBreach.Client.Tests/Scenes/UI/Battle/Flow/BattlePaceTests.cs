@@ -1,4 +1,3 @@
-using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.UI.Battle.Flow;
 using AstralBreach.Domain.Primitives;
 
@@ -6,7 +5,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Flow;
 
 public sealed class BattlePaceTests
 {
-    private const double Tick = 1.0 / BattlePacing.TicksPerSecond;
+    private const double Tick = 1.0 / BattleTempo.TicksPerSecond;
 
     private readonly BattlePace _pace = new();
 

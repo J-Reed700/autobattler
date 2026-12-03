@@ -25,7 +25,7 @@ public sealed class AugmentStatsTests
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
         int range = enemy.Stats.Range;
 
-        Assert.True(battle.AttachAugment(enemy.Id, OpticId));
+        Assert.True(battle.TryAttachAugment(enemy.Id, OpticId));
 
         Assert.Equal(range + 1, enemy.Stats.Range);
     }

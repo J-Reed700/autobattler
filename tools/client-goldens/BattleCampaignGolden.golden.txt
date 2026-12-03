@@ -57869,17 +57869,17 @@ event sfx Attack
 event sfx AbilityCast
 event sfx Attack
 event sfx Damage
--- checkpoint 278 at frame 1698: #9ef80919a033fe4f over 657 blocks
+-- checkpoint 278 at frame 1698: #c4efd2516fbb8f66 over 657 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 279 at frame 1708: #f91884205d386395 over 609 blocks
--- checkpoint 280 at frame 1718: #2358ed080f465c34 over 557 blocks
+-- checkpoint 279 at frame 1708: #ac9dc9b43aa7e717 over 609 blocks
+-- checkpoint 280 at frame 1718: #10078a8052c65ea3 over 557 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 281 at frame 1728: #3c8c6695defc9746 over 555 blocks
+-- checkpoint 281 at frame 1728: #4cdfa214f386b2ee over 555 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 282 at frame 1738: #72fa41e74d6b656c over 564 blocks
+-- checkpoint 282 at frame 1738: #5faba5abf60a66a6 over 564 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
@@ -57888,7 +57888,7 @@ event sfx Attack
 event sfx Damage
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 283 at frame 1748: #5b00f856bfe14bc1 over 603 blocks
+-- checkpoint 283 at frame 1748: #c582fbe5787e306e over 603 blocks
 event sfx Damage
 event sfx AbilityCast
 event sfx Attack
@@ -57976,14 +57976,14 @@ event sfx Shield
 -- checkpoint 305 at frame 1968: #b7cdebb73c486917 over 585 blocks
 event sfx ShieldBreak
 event sfx AbilityCast
--- checkpoint 306 at frame 1978: #a29445957b0b1660 over 601 blocks
--- checkpoint 307 at frame 1988: #4748c13f7dfacd4d over 567 blocks
+-- checkpoint 306 at frame 1978: #f146d31a6ff17c75 over 601 blocks
+-- checkpoint 307 at frame 1988: #fcc0d85a19961bcc over 567 blocks
 event sfx Attack
 event sfx Damage
 event sfx UnitDeath
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 308 at frame 1998: #cdfea08846b565b8 over 578 blocks
+-- checkpoint 308 at frame 1998: #c738dbb9df7a92d4 over 578 blocks
 == checkpoint 309 at frame 1999: the Scrap Garrison, command phase 3: pulse over
 resource ShaderMaterial#5627c2ec688334a9
   shader = Shader#b644ded61e4d05e3
@@ -60075,10 +60075,10 @@ overlay draw calls of the battle board: 155
   string fallback-font (128.6546, 64.2854) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4630)
   string fallback-font (211.0814, 213.8920) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.4167)
   string fallback-font (210.0814, 212.8920) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4630)
-  string fallback-font (205.3428, 192.3663) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4650)
-  string fallback-font (204.3428, 191.3663) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.5167)
   string fallback-font (211.0814, 213.8920) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.4167)
   string fallback-font (210.0814, 212.8920) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4630)
+  string fallback-font (205.3428, 192.3663) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4650)
+  string fallback-font (204.3428, 191.3663) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.5167)
   string fallback-font (211.0814, 213.8920) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.4167)
   string fallback-font (210.0814, 212.8920) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4630)
   string fallback-font (216.3572, 233.9660) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7667)
@@ -60155,7 +60155,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_12/[3]StandeeCard
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_12/[4]HeroAuraLight
 event sfx CardSelect
--- checkpoint 310 at frame 2000: #8beb8c9ca9e7d902 over 577 blocks
+-- checkpoint 310 at frame 2000: #9ee0e80e73afced1 over 577 blocks
 == checkpoint 311 at frame 2001: the Scrap Garrison, command phase 4: Aegis Dome selected
 resource StandardMaterial3D#2f900e8587cc291d
   transparency = 1
@@ -61193,10 +61193,10 @@ overlay draw calls of the battle board: 158
   string fallback-font (127.4254, 66.8373) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.4259)
   string fallback-font (212.1680, 213.5320) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3833)
   string fallback-font (211.1680, 212.5320) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4259)
-  string fallback-font (206.4854, 191.8687) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4350)
-  string fallback-font (205.4854, 190.8687) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4833)
   string fallback-font (212.1680, 213.5320) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3833)
   string fallback-font (211.1680, 212.5320) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4259)
+  string fallback-font (206.4854, 191.8687) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4350)
+  string fallback-font (205.4854, 190.8687) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4833)
   string fallback-font (212.1680, 213.5320) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3833)
   string fallback-font (211.1680, 212.5320) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4259)
   string fallback-font (217.3880, 233.7459) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7333)
@@ -61208,7 +61208,7 @@ overlay draw calls of the battle board: 158
   circle (366.5518, 123.3388) radius=6.5000 rgba(0.5950, 0.5050, 0.7250, 1.0000)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[37]~
 event sfx AbilityCast
--- checkpoint 312 at frame 2002: #6cf6a544daad00d6 over 597 blocks
+-- checkpoint 312 at frame 2002: #0a16347507634a8c over 597 blocks
 == checkpoint 313 at frame 2003: the Scrap Garrison, command phase 4: Aegis Dome played at (5,2)
 resource ShaderMaterial#7a02381f667e1954
   shader = Shader#1405bf9314c9eed3
@@ -63153,10 +63153,10 @@ overlay draw calls of the battle board: 155
   string fallback-font (132.7790, 65.6995) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3889)
   string fallback-font (214.6101, 211.3134) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3500)
   string fallback-font (213.6101, 210.3134) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3889)
-  string fallback-font (209.0351, 189.8886) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4050)
-  string fallback-font (208.0351, 188.8886) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4500)
   string fallback-font (214.6101, 211.3134) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3500)
   string fallback-font (213.6101, 210.3134) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3889)
+  string fallback-font (209.0351, 189.8886) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4050)
+  string fallback-font (208.0351, 188.8886) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4500)
   string fallback-font (214.6101, 211.3134) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3500)
   string fallback-font (213.6101, 210.3134) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3889)
   string fallback-font (219.7356, 231.3118) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7000)
@@ -63191,7 +63191,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[4]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 314 at frame 2004: #911d06e325c4debf over 550 blocks
+-- checkpoint 314 at frame 2004: #f168d15b47fe9fae over 550 blocks
 == checkpoint 315 at frame 2005: the Scrap Garrison, command phase 4: Hardlight Link selected
 resource StandardMaterial3D#070005e0b60063b3
   transparency = 1
@@ -64093,10 +64093,10 @@ overlay draw calls of the battle board: 156
   string fallback-font (133.7853, 63.0756) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3519)
   string fallback-font (214.5409, 209.0792) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3167)
   string fallback-font (213.5409, 208.0792) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3519)
-  string fallback-font (208.9459, 187.6538) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3750)
-  string fallback-font (207.9459, 186.6538) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4167)
   string fallback-font (214.5409, 209.0792) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3167)
   string fallback-font (213.5409, 208.0792) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3519)
+  string fallback-font (208.9459, 187.6538) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3750)
+  string fallback-font (207.9459, 186.6538) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.4167)
   string fallback-font (214.5409, 209.0792) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.3167)
   string fallback-font (213.5409, 208.0792) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3519)
   string fallback-font (219.6865, 229.0743) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6667)
@@ -64155,7 +64155,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[6]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
--- checkpoint 316 at frame 2006: #0bc672561533ad87 over 596 blocks
+-- checkpoint 316 at frame 2006: #f756e5dbed506aba over 596 blocks
 == checkpoint 317 at frame 2007: the Scrap Garrison, command phase 4: Hardlight Link played at (0,2)
 resource StandardMaterial3D#e09fb8ef278b53ef
   transparency = 1
@@ -65959,10 +65959,10 @@ overlay draw calls of the battle board: 153
   string fallback-font (130.5625, 61.4071) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.3148)
   string fallback-font (213.0706, 207.5888) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2833)
   string fallback-font (212.0706, 206.5888) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3148)
-  string fallback-font (207.3992, 185.9353) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3450)
-  string fallback-font (206.3992, 184.9353) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3833)
   string fallback-font (213.0706, 207.5888) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2833)
   string fallback-font (212.0706, 206.5888) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3148)
+  string fallback-font (207.3992, 185.9353) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3450)
+  string fallback-font (206.3992, 184.9353) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3833)
   string fallback-font (213.0706, 207.5888) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2833)
   string fallback-font (212.0706, 206.5888) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3148)
   string fallback-font (218.2834, 227.7923) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
@@ -65993,7 +65993,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[3]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 318 at frame 2008: #a2f97fae39a97362 over 531 blocks
+-- checkpoint 318 at frame 2008: #117d08c10650fb26 over 531 blocks
 == checkpoint 319 at frame 2009: the Scrap Garrison, command phase 4: Spore Skitterer selected
 resource StandardMaterial3D#0e896735d7eec43c
   transparency = 1
@@ -66905,10 +66905,10 @@ overlay draw calls of the battle board: 156
   string fallback-font (130.4561, 59.6891) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.2778)
   string fallback-font (212.9485, 205.7579) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2500)
   string fallback-font (211.9485, 204.7579) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2778)
-  string fallback-font (207.2697, 184.0492) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3150)
-  string fallback-font (206.2697, 183.0492) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3500)
   string fallback-font (212.9485, 205.7579) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2500)
   string fallback-font (211.9485, 204.7579) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2778)
+  string fallback-font (207.2697, 184.0492) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3150)
+  string fallback-font (206.2697, 183.0492) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3500)
   string fallback-font (212.9485, 205.7579) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2500)
   string fallback-font (211.9485, 204.7579) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2778)
   string fallback-font (218.1680, 226.0129) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
@@ -66987,7 +66987,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[1]~
 event sfx Deploy
--- checkpoint 320 at frame 2010: #bc075deb3964f62d over 518 blocks
+-- checkpoint 320 at frame 2010: #06bd6732f28a06e7 over 518 blocks
 == checkpoint 321 at frame 2011: the Scrap Garrison, command phase 4: Spore Skitterer played at (0,0)
 resource StandardMaterial3D#d28c5c15e86f4f4b
   transparency = 1
@@ -67924,10 +67924,10 @@ overlay draw calls of the battle board: 157
   string fallback-font (130.0477, 57.5337) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.2407)
   string fallback-font (212.4659, 203.6406) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2167)
   string fallback-font (211.4659, 202.6406) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2407)
-  string fallback-font (206.7626, 181.8276) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2850)
-  string fallback-font (205.7626, 180.8276) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3167)
   string fallback-font (212.4659, 203.6406) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2167)
   string fallback-font (211.4659, 202.6406) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2407)
+  string fallback-font (206.7626, 181.8276) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2850)
+  string fallback-font (205.7626, 180.8276) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.3167)
   string fallback-font (212.4659, 203.6406) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.2167)
   string fallback-font (211.4659, 202.6406) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2407)
   string fallback-font (217.7082, 223.9920) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5667)
@@ -67961,7 +67961,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[2]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~
 event sfx CardSelect
--- checkpoint 322 at frame 2012: #231bc3f3e6f9eba3 over 509 blocks
+-- checkpoint 322 at frame 2012: #6e18f2d426485c64 over 509 blocks
 == checkpoint 323 at frame 2013: the Scrap Garrison, command phase 4: Bulkhead Drop selected
 resource StandardMaterial3D#069a5288a5e6196f
   transparency = 1
@@ -68670,10 +68670,10 @@ overlay draw calls of the battle board: 157
   string fallback-font (129.4006, 55.4818) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.2037)
   string fallback-font (211.9423, 201.6409) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1833)
   string fallback-font (210.9423, 200.6409) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2037)
-  string fallback-font (206.2111, 179.7220) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2550)
-  string fallback-font (205.2111, 178.7220) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2833)
   string fallback-font (211.9423, 201.6409) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1833)
   string fallback-font (210.9423, 200.6409) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2037)
+  string fallback-font (206.2111, 179.7220) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2550)
+  string fallback-font (205.2111, 178.7220) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2833)
   string fallback-font (211.9423, 201.6409) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1833)
   string fallback-font (210.9423, 200.6409) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.2037)
   string fallback-font (217.2100, 222.0897) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5333)
@@ -68697,7 +68697,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~/[2]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 324 at frame 2014: #a28d26b8e30a31ee over 583 blocks
+-- checkpoint 324 at frame 2014: #6cd2c8209cf3e5a2 over 583 blocks
 == checkpoint 325 at frame 2015: the Scrap Garrison, command phase 4: Bulkhead Drop played at (0,2)
 resource StandardMaterial3D#b8b8f505a2a1b9b6
   transparency = 1
@@ -70411,10 +70411,10 @@ overlay draw calls of the battle board: 154
   string fallback-font (128.7506, 53.4216) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.1667)
   string fallback-font (211.4160, 199.6318) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1500)
   string fallback-font (210.4160, 198.6318) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1667)
-  string fallback-font (205.6568, 177.6063) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2250)
-  string fallback-font (204.6568, 176.6063) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2500)
   string fallback-font (211.4160, 199.6318) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1500)
   string fallback-font (210.4160, 198.6318) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1667)
+  string fallback-font (205.6568, 177.6063) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2250)
+  string fallback-font (204.6568, 176.6063) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2500)
   string fallback-font (211.4160, 199.6318) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1500)
   string fallback-font (210.4160, 198.6318) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1667)
   string fallback-font (216.7093, 220.1786) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5000)
@@ -70427,7 +70427,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 event sfx CardSelect
--- checkpoint 326 at frame 2016: #faed24a2597e88b3 over 501 blocks
+-- checkpoint 326 at frame 2016: #220f1ab565e41292 over 501 blocks
 == checkpoint 327 at frame 2017: the Scrap Garrison, command phase 4: Phase Step selected
 resource StandardMaterial3D#63ed529ed4f2f1d5
   transparency = 1
@@ -71240,10 +71240,10 @@ overlay draw calls of the battle board: 157
   string fallback-font (128.0975, 51.3529) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.1296)
   string fallback-font (210.8872, 197.6130) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (209.8872, 196.6130) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1296)
-  string fallback-font (205.0998, 175.4801) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1950)
-  string fallback-font (204.0998, 174.4801) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2167)
   string fallback-font (210.8872, 197.6130) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (209.8872, 196.6130) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1296)
+  string fallback-font (205.0998, 175.4801) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1950)
+  string fallback-font (204.0998, 174.4801) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.2167)
   string fallback-font (210.8872, 197.6130) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.1167)
   string fallback-font (209.8872, 196.6130) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.1296)
   string fallback-font (216.2063, 218.2586) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
@@ -71340,7 +71340,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 328 at frame 2018: #c48b0b5b994b11a0 over 503 blocks
+-- checkpoint 328 at frame 2018: #89db2658230eeaff over 503 blocks
 == checkpoint 329 at frame 2019: the Scrap Garrison, command phase 4: Phase Step played at (2,0)
 resource StandardMaterial3D#0270340b6a6e90f0
   transparency = 1
@@ -72192,10 +72192,10 @@ overlay draw calls of the battle board: 156
   string fallback-font (127.4414, 49.2753) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.0926)
   string fallback-font (210.3558, 195.5847) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0833)
   string fallback-font (209.3558, 194.5847) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0926)
-  string fallback-font (204.5398, 173.3435) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1650)
-  string fallback-font (203.5398, 172.3435) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1833)
   string fallback-font (210.3558, 195.5847) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0833)
   string fallback-font (209.3558, 194.5847) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0926)
+  string fallback-font (204.5398, 173.3435) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1650)
+  string fallback-font (203.5398, 172.3435) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1833)
   string fallback-font (210.3558, 195.5847) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0833)
   string fallback-font (209.3558, 194.5847) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0926)
   string fallback-font (215.7008, 216.3297) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
@@ -72206,7 +72206,7 @@ overlay draw calls of the battle board: 156
   string fallback-font (175.6644, 152.0775) "+32 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.8889)
   string fallback-font (307.0719, 30.8945) "+20 SHD" Center width=100.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string fallback-font (306.0719, 29.8945) "+20 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 330 at frame 2020: #8c2e6ea4d6433688 over 499 blocks
+-- checkpoint 330 at frame 2020: #54577b2f0dd5c233 over 499 blocks
 event sfx AbilityCast
 event sfx Shield
 == checkpoint 331 at frame 2021: the Scrap Garrison, command phase 4: clash started
@@ -72792,10 +72792,10 @@ overlay draw calls of the battle board: 95
   string fallback-font (125.6180, 46.1683) "+25 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.0556)
   string fallback-font (208.8827, 193.0082) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (207.8827, 192.0082) "(-5 SHD)" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0556)
-  string fallback-font (203.0036, 170.5459) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1350)
-  string fallback-font (202.0036, 169.5459) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1500)
   string fallback-font (208.8827, 193.0082) "-18" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (207.8827, 192.0082) "-18" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0556)
+  string fallback-font (203.0036, 170.5459) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1350)
+  string fallback-font (202.0036, 169.5459) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.1500)
   string fallback-font (208.8827, 193.0082) "-8" Center width=100.0000 size=17 rgba(0.0000, 0.0000, 0.0000, 0.0500)
   string fallback-font (207.8827, 192.0082) "-8" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.0556)
   string fallback-font (214.2855, 213.9566) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4000)
@@ -113023,21 +113023,21 @@ overlay draw calls of the battle board: 98
 -- checkpoint 545 at frame 3381: #b1062ccf8970d2a2 over 625 blocks
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 546 at frame 3391: #74938cbe02a55160 over 580 blocks
--- checkpoint 547 at frame 3401: #3beef955cb0f4462 over 551 blocks
+-- checkpoint 546 at frame 3391: #fc82f8e14d2c7091 over 580 blocks
+-- checkpoint 547 at frame 3401: #588ce9598d498e76 over 551 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 548 at frame 3411: #acb5544efc540f95 over 573 blocks
+-- checkpoint 548 at frame 3411: #a8460916d7cd656a over 573 blocks
 event sfx Attack
 event sfx Damage
 event sfx StatusProc
 event sfx AbilityCast
 event sfx Shield
--- checkpoint 549 at frame 3421: #000be6ee13b34b71 over 590 blocks
+-- checkpoint 549 at frame 3421: #6444e49c9926638f over 590 blocks
 event sfx Damage
--- checkpoint 550 at frame 3431: #e672d6697abf5651 over 585 blocks
+-- checkpoint 550 at frame 3431: #c98dfa2c1f1d44a7 over 585 blocks
 -- checkpoint 551 at frame 3441: #a5de184d4280038a over 564 blocks
 event sfx Attack
 event sfx Damage
@@ -113061,35 +113061,35 @@ event sfx Attack
 event sfx AbilityCast
 event sfx Damage
 event sfx AbilityCast
--- checkpoint 557 at frame 3501: #f21ad43d15cd3100 over 607 blocks
--- checkpoint 558 at frame 3511: #ed4031c8b63f3ee6 over 558 blocks
+-- checkpoint 557 at frame 3501: #ac09dde663a37568 over 607 blocks
+-- checkpoint 558 at frame 3511: #91092f8deeb3ce0f over 558 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 559 at frame 3521: #9f4358157d2d89ba over 543 blocks
+-- checkpoint 559 at frame 3521: #9dbc6ee171a034c1 over 543 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 560 at frame 3531: #ec262224dc0c4542 over 551 blocks
--- checkpoint 561 at frame 3541: #e447a673bacd4e3d over 541 blocks
+-- checkpoint 560 at frame 3531: #1f3564009a96aa7c over 551 blocks
+-- checkpoint 561 at frame 3541: #f28dd9d0aa813b6d over 541 blocks
 event sfx Attack
 event sfx Damage
 -- checkpoint 562 at frame 3551: #6e3f0cf143fe613f over 543 blocks
 event sfx UnitDeath
 event sfx Damage
--- checkpoint 563 at frame 3561: #03882e11b1f4b1c0 over 574 blocks
+-- checkpoint 563 at frame 3561: #ff2fe3b79364868c over 574 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 564 at frame 3571: #93761c9d593cdfbc over 567 blocks
+-- checkpoint 564 at frame 3571: #8db4feaf9dcb2602 over 567 blocks
 event sfx ShieldBreak
 event sfx Attack
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
--- checkpoint 565 at frame 3581: #26152fa93bd0543e over 566 blocks
+-- checkpoint 565 at frame 3581: #a485a51c1b6ee485 over 566 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Victory
--- checkpoint 566 at frame 3591: #32828229b04cce6d over 548 blocks
+-- checkpoint 566 at frame 3591: #a7c02ad7627e2089 over 548 blocks
 == checkpoint 567 at frame 3592: the Iron Phalanx, command phase 4: pulse over
 resource StandardMaterial3D#2c98b1383dcb5cb7
   transparency = 1
@@ -114841,7 +114841,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (569.3112, 74.5023) "-3" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2167)
   string fallback-font (568.3112, 73.5023) "-3" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2407)
   string fallback-font (460.5231, 73.5777) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2167)
-  string fallback-font (459.5231, 72.5777) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2407)
+  string fallback-font (459.5231, 72.5777) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5500, 1.0000, 0.3500, 0.2407)
   string fallback-font (309.7591, 36.8652) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5000)
   string fallback-font (308.7591, 35.8652) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5556)
   string fallback-font (459.9215, 93.3555) "(-14 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5500)
@@ -115552,7 +115552,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (568.9051, 74.0589) "-3" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2000)
   string fallback-font (567.9051, 73.0589) "-3" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2222)
   string fallback-font (460.3151, 73.1964) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.2000)
-  string fallback-font (459.3151, 72.1964) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2222)
+  string fallback-font (459.3151, 72.1964) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5500, 1.0000, 0.3500, 0.2222)
   string fallback-font (309.7210, 36.5620) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4833)
   string fallback-font (308.7210, 35.5620) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5370)
   string fallback-font (459.7166, 92.9353) "(-14 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5333)
@@ -116129,7 +116129,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (568.0185, 72.7940) "-3" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1833)
   string fallback-font (567.0185, 71.7940) "-3" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2037)
   string fallback-font (459.4666, 72.2672) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1833)
-  string fallback-font (458.4666, 71.2672) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.2037)
+  string fallback-font (458.4666, 71.2672) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5500, 1.0000, 0.3500, 0.2037)
   string fallback-font (308.4241, 36.2715) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
   string fallback-font (307.4241, 35.2715) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
   string fallback-font (458.8851, 92.0501) "(-14 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5167)
@@ -116141,7 +116141,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (604.2814, 56.5437) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.8000)
   string fallback-font (603.2814, 55.5437) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.8889)
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[50]~
--- checkpoint 570 at frame 3595: #9cc274c02c134567 over 540 blocks
+-- checkpoint 570 at frame 3595: #fc39f89104dceccf over 540 blocks
 event sfx Promote
 event unhandled input: Left release at (1001.0000, 403.5000)
 == checkpoint 571 at frame 3596: the Iron Phalanx's spoils: the gear chosen, the relic forfeited
@@ -116723,7 +116723,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (566.9352, 70.7868) "-3" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1500)
   string fallback-font (565.9352, 69.7868) "-3" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.1667)
   string fallback-font (458.4856, 70.6399) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1500)
-  string fallback-font (457.4856, 69.6399) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.1667)
+  string fallback-font (457.4856, 69.6399) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5500, 1.0000, 0.3500, 0.1667)
   string fallback-font (307.0163, 35.5595) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
   string fallback-font (306.0163, 34.5595) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
   string fallback-font (457.9248, 90.4947) "(-14 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4833)
@@ -116737,7 +116737,7 @@ overlay draw calls of the battle board: 41
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[47]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[48]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[49]~
--- checkpoint 572 at frame 3597: #b25226ab452f8d1f over 533 blocks
+-- checkpoint 572 at frame 3597: #6d1038894ee26419 over 533 blocks
 event sfx Purchase
 event ReturnToMapRequested()
 == checkpoint 573 at frame 3598: the Iron Phalanx's spoils: a card drafted, spoils done
@@ -117230,7 +117230,7 @@ overlay draw calls of the battle board: 41
   string fallback-font (567.2049, 70.2800) "-3" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1333)
   string fallback-font (566.2049, 69.2800) "-3" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.1481)
   string fallback-font (458.7840, 70.0128) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.1333)
-  string fallback-font (457.7840, 69.0128) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5850, 0.4950, 0.7350, 0.1481)
+  string fallback-font (457.7840, 69.0128) "(-18 SHD)" Center width=100.0000 size=15 rgba(0.5500, 1.0000, 0.3500, 0.1481)
   string fallback-font (307.5417, 34.8191) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4167)
   string fallback-font (306.5417, 33.8191) "(-12 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4630)
   string fallback-font (458.2172, 89.8682) "(-14 SHD)" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
@@ -117247,7 +117247,7 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[44]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[45]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[46]~
--- checkpoint 574 at frame 3599: #02dcd9c85c38ad9a over 528 blocks
+-- checkpoint 574 at frame 3599: #915c869fd107754b over 528 blocks
 == checkpoint 575 at frame 3600: the vault settled off screen
 resource StandardMaterial3D#8ec8162ec5eb9496
   transparency = 1
@@ -117669,17 +117669,17 @@ gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewpo
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[38]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[39]~
 gone /BattleCampaignGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[40]~
--- checkpoint 576 at frame 3601: #92c33a59ff78c3e1 over 524 blocks
--- checkpoint 577 at frame 3602: #08f8045ddb48c497 over 522 blocks
--- checkpoint 578 at frame 3603: #ea86825d27fc4a2f over 521 blocks
--- checkpoint 579 at frame 3604: #cdc0017879812f65 over 517 blocks
--- checkpoint 580 at frame 3605: #68f5bcecb6405286 over 514 blocks
--- checkpoint 581 at frame 3606: #cd0a3c33450a7b83 over 513 blocks
--- checkpoint 582 at frame 3607: #a897133363c02f7a over 510 blocks
--- checkpoint 583 at frame 3608: #31a467dcc8a2e732 over 507 blocks
--- checkpoint 584 at frame 3609: #4190a3ac06fdf953 over 504 blocks
--- checkpoint 585 at frame 3610: #e6f54195bfed88ed over 503 blocks
--- checkpoint 586 at frame 3611: #10edca9c0c72592c over 502 blocks
+-- checkpoint 576 at frame 3601: #95e48fabecb2c46b over 524 blocks
+-- checkpoint 577 at frame 3602: #7e991ab380245bbb over 522 blocks
+-- checkpoint 578 at frame 3603: #012a85098271f595 over 521 blocks
+-- checkpoint 579 at frame 3604: #1472ccb0ae469366 over 517 blocks
+-- checkpoint 580 at frame 3605: #7b34f5d2e430a42e over 514 blocks
+-- checkpoint 581 at frame 3606: #e0ed7d7b3ea7981d over 513 blocks
+-- checkpoint 582 at frame 3607: #11811e080d3b22ec over 510 blocks
+-- checkpoint 583 at frame 3608: #92cb2d269414ac9c over 507 blocks
+-- checkpoint 584 at frame 3609: #24fb4c1fd7b84a01 over 504 blocks
+-- checkpoint 585 at frame 3610: #a0f93bb29c6e1297 over 503 blocks
+-- checkpoint 586 at frame 3611: #9baba6e789360467 over 502 blocks
 == checkpoint 587 at frame 3612: the Void Inquisition played off screen
 resource StandardMaterial3D#fba3464693cb61b3
   transparency = 1

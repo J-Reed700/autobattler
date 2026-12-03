@@ -7,10 +7,18 @@ namespace AstralBreach.Domain.Events;
 /// <param name="ShieldAbsorbed">The part of it the target's shield took.</param>
 /// <param name="HpDamage">The part of it the target's HP took, no more than the HP it had.</param>
 /// <param name="DamageType">The kind of damage.</param>
-/// <param name="IsAbilityDamage">Whether an ability dealt it.</param>
+/// <param name="Origin">What dealt it.</param>
+/// <param name="IsCritical">Whether the hit was a critical one.</param>
+/// <param name="BrokeShield">Whether the hit took the last of the target's shield.</param>
 public readonly record struct LandedDamage(
     int FinalAmount,
     int ShieldAbsorbed,
     int HpDamage,
     DamageType DamageType,
-    bool IsAbilityDamage);
+    DamageOrigin Origin,
+    bool IsCritical,
+    bool BrokeShield)
+{
+    /// <summary>Whether the hit counts as an ability's, as its origin decides.</summary>
+    public bool IsAbilityDamage => Origin.IsAbility();
+}

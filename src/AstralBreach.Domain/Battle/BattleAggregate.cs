@@ -32,7 +32,6 @@ namespace AstralBreach.Domain.Battle;
 /// </summary>
 public sealed class BattleAggregate : IBattleCombatContext
 {
-    public const int TicksPerSecond = BattleTimeline.TicksPerSecond;
     public const int DefaultPulseDurationTicks = BattleTimeline.DefaultPulseDurationTicks;
     public const int OpeningCommandEnergy = CommandEconomy.OpeningCommandEnergy;
     public const int OpeningHandDrawCount = CommandEconomy.OpeningHandDrawCount;
@@ -117,7 +116,10 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     public IHexGridReadOnly Grid => _services.Grid;
-    public DeckAggregate Deck => _services.Deck;
+    public IDeckView Deck => _services.Deck;
+
+    /// <summary>The deck the battle itself plays cards from.</summary>
+    internal DeckAggregate PlayableDeck => _services.Deck;
     public IDomainEventBus EventBus => _services.EventBus;
     public IRandomNumberGenerator Rng => _services.Rng;
     public IReadOnlyList<IStatusEffectHandler> StatusHandlers => _services.StatusHandlers;
@@ -159,7 +161,11 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     public Unit PlayerCommander => _roster.Get(PlayerCommanderId);
 
-    public Unit? GetUnit(UnitId id) => _roster.Find(id);
+    public Unit GetUnit(UnitId id) => _roster.Get(id);
+    public IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction) => _roster.LivingNeighbours(hex, faction);
+
+    /// <summary>Every unit placed, alive or dead, in id order; <see cref="GetAliveUnits"/> drops the fallen and keeps arrival order.</summary>
+    public IReadOnlyList<Unit> GetAllUnits() => _roster.GetAll();
 
     public IReadOnlyList<Unit> GetAliveUnits(Faction? faction = null) => _roster.GetAlive(faction);
 
@@ -188,7 +194,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     /// <summary>Opens a Command Phase on a battle still on: the commander may step again, and the player is dealt in.</summary>
-    public void BeginCommandPhase(int? energyRefill = null, int? drawCount = null)
+    public void BeginCommandPhase()
     {
         if (!_timeline.IsInProgress)
         {
@@ -198,7 +204,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _timeline.BeginCommandPhase();
         _commanderStep.Refresh();
         _repositioning.ClearPhase();
-        _economy.BeginCommandPhase(energyRefill, drawCount);
+        _economy.BeginCommandPhase();
     }
 
     public void BeginClashPulse(int pulseDurationTicks)
@@ -229,7 +235,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     /// <summary>Turns the battle into one long clash, which the player plays into with its opening energy and hand.</summary>
-    public void EnterRealtimeMode(double startingEnergy = 5.0)
+    public void EnterRealtimeMode(double startingEnergy)
     {
         _timeline.EnterRealtime();
         _pulseStart.StartRealtime();
@@ -281,7 +287,6 @@ public sealed class BattleAggregate : IBattleCombatContext
 
     /// <summary>Whether the battle's unit catalog holds a unit, as content validation keeps every unit a card deploys.</summary>
     public bool HoldsUnit(UnitDefId unitDefId) => _units.Contains(unitDefId);
-
     /// <summary>Whether the battle's augment catalog holds an augment, as content validation keeps every augment a card attaches.</summary>
     public bool HoldsAugment(AugmentDefId augmentDefId) => _augments.Contains(augmentDefId);
 
@@ -289,52 +294,41 @@ public sealed class BattleAggregate : IBattleCombatContext
     /// Deploys the unit a card names with the card's upgrades, enchantment and items; null when its hex is refused. A
     /// unit missing from the catalog is a fault.
     /// </summary>
-    public Unit? DeployUnitFromCard(
-        UnitDefId unitDefId,
-        Faction faction,
-        HexCoord position,
-        CardInstanceId sourceCardId,
-        int cardUpgradeLevel = 0,
-        CardEnchantmentDefinition? enchantment = null,
-        IReadOnlyList<ItemDefinition>? equippedItems = null)
+    public Unit? TryDeployUnitFromCard(
+        UnitDefId unitDefId, Faction faction, HexCoord position, CardInstanceId sourceCardId,
+        int cardUpgradeLevel, CardEnchantmentDefinition? enchantment, IReadOnlyList<ItemDefinition> equippedItems)
     {
         Unit? unit = _spawner.TrySpawn(UnitArrival.FromCard(_units.Get(unitDefId), faction, position, sourceCardId));
         if (unit is not null)
         {
             _loadouts.ApplyCard(unit, cardUpgradeLevel, enchantment);
-            _loadouts.ApplyItems(unit, equippedItems ?? []);
+            _loadouts.ApplyItems(unit, equippedItems);
         }
 
         EventBus.Flush();
         return unit;
     }
 
-    public bool PromoteUnit(UnitId unitId) => _promotions.Promote(unitId);
+    public bool TryPromoteUnit(UnitId unitId) => _promotions.TryPromote(unitId);
     public void AdvanceTickCounters() => _timeline.AdvanceTick();
-    public bool MoveUnit(UnitId unitId, HexCoord destination) => _movement.Move(unitId, destination);
-    public bool BlinkUnit(UnitId unitId, HexCoord destination) => _movement.Blink(unitId, destination);
+    public bool TryMoveUnit(UnitId unitId, HexCoord destination) => _movement.TryMove(unitId, destination);
+    public bool TryBlinkUnit(UnitId unitId, HexCoord destination) => _movement.TryBlink(unitId, destination);
 
-    public DamageResult DealDamage(
-        UnitId? sourceId,
-        UnitId targetId,
-        int rawAmount,
-        DamageType damageType,
-        bool isAbilityDamage = false,
-        bool allowCrit = false) =>
-        _damage.Deal(sourceId, targetId, rawAmount, damageType, isAbilityDamage, allowCrit);
+    public DamageResult DealDamage(UnitId? sourceId, UnitId targetId, int rawAmount, DamageType damageType, DamageOrigin origin) =>
+        _damage.Deal(sourceId, targetId, rawAmount, damageType, origin);
 
-    public int GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount) => _effects.GrantShield(sourceId, targetId, rawAmount);
-    public int HealUnit(UnitId? sourceId, UnitId targetId, int rawAmount) => _effects.Heal(sourceId, targetId, rawAmount);
+    public void GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount) => _effects.GrantShield(sourceId, targetId, rawAmount);
+    public void HealUnit(UnitId? sourceId, UnitId targetId, int rawAmount) => _effects.Heal(sourceId, targetId, rawAmount);
     public double GrantMana(UnitId? sourceId, UnitId targetId, double amount) => _effects.GrantMana(sourceId, targetId, amount);
     public double DrainMana(UnitId? sourceId, UnitId targetId, double amount) => _effects.DrainMana(sourceId, targetId, amount);
     public void ApplyStatus(UnitId? sourceId, UnitId targetId, StatusType status, int stacks) => _effects.ApplyStatus(sourceId, targetId, status, stacks);
     public void BuffUnitStats(UnitId targetId, StatModifier modifier) => _effects.BuffStats(targetId, modifier);
-    public int StripShield(UnitId targetId, int maxAmount = 0) => _effects.StripShield(targetId, maxAmount);
+    public void StripAllShield(UnitId targetId) => _effects.StripAllShield(targetId);
     public void CleanseUnitStatuses(UnitId targetId) => _effects.CleanseStatuses(targetId);
-    public Unit? SummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor) => _summons.SummonNear(unitDefId, faction, anchor);
+    public Unit? TrySummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor) => _summons.SummonNear(unitDefId, faction, anchor);
 
-    public bool AttachAugment(UnitId targetUnitId, AugmentDefId augmentDefId) =>
-        _roster.Find(targetUnitId) is Unit target && _attachments.Attach(target, augmentDefId);
+    public bool TryAttachAugment(UnitId targetUnitId, AugmentDefId augmentDefId) =>
+        _attachments.TryAttach(_roster.Get(targetUnitId), augmentDefId);
 
     public void AddStars(int amount) => _economy.AddStars(amount);
 
@@ -350,12 +344,12 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     public void AddConduit(int amount) => _tide.AddConduit(amount);
-    public void ShiftPolarity(int bonusConduit = 0) => _tide.Shift(bonusConduit, PlayerCommanderId);
+    public void ShiftPolarity(int bonusConduit) => _tide.Shift(bonusConduit, PlayerCommanderId);
     public void NotifyUnitShifted(UnitId unitId, HexCoord from, HexCoord to, bool wasForced) => _shifts.Notify(unitId, from, to, wasForced);
-    public bool SwapUnits(UnitId unitA, UnitId unitB) => _movement.Swap(unitA, unitB);
-    public bool DashUnitToward(UnitId unitId, HexCoord towardHex, int maxSteps) => _movement.DashToward(unitId, towardHex, maxSteps);
+    public bool TrySwapUnits(UnitId unitA, UnitId unitB) => _movement.TrySwap(unitA, unitB);
+    public bool TryDashUnitToward(UnitId unitId, HexCoord towardHex, int maxSteps) => _movement.TryDashToward(unitId, towardHex, maxSteps);
 
-    public int KnockbackUnit(
+    public void KnockbackUnit(
         UnitId? sourceId,
         UnitId targetId,
         HexCoord awayFromHex,
@@ -365,15 +359,20 @@ public sealed class BattleAggregate : IBattleCombatContext
         int collisionStatusStacks = 0) =>
         _knockback.Knockback(sourceId, targetId, awayFromHex, distance, collisionDamage, collisionStatus, collisionStatusStacks);
 
-    public bool PullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => _movement.PullToward(targetId, towardHex, distance);
+    public bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance) => _movement.TryPullToward(targetId, towardHex, distance);
 
-    public Unit? ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>
+    public void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus) =>
         _forge.Forge(constructDefId, attackBonus, hpBonus, shieldBonus, PlayerCommanderId);
+
+    /// <summary>
+    /// Deals one card to a real-time hand that has fallen short of its draw size, as the realtime clock reaches a refill.
+    /// </summary>
+    public void RefillRealtimeHand() => _economy.RefillRealtimeHand();
 
     public void AddPlayerEnergy(double amount) => _economy.AddPlayerEnergy(amount);
     public void BankPlayerEnergy(int amount) => _economy.Bank(amount);
     public bool TryTriggerFirstAugmentRefund() => _economy.TryRefundFirstAugment();
-    public int DrawPlayerCards(int count) => _economy.DrawCards(count);
+    public void DrawPlayerCards(int count) => _economy.DrawCards(count);
 
     /// <summary>Delivers the events raised so far, then ends the battle if what they set off has lost or won it.</summary>
     public void EvaluateOutcome() => _endConditions.Judge(PlayerCommander);

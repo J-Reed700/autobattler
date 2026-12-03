@@ -43,7 +43,7 @@ internal static class ArenaSetups
         PromoteToApex(battle, arena.Caster!);
         PromoteToApex(battle, arena.CasterEnemy!);
         battle.GrantMana(null, arena.Caster!.Id, 100);
-        battle.ShiftPolarity();
+        battle.ShiftPolarity(0);
         battle.AddStars(6);
         battle.AddConduit(9);
         return arena;
@@ -71,7 +71,7 @@ internal static class ArenaSetups
             Battle = battle,
             Caster = Place(battle, ArenaUnits.Adept, Faction.Player, 1, 3)
         };
-        battle.ShiftPolarity();
+        battle.ShiftPolarity(0);
         return arena;
     }
 

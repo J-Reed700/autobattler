@@ -43,4 +43,13 @@ public sealed class SectorScalingPolicyTests
         Assert.True(act3F6.EnemyStartingShield.Flat >= 25);
         Assert.Equal(2, act3F6.EnemyStats.BonusArmor);
     }
+
+    [Theory]
+    [InlineData(0, 0)]
+    [InlineData(-1, 3)]
+    [InlineData(1, -1)]
+    public void AnActBelowOneOrAFloorBelowZeroIsAFault(int act, int floor)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => SectorScalingPolicy.Compute(act, floor, false, SectorModifier.None, 0));
+    }
 }

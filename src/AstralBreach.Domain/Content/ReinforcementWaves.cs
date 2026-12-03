@@ -6,17 +6,20 @@ namespace AstralBreach.Domain.Content;
 /// </summary>
 public static class ReinforcementWaves
 {
+    /// <summary>The pulse a battle opens on: its first clash pulse, or the first of a real-time battle. Enemies due then are the opening wave.</summary>
+    public const int OpeningPulse = 1;
+
     /// <summary>The first pulse whose wave a deep breach brings sooner; a wave due before it keeps its pulse.</summary>
     public const int FirstHastenedPulse = 3;
 
     /// <summary>The earliest pulse a hastened wave arrives on: the first after the opening pulse.</summary>
-    private const int EarliestHastenedArrival = 2;
+    private const int EarliestHastenedArrival = OpeningPulse + 1;
 
     /// <summary>Whether <paramref name="spawn"/> arrives after the battle's opening pulse.</summary>
     public static bool IsReinforcement(EnemySpawnSpec spawn)
     {
         ArgumentNullException.ThrowIfNull(spawn);
-        return spawn.SpawnPulse > 1;
+        return spawn.SpawnPulse > OpeningPulse;
     }
 
     /// <summary>
@@ -30,11 +33,11 @@ public static class ReinforcementWaves
         return [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, enemies.WavePulseReduction))];
     }
 
-    /// <summary>The pulse of the last wave of <paramref name="reinforcements"/>; 1 when none is to come.</summary>
+    /// <summary>The pulse of the last wave of <paramref name="reinforcements"/>; the opening pulse when none is to come.</summary>
     public static int Total(IReadOnlyList<EnemySpawnSpec> reinforcements)
     {
         ArgumentNullException.ThrowIfNull(reinforcements);
-        return reinforcements.Count > 0 ? reinforcements.Max(spawn => spawn.SpawnPulse) : 1;
+        return reinforcements.Count > 0 ? reinforcements.Max(spawn => spawn.SpawnPulse) : OpeningPulse;
     }
 
     /// <summary>The waves a battle against <paramref name="spawns"/> brings at a breach whose enemies <paramref name="enemies"/> describes.</summary>

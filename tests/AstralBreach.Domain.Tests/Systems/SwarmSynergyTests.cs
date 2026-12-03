@@ -70,7 +70,7 @@ public sealed class SwarmSynergyTests
         Assert.Equal(2, DroneCount(battle));
     }
 
-    private static void Kill(BattleAggregate battle, UnitId unit) => battle.DealDamage(null, unit, 500, DamageType.True);
+    private static void Kill(BattleAggregate battle, UnitId unit) => battle.DealDamage(null, unit, 500, DamageType.True, DamageOrigin.Attack);
 
     private static int DroneCount(BattleAggregate battle) =>
         battle.GetAliveUnits(Faction.Player).Count(u => u.Definition.Id == BoneDroneId);

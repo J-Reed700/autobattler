@@ -13,12 +13,11 @@ public sealed class Unit
 {
     public const double OverloadDamageMultiplier = 1.20;
     public const double BlightHealingMultiplier = 0.65; // -35% healing & shielding
-    public const double StasisSlowPerStack = 0.06;      // -6% haste & mana regen per stack
-    public const double StasisSlowFloor = 0.25;         // the slow stops at -75%
 
     private readonly List<TriggerDefinition> _attachedAugments = [];
     private readonly List<ItemDefinition> _equippedItems = [];
     private readonly CooldownTimers _cooldowns = new();
+    private readonly StatusContainer _statuses = new();
 
     /// <summary>
     /// A unit entering the battle with <paramref name="stats"/>, or its definition's when none are given, at
@@ -58,10 +57,10 @@ public sealed class Unit
     public double AttackCooldownTicks => _cooldowns.AttackTicks;
     public int MoveCooldownTicks => _cooldowns.MoveTicks;
     public int SkirmishDashCooldownTicks => _cooldowns.DashTicks;
-    public bool HasPerformedOpeningBlink { get; set; }
+    public bool HasPerformedOpeningBlink { get; private set; }
     public double EscalationMultiplier { get; private set; } = 1.0;
 
-    public StatusContainer Statuses { get; } = new();
+    public IStatusReadout Statuses => _statuses;
     public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments;
     public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems;
     public int ThornsDamage { get; private set; }
@@ -87,33 +86,11 @@ public sealed class Unit
     public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
     public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
 
-    public double EffectiveHaste
-    {
-        get
-        {
-            if (Statuses.IsFrozen)
-            {
-                return 0.0;
-            }
+    public double EffectiveHaste =>
+        Statuses.IsFrozen ? 0.0 : Math.Max(UnitOffense.MinimumHaste, Stats.Offense.Haste * Statuses.StasisSlowFactor);
 
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), StasisSlowFloor, 1.0);
-            return Math.Max(0.1, Stats.Offense.Haste * slow);
-        }
-    }
-
-    public double EffectiveManaRegen
-    {
-        get
-        {
-            if (Statuses.IsFrozen || Stats.Mana.Max <= 0)
-            {
-                return 0.0;
-            }
-
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), StasisSlowFloor, 1.0);
-            return Stats.Mana.Regen * slow;
-        }
-    }
+    public double EffectiveManaRegen =>
+        Statuses.IsFrozen || Stats.Mana.Max <= 0 ? 0.0 : Stats.Mana.Regen * Statuses.StasisSlowFactor;
 
     public bool CanCastAbility =>
         IsAlive &&
@@ -128,6 +105,21 @@ public sealed class Unit
     }
 
     public void RecordForge() => ForgeCount++;
+
+    /// <summary>The unit has used its opening blink, which a phase stalker makes once.</summary>
+    public void MarkOpeningBlink() => HasPerformedOpeningBlink = true;
+
+    /// <summary>Puts stacks of a status on the unit; Stasis that reaches the freeze threshold is spent on a freeze.</summary>
+    public void AddStatusStacks(StatusType status, int stacks) => _statuses.AddStacks(status, stacks);
+
+    /// <summary>Takes up to <paramref name="stacks"/> stacks of a status off the unit.</summary>
+    public void ConsumeStatusStacks(StatusType status, int stacks) => _statuses.ConsumeStacks(status, stacks);
+
+    /// <summary>Takes every stack of a status off the unit.</summary>
+    public void ClearStatus(StatusType status) => _statuses.ConsumeAll(status);
+
+    /// <summary>One tick of a freeze passes.</summary>
+    public void TickFreeze() => _statuses.TickFreeze();
 
     /// <summary>One tick passes: every running cooldown counts down toward zero and stops there.</summary>
     public void CountCooldownsDown() => _cooldowns.CountDown();
@@ -154,11 +146,13 @@ public sealed class Unit
         }
     }
 
+    /// <summary>A living unit reaches its next tier.</summary>
+    /// <exception cref="InvalidOperationException">The unit is dead.</exception>
     public void Promote()
     {
         if (!IsAlive)
         {
-            return;
+            throw new InvalidOperationException($"Unit {Id.Value} is dead and cannot be promoted.");
         }
 
         Tier++;
@@ -223,7 +217,7 @@ public sealed class Unit
 
         if (item.Passives.ExecuteThresholdPercent > 0.0)
         {
-            ExecuteThresholdPercent = Math.Min(0.35, Math.Max(ExecuteThresholdPercent, item.Passives.ExecuteThresholdPercent));
+            ExecuteThresholdPercent = Math.Max(ExecuteThresholdPercent, item.Passives.ExecuteThresholdPercent);
         }
     }
 
@@ -251,26 +245,23 @@ public sealed class Unit
         }
     }
 
-    public int StripShield(int maxAmount)
+    /// <summary>A living unit loses all of its shield.</summary>
+    public void StripAllShield()
     {
-        if (!IsAlive || Shield <= 0)
+        if (IsAlive)
         {
-            return 0;
+            Shield = 0;
         }
-
-        int stripped = maxAmount <= 0 ? Shield : Math.Min(Shield, maxAmount);
-        Shield -= stripped;
-        return stripped;
     }
 
     public void CleanseNegativeStatuses()
     {
-        Statuses.ConsumeAll(StatusType.Blight);
-        Statuses.ConsumeAll(StatusType.PlasmaBurn);
-        Statuses.ConsumeAll(StatusType.RiftBleed);
-        Statuses.ConsumeAll(StatusType.Overload);
-        Statuses.ConsumeAll(StatusType.Stasis);
-        Statuses.ClearFreeze();
+        _statuses.ConsumeAll(StatusType.Blight);
+        _statuses.ConsumeAll(StatusType.PlasmaBurn);
+        _statuses.ConsumeAll(StatusType.RiftBleed);
+        _statuses.ConsumeAll(StatusType.Overload);
+        _statuses.ConsumeAll(StatusType.Stasis);
+        _statuses.ClearFreeze();
     }
 
     public int AddShield(int rawAmount)
@@ -356,11 +347,15 @@ public sealed class Unit
         }
     }
 
-    public DamageResult ApplyDamage(int rawAmount, DamageType damageType, bool isCritical = false)
+    /// <summary>
+    /// Takes a hit of <paramref name="rawAmount"/> through armor, Overload and shield, and reports how it landed. Whether
+    /// the hit was critical is for the caller, who rolled it, to say.
+    /// </summary>
+    public DamageResult ApplyDamage(int rawAmount, DamageType damageType)
     {
         if (!IsAlive || rawAmount <= 0)
         {
-            return new DamageResult(rawAmount, 0, 0, 0, isCritical, false);
+            return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
         }
 
         double amount = rawAmount;
@@ -385,7 +380,8 @@ public sealed class Unit
         int hpDamage = Math.Min(CurrentHp, remaining);
         CurrentHp -= hpDamage;
 
+        bool brokeShield = shieldAbsorbed > 0 && Shield == 0;
         bool killed = CurrentHp <= 0;
-        return new DamageResult(rawAmount, finalDamage, shieldAbsorbed, hpDamage, isCritical, killed);
+        return new DamageResult(rawAmount, finalDamage, shieldAbsorbed, hpDamage, false, brokeShield, killed);
     }
 }

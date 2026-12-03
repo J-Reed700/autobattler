@@ -26,6 +26,9 @@ public static class FigureText
     /// <summary>A whole amount.</summary>
     public static string Amount(int amount) => amount.ToString(CultureInfo.InvariantCulture);
 
+    /// <summary>A figure that is not a percentage, to at most two decimal places: 0.15 is "0.15" and 1 is "1".</summary>
+    public static string Figure(double figure) => figure.ToString("0.##", CultureInfo.InvariantCulture);
+
     /// <summary>A span of seconds to one decimal place: 1 is "1.0".</summary>
     /// <exception cref="ArgumentOutOfRangeException">The span is not a whole number of tenths of a second.</exception>
     public static string Seconds(double seconds)

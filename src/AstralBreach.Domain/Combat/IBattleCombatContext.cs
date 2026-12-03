@@ -8,7 +8,7 @@ using AstralBreach.Domain.Spatial;
 namespace AstralBreach.Domain.Combat;
 
 /// <summary>
-/// Segregated combat mutation/query port used by Status handlers, Ability effects, and Trigger rules (ISP/DIP).
+/// What status handlers, ability effects and trigger rules may ask of a battle, and have it do.
 /// </summary>
 public interface IBattleCombatContext
 {
@@ -20,33 +20,38 @@ public interface IBattleCombatContext
     IDomainEventBus EventBus { get; }
     IRandomNumberGenerator Rng { get; }
 
-    Unit? GetUnit(UnitId id);
+    /// <summary>The unit with <paramref name="id"/>, alive or dead.</summary>
+    /// <exception cref="KeyNotFoundException">The battle never gave out <paramref name="id"/>.</exception>
+    Unit GetUnit(UnitId id);
+
+    /// <summary>The living units of <paramref name="faction"/> on the six hexes around <paramref name="hex"/>, in id order.</summary>
+    IReadOnlyList<Unit> LivingNeighbours(HexCoord hex, Faction faction);
     IReadOnlyList<Unit> GetAliveUnits(Faction? faction = null);
     Unit? GetCommander(Faction faction);
 
-    DamageResult DealDamage(UnitId? sourceId, UnitId targetId, int rawAmount, DamageType damageType, bool isAbilityDamage = false, bool allowCrit = false);
-    int GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount);
-    int HealUnit(UnitId? sourceId, UnitId targetId, int rawAmount);
+    DamageResult DealDamage(UnitId? sourceId, UnitId targetId, int rawAmount, DamageType damageType, DamageOrigin origin);
+    void GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount);
+    void HealUnit(UnitId? sourceId, UnitId targetId, int rawAmount);
     double GrantMana(UnitId? sourceId, UnitId targetId, double amount);
     double DrainMana(UnitId? sourceId, UnitId targetId, double amount);
     void ApplyStatus(UnitId? sourceId, UnitId targetId, StatusType status, int stacks);
     void BuffUnitStats(UnitId targetId, StatModifier modifier);
-    bool PromoteUnit(UnitId unitId);
-    int StripShield(UnitId targetId, int maxAmount = 0);
+    bool TryPromoteUnit(UnitId unitId);
+    void StripAllShield(UnitId targetId);
     void CleanseUnitStatuses(UnitId targetId);
-    bool BlinkUnit(UnitId unitId, HexCoord destination);
-    Unit? SummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor);
+    bool TryBlinkUnit(UnitId unitId, HexCoord destination);
+    Unit? TrySummonUnitNear(UnitDefId unitDefId, Faction faction, HexCoord anchor);
     void AddPlayerEnergy(double amount);
     void BankPlayerEnergy(int amount);
-    int DrawPlayerCards(int count);
+    void DrawPlayerCards(int count);
 
     void AddStars(int amount);
     bool TrySpendStars(int amount);
     void AddConduit(int amount);
-    void ShiftPolarity(int bonusConduit = 0);
-    bool SwapUnits(UnitId unitA, UnitId unitB);
-    bool DashUnitToward(UnitId unitId, HexCoord towardHex, int maxSteps);
-    int KnockbackUnit(
+    void ShiftPolarity(int bonusConduit);
+    bool TrySwapUnits(UnitId unitA, UnitId unitB);
+    bool TryDashUnitToward(UnitId unitId, HexCoord towardHex, int maxSteps);
+    void KnockbackUnit(
         UnitId? sourceId,
         UnitId targetId,
         HexCoord awayFromHex,
@@ -54,6 +59,6 @@ public interface IBattleCombatContext
         int collisionDamage,
         StatusType? collisionStatus = null,
         int collisionStatusStacks = 0);
-    bool PullUnitToward(UnitId targetId, HexCoord towardHex, int distance);
-    Unit? ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus);
+    bool TryPullUnitToward(UnitId targetId, HexCoord towardHex, int distance);
+    void ForgeConstruct(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus);
 }

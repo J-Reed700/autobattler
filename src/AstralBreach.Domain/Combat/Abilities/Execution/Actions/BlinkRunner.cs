@@ -11,7 +11,7 @@ internal sealed class BlinkRunner : ActionRunner<BlinkAction>
     {
         if (run.Context.TargetHex is HexCoord destination)
         {
-            run.Battle.BlinkUnit(target.Id, destination);
+            run.Battle.TryBlinkUnit(target.Id, destination);
         }
     }
 }

@@ -18,11 +18,11 @@ public sealed class SynergyLossTests
     {
         FieldedSquads squads = new SquadBattle().WithSquad(side, UnitTrait.Aegis, 2).Build();
         Unit survivor = squads.Squad(side)[1];
-        Assert.Equal(scaled, squads.Battle.GrantShield(null, survivor.Id, RawShield));
+        Assert.Equal(scaled, squads.Battle.GrantedShield(null, survivor.Id, RawShield));
 
         squads.Kill(squads.Squad(side)[0]);
 
-        Assert.Equal(RawShield, squads.Battle.GrantShield(null, survivor.Id, RawShield));
+        Assert.Equal(RawShield, squads.Battle.GrantedShield(null, survivor.Id, RawShield));
         Assert.Equal(0, squads.Battle.SynergiesOf(side).TierOf(UnitTrait.Aegis));
     }
 }

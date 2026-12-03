@@ -11,7 +11,7 @@ internal sealed class PullRunner : ActionRunner<PullAction>
     {
         if (run.Resolve(action.Toward) is HexCoord toward)
         {
-            run.Battle.PullUnitToward(target.Id, toward, action.Distance);
+            run.Battle.TryPullUnitToward(target.Id, toward, action.Distance);
         }
     }
 }

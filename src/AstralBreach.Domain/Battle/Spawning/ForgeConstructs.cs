@@ -25,29 +25,29 @@ internal sealed class ForgeConstructs(
 
     /// <summary>
     /// Builds or reforges a construct of <paramref name="constructDefId"/>, shielding it by <paramref name="shieldBonus"/>
-    /// and the Forge synergy's armament in <paramref name="commanderId"/>'s name. Null when it cannot be built.
+    /// and the Forge synergy's armament in <paramref name="commanderId"/>'s name. With the board full there is no room to
+    /// build, and the forging fizzles. Content validation keeps every bonus from being negative.
     /// </summary>
-    public Unit? Forge(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus, UnitId commanderId)
+    public void Forge(UnitDefId constructDefId, int attackBonus, int hpBonus, int shieldBonus, UnitId commanderId)
     {
         Unit? existing = roster.GetAlive(Faction.Player)
             .Where(unit => unit.Definition.Id == constructDefId)
             .OrderBy(unit => unit.Id)
             .FirstOrDefault();
-        int shield = Math.Max(0, shieldBonus) + synergies.For(Faction.Player).ForgeArmamentShield;
+        int shield = shieldBonus + synergies.For(Faction.Player).ForgeArmamentShield;
         if (existing is null)
         {
-            return Build(constructDefId, shield, commanderId);
+            Build(constructDefId, shield, commanderId);
+            return;
         }
 
-        effects.BuffStats(existing.Id, new StatModifier { Attack = Math.Max(0, attackBonus), MaxHp = Math.Max(0, hpBonus) });
+        effects.BuffStats(existing.Id, new StatModifier { Attack = attackBonus, MaxHp = hpBonus });
         effects.GrantShield(commanderId, existing.Id, shield);
         existing.RecordForge();
         if (existing.ForgeCount % ReforgesPerPromotion == 0)
         {
-            promotions.Promote(existing.Id);
+            promotions.TryPromote(existing.Id);
         }
-
-        return existing;
     }
 
     /// <summary>
@@ -55,19 +55,18 @@ internal sealed class ForgeConstructs(
     /// the commander has fallen; with the deploy zone full, on the nearest open hex anywhere; with the board full,
     /// the forging fizzles.
     /// </summary>
-    private Unit? Build(UnitDefId constructDefId, int shield, UnitId commanderId)
+    private void Build(UnitDefId constructDefId, int shield, UnitId commanderId)
     {
         UnitDefinition definition = units.Get(constructDefId);
         HexCoord anchor = roster.PositionOf(commanderId) ?? zone.CommanderStart;
         HexCoord? hex = zone.FindNearestOpen(anchor) ?? roster.Grid.FindNearestOpenHex(anchor);
         if (!hex.HasValue)
         {
-            return null;
+            return;
         }
 
         Unit built = spawner.TrySpawn(UnitArrival.Fresh(definition, Faction.Player, hex.Value))
             ?? throw new InvalidOperationException($"Construct '{constructDefId}' was refused the open hex {hex.Value}.");
         effects.GrantShield(commanderId, built.Id, shield);
-        return built;
     }
 }

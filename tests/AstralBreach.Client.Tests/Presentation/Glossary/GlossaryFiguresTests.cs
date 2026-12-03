@@ -1,6 +1,5 @@
 using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation.Glossary;
-using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -26,7 +25,7 @@ public sealed class GlossaryFiguresTests
     [Fact]
     public void PlasmaBurnStatesItsDamageIntervalAndDecay() =>
         Assert.Contains(
-            $"Deals {PlasmaBurnHandler.DamagePerStack} Flux damage per stack every {(double)PlasmaBurnHandler.TickInterval / BattleAggregate.TicksPerSecond:0.0}s, then decays by {PlasmaBurnHandler.StacksShedPerTick} stack",
+            $"Deals {PlasmaBurnHandler.DamagePerStack} Flux damage per stack every {(double)PlasmaBurnHandler.TickInterval / BattleTempo.TicksPerSecond:0.0}s, then decays by {PlasmaBurnHandler.StacksShedPerTick} stack",
             BodyOf("plasma_burn"),
             StringComparison.Ordinal);
 
@@ -148,6 +147,21 @@ public sealed class GlossaryFiguresTests
         Assert.Equal(ExecuteRule.BossThresholdShare, RuleFigures.Current.Combat.ExecuteBossThresholdShare);
         Assert.Contains("(halved vs Bosses)", BodyOf("execute"), StringComparison.Ordinal);
     }
+
+    [Fact]
+    public void StasisStatesItsSlowItsDeepestSlowItsFreezeThresholdAndItsFreezeFromTheDomainsOwners()
+    {
+        string body = BodyOf("stasis");
+
+        Assert.Contains($"by {Math.Round(StatusContainer.StasisSlowPerStack * 100)}% per stack", body, StringComparison.Ordinal);
+        Assert.Contains($"up to {Math.Round(StatusContainer.StasisDeepestSlow * 100)}%", body, StringComparison.Ordinal);
+        Assert.Contains($"At {StatusContainer.StasisFreezeThreshold} stacks", body, StringComparison.Ordinal);
+        Assert.Contains($"for {(double)StatusContainer.StasisFreezeDurationTicks / BattleTempo.TicksPerSecond:0.0}s", body, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheSkirmisherStatesItsDashFromTheMovementPolicy() =>
+        Assert.Contains($"dashes {SkirmisherMovementPolicy.DashHexes} hex away", BodyOf("skirmisher"), StringComparison.Ordinal);
 
     private static string MetaOf(string id) => GlossaryCatalog.Entries.Single(entry => entry.Id == id).Meta;
 }

@@ -61,7 +61,7 @@ public sealed class RunSetupMapperTests
     [Fact]
     public void TacticalClashIsDescribedByItsPausedCommandPhaseInTheBattlesOwnEnergyAndPulseLength()
     {
-        double pulseSeconds = BattlePacing.StandardPulseDurationTicks / (double)BattlePacing.TicksPerSecond;
+        double pulseSeconds = BattlePacing.StandardPulseDurationTicks / (double)BattleTempo.TicksPerSecond;
 
         Assert.Equal(
             new CombatProtocolModel(

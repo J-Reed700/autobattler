@@ -25,7 +25,7 @@ public sealed class RepositionWindowTests
     {
         (BattleAggregate battle, Unit ally) = AnAllyDeployedThisCommandPhase();
 
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         Assert.False(battle.CanRepositionUnit(ally.Id));
     }
@@ -44,7 +44,7 @@ public sealed class RepositionWindowTests
     {
         BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build()).Build();
         battle.BeginCommandPhase();
-        Unit? ally = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(1));
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(1), 0, null, []);
         Assert.NotNull(ally);
         Assert.True(battle.CanRepositionUnit(ally.Id));
         return (battle, ally);

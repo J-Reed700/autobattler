@@ -34,7 +34,7 @@ public sealed class ClashPulseStartTests
         TacticalPulseModeController mode = Tactical();
         mode.Initialize(battle);
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
 
         Assert.False(mode.CanStartClashPulse(battle));

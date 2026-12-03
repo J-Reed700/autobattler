@@ -726,13 +726,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Execute"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[4]~
--- checkpoint 18 at frame 133: #4835081d058a0612 over 37 blocks
--- checkpoint 19 at frame 134: #40fc9c08334f92e0 over 37 blocks
--- checkpoint 20 at frame 136: #54eb425d9bb85be1 over 37 blocks
--- checkpoint 21 at frame 140: #79415223b0a265f9 over 37 blocks
--- checkpoint 22 at frame 148: #79415223b0a265f9 over 37 blocks
--- checkpoint 23 at frame 164: #79415223b0a265f9 over 37 blocks
--- checkpoint 24 at frame 196: #79415223b0a265f9 over 37 blocks
+-- checkpoint 18 at frame 133: #af4be2b320991105 over 37 blocks
+-- checkpoint 19 at frame 134: #0cb743a5ca185b40 over 37 blocks
+-- checkpoint 20 at frame 136: #b87b703fc6e908b3 over 37 blocks
+-- checkpoint 21 at frame 140: #eb36bacb74ee5dd3 over 37 blocks
+-- checkpoint 22 at frame 148: #eb36bacb74ee5dd3 over 37 blocks
+-- checkpoint 23 at frame 164: #eb36bacb74ee5dd3 over 37 blocks
+-- checkpoint 24 at frame 196: #eb36bacb74ee5dd3 over 37 blocks
 == checkpoint 25 at frame 197: stasis opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -804,7 +804,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[268] #42d17129cfd83544
+  text = text[268] #89249dc3c0319d2c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -17053,13 +17053,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   text = "Mana"
 -- checkpoint 538 at frame 4301: #a0ba1a63ed5869a0 over 36 blocks
 event unhandled input: Left release at (548.0000, 542.5000)
--- checkpoint 539 at frame 4302: #974a790d0ec8a224 over 61 blocks
--- checkpoint 540 at frame 4303: #eae6cd60b9d98d39 over 61 blocks
--- checkpoint 541 at frame 4305: #be7a8ee5d4c9817e over 61 blocks
--- checkpoint 542 at frame 4309: #0fc290aa2b1c2d35 over 61 blocks
--- checkpoint 543 at frame 4317: #0fc290aa2b1c2d35 over 61 blocks
--- checkpoint 544 at frame 4333: #0fc290aa2b1c2d35 over 61 blocks
--- checkpoint 545 at frame 4365: #0fc290aa2b1c2d35 over 61 blocks
+-- checkpoint 539 at frame 4302: #9c975c1bfac00ba1 over 61 blocks
+-- checkpoint 540 at frame 4303: #ffd6e7acad5d790c over 61 blocks
+-- checkpoint 541 at frame 4305: #91dd3e07dee94405 over 61 blocks
+-- checkpoint 542 at frame 4309: #490fc10c3b3eaeaa over 61 blocks
+-- checkpoint 543 at frame 4317: #490fc10c3b3eaeaa over 61 blocks
+-- checkpoint 544 at frame 4333: #490fc10c3b3eaeaa over 61 blocks
+-- checkpoint 545 at frame 4365: #490fc10c3b3eaeaa over 61 blocks
 == checkpoint 546 at frame 4366: the related chip stasis clicked: it opens on top
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
   position = (500.0000, 348.5000)
@@ -17542,7 +17542,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[268] #42d17129cfd83544
+  text = text[268] #89249dc3c0319d2c
   fit_content = true
   scroll_active = false
   meta_underlined = false
@@ -17647,7 +17647,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[1]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Chrono Trait"
--- checkpoint 547 at frame 4367: #68fb2521c67f557a over 61 blocks
+-- checkpoint 547 at frame 4367: #3db61c51e71de227 over 61 blocks
 event unhandled input: Left release at (546.5000, 313.5000)
 -- checkpoint 548 at frame 4368: #064bc92038a3c4ff over 36 blocks
 -- checkpoint 549 at frame 4369: #064bc92038a3c4ff over 36 blocks

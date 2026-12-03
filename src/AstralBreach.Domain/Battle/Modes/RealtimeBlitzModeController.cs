@@ -9,7 +9,9 @@ namespace AstralBreach.Domain.Battle.Modes;
 public sealed class RealtimeBlitzModeController : IBattleModeController
 {
     public const double EnergyPerSecond = 0.65;
-    public const int HandRefillIntervalTicks = 60; // Ticks between auto-draws of one card while the hand is below its draw size.
+
+    /// <summary>The ticks between the card a short hand is dealt.</summary>
+    public static readonly int HandRefillIntervalTicks = BattleTempo.Ticks(3.0);
 
     private readonly ICardPlayService _cardPlay;
     private readonly ICombatTickService _tickService;
@@ -28,7 +30,7 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
     public void Initialize(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        battle.EnterRealtimeMode(startingEnergy: BattleAggregate.OpeningCommandEnergy);
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
     }
 
     public CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex)
@@ -66,11 +68,10 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
                 break;
             }
 
-            battle.AddEnergy(EnergyPerSecond / BattleAggregate.TicksPerSecond);
-            if (battle.CurrentTick > 0 && battle.CurrentTick % HandRefillIntervalTicks == 0 &&
-                battle.Deck.Hand.Count < BattleAggregate.BaseHandDrawCount + battle.BonusDrawPerPhase)
+            battle.AddEnergy(EnergyPerSecond / BattleTempo.TicksPerSecond);
+            if (battle.CurrentTick > 0 && battle.CurrentTick % HandRefillIntervalTicks == 0)
             {
-                battle.Deck.Draw(1, battle.Rng);
+                battle.RefillRealtimeHand();
             }
 
             _tickService.StepTick(battle);

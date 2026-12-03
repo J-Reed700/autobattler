@@ -3,4 +3,5 @@ namespace AstralBreach.Application.Rules;
 /// <summary>Figures of the combat rules the glossary words.</summary>
 /// <param name="TauntRadius">How many hexes away a taunting unit compels enemies to attack it.</param>
 /// <param name="ExecuteBossThresholdShare">The share of its threshold an execute needs against a boss.</param>
-public sealed record CombatFigures(int TauntRadius, double ExecuteBossThresholdShare);
+/// <param name="SkirmisherDashHexes">How many hexes a threatened skirmisher dashes away.</param>
+public sealed record CombatFigures(int TauntRadius, double ExecuteBossThresholdShare, int SkirmisherDashHexes);

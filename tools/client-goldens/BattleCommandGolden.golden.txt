@@ -25942,13 +25942,13 @@ event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 125 at frame 366: #b176096fffe59cab over 467 blocks
--- checkpoint 126 at frame 376: #898c68875f25578a over 450 blocks
--- checkpoint 127 at frame 386: #85a85e6df6552b31 over 433 blocks
--- checkpoint 128 at frame 396: #931ddc04ed1e5fdf over 416 blocks
+-- checkpoint 125 at frame 366: #a5462492dffcf531 over 467 blocks
+-- checkpoint 126 at frame 376: #73b10c8c4d87cd02 over 450 blocks
+-- checkpoint 127 at frame 386: #99b57ca3eb9d8267 over 433 blocks
+-- checkpoint 128 at frame 396: #c67dc50eb326cbae over 416 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 129 at frame 406: #aa17a3134ad94177 over 423 blocks
+-- checkpoint 129 at frame 406: #3bcb5efb513cd825 over 423 blocks
 -- checkpoint 130 at frame 416: #d69236eb9b2da48c over 420 blocks
 -- checkpoint 131 at frame 426: #133e61ffaa616d46 over 418 blocks
 event sfx Attack

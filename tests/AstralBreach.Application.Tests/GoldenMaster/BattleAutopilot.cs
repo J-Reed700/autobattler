@@ -14,13 +14,13 @@ internal static class BattleAutopilot
 {
     // Battles have no timeout, so stalemates are cut off. Generous enough that real games end on their own.
     private const int MaxTacticalPulses = 40;
-    private const int MaxBlitzTicks = BattlePacing.TicksPerSecond * 300;
+    private const int MaxBlitzTicks = BattleTempo.TicksPerSecond * 300;
 
     // A Tactical pulse ends itself well within this; the budget only bounds a single advance call.
     private const int TacticalAdvanceTicks = BattlePacing.StandardPulseDurationTicks * 10;
 
     // Blitz decisions are made once per game second, which divides the wave-pulse length evenly.
-    private const int BlitzDecisionTicks = BattlePacing.TicksPerSecond;
+    private const int BlitzDecisionTicks = BattleTempo.TicksPerSecond;
 
     // Bounds a decision in case some card can be replayed forever (e.g. a zero-cost card that returns to hand).
     private const int MaxPlaysPerDecision = 30;

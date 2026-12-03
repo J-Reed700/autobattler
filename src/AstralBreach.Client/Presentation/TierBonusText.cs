@@ -10,12 +10,12 @@ public static class TierBonusText
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="bonus"/> is not a known kind of Veteran bonus.</exception>
     public static string Veteran(VeteranBonus bonus) => "★★ Veteran: " + bonus.Kind switch
     {
-        VeteranBonusKind.Thorns => $"+{Amount((int)bonus.Amount)} Thorns",
-        VeteranBonusKind.Leech => $"+{Percent(bonus.Amount)}% Leech",
-        VeteranBonusKind.Range => $"+{Amount((int)bonus.Amount)} Range",
-        VeteranBonusKind.ExecuteThreshold => $"+{Percent(bonus.Amount)}% Execute Threshold",
-        VeteranBonusKind.Haste => $"+{bonus.Amount.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)} Haste",
-        VeteranBonusKind.MaxHp => $"+{Amount((int)bonus.Amount)} Max HP",
+        VeteranBonusKind.Thorns => $"+{Amount(bonus.Whole)} Thorns",
+        VeteranBonusKind.Leech => $"+{Percent(bonus.Fraction)}% Leech",
+        VeteranBonusKind.Range => $"+{Amount(bonus.Whole)} Range",
+        VeteranBonusKind.ExecuteThreshold => $"+{Percent(bonus.Fraction)}% Execute Threshold",
+        VeteranBonusKind.Haste => $"+{Figure(bonus.Fraction)} Haste",
+        VeteranBonusKind.MaxHp => $"+{Amount(bonus.Whole)} Max HP",
         _ => throw new ArgumentOutOfRangeException(nameof(bonus), bonus.Kind, "Undefined Veteran bonus kind.")
     };
 

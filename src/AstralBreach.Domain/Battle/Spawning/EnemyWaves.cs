@@ -34,7 +34,7 @@ internal sealed class EnemyWaves
         TotalWaves = ReinforcementWaves.Total(_pending);
     }
 
-    /// <summary>The pulse of the last wave, counted when the battle opens; 1 when no wave is to come.</summary>
+    /// <summary>The pulse of the last wave, counted when the battle opens; the opening pulse when no wave is to come.</summary>
     public int TotalWaves { get; }
 
     public IReadOnlyList<EnemySpawnSpec> Pending => _pending;
@@ -45,7 +45,7 @@ internal sealed class EnemyWaves
 
     public int NextWaveCount => NextWavePulse is int next ? _pending.Count(spawn => spawn.SpawnPulse == next) : 0;
 
-    public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, 1, TotalWaves);
+    public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, ReinforcementWaves.OpeningPulse, TotalWaves);
 
     public UnitId? DoctrineBearerId => _doctrine.BearerId;
 

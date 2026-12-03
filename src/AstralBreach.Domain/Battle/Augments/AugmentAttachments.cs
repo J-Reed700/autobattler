@@ -24,7 +24,7 @@ internal sealed class AugmentAttachments(
     /// Attaches <paramref name="augmentDefId"/> to <paramref name="target"/>; false when the target has fallen. An
     /// augment missing from the catalog is a fault.
     /// </summary>
-    public bool Attach(Unit target, AugmentDefId augmentDefId)
+    public bool TryAttach(Unit target, AugmentDefId augmentDefId)
     {
         TriggerDefinition augment = augments.Get(augmentDefId);
         if (!target.IsAlive)
@@ -38,7 +38,7 @@ internal sealed class AugmentAttachments(
 
         if (augment.Attachment.PromotesTarget)
         {
-            promotions.Promote(target.Id);
+            promotions.TryPromote(target.Id);
         }
 
         bus.Publish(new AugmentAttachedEvent(timeline.CurrentTick, target.Id, augmentDefId));

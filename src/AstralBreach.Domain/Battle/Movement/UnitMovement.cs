@@ -9,7 +9,7 @@ namespace AstralBreach.Domain.Battle.Movement;
 internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, BattleTimeline timeline, IDomainEventBus bus)
 {
     /// <summary>A unit's own move onto <paramref name="destination"/>.</summary>
-    public bool Move(UnitId unitId, HexCoord destination)
+    public bool TryMove(UnitId unitId, HexCoord destination)
     {
         HexCoord? origin = roster.PositionOf(unitId);
         if (!origin.HasValue || !roster.Grid.TryMove(unitId, destination))
@@ -21,7 +21,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
         return true;
     }
 
-    public bool Blink(UnitId unitId, HexCoord destination)
+    public bool TryBlink(UnitId unitId, HexCoord destination)
     {
         HexCoord? origin = roster.PositionOf(unitId);
         if (!origin.HasValue || !roster.Grid.TryMove(unitId, destination))
@@ -34,7 +34,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
     }
 
     /// <summary>Two living units on the board trade hexes, and each has shifted.</summary>
-    public bool Swap(UnitId unitA, UnitId unitB)
+    public bool TrySwap(UnitId unitA, UnitId unitB)
     {
         if (unitA == unitB)
         {
@@ -55,10 +55,10 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
     }
 
     /// <summary>A unit dashes up to <paramref name="maxSteps"/> open hexes toward <paramref name="towardHex"/> of its own accord.</summary>
-    public bool DashToward(UnitId unitId, HexCoord towardHex, int maxSteps) => StepToward(unitId, towardHex, maxSteps, wasForced: false);
+    public bool TryDashToward(UnitId unitId, HexCoord towardHex, int maxSteps) => StepToward(unitId, towardHex, maxSteps, wasForced: false);
 
     /// <summary>A unit is pulled up to <paramref name="distance"/> open hexes toward <paramref name="towardHex"/>.</summary>
-    public bool PullToward(UnitId unitId, HexCoord towardHex, int distance) => StepToward(unitId, towardHex, distance, wasForced: true);
+    public bool TryPullToward(UnitId unitId, HexCoord towardHex, int distance) => StepToward(unitId, towardHex, distance, wasForced: true);
 
     /// <summary>Steps a living unit closer one open hex at a time, stopping when it arrives or no open hex is closer.</summary>
     private bool StepToward(UnitId unitId, HexCoord towardHex, int steps, bool wasForced)

@@ -15,7 +15,7 @@ public sealed class HandAffordabilityTests
 {
     private const int RailgunnerCost = 3;
     private const int BulwarkCost = 3;
-    private const double EnergyPerTick = RealtimeBlitzModeController.EnergyPerSecond / BattlePacing.TicksPerSecond;
+    private const double EnergyPerTick = RealtimeBlitzModeController.EnergyPerSecond / BattleTempo.TicksPerSecond;
 
     // Blitz regenerates 13/400 Energy a tick, so 400 ticks add exactly 13 Energy in exact arithmetic but, summed as
     // doubles, can fall a few ulps short of it. Energy never comes that close to a whole number any sooner.

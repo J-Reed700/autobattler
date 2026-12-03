@@ -8,29 +8,27 @@ namespace AstralBreach.Domain.Tests.Battle;
 /// <summary>What opening a Command Phase deals the player.</summary>
 public sealed class CommandPhaseTests
 {
-    /// <summary>A Command Phase asked for a hand of a given size deals that many cards, not the phase's usual draw.</summary>
+    /// <summary>The opening Command Phase, before the first pulse, deals the opening hand.</summary>
     [Fact]
-    public void ACommandPhaseDealsTheHandItIsAskedFor()
+    public void TheOpeningCommandPhaseDealsTheOpeningHand()
     {
         var order = new CardDefinition(new CardDefId("card_net_order"), "Net Order", "", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.None));
         CardInstance[] deck = [.. Enumerable.Range(1, 8).Select(i => new CardInstance(new CardInstanceId(i), order))];
         BattleAggregate battle = new BattleBuilder().WithCards(deck).Build();
-        Assert.NotEqual(2, BattleAggregate.OpeningHandDrawCount);
 
-        battle.BeginCommandPhase(drawCount: 2);
+        battle.BeginCommandPhase();
 
-        Assert.Equal(2, battle.Deck.Hand.Count);
+        Assert.Equal(BattleAggregate.OpeningHandDrawCount, battle.Deck.Hand.Count);
     }
 
-    /// <summary>A Command Phase asked for an energy refill gives that much, not the phase's usual energy.</summary>
+    /// <summary>The opening Command Phase gives the opening energy.</summary>
     [Fact]
-    public void ACommandPhaseGivesTheEnergyItIsAskedFor()
+    public void TheOpeningCommandPhaseGivesTheOpeningEnergy()
     {
         BattleAggregate battle = new BattleBuilder().Build();
-        Assert.NotEqual(2, BattleAggregate.OpeningCommandEnergy);
 
-        battle.BeginCommandPhase(energyRefill: 2);
+        battle.BeginCommandPhase();
 
-        Assert.Equal(2, battle.Energy);
+        Assert.Equal(BattleAggregate.OpeningCommandEnergy, battle.Energy);
     }
 }

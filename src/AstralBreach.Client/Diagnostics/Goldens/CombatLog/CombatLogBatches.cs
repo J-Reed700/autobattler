@@ -58,7 +58,7 @@ internal sealed class CombatLogBatches
         ($"{Burst} commander hits in one batch", Enumerable.Range(1, Burst).Select(Hit).ToList()),
     ];
 
-    private static LandedDamage Landed(int shield, int hp, DamageType type, bool ability) => new(shield + hp, shield, hp, type, ability);
+    private static LandedDamage Landed(int shield, int hp, DamageType type, bool ability) => new(shield + hp, shield, hp, type, ability ? DamageOrigin.Ability : DamageOrigin.Attack, IsCritical: false, BrokeShield: shield > 0 && hp > 0);
 
     // The last two are unknown to the catalog, so the log names them by their ids: one with a bracket the log must
     // escape, one whose lowercase "commander" the log takes for a commander.

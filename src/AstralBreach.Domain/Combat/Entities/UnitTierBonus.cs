@@ -18,7 +18,6 @@ internal readonly record struct UnitTierBonus(
     int ThornsGained,
     double ExecuteThresholdAfter)
 {
-    private const double ExecuteThresholdCap = 0.35;
     private const double TierFourAbilityMultiplier = 1.60;
 
     /// <summary>The multiplier a unit of <paramref name="tier"/> applies to its ability damage and healing.</summary>
@@ -70,15 +69,15 @@ internal readonly record struct UnitTierBonus(
 
     private static UnitTierBonus Veteran(VeteranBonus veteran, UnitTierBonus current) => veteran.Kind switch
     {
-        VeteranBonusKind.Thorns => current with { ThornsGained = (int)veteran.Amount },
-        VeteranBonusKind.Leech => current.Gaining(new StatModifier { Leech = veteran.Amount }),
-        VeteranBonusKind.Range => current.Gaining(new StatModifier { Range = (int)veteran.Amount }),
+        VeteranBonusKind.Thorns => current with { ThornsGained = veteran.Whole },
+        VeteranBonusKind.Leech => current.Gaining(new StatModifier { Leech = veteran.Fraction }),
+        VeteranBonusKind.Range => current.Gaining(new StatModifier { Range = veteran.Whole }),
         VeteranBonusKind.ExecuteThreshold => current with
         {
-            ExecuteThresholdAfter = Math.Min(ExecuteThresholdCap, current.ExecuteThresholdAfter + veteran.Amount)
+            ExecuteThresholdAfter = Math.Min(ItemPassives.MaxExecuteThreshold, current.ExecuteThresholdAfter + veteran.Fraction)
         },
-        VeteranBonusKind.Haste => current.Gaining(new StatModifier { Haste = veteran.Amount }),
-        VeteranBonusKind.MaxHp => current.Gaining(new StatModifier { MaxHp = (int)veteran.Amount }),
+        VeteranBonusKind.Haste => current.Gaining(new StatModifier { Haste = veteran.Fraction }),
+        VeteranBonusKind.MaxHp => current.Gaining(new StatModifier { MaxHp = veteran.Whole }),
         _ => throw new ArgumentOutOfRangeException(nameof(veteran), veteran.Kind, "Undefined Veteran bonus kind.")
     };
 

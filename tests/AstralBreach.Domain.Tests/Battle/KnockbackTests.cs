@@ -6,7 +6,7 @@ using AstralBreach.Domain.Tests.Combat;
 
 namespace AstralBreach.Domain.Tests.Battle;
 
-/// <summary>Which units a knockback moves, and what it reports.</summary>
+/// <summary>Which units a knockback moves, and where they stop.</summary>
 public sealed class KnockbackTests
 {
     private static readonly HexCoord EnemyHex = HexCoord.FromOffset(5, 2);
@@ -22,22 +22,20 @@ public sealed class KnockbackTests
         BattleAggregate battle = new BattleBuilder().WithUnit(fallen).Build();
         UnitId enemyId = battle.Grid.GetOccupant(EnemyHex)!.Value;
 
-        int collisions = battle.KnockbackUnit(null, enemyId, HexCoord.FromOffset(4, 2), distance: 1, collisionDamage: 0);
+        battle.KnockbackUnit(null, enemyId, HexCoord.FromOffset(4, 2), distance: 1, collisionDamage: 0);
 
-        Assert.Equal(0, collisions);
         Assert.Equal(EnemyHex, battle.Grid.GetUnitPosition(enemyId));
     }
 
-    /// <summary>A push stops at the board's edge and counts one collision there, however far it had left to go.</summary>
+    /// <summary>A push stops at the board's edge however far it had left to go.</summary>
     [Fact]
     public void AKnockbackStopsAtTheBoardsEdge()
     {
         BattleAggregate battle = new BattleBuilder().WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2)).Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        int collisions = battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 3, collisionDamage: 0);
+        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 3, collisionDamage: 0);
 
-        Assert.Equal(1, collisions);
         Assert.Equal(HexCoord.FromOffset(6, 2), battle.Grid.GetUnitPosition(enemy.Id));
     }
 
@@ -51,9 +49,8 @@ public sealed class KnockbackTests
         BattleAggregate battle = KineticSquadAgainstAnEnemyAtTheEdge();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
 
-        int collisions = battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 1, collisionDamage: 10);
+        battle.KnockbackUnit(null, enemy.Id, HexCoord.FromOffset(5, 2), distance: 1, collisionDamage: 10);
 
-        Assert.Equal(1, collisions);
         Assert.Equal(UnitDefinitionBuilder.DefaultMaxHp - 15, enemy.CurrentHp);
     }
 
@@ -81,7 +78,7 @@ public sealed class KnockbackTests
         BattleAggregate battle = builder.Build();
         for (int i = 0; i < allies.Length; i++)
         {
-            Assert.NotNull(battle.DeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1)));
+            Assert.NotNull(battle.TryDeployUnitFromCard(allies[i], Faction.Player, HexCoord.FromOffset(0, i), new CardInstanceId(i + 1), 0, null, []));
         }
 
         return battle;
