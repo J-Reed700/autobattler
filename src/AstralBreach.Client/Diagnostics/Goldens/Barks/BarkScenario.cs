@@ -46,7 +46,7 @@ internal sealed class BarkScenario
     // 192 frames.
     private IEnumerable<GoldenCue> CommanderTiming()
     {
-        Ask(_vaelis, BarkTrigger.BattleStart, force: true);
+        AskNow(_vaelis, BarkTrigger.BattleStart);
         foreach (GoldenCue cue in BarkFrames.Each(0, 15, frame => frame switch
         {
             1 => "Vaelis's battle-start bark, a frame in: sliding in",
@@ -79,15 +79,15 @@ internal sealed class BarkScenario
     // 194 frames after Vaelis's forced bark; its cooldown lasts 6 s, 360 frames.
     private IEnumerable<GoldenCue> Cooldown()
     {
-        Ask(_vaelis, BarkTrigger.BigHit, force: false);
+        Ask(_vaelis, BarkTrigger.BigHit);
         yield return GoldenCue.Checkpoint("a big hit 194 frames after Vaelis's bark: it cools down, no bark");
         yield return GoldenCue.Wait(159);
-        Ask(_vaelis, BarkTrigger.BigHit, force: false);
+        Ask(_vaelis, BarkTrigger.BigHit);
         yield return GoldenCue.Checkpoint("a big hit 354 frames after: still cooling down, no bark");
         yield return GoldenCue.Wait(10);
-        Ask(_vaelis, BarkTrigger.BigHit, force: false);
+        Ask(_vaelis, BarkTrigger.BigHit);
         yield return GoldenCue.Checkpoint("a big hit 365 frames after: cooled down, Vaelis barks");
-        Ask(_vaelis, BarkTrigger.Victory, force: true);
+        AskNow(_vaelis, BarkTrigger.Victory);
         yield return GoldenCue.Checkpoint("a forced victory bark a frame later, in the new cooldown: Vaelis barks");
     }
 
@@ -127,7 +127,7 @@ internal sealed class BarkScenario
             {
                 for (int ask = 1; ask <= LinesPerTable; ask++)
                 {
-                    Ask(commander, trigger, force: true);
+                    AskNow(commander, trigger);
                     yield return GoldenCue.Checkpoint($"{commander.Id} {trigger} bark, forced, {ask} of {LinesPerTable}");
                 }
             }
@@ -159,7 +159,7 @@ internal sealed class BarkScenario
         yield return GoldenCue.Checkpoint("synthesized: a taunt with a padded name: trimmed");
         Taunt(new UnitDefId("BOSS_APEX_LEVIATHAN"), "Apex Leviathan", 0.0f);
         yield return GoldenCue.Checkpoint("synthesized: a taunt for a boss id in upper case: its lines found");
-        Ask(new UnitDefId("Commander_Vaelis"), _vaelis.FactionTag, BarkTrigger.Victory);
+        AskNow(new UnitDefId("Commander_Vaelis"), _vaelis.FactionTag, BarkTrigger.Victory);
         yield return GoldenCue.Checkpoint("synthesized: a forced bark for a commander id in mixed case: its lines found");
     }
 
@@ -168,23 +168,23 @@ internal sealed class BarkScenario
     {
         _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.ShowBossEntranceTaunt(_sovereign.Id, "   ", 0.0f));
         yield return GoldenCue.Checkpoint("synthesized: a taunt with a blank name: refused");
-        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.TryTriggerCommanderBark(_vaelis.UnitDefId, " ", BarkTrigger.Victory, force: true));
+        _watch.Refused<ArgumentException>(_stage.Overlay, overlay => overlay.BarkNow(_vaelis.UnitDefId, " ", BarkTrigger.Victory));
         yield return GoldenCue.Checkpoint("synthesized: a forced bark with a blank faction tag: refused");
         _watch.Refused<KeyNotFoundException>(
             _stage.Overlay,
-            overlay => overlay.TryTriggerCommanderBark(new UnitDefId("commander_unknown"), _vaelis.FactionTag, BarkTrigger.BattleStart, force: true));
+            overlay => overlay.BarkNow(new UnitDefId("commander_unknown"), _vaelis.FactionTag, BarkTrigger.BattleStart));
         yield return GoldenCue.Checkpoint("synthesized: a forced bark for a commander the overlay has no lines for: refused");
     }
 
     private IEnumerable<GoldenCue> Reset()
     {
-        Ask(_vaelis, BarkTrigger.BattleStart, force: true);
+        AskNow(_vaelis, BarkTrigger.BattleStart);
         Taunt(_sovereign.Id, _sovereign.Name, 0.0f);
         yield return GoldenCue.Wait(29);
         yield return GoldenCue.Checkpoint("both barks holding");
         _stage.Overlay.ResetForBattle();
         yield return GoldenCue.Checkpoint("reset for the next battle: both slots hidden");
-        Ask(_vaelis, BarkTrigger.BigHit, force: false);
+        Ask(_vaelis, BarkTrigger.BigHit);
         yield return GoldenCue.Checkpoint("a big hit after the reset: no cooldown, Vaelis barks");
         Taunt(_sovereign.Id, _sovereign.Name, 0.45f);
         yield return GoldenCue.Wait(10);
@@ -197,21 +197,25 @@ internal sealed class BarkScenario
     {
         _stage.Replace(fresh => _watch.Call(
             fresh,
-            overlay => overlay.TryTriggerCommanderBark(_vaelis.UnitDefId, _vaelis.FactionTag, BarkTrigger.BattleStart, force: true)));
+            overlay => overlay.BarkNow(_vaelis.UnitDefId, _vaelis.FactionTag, BarkTrigger.BattleStart)));
         yield return GoldenCue.Checkpoint("synthesized: a fresh overlay asked for a bark before it joined the screen: it fills the screen");
         Taunt(_sovereign.Id, _sovereign.Name, 0.0f);
         yield return GoldenCue.Wait(19);
         yield return GoldenCue.Checkpoint("synthesized: its boss taunt holding, on the screen's right");
     }
 
-    private void Ask(CommanderDefinition commander, BarkTrigger trigger, bool force) => _watch.Call(
+    private void Ask(CommanderDefinition commander, BarkTrigger trigger) => _watch.Call(
         _stage.Overlay,
-        overlay => overlay.TryTriggerCommanderBark(commander.UnitDefId, commander.FactionTag, trigger, force));
+        overlay => overlay.TryBark(commander.UnitDefId, commander.FactionTag, trigger));
 
-    // A forced ask for the commander with the id <commanderId>.
-    private void Ask(UnitDefId commanderId, string factionTag, BarkTrigger trigger) => _watch.Call(
+    private void AskNow(CommanderDefinition commander, BarkTrigger trigger) => _watch.Call(
         _stage.Overlay,
-        overlay => overlay.TryTriggerCommanderBark(commanderId, factionTag, trigger, force: true));
+        overlay => overlay.BarkNow(commander.UnitDefId, commander.FactionTag, trigger));
+
+    // A bark now for the commander with the id <commanderId>.
+    private void AskNow(UnitDefId commanderId, string factionTag, BarkTrigger trigger) => _watch.Call(
+        _stage.Overlay,
+        overlay => overlay.BarkNow(commanderId, factionTag, trigger));
 
     private void Taunt(UnitDefId bossId, string name, float delaySeconds) => _watch.Call(
         _stage.Overlay,

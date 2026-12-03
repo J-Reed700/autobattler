@@ -53,7 +53,7 @@ public sealed class BattleCommandErrorTextTests
         CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
         try
         {
-            Assert.Equal(expected, BattleCommandErrorText.ForCardPlay(error, PlayOnHex, Cost, Resources));
+            Assert.Equal(expected, BattleCommandErrorText.ForCardPlay(error, PlayOnHex.CardId, PlayOnHex.TargetHex, Cost, Resources));
         }
         finally
         {
@@ -78,14 +78,14 @@ public sealed class BattleCommandErrorTextTests
     [InlineData(BattleCommandError.HexNotOpenDeployHex)]
     public void ATargetHexRejectionOfAPlayWithoutATargetThrows(BattleCommandError error) =>
         Assert.Throws<ArgumentException>(() =>
-            BattleCommandErrorText.ForCardPlay(error, PlayOnHex with { TargetHex = null }, Cost, Resources));
+            BattleCommandErrorText.ForCardPlay(error, PlayOnHex.CardId, targetHex: null, Cost, Resources));
 
     [Theory]
     [InlineData(BattleCommandError.None)]
     [InlineData(BattleCommandError.CommanderStepNotAllowed)]
     [InlineData(BattleCommandError.ClashPulseNotAllowed)]
     public void ACardPlayCannotBeWordedWithAnotherCommandsReason(BattleCommandError error) =>
-        Assert.Throws<ArgumentOutOfRangeException>(() => BattleCommandErrorText.ForCardPlay(error, PlayOnHex, Cost, Resources));
+        Assert.Throws<ArgumentOutOfRangeException>(() => BattleCommandErrorText.ForCardPlay(error, PlayOnHex.CardId, PlayOnHex.TargetHex, Cost, Resources));
 
     [Fact]
     public void BoardCommandsCannotBeWordedWithAnotherCommandsReason()
@@ -99,7 +99,7 @@ public sealed class BattleCommandErrorTextTests
     {
         foreach (BattleCommandError error in Enum.GetValues<BattleCommandError>().Except(NeverShown))
         {
-            int worded = Worded(() => BattleCommandErrorText.ForCardPlay(error, PlayOnHex, Cost, Resources))
+            int worded = Worded(() => BattleCommandErrorText.ForCardPlay(error, PlayOnHex.CardId, PlayOnHex.TargetHex, Cost, Resources))
                 + Worded(() => BattleCommandErrorText.ForCommanderStep(error))
                 + Worded(() => BattleCommandErrorText.ForReposition(error));
             Assert.True(worded == 1, $"{error} is worded for {worded} commands.");

@@ -22,9 +22,9 @@ internal sealed partial class StarChartLegendBar : PanelContainer
     private readonly ArtLibrary _art;
     private readonly List<(PanelContainer Pill, MapNodeType? Type, bool Hazard)> _pills = [];
     private readonly List<Button> _swatchButtons = [];
-    private Button? _sketchToggle;
-    private Button? _undoButton;
-    private Button? _clearButton;
+    private readonly Button _undoButton;
+    private readonly Button _clearButton;
+    private readonly Button _sketchToggle;
 
     private MapNodeType? _pinnedType;
     private bool _pinnedHazard;
@@ -65,21 +65,16 @@ internal sealed partial class StarChartLegendBar : PanelContainer
 
         AddLegendEntries(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(18f, AstralPalette.HairlineStrong));
-        AddSketchControls(row);
+        _sketchToggle = AddSketchControls(row);
+        _undoButton = AddStrokeButton(row, "↶", fontSize: 11, "Undo last map stroke", () => UndoSketchRequested?.Invoke());
+        _clearButton = AddStrokeButton(row, "✕", fontSize: 10, "Clear map sketches", () => ClearSketchRequested?.Invoke());
         RefreshAllStyles();
     }
 
     public void UpdateStrokeCount(int count)
     {
-        if (_undoButton is not null)
-        {
-            _undoButton.Disabled = count <= 0;
-        }
-
-        if (_clearButton is not null)
-        {
-            _clearButton.Disabled = count <= 0;
-        }
+        _undoButton.Disabled = count <= 0;
+        _clearButton.Disabled = count <= 0;
     }
 
     private void AddLegendEntries(HBoxContainer row)
@@ -143,12 +138,13 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         return inner;
     }
 
-    private void AddSketchControls(HBoxContainer row)
+    // The sketch toggle, then the ink swatches; returns the toggle.
+    private Button AddSketchControls(HBoxContainer row)
     {
-        _sketchToggle = AstralUiKit.CreateGhostButton("✎ SKETCH", minHeight: 24f, fontSize: 9);
-        _sketchToggle.TooltipText = "Toggle Left-Click Sketch Pen (or Right-Click Drag anytime on the map)";
-        _sketchToggle.Pressed += OnToggleSketchMode;
-        row.AddChild(_sketchToggle);
+        Button toggle = AstralUiKit.CreateGhostButton("✎ SKETCH", minHeight: 24f, fontSize: 9);
+        toggle.TooltipText = "Toggle Left-Click Sketch Pen (or Right-Click Drag anytime on the map)";
+        toggle.Pressed += OnToggleSketchMode;
+        row.AddChild(toggle);
 
         for (int i = 0; i < SwatchColors.Length; i++)
         {
@@ -166,19 +162,19 @@ internal sealed partial class StarChartLegendBar : PanelContainer
             row.AddChild(swatch);
         }
 
-        _undoButton = AstralUiKit.CreateGhostButton("↶", minHeight: 24f, fontSize: 11);
-        _undoButton.CustomMinimumSize = new Vector2(24f, 24f);
-        _undoButton.TooltipText = "Undo last map stroke";
-        _undoButton.Disabled = true;
-        _undoButton.Pressed += () => UndoSketchRequested?.Invoke();
-        row.AddChild(_undoButton);
+        return toggle;
+    }
 
-        _clearButton = AstralUiKit.CreateGhostButton("✕", minHeight: 24f, fontSize: 10);
-        _clearButton.CustomMinimumSize = new Vector2(24f, 24f);
-        _clearButton.TooltipText = "Clear map sketches";
-        _clearButton.Disabled = true;
-        _clearButton.Pressed += () => ClearSketchRequested?.Invoke();
-        row.AddChild(_clearButton);
+    // A small button, disabled until there is a stroke for it to act on.
+    private static Button AddStrokeButton(HBoxContainer row, string glyph, int fontSize, string tooltip, Action pressed)
+    {
+        Button button = AstralUiKit.CreateGhostButton(glyph, minHeight: 24f, fontSize: fontSize);
+        button.CustomMinimumSize = new Vector2(24f, 24f);
+        button.TooltipText = tooltip;
+        button.Disabled = true;
+        button.Pressed += pressed;
+        row.AddChild(button);
+        return button;
     }
 
     private void OnPillHover(MapNodeType? type, bool hazard, bool entering)
@@ -228,10 +224,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
     {
         RefreshPillStyles();
 
-        if (_sketchToggle is not null)
-        {
-            AstralUiKit.ApplySegmentedState(_sketchToggle, _sketchMode, AstralPalette.AccentBrass);
-        }
+        AstralUiKit.ApplySegmentedState(_sketchToggle, _sketchMode, AstralPalette.AccentBrass);
 
         for (int i = 0; i < _swatchButtons.Count; i++)
         {

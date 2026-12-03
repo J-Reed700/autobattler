@@ -30,9 +30,10 @@ internal sealed class VoidMarketState
     }
 
     /// <summary>Opens the picker, or shuts it if open, unless the purge is used.</summary>
+    /// <exception cref="InvalidOperationException">The market hasn't been refreshed yet.</exception>
     public void TogglePicker()
     {
-        if (_model?.Purge.Used != true)
+        if (!Shown.Purge.Used)
         {
             PickerOpen = !PickerOpen;
         }

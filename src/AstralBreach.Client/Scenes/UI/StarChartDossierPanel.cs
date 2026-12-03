@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -84,7 +85,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
 
     private void RebuildBadges(StarChartNodeView node, Color typeColor)
     {
-        ClearChildren(_badgeSlot);
+        NodeChildren.Clear(_badgeSlot);
 
         string typeName = StarChartTheme.FormatNodeType(node.NodeType);
         PanelContainer badge = AstralUiKit.CreateBadge($"FLOOR {node.Floor + 1:00} • {typeName}", typeColor, 10);
@@ -103,7 +104,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
 
     private void RebuildSquadPortraits(StarChartNodeView node)
     {
-        ClearChildren(_squadStrip);
+        NodeChildren.Clear(_squadStrip);
         if (node.SquadUnitDefIds.Count == 0)
         {
             _squadStrip.Visible = false;
@@ -134,7 +135,7 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
             _squadStrip.AddChild(frame);
         }
 
-        _squadStrip.Visible = _squadStrip.GetChildCount() > 0;
+        _squadStrip.Visible = true;
     }
 
     private static VBoxContainer BuildTextColumn(
@@ -170,14 +171,5 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
         detailText = new GlossaryRichText { MouseFilter = MouseFilterEnum.Ignore };
         col.AddChild(detailText);
         return col;
-    }
-
-    private static void ClearChildren(Node container)
-    {
-        foreach (Node child in container.GetChildren())
-        {
-            container.RemoveChild(child);
-            child.QueueFree();
-        }
     }
 }

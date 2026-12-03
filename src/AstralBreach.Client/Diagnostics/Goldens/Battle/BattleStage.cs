@@ -32,26 +32,12 @@ internal sealed class BattleStage
         Catalog = catalog;
         Run = run;
         _meta = MetaProgression.Unsaved(catalog);
-        // The headless window is square, which would squeeze the board's camera and push the spoils past the top: the
-        // window takes the size the game is laid out for.
-        scene.GetWindow().Size = new Vector2I(
-            ProjectSettings.GetSetting("display/window/size/viewport_width").AsInt32(),
-            ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
-
         var events = new GoldenEvents(recording);
         scene.RecordGlossaryRequestsWith(events.Of<string>("GlossaryRequested"));
 
-        // Main.tscn's root, which GameApp runs on: anchored to the whole window before it joins the tree.
-        var app = new Control
-        {
-            Name = "Main",
-            GrowHorizontal = Control.GrowDirection.Both,
-            GrowVertical = Control.GrowDirection.Both,
-        };
-        app.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        scene.AddChild(app);
-        app.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        app.Theme = AstralUiKit.BuildGlobalTheme();
+        // The headless window is square, which would squeeze the board's camera and push the spoils past the top: the
+        // root opens the window at the size the game is laid out for.
+        Control app = MainRoot.Build(scene);
         _sfx = new SfxManager(() => StandInDisplay, _ => new RecordedSfx(recording)) { Name = "SfxManager" };
         app.AddChild(_sfx);
         Screen = new BattleScreen(art) { Name = "BattleScreen", NewBoard = overlay.NewBoard };

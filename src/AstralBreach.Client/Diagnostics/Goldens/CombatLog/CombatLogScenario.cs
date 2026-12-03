@@ -31,7 +31,6 @@ internal sealed class CombatLogScenario
         Built,
         () => _clicks.Filter("CMD", "before any battle"),
         () => _clicks.Filter("ALL", "before any battle"),
-        BeforeAnyBattle,
         _vaelis.Opened,
         Synthesized,
         () => _clicks.Filter("CMD", "over the synthesized events"),
@@ -59,18 +58,6 @@ internal sealed class CombatLogScenario
     private static IEnumerable<GoldenCue> Built()
     {
         yield return GoldenCue.Checkpoint("built in the dock, before any battle");
-    }
-
-    // Before any battle opens the log it has no catalog. An empty batch still teaches it the units on the field, so
-    // the next batch, whose snapshot shows none, names them all the same.
-    private IEnumerable<GoldenCue> BeforeAnyBattle()
-    {
-        BattleSnapshot snapshot = _vaelis.Snapshot;
-        _stage.Log.RecordEvents(snapshot, []);
-        yield return GoldenCue.Checkpoint("an empty batch, before any battle");
-        BattleSnapshot fieldless = snapshot with { Battlefield = snapshot.Battlefield with { Units = [] } };
-        _stage.Log.RecordEvents(fieldless, new CombatLogBatches(Commander(snapshot)).BeforeACatalog(FirstEnemy(snapshot)));
-        yield return GoldenCue.Checkpoint("events before any battle, with no catalog and a snapshot showing no units");
     }
 
     private IEnumerable<GoldenCue> Synthesized()

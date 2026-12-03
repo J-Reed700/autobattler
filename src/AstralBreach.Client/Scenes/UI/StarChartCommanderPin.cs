@@ -61,7 +61,7 @@ internal sealed partial class StarChartCommanderPin : Control
     {
         _portraitRect.Texture = _art.GetUnitPortrait(commanderUnitDefId);
         _anchorCenter = anchorCenter;
-        Visible = _portraitRect.Texture is not null;
+        Visible = true;
         ApplyBobPosition();
     }
 

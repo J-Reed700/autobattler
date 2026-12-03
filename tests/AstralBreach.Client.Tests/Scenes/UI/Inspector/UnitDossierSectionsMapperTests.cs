@@ -31,12 +31,11 @@ public sealed class UnitDossierSectionsMapperTests
     public void AUnitWithoutStatusesHasNoStatusSection() => Assert.Null(Map(DossierUnits.Ally, DossierDefinitions.Plain).Statuses);
 
     [Fact]
-    public void StatusesWithStacksLeftAreBadgedInTheStatusesOrder()
+    public void EachStatusIsBadgedInTheStatusesOrder()
     {
         UnitSnapshot unit = DossierUnits.Ally.Under(new Dictionary<StatusType, int>
         {
             [StatusType.Overload] = 2,
-            [StatusType.Stasis] = 0,
             [StatusType.PlasmaBurn] = 3
         });
 

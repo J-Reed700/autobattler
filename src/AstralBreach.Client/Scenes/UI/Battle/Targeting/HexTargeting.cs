@@ -53,7 +53,7 @@ internal sealed class HexTargeting
                 _units.Reposition(pickedUp.Id, hex);
                 break;
             case { Kind: HexClickKind.StepCommander }:
-                _commander.StepTo(session, hex);
+                _commander.StepTo(hex);
                 break;
             case { Kind: HexClickKind.PlayCard }:
                 _cards.PlayOn(hex);

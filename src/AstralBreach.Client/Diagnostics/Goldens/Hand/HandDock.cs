@@ -1,5 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
+using AstralBreach.Client.Scenes.UI.Battle;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Hand;
@@ -10,9 +11,10 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Hand;
 /// </summary>
 internal static class HandDock
 {
-    // Where BattleScreen's layout puts the command dock in the game's 1440 x 900 window: the bottom 244 px.
-    public static readonly Vector2 DockPosition = new(0.0f, 656.0f);
-    public static readonly Vector2 DockSize = new(1440.0f, 244.0f);
+    // Where BattleScreen's layout puts the command dock in the game's window.
+    public static Vector2 DockPosition => BattleLayout.CommandDock(MainRoot.WindowSize).Position;
+
+    public static Vector2 DockSize => BattleLayout.CommandDock(MainRoot.WindowSize).Size;
 
     // The widths BattleScreen's energy-core margin and pulse-control margin take beside the hand.
     private const float EnergyCoreWidth = 274.0f;
@@ -21,7 +23,7 @@ internal static class HandDock
     public static PanelContainer Around(CardHandView hand)
     {
         ArgumentNullException.ThrowIfNull(hand);
-        var dock = new PanelContainer { Name = "CommandDock", CustomMinimumSize = new Vector2(0.0f, 244.0f) };
+        var dock = new PanelContainer { Name = "CommandDock", CustomMinimumSize = new Vector2(0.0f, BattleLayout.CommandDockHeight) };
         dock.AddThemeStyleboxOverride("panel", new StyleBoxFlat
         {
             BgColor = new Color(AstralPalette.SurfaceBase.R, AstralPalette.SurfaceBase.G, AstralPalette.SurfaceBase.B, 0.90f),

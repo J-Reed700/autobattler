@@ -4799,20 +4799,20 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[1]~/[1]~/[0]~/[0]~/[1]~ ColorRe
   mouse_filter = 2
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[2]~ Control hidden
-  position = (184.0000, 74.0000)
-  size = (948.0000, 58.0000)
+  position = (172.0000, 74.0000)
+  size = (960.0000, 58.0000)
   minimum_size = (0.0000, 0.0000)
   z_index = 45
   layout_mode = 0
   anchor_right = 1.0000
-  offset_left = 184.0000
+  offset_left = 172.0000
   offset_top = 74.0000
   offset_right = -308.0000
   offset_bottom = 132.0000
   mouse_filter = 2
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[2]~/[0]~ CenterContainer visible
   position = (0.0000, 0.0000)
-  size = (948.0000, 58.0000)
+  size = (960.0000, 58.0000)
   minimum_size = (240.0000, 40.0000)
   layout_mode = 0
   anchor_right = 1.0000
@@ -5045,14 +5045,14 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.3502, 248.1349) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.3502, 261.1349) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.3502, 261.1349) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #c193914c8c90c9c5 over 461 blocks
--- checkpoint 3 at frame 12: #11ca3887eeae4c5f over 461 blocks
--- checkpoint 4 at frame 17: #5a06e2871d84bb84 over 461 blocks
--- checkpoint 5 at frame 22: #0f33141950c1c734 over 461 blocks
--- checkpoint 6 at frame 27: #1ed9319e04ddd2b6 over 461 blocks
--- checkpoint 7 at frame 32: #b6c4623633c84e53 over 461 blocks
--- checkpoint 8 at frame 37: #f23639a59e14096e over 461 blocks
--- checkpoint 9 at frame 40: #21d1441549717208 over 461 blocks
+-- checkpoint 2 at frame 7: #a70973685101b619 over 461 blocks
+-- checkpoint 3 at frame 12: #58ad5ba16afac352 over 461 blocks
+-- checkpoint 4 at frame 17: #450530e30ad50fad over 461 blocks
+-- checkpoint 5 at frame 22: #e60c9353eb113b6e over 461 blocks
+-- checkpoint 6 at frame 27: #c29941e913b2d183 over 461 blocks
+-- checkpoint 7 at frame 32: #be40d14114681c2c over 461 blocks
+-- checkpoint 8 at frame 37: #90777e66fa175a49 over 461 blocks
+-- checkpoint 9 at frame 40: #9c347ada1d1ddec5 over 461 blocks
 == checkpoint 10 at frame 41: the battle bound tactical, frame 40
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -5329,7 +5329,7 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.2574, 248.3386) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.2574, 261.3386) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.2574, 261.3386) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 11 at frame 42: #ba6c59ccf9a8d05c over 461 blocks
+-- checkpoint 11 at frame 42: #e746341a8a3c831c over 461 blocks
 event sfx UiClick
 == checkpoint 12 at frame 43: the mode button: blitz
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -5722,12 +5722,12 @@ overlay draw calls of the battle board: 38
   rect rect((530.2627, 261.3464) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 14 at frame 49: #fe116d8d90ad1cc0 over 477 blocks
--- checkpoint 15 at frame 54: #aed3ed2d885dac23 over 477 blocks
--- checkpoint 16 at frame 59: #fb8821777ed03adf over 471 blocks
--- checkpoint 17 at frame 64: #0d19cd93c7c3924e over 469 blocks
--- checkpoint 18 at frame 69: #d022af4546ee522a over 465 blocks
--- checkpoint 19 at frame 72: #684c92d5755c90c9 over 463 blocks
+-- checkpoint 14 at frame 49: #87c4a4c26b9b3e2f over 477 blocks
+-- checkpoint 15 at frame 54: #b08da8ce09cada6b over 477 blocks
+-- checkpoint 16 at frame 59: #79d4ebaa68778c9c over 471 blocks
+-- checkpoint 17 at frame 64: #1ef5cec75e32ad4c over 469 blocks
+-- checkpoint 18 at frame 69: #ccfe00ce9bce3a1d over 465 blocks
+-- checkpoint 19 at frame 72: #76c819fb0dcb3d80 over 463 blocks
 == checkpoint 20 at frame 73: the battle restarted in blitz, frame 30
 resource StandardMaterial3D#306dc451a04ea81c
   transparency = 1
@@ -6868,12 +6868,12 @@ overlay draw calls of the battle board: 42
   string fallback-font (453.1113, 146.9734) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
   string fallback-font (139.6246, 177.0687) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
   string fallback-font (138.6246, 176.0687) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
--- checkpoint 23 at frame 80: #cb6cc1e8d355e097 over 484 blocks
--- checkpoint 24 at frame 85: #94167da8c41b55b1 over 484 blocks
--- checkpoint 25 at frame 90: #44f4176b631376b4 over 484 blocks
--- checkpoint 26 at frame 95: #ed974acd219f5114 over 484 blocks
--- checkpoint 27 at frame 100: #fb72833d21ae77fa over 484 blocks
--- checkpoint 28 at frame 103: #1677908f56d35c6d over 484 blocks
+-- checkpoint 23 at frame 80: #c96ba88eeabe6929 over 484 blocks
+-- checkpoint 24 at frame 85: #ed1280e5ded732e1 over 484 blocks
+-- checkpoint 25 at frame 90: #a15e50c8efc24293 over 484 blocks
+-- checkpoint 26 at frame 95: #f978e4f21812abb0 over 484 blocks
+-- checkpoint 27 at frame 100: #8e82e864c3582dda over 484 blocks
+-- checkpoint 28 at frame 103: #12b61a6bb721a44d over 484 blocks
 == checkpoint 29 at frame 104: the clock in bullet time, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0045) y:(-0.0034, 0.6481, -0.7615) z:(0.0029, 0.7615, 0.6481) o:(0.0381, 9.6290, 8.8000)]
@@ -7062,7 +7062,7 @@ overlay draw calls of the battle board: 38
   rect rect((423.3902, 261.1271) (3.1667, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 30 at frame 105: #cdc71e39ac41beb6 over 484 blocks
+-- checkpoint 30 at frame 105: #8d4d185e075ce078 over 484 blocks
 == checkpoint 31 at frame 106: the drone selected while the battle runs
 resource ShaderMaterial#7e8296725ad73ea9
   shader = Shader#1405bf9314c9eed3
@@ -7290,7 +7290,7 @@ overlay draw calls of the battle board: 41
   polyline [(502.0000, 565.6400), (481.0833, 536.8807), (460.1667, 508.5728), (439.2500, 480.7163), (418.3333, 453.3111), (397.4167, 426.3574), (376.5000, 399.8550), (355.5834, 373.8041), (334.6666, 348.2044), (313.7500, 323.0562), (292.8334, 298.3595), (271.9167, 274.1140), (251.0000, 250.3200), (230.0833, 226.9774), (209.1667, 204.0861), (188.2500, 181.6463), (167.3333, 159.6578), (146.4167, 138.1207), (125.5000, 117.0350), (104.5833, 96.4007), (83.6667, 76.2178), (62.7500, 56.4863), (41.8333, 37.2061), (20.9167, 18.3774), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 32 at frame 107: #f1b7f0c17c9d1732 over 474 blocks
+-- checkpoint 32 at frame 107: #a4f0d8cfcef8cd62 over 474 blocks
 == checkpoint 33 at frame 108: the drone deployed in real time
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -8346,14 +8346,14 @@ overlay draw calls of the battle board: 43
   string fallback-font (169.2717, 77.0835) "48" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 35 at frame 114: #4797c35141a19823 over 482 blocks
--- checkpoint 36 at frame 119: #c3461d1dbcaeac4c over 481 blocks
+-- checkpoint 35 at frame 114: #8b4e36e012fb5531 over 482 blocks
+-- checkpoint 36 at frame 119: #1494adb65dc554d1 over 481 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 37 at frame 124: #3068cedd4a79bd98 over 485 blocks
--- checkpoint 38 at frame 129: #1edc9249338548bb over 484 blocks
--- checkpoint 39 at frame 134: #4831e74430b662e2 over 482 blocks
--- checkpoint 40 at frame 137: #0e44f513181c8b3d over 478 blocks
+-- checkpoint 37 at frame 124: #d6285f0953a8e98e over 485 blocks
+-- checkpoint 38 at frame 129: #922ade12fe14d08a over 484 blocks
+-- checkpoint 39 at frame 134: #ecccea7e1ec36f64 over 482 blocks
+-- checkpoint 40 at frame 137: #6d25f927789c43f5 over 478 blocks
 == checkpoint 41 at frame 138: the clock back to speed, frame 30
 resource StandardMaterial3D#feff96c179466367
   transparency = 1
@@ -8638,7 +8638,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (178.5613, 158.5091) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
   string fallback-font (177.5613, 157.5091) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
 event unhandled input: "Space"
--- checkpoint 42 at frame 139: #ab7609442b32eb45 over 478 blocks
+-- checkpoint 42 at frame 139: #446ab19292546b77 over 478 blocks
 event unhandled input: "Space"
 == checkpoint 43 at frame 140: Space in blitz: no pulse to start
 resource StandardMaterial3D#733e4bb41f7cc118
@@ -8797,7 +8797,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (148.8331, -20.1323) "-9" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
   string fallback-font (178.0161, 156.5871) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
   string fallback-font (177.0161, 155.5871) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
--- checkpoint 44 at frame 141: #384c1e9b4ef770d5 over 478 blocks
+-- checkpoint 44 at frame 141: #7c16caa0227e5e4a over 478 blocks
 event sfx UiClick
 == checkpoint 45 at frame 142: the mode button: tactical
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -9906,12 +9906,12 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.4277, 248.5330) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.4277, 261.5330) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.4277, 261.5330) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 47 at frame 148: #4f4556c319192dc5 over 484 blocks
--- checkpoint 48 at frame 153: #8aae51067406eaa9 over 484 blocks
--- checkpoint 49 at frame 158: #ff5dcc41f8d2df45 over 484 blocks
--- checkpoint 50 at frame 163: #c2e6f72108405e76 over 484 blocks
--- checkpoint 51 at frame 168: #e934992511e6f527 over 484 blocks
--- checkpoint 52 at frame 171: #418e7a6f3cae28e0 over 484 blocks
+-- checkpoint 47 at frame 148: #aef5603917cfb548 over 484 blocks
+-- checkpoint 48 at frame 153: #538f404b3b829ebe over 484 blocks
+-- checkpoint 49 at frame 158: #d9f6fcbbdaa1cce3 over 484 blocks
+-- checkpoint 50 at frame 163: #95b9572fb63a8810 over 484 blocks
+-- checkpoint 51 at frame 168: #fee69c85f4627848 over 484 blocks
+-- checkpoint 52 at frame 171: #5dcfa6c5b5a5f66a over 484 blocks
 == checkpoint 53 at frame 172: the battle restarted tactical, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0526, 9.6192, 8.8000)]
@@ -10189,7 +10189,7 @@ overlay draw calls of the battle board: 126
   string fallback-font (530.4668, 248.5529) "72" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((530.4668, 261.5529) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((530.4668, 261.5529) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 54 at frame 173: #579574a80104b153 over 484 blocks
+-- checkpoint 54 at frame 173: #5f93dbd49394685f over 484 blocks
 event sfx UiClick
 == checkpoint 55 at frame 174: the mode button: blitz again
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -10492,36 +10492,36 @@ overlay draw calls of the battle board: 38
   rect rect((530.4693, 261.5536) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 56 at frame 184: #97d115466aee58d9 over 500 blocks
--- checkpoint 57 at frame 194: #a79160378ad45007 over 492 blocks
--- checkpoint 58 at frame 204: #ba532d7040490b9f over 486 blocks
--- checkpoint 59 at frame 214: #bcd7119f5e77bd15 over 484 blocks
--- checkpoint 60 at frame 224: #ef4eff6c0b9dbdd5 over 484 blocks
+-- checkpoint 56 at frame 184: #39a9c4cf758cc509 over 500 blocks
+-- checkpoint 57 at frame 194: #fa9a79741dfa5244 over 492 blocks
+-- checkpoint 58 at frame 204: #f38a9e7c929859d1 over 486 blocks
+-- checkpoint 59 at frame 214: #bd97d69a90741957 over 484 blocks
+-- checkpoint 60 at frame 224: #83e4d33069d938d2 over 484 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 61 at frame 234: #97b3cffca88b072a over 505 blocks
--- checkpoint 62 at frame 244: #fa3ae9abb7ab9c15 over 496 blocks
+-- checkpoint 61 at frame 234: #7eecac172ffa0ae0 over 505 blocks
+-- checkpoint 62 at frame 244: #dba67b91cb897285 over 496 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 63 at frame 254: #343306e6e793cafe over 503 blocks
--- checkpoint 64 at frame 264: #afdcf65b9208c584 over 493 blocks
--- checkpoint 65 at frame 274: #a804d7691e823be0 over 490 blocks
--- checkpoint 66 at frame 284: #ae8e278472d83ad7 over 484 blocks
--- checkpoint 67 at frame 294: #d45ba09a394bf331 over 484 blocks
--- checkpoint 68 at frame 304: #6b1690a522e4ae35 over 484 blocks
+-- checkpoint 63 at frame 254: #e667d5717e1f2edc over 503 blocks
+-- checkpoint 64 at frame 264: #f87acf6c351adcb3 over 493 blocks
+-- checkpoint 65 at frame 274: #2a52a57f257325f9 over 490 blocks
+-- checkpoint 66 at frame 284: #4ac0dd1738451008 over 484 blocks
+-- checkpoint 67 at frame 294: #4ace3fbf9c4032d6 over 484 blocks
+-- checkpoint 68 at frame 304: #55aa61f483da8f83 over 484 blocks
 event sfx CriticalHit
--- checkpoint 69 at frame 314: #6aa5436dbe736a3b over 498 blocks
--- checkpoint 70 at frame 324: #d267ff524bc6a1ef over 494 blocks
+-- checkpoint 69 at frame 314: #a3327f8b8e610193 over 498 blocks
+-- checkpoint 70 at frame 324: #8868d9c7d7759ed8 over 494 blocks
 event sfx CriticalHit
--- checkpoint 71 at frame 334: #3d7116ff19d36f89 over 515 blocks
+-- checkpoint 71 at frame 334: #88c24dc7e1a42c1f over 515 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Defeat
 event RunEndedRequested()
--- checkpoint 72 at frame 344: #2d15ba18d1771c49 over 508 blocks
+-- checkpoint 72 at frame 344: #998c2d67e3552717 over 508 blocks
 == checkpoint 73 at frame 345: the battle lost in real time
 resource ShaderMaterial#4e1f3d70e5c25b85
   shader = Shader#b644ded61e4d05e3

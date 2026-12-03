@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -13,10 +14,9 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 /// </summary>
 public sealed partial class BoardGoldenScene : Node
 {
-    // Where BattleScreen's layout puts the board in the game's 1440 x 900 window: right of the 184 px synergy panel
-    // and below the 2 px accent and 56 px top bar, leaving room for the 308 px right dock and the 232 px command dock.
-    private static readonly Vector2 BoardPosition = new(184.0f, 58.0f);
-    private static readonly Vector2 BoardSize = new(948.0f, 610.0f);
+    // Where BattleScreen's layout puts the board in the game's window, between its synergy drawer and right dock and
+    // between its top bar and command dock.
+    private static Rect2 BoardPlace => BattleLayout.Board(MainRoot.WindowSize);
 
     private GoldenSceneHost _host = null!;
 
@@ -52,8 +52,8 @@ public sealed partial class BoardGoldenScene : Node
         board.UnitPickupChanged += events.Of<UnitId?>(nameof(HexBoard3DView.UnitPickupChanged));
         board.UnitRepositionRequested += events.Of<UnitId, HexCoord>(nameof(HexBoard3DView.UnitRepositionRequested));
         AddChild(board);
-        board.Position = BoardPosition;
-        board.Size = BoardSize;
+        board.Position = BoardPlace.Position;
+        board.Size = BoardPlace.Size;
         return board;
     }
 }

@@ -64,38 +64,38 @@ public sealed partial class CommanderBarkOverlay : Control
 
     /// <summary>
     /// Has the commander <paramref name="commanderUnitDefId"/> bark its next line for <paramref name="trigger"/> in the
-    /// accent of its faction <paramref name="factionTag"/>, unless it barked within its cooldown and the bark is not
-    /// forced.
+    /// accent of its faction <paramref name="factionTag"/>, unless it barked within its cooldown.
     /// </summary>
     /// <exception cref="ArgumentException">The faction tag is blank.</exception>
     /// <exception cref="KeyNotFoundException">The commander has no voice, or no lines for the trigger.</exception>
-    public void TryTriggerCommanderBark(
-        UnitDefId commanderUnitDefId,
-        string factionTag,
-        BarkTrigger trigger,
-        bool force = false)
+    public void TryBark(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(factionTag);
         EnsureBuilt();
-
-        if (!force && _commanderCooldownRemaining > 0.0f)
+        if (_commanderCooldownRemaining > 0.0f)
         {
             return;
         }
 
-        CommanderVoice voice = CommanderVoices.Of(commanderUnitDefId);
-        ImmutableArray<string> lines = voice.LinesFor(trigger);
-        string turns = BarkLineTurns.CommanderKey(commanderUnitDefId, trigger);
-        _lineTurns.Draw(turns, lines, _rng);
-        _commanderSlot.Show(
-            BarkCues.ForCommander(commanderUnitDefId, voice.Speaker, factionTag, _lineTurns.Drawn(turns, lines)),
-            delaySeconds: 0.0f);
-        _commanderCooldownRemaining = CommanderCooldownSeconds;
+        Bark(commanderUnitDefId, factionTag, trigger);
+    }
+
+    /// <summary>
+    /// Has the commander <paramref name="commanderUnitDefId"/> bark its next line for <paramref name="trigger"/> now,
+    /// whatever its cooldown: the moments the player is waiting on, a battle's start and its victory.
+    /// </summary>
+    /// <exception cref="ArgumentException">The faction tag is blank.</exception>
+    /// <exception cref="KeyNotFoundException">The commander has no voice, or no lines for the trigger.</exception>
+    public void BarkNow(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(factionTag);
+        EnsureBuilt();
+        Bark(commanderUnitDefId, factionTag, trigger);
     }
 
     /// <summary>Has the boss <paramref name="bossUnitDefId"/>, named <paramref name="bossDisplayName"/>, taunt its next line after <paramref name="delaySeconds"/>.</summary>
     /// <exception cref="ArgumentException">The boss's name is blank.</exception>
-    public void ShowBossEntranceTaunt(UnitDefId bossUnitDefId, string bossDisplayName, float delaySeconds = 0.45f)
+    public void ShowBossEntranceTaunt(UnitDefId bossUnitDefId, string bossDisplayName, float delaySeconds)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(bossDisplayName);
         EnsureBuilt();
@@ -117,6 +117,18 @@ public sealed partial class CommanderBarkOverlay : Control
 
         _commanderSlot.Advance(dt);
         _bossSlot.Advance(dt);
+    }
+
+    private void Bark(UnitDefId commanderUnitDefId, string factionTag, BarkTrigger trigger)
+    {
+        CommanderVoice voice = CommanderVoices.Of(commanderUnitDefId);
+        ImmutableArray<string> lines = voice.LinesFor(trigger);
+        string turns = BarkLineTurns.CommanderKey(commanderUnitDefId, trigger);
+        _lineTurns.Draw(turns, lines, _rng);
+        _commanderSlot.Show(
+            BarkCues.ForCommander(commanderUnitDefId, voice.Speaker, factionTag, _lineTurns.Drawn(turns, lines)),
+            delaySeconds: 0.0f);
+        _commanderCooldownRemaining = CommanderCooldownSeconds;
     }
 
     private void EnsureBuilt()

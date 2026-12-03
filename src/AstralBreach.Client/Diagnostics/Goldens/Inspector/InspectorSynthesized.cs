@@ -38,8 +38,10 @@ internal sealed class InspectorSynthesized
         var statuses = new Dictionary<StatusType, int>(trooper.Unit.Condition.Statuses)
         {
             [StatusType.Overload] = 2,
-            [StatusType.Blight] = 0,
         };
+
+        // A spent status leaves the unit's statuses, as the Domain's StatusContainer removes it.
+        statuses.Remove(StatusType.Blight);
         UnitSnapshot overloaded = trooper.Unit with { Condition = trooper.Unit.Condition with { Statuses = new ReadOnlyDictionary<StatusType, int>(statuses) } };
         yield return Synthesized(trooper, "the trooper with Overload added and its Blight spent", overloaded, trooper.Definition, "OVL 2");
         yield return Synthesized(trooper, "the trooper with no traits", WithTraits(trooper.Unit, null), trooper.Definition);

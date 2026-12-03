@@ -1,6 +1,10 @@
+using AstralBreach.Application.Commands;
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.CombatLog;
 using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Client.Tests.Scenes.UI.Battle;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -131,14 +135,17 @@ public sealed class CombatLogBookTests
         _book.Record(LogUnits.Battle(), [Crit(tick: 20), new CommanderDamagedEvent(400, LogUnits.Commander.Id, HpDamage: 41, RemainingHp: 0)]);
 
         _book.Reset(TestContent.LoadCatalog(), TestBattle.With());
-        _book.Record(TestBattle.With(), [new StatusAppliedEvent(30, null, LogUnits.Hound.Id, StatusType.Stasis, StacksAdded: 1, TriggeredFreeze: true)]);
 
         Assert.Null(_book.KillingBlowSummary);
         Assert.Empty(_book.RecentCommanderEvents);
-        CombatLogDisplay display = _book.Display(commanderOnly: false);
-        Assert.Equal("2", display.Count);
-        Assert.Contains("Unit#3", display.Text, StringComparison.Ordinal);
+        Assert.Equal("1", _book.Display(commanderOnly: false).Count);
+        Assert.Throws<KeyNotFoundException>(
+            () => _book.Record(TestBattle.With(), [new StatusAppliedEvent(30, null, LogUnits.Hound.Id, StatusType.Stasis, StacksAdded: 1, TriggeredFreeze: true)]));
     }
+
+    [Fact]
+    public void ABookNotYetResetForABattleRefusesEvents() =>
+        Assert.Throws<InvalidOperationException>(() => _book.Record(LogUnits.Battle(), [Crit(tick: 20)]));
 
     [Fact]
     public void EventsThatWriteNoLineLeaveTheLinesTakenAsTheyWere()
@@ -148,6 +155,29 @@ public sealed class CombatLogBookTests
         _book.Record(LogUnits.Battle(), [new HealAppliedEvent(20, null, LogUnits.Hound.Id, 3), new AttackExecutedEvent(20, LogUnits.Hound.Id, LogUnits.Railgunner.Id, 4, IsCritical: false)]);
 
         Assert.Equal(1, _book.LinesLogged);
+    }
+
+    // Every unit enters a battle through a deployment event or stands on a snapshot, so a whole fought battle's events
+    // name only units the log has seen.
+    [Fact]
+    public void EveryEventOfAFoughtBattleNamesAUnitTheLogHasSeen()
+    {
+        IContentCatalog catalog = TestContent.LoadCatalog();
+        BattleSession battle = TestRuns.InBattle(catalog).ActiveBattle ?? throw new InvalidOperationException("The run has no battle.");
+        _ = battle.DrainVisualEvents();
+        _book.Reset(catalog, battle.GetSnapshot());
+
+        for (int step = 0; battle.GetSnapshot().Flow.Outcome == BattleOutcome.InProgress && step < 400; step++)
+        {
+            CommandResult result = battle.GetSnapshot().Flow.Phase == BattlePhase.ClashPulse
+                ? battle.Execute(new AdvanceTicksCommand(20))
+                : battle.Execute(new StartClashPulseCommand());
+            Assert.True(result.Succeeded, result.Error.ToString());
+            _book.Record(battle.GetSnapshot(), battle.DrainVisualEvents());
+        }
+
+        Assert.NotEqual(BattleOutcome.InProgress, battle.GetSnapshot().Flow.Outcome);
+        Assert.True(_book.LinesLogged > 1);
     }
 
     private static IDomainEvent Crit(int tick) => new AttackExecutedEvent(tick, LogUnits.Railgunner.Id, LogUnits.Hound.Id, 14, IsCritical: true);

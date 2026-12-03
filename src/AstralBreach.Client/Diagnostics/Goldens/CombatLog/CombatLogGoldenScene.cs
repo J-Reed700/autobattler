@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Client.Diagnostics.Goldens.Widgets;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Client.Scenes.UI;
+using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Startup;
 using Godot;
 
@@ -32,7 +33,10 @@ public sealed partial class CombatLogGoldenScene : Node, IGlossaryRequestHandler
         IContentCatalog catalog = GameContent.Load();
         _glossary = new GlossaryOpens(recording);
 
-        // Built the way BattleScreen builds it.
+        Control app = MainRoot.Build(this);
+
+        // Built as BattleScreen builds its log, with a name and a minimum size of its own so it holds its place in the dock
+        // beside the inspector's stand-in.
         var log = new CombatLogPanel
         {
             Name = "Log",
@@ -41,9 +45,10 @@ public sealed partial class CombatLogGoldenScene : Node, IGlossaryRequestHandler
             SizeFlagsStretchRatio = 1.0f,
         };
         VBoxContainer dock = CombatLogDock.Around(log);
-        AddChild(dock);
-        dock.Position = CombatLogDock.DockPosition;
-        dock.Size = CombatLogDock.DockSize;
+        app.AddChild(dock);
+        Rect2 place = BattleLayout.RightDock(MainRoot.WindowSize);
+        dock.Position = place.Position;
+        dock.Size = place.Size;
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
         sentinel.RecordInto(recording);
         AddChild(sentinel);

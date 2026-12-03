@@ -53,8 +53,9 @@ internal sealed class LiveRunEnd
         RunEndActions.Add(rootCol, signals.PlayAgain, signals.ReturnToTitle);
     }
 
-    /// <summary>Shows the backdrop the state names.</summary>
-    public void ShowBackdrop() => _backdrop.Show(_state.BackdropKey);
+    /// <summary>Shows the backdrop the state's summary names.</summary>
+    /// <exception cref="InvalidOperationException">The state hasn't been given a summary yet.</exception>
+    public void ShowBackdrop() => _backdrop.Show(_state.Shown.BackdropKey);
 
     /// <summary>Shows the summary the state holds.</summary>
     public void Show()

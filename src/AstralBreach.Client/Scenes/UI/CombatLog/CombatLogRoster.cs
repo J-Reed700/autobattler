@@ -1,6 +1,5 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.CombatLog;
@@ -11,16 +10,15 @@ namespace AstralBreach.Client.Scenes.UI.CombatLog;
 /// </summary>
 internal sealed class CombatLogRoster : ICombatLogNames
 {
+    private readonly IContentCatalog _catalog;
     private readonly Dictionary<UnitId, UnitSighting> _units = [];
     private readonly HashSet<UnitId> _commanders = [];
-    private IContentCatalog? _catalog;
 
-    /// <summary>Forgets every unit and names what follows from <paramref name="catalog"/>.</summary>
-    public void Reset(IContentCatalog catalog)
+    /// <param name="catalog">The content that names the units and abilities the events refer to by definition.</param>
+    public CombatLogRoster(IContentCatalog catalog)
     {
+        ArgumentNullException.ThrowIfNull(catalog);
         _catalog = catalog;
-        _units.Clear();
-        _commanders.Clear();
     }
 
     /// <summary>Sees every unit on <paramref name="snapshot"/>'s battlefield, and knows its commanders by their class.</summary>
@@ -39,28 +37,19 @@ internal sealed class CombatLogRoster : ICombatLogNames
     /// <summary>Sees <paramref name="sighting"/>'s unit, by the name and side it gives.</summary>
     public void Sight(UnitSighting sighting) => _units[sighting.Id] = sighting;
 
-    public string NameOf(UnitId id) => _units.TryGetValue(id, out UnitSighting unit) ? unit.Name : $"Unit#{id.Value}";
+    public string NameOf(UnitId id) => Seen(id).Name;
 
-    public bool IsPlayerUnit(UnitId id) => _units.TryGetValue(id, out UnitSighting unit) && unit.Faction == Faction.Player;
+    public bool IsPlayerUnit(UnitId id) => Seen(id).Faction == Faction.Player;
 
     public bool IsCommander(UnitId id) => _commanders.Contains(id);
 
-    public string UnitDefinitionName(UnitDefId id) =>
-        _catalog is not null && _catalog.Units.TryGetValue(id, out UnitDefinition? definition) ? definition.Name : id.Value;
+    public string UnitDefinitionName(UnitDefId id) => _catalog.GetUnit(id).Name;
 
-    public string AbilityName(AbilityDefId id)
-    {
-        if (_catalog is not null)
-        {
-            foreach (UnitDefinition unit in _catalog.Units.Values)
-            {
-                if (unit.Kit.ActiveAbility is not null && unit.Kit.ActiveAbility.Id == id)
-                {
-                    return unit.Kit.ActiveAbility.Name;
-                }
-            }
-        }
+    public string AbilityName(AbilityDefId id) => _catalog.GetAbility(id).Name;
 
-        return id.Value;
-    }
+    // Every unit enters a battle through a deployment event, which the log sights, or stands on a snapshot the log has
+    // indexed, so a line naming a unit the log never saw is a wiring bug.
+    private UnitSighting Seen(UnitId id) => _units.TryGetValue(id, out UnitSighting unit)
+        ? unit
+        : throw new KeyNotFoundException($"The combat log names {id}, which it never saw on the field.");
 }

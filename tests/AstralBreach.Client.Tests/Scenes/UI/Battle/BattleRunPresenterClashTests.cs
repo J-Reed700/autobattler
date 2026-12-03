@@ -1,3 +1,4 @@
+using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Domain.Primitives;
@@ -45,6 +46,33 @@ public sealed class BattleRunPresenterClashTests
         Assert.Equal(
             "The battle refused to advance its clash by -1 ticks (NegativeTickCount), so the battle screen stays as it was.",
             Assert.Single(_reported));
+    }
+
+    [Fact]
+    public void ARefusedMoveIsReturnedForTheScreenToWordAndNotLogged()
+    {
+        BattleRunPresenter presenter = Presenter();
+        HexCoord far = new(40, 40);
+
+        CommandResult step = presenter.StepCommander(far);
+        CommandResult reposition = presenter.RepositionUnit(new UnitId(9999), far);
+        CommandResult play = presenter.PlayCard(new CardInstanceId(9999), targetHex: null);
+
+        Assert.Equal(
+            (BattleCommandError.CommanderStepNotAllowed, BattleCommandError.RepositionNotAllowed, BattleCommandError.CardNotInHand),
+            (step.Error, reposition.Error, play.Error));
+        Assert.Empty(_reported);
+    }
+
+    [Fact]
+    public void ACommanderStepIsTakenInTheRunsBattle()
+    {
+        HexCoord start = Battle.GetSnapshot().Battlefield.Units.Single(unit => unit.Profile.UnitClass == UnitClass.Commander).Position;
+        HexCoord next = start.GetNeighbors().First(hex => Battle.GetSnapshot().Battlefield.Units.All(unit => unit.Position != hex));
+
+        CommandResult step = Presenter().StepCommander(next);
+
+        Assert.True(step.Succeeded, step.Error.ToString());
     }
 
     private BattleRunPresenter Presenter() => new(_run, () => new RunOperationResult(RunOperationError.None), _reported.Add);

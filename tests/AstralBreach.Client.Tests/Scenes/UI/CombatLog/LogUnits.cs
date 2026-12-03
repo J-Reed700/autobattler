@@ -12,19 +12,10 @@ internal static class LogUnits
     public static readonly UnitSighting Railgunner = new(new UnitId(2), "Astral Railgunner", Faction.Player);
     public static readonly UnitSighting Hound = new(new UnitId(3), "Rift Hound", Faction.Enemy);
 
-    /// <summary>A roster that has seen <see cref="Battle"/> and has no content to name anything else by.</summary>
+    /// <summary>A roster that has seen <see cref="Battle"/> and names the rest from the game's content.</summary>
     public static CombatLogRoster Roster()
     {
-        var roster = new CombatLogRoster();
-        roster.Index(Battle());
-        return roster;
-    }
-
-    /// <summary>A roster that has seen <see cref="Battle"/> and names the rest from the game's content.</summary>
-    public static CombatLogRoster RosterWithContent()
-    {
-        var roster = new CombatLogRoster();
-        roster.Reset(TestContent.LoadCatalog());
+        var roster = new CombatLogRoster(TestContent.LoadCatalog());
         roster.Index(Battle());
         return roster;
     }

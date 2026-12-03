@@ -8,7 +8,8 @@ namespace AstralBreach.Client.Scenes.UI.Battle;
 /// Asks the run, and the battle it fights, for what the battle screen does to them: switching the battle mode,
 /// starting and playing a clash, settling the ended battle, claiming the reward's spoils and card, and finishing the
 /// reward. Each operation says whether it was done, and a refusal is reported, never dropped: the screen then stays as
-/// it was.
+/// it was. The three moves the player aims at the board (a card, the commander's step, a unit) return the battle's own
+/// result instead, because a refusal there is part of play and the screen words it as a toast.
 /// </summary>
 internal sealed class BattleRunPresenter
 {
@@ -52,6 +53,23 @@ internal sealed class BattleRunPresenter
         return Done(battle.Execute(new AdvanceTicksCommand(ticks)), $"advance its clash by {ticks} ticks");
     }
 
+    /// <summary>
+    /// Plays the hand's card <paramref name="card"/> in the run's battle, on <paramref name="targetHex"/> or with no
+    /// target. The player is told why a play was refused where they play it, so the refusal is returned, not logged.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The run has no battle.</exception>
+    public CommandResult PlayCard(CardInstanceId card, HexCoord? targetHex) =>
+        ActiveBattle.Execute(new PlayCardCommand(card, targetHex));
+
+    /// <summary>Steps the commander of the run's battle to <paramref name="hex"/>; the refusal is returned for the player to read.</summary>
+    /// <exception cref="InvalidOperationException">The run has no battle.</exception>
+    public CommandResult StepCommander(HexCoord hex) => ActiveBattle.Execute(new MoveCommanderCommand(hex));
+
+    /// <summary>Moves <paramref name="unit"/> to <paramref name="destination"/>, or swaps it with the unit there; the refusal is returned for the player to read.</summary>
+    /// <exception cref="InvalidOperationException">The run has no battle.</exception>
+    public CommandResult RepositionUnit(UnitId unit, HexCoord destination) =>
+        ActiveBattle.Execute(new RepositionUnitCommand(unit, destination));
+
     /// <summary>Settles the ended battle: the run takes the battle's outcome and its drops, and moves to what follows.</summary>
     public bool CompleteBattle() => Done(_completeBattle(), "complete its ended battle");
 
@@ -62,6 +80,9 @@ internal sealed class BattleRunPresenter
     public bool ClaimCard(CardDefId card) => Done(_run.ClaimRewardCard(card), $"add the reward card {card.Value} to the deck");
 
     public bool FinishReward() => Done(_run.FinishReward(), "finish the battle's reward");
+
+    private BattleSession ActiveBattle =>
+        _run.ActiveBattle ?? throw new InvalidOperationException("The run has no battle to command.");
 
     private bool Done(RunOperationResult result, string operation)
     {

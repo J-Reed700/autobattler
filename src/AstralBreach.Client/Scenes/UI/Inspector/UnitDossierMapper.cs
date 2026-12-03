@@ -90,7 +90,7 @@ internal static class UnitDossierMapper
         UnitConditionSnapshot condition = unit.Condition;
         UnitStatsSnapshot stats = unit.Stats;
         VitalBarModel hp = Bar(
-            UnitDossierText.Hp, UnitDossierText.Readout(condition.CurrentHp, stats.MaxHp), condition.CurrentHp, Math.Max(1, stats.MaxHp), AstralPalette.HpGreen);
+            UnitDossierText.Hp, UnitDossierText.Readout(condition.CurrentHp, stats.MaxHp), condition.CurrentHp, stats.MaxHp, AstralPalette.HpGreen);
         VitalBarModel? shield = condition.Shield > 0
             ? Bar(UnitDossierText.Shield, condition.Shield.ToString(CultureInfo.InvariantCulture), condition.Shield, Math.Max(stats.MaxHp, condition.Shield), AstralPalette.ShieldCyan)
             : null;

@@ -18,13 +18,11 @@ internal static class DossierBadges
         : [.. traits.Select(trait => Badge(BadgeText.For(trait), AstralPalette.ForTrait(trait), DossierGlossaryIds.Trait(trait)))];
 
     /// <summary>
-    /// A badge for each status in <paramref name="statuses"/> with stacks left, in the statuses' order; null for a unit
-    /// with no statuses at all.
+    /// A badge for each status in <paramref name="statuses"/>, in the statuses' order; null for a unit with no statuses.
     /// </summary>
     public static IReadOnlyList<DossierBadgeModel>? Statuses(IReadOnlyDictionary<StatusType, int> statuses) => statuses.Count == 0
         ? null
         : [.. statuses.OrderBy(status => status.Key)
-            .Where(status => status.Value > 0)
             .Select(status => Badge(
                 UnitDossierText.Status(status.Key, status.Value),
                 AstralPalette.ForStatus(status.Key),

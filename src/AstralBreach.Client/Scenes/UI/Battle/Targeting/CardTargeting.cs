@@ -99,11 +99,10 @@ internal sealed class CardTargeting
             return;
         }
 
-        var play = new PlayCardCommand(card.InstanceId, targetHex);
-        CommandResult result = session.Execute(play);
+        CommandResult result = _state.Binding.Presenter.PlayCard(card.InstanceId, targetHex);
         if (!result.Succeeded)
         {
-            _toast(BattleCommandErrorText.ForCardPlay(result.Error, play, card.Cost, session.GetSnapshot().Resources));
+            _toast(BattleCommandErrorText.ForCardPlay(result.Error, card.InstanceId, targetHex, card.Cost, session.GetSnapshot().Resources));
             return;
         }
 

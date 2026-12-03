@@ -7,14 +7,6 @@ namespace AstralBreach.Client.Scenes.UI.Barks;
 /// <summary>The lines bosses taunt the player's crew with as they enter a battle.</summary>
 internal static class BossTaunts
 {
-    /// <summary>The taunts of a boss nobody wrote its own for.</summary>
-    public static readonly ImmutableArray<string> Fallback =
-    [
-        "Target acquired. You picked the wrong sector.",
-        "Stand your ground. It will not save you.",
-        "Hull breach inbound. Prepare to scatter."
-    ];
-
     private static readonly FrozenDictionary<string, ImmutableArray<string>> ByBoss = new Dictionary<string, ImmutableArray<string>>
     {
         ["obsidian_warden"] =
@@ -76,7 +68,10 @@ internal static class BossTaunts
     /// <summary>The ids of the bosses with taunts of their own.</summary>
     public static ImmutableArray<string> BossIds => ByBoss.Keys;
 
-    /// <summary>The taunts of the boss <paramref name="bossId"/>: its own, or the fallback taunts when it has none.</summary>
+    /// <summary>The taunts of the boss <paramref name="bossId"/>.</summary>
+    /// <exception cref="KeyNotFoundException">The boss has no taunts.</exception>
     public static ImmutableArray<string> For(UnitDefId bossId) =>
-        ByBoss.TryGetValue(bossId.Value, out ImmutableArray<string> taunts) ? taunts : Fallback;
+        ByBoss.TryGetValue(bossId.Value, out ImmutableArray<string> taunts)
+            ? taunts
+            : throw new KeyNotFoundException($"'{bossId.Value}' has no taunts as it enters a battle.");
 }

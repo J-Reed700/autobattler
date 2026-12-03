@@ -31,6 +31,24 @@ public sealed class ContentCatalogTests
     }
 
     [Fact]
+    public void EveryUnitsActiveAbilityIsFoundByItsId()
+    {
+        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+
+        Assert.All(
+            catalog.Units.Values.Select(unit => unit.Kit.ActiveAbility).OfType<AbilityDefinition>(),
+            ability => Assert.Same(ability, catalog.GetAbility(ability.Id)));
+    }
+
+    [Fact]
+    public void AnAbilityCastByTwoUnitsStopsTheLoad() =>
+        Assert.Throws<InvalidDataException>(ContentEdits.LoadWithTwoUnitsCastingOneAbility);
+
+    [Fact]
+    public void AnAbilityNoUnitCastsIsRefused() =>
+        Assert.Throws<KeyNotFoundException>(() => TestHelpers.LoadRealCatalog().GetAbility(new AbilityDefId("ab_nobody_casts")));
+
+    [Fact]
     public void EveryCommanderFactionHasAnAbundantDraftableCardPool()
     {
         JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
