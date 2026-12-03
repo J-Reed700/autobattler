@@ -9,8 +9,6 @@ namespace AstralBreach.Domain.Battle.Units;
 /// </summary>
 internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition> definitions)
 {
-    private readonly Dictionary<Faction, UnitDefinition> _swarmSummons = SwarmSummonsOf(definitions);
-
     /// <summary>
     /// A unit an encounter, a card, a summons or a forge calls for, so one that is missing is a fault in the content
     /// the battle was given.
@@ -24,23 +22,6 @@ internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition>
     public bool Contains(UnitDefId id) => definitions.ContainsKey(id);
 
     /// <summary>The unit a unit of <paramref name="side"/> leaves where it falls under the side's Swarm synergy.</summary>
-    /// <exception cref="InvalidOperationException">The catalog has no swarm summon for <paramref name="side"/>.</exception>
-    public UnitDefinition SwarmSummonOf(Faction side) =>
-        _swarmSummons.TryGetValue(side, out UnitDefinition? summon)
-            ? summon
-            : throw new InvalidOperationException($"The battle's unit catalog has no swarm summon for the {side} side.");
-
-    private static Dictionary<Faction, UnitDefinition> SwarmSummonsOf(IReadOnlyDictionary<UnitDefId, UnitDefinition> definitions)
-    {
-        var summons = new Dictionary<Faction, UnitDefinition>();
-        foreach (UnitDefinition definition in definitions.Values)
-        {
-            if (definition.Profile.SwarmSummonFor is Faction side)
-            {
-                summons.TryAdd(side, definition);
-            }
-        }
-
-        return summons;
-    }
+    /// <exception cref="InvalidOperationException">The catalog does not have exactly one swarm summon for <paramref name="side"/>.</exception>
+    public UnitDefinition SwarmSummonOf(Faction side) => SwarmSummonUnits.Of(definitions.Values, side);
 }

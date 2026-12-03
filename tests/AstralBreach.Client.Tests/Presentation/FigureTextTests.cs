@@ -28,5 +28,16 @@ public sealed class FigureTextTests
     public void SecondsKeepOneDecimal() => Assert.Equal("1.5", FigureText.Seconds(1.5));
 
     [Fact]
+    public void ASpanThatIsNoWholeTenthIsRefusedRatherThanRounded() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => FigureText.Seconds(0.25));
+
+    [Fact]
+    public void AHalfShareReadsAsHalvedAndAnyOtherIsRefused()
+    {
+        Assert.Equal("halved", FigureText.Halved(0.5));
+        Assert.Throws<ArgumentOutOfRangeException>(() => FigureText.Halved(0.4));
+    }
+
+    [Fact]
     public void AnAmountIsWrittenWithoutCultureSeparators() => Assert.Equal("12345", FigureText.Amount(12345));
 }

@@ -9924,13 +9924,13 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#e7c059a8d1b889e9
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Overload"
--- checkpoint 418 at frame 3383: #bc05b7d8f8bbdc30 over 36 blocks
--- checkpoint 419 at frame 3384: #7a281c0163711a24 over 36 blocks
--- checkpoint 420 at frame 3386: #b7564a7795c05c46 over 36 blocks
--- checkpoint 421 at frame 3390: #07e49f8914082cb2 over 36 blocks
--- checkpoint 422 at frame 3398: #07e49f8914082cb2 over 36 blocks
--- checkpoint 423 at frame 3414: #07e49f8914082cb2 over 36 blocks
--- checkpoint 424 at frame 3446: #07e49f8914082cb2 over 36 blocks
+-- checkpoint 418 at frame 3383: #a9b64560c57cac84 over 36 blocks
+-- checkpoint 419 at frame 3384: #8be166c68cb444f6 over 36 blocks
+-- checkpoint 420 at frame 3386: #f45c59603f8ee9f6 over 36 blocks
+-- checkpoint 421 at frame 3390: #a9bdff17f39e1456 over 36 blocks
+-- checkpoint 422 at frame 3398: #a9bdff17f39e1456 over 36 blocks
+-- checkpoint 423 at frame 3414: #a9bdff17f39e1456 over 36 blocks
+-- checkpoint 424 at frame 3446: #a9bdff17f39e1456 over 36 blocks
 == checkpoint 425 at frame 3447: trait_swarm opened on a closed overlay
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
@@ -9990,7 +9990,7 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[187] #f9bc2bef0ab05fcb
+  text = text[157] #bf06c3ea9ff950c3
   fit_content = true
   scroll_active = false
   meta_underlined = false

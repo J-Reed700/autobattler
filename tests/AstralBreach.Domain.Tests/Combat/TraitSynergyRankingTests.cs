@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -48,7 +49,7 @@ public sealed class TraitSynergyRankingTests
         IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(side,
             [.. Carrying(4, UnitTrait.Flux), .. Carrying(2, UnitTrait.Aegis), .. Carrying(1, UnitTrait.Reaper)]);
 
-        Assert.All(synergies, synergy => Assert.Equal(side, synergy.Bonuses.Side));
+        Assert.All(synergies, synergy => Assert.Same(TraitBonusTable.For(side), synergy.Bonuses));
     }
 
     [Fact]

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Rules;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
@@ -90,7 +91,19 @@ internal sealed class BoardThemes
         {
             Battlefield = battle.Battlefield with
             {
-                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, Bonuses: TraitBonusTable.For(Faction.Player))],
+                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, Bonuses: TraitBonusTable.For(Faction.Player), Figures: EclipseFigures())],
             },
         };
+
+    // An Eclipse synergy's words never name the Swarm summon, so the golden's synergy has none.
+    private static TraitSynergyFigures EclipseFigures()
+    {
+        RuleFigures rules = RuleFigures.Current;
+        return new TraitSynergyFigures(
+            rules.Traits.Tier1Threshold,
+            rules.Traits.Tier2Threshold,
+            rules.Statuses.Blight.TraitBurnIntervalSeconds,
+            rules.Statuses.Blight.TraitStacksShedPerBurn,
+            SwarmSummonName: string.Empty);
+    }
 }

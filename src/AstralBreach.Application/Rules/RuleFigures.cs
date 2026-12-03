@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
@@ -6,6 +7,7 @@ using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Rules;
 
@@ -15,17 +17,15 @@ namespace AstralBreach.Application.Rules;
 /// </summary>
 /// <param name="Statuses">What each combat status does.</param>
 /// <param name="Promotion">What a promotion gives a unit.</param>
-/// <param name="TauntRadius">How many hexes away a taunting unit compels enemies to attack it.</param>
-/// <param name="PlayerTraits">The trait synergy bonuses the player's squad earns.</param>
-/// <param name="Tier1Threshold">The unique allied units that bring a trait to its first tier.</param>
-/// <param name="Tier2Threshold">The unique allied units that bring a trait to its second tier.</param>
+/// <param name="Traits">The trait synergy figures.</param>
+/// <param name="Combat">Figures of the combat rules.</param>
+/// <param name="Run">Figures of a run's shape and its Breach Depths.</param>
 public sealed record RuleFigures(
     StatusFigures Statuses,
     PromotionFigures Promotion,
-    int TauntRadius,
-    TraitBonusTable PlayerTraits,
-    int Tier1Threshold,
-    int Tier2Threshold)
+    TraitFigures Traits,
+    CombatFigures Combat,
+    RunFigures Run)
 {
     /// <summary>The figures of the rules as they stand.</summary>
     public static RuleFigures Current { get; } = new(
@@ -48,10 +48,26 @@ public sealed record RuleFigures(
             UnitStats.PromotionOffenseMultiplier,
             UnitStats.PromotionHasteMultiplier,
             UnitStats.PromotionArmor),
-        TargetingPolicyResolver.BulwarkTauntRadius,
-        TraitBonusTable.For(Faction.Player),
-        TraitSynergyService.Tier1Threshold,
-        TraitSynergyService.Tier2Threshold);
+        new TraitFigures(TraitBonusTable.For(Faction.Player), TraitSynergyService.Tier1Threshold, TraitSynergyService.Tier2Threshold),
+        new CombatFigures(TargetingPolicyResolver.BulwarkTauntRadius, ExecuteRule.BossThresholdShare),
+        new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()));
+
+    private static BreachFigures BreachFiguresNow()
+    {
+        BreachDepthModifiers deepest = BreachDepthModifiers.ForDepth(BreachDepthModifiers.MaxBreachDepth);
+        const int shallowest = BreachDepthModifiers.MinBreachDepth;
+        int eliteBossDepth = Enumerable.Range(shallowest, BreachDepthModifiers.MaxBreachDepth - shallowest + 1)
+            .First(depth => BreachDepthModifiers.ForDepth(depth).ActiveRules.Contains(BreachDepthRuleKind.AstralSingularity));
+        BreachEnemyModifiers eliteBoss = BreachDepthModifiers.ForDepth(eliteBossDepth).Enemies;
+        return new BreachFigures(
+            BreachDepthModifiers.MinBreachDepth,
+            BreachDepthModifiers.MaxBreachDepth,
+            deepest.Enemies.WavePulseReduction,
+            deepest.ShopPriceMultiplier,
+            eliteBossDepth,
+            eliteBoss.EliteBossHpBonusMultiplier,
+            eliteBoss.EliteBossCooldownMultiplier);
+    }
 
     private static double Seconds(int ticks) => (double)ticks / BattleAggregate.TicksPerSecond;
 }

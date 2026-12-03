@@ -1,5 +1,3 @@
-using AstralBreach.Domain.Primitives;
-
 namespace AstralBreach.Domain.Content.Traits;
 
 /// <summary>
@@ -13,7 +11,6 @@ internal static class EnemyTraitBonuses
 {
     public static TraitBonusTable Table { get; } = new()
     {
-        Side = Faction.Enemy,
         Aegis = new(
             shielding: new(Inactive: 1.0, Tier1: 1.20, Tier2: 1.40),
             pulseTeamShield: TieredBonus.FromTier2(inactive: 0, value: 8)),

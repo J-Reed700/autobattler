@@ -46,23 +46,73 @@ public sealed record SectorModifierInfo(
                 $"Hostiles gain +{PercentOver(combat.HpMultiplier)}% HP, +{PercentOver(combat.DamageMultiplier)}% Attack, and start with bonus Shield.",
             SectorModifier.IonStorm => $"All units gain +{Amount(combat.PulseManaBonus)} Mana at the start of every Clash Pulse.",
             SectorModifier.ReinforcedPerimeter => $"Hostiles open battle with +{Percent(combat.EnemyShield.MaxHpFraction)}% Max HP as Shield.",
-            SectorModifier.FluxSurge =>
-                $"High-lethality sector: all units deal +{PercentOver(combat.DamageMultiplier)}% Attack & Flux damage.",
+            SectorModifier.FluxSurge => FluxSurgeRule(combat),
             SectorModifier.BountySignal => $"Hostiles reinforced with +{PercentOver(combat.HpMultiplier)}% Max HP.",
             SectorModifier.GravityWell => $"Frontline units start Pulse 1 afflicted with {Amount(combat.OpeningStasis)} Stasis.",
             _ => throw new ArgumentOutOfRangeException(nameof(rule), rule.Modifier, "Undefined sector modifier.")
         };
     }
 
-    private static string RewardBonusOf(SectorModifierRule rule) => rule.Modifier switch
+    // The Flux Surge text says one figure for "all units", so the rule must give the enemy and the player the same one.
+    private static string FluxSurgeRule(SectorCombatEffect combat) =>
+        combat.DamageMultiplier != combat.PlayerOffenseMultiplier
+            ? throw new InvalidOperationException(
+                $"Flux Surge's enemies deal x{combat.DamageMultiplier} and its player x{combat.PlayerOffenseMultiplier}, so its text cannot say 'all units' with one figure.")
+            : $"High-lethality sector: all units deal +{PercentOver(combat.DamageMultiplier)}% Attack & Flux damage.";
+
+    /// <summary>
+    /// The reward text, one clause for each thing the rule's flags and figures give; a sector that gives nothing is the
+    /// standard reward. The clauses read as one sentence: all but the last after a comma, the last after an ampersand.
+    /// </summary>
+    private static string RewardBonusOf(SectorModifierRule rule)
     {
-        SectorModifier.None => "Standard sector salvage and draft rewards.",
-        SectorModifier.Overclocked =>
-            $"+{PercentOver(rule.Salvage.Multiplier)}% Salvage, guaranteed Heroic card draft & boosted Mythic gear/Relic spoils.",
-        SectorModifier.IonStorm or SectorModifier.ReinforcedPerimeter or SectorModifier.GravityWell =>
-            $"+{PercentOver(rule.Salvage.Multiplier)}% Bonus Salvage on victory.",
-        SectorModifier.FluxSurge => $"All drafted reward cards drop pre-upgraded (+{Amount(rule.RewardUpgradeLevel)}).",
-        SectorModifier.BountySignal => $"+{Amount(rule.Salvage.Flat)} Bonus Salvage & guaranteed Cybernetic Gear drop.",
-        _ => throw new ArgumentOutOfRangeException(nameof(rule), rule.Modifier, "Undefined sector modifier.")
-    };
+        List<string> clauses = RewardClauses(rule);
+        string sentence = clauses.Count switch
+        {
+            0 => "standard sector salvage and draft rewards",
+            1 => clauses[0],
+            _ => $"{string.Join(", ", clauses.Take(clauses.Count - 1))} & {clauses[^1]}",
+        };
+        return $"{char.ToUpperInvariant(sentence[0])}{sentence[1..]}.";
+    }
+
+    // A salvage multiplier standing alone says when it pays; among other clauses it is shortened to its figure.
+    private static List<string> RewardClauses(SectorModifierRule rule)
+    {
+        List<string> gifts = GiftClauses(rule);
+        if (rule.Salvage.Multiplier == 1.0)
+        {
+            return gifts;
+        }
+
+        string salvage = gifts.Count == 0 ? "Bonus Salvage on victory" : "Salvage";
+        return [$"+{PercentOver(rule.Salvage.Multiplier)}% {salvage}", .. gifts];
+    }
+
+    private static List<string> GiftClauses(SectorModifierRule rule)
+    {
+        List<string> clauses = [];
+        if (rule.Salvage.Flat != 0)
+        {
+            clauses.Add($"+{Amount(rule.Salvage.Flat)} Bonus Salvage");
+        }
+
+        if (rule.IsApex)
+        {
+            clauses.Add("guaranteed Heroic card draft");
+            clauses.Add("boosted Mythic gear/Relic spoils");
+        }
+
+        if (rule.GuaranteesItem)
+        {
+            clauses.Add("guaranteed Cybernetic Gear drop");
+        }
+
+        if (rule.UpgradesEveryRewardCard)
+        {
+            clauses.Add($"all drafted reward cards drop pre-upgraded (+{Amount(rule.RewardUpgradeLevel)})");
+        }
+
+        return clauses;
+    }
 }

@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -114,7 +115,15 @@ internal static class EffectRecorder
         text.AppendLine(Invariant(
             $"  stats: {Describe(unit.Stats)} thorns={unit.ThornsDamage} execute={unit.ExecuteThresholdPercent:R} forges={unit.ForgeCount} escalation={unit.EscalationMultiplier:R} augments=[{augments}] items={unit.EquippedItems.Count}"));
         text.AppendLine(Invariant(
-            $"  timers: attack={unit.AttackCooldownTicks:R} move={unit.MoveCooldownTicks} dash={unit.SkirmishDashCooldownTicks} blinked={unit.HasPerformedOpeningBlink} unlocked={UnlockedTierText.Of(unit.UnlockedTierBonuses, unit.Definition.Promotion)}"));
+            $"  timers: attack={unit.AttackCooldownTicks:R} move={unit.MoveCooldownTicks} dash={unit.SkirmishDashCooldownTicks} blinked={unit.HasPerformedOpeningBlink} unlocked={Unlocked(unit.UnlockedTierBonuses)}"));
+    }
+
+    // The typed bonuses as they stand, so the recording does not depend on any wording of them.
+    private static string Unlocked(UnlockedTierBonuses unlocked)
+    {
+        string veteran = unlocked.Veteran is VeteranBonus v ? Invariant($"{v.Kind}:{v.Amount:R}") : "-";
+        string apex = unlocked.Apex is ApexBonus a ? Invariant($"{a.AbilityMultiplier:R}/{a.CritChance:R}/{a.Armor}") : "-";
+        return $"{veteran}|{apex}";
     }
 
     private static string Describe(UnitStats s) => Invariant(

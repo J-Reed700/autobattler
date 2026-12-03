@@ -11,6 +11,11 @@ internal static class MechanicTerms
 {
     private static readonly RuleFigures Rules = RuleFigures.Current;
     private static readonly PromotionFigures Promotion = Rules.Promotion;
+    private static readonly BreachFigures Breach = Rules.Run.Breach;
+    private static readonly string Acts = $"Acts {Amount(Rules.Run.FirstAct)}–{Amount(Rules.Run.LastAct)}";
+    private static readonly string Depths = $"{Amount(Breach.MinDepth)}–{Amount(Breach.MaxDepth)}";
+    private static readonly string EliteBossBoost =
+        $"+{PercentOver(Breach.EliteBossHpMultiplier)}% HP and {PercentUnder(Breach.EliteBossCooldownMultiplier)}% shorter attack cooldowns";
 
     public static ImmutableArray<GlossaryTerm> All { get; } =
     [
@@ -45,9 +50,9 @@ internal static class MechanicTerms
             id: "taunt",
             title: "Taunt",
             kind: GlossaryKind.Mechanic,
-            badge: new GlossaryBadge($"TARGETING CONTROL • {Amount(Rules.TauntRadius)}-HEX AURA", AstralPalette.Gold),
+            badge: new GlossaryBadge($"TARGETING CONTROL • {Amount(Rules.Combat.TauntRadius)}-HEX AURA", AstralPalette.Gold),
             pattern: @"Taunt(?:ed|s|ing)?",
-            body: $"Compels enemies within {Amount(Rules.TauntRadius)} hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
+            body: $"Compels enemies within {Amount(Rules.Combat.TauntRadius)} hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
             relatedIds: ["bulwark", "armor", "shield"]),
 
         GlossaryTerm.Of(
@@ -74,7 +79,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("FINISHER • LOW-HP LETHAL THRESHOLD", AstralPalette.EnemyAccent),
             pattern: @"Execute(?:d|s|ing)?",
-            body: "Instantly slays wounded enemies below the HP threshold (halved vs Bosses) when a hit lands, finishing targets as reliably as True Damage.",
+            body: $"Instantly slays wounded enemies below the HP threshold ({Halved(Rules.Combat.ExecuteBossThresholdShare)} vs Bosses) when a hit lands, finishing targets as reliably as True Damage.",
             relatedIds: ["true_damage", "crit", "trait_reaper"]),
 
         GlossaryTerm.Of(
@@ -144,9 +149,9 @@ internal static class MechanicTerms
             id: "breach_depth",
             title: "Breach Depth",
             kind: GlossaryKind.Mechanic,
-            badge: new GlossaryBadge("ASCENSION SCALING • DEPTH 0–5", new Color(1.00f, 0.56f, 0.22f, 1.0f)),
+            badge: new GlossaryBadge($"ASCENSION SCALING • DEPTH {Depths}", new Color(1.00f, 0.56f, 0.22f, 1.0f)),
             pattern: @"Breach[\s\-]+Depth",
-            body: "Cumulative ascension difficulty (0–5) across Acts 1–3. Higher Depths scale enemy HP & ATK, raise Void Market prices while reducing starting Salvage, accelerate reinforcement waves by 1 Clash Pulse, and empower Elite & Boss encounters.",
+            body: $"Cumulative ascension difficulty ({Depths}) across {Acts}. Higher Depths scale enemy HP & ATK, raise Void Market prices while reducing starting Salvage, accelerate reinforcement waves by {Amount(Breach.WavePulseReduction)} Clash Pulse, and empower Elite & Boss encounters.",
             relatedIds: ["salvage", "void_market", "elite", "boss", "clash_pulse"]),
 
         GlossaryTerm.Of(
@@ -155,7 +160,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("STAR-CHART NODE • MERCHANT", AstralPalette.Gold),
             pattern: @"Void[\s\-]+Market(?:s)?",
-            body: "Star-chart merchant node where Salvage is spent on cards, relics, items, and deck thinning. Higher Breach Depth raises market prices by 15%.",
+            body: $"Star-chart merchant node where Salvage is spent on cards, relics, items, and deck thinning. Higher Breach Depth raises market prices by {PercentOver(Breach.MarketPriceMultiplier)}%.",
             relatedIds: ["salvage", "breach_depth", "enchantment"]),
 
         GlossaryTerm.Of(
@@ -164,7 +169,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("ENCOUNTER TIER • HIGH RISK", AstralPalette.EnemyAccent),
             pattern: @"Elite(?:s)?",
-            body: "High-risk combat node fielding bolstered enemy squads and richer rewards. At Breach Depth 5, Elites gain +15% HP and 15% shorter attack cooldowns.",
+            body: $"High-risk combat node fielding bolstered enemy squads and richer rewards. At Breach Depth {Amount(Breach.EliteBossDepth)}, Elites gain {EliteBossBoost}.",
             relatedIds: ["boss", "breach_depth", "salvage"]),
 
         GlossaryTerm.Of(
@@ -173,7 +178,7 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("ACT FINALE • APEX ENCOUNTER", AstralPalette.BossAccent),
             pattern: @"Boss(?:es)?",
-            body: "Act-ending apex encounter guarding progression through Acts 1–3. Execute thresholds are halved against Bosses, and at Breach Depth 5 Bosses gain +15% HP and 15% shorter attack cooldowns.",
+            body: $"Act-ending apex encounter guarding progression through {Acts}. Execute thresholds are {Halved(Rules.Combat.ExecuteBossThresholdShare)} against Bosses, and at Breach Depth {Amount(Breach.EliteBossDepth)} Bosses gain {EliteBossBoost}.",
             relatedIds: ["elite", "execute", "breach_depth"]),
 
         GlossaryTerm.Of(

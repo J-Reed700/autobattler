@@ -38,7 +38,7 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | Namespace | Contents |
 |---|---|
 | `AstralBreach.Domain.Primitives` | Strongly typed IDs, `HexCoord`, shared enums (including `BattleModeKind`), the deterministic RNG, small value types |
-| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), and the Breach Depth difficulty presets |
+| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), the Breach Depth difficulty presets, the sector modifier rules (`SectorModifierRules`), each side's trait synergy bonus tables (`Content.Traits`) and the promotion bonuses (`Content.Promotions`): the figures the rules read and the Client's text is written from |
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
 - The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`,
@@ -75,11 +75,11 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 ```
 
 - `Primitives`: IDs, `HexCoord`, shared enums, the deterministic RNG.
-- `Content`: content definitions; references only `Primitives`.
+- `Content`: content definitions and the rule tables built on them (sector modifier rules, trait bonus tables in `Content.Traits`, promotion bonuses in `Content.Promotions`, Breach Depth rules); references only `Primitives`.
 - `Events`: domain event records and the event bus.
 - `Spatial`: battlefield grid, pathfinding.
 - `Deck`: in-battle deck (`DeckAggregate`, `CardInstance`).
-- `Combat`: units, statuses, ability effects (`Combat.Abilities`: the effect executor, with one rule per kind of effect part in `Combat.Abilities.Execution`), traits, targeting/movement policies.
+- `Combat`: units, statuses, ability effects (`Combat.Abilities`: the effect executor, with one rule per kind of effect part in `Combat.Abilities.Execution`), trait synergies (which read the bonus tables in `Content.Traits`), targeting/movement policies.
 - `Battle`: `BattleAggregate` and its collaborators, battle modes, the tick loop, sector enemy scaling (`Battle.Scaling`).
 - `Run`: `RunAggregate` and its collaborators, run phases and rooms, rewards, shop, map generation, and the offer
   pickers for cards, relics, items and cosmetics (`Run.Picking`).
