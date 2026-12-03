@@ -50,7 +50,7 @@ internal sealed record HexClick(HexClickKind Kind, UnitSnapshot? Unit)
             return new HexClick(HexClickKind.PickUp, clicked);
         }
 
-        return clicked is not null && clicked.Profile.UnitClass == UnitClass.Commander && battle.Commander.StepAvailable
+        return clicked is not null && clicked.Id == battle.Commander.UnitId && battle.Commander.StepAvailable
             ? new HexClick(HexClickKind.ToggleStep, null)
             : Nothing;
     }

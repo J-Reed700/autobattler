@@ -30,7 +30,8 @@ internal sealed class JuiceBatch
     /// <summary>A toast for each legendary hero deployed, in turn.</summary>
     public IReadOnlyList<string> Toasts => _toasts;
 
-    public int MaxPromotedTier { get; private set; }
+    /// <summary>The furthest stage a unit was promoted to; the base stage while none was.</summary>
+    public PromotionStage MaxPromotedStage { get; private set; }
 
     public BattlePolarity? ShiftedPolarity { get; private set; }
 
@@ -48,7 +49,7 @@ internal sealed class JuiceBatch
     /// <summary>Starts the kill streak again, as a new clash pulse does.</summary>
     public void RestartStreak() => Streak = KillStreak.None;
 
-    public void Promoted(int newTier) => MaxPromotedTier = Math.Max(MaxPromotedTier, newTier);
+    public void Promoted(PromotionStage stage) => MaxPromotedStage = PromotionStages.Furthest(MaxPromotedStage, stage);
 
     public void PolarityShifted(BattlePolarity polarity) => ShiftedPolarity = polarity;
 

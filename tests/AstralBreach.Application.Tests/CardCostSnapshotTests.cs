@@ -22,6 +22,23 @@ public sealed class CardCostSnapshotTests
     private readonly InMemoryRunRepository _repository = new();
 
     [Theory]
+    [InlineData(6, false)]
+    [InlineData(5, false)]
+    [InlineData(7, true)]
+    public void ACardPaidInHealthIsPayableOnlyWhileTheCommanderKeepsSomeAfterPayingIt(int commanderHp, bool canPay)
+    {
+        // Symbiotic Surge costs the commander 6 health.
+        BattleSetupConfig setup = TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck([new CardDefId("card_dark_pact")]) with
+        {
+            Commander = new BattleCommanderSetup(TestHelpers.CommanderVaelisId, commanderHp, commanderHp, EquippedItemIds: []),
+        };
+
+        CardSnapshot pact = TestHelpers.CreateBattle(_catalog, setup).GetSnapshot().Deck.Hand.Single();
+
+        Assert.Equal(canPay, pact.Cost.CanPayHealthCost);
+    }
+
+    [Theory]
     [InlineData("card_arc_sentinel", false, 3, 2, 0)]
     [InlineData("card_aether_surge", false, 0, 0, 0)]
     [InlineData("card_astral_nova", true, 0, 0, 1)]

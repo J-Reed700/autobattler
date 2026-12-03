@@ -15,7 +15,8 @@ internal sealed class CardOfferPicker(CommanderFaction faction, int actNumber, C
     /// <summary>The history the offer started from; picks read it, and the offer records into it once it is complete.</summary>
     public CardOfferHistory History => history;
 
-    public bool Fits(CardDefinition card) => faction.Fits(card.FactionTag);
+    /// <summary>Whether a reward for the commander's faction can offer <paramref name="card"/>.</summary>
+    public bool Offers(CardDefinition card) => OfferableCards.IsOfferedTo(card, faction);
 
     public CardRarity RollRarity(bool eliteOdds, int rarePityOffset) =>
         CardRarityOdds.For(actNumber, eliteOdds).Roll(rarePityOffset, rng);

@@ -63,6 +63,16 @@ public sealed class CommanderHealthCostTests
         Assert.Equal(2 + 3 + 4, card.Play.CommanderHealthCost());
     }
 
+    [Theory]
+    [InlineData(MostPaid, false)]
+    [InlineData(MostPaid + 1, true)]
+    public void TheCommanderPaysForACardOnlyWhileItsHealthStaysAboveTheCost(int commanderHp, bool canPay)
+    {
+        var card = new CardInstance(CardId, Order(new PayCommanderHealthStep(MostPaid)));
+
+        Assert.Equal(canPay, HealthAffordability.CanPayFor(commanderHp, card));
+    }
+
     private static PolarityStep Paying(int solar, int umbral) =>
         new(new PayCommanderHealthStep(solar), new PayCommanderHealthStep(umbral));
 

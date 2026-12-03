@@ -30,7 +30,7 @@ internal sealed class BoardWeaponEvents
 
     private IEnumerable<UnitSnapshot> Shooters() =>
     [
-        _showcase.Unit("commander", u => u.Profile.UnitClass == UnitClass.Commander),   // hardlight
+        _showcase.Commander,   // hardlight
         _showcase.Unit(BoardShowcase.Brawler),                                           // hardlight
         _showcase.Unit("enemy_scrap_turret"),                                            // forge
         _showcase.Unit(BoardShowcase.Colossus),                                          // forge

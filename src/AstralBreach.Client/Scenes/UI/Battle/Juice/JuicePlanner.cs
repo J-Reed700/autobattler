@@ -7,9 +7,6 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Juice;
 /// <summary>Turns a noted batch of battle events into what it plays.</summary>
 internal static class JuicePlanner
 {
-    private const int ApexTier = 3;
-    private const int VeteranTier = 2;
-
     /// <summary>
     /// The plan for <paramref name="batch"/>, with the kill streak tier the batch reached, if any: its camera punch
     /// plays whichever callout outranks it, and it is marked called either way.
@@ -36,14 +33,9 @@ internal static class JuicePlanner
             return MomentCue.BossContact;
         }
 
-        if (batch.MaxPromotedTier >= ApexTier)
+        if (PromotionCue(batch.MaxPromotedStage) is { } promotion)
         {
-            return new MomentCue("★★★ APEX OVERDRIVE", BattleTone.TierApexGold);
-        }
-
-        if (batch.MaxPromotedTier == VeteranTier)
-        {
-            return new MomentCue("★★ VETERAN ASCENSION", BattleTone.ForgeMoltenGold);
+            return promotion;
         }
 
         if (streak is not null)
@@ -63,6 +55,14 @@ internal static class JuicePlanner
 
     // Commander personality barks (cooldown-gated by CommanderBarkOverlay): the commander's own wounds first, then a
     // promotion, then a big hit by the player's side.
+    private static MomentCue? PromotionCue(PromotionStage stage) => stage switch
+    {
+        PromotionStage.Apex or PromotionStage.PastApex => new MomentCue("★★★ APEX OVERDRIVE", BattleTone.TierApexGold),
+        PromotionStage.Veteran => new MomentCue("★★ VETERAN ASCENSION", BattleTone.ForgeMoltenGold),
+        PromotionStage.Base => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, "Undefined promotion stage.")
+    };
+
     private static BarkTrigger? BarkFor(JuiceBatch batch)
     {
         if (batch.Has(BatchMoment.CommanderDamaged))

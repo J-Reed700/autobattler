@@ -1,7 +1,6 @@
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
-using AstralBreach.Domain.Primitives;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
@@ -39,13 +38,11 @@ public sealed class DraftWorldTests
     }
 
     [Fact]
-    public void TheRewardRelicsAreTheBossAndRareRelicsInIdOrder()
+    public void TheRewardRelicsAreEveryRelicInIdOrder()
     {
         DraftWorld world = DraftWorld.Create(ShippedContent.Catalog);
 
-        Assert.NotEmpty(world.RewardRelics.Boss);
-        Assert.NotEmpty(world.RewardRelics.Rare);
-        Assert.All(world.RewardRelics.Boss, id => Assert.Equal(RelicRarity.Boss, ShippedContent.Catalog.GetRelic(id).Rarity));
-        Assert.All(world.RewardRelics.Rare, id => Assert.Equal(RelicRarity.Rare, ShippedContent.Catalog.GetRelic(id).Rarity));
+        Assert.Equal(ShippedContent.Catalog.Relics.Count, world.RewardRelics.Length);
+        Assert.Equal(world.RewardRelics.OrderBy(relic => relic.Id.Value, StringComparer.Ordinal), world.RewardRelics);
     }
 }

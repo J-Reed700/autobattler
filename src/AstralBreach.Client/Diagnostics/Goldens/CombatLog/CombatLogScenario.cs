@@ -50,7 +50,7 @@ internal sealed class CombatLogScenario
         _clicks.Text);
 
     private static UnitId Commander(BattleSnapshot snapshot) =>
-        snapshot.Battlefield.Units.Single(u => u.Faction == Faction.Player && u.Profile.UnitClass == UnitClass.Commander).Id;
+        snapshot.Commander.UnitId;
 
     private static UnitId FirstEnemy(BattleSnapshot snapshot) =>
         snapshot.Battlefield.Units.First(u => u.Faction == Faction.Enemy).Id;

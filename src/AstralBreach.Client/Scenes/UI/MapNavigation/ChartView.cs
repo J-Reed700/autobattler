@@ -103,7 +103,7 @@ internal sealed class ChartView
     {
         _positions = StarChartLayoutSolver.ComputePositions(_nodes, chart.Map.TotalFloors, chart.Map.LanesPerFloor, size);
         _medallions.Place(_positions);
-        _folio.SetChartState(chart.ActNumber, chart.Map.TotalFloors, chart.Floors.Current, chart.Floors.Reachable, chart.SeedHash);
+        _folio.SetChartState(chart.ActNumber, chart.Map, chart.Floors.Current, chart.Floors.Reachable, chart.SeedHash);
         _sketch.SetBounds(StarChartLayoutSolver.GetFolioRect(size));
         _lanes.SetGraph(chart.ActNumber, chart.Map.TotalFloors, chart.Floors.Current, _nodes, chart.Edges, _positions);
         _pin.UpdatePin(chart.Pin.Commander, PinAnchor(chart.Pin, size));

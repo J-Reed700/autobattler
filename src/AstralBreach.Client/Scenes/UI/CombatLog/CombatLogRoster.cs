@@ -21,17 +21,15 @@ internal sealed class CombatLogRoster : ICombatLogNames
         _catalog = catalog;
     }
 
-    /// <summary>Sees every unit on <paramref name="snapshot"/>'s battlefield, and knows its commanders by their class.</summary>
+    /// <summary>Sees every unit on <paramref name="snapshot"/>'s battlefield, and knows its commander by the id the snapshot gives it.</summary>
     public void Index(BattleSnapshot snapshot)
     {
         foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
             Sight(new UnitSighting(unit.Id, unit.Profile.Name, unit.Faction));
-            if (unit.Profile.UnitClass == UnitClass.Commander)
-            {
-                _commanders.Add(unit.Id);
-            }
         }
+
+        _commanders.Add(snapshot.Commander.UnitId);
     }
 
     /// <summary>Sees <paramref name="sighting"/>'s unit, by the name and side it gives.</summary>

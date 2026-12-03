@@ -40,7 +40,7 @@ internal static class RewardCardPicks
 
     private static List<CardDefinition> Candidates(CardOfferPicker picker, IReadOnlyList<CardDefinition> pool, int count)
     {
-        var candidates = pool.Where(card => !card.IsStarter && picker.Fits(card)).ToList();
+        var candidates = pool.Where(picker.Offers).ToList();
         return candidates.Count >= count
             ? candidates
             : throw new InvalidOperationException($"A reward offers {count} cards but only {candidates.Count} fit; content must stock every faction.");

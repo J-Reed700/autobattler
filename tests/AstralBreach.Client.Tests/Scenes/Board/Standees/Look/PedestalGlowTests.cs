@@ -1,6 +1,7 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees.Look;
 using Godot;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Look;
 
@@ -10,23 +11,23 @@ public sealed class PedestalGlowTests
 
     [Fact]
     public void ATier1PedestalGlowsItsRimColor() =>
-        Assert.Equal(new PedestalGlow(Rim, 1.85f), PedestalGlow.Of(Rim, AtTier(1), framed: false));
+        Assert.Equal(new PedestalGlow(Rim, 1.85f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Base), framed: false));
 
     [Fact]
     public void AVeteransPedestalGlowsBrighter() =>
-        Assert.Equal(new PedestalGlow(Rim, 2.15f), PedestalGlow.Of(Rim, AtTier(2), framed: false));
+        Assert.Equal(new PedestalGlow(Rim, 2.15f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Veteran), framed: false));
 
     [Fact]
     public void AnApexPedestalGlowsTowardApexGoldAndBrighterStill() =>
-        Assert.Equal(new PedestalGlow(Rim.Lerp(AstralPalette.TierApexGold, 0.55f), 2.60f), PedestalGlow.Of(Rim, AtTier(3), framed: false));
+        Assert.Equal(new PedestalGlow(Rim.Lerp(AstralPalette.TierApexGold, 0.55f), 2.60f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Apex), framed: false));
 
     [Fact]
     public void AFramedPedestalGlowsJustUnderAnApexOneAtAnyTier()
     {
-        Assert.Equal(new PedestalGlow(Rim, 2.55f), PedestalGlow.Of(Rim, AtTier(1), framed: true));
-        Assert.Equal(new PedestalGlow(Rim, 2.55f), PedestalGlow.Of(Rim, AtTier(2), framed: true));
-        Assert.Equal(new PedestalGlow(Rim.Lerp(AstralPalette.TierApexGold, 0.55f), 2.55f), PedestalGlow.Of(Rim, AtTier(3), framed: true));
+        Assert.Equal(new PedestalGlow(Rim, 2.55f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Base), framed: true));
+        Assert.Equal(new PedestalGlow(Rim, 2.55f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Veteran), framed: true));
+        Assert.Equal(new PedestalGlow(Rim.Lerp(AstralPalette.TierApexGold, 0.55f), 2.55f), PedestalGlow.Of(Rim, AtStage(PromotionStage.Apex), framed: true));
     }
 
-    private static StandeeRank AtTier(int tier) => new(Large: false, Hero: false, tier);
+    private static StandeeRank AtStage(PromotionStage stage) => new(Large: false, Hero: false, stage);
 }

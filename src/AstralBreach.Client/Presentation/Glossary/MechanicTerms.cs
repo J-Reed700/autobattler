@@ -17,6 +17,9 @@ internal static class MechanicTerms
     private static readonly string EliteBossBoost =
         $"+{PercentOver(Breach.EliteBossHpMultiplier)}% HP and {PercentUnder(Breach.EliteBossCooldownMultiplier)}% shorter attack cooldowns";
 
+    private static readonly string VeteranStars = new('★', PromotionTiers.Veteran);
+    private static readonly string ApexStars = new('★', PromotionTiers.Apex);
+
     public static ImmutableArray<GlossaryTerm> All { get; } =
     [
         GlossaryTerm.Of(
@@ -257,9 +260,9 @@ internal static class MechanicTerms
             id: "ascension",
             title: "Ascension",
             kind: GlossaryKind.Mechanic,
-            badge: new GlossaryBadge("UNIT EVOLUTION • TIER 2 & TIER 3", AstralPalette.TierApexGold),
+            badge: new GlossaryBadge($"UNIT EVOLUTION • TIER {Amount(PromotionTiers.Veteran)} & TIER {Amount(PromotionTiers.Apex)}", AstralPalette.TierApexGold),
             pattern: @"Ascen(?:sion|d|ded|ding)",
-            body: "Promoting a unit to Tier 2 (★★ Veteran) or Tier 3 (★★★ Apex) unlocks signature passive triggers, amplified stats, and radiant Apex scaling.",
+            body: $"Promoting a unit to Tier {Amount(PromotionTiers.Veteran)} ({VeteranStars} Veteran) or Tier {Amount(PromotionTiers.Apex)} ({ApexStars} Apex) unlocks signature passive triggers, amplified stats, and radiant Apex scaling.",
             relatedIds: ["promote", "stars", "trait_forge"]),
     ];
 }

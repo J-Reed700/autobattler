@@ -25,7 +25,7 @@ internal sealed class OrderTargeting(IContentCatalog catalog, UnitBaseStats base
     {
         CardDefinition order = catalog.GetCard(card.DefId);
         int selfDamage = order.Play.CommanderHealthCost();
-        if (selfDamage > 0 && !SelfDamagePolicy.Allows(card, order, selfDamage, view.Snapshot))
+        if (selfDamage > 0 && !SelfDamagePolicy.Allows(card, order, view.Snapshot))
         {
             return TargetChoice.Skip;
         }

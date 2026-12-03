@@ -25408,7 +25408,7 @@ overlay draw calls of the battle board: 47
   string fallback-font (239.7673, 128.5732) "110" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   string fallback-font (309.4695, 45.3141) "+8 SHD" Center width=100.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8667)
   string fallback-font (308.4695, 44.3141) "+8 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9630)
--- checkpoint 112 at frame 245: #55d40a253fb700d0 over 418 blocks
+-- checkpoint 112 at frame 245: #206abe255d1534cf over 418 blocks
 == checkpoint 113 at frame 246: a card clicked while the clash runs
 resource StandardMaterial3D#301e406ea22c6abf
   transparency = 1
@@ -25762,7 +25762,7 @@ node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[0]~/[0]~/[3]~/
   theme_override_colors/font_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 11
-  text = "Wait for the Clash Pulse to pause before playing cards."
+  text = "Cards can only be played during Command Phase in Tactical Clash mode."
   autowrap_mode = 3
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[3]~/[0]~/[1]~/[0]~ PanelContainer (CardWidget) visible
   position = (240.0000, 1.2133)
@@ -25922,62 +25922,62 @@ gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[2]~
--- checkpoint 114 at frame 256: #6b503b471e99a65f over 418 blocks
--- checkpoint 115 at frame 266: #ec1c0e82f6db34f4 over 416 blocks
--- checkpoint 116 at frame 276: #11b8d0e2e6da5d1d over 416 blocks
+-- checkpoint 114 at frame 256: #bd2fc6c21de974a5 over 418 blocks
+-- checkpoint 115 at frame 266: #9fa0e9fcf915552d over 416 blocks
+-- checkpoint 116 at frame 276: #7fc4fc97d4d727c1 over 416 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 117 at frame 286: #f92b4f1ee4969690 over 449 blocks
--- checkpoint 118 at frame 296: #1c8dbf60a2648242 over 436 blocks
--- checkpoint 119 at frame 306: #f08c7931f54fb878 over 429 blocks
--- checkpoint 120 at frame 316: #0415a384e3aac15c over 416 blocks
--- checkpoint 121 at frame 326: #d2c9db8648dca797 over 416 blocks
--- checkpoint 122 at frame 336: #8e5aea014db47071 over 416 blocks
+-- checkpoint 117 at frame 286: #9a4657b586320568 over 449 blocks
+-- checkpoint 118 at frame 296: #93d6db9b9c12c918 over 436 blocks
+-- checkpoint 119 at frame 306: #f010e276095a5173 over 429 blocks
+-- checkpoint 120 at frame 316: #bde19fdbf7727752 over 416 blocks
+-- checkpoint 121 at frame 326: #bc901642b3a654d8 over 416 blocks
+-- checkpoint 122 at frame 336: #cb5d88de28f44636 over 416 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 123 at frame 346: #7e405a3352f8d32c over 423 blocks
--- checkpoint 124 at frame 356: #4355715aa49b52e3 over 420 blocks
+-- checkpoint 123 at frame 346: #f278f5ab1336b6b7 over 423 blocks
+-- checkpoint 124 at frame 356: #5b4eac0f35133420 over 420 blocks
 event sfx Attack
 event sfx Damage
 event sfx ShieldBreak
 event sfx Attack
--- checkpoint 125 at frame 366: #589c006c1e3e7cc7 over 467 blocks
--- checkpoint 126 at frame 376: #650007e9138f3120 over 450 blocks
--- checkpoint 127 at frame 386: #84e04097367645ef over 433 blocks
--- checkpoint 128 at frame 396: #fa350e0190be002e over 416 blocks
+-- checkpoint 125 at frame 366: #9069e3e1088cd2c5 over 467 blocks
+-- checkpoint 126 at frame 376: #07e96a6cc9ef7a2b over 450 blocks
+-- checkpoint 127 at frame 386: #385c3c180d7105bd over 433 blocks
+-- checkpoint 128 at frame 396: #46eaece352ed111b over 416 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 129 at frame 406: #bdcd47661482c2f3 over 423 blocks
--- checkpoint 130 at frame 416: #433f9424e6bbf419 over 420 blocks
--- checkpoint 131 at frame 426: #affb96b94bd82e6e over 418 blocks
+-- checkpoint 129 at frame 406: #e58e8ced2bfbf937 over 423 blocks
+-- checkpoint 130 at frame 416: #7b6755a15622594a over 420 blocks
+-- checkpoint 131 at frame 426: #91690ed2523c1463 over 418 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 132 at frame 436: #add51429c2666bd5 over 429 blocks
-event sfx Attack
-event sfx Damage
-event sfx Attack
-event sfx Damage
--- checkpoint 133 at frame 446: #520afb035efcdaa2 over 450 blocks
--- checkpoint 134 at frame 456: #8caaad99bd68824b over 433 blocks
-event sfx Attack
-event sfx Damage
--- checkpoint 135 at frame 466: #d1af4df6ce93a0b8 over 426 blocks
--- checkpoint 136 at frame 476: #daa130c674b42a0e over 420 blocks
--- checkpoint 137 at frame 486: #7f50f62bda75c057 over 420 blocks
--- checkpoint 138 at frame 496: #0e2d314252908d7e over 416 blocks
--- checkpoint 139 at frame 506: #9a269216d6dde55c over 416 blocks
+-- checkpoint 132 at frame 436: #3ae9f7f903ebc628 over 429 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 140 at frame 516: #cf17ffd039101bfd over 442 blocks
+-- checkpoint 133 at frame 446: #4b6ee5f31173c275 over 450 blocks
+-- checkpoint 134 at frame 456: #02340995951d4eb9 over 433 blocks
+event sfx Attack
+event sfx Damage
+-- checkpoint 135 at frame 466: #743cb0aa859830b7 over 426 blocks
+-- checkpoint 136 at frame 476: #801e166034499066 over 420 blocks
+-- checkpoint 137 at frame 486: #0784f1447c447b2f over 420 blocks
+-- checkpoint 138 at frame 496: #87134898590cd3a3 over 416 blocks
+-- checkpoint 139 at frame 506: #fc331cb437403b20 over 416 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 141 at frame 526: #b184736a0cb1963b over 452 blocks
--- checkpoint 142 at frame 536: #fa2b336b2697ba15 over 434 blocks
--- checkpoint 143 at frame 546: #d351ec9e03fcce4c over 466 blocks
+-- checkpoint 140 at frame 516: #929b34f4317735d4 over 442 blocks
+event sfx Attack
+event sfx Damage
+event sfx Attack
+event sfx Damage
+-- checkpoint 141 at frame 526: #82f67e634e7cceb6 over 452 blocks
+-- checkpoint 142 at frame 536: #66fd1161f0cb3ae1 over 434 blocks
+-- checkpoint 143 at frame 546: #2e1e0a33c7f1ba66 over 466 blocks
 == checkpoint 144 at frame 547: the first pulse over
 resource StandardMaterial3D#1800727e87cbb043
   transparency = 1
@@ -27276,7 +27276,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (455.8081, 84.6613) "-3" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.4444)
   string fallback-font (442.0391, 76.4381) "-6" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.5000)
   string fallback-font (441.0391, 75.4381) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5556)
--- checkpoint 145 at frame 548: #5fc75122a252e814 over 463 blocks
+-- checkpoint 145 at frame 548: #42f7c16493515953 over 463 blocks
 event sfx UiClick
 == checkpoint 146 at frame 549: the speed button: double speed
 resource StandardMaterial3D#16f1cc3cb92c3afe
@@ -27577,7 +27577,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (442.0508, 74.5011) "-6" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
   string fallback-font (441.0508, 73.5011) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[3]~
--- checkpoint 147 at frame 550: #27563200b2dcf269 over 463 blocks
+-- checkpoint 147 at frame 550: #9a08a0edbf2e1711 over 463 blocks
 == checkpoint 148 at frame 551: the sound button: muted
 resource StandardMaterial3D#58462933f614ca12
   transparency = 1
@@ -27931,7 +27931,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (455.8959, 80.7177) "-3" Center width=100.0000 size=17 rgba(0.5850, 0.4950, 0.7350, 0.3704)
   string fallback-font (442.0628, 72.5563) "-6" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
   string fallback-font (441.0628, 71.5563) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
--- checkpoint 149 at frame 552: #7b5d7fb86292976d over 463 blocks
+-- checkpoint 149 at frame 552: #d20f781c7b3fbb9b over 463 blocks
 event sfx UiClick
 == checkpoint 150 at frame 553: the sound button: unmuted
 resource StandardMaterial3D#af51bde300d62790
@@ -28268,7 +28268,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (441.0750, 69.6038) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[1]~
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[2]~
--- checkpoint 151 at frame 554: #97290ea5916cdfa3 over 460 blocks
+-- checkpoint 151 at frame 554: #976c07060d4e2174 over 460 blocks
 event sfx UiClick
 event ViewDeckRequested()
 == checkpoint 152 at frame 555: the deck button
@@ -28521,7 +28521,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (442.0876, 68.6435) "-6" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3667)
   string fallback-font (441.0876, 67.6435) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4074)
 gone /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
--- checkpoint 153 at frame 556: #2d1b08f060f2cfd0 over 460 blocks
+-- checkpoint 153 at frame 556: #07821c4fc8ffaf9f over 460 blocks
 event sfx UiClick
 event SaveAndMenuRequested()
 == checkpoint 154 at frame 557: the menu button
@@ -28774,7 +28774,7 @@ overlay draw calls of the battle board: 124
   string fallback-font (442.1004, 66.6752) "-6" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.3333)
   string fallback-font (441.1004, 65.6752) "-6" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.3704)
 event unhandled input: "Escape"
--- checkpoint 155 at frame 558: #4df9c12a665c710e over 460 blocks
+-- checkpoint 155 at frame 558: #d2db178094312dc8 over 460 blocks
 event unhandled input: "Escape"
 == checkpoint 156 at frame 559: Escape with nothing selected
 node /BattleCommandGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible

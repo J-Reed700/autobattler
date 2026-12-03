@@ -69,11 +69,9 @@ internal sealed class CommandTour
 
     private UnitSnapshot Enemy() => BoardHexes.Unit(_stage.Snapshot, "an enemy", unit => unit.Faction == Faction.Enemy);
 
-    private UnitSnapshot Commander() =>
-        BoardHexes.Unit(_stage.Snapshot, "the commander", unit => unit.Profile.UnitClass == UnitClass.Commander);
+    private UnitSnapshot Commander() => BoardHexes.Commander(_stage.Snapshot);
 
-    private UnitSnapshot Ally() => BoardHexes.Unit(
-        _stage.Snapshot, "an ally", unit => unit.Faction == Faction.Player && unit.Profile.UnitClass != UnitClass.Commander);
+    private UnitSnapshot Ally() => BoardHexes.Ally(_stage.Snapshot, "an ally");
 
     private HexCoord BeyondDeployZone() => BoardHexes.First(
         "an empty hex beyond the deploy zone",

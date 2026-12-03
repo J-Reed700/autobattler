@@ -16,7 +16,7 @@ internal sealed class BoardCommanderStep
 
     public IEnumerable<GoldenCue> Play()
     {
-        UnitSnapshot commander = BoardHexes.Unit(_stage.Snapshot, "commander", u => u.Profile.UnitClass == UnitClass.Commander);
+        UnitSnapshot commander = BoardHexes.Commander(_stage.Snapshot);
 
         // The commander can't be dragged, so a press on it raises HexClicked, and BattleScreen turns step mode on.
         foreach (GoldenCue cue in _stage.Pointer.ClickHex(commander.Position, _stage.ToggleCommanderStep))

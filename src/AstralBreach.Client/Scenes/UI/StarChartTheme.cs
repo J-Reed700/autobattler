@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -136,11 +137,11 @@ internal static class StarChartTheme
         return spanIndex switch
         {
             0 => (title, 0, 2),
-            1 => (title, 3, 5),
-            2 => (title, 6, 6),
-            3 => (title, 7, 9),
-            4 => (title, 10, 10),
-            _ => (title, 11, 11)
+            1 => (title, 3, ActMapSnapshot.VaultFloor - 1),
+            2 => (title, ActMapSnapshot.VaultFloor, ActMapSnapshot.VaultFloor),
+            3 => (title, ActMapSnapshot.VaultFloor + 1, ActMapSnapshot.ForgeFloor - 1),
+            4 => (title, ActMapSnapshot.ForgeFloor, ActMapSnapshot.ForgeFloor),
+            _ => (title, ActMapSnapshot.BossFloor, ActMapSnapshot.BossFloor)
         };
     }
 

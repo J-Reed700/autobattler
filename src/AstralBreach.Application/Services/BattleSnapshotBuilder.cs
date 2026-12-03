@@ -49,7 +49,8 @@ internal sealed class BattleSnapshotBuilder
                     Number: _battle.PulseNumber,
                     TicksRemaining: _battle.PulseTicksRemaining,
                     CanStart: mode.CanStartClashPulse(_battle)),
-                Polarity: _battle.Polarity),
+                Polarity: _battle.Polarity,
+                CanPlayCards: mode.CanPlayCards(_battle)),
             Resources: new PlayerResourcesSnapshot(
                 Energy: _battle.Energy,
                 WholeEnergy: EnergyAffordability.WholeEnergy(_battle.Energy),
@@ -59,6 +60,7 @@ internal sealed class BattleSnapshotBuilder
                 Stars: _battle.Stars,
                 Conduit: _battle.Conduit),
             Commander: new CommanderStatusSnapshot(
+                UnitId: _battle.PlayerCommanderId,
                 CurrentHp: _battle.PlayerCommander.CurrentHp,
                 MaxHp: _battle.PlayerCommander.Stats.MaxHp,
                 StepAvailable: _battle.CommanderStepAvailable),
@@ -174,7 +176,8 @@ internal sealed class BattleSnapshotBuilder
                 Energy: EnergyCostMapper.Of(c),
                 StarCost: c.Definition.Cost.Stars,
                 HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c.EnergyCost),
-                HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c)),
+                HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c),
+                CanPayHealthCost: HealthAffordability.CanPayFor(_battle.PlayerCommander.CurrentHp, c)),
             Payload: new CardPayloadSnapshot(
                 DeployUnitDefId: c.Definition.Play.DeployUnitDefId,
                 IsLegendaryHero: deployUnit is not null && deployUnit.Profile.IsLegendaryHero,

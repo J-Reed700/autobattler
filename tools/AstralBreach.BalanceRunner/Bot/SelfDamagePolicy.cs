@@ -21,12 +21,12 @@ internal static class SelfDamagePolicy
     public const int MinEnergyGained = 1;
 
     /// <summary>
-    /// Whether the bot plays <paramref name="card"/>, an order that costs the commander <paramref name="selfDamage"/>
-    /// health, in <paramref name="snapshot"/>.
+    /// Whether the bot plays <paramref name="card"/>, an order that costs the commander health, in
+    /// <paramref name="snapshot"/>: the game must let the commander pay it, and the bot keeps a margin on top.
     /// </summary>
-    public static bool Allows(CardSnapshot card, CardDefinition order, int selfDamage, BattleSnapshot snapshot)
+    public static bool Allows(CardSnapshot card, CardDefinition order, BattleSnapshot snapshot)
     {
-        if (snapshot.Commander.CurrentHp <= MinCommanderHealth || selfDamage >= snapshot.Commander.CurrentHp)
+        if (snapshot.Commander.CurrentHp <= MinCommanderHealth || !card.Cost.CanPayHealthCost)
         {
             return false;
         }

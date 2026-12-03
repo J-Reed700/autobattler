@@ -33,26 +33,6 @@ public sealed class StandeeLookTests
     }
 
     [Fact]
-    public void AFrameOnAnEnemyCommanderOnlyBrightensItsPedestal()
-    {
-        StandeeLook look = StandeeLook.Of(StandeeUnits.Of(Faction.Enemy).AsClass(UnitClass.Commander), Frame);
-
-        Assert.Equal(AstralPalette.Gold, look.Card.Rim);
-        Assert.Equal(new PedestalGlow(AstralPalette.Gold, 2.55f), look.Pedestal);
-        Assert.Equal(0.0f, look.Card.TierGlow);
-    }
-
-    [Fact]
-    public void AFrameOnAPlayerChampionOnlyBrightensItsPedestal()
-    {
-        StandeeLook look = StandeeLook.Of(StandeeUnits.Of(Faction.Player), Frame);
-
-        Assert.Equal(AstralPalette.PlayerAccent, look.Card.Rim);
-        Assert.Equal(new PedestalGlow(AstralPalette.PlayerAccent, 2.55f), look.Pedestal);
-        Assert.Equal(0.0f, look.Card.TierGlow);
-    }
-
-    [Fact]
     public void AHeroIsFoiledWithoutAFrame() =>
         Assert.Equal(0.90f, StandeeLook.Of(StandeeUnits.Of(Faction.Player).AsHero(), frame: null).Card.TierGlow);
 

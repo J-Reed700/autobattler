@@ -41,7 +41,7 @@ public sealed class Unit
         CurrentHp = startingHp.HasValue
             ? Math.Clamp(startingHp.Value, 1, Stats.MaxHp)
             : Stats.MaxHp;
-        Tier = 1;
+        Tier = PromotionTiers.Base;
     }
 
     public UnitId Id { get; }
@@ -51,6 +51,10 @@ public sealed class Unit
 
     public UnitStats Stats { get; private set; }
     public int Tier { get; private set; }
+
+    /// <summary>Where the unit stands on its promotion path.</summary>
+    public PromotionStage Stage => PromotionTiers.StageOf(Tier);
+
     public int CurrentHp { get; private set; }
     public int Shield { get; private set; }
     public double Mana { get; private set; }

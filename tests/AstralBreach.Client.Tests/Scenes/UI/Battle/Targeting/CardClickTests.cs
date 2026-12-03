@@ -32,10 +32,10 @@ public sealed class CardClickTests
     {
         CardSnapshot card = Targeted();
         BattleSnapshot battle = Holding(card);
-        battle = battle with { Flow = battle.Flow with { Phase = BattlePhase.ClashPulse } };
+        battle = battle with { Flow = battle.Flow with { Phase = BattlePhase.ClashPulse, CanPlayCards = false } };
 
         Assert.Equal(
-            new CardClick(CardClickKind.Refused, card, "Wait for the Clash Pulse to pause before playing cards."),
+            new CardClick(CardClickKind.Refused, card, "Cards can only be played during Command Phase in Tactical Clash mode."),
             CardClick.For(battle, card, _selection));
     }
 
@@ -132,7 +132,7 @@ public sealed class CardClickTests
     private static CardSnapshot Untargeted() => TestBattle.Card(CardType.Order, CardTargetRule.None);
 
     private static CardSnapshot Costing(EnergyCostSnapshot energy, int starCost, bool hasEnergy, bool hasStars) =>
-        Targeted() with { Cost = new CardCostSnapshot(energy, starCost, hasEnergy, hasStars) };
+        Targeted() with { Cost = new CardCostSnapshot(energy, starCost, hasEnergy, hasStars, CanPayHealthCost: true) };
 
     private static BattleSnapshot Holding(params CardSnapshot[] hand) =>
         TestBattle.With() with { Deck = new DeckSnapshot(hand, 0, 0, 0, 0, 0) };

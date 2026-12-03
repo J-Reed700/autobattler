@@ -78,11 +78,9 @@ internal sealed class CommandMoves
 
     private PanelContainer StarsPill() => In.PanelHolding("the stars pill", text => text.EndsWith(" STARS", StringComparison.Ordinal));
 
-    private UnitSnapshot Commander() =>
-        BoardHexes.Unit(_stage.Snapshot, "the commander", unit => unit.Profile.UnitClass == UnitClass.Commander);
+    private UnitSnapshot Commander() => BoardHexes.Commander(_stage.Snapshot);
 
-    private UnitSnapshot Ally() => BoardHexes.Unit(
-        _stage.Snapshot, "an ally", unit => unit.Faction == Faction.Player && unit.Profile.UnitClass != UnitClass.Commander);
+    private UnitSnapshot Ally() => BoardHexes.Ally(_stage.Snapshot, "an ally");
 
     private HexCoord FarFromCommander() => BoardHexes.First(
         "an empty hex far from the commander",

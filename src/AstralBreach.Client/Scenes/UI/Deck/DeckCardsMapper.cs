@@ -98,6 +98,6 @@ internal static class DeckCardsMapper
     {
         int carried = card.Loadout.Gear.EquippedItemIds.Count;
         string header = string.Create(CultureInfo.InvariantCulture, $"GEAR SLOTS  {carried}/{slots}");
-        return GearMapper.Card(card, header, armed, slots, catalog);
+        return GearMapper.Card(card, header, armed, catalog);
     }
 }

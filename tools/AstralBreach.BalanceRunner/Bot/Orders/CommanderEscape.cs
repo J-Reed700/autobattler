@@ -9,9 +9,6 @@ namespace AstralBreach.BalanceRunner.Bot.Orders;
 /// </summary>
 internal sealed class CommanderEscape : IOrderTactic
 {
-    /// <summary>The frontmost column the commander escapes to.</summary>
-    public const int FrontmostEscapeColumn = 2;
-
     public bool Takes(CardDefinition order) => true;
 
     public TargetChoice Choose(OrderPlay play)
@@ -23,7 +20,7 @@ internal sealed class CommanderEscape : IOrderTactic
         }
 
         HexCoord? escape = view.Grid.Hexes
-            .Where(h => !view.IsOccupied(h) && h.ToOffset().Col <= FrontmostEscapeColumn)
+            .Where(h => !view.IsOccupied(h) && view.Grid.IsInStartingZone(Faction.Player, h))
             .OrderByDescending(h => view.Enemies.Min(e => h.DistanceTo(e.Position)))
             .ThenBy(h => h.ToOffset().Col)
             .Select(static h => (HexCoord?)h)

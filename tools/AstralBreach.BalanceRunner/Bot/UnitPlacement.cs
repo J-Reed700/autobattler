@@ -32,7 +32,7 @@ internal sealed class UnitPlacement(IContentCatalog catalog, DeployHexChoice dep
             return TargetChoice.At(copy.Position);
         }
 
-        if (deployHexes.FirstOpen(IsFrontliner(unit) ? DeployHexChoice.FrontlineColumns : DeployHexChoice.BacklineColumns) is { } open)
+        if (deployHexes.FirstOpen(IsFrontliner(unit) ? deployHexes.FrontlineColumns : deployHexes.BacklineColumns) is { } open)
         {
             return TargetChoice.At(open);
         }

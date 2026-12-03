@@ -23,7 +23,7 @@ internal sealed class RunTelemetry
     {
         _hullSalvage = new HullSalvageReadout(row, ValueFontSize, ActMapHud.RuleHeight);
         row.AddChild(AstralUiKit.CreateVerticalRule(ActMapHud.RuleHeight));
-        row.AddChild(Cell("SECTOR", "FLOOR 0 / 12", AstralPalette.TextPrimary, "Current Act & Sector Floor Progress", out _floor));
+        row.AddChild(Cell("SECTOR", string.Empty, AstralPalette.TextPrimary, "Current Act & Sector Floor Progress", out _floor));
 
         _depthRule = AstralUiKit.CreateVerticalRule(ActMapHud.RuleHeight);
         _depthRule.Visible = false;

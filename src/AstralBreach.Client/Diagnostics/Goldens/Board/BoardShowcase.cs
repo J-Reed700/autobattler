@@ -77,6 +77,9 @@ internal sealed class BoardShowcase
     /// <summary>The battle's snapshot with the showcase units added.</summary>
     public BattleSnapshot Snapshot { get; }
 
+    /// <summary>The player's commander on the showcase battlefield.</summary>
+    public UnitSnapshot Commander => BoardHexes.Commander(Snapshot);
+
     /// <summary>The first unit of the content unit <paramref name="defId"/> on the showcase battlefield.</summary>
     public UnitSnapshot Unit(string defId) => BoardHexes.Unit(Snapshot, defId, u => u.Profile.DefId.Value == defId);
 

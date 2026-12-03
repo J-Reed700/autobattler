@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Targeting;
@@ -21,9 +22,10 @@ internal sealed record CardClick(CardClickKind Kind, CardSnapshot Card, string T
             return null;
         }
 
-        if (battle.Flow.Mode == BattleModeKind.TacticalClash && battle.Flow.Phase != BattlePhase.Command)
+        if (!battle.Flow.CanPlayCards)
         {
-            return new CardClick(CardClickKind.Refused, card, "Wait for the Clash Pulse to pause before playing cards.");
+            string wording = BattleCommandErrorText.ForCardPlay(BattleCommandError.CardsOnlyInCommandPhase, card.InstanceId, null, card.Cost, battle.Resources);
+            return new CardClick(CardClickKind.Refused, card, wording);
         }
 
         if (!card.Cost.IsAffordable)

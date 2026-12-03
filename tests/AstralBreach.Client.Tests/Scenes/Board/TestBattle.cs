@@ -13,13 +13,23 @@ internal static class TestBattle
 {
     /// <summary>A battle in its Command Phase with <paramref name="units"/> on the board and the commander's step unused.</summary>
     public static BattleSnapshot With(params UnitSnapshot[] units) => new(
-        new BattleFlowSnapshot(BattleModeKind.TacticalClash, BattlePhase.Command, BattleOutcome.InProgress, CurrentTick: 0, new BattlePulseSnapshot(Number: 1, TicksRemaining: 0, CanStart: true), BattlePolarity.Solar),
+        new BattleFlowSnapshot(BattleModeKind.TacticalClash, BattlePhase.Command, BattleOutcome.InProgress, CurrentTick: 0, new BattlePulseSnapshot(Number: 1, TicksRemaining: 0, CanStart: true), BattlePolarity.Solar, CanPlayCards: true),
         new PlayerResourcesSnapshot(Energy: 0.0, WholeEnergy: 0, MaxEnergy: 0, BankedEnergy: 0, PreserveUnspentEnergy: false, Stars: 0, Conduit: 0),
-        new CommanderStatusSnapshot(CurrentHp: 80, MaxHp: 80, StepAvailable: true),
+        new CommanderStatusSnapshot(CommanderIdOf(units), CurrentHp: 80, MaxHp: 80, StepAvailable: true),
         new DeckSnapshot([], 0, 0, 0, 0, 0),
         new BattlefieldSnapshot(units, [], []),
         new EnemyForecastSnapshot([], [], TotalWaves: 1, CurrentWave: 1, NextWavePulse: null, NextWaveCount: 0),
         new EncounterSnapshot("Test Encounter", EncounterTier.Skirmish, IsBoss: false, SectorModifierRules.For(SectorModifier.None), 0, 0, Doctrine: null));
+
+    // The id the commander status names when the player's commander is not on the board, as after it has fallen.
+    private static readonly UnitId NoCommanderId = new(900_000);
+
+    // The player's commander is the unit of that class on the player's side; a board without one names an id no unit has.
+    private static UnitId CommanderIdOf(UnitSnapshot[] units) =>
+        units.Where(unit => unit.Faction == Faction.Player && unit.Profile.UnitClass == UnitClass.Commander)
+            .Select(unit => unit.Id)
+            .DefaultIfEmpty(NoCommanderId)
+            .First();
 
     /// <summary>
     /// A railgunner champion of <paramref name="faction"/> on <paramref name="position"/>, unhurt, with no statuses and
@@ -53,7 +63,7 @@ internal static class TestBattle
         new CardDefId("card_test"),
         IsFractured: false,
         new CardProfileSnapshot("Test Card", "A test card.", CardRarity.Common, IsHero: false, new CardTargeting(cardType, targetRule, DeployUnitDefId: null, CarriesAugment: false, SacrificesTarget: false)),
-        new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), StarCost: 0, HasEnoughEnergy: true, HasEnoughStars: true),
+        new CardCostSnapshot(new EnergyCostSnapshot(1, false, 0), StarCost: 0, HasEnoughEnergy: true, HasEnoughStars: true, CanPayHealthCost: true),
         new CardPayloadSnapshot(DeployUnitDefId: null, IsLegendaryHero: false, IsReforming: false, AugmentSlot: null, StarsGranted: 0),
         new CardLoadoutSnapshot(UpgradeLevel: 0, EnchantmentId: null, EnchantmentName: null, EquippedItemIds: []));
 }

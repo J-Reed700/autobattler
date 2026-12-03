@@ -30,10 +30,16 @@ public sealed class TacticalPulseModeController : IBattleModeController
         battle.BeginCommandPhase();
     }
 
+    public bool CanPlayCards(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return battle.Phase == BattlePhase.Command;
+    }
+
     public CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Phase != BattlePhase.Command)
+        if (!CanPlayCards(battle))
         {
             return CardPlayOutcome.Fail(BattleCommandError.CardsOnlyInCommandPhase);
         }

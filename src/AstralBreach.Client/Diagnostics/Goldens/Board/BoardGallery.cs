@@ -27,17 +27,33 @@ internal sealed class BoardGallery
         _open = [.. BattleFactory.Board.Hexes.Where(hex => BoardHexes.IsEmpty(battle, hex))];
     }
 
-    /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>.</summary>
+    /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>, and the battle's own commander still its commander.</summary>
     /// <exception cref="InvalidOperationException">The battle has too few open hexes, so the scenario lost its way.</exception>
-    public BattleSnapshot With(int firstId, IReadOnlyList<BoardGalleryUnit> units)
+    public BattleSnapshot With(int firstId, IReadOnlyList<BoardGalleryUnit> units) => Stand(firstId, units).Battle;
+
+    /// <summary>
+    /// The battle with <paramref name="units"/> stood as <see cref="With"/> does, the one at <paramref name="commanderIndex"/>
+    /// the player's commander. A battle fields one commander, so it replaces the battle's own.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The battle has too few open hexes, or the unit at the index is not a player's commander.</exception>
+    public BattleSnapshot WithCommander(int firstId, IReadOnlyList<BoardGalleryUnit> units, int commanderIndex)
+    {
+        (BattleSnapshot battle, List<UnitSnapshot> made) = Stand(firstId, units);
+        UnitSnapshot commander = made[commanderIndex];
+        return commander is { Faction: Faction.Player, Profile.UnitClass: UnitClass.Commander }
+            ? battle with { Commander = battle.Commander with { UnitId = commander.Id } }
+            : throw new InvalidOperationException($"Gallery unit {commanderIndex} is not a player's commander, so it cannot lead the battle.");
+    }
+
+    private (BattleSnapshot Battle, List<UnitSnapshot> Made) Stand(int firstId, IReadOnlyList<BoardGalleryUnit> units)
     {
         if (units.Count > _open.Count)
         {
             throw new InvalidOperationException($"The board has {_open.Count} open hexes for {units.Count} gallery units.");
         }
 
-        IEnumerable<UnitSnapshot> made = units.Select((unit, i) => Snapshot(new UnitId(firstId + i), _open[i], unit));
-        return _battle with { Battlefield = _battle.Battlefield with { Units = [.. _battle.Battlefield.Units, .. made] } };
+        List<UnitSnapshot> made = [.. units.Select((unit, i) => Snapshot(new UnitId(firstId + i), _open[i], unit))];
+        return (_battle with { Battlefield = _battle.Battlefield with { Units = [.. _battle.Battlefield.Units, .. made] } }, made);
     }
 
     private static UnitSnapshot Snapshot(UnitId id, HexCoord hex, BoardGalleryUnit unit) =>

@@ -25,9 +25,11 @@ internal sealed partial class StarChartLanesCanvas : Control
     private MapNodeType? _filterType;
     private bool _filterHazard;
     private int _actNumber = 1;
-    private int _totalFloors = 12;
+    private int? _totalFloors;
     private int _currentFloor = -1;
     private float _pulseTime;
+
+    private int TotalFloors => _totalFloors ?? throw new InvalidOperationException("The star chart lanes draw only once their graph is set.");
 
     public StarChartLanesCanvas()
     {
@@ -54,7 +56,7 @@ internal sealed partial class StarChartLanesCanvas : Control
         Dictionary<MapNodeId, Vector2> positions)
     {
         _actNumber = actNumber;
-        _totalFloors = Math.Max(1, totalFloors);
+        _totalFloors = totalFloors;
         _currentFloor = currentFloor;
         _nodes = nodes;
         _edges = edges;

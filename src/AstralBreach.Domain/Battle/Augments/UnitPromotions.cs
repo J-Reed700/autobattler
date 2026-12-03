@@ -39,16 +39,22 @@ internal sealed class UnitPromotions(
 
     private void UnlockTier(Unit unit)
     {
-        if (unit.Tier == PromotionTiers.Veteran)
+        switch (unit.Stage)
         {
-            TriggerDefinition unlock = unit.Definition.Promotion.Tier2UnlockTriggerId is AugmentDefId named
-                ? augments.Get(named)
-                : augments.Tier2UnlockOf(unit.Definition.Profile.MovementArchetype);
-            FitOnce(unit, unlock);
-        }
-        else if (unit.Tier == PromotionTiers.Apex)
-        {
-            FitOnce(unit, augments.ApexUnlock);
+            case PromotionStage.Veteran:
+                TriggerDefinition unlock = unit.Definition.Promotion.Tier2UnlockTriggerId is AugmentDefId named
+                    ? augments.Get(named)
+                    : augments.Tier2UnlockOf(unit.Definition.Profile.MovementArchetype);
+                FitOnce(unit, unlock);
+                break;
+            case PromotionStage.Apex:
+                FitOnce(unit, augments.ApexUnlock);
+                break;
+            case PromotionStage.Base:
+            case PromotionStage.PastApex:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(unit), unit.Stage, "Undefined promotion stage.");
         }
     }
 

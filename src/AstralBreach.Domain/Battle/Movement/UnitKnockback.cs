@@ -33,7 +33,7 @@ internal sealed class UnitKnockback(
             return;
         }
 
-        HexCoord direction = PushDirection(awayFromHex, origin.Value, target.Faction);
+        HexCoord direction = KnockbackDirection.Away(awayFromHex, origin.Value, target.Faction);
         (HexCoord stoppedAt, bool collided, UnitId? blockerId) = Slide(targetId, origin.Value, direction, distance);
         shifts.Notify(targetId, origin.Value, stoppedAt, wasForced: true);
         if (!collided)
@@ -98,39 +98,5 @@ internal sealed class UnitKnockback(
         {
             effects.ApplyStatus(sourceId, unit.Id, status.Value, stacks);
         }
-    }
-
-    /// <summary>
-    /// The board direction most nearly away from <paramref name="awayFromHex"/>, the first listed of equals. A unit
-    /// knocked from its own hex is driven back toward its own side's edge.
-    /// </summary>
-    private static HexCoord PushDirection(HexCoord awayFromHex, HexCoord targetHex, Faction targetFaction)
-    {
-        if (awayFromHex == targetHex)
-        {
-            return targetFaction switch
-            {
-                Faction.Enemy => new HexCoord(1, 0),
-                Faction.Player => new HexCoord(-1, 0),
-                _ => throw new ArgumentOutOfRangeException(nameof(targetFaction), targetFaction, "A unit fights for the player or the enemy."),
-            };
-        }
-
-        int dq = targetHex.Q - awayFromHex.Q;
-        int dr = targetHex.R - awayFromHex.R;
-        int ds = targetHex.S - awayFromHex.S;
-        HexCoord best = HexCoord.Directions[0];
-        int bestDot = int.MinValue;
-        foreach (HexCoord direction in HexCoord.Directions)
-        {
-            int dot = (dq * direction.Q) + (dr * direction.R) + (ds * direction.S);
-            if (dot > bestDot)
-            {
-                bestDot = dot;
-                best = direction;
-            }
-        }
-
-        return best;
     }
 }

@@ -33,10 +33,16 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
         battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
     }
 
+    public bool CanPlayCards(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return battle.Outcome == BattleOutcome.InProgress;
+    }
+
     public CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Outcome != BattleOutcome.InProgress)
+        if (!CanPlayCards(battle))
         {
             return CardPlayOutcome.Fail(BattleCommandError.BattleEnded);
         }

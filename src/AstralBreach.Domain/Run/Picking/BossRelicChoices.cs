@@ -10,20 +10,13 @@ namespace AstralBreach.Domain.Run.Picking;
 /// </summary>
 internal static class BossRelicChoices
 {
-    private static readonly ImmutableArray<Func<RelicDefinition, bool>> Tiers =
-    [
-        static relic => relic.Rarity == RelicRarity.Boss,
-        static relic => relic.Rarity == RelicRarity.Rare,
-        static relic => relic.Rarity != RelicRarity.Starter
-    ];
-
     public static ImmutableArray<RelicDefId> Pick(
         IReadOnlyList<RelicDefinition> pool, IReadOnlyCollection<RelicDefId> owned, int count, DeterministicRng rng)
     {
         var chosen = new List<RelicDefinition>(count);
-        foreach (Func<RelicDefinition, bool> tier in Tiers)
+        foreach (ImmutableArray<RelicDefinition> tier in BossRelicTiers.Unowned(pool, owned))
         {
-            AppendTier(pool.Where(relic => !owned.Contains(relic.Id) && !chosen.Contains(relic) && tier(relic)).ToList(), chosen, count, rng);
+            AppendTier([.. tier.Where(relic => !chosen.Contains(relic))], chosen, count, rng);
         }
 
         return [.. chosen.Select(static relic => relic.Id)];
