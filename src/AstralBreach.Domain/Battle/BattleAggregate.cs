@@ -37,7 +37,6 @@ public sealed class BattleAggregate : IBattleCombatContext
     public const int OpeningHandDrawCount = CommandEconomy.OpeningHandDrawCount;
     public const int BaseCommandEnergy = CommandEconomy.BaseCommandEnergy;
     public const int BaseHandDrawCount = CommandEconomy.BaseHandDrawCount;
-    public const int DefaultMaxEnergy = CommandEconomy.DefaultMaxEnergy;
     public const int MaxShiftBuffsPerUnitPerPulse = UnitShifts.MaxBuffsPerUnitPerPulse;
 
     private readonly BattleServices _services;
@@ -82,7 +81,7 @@ public sealed class BattleAggregate : IBattleCombatContext
         _synergies = new BattleSynergies(_roster);
         var reaches = new FoeReaches(_roster);
         _effects = new UnitEffects(_roster, _synergies, _timeline, bus);
-        _relics = RelicPassives.Of(setup.Relics, DefaultMaxEnergy);
+        _relics = RelicPassives.Of(setup.Relics, CommandEconomy.DefaultMaxEnergy);
         _economy = new CommandEconomy(_relics, _roster, _timeline, services.Deck, services.Rng);
         _tide = new PolarityTide(_relics, _roster, _synergies, reaches, _effects, _timeline, bus);
         _zone = new PlayerDeployZone(_roster);
@@ -156,6 +155,7 @@ public sealed class BattleAggregate : IBattleCombatContext
     public int? NextWavePulse => _waves.NextWavePulse;
     public int NextWaveCount => _waves.NextWaveCount;
     public IReadOnlyList<EnemySpawnSpec> PendingWaveSpawns => _waves.Pending;
+    public IReadOnlyList<SkippedSpawn> SkippedWaveSpawns => _waves.Skipped;
     public UnitId? DoctrineBearerId => _waves.DoctrineBearerId;
     public bool CommanderStepAvailable => _commanderStep.IsAvailable(Outcome, Phase);
 

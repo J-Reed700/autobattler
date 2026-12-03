@@ -40,9 +40,9 @@ internal sealed class EncounterDoctrine
     }
 
     /// <summary>Notes the bearer when <paramref name="spawn"/> is it and its unit arrived.</summary>
-    public void Arrived(EnemySpawnSpec spawn, Unit? unit)
+    public void Arrived(EnemySpawnSpec spawn, Unit unit)
     {
-        if (spawn.IsDoctrineBearer && unit is not null)
+        if (spawn.IsDoctrineBearer)
         {
             BearerId = unit.Id;
         }

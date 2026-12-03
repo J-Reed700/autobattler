@@ -40,6 +40,7 @@ public sealed class TierAscensionTests
         Unit bulwark = DeployBulwark(battle);
 
         battle.TryPromoteUnit(bulwark.Id);
+        battle.EventBus.Flush();
 
         // Silent tier2_bulwark_bastion passive attached without emitting AugmentAttachedEvent.
         Assert.Contains(bulwark.AttachedAugments, a => a.Id == Tier2BulwarkId);
@@ -54,6 +55,19 @@ public sealed class TierAscensionTests
         Assert.Equal(0, bulwark.Shield);
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         Assert.Equal(15, bulwark.Shield);
+    }
+
+    [Fact]
+    public void APromotionIsDeliveredWithTheEventsOfItsCommandAndNotBefore()
+    {
+        BattleAggregate battle = _fixture.CreateBattle([]);
+        Unit bulwark = DeployBulwark(battle);
+
+        battle.TryPromoteUnit(bulwark.Id);
+        Assert.Empty(_fixture.Events.Events.OfType<UnitPromotedEvent>());
+
+        battle.EventBus.Flush();
+        Assert.Single(_fixture.Events.Events.OfType<UnitPromotedEvent>(), e => e.UnitId == bulwark.Id);
     }
 
     [Fact]
