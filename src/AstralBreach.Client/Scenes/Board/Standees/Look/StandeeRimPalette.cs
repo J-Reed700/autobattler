@@ -26,15 +26,14 @@ internal static class StandeeRimPalette
     public static Color Of(UnitSnapshot unit) =>
         OfStanding(unit) ?? OfTraits(unit.Profile.Traits ?? []) ?? OfWords(unit.Profile) ?? OfClass(unit.Profile.UnitClass);
 
-    /// <summary>The color of <paramref name="trait"/>, or null for a trait without one.</summary>
-    public static Color? OfTrait(UnitTrait trait) => trait switch
+    /// <summary>The color of <paramref name="trait"/>, the one it has on every screen, or null for a trait that draws no rim.</summary>
+    public static Color? OfTrait(UnitTrait trait) => DrawsRim(trait) ? AstralPalette.ForTrait(trait) : null;
+
+    // Aegis, Flux and Reaper units are marked by their faction or standing instead, so their trait adds no rim.
+    private static bool DrawsRim(UnitTrait trait) => trait switch
     {
-        UnitTrait.Forge => AstralPalette.ForgeMoltenGold,
-        UnitTrait.Eclipse => AstralPalette.EclipseViolet,
-        UnitTrait.Kinetic => AstralPalette.KineticCrimson,
-        UnitTrait.Chrono => AstralPalette.ChronoEmerald,
-        UnitTrait.Swarm or UnitTrait.Blight => AstralPalette.ReefOrchid,
-        UnitTrait.Aegis or UnitTrait.Flux or UnitTrait.Reaper => null,
+        UnitTrait.Aegis or UnitTrait.Flux or UnitTrait.Reaper => false,
+        UnitTrait.Swarm or UnitTrait.Blight or UnitTrait.Chrono or UnitTrait.Forge or UnitTrait.Eclipse or UnitTrait.Kinetic => true,
         _ => throw new ArgumentOutOfRangeException(nameof(trait), trait, "Not a unit trait."),
     };
 

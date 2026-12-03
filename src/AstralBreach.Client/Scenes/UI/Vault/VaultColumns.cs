@@ -12,7 +12,7 @@ internal static class VaultColumns
     {
         ArgumentNullException.ThrowIfNull(gear);
         Color rarityColor = AstralUiKit.ForItemRarity(gear.Heading.Rarity);
-        PanelContainer card = VaultColumnShell.Create(rarityColor, disabled: false, out VBoxContainer content);
+        PanelContainer card = VaultCard(rarityColor, CardShellState.Open, out VBoxContainer content);
 
         GearCardHeading.Add(art, content, gear.Heading);
         VaultColumnBody.AddDescription(content, gear.Description);
@@ -28,7 +28,7 @@ internal static class VaultColumns
     {
         ArgumentNullException.ThrowIfNull(relic);
         Color rarityColor = RelicRarityColor.For(relic.Rarity);
-        PanelContainer card = VaultColumnShell.Create(rarityColor, disabled: false, out VBoxContainer content);
+        PanelContainer card = VaultCard(rarityColor, CardShellState.Open, out VBoxContainer content);
 
         OfferHeading.AddTopRow(content, art.GetCardArt(relic.ArtKey), "ANCIENT RELIC", relic.RarityBadge, rarityColor);
         OfferHeading.AddName(content, relic.Name);
@@ -44,7 +44,7 @@ internal static class VaultColumns
     public static PanelContainer Cache(ArtLibrary art, VaultCacheModel cache, Action extract)
     {
         ArgumentNullException.ThrowIfNull(cache);
-        PanelContainer card = VaultColumnShell.Create(AstralPalette.ShieldCyan, disabled: false, out VBoxContainer content);
+        PanelContainer card = VaultCard(AstralPalette.ShieldCyan, CardShellState.Open, out VBoxContainer content);
 
         OfferHeading.AddTopRow(content, art.GetMapIcon("map_icon_vault"), cache.Eyebrow, "CACHE", AstralPalette.ShieldCyan);
         VaultColumnBody.AddTitle(content, cache.Headline, AstralPalette.AccentBrassBright);
@@ -60,7 +60,7 @@ internal static class VaultColumns
     public static PanelContainer Closed(VaultClosedColumnModel closed)
     {
         ArgumentNullException.ThrowIfNull(closed);
-        PanelContainer card = VaultColumnShell.Create(AstralPalette.Hairline, disabled: true, out VBoxContainer content);
+        PanelContainer card = VaultCard(AstralPalette.Hairline, CardShellState.Closed, out VBoxContainer content);
 
         OfferHeading.AddTopRowWithoutEmblem(content, closed.Eyebrow, closed.Badge, AstralPalette.TextDim);
         VaultColumnBody.AddTitle(content, closed.Title, AstralPalette.TextMuted);
@@ -71,4 +71,8 @@ internal static class VaultColumns
         VaultColumnBody.AddFooterButton(content, btn);
         return card;
     }
+
+    private static PanelContainer VaultCard(Color accent, CardShellState state, out VBoxContainer content) => CardShell.Create(
+        new CardShellModel(accent, new Vector2(0f, 330f), CardShellWidth.Fill, CardShellPadding.Roomy, state),
+        out content);
 }

@@ -33,7 +33,8 @@ internal static class ForgeCampMapper
         CardRarity rarity = card.Definition.Rarity;
         return new ForgeUpgradeTileModel(
             Card(card, catalog),
-            CardUpgradeText.CostPreview(card),
+            card.Cost,
+            CardUpgradeText.CostAfter(card),
             CardUpgradeText.UpgradedName(card),
             rarity,
             BadgeText.ForCardRarity(rarity),

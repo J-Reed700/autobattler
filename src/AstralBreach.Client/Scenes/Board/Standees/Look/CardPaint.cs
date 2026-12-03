@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -31,7 +32,7 @@ internal sealed record CardPaint(
             rim,
             CardStatuses.Of(unit.Condition),
             foiled ? Mathf.Max(GlowOf(rank), FoilGlow) : GlowOf(rank),
-            unit.Stats.MaxHp > 0 ? Mathf.Clamp((float)unit.Condition.Shield / unit.Stats.MaxHp, 0.0f, 1.0f) : 0.0f,
+            UnitVitals.ShieldRatio(unit),
             rank.Large ? 1.0f : 0.0f,
             unit.Faction != Faction.Enemy);
     }

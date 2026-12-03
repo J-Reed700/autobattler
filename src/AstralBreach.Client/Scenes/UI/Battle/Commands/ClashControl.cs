@@ -38,7 +38,7 @@ internal sealed class ClashControl
             _state.RestartStreak();
             _state.Sfx?.PlayAbilityCast();
             _toast("CLASH PULSE ENGAGED.");
-            _refresh.Refresh(resetActors: false);
+            _refresh.Refresh();
         }
     }
 }

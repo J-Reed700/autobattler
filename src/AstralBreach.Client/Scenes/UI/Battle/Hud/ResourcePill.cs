@@ -26,15 +26,7 @@ internal sealed class ResourcePill
         };
         Panel.AddThemeStyleboxOverride("panel", AstralUiKit.MakePillStyle(accent, FillOpacity, 2));
         PanelContainer panel = Panel;
-        panel.GuiInput += @event =>
-        {
-            if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
-            {
-                state.Sfx?.PlayUiClick();
-                GlossaryRequests.Open(panel, glossaryId);
-                panel.AcceptEvent();
-            }
-        };
+        GlossaryRequests.OpenOnClick(panel, glossaryId, () => state.Sfx?.PlayUiClick());
 
         _value = AddValue(panel, initialText, accent);
         panel.Visible = false;

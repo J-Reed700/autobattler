@@ -1,3 +1,4 @@
+using AstralBreach.Client.Presentation;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics;
@@ -8,8 +9,6 @@ namespace AstralBreach.Client.Diagnostics;
 /// </summary>
 public sealed class ScreenshotRecorder
 {
-    private const string HeadlessDisplayServer = "headless";
-
     // Containers lay out their children deferred, so the first drawn frame can still show the old layout.
     private const int FramesToSettle = 2;
 
@@ -20,7 +19,7 @@ public sealed class ScreenshotRecorder
     public ScreenshotRecorder(Node owner, string? requestedDirectory)
     {
         _owner = owner ?? throw new ArgumentNullException(nameof(owner));
-        bool canRender = DisplayServer.GetName() != HeadlessDisplayServer;
+        bool canRender = !DisplayServers.IsHeadless(DisplayServer.GetName());
         _directory = canRender ? requestedDirectory : null;
         Status = (requestedDirectory, canRender) switch
         {

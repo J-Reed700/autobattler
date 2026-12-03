@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -84,10 +85,7 @@ public sealed class RunEndMapperTests
 
         Assert.Equal("2 RELICS", relics.Count);
         Assert.Equal(
-            [
-                new RunEndRelicModel(RelicRarity.Rare, reaper.Name, "RARE", reaper.Description, $"{reaper.Name} [Rare]\n{reaper.Description}"),
-                new RunEndRelicModel(RelicRarity.Boss, hive.Name, "BOSS", hive.Description, $"{hive.Name} [Boss]\n{hive.Description}"),
-            ],
+            [RelicCardMapper.For(reaper), RelicCardMapper.For(hive)],
             relics.Relics);
     }
 

@@ -1,5 +1,4 @@
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.CardFace;
 
@@ -26,16 +25,6 @@ internal static class CardFaceText
 
     /// <summary>The cue of a banner, played once.</summary>
     public const string BannerOnce = "BANNER · ONCE";
-
-    /// <summary>The type tag of a card of <paramref name="type"/>.</summary>
-    public static string TypeTag(CardType type) => type switch
-    {
-        CardType.Unit => "UNIT",
-        CardType.Order => "ORDER",
-        CardType.Augment => "AUGMENT",
-        CardType.Banner => "BANNER",
-        _ => type.ToString().ToUpperInvariant()
-    };
 
     /// <summary>The type tag <paramref name="typeTag"/> of a hero's card.</summary>
     public static string HeroTag(string typeTag) => $"{typeTag} · HERO";

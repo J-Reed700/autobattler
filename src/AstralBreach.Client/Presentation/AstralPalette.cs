@@ -76,17 +76,26 @@ public static class AstralPalette
     public static readonly Color ArmamentArmor = new(0.42f, 0.74f, 0.86f, 1.0f);       // Armament: Armor
     public static readonly Color ArmamentAura = new(0.74f, 0.52f, 0.96f, 1.0f);        // Armament: Aura
 
-    public static Color ForFaction(string? factionTag) => (factionTag ?? string.Empty).ToLowerInvariant() switch
+    /// <summary>The signature color of the faction tagged <paramref name="factionTag"/>; neutral cards take gold.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The tag names no faction.</exception>
+    public static Color ForFaction(string factionTag)
     {
-        "aegis" => PlayerAccent,
-        "ossuary" => ReefOrchid,
-        "chrono" => ChronoEmerald,
-        "forge" => ForgeMoltenGold,
-        "eclipse" => EclipseViolet,
-        "kinetic" => KineticCrimson,
-        _ => Gold
-    };
+        ArgumentNullException.ThrowIfNull(factionTag);
+        return factionTag.ToLowerInvariant() switch
+        {
+            FactionTags.Neutral => Gold,
+            "aegis" => PlayerAccent,
+            "ossuary" => ReefOrchid,
+            "chrono" => ChronoEmerald,
+            "forge" => ForgeMoltenGold,
+            "eclipse" => EclipseViolet,
+            "kinetic" => KineticCrimson,
+            _ => throw new ArgumentOutOfRangeException(nameof(factionTag), factionTag, "Not a faction tag.")
+        };
+    }
 
+    /// <summary>The one color <paramref name="trait"/> takes on every screen: its glossary badge, its synergy row, its standee's rim.</summary>
+    /// <exception cref="ArgumentOutOfRangeException">The trait is not a unit trait.</exception>
     public static Color ForTrait(UnitTrait trait) => trait switch
     {
         UnitTrait.Aegis => PlayerAccent,
@@ -98,7 +107,7 @@ public static class AstralPalette
         UnitTrait.Forge => ForgeMoltenGold,
         UnitTrait.Eclipse => EclipseViolet,
         UnitTrait.Kinetic => KineticCrimson,
-        _ => Gold
+        _ => throw new ArgumentOutOfRangeException(nameof(trait), trait, "Not a unit trait.")
     };
 
     public static Color ForArmamentSlot(ArmamentSlot slot) => slot switch
@@ -116,7 +125,7 @@ public static class AstralPalette
         CardType.Order => new Color(0.595f, 0.505f, 0.725f, 1.0f),   // Muted Amethyst
         CardType.Augment => new Color(0.805f, 0.640f, 0.365f, 1.0f), // Brushed Brass
         CardType.Banner => new Color(0.395f, 0.655f, 0.545f, 1.0f),  // Tactical Sage
-        _ => PanelBorder
+        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "Not a card type.")
     };
 
     public static Color ForCardType(CardType type, ArmamentSlot? augmentSlot) =>
@@ -129,7 +138,7 @@ public static class AstralPalette
         StatusType.Stasis => new Color(0.495f, 0.715f, 0.825f, 1.0f),
         StatusType.Overload => new Color(0.835f, 0.715f, 0.365f, 1.0f),
         StatusType.Blight => new Color(0.515f, 0.705f, 0.415f, 1.0f),
-        _ => TextPrimary
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Not a status.")
     };
 
     public static string ShortStatusLabel(StatusType status) => status switch
@@ -139,7 +148,7 @@ public static class AstralPalette
         StatusType.Stasis => "STA",
         StatusType.Overload => "OVL",
         StatusType.Blight => "BLG",
-        _ => "STS"
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Not a status.")
     };
 
     public static StyleBoxFlat MakePanelStyle(Color bg, Color border, int cornerRadius = 3, int borderWidth = 1)

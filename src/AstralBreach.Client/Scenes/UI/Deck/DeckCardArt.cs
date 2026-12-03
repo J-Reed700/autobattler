@@ -22,7 +22,7 @@ internal static class DeckCardArt
                 null,
                 banner.Name,
                 banner.Description);
-            col.AddChild(CardBannerBuilder.CreateArtBanner(texture, typeColor, height: 54f, fadeColor: AstralPalette.SurfaceElevated));
+            col.AddChild(CardBannerBuilder.CreateArtBanner(texture, typeColor, 54f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
         }
 
         if (art.Unit is { } unit)

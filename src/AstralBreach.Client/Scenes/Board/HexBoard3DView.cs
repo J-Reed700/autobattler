@@ -21,7 +21,7 @@ namespace AstralBreach.Client.Scenes.Board;
 public sealed partial class HexBoard3DView : Control
 {
     private readonly ArtLibrary _art;
-    private readonly BoardState _state = new();
+    private readonly BoardState _state;
     private readonly Func<CanvasItem, IBoardCanvas> _overlayCanvasFor;
 
     private ActTheme _actTheme = ActTheme.AstralPerimeter;
@@ -50,6 +50,7 @@ public sealed partial class HexBoard3DView : Control
         ArgumentNullException.ThrowIfNull(overlayCanvasFor);
         _art = art;
         _overlayCanvasFor = overlayCanvasFor;
+        _state = new BoardState(_actTheme);
     }
 
     private LiveBoard Live => _live ?? throw new InvalidOperationException("The board's scene has not been built yet.");
@@ -63,23 +64,27 @@ public sealed partial class HexBoard3DView : Control
         MouseExited += OnMouseExited;
     }
 
-    public void BindSession(BattleSession session, BattleSnapshot snapshot, bool resetActors = false)
+    /// <summary>Shows <paramref name="snapshot"/> of the battle that goes on: its units walk to where it puts them and the polarity lighting eases.</summary>
+    /// <exception cref="ArgumentException">The battle's board is not the board this view is laid out for.</exception>
+    public void BindSession(BattleSession session, BattleSnapshot snapshot)
     {
-        EnsureSceneBuilt();
-        if (!session.Board.Hexes.ToHashSet().SetEquals(BattleFactory.Board.Hexes))
-        {
-            throw new ArgumentException("The battle's board is not the board this view is laid out for.", nameof(session));
-        }
+        Attach(session, snapshot);
+        SetPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
+        Live.ShowUnits(snapshot, instant: false, _commanderCosmetics);
+        Live.RefreshAll();
+    }
 
-        _state.Battle.Bind(session, snapshot);
-        if (resetActors)
-        {
-            Live.Reset();
-        }
-
-        SetPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot), instant: resetActors);
-
-        Live.ShowUnits(snapshot, instant: resetActors, _commanderCosmetics);
+    /// <summary>
+    /// Shows <paramref name="snapshot"/> of a battle that has just begun: it drops what the last battle left, and puts
+    /// the units and the polarity lighting where they stand at once.
+    /// </summary>
+    /// <exception cref="ArgumentException">The battle's board is not the board this view is laid out for.</exception>
+    public void BindNewSession(BattleSession session, BattleSnapshot snapshot)
+    {
+        Attach(session, snapshot);
+        Live.Reset();
+        SnapPolarityTheme(snapshot.Flow.Polarity, PolarityPresence.IsActive(snapshot));
+        Live.ShowUnits(snapshot, instant: true, _commanderCosmetics);
         Live.RefreshAll();
     }
 
@@ -94,13 +99,13 @@ public sealed partial class HexBoard3DView : Control
     }
 
     /// <summary>Smoothly shifts the 3D directional key light warmth for Eclipse Solar vs Umbral Polarity.</summary>
-    public void SetPolarityTheme(BattlePolarity polarity, bool active, bool instant = false)
+    public void SetPolarityTheme(BattlePolarity polarity, bool active) => _state.Lighting.SetPolarity(polarity, active);
+
+    /// <summary>Shifts the key light's warmth for the polarity at once, with no easing.</summary>
+    public void SnapPolarityTheme(BattlePolarity polarity, bool active)
     {
-        _state.Lighting.SetPolarity(polarity, active);
-        if (_live is not null && instant)
-        {
-            _live.SnapLighting();
-        }
+        SetPolarityTheme(polarity, active);
+        _live?.SnapLighting();
     }
 
     /// <summary>Applies act-specific sky shader, directional/rim lighting, and monolith crystal colors.</summary>
@@ -148,19 +153,21 @@ public sealed partial class HexBoard3DView : Control
             return;
         }
 
-        var live = new LiveBoard(_art, this, _state, _overlayCanvasFor, Signals());
+        var live = new LiveBoard(_art, this, _state, _actTheme, _overlayCanvasFor, Signals());
         _live = live;
         live.RefreshTiles();
+        live.ApplyActTheme(_actTheme);
+    }
 
-        // The scene is built in act 1's colors, so only another act restyles it.
-        if (_actTheme != ActTheme.AstralPerimeter)
+    private void Attach(BattleSession session, BattleSnapshot snapshot)
+    {
+        EnsureSceneBuilt();
+        if (!session.Board.Hexes.ToHashSet().SetEquals(BattleFactory.Board.Hexes))
         {
-            live.ApplyActTheme(_actTheme);
+            throw new ArgumentException("The battle's board is not the board this view is laid out for.", nameof(session));
         }
-        else
-        {
-            live.SnapLighting();
-        }
+
+        _state.Battle.Bind(session, snapshot);
     }
 
     private BoardSignals Signals() =>

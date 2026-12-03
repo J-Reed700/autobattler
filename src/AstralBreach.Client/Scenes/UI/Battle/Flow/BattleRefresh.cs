@@ -1,3 +1,4 @@
+using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.Board;
 using AstralBreach.Client.Scenes.UI.Battle.Commands;
@@ -46,11 +47,13 @@ internal sealed class BattleRefresh
         _commands = commands;
     }
 
-    /// <summary>
-    /// Shows the battle as it stands; nothing happens while no battle is in play. The board rebuilds its actors from
-    /// scratch when <paramref name="resetActors"/> is set, as a battle opening does.
-    /// </summary>
-    public void Refresh(bool resetActors)
+    /// <summary>Shows the battle as it stands; nothing happens while no battle is in play.</summary>
+    public void Refresh() => Show(_board.BindSession);
+
+    /// <summary>Shows the battle that has just opened: the board rebuilds its actors from scratch. Nothing happens while no battle is in play.</summary>
+    public void RefreshAfresh() => Show(_board.BindNewSession);
+
+    private void Show(Action<BattleSession, BattleSnapshot> bind)
     {
         if (_state.Session is not { } session)
         {
@@ -60,7 +63,7 @@ internal sealed class BattleRefresh
         BattleSnapshot battle = session.GetSnapshot();
         RunSnapshot run = _state.Binding.Run.GetSnapshot();
         IReadOnlyList<IDomainEvent> events = session.DrainVisualEvents();
-        _board.BindSession(session, battle, resetActors);
+        bind(session, battle);
         if (events.Count > 0)
         {
             _events.Play(events, battle, run.Commander.Definition);
@@ -77,6 +80,6 @@ internal sealed class BattleRefresh
     public void ClearSelection()
     {
         _state.Selection.Clear();
-        Refresh(resetActors: false);
+        Refresh();
     }
 }

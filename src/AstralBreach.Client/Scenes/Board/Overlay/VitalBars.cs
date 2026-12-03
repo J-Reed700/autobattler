@@ -36,15 +36,14 @@ internal static class VitalBars
     {
         // HP Track + Fill
         frame.Canvas.DrawRect(new Rect2(origin, new Vector2(Width, HpHeight)), BoardPalette.TelemetryTrack);
-        float hpRatio = unit.Stats.MaxHp > 0 ? Mathf.Clamp((float)unit.Condition.CurrentHp / unit.Stats.MaxHp, 0.0f, 1.0f) : 0.0f;
+        float hpRatio = UnitVitals.HpRatio(unit);
         Color hpColor = unit.Faction == Faction.Player ? AstralPalette.HpGreen : AstralPalette.HpRed;
         frame.Canvas.DrawRect(new Rect2(origin, new Vector2(Width * hpRatio, HpHeight)), hpColor);
 
         // Shield cyan overlay strip
         if (unit.Condition.Shield > 0 && unit.Stats.MaxHp > 0)
         {
-            float shieldRatio = Mathf.Clamp((float)unit.Condition.Shield / unit.Stats.MaxHp, 0.0f, 1.0f);
-            frame.Canvas.DrawRect(new Rect2(origin + new Vector2(0.0f, -2.5f), new Vector2(Width * shieldRatio, 2.5f)), AstralPalette.ShieldCyan);
+            frame.Canvas.DrawRect(new Rect2(origin + new Vector2(0.0f, -2.5f), new Vector2(Width * UnitVitals.ShieldRatio(unit), 2.5f)), AstralPalette.ShieldCyan);
         }
 
         // Crisp numeric HP

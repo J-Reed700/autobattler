@@ -10,11 +10,14 @@ namespace AstralBreach.Client.Scenes.Board;
 /// </summary>
 internal sealed class BoardState
 {
+    /// <summary>Starts the polarity lighting as <paramref name="theme"/> lights the board.</summary>
+    public BoardState(ActTheme theme) => Lighting = new PolarityLighting(theme);
+
     public BoardInteraction Interaction { get; } = new();
 
     public BoundBattle Battle { get; } = new();
 
-    public PolarityLighting Lighting { get; } = new();
+    public PolarityLighting Lighting { get; }
 
     public CameraMotion CameraMotion { get; } = new();
 }

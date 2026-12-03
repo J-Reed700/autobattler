@@ -11,9 +11,9 @@ public static class CardBannerBuilder
     public static PanelContainer CreateArtBanner(
         Texture2D texture,
         Color accentColor,
-        float height = 74.0f,
-        bool dimmed = false,
-        Color? fadeColor = null)
+        float height,
+        BannerBrightness brightness,
+        Color fadeColor)
     {
         var frame = new PanelContainer
         {
@@ -38,7 +38,7 @@ public static class CardBannerBuilder
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         rect.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        ApplyBannerShader(rect, accentColor, dimmed, fadeColor ?? AstralPalette.SurfaceBase);
+        ApplyBannerShader(rect, accentColor, brightness, fadeColor);
         frame.AddChild(rect);
         return frame;
     }
@@ -46,8 +46,7 @@ public static class CardBannerBuilder
     public static TextureRect CreateEmblemBadge(
         Texture2D texture,
         Color rimColor,
-        float size = 40.0f,
-        bool octagon = false)
+        float size = 40.0f)
     {
         var rect = new TextureRect
         {
@@ -65,7 +64,6 @@ public static class CardBannerBuilder
         mat.SetShaderParameter("rim_color", rimColor);
         mat.SetShaderParameter("glow_color", rimColor);
         mat.SetShaderParameter("rim_width", 0.085f);
-        mat.SetShaderParameter("is_octagon", octagon ? 1.0f : 0.0f);
         rect.Material = mat;
         return rect;
     }
@@ -73,7 +71,7 @@ public static class CardBannerBuilder
     public static void ApplyBannerShader(
         TextureRect rect,
         Color accentColor,
-        bool dimmed,
+        BannerBrightness brightness,
         Color fadeColor)
     {
         ArgumentNullException.ThrowIfNull(rect);
@@ -81,7 +79,7 @@ public static class CardBannerBuilder
         mat.Shader = ClientShaders.CardArtBanner;
         mat.SetShaderParameter("accent_color", accentColor);
         mat.SetShaderParameter("fade_color", fadeColor);
-        mat.SetShaderParameter("desaturate", dimmed ? 0.72f : 0.0f);
+        mat.SetShaderParameter("desaturate", brightness == BannerBrightness.Dimmed ? 0.72f : 0.0f);
         rect.Material = mat;
     }
 }

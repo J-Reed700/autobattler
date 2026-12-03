@@ -46,4 +46,13 @@ public sealed class DraftCardModelTests
 
         Assert.Equal(("UNIT · HEROIC", isHero), (card.TypeText, card.IsHero));
     }
+
+    [Fact]
+    public void AStarterCardShowsItsTypeAloneWithNoRarityBadge()
+    {
+        CardDefinition starter = _catalog.Cards.Values.First(card => card.Rarity == CardRarity.Starter);
+        var offer = new OfferedCardSnapshot(starter.Id, UpgradeLevel: 0, new EnergyCostSnapshot(1, IsXCost: false, XBonus: 0), IsHero: false);
+
+        Assert.Equal(BadgeText.For(starter.Play.CardType), DraftCardModel.For(offer, starter).TypeText);
+    }
 }

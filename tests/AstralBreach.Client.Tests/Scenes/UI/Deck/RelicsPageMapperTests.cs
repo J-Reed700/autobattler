@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.UI.Deck;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 

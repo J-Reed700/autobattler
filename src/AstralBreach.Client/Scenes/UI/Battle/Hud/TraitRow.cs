@@ -27,15 +27,7 @@ internal static class TraitRow
         panel.AddThemeStyleboxOverride("panel", rowStyle);
         panel.MouseEntered += () => panel.AddThemeStyleboxOverride("panel", hoverStyle);
         panel.MouseExited += () => panel.AddThemeStyleboxOverride("panel", rowStyle);
-        panel.GuiInput += @event =>
-        {
-            if (@event is InputEventMouseButton mb && mb.Pressed && mb.ButtonIndex == MouseButton.Left)
-            {
-                state.Sfx?.PlayUiClick();
-                GlossaryRequests.Open(panel, look.GlossaryId);
-                panel.AcceptEvent();
-            }
-        };
+        GlossaryRequests.OpenOnClick(panel, look.GlossaryId, () => state.Sfx?.PlayUiClick());
         list.AddChild(panel);
         AddReadout(panel, look);
     }

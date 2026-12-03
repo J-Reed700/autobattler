@@ -327,7 +327,7 @@ resource StyleBoxFlat#14659d767d2d787f
   shadow_offset = (0.0000, 3.0000)
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
-resource ShaderMaterial#bd59473fc859332a
+resource ShaderMaterial#c6fab4ad5ad14ceb
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -336,7 +336,7 @@ resource ShaderMaterial#bd59473fc859332a
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -429,7 +429,7 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource ShaderMaterial#b4a9b8d2414a521a
+resource ShaderMaterial#7b7ef9a8d5332366
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -438,7 +438,7 @@ resource ShaderMaterial#b4a9b8d2414a521a
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -1202,7 +1202,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#bd59473fc859332a
+  material = ShaderMaterial#c6fab4ad5ad14ceb
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1368,7 +1368,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -4174,7 +4174,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
 node /ArmoryRelayGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
--- checkpoint 2 at frame 3: #db4af6520f6a1c2d over 345 blocks
+-- checkpoint 2 at frame 3: #60ea7e50e62b2687 over 345 blocks
 == checkpoint 3 at frame 4: a click on the backdrop beside the dossier
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -4219,7 +4219,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 4 at frame 5: #f21cd1d5979a6ae1 over 345 blocks
+-- checkpoint 4 at frame 5: #395d67d25f4329b3 over 345 blocks
 event unhandled input: "Escape"
 == checkpoint 5 at frame 6: Escape, which the armory leaves alone
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -4264,7 +4264,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 6 at frame 7: #fa4628cd1fb7c113 over 345 blocks
+-- checkpoint 6 at frame 7: #ad547024f6199388 over 345 blocks
 == checkpoint 7 at frame 8: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
@@ -4978,7 +4978,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 8 at frame 9: #4ed19a173550ed63 over 345 blocks
+-- checkpoint 8 at frame 9: #6fa10e38a53a2325 over 345 blocks
 == checkpoint 9 at frame 10: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
@@ -6960,7 +6960,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 10 at frame 11: #7003d1086384a95f over 345 blocks
+-- checkpoint 10 at frame 11: #cc4ac0bd64968ddb over 345 blocks
 event unhandled input: WheelDown release at (720.0000, 560.5000)
 == checkpoint 11 at frame 12: the deck a notch down
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
@@ -7023,7 +7023,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 12
   columns = 3
--- checkpoint 12 at frame 13: #9b70e96facf72f3b over 345 blocks
+-- checkpoint 12 at frame 13: #261608ae7c5fba72 over 345 blocks
 == checkpoint 13 at frame 14: back to the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
@@ -7121,7 +7121,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   theme_override_constants/separation = 12
--- checkpoint 14 at frame 15: #52ad38c8ab5cf803 over 345 blocks
+-- checkpoint 14 at frame 15: #a1b7cb19c7ece33e over 345 blocks
 event ClaimGearRequested(item_stasis_emitter)
 == checkpoint 15 at frame 16: CLAIM MODULE on the second module: claimed and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -9705,7 +9705,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 17 at frame 18: #40014a1d77edc4ed over 345 blocks
+-- checkpoint 17 at frame 18: #9a5d6d1038e36a01 over 345 blocks
 == checkpoint 18 at frame 19: the requisition tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9887, 0.0000)
@@ -10410,7 +10410,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 19 at frame 20: #3f33b94f36199abc over 345 blocks
+-- checkpoint 19 at frame 20: #38c08ed27e36aaf4 over 345 blocks
 event ClaimCardRequested(card_bastion_protocol)
 == checkpoint 20 at frame 21: DRAFT SCHEMATIC on the third schematic: drafted and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -10589,7 +10589,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (192.0000, 192.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#bd59473fc859332a
+  material = ShaderMaterial#c6fab4ad5ad14ceb
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -10755,7 +10755,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (192.0000, 192.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -10865,7 +10865,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM MODULE"
--- checkpoint 22 at frame 23: #52bda21fb36e97f8 over 345 blocks
+-- checkpoint 22 at frame 23: #857d4d2130e5e319 over 345 blocks
 == checkpoint 23 at frame 24: the replicate tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -12873,7 +12873,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[2]~ TextureRect vi
   texture = ImageTexture#0133940d08fb59ca
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 25 at frame 26: #496996af95928699 over 345 blocks
+-- checkpoint 25 at frame 26: #4f37e98d018f99c6 over 345 blocks
 event ReplicateDeckCardRequested(8)
 == checkpoint 26 at frame 27: REPLICATE on the eighth card: replicated and back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -13590,7 +13590,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "DRAFT SCHEMATIC"
--- checkpoint 28 at frame 29: #4b26e409918d13a3 over 345 blocks
+-- checkpoint 28 at frame 29: #a1a05a7c3281aa68 over 345 blocks
 event LeaveRequested()
 == checkpoint 29 at frame 30: SKIP & DEPART: back on the map
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView Control (ArmoryRelayView) hidden
@@ -14091,7 +14091,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "REPLICATE"
--- checkpoint 34 at frame 35: #5567df9690a25971 over 353 blocks
+-- checkpoint 34 at frame 35: #93c0c323ff130c12 over 353 blocks
 == checkpoint 35 at frame 36: the requisition tab, showing the upgrade
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
@@ -19093,7 +19093,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (192.0000, 192.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#bd59473fc859332a
+  material = ShaderMaterial#c6fab4ad5ad14ceb
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -19259,7 +19259,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (192.0000, 192.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -20266,7 +20266,7 @@ gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[1]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[2]~
 gone /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[2]~/[2]~/[0]~/[11]~/[0]~/[1]~/[0]~/[3]~
--- checkpoint 42 at frame 43: #aa349a7c9545f28f over 159 blocks
+-- checkpoint 42 at frame 43: #faa7123e55cdf27b over 159 blocks
 == checkpoint 43 at frame 44: the gear tab
 node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
@@ -20425,7 +20425,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#bd59473fc859332a
+  material = ShaderMaterial#c6fab4ad5ad14ceb
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -20591,7 +20591,7 @@ node /ArmoryRelayGolden/[0]Main/[0]ArmoryRelayView/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#b4a9b8d2414a521a
+  material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4

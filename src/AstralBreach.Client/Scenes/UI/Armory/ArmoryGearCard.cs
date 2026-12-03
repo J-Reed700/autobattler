@@ -14,10 +14,8 @@ internal static class ArmoryGearCard
         ArgumentNullException.ThrowIfNull(claim);
         Color rarityColor = AstralUiKit.ForItemRarity(gear.Heading.Rarity);
 
-        PanelContainer card = ArmoryCardShell.CreateCardShell(
-            rarityColor,
-            new Vector2(390f, 300f),
-            expandHorizontal: false,
+        PanelContainer card = CardShell.Create(
+            new CardShellModel(rarityColor, new Vector2(390f, 300f), CardShellWidth.Centered, CardShellPadding.Snug, CardShellState.Open),
             out VBoxContainer content);
 
         GearCardHeading.Add(art, content, gear.Heading);

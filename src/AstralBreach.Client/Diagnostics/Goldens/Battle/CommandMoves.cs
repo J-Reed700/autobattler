@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Board;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -71,7 +72,7 @@ internal sealed class CommandMoves
 
     private PanelContainer TraitRow()
     {
-        string trait = _stage.Snapshot.Battlefield.ActiveTraits[0].Trait.ToString().ToUpperInvariant();
+        string trait = BadgeText.For(_stage.Snapshot.Battlefield.ActiveTraits[0].Trait);
         return In.PanelHolding($"the {trait} trait row", text => text == trait);
     }
 

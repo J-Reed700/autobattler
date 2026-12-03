@@ -455,7 +455,7 @@ resource StyleBoxFlat#6a995650438ee60d
   shadow_offset = (0.0000, 3.0000)
 resource Shader#56964ebf58a895dd
   code = text[2938] #0c4903c4ed77023d
-resource ShaderMaterial#202844682fe5fa45
+resource ShaderMaterial#f6bb965176c29f61
   shader = Shader#56964ebf58a895dd
   render_priority = 0
   next_pass = null
@@ -464,7 +464,7 @@ resource ShaderMaterial#202844682fe5fa45
   shader_parameter/rim_width: Float = Float 0.0850
   shader_parameter/hover_boost: Float = never set, shader default 0.0
   shader_parameter/desaturate: Float = never set, shader default 0.0
-  shader_parameter/is_octagon: Float = Float 0.0000
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
@@ -843,7 +843,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -971,7 +971,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1099,7 +1099,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -1482,7 +1482,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "ADVANCE TO NEXT ACT"
--- checkpoint 4 at frame 5: #17530efc0dde6f55 over 94 blocks
+-- checkpoint 4 at frame 5: #c75173b90856e00e over 94 blocks
 == checkpoint 5 at frame 6: a click on the backdrop beside the dossiers
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -1527,7 +1527,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 6 at frame 7: #5e34e04279769095 over 94 blocks
+-- checkpoint 6 at frame 7: #fad8730672bb1036 over 94 blocks
 event unhandled input: "Escape"
 == checkpoint 7 at frame 8: Escape, which the transition leaves alone
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1795,7 +1795,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 12 at frame 13: #36a3d5c97c48dd43 over 94 blocks
+-- checkpoint 12 at frame 13: #eacd58a4de0e3fe1 over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 13 at frame 14: EQUIP ON HERO: the trophy worn
@@ -1940,7 +1940,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 14 at frame 15: #5460b1b8b2f14e7c over 94 blocks
+-- checkpoint 14 at frame 15: #0f05782f75461ff9 over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 15 at frame 16: EQUIPPED: the trophy taken off
@@ -2014,7 +2014,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
--- checkpoint 16 at frame 17: #4dd54a87b0b1bac9 over 94 blocks
+-- checkpoint 16 at frame 17: #c23140089cc12f4d over 94 blocks
 event RelicSelected(void_capacitor_core)
 event unhandled input: Left release at (719.5000, 481.0000)
 == checkpoint 17 at frame 18: CLAIM RELIC on the second dossier: claimed, the others closed
@@ -2379,7 +2379,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #c5e377f5a5de613c over 95 blocks
+-- checkpoint 19 at frame 20: #2eb8751066d3d7ae over 95 blocks
 == checkpoint 20 at frame 21: a closed dossier's disabled UNAVAILABLE button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2423,7 +2423,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 21 at frame 22: #72e0dc773e623d1e over 95 blocks
+-- checkpoint 21 at frame 22: #caebe38654780bb8 over 95 blocks
 == checkpoint 22 at frame 23: the claimed dossier's disabled RELIC CLAIMED button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -2467,7 +2467,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 23 at frame 24: #68c538555a3ad6ee over 95 blocks
+-- checkpoint 23 at frame 24: #b9b0af1fe4464dac over 95 blocks
 event ProceedToNextActRequested()
 == checkpoint 24 at frame 25: ADVANCE TO NEXT ACT: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2729,7 +2729,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM RELIC"
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
--- checkpoint 26 at frame 27: #9631d30da28622fd over 94 blocks
+-- checkpoint 26 at frame 27: #fb019415f6cfb5e5 over 94 blocks
 event ProceedToNextActRequested()
 == checkpoint 27 at frame 28: ADVANCE TO NEXT ACT with no relic claimed: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -4381,7 +4381,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -4509,7 +4509,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
@@ -4637,7 +4637,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
   texture_filter = 1
-  material = ShaderMaterial#202844682fe5fa45
+  material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4

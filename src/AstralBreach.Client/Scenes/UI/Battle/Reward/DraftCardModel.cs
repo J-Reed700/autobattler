@@ -28,8 +28,15 @@ internal sealed record DraftCardModel(
             offer.CardDefId,
             definition,
             CardCostText.For(offer.Cost),
-            $"{definition.Play.CardType.ToString().ToUpperInvariant()} · {definition.Rarity.ToString().ToUpperInvariant()}",
+            TypeLine(definition),
             offer.IsHero,
             CardNameText.WithUpgrade(definition.Name, offer.UpgradeLevel),
             offer.UpgradeLevel > 0);
+
+    // A Starter card shows no rarity, as on every other card face.
+    private static string TypeLine(CardDefinition definition)
+    {
+        string type = BadgeText.For(definition.Play.CardType);
+        return BadgeText.ForCardRarity(definition.Rarity) is { } rarity ? $"{type} · {rarity}" : type;
+    }
 }

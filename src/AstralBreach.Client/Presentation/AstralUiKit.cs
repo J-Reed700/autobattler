@@ -819,7 +819,7 @@ public static class AstralUiKit
         ItemRarity.Common => AstralPalette.TextSecondary,
         ItemRarity.Rare => AstralPalette.PlayerAccent,
         ItemRarity.Mythic => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not an item rarity.")
     };
 
     /// <summary>
@@ -831,7 +831,7 @@ public static class AstralUiKit
         CardRarity.Common => AstralPalette.TextSecondary,
         CardRarity.Rare => AstralPalette.PlayerAccent,
         CardRarity.Heroic => AstralPalette.AccentBrass,
-        _ => AstralPalette.HairlineStrong
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a card rarity.")
     };
 
     private static Color DisciplineBorderColor(Color border)
@@ -911,9 +911,10 @@ public static class AstralUiKit
 
     public static Color ForCosmeticRarity(CosmeticRarity rarity) => rarity switch
     {
-        CosmeticRarity.Mythic => AstralPalette.TierApexGold,
+        CosmeticRarity.Uncommon => AstralPalette.PlayerAccent,
         CosmeticRarity.Rare => AstralPalette.EclipseViolet,
-        _ => AstralPalette.PlayerAccent
+        CosmeticRarity.Mythic => AstralPalette.TierApexGold,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Not a cosmetic rarity.")
     };
 
     public static Color ParseHexSafe(string? hex, Color fallback)
@@ -1002,12 +1003,7 @@ public static class AstralUiKit
                 shadowOffset: Vector2.Zero));
         row.AddChild(swatchChip);
 
-        var slotLbl = new Label
-        {
-            Text = cosmetic.Slot.ToString().ToUpperInvariant()[..2],
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center
-        };
+        var slotLbl = new Label { Text = BadgeText.For(cosmetic.Slot)[..2], HorizontalAlignment = HorizontalAlignment.Center, VerticalAlignment = VerticalAlignment.Center };
         StyleMonoLabel(slotLbl, 12, primarySwatch, bold: true, letterSpacing: 1);
         swatchChip.AddChild(slotLbl);
 
@@ -1019,7 +1015,7 @@ public static class AstralUiKit
         hdrRow.AddThemeConstantOverride("separation", 8);
         infoCol.AddChild(hdrRow);
 
-        var hdrLbl = new Label { Text = $"{headerLabel}  ·  {cosmetic.Slot.ToString().ToUpperInvariant()} SLOT  ·  {cosmetic.Rarity.ToString().ToUpperInvariant()}" };
+        var hdrLbl = new Label { Text = $"{headerLabel}  ·  {BadgeText.For(cosmetic.Slot)} SLOT  ·  {BadgeText.For(cosmetic.Rarity)}" };
         StyleMonoLabel(hdrLbl, 10, rarityColor, bold: true, letterSpacing: 1);
         hdrRow.AddChild(hdrLbl);
 

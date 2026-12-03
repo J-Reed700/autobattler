@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Deck;
@@ -28,7 +29,7 @@ internal static class RelicsPage
 
         foreach (RelicCardModel relic in relics)
         {
-            grid.AddChild(DeckRelicCard.Build(art, relic));
+            grid.AddChild(RelicCard.Build(art, relic));
         }
     }
 }

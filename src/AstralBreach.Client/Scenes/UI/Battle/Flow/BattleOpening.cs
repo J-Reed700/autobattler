@@ -61,7 +61,7 @@ internal sealed class BattleOpening
         }
 
         _toast(intro.Toast);
-        _refresh.Refresh(resetActors: true);
+        _refresh.RefreshAfresh();
         if (intro.Callout is { } callout)
         {
             _callout.Show(callout.Headline, BattleScreenPalette.Of(callout.Tone));

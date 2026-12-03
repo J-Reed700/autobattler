@@ -7,13 +7,19 @@ namespace AstralBreach.Client.Scenes.UI.RunEnd;
 /// <summary>The relics recovered: a header with the count, over a sideways-scrolling row of relic cards.</summary>
 internal sealed class RunEndRelicShelf
 {
+    // The width a relic's card keeps on the sideways-scrolling shelf, where it would otherwise shrink to nothing.
+    private const float CardWidth = 300f;
+
+    private readonly ArtLibrary _art;
     private readonly Label _relicsCountLabel;
     private readonly HBoxContainer _relicsRow;
 
     /// <summary>Builds the shelf into <paramref name="rootCol"/>, empty until shown.</summary>
-    public RunEndRelicShelf(VBoxContainer rootCol)
+    public RunEndRelicShelf(ArtLibrary art, VBoxContainer rootCol)
     {
+        ArgumentNullException.ThrowIfNull(art);
         ArgumentNullException.ThrowIfNull(rootCol);
+        _art = art;
 
         // Relics Recovered Strip
         var relicsBox = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
@@ -34,7 +40,7 @@ internal sealed class RunEndRelicShelf
 
         var relicsScroll = new ScrollContainer
         {
-            CustomMinimumSize = new Vector2(0f, 92f),
+            CustomMinimumSize = new Vector2(0f, RelicCard.Height + 12f),
             HorizontalScrollMode = ScrollContainer.ScrollMode.Auto,
             VerticalScrollMode = ScrollContainer.ScrollMode.Disabled
         };
@@ -57,9 +63,11 @@ internal sealed class RunEndRelicShelf
             return;
         }
 
-        foreach (RunEndRelicModel relic in relics.Relics)
+        foreach (RelicCardModel relic in relics.Relics)
         {
-            _relicsRow.AddChild(RunEndRelicCard.Build(relic));
+            PanelContainer card = RelicCard.Build(_art, relic);
+            card.CustomMinimumSize = new Vector2(CardWidth, RelicCard.Height);
+            _relicsRow.AddChild(card);
         }
     }
 

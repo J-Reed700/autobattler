@@ -14,8 +14,8 @@ public sealed class GearMapperTests
 
         Assert.Equal(
             [
-                new MountedModuleModel(_samples.Injector.Id, "⚙ Overclocked Injector  [×]", $"Overclocked Injector (Common)\n{_samples.Injector.Description}\nClick to unequip to stash."),
-                new MountedModuleModel(_samples.Fang.Id, "⚙ Vampiric Fang  [×]", $"Vampiric Fang (Common)\n{_samples.Fang.Description}\nClick to unequip to stash.")
+                new MountedModuleModel(_samples.Injector.Id, "⚙ Overclocked Injector  [×]", $"Overclocked Injector (COMMON)\n{_samples.Injector.Description}\nClick to unequip to stash."),
+                new MountedModuleModel(_samples.Fang.Id, "⚙ Vampiric Fang  [×]", $"Vampiric Fang (COMMON)\n{_samples.Fang.Description}\nClick to unequip to stash.")
             ],
             mounted);
     }

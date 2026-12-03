@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Deck;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
@@ -49,7 +50,7 @@ public sealed class WardrobePageMapperTests
         WardrobeShelfModel crowns = Map([ScrapyardHalo, SingularityCrown], new Dictionary<CosmeticSlot, CosmeticDefId>()).Shelves[0];
 
         Assert.Equal(
-            [$"{Name(SingularityCrown)}  [MYTHIC]", $"{Name(ScrapyardHalo)}  [UNCOMMON]"],
+            [$"{Name(SingularityCrown)} · MYTHIC", $"{Name(ScrapyardHalo)} · UNCOMMON"],
             crowns.Trophies.Take(2).Select(trophy => trophy.Title));
         Assert.All(crowns.Trophies.Skip(2), trophy => Assert.Equal(WardrobeWear.Locked, trophy.Wear));
     }
@@ -61,7 +62,7 @@ public sealed class WardrobePageMapperTests
         HeroCosmeticDefinition halo = _samples.Catalog.GetCosmetic(ScrapyardHalo);
 
         Assert.Equal(
-            new WardrobeTrophyModel(CosmeticSlot.Crown, Request: null, halo.Look.PrimaryColorHex, halo.Rarity, $"{halo.Name}  [UNCOMMON]", halo.Description, WardrobeWear.Worn),
+            new CosmeticCardModel(CosmeticSlot.Crown, Request: null, halo.Look.PrimaryColorHex, halo.Rarity, $"{halo.Name} · UNCOMMON", halo.Description, WardrobeWear.Worn),
             crowns.Trophies[1]);
         Assert.Equal((SingularityCrown, WardrobeWear.Owned), (crowns.Trophies[0].Request, crowns.Trophies[0].Wear));
     }
@@ -69,7 +70,7 @@ public sealed class WardrobePageMapperTests
     [Fact]
     public void ALockedCosmeticSaysWhereItDrops()
     {
-        WardrobeTrophyModel locked = Map([], new Dictionary<CosmeticSlot, CosmeticDefId>()).Shelves[0].Trophies[0];
+        CosmeticCardModel locked = Map([], new Dictionary<CosmeticSlot, CosmeticDefId>()).Shelves[0].Trophies[0];
         HeroCosmeticDefinition cosmetic = _samples.Catalog.GetCosmetic(locked.Request!.Value);
 
         Assert.Equal(WardrobeWear.Locked, locked.Wear);

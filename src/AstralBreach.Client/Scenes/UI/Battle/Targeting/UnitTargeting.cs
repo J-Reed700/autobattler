@@ -100,7 +100,7 @@ internal sealed class UnitTargeting
 
         _state.Selection.PickUp(null);
         _toast(result.Succeeded ? "Unit repositioned." : BattleCommandErrorText.ForReposition(result.Error));
-        _refresh.Refresh(resetActors: false);
+        _refresh.Refresh();
     }
 
     private void ShowInInspector(UnitSnapshot unit) =>

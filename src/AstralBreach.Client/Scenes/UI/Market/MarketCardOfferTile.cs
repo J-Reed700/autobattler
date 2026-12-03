@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Market;
@@ -22,7 +23,7 @@ internal static class MarketCardOfferTile
 
         CardArtSubject subject = offer.Face.Art;
         Texture2D cardArt = art.ResolveCardArtwork(subject.Type, subject.DeployUnit, null, subject.Name, subject.Description);
-        col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, sold, AstralPalette.SurfaceElevated));
+        col.AddChild(CardBannerBuilder.CreateArtBanner(cardArt, typeColor, 62f, sold ? BannerBrightness.Dimmed : BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         var nameLbl = new Label { Text = offer.Face.Name, AutowrapMode = TextServer.AutowrapMode.WordSmart };
         AstralUiKit.StyleDisplayLabel(nameLbl, 14, offer.Face.Upgraded ? AstralPalette.AccentBrassBright : AstralPalette.TextPrimary, bold: true);
@@ -43,10 +44,7 @@ internal static class MarketCardOfferTile
         var topRow = new HBoxContainer();
         topRow.AddThemeConstantOverride("separation", 6);
 
-        topRow.AddChild(AstralUiKit.CreateBadge(
-            badges.Cost,
-            badges.CostBelowPrinted ? AstralPalette.HpGreen : AstralPalette.ShieldCyan,
-            10));
+        topRow.AddChild(CostSquare.Create(badges.Cost, badges.CostBelowPrinted ? CostTone.Reduced : CostTone.Printed));
 
         var spacer = new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);

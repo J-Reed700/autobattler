@@ -67,7 +67,7 @@ internal sealed class BattleFrame
         int ticks = _state.Pace.AdvanceClock(delta, mode, _state.Selection.IsCardFocused);
         if (ticks > 0 && _state.Binding.Presenter.AdvanceClash(session, ticks))
         {
-            _refresh.Refresh(resetActors: false);
+            _refresh.Refresh();
         }
     }
 }

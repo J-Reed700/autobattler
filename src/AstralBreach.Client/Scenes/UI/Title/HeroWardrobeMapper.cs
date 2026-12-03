@@ -1,7 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Domain.Content;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Scenes.UI.Title;
@@ -41,19 +41,7 @@ internal static class HeroWardrobeMapper
         CosmeticDefId? worn = equipped.TryGetValue(slot, out CosmeticDefId wornId) ? wornId : null;
         return new WardrobeSlotModel(
             $"{BadgeText.For(slot)} SLOT",
-            [.. WardrobeShelf.InSlot(catalog.Cosmetics.Values, owned, slot).Select(cosmetic => Cosmetic(cosmetic, owned, worn))]);
-    }
-
-    private static WardrobeCosmeticModel Cosmetic(HeroCosmeticDefinition cosmetic, HeroCosmeticsSnapshot owned, CosmeticDefId? worn)
-    {
-        WardrobeWear wear = WardrobeShelf.Wear(cosmetic, owned, worn);
-        return new WardrobeCosmeticModel(
-            cosmetic.Slot,
-            WardrobeShelf.Request(cosmetic, wear),
-            wear,
-            $"{cosmetic.Name} · {BadgeText.For(cosmetic.Rarity)}",
-            wear == WardrobeWear.Locked ? $"LOCKED — {cosmetic.SourceHint}" : cosmetic.Description,
-            cosmetic.Look.PrimaryColorHex,
-            cosmetic.Rarity);
+            [.. WardrobeShelf.InSlot(catalog.Cosmetics.Values, owned, slot)
+                .Select(cosmetic => CosmeticCardMapper.For(cosmetic, WardrobeShelf.Wear(cosmetic, owned, worn)))]);
     }
 }

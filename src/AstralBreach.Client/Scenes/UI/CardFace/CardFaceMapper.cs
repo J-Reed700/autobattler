@@ -62,7 +62,7 @@ internal static class CardFaceMapper
     // An augment's slot (AUGMENT/WEAPON/ARMOR/AURA) tags it in place of its type; no other card has one.
     private static CardLine TypeTag(CardSnapshot card, ArmamentSlot? armamentSlot, Color typeColor)
     {
-        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : CardFaceText.TypeTag(card.Profile.CardType);
+        string baseTag = armamentSlot is { } slot ? BadgeText.For(slot) : BadgeText.For(card.Profile.CardType);
         Color tagColor = card.Profile.IsHero
             ? AstralPalette.AccentBrass.Lerp(AstralPalette.TextSecondary, 0.25f)
             : armamentSlot is not null

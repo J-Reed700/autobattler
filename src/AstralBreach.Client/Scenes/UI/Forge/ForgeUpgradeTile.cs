@@ -1,4 +1,5 @@
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -83,7 +84,7 @@ internal static class ForgeUpgradeTile
         topRow.AddThemeConstantOverride("separation", 6);
         col.AddChild(topRow);
 
-        topRow.AddChild(AstralUiKit.CreateBadge(tile.CostPreview, AstralPalette.AccentBrass, 10));
+        topRow.AddChild(CostSquare.Upgrade(tile.CostNow, tile.CostAfter));
 
         var spacer = new Control { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill, MouseFilter = Control.MouseFilterEnum.Ignore };
         topRow.AddChild(spacer);

@@ -130,7 +130,7 @@ internal sealed partial class StarChartNodeWidget : Control
 
         if (node.Sector.IsApex && !node.IsVisited)
         {
-            PanelContainer apexBadge = AstralUiKit.CreateBadge("APEX", AstralPalette.EnemyAccent, fontSize: 8);
+            PanelContainer apexBadge = AstralUiKit.CreateBadge(SectorModifierInfo.For(node.Sector).ShortTag, AstralPalette.EnemyAccent, fontSize: 8);
             apexBadge.MouseFilter = MouseFilterEnum.Ignore;
             apexBadge.Position = new Vector2((diameter - 42f) * 0.5f, -15f);
             AddChild(apexBadge);

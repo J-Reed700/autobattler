@@ -9,7 +9,7 @@ internal static class ActThemeStyler
     {
         backdrop.Sky.ShowPalette(theme.Sky);
 
-        lighting.SetActColors(theme.KeyLight, theme.PlayerRim);
+        lighting.SetTheme(theme);
         lighting.SnapToTarget();
         backdrop.Lights.Show(lighting);
         backdrop.Lights.ShowEnemyRim(theme.EnemyRim);

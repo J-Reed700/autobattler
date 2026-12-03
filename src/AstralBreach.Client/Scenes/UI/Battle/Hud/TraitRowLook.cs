@@ -17,7 +17,7 @@ internal sealed record TraitRowLook(UnitTrait Trait, int ActiveTier, string Name
     public static TraitRowLook For(TraitSynergySnapshot trait) => new(
         trait.Trait,
         trait.ActiveTier,
-        trait.Trait.ToString().ToUpperInvariant(),
+        BadgeText.For(trait.Trait),
         $"({trait.UniqueUnitCount}/{trait.NextThreshold})",
         CodexHint.ForTrait(TraitBonusText.For(trait)),
         DossierGlossaryIds.Trait(trait.Trait));

@@ -1,8 +1,8 @@
 using AstralBreach.Domain.Primitives;
 
-namespace AstralBreach.Client.Scenes.UI.Deck;
+namespace AstralBreach.Client.Scenes.UI.Parts;
 
-/// <summary>A relic's card on the relics tab.</summary>
+/// <summary>A relic's card, as the deck viewer's relics tab and the run end's shelf show it.</summary>
 /// <param name="Rarity">The relic's rarity, which colors the card.</param>
 /// <param name="Tooltip">The card's tooltip: the relic's name, rarity and description.</param>
 /// <param name="RarityBadge">The rarity's badge, e.g. "RARE RELIC".</param>

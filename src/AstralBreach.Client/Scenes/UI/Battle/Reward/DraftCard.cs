@@ -41,7 +41,7 @@ internal static class DraftCard
             null,
             card.Definition.Name,
             card.Definition.Description);
-        column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, height: 60f, dimmed: drafted, fadeColor: AstralPalette.SurfaceElevated));
+        column.AddChild(CardBannerBuilder.CreateArtBanner(banner, typeColor, 60f, drafted ? BannerBrightness.Dimmed : BannerBrightness.Lit, AstralPalette.SurfaceElevated));
 
         AddText(column, card);
         column.AddChild(PickButton(drafted, onPick));

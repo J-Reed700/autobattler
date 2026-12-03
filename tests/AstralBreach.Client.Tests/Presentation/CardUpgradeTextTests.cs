@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using static AstralBreach.Client.Tests.Presentation.TestDeckCards;
 
@@ -6,10 +7,10 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class CardUpgradeTextTests
 {
     [Fact]
-    public void PreviewsTheCostBeforeAndAfterTheUpgrade()
+    public void TheCostAfterTheUpgradeIsTheUpgradesCost()
     {
-        Assert.Equal("2 → 1 ⚡", CardUpgradeText.CostPreview(Costly));
-        Assert.Equal("X → X+1 ⚡", CardUpgradeText.CostPreview(XCost));
+        Assert.Equal(new EnergyCostSnapshot(1, false, 0), CardUpgradeText.CostAfter(Costly));
+        Assert.Equal(new EnergyCostSnapshot(0, true, 1), CardUpgradeText.CostAfter(XCost));
     }
 
     [Fact]
@@ -35,7 +36,7 @@ public sealed class CardUpgradeTextTests
     [Fact]
     public void ACardThatCanTakeNoUpgradeIsACallerBug()
     {
-        Assert.Throws<ArgumentException>(() => CardUpgradeText.CostPreview(Upgraded));
+        Assert.Throws<ArgumentException>(() => CardUpgradeText.CostAfter(Upgraded));
         Assert.Throws<ArgumentException>(() => CardUpgradeText.CostChange(Upgraded));
         Assert.Throws<ArgumentException>(() => CardUpgradeText.UpgradedName(Upgraded));
     }

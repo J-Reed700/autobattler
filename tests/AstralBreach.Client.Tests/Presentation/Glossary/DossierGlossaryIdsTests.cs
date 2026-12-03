@@ -35,4 +35,11 @@ public sealed class DossierGlossaryIdsTests
 
     [Fact]
     public void ASwarmUnitsArchetypeOpensTheSwarmTrait() => Assert.Equal("trait_swarm", DossierGlossaryIds.Archetype(MovementArchetype.Swarm));
+
+    [Fact]
+    public void AStatusOrArchetypeOutsideTheEnumsHasNoEntry()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => DossierGlossaryIds.Status((StatusType)99));
+        Assert.Throws<ArgumentOutOfRangeException>(() => DossierGlossaryIds.Archetype((MovementArchetype)99));
+    }
 }

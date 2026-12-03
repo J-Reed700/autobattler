@@ -604,7 +604,7 @@ public sealed partial class GlossaryStackOverlay : Control
 
         var kindLabel = new Label
         {
-            Text = entry.Kind.ToString().ToUpperInvariant(),
+            Text = BadgeText.For(entry.Kind),
             MouseFilter = MouseFilterEnum.Ignore
         };
         AstralUiKit.StyleMonoLabel(kindLabel, 10, AstralPalette.AccentBrass, bold: true, letterSpacing: 2);

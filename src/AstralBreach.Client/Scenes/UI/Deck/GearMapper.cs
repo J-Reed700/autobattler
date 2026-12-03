@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -56,6 +57,6 @@ internal static class GearMapper
         return new MountedModuleModel(
             itemId,
             $"⚙ {item.Name}  [×]",
-            $"{item.Name} ({item.Rarity})\n{item.Description}\nClick to unequip to stash.");
+            $"{item.Name} ({BadgeText.For(item.Rarity)})\n{item.Description}\nClick to unequip to stash.");
     }
 }

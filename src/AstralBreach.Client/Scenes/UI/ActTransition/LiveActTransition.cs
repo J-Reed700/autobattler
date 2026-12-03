@@ -39,7 +39,7 @@ internal sealed class LiveActTransition
         _header = new TransitionHeader(rootCol);
         _vault = new TransitionRelicVault(art, rootCol, signals.ClaimRelic);
 
-        _cosmeticTrophy = new CosmeticTrophyShowcase { HeaderLabel = "BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)" };
+        _cosmeticTrophy = new CosmeticTrophyShowcase("BOSS TROPHY UNLOCKED (0 STATS · ADDED ON TOP)");
         _cosmeticTrophy.EquipCosmeticRequested += (commander, slot, cosmetic) => signals.Equip(commander, slot, cosmetic);
         rootCol.AddChild(_cosmeticTrophy);
 

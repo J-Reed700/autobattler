@@ -305,7 +305,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (112.0000, 56.0000)
-  minimum_size = (992.0000, 1643.0000)
+  minimum_size = (992.0000, 1673.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -316,21 +316,21 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (880.0000, 1587.0000)
+  minimum_size = (880.0000, 1617.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (880.0000, 2.0000)
-  minimum_size = (880.0000, 1587.0000)
+  minimum_size = (880.0000, 1617.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (552.0000, 1585.0000)
+  minimum_size = (552.0000, 1615.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -346,18 +346,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRe
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (72.0000, 56.0000)
-  minimum_size = (552.0000, 1583.0000)
+  size = (72.0000, 50.0000)
+  minimum_size = (552.0000, 1613.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (480.0000, 1527.0000)
+  minimum_size = (480.0000, 1563.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -605,7 +605,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (184.0000, 114.0000)
+  minimum_size = (184.0000, 150.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -636,9 +636,9 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "0 TOTAL"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
-  size = (0.0000, 92.0000)
-  minimum_size = (0.0000, 92.0000)
-  custom_minimum_size = (0.0000, 92.0000)
+  size = (0.0000, 128.0000)
+  minimum_size = (0.0000, 128.0000)
+  custom_minimum_size = (0.0000, 128.0000)
   layout_mode = 2
   vertical_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ HBoxContainer visible
@@ -766,21 +766,67 @@ resource StyleBoxFlat#a33d975b4969068c
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource StyleBoxFlat#ef6ccff1487266fb
+resource StyleBoxFlat#a9e1ce9a06cafd20
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
   border_width_top = 1
   border_width_right = 1
   border_width_bottom = 1
   border_color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
-  corner_radius_top_left = 2
-  corner_radius_top_right = 2
-  corner_radius_bottom_right = 2
-  corner_radius_bottom_left = 2
+  corner_radius_top_left = 3
+  corner_radius_top_right = 3
+  corner_radius_bottom_right = 3
+  corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(0.0000, 0.0000, 0.0000, 0.5600)
-  shadow_size = 6
+  shadow_size = 8
   shadow_offset = (0.0000, 3.0000)
+resource Shader#56964ebf58a895dd
+  code = text[2938] #0c4903c4ed77023d
+resource ShaderMaterial#dc3ad6a8c55e718f
+  shader = Shader#56964ebf58a895dd
+  render_priority = 0
+  next_pass = null
+  shader_parameter/rim_color: Color = Color rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  shader_parameter/glow_color: Color = Color rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  shader_parameter/rim_width: Float = Float 0.0850
+  shader_parameter/hover_boost: Float = never set, shader default 0.0
+  shader_parameter/desaturate: Float = never set, shader default 0.0
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
+  shader_parameter/brightness_scale: Float = never set, shader default 1.0
+  shader_parameter/legend_dim: Float = never set, shader default 0.0
+  shader_parameter/visited_sepia: Float = never set, shader default 0.0
+resource Image#72a604b96a4f12e6
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #715146be231e8e68}
+resource Image#e49526aeda05bd24
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #674f43c2cfc704d3}
+resource ImageTexture#a2a92e8fbbcc23da
+  image = Image#e49526aeda05bd24
+resource ImageTexture#a4384a2e0337854f
+  image = Image#72a604b96a4f12e6
+  metadata/pixelforge_strip = ImageTexture#a2a92e8fbbcc23da
+resource ShaderMaterial#f6bb965176c29f61
+  shader = Shader#56964ebf58a895dd
+  render_priority = 0
+  next_pass = null
+  shader_parameter/rim_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/glow_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  shader_parameter/rim_width: Float = Float 0.0850
+  shader_parameter/hover_boost: Float = never set, shader default 0.0
+  shader_parameter/desaturate: Float = never set, shader default 0.0
+  shader_parameter/is_octagon: Float = never set, shader default 0.0
+  shader_parameter/brightness_scale: Float = never set, shader default 1.0
+  shader_parameter/legend_dim: Float = never set, shader default 0.0
+  shader_parameter/visited_sepia: Float = never set, shader default 0.0
+resource Image#de160148d45b6ffe
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #623a6474885f16f5}
+resource Image#d10049fe8ceef90b
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #34f4aad9c94fa8fb}
+resource ImageTexture#15eb315bcbf55a91
+  image = Image#d10049fe8ceef90b
+resource ImageTexture#91ca995710d7a5d8
+  image = Image#de160148d45b6ffe
+  metadata/pixelforge_strip = ImageTexture#15eb315bcbf55a91
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -867,8 +913,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
   color = rgba(0.0200, 0.0200, 0.0400, 0.3312)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 926.0000)
-  minimum_size = (992.0000, 926.0000)
+  size = (1434.0000, 958.0000)
+  minimum_size = (992.0000, 958.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -878,22 +924,22 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (1322.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (880.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 868.0000)
-  minimum_size = (756.0000, 868.0000)
+  size = (878.0000, 900.0000)
+  minimum_size = (756.0000, 900.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -909,18 +955,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRe
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 866.0000)
-  minimum_size = (756.0000, 866.0000)
+  size = (878.0000, 898.0000)
+  minimum_size = (756.0000, 898.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 810.0000)
-  minimum_size = (684.0000, 810.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 848.0000)
+  minimum_size = (684.0000, 848.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -1439,8 +1485,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -1462,35 +1508,37 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "2 RELICS"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ ScrollContainer visible
   position = (0.0000, 22.0000)
-  size = (806.0000, 97.0000)
-  minimum_size = (0.0000, 97.0000)
-  custom_minimum_size = (0.0000, 92.0000)
+  size = (806.0000, 135.0000)
+  minimum_size = (0.0000, 135.0000)
+  custom_minimum_size = (0.0000, 128.0000)
   layout_mode = 2
   vertical_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (502.0000, 97.0000)
-  minimum_size = (502.0000, 97.0000)
+  size = (610.0000, 135.0000)
+  minimum_size = (610.0000, 135.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (246.0000, 97.0000)
-  minimum_size = (246.0000, 97.0000)
-  custom_minimum_size = (246.0000, 84.0000)
+  size = (300.0000, 135.0000)
+  minimum_size = (300.0000, 135.0000)
+  custom_minimum_size = (300.0000, 116.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   tooltip_text = text[159] #646cd2c805b0edcd
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#ef6ccff1487266fb
+  theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (244.0000, 95.0000)
-  minimum_size = (77.0000, 95.0000)
+  size = (298.0000, 133.0000)
+  minimum_size = (276.0000, 133.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 2.0000)
+  size = (298.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1500,52 +1548,78 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (244.0000, 93.0000)
-  minimum_size = (77.0000, 93.0000)
+  size = (298.0000, 131.0000)
+  minimum_size = (276.0000, 131.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  theme_override_constants/margin_left = 12
-  theme_override_constants/margin_top = 8
-  theme_override_constants/margin_right = 12
-  theme_override_constants/margin_bottom = 8
+  theme_override_constants/margin_left = 14
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (12.0000, 8.0000)
-  size = (220.0000, 77.0000)
-  minimum_size = (53.0000, 77.0000)
+  position = (14.0000, 10.0000)
+  size = (270.0000, 111.0000)
+  minimum_size = (248.0000, 111.0000)
   layout_mode = 2
-  theme_override_constants/separation = 4
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (220.0000, 17.0000)
-  minimum_size = (53.0000, 17.0000)
+  size = (270.0000, 34.0000)
+  minimum_size = (248.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 8
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 17.0000)
-  minimum_size = (1.0000, 17.0000)
+  size = (34.0000, 34.0000)
+  minimum_size = (34.0000, 34.0000)
+  texture_filter = 1
+  material = ShaderMaterial#dc3ad6a8c55e718f
+  custom_minimum_size = (34.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#a4384a2e0337854f
+  expand_mode = 1
+  stretch_mode = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (42.0000, 10.0000)
+  size = (112.0000, 14.0000)
+  minimum_size = (90.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 13
-  text = "Vanguard Core"
-  clip_text = true
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
-  position = (176.0000, 2.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 10
+  text = "STARTER RELIC"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
+  position = (162.0000, 10.0000)
+  size = (108.0000, 13.0000)
+  minimum_size = (108.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "STARTER"
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 21.0000)
-  size = (220.0000, 56.0000)
-  minimum_size = (1.0000, 56.0000)
+  text = "AEGIS DIRECTORATE"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 40.0000)
+  size = (270.0000, 20.0000)
+  minimum_size = (1.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 15
+  text = "Vanguard Core"
+  autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 66.0000)
+  size = (270.0000, 45.0000)
+  minimum_size = (1.0000, 45.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1555,33 +1629,35 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 12
+  theme_override_font_sizes/bold_font_size = 12
+  theme_override_font_sizes/bold_italics_font_size = 12
+  theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
   text = text[282] #b9811af1ed103853
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (256.0000, 0.0000)
-  size = (246.0000, 97.0000)
-  minimum_size = (246.0000, 84.0000)
-  custom_minimum_size = (246.0000, 84.0000)
+  position = (310.0000, 0.0000)
+  size = (300.0000, 135.0000)
+  minimum_size = (300.0000, 120.0000)
+  custom_minimum_size = (300.0000, 116.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   tooltip_text = text[105] #10d91abe5b0ac929
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#ef6ccff1487266fb
+  theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (244.0000, 95.0000)
-  minimum_size = (58.0000, 67.0000)
+  size = (298.0000, 133.0000)
+  minimum_size = (191.0000, 118.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 2.0000)
+  size = (298.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1591,52 +1667,78 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (244.0000, 93.0000)
-  minimum_size = (58.0000, 65.0000)
+  size = (298.0000, 131.0000)
+  minimum_size = (191.0000, 116.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  theme_override_constants/margin_left = 12
-  theme_override_constants/margin_top = 8
-  theme_override_constants/margin_right = 12
-  theme_override_constants/margin_bottom = 8
+  theme_override_constants/margin_left = 14
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (12.0000, 8.0000)
-  size = (220.0000, 77.0000)
-  minimum_size = (34.0000, 49.0000)
+  position = (14.0000, 10.0000)
+  size = (270.0000, 111.0000)
+  minimum_size = (163.0000, 96.0000)
   layout_mode = 2
-  theme_override_constants/separation = 4
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (220.0000, 17.0000)
-  minimum_size = (34.0000, 17.0000)
+  size = (270.0000, 34.0000)
+  minimum_size = (163.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 8
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (187.0000, 17.0000)
-  minimum_size = (1.0000, 17.0000)
+  size = (34.0000, 34.0000)
+  minimum_size = (34.0000, 34.0000)
+  texture_filter = 1
+  material = ShaderMaterial#f6bb965176c29f61
+  custom_minimum_size = (34.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#91ca995710d7a5d8
+  expand_mode = 1
+  stretch_mode = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (42.0000, 10.0000)
+  size = (176.0000, 14.0000)
+  minimum_size = (69.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 13
-  text = "Apex Kill-Switch"
-  clip_text = true
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
-  position = (195.0000, 2.0000)
-  size = (25.0000, 13.0000)
-  minimum_size = (25.0000, 13.0000)
-  layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 10
+  text = "BOSS RELIC"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
+  position = (226.0000, 10.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "BOSS"
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 21.0000)
-  size = (220.0000, 56.0000)
-  minimum_size = (1.0000, 28.0000)
+  text = "NEUTRAL"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 40.0000)
+  size = (270.0000, 20.0000)
+  minimum_size = (1.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 15
+  text = "Apex Kill-Switch"
+  autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 66.0000)
+  size = (270.0000, 45.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1646,17 +1748,17 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 12
+  theme_override_font_sizes/bold_font_size = 12
+  theme_override_font_sizes/bold_italics_font_size = 12
+  theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
   text = text[182] #e0629fb2b5afb67e
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 742.0000)
+  position = (0.0000, 780.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -1694,7 +1796,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   mouse_filter = 2
   color = rgba(0.1775, 0.2085, 0.2652, 0.6500)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 764.0000)
+  position = (0.0000, 802.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -1738,7 +1840,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #326dc1ded9617ac0 over 109 blocks
+-- checkpoint 3 at frame 4: #5e22c2f4b97ed1b5 over 113 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -1783,7 +1885,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #31caa430ff95ab7b over 109 blocks
+-- checkpoint 5 at frame 6: #67e9e590747ee55a over 113 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1828,7 +1930,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #351d5644f74e80b6 over 109 blocks
+-- checkpoint 7 at frame 8: #aa6f98d4d3af2ca5 over 113 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -1930,7 +2032,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #3d6fb13c9ef1d39f over 109 blocks
+-- checkpoint 10 at frame 11: #3dd97332fa041b28 over 113 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2187,7 +2289,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (992.0000, 830.0000)
+  minimum_size = (992.0000, 862.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2198,38 +2300,38 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
   size = (1328.0000, 844.0000)
-  minimum_size = (880.0000, 774.0000)
+  minimum_size = (880.0000, 806.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (224.0000, 35.0000)
-  size = (880.0000, 774.0000)
-  minimum_size = (880.0000, 774.0000)
+  position = (224.0000, 19.0000)
+  size = (880.0000, 806.0000)
+  minimum_size = (880.0000, 806.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 772.0000)
-  minimum_size = (756.0000, 772.0000)
+  size = (878.0000, 804.0000)
+  minimum_size = (756.0000, 804.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 770.0000)
-  minimum_size = (756.0000, 770.0000)
+  size = (878.0000, 802.0000)
+  minimum_size = (756.0000, 802.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 714.0000)
-  minimum_size = (684.0000, 714.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 752.0000)
+  minimum_size = (684.0000, 752.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -2318,13 +2420,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 507.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 646.0000)
+  position = (0.0000, 684.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -2333,7 +2435,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 668.0000)
+  position = (0.0000, 706.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -2385,7 +2487,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (992.0000, 866.0000)
+  minimum_size = (992.0000, 898.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2396,38 +2498,38 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
   size = (1328.0000, 844.0000)
-  minimum_size = (880.0000, 810.0000)
+  minimum_size = (880.0000, 842.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (224.0000, 17.0000)
-  size = (880.0000, 810.0000)
-  minimum_size = (880.0000, 810.0000)
+  position = (224.0000, 1.0000)
+  size = (880.0000, 842.0000)
+  minimum_size = (880.0000, 842.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 808.0000)
-  minimum_size = (756.0000, 808.0000)
+  size = (878.0000, 840.0000)
+  minimum_size = (756.0000, 840.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 806.0000)
-  minimum_size = (756.0000, 806.0000)
+  size = (878.0000, 838.0000)
+  minimum_size = (756.0000, 838.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 750.0000)
-  minimum_size = (684.0000, 750.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 788.0000)
+  minimum_size = (684.0000, 788.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -2495,13 +2597,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 543.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 682.0000)
+  position = (0.0000, 720.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -2510,7 +2612,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 704.0000)
+  position = (0.0000, 742.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -2569,8 +2671,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
   horizontal_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 926.0000)
-  minimum_size = (992.0000, 926.0000)
+  size = (1434.0000, 958.0000)
+  minimum_size = (992.0000, 958.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2580,39 +2682,39 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (1322.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (880.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 868.0000)
-  minimum_size = (756.0000, 868.0000)
+  size = (878.0000, 900.0000)
+  minimum_size = (756.0000, 900.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 866.0000)
-  minimum_size = (756.0000, 866.0000)
+  size = (878.0000, 898.0000)
+  minimum_size = (756.0000, 898.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 810.0000)
-  minimum_size = (684.0000, 810.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 848.0000)
+  minimum_size = (684.0000, 848.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -2701,13 +2803,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 742.0000)
+  position = (0.0000, 780.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -2716,7 +2818,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 764.0000)
+  position = (0.0000, 802.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -2939,8 +3041,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 921.0000)
-  minimum_size = (992.0000, 921.0000)
+  size = (1434.0000, 951.0000)
+  minimum_size = (992.0000, 951.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2950,39 +3052,39 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 865.0000)
-  minimum_size = (880.0000, 865.0000)
+  size = (1322.0000, 895.0000)
+  minimum_size = (880.0000, 895.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 865.0000)
-  minimum_size = (880.0000, 865.0000)
+  size = (880.0000, 895.0000)
+  minimum_size = (880.0000, 895.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 863.0000)
-  minimum_size = (756.0000, 863.0000)
+  size = (878.0000, 893.0000)
+  minimum_size = (756.0000, 893.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 861.0000)
-  minimum_size = (756.0000, 861.0000)
+  size = (878.0000, 891.0000)
+  minimum_size = (756.0000, 891.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 805.0000)
-  minimum_size = (684.0000, 805.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 841.0000)
+  minimum_size = (684.0000, 841.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -3029,8 +3131,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 114.0000)
-  minimum_size = (191.0000, 114.0000)
+  size = (806.0000, 150.0000)
+  minimum_size = (191.0000, 150.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -3045,9 +3147,9 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "0 RELICS"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ ScrollContainer visible
   position = (0.0000, 22.0000)
-  size = (806.0000, 92.0000)
-  minimum_size = (0.0000, 92.0000)
-  custom_minimum_size = (0.0000, 92.0000)
+  size = (806.0000, 128.0000)
+  minimum_size = (0.0000, 128.0000)
+  custom_minimum_size = (0.0000, 128.0000)
   layout_mode = 2
   vertical_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ HBoxContainer visible
@@ -3083,7 +3185,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "No relics recovered during this expedition."
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 737.0000)
+  position = (0.0000, 773.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -3092,7 +3194,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 759.0000)
+  position = (0.0000, 795.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -3103,7 +3205,9 @@ gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~
+gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~
+gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[0]~
@@ -3112,7 +3216,9 @@ gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~
+gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
 gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~
+gone /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~
 == checkpoint 21 at frame 22: made: a single relic recovered
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9999, 0.0000)
@@ -3158,8 +3264,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 926.0000)
-  minimum_size = (992.0000, 926.0000)
+  size = (1434.0000, 958.0000)
+  minimum_size = (992.0000, 958.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3169,39 +3275,39 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (1322.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (880.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 868.0000)
-  minimum_size = (756.0000, 868.0000)
+  size = (878.0000, 900.0000)
+  minimum_size = (756.0000, 900.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 866.0000)
-  minimum_size = (756.0000, 866.0000)
+  size = (878.0000, 898.0000)
+  minimum_size = (756.0000, 898.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 810.0000)
-  minimum_size = (684.0000, 810.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 848.0000)
+  minimum_size = (684.0000, 848.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -3217,8 +3323,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (184.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (184.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -3240,35 +3346,37 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "1 RELIC"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ ScrollContainer visible
   position = (0.0000, 22.0000)
-  size = (806.0000, 97.0000)
-  minimum_size = (0.0000, 97.0000)
-  custom_minimum_size = (0.0000, 92.0000)
+  size = (806.0000, 135.0000)
+  minimum_size = (0.0000, 135.0000)
+  custom_minimum_size = (0.0000, 128.0000)
   layout_mode = 2
   vertical_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (246.0000, 97.0000)
-  minimum_size = (246.0000, 97.0000)
+  size = (300.0000, 135.0000)
+  minimum_size = (300.0000, 135.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
-  size = (246.0000, 97.0000)
-  minimum_size = (246.0000, 97.0000)
-  custom_minimum_size = (246.0000, 84.0000)
+  size = (300.0000, 135.0000)
+  minimum_size = (300.0000, 135.0000)
+  custom_minimum_size = (300.0000, 116.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   tooltip_text = text[159] #646cd2c805b0edcd
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#ef6ccff1487266fb
+  theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (244.0000, 95.0000)
-  minimum_size = (77.0000, 95.0000)
+  size = (298.0000, 133.0000)
+  minimum_size = (276.0000, 133.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 2.0000)
+  size = (298.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3278,52 +3386,78 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (244.0000, 93.0000)
-  minimum_size = (77.0000, 93.0000)
+  size = (298.0000, 131.0000)
+  minimum_size = (276.0000, 131.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  theme_override_constants/margin_left = 12
-  theme_override_constants/margin_top = 8
-  theme_override_constants/margin_right = 12
-  theme_override_constants/margin_bottom = 8
+  theme_override_constants/margin_left = 14
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (12.0000, 8.0000)
-  size = (220.0000, 77.0000)
-  minimum_size = (53.0000, 77.0000)
+  position = (14.0000, 10.0000)
+  size = (270.0000, 111.0000)
+  minimum_size = (248.0000, 111.0000)
   layout_mode = 2
-  theme_override_constants/separation = 4
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (220.0000, 17.0000)
-  minimum_size = (53.0000, 17.0000)
+  size = (270.0000, 34.0000)
+  minimum_size = (248.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 8
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 17.0000)
-  minimum_size = (1.0000, 17.0000)
+  size = (34.0000, 34.0000)
+  minimum_size = (34.0000, 34.0000)
+  texture_filter = 1
+  material = ShaderMaterial#dc3ad6a8c55e718f
+  custom_minimum_size = (34.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#a4384a2e0337854f
+  expand_mode = 1
+  stretch_mode = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (42.0000, 10.0000)
+  size = (112.0000, 14.0000)
+  minimum_size = (90.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 13
-  text = "Vanguard Core"
-  clip_text = true
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
-  position = (176.0000, 2.0000)
-  size = (44.0000, 13.0000)
-  minimum_size = (44.0000, 13.0000)
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 10
+  text = "STARTER RELIC"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
+  position = (162.0000, 10.0000)
+  size = (108.0000, 13.0000)
+  minimum_size = (108.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "STARTER"
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 21.0000)
-  size = (220.0000, 56.0000)
-  minimum_size = (1.0000, 56.0000)
+  text = "AEGIS DIRECTORATE"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 40.0000)
+  size = (270.0000, 20.0000)
+  minimum_size = (1.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 15
+  text = "Vanguard Core"
+  autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 66.0000)
+  size = (270.0000, 45.0000)
+  minimum_size = (1.0000, 45.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3333,17 +3467,17 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 12
+  theme_override_font_sizes/bold_font_size = 12
+  theme_override_font_sizes/bold_italics_font_size = 12
+  theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
   text = text[282] #b9811af1ed103853
   fit_content = true
   scroll_active = false
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 742.0000)
+  position = (0.0000, 780.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -3352,7 +3486,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 764.0000)
+  position = (0.0000, 802.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -3429,8 +3563,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   horizontal_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
@@ -3452,28 +3586,30 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   text = "2 RELICS"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (502.0000, 97.0000)
-  minimum_size = (502.0000, 97.0000)
+  size = (610.0000, 135.0000)
+  minimum_size = (610.0000, 135.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~ PanelContainer visible
-  position = (256.0000, 0.0000)
-  size = (246.0000, 97.0000)
-  minimum_size = (246.0000, 84.0000)
-  custom_minimum_size = (246.0000, 84.0000)
+  position = (310.0000, 0.0000)
+  size = (300.0000, 135.0000)
+  minimum_size = (300.0000, 120.0000)
+  custom_minimum_size = (300.0000, 116.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   tooltip_text = text[105] #10d91abe5b0ac929
   mouse_filter = 1
-  theme_override_styles/panel = StyleBoxFlat#ef6ccff1487266fb
+  theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (244.0000, 95.0000)
-  minimum_size = (58.0000, 67.0000)
+  size = (298.0000, 133.0000)
+  minimum_size = (191.0000, 118.0000)
   layout_mode = 2
+  size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 2.0000)
+  size = (298.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3483,52 +3619,78 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (244.0000, 93.0000)
-  minimum_size = (58.0000, 65.0000)
+  size = (298.0000, 131.0000)
+  minimum_size = (191.0000, 116.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
-  theme_override_constants/margin_left = 12
-  theme_override_constants/margin_top = 8
-  theme_override_constants/margin_right = 12
-  theme_override_constants/margin_bottom = 8
+  theme_override_constants/margin_left = 14
+  theme_override_constants/margin_top = 10
+  theme_override_constants/margin_right = 14
+  theme_override_constants/margin_bottom = 10
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (12.0000, 8.0000)
-  size = (220.0000, 77.0000)
-  minimum_size = (34.0000, 49.0000)
+  position = (14.0000, 10.0000)
+  size = (270.0000, 111.0000)
+  minimum_size = (163.0000, 96.0000)
   layout_mode = 2
-  theme_override_constants/separation = 4
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  theme_override_constants/separation = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (220.0000, 17.0000)
-  minimum_size = (34.0000, 17.0000)
+  size = (270.0000, 34.0000)
+  minimum_size = (163.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 8
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (187.0000, 17.0000)
-  minimum_size = (1.0000, 17.0000)
+  size = (34.0000, 34.0000)
+  minimum_size = (34.0000, 34.0000)
+  texture_filter = 1
+  material = ShaderMaterial#f6bb965176c29f61
+  custom_minimum_size = (34.0000, 34.0000)
+  layout_mode = 2
+  size_flags_vertical = 4
+  mouse_filter = 2
+  texture = ImageTexture#91ca995710d7a5d8
+  expand_mode = 1
+  stretch_mode = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
+  position = (42.0000, 10.0000)
+  size = (176.0000, 14.0000)
+  minimum_size = (69.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
-  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
-  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
-  theme_override_font_sizes/font_size = 13
-  text = "Apex Kill-Switch"
-  clip_text = true
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
-  position = (195.0000, 2.0000)
-  size = (25.0000, 13.0000)
-  minimum_size = (25.0000, 13.0000)
-  layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
+  theme_override_font_sizes/font_size = 10
+  text = "BOSS RELIC"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
+  position = (226.0000, 10.0000)
+  size = (44.0000, 13.0000)
+  minimum_size = (44.0000, 13.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 9
-  text = "BOSS"
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 21.0000)
-  size = (220.0000, 56.0000)
-  minimum_size = (1.0000, 28.0000)
+  text = "NEUTRAL"
+  vertical_alignment = 1
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[1]~ Label visible
+  position = (0.0000, 40.0000)
+  size = (270.0000, 20.0000)
+  minimum_size = (1.0000, 20.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_fonts/font = FontVariation#b414380c9d46ce0c
+  theme_override_font_sizes/font_size = 15
+  text = "Apex Kill-Switch"
+  autowrap_mode = 3
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[2]~ RichTextLabel (GlossaryRichText) visible
+  position = (0.0000, 66.0000)
+  size = (270.0000, 45.0000)
+  minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3538,10 +3700,10 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 12
+  theme_override_font_sizes/bold_font_size = 12
+  theme_override_font_sizes/bold_italics_font_size = 12
+  theme_override_font_sizes/italics_font_size = 12
   bbcode_enabled = true
   text = text[182] #e0629fb2b5afb67e
   fit_content = true
@@ -3633,8 +3795,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 964.0000)
-  minimum_size = (992.0000, 964.0000)
+  size = (1434.0000, 996.0000)
+  minimum_size = (992.0000, 996.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3644,22 +3806,22 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 908.0000)
-  minimum_size = (880.0000, 908.0000)
+  size = (1322.0000, 940.0000)
+  minimum_size = (880.0000, 940.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 908.0000)
-  minimum_size = (880.0000, 908.0000)
+  size = (880.0000, 940.0000)
+  minimum_size = (880.0000, 940.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 906.0000)
-  minimum_size = (845.0000, 906.0000)
+  size = (878.0000, 938.0000)
+  minimum_size = (845.0000, 938.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -3675,18 +3837,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRe
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 904.0000)
-  minimum_size = (845.0000, 904.0000)
+  size = (878.0000, 936.0000)
+  minimum_size = (845.0000, 936.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 848.0000)
-  minimum_size = (773.0000, 848.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 886.0000)
+  minimum_size = (773.0000, 886.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -4011,13 +4173,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   text = "EQUIP ON HERO"
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 641.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 780.0000)
+  position = (0.0000, 818.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -4026,15 +4188,15 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 802.0000)
+  position = (0.0000, 840.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
   alignment = 1
--- checkpoint 24 at frame 25: #3a77747bfddab32a over 122 blocks
+-- checkpoint 24 at frame 25: #c83a80884627087c over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
-event unhandled input: Left release at (1033.0000, 641.0000)
+event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
 resource StyleBoxFlat#118b3acce30fc906
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -4121,9 +4283,9 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 26 at frame 27: #466b3c6c056abe59 over 122 blocks
+-- checkpoint 26 at frame 27: #32d22136890863f3 over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
-event unhandled input: Left release at (1033.0000, 641.0000)
+event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -4320,7 +4482,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (992.0000, 867.0000)
+  minimum_size = (992.0000, 899.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4331,38 +4493,38 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
   size = (1328.0000, 844.0000)
-  minimum_size = (880.0000, 811.0000)
+  minimum_size = (880.0000, 843.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
-  position = (224.0000, 16.0000)
-  size = (880.0000, 811.0000)
-  minimum_size = (880.0000, 811.0000)
+  position = (224.0000, 0.0000)
+  size = (880.0000, 843.0000)
+  minimum_size = (880.0000, 843.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 809.0000)
-  minimum_size = (756.0000, 809.0000)
+  size = (878.0000, 841.0000)
+  minimum_size = (756.0000, 841.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 807.0000)
-  minimum_size = (756.0000, 807.0000)
+  size = (878.0000, 839.0000)
+  minimum_size = (756.0000, 839.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 751.0000)
-  minimum_size = (684.0000, 751.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 789.0000)
+  minimum_size = (684.0000, 789.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -4437,13 +4599,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 544.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 683.0000)
+  position = (0.0000, 721.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -4452,7 +4614,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 705.0000)
+  position = (0.0000, 743.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2
@@ -4524,8 +4686,8 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
   horizontal_scroll_mode = 0
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
-  size = (1434.0000, 926.0000)
-  minimum_size = (992.0000, 926.0000)
+  size = (1434.0000, 958.0000)
+  minimum_size = (992.0000, 958.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4535,22 +4697,22 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   theme_override_constants/margin_bottom = 28
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~ CenterContainer visible
   position = (56.0000, 28.0000)
-  size = (1322.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (1322.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (221.0000, 0.0000)
-  size = (880.0000, 870.0000)
-  minimum_size = (880.0000, 870.0000)
+  size = (880.0000, 902.0000)
+  minimum_size = (880.0000, 902.0000)
   custom_minimum_size = (880.0000, 0.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8076324877136aac
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (878.0000, 868.0000)
-  minimum_size = (756.0000, 868.0000)
+  size = (878.0000, 900.0000)
+  minimum_size = (756.0000, 900.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 0
@@ -4566,18 +4728,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRe
   color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (878.0000, 866.0000)
-  minimum_size = (756.0000, 866.0000)
+  size = (878.0000, 898.0000)
+  minimum_size = (756.0000, 898.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 36
-  theme_override_constants/margin_top = 28
+  theme_override_constants/margin_top = 25
   theme_override_constants/margin_right = 36
-  theme_override_constants/margin_bottom = 28
+  theme_override_constants/margin_bottom = 25
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (36.0000, 28.0000)
-  size = (806.0000, 810.0000)
-  minimum_size = (684.0000, 810.0000)
+  position = (36.0000, 25.0000)
+  size = (806.0000, 848.0000)
+  minimum_size = (684.0000, 848.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 20
@@ -4766,13 +4928,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4
   meta_underlined = false
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ VBoxContainer visible
   position = (0.0000, 603.0000)
-  size = (806.0000, 119.0000)
-  minimum_size = (191.0000, 119.0000)
+  size = (806.0000, 157.0000)
+  minimum_size = (191.0000, 157.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 8
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7]~ HBoxContainer visible
-  position = (0.0000, 742.0000)
+  position = (0.0000, 780.0000)
   size = (806.0000, 2.0000)
   minimum_size = (64.0000, 2.0000)
   layout_mode = 2
@@ -4781,7 +4943,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[7
   theme_override_constants/separation = 6
   alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8]~ HBoxContainer visible
-  position = (0.0000, 764.0000)
+  position = (0.0000, 802.0000)
   size = (806.0000, 46.0000)
   minimum_size = (480.0000, 46.0000)
   layout_mode = 2

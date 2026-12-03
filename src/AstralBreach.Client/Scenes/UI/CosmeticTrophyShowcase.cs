@@ -15,19 +15,20 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 public sealed partial class CosmeticTrophyShowcase : VBoxContainer
 {
+    private readonly string _headerLabel;
     private HeroCosmeticDefinition? _trophy;
     private CommanderDefId _commanderId;
 
-    public CosmeticTrophyShowcase()
+    /// <summary>Builds a showcase captioned <paramref name="headerLabel"/> above its trophy, hidden until it has one.</summary>
+    public CosmeticTrophyShowcase(string headerLabel)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(headerLabel);
+        _headerLabel = headerLabel;
         SizeFlagsHorizontal = SizeFlags.ExpandFill;
         MouseFilter = MouseFilterEnum.Pass;
         Visible = false;
         AddThemeConstantOverride("separation", 8);
     }
-
-    /// <summary>The caption above the trophy.</summary>
-    public string HeaderLabel { get; set; } = string.Empty;
 
     /// <summary>Asks to dress the commander in the trophy, or (with null) to take it off, in the trophy's slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
@@ -62,7 +63,7 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
         AddChild(AstralUiKit.BuildCosmeticDropShowcase(
             cosmetic: trophy,
             isEquipped: wear == WardrobeWear.Worn,
-            headerLabel: HeaderLabel,
+            headerLabel: _headerLabel,
             onToggleEquip: () => EquipCosmeticRequested?.Invoke(_commanderId, trophy.Slot, WardrobeShelf.Request(trophy, wear))));
     }
 }

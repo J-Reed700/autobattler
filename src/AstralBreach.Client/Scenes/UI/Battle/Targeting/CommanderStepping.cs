@@ -35,7 +35,7 @@ internal sealed class CommanderStepping
 
         _state.Sfx?.PlayUiClick();
         _state.Selection.ToggleCommanderStep();
-        _refresh.Refresh(resetActors: false);
+        _refresh.Refresh();
         _toast(_state.Selection.CommanderStepMode
             ? "Click an adjacent highlighted hex to step Commander."
             : "Commander step cancelled.");
@@ -53,6 +53,6 @@ internal sealed class CommanderStepping
 
         _state.Sfx?.PlayDeploy();
         _state.Selection.EndCommanderStep();
-        _refresh.Refresh(resetActors: false);
+        _refresh.Refresh();
     }
 }

@@ -40,14 +40,11 @@ public sealed class StandeeRimPaletteTests
     }
 
     [Fact]
-    public void EachColoredTraitHasItsColor()
+    public void EachColoredTraitTakesTheColorItHasOnEveryScreen()
     {
-        Assert.Equal(AstralPalette.ForgeMoltenGold, StandeeRimPalette.OfTrait(UnitTrait.Forge));
-        Assert.Equal(AstralPalette.EclipseViolet, StandeeRimPalette.OfTrait(UnitTrait.Eclipse));
-        Assert.Equal(AstralPalette.KineticCrimson, StandeeRimPalette.OfTrait(UnitTrait.Kinetic));
-        Assert.Equal(AstralPalette.ChronoEmerald, StandeeRimPalette.OfTrait(UnitTrait.Chrono));
-        Assert.Equal(AstralPalette.ReefOrchid, StandeeRimPalette.OfTrait(UnitTrait.Swarm));
-        Assert.Equal(AstralPalette.ReefOrchid, StandeeRimPalette.OfTrait(UnitTrait.Blight));
+        UnitTrait[] colored = [UnitTrait.Forge, UnitTrait.Eclipse, UnitTrait.Kinetic, UnitTrait.Chrono, UnitTrait.Swarm, UnitTrait.Blight];
+
+        Assert.All(colored, trait => Assert.Equal(AstralPalette.ForTrait(trait), StandeeRimPalette.OfTrait(trait)));
     }
 
     [Theory]
