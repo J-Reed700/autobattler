@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "assetKind": "unitforge",
+  "unitId": "chrono_sniper",
+  "spec": "u:chrono_sniper:Sword_Idle:0.3",
+  "updatedAt": "2026-12-03T04:02:29.5067060Z",
+  "proceduralTweaks": {
+    "extraYawDeg": 0,
+    "posePhase": 0.3,
+    "lightMood": "Portrait",
+    "paletteOverrides": {}
+  },
+  "tiers": {
+    "standard": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "elite": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "champion": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "anchor": {
+        "mode": "face_or_silhouette_bottom",
+        "pixelWorldSize": 0.020245492,
+        "faceCenterPx": [
+          88,
+          48
+        ],
+        "silhouetteBboxPx": [
+          24,
+          5,
+          103,
+          140
+        ],
+        "cameraTarget": [
+          -0.35256132,
+          1.3956609,
+          0.1834445
+        ]
+      },
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": [
+            {
+              "x": 67,
+              "y": 65,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 65,
+              "y": 65,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 64,
+              "y": 65,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 66,
+              "y": 65,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 100,
+              "y": 62,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 63,
+              "y": 65,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 63,
+              "y": 61,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 63,
+              "y": 64,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 63,
+              "y": 63,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 63,
+              "y": 62,
+              "rgba": "#040a0fff"
+            },
+            {
+              "x": 79,
+              "y": 125,
+              "rgba": "#637379ff"
+            },
+            {
+              "x": 79,
+              "y": 123,
+              "rgba": "#637379ff"
+            },
+            {
+              "x": 79,
+              "y": 122,
+              "rgba": "#637379ff"
+            },
+            {
+              "x": 79,
+              "y": 121,
+              "rgba": "#637379ff"
+            },
+            {
+              "x": 79,
+              "y": 124,
+              "rgba": "#637379ff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

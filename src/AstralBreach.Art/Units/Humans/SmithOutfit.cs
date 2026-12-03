@@ -11,13 +11,14 @@ public static class SmithOutfit
         .With(MaterialSlot.Hide, BodyRegion.Pelvis, BodyRegion.Thigh, BodyRegion.Shin)
         .With(MaterialSlot.Gunmetal, BodyRegion.Foot);
 
-    public static void Dress(ModelBuilder model, HumanSkeleton skeleton)
+    public static void Dress(ModelBuilder model, HumanSkeleton skeleton, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
         float g = skeleton.Build.Girth;
-        skeleton.TorsoFrame(model)
+        skeleton.TorsoFrame(model).NewGroup().WithPattern(pattern)
             .RoundBox(new Vector3(0f, -0.2f, 0.115f * g) * h, new Vector3(0.13f, 0.2f, 0.014f) * h, 0.01f * h, MaterialSlot.Hide)
+            .WithPattern(null)
             .Tube(new Vector3(0.11f, 0.0f, 0.125f * g) * h, new Vector3(0.1f, 0.23f, 0.02f) * h, 0.01f * h, 0.01f * h, MaterialSlot.Hide)
             .Tube(new Vector3(-0.11f, 0.0f, 0.125f * g) * h, new Vector3(-0.1f, 0.23f, 0.02f) * h, 0.01f * h, 0.01f * h, MaterialSlot.Hide);
         skeleton.PelvisFrame(model)

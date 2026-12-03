@@ -15,14 +15,15 @@ public static class ArmourKit
     /// A breastplate shaped like the ribcage it covers, broad across the chest and drawn in at the waist, with flat
     /// bevelled faces that take hard cel bands, a raised keel down the centre and a reactor gem.
     /// </summary>
-    public static void Cuirass(ModelBuilder model, HumanSkeleton skeleton, (MaterialSlot Shell, MaterialSlot Keel, float Size) style)
+    public static void Cuirass(ModelBuilder model, HumanSkeleton skeleton, (MaterialSlot Shell, MaterialSlot Keel, float Size) style, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
         float g = skeleton.Build.Girth * style.Size;
         float span = g * skeleton.Build.Proportions.Shoulders;
-        skeleton.TorsoFrame(model)
+        skeleton.TorsoFrame(model).NewGroup().WithPattern(pattern)
             .TaperedBox(new Vector3(0f, 0.015f, 0f) * h, new Vector3(0.145f * span, 0.185f, 0.1f * g) * h, 1.3f, 0.06f * h, style.Shell)
+            .WithPattern(null)
             .Tube(new Vector3(0f, 0.16f, 0.127f * g) * h, new Vector3(0f, -0.12f, 0.104f * g) * h, 0.012f * h, 0.012f * h, style.Keel)
             .Crystal(new Vector3(0f, 0.06f, 0.125f * g) * h, new Vector3(0.03f, 0.042f, 0.018f) * h, MaterialSlot.Energy);
     }
@@ -34,7 +35,7 @@ public static class ArmourKit
         float h = skeleton.Build.Height;
         float w = skeleton.Build.Breadth;
         Spine spine = skeleton.Spine;
-        new SculptBuilder(model)
+        new SculptBuilder(model).NewGroup()
             .Ellipsoid(spine.Waist + (new Vector3(0f, 0.02f, 0f) * h), new Vector3(0.15f * w, 0.04f, 0.115f * w) * h, lames, spine.TorsoRotation)
             .Ellipsoid(spine.Waist - (new Vector3(0f, 0.06f, 0f) * h), new Vector3(0.16f * w, 0.04f, 0.12f * w) * h, lames, spine.TorsoRotation);
         Belt(model, skeleton, belt);
@@ -45,7 +46,7 @@ public static class ArmourKit
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
         float w = skeleton.Build.Breadth;
-        skeleton.PelvisFrame(model)
+        skeleton.PelvisFrame(model).NewGroup()
             .Ellipsoid(new Vector3(0f, 0.065f, 0f) * h, new Vector3(0.165f * w, 0.032f, 0.115f * w) * h, belt)
             .RoundBox(new Vector3(0f, 0.065f, 0.112f * w) * h, new Vector3(0.03f, 0.026f, 0.012f) * h, 0.008f * h, MaterialSlot.Trim);
     }
@@ -59,7 +60,7 @@ public static class ArmourKit
         float side = MathF.Sign(arm.Root.X - skeleton.Spine.Chest.X);
         Quaternion torso = skeleton.Spine.TorsoRotation;
         Vector3 Out(float x, float y) => arm.Root + Vector3.Transform(new Vector3(x * side, y, 0f) * h, torso);
-        new SculptBuilder(model)
+        new SculptBuilder(model).NewGroup()
             .Ellipsoid(Out(0.015f, 0.03f), new Vector3(0.1f, 0.075f, 0.1f) * h, style.Plate, torso * Rotations.AboutZ(-20f * side))
             .Ellipsoid(Out(0.04f, -0.03f), new Vector3(0.095f, 0.05f, 0.095f) * h, style.Plate, torso * Rotations.AboutZ(-30f * side))
             .Ellipsoid(Out(0.05f, -0.07f), new Vector3(0.085f, 0.035f, 0.085f) * h, style.Edge, torso * Rotations.AboutZ(-35f * side));
@@ -73,7 +74,7 @@ public static class ArmourKit
         float h = skeleton.Build.Height;
         float g = skeleton.Build.Girth * style.Size;
         new SculptBuilder(model)
-            .Tube(arm.AlongUpper(0.3f), arm.AlongUpper(0.9f), 0.066f * g * h, 0.056f * g * h, style.Plate)
+            .Tube(arm.AlongUpper(0.14f), arm.AlongUpper(0.9f), 0.068f * g * h, 0.056f * g * h, style.Plate)
             .Sphere(arm.Joint, 0.054f * g * h, style.Joint);
         new SculptBuilder(model).Tube(arm.AlongLower(0.2f), arm.End, 0.056f * g * h, 0.045f * g * h, style.Plate);
     }
@@ -158,8 +159,8 @@ public static class ArmourKit
         TabardPanel(model, skeleton, (length, -1f), material);
     }
 
-    /// <summary>A robe's skirt flaring from the hips all the way round, for a figure standing with its feet together.</summary>
-    public static void Skirt(ModelBuilder model, HumanSkeleton skeleton, (float Length, float Flare) cut, MaterialSlot material)
+    /// <summary>A robe's skirt flaring from the hips with pleated drapery folds, for a figure standing with its feet together.</summary>
+    public static void Skirt(ModelBuilder model, HumanSkeleton skeleton, (float Length, float Flare) cut, MaterialSlot material, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
@@ -169,9 +170,11 @@ public static class ArmourKit
         float length = cut.Length;
         float mid = float.Lerp(hem, top, 0.55f);
         Vector2 P(float radius, float y) => new Vector2(radius, y) * h;
-        skeleton.PelvisFrame(model).Lathe(
+        skeleton.PelvisFrame(model).NewGroup().WithPattern(pattern).FlutedLathe(
             new Vector3(0f, 0.08f - length, 0f) * h,
             [P(hem, 0f), P(mid, length * 0.45f), P(top, length), P(top - 0.03f, length), P(mid - 0.03f, length * 0.45f), P(hem - 0.03f, 0f)],
+            0.016f * h,
+            8,
             material,
             0.008f * h);
     }
