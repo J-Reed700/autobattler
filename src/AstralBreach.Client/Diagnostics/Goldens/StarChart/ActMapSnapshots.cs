@@ -40,7 +40,7 @@ internal static class ActMapSnapshots
         MapNodeSnapshot[] nodes =
         [
             .. map.Nodes.Select(each => each.Id == node
-                ? each with { Threat = each.Threat with { Modifier = SectorModifier.FluxSurge } }
+                ? each with { Threat = each.Threat with { Sector = SectorModifierRules.For(SectorModifier.FluxSurge) } }
                 : each),
         ];
         return run with { Map = new ActMapSnapshot(map.ActNumber, map.TotalFloors, map.LanesPerFloor, nodes, map.BossNodeId, map.Route) };

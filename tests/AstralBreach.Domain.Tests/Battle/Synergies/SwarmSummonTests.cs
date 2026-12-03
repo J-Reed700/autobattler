@@ -9,8 +9,8 @@ namespace AstralBreach.Domain.Tests.Battle.Synergies;
 /// <summary>
 /// Each side's Swarm synergy leaves that side's summon where one of its units falls, up to the side's cap each pulse:
 /// the enemy's a mite, one a pulse at the first tier; the player's a bone drone, two a pulse. A summon that falls
-/// leaves none, and one side's synergy summons nothing for the other. Content validation makes sure each side's summon
-/// is a unit, so a battle whose catalog lacks one was given broken content and faults rather than summon nothing.
+/// leaves none, and one side's synergy summons nothing for the other. Content validation makes sure each side has exactly one summon
+/// unit, so a battle whose catalog lacks one was given broken content and faults rather than summon nothing.
 /// </summary>
 public sealed class SwarmSummonTests
 {
@@ -87,6 +87,6 @@ public sealed class SwarmSummonTests
         InvalidOperationException error =
             Assert.Throws<InvalidOperationException>(() => battle.DealDamage(null, fallen.Id, 10_000, DamageType.True));
 
-        Assert.Contains(SquadBattle.MiteId.Value, error.Message, StringComparison.Ordinal);
+        Assert.Contains(nameof(Faction.Enemy), error.Message, StringComparison.Ordinal);
     }
 }

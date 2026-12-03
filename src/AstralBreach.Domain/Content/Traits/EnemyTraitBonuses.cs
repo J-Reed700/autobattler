@@ -1,6 +1,6 @@
 using AstralBreach.Domain.Primitives;
 
-namespace AstralBreach.Domain.Combat.Traits;
+namespace AstralBreach.Domain.Content.Traits;
 
 /// <summary>
 /// The trait synergy bonuses an enemy squad earns, calibrated below the player's. Where the player's bonus feeds a
@@ -13,22 +13,21 @@ internal static class EnemyTraitBonuses
 {
     public static TraitBonusTable Table { get; } = new()
     {
+        Side = Faction.Enemy,
         Aegis = new(
             shielding: new(Inactive: 1.0, Tier1: 1.20, Tier2: 1.40),
-            pulseTeamShield: TieredBonus<int>.FromTier2(inactive: 0, value: 8)),
+            pulseTeamShield: TieredBonus.FromTier2(inactive: 0, value: 8)),
         Flux = new(
             manaRegen: new(Inactive: 1.0, Tier1: 1.25, Tier2: 1.50),
             fluxPower: new(Inactive: 1.0, Tier1: 1.12, Tier2: 1.25)),
         Swarm = new(
             attack: new(Inactive: 0, Tier1: 3, Tier2: 6),
-            deathSummonsPerPulse: new(Inactive: 0, Tier1: 1, Tier2: 2),
-            deathSummon: new UnitDefId("enemy_swarm_mite"),
-            summonName: "Mite"),
+            deathSummonsPerPulse: new(Inactive: 0, Tier1: 1, Tier2: 2)),
         Blight = new(
             damagePerStack: new(Inactive: 0, Tier1: 3, Tier2: 5)),
         Chrono = new(
             haste: new(Inactive: 1.0, Tier1: 1.12, Tier2: 1.24),
-            pulseFoeStasis: TieredBonus<int>.FromTier2(inactive: 0, value: 1),
+            pulseFoeStasis: TieredBonus.FromTier2(inactive: 0, value: 1),
             stasisReach: FoeReach.FrontlineFoes),
         Reaper = new(
             critChance: new(Inactive: 0.0, Tier1: 0.15, Tier2: 0.30),
@@ -37,7 +36,7 @@ internal static class EnemyTraitBonuses
             armamentShield: new(Inactive: 0, Tier1: 0, Tier2: 0),
             pulseGift: ForgePulseGift.ForgeUnitShield,
             pulseGiftAmount: new(Inactive: 0, Tier1: 5, Tier2: 8),
-            offense: TieredBonus<double>.FromTier2(inactive: 1.0, value: 1.12),
+            offense: TieredBonus.FromTier2(inactive: 1.0, value: 1.12),
             offenseFromUnitTier: 1),
         Eclipse = new(
             shiftConduit: new(Inactive: 0, Tier1: 0, Tier2: 0),
@@ -47,6 +46,6 @@ internal static class EnemyTraitBonuses
         Kinetic = new(
             shiftShield: new(Inactive: 0, Tier1: 5, Tier2: 10),
             shiftAttack: new(Inactive: 0, Tier1: 1, Tier2: 2),
-            collisionDamage: TieredBonus<double>.FromTier2(inactive: 1.0, value: 1.30)),
+            collisionDamage: TieredBonus.FromTier2(inactive: 1.0, value: 1.30)),
     };
 }

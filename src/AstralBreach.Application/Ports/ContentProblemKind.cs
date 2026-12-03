@@ -101,8 +101,8 @@ public enum ContentProblemKind
     BearerWithoutDoctrine = 23,
 
     /// <summary>
-    /// The units lack the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the entry
-    /// they lack, and the value is the side.
+    /// No unit is stated to be the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the
+    /// units' section, and the value is the side.
     /// </summary>
     MissingSwarmSummon = 24,
 
@@ -111,5 +111,11 @@ public enum ContentProblemKind
     /// <c>fillMana</c>, or it grants at least the unit's max mana, whatever its targets; it lies at the action and the
     /// value is the action's kind.
     /// </summary>
-    UnitManaLoop = 25
+    UnitManaLoop = 25,
+
+    /// <summary>
+    /// A second unit is stated to be a side's Swarm summon, though the synergy leaves exactly one; it lies at the second
+    /// unit, and the value is the side.
+    /// </summary>
+    DuplicateSwarmSummon = 26
 }

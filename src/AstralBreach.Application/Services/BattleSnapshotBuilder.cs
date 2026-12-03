@@ -82,7 +82,7 @@ internal sealed class BattleSnapshotBuilder
             Name: _battle.Encounter.Name,
             Tier: _battle.Encounter.Tier,
             IsBossEncounter: _battle.Encounter.IsBossEncounter,
-            SectorModifier: _battle.SectorModifier,
+            Sector: SectorModifierRules.For(_battle.SectorModifier),
             EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
             EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0),
             Doctrine: BuildDoctrine());
@@ -134,7 +134,7 @@ internal sealed class BattleSnapshotBuilder
         UnitStats baseline = u.TierBaseline;
         return new UnitLoadoutSnapshot(
             Tier: u.Tier,
-            UnlockedTierSummary: u.UnlockedTierSummary,
+            UnlockedTierBonuses: u.UnlockedTierBonuses,
             TierBaseline: new UnitTierBaselineSnapshot(
                 Attack: baseline.Offense.Attack,
                 Flux: baseline.Offense.Flux,
@@ -201,7 +201,7 @@ internal sealed class BattleSnapshotBuilder
                 t.UniqueUnitCount,
                 t.ActiveTier,
                 t.NextThreshold,
-                t.ActiveBonusSummary))
+                t.Bonuses))
             .ToList();
 
     private DoctrineSnapshot? BuildDoctrine() =>

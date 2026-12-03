@@ -4,6 +4,7 @@ using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -66,10 +67,10 @@ public sealed class CombatTickService : ICombatTickService
         }
     }
 
-    /// <summary>Step 1b: once a second each side's Blight burns, which can kill units; then the bus flushes.</summary>
+    /// <summary>Step 1b: every <see cref="BlightBonuses.BurnIntervalSeconds"/> second each side's Blight burns, which can kill units; then the bus flushes.</summary>
     private static void BurnBlightEachSecond(BattleAggregate battle)
     {
-        if (battle.CurrentTick % BattleAggregate.TicksPerSecond == 0)
+        if (battle.CurrentTick % (BattleAggregate.TicksPerSecond * BlightBonuses.BurnIntervalSeconds) == 0)
         {
             BurnBlight(battle, Faction.Enemy);
             BurnBlight(battle, Faction.Player);
@@ -281,7 +282,7 @@ public sealed class CombatTickService : ICombatTickService
             if (stacks > 0)
             {
                 battle.DealDamage(sourceId: null, unit.Id, stacks * blightDot, DamageType.Flux, isAbilityDamage: false);
-                unit.Statuses.ConsumeStacks(StatusType.Blight, 1);
+                unit.Statuses.ConsumeStacks(StatusType.Blight, BlightBonuses.StacksShedPerBurn);
             }
         }
     }

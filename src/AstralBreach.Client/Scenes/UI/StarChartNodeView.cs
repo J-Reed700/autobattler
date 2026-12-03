@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -12,7 +13,8 @@ internal sealed class StarChartNodeView
     public required int Floor { get; init; }
     public required int Lane { get; init; }
     public required MapNodeType NodeType { get; init; }
-    public required SectorModifier Modifier { get; init; }
+    public required SectorModifierRule Sector { get; init; }
+    public SectorModifier Modifier => Sector.Modifier;
     public required float JitterX { get; init; }
     public required float JitterY { get; init; }
     public required bool IsVisited { get; init; }

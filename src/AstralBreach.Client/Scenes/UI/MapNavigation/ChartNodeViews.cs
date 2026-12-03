@@ -12,7 +12,7 @@ internal static class ChartNodeViews
         MapNodeSnapshot map = node.Node;
         return new StarChartNodeView
         {
-            Id = map.Id, Floor = map.Placement.Floor, Lane = map.Placement.Lane, NodeType = map.NodeType, Modifier = map.Threat.Modifier,
+            Id = map.Id, Floor = map.Placement.Floor, Lane = map.Placement.Lane, NodeType = map.NodeType, Sector = map.Threat.Sector,
             JitterX = map.Placement.JitterX, JitterY = map.Placement.JitterY, IsVisited = node.Standing.IsVisited, IsCurrent = node.Standing.IsCurrent,
             IsReachable = node.Standing.IsReachable, IsInLiveSubgraph = node.Standing.IsInLiveSubgraph, NextNodeIds = map.NextNodeIds,
             Headline = node.Preview.Headline, Detail = node.Preview.Detail, StatusText = node.StatusText, StatusColor = ActMapPalette.Status(node.Status),

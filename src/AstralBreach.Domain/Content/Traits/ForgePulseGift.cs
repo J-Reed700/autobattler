@@ -1,7 +1,7 @@
-namespace AstralBreach.Domain.Combat.Traits;
+namespace AstralBreach.Domain.Content.Traits;
 
 /// <summary>What a side's Forge synergy grants as each pulse starts.</summary>
-internal enum ForgePulseGift
+public enum ForgePulseGift
 {
     /// <summary>Stars for the side's command economy, which only the player has.</summary>
     Stars = 0,

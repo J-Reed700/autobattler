@@ -1,34 +1,38 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
 
 public sealed class TraitRowLookTests
 {
+    private static readonly TraitBonusTable Player = TraitBonusTable.For(Faction.Player);
+
     [Fact]
     public void ARowNamesItsTraitCountsItsUnitsAndOpensItsCodexEntry()
     {
-        TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Forge, 2, 1, 4, "+1 Star each pulse"));
+        TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Forge, 2, 1, 4, Player));
 
         Assert.Equal(
-            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+1 Star each pulse\n\nClick to open Codex", "trait_forge"),
+            new TraitRowLook(UnitTrait.Forge, 1, "FORGE", "(2/4)", "+8 Shield on Armament/Forge & +1 Star/Pulse\n\nClick to open Codex", "trait_forge"),
             row);
         Assert.True(row.IsActive);
     }
 
     [Fact]
-    public void ARowWithNoBonusYetOnlyOffersTheCodex()
+    public void ARowWithNoBonusYetPreviewsBothTiersAndOffersTheCodex()
     {
-        TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Eclipse, 1, 0, 2, " "));
+        TraitRowLook row = TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Eclipse, 1, 0, 2, Player));
 
-        Assert.Equal("Click to open Codex", row.Tooltip);
+        Assert.Equal(CodexHint.ForTrait(TraitBonusText.Describe(UnitTrait.Eclipse, 0, Player)), row.Tooltip);
         Assert.False(row.IsActive);
     }
 
     [Fact]
     public void ARowPastItsFirstTierStaysActive()
     {
-        Assert.True(TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Aegis, 4, 2, 6, "Shields")).IsActive);
+        Assert.True(TraitRowLook.For(new TraitSynergySnapshot(UnitTrait.Aegis, 4, 2, 6, Player)).IsActive);
     }
 }

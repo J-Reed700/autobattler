@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
@@ -21,11 +22,6 @@ public static class BattleSalvage
 
     private const int SkirmishBonusPerFloor = 3;
     private const int EliteBonusPerFloor = 4;
-    private const double OverclockedMultiplier = 1.50;
-    private const double ReinforcedPerimeterMultiplier = 1.25;
-    private const double GravityWellMultiplier = 1.20;
-    private const double IonStormMultiplier = 1.15;
-    private const int BountySignalBonus = 45;
 
     public static int ForBoss(int actNumber) => BossReward + ((actNumber - 1) * BossRisePerAct);
 
@@ -39,16 +35,6 @@ public static class BattleSalvage
         int floorBonus = node.Placement.Floor >= FirstBonusFloor
             ? (node.Placement.Floor - (FirstBonusFloor - 1)) * (elite ? EliteBonusPerFloor : SkirmishBonusPerFloor)
             : 0;
-        return WithSectorBonus(baseSalvage + floorBonus, node.Modifier);
+        return SectorModifierRules.For(node.Modifier).Salvage.Apply(baseSalvage + floorBonus);
     }
-
-    private static int WithSectorBonus(int salvage, SectorModifier modifier) => modifier switch
-    {
-        SectorModifier.Overclocked => (int)Math.Round(salvage * OverclockedMultiplier),
-        SectorModifier.ReinforcedPerimeter => (int)Math.Round(salvage * ReinforcedPerimeterMultiplier),
-        SectorModifier.GravityWell => (int)Math.Round(salvage * GravityWellMultiplier),
-        SectorModifier.IonStorm => (int)Math.Round(salvage * IonStormMultiplier),
-        SectorModifier.BountySignal => salvage + BountySignalBonus,
-        _ => salvage
-    };
 }

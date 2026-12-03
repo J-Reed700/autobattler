@@ -1,6 +1,5 @@
 using System.Globalization;
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Parts;
@@ -250,15 +249,23 @@ internal sealed class ContentChecks
     }
 
     /// <summary>
-    /// <paramref name="side"/>'s Swarm synergy leaves its summon where one of the side's units falls, so the summon must
-    /// be a unit; one the units lack is reported at the entry they lack.
+    /// <paramref name="side"/>'s Swarm synergy leaves its summon where one of the side's units falls, so exactly one unit
+    /// must be stated to be the side's summon: the units lack one at their section, and a second is reported at the entry
+    /// that states it.
     /// </summary>
     public void SwarmSummon(Faction side)
     {
-        UnitDefId summon = TraitSynergyService.SwarmSummonOf(side);
-        if (!_catalog.Units.ContainsKey(summon))
+        List<UnitDefinition> summons = [.. _catalog.Units.Values
+            .Where(unit => unit.Profile.SwarmSummonFor == side)
+            .OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)];
+        if (summons.Count == 0)
         {
-            Report(ContentProblemKind.MissingSwarmSummon, Owner(nameof(_catalog.Units), summon.Value), side.ToString());
+            Report(ContentProblemKind.MissingSwarmSummon, Section(nameof(_catalog.Units)), side.ToString());
+        }
+
+        foreach (UnitDefinition extra in summons.Skip(1))
+        {
+            Report(ContentProblemKind.DuplicateSwarmSummon, Owner(nameof(_catalog.Units), extra.Id.Value), side.ToString());
         }
     }
 

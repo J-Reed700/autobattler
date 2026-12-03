@@ -34,7 +34,7 @@ internal static class BattleSpoils
             RunPickers.CardOffers(stepped, rng),
             content.CardPool,
             new RewardCardDraw(CardChoiceCount, EliteOdds: elite, HeroicFirst: apex, TracksPity: true));
-        ImmutableArray<int> upgradeLevels = UpgradeLevels(cards.Cards.Length, node.Modifier, stepped.ActNumber, rng);
+        ImmutableArray<int> upgradeLevels = UpgradeLevels(cards.Cards.Length, SectorModifierRules.For(node.Modifier), stepped.ActNumber, rng);
         RelicDefId? relic = elite ? EliteRelic(stepped, content, rng, apex) : null;
         ItemDefId? item = ItemDrop(stepped, content, node, rng);
         CosmeticDefId? cosmetic = elite ? EliteTrophy(stepped, content, rng, apex, ownedCosmeticIds) : null;
@@ -47,9 +47,9 @@ internal static class BattleSpoils
     }
 
     /// <summary>A Flux Surge sector upgrades every card; elsewhere the chance of each grows with the act.</summary>
-    private static ImmutableArray<int> UpgradeLevels(int cardCount, SectorModifier modifier, int actNumber, DeterministicRng rng)
+    private static ImmutableArray<int> UpgradeLevels(int cardCount, SectorModifierRule sector, int actNumber, DeterministicRng rng)
     {
-        double chance = modifier == SectorModifier.FluxSurge ? 1.0 : UpgradeChance(actNumber);
+        double chance = sector.UpgradesEveryRewardCard ? 1.0 : UpgradeChance(actNumber);
         ImmutableArray<int>.Builder levels = ImmutableArray.CreateBuilder<int>(cardCount);
         for (int i = 0; i < cardCount; i++)
         {
@@ -83,7 +83,7 @@ internal static class BattleSpoils
     {
         int actNumber = state.ActNumber;
         ItemDraw? draw = content.ItemPool.IsEmpty ? null
-            : node.NodeType == MapNodeType.Elite || node.Modifier == SectorModifier.BountySignal
+            : node.NodeType == MapNodeType.Elite || SectorModifierRules.For(node.Modifier).GuaranteesItem
                 ? new ItemDraw(AlwaysPreferHighRarity: true, actNumber, BoostMythic: node.IsApex)
                 : state.Progress.BattlesWon % 2 == 1 || actNumber >= ItemEveryWinFromAct
                     ? new ItemDraw(AlwaysPreferHighRarity: false, actNumber, BoostMythic: false)

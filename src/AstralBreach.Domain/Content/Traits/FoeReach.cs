@@ -1,4 +1,4 @@
-namespace AstralBreach.Domain.Combat.Traits;
+namespace AstralBreach.Domain.Content.Traits;
 
 /// <summary>Which of the other side's living units a synergy that strikes at them reaches.</summary>
 public enum FoeReach

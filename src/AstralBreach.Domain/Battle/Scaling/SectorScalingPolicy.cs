@@ -32,7 +32,7 @@ public static class SectorScalingPolicy
         double floorHp = 1.0 + (clampedFloor * 0.015);
         double floorDmg = 1.0 + (clampedFloor * 0.012);
 
-        SectorModifierEffect effect = EffectOf(modifier, clampedAct);
+        SectorCombatEffect effect = SectorModifierRules.For(modifier).Combat;
 
         double totalHp = actHp * floorHp * effect.HpMultiplier * depthEnemies.HpMultiplier *
                          depthEnemies.EliteBossHpBonusFor(isEliteOrBoss);
@@ -45,33 +45,9 @@ public static class SectorScalingPolicy
                 BonusArmor: actArmor,
                 BonusHaste: actHaste,
                 EliteBossCooldownMultiplier: depthEnemies.EliteBossCooldownFor(isEliteOrBoss)),
-            EnemyStartingShield: new EnemyStartingShield(Flat: effect.EnemyShieldFlat, Percent: effect.EnemyShieldPercent),
+            EnemyStartingShield: new EnemyStartingShield(Flat: effect.EnemyShield.FlatIn(clampedAct), Percent: effect.EnemyShield.MaxHpFraction),
             PlayerOffenseMultiplier: effect.PlayerOffenseMultiplier,
             PulseStartManaBonus: effect.PulseManaBonus,
             OpeningFrontlineStasis: effect.OpeningStasis);
     }
-
-    private static SectorModifierEffect EffectOf(SectorModifier modifier, int clampedAct) => modifier switch
-    {
-        SectorModifier.Overclocked => new SectorModifierEffect(
-            HpMultiplier: 1.20,
-            DamageMultiplier: 1.15,
-            EnemyShieldFlat: 15 + ((clampedAct - 1) * 5)),
-        SectorModifier.IonStorm => new SectorModifierEffect(PulseManaBonus: 20),
-        SectorModifier.ReinforcedPerimeter => new SectorModifierEffect(EnemyShieldPercent: 0.18),
-        SectorModifier.FluxSurge => new SectorModifierEffect(DamageMultiplier: 1.15, PlayerOffenseMultiplier: 1.15),
-        SectorModifier.BountySignal => new SectorModifierEffect(HpMultiplier: 1.12),
-        SectorModifier.GravityWell => new SectorModifierEffect(OpeningStasis: 2),
-        SectorModifier.None => new SectorModifierEffect(),
-        _ => throw new ArgumentOutOfRangeException(nameof(modifier), modifier, "Undefined sector modifier.")
-    };
-
-    private sealed record SectorModifierEffect(
-        double HpMultiplier = 1.0,
-        double DamageMultiplier = 1.0,
-        int EnemyShieldFlat = 0,
-        double EnemyShieldPercent = 0.0,
-        double PlayerOffenseMultiplier = 1.0,
-        int PulseManaBonus = 0,
-        int OpeningStasis = 0);
 }

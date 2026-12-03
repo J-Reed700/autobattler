@@ -1,10 +1,11 @@
-using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
-namespace AstralBreach.Domain.Tests.Combat;
+namespace AstralBreach.Client.Tests.Presentation;
 
 /// <summary>
-/// The bonus text of every trait at every tier, written out as the game has always shown it: the text is built from
+/// The bonus text of every trait at every tier, written out as the game has always shown it: the client writes it from
 /// the bonus values, so a changed value that would make it lie changes the text here first.
 /// </summary>
 public sealed class TraitBonusTextTests
@@ -56,7 +57,7 @@ public sealed class TraitBonusTextTests
     [InlineData(UnitTrait.Kinetic, 2, "+12 Shield & +2 ATK on Shift, +50% Collision DMG")]
     [InlineData(UnitTrait.Kinetic, 3, "+12 Shield & +2 ATK on Shift, +50% Collision DMG")]
     public void EachPlayerTraitDescribesItsBonusAtEachTier(UnitTrait trait, int tier, string expected) =>
-        Assert.Equal(expected, TraitSynergyService.DescribeTraitBonus(Faction.Player, trait, tier));
+        Assert.Equal(expected, TraitBonusText.Describe(trait, tier, TraitBonusTable.For(Faction.Player)));
 
     [Theory]
     [InlineData(UnitTrait.Aegis, 0, "(2) +20% Shield  (4) +40% & +8 Pulse Shield")]
@@ -87,7 +88,7 @@ public sealed class TraitBonusTextTests
     [InlineData(UnitTrait.Kinetic, 1, "+5 Shield & +1 ATK on Shift")]
     [InlineData(UnitTrait.Kinetic, 2, "+10 Shield & +2 ATK on Shift, +30% Collision DMG")]
     public void EachEnemyTraitDescribesItsOwnBonusAtEachTier(UnitTrait trait, int tier, string expected) =>
-        Assert.Equal(expected, TraitSynergyService.DescribeTraitBonus(Faction.Enemy, trait, tier));
+        Assert.Equal(expected, TraitBonusText.Describe(trait, tier, TraitBonusTable.For(Faction.Enemy)));
 
     [Theory]
     [InlineData(Faction.Player)]
@@ -96,7 +97,7 @@ public sealed class TraitBonusTextTests
     {
         foreach (UnitTrait trait in Enum.GetValues<UnitTrait>())
         {
-            Assert.NotEmpty(TraitSynergyService.DescribeTraitBonus(side, trait, 0));
+            Assert.NotEmpty(TraitBonusText.Describe(trait, 0, TraitBonusTable.For(side)));
         }
     }
 
@@ -106,7 +107,7 @@ public sealed class TraitBonusTextTests
         const UnitTrait notATrait = (UnitTrait)99;
 
         ArgumentOutOfRangeException thrown =
-            Assert.Throws<ArgumentOutOfRangeException>(() => TraitSynergyService.DescribeTraitBonus(Faction.Player, notATrait, 1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => TraitBonusText.Describe(notATrait, 1, TraitBonusTable.For(Faction.Player)));
 
         Assert.Equal(notATrait, thrown.ActualValue);
     }

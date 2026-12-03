@@ -1,4 +1,3 @@
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
@@ -90,7 +89,7 @@ public sealed class EnemyVarietyFloorTests
         [
             .. catalog.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId),
             .. SummonedUnits(catalog),
-            TraitSynergyService.SwarmSummonOf(Faction.Enemy),
+            .. catalog.Units.Values.Where(unit => unit.Profile.SwarmSummonFor is not null).Select(unit => unit.Id),
         ];
 
         IEnumerable<string> unused = catalog.Units.Keys

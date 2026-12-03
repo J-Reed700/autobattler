@@ -19,6 +19,6 @@ internal sealed record TraitRowLook(UnitTrait Trait, int ActiveTier, string Name
         trait.ActiveTier,
         trait.Trait.ToString().ToUpperInvariant(),
         $"({trait.UniqueUnitCount}/{trait.NextThreshold})",
-        CodexHint.ForTrait(trait.ActiveBonusSummary),
+        CodexHint.ForTrait(TraitBonusText.For(trait)),
         DossierGlossaryIds.Trait(trait.Trait));
 }

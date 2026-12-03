@@ -3,6 +3,7 @@ using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Combat.ExpansionContent;
@@ -26,10 +27,10 @@ public sealed class TierAscensionTests
         bool promoted = battle.PromoteUnit(bulwark.Id);
         Assert.True(promoted);
 
-        // Veteran Bulwark bonus: +6 Thorns, Tier == 2, summary set.
+        // Veteran Bulwark bonus: +6 Thorns, Tier == 2, veteran bonus unlocked.
         Assert.Equal(2, bulwark.Tier);
         Assert.Equal(6, bulwark.ThornsDamage);
-        Assert.False(string.IsNullOrWhiteSpace(bulwark.UnlockedTierSummary));
+        Assert.Equal(VeteranBonusKind.Thorns, bulwark.UnlockedTierBonuses.Veteran?.Kind);
     }
 
     [Fact]

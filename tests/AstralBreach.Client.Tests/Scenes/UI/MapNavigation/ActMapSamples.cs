@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.MapNavigation;
 using AstralBreach.Client.Tests.Scenes.UI.Battle;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
@@ -54,7 +55,7 @@ internal sealed class ActMapSamples
         [.. leadsTo.Select(Id)],
         EncounterOf(type),
         EventId: null,
-        new SectorThreatSnapshot(SectorModifier.None, EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0, TotalWaves: 0));
+        new SectorThreatSnapshot(SectorModifierRules.For(SectorModifier.None), EnemyHpMultiplier: 1.0, EnemyDamageMultiplier: 1.0, TotalWaves: 0));
 
     /// <summary>
     /// A map of three floors: node 1 leads to 2 and 3, which both lead to 4, which leads to the boss 5. The commander

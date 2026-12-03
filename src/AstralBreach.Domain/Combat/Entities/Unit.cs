@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
@@ -13,6 +14,7 @@ public sealed class Unit
     public const double OverloadDamageMultiplier = 1.20;
     public const double BlightHealingMultiplier = 0.65; // -35% healing & shielding
     public const double StasisSlowPerStack = 0.06;      // -6% haste & mana regen per stack
+    public const double StasisSlowFloor = 0.25;         // the slow stops at -75%
 
     private readonly List<TriggerDefinition> _attachedAugments = [];
     private readonly List<ItemDefinition> _equippedItems = [];
@@ -65,7 +67,7 @@ public sealed class Unit
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
     public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
-    public string? UnlockedTierSummary { get; private set; }
+    public UnlockedTierBonuses UnlockedTierBonuses => UnitTierBonus.UnlockedAt(Tier, Definition);
 
     /// <summary>
     /// The stats the unit's tier gives it: its definition's base stats with each promotion's bonuses, as
@@ -94,7 +96,7 @@ public sealed class Unit
                 return 0.0;
             }
 
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
+            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), StasisSlowFloor, 1.0);
             return Math.Max(0.1, Stats.Offense.Haste * slow);
         }
     }
@@ -108,7 +110,7 @@ public sealed class Unit
                 return 0.0;
             }
 
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
+            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), StasisSlowFloor, 1.0);
             return Stats.Mana.Regen * slow;
         }
     }
@@ -160,12 +162,11 @@ public sealed class Unit
         }
 
         Tier++;
-        UnitTierBonus bonus = UnitTierBonus.OnPromotionTo(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        UnitTierBonus bonus = UnitTierBonus.OnPromotionTo(Tier, Definition, Stats, ExecuteThresholdPercent);
         // Neither bonus lowers Max HP, so one change heals by their summed gain exactly as one change per bonus would.
         ChangeStats(bonus.StatsAfter);
         ThornsDamage += bonus.ThornsGained;
         ExecuteThresholdPercent = bonus.ExecuteThresholdAfter;
-        UnlockedTierSummary = bonus.SummaryAfter;
     }
 
     public void ApplyEnchantmentStats(CardEnchantmentDefinition enchantment)

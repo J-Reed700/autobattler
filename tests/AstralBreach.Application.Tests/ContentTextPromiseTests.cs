@@ -119,8 +119,7 @@ public sealed class ContentTextPromiseTests
             .Concat(_content.Enchantments.Values.Select(enchantment => (enchantment.Id.Value, enchantment.Description, enchantment.StatBonuses.Haste)));
 
     /// <summary>
-    /// A unit's tier summary states what promotion gives it: the Veteran text, written into its data or defaulted by the
-    /// rule, names exactly the gains tier 2 adds beyond the flat promotion bonus.
+    /// A unit's tier summary states what promotion gives it: the Veteran text its data states names exactly the gains tier 2 adds beyond the flat promotion bonus.
     /// </summary>
     [Fact]
     public void EveryVeteranSummaryStatesWhatTierTwoGives()
@@ -129,7 +128,6 @@ public sealed class ContentTextPromiseTests
         {
             string expected = "★★ Veteran: " + GainsText(VeteranGains(definition));
 
-            Assert.Equal(expected, PromotedUnit(definition with { Promotion = definition.Promotion with { Tier2BonusSummary = null } }, 2).UnlockedTierSummary);
             Assert.True(
                 definition.Promotion.Tier2BonusSummary is null || definition.Promotion.Tier2BonusSummary == expected,
                 $"{definition.Id.Value} ({definition.Profile.MovementArchetype}) says \"{definition.Promotion.Tier2BonusSummary}\" but tier 2 gives: {expected}");
@@ -137,7 +135,7 @@ public sealed class ContentTextPromiseTests
     }
 
     /// <summary>
-    /// The Apex text, written into data or defaulted by the rule, names exactly the ability multiplier and the stats
+    /// The Apex text its data states names exactly the ability multiplier and the stats
     /// tier 3 adds, and claims no per-Pulse effect: Apex Surge shows under its own description.
     /// </summary>
     [Fact]
@@ -146,9 +144,7 @@ public sealed class ContentTextPromiseTests
         Assert.All(_content.Units.Values, definition =>
         {
             string expected = "★★★ Apex: " + GainsText(ApexGains(definition));
-            string defaulted = PromotedUnit(definition with { Promotion = definition.Promotion with { Tier2BonusSummary = null, Tier3BonusSummary = null } }, 3).UnlockedTierSummary!;
 
-            Assert.EndsWith(expected, defaulted, StringComparison.Ordinal);
             Assert.True(
                 definition.Promotion.Tier3BonusSummary is null || definition.Promotion.Tier3BonusSummary == expected,
                 $"{definition.Id.Value} says \"{definition.Promotion.Tier3BonusSummary}\" but tier 3 gives: {expected}");

@@ -14,7 +14,6 @@ MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 103
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateFiligreeDivider(2) | 45
 MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateGhostButton(3) | 44
-MethodLength | src/AstralBreach.Client/Presentation/SectorModifierInfo.cs | SectorModifierInfo.For(1) | 51
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 231
 MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 67
 MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCard(2) | 137

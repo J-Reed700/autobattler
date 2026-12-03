@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
@@ -19,7 +20,7 @@ internal static class DossierUnits
 
     /// <summary><paramref name="unit"/> at <paramref name="tier"/>, with the summary every promotion unlocks.</summary>
     public static UnitSnapshot AtTier(this UnitSnapshot unit, int tier) =>
-        unit with { Loadout = unit.Loadout with { Tier = tier, UnlockedTierSummary = tier >= 2 ? "★★ Veteran: +1 Range" : null } };
+        unit with { Loadout = unit.Loadout with { Tier = tier, UnlockedTierBonuses = tier >= 2 ? new UnlockedTierBonuses(VeteranBonus.For(MovementArchetype.Skirmisher), Apex: null) : UnlockedTierBonuses.None } };
 
     /// <summary><paramref name="unit"/> as a legendary hero.</summary>
     public static UnitSnapshot AsLegendaryHero(this UnitSnapshot unit) =>
