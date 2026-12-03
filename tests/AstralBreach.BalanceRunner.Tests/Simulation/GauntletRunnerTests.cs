@@ -6,12 +6,13 @@ using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
 public sealed class GauntletRunnerTests
 {
-    private static readonly ImmutableArray<EncounterDefinition> Gauntlet = GauntletEncounters.Resolve(ShippedCatalog.Instance);
+    private static readonly ImmutableArray<EncounterDefinition> Gauntlet = GauntletEncounters.Resolve(ShippedContent.Catalog);
 
     private static readonly TrialConditions Conditions = new(RealBattle.Mode, RealBattle.Depth, ScriptedBattles.Trials);
 
@@ -32,7 +33,7 @@ public sealed class GauntletRunnerTests
             oneByOne = bySeed.Aggregate(oneByOne, (sum, b) => sum + b.HpLeftPercent);
         }
 
-        GauntletMetrics metrics = new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, battles.Fight)
+        GauntletMetrics metrics = new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, Gauntlet, battles.Fight)
             .RunBaseline(RealBattle.Vaelis, Conditions);
 
         // The averages only tell one grouping of the additions from another when the fixture makes those averages differ.
@@ -49,7 +50,7 @@ public sealed class GauntletRunnerTests
         var battles = new ScriptedBattles();
         int playing = Enumerable.Range(1, ScriptedBattles.Trials).Count(seed => ScriptedBattles.PlaysTheCard((ulong)seed));
 
-        GauntletMetrics metrics = new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, battles.Fight)
+        GauntletMetrics metrics = new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, Gauntlet, battles.Fight)
             .RunWithCard(RealBattle.Vaelis, Conditions, ScriptedBattles.PlayedCard);
 
         Assert.InRange(playing, 1, ScriptedBattles.Trials - 1);
@@ -61,7 +62,7 @@ public sealed class GauntletRunnerTests
     {
         ImmutableArray<EncounterDefinition> one = [Gauntlet[0]];
 
-        GauntletMetrics metrics = new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, one)
+        GauntletMetrics metrics = new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, one)
             .RunBaseline(RealBattle.Vaelis, new TrialConditions(RealBattle.Mode, RealBattle.Depth, 2));
 
         Assert.True(metrics.AvgPulses > 0);
@@ -98,7 +99,7 @@ public sealed class GauntletRunnerTests
         int dealt = 0;
         int played = 0;
 
-        new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
+        new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
         {
             BattleTrialOutcome outcome = BotBattleRunner.Run(catalog, request);
             Interlocked.Add(ref dealt, request.Deck.Count(c => c.CardId == DudCardCatalog.Dud.Id));
@@ -113,7 +114,7 @@ public sealed class GauntletRunnerTests
     private static List<BattleRunRequest> Fought(Action<GauntletRunner> run)
     {
         var requests = new ConcurrentQueue<BattleRunRequest>();
-        run(new GauntletRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
+        run(new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, Gauntlet, (catalog, request) =>
         {
             requests.Enqueue(request);
             return BotBattleRunner.Run(catalog, request);
@@ -124,7 +125,7 @@ public sealed class GauntletRunnerTests
     [Fact]
     public void TheDudCannotReplaceACardTheContentAlreadyHas()
     {
-        var withDud = new DudCardCatalog(ShippedCatalog.Instance);
+        var withDud = new DudCardCatalog(ShippedContent.Catalog);
 
         Assert.Throws<InvalidOperationException>(() => new DudCardCatalog(withDud));
     }

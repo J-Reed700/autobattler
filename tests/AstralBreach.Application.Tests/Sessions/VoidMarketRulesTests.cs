@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Sessions;
 

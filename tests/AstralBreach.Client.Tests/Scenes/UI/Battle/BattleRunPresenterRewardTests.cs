@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 
@@ -20,7 +21,7 @@ public sealed class BattleRunPresenterRewardTests
     public BattleRunPresenterRewardTests()
     {
         var spoils = new MajorSpoils(Relic, RelicClaimed: false, Gear, ItemClaimed: false, AllowBoth: false);
-        _run = TestRuns.AtReward(TestContent.LoadCatalog(), spoils, [Card]);
+        _run = TestRuns.AtReward(ShippedContent.Catalog, spoils, [Card]);
         _presenter = new BattleRunPresenter(_run, () => new RunOperationResult(RunOperationError.None), _reported.Add);
     }
 

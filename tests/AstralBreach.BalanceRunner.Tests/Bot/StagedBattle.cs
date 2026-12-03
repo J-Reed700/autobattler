@@ -5,6 +5,7 @@ using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -33,13 +34,13 @@ internal sealed class StagedBattle
     /// <summary>A battle against <paramref name="encounterId"/> whose deck is <paramref name="cards"/>, each one as printed.</summary>
     public static StagedBattle Against(string encounterId, params string[] cards)
     {
-        CommanderDefinition commander = ShippedCatalog.Instance.GetCommander(new CommanderDefId(Commander));
-        EncounterDefinition encounter = ShippedCatalog.Instance.GetEncounter(new EncounterDefId(encounterId));
+        CommanderDefinition commander = ShippedContent.Catalog.GetCommander(new CommanderDefId(Commander));
+        EncounterDefinition encounter = ShippedContent.Catalog.GetEncounter(new EncounterDefId(encounterId));
         BattleRunRequest request = (RealBattle.ProfileBuilder.Build(commander, actNumber: 1) with
         {
             Deck = [.. cards.Select(id => BattleDeckCard.Unmodified(new CardDefId(id)))],
         }).RequestFor(TrialEncounters.AtTierFloor(encounter, RealBattle.Depth), commander.UnitDefId, RealBattle.Mode, Seed);
-        return new StagedBattle(new BattleFactory(ShippedCatalog.Instance).CreateBattle(request.ToBattleSetup()));
+        return new StagedBattle(new BattleFactory(ShippedContent.Catalog).CreateBattle(request.ToBattleSetup()));
     }
 
     /// <summary>The unit on the hex at <paramref name="col"/> and <paramref name="row"/> of the board.</summary>

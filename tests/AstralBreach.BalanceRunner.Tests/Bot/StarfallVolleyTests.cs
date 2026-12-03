@@ -1,7 +1,7 @@
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -10,7 +10,7 @@ public sealed class StarfallVolleyTests
 {
     private const string StarfallBarrage = "card_starfall_barrage";
 
-    private static readonly CardDefinition Barrage = ShippedCatalog.Instance.GetCard(new(StarfallBarrage));
+    private static readonly CardDefinition Barrage = ShippedContent.Catalog.GetCard(new(StarfallBarrage));
 
     [Theory]
     [InlineData(2, false)]

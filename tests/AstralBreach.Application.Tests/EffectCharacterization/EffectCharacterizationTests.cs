@@ -42,7 +42,7 @@ public sealed class EffectCharacterizationTests
 
     private static List<string> Record(TraceFile traces)
     {
-        IContentCatalog content = TestHelpers.LoadRealCatalog();
+        IContentCatalog content = ShippedContent.Catalog;
         var arena = new EffectArena(content);
         IReadOnlyList<EffectAddress> addresses = EffectSeam.AllEffects(content);
         List<string> lines = RecordEffects(content, arena, addresses, traces);

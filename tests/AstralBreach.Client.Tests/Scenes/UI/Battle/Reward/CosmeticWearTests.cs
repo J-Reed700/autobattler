@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle.Reward;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Reward;
 
@@ -11,7 +12,7 @@ public sealed class CosmeticWearTests
     private static readonly CommanderDefId Solarius = new("solarius");
     private static readonly CommanderDefId Vaelis = new("commander_vaelis");
 
-    private readonly HeroCosmeticDefinition _cosmetic = TestContent.LoadCatalog().Cosmetics.Values.First();
+    private readonly HeroCosmeticDefinition _cosmetic = ShippedContent.Catalog.Cosmetics.Values.First();
 
     [Fact]
     public void ACosmeticTheCommanderHasOnIsWorn()

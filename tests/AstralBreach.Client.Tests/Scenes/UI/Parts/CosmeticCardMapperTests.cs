@@ -2,6 +2,7 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Parts;
 
@@ -9,7 +10,7 @@ public sealed class CosmeticCardMapperTests
 {
     private static readonly CosmeticDefId Halo = new("cos_crown_scrapyard_halo");
 
-    private readonly HeroCosmeticDefinition _halo = TestContent.LoadCatalog().GetCosmetic(Halo);
+    private readonly HeroCosmeticDefinition _halo = ShippedContent.Catalog.GetCosmetic(Halo);
 
     [Fact]
     public void ACardIsTitledWithItsNameAndRarityOnTheSeparatorEveryBadgeLineUses()

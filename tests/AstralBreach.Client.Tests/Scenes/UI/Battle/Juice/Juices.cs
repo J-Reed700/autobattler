@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle.Juice;
 using AstralBreach.Domain.Events;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Juice;
 
@@ -9,7 +10,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Juice;
 internal sealed class Juices
 {
     private readonly EventJuices _juices = new();
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     /// <summary>The plan for <paramref name="events"/>, which left the battle as <paramref name="battle"/>, early in a pulse with no kills yet.</summary>
     public JuicePlan Plan(BattleSnapshot battle, params IDomainEvent[] events) => Plan(battle, KillStreak.None, events);

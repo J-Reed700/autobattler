@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Scenes.UI;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -27,7 +28,7 @@ internal sealed class ActMapStage
     private readonly ActMapScreen _screen;
     private readonly IContentCatalog _catalog;
     private readonly MetaProgression _meta;
-    private KeptRunSave _slot = new();
+    private GoldenRunStore _slot = GoldenRunStore.Empty();
     private RunSession? _run;
 
     /// <param name="scene">The golden scene, which the stand-in for GameApp is added to.</param>
@@ -57,9 +58,9 @@ internal sealed class ActMapStage
     /// <summary>GameApp's OnStartNewRun: a new seeded run at <paramref name="breachDepth"/>, its map synced.</summary>
     public void Begin(int breachDepth)
     {
-        _slot = new KeptRunSave();
+        _slot = GoldenRunStore.Empty();
         _run = RunSession.StartNewRun(
-            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, breachDepth), _catalog, new BattleFactory(_catalog), _slot);
+            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, breachDepth), _catalog, new BattleFactory(_catalog), _slot.Store);
         Sync();
     }
 
@@ -114,7 +115,7 @@ internal sealed class ActMapStage
     /// <exception cref="InvalidOperationException">The save didn't resume.</exception>
     public void Continue()
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _slot, _meta);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), _slot.Store, _meta);
         _run = resumed.IsLoaded
             ? resumed.Value
             : throw new InvalidOperationException($"The golden run didn't resume: {resumed.Status}, {resumed.Diagnostic}.");

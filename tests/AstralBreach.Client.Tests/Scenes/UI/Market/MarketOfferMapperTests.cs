@@ -2,13 +2,14 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
 public sealed class MarketOfferMapperTests
 {
-    private readonly MarketSamples _samples = new(TestContent.LoadCatalog());
+    private readonly MarketSamples _samples = new(ShippedContent.Catalog);
 
     /// <summary>Whether an offer is in reach is the shop's answer for its price; a sold one is sold either way.</summary>
     [Fact]

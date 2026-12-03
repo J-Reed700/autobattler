@@ -4,6 +4,7 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Title;
 
@@ -17,7 +18,7 @@ public sealed class HeroWardrobeMapperTests
     private static readonly CosmeticDefId Halo = new("cos_crown_scrapyard_halo");
     private static readonly CosmeticDefId Shards = new("cos_aura_hex_shards");
 
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void TheButtonTalliesTheTrophiesUnlocked()

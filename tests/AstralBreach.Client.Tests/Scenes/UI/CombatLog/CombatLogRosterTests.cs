@@ -2,12 +2,13 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.CombatLog;
 using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.CombatLog;
 
 public sealed class CombatLogRosterTests
 {
-    private readonly CombatLogRoster _roster = new(TestContent.LoadCatalog());
+    private readonly CombatLogRoster _roster = new(ShippedContent.Catalog);
 
     [Fact]
     public void RefusesToNameAUnitItHasNotSeenAndDoesNotCountItACommander()

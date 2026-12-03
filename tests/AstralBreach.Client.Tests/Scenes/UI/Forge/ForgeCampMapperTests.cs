@@ -3,12 +3,13 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Forge;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
 public sealed class ForgeCampMapperTests
 {
-    private readonly ForgeDecks _decks = new(TestContent.LoadCatalog());
+    private readonly ForgeDecks _decks = new(ShippedContent.Catalog);
 
     [Fact]
     public void TheHeaderReadsTheHullAndTheSalvage()

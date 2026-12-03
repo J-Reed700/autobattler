@@ -11,6 +11,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -26,7 +27,7 @@ public sealed class ContentValidatorTests
     public void RealContentHasNoProblems()
     {
         ContentValidationReport report =
-            ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(TestHelpers.ResolveDataDirectory()));
+            ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(ShippedContent.DataDirectory));
 
         Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
     }
@@ -57,7 +58,7 @@ public sealed class ContentValidatorTests
     [Fact]
     public void ANegativePrintedEnergyOrStarCostIsReported()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         catalog.Put(new CardDefinition(
             new CardDefId("zz_negative_energy"),
             "Energy Refund",
@@ -107,7 +108,7 @@ public sealed class ContentValidatorTests
     [Fact]
     public void ACatalogWithNoCommandersIsReportedAndNeverHandedOut()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         catalog.RetainCommanders(_ => false);
         var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
         ContentValidator validator = ContentValidator.CreateDefault();
@@ -123,7 +124,7 @@ public sealed class ContentValidatorTests
     [Fact]
     public void ACatalogWithOneCommanderPasses()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         CommanderDefId first = catalog.Commanders.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
         catalog.RetainCommanders(commander => commander.Id == first);
         var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
@@ -147,7 +148,7 @@ public sealed class ContentValidatorTests
     [InlineData("cards.json: Cards[zz_broken_order].OrderEffects[2].Actions[0]")]
     public void ALoadProblemHidesNoCheckAtOrUnderItsPlace(string loadedAt)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         var loaded = new ContentProblem(ContentProblemKind.UnknownEffectKind, loadedAt, "teleport");
 
@@ -232,7 +233,7 @@ public sealed class ContentValidatorTests
     [InlineData(BattlefieldGrid.DefaultColumns - 1, BattlefieldGrid.DefaultRows - 1, false)]
     public void ASpawnOffTheBoardIsReportedAtTheSpawn(int col, int row, bool offBoard)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefId someUnit = catalog.Units.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
         catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
 
@@ -252,7 +253,7 @@ public sealed class ContentValidatorTests
     // Starts from the valid real content so the only problems are the ones injected here.
     private static SyntheticContentCatalog BuildBrokenCatalog(out UnitDefId aliasedUnitId)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefinition someUnit = catalog.Units.Values.OrderBy(u => u.Id.Value, StringComparer.Ordinal).First();
         aliasedUnitId = someUnit.Id;
 
@@ -283,7 +284,7 @@ public sealed class ContentValidatorTests
     /// <summary>The real content plus one commander, copied from a real one, whose starter deck holds <paramref name="cardCount"/> real cards.</summary>
     private static SyntheticContentCatalog CatalogWithStarterDeckOf(int cardCount)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         CommanderDefinition model = catalog.Commanders.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
         catalog.Put(model with
         {

@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 
@@ -10,7 +11,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 public sealed class BattleRunPresenterTests
 {
     private readonly List<string> _reported = [];
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
     private readonly RunSession _run;
 
     public BattleRunPresenterTests()

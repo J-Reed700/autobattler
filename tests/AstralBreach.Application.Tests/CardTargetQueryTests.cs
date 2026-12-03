@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -167,7 +168,7 @@ public sealed class CardTargetQueryTests
     /// </summary>
     private static SyntheticContentCatalog CatalogWithTestCards()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         CardDefinition enemyOrder = catalog.Cards[new CardDefId("card_stasis_bolt")];
         catalog.Put(enemyOrder with { Id = new CardDefId(AnyUnitOrderId), Play = enemyOrder.Play with { TargetRule = CardTargetRule.AnyUnit } });
         UnitDefId enemyUnit = catalog.Encounters[TestHelpers.SkirmishEncounterId].Spawns[0].UnitDefId;

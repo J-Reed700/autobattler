@@ -2,6 +2,7 @@ using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -21,7 +22,7 @@ public sealed class DoctrineContentTests
     [Fact]
     public void ADoctrineMapsToItsNameDescriptionAndTheTriggersItNames()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         DoctrineDefinition doctrine = catalog.GetDoctrine(new DoctrineDefId("doctrine_shield_wall"));
 
@@ -37,7 +38,7 @@ public sealed class DoctrineContentTests
     [Fact]
     public void EveryShippedDoctrineIsUsedAndMadeOfDoctrineTriggers()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         List<EncounterDefinition> withDoctrine = [.. catalog.Encounters.Values.Where(encounter => encounter.DoctrineId is not null)];
 
         Assert.Equal(20, catalog.Doctrines.Count);

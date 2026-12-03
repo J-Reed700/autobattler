@@ -1,8 +1,8 @@
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -15,7 +15,7 @@ public sealed class OrbitalImpactTests
 {
     private const string Impact = "card_orbital_impact";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(Impact));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(Impact));
 
     [Fact]
     public void OnTheTopRowTheTiedHexThatHitsThreeComesFirst() =>

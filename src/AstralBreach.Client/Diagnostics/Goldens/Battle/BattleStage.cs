@@ -4,6 +4,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -64,7 +65,7 @@ internal sealed class BattleStage
     /// <summary>A stage for a new run started from <paramref name="request"/>, standing on its star chart.</summary>
     public static BattleStage StartRun(ArtLibrary art, BattleGoldenScene scene, GoldenRecording recording, BattleBoardOverlay overlay, IContentCatalog catalog, NewRunRequest request)
     {
-        RunSession run = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), new KeptRunSave());
+        RunSession run = RunSession.StartNewRun(request, catalog, new BattleFactory(catalog), GoldenRunStore.Empty().Store);
         return new BattleStage(art, scene, recording, overlay, catalog, run);
     }
 

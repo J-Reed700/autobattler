@@ -43,9 +43,10 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 
 - The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`,
   `AstralBreach.Art.*`, the `PixelForge.*` engine and its own code. The composition roots may additionally reference
-  `AstralBreach.Infrastructure.*`: `GameApp`, the game's, and `Startup/GameContent`, which loads and validates the
+  `AstralBreach.Infrastructure.*`: `GameApp`, the game's, `Startup/GameContent`, which loads and validates the
   content for both `GameApp` and the client goldens, so a golden scene drives its view with exactly the content the
-  game plays.
+  game plays, and `Startup/GoldenRunStore`, which hands the goldens an in-memory run store and reads its latest save
+  back, so no golden calls a port's members.
 - **Audio** references only the BCL and its own namespaces: no type from `Godot`, `System.IO` or `System.Net`, no
   native call, no game layer. Its built assembly references only `System.Runtime`, `System.Collections`,
   `System.Collections.Immutable` and `System.Memory`, and its project file declares no project, package or framework
@@ -239,7 +240,9 @@ tools/client-goldens.sh                                                   # clie
   `ASTRAL_UPDATE_GOLDEN=1` rewrites the golden. Only exactly `1` updates; any other value, or none, compares
   (`GoldenFolder.ModeFrom`, tested). Review the diff before committing it.
 - **Test support.** `tests/AstralBreach.TestSupport` is a plain library for helpers the test projects share:
-  `GoldenFile` (over `GoldenFolder`) and `RepositoryRoot`, the one place a test finds the checkout.
+  `GoldenFile` (over `GoldenFolder`), `RepositoryRoot`, the one place a test finds the checkout, and `ShippedContent`,
+  the shipped catalog loaded and validated once for every test project. `ShippedContent` makes TestSupport reference
+  Infrastructure, privately, so a test project sees a layer only if it references that layer itself.
   `AstralBreach.TestSupport.Tests` tests it. It is not a test project: its own project file names no
   `Microsoft.NET.Test.Sdk` and sets `IsTestProject` to false. Only test projects may use it or xunit: no assembly
   built from `src/` or `tools/`, nor any assembly one of them references, may reference `AstralBreach.TestSupport`

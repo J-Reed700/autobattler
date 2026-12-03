@@ -21,7 +21,7 @@ public sealed class BattleGoldenMasterTests
     [InlineData(BattleModeKind.RealtimeBlitz)]
     public void EveryEncounterAgainstEveryCommanderPlaysOutAsRecorded(BattleModeKind mode)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var factory = new BattleFactory(catalog);
         var lines = new List<string>();
 

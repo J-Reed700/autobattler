@@ -1,7 +1,6 @@
 using System.Collections.Frozen;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
-using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.MapGeneration;
@@ -91,12 +90,10 @@ internal static class TestHelpers
         return route;
     }
 
-    public static string ResolveDataDirectory() => Path.Combine(RepositoryRoot.Find(), "data");
-
     /// <summary>Copies the content files to a new temporary directory a test may edit; the test deletes it.</summary>
     public static string CopyDataDirectory()
     {
-        string source = ResolveDataDirectory();
+        string source = ShippedContent.DataDirectory;
         string target = Path.Combine(Path.GetTempPath(), "astral-breach-data-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(target);
         foreach (string file in Directory.GetFiles(source, "*.json"))
@@ -107,13 +104,9 @@ internal static class TestHelpers
         return target;
     }
 
-    /// <summary>The real content's catalog, which the validator has found clean.</summary>
-    public static JsonContentCatalog LoadRealCatalog() =>
-        ContentValidator.CreateDefault().ValidCatalog(JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()));
-
     /// <summary>Where the loader reads each section of the real content from.</summary>
     public static IReadOnlyDictionary<string, string> RealSources() =>
-        JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()).Sources;
+        JsonContentCatalog.LoadFromDirectory(ShippedContent.DataDirectory).Sources;
 
     public static IReadOnlyList<CardDefId> BuildVaelisStarterDeck() =>
     [

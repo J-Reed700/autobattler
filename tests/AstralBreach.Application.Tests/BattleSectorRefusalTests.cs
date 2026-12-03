@@ -3,6 +3,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -40,7 +41,7 @@ public sealed class BattleSectorRefusalTests
 
     private static BattleSession Create(int actNumber, int floorIndex, int breachDepth)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         EncounterDefinition encounter = catalog.Encounters.Values.OrderBy(e => e.Id.Value, StringComparer.Ordinal).First();
         CommanderDefinition commander = catalog.Commanders.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
         return TestHelpers.CreateBattle(catalog, new BattleSetupConfig(

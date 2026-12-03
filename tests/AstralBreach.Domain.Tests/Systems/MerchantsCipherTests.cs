@@ -9,12 +9,16 @@ namespace AstralBreach.Domain.Tests.Systems;
 
 public sealed class MerchantsCipherTests
 {
+    private const double CipherDiscount = 0.25;
+
+    private static readonly ShopPricing CipherPricing = ShopPricing.For(CipherDiscount, 1.0);
+
     private static readonly RelicDefinition Cipher = new(
         new RelicDefId("merchants_cipher"),
         "Merchant's Cipher",
         "25% Void Market discount.",
         Rarity: RelicRarity.Common,
-        Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: 0.25)), FactionTag: FactionTags.Neutral);
+        Modifiers: new RelicPassiveModifiers(Run: new RelicRunModifiers(ShopDiscountPercent: CipherDiscount)), FactionTag: FactionTags.Neutral);
 
     private static readonly RelicDefinition StarterRelic = new(
         new RelicDefId("vanguard_core"),
@@ -45,7 +49,7 @@ public sealed class MerchantsCipherTests
         Assert.Equal(fullShop.Cards.Count, discShop.Cards.Count);
         for (int i = 0; i < fullShop.Cards.Count; i++)
         {
-            int expected = (int)Math.Max(10, Math.Round(fullShop.Cards[i].Price * 0.75));
+            int expected = CipherPricing.Price(fullShop.Cards[i].Price);
             Assert.Equal(fullShop.Cards[i].CardDefId, discShop.Cards[i].CardDefId);
             Assert.Equal(expected, discShop.Cards[i].Price);
         }
@@ -60,7 +64,7 @@ public sealed class MerchantsCipherTests
         Assert.NotNull(discShop.Items);
         for (int i = 0; i < fullShop.Items!.Count; i++)
         {
-            int expected = (int)Math.Max(10, Math.Round(fullShop.Items[i].Price * 0.75));
+            int expected = CipherPricing.Price(fullShop.Items[i].Price);
             Assert.Equal(fullShop.Items[i].ItemDefId, discShop.Items![i].ItemDefId);
             Assert.Equal(expected, discShop.Items[i].Price);
         }
@@ -77,7 +81,7 @@ public sealed class MerchantsCipherTests
         {
             if (fullShop.Relics[i].RelicDefId == discShop.Relics[i].RelicDefId)
             {
-                int expected = (int)Math.Max(10, Math.Round(fullShop.Relics[i].Price * 0.75));
+                int expected = CipherPricing.Price(fullShop.Relics[i].Price);
                 Assert.Equal(expected, discShop.Relics[i].Price);
             }
         }

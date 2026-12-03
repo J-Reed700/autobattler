@@ -4,6 +4,7 @@ using AstralBreach.Client.Scenes.UI.Battle.Reward;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Reward;
 
@@ -12,7 +13,7 @@ public sealed class DraftCardModelTests
     private static readonly CardDefId ManaRelay = new("card_mana_relay");
     private static readonly CardDefId Seraphina = new("card_seraphina_solar_vanguard");
 
-    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void ADraftCardShowsItsCostTypeAndName()

@@ -3,6 +3,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -13,7 +14,7 @@ public sealed class BattleEncounterSnapshotTests
     [InlineData("enc_02_ambush")]
     public void SnapshotCarriesTheEncounterIdentityFromItsDefinition(string encounterId)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         EncounterDefinition definition = catalog.GetEncounter(new EncounterDefId(encounterId));
         BattleSession session = TestHelpers.CreateBattle(catalog, TestHelpers.VaelisSetup(definition.Id));
 
@@ -27,7 +28,7 @@ public sealed class BattleEncounterSnapshotTests
     [Fact]
     public void BossEncounterIsReportedAsABoss()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         BattleSession session = TestHelpers.CreateBattle(catalog, TestHelpers.VaelisSetup(TestHelpers.BossEncounterId));
 
         EncounterSnapshot encounter = session.GetSnapshot().Encounter;

@@ -1,12 +1,13 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Deck;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
 
 public sealed class DeckViewerStateTests
 {
-    private readonly DeckSamples _samples = new(TestContent.LoadCatalog());
+    private readonly DeckSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void BeforeItIsShownARunTheViewerHasNothingToShowOnTheDeckTabUnfiltered()

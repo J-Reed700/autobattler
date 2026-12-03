@@ -1,5 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Presentation;
 
@@ -9,7 +10,7 @@ public sealed class CommanderTextTests
     public void ACommanderIsNamedWithTheirTitle() =>
         Assert.Equal(
             "Vaelis, The Aegis-Conduit  —  Hardlight Bastion & Orbital Mechs",
-            CommanderText.NameAndTitle(TestContent.LoadCatalog().Commanders[new CommanderDefId("vaelis")]));
+            CommanderText.NameAndTitle(ShippedContent.Catalog.Commanders[new CommanderDefId("vaelis")]));
 
     [Fact]
     public void ACommanderOfNoNameIsRefusedAsNull() =>

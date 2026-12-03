@@ -2,6 +2,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.CombatLog;
 using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.CombatLog;
 
@@ -15,7 +16,7 @@ internal static class LogUnits
     /// <summary>A roster that has seen <see cref="Battle"/> and names the rest from the game's content.</summary>
     public static CombatLogRoster Roster()
     {
-        var roster = new CombatLogRoster(TestContent.LoadCatalog());
+        var roster = new CombatLogRoster(ShippedContent.Catalog);
         roster.Index(Battle());
         return roster;
     }

@@ -6,6 +6,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -20,7 +21,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
 
     private static readonly CommanderDefId Vaelis = new("vaelis");
 
-    private static readonly JsonContentCatalog Catalog = TestHelpers.LoadRealCatalog();
+    private static readonly JsonContentCatalog Catalog = ShippedContent.Catalog;
 
     private readonly TempSaveDirectory _directory = new();
 

@@ -3,13 +3,14 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
 
 public sealed class DeckCardsMapperTests
 {
-    private readonly DeckSamples _samples = new(TestContent.LoadCatalog());
+    private readonly DeckSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void EachFilterShowsTheCardsItAdmitsInTheDecksOrder()

@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Validation;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -18,7 +19,7 @@ public sealed class UnitManaLoopContentTests
     [Fact]
     public void TheShippedUnitsHaveNoManaLoop()
     {
-        ContentValidationReport report = ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(TestHelpers.ResolveDataDirectory()));
+        ContentValidationReport report = ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(ShippedContent.DataDirectory));
 
         Assert.DoesNotContain(report.Problems, problem => problem.Kind == ContentProblemKind.UnitManaLoop);
     }

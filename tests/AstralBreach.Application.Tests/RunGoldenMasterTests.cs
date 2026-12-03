@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.Infrastructure.Persistence;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
@@ -24,7 +25,7 @@ public sealed class RunGoldenMasterTests
     [Fact]
     public void EveryCommanderRunPlaysOutAsRecorded()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var lines = new List<string>();
         int runIndex = 0;
 

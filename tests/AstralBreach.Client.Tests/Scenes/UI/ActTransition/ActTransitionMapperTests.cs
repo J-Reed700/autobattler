@@ -5,13 +5,14 @@ using AstralBreach.Client.Scenes.UI.ActTransition;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.ActTransition;
 
 public sealed class ActTransitionMapperTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     private static ActTransitionAwardsSnapshot Repaired => new(SalvageAwarded: 25, HpRestored: 10, MaxHpBonus: 0);
 
@@ -130,7 +131,7 @@ public sealed class ActTransitionMapperTests
         Assert.Equal(TransitionTone.HpGreen, readiness.HullTone);
         Assert.Equal("120 ◈  (+25 ◈)", readiness.Salvage);
         Assert.Equal("1 CARDS", readiness.Deck);
-        Assert.Equal(BreachDepthText.Compact(BreachDepthModifiers.ForDepth(0)), readiness.Depth);
+        Assert.Equal("D0 STANDARD BREACH", readiness.Depth);
     }
 
     [Fact]

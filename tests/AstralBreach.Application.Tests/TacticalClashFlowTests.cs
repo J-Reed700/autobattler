@@ -4,6 +4,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -12,7 +13,7 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void CommandPhaseStartsWithOpeningEnergyAndHandAndPulseTwoRefillsToBasePacing()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         const int startingHp = 65;
 
         Assert.Equal(5, BattleAggregate.OpeningCommandEnergy);
@@ -55,7 +56,7 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void OptionalCommanderStepCanBeSkippedToStartClashPulseDirectly()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         BattleSession session = TestHelpers.CreateBattle(catalog, TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId));
 
         UnitSnapshot commanderBefore = Assert.Single(
@@ -78,7 +79,7 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void CommanderCanStepOneAdjacentOpenHexAndSecondMoveOrTwoHexJumpIsRejected()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         BattleSession session = TestHelpers.CreateBattle(catalog, TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId));
 
         HexCoord startPos = Assert.Single(
@@ -113,7 +114,7 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void PlayingUnitCardDeploysToOpenPlayerHexAndThinsDeck()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_flux_battery"), 6).ToList();
         BattleSession session = TestHelpers.CreateBattle(
             catalog,
@@ -147,7 +148,7 @@ public sealed class TacticalClashFlowTests
     [Fact]
     public void PlayingDuplicateUnitCardOnMatchingAllyPromotesUnitAndExhaustsCard()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_flux_battery"), 6).ToList();
         BattleSession session = TestHelpers.CreateBattle(
             catalog,
@@ -227,7 +228,7 @@ public sealed class TacticalClashFlowTests
         };
 
         return new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck)
                 with { Seed = 777UL, RelicIds = [new("vanguard_core")] }));
     }
@@ -264,7 +265,7 @@ public sealed class TacticalClashFlowTests
     {
         var deck = Enumerable.Repeat(new CardDefId("card_railgunner"), 6).ToList();
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL }));
 
         UnitId railgunnerId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 1));
@@ -285,7 +286,7 @@ public sealed class TacticalClashFlowTests
     {
         var deck = Enumerable.Repeat(new CardDefId("card_bone_drone"), 6).ToList();
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.AmbushEncounterId).WithDeck(deck) with { Seed = 42UL }));
 
         UnitId droneId = battle.PlayForUnit(battle.Snapshot().Deck.Hand[0], HexCoord.FromOffset(2, 2));

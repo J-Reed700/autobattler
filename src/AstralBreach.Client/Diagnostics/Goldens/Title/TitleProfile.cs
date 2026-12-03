@@ -1,7 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
-using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Client.Diagnostics.Goldens.Trophies;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Title;
@@ -19,7 +19,7 @@ internal sealed class TitleProfile
     private static readonly DateTimeOffset FirstLossAt = new(2026, 11, 2, 9, 0, 0, TimeSpan.Zero);
     private static readonly DateTimeOffset SecondLossAt = new(2026, 11, 3, 9, 0, 0, TimeSpan.Zero);
 
-    private TitleProfile(MetaProgression meta, KeptRunSave slot)
+    private TitleProfile(MetaProgression meta, GoldenRunStore slot)
     {
         Meta = meta;
         Slot = slot;
@@ -29,13 +29,13 @@ internal sealed class TitleProfile
     public MetaProgression Meta { get; }
 
     /// <summary>The slot the player's run is saved in, which CONTINUE resumes.</summary>
-    public KeptRunSave Slot { get; }
+    public GoldenRunStore Slot { get; }
 
     /// <summary>A first launch: nothing owned, no expedition finished and none saved.</summary>
     public static TitleProfile FirstLaunch(IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        return new TitleProfile(MetaProgression.Unsaved(catalog), new KeptRunSave());
+        return new TitleProfile(MetaProgression.Unsaved(catalog), GoldenRunStore.Empty());
     }
 
     /// <summary>
@@ -51,9 +51,9 @@ internal sealed class TitleProfile
             new NewRunRequest(LostCommander, BattleModeKind.TacticalClash, LostSeed, LostBreachDepth),
             catalog,
             new BattleFactory(catalog),
-            new KeptRunSave());
+            GoldenRunStore.Empty().Store);
         LostExpedition.Record(lost, walk.Meta, FirstLossAt);
         LostExpedition.Record(walk.Run, walk.Meta, SecondLossAt);
-        return new TitleProfile(walk.Meta, new KeptRunSave());
+        return new TitleProfile(walk.Meta, GoldenRunStore.Empty());
     }
 }

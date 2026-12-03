@@ -4,12 +4,13 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Inspector;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
 
 public sealed class UnitDossierSectionsMapperTests
 {
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void AUnitWithoutAnAbilityHasNoActiveCard() => Assert.Null(Map(DossierUnits.Ally, DossierDefinitions.Plain).Active);

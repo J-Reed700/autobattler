@@ -5,13 +5,14 @@ using AstralBreach.Client.Scenes.UI.Vault;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Vault;
 
 public sealed class ReliquaryVaultMapperTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     private RelicDefinition Reaper => _samples.Catalog.GetRelic(new RelicDefId("void_reaper"));
 

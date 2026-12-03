@@ -7,6 +7,7 @@ using AstralBreach.Client.Tests.Scenes.Board;
 using AstralBreach.Client.Tests.Scenes.UI.Battle;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.CombatLog;
 
@@ -28,7 +29,7 @@ public sealed class CombatLogBookTests
     {
         BattleSnapshot battle = LogUnits.Battle();
 
-        _book.Reset(TestContent.LoadCatalog(), battle with { Forecast = battle.Forecast with { CurrentWave = 2, TotalWaves = 5 } });
+        _book.Reset(ShippedContent.Catalog, battle with { Forecast = battle.Forecast with { CurrentWave = 2, TotalWaves = 5 } });
 
         Assert.Equal(new CombatLogDisplay(CombatLogMarkup.BattleEngaged(2, 5), "1"), _book.Display(commanderOnly: false));
         Assert.Equal(1, _book.LinesLogged);
@@ -67,7 +68,7 @@ public sealed class CombatLogBookTests
         BattleSnapshot battle = TestBattle.With(
             LogUnits.OnField(kaelen, new HexCoord(0, 0)).AsClass(UnitClass.Commander),
             LogUnits.OnField(LogUnits.Hound, new HexCoord(5, 0)));
-        _book.Reset(TestContent.LoadCatalog(), battle);
+        _book.Reset(ShippedContent.Catalog, battle);
 
         _book.Record(battle, [new DamageDealtEvent(406, LogUnits.Hound.Id, kaelen.Id, new HexCoord(0, 0), new LandedDamage(9, 0, 9, DamageType.Kinetic, DamageOrigin.Attack, false, false))]);
 
@@ -134,7 +135,7 @@ public sealed class CombatLogBookTests
         Start();
         _book.Record(LogUnits.Battle(), [Crit(tick: 20), new CommanderDamagedEvent(400, LogUnits.Commander.Id, HpDamage: 41, RemainingHp: 0)]);
 
-        _book.Reset(TestContent.LoadCatalog(), TestBattle.With());
+        _book.Reset(ShippedContent.Catalog, TestBattle.With());
 
         Assert.Null(_book.KillingBlowSummary);
         Assert.Empty(_book.RecentCommanderEvents);
@@ -162,7 +163,7 @@ public sealed class CombatLogBookTests
     [Fact]
     public void EveryEventOfAFoughtBattleNamesAUnitTheLogHasSeen()
     {
-        IContentCatalog catalog = TestContent.LoadCatalog();
+        IContentCatalog catalog = ShippedContent.Catalog;
         BattleSession battle = TestRuns.InBattle(catalog).ActiveBattle ?? throw new InvalidOperationException("The run has no battle.");
         _ = battle.DrainVisualEvents();
         _book.Reset(catalog, battle.GetSnapshot());
@@ -186,5 +187,5 @@ public sealed class CombatLogBookTests
 
     private static string SummaryOf(IDomainEvent ev) => new CombatLogFormatters().Format(ev, LogUnits.Roster()).CommanderSummary!;
 
-    private void Start() => _book.Reset(TestContent.LoadCatalog(), LogUnits.Battle());
+    private void Start() => _book.Reset(ShippedContent.Catalog, LogUnits.Battle());
 }

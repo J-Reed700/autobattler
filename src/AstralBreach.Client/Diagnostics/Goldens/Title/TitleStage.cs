@@ -61,7 +61,7 @@ internal sealed class TitleStage
     /// <summary>GameApp's answer to EMBARK: a new run, saved in the profile's slot, whose first screen hides the title.</summary>
     public void StartRun(CommanderDefId commanderId, BattleModeKind mode, ulong seed, int breachDepth)
     {
-        _ = RunSession.StartNewRun(new NewRunRequest(commanderId, mode, seed, breachDepth), _catalog, _battleFactory, Profile.Slot);
+        _ = RunSession.StartNewRun(new NewRunRequest(commanderId, mode, seed, breachDepth), _catalog, _battleFactory, Profile.Slot.Store);
         HideScreens();
     }
 
@@ -69,7 +69,7 @@ internal sealed class TitleStage
     /// <exception cref="InvalidOperationException">The save can't be resumed after the title's inspection found it could.</exception>
     public void ContinueRun()
     {
-        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, Profile.Slot, Profile.Meta);
+        SaveLoadResult<RunSession> resume = SavedRunResumer.Resume(_catalog, _battleFactory, Profile.Slot.Store, Profile.Meta);
         if (!resume.IsLoaded)
         {
             // GameApp warns and stays on the title, which only a save changed since the title inspected it can make it
@@ -103,7 +103,7 @@ internal sealed class TitleStage
     // GameApp warns about an unusable save and offers no CONTINUE; a golden's save is never unusable, so one fails loudly.
     private bool HasLoadableSavedRun()
     {
-        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _battleFactory, Profile.Slot);
+        SaveLoadResult<ResumableRun> inspection = SavedRunResumer.Inspect(_catalog, _battleFactory, Profile.Slot.Store);
         if (inspection.IsUnusable)
         {
             throw new InvalidOperationException($"The golden's saved run can't be continued ({inspection.Status}): {inspection.Diagnostic}");

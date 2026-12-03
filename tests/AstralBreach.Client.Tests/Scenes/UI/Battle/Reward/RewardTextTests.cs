@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Battle.Reward;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Reward;
 
@@ -8,7 +9,7 @@ public sealed class RewardTextTests
     [Fact]
     public void TheSummaryTellsTheSalvageWonAndWhereTheRunStands()
     {
-        RunSnapshot run = TestRuns.Start(TestContent.LoadCatalog()).GetSnapshot();
+        RunSnapshot run = TestRuns.Start(ShippedContent.Catalog).GetSnapshot();
         run = run with
         {
             Inventory = run.Inventory with { Salvage = 140 },

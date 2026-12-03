@@ -1,6 +1,7 @@
 using AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Cosmetics;
 
@@ -52,7 +53,7 @@ public sealed class CosmeticStylesTests
     public void EveryContentCosmeticHasColorsAndAStyleItsSlotDraws()
     {
         List<string> broken = [];
-        foreach (HeroCosmeticDefinition cosmetic in TestContent.LoadCatalog().Cosmetics.Values)
+        foreach (HeroCosmeticDefinition cosmetic in ShippedContent.Catalog.Cosmetics.Values)
         {
             try
             {

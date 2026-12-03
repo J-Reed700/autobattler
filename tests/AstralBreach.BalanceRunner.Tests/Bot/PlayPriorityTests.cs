@@ -1,6 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -10,7 +10,7 @@ public sealed class PlayPriorityTests
     private const string StokeTheForge = "card_stoke_the_forge";
     private const string OrbitalBarrage = "card_orbital_barrage";
 
-    private static readonly PlayPriority Priority = new(ShippedCatalog.Instance);
+    private static readonly PlayPriority Priority = new(ShippedContent.Catalog);
 
     // The opening board is in Solar, the polarity a healthy, unthreatened side wants.
     [Theory]

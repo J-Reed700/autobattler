@@ -3,6 +3,7 @@ using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Support;
 
@@ -21,12 +22,12 @@ internal static class RealBattle
     private const int DotBattleEncounterIndex = 1;
     private const ulong DotBattleSeed = 10;
 
-    private static readonly CommanderDefinition Commander = ShippedCatalog.Instance.GetCommander(new CommanderDefId("vaelis"));
+    private static readonly CommanderDefinition Commander = ShippedContent.Catalog.GetCommander(new CommanderDefId("vaelis"));
 
     private static readonly ProgressionProfileBuilder Profiles = new(
-        ShippedCatalog.Instance,
-        ProgressionScenario.Resolve(ShippedCatalog.Instance),
-        new StarterKit(ShippedCatalog.Instance));
+        ShippedContent.Catalog,
+        ProgressionScenario.Resolve(ShippedContent.Catalog),
+        new StarterKit(ShippedContent.Catalog));
 
     public static CommanderDefinition Vaelis => Commander;
 
@@ -36,7 +37,7 @@ internal static class RealBattle
     /// <exception cref="InvalidOperationException">The content changed so that the battle no longer has any.</exception>
     public static BattleTrialOutcome Fought()
     {
-        BattleTrialOutcome battle = Fight(GauntletEncounters.Resolve(ShippedCatalog.Instance)[DotBattleEncounterIndex], DotBattleSeed);
+        BattleTrialOutcome battle = Fight(GauntletEncounters.Resolve(ShippedContent.Catalog)[DotBattleEncounterIndex], DotBattleSeed);
         return battle.Telemetry.UnattributedStatusDamage > 0
             ? battle
             : throw new InvalidOperationException("The fixture battle has no unattributed status damage any more; pick another encounter or seed.");
@@ -49,6 +50,6 @@ internal static class RealBattle
     /// <summary>The battle the commander fights against <paramref name="encounter"/> with its first act's deck.</summary>
     public static BattleTrialOutcome Fight(EncounterDefinition encounter, ulong seed) =>
         BotBattleRunner.Run(
-            ShippedCatalog.Instance,
+            ShippedContent.Catalog,
             Profiles.Build(Commander, actNumber: 1).RequestFor(TrialEncounters.AtTierFloor(encounter, Depth), Commander.UnitDefId, Mode, seed));
 }

@@ -8,6 +8,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -48,7 +49,7 @@ public sealed class SavedRunResumerTests : IDisposable
     ];
 
     private readonly TempSaveDirectory _directory = new();
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
     private readonly string _savePath;
     private readonly JsonRunRepository _repository;
 

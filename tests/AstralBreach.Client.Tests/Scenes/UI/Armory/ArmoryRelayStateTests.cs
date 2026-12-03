@@ -1,12 +1,13 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Armory;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 
 public sealed class ArmoryRelayStateTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void BeforeARefreshThereIsNothingToShow()
