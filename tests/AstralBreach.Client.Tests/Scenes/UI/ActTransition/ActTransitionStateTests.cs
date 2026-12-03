@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.ActTransition;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.ActTransition;
 
@@ -21,7 +22,7 @@ public sealed class ActTransitionStateTests
     [Fact]
     public void TheLatestRefreshIsShownWithItsCatalogAndCosmeticsUntilTheCommanderIsDressed()
     {
-        IContentCatalog catalog = TestContent.LoadCatalog();
+        IContentCatalog catalog = ShippedContent.Catalog;
         ActTransitionModel shown = Model();
         HeroCosmeticsSnapshot given = HeroCosmeticsSnapshot.Empty with { };
         HeroCosmeticsSnapshot dressed = HeroCosmeticsSnapshot.Empty with { };

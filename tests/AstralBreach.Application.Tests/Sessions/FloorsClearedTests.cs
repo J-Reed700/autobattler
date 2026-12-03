@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.Persistence;
 using AstralBreach.Application.Tests.Persistence.SaveSweep;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Sessions;
 

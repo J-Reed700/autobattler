@@ -64,9 +64,10 @@ public sealed class BreachDepthRunTests
         Assert.Equal(RunOperationError.None, depth0.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunOperationError.None, depth3.SelectNode(new MapNodeId(1)));
 
+        ShopPricing depthThreePricing = ShopPricing.For(0.0, BreachDepthModifiers.ForDepth(3).ShopPriceMultiplier);
         for (int i = 0; i < depth0.ActiveShop!.Cards.Count; i++)
         {
-            int expectedScaled = (int)Math.Max(10, Math.Round(depth0.ActiveShop.Cards[i].Price * 1.15));
+            int expectedScaled = depthThreePricing.Price(depth0.ActiveShop.Cards[i].Price);
             Assert.Equal(expectedScaled, depth3.ActiveShop!.Cards[i].Price);
         }
     }

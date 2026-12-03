@@ -1,8 +1,8 @@
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -10,7 +10,7 @@ public sealed class SummonPlacementTests
 {
     private const string TidalBrood = "card_bone_tide";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(TidalBrood));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(TidalBrood));
 
     [Fact]
     public void SummonsAimWhereAFrontlineUnitWouldDeploy() =>

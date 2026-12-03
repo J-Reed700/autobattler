@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Diagnostics.Goldens.Rooms;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Trophies;
@@ -41,7 +42,7 @@ internal sealed class TrophyWalk
         ArgumentNullException.ThrowIfNull(catalog);
         MetaProgression meta = MetaProgression.Unsaved(catalog);
         RunSession run = RunSession.StartNewRun(
-            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, BreachDepth: 0), catalog, new BattleFactory(catalog), new KeptRunSave());
+            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, BreachDepth: 0), catalog, new BattleFactory(catalog), GoldenRunStore.Empty().Store);
         for (int nodes = 0; run.GetSnapshot().Progress.ElitesDefeated < Elites; nodes++)
         {
             if (nodes == MaxNodes)

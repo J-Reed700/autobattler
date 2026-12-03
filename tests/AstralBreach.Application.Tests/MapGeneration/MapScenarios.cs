@@ -3,6 +3,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.MapGeneration;
 
@@ -32,7 +33,7 @@ internal static class MapScenarios
 
     public static IEnumerable<MapScenario> All()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         yield return new MapScenario(
             "game content",
             ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),

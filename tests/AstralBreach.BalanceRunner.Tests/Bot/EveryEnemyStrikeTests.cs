@@ -1,8 +1,8 @@
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -13,7 +13,7 @@ public sealed class EveryEnemyStrikeTests
     private const string Convergence = "card_eclipse_convergence";
     private const string SolarScourge = "card_eclipse_solar_scourge";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(Convergence));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(Convergence));
 
     [Theory]
     [InlineData(BattlePolarity.Solar, false)]
@@ -33,8 +33,8 @@ public sealed class EveryEnemyStrikeTests
     public void AFlipThatStrikesEveryEnemyIsPlayedForItsStrike()
     {
         StagedBattle battle = StagedBattle.With(SolarScourge);
-        var play = new OrderPlay(battle.InHand(SolarScourge), ShippedCatalog.Instance.GetCard(new(SolarScourge)), battle.View());
+        var play = new OrderPlay(battle.InHand(SolarScourge), ShippedContent.Catalog.GetCard(new(SolarScourge)), battle.View());
 
-        Assert.Equal(TargetChoice.Untargeted, OrderTactics.Untargeted(ShippedCatalog.Instance).Choose(play));
+        Assert.Equal(TargetChoice.Untargeted, OrderTactics.Untargeted(ShippedContent.Catalog).Choose(play));
     }
 }

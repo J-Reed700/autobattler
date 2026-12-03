@@ -1,11 +1,12 @@
 using AstralBreach.Client.Scenes.UI.Market;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
 public sealed class VoidMarketStateTests
 {
-    private readonly MarketSamples _samples = new(TestContent.LoadCatalog());
+    private readonly MarketSamples _samples = new(ShippedContent.Catalog);
     private readonly VoidMarketState _state = new();
 
     [Fact]

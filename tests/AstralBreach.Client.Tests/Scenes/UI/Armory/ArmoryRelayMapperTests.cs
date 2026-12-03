@@ -3,13 +3,14 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Armory;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Armory;
 
 public sealed class ArmoryRelayMapperTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void EveryOfferIsShownInTheArmorysOrderWithTheDecksSize()

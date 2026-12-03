@@ -2,6 +2,7 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -11,7 +12,7 @@ namespace AstralBreach.Application.Tests;
 /// </summary>
 public sealed class ClashPulseStartSnapshotTests
 {
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void ATacticalCommandPhaseCanStartAClashAndTheRunningClashCannotStartAnother()

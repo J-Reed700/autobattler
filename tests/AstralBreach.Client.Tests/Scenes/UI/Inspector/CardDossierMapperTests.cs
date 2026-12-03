@@ -6,6 +6,7 @@ using AstralBreach.Client.Scenes.UI.CardFace;
 using AstralBreach.Client.Scenes.UI.Inspector;
 using AstralBreach.Client.Tests.Scenes.UI.CardFace;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using Godot;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Inspector;
@@ -16,7 +17,7 @@ public sealed class CardDossierMapperTests
     private static readonly CardSnapshot Augment = HandCards.Of(CardType.Augment, CardTargetRule.AnyAlly);
     private static readonly CardSnapshot Unit = HandCards.Of(CardType.Unit, CardTargetRule.DeployOrPromoteHex);
 
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void TheHeaderWearsTheCardsTypeColorAndNamesItsCostTypeAndName()

@@ -6,6 +6,7 @@ using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -14,7 +15,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void IdenticalSeedAndCommandsProduceIdenticalStateHashesAndEventHistoryAcrossPulses()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         const ulong seed = 424242UL;
         IReadOnlyList<RelicDefId> relics = [new("vanguard_core"), new("void_reaper")];
 
@@ -47,7 +48,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void DifferentSeedsProduceDifferentOpeningHandsAndStateHashes()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         BattleSession sessionA = TestHelpers.CreateBattle(
             catalog,
@@ -110,7 +111,7 @@ public sealed class DeterminismAndModesTests
         };
 
         return TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck)
                 with { Seed = 555UL, Mode = BattleModeKind.RealtimeBlitz });
     }
@@ -148,7 +149,7 @@ public sealed class DeterminismAndModesTests
     {
         const int pulseDurationTicks = 40;
         BattleSession session = TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId)
                 with { Mode = BattleModeKind.RealtimeBlitz, PulseDurationTicks = pulseDurationTicks });
         int openingPulse = session.GetSnapshot().Flow.Pulse.Number;
@@ -165,7 +166,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void RealtimeBlitzAdvancesWaveClockAndSpawnsScheduledPulseTwoReinforcements()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = new List<CardDefId>
         {
             new("card_aegis_bulwark"),

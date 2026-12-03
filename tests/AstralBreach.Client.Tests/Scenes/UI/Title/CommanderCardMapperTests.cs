@@ -3,12 +3,13 @@ using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Title;
 
 public sealed class CommanderCardMapperTests
 {
-    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void TheRosterHasACardForEachCommanderInTheirSetOrder()

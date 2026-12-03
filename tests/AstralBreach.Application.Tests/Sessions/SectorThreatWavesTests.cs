@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Sessions;
 
@@ -45,8 +46,7 @@ public sealed class SectorThreatWavesTests : IClassFixture<RealContentFixture>
         ActMapSnapshot standard = MapAt(0);
         ActMapSnapshot deep = MapAt(5);
 
-        MapNodeSnapshot lateWaves = standard.Nodes.First(node =>
-            node.EncounterId is { } id && _content.Catalog.GetEncounter(id).Spawns.Any(spawn => spawn.SpawnPulse >= 3));
+        MapNodeSnapshot lateWaves = standard.Nodes.Where(node => node.EncounterId is not null).MaxBy(node => node.Threat.TotalWaves)!;
 
         Assert.True(deep.GetNode(lateWaves.Id).Threat.TotalWaves < lateWaves.Threat.TotalWaves);
     }

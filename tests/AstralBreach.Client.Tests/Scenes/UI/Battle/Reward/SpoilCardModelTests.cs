@@ -3,6 +3,7 @@ using AstralBreach.Client.Scenes.UI.Battle.Reward;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Reward;
 
@@ -11,7 +12,7 @@ public sealed class SpoilCardModelTests
     private static readonly RelicDefId VoidReaper = new("void_reaper");
     private static readonly ItemDefId ExecutionersEdge = new("item_executioners_edge");
 
-    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void ARelicThePlayerMayTakeAsksToBeClaimed()

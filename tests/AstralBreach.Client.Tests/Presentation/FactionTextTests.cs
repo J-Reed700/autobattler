@@ -1,5 +1,6 @@
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Presentation;
 
@@ -27,7 +28,7 @@ public sealed class FactionTextTests
     [Fact]
     public void EveryFactionTheContentNamesHasAName()
     {
-        var catalog = TestContent.LoadCatalog();
+        var catalog = ShippedContent.Catalog;
         string[] tags =
         [
             .. catalog.Cards.Values.Select(card => card.FactionTag),

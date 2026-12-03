@@ -15,6 +15,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- ShippedContent loads the real content. PrivateAssets keeps the layers invisible to a test project, such as
+         Domain.Tests, that does not reference them itself. -->
+    <ProjectReference Include="..\..\src\AstralBreach.Infrastructure\AstralBreach.Infrastructure.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- Its tests point GoldenFile at a temporary folder instead of a checked-in one. -->
     <InternalsVisibleTo Include="AstralBreach.TestSupport.Tests" />
   </ItemGroup>

@@ -3,6 +3,8 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -17,7 +19,7 @@ public sealed class OfferedCardHeroSnapshotTests
     private static readonly CardDefId OrbitalBarrage = new("card_orbital_barrage");
     private static readonly CardDefId ManaRelay = new("card_mana_relay");
 
-    private readonly SyntheticContentCatalog _catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+    private readonly SyntheticContentCatalog _catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
     private readonly InMemoryRunRepository _repository = new();
 
     [Fact]

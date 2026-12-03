@@ -1,12 +1,13 @@
 using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Barks;
 
 public sealed class BossTauntsTests
 {
-    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void EveryBossInTheGameHasTauntsOfItsOwn() => Assert.All(

@@ -22,7 +22,7 @@ public sealed class RunCharacterizationTests
     [Fact]
     public void EveryRunCommandAndRefusalPlaysOutAsRecorded()
     {
-        JsonContentCatalog fullContent = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog fullContent = ShippedContent.Catalog;
         var lines = new List<string>();
         using var saves = new TempSaveDirectory();
         string savePath = saves.PathFor(SaveFileName);

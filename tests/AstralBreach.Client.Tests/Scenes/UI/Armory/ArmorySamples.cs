@@ -39,20 +39,15 @@ internal sealed class ArmorySamples
     /// The card offered for requisition at its printed cost, with <paramref name="upgradeLevel"/> upgrades, and not a
     /// hero, as no sample is.
     /// </summary>
-    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, PrintedCost(card), IsHero: false);
+    public static OfferedCardSnapshot Offer(CardDefinition card, int upgradeLevel) => new(card.Id, upgradeLevel, RunSnapshots.PrintedCost(card), IsHero: false);
 
     public static RunInventorySnapshot Inventory(IReadOnlyList<RunCardSnapshot> deck) =>
-        new(Salvage: 120, deck, Relics: [], ItemStash: [], MinimumDeckSize: 2, MaxItemsPerUnit: 2);
+        RunSnapshots.Inventory(salvage: 120, deck, relics: [], stash: [], minimumDeckSize: 2);
 
     /// <summary>A run in act 1 of 3 with an empty map, at the armory <paramref name="armory"/>.</summary>
-    public RunSnapshot Run(RunInventorySnapshot inventory, ArmoryRelaySnapshot? armory) => new(
+    public RunSnapshot Run(RunInventorySnapshot inventory, ArmoryRelaySnapshot? armory) => RunSnapshots.Run(
         RunPhase.ArmoryRelay,
-        new RunSettingsSnapshot(new RunId("run_test"), Seed: 1, BattleModeKind.TacticalClash, BreachDepth: 0),
-        new RunCommanderSnapshot(Commander, CurrentHp: 60, MaxHp: 75, EquippedItemIds: [], new ForgeRestSnapshot(MaxHpPercent: 25, Heal: 19, HpAfter: 75)),
-        new RunProgressSnapshot(ActNumber: 1, TotalActs: 3, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastOutcome: null),
-        new ActMapSnapshot(ActNumber: 1, TotalFloors: 1, LanesPerFloor: 1, Nodes: [], BossNodeId: new MapNodeId(1), new MapRouteSnapshot(CurrentNodeId: null, VisitedNodeIds: [], ReachableNodeIds: [])),
+        RunSnapshots.Commander(Commander, currentHp: 60, maxHp: 75),
         inventory,
         new RunPhaseStateSnapshot(null, null, null, null, armory, null, null));
-
-    private static EnergyCostSnapshot PrintedCost(CardDefinition card) => new(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0);
 }

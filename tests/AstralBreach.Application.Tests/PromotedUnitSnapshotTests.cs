@@ -5,6 +5,7 @@ using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -16,7 +17,7 @@ public sealed class PromotedUnitSnapshotTests
 {
     private static readonly HexCoord DeployHex = HexCoord.FromOffset(2, 2);
 
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void AVeteranSkirmisherStrikesWithItsVeteranRange()

@@ -1,9 +1,9 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Client.Diagnostics.Goldens.Rooms;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 
@@ -11,7 +11,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 internal static class TestRuns
 {
     /// <summary>A new tactical clash run of Solarius on <paramref name="catalog"/>'s content, standing on its first star chart.</summary>
-    public static RunSession Start(IContentCatalog catalog) => Start(catalog, new KeptRunSave());
+    public static RunSession Start(IContentCatalog catalog) => Start(catalog, new InMemoryRunRepository());
 
     /// <summary>
     /// The run <see cref="Start(IContentCatalog)"/> starts, in the battle of the first room on its star chart's first
@@ -32,7 +32,7 @@ internal static class TestRuns
     /// </summary>
     public static RunSession AtReward(IContentCatalog catalog, MajorSpoils spoils, IReadOnlyList<CardDefId> cards)
     {
-        var store = new KeptRunSave();
+        var store = new InMemoryRunRepository();
         _ = Start(catalog, store);
         SavedRun saved = store.Latest;
         MapNode room = saved.Map.Nodes.First(node => node.NodeType == MapNodeType.Skirmish);

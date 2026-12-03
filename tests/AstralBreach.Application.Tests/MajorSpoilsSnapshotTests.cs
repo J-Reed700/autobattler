@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -15,7 +16,7 @@ public sealed class MajorSpoilsSnapshotTests
     private static readonly RelicDefId Relic = new("relic_test");
     private static readonly ItemDefId Item = new("item_test");
 
-    private readonly IContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void ABattleWithoutMajorSpoilsHasNoneLeftToClaim()

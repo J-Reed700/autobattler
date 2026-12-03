@@ -3,13 +3,14 @@ using System.Collections.Immutable;
 using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 using BarkTrigger = AstralBreach.Client.Scenes.UI.CommanderBarkOverlay.BarkTrigger;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Barks;
 
 public sealed class CommanderVoicesTests
 {
-    private readonly JsonContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void EveryCommanderInTheGameHasAVoice() =>

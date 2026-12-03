@@ -5,6 +5,7 @@ using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
@@ -15,20 +16,20 @@ public sealed class UnitAuditRunnerTests
     [Fact]
     public void EveryEntryAndEveryEncounterContributesItsTrialsToTheLedger()
     {
-        ImmutableArray<EncounterDefinition> gauntlet = [.. GauntletEncounters.Resolve(ShippedCatalog.Instance).Take(2)];
-        ImmutableArray<CardDefId> draftPool = DraftPools.CardsFor(ShippedCatalog.Instance, RealBattle.Vaelis);
+        ImmutableArray<EncounterDefinition> gauntlet = [.. GauntletEncounters.Resolve(ShippedContent.Catalog).Take(2)];
+        ImmutableArray<CardDefId> draftPool = DraftPools.CardsFor(ShippedContent.Catalog, RealBattle.Vaelis);
         UnitAuditEntry[] entries =
         [
-            .. ShippedCatalog.Instance.Cards.Values
+            .. ShippedContent.Catalog.Cards.Values
                 .Where(c => c.Play.CardType == CardType.Unit && c.Play.DeployUnitDefId.HasValue)
                 .Take(2)
                 .Select(card => new UnitAuditEntry(card, RealBattle.Vaelis, draftPool))
         ];
         var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, Trials);
 
-        UnitTelemetryLedger ledger = new UnitAuditRunner(ShippedCatalog.Instance, RealBattle.ProfileBuilder).Run(entries, gauntlet, conditions);
+        UnitTelemetryLedger ledger = new UnitAuditRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder).Run(entries, gauntlet, conditions);
 
-        var trials = new UnitTrialRunner(ShippedCatalog.Instance);
+        var trials = new UnitTrialRunner(ShippedContent.Catalog);
         UnitTelemetryLedger expected = UnitTelemetryLedger.Sum(
             entries.SelectMany(entry => gauntlet.Select(encounter =>
                 trials.Run(entry, RealBattle.ProfileBuilder.Build(RealBattle.Vaelis, encounter.ActNumber), encounter, conditions))));

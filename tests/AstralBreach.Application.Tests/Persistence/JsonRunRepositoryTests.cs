@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -14,7 +15,7 @@ public sealed class JsonRunRepositoryTests : IDisposable
     private const string SaveFileName = "run_save.json";
 
     private readonly TempSaveDirectory _directory = new();
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     public void Dispose() => _directory.Dispose();
 

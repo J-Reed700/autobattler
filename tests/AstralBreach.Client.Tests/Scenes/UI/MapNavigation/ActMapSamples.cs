@@ -4,6 +4,7 @@ using AstralBreach.Client.Scenes.UI.MapNavigation;
 using AstralBreach.Client.Tests.Scenes.UI.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.MapNavigation;
 
@@ -12,7 +13,7 @@ internal sealed class ActMapSamples
 {
     public ActMapSamples()
     {
-        Catalog = TestContent.LoadCatalog();
+        Catalog = ShippedContent.Catalog;
         Run = TestRuns.Start(Catalog).GetSnapshot();
     }
 

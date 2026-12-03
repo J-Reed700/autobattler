@@ -1,12 +1,13 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Title;
 
 public sealed class CommanderRosterTests
 {
-    private readonly IContentCatalog _catalog = TestContent.LoadCatalog();
+    private readonly IContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void TheCommandersComeInTheirSetOrder()

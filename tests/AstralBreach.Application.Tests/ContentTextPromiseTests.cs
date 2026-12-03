@@ -8,6 +8,7 @@ using AstralBreach.Domain.Content.Effects.Riders;
 using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -19,7 +20,7 @@ namespace AstralBreach.Application.Tests;
 /// </summary>
 public sealed class ContentTextPromiseTests
 {
-    private readonly JsonContentCatalog _content = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _content = ShippedContent.Catalog;
 
     /// <summary>Overcharge Thrust: "Fire a 2-hex Flux line for 16 damage + 2 Overload and shield self 16."</summary>
     [Fact]

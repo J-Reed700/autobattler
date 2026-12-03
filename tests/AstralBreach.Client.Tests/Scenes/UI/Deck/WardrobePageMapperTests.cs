@@ -4,6 +4,7 @@ using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Deck.DeckSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
@@ -14,7 +15,7 @@ public sealed class WardrobePageMapperTests
     private static readonly CosmeticDefId SingularityCrown = new("cos_crown_singularity_ring");
     private static readonly CosmeticDefId HexShards = new("cos_aura_hex_shards");
 
-    private readonly DeckSamples _samples = new(TestContent.LoadCatalog());
+    private readonly DeckSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void TheWardrobeIsTheCommandersWithWhatItWearsInEachSlot()
@@ -22,7 +23,7 @@ public sealed class WardrobePageMapperTests
         WardrobePageModel wardrobe = Map([ScrapyardHalo, HexShards], new Dictionary<CosmeticSlot, CosmeticDefId> { [CosmeticSlot.Aura] = HexShards });
 
         Assert.Equal(_samples.Commander.Id, wardrobe.Commander);
-        Assert.Equal($"{_samples.Commander.Name.ToUpperInvariant()} — HERO COSMETIC WARDROBE", wardrobe.Title);
+        Assert.Equal("VAELIS, THE AEGIS-CONDUIT — HERO COSMETIC WARDROBE", wardrobe.Title);
         Assert.Equal(
             [
                 new WornCellModel("CROWN", "NONE", IsWorn: false),
@@ -39,8 +40,12 @@ public sealed class WardrobePageMapperTests
         WardrobePageModel wardrobe = Map([ScrapyardHalo, SingularityCrown, HexShards], new Dictionary<CosmeticSlot, CosmeticDefId>());
 
         Assert.Equal(
-            Enum.GetValues<CosmeticSlot>().Select(slot =>
-                $"{slot.ToString().ToUpperInvariant()} SLOT ({(slot == CosmeticSlot.Crown ? 2 : slot == CosmeticSlot.Aura ? 1 : 0)}/{_samples.Catalog.Cosmetics.Values.Count(cosmetic => cosmetic.Slot == slot)} UNLOCKED)"),
+            [
+                "CROWN SLOT (2/6 UNLOCKED)",
+                "AURA SLOT (1/6 UNLOCKED)",
+                "FRAME SLOT (0/6 UNLOCKED)",
+                "MANTLE SLOT (0/6 UNLOCKED)"
+            ],
             wardrobe.Shelves.Select(shelf => shelf.Header));
     }
 

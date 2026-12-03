@@ -14,20 +14,20 @@ internal static class CatalogDeckCards
 {
     /// <summary>The card in the deck at its printed cost, with no upgrade, enchantment or gear, and none to take.</summary>
     public static RunCardSnapshot DeckCard(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(new RunCardId(runCardId), card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 0));
 
     /// <summary>The card at its printed cost, able to take an upgrade that lowers that cost by 1 Energy.</summary>
     public static RunCardSnapshot Upgradable(this IContentCatalog catalog, int runCardId, CardDefinition card) => new(
         new RunCardId(runCardId),
         card,
         IsHero(catalog, card),
-        PrintedCost(card),
+        RunSnapshots.PrintedCost(card),
         Forge(card, new CardUpgradeSnapshot(Level: 1, new EnergyCostSnapshot(card.Cost.Energy - 1, IsXCost: false, XBonus: 0))),
         Loadout(card, upgradeLevel: 0));
 
     /// <summary>The card once upgraded, able to take no further upgrade.</summary>
     public static RunCardSnapshot Upgraded(this IContentCatalog catalog, int runCardId, CardDefinition card) =>
-        new(new RunCardId(runCardId), card, IsHero(catalog, card), PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
+        new(new RunCardId(runCardId), card, IsHero(catalog, card), RunSnapshots.PrintedCost(card), Forge(card, upgrade: null), Loadout(card, upgradeLevel: 1));
 
     private static bool IsHero(IContentCatalog catalog, CardDefinition card) => card.IsHero(catalog.Units);
 
@@ -40,6 +40,4 @@ internal static class CatalogDeckCards
     // gear where the run's rule for its kind allows.
     private static RunCardLoadoutSnapshot Loadout(CardDefinition card, int upgradeLevel) =>
         new(upgradeLevel, Enchantment: null, new RunCardGearSnapshot(RunCardKinds.CanCarryItems(card), EquippedItemIds: []));
-
-    private static EnergyCostSnapshot PrintedCost(CardDefinition card) => new(card.Cost.Energy, card.Cost.IsXCost, XBonus: 0);
 }

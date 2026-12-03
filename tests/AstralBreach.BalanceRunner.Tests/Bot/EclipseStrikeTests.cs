@@ -1,9 +1,9 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -15,7 +15,7 @@ public sealed class EclipseStrikeTests
     private const string BoneDrone = "card_bone_drone";
     private const string Guidon = "card_neutral_tactician_standard";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(SolarFlare));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(SolarFlare));
 
     [Fact]
     public void InSolarTheStrikeAimsAtTheEnemyWithTheLeastHealthAndShield()

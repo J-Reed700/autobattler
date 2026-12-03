@@ -1,9 +1,9 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -13,7 +13,7 @@ public sealed class CommanderSwapTests
     private const string VectorSwap = "card_vector_swap";
     private const string BoneDrone = "card_bone_drone";
 
-    private static readonly CardDefinition Swap = ShippedCatalog.Instance.GetCard(new(VectorSwap));
+    private static readonly CardDefinition Swap = ShippedContent.Catalog.GetCard(new(VectorSwap));
 
     [Fact]
     public void AHurtCommanderSwapsWithTheRearmostOfThePartnersFarthestFromTheEnemies()

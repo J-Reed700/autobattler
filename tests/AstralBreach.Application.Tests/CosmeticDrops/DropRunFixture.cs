@@ -2,6 +2,8 @@ using System.Collections.Immutable;
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.CosmeticDrops;
 
@@ -28,7 +30,7 @@ public sealed class DropRunFixture
 
     public DropRunFixture()
     {
-        Catalog = TestHelpers.LoadRealCatalog();
+        Catalog = ShippedContent.Catalog;
         var fights = new List<FightDrop>();
         foreach (DropRun run in Runs)
         {

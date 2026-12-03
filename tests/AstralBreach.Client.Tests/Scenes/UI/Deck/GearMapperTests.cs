@@ -1,11 +1,12 @@
 using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
 
 public sealed class GearMapperTests
 {
-    private readonly DeckSamples _samples = new(TestContent.LoadCatalog());
+    private readonly DeckSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void AMountedItemIsLabelledAndExplainedInTheOrderItWasEquipped()

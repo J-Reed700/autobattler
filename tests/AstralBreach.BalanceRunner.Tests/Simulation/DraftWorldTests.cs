@@ -2,6 +2,7 @@ using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
@@ -10,7 +11,7 @@ public sealed class DraftWorldTests
     [Fact]
     public void EveryFightOfTheCampaignHasEncountersInIdOrder()
     {
-        DraftWorld world = DraftWorld.Create(ShippedCatalog.Instance);
+        DraftWorld world = DraftWorld.Create(ShippedContent.Catalog);
 
         foreach (CampaignFight fight in DraftCampaign.Fights)
         {
@@ -26,10 +27,10 @@ public sealed class DraftWorldTests
     public void ASlotWithoutEncountersThrowsInsteadOfOfferingNone()
     {
         CampaignFight fight = DraftCampaign.Fights[0];
-        string[] slot = [.. ShippedCatalog.Instance.Encounters.Values
+        string[] slot = [.. ShippedContent.Catalog.Encounters.Values
             .Where(e => e.ActNumber == fight.Act && e.Tier == fight.Tier)
             .Select(e => e.Id.Value)];
-        DraftWorld world = DraftWorld.Create(new CatalogWithout(ShippedCatalog.Instance, slot));
+        DraftWorld world = DraftWorld.Create(new CatalogWithout(ShippedContent.Catalog, slot));
 
         KeyNotFoundException error = Assert.Throws<KeyNotFoundException>(() => world.EncountersFor(fight));
 
@@ -40,11 +41,11 @@ public sealed class DraftWorldTests
     [Fact]
     public void TheRewardRelicsAreTheBossAndRareRelicsInIdOrder()
     {
-        DraftWorld world = DraftWorld.Create(ShippedCatalog.Instance);
+        DraftWorld world = DraftWorld.Create(ShippedContent.Catalog);
 
         Assert.NotEmpty(world.RewardRelics.Boss);
         Assert.NotEmpty(world.RewardRelics.Rare);
-        Assert.All(world.RewardRelics.Boss, id => Assert.Equal(RelicRarity.Boss, ShippedCatalog.Instance.GetRelic(id).Rarity));
-        Assert.All(world.RewardRelics.Rare, id => Assert.Equal(RelicRarity.Rare, ShippedCatalog.Instance.GetRelic(id).Rarity));
+        Assert.All(world.RewardRelics.Boss, id => Assert.Equal(RelicRarity.Boss, ShippedContent.Catalog.GetRelic(id).Rarity));
+        Assert.All(world.RewardRelics.Rare, id => Assert.Equal(RelicRarity.Rare, ShippedContent.Catalog.GetRelic(id).Rarity));
     }
 }

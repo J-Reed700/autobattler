@@ -4,13 +4,14 @@ using AstralBreach.Client.Scenes.UI.Shrine;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Armory.ArmorySamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Shrine;
 
 public sealed class AnomalyShrineMapperTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     private AnomalyEventDefinition Broker => _samples.Catalog.GetAnomalyEvent(new AnomalyEventDefId("evt_astral_smuggler"));
 

@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.Playthrough;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Battles;
 

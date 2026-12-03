@@ -1,5 +1,4 @@
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Scenes.UI.RunEnd;
 using AstralBreach.Domain.Content;
@@ -52,10 +51,10 @@ public sealed class RunEndMapperTests
         RunSnapshot blitz = clash with { Settings = clash.Settings with { Mode = BattleModeKind.RealtimeBlitz, Seed = 42 } };
 
         Assert.Equal(
-            $"{Commander.Name.ToUpperInvariant()}  ·  DEPTH 0  ·  TACTICAL CLASH  ·  SEED 1",
+            "VAELIS, THE AEGIS-CONDUIT  ·  DEPTH 0  ·  TACTICAL CLASH  ·  SEED 1",
             RunEndMapper.Map(clash, fatalSummary: null, fatalLog: []).Outcome.Eyebrow);
         Assert.Equal(
-            $"{Commander.Name.ToUpperInvariant()}  ·  DEPTH 0  ·  REAL-TIME BLITZ  ·  SEED 42",
+            "VAELIS, THE AEGIS-CONDUIT  ·  DEPTH 0  ·  REAL-TIME BLITZ  ·  SEED 42",
             RunEndMapper.Map(blitz, fatalSummary: null, fatalLog: []).Outcome.Eyebrow);
     }
 
@@ -68,7 +67,7 @@ public sealed class RunEndMapperTests
             new RunEndCommanderModel(
                 Commander.Id,
                 Commander.UnitDefId,
-                CommanderText.NameAndTitle(Commander),
+                "Vaelis, The Aegis-Conduit  —  Hardlight Bastion & Orbital Mechs",
                 "AEGIS DIRECTORATE  ·  HP 60/75  ·  D0 STANDARD BREACH  ·  2 ELITES SLAIN"),
             commander);
     }

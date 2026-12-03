@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -16,7 +17,7 @@ public sealed class RunPlayabilityChecksTests
     private const string CommandersSection = "commanders.json: Commanders";
     private const string MissingUnit = "zz_missing_unit";
 
-    private static SyntheticContentCatalog Real() => SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+    private static SyntheticContentCatalog Real() => SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
 
     private static ContentProblem[] Problems(SyntheticContentCatalog catalog, params ContentProblemKind[] kinds) =>
         [.. ContentValidator.CreateDefault()

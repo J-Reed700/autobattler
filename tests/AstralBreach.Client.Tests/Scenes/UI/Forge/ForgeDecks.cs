@@ -10,7 +10,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 internal sealed class ForgeDecks
 {
     /// <summary>A rest whose figures the rules don't have, so nothing can be repeating the rule's own.</summary>
-    public static readonly ForgeRestSnapshot Rest = new(MaxHpPercent: 30, Heal: 26, HpAfter: 88);
+    public static readonly ForgeRestSnapshot Rest = new(MaxHpPercent: 40, Heal: 21, HpAfter: 83);
 
     public ForgeDecks(IContentCatalog catalog)
     {
@@ -42,8 +42,8 @@ internal sealed class ForgeDecks
     public ForgeCampModel Forge(IReadOnlyList<RunCardSnapshot> deck) => Forge(hull: 62, salvage: 80, deck);
 
     public RunCommanderSnapshot Commander(int hull) =>
-        new(Catalog.GetCommander(new CommanderDefId("vaelis")), hull, MaxHp: 88, EquippedItemIds: [], Rest);
+        RunSnapshots.Commander(Catalog.GetCommander(new CommanderDefId("vaelis")), hull, maxHp: 88) with { ForgeRest = Rest };
 
     private static RunInventorySnapshot Inventory(int salvage, IReadOnlyList<RunCardSnapshot> deck) =>
-        new(salvage, deck, Relics: [], ItemStash: [], MinimumDeckSize: 10, MaxItemsPerUnit: 2);
+        RunSnapshots.Inventory(salvage, deck, relics: [], stash: [], minimumDeckSize: 10);
 }

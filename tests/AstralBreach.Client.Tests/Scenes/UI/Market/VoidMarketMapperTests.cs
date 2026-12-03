@@ -2,13 +2,14 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Market;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
 public sealed class VoidMarketMapperTests
 {
-    private readonly MarketSamples _samples = new(TestContent.LoadCatalog());
+    private readonly MarketSamples _samples = new(ShippedContent.Catalog);
 
     /// <summary>The badge follows the discount the shop says the run's relics give, not which relics are held.</summary>
     [Fact]

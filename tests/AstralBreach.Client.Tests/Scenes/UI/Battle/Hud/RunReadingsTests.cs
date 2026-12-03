@@ -2,12 +2,13 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Client.Scenes.UI.Battle.Hud;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
 
 public sealed class RunReadingsTests
 {
-    private readonly RunSnapshot _run = TestRuns.Start(TestContent.LoadCatalog()).GetSnapshot();
+    private readonly RunSnapshot _run = TestRuns.Start(ShippedContent.Catalog).GetSnapshot();
 
     [Fact]
     public void AnEarlyActReadsPlainlyAndARunAtNoDepthShowsNone()

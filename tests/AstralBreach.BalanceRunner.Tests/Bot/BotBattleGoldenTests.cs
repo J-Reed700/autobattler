@@ -1,5 +1,4 @@
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -16,10 +15,10 @@ public sealed class BotBattleGoldenTests
     {
         List<string> lines =
         [
-            .. BotBattleMatrix.Cases(ShippedCatalog.Instance)
+            .. BotBattleMatrix.Cases(ShippedContent.Catalog)
                 .AsParallel()
                 .AsOrdered()
-                .SelectMany(battle => BattleOutcomeLines.Of(battle, BotBattleRunner.Run(ShippedCatalog.Instance, battle.Request)))
+                .SelectMany(battle => BattleOutcomeLines.Of(battle, BotBattleRunner.Run(ShippedContent.Catalog, battle.Request)))
         ];
 
         GoldenFile.AssertMatches("AstralBreach.BalanceRunner.Tests", "bot-battles", lines);

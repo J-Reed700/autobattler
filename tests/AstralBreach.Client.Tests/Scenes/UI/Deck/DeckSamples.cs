@@ -53,20 +53,17 @@ internal sealed class DeckSamples
     public static RunCardSnapshot Carrying(RunCardSnapshot card, params ItemDefId[] items) =>
         card with { Loadout = card.Loadout with { Gear = card.Loadout.Gear with { EquippedItemIds = items } } };
 
-    /// <summary>What the run owns: <paramref name="deck"/>, <paramref name="stash"/> and <paramref name="relics"/>, with two gear slots a unit.</summary>
+    /// <summary>What the run owns: <paramref name="deck"/>, <paramref name="stash"/> and <paramref name="relics"/>.</summary>
     public static RunInventorySnapshot Inventory(
         IReadOnlyList<RunCardSnapshot> deck,
         IReadOnlyList<ItemDefId> stash,
         IReadOnlyList<RelicDefinition> relics) =>
-        new(Salvage: 120, deck, relics, stash, MinimumDeckSize: 2, MaxItemsPerUnit: 2);
+        RunSnapshots.Inventory(salvage: 120, deck, relics, stash, minimumDeckSize: 2);
 
     /// <summary>A run in act 1 of 3 with an empty map, on the map, its commander carrying no gear.</summary>
-    public RunSnapshot Run(RunInventorySnapshot inventory) => new(
+    public RunSnapshot Run(RunInventorySnapshot inventory) => RunSnapshots.Run(
         RunPhase.MapNavigation,
-        new RunSettingsSnapshot(new RunId("run_test"), Seed: 1, BattleModeKind.TacticalClash, BreachDepth: 0),
-        new RunCommanderSnapshot(Commander, CurrentHp: 60, MaxHp: 75, EquippedItemIds: [], new ForgeRestSnapshot(MaxHpPercent: 25, Heal: 19, HpAfter: 75)),
-        new RunProgressSnapshot(ActNumber: 1, TotalActs: 3, FloorsCleared: 0, BattlesWon: 0, ElitesDefeated: 0, LastOutcome: null),
-        new ActMapSnapshot(ActNumber: 1, TotalFloors: 1, LanesPerFloor: 1, Nodes: [], BossNodeId: new MapNodeId(1), new MapRouteSnapshot(CurrentNodeId: null, VisitedNodeIds: [], ReachableNodeIds: [])),
+        RunSnapshots.Commander(Commander, currentHp: 60, maxHp: 75),
         inventory,
         new RunPhaseStateSnapshot(null, null, null, null, null, null, null));
 

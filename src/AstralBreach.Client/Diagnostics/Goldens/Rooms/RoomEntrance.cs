@@ -1,5 +1,6 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
+using AstralBreach.Client.Startup;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
@@ -34,9 +35,9 @@ internal sealed class RoomEntrance : IRoomEntrance
         // Completing a battle and continuing a run both need the player's progression. An unsaved one owns no cosmetic,
         // and the golden can't touch the player's profile through it.
         MetaProgression meta = MetaProgression.Unsaved(catalog);
-        var slot = new KeptRunSave();
+        GoldenRunStore slot = GoldenRunStore.Empty();
         RunSession run = RunSession.StartNewRun(
-            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, BreachDepth: 0), catalog, new BattleFactory(catalog), slot);
+            new NewRunRequest(Commander, BattleModeKind.TacticalClash, Seed, BreachDepth: 0), catalog, new BattleFactory(catalog), slot.Store);
         for (int nodes = 0; nodes < MaxNodes; nodes++)
         {
             MapNodeId next = RoomRoute.Next(run.GetSnapshot().Map, room);
@@ -67,18 +68,18 @@ internal sealed class RoomEntrance : IRoomEntrance
     /// <exception cref="InvalidOperationException">The save didn't resume, or the battle wasn't won.</exception>
     public RoomEntrance AfterWinning()
     {
-        KeptRunSave slot = KeptRunSave.Holding(_inRoom);
+        GoldenRunStore slot = GoldenRunStore.Holding(_inRoom);
         RoomBattle.Fight(Resume(slot), _meta);
         return new RoomEntrance(_catalog, _meta, slot.Latest);
     }
 
     /// <summary>A session continuing the run from its save on entering the room, as the walk left it.</summary>
     /// <exception cref="InvalidOperationException">The save didn't resume.</exception>
-    public RunSession Enter() => Resume(KeptRunSave.Holding(_inRoom));
+    public RunSession Enter() => Resume(GoldenRunStore.Holding(_inRoom));
 
-    private RunSession Resume(KeptRunSave slot)
+    private RunSession Resume(GoldenRunStore slot)
     {
-        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), slot, _meta);
+        SaveLoadResult<RunSession> resumed = SavedRunResumer.Resume(_catalog, new BattleFactory(_catalog), slot.Store, _meta);
         return resumed.IsLoaded
             ? resumed.Value
             : throw new InvalidOperationException($"The run saved in the room didn't resume: {resumed.Status}, {resumed.Diagnostic}.");

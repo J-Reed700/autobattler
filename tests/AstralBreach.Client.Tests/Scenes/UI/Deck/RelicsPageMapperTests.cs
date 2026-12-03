@@ -2,12 +2,13 @@ using AstralBreach.Client.Scenes.UI.Deck;
 using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Deck;
 
 public sealed class RelicsPageMapperTests
 {
-    private readonly DeckSamples _samples = new(TestContent.LoadCatalog());
+    private readonly DeckSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void EachRelicShowsItsRarityFactionNameAndDescriptionInTheOrderTheRunRecoveredThem()

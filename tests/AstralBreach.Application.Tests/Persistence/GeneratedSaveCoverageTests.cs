@@ -7,6 +7,7 @@ using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -73,7 +74,7 @@ public sealed class GeneratedSaveCoverageTests
     [MemberData(nameof(EndingPhases))]
     public void ARunSaveInAPhaseThatEndsTheRunIsCorrupt(RunPhase phase)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         using var directory = new TempSaveDirectory();
         string path = directory.PathFor("ended_run.json");
 

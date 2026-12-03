@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Title;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Title;
 
@@ -10,7 +11,7 @@ public sealed class TitleStateTests
     public void ANewTitleOffersTheFirstCommanderInTacticalClashAtTheSurfaceWithTheHouseSeed()
     {
         var state = new TitleState();
-        state.Configure(TestContent.LoadCatalog(), hasSavedRun: false, FreshMeta());
+        state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
 
         Assert.Equal(new CommanderDefId("vaelis"), state.Commander);
         Assert.Equal(BattleModeKind.TacticalClash, state.Mode);
@@ -43,7 +44,7 @@ public sealed class TitleStateTests
         MetaSnapshot meta = FreshMeta();
         state.SelectCommander(new CommanderDefId("selene"));
 
-        state.Configure(TestContent.LoadCatalog(), hasSavedRun: true, meta);
+        state.Configure(ShippedContent.Catalog, hasSavedRun: true, meta);
 
         Assert.Equal(new CommanderDefId("selene"), state.Commander);
         Assert.True(state.HasSavedRun);
@@ -56,7 +57,7 @@ public sealed class TitleStateTests
         var state = new TitleState();
         state.SelectCommander(new CommanderDefId("nobody"));
 
-        state.Configure(TestContent.LoadCatalog(), hasSavedRun: false, FreshMeta());
+        state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
 
         Assert.Equal(new CommanderDefId("vaelis"), state.Commander);
     }
@@ -92,7 +93,7 @@ public sealed class TitleStateTests
     public void RefreshingTheProgressReplacesIt()
     {
         var state = new TitleState();
-        state.Configure(TestContent.LoadCatalog(), hasSavedRun: false, FreshMeta());
+        state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
         MetaSnapshot later = FreshMeta() with { TotalActs = 4 };
 
         state.RefreshMeta(later);

@@ -1,13 +1,14 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.UI.Market;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 using static AstralBreach.Client.Tests.Scenes.UI.Market.MarketSamples;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Market;
 
 public sealed class ChassisPurgeMapperTests
 {
-    private readonly MarketSamples _samples = new(TestContent.LoadCatalog());
+    private readonly MarketSamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void WithNoMarketThePurgeIsUnavailable()

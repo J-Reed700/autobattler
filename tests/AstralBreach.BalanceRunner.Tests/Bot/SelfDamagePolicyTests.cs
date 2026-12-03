@@ -1,7 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -11,7 +11,7 @@ public sealed class SelfDamagePolicyTests
     private const string DarkPact = "card_dark_pact";
     private const string BoneDrone = "card_bone_drone";
 
-    private static readonly CardDefinition Pact = ShippedCatalog.Instance.GetCard(new(DarkPact));
+    private static readonly CardDefinition Pact = ShippedContent.Catalog.GetCard(new(DarkPact));
 
     [Fact]
     public void AHealthyCommanderPaysForACardToPlayAfter()

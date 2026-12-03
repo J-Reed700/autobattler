@@ -1,9 +1,9 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -12,7 +12,7 @@ public sealed class GravityPullTests
 {
     private const string GravityHook = "card_gravity_hook";
 
-    private static readonly CardDefinition Hook = ShippedCatalog.Instance.GetCard(new(GravityHook));
+    private static readonly CardDefinition Hook = ShippedContent.Catalog.GetCard(new(GravityHook));
 
     [Fact]
     public void OfTheRearmostEnemiesTheLongestRangedIsPulledBeforeAnEquallyHurtOne()
@@ -30,7 +30,7 @@ public sealed class GravityPullTests
             .WithHealth(marksman, 40)
             .WithShield(marksman, 0));
 
-        TargetChoice pull = new GravityPull(new UnitBaseStats(ShippedCatalog.Instance))
+        TargetChoice pull = new GravityPull(new UnitBaseStats(ShippedContent.Catalog))
             .Choose(new OrderPlay(battle.InHand(GravityHook), Hook, view));
 
         Assert.Equal(TargetChoice.At(marksman.Position), pull);

@@ -2,12 +2,13 @@ using AstralBreach.Client.Scenes.UI.Parts;
 using AstralBreach.Client.Tests.Scenes.UI.Armory;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Parts;
 
 public sealed class GearCardHeadingMapperTests
 {
-    private readonly ArmorySamples _samples = new(TestContent.LoadCatalog());
+    private readonly ArmorySamples _samples = new(ShippedContent.Catalog);
 
     [Fact]
     public void AModuleIsHeadedByItsRarityItsBadgeItsNameAndItsStats()

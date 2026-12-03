@@ -5,6 +5,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -75,7 +76,7 @@ public sealed class SynergyChainTests
             new("card_mana_relay")
         };
 
-        var factory = new BattleFactory(TestHelpers.LoadRealCatalog());
+        var factory = new BattleFactory(ShippedContent.Catalog);
         return new BattleDriver(factory.CreateBattle(
             TestHelpers.StandardSetup(TestHelpers.SkirmishEncounterId, TestHelpers.CommanderVaelisId, commanderHp: 80, deck, seed: 2026UL)
                 with { PulseDurationTicks = pulseDurationTicks }));
@@ -134,7 +135,7 @@ public sealed class SynergyChainTests
     [Fact]
     public void StasisBoltAppliesTenStasisAndFreezesEnemyImmediately()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_stasis_bolt"), 8).ToList();
 
         BattleSession session = TestHelpers.CreateBattle(
@@ -178,7 +179,7 @@ public sealed class SynergyChainTests
     [Fact]
     public void PhaseStepBlinksCommanderToAnyOpenHexOnBoard()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_phase_step"), 6).ToList();
 
         BattleSession session = TestHelpers.CreateBattle(
@@ -230,7 +231,7 @@ public sealed class SynergyChainTests
         };
 
         BattleSession session = TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.BossEncounterId).WithDeck(deck)
                 with { Seed = 101UL, RelicIds = [new("vanguard_core"), new("astral_capacitor"), new("void_reaper")] });
 
@@ -257,7 +258,7 @@ public sealed class SynergyChainTests
         };
 
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 404UL }));
 
         BattleSnapshot snap = battle.Snapshot();

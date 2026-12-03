@@ -2,6 +2,7 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Client.Scenes.UI.Battle;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 
@@ -9,7 +10,7 @@ namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 public sealed class BattleRunPresenterClashTests
 {
     private readonly List<string> _reported = [];
-    private readonly RunSession _run = TestRuns.InBattle(TestContent.LoadCatalog());
+    private readonly RunSession _run = TestRuns.InBattle(ShippedContent.Catalog);
 
     private BattleSession Battle => _run.ActiveBattle ?? throw new InvalidOperationException("The run has no battle.");
 

@@ -2,6 +2,7 @@ using System.Collections.Frozen;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Effects;
 
@@ -12,7 +13,7 @@ public sealed class WeaponVfxProfilesTests
     {
         HashSet<UnitDefId> profiled = [.. WeaponVfxProfiles.Units];
 
-        string[] missing = [.. TestContent.LoadCatalog().Units.Keys.Where(id => !profiled.Contains(id)).Select(id => id.Value).Order()];
+        string[] missing = [.. ShippedContent.Catalog.Units.Keys.Where(id => !profiled.Contains(id)).Select(id => id.Value).Order()];
 
         Assert.True(missing.Length == 0, $"Add a weapon effect profile to {nameof(WeaponVfxProfiles)} for: {string.Join(", ", missing)}");
     }
@@ -20,7 +21,7 @@ public sealed class WeaponVfxProfilesTests
     [Fact]
     public void EveryProfiledUnitIsInContent()
     {
-        IReadOnlyCollection<UnitDefId> content = [.. TestContent.LoadCatalog().Units.Keys];
+        IReadOnlyCollection<UnitDefId> content = [.. ShippedContent.Catalog.Units.Keys];
 
         string[] stale = [.. WeaponVfxProfiles.Units.Where(id => !content.Contains(id)).Select(id => id.Value).Order()];
 
@@ -64,7 +65,7 @@ public sealed class WeaponVfxProfilesTests
     [Fact]
     public void EveryContentUnitFightsOnOneSide()
     {
-        JsonContentCatalog content = TestContent.LoadCatalog();
+        JsonContentCatalog content = ShippedContent.Catalog;
         var sides = new ContentSides(content);
 
         string[] sideless = [.. content.Units.Keys.Where(unit => !sides.EnemyUnits.Contains(unit) && !sides.PlayerUnits.Contains(unit)).Select(unit => unit.Value).Order()];
@@ -77,7 +78,7 @@ public sealed class WeaponVfxProfilesTests
     [Fact]
     public void UnitsEncountersFieldFireAnEnemyWeaponOrTheirFactionsLook()
     {
-        string[] wrong = [.. new ContentSides(TestContent.LoadCatalog()).EnemyUnits.Where(unit => !FiresAsAnEnemy(unit)).Select(unit => unit.Value).Order()];
+        string[] wrong = [.. new ContentSides(ShippedContent.Catalog).EnemyUnits.Where(unit => !FiresAsAnEnemy(unit)).Select(unit => unit.Value).Order()];
 
         Assert.True(wrong.Length == 0, $"Encounter units with a player weapon: {string.Join(", ", wrong)}");
     }
@@ -85,7 +86,7 @@ public sealed class WeaponVfxProfilesTests
     [Fact]
     public void UnitsThePlayerFieldsNeverFireAnEnemyWeapon()
     {
-        string[] wrong = [.. new ContentSides(TestContent.LoadCatalog()).PlayerUnits.Where(unit => EnemyWeapons.Contains(Of(unit))).Select(unit => unit.Value).Order()];
+        string[] wrong = [.. new ContentSides(ShippedContent.Catalog).PlayerUnits.Where(unit => EnemyWeapons.Contains(Of(unit))).Select(unit => unit.Value).Order()];
 
         Assert.True(wrong.Length == 0, $"Player units with an enemy weapon: {string.Join(", ", wrong)}");
     }

@@ -1,11 +1,12 @@
 using AstralBreach.Client.Scenes.UI.Forge;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Forge;
 
 public sealed class ForgeConfirmMapperTests
 {
-    private readonly ForgeDecks _decks = new(TestContent.LoadCatalog());
+    private readonly ForgeDecks _decks = new(ShippedContent.Catalog);
     private readonly ForgeSelection _selection = new();
 
     [Fact]

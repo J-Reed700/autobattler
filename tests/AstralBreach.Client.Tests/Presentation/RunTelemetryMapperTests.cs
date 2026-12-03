@@ -3,12 +3,13 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Tests.Scenes.UI.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Presentation;
 
 public sealed class RunTelemetryMapperTests
 {
-    private readonly RunSnapshot _run = TestRuns.Start(TestContent.LoadCatalog()).GetSnapshot();
+    private readonly RunSnapshot _run = TestRuns.Start(ShippedContent.Catalog).GetSnapshot();
 
     [Fact]
     public void ARunAtNoDepthShowsNone() => Assert.Null(RunTelemetryMapper.Depth(0));
@@ -42,7 +43,7 @@ public sealed class RunTelemetryMapperTests
     [Fact]
     public void GearInTheStashIsCountedOnTheDeckButtonAndItsTip()
     {
-        ItemDefId[] gear = [.. TestContent.LoadCatalog().Items.Keys.Take(2)];
+        ItemDefId[] gear = [.. ShippedContent.Catalog.Items.Keys.Take(2)];
         RunInventorySnapshot inventory = _run.Inventory with { ItemStash = gear };
 
         DeckButtonReading deck = RunTelemetryMapper.Deck(inventory);
@@ -55,7 +56,7 @@ public sealed class RunTelemetryMapperTests
     [Fact]
     public void ARelicChipNamesTheRelicWithItsRarityOnHover()
     {
-        RelicDefinition relic = TestContent.LoadCatalog().Relics.Values.First();
+        RelicDefinition relic = ShippedContent.Catalog.Relics.Values.First();
 
         RelicChipReading chip = RunTelemetryMapper.Relic(relic);
 
