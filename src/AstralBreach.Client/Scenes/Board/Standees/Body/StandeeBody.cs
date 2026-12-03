@@ -18,6 +18,7 @@ internal sealed class StandeeBody
     private readonly OmniLight3D _light;
     private StandeeSize? _size;
     private UnitDefId _portraitUnit;
+    private int _portraitTier;
     private Texture2D? _portrait;
 
     /// <summary>Builds the body onto <paramref name="standee"/>: the pedestal, then the card, then the light.</summary>
@@ -37,7 +38,7 @@ internal sealed class StandeeBody
         _light.Visible = look.Aura.Visible;
         _light.LightColor = look.Aura.Color;
         _light.LightEnergy = look.Aura.Energy;
-        _card.Paint(look.Card, PortraitOf(unit));
+        _card.Paint(look.Card, PortraitOf(unit, look.Tier));
     }
 
     /// <summary>Poses the card and turns the apex halo to <paramref name="beat"/>, <paramref name="haloScale"/> times as wide as built.</summary>
@@ -81,12 +82,13 @@ internal sealed class StandeeBody
         _card.Resize(size.CardSize);
     }
 
-    private Texture2D? PortraitOf(UnitDefId unit)
+    private Texture2D? PortraitOf(UnitDefId unit, int tier)
     {
-        if (_portrait is null || _portraitUnit != unit)
+        if (_portrait is null || _portraitUnit != unit || _portraitTier != tier)
         {
             _portraitUnit = unit;
-            _portrait = ArtRegistry.GetUnitPortrait(unit);
+            _portraitTier = tier;
+            _portrait = ArtRegistry.GetUnitPortrait(unit, tier);
         }
 
         return _portrait;

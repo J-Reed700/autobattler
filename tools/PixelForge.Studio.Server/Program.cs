@@ -36,7 +36,12 @@ public static class Program
             return await RunExportSpritesAsync(args).ConfigureAwait(false);
         }
 
-        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173] | export-sprites [--unit <id>] [--only-overridden] [--out <dir>]");
+        if (string.Equals(args[0], "export-godot", StringComparison.OrdinalIgnoreCase))
+        {
+            return await RunExportGodotAsync(args).ConfigureAwait(false);
+        }
+
+        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173] | export-sprites [--unit <id>] [--only-overridden] [--out <dir>] | export-godot [--unit <id>] [--only-overridden] [--out <dir>]");
         return 2;
     }
 
@@ -91,6 +96,7 @@ public static class Program
         builder.Services.AddSingleton<SdfAssetRenderService>();
         builder.Services.AddSingleton<StudioRenderService>();
         builder.Services.AddSingleton<SpriteExportService>();
+        builder.Services.AddSingleton<GodotAssetExportService>();
         builder.Services.AddSingleton<ReviewQueueService>();
         builder.Services.AddSingleton<FeedbackExporter>();
         builder.Services.AddHostedService<HarnessFileWatcher>();
@@ -140,6 +146,28 @@ public static class Program
         };
         SpriteExportResponse res = await exporter.ExportAsync(req).ConfigureAwait(false);
         Console.WriteLine($"Exported {res.ExportedUnits} unit(s) ({res.Files.Count} PNGs) -> {res.ManifestPath}");
+        return 0;
+    }
+
+    private static async Task<int> RunExportGodotAsync(string[] args)
+    {
+        StudioPaths paths = new(StudioPaths.FindRepoRoot());
+        OverrideStore overrideStore = new(paths);
+        DiagnosticEncoder encoder = new();
+        using HarnessAssemblyHost harness = new(paths);
+        harness.TryPreload();
+        SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
+        AssetCatalogService catalog = new(paths, sdfCatalog);
+        GodotAssetExportService exporter = new(paths, catalog, overrideStore, harness, encoder);
+
+        GodotExportRequest req = new()
+        {
+            UnitId = ParseFlagValue(args, "--unit"),
+            OnlyOverridden = args.Any(a => string.Equals(a, "--only-overridden", StringComparison.OrdinalIgnoreCase)),
+            OutDir = ParseFlagValue(args, "--out"),
+        };
+        GodotExportResponse res = await exporter.ExportAsync(req).ConfigureAwait(false);
+        Console.WriteLine($"Exported {res.ExportedUnits} Godot unit(s) ({res.Files.Count} PNGs) -> {res.ManifestPath}");
         return 0;
     }
 
