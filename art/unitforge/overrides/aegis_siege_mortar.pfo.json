@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "assetKind": "unitforge",
+  "unitId": "aegis_siege_mortar",
+  "spec": "u:aegis_siege_mortar:Sword_Idle:0.3",
+  "updatedAt": "2026-12-03T04:00:40.7195640Z",
+  "proceduralTweaks": {
+    "extraYawDeg": 0,
+    "posePhase": 0.3,
+    "lightMood": "Portrait",
+    "paletteOverrides": {}
+  },
+  "tiers": {
+    "standard": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "elite": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "champion": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "anchor": {
+        "mode": "face_or_silhouette_bottom",
+        "pixelWorldSize": 0.02005592,
+        "faceCenterPx": [
+          74,
+          47
+        ],
+        "silhouetteBboxPx": [
+          23,
+          9,
+          103,
+          136
+        ],
+        "cameraTarget": [
+          -0.22611386,
+          1.2740484,
+          -0.3478656
+        ]
+      },
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": [
+            {
+              "x": 74,
+              "y": 47,
+              "rgba": "#02020cff"
+            },
+            {
+              "x": 71,
+              "y": 47,
+              "rgba": "#02020cff"
+            },
+            {
+              "x": 78,
+              "y": 47,
+              "rgba": "#02020cff"
+            },
+            {
+              "x": 72,
+              "y": 47,
+              "rgba": "#8de0e8ff"
+            },
+            {
+              "x": 77,
+              "y": 47,
+              "rgba": "#8de0e8ff"
+            },
+            {
+              "x": 76,
+              "y": 47,
+              "rgba": "#63c2d2ff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
