@@ -7,7 +7,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 /// How a standee shows a snapshot of its unit: its size, its pedestal's glow, whether the apex halo rings it, the light
 /// it casts and its card's paint.
 /// </summary>
-internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool Apex, AuraGlow Aura, CardPaint Card)
+internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool Apex, AuraGlow Aura, CardPaint Card, int Tier)
 {
     /// <summary>
     /// The look of <paramref name="unit"/>, which wears a frame cosmetic of <paramref name="frame"/>'s color when it has
@@ -24,6 +24,7 @@ internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool
             PedestalGlow.Of(rim, rank, frame.HasValue),
             rank.Apex,
             AuraGlow.Of(rank, rim),
-            CardPaint.Of(unit, rim, rank.Hero || framedCommander));
+            CardPaint.Of(unit, rim, rank.Hero || framedCommander),
+            rank.Tier);
     }
 }

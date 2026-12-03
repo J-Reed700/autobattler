@@ -17,6 +17,7 @@ public sealed class StudioPaths
         OverridesDir = Path.Combine(UnitForgeDir, "overrides");
         DataArtOverridesDir = Path.Combine(RepoRoot, "data", "art_overrides");
         DefaultExportsDir = Path.Combine(UnitForgeDir, "exports");
+        DefaultGodotUnitsDir = Path.Combine(RepoRoot, "src", "AstralBreach.Client", "Assets", "Units");
         ReviewsInboxDir = Path.Combine(UnitForgeDir, "reviews", "inbox");
         ReviewsOutboxDir = Path.Combine(UnitForgeDir, "reviews", "outbox");
         WebDistDir = Path.Combine(RepoRoot, "tools", "PixelForge.Studio.Web", "dist");
@@ -51,6 +52,9 @@ public sealed class StudioPaths
 
     /// <summary>Absolute path to <c>art/unitforge/exports</c>.</summary>
     public string DefaultExportsDir { get; }
+
+    /// <summary>Absolute path to <c>src/AstralBreach.Client/Assets/Units</c>.</summary>
+    public string DefaultGodotUnitsDir { get; }
 
     /// <summary>Absolute path to <c>art/unitforge/reviews/inbox</c>.</summary>
     public string ReviewsInboxDir { get; }

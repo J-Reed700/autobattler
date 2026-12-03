@@ -303,17 +303,10 @@ public sealed class HarnessPipelineExecutor
         for (int i = 0; i < src.Length; i += 4)
         {
             byte sa = src[i + 3];
-            if (sa == 0)
-            {
-                continue;
-            }
-
+            if (sa == 0) continue;
             if (sa == 255)
             {
-                dst[i] = src[i];
-                dst[i + 1] = src[i + 1];
-                dst[i + 2] = src[i + 2];
-                dst[i + 3] = 255;
+                dst[i] = src[i]; dst[i + 1] = src[i + 1]; dst[i + 2] = src[i + 2]; dst[i + 3] = 255;
                 continue;
             }
 
@@ -397,12 +390,5 @@ public sealed class HarnessPipelineExecutor
         _ => 0,
     };
 
-    private sealed record RenderPassState(
-        HarnessPipelineContext Context,
-        object Look,
-        object Palette,
-        object Light,
-        object Buffer,
-        object Cam,
-        object Marks);
+    private sealed record RenderPassState(HarnessPipelineContext Context, object Look, object Palette, object Light, object Buffer, object Cam, object Marks);
 }
