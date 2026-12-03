@@ -123,17 +123,19 @@ Each batch is one sandbox. The ones marked "Claude" are already being built; tak
 | aegis-n1 | aegis_arc_dragoon, railgunner, aegis_siege_mortar | done: owner's notes applied; good for now |
 | forge-n1 | forge_sunblade_duelist, slag_juggernaut, commander_solarius | done: owner's notes applied; good for now |
 | chrono-n1 | chrono_paradox_blade, chrono_lancer, chrono_sniper | done: owner's notes applied; good for now |
-| kinetic-n1 | kinetic_ram_trooper, kinetic_grav_lancer, kinetic_recoil_gunner, enemy_kinetic_breacher, kinetic_impact_warden | open |
-| eclipse-n1 | eclipse_dawn_templar, eclipse_moon_sentinel, eclipse_sun_acolyte, eclipse_ember_chantress | open |
-| void-n1 | breach_trooper, plasma_marksman, void_assassin, void_inquisitor, neutral_flux_mechanic | open |
-| forge-n2 | neutral_scrap_brawler, forge_hyperion_dreadnought, forge_solar_titan | open |
-| aegis-n2 | flux_siphon, arc_conductor, seraphina_solar_vanguard | open |
-| chrono-n2 | commander_vexia, chrono_chronarch_weaver, chrono_sovereign_valkyrie | open |
-| kinetic-n2 | kinetic_vector_interceptor, kinetic_gravity_anchor, commander_varek, kinetic_apex_valkyrie | open |
-| eclipse-n2 | commander_selene, eclipse_aphelion_archon, eclipse_astral_oracle | open |
-| void-n2 | neutral_void_ronin, vex9_rift_phantom, horizon_wraith | open |
-| ossuary-n1 | commander_ossuary, plague_harvester, void_leech, morthos_ossuary_sovereign | open |
+| kinetic-n1 | kinetic_ram_trooper, kinetic_grav_lancer, kinetic_recoil_gunner, enemy_kinetic_breacher, kinetic_impact_warden | done: owner notes applied & merged |
+| eclipse-n1 | eclipse_dawn_templar, eclipse_moon_sentinel, eclipse_sun_acolyte, eclipse_ember_chantress | done: owner notes applied & merged |
+| void-n1 | breach_trooper, plasma_marksman, void_assassin, void_inquisitor, neutral_flux_mechanic | done: owner notes applied & merged |
+| forge-n2 | neutral_scrap_brawler, forge_hyperion_dreadnought, forge_solar_titan | done: owner notes applied & merged |
+| aegis-n2 | flux_siphon, arc_conductor, seraphina_solar_vanguard | done: owner notes applied & merged |
+| chrono-n2 | commander_vexia, chrono_chronarch_weaver, chrono_sovereign_valkyrie | done: owner notes applied & merged |
+| kinetic-n2 | kinetic_vector_interceptor, kinetic_gravity_anchor, commander_varek, kinetic_apex_valkyrie | done: owner notes applied & merged |
+| eclipse-n2 | commander_selene, eclipse_aphelion_archon, eclipse_astral_oracle | done: approved & merged |
+| void-n2 | neutral_void_ronin, vex9_rift_phantom, horizon_wraith | done: approved & merged |
+| ossuary-n1 | commander_ossuary, plague_harvester, void_leech, morthos_ossuary_sovereign | done: owner notes applied & merged |
+| mech-n1 | aegis_paladin_mech, neutral_scrap_golem, forge_colossus_construct, kinetic_mach9_juggernaut | Wave 2 (mechs/constructs) |
+| archon-n1 | chronos4_temporal_archon, forge_star_cannon, eclipse_penumbra_stalker | Wave 2 (archon/walker/beast) |
+| reef-creatures-n1 | ossuary_blight_ravager, chitin_reaver, ossuary_acid_stalker, blight_spitter | Wave 2 (Ossuary creatures) |
+| swarms-n1 | forge_ember_drone, eclipse_star_moth, kinetic_thruster_drone, enemy_scrap_turret | Wave 2 (drones/moth/turret) |
 
-Non-humanoids come later: beasts, insects, mechs, golems, structures and bosses (`ossuary_*` creatures, `*_drone`,
-`*_turret`, `*_obelisk`, `*_spire`, the bosses). They need the rigs in GUIDE "Rigs and body plans" and are not batched
-yet.
+Remaining batches after Wave 2 group A (28 units): `reef-creatures-n2` (3), structures/banners (19), and Act bosses (6). They use `BeastRig`, `InsectRig`, `SpiderRig`, `FloatRig`, or `StructureRig` in GUIDE "Rigs and body plans".

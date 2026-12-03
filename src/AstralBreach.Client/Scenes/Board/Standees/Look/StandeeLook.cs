@@ -1,13 +1,14 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 
 /// <summary>
 /// How a standee shows a snapshot of its unit: its size, its pedestal's glow, whether the apex halo rings it, the light
-/// it casts and its card's paint.
+/// it casts, its card's paint and the promotion stage whose portrait the card shows.
 /// </summary>
-internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool Apex, AuraGlow Aura, CardPaint Card)
+internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool Apex, AuraGlow Aura, CardPaint Card, PromotionStage Stage)
 {
     /// <summary>
     /// The look of <paramref name="unit"/>, which wears a frame cosmetic of <paramref name="frame"/>'s color when it has
@@ -23,6 +24,7 @@ internal sealed record StandeeLook(StandeeSize Size, PedestalGlow Pedestal, bool
             PedestalGlow.Of(rim, rank, frame.HasValue),
             rank.Apex,
             AuraGlow.Of(rank, rim),
-            CardPaint.Of(unit, rim, rank.Hero || frame.HasValue));
+            CardPaint.Of(unit, rim, rank.Hero || frame.HasValue),
+            rank.Stage);
     }
 }

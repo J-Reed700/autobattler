@@ -56,6 +56,9 @@ public sealed record LongKnife : IPart
     /// </summary>
     public float Cup { get; init; }
 
+    /// <summary>An inlaid strip along the middle of the blade, when set.</summary>
+    public MaterialSlot? Fuller { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 knife = Hold(u);
@@ -67,6 +70,9 @@ public sealed record LongKnife : IPart
         float w = Blade.Y / 2f;
         u.Rigid(Hand, Slab(Steel, Thickness, Thickness * 0.3f, [.. Outline.Select(p => V(p.X * w,
             Root + (p.Y * Blade.X)))]), knife);
+        if (Fuller is { } fuller) u.Rigid(Hand, Slab(fuller, Thickness + 0.006f, 0.002f, V(-w * 0.42f, Root + 0.02f),
+            V(w * 0.42f, Root + 0.02f), V(w * 0.24f, Root + (Blade.X * 0.78f)), V(0f, Root + (Blade.X * 0.88f)),
+            V(-w * 0.24f, Root + (Blade.X * 0.78f))), knife);
     }
 
     /// <summary>

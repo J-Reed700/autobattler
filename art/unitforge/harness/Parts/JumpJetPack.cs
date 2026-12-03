@@ -42,9 +42,19 @@ public sealed record JumpJetPack : IPart
     /// <summary>A burst of flame of this length under each mouth, when set.</summary>
     public float Flare { get; init; }
 
+    /// <summary>Squares the pack in the viewer's picture plane so twin pods project symmetrically on screen.</summary>
+    public bool SquareToViewer { get; init; }
+
+    /// <summary>
+    /// Replaces the top thruster intake caps with a non-emissive or muted slot when set (default uses Core).
+    /// </summary>
+    public MaterialSlot? Cap { get; init; }
+
     public void Attach(UnitBuild u)
     {
-        Matrix4x4 frame = LimbFrame.Square(u, Bone, Mount, Vector3.UnitZ, Vector3.UnitY);
+        Matrix4x4 frame = SquareToViewer
+            ? ViewerFrame.On(u, Bone, Mount with { Z = 0f }, -Mount.Z)
+            : LimbFrame.Square(u, Bone, Mount, Vector3.UnitZ, Vector3.UnitY);
         u.Rigid(Bone, Box(Casing, Size.X, Size.Y, Size.Z, 0.014f), frame);
         u.Rigid(Bone, Box(Nozzle, Size.X * 0.7f, 0.04f, Size.Z * 1.2f, 0.006f), At(0, Size.Y * 0.5f, 0) * frame);
         foreach (float side in new[] { -1f, 1f })
@@ -53,7 +63,7 @@ public sealed record JumpJetPack : IPart
             u.Rigid(Bone, Tube(Nozzle, [new(0, Rise, 0), new(0, 0.04f, 0), new(0, -Length * 0.5f, 0), new(0, -Length,
                 0)], [0.05f, 0.04f, 0.036f, 0.062f], 10), jet);
             u.Rigid(Bone, Cyl(Core, 0.044f, 0.012f, 10), At(0, -Length - 0.004f, 0) * jet);
-            if (Rise > 0f) u.Rigid(Bone, Cyl(Core, 0.04f, 0.014f, 10), At(0, Rise + 0.004f, 0) * jet);
+            if (Rise > 0f) u.Rigid(Bone, Cyl(Cap ?? Core, 0.04f, 0.014f, 10), At(0, Rise + 0.004f, 0) * jet);
             if (Housing is { } plate) u.Rigid(Bone, Cyl(plate, 0.056f, 0.09f, 8), At(0, -0.05f, 0) * jet);
             if (Flare > 0f) u.Rigid(Bone, Spike(Core, 0.04f, Flare, 8), Rot(0, 0, 180) * At(0, -Length - 0.01f,
                 0) * jet);

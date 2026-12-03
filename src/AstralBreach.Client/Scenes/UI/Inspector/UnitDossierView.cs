@@ -31,7 +31,7 @@ internal static class UnitDossierView
         HBoxContainer titleRow = DossierTitle.Row(10);
         content.AddChild(titleRow);
 
-        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait));
+        DossierPortrait.AddToTitleRow(titleRow, art.GetUnitPortrait(header.Portrait, header.Stage));
 
         VBoxContainer headerCol = DossierTitle.Column(2);
         titleRow.AddChild(headerCol);

@@ -7,11 +7,11 @@ using static Kit;
 /// </summary>
 public sealed record PotHelm : IPart
 {
-    /// <summary>The brim's centre in the head's bind space.</summary>
-    private static readonly Vector3 Brim = new(0, 1.72f, -0.01f);
+    /// <summary>The brim's centre in the head's bind space, sitting cleanly above the brows.</summary>
+    public static readonly Vector3 Brim = new(0, 1.734f, -0.01f);
 
     /// <summary>The helm is deeper front to back than it is wide.</summary>
-    private static readonly Vector2 Plan = new(1f, 1.1f);
+    public static readonly Vector2 Plan = new(1f, 1.1f);
 
     public Seat Seat { get; init; } = Seat.On("head");
 

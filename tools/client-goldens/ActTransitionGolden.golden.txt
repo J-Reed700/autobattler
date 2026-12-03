@@ -78,18 +78,18 @@ resource Theme#ee30a99b394e5fa1
   VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
   VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
   VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
-resource Image#0446e15e177f47a1
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #2e4efc07a7ebc6a6}
-resource ImageTexture#9746b85836725d3b
-  image = Image#0446e15e177f47a1
-resource Image#abea56818f037c82
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #c7a3ac88066b3efa}
-resource ImageTexture#9fb507daacbff077
-  image = Image#abea56818f037c82
-resource Image#c690fa700dccd00f
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #8f8b6cd80b1bd77a}
-resource ImageTexture#f0586e4239330cdc
-  image = Image#c690fa700dccd00f
+resource Image#0d9df8d983620d79
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #7c4e2e8985e52e20}
+resource ImageTexture#3e960a8b7c20b80e
+  image = Image#0d9df8d983620d79
+resource Image#c301074e8f98168d
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #efa01a83b5f8f958}
+resource ImageTexture#b2664541af2109fa
+  image = Image#c301074e8f98168d
+resource Image#716833b2df39a79d
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #db62c7ee6f26c0dd}
+resource ImageTexture#0072b74933e26624
+  image = Image#716833b2df39a79d
 resource FontFile#bf31b866a38f2505
   data = bytes[140216] #d3c38e55c78f5b0f
 resource FontVariation#3fc16f2210197ecc
@@ -179,7 +179,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -193,7 +193,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -207,7 +207,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
@@ -406,7 +406,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9999
   offset_right = 35.0001
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -420,7 +420,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9997
   offset_right = 28.0003
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -434,7 +434,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9993
   offset_right = 14.0007
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 3 at frame 4: entered the transition: three boss relics, the boss's trophy and the act's readiness
@@ -468,15 +468,15 @@ resource ShaderMaterial#f6bb965176c29f61
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#de160148d45b6ffe
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #623a6474885f16f5}
-resource Image#d10049fe8ceef90b
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #34f4aad9c94fa8fb}
-resource ImageTexture#15eb315bcbf55a91
-  image = Image#d10049fe8ceef90b
-resource ImageTexture#91ca995710d7a5d8
-  image = Image#de160148d45b6ffe
-  metadata/pixelforge_strip = ImageTexture#15eb315bcbf55a91
+resource Image#a02c433d1c4d9194
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #cbb68fcd85b87a09}
+resource Image#52b7dc9f85db187f
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #f411d17eea2bc13d}
+resource ImageTexture#df24697c7bc85696
+  image = Image#52b7dc9f85db187f
+resource ImageTexture#1b9799139f8e18db
+  image = Image#a02c433d1c4d9194
+  metadata/pixelforge_strip = ImageTexture#df24697c7bc85696
 resource FontVariation#b414380c9d46ce0c
   base_font = FontFile#7d16b7034a926d63
   spacing_glyph = 1
@@ -552,24 +552,24 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#72a604b96a4f12e6
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #715146be231e8e68}
-resource Image#e49526aeda05bd24
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #674f43c2cfc704d3}
-resource ImageTexture#a2a92e8fbbcc23da
-  image = Image#e49526aeda05bd24
-resource ImageTexture#a4384a2e0337854f
-  image = Image#72a604b96a4f12e6
-  metadata/pixelforge_strip = ImageTexture#a2a92e8fbbcc23da
-resource Image#6ae50f35a0a7c48c
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #9848ee1b5743acba}
-resource Image#895719b167f40ebb
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #8803076af70be48a}
-resource ImageTexture#6996f4413a5d9692
-  image = Image#895719b167f40ebb
-resource ImageTexture#572c376413f5112a
-  image = Image#6ae50f35a0a7c48c
-  metadata/pixelforge_strip = ImageTexture#6996f4413a5d9692
+resource Image#20554feb02ae590e
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #b33078c7750ff6c6}
+resource Image#8b82124afad9bae0
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #9ed5bf7a7909a5e8}
+resource ImageTexture#c22ce20c8a893923
+  image = Image#8b82124afad9bae0
+resource ImageTexture#d50953d144a954e7
+  image = Image#20554feb02ae590e
+  metadata/pixelforge_strip = ImageTexture#c22ce20c8a893923
+resource Image#cde750a6ad06bbae
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #f01984778983af27}
+resource Image#697c2187049ccd77
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #c99bb06d4a7d7932}
+resource ImageTexture#767410e315e27217
+  image = Image#697c2187049ccd77
+resource ImageTexture#c960037b5749fc28
+  image = Image#cde750a6ad06bbae
+  metadata/pixelforge_strip = ImageTexture#767410e315e27217
 resource StyleBoxFlat#2c808935c1ff3614
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
@@ -620,7 +620,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9997
   offset_right = 35.0003
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -634,7 +634,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9992
   offset_right = 28.0008
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -648,7 +648,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9984
   offset_right = 14.0016
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~ ScrollContainer visible
@@ -848,7 +848,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#91ca995710d7a5d8
+  texture = ImageTexture#1b9799139f8e18db
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -976,7 +976,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#a4384a2e0337854f
+  texture = ImageTexture#d50953d144a954e7
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1104,7 +1104,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#572c376413f5112a
+  texture = ImageTexture#c960037b5749fc28
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1482,7 +1482,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "ADVANCE TO NEXT ACT"
--- checkpoint 4 at frame 5: #c75173b90856e00e over 94 blocks
+-- checkpoint 4 at frame 5: #b5af7c1458d1b82b over 94 blocks
 == checkpoint 5 at frame 6: a click on the backdrop beside the dossiers
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -1495,7 +1495,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9991
   offset_right = 35.0009
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1509,7 +1509,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9979
   offset_right = 28.0021
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1523,11 +1523,11 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9955
   offset_right = 14.0045
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 6 at frame 7: #fad8730672bb1036 over 94 blocks
+-- checkpoint 6 at frame 7: #e69557cd44bb07f1 over 94 blocks
 event unhandled input: "Escape"
 == checkpoint 7 at frame 8: Escape, which the transition leaves alone
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1541,7 +1541,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9983
   offset_right = 35.0017
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1555,7 +1555,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9959
   offset_right = 28.0041
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1569,7 +1569,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9911
   offset_right = 14.0089
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 8 at frame 9: the pointer over the first dossier's name: the dossier lit
@@ -1599,7 +1599,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9978
   offset_right = 35.0022
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1613,7 +1613,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9946
   offset_right = 28.0054
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1627,7 +1627,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9884
   offset_right = 14.0116
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~ PanelContainer visible
@@ -1651,7 +1651,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9972
   offset_right = 35.0028
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1665,7 +1665,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9932
   offset_right = 28.0068
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1679,7 +1679,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9853
   offset_right = 14.0147
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~ PanelContainer visible
@@ -1712,7 +1712,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9965
   offset_right = 35.0035
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1726,7 +1726,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9916
   offset_right = 28.0084
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1740,7 +1740,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9818
   offset_right = 14.0182
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~ PanelContainer visible
@@ -1764,7 +1764,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9958
   offset_right = 35.0042
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1778,7 +1778,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9898
   offset_right = 28.0102
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1792,10 +1792,10 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9780
   offset_right = 14.0220
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 12 at frame 13: #eacd58a4de0e3fe1 over 94 blocks
+-- checkpoint 12 at frame 13: #15b4d3f5c7105d28 over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 13 at frame 14: EQUIP ON HERO: the trophy worn
@@ -1881,7 +1881,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9941
   offset_right = 35.0059
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1895,7 +1895,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9858
   offset_right = 28.0142
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1909,7 +1909,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9693
   offset_right = 14.0307
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
@@ -1940,7 +1940,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 14 at frame 15: #0f05782f75461ff9 over 94 blocks
+-- checkpoint 14 at frame 15: #4d6710f004a436f0 over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 15 at frame 16: EQUIPPED: the trophy taken off
@@ -1955,7 +1955,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9921
   offset_right = 35.0079
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -1969,7 +1969,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9811
   offset_right = 28.0189
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -1983,7 +1983,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9591
   offset_right = 14.0409
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
@@ -2014,7 +2014,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
--- checkpoint 16 at frame 17: #c23140089cc12f4d over 94 blocks
+-- checkpoint 16 at frame 17: #fcad1d69f63ca622 over 94 blocks
 event RelicSelected(void_capacitor_core)
 event unhandled input: Left release at (719.5000, 481.0000)
 == checkpoint 17 at frame 18: CLAIM RELIC on the second dossier: claimed, the others closed
@@ -2132,7 +2132,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9899
   offset_right = 35.0101
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2146,7 +2146,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9758
   offset_right = 28.0242
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2160,7 +2160,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9475
   offset_right = 14.0525
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -2348,7 +2348,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9887
   offset_right = 35.0113
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2362,7 +2362,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9728
   offset_right = 28.0272
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2376,10 +2376,10 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9411
   offset_right = 14.0589
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #2eb8751066d3d7ae over 95 blocks
+-- checkpoint 19 at frame 20: #aa88693c786bc48f over 95 blocks
 == checkpoint 20 at frame 21: a closed dossier's disabled UNAVAILABLE button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2392,7 +2392,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9860
   offset_right = 35.0140
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2406,7 +2406,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9664
   offset_right = 28.0336
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2420,10 +2420,10 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9273
   offset_right = 14.0727
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 21 at frame 22: #caebe38654780bb8 over 95 blocks
+-- checkpoint 21 at frame 22: #5a8f79c820b31abe over 95 blocks
 == checkpoint 22 at frame 23: the claimed dossier's disabled RELIC CLAIMED button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -2436,7 +2436,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9831
   offset_right = 35.0169
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2450,7 +2450,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9594
   offset_right = 28.0406
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2464,10 +2464,10 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9120
   offset_right = 14.0880
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 23 at frame 24: #b9b0af1fe4464dac over 95 blocks
+-- checkpoint 23 at frame 24: #52a88da6bc615c7a over 95 blocks
 event ProceedToNextActRequested()
 == checkpoint 24 at frame 25: ADVANCE TO NEXT ACT: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2488,7 +2488,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9799
   offset_right = 35.0201
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2502,7 +2502,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9517
   offset_right = 28.0483
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2516,7 +2516,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8953
   offset_right = 14.1047
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 25 at frame 26: entered again, no relic claimed
@@ -2538,7 +2538,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9782
   offset_right = 35.0218
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2552,7 +2552,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9476
   offset_right = 28.0524
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2566,7 +2566,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8864
   offset_right = 14.1136
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -2729,7 +2729,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM RELIC"
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
--- checkpoint 26 at frame 27: #fb019415f6cfb5e5 over 94 blocks
+-- checkpoint 26 at frame 27: #727c8b9b4614a36b over 94 blocks
 event ProceedToNextActRequested()
 == checkpoint 27 at frame 28: ADVANCE TO NEXT ACT with no relic claimed: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2750,7 +2750,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9745
   offset_right = 35.0255
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2764,7 +2764,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9389
   offset_right = 28.0611
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2778,7 +2778,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8676
   offset_right = 14.1324
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 28 at frame 29: entered a third time
@@ -2800,7 +2800,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9726
   offset_right = 35.0274
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2814,7 +2814,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9343
   offset_right = 28.0657
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2828,7 +2828,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8576
   offset_right = 14.1424
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 event RelicSelected(sovereign_uplink)
@@ -2844,7 +2844,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9706
   offset_right = 35.0294
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -2858,7 +2858,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9295
   offset_right = 28.0705
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -2872,7 +2872,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8472
   offset_right = 14.1528
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -3068,7 +3068,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9686
   offset_right = 35.0314
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3082,7 +3082,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9245
   offset_right = 28.0755
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3096,7 +3096,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8365
   offset_right = 14.1635
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 31 at frame 32: entered a fourth time
@@ -3118,7 +3118,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9664
   offset_right = 35.0336
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3132,7 +3132,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9194
   offset_right = 28.0806
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3146,7 +3146,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8254
   offset_right = 14.1746
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -3321,7 +3321,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9642
   offset_right = 35.0358
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3335,7 +3335,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9142
   offset_right = 28.0858
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3349,7 +3349,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.8140
   offset_right = 14.1860
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]~/[0]~ PanelContainer visible
@@ -3381,18 +3381,18 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
 == checkpoint 33 at frame 34: made: the second act cleared at Breach Depth 2, the third ahead
-resource Image#90de034019f52276
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5aa185969f5ff44c}
-resource ImageTexture#e22e582f13e5da04
-  image = Image#90de034019f52276
-resource Image#b0d798dd2b200afc
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #4058b21ec8f902a6}
-resource ImageTexture#bcf2ec9af42eb266
-  image = Image#b0d798dd2b200afc
-resource Image#ba3f809ef075df8c
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #adf5da8c2f3d20fd}
-resource ImageTexture#9ea965d68422bbf1
-  image = Image#ba3f809ef075df8c
+resource Image#4a3ff64cf3fb3e75
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #b6591be78542b626}
+resource ImageTexture#bedb17b21b6fb522
+  image = Image#4a3ff64cf3fb3e75
+resource Image#aba76f3287515778
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #72283aaeb3c5c3dd}
+resource ImageTexture#4f5c691080cd2a34
+  image = Image#aba76f3287515778
+resource Image#8118f8e685c63fc7
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #b7bba8e454447de0}
+resource ImageTexture#351502bb5d9422a8
+  image = Image#8118f8e685c63fc7
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
@@ -3404,7 +3404,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#e22e582f13e5da04
+  texture = ImageTexture#bedb17b21b6fb522
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3418,7 +3418,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#bcf2ec9af42eb266
+  texture = ImageTexture#4f5c691080cd2a34
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3432,7 +3432,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#9ea965d68422bbf1
+  texture = ImageTexture#351502bb5d9422a8
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -3590,7 +3590,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3604,7 +3604,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3618,7 +3618,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -3812,7 +3812,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9999
   offset_right = 35.0001
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3826,7 +3826,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9997
   offset_right = 28.0003
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -3840,7 +3840,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9993
   offset_right = 14.0007
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[3]~ PanelContainer visible
@@ -3977,7 +3977,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9997
   offset_right = 35.0003
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -3991,7 +3991,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9992
   offset_right = 28.0008
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -4005,7 +4005,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9984
   offset_right = 14.0016
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContainer visible
@@ -4243,7 +4243,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ Tex
   offset_left = -44.9994
   offset_right = 35.0006
   mouse_filter = 2
-  texture = ImageTexture#9746b85836725d3b
+  texture = ImageTexture#3e960a8b7c20b80e
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
@@ -4257,7 +4257,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[1]~ Tex
   offset_left = -51.9987
   offset_right = 28.0013
   mouse_filter = 2
-  texture = ImageTexture#9fb507daacbff077
+  texture = ImageTexture#b2664541af2109fa
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
@@ -4271,7 +4271,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   offset_left = -65.9971
   offset_right = 14.0029
   mouse_filter = 2
-  texture = ImageTexture#f0586e4239330cdc
+  texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~ MarginContainer visible
@@ -4386,7 +4386,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#91ca995710d7a5d8
+  texture = ImageTexture#1b9799139f8e18db
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -4514,7 +4514,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#a4384a2e0337854f
+  texture = ImageTexture#d50953d144a954e7
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -4642,7 +4642,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#572c376413f5112a
+  texture = ImageTexture#c960037b5749fc28
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
