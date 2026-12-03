@@ -72,6 +72,12 @@ internal sealed class SyntheticContentCatalog : IContentCatalog
     public void RetainCommanders(Func<CommanderDefinition, bool> keep) => Retain(_commanders, keep);
 
     public UnitDefinition GetUnit(UnitDefId id) => _units[id];
+
+    // AbilityIndex is Infrastructure's internal; this double has no loader, so it searches its own units.
+    public AbilityDefinition GetAbility(AbilityDefId id) =>
+        _units.Values.Select(unit => unit.Kit.ActiveAbility).OfType<AbilityDefinition>().SingleOrDefault(ability => ability.Id == id)
+        ?? throw new KeyNotFoundException($"Unknown ability '{id}'.");
+
     public CardDefinition GetCard(CardDefId id) => _cards[id];
     public TriggerDefinition GetAugment(AugmentDefId id) => _augments[id];
     public RelicDefinition GetRelic(RelicDefId id) => _relics[id];

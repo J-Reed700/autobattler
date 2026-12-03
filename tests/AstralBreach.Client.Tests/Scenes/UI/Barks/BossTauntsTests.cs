@@ -20,7 +20,7 @@ public sealed class BossTauntsTests
 
     [Fact]
     public void EveryBossHasTauntsAndNoneIsBlank() => Assert.All(
-        BossTaunts.BossIds.Select(id => BossTaunts.For(new UnitDefId(id))).Append(BossTaunts.Fallback),
+        BossTaunts.BossIds.Select(id => BossTaunts.For(new UnitDefId(id))),
         taunts =>
         {
             Assert.NotEmpty(taunts);
@@ -28,8 +28,8 @@ public sealed class BossTauntsTests
         });
 
     [Fact]
-    public void ABossWithoutTauntsOfItsOwnUsesTheFallback() =>
-        Assert.Equal(BossTaunts.Fallback, BossTaunts.For(new UnitDefId("boss_unknown")));
+    public void ABossWithoutTauntsIsRefused() =>
+        Assert.Throws<KeyNotFoundException>(() => BossTaunts.For(new UnitDefId("boss_unknown")));
 
     [Fact]
     public void ABossesTauntsAreFoundWhateverTheCaseOfItsId() => Assert.Equal(

@@ -43,7 +43,7 @@ internal static class ArmoryCommanderPanel
         return panel;
     }
 
-    // The commander's portrait, or its initial where the art has no portrait.
+    // The commander's portrait.
     private static void AddPortrait(ArtLibrary art, HBoxContainer row, ArmoryCommanderModel commander)
     {
         var portraitFrame = new PanelContainer

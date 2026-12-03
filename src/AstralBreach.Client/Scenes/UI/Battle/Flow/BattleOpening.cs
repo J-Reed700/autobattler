@@ -1,6 +1,7 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Client.Scenes.UI.Battle.Callouts;
 using AstralBreach.Domain.Content;
 
@@ -13,8 +14,6 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Flow;
 /// </summary>
 internal sealed class BattleOpening
 {
-    private const float BossTauntDelaySeconds = 0.45f;
-
     private readonly BattleScreenState _state;
     private readonly CombatLogPanel _combatLog;
     private readonly HexBoard3DView _board;
@@ -74,10 +73,10 @@ internal sealed class BattleOpening
         }
 
         CommanderDefinition commander = _state.Binding.Run.GetSnapshot().Commander.Definition;
-        _barks.TryTriggerCommanderBark(commander.UnitDefId, commander.FactionTag, intro.Bark, force: true);
+        _barks.BarkNow(commander.UnitDefId, commander.FactionTag, intro.Bark);
         if (intro.Boss is { } boss)
         {
-            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BossTauntDelaySeconds);
+            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntAtOpeningSeconds);
         }
     }
 }

@@ -41,11 +41,7 @@ internal sealed class BattleEnding
         if (end.IsVictory)
         {
             CommanderDefinition commander = afterBattle.Commander.Definition;
-            _barks.TryTriggerCommanderBark(
-                commander.UnitDefId,
-                commander.FactionTag,
-                CommanderBarkOverlay.BarkTrigger.Victory,
-                force: true);
+            _barks.BarkNow(commander.UnitDefId, commander.FactionTag, CommanderBarkOverlay.BarkTrigger.Victory);
         }
 
         if (end.Sound is { } sound && _state.Sfx is { } sfx)

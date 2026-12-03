@@ -13,10 +13,11 @@ internal sealed class CombatLogBook
     private const int MaxEntries = 140;
     private const int MaxCommanderEvents = 12;
 
-    private readonly CombatLogRoster _roster = new();
     private readonly CombatLogFormatters _formatters = new();
     private readonly List<CombatLogEntry> _entries = [];
     private readonly List<string> _commanderEvents = [];
+
+    private CombatLogRoster? _roster;
 
     /// <summary>The blow that killed the commander this battle, in plain words, or null while the commander lives.</summary>
     public string? KillingBlowSummary { get; private set; }
@@ -30,7 +31,7 @@ internal sealed class CombatLogBook
     /// <summary>Starts the log of a battle: forgets the last one and opens on the battle's first wave.</summary>
     public void Reset(IContentCatalog catalog, BattleSnapshot initialSnapshot)
     {
-        _roster.Reset(catalog);
+        _roster = new CombatLogRoster(catalog);
         _entries.Clear();
         _commanderEvents.Clear();
         KillingBlowSummary = null;
@@ -41,12 +42,14 @@ internal sealed class CombatLogBook
     }
 
     /// <summary>Logs <paramref name="events"/> in order, naming units as <paramref name="currentSnapshot"/> shows them.</summary>
+    /// <exception cref="InvalidOperationException">The log has not been reset for a battle.</exception>
     public void Record(BattleSnapshot currentSnapshot, IReadOnlyList<IDomainEvent> events)
     {
-        _roster.Index(currentSnapshot);
+        CombatLogRoster roster = _roster ?? throw new InvalidOperationException("The combat log has not been reset for a battle.");
+        roster.Index(currentSnapshot);
         foreach (IDomainEvent ev in events)
         {
-            Take(_formatters.Format(ev, _roster));
+            Take(_formatters.Format(ev, roster), roster);
         }
     }
 
@@ -59,11 +62,11 @@ internal sealed class CombatLogBook
         return new CombatLogDisplay(text, count);
     }
 
-    private void Take(LoggedEvent logged)
+    private void Take(LoggedEvent logged, CombatLogRoster roster)
     {
         if (logged.Sighting is { } sighting)
         {
-            _roster.Sight(sighting);
+            roster.Sight(sighting);
         }
 
         if (logged.KillingBlow is not null)

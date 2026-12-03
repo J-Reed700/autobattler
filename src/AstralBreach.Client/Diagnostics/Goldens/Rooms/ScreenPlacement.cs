@@ -1,4 +1,3 @@
-using AstralBreach.Client.Presentation;
 using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
@@ -14,20 +13,8 @@ internal static class ScreenPlacement
     /// <param name="screen">The golden's screen, added to the stand-in as GameApp adds it.</param>
     public static void Place(Node scene, Control screen)
     {
-        ArgumentNullException.ThrowIfNull(scene);
         ArgumentNullException.ThrowIfNull(screen);
-
-        // The game opens its window at the project's size, which GameApp fills; a headless run's window is whatever its
-        // display server makes, so the golden opens it at the game's.
-        scene.GetWindow().Size = new Vector2I(
-            ProjectSettings.GetSetting("display/window/size/viewport_width").AsInt32(),
-            ProjectSettings.GetSetting("display/window/size/viewport_height").AsInt32());
-
-        // As Main.tscn roots GameApp and its _Ready themes it.
-        var app = new Control { Name = "Main", GrowHorizontal = Control.GrowDirection.Both, GrowVertical = Control.GrowDirection.Both };
-        app.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        scene.AddChild(app);
-        app.Theme = AstralUiKit.BuildGlobalTheme();
+        Control app = MainRoot.Build(scene);
 
         // As GameApp's AddScreen adds a screen.
         screen.SetAnchorsPreset(Control.LayoutPreset.FullRect);

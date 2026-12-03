@@ -23,6 +23,10 @@ public sealed partial class CombatLogPanel : PanelContainer
     public string? KillingBlowSummary => _book.KillingBlowSummary;
     public IReadOnlyList<string> RecentCommanderEvents => _book.RecentCommanderEvents;
 
+    private CombatLogHeader Header => _header ?? throw new InvalidOperationException("The combat log has not been built yet.");
+
+    private RichTextLabel LogText => _logText ?? throw new InvalidOperationException("The combat log has not been built yet.");
+
     public override void _Ready()
     {
         BuildUiIfNeeded();
@@ -55,13 +59,9 @@ public sealed partial class CombatLogPanel : PanelContainer
     private void RefreshDisplay()
     {
         CombatLogDisplay display = _book.Display(_commanderFilterOnly);
-        if (_logText is not null)
-        {
-            _logText.Text = display.Text;
-        }
-
-        _header?.ShowCount(display.Count);
-        _header?.ShowFilter(_commanderFilterOnly);
+        LogText.Text = display.Text;
+        Header.ShowCount(display.Count);
+        Header.ShowFilter(_commanderFilterOnly);
     }
 
     private void BuildUiIfNeeded()
@@ -99,7 +99,7 @@ public sealed partial class CombatLogPanel : PanelContainer
         _logText = CreateLogText();
         vbox.AddChild(_logText);
 
-        _header.ShowFilter(_commanderFilterOnly);
+        Header.ShowFilter(_commanderFilterOnly);
     }
 
     private static StyleBoxFlat CreateBackdropStyle() => AstralUiKit.MakeTacticalPanel(

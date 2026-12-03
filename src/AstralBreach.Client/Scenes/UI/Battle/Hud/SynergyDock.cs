@@ -1,6 +1,5 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
-using AstralBreach.Client.Scenes.UI.Parts;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -11,16 +10,15 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
 /// </summary>
 internal sealed class SynergyDock
 {
-    private readonly VBoxContainer _list;
-    private readonly BattleScreenState _state;
+    private readonly SynergyList _player;
+    private readonly EnemySynergyDrawer _enemy;
 
     /// <summary>Builds the drawer at the end of <paramref name="arena"/>.</summary>
     public SynergyDock(HBoxContainer arena, BattleScreenState state)
     {
-        _state = state;
         var panel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(172, 0),
+            CustomMinimumSize = new Vector2(BattleLayout.SynergyDockWidth, 0),
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
         panel.AddThemeStyleboxOverride(
@@ -49,32 +47,15 @@ internal sealed class SynergyDock
             MouseFilter = Control.MouseFilterEnum.Ignore
         });
 
-        _list = AddList(dock);
+        _player = new SynergyList(AddList(dock), state);
+        _enemy = new EnemySynergyDrawer(dock, state);
     }
 
     /// <summary>Shows the synergies of both sides of <paramref name="battlefield"/>.</summary>
-    public void Show(BattlefieldSnapshot battlefield) => EnemySynergyDrawer.Rebuild(battlefield, _list, ShowTraits);
-
-    // Rebuilds the list with a row per synergy in traits, or the hint when there is none.
-    private void ShowTraits(IReadOnlyList<TraitSynergySnapshot>? traits)
+    public void Show(BattlefieldSnapshot battlefield)
     {
-        NodeChildren.Clear(_list);
-        if (traits is null || traits.Count == 0)
-        {
-            var hint = new Label
-            {
-                Text = "Deploy allies to activate 2/4 trait synergies.",
-                AutowrapMode = TextServer.AutowrapMode.WordSmart
-            };
-            AstralUiKit.StyleBodyLabel(hint, 11, AstralPalette.TextDim);
-            _list.AddChild(hint);
-            return;
-        }
-
-        foreach (TraitSynergySnapshot trait in traits)
-        {
-            TraitRow.AddTo(_list, TraitRowLook.For(trait), _state);
-        }
+        _player.Show(battlefield.ActiveTraits);
+        _enemy.Show(battlefield);
     }
 
     private static VBoxContainer AddList(VBoxContainer dock)

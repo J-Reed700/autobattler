@@ -11,24 +11,25 @@ namespace AstralBreach.Client.Presentation;
 public static class BattleCommandErrorText
 {
     /// <summary>
-    /// Why <paramref name="command"/> was rejected. <paramref name="cost"/> is the played card's cost as the hand
+    /// Why the play of <paramref name="card"/> on <paramref name="targetHex"/> was rejected. <paramref name="cost"/> is the played card's cost as the hand
     /// shows it, and <paramref name="resources"/> what the player holds after the rejection: the Energy and Star
     /// checks reject a play before anything is spent.
     /// </summary>
     public static string ForCardPlay(
         BattleCommandError error,
-        PlayCardCommand command,
+        CardInstanceId card,
+        HexCoord? targetHex,
         CardCostSnapshot cost,
         PlayerResourcesSnapshot resources) => error switch
     {
         BattleCommandError.BattleEnded => "Battle has already ended.",
         BattleCommandError.CardsOnlyInCommandPhase => "Cards can only be played during Command Phase in Tactical Clash mode.",
-        BattleCommandError.CardNotInHand => $"Card {command.CardId} is not in hand.",
+        BattleCommandError.CardNotInHand => $"Card {card} is not in hand.",
         BattleCommandError.XCostNeedsEnergy => "X-Cost card requires at least 1 Energy.",
         BattleCommandError.NotEnoughEnergy => $"Not enough Energy (need {cost.Energy.EffectiveCost}, have {resources.ShownEnergy:F1}).",
         BattleCommandError.NotEnoughStars => $"Not enough Stars (need {cost.StarCost}, have {resources.Stars}).",
         BattleCommandError.CommanderHpTooLow => "Commander HP too low to pay self-damage cost.",
-        _ => PlacementText(error, command),
+        _ => PlacementText(error, card, targetHex),
     };
 
     /// <summary>Why a <see cref="MoveCommanderCommand"/> was rejected.</summary>
@@ -47,13 +48,13 @@ public static class BattleCommandErrorText
         _ => throw Unworded(error, "a unit reposition"),
     };
 
-    private static string PlacementText(BattleCommandError error, PlayCardCommand command) => error switch
+    private static string PlacementText(BattleCommandError error, CardInstanceId card, HexCoord? targetHex) => error switch
     {
         BattleCommandError.UnitCardNeedsTargetHex => "Unit card requires a target hex and unit definition.",
         BattleCommandError.HexHeldByOtherUnit => "Target hex is occupied by a non-matching unit.",
-        BattleCommandError.HexOutsideDeployZone => $"Hex {TargetOf(command)} is outside your valid deployment zone.",
+        BattleCommandError.HexOutsideDeployZone => $"Hex {TargetOf(card, targetHex)} is outside your valid deployment zone.",
         BattleCommandError.BannerNeedsTargetHex => "Banner card requires an open target hex.",
-        BattleCommandError.HexNotOpenDeployHex => $"Hex {TargetOf(command)} is not a valid open deployment hex.",
+        BattleCommandError.HexNotOpenDeployHex => $"Hex {TargetOf(card, targetHex)} is not a valid open deployment hex.",
         BattleCommandError.AugmentNeedsTarget => "Augment card requires a target allied unit.",
         BattleCommandError.AugmentNeedsLivingAlly => "Augment must target a living allied unit.",
         _ => OrderTargetText(error),
@@ -70,8 +71,8 @@ public static class BattleCommandErrorText
         _ => throw Unworded(error, "a card play"),
     };
 
-    private static HexCoord TargetOf(PlayCardCommand command) =>
-        command.TargetHex ?? throw new ArgumentException($"{command.CardId} was rejected for its target hex, but the play named none.", nameof(command));
+    private static HexCoord TargetOf(CardInstanceId card, HexCoord? targetHex) =>
+        targetHex ?? throw new ArgumentException($"{card} was rejected for its target hex, but the play named none.", nameof(targetHex));
 
     private static ArgumentOutOfRangeException Unworded(BattleCommandError error, string command) =>
         new(nameof(error), error, $"The battle screen has no text for {command} rejected with {error}.");

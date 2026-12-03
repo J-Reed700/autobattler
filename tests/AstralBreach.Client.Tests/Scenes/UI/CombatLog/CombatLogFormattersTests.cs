@@ -42,10 +42,10 @@ public sealed class CombatLogFormattersTests
         Assert.Equal(new LoggedEvent(new CombatLogEntry("line", IsCommanderFocus: true), null, null, null), LoggedEvent.Line("line", isCommanderFocus: true));
 
     [Fact]
-    public void AnEventNamesItsUnitsThroughTheNamesItIsGiven()
+    public void AnEventNamingAUnitTheLogNeverSawIsRefused()
     {
         var unseen = new StatusAppliedEvent(40, null, new UnitId(9), StatusType.Stasis, StacksAdded: 1, TriggeredFreeze: true);
 
-        Assert.Contains("Unit#9", _formatters.Format(unseen, _names).Entry!.BbLine, StringComparison.Ordinal);
+        Assert.Throws<KeyNotFoundException>(() => _formatters.Format(unseen, _names));
     }
 }

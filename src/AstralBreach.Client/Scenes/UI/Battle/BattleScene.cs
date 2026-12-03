@@ -27,7 +27,7 @@ internal sealed class BattleScene
 
         var root = new VBoxContainer();
         root.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        root.AddThemeConstantOverride("separation", 0);
+        root.AddThemeConstantOverride("separation", BattleLayout.Separation);
         screen.AddChild(root);
 
         TopBar = new TopBar(art, root, state);
@@ -70,7 +70,7 @@ internal sealed class BattleScene
         {
             SizeFlagsVertical = Control.SizeFlags.ExpandFill
         };
-        arena.AddThemeConstantOverride("separation", 0);
+        arena.AddThemeConstantOverride("separation", BattleLayout.Separation);
         root.AddChild(arena);
 
         var synergies = new SynergyDock(arena, state);
@@ -80,22 +80,8 @@ internal sealed class BattleScene
         board.SizeFlagsVertical = Control.SizeFlags.ExpandFill;
         arena.AddChild(board);
 
-        var dock = new VBoxContainer
-        {
-            CustomMinimumSize = new Vector2(308, 0),
-            SizeFlagsVertical = Control.SizeFlags.ExpandFill
-        };
-        dock.AddThemeConstantOverride("separation", 4);
-        arena.AddChild(dock);
-
-        var inspector = new UnitInspectorPanel(art)
-        {
-            CustomMinimumSize = new Vector2(304, 0),
-            SizeFlagsVertical = Control.SizeFlags.ExpandFill,
-            SizeFlagsStretchRatio = 1.35f
-        };
-        dock.AddChild(inspector);
-        dock.AddChild(combatLog);
+        var inspector = new UnitInspectorPanel(art);
+        arena.AddChild(BattleLayout.BuildRightDock(inspector, combatLog));
         return (synergies, board, inspector);
     }
 }

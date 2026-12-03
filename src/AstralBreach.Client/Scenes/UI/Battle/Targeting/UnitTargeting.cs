@@ -87,12 +87,12 @@ internal sealed class UnitTargeting
     /// </summary>
     public void Reposition(UnitId unitId, HexCoord destination)
     {
-        if (_state.Session is not { } session)
+        if (_state.Session is null)
         {
             return;
         }
 
-        CommandResult result = session.Execute(new RepositionUnitCommand(unitId, destination));
+        CommandResult result = _state.Binding.Presenter.RepositionUnit(unitId, destination);
         if (result.Succeeded)
         {
             _state.Sfx?.PlayDeploy();

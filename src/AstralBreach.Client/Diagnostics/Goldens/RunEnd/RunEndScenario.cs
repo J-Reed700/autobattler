@@ -8,7 +8,7 @@ using Godot;
 namespace AstralBreach.Client.Diagnostics.Goldens.RunEnd;
 
 /// <summary>
-/// The run-end golden's script. The screen is first seen as GameApp adds it, built and hidden on its default backdrop.
+/// The run-end golden's script. The screen is first seen as GameApp adds it, built and hidden, no backdrop until its summary arrives.
 /// The lost run then shows three times, and each time the player leaves it, by a new expedition, by the title, and
 /// through the smoke test's hook. The last showing walks through the states the seeded run can't reach quickly: other
 /// battle logs, losses in the other acts, fewer relics, the other battle mode, and the run won, with the final boss's
@@ -70,7 +70,7 @@ internal sealed class RunEndScenario
     public IEnumerable<GoldenCue> Play() => Showings().Concat(Logs()).Concat(Losses()).Concat(Wins());
 
     private IEnumerable<GoldenCue> Showings() => RoomSteps.InOrder(
-        () => RoomSteps.Look("added as GameApp adds it, before any run ends: built and hidden on its default backdrop"),
+        () => RoomSteps.Look("added as GameApp adds it, before any run ends: built and hidden, no backdrop until its summary arrives"),
         () => _steps.Enter("the run lost in the second act: the post-mortem of its killing blow"),
         () => _pointer.ClickAt(Backdrop, "a click on the backdrop beside the archive"),
         () => _pointer.Key(Key.Escape, "Escape, which the archive leaves alone"),

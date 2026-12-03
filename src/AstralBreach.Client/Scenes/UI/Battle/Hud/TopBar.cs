@@ -18,12 +18,12 @@ internal sealed class TopBar
     /// <summary>Builds the bar at the end of <paramref name="root"/>.</summary>
     public TopBar(ArtLibrary art, VBoxContainer root, BattleScreenState state)
     {
-        _accentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, thickness: 2.0f);
+        _accentStrip = AstralUiKit.CreateAccentStrip(AstralPalette.AccentBrass, thickness: BattleLayout.AccentStripHeight);
         root.AddChild(_accentStrip);
 
         var bar = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(0, 56)
+            CustomMinimumSize = new Vector2(0, BattleLayout.TopBarHeight)
         };
         _barStyle = new StyleBoxFlat
         {

@@ -50,6 +50,8 @@ internal sealed class DudCardCatalog : IContentCatalog
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics => _inner.Cosmetics;
     public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines => _inner.Doctrines;
 
+    public AbilityDefinition GetAbility(AbilityDefId id) => _inner.GetAbility(id);
+
     public CardDefinition GetCard(CardDefId id) => id == Dud.Id ? Dud : _inner.GetCard(id);
 
     public UnitDefinition GetUnit(UnitDefId id) => _inner.GetUnit(id);

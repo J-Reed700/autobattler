@@ -1,5 +1,4 @@
 using AstralBreach.Application.Commands;
-using AstralBreach.Application.Services;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle.Flow;
 using AstralBreach.Domain.Primitives;
@@ -42,10 +41,10 @@ internal sealed class CommanderStepping
             : "Commander step cancelled.");
     }
 
-    /// <summary>Steps the commander of <paramref name="battle"/> to <paramref name="hex"/>, or says why it can't.</summary>
-    public void StepTo(BattleSession battle, HexCoord hex)
+    /// <summary>Steps the commander to <paramref name="hex"/>, or says why it can't.</summary>
+    public void StepTo(HexCoord hex)
     {
-        CommandResult result = battle.Execute(new MoveCommanderCommand(hex));
+        CommandResult result = _state.Binding.Presenter.StepCommander(hex);
         _toast(result.Succeeded ? "Commander repositioned." : BattleCommandErrorText.ForCommanderStep(result.Error));
         if (!result.Succeeded)
         {

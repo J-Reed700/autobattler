@@ -36,6 +36,25 @@ internal static class ContentEdits
         }
     }
 
+    /// <summary>Loads a copy of the real content in which the first two units that cast an ability both cast the first one's id.</summary>
+    public static LoadedContent<JsonContentCatalog> LoadWithTwoUnitsCastingOneAbility()
+    {
+        string dataCopy = TestHelpers.CopyDataDirectory();
+        try
+        {
+            string unitsPath = Path.Combine(dataCopy, "units.json");
+            JsonArray units = JsonNode.Parse(File.ReadAllText(unitsPath))!.AsArray();
+            JsonObject[] casters = units.Select(node => node!.AsObject()).Where(node => node["activeAbility"] is JsonObject).Take(2).ToArray();
+            casters[1]["activeAbility"]!["id"] = casters[0]["activeAbility"]!["id"]!.GetValue<string>();
+            File.WriteAllText(unitsPath, units.ToJsonString());
+            return JsonContentCatalog.LoadFromDirectory(dataCopy);
+        }
+        finally
+        {
+            Directory.Delete(dataCopy, recursive: true);
+        }
+    }
+
     /// <summary>
     /// Loads and validates a copy of the real content with <paramref name="edits"/> applied, separated by
     /// <c> | </c>. Each edit is <c>file ownerId op /pointer value</c>, where the pointer starts at the entry with

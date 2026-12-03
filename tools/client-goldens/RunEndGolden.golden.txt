@@ -1,5 +1,5 @@
 # client golden: RunEndGolden
-== checkpoint 1 at frame 2: added as GameApp adds it, before any run ends: built and hidden on its default backdrop
+== checkpoint 1 at frame 2: added as GameApp adds it, before any run ends: built and hidden, no backdrop until its summary arrives
 resource FontFile#73d42da48a9fe225
   data = bytes[104068] #95aa02c7c43096e0
 resource FontFile#6de7ce31a81cb51f
@@ -78,18 +78,6 @@ resource Theme#ee30a99b394e5fa1
   VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
   VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
   VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
-resource Image#e22e80948641ca7c
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #f595a96ca2011fdf}
-resource ImageTexture#4205742364ce55be
-  image = Image#e22e80948641ca7c
-resource Image#9da2c0362ee67e2a
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #c61ebc5e1f7f8901}
-resource ImageTexture#5ac8604957a1b5c1
-  image = Image#9da2c0362ee67e2a
-resource Image#832d4bb2162e43fb
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #70828888c21b6991}
-resource ImageTexture#208420893638b45f
-  image = Image#832d4bb2162e43fb
 resource StyleBoxFlat#8076324877136aac
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.8600)
   border_width_left = 1
@@ -306,83 +294,6 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~ Control visible
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   mouse_filter = 2
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~ Control visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[0]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-  color = rgba(0.0390, 0.0450, 0.0580, 1.0000)
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~ Control visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  clip_contents = true
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
-  position = (-45.0000, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -45.0000
-  offset_right = 35.0000
-  mouse_filter = 2
-  texture = ImageTexture#4205742364ce55be
-  expand_mode = 1
-  stretch_mode = 6
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
-  position = (-51.9999, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -51.9999
-  offset_right = 28.0001
-  mouse_filter = 2
-  texture = ImageTexture#5ac8604957a1b5c1
-  expand_mode = 1
-  stretch_mode = 6
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
-  position = (-65.9998, 0.0000)
-  size = (1520.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  offset_left = -65.9998
-  offset_right = 14.0002
-  mouse_filter = 2
-  texture = ImageTexture#208420893638b45f
-  expand_mode = 1
-  stretch_mode = 6
-node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
-  position = (0.0000, 0.0000)
-  size = (1440.0000, 900.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 0
-  anchor_right = 1.0000
-  anchor_bottom = 1.0000
-  mouse_filter = 2
-  color = rgba(0.0200, 0.0200, 0.0400, 0.3312)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -877,6 +788,32 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) visible
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  color = rgba(0.0390, 0.0450, 0.0580, 1.0000)
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  clip_contents = true
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
@@ -919,6 +856,15 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f0586e4239330cdc
   expand_mode = 1
   stretch_mode = 6
+node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 2
+  color = rgba(0.0200, 0.0200, 0.0400, 0.3312)
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1434.0000, 926.0000)
@@ -2777,6 +2723,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_constants/separation = 16
   alignment = 1
 == checkpoint 18 at frame 19: made: lost in the first act, on its backdrop
+resource Image#e22e80948641ca7c
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #f595a96ca2011fdf}
+resource ImageTexture#4205742364ce55be
+  image = Image#e22e80948641ca7c
+resource Image#9da2c0362ee67e2a
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #c61ebc5e1f7f8901}
+resource ImageTexture#5ac8604957a1b5c1
+  image = Image#9da2c0362ee67e2a
+resource Image#832d4bb2162e43fb
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #70828888c21b6991}
+resource ImageTexture#208420893638b45f
+  image = Image#832d4bb2162e43fb
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)

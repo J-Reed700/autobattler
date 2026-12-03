@@ -26,9 +26,6 @@ internal sealed class RunEndState
     /// <summary>The Hero cosmetics the player owns and wears, as last given; none before then.</summary>
     public HeroCosmeticsSnapshot Cosmetics { get; private set; } = HeroCosmeticsSnapshot.Empty;
 
-    /// <summary>The backdrop the run end shows: the summary's, or the breach's before it is given one.</summary>
-    public string BackdropKey => _summary?.BackdropKey ?? RunEndMapper.BreachBackdropKey;
-
     /// <summary>Takes what a summary shows, the catalog it was given and the Hero cosmetics it was given.</summary>
     public void Summarise(RunEndModel summary, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {

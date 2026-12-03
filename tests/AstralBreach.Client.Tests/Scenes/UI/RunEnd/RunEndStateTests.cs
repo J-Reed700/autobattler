@@ -10,7 +10,7 @@ public sealed class RunEndStateTests
     private readonly RunEndSamples _runs = new();
 
     [Fact]
-    public void BeforeASummaryThereIsNothingToShowButTheBreachsBackdrop()
+    public void BeforeASummaryThereIsNothingToShow()
     {
         var state = new RunEndState();
 
@@ -18,7 +18,6 @@ public sealed class RunEndStateTests
         Assert.Throws<InvalidOperationException>(() => state.Shown);
         Assert.Throws<InvalidOperationException>(() => state.Catalog);
         Assert.Same(HeroCosmeticsSnapshot.Empty, state.Cosmetics);
-        Assert.Equal("bg_astral_breach", state.BackdropKey);
     }
 
     [Fact]
@@ -36,7 +35,7 @@ public sealed class RunEndStateTests
         Assert.Same(summary, state.Shown);
         Assert.Same(catalog, state.Catalog);
         Assert.Same(given, state.Cosmetics);
-        Assert.Equal("bg_title_citadel", state.BackdropKey);
+        Assert.Equal("bg_title_citadel", state.Shown.BackdropKey);
 
         state.Dress(dressed);
         Assert.Same(dressed, state.Cosmetics);

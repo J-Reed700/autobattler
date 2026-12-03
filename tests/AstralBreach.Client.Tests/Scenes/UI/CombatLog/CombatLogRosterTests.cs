@@ -7,13 +7,13 @@ namespace AstralBreach.Client.Tests.Scenes.UI.CombatLog;
 
 public sealed class CombatLogRosterTests
 {
-    private readonly CombatLogRoster _roster = new();
+    private readonly CombatLogRoster _roster = new(TestContent.LoadCatalog());
 
     [Fact]
-    public void NamesAUnitItHasNotSeenByItsIdAndDoesNotCountItThePlayers()
+    public void RefusesToNameAUnitItHasNotSeenAndDoesNotCountItACommander()
     {
-        Assert.Equal("Unit#7", _roster.NameOf(new UnitId(7)));
-        Assert.False(_roster.IsPlayerUnit(new UnitId(7)));
+        Assert.Throws<KeyNotFoundException>(() => _roster.NameOf(new UnitId(7)));
+        Assert.Throws<KeyNotFoundException>(() => _roster.IsPlayerUnit(new UnitId(7)));
         Assert.False(_roster.IsCommander(new UnitId(7)));
     }
 
@@ -63,31 +63,16 @@ public sealed class CombatLogRosterTests
     }
 
     [Fact]
-    public void NamesDefinitionsAndAbilitiesByTheirIdsWhileItHasNoContent()
+    public void NamesDefinitionsAndAbilitiesFromItsContent()
     {
-        Assert.Equal("railgunner", _roster.UnitDefinitionName(new UnitDefId("railgunner")));
-        Assert.Equal("ab_rail_pierce", _roster.AbilityName(new AbilityDefId("ab_rail_pierce")));
-    }
-
-    [Fact]
-    public void NamesDefinitionsAndAbilitiesFromItsContentAndTheRestByTheirIds()
-    {
-        _roster.Reset(TestContent.LoadCatalog());
-
         Assert.Equal("Astral Railgunner", _roster.UnitDefinitionName(new UnitDefId("railgunner")));
         Assert.Equal("Hypervelocity Lance", _roster.AbilityName(new AbilityDefId("ab_rail_pierce")));
-        Assert.Equal("unit_missing", _roster.UnitDefinitionName(new UnitDefId("unit_missing")));
-        Assert.Equal("ab_missing", _roster.AbilityName(new AbilityDefId("ab_missing")));
     }
 
     [Fact]
-    public void ResetForgetsEveryUnitItHasSeenAndEveryCommander()
+    public void RefusesToNameADefinitionOrAbilityTheContentLacks()
     {
-        _roster.Index(LogUnits.Battle());
-
-        _roster.Reset(TestContent.LoadCatalog());
-
-        Assert.Equal("Unit#1", _roster.NameOf(LogUnits.Commander.Id));
-        Assert.False(_roster.IsCommander(LogUnits.Commander.Id));
+        Assert.Throws<KeyNotFoundException>(() => _roster.UnitDefinitionName(new UnitDefId("unit_missing")));
+        Assert.Throws<KeyNotFoundException>(() => _roster.AbilityName(new AbilityDefId("ab_missing")));
     }
 }

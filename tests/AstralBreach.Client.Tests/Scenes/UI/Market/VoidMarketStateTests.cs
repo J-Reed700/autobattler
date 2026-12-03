@@ -40,8 +40,13 @@ public sealed class VoidMarketStateTests
     }
 
     [Fact]
+    public void TheToggleBeforeAnyRefreshIsRefused() =>
+        Assert.Throws<InvalidOperationException>(() => _state.TogglePicker());
+
+    [Fact]
     public void ClosingShutsThePicker()
     {
+        _state.Refresh(Market(purgeUsed: false));
         _state.TogglePicker();
 
         _state.ClosePicker();

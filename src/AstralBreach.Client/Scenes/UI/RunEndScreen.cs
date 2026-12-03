@@ -35,9 +35,9 @@ public sealed partial class RunEndScreen : Control
     public override void _Ready()
     {
         EnsureSceneBuilt();
-        Live.ShowBackdrop();
         if (_state.Summarised)
         {
+            Live.ShowBackdrop();
             Live.Show();
         }
     }

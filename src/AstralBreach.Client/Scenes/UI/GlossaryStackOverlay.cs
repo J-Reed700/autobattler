@@ -340,7 +340,7 @@ public sealed partial class GlossaryStackOverlay : Control
                 continue;
             }
 
-            int depthFromTop = card.HasMeta("depth_from_top") ? card.GetMeta("depth_from_top").AsInt32() : 0;
+            int depthFromTop = card.GetMeta("depth_from_top").AsInt32();
 
             // Lock card width first so RichTextLabel & wrapped labels calculate true wrapped height at CardWidth,
             // then collapse strictly to the fitted content height without stretching past the viewport.

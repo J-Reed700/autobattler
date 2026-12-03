@@ -70,18 +70,13 @@ internal static class CardFrameStyler
 
     public static void ApplyCardArt(
         ArtLibrary art,
-        PanelContainer? portraitFrame,
-        TextureRect? portraitRect,
+        PanelContainer portraitFrame,
+        TextureRect portraitRect,
         CardSnapshot card,
         Color typeColor,
         bool isAffordable,
         Color bodyBg)
     {
-        if (portraitFrame is null || portraitRect is null)
-        {
-            return;
-        }
-
         Texture2D tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,

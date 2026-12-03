@@ -97,19 +97,11 @@ internal sealed class LiveForgeCamp
     private void ShowEnchantPicks() =>
         _enchant.ShowPicks(_state.Selection, ForgeConfirmMapper.Enchant(_state.Shown, _state.Selection));
 
-    private void ApplyUpgrade()
-    {
-        if (_state.Selection.UpgradeCard is RunCardId runCardId)
-        {
-            _signals.UpgradeCard(runCardId);
-        }
-    }
+    // The confirm buttons are enabled only once their picks are made, so a confirmation without them is a wiring bug.
+    private void ApplyUpgrade() => _signals.UpgradeCard(
+        _state.Selection.UpgradeCard ?? throw new InvalidOperationException("The forge confirmed an upgrade with no card picked."));
 
-    private void ApplyEnchant()
-    {
-        if (_state.Selection.EnchantCard is RunCardId runCardId && _state.Selection.Enchantment is EnchantmentDefId enchantment)
-        {
-            _signals.EnchantCard(runCardId, enchantment);
-        }
-    }
+    private void ApplyEnchant() => _signals.EnchantCard(
+        _state.Selection.EnchantCard ?? throw new InvalidOperationException("The forge confirmed an enchantment with no card picked."),
+        _state.Selection.Enchantment ?? throw new InvalidOperationException("The forge confirmed an enchantment with none picked."));
 }

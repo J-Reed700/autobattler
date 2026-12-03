@@ -69,7 +69,7 @@ public sealed partial class GlossaryRichText : RichTextLabel
         AddThemeFontSizeOverride("bold_italics_font_size", fontSize);
         AddThemeColorOverride("default_color", baseColor ?? AstralPalette.TextPrimary);
 
-        string bbcode = GlossaryBbCode.ToClickable(plainText ?? string.Empty, excludeKeywordId);
+        string bbcode = GlossaryBbCode.ToClickable(plainText, excludeKeywordId);
         Text = align switch
         {
             HorizontalAlignment.Center => $"[center]{bbcode}[/center]",

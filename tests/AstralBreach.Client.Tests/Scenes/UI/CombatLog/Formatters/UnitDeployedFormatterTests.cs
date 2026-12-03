@@ -18,12 +18,12 @@ public sealed class UnitDeployedFormatterTests
             {
                 Sighting = new UnitSighting(Arrival, "Astral Railgunner", Faction.Player),
             },
-            _formatter.Format(Deployed(tick: 0, Faction.Player), LogUnits.RosterWithContent()));
+            _formatter.Format(Deployed(tick: 0, Faction.Player), LogUnits.Roster()));
 
     [Fact]
     public void AnEnemyOnTheFieldFromTheStartIsAQuietBreach()
     {
-        LoggedEvent logged = _formatter.Format(Deployed(tick: 0, Faction.Enemy), LogUnits.RosterWithContent());
+        LoggedEvent logged = _formatter.Format(Deployed(tick: 0, Faction.Enemy), LogUnits.Roster());
 
         Assert.Equal(
             new CombatLogEntry($"{CombatLogMarkup.TimeTag(0)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: false),
@@ -35,18 +35,16 @@ public sealed class UnitDeployedFormatterTests
     public void AnEnemyArrivingMidBattleIsABreachTheCommanderFilterKeeps() =>
         Assert.Equal(
             new CombatLogEntry($"{CombatLogMarkup.TimeTag(60)} [color=#C85360]BREACH[/color] [color=#ECEFF4]Astral Railgunner[/color]", IsCommanderFocus: true),
-            _formatter.Format(Deployed(tick: 60, Faction.Enemy), LogUnits.RosterWithContent()).Entry);
+            _formatter.Format(Deployed(tick: 60, Faction.Enemy), LogUnits.Roster()).Entry);
 
     [Fact]
     public void ThePlayersUnitArrivingMidBattleIsAnOrdinaryDeploy() =>
-        Assert.False(_formatter.Format(Deployed(tick: 60, Faction.Player), LogUnits.RosterWithContent()).Entry!.IsCommanderFocus);
+        Assert.False(_formatter.Format(Deployed(tick: 60, Faction.Player), LogUnits.Roster()).Entry!.IsCommanderFocus);
 
     [Fact]
-    public void AUnitTheContentDoesNotDefineGoesByItsDefinitionsId() =>
-        Assert.Equal(
-            new UnitSighting(Arrival, "railgunner", Faction.Player),
-            _formatter.Format(Deployed(tick: 0, Faction.Player), LogUnits.Roster()).Sighting);
+    public void AUnitTheContentDoesNotDefineIsRefused() =>
+        Assert.Throws<KeyNotFoundException>(() => _formatter.Format(Deployed(tick: 0, Faction.Player, "unit_missing"), LogUnits.Roster()));
 
-    private static UnitDeployedEvent Deployed(int tick, Faction faction) =>
-        new(tick, Arrival, new UnitDefId("railgunner"), faction, new HexCoord(4, 0));
+    private static UnitDeployedEvent Deployed(int tick, Faction faction, string definition = "railgunner") =>
+        new(tick, Arrival, new UnitDefId(definition), faction, new HexCoord(4, 0));
 }

@@ -20,7 +20,7 @@ internal sealed class CommandDock
     {
         var panel = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(0, 244)
+            CustomMinimumSize = new Vector2(0, BattleLayout.CommandDockHeight)
         };
         var style = new StyleBoxFlat
         {

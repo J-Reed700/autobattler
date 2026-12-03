@@ -124,8 +124,8 @@ internal sealed class MomentCallout
         AnchorRight = 1.0f,
         AnchorTop = 0.0f,
         AnchorBottom = 0.0f,
-        OffsetLeft = 184.0f,
-        OffsetRight = -308.0f,
+        OffsetLeft = BattleLayout.SynergyDockWidth,
+        OffsetRight = -BattleLayout.RightDockWidth,
         OffsetTop = HostTop,
         OffsetBottom = HostBottom
     };

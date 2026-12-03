@@ -1,6 +1,7 @@
 using AstralBreach.Audio.Cues;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board;
+using AstralBreach.Client.Scenes.UI.Barks;
 using AstralBreach.Client.Scenes.UI.Battle.Callouts;
 using AstralBreach.Domain.Content;
 
@@ -12,8 +13,6 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Juice;
 /// </summary>
 internal sealed class JuicePlayer
 {
-    private const float BossTauntDelaySeconds = 0.25f;
-
     private readonly Action<string> _toast;
     private readonly HexBoard3DView _board;
     private readonly MomentCallout _callout;
@@ -51,12 +50,12 @@ internal sealed class JuicePlayer
 
         if (plan.BossTaunt is { } boss)
         {
-            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BossTauntDelaySeconds);
+            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntOnArrivalSeconds);
         }
 
         if (plan.Bark is { } bark)
         {
-            _barks.TryTriggerCommanderBark(commander.UnitDefId, commander.FactionTag, bark);
+            _barks.TryBark(commander.UnitDefId, commander.FactionTag, bark);
         }
 
         PlaySounds(plan.Sounds, sfx);

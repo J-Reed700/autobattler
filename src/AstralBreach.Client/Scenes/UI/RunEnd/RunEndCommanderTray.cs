@@ -4,8 +4,7 @@ using Godot;
 namespace AstralBreach.Client.Scenes.UI.RunEnd;
 
 /// <summary>
-/// The commander identity tray: the commander's portrait, or their initial when it has no art, their name and title,
-/// and a line of run telemetry.
+/// The commander identity tray: the commander's portrait, their name and title, and a line of run telemetry.
 /// </summary>
 internal sealed class RunEndCommanderTray
 {

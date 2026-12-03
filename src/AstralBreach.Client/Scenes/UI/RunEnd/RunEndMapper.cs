@@ -12,10 +12,7 @@ namespace AstralBreach.Client.Scenes.UI.RunEnd;
 /// </summary>
 internal static class RunEndMapper
 {
-    /// <summary>
-    /// The breach's own backdrop: the run end's before it is given a run, that of a run ended in the first act, and the
-    /// one shown in place of art that isn't loaded.
-    /// </summary>
+    /// <summary>The breach's own backdrop: the one a run that ended in the first act shows.</summary>
     public const string BreachBackdropKey = "bg_astral_breach";
 
     /// <summary>
