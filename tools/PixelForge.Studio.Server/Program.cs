@@ -90,6 +90,7 @@ public static class Program
         builder.Services.AddSingleton<ProceduralTweaksApplier>();
         builder.Services.AddSingleton<HarnessAssemblyHost>();
         builder.Services.AddSingleton<SdfAssetCatalog>();
+        builder.Services.AddSingleton<PartsCatalogService>();
         builder.Services.AddSingleton<AssetCatalogService>();
         builder.Services.AddSingleton<UnitForgeApiExecutor>();
         builder.Services.AddSingleton<HarnessPipelineExecutor>();
