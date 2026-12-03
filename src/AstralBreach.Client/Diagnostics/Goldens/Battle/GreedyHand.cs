@@ -13,8 +13,6 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 /// </summary>
 internal sealed class GreedyHand
 {
-    private const int MostPlays = 12;
-
     private readonly BattleStage _stage;
 
     public GreedyHand(BattleStage stage)
@@ -44,7 +42,7 @@ internal sealed class GreedyHand
     public IEnumerable<GoldenCue> PlayHand(string label)
     {
         var refused = new HashSet<CardInstanceId>();
-        for (int plays = 0; plays < MostPlays && Next(refused) is { } play;)
+        for (int plays = 0; plays < GreedyPick.MostPlays && Next(refused) is { } play;)
         {
             foreach (GoldenCue cue in Cast(play.Card, play.Hex, label))
             {
@@ -74,9 +72,9 @@ internal sealed class GreedyHand
     private (CardSnapshot Card, HexCoord Hex)? Next(HashSet<CardInstanceId> refused)
     {
         BattleSnapshot snapshot = _stage.Snapshot;
-        foreach (CardSnapshot card in snapshot.Deck.Hand.OrderByDescending(card => card.Cost.Energy.EffectiveCost))
+        foreach (CardSnapshot card in GreedyPick.Affordable(snapshot))
         {
-            if (card.Cost.IsAffordable && !refused.Contains(card.InstanceId) &&
+            if (!refused.Contains(card.InstanceId) &&
                 BoardTargets.For(_stage.Battle, snapshot, card) is { } hex)
             {
                 return (card, hex);

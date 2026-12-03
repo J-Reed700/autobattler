@@ -11,10 +11,10 @@ internal static class GearMapper
 {
     /// <summary>
     /// <paramref name="card"/>'s gear slots under <paramref name="header"/>: the items it carries, and the armed module,
-    /// offered while one of its <paramref name="slots"/> is free.
+    /// offered while it has a free slot.
     /// </summary>
     /// <exception cref="KeyNotFoundException">The card carries, or is offered, a gear module the catalog lacks.</exception>
-    public static CardGearModel Card(RunCardSnapshot card, string header, StashPick? armed, int slots, IContentCatalog catalog)
+    public static CardGearModel Card(RunCardSnapshot card, string header, StashPick? armed, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(card);
         IReadOnlyList<ItemDefId> carried = card.Loadout.Gear.EquippedItemIds;
@@ -22,7 +22,7 @@ internal static class GearMapper
             card.RunCardId,
             header,
             Mounted(carried, catalog),
-            Offer(armed, carried.Count < slots, card.Definition.Name, catalog));
+            Offer(armed, card.Loadout.Gear.HasFreeItemSlot, card.Definition.Name, catalog));
     }
 
     /// <summary>The buttons that unequip <paramref name="items"/>, in the order they were equipped.</summary>
@@ -39,10 +39,10 @@ internal static class GearMapper
     /// the target has no free slot.
     /// </summary>
     /// <exception cref="KeyNotFoundException">The armed module, offered, is a gear module the catalog lacks.</exception>
-    public static MountOfferModel? Offer(StashPick? armed, bool hasFreeSlot, string target, IContentCatalog catalog)
+    public static MountOfferModel? Offer(StashPick? armed, bool hasFreeItemSlot, string target, IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        if (armed is not { } pick || !hasFreeSlot)
+        if (armed is not { } pick || !hasFreeItemSlot)
         {
             return null;
         }

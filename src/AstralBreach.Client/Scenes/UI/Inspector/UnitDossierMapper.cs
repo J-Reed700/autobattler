@@ -53,7 +53,7 @@ internal static class UnitDossierMapper
             leading.Add(DossierBadges.Badge(UnitDossierText.Hero, AstralPalette.AccentBrass, DossierGlossaryIds.LegendaryHero));
         }
 
-        leading.Add(TierBadge(unit.Loadout.Tier));
+        leading.Add(TierBadge(unit.Loadout.Stage));
 
         MovementArchetype archetype = unit.Profile.MovementArchetype;
         List<DossierBadgeModel> trailing =
@@ -78,11 +78,12 @@ internal static class UnitDossierMapper
         return new DossierTagRowModel(leading, BadgeText.For(unit.Profile.UnitClass), trailing);
     }
 
-    private static DossierBadgeModel TierBadge(int tier) => tier switch
+    private static DossierBadgeModel TierBadge(PromotionStage stage) => stage switch
     {
-        >= 3 => DossierBadges.Badge(UnitDossierText.ApexTier, AstralPalette.TierApexGold, DossierGlossaryIds.Ascension),
-        2 => DossierBadges.Badge(UnitDossierText.VeteranTier, AstralPalette.ForgeMoltenGold, DossierGlossaryIds.Ascension),
-        _ => DossierBadges.Badge(UnitDossierText.FirstTier, AstralPalette.TextSecondary, DossierGlossaryIds.Ascension)
+        PromotionStage.Apex or PromotionStage.PastApex => DossierBadges.Badge(UnitDossierText.ApexTier, AstralPalette.TierApexGold, DossierGlossaryIds.Ascension),
+        PromotionStage.Veteran => DossierBadges.Badge(UnitDossierText.VeteranTier, AstralPalette.ForgeMoltenGold, DossierGlossaryIds.Ascension),
+        PromotionStage.Base => DossierBadges.Badge(UnitDossierText.FirstTier, AstralPalette.TextSecondary, DossierGlossaryIds.Ascension),
+        _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, "Undefined promotion stage.")
     };
 
     private static UnitVitalsModel Vitals(UnitSnapshot unit)

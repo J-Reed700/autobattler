@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using Godot;
 
@@ -15,7 +16,7 @@ internal sealed partial class StarChartFolioSurface : Control
     private ICanvas _canvas;
 
     private int _actNumber = 1;
-    private int _totalFloors = 12;
+    private int? _totalFloors;
     private int _currentFloor = -1;
     private HashSet<int> _reachableFloors = [];
     private int _seedHash = 1;
@@ -41,6 +42,8 @@ internal sealed partial class StarChartFolioSurface : Control
         ApplyThemeUniforms();
     }
 
+    private int TotalFloors => _totalFloors ?? throw new InvalidOperationException("The star chart folio draws only once its chart state is set.");
+
     /// <summary>
     /// Makes the folio draw through <paramref name="canvas"/> instead of straight onto itself: the act map golden's,
     /// which records each call before passing it on.
@@ -51,10 +54,11 @@ internal sealed partial class StarChartFolioSurface : Control
         _canvas = canvas;
     }
 
-    public void SetChartState(int actNumber, int totalFloors, int currentFloor, HashSet<int> reachableFloors, int seedHash)
+    public void SetChartState(int actNumber, ActMapSnapshot map, int currentFloor, HashSet<int> reachableFloors, int seedHash)
     {
         _actNumber = actNumber;
-        _totalFloors = Math.Max(1, totalFloors);
+        ArgumentNullException.ThrowIfNull(map);
+        _totalFloors = map.TotalFloors;
         _currentFloor = currentFloor;
         _reachableFloors = reachableFloors;
         _seedHash = seedHash;
@@ -197,10 +201,10 @@ internal sealed partial class StarChartFolioSurface : Control
         _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), WithAlpha(ink, 0.26f), 1.0f, true);
 
         DrawSectorTitles(folio, displayFont, ink);
-        DrawMilestoneGuideline(6, folio, ink);
-        DrawMilestoneGuideline(10, folio, ink);
+        DrawMilestoneGuideline(ActMapSnapshot.VaultFloor, folio, ink);
+        DrawMilestoneGuideline(ActMapSnapshot.ForgeFloor, folio, ink);
 
-        for (int f = 0; f < _totalFloors; f++)
+        for (int f = 0; f < TotalFloors; f++)
         {
             DrawEngravedFloorTick(f, railY, monoFont, ink);
         }
@@ -213,13 +217,13 @@ internal sealed partial class StarChartFolioSurface : Control
         for (int s = 0; s < StarChartLayoutSolver.SectorSpanCount; s++)
         {
             (string title, int startFloor, int endFloor) = StarChartTheme.GetSectorSpan(_actNumber, s);
-            if (startFloor >= _totalFloors)
+            if (startFloor >= TotalFloors)
             {
                 continue;
             }
 
-            float x1 = StarChartLayoutSolver.GetFloorX(startFloor, _totalFloors, Size) - 14f;
-            float x2 = StarChartLayoutSolver.GetFloorX(Math.Min(endFloor, _totalFloors - 1), _totalFloors, Size) + 14f;
+            float x1 = StarChartLayoutSolver.GetFloorX(startFloor, TotalFloors, Size) - 14f;
+            float x2 = StarChartLayoutSolver.GetFloorX(Math.Min(endFloor, TotalFloors - 1), TotalFloors, Size) + 14f;
             float width = Math.Max(78f, x2 - x1);
             _canvas.DrawString(font, new Vector2((x1 + x2 - width) * 0.5f, textY), title, HorizontalAlignment.Center, width, 10, titleCol);
         }
@@ -227,22 +231,22 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawMilestoneGuideline(int floor, Rect2 folio, Color ink)
     {
-        if (floor >= _totalFloors - 1)
+        if (floor >= ActMapSnapshot.BossFloor)
         {
             return;
         }
 
-        float x = StarChartLayoutSolver.GetFloorX(floor, _totalFloors, Size);
+        float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
         Color guide = WithAlpha(ink, 0.13f);
         _canvas.DrawLine(new Vector2(x, folio.Position.Y + 52f), new Vector2(x, folio.End.Y - 26f), guide, 1.0f, true);
     }
 
     private void DrawEngravedFloorTick(int floor, float railY, Font font, Color ink)
     {
-        float x = StarChartLayoutSolver.GetFloorX(floor, _totalFloors, Size);
+        float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
         bool isCurrent = floor == _currentFloor;
         bool isReachable = _reachableFloors.Contains(floor);
-        bool isBoss = floor == _totalFloors - 1;
+        bool isBoss = floor == ActMapSnapshot.BossFloor;
 
         Color col = isReachable || isCurrent
             ? new Color(0.62f, 0.15f, 0.12f, 0.94f)

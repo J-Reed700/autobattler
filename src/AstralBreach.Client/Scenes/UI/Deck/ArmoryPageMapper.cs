@@ -33,7 +33,7 @@ internal static class ArmoryPageMapper
             CommanderText.NameAndTitle(commander),
             string.Create(CultureInfo.InvariantCulture, $"COMMANDER SLOTS  {carried.Count} / {slots}"),
             GearMapper.Mounted(carried, catalog),
-            GearMapper.Offer(armed, carried.Count < slots, commander.Name, catalog));
+            GearMapper.Offer(armed, run.Commander.HasFreeItemSlot, commander.Name, catalog));
     }
 
     private static ArmoryStashModel Stash(IReadOnlyList<ItemDefId> stash, StashPick? armed, IContentCatalog catalog) => new(
@@ -80,6 +80,6 @@ internal static class ArmoryPageMapper
         return new ArmoryTargetRowModel(
             type,
             CardNameText.WithUpgrade(card.Definition.Name, card.Loadout.UpgradeLevel),
-            GearMapper.Card(card, header, armed, slots, catalog));
+            GearMapper.Card(card, header, armed, catalog));
     }
 }

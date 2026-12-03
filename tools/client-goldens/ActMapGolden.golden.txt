@@ -523,7 +523,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
-  minimum_size = (904.0000, 62.0000)
+  minimum_size = (841.0000, 62.0000)
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -531,14 +531,14 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~ VBoxContainer visible
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 62.0000)
-  minimum_size = (904.0000, 62.0000)
+  minimum_size = (841.0000, 62.0000)
   custom_minimum_size = (0.0000, 62.0000)
   layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#6f9d6e39ce5e5d74
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (904.0000, 56.0000)
+  minimum_size = (841.0000, 56.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[0]~ ColorRect visible
@@ -554,7 +554,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[0]~ ColorRect visible
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (32.0000, 16.0000)
-  minimum_size = (904.0000, 54.0000)
+  minimum_size = (841.0000, 54.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 16
   theme_override_constants/margin_top = 8
@@ -563,7 +563,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~ MarginContainer v
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
-  minimum_size = (872.0000, 38.0000)
+  minimum_size = (809.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
@@ -725,8 +725,8 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[8]~ ColorRe
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[9]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 33.0000)
-  minimum_size = (101.0000, 33.0000)
+  size = (38.0000, 33.0000)
+  minimum_size = (38.0000, 33.0000)
   layout_mode = 2
   size_flags_vertical = 4
   tooltip_text = "Current Act & Sector Floor Progress"
@@ -743,13 +743,12 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[9]~/[0]~ La
   text = "SECTOR"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[9]~/[1]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 19.0000)
-  minimum_size = (101.0000, 19.0000)
+  size = (1.0000, 19.0000)
+  minimum_size = (1.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "FLOOR 0 / 12"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[10]~ ColorRect hidden
   position = (0.0000, 0.0000)
   size = (1.0000, 26.0000)

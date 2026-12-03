@@ -32,13 +32,13 @@ public sealed class GearMapperTests
 
         Assert.Equal(
             new MountOfferModel(_samples.Fang.Id, $"Equip Vampiric Fang onto Mana Relay\n{_samples.Fang.Description}"),
-            GearMapper.Offer(armed, hasFreeSlot: true, "Mana Relay", _samples.Catalog));
-        Assert.Null(GearMapper.Offer(armed, hasFreeSlot: false, "Mana Relay", _samples.Catalog));
-        Assert.Null(GearMapper.Offer(armed: null, hasFreeSlot: true, "Mana Relay", _samples.Catalog));
+            GearMapper.Offer(armed, hasFreeItemSlot: true, "Mana Relay", _samples.Catalog));
+        Assert.Null(GearMapper.Offer(armed, hasFreeItemSlot: false, "Mana Relay", _samples.Catalog));
+        Assert.Null(GearMapper.Offer(armed: null, hasFreeItemSlot: true, "Mana Relay", _samples.Catalog));
     }
 
     [Fact]
     public void AnArmedModuleTheCatalogLacksStopsTheOffer() =>
         Assert.Throws<KeyNotFoundException>(() =>
-            GearMapper.Offer(new StashPick(new ItemDefId("item_not_in_the_catalog"), 0), hasFreeSlot: true, "Mana Relay", _samples.Catalog));
+            GearMapper.Offer(new StashPick(new ItemDefId("item_not_in_the_catalog"), 0), hasFreeItemSlot: true, "Mana Relay", _samples.Catalog));
 }

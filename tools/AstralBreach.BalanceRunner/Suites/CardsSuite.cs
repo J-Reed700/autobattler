@@ -8,6 +8,7 @@ using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Statistics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.BalanceRunner.Suites;
 
@@ -23,7 +24,7 @@ internal sealed class CardsSuite(
         var stopwatch = Stopwatch.StartNew();
         var gauntlet = new GauntletRunner(catalog, profiles, GauntletEncounters.Resolve(catalog));
         List<CardDefinition> auditCards = catalog.Cards.Values
-            .Where(c => c.Rarity != CardRarity.Starter)
+            .Where(OfferableCards.IsOffered)
             .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
             .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
             .ToList();

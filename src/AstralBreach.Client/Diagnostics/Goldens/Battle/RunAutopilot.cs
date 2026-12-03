@@ -17,7 +17,6 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Battle;
 internal sealed class RunAutopilot
 {
     private const int TicksPerFrame = 40;
-    private const int MostPlays = 12;
 
     private readonly BattleStage _stage;
 
@@ -116,7 +115,7 @@ internal sealed class RunAutopilot
     // The probe's greedy rule, which the screen-driven GreedyHand follows too.
     private static void PlayHand(BattleSession battle)
     {
-        for (int plays = 0; plays < MostPlays && PlayDearest(battle); plays++)
+        for (int plays = 0; plays < GreedyPick.MostPlays && PlayDearest(battle); plays++)
         {
         }
     }
@@ -124,13 +123,8 @@ internal sealed class RunAutopilot
     private static bool PlayDearest(BattleSession battle)
     {
         BattleSnapshot snapshot = battle.GetSnapshot();
-        foreach (CardSnapshot card in snapshot.Deck.Hand.OrderByDescending(card => card.Cost.Energy.EffectiveCost))
+        foreach (CardSnapshot card in GreedyPick.Affordable(snapshot))
         {
-            if (!card.Cost.IsAffordable)
-            {
-                continue;
-            }
-
             bool targetless = card.Profile.TargetRule == CardTargetRule.None;
             HexCoord? target = targetless ? null : BoardTargets.For(battle, snapshot, card);
             if ((targetless || target is not null) && battle.Execute(new PlayCardCommand(card.InstanceId, target)).Succeeded)

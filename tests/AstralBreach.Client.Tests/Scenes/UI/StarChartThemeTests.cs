@@ -23,6 +23,15 @@ public sealed class StarChartThemeTests
         }
     }
 
+    [Fact]
+    public void TheSectorSpansTileTheActsFloorsAndMarkTheVaultTheForgeAndTheBoss()
+    {
+        (string, int, int)[] spans = [.. Enumerable.Range(0, 6).Select(span => StarChartTheme.GetSectorSpan(1, span))];
+
+        Assert.Equal([(0, 2), (3, 5), (6, 6), (7, 9), (10, 10), (11, 11)], spans.Select(span => (span.Item2, span.Item3)));
+        Assert.Equal(11, spans[^1].Item3);
+    }
+
     [Theory]
     [InlineData(RunActs.First - 1)]
     [InlineData(RunActs.Total + 1)]

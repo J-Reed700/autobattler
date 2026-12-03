@@ -151,8 +151,7 @@ public sealed class CardPlayService : ICardPlayService
 
     private CardPlayOutcome ResolveOrderCard(BattleAggregate battle, CardInstance card, HexCoord? targetHex, Unit? targetUnit)
     {
-        // The commander must survive paying the card's health cost.
-        if (card.Definition.Play.CommanderHealthCost() >= battle.PlayerCommander.CurrentHp)
+        if (!HealthAffordability.CanPayFor(battle.PlayerCommander.CurrentHp, card))
         {
             return CardPlayOutcome.Fail(BattleCommandError.CommanderHpTooLow);
         }

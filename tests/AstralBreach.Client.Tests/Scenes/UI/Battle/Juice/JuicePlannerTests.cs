@@ -63,7 +63,7 @@ public sealed class JuicePlannerTests
     public void ABossArrivalOutranksEveryOtherCalloutWhileTheStreakStillPunches()
     {
         _batch.BossArrived(Warden);
-        _batch.Promoted(3);
+        _batch.Promoted(PromotionStage.Apex);
         _batch.PolarityShifted(BattlePolarity.Umbral);
         KillThree();
 
@@ -86,7 +86,7 @@ public sealed class JuicePlannerTests
     [Fact]
     public void AnApexPromotionOutranksAStreak()
     {
-        _batch.Promoted(3);
+        _batch.Promoted(PromotionStage.Apex);
         KillThree();
 
         Assert.Equal(new MomentCue("★★★ APEX OVERDRIVE", BattleTone.TierApexGold), JuicePlanner.PlanFor(_batch).Callout);
@@ -95,7 +95,7 @@ public sealed class JuicePlannerTests
     [Fact]
     public void AVeteranPromotionOutranksAStreak()
     {
-        _batch.Promoted(2);
+        _batch.Promoted(PromotionStage.Veteran);
         KillThree();
 
         Assert.Equal(new MomentCue("★★ VETERAN ASCENSION", BattleTone.ForgeMoltenGold), JuicePlanner.PlanFor(_batch).Callout);
@@ -104,7 +104,7 @@ public sealed class JuicePlannerTests
     [Fact]
     public void AStreakOutranksAFirstTierPromotionAndAPolarityShift()
     {
-        _batch.Promoted(1);
+        _batch.Promoted(PromotionStage.Base);
         _batch.PolarityShifted(BattlePolarity.Solar);
         KillThree();
 

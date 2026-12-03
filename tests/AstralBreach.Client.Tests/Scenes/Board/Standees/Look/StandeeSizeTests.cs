@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.Board.Standees.Look;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Look;
 
@@ -7,21 +8,21 @@ public sealed class StandeeSizeTests
     [Fact]
     public void ALargeUnitIsLargeWhateverElseItIs()
     {
-        Assert.Same(StandeeSize.Large, StandeeSize.Of(new StandeeRank(Large: true, Hero: true, Tier: 3)));
-        Assert.Same(StandeeSize.Large, StandeeSize.Of(new StandeeRank(Large: true, Hero: false, Tier: 1)));
+        Assert.Same(StandeeSize.Large, StandeeSize.Of(new StandeeRank(Large: true, Hero: true, Stage: PromotionStage.Apex)));
+        Assert.Same(StandeeSize.Large, StandeeSize.Of(new StandeeRank(Large: true, Hero: false, Stage: PromotionStage.Base)));
     }
 
     [Fact]
     public void ALegendaryHeroIsHeroSizedAtAnyTier() =>
-        Assert.Same(StandeeSize.Hero, StandeeSize.Of(new StandeeRank(Large: false, Hero: true, Tier: 3)));
+        Assert.Same(StandeeSize.Hero, StandeeSize.Of(new StandeeRank(Large: false, Hero: true, Stage: PromotionStage.Apex)));
 
     [Fact]
     public void AnApexUnitIsApexSized() =>
-        Assert.Same(StandeeSize.Apex, StandeeSize.Of(new StandeeRank(Large: false, Hero: false, Tier: 3)));
+        Assert.Same(StandeeSize.Apex, StandeeSize.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Apex)));
 
     [Fact]
     public void AUnitBelowTheApexIsPlain() =>
-        Assert.Same(StandeeSize.Plain, StandeeSize.Of(new StandeeRank(Large: false, Hero: false, Tier: 2)));
+        Assert.Same(StandeeSize.Plain, StandeeSize.Of(new StandeeRank(Large: false, Hero: false, Stage: PromotionStage.Veteran)));
 
     [Fact]
     public void EachSizeIsBiggerThanTheOneBelow()

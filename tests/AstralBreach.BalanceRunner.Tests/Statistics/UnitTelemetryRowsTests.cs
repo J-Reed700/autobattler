@@ -63,12 +63,34 @@ public sealed class UnitTelemetryRowsTests
     {
         var ledger = UnitTelemetryLedger.OfBattles(
         [
-            new Dictionary<UnitDefId, UnitBattleTelemetry> { [Deployed] = new(Deployed) { Deployments = 2, Deaths = 5 } }
+            new Dictionary<UnitDefId, UnitBattleTelemetry> { [Deployed] = Telemetry(Deployed, deployments: 2, deaths: 5) }
         ]);
 
         UnitTelemetryRow row = Assert.Single(UnitTelemetryRows.Build(new Dictionary<UnitDefId, UnitIdentity> { [Deployed] = Identity("deployed", 1) }, ledger));
 
         Assert.Equal(0.0, row.Averages.SurvivalPercent);
+    }
+
+    private static UnitBattleTelemetry Telemetry(UnitDefId unit, int deployments, int deaths)
+    {
+        var telemetry = new UnitBattleTelemetry(unit);
+        telemetry.AddDeployments(deployments);
+        telemetry.AddDeaths(deaths);
+        return telemetry;
+    }
+
+    private static UnitBattleTelemetry DeployedTelemetry()
+    {
+        UnitBattleTelemetry telemetry = Telemetry(Deployed, deployments: 4, deaths: 1);
+        telemetry.AddDamageDealt(100);
+        telemetry.AddShieldGranted(8);
+        telemetry.AddHealApplied(4);
+        telemetry.AddStatusStacks(StatusType.Blight, 3);
+        telemetry.AddStatusStacks(StatusType.Stasis, 2);
+        telemetry.AddStatusStacks(StatusType.RiftBleed, 4);
+        telemetry.AddStatusStacks(StatusType.PlasmaBurn, 1);
+        telemetry.AddKills(2);
+        return telemetry;
     }
 
     private static UnitIdentity Identity(string id, int cost) => new(id, "faction", UnitClass.Champion, cost);
@@ -78,19 +100,7 @@ public sealed class UnitTelemetryRowsTests
         [
             new Dictionary<UnitDefId, UnitBattleTelemetry>
             {
-                [Deployed] = new(Deployed)
-                {
-                    Deployments = 4,
-                    TotalDamageDealt = 100,
-                    TotalShieldGranted = 8,
-                    TotalHealApplied = 4,
-                    TotalBlightApplied = 3,
-                    TotalStasisApplied = 2,
-                    TotalRiftBleedApplied = 4,
-                    TotalBurnApplied = 1,
-                    TotalKills = 2,
-                    Deaths = 1
-                },
+                [Deployed] = DeployedTelemetry(),
                 [Idle] = new(Idle)
             }
         ]);

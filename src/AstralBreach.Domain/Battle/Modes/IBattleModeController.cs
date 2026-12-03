@@ -10,6 +10,9 @@ public interface IBattleModeController
 {
     BattleModeKind ModeKind { get; }
     void Initialize(BattleAggregate battle);
+    /// <summary>Whether this mode lets the player play cards now, as the phase and outcome stand.</summary>
+    bool CanPlayCards(BattleAggregate battle);
+
     CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex);
 
     /// <summary>Whether <see cref="TryMoveCommander"/> would step the commander onto <paramref name="destination"/> now.</summary>

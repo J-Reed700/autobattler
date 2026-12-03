@@ -65,15 +65,15 @@ internal sealed class BattleTelemetryCollector
                 break;
 
             case AbilityCastEvent cast when TryGetPlayerTelemetry(cast.CasterId, out UnitBattleTelemetry? caster):
-                caster.TotalAbilityCasts++;
+                caster.AddAbilityCasts(1);
                 break;
 
             case ShieldGainedEvent shield when TryGetPlayerTelemetry(shield.SourceId, out UnitBattleTelemetry? shielder):
-                shielder.TotalShieldGranted += shield.Amount;
+                shielder.AddShieldGranted(shield.Amount);
                 break;
 
             case HealAppliedEvent heal when TryGetPlayerTelemetry(heal.SourceId, out UnitBattleTelemetry? healer):
-                healer.TotalHealApplied += heal.Amount;
+                healer.AddHealApplied(heal.Amount);
                 break;
 
             case StatusAppliedEvent status:
@@ -89,7 +89,7 @@ internal sealed class BattleTelemetryCollector
 
         if (countDeployment && !alreadyKnown && faction == Faction.Player)
         {
-            GetOrCreateUnitTelemetry(unitDefId).Deployments++;
+            GetOrCreateUnitTelemetry(unitDefId).AddDeployments(1);
         }
     }
 
@@ -101,23 +101,33 @@ internal sealed class BattleTelemetryCollector
             return;
         }
 
-        if (dmg.SourceId is UnitId sourceId)
+        // A status is valued once, by the stacks it was applied with, so what it deals credits no unit; neither does a hit with no unit behind it.
+        if (IsStatusDamage(dmg.Damage.Origin) || dmg.SourceId is null)
         {
-            if (TryGetPlayerUnitDef(sourceId, out UnitDefId sourceDefId))
+            if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
             {
-                GetOrCreateUnitTelemetry(sourceDefId).TotalDamageDealt += amount;
+                UnattributedStatusDamage += amount;
             }
         }
-        else if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
+        else if (TryGetPlayerUnitDef(dmg.SourceId.Value, out UnitDefId sourceDefId))
         {
-            UnattributedStatusDamage += amount;
+            GetOrCreateUnitTelemetry(sourceDefId).AddDamageDealt(amount);
         }
 
         if (TryGetPlayerUnitDef(dmg.TargetId, out UnitDefId targetDefId))
         {
-            GetOrCreateUnitTelemetry(targetDefId).TotalDamageTaken += amount;
+            GetOrCreateUnitTelemetry(targetDefId).AddDamageTaken(amount);
         }
     }
+
+    // The hits a status deals by itself: its ticks and its arcs, rather than a unit's attack or ability or a burst that has a killer.
+    private static bool IsStatusDamage(DamageOrigin origin) => origin switch
+    {
+        DamageOrigin.BlightBurn or DamageOrigin.PlasmaBurn or DamageOrigin.RiftBleed or DamageOrigin.OverloadArc => true,
+        DamageOrigin.Attack or DamageOrigin.Ability or DamageOrigin.Reflected or DamageOrigin.Lethal or
+            DamageOrigin.Collision or DamageOrigin.BlightDetonation => false,
+        _ => throw new ArgumentOutOfRangeException(nameof(origin), origin, "A damage origin the telemetry does not place."),
+    };
 
     private void HandleUnitDied(UnitDiedEvent died)
     {
@@ -125,13 +135,13 @@ internal sealed class BattleTelemetryCollector
             died.KillerId is UnitId killerId &&
             TryGetPlayerUnitDef(killerId, out UnitDefId killerDefId))
         {
-            GetOrCreateUnitTelemetry(killerDefId).TotalKills++;
+            GetOrCreateUnitTelemetry(killerDefId).AddKills(1);
         }
 
         if (died.Faction == Faction.Player &&
             TryGetPlayerUnitDef(died.UnitId, out UnitDefId deadPlayerDefId))
         {
-            GetOrCreateUnitTelemetry(deadPlayerDefId).Deaths++;
+            GetOrCreateUnitTelemetry(deadPlayerDefId).AddDeaths(1);
         }
     }
 
@@ -144,25 +154,7 @@ internal sealed class BattleTelemetryCollector
             return;
         }
 
-        UnitBattleTelemetry telemetry = GetOrCreateUnitTelemetry(sourceDefId);
-        switch (status.Status)
-        {
-            case StatusType.Blight:
-                telemetry.TotalBlightApplied += status.StacksAdded;
-                break;
-
-            case StatusType.Stasis:
-                telemetry.TotalStasisApplied += status.StacksAdded;
-                break;
-
-            case StatusType.RiftBleed:
-                telemetry.TotalRiftBleedApplied += status.StacksAdded;
-                break;
-
-            case StatusType.PlasmaBurn:
-                telemetry.TotalBurnApplied += status.StacksAdded;
-                break;
-        }
+        GetOrCreateUnitTelemetry(sourceDefId).AddStatusStacks(status.Status, status.StacksAdded);
     }
 
     // The player unit behind an event, if any, with the telemetry it is credited to.

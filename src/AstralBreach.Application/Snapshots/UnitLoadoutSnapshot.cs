@@ -12,4 +12,8 @@ public sealed record UnitLoadoutSnapshot(
     UnlockedTierBonuses UnlockedTierBonuses,
     UnitTierBaselineSnapshot TierBaseline,
     IReadOnlyList<AugmentDefId> AttachedAugments,
-    IReadOnlyList<ItemDefId> EquippedItemIds);
+    IReadOnlyList<ItemDefId> EquippedItemIds)
+{
+    /// <summary>Where the unit stands on its promotion path, which the Domain reads off its tier.</summary>
+    public PromotionStage Stage => PromotionTiers.StageOf(Tier);
+}

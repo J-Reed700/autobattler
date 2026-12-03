@@ -2,7 +2,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
-using AstralBreach.Client.Scenes.Board.Standees.Look;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -19,6 +18,7 @@ internal sealed class StandeeRoster
     private readonly Node3D _layer;
     private readonly RemovedUnits _removed;
     private readonly Dictionary<UnitId, UnitStandee3D> _standees = [];
+    private UnitId? _commander;
 
     public StandeeRoster(ArtLibrary art, Node3D layer, RemovedUnits removed)
     {
@@ -36,13 +36,14 @@ internal sealed class StandeeRoster
     /// </summary>
     public void Sync(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics)
     {
+        _commander = snapshot.Commander.UnitId;
         var aliveIds = new HashSet<UnitId>();
         foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
             aliveIds.Add(unit.Id);
             UnitStandee3D standee = _standees.TryGetValue(unit.Id, out UnitStandee3D? existing) ? existing : AddStandee(unit.Id);
             standee.SyncState(unit, BoardGeometry.FloorOf(unit.Position), instant);
-            if (PlayerCommander.Is(unit))
+            if (unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(commanderCosmetics);
             }
@@ -56,7 +57,7 @@ internal sealed class StandeeRoster
     {
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot is { } unit && PlayerCommander.Is(unit))
+            if (standee.Snapshot is { } unit && unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(cosmetics);
             }

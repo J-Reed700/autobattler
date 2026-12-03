@@ -1,12 +1,13 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Content.Stats;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Entities;
 
 /// <summary>
 /// What a unit gains on reaching a tier beyond the flat promotion bonus: the Veteran bonus of its movement archetype at
-/// tier 2 and the Apex bonus at tier 3. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state,
+/// the Veteran stage and the Apex bonus at the Apex stage. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state,
 /// and <see cref="BaselineAt"/> takes the same steps to work out the stats a tier gives a unit.
 /// A bonus to stats is a stat change like any other, so it keeps to the same bounds.
 /// </summary>
@@ -18,11 +19,16 @@ internal readonly record struct UnitTierBonus(
     int ThornsGained,
     double ExecuteThresholdAfter)
 {
-    private const double TierFourAbilityMultiplier = 1.60;
+    private const double PastApexAbilityMultiplier = 1.60;
 
     /// <summary>The multiplier a unit of <paramref name="tier"/> applies to its ability damage and healing.</summary>
-    public static double AbilityMultiplierAt(int tier) =>
-        tier >= 4 ? TierFourAbilityMultiplier : tier == 3 ? ApexBonus.Standard.AbilityMultiplier : 1.0;
+    public static double AbilityMultiplierAt(int tier) => PromotionTiers.StageOf(tier) switch
+    {
+        PromotionStage.Base or PromotionStage.Veteran => 1.0,
+        PromotionStage.Apex => ApexBonus.Standard.AbilityMultiplier,
+        PromotionStage.PastApex => PastApexAbilityMultiplier,
+        var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
+    };
 
     /// <summary>
     /// What a unit of <paramref name="definition"/> with <paramref name="stats"/> gains on its promotion to
@@ -51,19 +57,25 @@ internal readonly record struct UnitTierBonus(
     public static UnlockedTierBonuses UnlockedAt(int tier, UnitDefinition definition)
     {
         ArgumentNullException.ThrowIfNull(definition);
-        return new UnlockedTierBonuses(
-            tier >= 2 ? VeteranBonus.For(definition.Profile.MovementArchetype) : null,
-            tier >= 3 ? ApexBonus.Standard : null);
+        VeteranBonus veteran = VeteranBonus.For(definition.Profile.MovementArchetype);
+        return PromotionTiers.StageOf(tier) switch
+        {
+            PromotionStage.Base => new UnlockedTierBonuses(null, null),
+            PromotionStage.Veteran => new UnlockedTierBonuses(veteran, null),
+            PromotionStage.Apex or PromotionStage.PastApex => new UnlockedTierBonuses(veteran, ApexBonus.Standard),
+            var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
+        };
     }
 
     private static UnitTierBonus For(int tier, UnitDefinition definition, UnitStats stats, double executeThresholdPercent)
     {
         var unchanged = new UnitTierBonus(stats, 0, executeThresholdPercent);
-        return tier switch
+        return PromotionTiers.StageOf(tier) switch
         {
-            2 => Veteran(VeteranBonus.For(definition.Profile.MovementArchetype), unchanged),
-            3 => Apex(ApexBonus.Standard, unchanged),
-            _ => unchanged
+            PromotionStage.Base or PromotionStage.PastApex => unchanged,
+            PromotionStage.Veteran => Veteran(VeteranBonus.For(definition.Profile.MovementArchetype), unchanged),
+            PromotionStage.Apex => Apex(ApexBonus.Standard, unchanged),
+            var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
         };
     }
 

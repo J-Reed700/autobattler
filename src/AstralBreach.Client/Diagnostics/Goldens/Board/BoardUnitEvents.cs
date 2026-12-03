@@ -20,7 +20,7 @@ internal sealed class BoardUnitEvents
         _showcase = showcase;
     }
 
-    private UnitSnapshot Commander => _showcase.Unit("commander", u => u.Profile.UnitClass == UnitClass.Commander);
+    private UnitSnapshot Commander => _showcase.Commander;
 
     private UnitSnapshot Boss => _showcase.Unit("boss", u => u.Profile.UnitClass == UnitClass.Boss);
 

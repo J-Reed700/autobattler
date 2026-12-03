@@ -27,9 +27,12 @@ internal sealed class ChampionPromotion(UnitBaseStats baseStats) : IOrderTactic
             ? TargetChoice.At(target.Position)
             : TargetChoice.Skip;
 
-    private static int Rank(UnitSnapshot unit) =>
-        unit.Profile.UnitClass == UnitClass.Champion && unit.Loadout.Tier == 1 ? 3
-        : unit.Profile.UnitClass == UnitClass.Champion && unit.Loadout.Tier == 2 ? 2
-        : unit.Loadout.Tier == 1 ? 1
-        : 0;
+    private static int Rank(UnitSnapshot unit) => (unit.Loadout.Stage, unit.Profile.UnitClass == UnitClass.Champion) switch
+    {
+        (PromotionStage.Base, true) => 3,
+        (PromotionStage.Veteran, true) => 2,
+        (PromotionStage.Base, false) => 1,
+        (PromotionStage.Veteran or PromotionStage.Apex or PromotionStage.PastApex, _) => 0,
+        var (stage, _) => throw new ArgumentOutOfRangeException(nameof(unit), stage, "The unit stands at an unknown promotion stage.")
+    };
 }

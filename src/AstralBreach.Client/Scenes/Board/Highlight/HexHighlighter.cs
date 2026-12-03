@@ -25,7 +25,7 @@ internal sealed class HexHighlighter
         _selectedCard = selection.SelectedCard;
         _commanderStepMode = selection.CommanderStepMode;
         _pickedUpUnitId = selection.PickedUpUnitId;
-        _commander = snapshot?.Battlefield.Units.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander && u.Faction == Faction.Player);
+        _commander = snapshot?.CommanderUnit;
     }
 
     public HexHighlightKind Classify(HexCoord hex)

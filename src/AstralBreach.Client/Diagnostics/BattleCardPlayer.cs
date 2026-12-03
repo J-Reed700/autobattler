@@ -10,9 +10,6 @@ namespace AstralBreach.Client.Diagnostics;
 /// </summary>
 public sealed class BattleCardPlayer
 {
-    // Guards against a hand of free cards that never leave play turning one window into an endless loop.
-    private const int MaxPlaysPerWindow = 12;
-
     private readonly BattleScreen _screen;
     private readonly RunProbe _probe;
 
@@ -26,7 +23,7 @@ public sealed class BattleCardPlayer
     public int PlayWhatIsAffordable()
     {
         int played = 0;
-        while (played < MaxPlaysPerWindow && TryPlayOneCard())
+        while (played < GreedyPick.MostPlays && TryPlayOneCard())
         {
             played++;
         }

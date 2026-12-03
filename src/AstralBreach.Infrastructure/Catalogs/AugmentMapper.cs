@@ -2,7 +2,6 @@ using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using AstralBreach.Application.Ports;
-using AstralBreach.Domain.Battle.Augments;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Events;

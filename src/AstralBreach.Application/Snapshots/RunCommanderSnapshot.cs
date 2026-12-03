@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Snapshots;
 
@@ -12,4 +13,8 @@ public sealed record RunCommanderSnapshot(
     int CurrentHp,
     int MaxHp,
     IReadOnlyList<ItemDefId> EquippedItemIds,
-    ForgeRestSnapshot ForgeRest);
+    ForgeRestSnapshot ForgeRest)
+{
+    /// <summary>Whether the commander has a slot left for another item, by the run's limit.</summary>
+    public bool HasFreeItemSlot => RunLoadout.HasFreeItemSlot(EquippedItemIds.Count);
+}
