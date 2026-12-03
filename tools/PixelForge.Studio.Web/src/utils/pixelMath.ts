@@ -50,6 +50,23 @@ export interface FloatingSelection {
   semanticOps: SemanticOp[];
 }
 
+export function putRgbaImageData(
+  ctx: CanvasRenderingContext2D,
+  bytes: Uint8Array | Uint8ClampedArray | null | undefined,
+  width: number,
+  height: number
+): boolean {
+  if (!bytes || width <= 0 || height <= 0) return false;
+  const expected = width * height * 4;
+  if (bytes.length !== expected) return false;
+  ctx.putImageData(
+    new ImageData(new Uint8ClampedArray(bytes), width, height),
+    0,
+    0
+  );
+  return true;
+}
+
 export function decodeToneGrid(
   base64: string | null,
   width: number,

@@ -2,12 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { studioApi } from "../api/client";
 import type {
   AssetSummary,
+  BackdropTierId,
   ChannelId,
   EditorTool,
   OnionSkinSource,
   PfoDocument,
+  PfoTierKey,
   ProceduralTweaks,
   RenderResponse,
+  RenderTier,
   RgbaPixel,
   SemanticOp,
   TierId,
@@ -37,6 +40,7 @@ import {
   upsertSemanticOp,
   type ActiveLayerRef,
 } from "../utils/pfoHelpers";
+import { AnimScrubberBar, type AnimFrameCache } from "./AnimScrubberBar";
 import { AssetBrowser } from "./AssetBrowser";
 import { EditorTopBar, ToolRail } from "./EditorToolbar";
 import { PixelCanvas } from "./PixelCanvas";
@@ -49,16 +53,24 @@ interface StudioEditorWorkspaceProps {
   assetsError: string | null;
   onRetryAssets: () => void;
   selectedUnitId: string;
+  selectedAssetKind: string;
   selectedTier: TierId;
-  onSelectUnitId: (unitId: string) => void;
+  onSelectAsset: (unitId: string, assetKind: string) => void;
   onSelectTier: (tier: TierId) => void;
-  onOverrideSaved: (unitId: string, hasOverride: boolean) => void;
+  onOverrideSaved: (unitId: string, assetKind: string, hasOverride: boolean) => void;
   onToast: (kind: "info" | "success" | "error", text: string) => void;
   reloadTrigger: number;
 }
 
 const MAX_HISTORY = 200;
 const PREFS_KEY = "pixelforge.studio.prefs.v1";
+const DEFAULT_CLIPS = [
+  "Idle_Loop",
+  "Sword_Idle",
+  "Sword_Attack",
+  "Spell_Simple_Idle_Loop",
+  "Pistol_Aim_Neutral",
+];
 
 function loadPreferences(): WorkspacePreferences {
   try {
@@ -87,6 +99,12 @@ function loadPreferences(): WorkspacePreferences {
   };
 }
 
+function parseClipFromSpec(spec: string): string {
+  const parts = spec.split(":");
+  if (parts.length >= 3 && parts[2]) return parts[2];
+  return "Sword_Idle";
+}
+
 export function StudioEditorWorkspace({
   active,
   assets,
@@ -94,8 +112,9 @@ export function StudioEditorWorkspace({
   assetsError,
   onRetryAssets,
   selectedUnitId,
+  selectedAssetKind,
   selectedTier,
-  onSelectUnitId,
+  onSelectAsset,
   onSelectTier,
   onOverrideSaved,
   onToast,
@@ -109,6 +128,7 @@ export function StudioEditorWorkspace({
   const [saving, setSaving] = useState(false);
   const [aligning, setAligning] = useState(false);
 
+  const [backdropLayer, setBackdropLayer] = useState<BackdropTierId>("composite");
   const [tool, setTool] = useState<EditorTool>("pencil");
   const [brushSize, setBrushSize] = useState(1);
   const [shapeFilled, setShapeFilled] = useState(false);
@@ -142,16 +162,27 @@ export function StudioEditorWorkspace({
   const [pureBaseBytes, setPureBaseBytes] = useState<Uint8Array | null>(null);
   const [overlayChannelBytes, setOverlayChannelBytes] = useState<Uint8Array | null>(null);
   const [boardPreview, setBoardPreview] = useState<TierPreviewBuffer | null>(null);
-  const [tierPreviews, setTierPreviews] = useState<Partial<Record<TierId, TierPreviewBuffer>>>({});
+  const [tierPreviews, setTierPreviews] = useState<Partial<Record<PfoTierKey, TierPreviewBuffer>>>({});
 
   const [selectionMask, setSelectionMask] = useState<Uint8Array | null>(null);
   const [floatingSelection, setFloatingSelection] = useState<FloatingSelection | null>(null);
   const clipboardRef = useRef<FloatingSelection | null>(null);
 
+  // Animation Reel state
+  const [animOpen, setAnimOpen] = useState(false);
+  const [animClip, setAnimClip] = useState("Sword_Idle");
+  const [availableClips, setAvailableClips] = useState<string[]>(DEFAULT_CLIPS);
+  const [animFrameCount, setAnimFrameCount] = useState(8);
+  const [animFps, setAnimFps] = useState(8);
+  const [animLoading, setAnimLoading] = useState(false);
+  const [animPlaying, setAnimPlaying] = useState(false);
+  const [animCache, setAnimCache] = useState<AnimFrameCache | null>(null);
+  const [animFrameIdx, setAnimFrameIdx] = useState(0);
+  const [animPreviewActive, setAnimPreviewActive] = useState(false);
+
   const renderSeqRef = useRef(0);
   const semDebounceRef = useRef<number | null>(null);
 
-  // Persist workspace preferences
   useEffect(() => {
     try {
       localStorage.setItem(PREFS_KEY, JSON.stringify(prefs));
@@ -161,27 +192,63 @@ export function StudioEditorWorkspace({
   }, [prefs]);
 
   const selectedAsset = useMemo(
-    () => assets.find((a) => a.unitId === selectedUnitId) ?? assets[0] ?? null,
-    [assets, selectedUnitId]
+    () =>
+      assets.find(
+        (a) =>
+          a.unitId === selectedUnitId &&
+          (a.assetKind || "unitforge") === (selectedAssetKind || "unitforge")
+      ) ??
+      assets.find((a) => a.unitId === selectedUnitId) ??
+      assets[0] ??
+      null,
+    [assets, selectedUnitId, selectedAssetKind]
   );
+
+  const activeKind = selectedAsset?.assetKind || "unitforge";
+  const isUnitForge = activeKind === "unitforge";
+
+  const activeRenderTier: RenderTier = useMemo(() => {
+    if (activeKind === "backdrop") return backdropLayer;
+    if (activeKind === "emblem" || activeKind === "card") return "default";
+    return selectedTier;
+  }, [activeKind, backdropLayer, selectedTier]);
+
+  const activePfoTierKey: PfoTierKey = activeRenderTier as PfoTierKey;
 
   useEffect(() => {
     if (!selectedUnitId && assets.length > 0) {
-      onSelectUnitId(assets[0].unitId);
+      onSelectAsset(assets[0].unitId, assets[0].assetKind || "unitforge");
     }
-  }, [assets, selectedUnitId, onSelectUnitId]);
+  }, [assets, selectedUnitId, onSelectAsset]);
+
+  // Animation playback interval
+  useEffect(() => {
+    if (!animPlaying || !animCache || animCache.bytesList.length === 0) return;
+    const ms = Math.max(40, Math.round(1000 / animFps));
+    const id = window.setInterval(() => {
+      setAnimFrameIdx((idx) => (idx + 1) % animCache.bytesList.length);
+    }, ms);
+    return () => window.clearInterval(id);
+  }, [animPlaying, animCache, animFps]);
 
   const showGrid = prefs.gridOverride !== null ? prefs.gridOverride : zoom >= 4;
 
-  const buildServerDraft = useCallback((doc: PfoDocument | null): PfoDocument | undefined => {
-    if (!doc) return undefined;
-    const copy = clonePfo(doc);
-    for (const k of ["standard", "elite", "champion", "board_96"] as const) {
-      const t = copy.tiers[k];
-      if (t) t.rgbaLayers = [];
-    }
-    return copy;
-  }, []);
+  const buildServerDraft = useCallback(
+    (doc: PfoDocument | null, kind: string): PfoDocument | undefined => {
+      if (!doc) return undefined;
+      if (kind !== "unitforge") {
+        // SDF assets use RGBA overrides on server only during export; client composites RGBA live
+        return undefined;
+      }
+      const copy = clonePfo(doc);
+      for (const k of ["standard", "elite", "champion", "board_96"] as const) {
+        const t = copy.tiers[k];
+        if (t) t.rgbaLayers = [];
+      }
+      return copy;
+    },
+    []
+  );
 
   const fetchOverlayChannel = useCallback(
     async (frameId: string, ch: ChannelId, expectedSeq: number) => {
@@ -202,31 +269,59 @@ export function StudioEditorWorkspace({
     [onToast]
   );
 
-  const renderTier = useCallback(
+  const renderAsset = useCallback(
     async (
       asset: AssetSummary,
-      tier: TierId,
+      renderTier: RenderTier,
       doc: PfoDocument | null,
       procTweaks: ProceduralTweaks,
       requestedChannel: ChannelId
     ) => {
       const seq = ++renderSeqRef.current;
+      const kind = asset.assetKind || "unitforge";
+      const unitMode = kind === "unitforge";
       setRendering(true);
       try {
         const res = await studioApi.renderFrame({
-          assetKind: asset.assetKind || "unitforge",
+          assetKind: kind,
           unitId: asset.unitId,
           spec: asset.spec,
-          tier,
-          size: 150,
-          includeBoard: true,
-          proceduralTweaks: procTweaks,
-          overrideDraft: buildServerDraft(doc),
+          tier: renderTier,
+          size: unitMode ? 150 : asset.width,
+          includeBoard: unitMode,
+          proceduralTweaks: unitMode ? procTweaks : undefined,
+          overrideDraft: buildServerDraft(doc, kind),
         });
         if (renderSeqRef.current !== seq) return;
 
-        setRenderMeta(res);
+        const safeCh = res.channels.includes(requestedChannel)
+          ? requestedChannel
+          : "final";
 
+        const finalPromise = studioApi.fetchChannelBytes(res.frameId, "final");
+        const basePromise = res.channels.includes("base")
+          ? studioApi.fetchChannelBytes(res.frameId, "base")
+          : finalPromise;
+        const overlayPromise =
+          safeCh === "final"
+            ? Promise.resolve(null)
+            : studioApi.fetchChannelBytes(res.frameId, safeCh);
+        const boardPromise =
+          unitMode && res.boardFrameId
+            ? studioApi.fetchChannelBytes(res.boardFrameId, "final")
+            : Promise.resolve(null);
+
+        const [finalBuf, baseBuf, overlayBuf, boardBuf] = await Promise.all([
+          finalPromise,
+          basePromise,
+          overlayPromise,
+          boardPromise,
+        ]);
+        if (renderSeqRef.current !== seq) return;
+
+        if (safeCh !== requestedChannel) {
+          setChannel(safeCh);
+        }
         if (res.palette.length > 0) {
           const hasMat = res.palette.some((p) => p.material === selectedMaterial);
           if (!hasMat) {
@@ -240,30 +335,14 @@ export function StudioEditorWorkspace({
           }
         }
 
-        const finalPromise = studioApi.fetchChannelBytes(res.frameId, "final");
-        const basePromise = studioApi.fetchChannelBytes(res.frameId, "base");
-        const overlayPromise =
-          requestedChannel === "final"
-            ? Promise.resolve(null)
-            : studioApi.fetchChannelBytes(res.frameId, requestedChannel);
-        const boardPromise = res.boardFrameId
-          ? studioApi.fetchChannelBytes(res.boardFrameId, "final")
-          : Promise.resolve(null);
-
-        const [finalBuf, baseBuf, overlayBuf, boardBuf] = await Promise.all([
-          finalPromise,
-          basePromise,
-          overlayPromise,
-          boardPromise,
-        ]);
-        if (renderSeqRef.current !== seq) return;
-
+        // Commit metadata + pixel buffers atomically after channel fetches resolve
+        setRenderMeta(res);
         setFinalBaseBytes(finalBuf.bytes);
         setPureBaseBytes(baseBuf.bytes);
         setOverlayChannelBytes(overlayBuf ? overlayBuf.bytes : null);
         setTierPreviews((prev) => ({
           ...prev,
-          [tier]: {
+          [renderTier]: {
             bytes: finalBuf.bytes,
             width: finalBuf.width || res.width,
             height: finalBuf.height || res.height,
@@ -275,6 +354,8 @@ export function StudioEditorWorkspace({
             width: boardBuf.width || res.boardWidth || 96,
             height: boardBuf.height || res.boardHeight || 96,
           });
+        } else if (!unitMode) {
+          setBoardPreview(null);
         }
       } catch (err) {
         if (renderSeqRef.current === seq) {
@@ -290,34 +371,64 @@ export function StudioEditorWorkspace({
     [buildServerDraft, onToast, selectedMaterial]
   );
 
-  // Load unit on selection or reload
+  // Load asset on selection or reloadTrigger
   useEffect(() => {
     if (!selectedAsset) return;
     let cancelled = false;
 
-    const loadUnit = async () => {
+    const loadAsset = async () => {
+      const kind = selectedAsset.assetKind || "unitforge";
+      const unitMode = kind === "unitforge";
+
       setUndoStack([]);
       setRedoStack([]);
       setDirty(false);
       setSelectionMask(null);
       setFloatingSelection(null);
+      setRenderMeta(null);
+      setFinalBaseBytes(null);
+      setPureBaseBytes(null);
+      setOverlayChannelBytes(null);
       setTierPreviews({});
       setBoardPreview(null);
+      setAnimPlaying(false);
+      setAnimPreviewActive(false);
+      setAnimCache(null);
+      setAnimFrameIdx(0);
+      setBackdropLayer("composite");
 
+      if (unitMode) {
+        const specClip = parseClipFromSpec(selectedAsset.spec);
+        setAnimClip(specClip);
+        setAvailableClips(Array.from(new Set([specClip, ...DEFAULT_CLIPS])));
+      }
+
+      // Pick a pleasant default zoom for larger backdrops vs 64px emblems
+      if (kind === "backdrop") setZoom(2);
+      else if (kind === "emblem") setZoom(6);
+      else if (kind === "card") setZoom(4);
+      else setZoom(4);
+
+      const defaultW = selectedAsset.width ?? 150;
+      const defaultH = selectedAsset.height ?? 150;
       let loadedDoc: PfoDocument;
       try {
-        const raw = await studioApi.getOverride(selectedAsset.unitId);
+        const raw = await studioApi.getOverride(selectedAsset.unitId, kind);
         loadedDoc = normalizePfoDocument(
           raw,
           selectedAsset.unitId,
           selectedAsset.spec,
-          selectedAsset.assetKind
+          kind,
+          defaultW,
+          defaultH
         );
       } catch {
         loadedDoc = createEmptyPfoDocument(
           selectedAsset.unitId,
           selectedAsset.spec,
-          selectedAsset.assetKind
+          kind,
+          defaultW,
+          defaultH
         );
       }
       if (cancelled) return;
@@ -330,67 +441,89 @@ export function StudioEditorWorkspace({
       };
       setTweaks(nextTweaks);
       setPfoDoc(loadedDoc);
-      const tData = getTierData(loadedDoc, selectedTier);
+
+      const initialTier: RenderTier =
+        kind === "backdrop"
+          ? "composite"
+          : kind === "emblem" || kind === "card"
+            ? "default"
+            : selectedTier;
+      const tData = getTierData(loadedDoc, initialTier as PfoTierKey);
       setActiveLayerRef({
         kind: "rgba",
         id: tData.rgbaLayers[0]?.id ?? "rgba-1",
       });
       setFitTrigger((n) => n + 1);
 
-      await renderTier(selectedAsset, selectedTier, loadedDoc, nextTweaks, channel);
+      await renderAsset(selectedAsset, initialTier, loadedDoc, nextTweaks, channel);
 
-      const otherTiers = (["standard", "elite", "champion"] as TierId[]).filter(
-        (t) => t !== selectedTier
-      );
-      for (const t of otherTiers) {
-        if (cancelled) return;
-        try {
-          const r = await studioApi.renderFrame({
-            assetKind: selectedAsset.assetKind || "unitforge",
-            unitId: selectedAsset.unitId,
-            spec: selectedAsset.spec,
-            tier: t,
-            size: 150,
-            includeBoard: false,
-            proceduralTweaks: nextTweaks,
-            overrideDraft: buildServerDraft(loadedDoc),
-          });
+      if (unitMode) {
+        const otherTiers = (["standard", "elite", "champion"] as TierId[]).filter(
+          (t) => t !== selectedTier
+        );
+        for (const t of otherTiers) {
           if (cancelled) return;
-          const buf = await studioApi.fetchChannelBytes(r.frameId, "final");
-          if (cancelled) return;
-          setTierPreviews((prev) => ({
-            ...prev,
-            [t]: { bytes: buf.bytes, width: buf.width || r.width, height: buf.height || r.height },
-          }));
-        } catch {
-          // Ignore non-fatal background thumbnail miss
+          try {
+            const r = await studioApi.renderFrame({
+              assetKind: "unitforge",
+              unitId: selectedAsset.unitId,
+              spec: selectedAsset.spec,
+              tier: t,
+              size: 150,
+              includeBoard: false,
+              proceduralTweaks: nextTweaks,
+              overrideDraft: buildServerDraft(loadedDoc, "unitforge"),
+            });
+            if (cancelled) return;
+            const buf = await studioApi.fetchChannelBytes(r.frameId, "final");
+            if (cancelled) return;
+            setTierPreviews((prev) => ({
+              ...prev,
+              [t]: { bytes: buf.bytes, width: buf.width || r.width, height: buf.height || r.height },
+            }));
+          } catch {
+            // Ignore non-fatal background thumbnail miss
+          }
         }
       }
     };
 
-    void loadUnit();
+    void loadAsset();
     return () => {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedAsset?.unitId, reloadTrigger]);
+  }, [selectedAsset?.unitId, selectedAsset?.assetKind, reloadTrigger]);
 
-  // Re-render on tier switch
-  const prevTierRef = useRef<TierId>(selectedTier);
+  // Re-render when UnitForge tier or Backdrop layer changes
+  const prevTierKeyRef = useRef<string>(`${activeKind}:${activeRenderTier}`);
   useEffect(() => {
-    if (prevTierRef.current === selectedTier) return;
-    prevTierRef.current = selectedTier;
+    const key = `${activeKind}:${activeRenderTier}`;
+    if (prevTierKeyRef.current === key) return;
+    prevTierKeyRef.current = key;
     setSelectionMask(null);
     setFloatingSelection(null);
+    setAnimPlaying(false);
+    setAnimPreviewActive(false);
+    setAnimCache(null);
     if (selectedAsset && pfoDoc) {
-      const tData = getTierData(pfoDoc, selectedTier);
+      const tData = getTierData(pfoDoc, activePfoTierKey);
       setActiveLayerRef({
         kind: "rgba",
         id: tData.rgbaLayers[0]?.id ?? "rgba-1",
       });
-      void renderTier(selectedAsset, selectedTier, pfoDoc, tweaks, channel);
+      void renderAsset(selectedAsset, activeRenderTier, pfoDoc, tweaks, channel);
     }
-  }, [selectedTier, selectedAsset, pfoDoc, tweaks, channel, renderTier]);
+  }, [
+    activeKind,
+    activeRenderTier,
+    activePfoTierKey,
+    selectedAsset,
+    pfoDoc,
+    tweaks,
+    channel,
+    renderAsset,
+  ]);
 
   const handleChannelChange = useCallback(
     (nextCh: ChannelId) => {
@@ -410,14 +543,24 @@ export function StudioEditorWorkspace({
       }
       semDebounceRef.current = window.setTimeout(() => {
         semDebounceRef.current = null;
-        void renderTier(selectedAsset, selectedTier, nextDoc, nextTweaks, channel);
+        void renderAsset(
+          selectedAsset,
+          activeRenderTier,
+          nextDoc,
+          nextTweaks,
+          channel
+        );
       }, 110);
     },
-    [selectedAsset, selectedTier, channel, renderTier]
+    [selectedAsset, activeRenderTier, channel, renderAsset]
   );
 
   const mutatePfo = useCallback(
     (mutator: (draft: PfoDocument) => void, triggerSemanticRender = false) => {
+      // Auto-pause animation preview if user begins editing
+      setAnimPlaying(false);
+      setAnimPreviewActive(false);
+
       setPfoDoc((prev) => {
         if (!prev) return prev;
         setUndoStack((u) => [...u.slice(-(MAX_HISTORY - 1)), clonePfo(prev)]);
@@ -426,13 +569,13 @@ export function StudioEditorWorkspace({
         mutator(next);
         next.updatedAt = new Date().toISOString();
         setDirty(true);
-        if (triggerSemanticRender) {
+        if (triggerSemanticRender && isUnitForge) {
           scheduleSemanticRender(next, tweaks);
         }
         return next;
       });
     },
-    [scheduleSemanticRender, tweaks]
+    [scheduleSemanticRender, tweaks, isUnitForge]
   );
 
   const handleUndo = useCallback(() => {
@@ -442,8 +585,8 @@ export function StudioEditorWorkspace({
     setRedoStack((r) => [...r, clonePfo(pfoDoc)]);
     setPfoDoc(prevDoc);
     setDirty(true);
-    scheduleSemanticRender(prevDoc, tweaks);
-  }, [undoStack, pfoDoc, scheduleSemanticRender, tweaks]);
+    if (isUnitForge) scheduleSemanticRender(prevDoc, tweaks);
+  }, [undoStack, pfoDoc, scheduleSemanticRender, tweaks, isUnitForge]);
 
   const handleRedo = useCallback(() => {
     if (redoStack.length === 0 || !pfoDoc) return;
@@ -452,83 +595,173 @@ export function StudioEditorWorkspace({
     setUndoStack((u) => [...u, clonePfo(pfoDoc)]);
     setPfoDoc(nextDoc);
     setDirty(true);
-    scheduleSemanticRender(nextDoc, tweaks);
-  }, [redoStack, pfoDoc, scheduleSemanticRender, tweaks]);
+    if (isUnitForge) scheduleSemanticRender(nextDoc, tweaks);
+  }, [redoStack, pfoDoc, scheduleSemanticRender, tweaks, isUnitForge]);
 
   const handleSave = useCallback(async () => {
     if (!pfoDoc || !selectedAsset) return;
     setSaving(true);
+    const kind = selectedAsset.assetKind || "unitforge";
     try {
       const toSave = clonePfo(pfoDoc);
       toSave.updatedAt = new Date().toISOString();
-      toSave.proceduralTweaks = tweaks;
-      if (renderMeta?.anchor && toSave.tiers[selectedTier]) {
-        toSave.tiers[selectedTier]!.anchor = renderMeta.anchor;
+      toSave.assetKind = kind;
+      if (isUnitForge) {
+        toSave.proceduralTweaks = tweaks;
       }
-      const saved = await studioApi.saveOverride(selectedAsset.unitId, toSave);
+      if (renderMeta?.anchor && toSave.tiers[activePfoTierKey]) {
+        toSave.tiers[activePfoTierKey]!.anchor = renderMeta.anchor;
+      }
+      const saved = await studioApi.saveOverride(selectedAsset.unitId, toSave, kind);
       setPfoDoc(
         normalizePfoDocument(
           saved,
           selectedAsset.unitId,
           selectedAsset.spec,
-          selectedAsset.assetKind
+          kind,
+          renderMeta?.width ?? 150,
+          renderMeta?.height ?? 150
         )
       );
       setDirty(false);
-      onOverrideSaved(selectedAsset.unitId, true);
-      onToast("success", `Saved art/unitforge/overrides/${selectedAsset.unitId}.pfo.json`);
+      onOverrideSaved(selectedAsset.unitId, kind, true);
+      const savedPath =
+        kind === "unitforge"
+          ? `art/unitforge/overrides/${selectedAsset.unitId}.pfo.json`
+          : `data/art_overrides/${kind}_${selectedAsset.unitId}.pfo.json`;
+      onToast("success", `Saved ${savedPath}`);
     } catch (err) {
       onToast("error", err instanceof Error ? err.message : "Failed to save .pfo.json");
     } finally {
       setSaving(false);
     }
-  }, [pfoDoc, selectedAsset, tweaks, renderMeta, selectedTier, onOverrideSaved, onToast]);
+  }, [
+    pfoDoc,
+    selectedAsset,
+    isUnitForge,
+    tweaks,
+    renderMeta,
+    activePfoTierKey,
+    onOverrideSaved,
+    onToast,
+  ]);
 
   const handleAutoAlign = useCallback(async () => {
     if (!selectedAsset || !renderMeta?.driftInfo?.hasDrift) return;
+    const kind = selectedAsset.assetKind || "unitforge";
     setAligning(true);
     try {
-      const aligned = await studioApi.alignOverride(selectedAsset.unitId, {
-        tier: selectedTier,
-        dx: renderMeta.driftInfo.dx,
-        dy: renderMeta.driftInfo.dy,
-        newAnchor: renderMeta.anchor,
-      });
+      const aligned = await studioApi.alignOverride(
+        selectedAsset.unitId,
+        {
+          tier: activePfoTierKey,
+          dx: renderMeta.driftInfo.dx,
+          dy: renderMeta.driftInfo.dy,
+          newAnchor: renderMeta.anchor,
+        },
+        kind
+      );
       const norm = normalizePfoDocument(
         aligned,
         selectedAsset.unitId,
         selectedAsset.spec,
-        selectedAsset.assetKind
+        kind,
+        renderMeta.width,
+        renderMeta.height
       );
       setPfoDoc(norm);
       setDirty(false);
       onToast(
         "success",
-        `Aligned ${selectedTier} overrides (${renderMeta.driftInfo.dx}, ${renderMeta.driftInfo.dy})`
+        `Aligned ${activePfoTierKey} overrides (${renderMeta.driftInfo.dx}, ${renderMeta.driftInfo.dy})`
       );
-      await renderTier(selectedAsset, selectedTier, norm, tweaks, channel);
+      await renderAsset(selectedAsset, activeRenderTier, norm, tweaks, channel);
     } catch (err) {
       onToast("error", err instanceof Error ? err.message : "Auto-align failed");
     } finally {
       setAligning(false);
     }
-  }, [selectedAsset, renderMeta, selectedTier, onToast, renderTier, tweaks, channel]);
+  }, [
+    selectedAsset,
+    renderMeta,
+    activePfoTierKey,
+    onToast,
+    renderAsset,
+    activeRenderTier,
+    tweaks,
+    channel,
+  ]);
+
+  const handleLoadAndPlayAnim = useCallback(async () => {
+    if (!selectedAsset || !isUnitForge) return;
+    setAnimLoading(true);
+    setAnimPlaying(false);
+    try {
+      const res = await studioApi.renderAnim({
+        unitId: selectedAsset.unitId,
+        spec: selectedAsset.spec,
+        tier: selectedTier,
+        clip: animClip,
+        frames: animFrameCount,
+        size: 150,
+      });
+      if (res.availableClips && res.availableClips.length > 0) {
+        setAvailableClips(res.availableClips);
+      }
+      if (res.warning) {
+        onToast("info", res.warning);
+      }
+      const bytesList = await Promise.all(
+        res.frameIds.map((fid) =>
+          studioApi.fetchChannelBytes(fid, "final").then((r) => r.bytes)
+        )
+      );
+      setAnimCache({
+        clip: res.clip,
+        phases: res.phases,
+        bytesList,
+        width: res.width,
+        height: res.height,
+      });
+      setAnimFrameIdx(0);
+      setAnimPreviewActive(true);
+      setAnimPlaying(true);
+    } catch (err) {
+      onToast(
+        "error",
+        err instanceof Error ? err.message : "Failed to render animation reel"
+      );
+    } finally {
+      setAnimLoading(false);
+    }
+  }, [selectedAsset, isUnitForge, selectedTier, animClip, animFrameCount, onToast]);
 
   const currentTierData = useMemo(
     () =>
       pfoDoc
-        ? getTierData(pfoDoc, selectedTier)
+        ? getTierData(pfoDoc, activePfoTierKey)
         : createEmptyPfoDocument("unit", "").tiers.standard!,
-    [pfoDoc, selectedTier]
+    [pfoDoc, activePfoTierKey]
   );
 
-  const resolvedLayer = useMemo(
-    () => resolveActiveLayer(currentTierData, activeLayerRef),
-    [currentTierData, activeLayerRef]
-  );
+  const resolvedLayer = useMemo(() => {
+    if (!isUnitForge) {
+      const idx = currentTierData.rgbaLayers.findIndex(
+        (l) => l.id === activeLayerRef.id
+      );
+      const layer =
+        idx >= 0 ? currentTierData.rgbaLayers[idx] : currentTierData.rgbaLayers[0];
+      return {
+        kind: "rgba" as const,
+        layer: layer ?? createEmptyPfoDocument("sdf", activeKind).tiers.default!.rgbaLayers[0],
+        index: Math.max(0, idx),
+      };
+    }
+    return resolveActiveLayer(currentTierData, activeLayerRef);
+  }, [isUnitForge, currentTierData, activeLayerRef, activeKind]);
 
-  const canvasWidth = renderMeta?.width || 150;
-  const canvasHeight = renderMeta?.height || 150;
+  const canvasWidth = renderMeta?.width || selectedAsset?.width || 150;
+  const canvasHeight = renderMeta?.height || selectedAsset?.height || 150;
 
   const toneGrid = useMemo(
     () =>
@@ -552,7 +785,18 @@ export function StudioEditorWorkspace({
     return tierPreviews[onionSource]?.bytes ?? null;
   }, [onionSource, pureBaseBytes, tierPreviews]);
 
-  // Selection & Floating Helpers
+  // Display bytes: cached animation frame when previewing reel, else live editable finalBaseBytes
+  const displayedBaseBytes = useMemo(() => {
+    if (
+      animPreviewActive &&
+      animCache &&
+      animCache.bytesList[animFrameIdx]
+    ) {
+      return animCache.bytesList[animFrameIdx];
+    }
+    return finalBaseBytes;
+  }, [animPreviewActive, animCache, animFrameIdx, finalBaseBytes]);
+
   const liftSelectionFromActiveLayer = useCallback((): FloatingSelection | null => {
     if (!selectionMask || !selectionMaskHasPixels(selectionMask)) return null;
     if (resolvedLayer.layer.locked) {
@@ -581,8 +825,8 @@ export function StudioEditorWorkspace({
       }
       if (lifted.length === 0) return null;
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target = tier.rgbaLayers.find((l) => l.id === resolvedLayer.layer.id);
         if (target) target.pixels = remain;
       }, false);
@@ -615,8 +859,8 @@ export function StudioEditorWorkspace({
       }
       if (lifted.length === 0) return null;
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target = tier.semanticLayers.find((l) => l.id === resolvedLayer.layer.id);
         if (target) target.ops = remain;
       }, true);
@@ -638,7 +882,7 @@ export function StudioEditorWorkspace({
     canvasWidth,
     canvasHeight,
     mutatePfo,
-    selectedTier,
+    activePfoTierKey,
     onToast,
   ]);
 
@@ -646,8 +890,8 @@ export function StudioEditorWorkspace({
     if (!floatingSelection) return;
     if (floatingSelection.kind === "rgba") {
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target =
           tier.rgbaLayers.find((l) => l.id === activeLayerRef.id) ??
           tier.rgbaLayers[0];
@@ -663,8 +907,8 @@ export function StudioEditorWorkspace({
       }, false);
     } else {
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target =
           tier.semanticLayers.find((l) => l.id === activeLayerRef.id) ??
           tier.semanticLayers[0];
@@ -683,7 +927,7 @@ export function StudioEditorWorkspace({
   }, [
     floatingSelection,
     mutatePfo,
-    selectedTier,
+    activePfoTierKey,
     activeLayerRef.id,
     canvasWidth,
     canvasHeight,
@@ -721,7 +965,6 @@ export function StudioEditorWorkspace({
       onToast("info", "Selected region has no opaque procedural base pixels");
       return;
     }
-    // Switch to first RGBA layer so floating pixels land on RGBA layer
     const targetRgba = currentTierData.rgbaLayers[0];
     if (targetRgba) {
       setActiveLayerRef({ kind: "rgba", id: targetRgba.id });
@@ -758,7 +1001,14 @@ export function StudioEditorWorkspace({
     const [bx, by, bw, bh] = bounds;
     if (resolvedLayer.kind === "rgba") {
       const pixels = resolvedLayer.layer.pixels
-        .filter((p) => p.x >= 0 && p.y >= 0 && p.x < canvasWidth && p.y < canvasHeight && selectionMask[p.y * canvasWidth + p.x])
+        .filter(
+          (p) =>
+            p.x >= 0 &&
+            p.y >= 0 &&
+            p.x < canvasWidth &&
+            p.y < canvasHeight &&
+            selectionMask[p.y * canvasWidth + p.x]
+        )
         .map((p) => ({ x: p.x - bx, y: p.y - by, rgba: p.rgba }));
       clipboardRef.current = {
         kind: "rgba",
@@ -772,7 +1022,14 @@ export function StudioEditorWorkspace({
       onToast("info", `Copied ${pixels.length} RGBA pixels`);
     } else {
       const ops = resolvedLayer.layer.ops
-        .filter((o) => o.x >= 0 && o.y >= 0 && o.x < canvasWidth && o.y < canvasHeight && selectionMask[o.y * canvasWidth + o.x])
+        .filter(
+          (o) =>
+            o.x >= 0 &&
+            o.y >= 0 &&
+            o.x < canvasWidth &&
+            o.y < canvasHeight &&
+            selectionMask[o.y * canvasWidth + o.x]
+        )
         .map((o) => ({ ...o, x: o.x - bx, y: o.y - by }));
       clipboardRef.current = {
         kind: "semantic",
@@ -799,23 +1056,37 @@ export function StudioEditorWorkspace({
     }
     if (resolvedLayer.kind === "rgba") {
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target = tier.rgbaLayers.find((l) => l.id === resolvedLayer.layer.id);
         if (target) {
           target.pixels = target.pixels.filter(
-            (p) => !(p.x >= 0 && p.y >= 0 && p.x < canvasWidth && p.y < canvasHeight && selectionMask[p.y * canvasWidth + p.x])
+            (p) =>
+              !(
+                p.x >= 0 &&
+                p.y >= 0 &&
+                p.x < canvasWidth &&
+                p.y < canvasHeight &&
+                selectionMask[p.y * canvasWidth + p.x]
+              )
           );
         }
       }, false);
     } else {
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target = tier.semanticLayers.find((l) => l.id === resolvedLayer.layer.id);
         if (target) {
           target.ops = target.ops.filter(
-            (o) => !(o.x >= 0 && o.y >= 0 && o.x < canvasWidth && o.y < canvasHeight && selectionMask[o.y * canvasWidth + o.x])
+            (o) =>
+              !(
+                o.x >= 0 &&
+                o.y >= 0 &&
+                o.x < canvasWidth &&
+                o.y < canvasHeight &&
+                selectionMask[o.y * canvasWidth + o.x]
+              )
           );
         }
       }, true);
@@ -826,7 +1097,7 @@ export function StudioEditorWorkspace({
     resolvedLayer,
     onToast,
     mutatePfo,
-    selectedTier,
+    activePfoTierKey,
     canvasWidth,
     canvasHeight,
   ]);
@@ -869,7 +1140,9 @@ export function StudioEditorWorkspace({
         e.preventDefault();
         if (clipboardRef.current) {
           if (floatingSelection) commitFloatingSelection();
-          setFloatingSelection(JSON.parse(JSON.stringify(clipboardRef.current)) as FloatingSelection);
+          setFloatingSelection(
+            JSON.parse(JSON.stringify(clipboardRef.current)) as FloatingSelection
+          );
           setTool("move");
         }
         return;
@@ -916,7 +1189,9 @@ export function StudioEditorWorkspace({
           if (!lifted) return;
         }
         setFloatingSelection((prev) =>
-          prev ? { ...prev, offsetX: prev.offsetX + dx, offsetY: prev.offsetY + dy } : null
+          prev
+            ? { ...prev, offsetX: prev.offsetX + dx, offsetY: prev.offsetY + dy }
+            : null
         );
         return;
       }
@@ -1005,8 +1280,8 @@ export function StudioEditorWorkspace({
     (edits: { x: number; y: number; rgba: string | null }[]) => {
       if (edits.length === 0) return;
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target =
           tier.rgbaLayers.find((l) => l.id === resolvedLayer.layer.id) ??
           tier.rgbaLayers[0];
@@ -1018,7 +1293,7 @@ export function StudioEditorWorkspace({
         target.pixels = pixels;
       }, false);
     },
-    [mutatePfo, selectedTier, resolvedLayer.layer.id]
+    [mutatePfo, activePfoTierKey, resolvedLayer.layer.id]
   );
 
   const handleCommitSemanticBatch = useCallback(
@@ -1028,8 +1303,8 @@ export function StudioEditorWorkspace({
     ) => {
       if (edits.length === 0) return;
       mutatePfo((draft) => {
-        const tier = getTierData(draft, selectedTier);
-        draft.tiers[selectedTier] = tier;
+        const tier = getTierData(draft, activePfoTierKey);
+        draft.tiers[activePfoTierKey] = tier;
         const target =
           tier.semanticLayers.find((l) => l.id === resolvedLayer.layer.id) ??
           tier.semanticLayers[0];
@@ -1069,11 +1344,11 @@ export function StudioEditorWorkspace({
         target.ops = ops;
       }, true);
     },
-    [mutatePfo, selectedTier, resolvedLayer.layer.id]
+    [mutatePfo, activePfoTierKey, resolvedLayer.layer.id]
   );
 
   const compositedTierPreviews = useMemo(() => {
-    const activePreview = tierPreviews[selectedTier];
+    const activePreview = tierPreviews[activePfoTierKey];
     if (!activePreview) return tierPreviews;
     const composited = compositeRgbaLayers(
       activePreview.bytes,
@@ -1083,13 +1358,13 @@ export function StudioEditorWorkspace({
     );
     return {
       ...tierPreviews,
-      [selectedTier]: {
+      [activePfoTierKey]: {
         width: activePreview.width,
         height: activePreview.height,
         bytes: new Uint8Array(composited),
       },
     };
-  }, [tierPreviews, selectedTier, currentTierData.rgbaLayers]);
+  }, [tierPreviews, activePfoTierKey, currentTierData.rgbaLayers]);
 
   const handleCopyCSharpSnippet = useCallback(async () => {
     const lines: string[] = [
@@ -1111,7 +1386,9 @@ export function StudioEditorWorkspace({
       );
     }
     if (lines.length === 1) {
-      lines.push(`// No palette overrides modified yet — adjust a MaterialSlot in Procedural Lab.`);
+      lines.push(
+        `// No palette overrides modified yet — adjust a MaterialSlot in Procedural Lab.`
+      );
     }
     const snippet = lines.join("\n");
     try {
@@ -1127,9 +1404,10 @@ export function StudioEditorWorkspace({
       <AssetBrowser
         assets={assets}
         selectedUnitId={selectedAsset?.unitId ?? ""}
+        selectedAssetKind={activeKind}
         loading={assetsLoading}
         error={assetsError}
-        onSelectUnit={(a) => onSelectUnitId(a.unitId)}
+        onSelectUnit={(a) => onSelectAsset(a.unitId, a.assetKind || "unitforge")}
         onRetry={onRetryAssets}
       />
 
@@ -1138,7 +1416,7 @@ export function StudioEditorWorkspace({
           zoom={zoom}
           onZoomChange={setZoom}
           onFitZoom={() => {
-            setZoom(4);
+            setZoom(activeKind === "backdrop" ? 2 : activeKind === "emblem" ? 6 : 4);
             setFitTrigger((n) => n + 1);
           }}
           showGrid={showGrid}
@@ -1165,6 +1443,7 @@ export function StudioEditorWorkspace({
           shapeFilled={shapeFilled}
           onToggleShapeFilled={() => setShapeFilled((v) => !v)}
           channel={channel}
+          availableChannels={renderMeta?.channels}
           onChannelChange={handleChannelChange}
           channelOpacity={prefs.channelOpacity}
           onChannelOpacityChange={(channelOpacity) =>
@@ -1201,90 +1480,133 @@ export function StudioEditorWorkspace({
             activeLayerKind={resolvedLayer.kind}
           />
 
-          <PixelCanvas
-            width={canvasWidth}
-            height={canvasHeight}
-            finalBaseBytes={finalBaseBytes}
-            overlayChannelBytes={overlayChannelBytes}
-            channel={channel}
-            channelOpacity={prefs.channelOpacity}
-            onionBytes={onionBytes}
-            onionOpacity={onionOpacity}
-            tierData={currentTierData}
-            activeLayerKind={resolvedLayer.kind}
-            activeLayerLocked={resolvedLayer.layer.locked}
-            tool={tool}
-            brushSize={brushSize}
-            pixelPerfect={prefs.pixelPerfect}
-            dither2x2={prefs.dither2x2}
-            shapeFilled={shapeFilled}
-            checkerboard={prefs.checkerboard}
-            symmetryX={prefs.symmetryX}
-            symmetryColumn={symmetryColumn}
-            zoom={zoom}
-            onZoomChange={setZoom}
-            showGrid={showGrid}
-            showFaceBoxes={showFaceBoxes}
-            showLintOverlay={showLintOverlay}
-            faceCheck={renderMeta?.faceCheck ?? null}
-            anchor={renderMeta?.anchor ?? null}
-            driftInfo={renderMeta?.driftInfo ?? null}
-            aligning={aligning}
-            onAutoAlign={() => void handleAutoAlign()}
-            palette={renderMeta?.palette ?? []}
-            toneGrid={toneGrid}
-            selectedColor={selectedColor}
-            selectedMaterial={selectedMaterial}
-            selectedTone={selectedTone}
-            pixelsPerMeter={renderMeta?.pixelScale?.pixelsPerMeter ?? 0}
-            lintFlags={renderMeta?.lintFlags ?? []}
-            selectionMask={selectionMask}
-            onSelectionMaskChange={setSelectionMask}
-            floatingSelection={floatingSelection}
-            onBeginDragFloating={liftSelectionFromActiveLayer}
-            onMoveFloating={(dx, dy) =>
-              setFloatingSelection((prev) =>
-                prev
-                  ? { ...prev, offsetX: prev.offsetX + dx, offsetY: prev.offsetY + dy }
-                  : null
-              )
-            }
-            onFlipFloatingH={() => {
-              const target = floatingSelection ?? liftSelectionFromActiveLayer();
-              if (target) setFloatingSelection(flipFloatingHorizontal(target));
-            }}
-            onFlipFloatingV={() => {
-              const target = floatingSelection ?? liftSelectionFromActiveLayer();
-              if (target) setFloatingSelection(flipFloatingVertical(target));
-            }}
-            onRotateFloatingCW={() => {
-              const target = floatingSelection ?? liftSelectionFromActiveLayer();
-              if (target) setFloatingSelection(rotateFloating90CW(target));
-            }}
-            onCommitFloating={commitFloatingSelection}
-            onClearSelectionOrFloating={() => {
-              setFloatingSelection(null);
-              setSelectionMask(null);
-            }}
-            onCopyFromBaseToRgba={copyFromBaseToRgba}
-            onPickSample={({ hex, material, tone }) => {
-              setSelectedColor(`${hex.slice(0, 7)}ff`);
-              if (material) setSelectedMaterial(material);
-              if (typeof tone === "number") setSelectedTone(tone);
-            }}
-            onCommitRgbaBatch={handleCommitRgbaBatch}
-            onCommitSemanticBatch={handleCommitSemanticBatch}
-            onLockedWarn={() => onToast("info", "Unlock the active layer before painting")}
-            fitTrigger={fitTrigger}
-          />
+          <div className="canvas-and-anim">
+            <PixelCanvas
+              width={canvasWidth}
+              height={canvasHeight}
+              finalBaseBytes={displayedBaseBytes}
+              overlayChannelBytes={animPreviewActive ? null : overlayChannelBytes}
+              channel={animPreviewActive ? "final" : channel}
+              channelOpacity={prefs.channelOpacity}
+              onionBytes={animPreviewActive ? null : onionBytes}
+              onionOpacity={onionOpacity}
+              tierData={currentTierData}
+              activeLayerKind={resolvedLayer.kind}
+              activeLayerLocked={resolvedLayer.layer.locked}
+              tool={tool}
+              brushSize={brushSize}
+              pixelPerfect={prefs.pixelPerfect}
+              dither2x2={prefs.dither2x2}
+              shapeFilled={shapeFilled}
+              checkerboard={prefs.checkerboard}
+              symmetryX={prefs.symmetryX}
+              symmetryColumn={symmetryColumn}
+              zoom={zoom}
+              onZoomChange={setZoom}
+              showGrid={showGrid}
+              showFaceBoxes={showFaceBoxes}
+              showLintOverlay={showLintOverlay}
+              faceCheck={renderMeta?.faceCheck ?? null}
+              anchor={renderMeta?.anchor ?? null}
+              driftInfo={renderMeta?.driftInfo ?? null}
+              aligning={aligning}
+              onAutoAlign={() => void handleAutoAlign()}
+              palette={renderMeta?.palette ?? []}
+              toneGrid={toneGrid}
+              selectedColor={selectedColor}
+              selectedMaterial={selectedMaterial}
+              selectedTone={selectedTone}
+              pixelsPerMeter={renderMeta?.pixelScale?.pixelsPerMeter ?? 0}
+              lintFlags={renderMeta?.lintFlags ?? []}
+              selectionMask={selectionMask}
+              onSelectionMaskChange={setSelectionMask}
+              floatingSelection={floatingSelection}
+              onBeginDragFloating={liftSelectionFromActiveLayer}
+              onMoveFloating={(dx, dy) =>
+                setFloatingSelection((prev) =>
+                  prev
+                    ? { ...prev, offsetX: prev.offsetX + dx, offsetY: prev.offsetY + dy }
+                    : null
+                )
+              }
+              onFlipFloatingH={() => {
+                const target = floatingSelection ?? liftSelectionFromActiveLayer();
+                if (target) setFloatingSelection(flipFloatingHorizontal(target));
+              }}
+              onFlipFloatingV={() => {
+                const target = floatingSelection ?? liftSelectionFromActiveLayer();
+                if (target) setFloatingSelection(flipFloatingVertical(target));
+              }}
+              onRotateFloatingCW={() => {
+                const target = floatingSelection ?? liftSelectionFromActiveLayer();
+                if (target) setFloatingSelection(rotateFloating90CW(target));
+              }}
+              onCommitFloating={commitFloatingSelection}
+              onClearSelectionOrFloating={() => {
+                setFloatingSelection(null);
+                setSelectionMask(null);
+              }}
+              onCopyFromBaseToRgba={copyFromBaseToRgba}
+              onPickSample={({ hex, material, tone }) => {
+                setSelectedColor(`${hex.slice(0, 7)}ff`);
+                if (material) setSelectedMaterial(material);
+                if (typeof tone === "number") setSelectedTone(tone);
+              }}
+              onCommitRgbaBatch={handleCommitRgbaBatch}
+              onCommitSemanticBatch={handleCommitSemanticBatch}
+              onLockedWarn={() => onToast("info", "Unlock the active layer before painting")}
+              fitTrigger={fitTrigger}
+            />
+
+            {isUnitForge && (
+              <AnimScrubberBar
+                open={animOpen}
+                onToggleOpen={() => setAnimOpen((v) => !v)}
+                clip={animClip}
+                availableClips={availableClips}
+                onClipChange={setAnimClip}
+                frameCount={animFrameCount}
+                onFrameCountChange={setAnimFrameCount}
+                fps={animFps}
+                onFpsChange={setAnimFps}
+                playing={animPlaying}
+                loading={animLoading}
+                animCache={animCache}
+                activeFrameIdx={animFrameIdx}
+                onSelectFrameIdx={(idx) => {
+                  setAnimPlaying(false);
+                  setAnimPreviewActive(true);
+                  setAnimFrameIdx(idx);
+                }}
+                onLoadAndPlay={() => void handleLoadAndPlayAnim()}
+                onTogglePlay={() => {
+                  if (!animCache) {
+                    void handleLoadAndPlayAnim();
+                    return;
+                  }
+                  setAnimPreviewActive(true);
+                  setAnimPlaying((p) => !p);
+                }}
+                onStopAnimPreview={() => {
+                  setAnimPlaying(false);
+                  setAnimPreviewActive(false);
+                }}
+              />
+            )}
+          </div>
         </div>
       </main>
 
       <RightInspector
         unitId={selectedAsset?.unitId ?? ""}
+        assetKind={activeKind}
+        canvasWidth={canvasWidth}
+        canvasHeight={canvasHeight}
         frameId={renderMeta?.frameId ?? null}
         activeTier={selectedTier}
+        activeTierKey={activePfoTierKey}
         onSelectTier={onSelectTier}
+        onSelectBackdropLayer={setBackdropLayer}
         tierPreviews={compositedTierPreviews}
         boardPreview={boardPreview}
         palette={renderMeta?.palette ?? []}
@@ -1303,8 +1625,8 @@ export function StudioEditorWorkspace({
         onAddLayer={(kind, stage) => {
           let newId = "";
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba") {
               newId = nextUniqueLayerId(
                 "rgba",
@@ -1339,8 +1661,8 @@ export function StudioEditorWorkspace({
         onDuplicateLayer={(kind, id) => {
           let newId = "";
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba") {
               const idx = tier.rgbaLayers.findIndex((l) => l.id === id);
               if (idx < 0) return;
@@ -1363,8 +1685,8 @@ export function StudioEditorWorkspace({
         }}
         onDeleteLayer={(kind, id) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba" && tier.rgbaLayers.length > 1) {
               tier.rgbaLayers = tier.rgbaLayers.filter((l) => l.id !== id);
               if (activeLayerRef.id === id) {
@@ -1380,8 +1702,8 @@ export function StudioEditorWorkspace({
         }}
         onRenameLayer={(kind, id, name) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const list = kind === "rgba" ? tier.rgbaLayers : tier.semanticLayers;
             const target = list.find((l) => l.id === id);
             if (target) target.name = name;
@@ -1389,8 +1711,8 @@ export function StudioEditorWorkspace({
         }}
         onMoveLayer={(kind, id, dir) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba") {
               moveLayerInPlace(tier.rgbaLayers, id, dir);
             } else {
@@ -1400,8 +1722,8 @@ export function StudioEditorWorkspace({
         }}
         onMergeDownLayer={(kind, id) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba") {
               const idx = tier.rgbaLayers.findIndex((l) => l.id === id);
               if (idx < 0 || idx + 1 >= tier.rgbaLayers.length) return;
@@ -1425,8 +1747,8 @@ export function StudioEditorWorkspace({
         }}
         onToggleLayerVisible={(kind, id) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const list = kind === "rgba" ? tier.rgbaLayers : tier.semanticLayers;
             const target = list.find((l) => l.id === id);
             if (target) target.visible = !target.visible;
@@ -1434,8 +1756,8 @@ export function StudioEditorWorkspace({
         }}
         onToggleLayerLock={(kind, id) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const list = kind === "rgba" ? tier.rgbaLayers : tier.semanticLayers;
             const target = list.find((l) => l.id === id);
             if (target) target.locked = !target.locked;
@@ -1443,32 +1765,32 @@ export function StudioEditorWorkspace({
         }}
         onChangeRgbaOpacity={(id, opacity) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const target = tier.rgbaLayers.find((l) => l.id === id);
             if (target) target.opacity = opacity;
           }, false);
         }}
         onChangeRgbaBlendMode={(id, blendMode) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const target = tier.rgbaLayers.find((l) => l.id === id);
             if (target) target.blendMode = blendMode;
           }, false);
         }}
         onChangeSemanticStage={(id, stage) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             const target = tier.semanticLayers.find((l) => l.id === id);
             if (target) target.stage = stage;
           }, true);
         }}
         onClearLayer={(kind, id) => {
           mutatePfo((draft) => {
-            const tier = getTierData(draft, selectedTier);
-            draft.tiers[selectedTier] = tier;
+            const tier = getTierData(draft, activePfoTierKey);
+            draft.tiers[activePfoTierKey] = tier;
             if (kind === "rgba") {
               const target = tier.rgbaLayers.find((l) => l.id === id);
               if (target) target.pixels = [];
@@ -1485,7 +1807,7 @@ export function StudioEditorWorkspace({
         tweaks={tweaks}
         onChangeTweaks={(nextTweaks) => {
           setTweaks(nextTweaks);
-          if (selectedAsset && pfoDoc) {
+          if (selectedAsset && pfoDoc && isUnitForge) {
             scheduleSemanticRender(pfoDoc, nextTweaks);
           }
         }}

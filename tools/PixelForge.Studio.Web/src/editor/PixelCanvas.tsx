@@ -30,6 +30,7 @@ import {
   mergeSelectionMasks,
   normalizeLintFlag,
   parseHexRgba,
+  putRgbaImageData,
   rasterizeEllipse,
   rasterizeRect,
   readToneCell,
@@ -266,47 +267,41 @@ export function PixelCanvas({
   }, []);
 
   const compositeBytes = useMemo(() => {
-    if (!finalBaseBytes || finalBaseBytes.length < width * height * 4) return null;
+    const expected = width * height * 4;
+    if (!finalBaseBytes || expected <= 0 || finalBaseBytes.length !== expected) {
+      return null;
+    }
     return compositeRgbaLayers(finalBaseBytes, width, height, tierData.rgbaLayers);
   }, [finalBaseBytes, width, height, tierData.rgbaLayers]);
 
   // Upload final composite into offscreen canvas
   useEffect(() => {
-    if (!compositeBytes) return;
     const off = ensureOffscreen(finalOffscreenRef, width, height);
     const ctx = off.getContext("2d");
     if (!ctx) return;
-    ctx.putImageData(
-      new ImageData(new Uint8ClampedArray(compositeBytes), width, height),
-      0,
-      0
-    );
+    if (!putRgbaImageData(ctx, compositeBytes, width, height)) {
+      ctx.clearRect(0, 0, width, height);
+    }
   }, [compositeBytes, width, height]);
 
   // Upload overlay diagnostic channel into offscreen canvas
   useEffect(() => {
-    if (!overlayChannelBytes || overlayChannelBytes.length < width * height * 4) return;
     const off = ensureOffscreen(overlayOffscreenRef, width, height);
     const ctx = off.getContext("2d");
     if (!ctx) return;
-    ctx.putImageData(
-      new ImageData(new Uint8ClampedArray(overlayChannelBytes), width, height),
-      0,
-      0
-    );
+    if (!putRgbaImageData(ctx, overlayChannelBytes, width, height)) {
+      ctx.clearRect(0, 0, width, height);
+    }
   }, [overlayChannelBytes, width, height]);
 
   // Upload onion skin buffer into offscreen canvas
   useEffect(() => {
-    if (!onionBytes || onionBytes.length < width * height * 4) return;
     const off = ensureOffscreen(onionOffscreenRef, width, height);
     const ctx = off.getContext("2d");
     if (!ctx) return;
-    ctx.putImageData(
-      new ImageData(new Uint8ClampedArray(onionBytes), width, height),
-      0,
-      0
-    );
+    if (!putRgbaImageData(ctx, onionBytes, width, height)) {
+      ctx.clearRect(0, 0, width, height);
+    }
   }, [onionBytes, width, height]);
 
   const drawViewport = useCallback(() => {
@@ -353,8 +348,17 @@ export function PixelCanvas({
       }
     }
 
+    const expectedBytes = width * height * 4;
+
     // Onion-skin reference under active sprite
-    if (onionBytes && onionOffscreenRef.current && onionOpacity > 0) {
+    if (
+      onionBytes &&
+      onionBytes.length === expectedBytes &&
+      onionOffscreenRef.current &&
+      onionOffscreenRef.current.width === width &&
+      onionOffscreenRef.current.height === height &&
+      onionOpacity > 0
+    ) {
       ctx.save();
       ctx.globalAlpha = onionOpacity;
       ctx.drawImage(onionOffscreenRef.current, ox, oy, artW, artH);
@@ -362,7 +366,13 @@ export function PixelCanvas({
     }
 
     // Final sprite
-    if (finalOffscreenRef.current && compositeBytes) {
+    if (
+      finalOffscreenRef.current &&
+      finalOffscreenRef.current.width === width &&
+      finalOffscreenRef.current.height === height &&
+      compositeBytes &&
+      compositeBytes.length === expectedBytes
+    ) {
       ctx.drawImage(finalOffscreenRef.current, ox, oy, artW, artH);
     }
 
@@ -370,7 +380,10 @@ export function PixelCanvas({
     if (
       channel !== "final" &&
       overlayChannelBytes &&
+      overlayChannelBytes.length === expectedBytes &&
       overlayOffscreenRef.current &&
+      overlayOffscreenRef.current.width === width &&
+      overlayOffscreenRef.current.height === height &&
       channelOpacity > 0
     ) {
       ctx.save();
