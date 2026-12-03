@@ -38,8 +38,9 @@ public static class Program
     {
         StudioPaths paths = new(StudioPaths.FindRepoRoot());
         WebApplicationBuilder builder = WebApplication.CreateBuilder();
+        builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
         builder.WebHost.UseUrls($"http://127.0.0.1:{port}");
-        ConfigureServices(builder, paths);
+        ConfigureServices(builder, paths, port);
 
         WebApplication app = builder.Build();
         app.UseCors("StudioDev");
@@ -53,13 +54,17 @@ public static class Program
         await app.RunAsync().ConfigureAwait(false);
     }
 
-    private static void ConfigureServices(WebApplicationBuilder builder, StudioPaths paths)
+    private static void ConfigureServices(WebApplicationBuilder builder, StudioPaths paths, int port)
     {
         builder.Services.Configure<JsonOptions>(opts =>
             opts.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
 
         builder.Services.AddCors(opts => opts.AddPolicy("StudioDev", policy =>
-            policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+            policy.WithOrigins(
+                    $"http://127.0.0.1:{port}",
+                    $"http://localhost:{port}",
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173")
                 .AllowAnyHeader()
                 .AllowAnyMethod()
                 .AllowCredentials()));
