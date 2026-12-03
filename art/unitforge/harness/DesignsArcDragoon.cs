@@ -27,6 +27,8 @@ public static partial class Designs
             .Bones(1.12f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.04f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.08f, 1.08f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#deb04c"))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3d4658")))
             .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(tier.Size());
