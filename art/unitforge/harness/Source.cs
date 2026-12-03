@@ -20,7 +20,7 @@ public sealed record Source(Func<float, List<MeshTri>> Pose, Func<float, List<Pl
             Tier tier = idParts.Length > 1 ? Enum.Parse<Tier>(idParts[1], ignoreCase: true) : Tier.Standard;
             UnitBuild build = Designs.Get(p[1]);
             Matrix4x4 yaw = Matrix4x4.CreateRotationY(((p.Length > 4 ? float.Parse(p[4]) : 0f) + build.Facing) * MathF.PI / 180f);
-            return new Source(ph => Turned(build.Pose(p[2], ph), yaw), ph => build.Marks(p[2], ph).Select(m => m.Moved(yaw)).ToList(), build.Look(), p.Length > 3 ? float.Parse(p[3]) : 0f, false)
+            return new Source(ph => Turned(build.Pose(p[2], ph), yaw), ph => build.Marks(p[2], ph).Select(m => m.Moved(yaw)).ToList(), build.Look(), p.Length > 3 ? float.Parse(p[3]) : 0f, true)
             {
                 UnitId = idParts[0],
                 UnitTier = tier,
