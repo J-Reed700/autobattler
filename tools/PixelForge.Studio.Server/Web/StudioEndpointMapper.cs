@@ -3,6 +3,7 @@ using System.Text.Json;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using PixelForge.Studio.Server.Assets;
+using PixelForge.Studio.Server.Export;
 using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
 using PixelForge.Studio.Server.Rendering;
@@ -26,6 +27,7 @@ public static class StudioEndpointMapper
 
         MapAssetAndRenderRoutes(app);
         MapOverrideAndHarnessRoutes(app);
+        MapExportRoutes(app);
         MapReviewReadRoutes(app);
         MapReviewMutationRoutes(app);
         MapWebSocketAndStaticSpa(app, paths);
@@ -44,16 +46,9 @@ public static class StudioEndpointMapper
 
         app.MapGet("/api/assets", (AssetCatalogService catalog) => Results.Ok(catalog.ListAssets()));
 
-        app.MapPost("/api/render", async (RenderRequest req, StudioRenderService render, CancellationToken ct) =>
-        {
-            if (string.IsNullOrWhiteSpace(req.UnitId) && string.IsNullOrWhiteSpace(req.Spec))
-            {
-                return Results.BadRequest(new { error = "unitId or spec is required." });
-            }
+        app.MapPost("/api/render", RenderFrameAsync);
 
-            RenderResponse response = await render.RenderAsync(req, ct).ConfigureAwait(false);
-            return Results.Ok(response);
-        });
+        app.MapPost("/api/render/anim", RenderAnimAsync);
 
         app.MapGet("/api/render/{frameId}/png", (
             string frameId,
@@ -63,16 +58,39 @@ public static class StudioEndpointMapper
             StudioRenderService render) => ExportRenderPng(frameId, scale, channel, download, render));
 
         app.MapGet("/api/render/{frameId}/{channel}", (string frameId, string channel, StudioRenderService render, HttpResponse res) =>
-        {
-            if (!render.TryGetChannel(frameId, channel, out CachedRenderFrame frame, out byte[] bytes))
-            {
-                return Results.NotFound();
-            }
+            GetRenderChannel(frameId, channel, render, res));
+    }
 
-            res.Headers["X-Image-Width"] = frame.Width.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            res.Headers["X-Image-Height"] = frame.Height.ToString(System.Globalization.CultureInfo.InvariantCulture);
-            return Results.Bytes(bytes, "application/octet-stream");
-        });
+    private static async Task<IResult> RenderFrameAsync(RenderRequest req, StudioRenderService render, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(req.UnitId) && string.IsNullOrWhiteSpace(req.Spec))
+        {
+            return Results.BadRequest(new { error = "unitId or spec is required." });
+        }
+
+        return Results.Ok(await render.RenderAsync(req, ct).ConfigureAwait(false));
+    }
+
+    private static async Task<IResult> RenderAnimAsync(AnimRenderRequest req, StudioRenderService render, CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(req.UnitId) && string.IsNullOrWhiteSpace(req.Spec))
+        {
+            return Results.BadRequest(new { error = "unitId or spec is required." });
+        }
+
+        return Results.Ok(await render.RenderAnimAsync(req, ct).ConfigureAwait(false));
+    }
+
+    private static IResult GetRenderChannel(string frameId, string channel, StudioRenderService render, HttpResponse res)
+    {
+        if (!render.TryGetChannel(frameId, channel, out CachedRenderFrame frame, out byte[] bytes))
+        {
+            return Results.NotFound();
+        }
+
+        res.Headers["X-Image-Width"] = frame.Width.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        res.Headers["X-Image-Height"] = frame.Height.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return Results.Bytes(bytes, "application/octet-stream");
     }
 
     private static IResult ExportRenderPng(
@@ -103,30 +121,33 @@ public static class StudioEndpointMapper
 
     private static void MapOverrideAndHarnessRoutes(WebApplication app)
     {
-        app.MapGet("/api/overrides/{unitId}", (string unitId, OverrideStore store) =>
+        app.MapGet("/api/overrides/{unitId}", (string unitId, string? assetKind, OverrideStore store) =>
         {
-            OverrideDocument? doc = store.Load(unitId);
+            OverrideDocument? doc = store.Load(unitId, assetKind ?? "unitforge");
             return doc is null ? Results.NoContent() : Results.Ok(doc);
         });
 
         app.MapPut("/api/overrides/{unitId}", async (
             string unitId,
+            string? assetKind,
             OverrideDocument doc,
             OverrideStore store,
             StudioWebSocketHub ws,
             CancellationToken ct) =>
         {
-            OverrideDocument saved = store.Save(unitId, doc);
-            await ws.BroadcastAsync("override_saved", new { unitId }, ct).ConfigureAwait(false);
+            string kind = assetKind ?? doc.AssetKind;
+            OverrideDocument saved = store.Save(unitId, doc, kind);
+            await ws.BroadcastAsync("override_saved", new { unitId, assetKind = saved.AssetKind }, ct).ConfigureAwait(false);
             return Results.Ok(saved);
         });
 
         app.MapPost("/api/overrides/{unitId}/align", async (
             string unitId,
+            string? assetKind,
             AlignOverridesRequest req,
             OverrideMigrator migrator,
             StudioWebSocketHub ws,
-            CancellationToken ct) => await AlignOverridesAsync(unitId, req, migrator, ws, ct).ConfigureAwait(false));
+            CancellationToken ct) => await AlignOverridesAsync(unitId, assetKind ?? "unitforge", req, migrator, ws, ct).ConfigureAwait(false));
 
         app.MapPost("/api/harness/rebuild", async (HarnessAssemblyHost harness, StudioWebSocketHub ws, CancellationToken ct) =>
         {
@@ -136,20 +157,35 @@ public static class StudioEndpointMapper
         });
     }
 
+    private static void MapExportRoutes(WebApplication app)
+    {
+        app.MapPost("/api/export/sprites", async (
+            SpriteExportRequest req,
+            SpriteExportService exporter,
+            StudioWebSocketHub ws,
+            CancellationToken ct) =>
+        {
+            SpriteExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
+            await ws.BroadcastAsync("sprites_exported", new { result.ExportedUnits, result.ManifestPath }, ct).ConfigureAwait(false);
+            return Results.Ok(result);
+        });
+    }
+
     private static async Task<IResult> AlignOverridesAsync(
         string unitId,
+        string assetKind,
         AlignOverridesRequest req,
         OverrideMigrator migrator,
         StudioWebSocketHub ws,
         CancellationToken ct)
     {
-        OverrideDocument? aligned = migrator.AlignTier(unitId, req);
+        OverrideDocument? aligned = migrator.AlignTier(unitId, req, assetKind);
         if (aligned is null)
         {
             return Results.NotFound();
         }
 
-        await ws.BroadcastAsync("override_saved", new { unitId }, ct).ConfigureAwait(false);
+        await ws.BroadcastAsync("override_saved", new { unitId, assetKind = aligned.AssetKind }, ct).ConfigureAwait(false);
         return Results.Ok(aligned);
     }
 

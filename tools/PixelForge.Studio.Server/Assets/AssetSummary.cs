@@ -26,4 +26,13 @@ public sealed class AssetSummary
 
     /// <summary>Whether a saved <c>.pfo.json</c> override file exists for this unit.</summary>
     public bool HasOverride { get; init; }
+
+    /// <summary>Native canvas width in pixels.</summary>
+    public int Width { get; init; } = 150;
+
+    /// <summary>Native canvas height in pixels.</summary>
+    public int Height { get; init; } = 150;
+
+    /// <summary>Selectable tier or layer keys for this asset.</summary>
+    public IReadOnlyList<string> Layers { get; init; } = ["standard", "elite", "champion"];
 }

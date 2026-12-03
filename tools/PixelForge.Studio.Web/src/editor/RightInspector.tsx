@@ -20,14 +20,16 @@ import {
 } from "lucide-react";
 import { studioApi } from "../api/client";
 import type {
+  BackdropTierId,
   MaterialFinish,
   OnionSkinSource,
   PaletteRampDto,
   PfoTierData,
+  PfoTierKey,
   ProceduralTweaks,
   TierId,
 } from "../types/studio";
-import { parseHexRgba, toHexRgba } from "../utils/pixelMath";
+import { parseHexRgba, putRgbaImageData, toHexRgba } from "../utils/pixelMath";
 import type { ActiveLayerRef } from "../utils/pfoHelpers";
 
 export interface TierPreviewBuffer {
@@ -38,10 +40,15 @@ export interface TierPreviewBuffer {
 
 interface RightInspectorProps {
   unitId: string;
+  assetKind: string;
+  canvasWidth: number;
+  canvasHeight: number;
   frameId: string | null;
   activeTier: TierId;
+  activeTierKey: PfoTierKey;
   onSelectTier: (tier: TierId) => void;
-  tierPreviews: Partial<Record<TierId, TierPreviewBuffer>>;
+  onSelectBackdropLayer: (layer: BackdropTierId) => void;
+  tierPreviews: Partial<Record<PfoTierKey, TierPreviewBuffer>>;
   boardPreview: TierPreviewBuffer | null;
   palette: PaletteRampDto[];
   selectedMaterial: string;
@@ -123,18 +130,17 @@ function MiniPixelCanvas({
       ctx.restore();
     }
 
-    if (buffer && buffer.bytes.length >= buffer.width * buffer.height * 4) {
+    if (
+      buffer &&
+      buffer.width > 0 &&
+      buffer.height > 0 &&
+      buffer.bytes.length === buffer.width * buffer.height * 4
+    ) {
       const off = document.createElement("canvas");
       off.width = buffer.width;
       off.height = buffer.height;
       const octx = off.getContext("2d");
-      if (octx) {
-        const img = new ImageData(
-          new Uint8ClampedArray(buffer.bytes),
-          buffer.width,
-          buffer.height
-        );
-        octx.putImageData(img, 0, 0);
+      if (octx && putRgbaImageData(octx, buffer.bytes, buffer.width, buffer.height)) {
         ctx.drawImage(off, 0, 0, width, height);
       }
     }
@@ -153,9 +159,14 @@ function MiniPixelCanvas({
 
 export function RightInspector({
   unitId,
+  assetKind,
+  canvasWidth,
+  canvasHeight,
   frameId,
   activeTier,
+  activeTierKey,
   onSelectTier,
+  onSelectBackdropLayer,
   tierPreviews,
   boardPreview,
   palette,
@@ -213,12 +224,15 @@ export function RightInspector({
     setEditingLayerId(null);
   };
 
+  const isUnitForge = !assetKind || assetKind === "unitforge";
+  const isBackdrop = assetKind === "backdrop";
+
   const triggerPngDownload = (scale: number) => {
     if (!frameId) return;
     const url = studioApi.pngExportUrl(frameId, scale, "final", true);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${unitId}_${activeTier}_${scale}x.png`;
+    a.download = `${unitId}_${activeTierKey}_${scale}x.png`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -226,10 +240,16 @@ export function RightInspector({
 
   return (
     <aside className="panel right-inspector">
-      {/* Live 96px Board & 3-Tier Strip */}
+      {/* Live Preview & Tiers / Backdrop Layers */}
       <section className="inspector-section">
         <div className="panel-header">
-          <span className="panel-title">Live Board &amp; Tiers</span>
+          <span className="panel-title">
+            {isUnitForge
+              ? "Live Board & Tiers"
+              : isBackdrop
+                ? "Backdrop Layers"
+                : "SDF Asset Preview"}
+          </span>
           <div className="header-actions">
             {frameId && (
               <>
@@ -254,40 +274,66 @@ export function RightInspector({
           </div>
         </div>
 
-        <div className="board-pedestal-wrap">
-          <MiniPixelCanvas
-            buffer={boardPreview}
-            width={96}
-            height={96}
-            hexPedestal
-            className="board-preview-canvas"
-          />
-          <div className="board-pedestal-caption">
-            <span>1× Arena Hex (96×96)</span>
-            <span className="muted">True board scale</span>
-          </div>
-        </div>
-
-        <div className="tier-strip" role="group" aria-label="Unit tier">
-          {(["standard", "elite", "champion"] as TierId[]).map((tier) => (
-            <button
-              key={tier}
-              type="button"
-              className={`tier-card ${activeTier === tier ? "active" : ""}`}
-              onClick={() => onSelectTier(tier)}
-            >
+        {isUnitForge ? (
+          <>
+            <div className="board-pedestal-wrap">
               <MiniPixelCanvas
-                buffer={tierPreviews[tier]}
-                width={64}
-                height={64}
-                className="tier-thumb"
+                buffer={boardPreview}
+                width={96}
+                height={96}
+                hexPedestal
+                className="board-preview-canvas"
               />
-              <span className="tier-label">
-                {tier === "standard" ? "Std" : tier === "elite" ? "Elite" : "Champ"}
-              </span>
-            </button>
-          ))}
-        </div>
+              <div className="board-pedestal-caption">
+                <span>1× Arena Hex (96×96)</span>
+                <span className="muted">True board scale</span>
+              </div>
+            </div>
+
+            <div className="tier-strip" role="group" aria-label="Unit tier">
+              {(["standard", "elite", "champion"] as TierId[]).map((tier) => (
+                <button
+                  key={tier}
+                  type="button"
+                  className={`tier-card ${activeTier === tier ? "active" : ""}`}
+                  onClick={() => onSelectTier(tier)}
+                >
+                  <MiniPixelCanvas
+                    buffer={tierPreviews[tier]}
+                    width={64}
+                    height={64}
+                    className="tier-thumb"
+                  />
+                  <span className="tier-label">
+                    {tier === "standard" ? "Std" : tier === "elite" ? "Elite" : "Champ"}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : isBackdrop ? (
+          <div className="backdrop-layer-pills" role="group" aria-label="Backdrop parallax layers">
+            {(["composite", "sky", "far", "near"] as BackdropTierId[]).map((layerId) => (
+              <button
+                key={layerId}
+                type="button"
+                className={`toggle-btn ${activeTierKey === layerId ? "active" : ""}`}
+                onClick={() => onSelectBackdropLayer(layerId)}
+              >
+                <span>{layerId.charAt(0).toUpperCase() + layerId.slice(1)}</span>
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="sdf-summary-box">
+            <span className={`kind-pill kind-${assetKind}`}>
+              {assetKind.toUpperCase()}
+            </span>
+            <span className="mono muted">
+              {canvasWidth}×{canvasHeight} native px · RGBA Override
+            </span>
+          </div>
+        )}
       </section>
 
       {/* OKLCH ScenePalette Ramp Grid */}
@@ -391,14 +437,16 @@ export function RightInspector({
             >
               <Plus size={10} /> RGBA
             </button>
-            <button
-              type="button"
-              className="btn-ghost-xs"
-              onClick={() => onAddLayer("semantic", "pre_outline")}
-              title="Add Semantic Override layer"
-            >
-              <Plus size={10} /> Sem
-            </button>
+            {isUnitForge && (
+              <button
+                type="button"
+                className="btn-ghost-xs"
+                onClick={() => onAddLayer("semantic", "pre_outline")}
+                title="Add Semantic Override layer"
+              >
+                <Plus size={10} /> Sem
+              </button>
+            )}
           </div>
         </div>
 
@@ -586,8 +634,8 @@ export function RightInspector({
             );
           })}
 
-          {/* Semantic Override Layers */}
-          {tierData.semanticLayers.map((layer, idx) => {
+          {/* Semantic Override Layers (UnitForge only) */}
+          {isUnitForge && tierData.semanticLayers.map((layer, idx) => {
             const isActive =
               activeLayer.kind === "semantic" && activeLayer.id === layer.id;
             return (
@@ -744,7 +792,8 @@ export function RightInspector({
         </div>
       </section>
 
-      {/* Collapsible Procedural Lab */}
+      {/* Collapsible Procedural Lab (UnitForge only) */}
+      {isUnitForge && (
       <section className="inspector-section">
         <div
           className="panel-header clickable"
@@ -901,6 +950,7 @@ export function RightInspector({
           </div>
         )}
       </section>
+      )}
     </aside>
   );
 }

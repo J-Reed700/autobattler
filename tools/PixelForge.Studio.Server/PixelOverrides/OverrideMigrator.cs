@@ -16,11 +16,11 @@ public sealed class OverrideMigrator
     /// Shifts all semantic ops and RGBA pixels in the specified tier by <c>(dx, dy)</c>,
     /// clipping out-of-bounds coordinates, updates the tier anchor, and saves atomically.
     /// </summary>
-    public OverrideDocument? AlignTier(string unitId, AlignOverridesRequest request)
+    public OverrideDocument? AlignTier(string unitId, AlignOverridesRequest request, string assetKind = "unitforge")
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
         ArgumentNullException.ThrowIfNull(request);
-        OverrideDocument? existing = _store.Load(unitId);
+        OverrideDocument? existing = _store.Load(unitId, assetKind);
         if (existing is null)
         {
             return null;
@@ -57,7 +57,7 @@ public sealed class OverrideMigrator
             Tiers = updatedTiers,
         };
 
-        return _store.Save(unitId, updated);
+        return _store.Save(unitId, updated, assetKind);
     }
 
     private static PfoSemanticLayer ShiftSemanticLayer(PfoSemanticLayer layer, int dx, int dy, int width, int height)

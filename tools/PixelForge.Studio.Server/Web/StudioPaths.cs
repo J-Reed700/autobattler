@@ -15,6 +15,8 @@ public sealed class StudioPaths
         UnitsTxtPath = Path.Combine(UnitForgeDir, "units.txt");
         DataUnitsJsonPath = Path.Combine(RepoRoot, "data", "units.json");
         OverridesDir = Path.Combine(UnitForgeDir, "overrides");
+        DataArtOverridesDir = Path.Combine(RepoRoot, "data", "art_overrides");
+        DefaultExportsDir = Path.Combine(UnitForgeDir, "exports");
         ReviewsInboxDir = Path.Combine(UnitForgeDir, "reviews", "inbox");
         ReviewsOutboxDir = Path.Combine(UnitForgeDir, "reviews", "outbox");
         WebDistDir = Path.Combine(RepoRoot, "tools", "PixelForge.Studio.Web", "dist");
@@ -43,6 +45,12 @@ public sealed class StudioPaths
 
     /// <summary>Absolute path to <c>art/unitforge/overrides</c>.</summary>
     public string OverridesDir { get; }
+
+    /// <summary>Absolute path to <c>data/art_overrides</c>.</summary>
+    public string DataArtOverridesDir { get; }
+
+    /// <summary>Absolute path to <c>art/unitforge/exports</c>.</summary>
+    public string DefaultExportsDir { get; }
 
     /// <summary>Absolute path to <c>art/unitforge/reviews/inbox</c>.</summary>
     public string ReviewsInboxDir { get; }

@@ -27,6 +27,9 @@ const CHANNELS: { id: ChannelId; label: string }[] = [
   { id: "occlusion", label: "Occlusion" },
   { id: "shadow", label: "Shadow" },
   { id: "composite", label: "Composite" },
+  { id: "sky", label: "Sky" },
+  { id: "far", label: "Far" },
+  { id: "near", label: "Near" },
 ];
 
 interface EditorTopBarProps {
@@ -48,6 +51,7 @@ interface EditorTopBarProps {
   shapeFilled: boolean;
   onToggleShapeFilled: () => void;
   channel: ChannelId;
+  availableChannels?: string[];
   onChannelChange: (c: ChannelId) => void;
   channelOpacity: number;
   onChannelOpacityChange: (op: number) => void;
@@ -80,6 +84,7 @@ export function EditorTopBar({
   shapeFilled,
   onToggleShapeFilled,
   channel,
+  availableChannels,
   onChannelChange,
   channelOpacity,
   onChannelOpacityChange,
@@ -219,7 +224,12 @@ export function EditorTopBar({
           onChange={(e) => onChannelChange(e.target.value as ChannelId)}
           aria-label="Diagnostic channel"
         >
-          {CHANNELS.map((c) => (
+          {CHANNELS.filter(
+            (c) =>
+              !availableChannels ||
+              availableChannels.length === 0 ||
+              availableChannels.includes(c.id)
+          ).map((c) => (
             <option key={c.id} value={c.id}>
               {c.label}
             </option>

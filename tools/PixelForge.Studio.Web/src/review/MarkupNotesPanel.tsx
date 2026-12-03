@@ -68,7 +68,11 @@ export function MarkupNotesPanel({
 
   const state = item.reviewState;
   const targetEditorTier: TierId =
-    focusedTier && focusedTier !== "board" ? focusedTier : "champion";
+    focusedTier === "standard" ||
+    focusedTier === "elite" ||
+    focusedTier === "champion"
+      ? focusedTier
+      : "champion";
 
   return (
     <aside className="panel markup-panel">

@@ -1,4 +1,13 @@
-import { HelpCircle, RefreshCw, Sparkles, Wifi, WifiOff } from "lucide-react";
+import { useState } from "react";
+import {
+  ChevronDown,
+  HelpCircle,
+  PackageCheck,
+  RefreshCw,
+  Sparkles,
+  Wifi,
+  WifiOff,
+} from "lucide-react";
 import type { WsConnectionStatus } from "../api/ws";
 import type { WorkspaceMode } from "../types/studio";
 
@@ -8,7 +17,11 @@ interface TopNavBarProps {
   pendingReviewCount: number;
   wsStatus: WsConnectionStatus;
   rebuilding: boolean;
+  exportingSprites: boolean;
+  currentUnitId: string;
+  currentAssetKind: string;
   onRebuildHarness: () => void;
+  onExportSprites: (scope: "current" | "overridden" | "all") => void;
   onOpenShortcuts: () => void;
 }
 
@@ -18,9 +31,15 @@ export function TopNavBar({
   pendingReviewCount,
   wsStatus,
   rebuilding,
+  exportingSprites,
+  currentUnitId,
+  currentAssetKind,
   onRebuildHarness,
+  onExportSprites,
   onOpenShortcuts,
 }: TopNavBarProps) {
+  const [exportMenuOpen, setExportMenuOpen] = useState(false);
+
   return (
     <header className="topbar">
       <div className="topbar-left">
@@ -51,15 +70,81 @@ export function TopNavBar({
           >
             <span>Review &amp; Annotate</span>
             {pendingReviewCount > 0 && (
-              <span className="badge-pending" title={`${pendingReviewCount} pending unit reviews`}>
+              <span
+                className="badge-pending"
+                title={`${pendingReviewCount} pending unit reviews`}
+              >
                 {pendingReviewCount}
               </span>
             )}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={mode === "arena"}
+            className={`mode-tab ${mode === "arena" ? "active" : ""}`}
+            onClick={() => onModeChange("arena")}
+          >
+            Arena Lineup
           </button>
         </nav>
       </div>
 
       <div className="topbar-right">
+        <div className="dropdown-wrap">
+          <button
+            type="button"
+            className={`btn btn-secondary btn-sm ${exportingSprites ? "is-busy" : ""}`}
+            disabled={exportingSprites}
+            onClick={() => setExportMenuOpen((v) => !v)}
+            title="Bake transparent game sprite cutouts with .pfo.json overrides"
+          >
+            <PackageCheck size={13} />
+            <span>{exportingSprites ? "Exporting…" : "Export Sprites"}</span>
+            <ChevronDown size={11} />
+          </button>
+
+          {exportMenuOpen && (
+            <div
+              className="dropdown-menu"
+              onMouseLeave={() => setExportMenuOpen(false)}
+            >
+              {currentUnitId && currentAssetKind === "unitforge" && (
+                <button
+                  type="button"
+                  className="dropdown-item"
+                  onClick={() => {
+                    setExportMenuOpen(false);
+                    onExportSprites("current");
+                  }}
+                >
+                  Current Unit ({currentUnitId})
+                </button>
+              )}
+              <button
+                type="button"
+                className="dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onExportSprites("overridden");
+                }}
+              >
+                Overridden Units (.pfo.json)
+              </button>
+              <button
+                type="button"
+                className="dropdown-item"
+                onClick={() => {
+                  setExportMenuOpen(false);
+                  onExportSprites("all");
+                }}
+              >
+                All 141 Roster Units
+              </button>
+            </div>
+          )}
+        </div>
+
         <button
           type="button"
           className="icon-btn"

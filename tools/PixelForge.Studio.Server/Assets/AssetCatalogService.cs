@@ -24,42 +24,44 @@ public sealed class AssetCatalogService
         }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
     private readonly StudioPaths _paths;
+    private readonly SdfAssetCatalog _sdfCatalog;
 
     /// <summary>Initializes the catalog service.</summary>
-    public AssetCatalogService(StudioPaths paths)
+    public AssetCatalogService(StudioPaths paths, SdfAssetCatalog sdfCatalog)
     {
         ArgumentNullException.ThrowIfNull(paths);
+        ArgumentNullException.ThrowIfNull(sdfCatalog);
         _paths = paths;
+        _sdfCatalog = sdfCatalog;
     }
 
-    /// <summary>Reads all UnitForge assets from <c>units.txt</c> with metadata and override flags.</summary>
+    /// <summary>Reads all UnitForge and SDF assets with metadata and override flags.</summary>
     public IReadOnlyList<AssetSummary> ListAssets()
     {
         Dictionary<string, UnitMetadata> metadata = LoadUnitMetadata();
         List<AssetSummary> assets = [];
-        if (!File.Exists(_paths.UnitsTxtPath))
+        if (File.Exists(_paths.UnitsTxtPath))
         {
-            return assets;
+            foreach (string rawLine in File.ReadLines(_paths.UnitsTxtPath))
+            {
+                string line = rawLine.Trim();
+                if (!line.StartsWith("u:", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                string[] parts = line.Split(':');
+                if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
+                {
+                    continue;
+                }
+
+                string unitId = parts[1].Trim();
+                assets.Add(BuildSummary(unitId, line, metadata));
+            }
         }
 
-        foreach (string rawLine in File.ReadLines(_paths.UnitsTxtPath))
-        {
-            string line = rawLine.Trim();
-            if (!line.StartsWith("u:", StringComparison.Ordinal))
-            {
-                continue;
-            }
-
-            string[] parts = line.Split(':');
-            if (parts.Length < 2 || string.IsNullOrWhiteSpace(parts[1]))
-            {
-                continue;
-            }
-
-            string unitId = parts[1].Trim();
-            assets.Add(BuildSummary(unitId, line, metadata));
-        }
-
+        assets.AddRange(_sdfCatalog.ListSdfAssets());
         return assets;
     }
 

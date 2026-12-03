@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http.Json;
 using PixelForge.Studio.Server.Assets;
+using PixelForge.Studio.Server.Export;
 using PixelForge.Studio.Server.PixelOverrides;
 using PixelForge.Studio.Server.Rendering;
 using PixelForge.Studio.Server.Reviews;
@@ -30,7 +31,12 @@ public static class Program
             return await RunSubmitAsync(args).ConfigureAwait(false);
         }
 
-        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173]");
+        if (string.Equals(args[0], "export-sprites", StringComparison.OrdinalIgnoreCase))
+        {
+            return await RunExportSpritesAsync(args).ConfigureAwait(false);
+        }
+
+        Console.Error.WriteLine("Usage: serve [--port 4173] | submit --manifest <path> [--port 4173] | export-sprites [--unit <id>] [--only-overridden] [--out <dir>]");
         return 2;
     }
 
@@ -71,7 +77,6 @@ public static class Program
 
         builder.Services.AddSingleton(paths);
         builder.Services.AddSingleton<StudioWebSocketHub>();
-        builder.Services.AddSingleton<AssetCatalogService>();
         builder.Services.AddSingleton<OverrideStore>();
         builder.Services.AddSingleton<OverrideApplier>();
         builder.Services.AddSingleton<OverrideMigrator>();
@@ -79,9 +84,13 @@ public static class Program
         builder.Services.AddSingleton<LintAnalyzer>();
         builder.Services.AddSingleton<ProceduralTweaksApplier>();
         builder.Services.AddSingleton<HarnessAssemblyHost>();
+        builder.Services.AddSingleton<SdfAssetCatalog>();
+        builder.Services.AddSingleton<AssetCatalogService>();
         builder.Services.AddSingleton<UnitForgeApiExecutor>();
         builder.Services.AddSingleton<HarnessPipelineExecutor>();
+        builder.Services.AddSingleton<SdfAssetRenderService>();
         builder.Services.AddSingleton<StudioRenderService>();
+        builder.Services.AddSingleton<SpriteExportService>();
         builder.Services.AddSingleton<ReviewQueueService>();
         builder.Services.AddSingleton<FeedbackExporter>();
         builder.Services.AddHostedService<HarnessFileWatcher>();
@@ -104,6 +113,33 @@ public static class Program
 
         int port = ParsePort(args, DefaultPort);
         await NotifyRunningServerAsync(port, registered).ConfigureAwait(false);
+        return 0;
+    }
+
+    private static async Task<int> RunExportSpritesAsync(string[] args)
+    {
+        StudioPaths paths = new(StudioPaths.FindRepoRoot());
+        OverrideStore overrideStore = new(paths);
+        OverrideApplier overrideApplier = new();
+        DiagnosticEncoder encoder = new();
+        LintAnalyzer lintAnalyzer = new();
+        ProceduralTweaksApplier tweaksApplier = new();
+        using HarnessAssemblyHost harness = new(paths);
+        harness.TryPreload();
+        SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
+        AssetCatalogService catalog = new(paths, sdfCatalog);
+        UnitForgeApiExecutor apiExecutor = new(encoder, lintAnalyzer);
+        HarnessPipelineExecutor pipelineExecutor = new(overrideApplier, encoder, tweaksApplier, lintAnalyzer);
+        SpriteExportService exporter = new(paths, catalog, overrideStore, harness, apiExecutor, pipelineExecutor);
+
+        SpriteExportRequest req = new()
+        {
+            UnitId = ParseFlagValue(args, "--unit"),
+            OnlyOverridden = args.Any(a => string.Equals(a, "--only-overridden", StringComparison.OrdinalIgnoreCase)),
+            OutDir = ParseFlagValue(args, "--out"),
+        };
+        SpriteExportResponse res = await exporter.ExportAsync(req).ConfigureAwait(false);
+        Console.WriteLine($"Exported {res.ExportedUnits} unit(s) ({res.Files.Count} PNGs) -> {res.ManifestPath}");
         return 0;
     }
 
