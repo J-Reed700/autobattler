@@ -10,8 +10,8 @@ using PixelForge.Shading;
 using SharpGLTF.Geometry.VertexTypes;
 using SharpGLTF.Schema2;
 
-/// <summary>One posed triangle: world positions, authored normals, and the atlas swatch it is painted with.</summary>
-public sealed record MeshTri(Vector3 A, Vector3 B, Vector3 C, Vector3 NA, Vector3 NB, Vector3 NC, Rgba32 Swatch);
+/// <summary>One posed triangle: world positions, authored normals, swatch colour, and optional part group id.</summary>
+public sealed record MeshTri(Vector3 A, Vector3 B, Vector3 C, Vector3 NA, Vector3 NB, Vector3 NC, Rgba32 Swatch, int GroupId = 0);
 
 /// <summary>One render request: model, clip, phase in [0,1), and authored options (recolours, glows, hidden gear).</summary>
 public sealed record MeshSpec(string Path, string Anim, float Phase, Dictionary<string, string> Opts)
@@ -218,11 +218,12 @@ public static class MeshProto
     {
         marks ??= [];
         var (cam, light, buffer) = Frame(tris, camera, look, marks);
-        if (ao) MeshRaster.ScreenOcclusion(buffer, cam.PixelWorldSize);
-        ToneMap tones = new CelShader(look.Palette, light, cam.Forward).Shade(buffer);
+        if (ao) MeshRaster.ScreenOcclusionWithPalette(buffer, cam.PixelWorldSize, look.Palette);
+        ToneMap tones = new CelShader(look.Palette, light, cam.Forward, cam.PixelWorldSize * 7.5f).Shade(buffer);
         EdgeLinePass.Standard(cam.PixelWorldSize).Apply(buffer, tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
         LineThinningPass.Apply(tones, look.Palette);
+        OrphanCleanupPass.Apply(tones);
         if (overrides is { IsEmpty: false })
         {
             OverridePass.ApplySemantic(tones, look.Palette, overrides, OverrideStage.PreOutline);
@@ -262,6 +263,6 @@ public static class MeshProto
         // figure like a selection highlight.
         LightRig light = LightRig.Portrait(Rgb.FromHex("#d9cfc2"));
         var shadow = new ShadowMap(tris, light.ToKey, 640);
-        return (cam, light, MeshRaster.Rasterize(tris, cam, look.Map, shadow, 3));
+        return (cam, light, MeshRaster.RasterizeWithPalette(tris, cam, look.Map, shadow, 3, look.Palette));
     }
 }

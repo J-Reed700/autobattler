@@ -200,11 +200,23 @@ public sealed class HarnessPipelineExecutor
         Vector3 toKey = (Vector3)light.GetType().GetProperty("ToKey")!.GetValue(light)!;
         object shadow = Activator.CreateInstance(ctx.ShadowMapType, [tris, toKey, 640])!;
         object map = look.GetType().GetProperty("Map")!.GetValue(look)!;
-        object buffer = ctx.MeshRasterType.GetMethod("Rasterize")!.Invoke(null, [tris, cam, map, shadow, 3])!;
+        object palette = look.GetType().GetProperty("Palette")!.GetValue(look)!;
+        MethodInfo? rasterWithPalette = ctx.MeshRasterType.GetMethod("RasterizeWithPalette");
+        object buffer = rasterWithPalette is not null
+            ? rasterWithPalette.Invoke(null, [tris, cam, map, shadow, 3, palette])!
+            : ctx.MeshRasterType.GetMethod("Rasterize")!.Invoke(null, [tris, cam, map, shadow, 3])!;
         if (ao)
         {
             float pws = (float)ctx.OrthoCameraType.GetProperty("PixelWorldSize")!.GetValue(cam)!;
-            ctx.MeshRasterType.GetMethod("ScreenOcclusion")!.Invoke(null, [buffer, pws]);
+            MethodInfo? occWithPalette = ctx.MeshRasterType.GetMethod("ScreenOcclusionWithPalette");
+            if (occWithPalette is not null)
+            {
+                occWithPalette.Invoke(null, [buffer, pws, palette]);
+            }
+            else
+            {
+                ctx.MeshRasterType.GetMethod("ScreenOcclusion")!.Invoke(null, [buffer, pws]);
+            }
         }
 
         return buffer;
@@ -219,7 +231,10 @@ public sealed class HarnessPipelineExecutor
     {
         Vector3 forward = (Vector3)ctx.OrthoCameraType.GetProperty("Forward")!.GetValue(cam)!;
         float pws = (float)ctx.OrthoCameraType.GetProperty("PixelWorldSize")!.GetValue(cam)!;
-        object shader = Activator.CreateInstance(ctx.CelShaderType, [palette, light, forward])!;
+        ConstructorInfo? fourArgShader = ctx.CelShaderType.GetConstructor([palette.GetType(), light.GetType(), typeof(Vector3), typeof(float)]);
+        object shader = fourArgShader is not null
+            ? fourArgShader.Invoke([palette, light, forward, pws * 7.5f])
+            : Activator.CreateInstance(ctx.CelShaderType, [palette, light, forward])!;
         object tones = ctx.CelShaderType.GetMethod("Shade")!.Invoke(shader, [buffer])!;
         object edgePass = ctx.EdgeLinePassType.GetMethod("Standard")!.Invoke(null, [pws])!;
         MethodInfo edgeApply = ctx.EdgeLinePassType
@@ -228,6 +243,7 @@ public sealed class HarnessPipelineExecutor
         edgeApply.Invoke(edgePass, [buffer, tones, palette]);
         ctx.OrphanCleanupPassType.GetMethod("Apply")!.Invoke(null, [tones]);
         ctx.LineThinningPassType.GetMethod("Apply")!.Invoke(null, [tones, palette]);
+        ctx.OrphanCleanupPassType.GetMethod("Apply")!.Invoke(null, [tones]);
         return tones;
     }
 
