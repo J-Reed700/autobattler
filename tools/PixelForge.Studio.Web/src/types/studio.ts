@@ -257,6 +257,27 @@ export interface ExportSpritesResponse {
   files: string[];
 }
 
+export interface PartSummary {
+  name: string;
+  fileName: string;
+  summary: string;
+  properties: string[];
+  usedByUnits: string[];
+  snippet: string;
+}
+
+export interface GodotExportRequest {
+  unitId?: string;
+  onlyOverridden?: boolean;
+}
+
+export interface GodotExportResponse {
+  exportDir: string;
+  manifestPath: string;
+  exportedUnits: number;
+  files: string[];
+}
+
 export interface AlignOverrideRequest {
   tier: PfoTierKey;
   dx: number;

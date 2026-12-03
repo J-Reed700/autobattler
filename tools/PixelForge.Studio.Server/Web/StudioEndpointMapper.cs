@@ -46,6 +46,8 @@ public static class StudioEndpointMapper
 
         app.MapGet("/api/assets", (AssetCatalogService catalog) => Results.Ok(catalog.ListAssets()));
 
+        app.MapGet("/api/parts", (PartsCatalogService parts) => Results.Ok(parts.ListParts()));
+
         app.MapPost("/api/render", RenderFrameAsync);
 
         app.MapPost("/api/render/anim", RenderAnimAsync);

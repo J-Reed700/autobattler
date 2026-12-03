@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { studioApi } from "./api/client";
 import { connectStudioWs, type WsConnectionStatus } from "./api/ws";
 import { ArenaLineupWorkspace } from "./arena/ArenaLineupWorkspace";
+import { PartsKitModal } from "./components/PartsKitModal";
 import { ShortcutsModal } from "./components/ShortcutsModal";
 import { ToastBar, type ToastMessage } from "./components/ToastBar";
 import { TopNavBar } from "./components/TopNavBar";
@@ -20,6 +21,7 @@ export function App() {
   const [wsStatus, setWsStatus] = useState<WsConnectionStatus>("connecting");
   const [rebuilding, setRebuilding] = useState(false);
   const [exportingSprites, setExportingSprites] = useState(false);
+  const [syncingGodot, setSyncingGodot] = useState(false);
   const [reloadTrigger, setReloadTrigger] = useState(0);
   const [reviewRefreshSignal, setReviewRefreshSignal] = useState(0);
 
@@ -33,6 +35,7 @@ export function App() {
   const [reviews, setReviews] = useState<ReviewBatchSummary[]>([]);
   const [reviewsLoading, setReviewsLoading] = useState(false);
   const [shortcutsOpen, setShortcutsOpen] = useState(false);
+  const [partsKitOpen, setPartsKitOpen] = useState(false);
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const toastIdRef = useRef(0);
@@ -191,6 +194,30 @@ export function App() {
     }
   };
 
+  const handleSyncGodot = async (scope: "current" | "overridden" | "all") => {
+    setSyncingGodot(true);
+    try {
+      const req =
+        scope === "current"
+          ? { unitId: selectedUnitId }
+          : scope === "overridden"
+            ? { onlyOverridden: true }
+            : {};
+      const res = await studioApi.exportGodot(req);
+      pushToast(
+        "success",
+        `Synced ${res.exportedUnits} unit(s) (${res.files.length} PNGs) → ${res.exportDir}`
+      );
+    } catch (err) {
+      pushToast(
+        "error",
+        err instanceof Error ? err.message : "Godot asset sync failed"
+      );
+    } finally {
+      setSyncingGodot(false);
+    }
+  };
+
   const pendingReviewCount = useMemo(
     () => reviews.reduce((sum, b) => sum + (b.pending ?? 0), 0),
     [reviews]
@@ -212,10 +239,13 @@ export function App() {
         wsStatus={wsStatus}
         rebuilding={rebuilding}
         exportingSprites={exportingSprites}
+        syncingGodot={syncingGodot}
         currentUnitId={selectedUnitId}
         currentAssetKind={selectedAssetKind}
         onRebuildHarness={() => void handleRebuildHarness()}
         onExportSprites={(scope) => void handleExportSprites(scope)}
+        onSyncGodot={(scope) => void handleSyncGodot(scope)}
+        onOpenPartsKit={() => setPartsKitOpen(true)}
         onOpenShortcuts={() => setShortcutsOpen(true)}
       />
 
@@ -288,6 +318,12 @@ export function App() {
         onDismiss={(id) => setToasts((prev) => prev.filter((t) => t.id !== id))}
       />
       <ShortcutsModal open={shortcutsOpen} onClose={() => setShortcutsOpen(false)} />
+      <PartsKitModal
+        open={partsKitOpen}
+        onClose={() => setPartsKitOpen(false)}
+        onOpenUnit={(unitId) => handleOpenInEditor(unitId, "standard")}
+        onToast={pushToast}
+      />
     </div>
   );
 }
