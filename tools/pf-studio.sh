@@ -10,7 +10,7 @@ if [[ ! -x "$DOTNET" ]]; then
   DOTNET="dotnet"
 fi
 
-if [[ "${1:-}" == "submit" || "${1:-}" == "export-sprites" ]]; then
+if [[ "${1:-}" == "submit" || "${1:-}" == "export-sprites" || "${1:-}" == "export-godot" ]]; then
   exec "$DOTNET" run --project "$SERVER_PROJ" -c Debug -- "$@"
 fi
 

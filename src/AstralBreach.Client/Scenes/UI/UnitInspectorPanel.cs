@@ -75,7 +75,7 @@ public partial class UnitInspectorPanel : PanelContainer
         titleRow.AddThemeConstantOverride("separation", 10);
         _contentBox.AddChild(titleRow);
 
-        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.Profile.DefId);
+        Texture2D? portrait = ArtRegistry.GetUnitPortrait(unit.Profile.DefId, unit.Loadout.Tier);
         if (portrait is not null)
         {
             var portraitFrame = new PanelContainer
