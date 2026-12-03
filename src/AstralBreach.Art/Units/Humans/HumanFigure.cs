@@ -2,22 +2,25 @@ using System.Numerics;
 using AstralBreach.Art.Units.Gear;
 using AstralBreach.Art.Units.Profile;
 using PixelForge.Anatomy;
+using PixelForge.Passes;
 using PixelForge.Sdf;
 
 namespace AstralBreach.Art.Units.Humans;
 
 /// <summary>
-/// Builds a humanoid unit: <see cref="Rig"/> poses an anatomical skeleton in the stance its weapons call for and
-/// closes its fists on them; <see cref="Build"/> sculpts the body, dresses it for its archetype and hands it its
-/// gear. The engine's <see cref="HumanSculptor"/> does the body; this decides what it wears and holds.
+/// Builds a humanoid unit: <see cref="Rig(UnitArtProfile, int)"/> poses an anatomical skeleton in the stance its weapons call for and
+/// closes its fists on them; <see cref="BuildDetailed"/> sculpts the body, dresses it for its archetype, hands it its
+/// gear, attaches its silhouette hook, and emits bone-anchored 2D pixel stamps and joint markers.
 /// </summary>
 public static class HumanFigure
 {
-    public static HumanRig Rig(UnitArtProfile profile)
+    public static HumanRig Rig(UnitArtProfile profile) => Rig(profile, (int)(StableHash.Of((profile ?? throw new ArgumentNullException(nameof(profile))).Seed, 11) % 3u));
+
+    public static HumanRig Rig(UnitArtProfile profile, int poseVariant)
     {
         ArgumentNullException.ThrowIfNull(profile);
         UnitLoadout loadout = profile.Loadout;
-        Stance stance = Stance.For(loadout.MainHand, loadout.OffHand);
+        Stance stance = Stance.For(loadout.MainHand, loadout.OffHand, poseVariant);
         HumanSkeleton skeleton = HumanSkeleton.Solve(BuildOf(profile, ArchetypeClassifier.Classify(loadout)), stance.Pose);
         HandGrip main = skeleton.Grip(skeleton.RightArm, stance.WeaponDirection);
         if (stance.TwoHanded)
@@ -29,31 +32,52 @@ public static class HumanFigure
         return new HumanRig(skeleton, stance, main, skeleton.Grip(skeleton.LeftArm, offHaft));
     }
 
-    public static void Build(ModelBuilder model, UnitArtProfile profile)
+    public static void Build(ModelBuilder model, UnitArtProfile profile) =>
+        BuildDetailed(model, profile, UnitArtCatalog.For(string.Empty, profile), [], []);
+
+    public static void BuildDetailed(
+        ModelBuilder model,
+        UnitArtProfile profile,
+        UnitArtRecipe recipe,
+        List<PixelStamp> stamps,
+        List<Vector3> joints)
     {
         ArgumentNullException.ThrowIfNull(model);
-        HumanRig rig = Rig(profile);
+        ArgumentNullException.ThrowIfNull(profile);
+        ArgumentNullException.ThrowIfNull(recipe);
+        ArgumentNullException.ThrowIfNull(stamps);
+        ArgumentNullException.ThrowIfNull(joints);
+        HumanRig rig = Rig(profile, recipe.PoseVariant);
         HumanSkeleton skeleton = rig.Skeleton;
         UnitLoadout loadout = profile.Loadout;
         HumanoidArchetype archetype = ArchetypeClassifier.Classify(loadout);
         bool armoured = profile.Plan == BodyPlan.Armoured;
         HumanSculptor.Sculpt(model, skeleton, armoured ? PowerArmourOutfit.Covering : CoveringFor(archetype));
+        SurfacePattern? pattern = UnitArtCatalog.ToSurfacePattern(recipe.Pattern);
         if (armoured)
         {
-            PowerArmourOutfit.Dress(model, skeleton);
+            PowerArmourOutfit.Dress(model, skeleton, pattern);
         }
         else
         {
-            Dress(model, skeleton, archetype);
+            Dress(model, skeleton, archetype, pattern);
         }
 
         HumanoidArchetype helmed = armoured ? HumanoidArchetype.Bulwark : archetype;
-        HumanHead.Build(model, skeleton, loadout.Head, (helmed, HumanLook.For(profile)));
+        bool hasFaceStamp = recipe.Expression != FaceExpression.None;
+        HumanHead.Build(model, skeleton, loadout.Head, (helmed, HumanLook.For(profile)), sculpt3DEyes: !hasFaceStamp);
+        AddGearAndHooks(model, skeleton, rig, profile, recipe);
+        CollectStampsAndJoints(model, skeleton, loadout.Head, helmed, recipe, stamps, joints);
+    }
 
+    private static void AddGearAndHooks(ModelBuilder model, HumanSkeleton skeleton, HumanRig rig, UnitArtProfile profile, UnitArtRecipe recipe)
+    {
+        UnitLoadout loadout = profile.Loadout;
         float h = skeleton.Build.Height;
         Vector3 upperBack = skeleton.TorsoFrame(model).ToWorld(new Vector3(0f, 0.12f, -0.12f * skeleton.Build.Girth) * h);
-        BackKind back = armoured && loadout.Back == BackKind.None ? BackKind.Reactor : loadout.Back;
+        BackKind back = profile.Plan == BodyPlan.Armoured && loadout.Back == BackKind.None ? BackKind.Reactor : loadout.Back;
         BackGear.Build(model, back, upperBack, skeleton.Build.ShoulderHalfWidth);
+        SilhouetteHooks.AttachHuman(model, skeleton, recipe.Hook);
         WeaponMount.MainHand(model, loadout.MainHand, (rig.MainGrip, rig.OffGrip), profile.Seed);
         if (loadout.MainHand == WeaponKind.ShoulderCannon)
         {
@@ -64,6 +88,49 @@ public static class HumanFigure
         {
             WeaponMount.OffHand(model, loadout.OffHand, skeleton.LeftArm, skeleton.Spine.TorsoRotation, 0.05f * skeleton.Build.Height);
         }
+    }
+
+    private static void CollectStampsAndJoints(
+        ModelBuilder model,
+        HumanSkeleton skeleton,
+        HeadKind headKind,
+        HumanoidArchetype archetype,
+        UnitArtRecipe recipe,
+        List<PixelStamp> stamps,
+        List<Vector3> joints)
+    {
+        float hu = skeleton.Build.HeadUnit;
+        float h = skeleton.Build.Height;
+        float faceDepth = headKind is HeadKind.Visor or HeadKind.Crested or HeadKind.Horned && archetype is HumanoidArchetype.Bulwark or HumanoidArchetype.Vanguard ? 0.132f : 0.116f;
+        Vector3 faceAnchor = skeleton.HeadFrame(model).ToWorld(new Vector3(0f, -0.002f * hu, faceDepth * hu));
+        if (UnitArtCatalog.ToFaceStamp(recipe.Expression, faceAnchor) is PixelStamp faceStamp)
+        {
+            stamps.Add(faceStamp);
+        }
+
+        Vector3 emblemAnchor = skeleton.PelvisFrame(model).ToWorld(new Vector3(0f, -0.10f * h, 0.145f * skeleton.Build.Breadth * h));
+        if (UnitArtCatalog.ToEmblemStamp(recipe.Emblem, emblemAnchor) is PixelStamp emblemStamp)
+        {
+            stamps.Add(emblemStamp);
+        }
+
+        joints.AddRange(
+        [
+            skeleton.Spine.Pelvis,
+            skeleton.Spine.Waist,
+            skeleton.Spine.Chest,
+            skeleton.Spine.Head,
+            skeleton.RightArm.Root,
+            skeleton.RightArm.Joint,
+            skeleton.RightArm.End,
+            skeleton.LeftArm.Root,
+            skeleton.LeftArm.Joint,
+            skeleton.LeftArm.End,
+            skeleton.RightLeg.Joint,
+            skeleton.RightLeg.End,
+            skeleton.LeftLeg.Joint,
+            skeleton.LeftLeg.End,
+        ]);
     }
 
     private static BodyBuild BuildOf(UnitArtProfile profile, HumanoidArchetype archetype)
@@ -95,16 +162,16 @@ public static class HumanFigure
         _ => HalfPlateOutfit.Covering,
     };
 
-    private static void Dress(ModelBuilder model, HumanSkeleton skeleton, HumanoidArchetype archetype)
+    private static void Dress(ModelBuilder model, HumanSkeleton skeleton, HumanoidArchetype archetype, SurfacePattern? pattern)
     {
         switch (archetype)
         {
-            case HumanoidArchetype.Bulwark: KnightOutfit.Dress(model, skeleton); break;
-            case HumanoidArchetype.Caster: RobeOutfit.Dress(model, skeleton); break;
-            case HumanoidArchetype.Assassin: LeatherOutfit.Dress(model, skeleton); break;
-            case HumanoidArchetype.Marksman: FatiguesOutfit.Dress(model, skeleton); break;
-            case HumanoidArchetype.ForgeSmith: SmithOutfit.Dress(model, skeleton); break;
-            default: HalfPlateOutfit.Dress(model, skeleton); break;
+            case HumanoidArchetype.Bulwark: KnightOutfit.Dress(model, skeleton, pattern); break;
+            case HumanoidArchetype.Caster: RobeOutfit.Dress(model, skeleton, pattern); break;
+            case HumanoidArchetype.Assassin: LeatherOutfit.Dress(model, skeleton, pattern); break;
+            case HumanoidArchetype.Marksman: FatiguesOutfit.Dress(model, skeleton, pattern); break;
+            case HumanoidArchetype.ForgeSmith: SmithOutfit.Dress(model, skeleton, pattern); break;
+            default: HalfPlateOutfit.Dress(model, skeleton, pattern); break;
         }
     }
 }

@@ -14,11 +14,11 @@ public static class PowerArmourOutfit
 
     public static BodyCovering Covering { get; } = BodyCovering.Uniform(MaterialSlot.Gunmetal);
 
-    public static void Dress(ModelBuilder model, HumanSkeleton skeleton)
+    public static void Dress(ModelBuilder model, HumanSkeleton skeleton, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
-        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, Plate));
+        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, Plate), pattern);
         skeleton.TorsoFrame(model)
             .Ellipsoid(new Vector3(0f, -0.2f, 0.03f) * h, new Vector3(0.19f, 0.09f, 0.15f) * h, MaterialSlot.Plate)
             .Tube(new Vector3(0f, 0.2f, -0.02f) * h, new Vector3(0f, 0.29f, -0.01f) * h, 0.12f * h, 0.09f * h, MaterialSlot.Gunmetal);

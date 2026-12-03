@@ -1,6 +1,7 @@
 using System.Numerics;
 using PixelForge.Composition;
 using PixelForge.Imaging;
+using PixelForge.Palette;
 using PixelForge.Rendering;
 
 /// <summary>
@@ -13,7 +14,13 @@ public static class Token
 
     public static PixelCanvas Compose(Source src, List<MeshTri> tris, OrthoCamera cam, IReadOnlyList<PlacedMark> marks)
     {
-        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks);
+        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks, OverrideLoader.LoadForSource(src, cam.Width));
+        return ComposeFromSprite(sprite, src, tris, cam);
+    }
+
+    /// <summary>Composites a pre-rendered <paramref name="sprite"/> onto the token backdrop and ground shadow.</summary>
+    public static PixelCanvas ComposeFromSprite(PixelCanvas sprite, Source src, List<MeshTri> tris, OrthoCamera cam)
+    {
         PixelCanvas canvas = PortraitComposer.Compose(new PixelCanvas(sprite.Width, sprite.Height), src.Look.Backdrop, src.Look.Energy);
         Shadow(canvas, tris, src.Look, cam);
         canvas.Blit(sprite, 0, 0);
@@ -52,16 +59,25 @@ public static class Token
         int x0 = (int)MathF.Floor(ring.Min(p => p.X)), x1 = (int)MathF.Ceiling(ring.Max(p => p.X));
         int y0 = (int)MathF.Floor(ring.Min(p => p.Y)), y1 = (int)MathF.Ceiling(ring.Max(p => p.Y));
         Vector2[] inner = ring.Select(p => centre + ((p - centre) * 0.72f)).ToArray();
+        float inkHue = Oklch.FromRgb(Rgb.FromHex("#0c0a14")).H;
         for (int y = y0; y <= y1; y++)
         {
             for (int x = x0; x <= x1; x++)
             {
                 if (!canvas.Contains(x, y) || !Inside(ring, new Vector2(x, y))) continue;
-                float k = Inside(inner, new Vector2(x, y)) ? 0.5f : 0.7f;
-                Rgba32 p = canvas[x, y];
-                canvas[x, y] = new Rgba32((byte)(p.R * k), (byte)(p.G * k), (byte)(p.B * k), p.A);
+                bool isInner = Inside(inner, new Vector2(x, y));
+                canvas[x, y] = ShiftShadow(canvas[x, y], isInner ? 0.16f : 0.09f, inkHue);
             }
         }
+    }
+
+    private static Rgba32 ShiftShadow(Rgba32 p, float lDrop, float inkHue)
+    {
+        Oklch lch = Oklch.FromRgb(new Rgb(p.R / 255f, p.G / 255f, p.B / 255f));
+        float delta = ((inkHue - lch.H + 540f) % 360f) - 180f;
+        float hue = (lch.H + Math.Clamp(delta, -14f, 14f) + 360f) % 360f;
+        Rgb shifted = new Oklch(Math.Clamp(lch.L - lDrop, 0.04f, 0.98f), lch.C * 0.90f, hue).ToRgb();
+        return shifted.ToRgba32() with { A = p.A };
     }
 
     private static bool Inside(Vector2[] poly, Vector2 q)

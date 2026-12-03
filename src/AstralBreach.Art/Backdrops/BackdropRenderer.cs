@@ -30,13 +30,13 @@ public static class BackdropRenderer
     private static readonly FrozenDictionary<string, VistaRecipe> Recipes =
         new Dictionary<string, VistaRecipe>(StringComparer.Ordinal)
         {
-            ["bg_title_citadel"] = new(BackdropKind.Citadel, UnitFaction.Aegis, new(CelestialKind.RingedPlanet, 0.27f, 0.27f, 96), 11u),
-            ["bg_act_map"] = new(BackdropKind.Breach, UnitFaction.Void, new(CelestialKind.Rift, 0.5f, 0.36f, 132), 23u),
-            ["bg_astral_breach"] = new(BackdropKind.Breach, UnitFaction.Kinetic, new(CelestialKind.Rift, 0.36f, 0.34f, 120), 29u),
-            ["bg_act2_forge_spire"] = new(BackdropKind.ForgeSpire, UnitFaction.Forge, new(CelestialKind.BurningStar, 0.7f, 0.5f, 92), 37u),
-            ["bg_forge_camp"] = new(BackdropKind.ForgeCamp, UnitFaction.Forge, new(CelestialKind.BurningStar, 0.56f, 0.26f, 80), 41u),
+            ["bg_title_citadel"] = new(BackdropKind.Citadel, UnitFaction.Aegis, new(CelestialKind.RingedPlanet, 0.22f, 0.25f, 88), 11u),
+            ["bg_act_map"] = new(BackdropKind.Breach, UnitFaction.Void, new(CelestialKind.Rift, 0.5f, 0.34f, 132), 23u),
+            ["bg_astral_breach"] = new(BackdropKind.Breach, UnitFaction.Kinetic, new(CelestialKind.Rift, 0.5f, 0.32f, 122), 29u),
+            ["bg_act2_forge_spire"] = new(BackdropKind.ForgeSpire, UnitFaction.Forge, new(CelestialKind.BurningStar, 0.5f, 0.25f, 92), 37u),
+            ["bg_forge_camp"] = new(BackdropKind.ForgeCamp, UnitFaction.Forge, new(CelestialKind.BurningStar, 0.5f, 0.24f, 80), 41u),
             ["bg_act3_singularity"] = new(BackdropKind.Singularity, UnitFaction.Eclipse, new(CelestialKind.BlackHole, 0.5f, 0.3f, 150), 53u),
-            ["bg_void_market"] = new(BackdropKind.Market, UnitFaction.Chrono, new(CelestialKind.TwinMoons, 0.72f, 0.25f, 84), 61u),
+            ["bg_void_market"] = new(BackdropKind.Market, UnitFaction.Chrono, new(CelestialKind.TwinMoons, 0.5f, 0.24f, 84), 61u),
             ["bg_anomaly_shrine"] = new(BackdropKind.Shrine, UnitFaction.Ossuary, new(CelestialKind.Eclipse, 0.5f, 0.3f, 70), 67u),
         }.ToFrozenDictionary(StringComparer.Ordinal);
 

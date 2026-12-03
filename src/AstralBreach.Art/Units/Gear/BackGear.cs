@@ -11,7 +11,7 @@ public static class BackGear
     public static void Build(ModelBuilder model, BackKind kind, Vector3 upperBack, float span)
     {
         ArgumentNullException.ThrowIfNull(model);
-        var s = new SculptBuilder(model, upperBack, Quaternion.Identity);
+        var s = new SculptBuilder(model, upperBack, Quaternion.Identity).NewGroup();
         switch (kind)
         {
             case BackKind.Cape: Cape(s, upperBack.Y, span); break;

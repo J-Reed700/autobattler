@@ -42,7 +42,8 @@ internal static class UnitDossierMapper
             UnitDossierText.Eyebrow(side, unit.Loadout.Tier, unit.Profile.MovementArchetype),
             accent.Lerp(AstralPalette.TextSecondary, 0.35f),
             unit.Profile.Name,
-            unit.Profile.DefId);
+            unit.Profile.DefId,
+            unit.Loadout.Stage);
     }
 
     private static DossierTagRowModel Tags(UnitSnapshot unit, UnitDefinition definition)

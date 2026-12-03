@@ -43,6 +43,16 @@ public sealed class UnitDossierMapperTests
     }
 
     [Theory]
+    [InlineData(1, PromotionStage.Base)]
+    [InlineData(2, PromotionStage.Veteran)]
+    [InlineData(3, PromotionStage.Apex)]
+    [InlineData(4, PromotionStage.PastApex)]
+    public void TheHeaderShowsThePortraitForTheUnitsStage(int tier, PromotionStage stage)
+    {
+        Assert.Equal(stage, Map(DossierUnits.Ally.AtTier(tier)).Header.Stage);
+    }
+
+    [Theory]
     [InlineData(1, "★ TIER 1")]
     [InlineData(2, "★★ VETERAN")]
     [InlineData(3, "★★★ APEX")]

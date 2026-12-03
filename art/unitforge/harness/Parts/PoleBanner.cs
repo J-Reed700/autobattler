@@ -34,6 +34,12 @@ public sealed record PoleBanner : IPart
     /// <summary>The hex charge on the cloth, when set.</summary>
     public MaterialSlot? Charge { get; init; } = MaterialSlot.Plate;
 
+    /// <summary>Custom emblem outline on the cloth in place of the default hex.</summary>
+    public IReadOnlyList<Vector2>? Emblem { get; init; }
+
+    /// <summary>Draws a Kinetic chevron instead of a hex charge when true.</summary>
+    public bool Chevron { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 frame = LimbFrame.Square(u, Bone, Hang, Vector3.UnitZ, Lean);
@@ -42,6 +48,15 @@ public sealed record PoleBanner : IPart
         u.Rigid(Bone, Slab(Cloth, 0.012f, 0.004f, cloth), At(0, -0.012f, 0) * frame);
         u.Rigid(Bone, Tube(Bar, [new(0f, 0f, 0f), new(b + 0.02f, 0f, 0f)], 0.012f, 8), frame);
         u.Rigid(Bone, Ball(Bar, 0.02f, 8), At(b + 0.03f, 0f, 0f) * frame);
-        if (Charge is { } charge) u.Rigid(Bone, Slab(charge, 0.006f, 0.002f, Polygons.Regular(6, Width * 0.3f)), At((a + b) / 2, -h * 0.42f, 0.008f) * frame);
+        if (Charge is { } charge)
+        {
+            float w = Width * 0.32f;
+            Vector2[] emblem = Emblem is { } e ? [.. e] : Chevron
+                ? [V(-w * 0.9f, w * 0.55f), V(0f, -w * 0.25f), V(w * 0.9f, w * 0.55f), V(w * 0.9f, w * 0.05f),
+                    V(0f, -w * 0.85f), V(-w * 0.9f, w * 0.05f)]
+                : Polygons.Regular(6, Width * 0.3f);
+            u.Rigid(Bone, Slab(charge, Chevron ? 0.008f : 0.006f, 0.002f, emblem),
+                At((a + b) / 2, -h * 0.42f, 0.008f) * frame);
+        }
     }
 }

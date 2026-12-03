@@ -37,15 +37,26 @@ public static partial class Designs
         u.With(new DeepCowl { Tail = 1f, Band = elite ? MaterialSlot.Trim : null }, Faces.Executioner(),
             new Tabard { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Armor, Belt = MaterialSlot.Trim, Top = 1.1f,
                 Hem = 0.6f, Sweep = 56f },
-            new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Cloth, Hem = 0.5f, Flare = 1.3f },
+            new Cape
+            {
+                Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Cloth,
+                Hem = elite ? 0.42f : 0.52f, Flare = elite ? 1.75f : 1.25f,
+            },
             new ShinGuards { Knees = elite ? MaterialSlot.Armor : null, Sweep = 200f },
-            new OverUnderRifle { Aim = aim, Hand = "hand.L", Fore = "hand.R", Length = elite ? 1.15f : 1f,
-                Coils = elite ? 4 : 3,
-                Scope = elite ? 1.3f : 1f, Plating = elite ? MaterialSlot.Armor : null });
+            new OverUnderRifle
+            {
+                Aim = aim, Hand = "hand.L", Fore = "hand.R", Length = elite ? 1.24f : 1f,
+                Coils = elite ? 4 : 3, Scope = elite ? 1.38f : 1f, Plating = elite ? MaterialSlot.Armor : null,
+            });
         var mast = new ArcMast { Mount = new Vector3(-0.1f, 1.36f, -0.2f), Length = 0.8f, Rings = 0, Tines = 0.02f,
             Pack = new Vector3(0.05f, 0.1f, 0.04f) };
-        if (elite) u.With(new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim,
-            Width = 0.9f });
+        if (elite)
+        {
+            u.With(
+                new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim,
+                    Width = 0.9f },
+                new DomePauldrons { Size = 0.98f, Screen = true });
+        }
         if (king) u.With(mast, new PoleBanner { Bone = mast.Bone, Hang = mast.Top(u), Lean = mast.Lean, Clear = 0.09f,
             Width = 0.2f, Height = 0.3f, Cloth = MaterialSlot.Cloth, Charge = MaterialSlot.Trim });
         return u;

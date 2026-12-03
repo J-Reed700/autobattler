@@ -78,18 +78,18 @@ resource Theme#ee30a99b394e5fa1
   VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
   VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
   VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
-resource Image#74b252eacc8e03d8
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #4a23ee525349391a}
-resource ImageTexture#168f53527dd5b78e
-  image = Image#74b252eacc8e03d8
-resource Image#983e784f14827a06
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5be011d1bb68867e}
-resource ImageTexture#2d3455526abbf61a
-  image = Image#983e784f14827a06
-resource Image#e528ed574b1cbe50
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5e84985f9da44d17}
-resource ImageTexture#ab0b67f5d9d1df4b
-  image = Image#e528ed574b1cbe50
+resource Image#2d8f7bd8fe204bf9
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #858b811043d76829}
+resource ImageTexture#fc576d73d375e6a7
+  image = Image#2d8f7bd8fe204bf9
+resource Image#73bc4d8a76acb8d8
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #7208642c7c5874fe}
+resource ImageTexture#6b3888124367137e
+  image = Image#73bc4d8a76acb8d8
+resource Image#063ff12415e30f7f
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #0d3fdcb2fbdb6161}
+resource ImageTexture#91081b0b18f44ffa
+  image = Image#063ff12415e30f7f
 resource StyleBoxFlat#e4815505749e0d3a
   content_margin_left = 24.0000
   content_margin_top = 10.0000
@@ -194,7 +194,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -208,7 +208,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -222,7 +222,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[3]~ ColorRect visible
@@ -516,10 +516,10 @@ resource ShaderMaterial#7b7ef9a8d5332366
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#2741affff44ecd13
-  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #f7bfe78261eb8af9}
-resource ImageTexture#cb76023d9eb886db
-  image = Image#2741affff44ecd13
+resource Image#0e9f2276b7295ffe
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #bda6955123ba3eb3}
+resource ImageTexture#a67e119b6933e62a
+  image = Image#0e9f2276b7295ffe
 resource StyleBoxFlat#d2a1dbef7bf1f6b8
   bg_color = rgba(0.0744, 0.1000, 0.1257, 0.8820)
   border_width_left = 2
@@ -618,15 +618,15 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#6ae50f35a0a7c48c
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #9848ee1b5743acba}
-resource Image#895719b167f40ebb
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #8803076af70be48a}
-resource ImageTexture#6996f4413a5d9692
-  image = Image#895719b167f40ebb
-resource ImageTexture#572c376413f5112a
-  image = Image#6ae50f35a0a7c48c
-  metadata/pixelforge_strip = ImageTexture#6996f4413a5d9692
+resource Image#cde750a6ad06bbae
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #f01984778983af27}
+resource Image#697c2187049ccd77
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #c99bb06d4a7d7932}
+resource ImageTexture#767410e315e27217
+  image = Image#697c2187049ccd77
+resource ImageTexture#c960037b5749fc28
+  image = Image#cde750a6ad06bbae
+  metadata/pixelforge_strip = ImageTexture#767410e315e27217
 resource ShaderMaterial#cc655a50be11e171
   shader = Shader#56964ebf58a895dd
   render_priority = 0
@@ -640,10 +640,10 @@ resource ShaderMaterial#cc655a50be11e171
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#a0f5cce56d8bf5ef
-  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #53cd25145e856fd3}
-resource ImageTexture#81d6dc81dc5746fd
-  image = Image#a0f5cce56d8bf5ef
+resource Image#7304bb4ca5f6e32e
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #268de04ad9df8b11}
+resource ImageTexture#671c58371ca75144
+  image = Image#7304bb4ca5f6e32e
 resource StyleBoxFlat#c5ba6b1726933e96
   bg_color = rgba(0.0784, 0.1028, 0.1263, 0.8820)
   border_width_left = 2
@@ -731,7 +731,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9999
   offset_right = 35.0001
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -745,7 +745,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9997
   offset_right = 28.0003
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -759,7 +759,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9993
   offset_right = 14.0007
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~ VBoxContainer visible
@@ -1075,7 +1075,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#cb76023d9eb886db
+  texture = ImageTexture#a67e119b6933e62a
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1263,7 +1263,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#572c376413f5112a
+  texture = ImageTexture#c960037b5749fc28
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1441,7 +1441,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#81d6dc81dc5746fd
+  texture = ImageTexture#671c58371ca75144
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1558,7 +1558,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #d64fad6baa241a89 over 93 blocks
+-- checkpoint 3 at frame 4: #3fe1ff70e5966838 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1571,7 +1571,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9994
   offset_right = 35.0006
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1585,7 +1585,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9987
   offset_right = 28.0013
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1599,11 +1599,11 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9971
   offset_right = 14.0029
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #9ed18daa416a905a over 93 blocks
+-- checkpoint 5 at frame 6: #a675d54f70eadc01 over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1617,7 +1617,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9987
   offset_right = 35.0013
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1631,7 +1631,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9970
   offset_right = 28.0030
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1645,10 +1645,10 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9935
   offset_right = 14.0065
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #2523fa05201acc97 over 93 blocks
+-- checkpoint 7 at frame 8: #b293d6098e696768 over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1669,7 +1669,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9978
   offset_right = 35.0022
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1683,7 +1683,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9946
   offset_right = 28.0054
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1697,7 +1697,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9884
   offset_right = 14.0116
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 9 at frame 10: entered again
@@ -1719,7 +1719,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9972
   offset_right = 35.0028
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1733,7 +1733,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9932
   offset_right = 28.0068
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1747,10 +1747,10 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9853
   offset_right = 14.0147
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #4d5be24e964dcbf7 over 93 blocks
+-- checkpoint 10 at frame 11: #ab1e44af79a73c37 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1771,7 +1771,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9958
   offset_right = 35.0042
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1785,7 +1785,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9898
   offset_right = 28.0102
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1799,7 +1799,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9780
   offset_right = 14.0220
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 12 at frame 13: entered a third time
@@ -1821,7 +1821,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9950
   offset_right = 35.0050
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1835,7 +1835,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9879
   offset_right = 28.0121
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1849,10 +1849,10 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9738
   offset_right = 14.0262
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #e979314f7844c0ca over 93 blocks
+-- checkpoint 13 at frame 14: #9e2e0b60b5870270 over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1873,7 +1873,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9931
   offset_right = 35.0069
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1887,7 +1887,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9836
   offset_right = 28.0164
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1901,7 +1901,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9644
   offset_right = 14.0356
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 15 at frame 16: entered a fourth time
@@ -1923,7 +1923,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9921
   offset_right = 35.0079
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1937,7 +1937,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9811
   offset_right = 28.0189
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1951,7 +1951,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9591
   offset_right = 14.0409
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 event ClaimSalvageCacheRequested()
@@ -1974,7 +1974,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9911
   offset_right = 35.0089
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1988,7 +1988,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9785
   offset_right = 28.0215
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2002,7 +2002,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9535
   offset_right = 14.0465
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 17 at frame 18: entered a fifth time
@@ -2024,7 +2024,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9899
   offset_right = 35.0101
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2038,7 +2038,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9758
   offset_right = 28.0242
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2052,7 +2052,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9475
   offset_right = 14.0525
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 18 at frame 19: made: the vault's gear gone, its column unavailable
@@ -2094,7 +2094,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9887
   offset_right = 35.0113
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2108,7 +2108,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9728
   offset_right = 28.0272
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2122,7 +2122,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9411
   offset_right = 14.0589
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -2326,7 +2326,7 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #66be96005154cfe7 over 91 blocks
+-- checkpoint 19 at frame 20: #6fe0a8251a1b7075 over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2339,7 +2339,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9860
   offset_right = 35.0140
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2353,7 +2353,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9664
   offset_right = 28.0336
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2367,7 +2367,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9273
   offset_right = 14.0727
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 21 at frame 22: made: the vault's relic gone, its column unavailable
@@ -2382,7 +2382,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9846
   offset_right = 35.0154
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2396,7 +2396,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9630
   offset_right = 28.0370
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2410,7 +2410,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9199
   offset_right = 14.0801
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -2502,7 +2502,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#cb76023d9eb886db
+  texture = ImageTexture#a67e119b6933e62a
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -2808,7 +2808,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   offset_left = -44.9831
   offset_right = 35.0169
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2822,7 +2822,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   offset_left = -51.9594
   offset_right = 28.0406
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2836,7 +2836,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   offset_left = -65.9120
   offset_right = 14.0880
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -3082,7 +3082,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#572c376413f5112a
+  texture = ImageTexture#c960037b5749fc28
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible

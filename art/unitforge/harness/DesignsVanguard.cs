@@ -49,13 +49,13 @@ public static partial class Designs
                 Belt = MaterialSlot.Gunmetal },
             new BellWheel { Bronze = MaterialSlot.Gold, Braced = elite, Shift = wheelShift },
             Hammer(tier));
-        if (elite) u.With(new DomePauldrons { Size = 1.25f });
+        if (elite) u.With(new DomePauldrons { Size = king ? 1.42f : 1.22f });
         if (king)
         {
             u.With(new ClockDial
             {
-                Centre = new Vector3(wheelShift, 2.22f, -0.21f), Radius = 0.14f, Hour = null, Minute = 34f,
-                    Needles = true, Hub = 0.22f, Ticks = false,
+                Centre = new Vector3(wheelShift, 2.21f, -0.21f), Radius = 0.16f, Hour = null, Minute = 34f,
+                Needles = true, Hub = 0.22f, Ticks = false,
                 Face = MaterialSlot.Armor, Hands = MaterialSlot.Energy,
             });
         }
@@ -74,7 +74,7 @@ public static partial class Designs
         {
             Tier.Standard => hammer,
             Tier.Elite => hammer with { Haft = 0.78f, Head = 0.28f, Beak = 0.14f },
-            _ => hammer with { Haft = 0.84f, Head = 0.32f, Beak = 0.16f, Cog = 8 },
+            _ => hammer with { Haft = 0.85f, Head = 0.37f, Beak = 0.18f, Cog = 8 },
         };
     }
 

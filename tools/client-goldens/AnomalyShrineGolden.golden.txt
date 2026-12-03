@@ -78,18 +78,18 @@ resource Theme#ee30a99b394e5fa1
   VScrollBar/styles/grabber_pressed = StyleBoxFlat#280309e680fd7072
   VScrollBar/styles/scroll = StyleBoxFlat#f799aca40f233e99
   VSeparator/styles/separator = StyleBoxLine#eb2465c2e2c50d1e
-resource Image#74b252eacc8e03d8
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #4a23ee525349391a}
-resource ImageTexture#168f53527dd5b78e
-  image = Image#74b252eacc8e03d8
-resource Image#983e784f14827a06
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5be011d1bb68867e}
-resource ImageTexture#2d3455526abbf61a
-  image = Image#983e784f14827a06
-resource Image#e528ed574b1cbe50
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5e84985f9da44d17}
-resource ImageTexture#ab0b67f5d9d1df4b
-  image = Image#e528ed574b1cbe50
+resource Image#2d8f7bd8fe204bf9
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #858b811043d76829}
+resource ImageTexture#fc576d73d375e6a7
+  image = Image#2d8f7bd8fe204bf9
+resource Image#73bc4d8a76acb8d8
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #7208642c7c5874fe}
+resource ImageTexture#6b3888124367137e
+  image = Image#73bc4d8a76acb8d8
+resource Image#063ff12415e30f7f
+  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #0d3fdcb2fbdb6161}
+resource ImageTexture#91081b0b18f44ffa
+  image = Image#063ff12415e30f7f
 resource StyleBoxFlat#61002ab28e1e30f8
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.8800)
   border_width_left = 1
@@ -120,10 +120,10 @@ resource ShaderMaterial#a67cf6a425a99f99
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#6391d76581708fed
-  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #5385e1ec4dd6d112}
-resource ImageTexture#c2b28b7a4bddece3
-  image = Image#6391d76581708fed
+resource Image#8cb567cb750dda35
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #bed82ef99fd26af2}
+resource ImageTexture#afcc5d8acbdbabec
+  image = Image#8cb567cb750dda35
 resource FontFile#bf31b866a38f2505
   data = bytes[140216] #d3c38e55c78f5b0f
 resource FontVariation#d2a7e763bcf2241e
@@ -218,7 +218,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -232,7 +232,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -246,7 +246,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[3]~ ColorRect visible
@@ -338,7 +338,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c2b28b7a4bddece3
+  texture = ImageTexture#afcc5d8acbdbabec
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -592,7 +592,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9999
   offset_right = 35.0001
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -606,7 +606,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9997
   offset_right = 28.0003
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -620,7 +620,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9993
   offset_right = 14.0007
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
@@ -695,7 +695,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c2b28b7a4bddece3
+  texture = ImageTexture#afcc5d8acbdbabec
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1067,7 +1067,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CHOOSE"
--- checkpoint 3 at frame 4: #fc64ed9dff454f0f over 60 blocks
+-- checkpoint 3 at frame 4: #701331c8f7a513f4 over 60 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1080,7 +1080,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9994
   offset_right = 35.0006
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1094,7 +1094,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9987
   offset_right = 28.0013
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1108,11 +1108,11 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9971
   offset_right = 14.0029
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #462d040c3b7e8e2b over 60 blocks
+-- checkpoint 5 at frame 6: #35e5660680b776f0 over 60 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the shrine leaves alone
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1126,7 +1126,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9987
   offset_right = 35.0013
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1140,7 +1140,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9970
   offset_right = 28.0030
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1154,7 +1154,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9935
   offset_right = 14.0065
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 7 at frame 8: the pointer over the first choice's card: lit
@@ -1184,7 +1184,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9983
   offset_right = 35.0017
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1198,7 +1198,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9959
   offset_right = 28.0041
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1212,7 +1212,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9911
   offset_right = 14.0089
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -1235,7 +1235,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9978
   offset_right = 35.0022
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1249,7 +1249,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9946
   offset_right = 28.0054
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1263,7 +1263,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9884
   offset_right = 14.0116
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 9 at frame 10: the pointer onto the second choice's card: the first dark, the second lit
@@ -1278,7 +1278,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9972
   offset_right = 35.0028
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1292,7 +1292,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9932
   offset_right = 28.0068
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1306,7 +1306,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9853
   offset_right = 14.0147
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -1326,7 +1326,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
 event unhandled input: WheelDown press at (720.0000, 533.5000)
--- checkpoint 10 at frame 11: #88a38d491bfb86f6 over 60 blocks
+-- checkpoint 10 at frame 11: #9fdb868822f7d093 over 60 blocks
 event unhandled input: WheelDown release at (720.0000, 533.5000)
 == checkpoint 11 at frame 12: a wheel notch over the first choice's card: lit again, the second dark, nothing chosen
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1340,7 +1340,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9958
   offset_right = 35.0042
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1354,7 +1354,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9898
   offset_right = 28.0102
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1368,7 +1368,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9780
   offset_right = 14.0220
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -1399,7 +1399,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9950
   offset_right = 35.0050
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1413,7 +1413,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9879
   offset_right = 28.0121
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1427,7 +1427,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9738
   offset_right = 14.0262
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -1438,7 +1438,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 13 at frame 14: #593cd942c4533462 over 60 blocks
+-- checkpoint 13 at frame 14: #97a5c956cc320b22 over 60 blocks
 event ChoiceSelected(1)
 == checkpoint 14 at frame 15: CHOOSE on the second choice: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -1459,7 +1459,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9931
   offset_right = 35.0069
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1473,7 +1473,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9836
   offset_right = 28.0164
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1487,7 +1487,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9644
   offset_right = 14.0356
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 15 at frame 16: entered again
@@ -1509,7 +1509,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9921
   offset_right = 35.0079
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1523,7 +1523,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9811
   offset_right = 28.0189
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1537,11 +1537,11 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9591
   offset_right = 14.0409
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 event ChoiceSelected(0)
--- checkpoint 16 at frame 17: #fba720b941649fa8 over 60 blocks
+-- checkpoint 16 at frame 17: #37e7bcf9dc32e02b over 60 blocks
 event unhandled input: Left release at (720.0000, 533.5000)
 == checkpoint 17 at frame 18: a click on the first choice's card: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -1562,7 +1562,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9899
   offset_right = 35.0101
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1576,7 +1576,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9758
   offset_right = 28.0242
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1590,7 +1590,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9475
   offset_right = 14.0525
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 18 at frame 19: entered a third time
@@ -1612,7 +1612,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9887
   offset_right = 35.0113
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1626,7 +1626,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9728
   offset_right = 28.0272
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1640,7 +1640,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9411
   offset_right = 14.0589
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 event ChoiceSelected(0)
@@ -1663,7 +1663,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9874
   offset_right = 35.0126
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1677,7 +1677,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9697
   offset_right = 28.0303
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1691,7 +1691,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9344
   offset_right = 14.0656
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 20 at frame 21: entered a fourth time
@@ -1713,7 +1713,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9860
   offset_right = 35.0140
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1727,7 +1727,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9664
   offset_right = 28.0336
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1741,7 +1741,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9273
   offset_right = 14.0727
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 21 at frame 22: made: the Overgrown Med-Tank, every choice within reach
@@ -1756,7 +1756,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9846
   offset_right = 35.0154
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -1770,7 +1770,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9630
   offset_right = 28.0370
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -1784,7 +1784,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9199
   offset_right = 14.0801
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
@@ -2147,7 +2147,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~
 event ChoiceSelected(2)
--- checkpoint 22 at frame 23: #34e2c20e8f372f7e over 68 blocks
+-- checkpoint 22 at frame 23: #a6824a5e2864b3ce over 68 blocks
 == checkpoint 23 at frame 24: a click on its third choice's card, which the run refuses, its own event having two: GameApp ignores it, the screen stays
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -2160,7 +2160,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9815
   offset_right = 35.0185
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2174,7 +2174,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9556
   offset_right = 28.0444
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2188,7 +2188,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.9039
   offset_right = 14.0961
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
@@ -2211,7 +2211,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9799
   offset_right = 35.0201
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2225,7 +2225,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9517
   offset_right = 28.0483
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2239,7 +2239,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8953
   offset_right = 14.1047
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -2394,7 +2394,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9782
   offset_right = 35.0218
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2408,7 +2408,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9476
   offset_right = 28.0524
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2422,10 +2422,10 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8864
   offset_right = 14.1136
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 26 at frame 27: #1c9f309988e8c1b9 over 68 blocks
+-- checkpoint 26 at frame 27: #ec161f44dee99bc6 over 68 blocks
 == checkpoint 27 at frame 28: a click on its card, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -2438,7 +2438,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9745
   offset_right = 35.0255
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2452,7 +2452,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9389
   offset_right = 28.0611
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2466,10 +2466,10 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8676
   offset_right = 14.1324
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 28 at frame 29: #eda5a3cd61b1e338 over 68 blocks
+-- checkpoint 28 at frame 29: #93cde8e92228e256 over 68 blocks
 == checkpoint 29 at frame 30: its disabled NEED button, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -2482,7 +2482,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9706
   offset_right = 35.0294
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2496,7 +2496,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9295
   offset_right = 28.0705
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2510,7 +2510,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8472
   offset_right = 14.1528
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 30 at frame 31: the pointer off the choices
@@ -2525,7 +2525,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9686
   offset_right = 35.0314
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2539,7 +2539,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9245
   offset_right = 28.0755
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2553,7 +2553,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8365
   offset_right = 14.1635
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 31 at frame 32: made: the Crooked Lookout: a relic, an upgrade and a purge
@@ -2568,7 +2568,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9664
   offset_right = 35.0336
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2582,7 +2582,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9194
   offset_right = 28.0806
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2596,7 +2596,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8254
   offset_right = 14.1746
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
@@ -2971,7 +2971,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9642
   offset_right = 35.0358
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -2985,7 +2985,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9142
   offset_right = 28.0858
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -2999,7 +2999,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8140
   offset_right = 14.1860
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
@@ -3238,7 +3238,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9620
   offset_right = 35.0380
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -3252,7 +3252,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9087
   offset_right = 28.0913
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -3266,7 +3266,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.8022
   offset_right = 14.1978
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible
@@ -3510,7 +3510,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRec
   offset_left = -44.9596
   offset_right = 35.0404
   mouse_filter = 2
-  texture = ImageTexture#168f53527dd5b78e
+  texture = ImageTexture#fc576d73d375e6a7
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRect visible
@@ -3524,7 +3524,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[1]~ TextureRec
   offset_left = -51.9031
   offset_right = 28.0969
   mouse_filter = 2
-  texture = ImageTexture#2d3455526abbf61a
+  texture = ImageTexture#6b3888124367137e
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRect visible
@@ -3538,7 +3538,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   offset_left = -65.7901
   offset_right = 14.2099
   mouse_filter = 2
-  texture = ImageTexture#ab0b67f5d9d1df4b
+  texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~ MarginContainer visible

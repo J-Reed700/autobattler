@@ -32,7 +32,8 @@ public static partial class Designs
         TokenStance.Square(u, headOn: true);
         BulwarkGuard(u);
         u.With(new Greathelm { VisorSweep = elite ? 100f : 118f }, new Breastplate { Keel = null },
-            new PlatePauldrons { Lames = elite ? 3 : 2 }, new Gauntlets { Trim = MaterialSlot.Armor },
+            new PlatePauldrons { Lames = elite ? 3 : 2, Size = elite ? 1.06f : 1f },
+            new Gauntlets { Trim = MaterialSlot.Armor },
             new Tassets(), new Greaves { Sabatons = elite ? 1.25f : 1f, Knee = MaterialSlot.Armor },
                 BulwarkWeapon(tier), BulwarkShield(tier));
         if (tier == Tier.Champion)
@@ -69,7 +70,7 @@ public static partial class Designs
             Tier.Standard => new FlangedMace { Hand = "hand.L", Aim = aim, Heft = 1.4f, Head = MaterialSlot.Plate,
                 Grip = MaterialSlot.Gunmetal },
             Tier.Elite => new LongHammer { Hand = "hand.L", Aim = aim, Strike = Vector3.UnitX, Haft = 0.62f,
-                Head = 0.28f, Beak = 0.13f, Metal = MaterialSlot.Gunmetal, Shaft = MaterialSlot.Plate,
+                Head = 0.30f, Beak = 0.13f, Metal = MaterialSlot.Gunmetal, Shaft = MaterialSlot.Plate,
                 Mitt = MaterialSlot.Armor },
             _ => new LongHammer { Hand = "hand.L", Aim = aim, Strike = Vector3.UnitX, Haft = 0.64f, Head = 0.36f,
                 Metal = MaterialSlot.Stone, Shaft = MaterialSlot.Plate, Mitt = MaterialSlot.Armor },
@@ -85,8 +86,8 @@ public static partial class Designs
         bool elite = tier >= Tier.Elite;
         return new TowerShield
         {
-            Hand = "hand.R", Face = new Vector3(-0.4f, 0f, 1f), Width = elite ? 0.62f : 0.58f, Height = 1.55f,
-                Shift = 0.12f, Cell = 0.16f,
+            Hand = "hand.R", Face = new Vector3(-0.4f, 0f, 1f),
+            Width = elite ? 0.64f : 0.58f, Height = elite ? 1.60f : 1.55f, Shift = 0.12f, Cell = 0.16f,
             Lattice = tier == Tier.Champion ? MaterialSlot.Crystal : MaterialSlot.Gunmetal,
                 Rim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
             RimWidth = elite ? 0.055f : 0.045f, Backing = elite ? MaterialSlot.Gunmetal : null,

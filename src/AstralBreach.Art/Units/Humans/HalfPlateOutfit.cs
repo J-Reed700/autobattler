@@ -10,10 +10,10 @@ public static class HalfPlateOutfit
         .With(MaterialSlot.Hide, BodyRegion.Hand, BodyRegion.Shin, BodyRegion.Foot)
         .With(MaterialSlot.Skin, BodyRegion.Neck);
 
-    public static void Dress(ModelBuilder model, HumanSkeleton skeleton)
+    public static void Dress(ModelBuilder model, HumanSkeleton skeleton, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
-        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, 1f));
+        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, 1f), pattern);
         ArmourKit.Belt(model, skeleton, MaterialSlot.Hide);
         ArmourKit.Tabard(model, skeleton, 0.3f, MaterialSlot.Cloth);
         ArmourKit.Pauldron(model, skeleton, skeleton.RightArm, (MaterialSlot.Plate, MaterialSlot.Trim, 1.1f));

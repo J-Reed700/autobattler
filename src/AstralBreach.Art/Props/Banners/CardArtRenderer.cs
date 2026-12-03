@@ -10,7 +10,7 @@ namespace AstralBreach.Art.Props.Banners;
 /// <summary>Card art key in, pixel-art diorama out, as a 2:1 banner or a wide strip.</summary>
 public static class CardArtRenderer
 {
-    private static readonly CameraAngle Angle = new(26.565f, 18f);
+    private static readonly CameraAngle Angle = new(0f, 16f);
 
     private static readonly FrozenDictionary<string, (CardArtKind Kind, UnitFaction Look)> Keys =
         new Dictionary<string, (CardArtKind, UnitFaction)>(StringComparer.Ordinal)

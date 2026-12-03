@@ -241,15 +241,15 @@ resource StyleBoxFlat#c51b87f4db6e84fd
   corner_radius_bottom_left = 2
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#2e739274ce7986ca
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #ab30899c762822af}
-resource Image#fcef304938c72bc5
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #872cd59acfbfc4f6}
-resource ImageTexture#a858010bfced0ad7
-  image = Image#fcef304938c72bc5
-resource ImageTexture#9878c58e2a24d6e5
-  image = Image#2e739274ce7986ca
-  metadata/pixelforge_strip = ImageTexture#a858010bfced0ad7
+resource Image#be0f904bd8ca2bc6
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #d9d88650634909ea}
+resource Image#b371bf4fe97221e0
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #3f88c9563500049b}
+resource ImageTexture#0e60dec5d3e98576
+  image = Image#b371bf4fe97221e0
+resource ImageTexture#d883fd56acf3236a
+  image = Image#be0f904bd8ca2bc6
+  metadata/pixelforge_strip = ImageTexture#0e60dec5d3e98576
 resource FontVariation#d0d6dfcdf3ca5137
   base_font = FontFile#bf31b866a38f2505
   spacing_glyph = 1
@@ -510,7 +510,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#9878c58e2a24d6e5
+  texture = ImageTexture#d883fd56acf3236a
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1058,21 +1058,26 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "1.15"
   horizontal_alignment = 1
 == checkpoint 8 at frame 9: a bone drone deployed: tier 1, reforming, its mana passive: ★ TIER 1 scrolled into view
--- checkpoint 9 at frame 10: #85e24dc00d6b9813 over 70 blocks
+-- checkpoint 9 at frame 10: #a2234ed5e6b6be5a over 70 blocks
 event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 10 at frame 11: a bone drone deployed: tier 1, reforming, its mana passive: ★ TIER 1 clicked, the pointer gone
 == checkpoint 11 at frame 12: a bone drone deployed: tier 1, reforming, its mana passive: SWARM scrolled into view
--- checkpoint 12 at frame 13: #f73d76cfc9e2bf15 over 70 blocks
+-- checkpoint 12 at frame 13: #af42c7c3644eb9a3 over 70 blocks
 event GlossaryRequested("trait_swarm")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 13 at frame 14: a bone drone deployed: tier 1, reforming, its mana passive: SWARM clicked, the pointer gone
 == checkpoint 14 at frame 15: a bone drone deployed: tier 1, reforming, its mana passive: REFORMING scrolled into view
--- checkpoint 15 at frame 16: #2fc7a56a2e50e1ab over 70 blocks
+-- checkpoint 15 at frame 16: #8035096a21b29ece over 70 blocks
 event GlossaryRequested("reforming")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 16 at frame 17: a bone drone deployed: tier 1, reforming, its mana passive: REFORMING clicked, the pointer gone
 == checkpoint 17 at frame 18: the bone drone promoted to tier 2: a Swarm veteran
+resource Image#47d73a9e0b447206
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #a06833a213d1d2a8}
+resource ImageTexture#f77ad0f1b50c6d99
+  image = Image#47d73a9e0b447206
+  metadata/pixelforge_strip = ImageTexture#0e60dec5d3e98576
 resource StyleBoxFlat#74bb41b29f4dfba6
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -1208,6 +1213,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 10
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#f77ad0f1b50c6d99
+  expand_mode = 1
+  stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (56.0000, 5.0000)
   size = (220.0000, 35.0000)
@@ -1854,11 +1868,16 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 18 at frame 19: the bone drone promoted to tier 2: a Swarm veteran: ★★ VETERAN scrolled into view
--- checkpoint 19 at frame 20: #1df3906b93b9445a over 83 blocks
+-- checkpoint 19 at frame 20: #7209f19feda02b2a over 83 blocks
 event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 20 at frame 21: the bone drone promoted to tier 2: a Swarm veteran: ★★ VETERAN clicked, the pointer gone
 == checkpoint 21 at frame 22: the bone drone promoted to tier 3: Apex
+resource Image#555327dc80d0bf6a
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #80b23e04c2754fc8}
+resource ImageTexture#bf822c3a601e2b86
+  image = Image#555327dc80d0bf6a
+  metadata/pixelforge_strip = ImageTexture#0e60dec5d3e98576
 resource StyleBoxFlat#091e7e8cef2f6481
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -1913,6 +1932,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#bf822c3a601e2b86
+  expand_mode = 1
+  stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (220.0000, 13.0000)
@@ -2215,15 +2243,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 22 at frame 23: the bone drone promoted to tier 3: Apex: ★★★ APEX scrolled into view
--- checkpoint 23 at frame 24: #1453f80510c38d7c over 90 blocks
+-- checkpoint 23 at frame 24: #2ab52fc5b8392803 over 90 blocks
 event GlossaryRequested("ascension")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 24 at frame 25: the bone drone promoted to tier 3: Apex: ★★★ APEX clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 25 at frame 26: #47899e57050dde98 over 90 blocks
+-- checkpoint 25 at frame 26: #3df7cff14882ed9a over 90 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 26 at frame 27: #350fbe443faf7024 over 90 blocks
+-- checkpoint 26 at frame 27: #c3bbba91d52368ea over 90 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 27 at frame 28: the bone drone promoted to tier 3: Apex: [AUGMENT] scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -2242,20 +2270,20 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 28 at frame 29: #fe49974411590826 over 90 blocks
+-- checkpoint 28 at frame 29: #a2f3d10647483639 over 90 blocks
 event GlossaryRequested("augment")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 29 at frame 30: the bone drone promoted to tier 3: Apex: [AUGMENT] clicked, the pointer gone
 == checkpoint 30 at frame 31: a flux battery carrying an overclocked injector
-resource Image#e4ab7f1fc5b91ed9
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #6bc8c64336d0cfde}
-resource Image#55f09e55854ac0f3
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #dfa1b3a9faa6e81c}
-resource ImageTexture#5914d4e86df85d51
-  image = Image#55f09e55854ac0f3
-resource ImageTexture#b19395903e9f1ac2
-  image = Image#e4ab7f1fc5b91ed9
-  metadata/pixelforge_strip = ImageTexture#5914d4e86df85d51
+resource Image#a120e1d690cbf78c
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #025ef61f6d0c3ff1}
+resource Image#d2528c1135579173
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #784a28be4b96dd7a}
+resource ImageTexture#5fb2f3667d69e6a4
+  image = Image#d2528c1135579173
+resource ImageTexture#bce6ea3d064b4d51
+  image = Image#a120e1d690cbf78c
+  metadata/pixelforge_strip = ImageTexture#5fb2f3667d69e6a4
 resource StyleBoxFlat#fae740778ff9716f
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -2408,7 +2436,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b19395903e9f1ac2
+  texture = ImageTexture#bce6ea3d064b4d51
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -2831,7 +2859,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 31 at frame 32: #3f65c632772df692 over 85 blocks
+-- checkpoint 31 at frame 32: #c546e3637a85a08d over 85 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 == checkpoint 32 at frame 33: a flux battery carrying an overclocked injector: SKIRMISHER scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -2850,25 +2878,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 33 at frame 34: #96f3e7cc83abf1ba over 85 blocks
+-- checkpoint 33 at frame 34: #8f7c4bd60b15d517 over 85 blocks
 event GlossaryRequested("skirmisher")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 34 at frame 35: a flux battery carrying an overclocked injector: SKIRMISHER clicked, the pointer gone
 == checkpoint 35 at frame 36: a flux battery carrying an overclocked injector: CHRONO scrolled into view
--- checkpoint 36 at frame 37: #c236c2fe1153d5cf over 85 blocks
+-- checkpoint 36 at frame 37: #8ff5dc4a795a71b5 over 85 blocks
 event GlossaryRequested("trait_chrono")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 37 at frame 38: a flux battery carrying an overclocked injector: CHRONO clicked, the pointer gone
 == checkpoint 38 at frame 39: the commander, Vaelis
-resource Image#4da3b2c433b3e72b
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #523bee9e498d58c3}
-resource Image#4f632d13e80451eb
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #cd077a1912481d52}
-resource ImageTexture#ace17f6a55b1e404
-  image = Image#4f632d13e80451eb
-resource ImageTexture#55ffadc04c7c4f2b
-  image = Image#4da3b2c433b3e72b
-  metadata/pixelforge_strip = ImageTexture#ace17f6a55b1e404
+resource Image#2572d03855512cc8
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #7f2c7e40a596c0fb}
+resource Image#3a5bdbaee2aeded6
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #62f20d486862ff3a}
+resource ImageTexture#e5594891ae2c4e85
+  image = Image#3a5bdbaee2aeded6
+resource ImageTexture#d64006f711e88d5c
+  image = Image#2572d03855512cc8
+  metadata/pixelforge_strip = ImageTexture#e5594891ae2c4e85
 resource StyleBoxFlat#ea79fbb4a3fde24d
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 2
@@ -2895,7 +2923,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#55ffadc04c7c4f2b
+  texture = ImageTexture#d64006f711e88d5c
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
@@ -3264,20 +3292,20 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 == checkpoint 39 at frame 40: the commander, Vaelis: AEGIS scrolled into view
--- checkpoint 40 at frame 41: #6e2b654e61342014 over 84 blocks
+-- checkpoint 40 at frame 41: #119347ad8adb8a47 over 84 blocks
 event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 41 at frame 42: the commander, Vaelis: AEGIS clicked, the pointer gone
 == checkpoint 42 at frame 43: a breach trooper: an act 1 enemy
-resource Image#402e15f289356bec
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #89856a4a522d8072}
-resource Image#075c7e423fc1257d
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #b84246749bb76ecb}
-resource ImageTexture#8c6811be8ba4023e
-  image = Image#075c7e423fc1257d
-resource ImageTexture#b65e387888dfcd8b
-  image = Image#402e15f289356bec
-  metadata/pixelforge_strip = ImageTexture#8c6811be8ba4023e
+resource Image#e32ff088c2d36d3b
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #d68c923131baf3a6}
+resource Image#ae58864f92e052d1
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #4e88b0614186d8e1}
+resource ImageTexture#43350996014d0a77
+  image = Image#ae58864f92e052d1
+resource ImageTexture#d228ef719332da4e
+  image = Image#e32ff088c2d36d3b
+  metadata/pixelforge_strip = ImageTexture#43350996014d0a77
 resource StyleBoxFlat#ab5d31e88bdcc903
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -3370,7 +3398,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b65e387888dfcd8b
+  texture = ImageTexture#d228ef719332da4e
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -3704,25 +3732,25 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 == checkpoint 43 at frame 44: a breach trooper: an act 1 enemy: VANGUARD scrolled into view
--- checkpoint 44 at frame 45: #ae0c2cd3f7ef1a33 over 78 blocks
+-- checkpoint 44 at frame 45: #00bd7a296824788f over 78 blocks
 event GlossaryRequested("vanguard")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 45 at frame 46: a breach trooper: an act 1 enemy: VANGUARD clicked, the pointer gone
 == checkpoint 46 at frame 47: a breach trooper: an act 1 enemy: KINETIC scrolled into view
--- checkpoint 47 at frame 48: #1e571f8245fcd755 over 78 blocks
+-- checkpoint 47 at frame 48: #16dd8c0c286435ed over 78 blocks
 event GlossaryRequested("trait_kinetic")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 48 at frame 49: a breach trooper: an act 1 enemy: KINETIC clicked, the pointer gone
 == checkpoint 49 at frame 50: a plasma marksman: it targets the lowest HP
-resource Image#c0f90031fa9b01bc
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #f1a03324cd9c2e66}
-resource Image#ad466faacca300a6
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #1b6f0b1c5da660b6}
-resource ImageTexture#6b5a9778304b9fa9
-  image = Image#ad466faacca300a6
-resource ImageTexture#20d0a1223fa9b865
-  image = Image#c0f90031fa9b01bc
-  metadata/pixelforge_strip = ImageTexture#6b5a9778304b9fa9
+resource Image#23c079ca635527bc
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #96ccfd2a99f0643c}
+resource Image#2081b51b47c27f75
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #7caf0e93a49210f2}
+resource ImageTexture#6a97e1158c81db1a
+  image = Image#2081b51b47c27f75
+resource ImageTexture#90846f7126392d67
+  image = Image#23c079ca635527bc
+  metadata/pixelforge_strip = ImageTexture#6a97e1158c81db1a
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -3771,7 +3799,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#20d0a1223fa9b865
+  texture = ImageTexture#90846f7126392d67
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4056,15 +4084,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 50 at frame 51: a vector interceptor deployed: tier 1, its ascension previewed
-resource Image#fdb6de58baba991e
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #f5c2113e0d37cc80}
-resource Image#f361f240734fccbb
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #47e216172ab9a984}
-resource ImageTexture#e2587803175f5235
-  image = Image#f361f240734fccbb
-resource ImageTexture#80ac34a496df0f35
-  image = Image#fdb6de58baba991e
-  metadata/pixelforge_strip = ImageTexture#e2587803175f5235
+resource Image#e1e08a1e840f0ff5
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #ee1762788b62a1e6}
+resource Image#90b7e39b14608427
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #5204bdc088c2255c}
+resource ImageTexture#0938a65481b063b9
+  image = Image#90b7e39b14608427
+resource ImageTexture#3a74bb3abb563acb
+  image = Image#e1e08a1e840f0ff5
+  metadata/pixelforge_strip = ImageTexture#0938a65481b063b9
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -4123,7 +4151,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#80ac34a496df0f35
+  texture = ImageTexture#3a74bb3abb563acb
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -4400,6 +4428,11 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 51 at frame 52: the interceptor promoted to tier 2: a Skirmisher veteran, Apex next
+resource Image#c2b91d2cce46866b
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #2b4f0b3cfa515853}
+resource ImageTexture#3320896a53918b88
+  image = Image#c2b91d2cce46866b
+  metadata/pixelforge_strip = ImageTexture#0938a65481b063b9
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, -8.0000)
   size = (276.0000, 503.0000)
@@ -4407,6 +4440,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#3320896a53918b88
+  expand_mode = 1
+  stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (220.0000, 13.0000)
@@ -5459,7 +5501,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b65e387888dfcd8b
+  texture = ImageTexture#d228ef719332da4e
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -6073,15 +6115,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~/[0]~/[1]~
 == checkpoint 54 at frame 55: the commander, Varek, after a pulse
-resource Image#dfc0e331656e57bc
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #f0ee60fd9e7f827f}
-resource Image#8504f1634541d8c8
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #782b2d17488696da}
-resource ImageTexture#1c5c3e8bb23b9821
-  image = Image#8504f1634541d8c8
-resource ImageTexture#b95f555d1b4b289b
-  image = Image#dfc0e331656e57bc
-  metadata/pixelforge_strip = ImageTexture#1c5c3e8bb23b9821
+resource Image#61cde03fa7d84e01
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #624ed9531c575d50}
+resource Image#cabb9342786ff50c
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #17cb3c2b5017355e}
+resource ImageTexture#bb9bc5fa3da5787d
+  image = Image#cabb9342786ff50c
+resource ImageTexture#0a9fe64fc1f184ff
+  image = Image#61cde03fa7d84e01
+  metadata/pixelforge_strip = ImageTexture#bb9bc5fa3da5787d
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -6140,7 +6182,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b95f555d1b4b289b
+  texture = ImageTexture#0a9fe64fc1f184ff
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -6394,6 +6436,11 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 55 at frame 56: the shielded interceptor promoted to tier 3: Apex
+resource Image#1d0fb536160a3db4
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #439ac8f32ec67295}
+resource ImageTexture#59dd01fe2183a254
+  image = Image#1d0fb536160a3db4
+  metadata/pixelforge_strip = ImageTexture#0938a65481b063b9
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -6442,7 +6489,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#80ac34a496df0f35
+  texture = ImageTexture#59dd01fe2183a254
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7420,7 +7467,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#9878c58e2a24d6e5
+  texture = ImageTexture#d883fd56acf3236a
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -7958,15 +8005,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
 == checkpoint 57 at frame 58: a bone drone in gilded plate: thorns and a shield from its armor slot: THORNS 3 scrolled into view
--- checkpoint 58 at frame 59: #5894280483da5b47 over 85 blocks
+-- checkpoint 58 at frame 59: #766992a2870953db over 85 blocks
 event GlossaryRequested("thorns")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 59 at frame 60: a bone drone in gilded plate: thorns and a shield from its armor slot: THORNS 3 clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 60 at frame 61: #f4c8f137fa3cfb9d over 85 blocks
+-- checkpoint 60 at frame 61: #c51a746263c9d42e over 85 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 61 at frame 62: #cea41519fd9588fa over 85 blocks
+-- checkpoint 61 at frame 62: #bda7ad6abb714e3c over 85 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 62 at frame 63: a bone drone in gilded plate: thorns and a shield from its armor slot: [ARMOR] scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -7985,7 +8032,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 63 at frame 64: #06fae81cb8b7a659 over 85 blocks
+-- checkpoint 63 at frame 64: #a7a69901ae3b9e9d over 85 blocks
 event GlossaryRequested("armor")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 64 at frame 65: a bone drone in gilded plate: thorns and a shield from its armor slot: [ARMOR] clicked, the pointer gone
@@ -8521,15 +8568,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[0]~/[0]~/[2]~
 == checkpoint 66 at frame 67: the commander, Kaelen, with a solar aura core
-resource Image#7de39ee4c02c44de
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #42eef85a209fd392}
-resource Image#ee0e2febd7d8419e
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #0a4b6aea4f0335f1}
-resource ImageTexture#daedb32a5a1c68c5
-  image = Image#ee0e2febd7d8419e
-resource ImageTexture#d23480fd1fc08617
-  image = Image#7de39ee4c02c44de
-  metadata/pixelforge_strip = ImageTexture#daedb32a5a1c68c5
+resource Image#5f949bb64fdf530c
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #adfe709117ed8405}
+resource Image#66bfdb5e91868ee8
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #4cafb545a80cf883}
+resource ImageTexture#2e136695c29d58ae
+  image = Image#66bfdb5e91868ee8
+resource ImageTexture#863c82b8a1d62944
+  image = Image#5f949bb64fdf530c
+  metadata/pixelforge_strip = ImageTexture#2e136695c29d58ae
 resource StyleBoxFlat#9cc5d4f2c80637f7
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -8658,7 +8705,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#d23480fd1fc08617
+  texture = ImageTexture#863c82b8a1d62944
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -9427,16 +9474,16 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   meta_underlined = false
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 67 at frame 68: #282b26c295368ff1 over 93 blocks
+-- checkpoint 67 at frame 68: #9b145ce81ac0aed8 over 93 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 68 at frame 69: #61059a985d6938cd over 93 blocks
+-- checkpoint 68 at frame 69: #cbfeee3fd75a2db0 over 93 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 69 at frame 70: #f3cddd9aba15bed7 over 93 blocks
+-- checkpoint 69 at frame 70: #e4ac2b632d2fa30b over 93 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 70 at frame 71: #5e5eda4a863e565b over 93 blocks
+-- checkpoint 70 at frame 71: #fc0f6597ea89e118 over 93 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 71 at frame 72: the commander, Kaelen, with a solar aura core: [AURA] scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -9455,15 +9502,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 72 at frame 73: #53e3ecfbc11b4e9f over 93 blocks
+-- checkpoint 72 at frame 73: #218d814db165bf33 over 93 blocks
 event GlossaryRequested("aura")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 73 at frame 74: the commander, Kaelen, with a solar aura core: [AURA] clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 74 at frame 75: #f3cddd9aba15bed7 over 93 blocks
+-- checkpoint 74 at frame 75: #e4ac2b632d2fa30b over 93 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 75 at frame 76: #61059a985d6938cd over 93 blocks
+-- checkpoint 75 at frame 76: #cbfeee3fd75a2db0 over 93 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 == checkpoint 76 at frame 77: the commander, Kaelen, with a solar aura core: BLIGHT scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -9482,20 +9529,20 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 77 at frame 78: #98300d3d28d9badb over 93 blocks
+-- checkpoint 77 at frame 78: #b07484f18480cb27 over 93 blocks
 event GlossaryRequested("trait_blight")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 78 at frame 79: the commander, Kaelen, with a solar aura core: BLIGHT clicked, the pointer gone
 == checkpoint 79 at frame 80: the act 1 boss 25 ticks in: shielded and blighted
-resource Image#046aedcf2c027174
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #55d14c0217809f95}
-resource Image#be803decd7f6b4ec
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #6fa8d7bcb80dbe63}
-resource ImageTexture#2479f53d44fc8473
-  image = Image#be803decd7f6b4ec
-resource ImageTexture#f280544ba6b85a5f
-  image = Image#046aedcf2c027174
-  metadata/pixelforge_strip = ImageTexture#2479f53d44fc8473
+resource Image#7e777591a1c0cb99
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #05e6d05ed9f03058}
+resource Image#6954ac8f6b239378
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #0a1b91335f0818fd}
+resource ImageTexture#44f47506be6716ba
+  image = Image#6954ac8f6b239378
+resource ImageTexture#6f3424e64643d4b5
+  image = Image#7e777591a1c0cb99
+  metadata/pixelforge_strip = ImageTexture#44f47506be6716ba
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -9554,7 +9601,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#f280544ba6b85a5f
+  texture = ImageTexture#6f3424e64643d4b5
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -10289,7 +10336,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~/[0]~/[0]~/[2]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 80 at frame 81: #569b2447175ef963 over 92 blocks
+-- checkpoint 80 at frame 81: #8df0e47bb59af9bc over 92 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 == checkpoint 81 at frame 82: the act 1 boss 25 ticks in: shielded and blighted: BULWARK scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -10308,26 +10355,26 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 82 at frame 83: #31df9b4d0fb2853b over 92 blocks
+-- checkpoint 82 at frame 83: #0123ea864d28a48e over 92 blocks
 event GlossaryRequested("bulwark")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 83 at frame 84: the act 1 boss 25 ticks in: shielded and blighted: BULWARK clicked, the pointer gone
 == checkpoint 84 at frame 85: the act 1 boss 25 ticks in: shielded and blighted: FORGE scrolled into view
--- checkpoint 85 at frame 86: #c32d24dcb9a27fed over 92 blocks
+-- checkpoint 85 at frame 86: #123b2c5fa20769a8 over 92 blocks
 event GlossaryRequested("trait_forge")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 86 at frame 87: the act 1 boss 25 ticks in: shielded and blighted: FORGE clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 87 at frame 88: #39fc3c6f657cc7da over 92 blocks
+-- checkpoint 87 at frame 88: #75e5d489e61af146 over 92 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 88 at frame 89: #1becbb8c1a6a9917 over 92 blocks
+-- checkpoint 88 at frame 89: #17b2af04460b76ca over 92 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 89 at frame 90: #9fb959a98619d3e4 over 92 blocks
+-- checkpoint 89 at frame 90: #688cac1263593d1d over 92 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 90 at frame 91: #7e408106dde6e633 over 92 blocks
+-- checkpoint 90 at frame 91: #f2b52a40557a92b8 over 92 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 91 at frame 92: the act 1 boss 25 ticks in: shielded and blighted: BLG 2 scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -10346,20 +10393,20 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 92 at frame 93: #27d3d5935e487dd5 over 92 blocks
+-- checkpoint 92 at frame 93: #b5827db2faea6524 over 92 blocks
 event GlossaryRequested("blight")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 93 at frame 94: the act 1 boss 25 ticks in: shielded and blighted: BLG 2 clicked, the pointer gone
 == checkpoint 94 at frame 95: a scrap turret: a Swarm unit that anchors, shielded and blighted
-resource Image#79484d46d8f6b903
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #0b2a480c67b5cb48}
-resource Image#5b35f444ffbc9461
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #887ac1e68a6f9592}
-resource ImageTexture#feb3b0c22d3a502e
-  image = Image#5b35f444ffbc9461
-resource ImageTexture#2d5b203c946e4f12
-  image = Image#79484d46d8f6b903
-  metadata/pixelforge_strip = ImageTexture#feb3b0c22d3a502e
+resource Image#2fc3f24aaa03eb16
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #0539043704d1128c}
+resource Image#91517cc1f45145f6
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #f1442b050ef1e463}
+resource ImageTexture#79dfd8754f91a34d
+  image = Image#91517cc1f45145f6
+resource ImageTexture#ee755686448b35b5
+  image = Image#2fc3f24aaa03eb16
+  metadata/pixelforge_strip = ImageTexture#79dfd8754f91a34d
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -10408,7 +10455,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#2d5b203c946e4f12
+  texture = ImageTexture#ee755686448b35b5
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -10725,7 +10772,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[12]~/[0]~
 == checkpoint 95 at frame 96: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR scrolled into view
--- checkpoint 96 at frame 97: #30ddfec36a1d3d86 over 77 blocks
+-- checkpoint 96 at frame 97: #313a99b506777b7b over 77 blocks
 event GlossaryRequested("anchor")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 97 at frame 98: a scrap turret: a Swarm unit that anchors, shielded and blighted: ANCHOR clicked, the pointer gone
@@ -11335,7 +11382,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b65e387888dfcd8b
+  texture = ImageTexture#d228ef719332da4e
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -11953,7 +12000,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 100 at frame 101: a breach trooper frozen by a stasis bolt: FROZEN scrolled into view
--- checkpoint 101 at frame 102: #e38228746c9bdc57 over 79 blocks
+-- checkpoint 101 at frame 102: #21b5954bd3dd35d8 over 79 blocks
 event GlossaryRequested("freeze")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 102 at frame 103: a breach trooper frozen by a stasis bolt: FROZEN clicked, the pointer gone
@@ -12238,10 +12285,10 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   text = "BLG 3"
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[3]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 104 at frame 105: #155c9057a17a8c7d over 84 blocks
+-- checkpoint 104 at frame 105: #e812cb7b92a1df46 over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 105 at frame 106: #9591d3fa67f78f92 over 84 blocks
+-- checkpoint 105 at frame 106: #304aba2bbb03e550 over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 106 at frame 107: a breach trooper under four statuses: BRN 3 scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -12260,30 +12307,30 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 107 at frame 108: #319e50c735b86f1c over 84 blocks
+-- checkpoint 107 at frame 108: #0cd5866a062e1717 over 84 blocks
 event GlossaryRequested("plasma_burn")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 108 at frame 109: a breach trooper under four statuses: BRN 3 clicked, the pointer gone
 == checkpoint 109 at frame 110: a breach trooper under four statuses: BLD 4 scrolled into view
--- checkpoint 110 at frame 111: #6569082e0abbafd2 over 84 blocks
+-- checkpoint 110 at frame 111: #3347b4c8624c680a over 84 blocks
 event GlossaryRequested("rift_bleed")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 111 at frame 112: a breach trooper under four statuses: BLD 4 clicked, the pointer gone
 == checkpoint 112 at frame 113: a breach trooper under four statuses: STA 5 scrolled into view
--- checkpoint 113 at frame 114: #528551a9fbca5dbc over 84 blocks
+-- checkpoint 113 at frame 114: #b6130f1e6d6eab4a over 84 blocks
 event GlossaryRequested("stasis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 114 at frame 115: a breach trooper under four statuses: STA 5 clicked, the pointer gone
 == checkpoint 115 at frame 116: a hardlight pylon: a banner
-resource Image#8e138507a9feb746
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #048bc10295a3f64f}
-resource Image#f67fa134d1e350d3
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #cb8248017f98e92f}
-resource ImageTexture#0b7b7949057db602
-  image = Image#f67fa134d1e350d3
-resource ImageTexture#1435c94cae5f3ded
-  image = Image#8e138507a9feb746
-  metadata/pixelforge_strip = ImageTexture#0b7b7949057db602
+resource Image#ffa48f49087dbb44
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #0da92f4720e45134}
+resource Image#446416dc7bc946e1
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #ca309879a6a74b47}
+resource ImageTexture#1bbb41bb06b33f1a
+  image = Image#446416dc7bc946e1
+resource ImageTexture#379900ad318fe2a0
+  image = Image#ffa48f49087dbb44
+  metadata/pixelforge_strip = ImageTexture#1bbb41bb06b33f1a
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -12342,7 +12389,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#1435c94cae5f3ded
+  texture = ImageTexture#379900ad318fe2a0
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -12620,15 +12667,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~/[3]~
 == checkpoint 116 at frame 117: a void assassin: a phase stalker that hunts commanders
-resource Image#af52d0fe6cced0fe
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #f1f40ce381ec43ec}
-resource Image#1811a5efaacd75a2
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #01b9e69cb3a06873}
-resource ImageTexture#b381c761836c48e0
-  image = Image#1811a5efaacd75a2
-resource ImageTexture#ea9924eee9998efa
-  image = Image#af52d0fe6cced0fe
-  metadata/pixelforge_strip = ImageTexture#b381c761836c48e0
+resource Image#05dd349832e61dcc
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #76037fcae70aa35b}
+resource Image#bbad50baeed8e81c
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #a32c1c003c3c4f9a}
+resource ImageTexture#81877b92021dd79c
+  image = Image#bbad50baeed8e81c
+resource ImageTexture#821049499eaad044
+  image = Image#05dd349832e61dcc
+  metadata/pixelforge_strip = ImageTexture#81877b92021dd79c
 resource StyleBoxFlat#c1dac2b10a85de43
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -12721,7 +12768,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#ea9924eee9998efa
+  texture = ImageTexture#821049499eaad044
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -13018,25 +13065,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 117 at frame 118: a void assassin: a phase stalker that hunts commanders: PHASE STALKER scrolled into view
--- checkpoint 118 at frame 119: #4daea490b6a98701 over 78 blocks
+-- checkpoint 118 at frame 119: #1754869ef60dc326 over 78 blocks
 event GlossaryRequested("phase_stalker")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 119 at frame 120: a void assassin: a phase stalker that hunts commanders: PHASE STALKER clicked, the pointer gone
 == checkpoint 120 at frame 121: a void assassin: a phase stalker that hunts commanders: REAPER scrolled into view
--- checkpoint 121 at frame 122: #a46866eb19978731 over 78 blocks
+-- checkpoint 121 at frame 122: #ddd899528590ff50 over 78 blocks
 event GlossaryRequested("trait_reaper")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 122 at frame 123: a void assassin: a phase stalker that hunts commanders: REAPER clicked, the pointer gone
 == checkpoint 123 at frame 124: a railgunner with two items and a starforged glaive
-resource Image#fcd0ae9eecd5eb25
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #729eced04218cfa4}
-resource Image#76fb31fcd1bbfcd4
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #ffa32fb38b189f12}
-resource ImageTexture#727cb85d965275c4
-  image = Image#76fb31fcd1bbfcd4
-resource ImageTexture#7f093bbfa956ff87
-  image = Image#fcd0ae9eecd5eb25
-  metadata/pixelforge_strip = ImageTexture#727cb85d965275c4
+resource Image#16bcd8567ecc41c7
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #9b184a0b7664e653}
+resource Image#f3e88b115dd9bf15
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #eec0854e5ed07588}
+resource ImageTexture#a08c9cb734232922
+  image = Image#f3e88b115dd9bf15
+resource ImageTexture#a65c49fef78c9bf5
+  image = Image#16bcd8567ecc41c7
+  metadata/pixelforge_strip = ImageTexture#a08c9cb734232922
 resource StyleBoxFlat#280551c28b0e1113
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 2
@@ -13142,7 +13189,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#7f093bbfa956ff87
+  texture = ImageTexture#a65c49fef78c9bf5
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -13649,15 +13696,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 124 at frame 125: a railgunner with two items and a starforged glaive: THORNS 6 scrolled into view
--- checkpoint 125 at frame 126: #b6c401b5c2c9cc46 over 100 blocks
+-- checkpoint 125 at frame 126: #02c01841aad96e59 over 100 blocks
 event GlossaryRequested("thorns")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 126 at frame 127: a railgunner with two items and a starforged glaive: THORNS 6 clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 127 at frame 128: #be418d90a1145b1b over 100 blocks
+-- checkpoint 127 at frame 128: #57f746efbd506119 over 100 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 128 at frame 129: #3454ad12b76547bf over 100 blocks
+-- checkpoint 128 at frame 129: #e32cd620718eabd3 over 100 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 129 at frame 130: a railgunner with two items and a starforged glaive: [WEAPON] scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -13676,12 +13723,12 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 130 at frame 131: #c16b4dd86a55643a over 100 blocks
+-- checkpoint 130 at frame 131: #fff61b0ac330ee9f over 100 blocks
 event GlossaryRequested("weapon")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 131 at frame 132: a railgunner with two items and a starforged glaive: [WEAPON] clicked, the pointer gone
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 132 at frame 133: #be418d90a1145b1b over 100 blocks
+-- checkpoint 132 at frame 133: #57f746efbd506119 over 100 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 == checkpoint 133 at frame 134: a railgunner with two items and a starforged glaive: FLUX scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -13700,20 +13747,20 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 134 at frame 135: #511715290378e2ee over 100 blocks
+-- checkpoint 134 at frame 135: #3b0a50f5619d5e65 over 100 blocks
 event GlossaryRequested("trait_flux")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 135 at frame 136: a railgunner with two items and a starforged glaive: FLUX clicked, the pointer gone
 == checkpoint 136 at frame 137: Seraphina, a legendary hero
-resource Image#a48007e7fd9a1e23
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #918211d613c4cc7c}
-resource Image#503d57caac3f9954
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #2799244114b8f20d}
-resource ImageTexture#e60878f69a3e5beb
-  image = Image#503d57caac3f9954
-resource ImageTexture#01473b303ca14590
-  image = Image#a48007e7fd9a1e23
-  metadata/pixelforge_strip = ImageTexture#e60878f69a3e5beb
+resource Image#d8f7f94ae79073ac
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #8c4ed4b4e40e58e9}
+resource Image#f37180f5e95eee09
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #ab05eb24119b201b}
+resource ImageTexture#a52cf9d703942e7e
+  image = Image#f37180f5e95eee09
+resource ImageTexture#4b8cbd62e7758f9d
+  image = Image#d8f7f94ae79073ac
+  metadata/pixelforge_strip = ImageTexture#a52cf9d703942e7e
 resource StyleBoxFlat#db76072abce12598
   content_margin_left = 6.0000
   content_margin_top = 2.0000
@@ -13796,7 +13843,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#01473b303ca14590
+  texture = ImageTexture#4b8cbd62e7758f9d
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -14250,20 +14297,20 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[13]~/[0]~/[0]~/[1]~
 == checkpoint 137 at frame 138: Seraphina, a legendary hero: HERO scrolled into view
--- checkpoint 138 at frame 139: #aeff1ac35d59b776 over 85 blocks
+-- checkpoint 138 at frame 139: #6c51973488e3580b over 85 blocks
 event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 139 at frame 140: Seraphina, a legendary hero: HERO clicked, the pointer gone
 == checkpoint 140 at frame 141: the act 2 boss, scaled to its sector
-resource Image#51d9f9e6fc647013
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #82d472f34e885a53}
-resource Image#8e548d308a0f9f0f
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #0188e1417f5667ef}
-resource ImageTexture#5ada0b51522552f8
-  image = Image#8e548d308a0f9f0f
-resource ImageTexture#eddd5ae0e82d3481
-  image = Image#51d9f9e6fc647013
-  metadata/pixelforge_strip = ImageTexture#5ada0b51522552f8
+resource Image#c63decb48b8a5635
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #4865d1d2b64c3655}
+resource Image#179f9a85b348ddaf
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #7d985a6364ac7c61}
+resource ImageTexture#a1d9dbdd5fb61a4b
+  image = Image#179f9a85b348ddaf
+resource ImageTexture#b5b7164ee7c89e96
+  image = Image#c63decb48b8a5635
+  metadata/pixelforge_strip = ImageTexture#a1d9dbdd5fb61a4b
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (306.0000, 2.0000)
@@ -14296,7 +14343,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#eddd5ae0e82d3481
+  texture = ImageTexture#b5b7164ee7c89e96
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
@@ -14585,15 +14632,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 == checkpoint 141 at frame 142: a slag juggernaut: an act 2 enemy
-resource Image#3a0965afa413a9c5
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #889c0a3ec782cc5f}
-resource Image#bec09726cdfd7841
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #991ef50877d19a12}
-resource ImageTexture#a906b592253fac79
-  image = Image#bec09726cdfd7841
-resource ImageTexture#1552d49d69c29c68
-  image = Image#3a0965afa413a9c5
-  metadata/pixelforge_strip = ImageTexture#a906b592253fac79
+resource Image#c2fb8344acdc93b5
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #3c2260a0d99b97f3}
+resource Image#d2c7d19515fd5583
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #1d19558a1f953505}
+resource ImageTexture#f59051d5d7bec82a
+  image = Image#d2c7d19515fd5583
+resource ImageTexture#a841a1de17d5b4ca
+  image = Image#c2fb8344acdc93b5
+  metadata/pixelforge_strip = ImageTexture#f59051d5d7bec82a
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -14642,7 +14689,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#1552d49d69c29c68
+  texture = ImageTexture#a841a1de17d5b4ca
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -14889,15 +14936,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 142 at frame 143: an arc conductor: it targets the highest mana
-resource Image#13f3e86bb1d3b5ba
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #0e8433f315f04220}
-resource Image#1fcfbec4cc8637f2
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #d40250dcdd548fc5}
-resource ImageTexture#8fd0d4bd6811f275
-  image = Image#1fcfbec4cc8637f2
-resource ImageTexture#53b95963d4ac26bd
-  image = Image#13f3e86bb1d3b5ba
-  metadata/pixelforge_strip = ImageTexture#8fd0d4bd6811f275
+resource Image#d8144c83d1806923
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #8e22d3387154bb9c}
+resource Image#bdc3e9c71b1e029d
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #a11a5aeee2241426}
+resource ImageTexture#a2cbb5adb30d419d
+  image = Image#bdc3e9c71b1e029d
+resource ImageTexture#8b623549b4862d00
+  image = Image#d8144c83d1806923
+  metadata/pixelforge_strip = ImageTexture#a2cbb5adb30d419d
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -14946,7 +14993,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#53b95963d4ac26bd
+  texture = ImageTexture#8b623549b4862d00
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -15174,15 +15221,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 == checkpoint 143 at frame 144: the commander, Solarius
-resource Image#c13c260e4e44c253
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #916025800e4d5bff}
-resource Image#55a60fdc504dd0f8
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #16f98d15e4c55f31}
-resource ImageTexture#e1183e9f76d543f1
-  image = Image#55a60fdc504dd0f8
-resource ImageTexture#6a86686b614e36a3
-  image = Image#c13c260e4e44c253
-  metadata/pixelforge_strip = ImageTexture#e1183e9f76d543f1
+resource Image#03a5ae1f8a6f247d
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #85d62b61f74b930b}
+resource Image#3c615343782a6958
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #3b4094ba668d0a33}
+resource ImageTexture#aa8e11d792ae7690
+  image = Image#3c615343782a6958
+resource ImageTexture#aeba2562ff3f4327
+  image = Image#03a5ae1f8a6f247d
+  metadata/pixelforge_strip = ImageTexture#aa8e11d792ae7690
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -15250,7 +15297,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#6a86686b614e36a3
+  texture = ImageTexture#aeba2562ff3f4327
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -15650,7 +15697,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#80ac34a496df0f35
+  texture = ImageTexture#59dd01fe2183a254
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -16703,6 +16750,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
+node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ TextureRect visible
+  position = (1.0000, 1.0000)
+  size = (44.0000, 44.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  texture = ImageTexture#3a74bb3abb563acb
+  expand_mode = 1
+  stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (220.0000, 13.0000)
@@ -17467,7 +17523,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b65e387888dfcd8b
+  texture = ImageTexture#d228ef719332da4e
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -17826,7 +17882,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~/[0]~/[0]~/[1]~
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 149 at frame 150: #084d3d293cb74842 over 84 blocks
+-- checkpoint 149 at frame 150: #f376432f03837e9e over 84 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 == checkpoint 150 at frame 151: synthesized: the trooper with Overload added and its Blight spent: OVL 2 scrolled into view
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ ScrollContainer visible
@@ -17845,7 +17901,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ 
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
--- checkpoint 151 at frame 152: #fd04912eb7c5ba00 over 84 blocks
+-- checkpoint 151 at frame 152: #57fbb7d4a64c4edb over 84 blocks
 event GlossaryRequested("overload")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 152 at frame 153: synthesized: the trooper with Overload added and its Blight spent: OVL 2 clicked, the pointer gone
@@ -18490,15 +18546,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 == checkpoint 155 at frame 156: the last unit shown again
 event unhandled input: motion to (1282.0000, 64.0000)
 event unhandled input: Left press at (1282.0000, 64.0000)
--- checkpoint 156 at frame 157: #b9a223179559e101 over 82 blocks
+-- checkpoint 156 at frame 157: #18b38e9f45a017ea over 82 blocks
 event unhandled input: Left release at (1282.0000, 64.0000)
 == checkpoint 157 at frame 158: a unit shown: the dossier's top clicked
 event unhandled input: motion to (1286.0000, 229.5000)
 event unhandled input: WheelDown press at (1286.0000, 229.5000)
--- checkpoint 158 at frame 159: #b9a223179559e101 over 82 blocks
+-- checkpoint 158 at frame 159: #18b38e9f45a017ea over 82 blocks
 event unhandled input: WheelDown release at (1286.0000, 229.5000)
 event unhandled input: motion to (1286.0000, 229.5000)
--- checkpoint 159 at frame 160: #6eaf678a161fe579 over 82 blocks
+-- checkpoint 159 at frame 160: #de2f2d68734b35a3 over 82 blocks
 event unhandled input: WheelUp release at (1286.0000, 229.5000)
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 160 at frame 161: a unit shown: the wheel turned down and up, the pointer gone
@@ -19249,7 +19305,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#1435c94cae5f3ded
+  texture = ImageTexture#379900ad318fe2a0
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -19950,15 +20006,15 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[0]~/[2]~/[1]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 == checkpoint 175 at frame 176: card: card_aegis_bulwark, opening
-resource Image#9f2d9fdcd38b9f99
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #c032d227089eb3ea}
-resource Image#a3af7b0969f19e89
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #faabeaacaeb1cc40}
-resource ImageTexture#81bc6ec32798dcbe
-  image = Image#a3af7b0969f19e89
-resource ImageTexture#045e54f88e77eb4e
-  image = Image#9f2d9fdcd38b9f99
-  metadata/pixelforge_strip = ImageTexture#81bc6ec32798dcbe
+resource Image#c06636c742eb1f54
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #eafd22c2e04d4921}
+resource Image#7807da72dd0fd956
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #bfded0c4f39c9108}
+resource ImageTexture#04033c5df8e4dcc6
+  image = Image#7807da72dd0fd956
+resource ImageTexture#0f7455ae27dcd498
+  image = Image#c06636c742eb1f54
+  metadata/pixelforge_strip = ImageTexture#04033c5df8e4dcc6
 resource StyleBoxFlat#8550532277c9a066
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 2
@@ -20077,7 +20133,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#045e54f88e77eb4e
+  texture = ImageTexture#0f7455ae27dcd498
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -20506,7 +20562,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#9878c58e2a24d6e5
+  texture = ImageTexture#d883fd56acf3236a
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -21016,7 +21072,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#01473b303ca14590
+  texture = ImageTexture#4b8cbd62e7758f9d
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -21309,12 +21365,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 == checkpoint 179 at frame 180: card_seraphina_solar_vanguard, opening: HERO · ONCE scrolled into view
--- checkpoint 180 at frame 181: #aadf587e8b8a9346 over 39 blocks
+-- checkpoint 180 at frame 181: #a413e9a17c932308 over 39 blocks
 event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 181 at frame 182: card_seraphina_solar_vanguard, opening: HERO · ONCE clicked, the pointer gone
 == checkpoint 182 at frame 183: card_seraphina_solar_vanguard, opening: AEGIS scrolled into view
--- checkpoint 183 at frame 184: #d66c7ce5b5fecf3a over 39 blocks
+-- checkpoint 183 at frame 184: #3404dd65b2b83527 over 39 blocks
 event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 184 at frame 185: card_seraphina_solar_vanguard, opening: AEGIS clicked, the pointer gone
@@ -22275,7 +22331,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#b19395903e9f1ac2
+  texture = ImageTexture#bce6ea3d064b4d51
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -22603,7 +22659,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#7f093bbfa956ff87
+  texture = ImageTexture#a65c49fef78c9bf5
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~/[1]~ Button visible
@@ -23316,15 +23372,15 @@ event GlossaryRequested("augment")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 194 at frame 195: card_hardlight_link, opening: AUGMENT clicked, the pointer gone
 == checkpoint 195 at frame 196: card: card_forge_hyperion_dreadnought, opening
-resource Image#b00f0072c9760e47
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #528a512218597536}
-resource Image#13f1fbbb96e8bfa4
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #9794f2c677cc3089}
-resource ImageTexture#628ddece4520d0df
-  image = Image#13f1fbbb96e8bfa4
-resource ImageTexture#030dcd08b8fba25e
-  image = Image#b00f0072c9760e47
-  metadata/pixelforge_strip = ImageTexture#628ddece4520d0df
+resource Image#ad3633d6e3c7ccba
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #42a9965a714a562b}
+resource Image#75d2519772896256
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #d74a279b97a88693}
+resource ImageTexture#13f2af990ef4abce
+  image = Image#75d2519772896256
+resource ImageTexture#fc3ca0c4200c10ab
+  image = Image#ad3633d6e3c7ccba
+  metadata/pixelforge_strip = ImageTexture#13f2af990ef4abce
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -23450,7 +23506,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#030dcd08b8fba25e
+  texture = ImageTexture#fc3ca0c4200c10ab
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -24410,15 +24466,15 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#408f16f650803830
   text = "SHIELD"
 == checkpoint 199 at frame 200: card: card_forge_sunblade_duelist, opening
-resource Image#7a9d54e052015835
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #fe64f80a026f29e8}
-resource Image#81151a5156780862
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #83264424252bbb4a}
-resource ImageTexture#215aaa53892aceb3
-  image = Image#81151a5156780862
-resource ImageTexture#887d1632d1c5d74b
-  image = Image#7a9d54e052015835
-  metadata/pixelforge_strip = ImageTexture#215aaa53892aceb3
+resource Image#e36dffaef8219e1a
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #47b90ad70489359c}
+resource Image#3e6647d709c7df15
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #121bb7f8da190b89}
+resource ImageTexture#aacea544a7e2a10f
+  image = Image#3e6647d709c7df15
+resource ImageTexture#a1dcd85ac0527a8b
+  image = Image#e36dffaef8219e1a
+  metadata/pixelforge_strip = ImageTexture#aacea544a7e2a10f
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
@@ -24513,7 +24569,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#887d1632d1c5d74b
+  texture = ImageTexture#a1dcd85ac0527a8b
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -25773,7 +25829,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#1435c94cae5f3ded
+  texture = ImageTexture#379900ad318fe2a0
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -26325,7 +26381,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   custom_minimum_size = (0.0000, 88.0000)
   layout_mode = 2
   mouse_filter = 2
-  texture = ImageTexture#1435c94cae5f3ded
+  texture = ImageTexture#379900ad318fe2a0
   expand_mode = 1
   stretch_mode = 5
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
@@ -26548,7 +26604,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 == checkpoint 208 at frame 209: synthesized: the banner fractured: FRACTURED scrolled into view
--- checkpoint 209 at frame 210: #d8a68e706cab7d3a over 35 blocks
+-- checkpoint 209 at frame 210: #6f284a94a944cbab over 35 blocks
 event GlossaryRequested("fracture")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 210 at frame 211: synthesized: the banner fractured: FRACTURED clicked, the pointer gone

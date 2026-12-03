@@ -53,8 +53,9 @@ public sealed record GearFrame(ModelBuilder Model, Vector3 Origin, Quaternion Ro
     /// <summary>Places the prop and its mirror across the frame's local X axis (both wings, both rails).</summary>
     public GearFrame PlacePair(ISdfShape shape, Vector3 local, Quaternion localRotation, MaterialSlot material)
     {
+        ArgumentNullException.ThrowIfNull(shape);
         Place(shape, local, localRotation, material);
         var mirroredRotation = new Quaternion(localRotation.X, -localRotation.Y, -localRotation.Z, localRotation.W);
-        return Place(shape, local with { X = -local.X }, mirroredRotation, material);
+        return Place(shape.MirroredX(), local with { X = -local.X }, mirroredRotation, material);
     }
 }

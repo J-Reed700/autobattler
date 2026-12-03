@@ -5,8 +5,8 @@ using PixelForge.Sdf;
 namespace AstralBreach.Art.Backdrops.Vistas;
 
 /// <summary>
-/// A ring gate at the top of a stair, framing the eclipse, flanked by rune monoliths; in front, the ribs of
-/// something vast half-buried in the ground.
+/// A symmetrical eclipse ring gate at the top of a centered stair, framed by symmetrical foreground crystal altars
+/// and bone lantern pillars.
 /// </summary>
 public static class ShrineVista
 {
@@ -45,22 +45,19 @@ public static class ShrineVista
     {
         var model = new ModelBuilder();
         VistaKit.NearGround(model, MaterialSlot.Stone, MaterialSlot.Energy);
-        for (int i = 0; i < 4; i++)
+        foreach (float side in new[] { -1f, 1f })
         {
-            float radius = 4.6f - (i * 0.6f);
-            model.Add(new TorusShape(radius, 0.32f - (i * 0.04f)), new Vector3(12.8f, 0f, 2.2f - (i * 1.2f)), Rotations.Euler(90f, 14f, 0f), MaterialSlot.Bone);
-        }
-
-        model.Add(new CapsuleShape(new Vector3(-2f, 0f, 0f), new Vector3(4f, 0f, 0f), 0.45f), new Vector3(12.8f, 0.2f, -0.6f), Rotations.AboutY(70f), MaterialSlot.Bone);
-        var altar = new Vector3(-12.4f, 0f, 1f);
-        model.Add(new RoundBoxShape(new Vector3(1.6f, 0.9f, 0.9f), 0.08f), altar + new Vector3(0f, 0.9f, 0f), MaterialSlot.Stone)
-             .Add(new RoundBoxShape(new Vector3(1.75f, 0.12f, 1f), 0.03f), altar + new Vector3(0f, 1.85f, 0f), MaterialSlot.Trim)
-             .Add(new RoundBoxShape(new Vector3(0.9f, 0.3f, 0.06f), 0.02f), altar + new Vector3(0f, 0.9f, 0.92f), MaterialSlot.Energy);
-        VistaKit.Crystals(model, altar + new Vector3(0f, 1.9f, 0f), 1.1f, 37u);
-        foreach (float x in new[] { -15f, -9.6f })
-        {
-            model.Add(new CylinderShape(0.16f, 0.5f, 0.02f), new Vector3(x, 0.5f, 1.8f), MaterialSlot.Bone)
-                 .Add(new SphereShape(0.13f), new Vector3(x, 1.12f, 1.8f), MaterialSlot.Energy);
+            var altar = new Vector3(side * 11.8f, 0f, 1f);
+            model.Add(new RoundBoxShape(new Vector3(1.5f, 0.85f, 0.85f), 0.06f), altar + new Vector3(0f, 0.85f, 0f), MaterialSlot.Stone)
+                 .Add(new RoundBoxShape(new Vector3(1.65f, 0.12f, 0.95f), 0.03f), altar + new Vector3(0f, 1.78f, 0f), MaterialSlot.Trim)
+                 .Add(new RoundBoxShape(new Vector3(0.85f, 0.28f, 0.06f), 0.02f), altar + new Vector3(0f, 0.85f, 0.87f), MaterialSlot.Energy);
+            VistaKit.Crystals(model, altar + new Vector3(0f, 1.84f, 0f), 1.0f, 37u);
+            foreach (float x in new[] { side * 14.6f, side * 9.0f })
+            {
+                model.Add(new CylinderShape(0.18f, 0.65f, 0.02f), new Vector3(x, 0.65f, 1.6f), MaterialSlot.Bone)
+                     .Add(new CylinderShape(0.24f, 0.08f, 0.02f), new Vector3(x, 1.32f, 1.6f), MaterialSlot.Trim)
+                     .Add(new SphereShape(0.16f), new Vector3(x, 1.56f, 1.6f), MaterialSlot.Energy);
+            }
         }
 
         return model.Build();

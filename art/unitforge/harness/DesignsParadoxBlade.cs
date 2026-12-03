@@ -22,8 +22,9 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Armor), ("M_Joints", MaterialSlot.Gunmetal))
             .Style(MaterialSlot.Armor, Dulled("#3f8a86"))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#1f4a52")))
-            .Style(MaterialSlot.Plate, SurfaceStyle.Metal(Rgb.FromHex("#d2c49a")))
-            .Style(MaterialSlot.Bone, SurfaceStyle.Metal(Rgb.FromHex("#d8e4e6")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#d2c49a")))
+            .Style(MaterialSlot.Bone, SurfaceStyle.Satin(Rgb.FromHex("#d8e4e6")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#5a6c74")))
             .Style(MaterialSlot.Trim, Dulled("#e0b452"))
             .Style(MaterialSlot.Energy, Capped("#4fe8b8"))
             .Scaled(tier.Size());
