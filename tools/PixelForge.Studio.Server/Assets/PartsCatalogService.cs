@@ -1,25 +1,63 @@
 using System.Text.RegularExpressions;
+using PixelForge.Studio.Server.Rendering;
 using PixelForge.Studio.Server.Web;
 
 namespace PixelForge.Studio.Server.Assets;
 
 /// <summary>
-/// Scans <c>art/unitforge/harness/Parts/*.cs</c> and <c>Designs*.cs</c> to catalog reusable kit parts
+/// Scans and caches <c>art/unitforge/harness/Parts/*.cs</c> and <c>Designs*.cs</c> to catalog reusable kit parts
 /// alongside their XML summaries, configurable properties, and unit usages.
 /// </summary>
-public sealed partial class PartsCatalogService
+public sealed partial class PartsCatalogService : IDisposable
 {
     private readonly StudioPaths _paths;
+    private readonly SemaphoreSlim _cacheLock = new(1, 1);
+    private IReadOnlyList<PartSummary>? _cached;
 
     /// <summary>Initializes the parts kit catalog service.</summary>
-    public PartsCatalogService(StudioPaths paths)
+    public PartsCatalogService(StudioPaths paths, HarnessAssemblyHost harness)
     {
         ArgumentNullException.ThrowIfNull(paths);
+        ArgumentNullException.ThrowIfNull(harness);
         _paths = paths;
+        harness.Reloaded += Invalidate;
     }
 
-    /// <summary>Returns all discovered <c>IPart</c> types sorted by usage count and name.</summary>
-    public IReadOnlyList<PartSummary> ListParts()
+    /// <summary>Invalidates the cached parts catalog.</summary>
+    public void Invalidate() => Volatile.Write(ref _cached, null);
+
+    /// <inheritdoc />
+    public void Dispose() => _cacheLock.Dispose();
+
+    /// <summary>Returns all discovered <c>IPart</c> types asynchronously sorted by usage count and name.</summary>
+    public async Task<IReadOnlyList<PartSummary>> ListPartsAsync(CancellationToken cancellationToken = default)
+    {
+        IReadOnlyList<PartSummary>? snapshot = Volatile.Read(ref _cached);
+        if (snapshot is not null)
+        {
+            return snapshot;
+        }
+
+        await _cacheLock.WaitAsync(cancellationToken).ConfigureAwait(false);
+        try
+        {
+            snapshot = Volatile.Read(ref _cached);
+            if (snapshot is not null)
+            {
+                return snapshot;
+            }
+
+            IReadOnlyList<PartSummary> loaded = await BuildPartsAsync(cancellationToken).ConfigureAwait(false);
+            Volatile.Write(ref _cached, loaded);
+            return loaded;
+        }
+        finally
+        {
+            _cacheLock.Release();
+        }
+    }
+
+    private async Task<IReadOnlyList<PartSummary>> BuildPartsAsync(CancellationToken cancellationToken)
     {
         string partsDir = Path.Combine(_paths.HarnessDir, "Parts");
         if (!Directory.Exists(partsDir))
@@ -27,40 +65,49 @@ public sealed partial class PartsCatalogService
             return [];
         }
 
-        Dictionary<string, HashSet<string>> partUnits = ScanUnitPartUsages();
+        Dictionary<string, HashSet<string>> partUnits = await ScanUnitPartUsagesAsync(cancellationToken).ConfigureAwait(false);
         List<PartSummary> list = [];
 
         foreach (string file in Directory.EnumerateFiles(partsDir, "*.cs").OrderBy(f => f, StringComparer.OrdinalIgnoreCase))
         {
-            string source = File.ReadAllText(file);
-            foreach (Match match in PartTypeRegex().Matches(source))
-            {
-                string name = match.Groups["name"].Value;
-                string summary = ExtractXmlSummary(source, match.Index);
-                IReadOnlyList<string> props = ExtractProperties(source, match.Index);
-                List<string> units = partUnits.TryGetValue(name, out HashSet<string>? set)
-                    ? [.. set.OrderBy(u => u, StringComparer.Ordinal)]
-                    : [];
-
-                list.Add(new PartSummary
-                {
-                    Name = name,
-                    FileName = Path.GetFileName(file),
-                    Summary = summary,
-                    Properties = props,
-                    UsedByUnits = units,
-                    Snippet = $"u.With(new {name}())",
-                });
-            }
+            string source = await File.ReadAllTextAsync(file, cancellationToken).ConfigureAwait(false);
+            AddPartsFromFile(file, source, partUnits, list);
         }
 
         return [.. list.OrderByDescending(p => p.UsedByUnits.Count).ThenBy(p => p.Name, StringComparer.Ordinal)];
     }
 
-    private Dictionary<string, HashSet<string>> ScanUnitPartUsages()
+    private static void AddPartsFromFile(
+        string file,
+        string source,
+        Dictionary<string, HashSet<string>> partUnits,
+        List<PartSummary> list)
+    {
+        foreach (Match match in PartTypeRegex().Matches(source))
+        {
+            string name = match.Groups["name"].Value;
+            string summary = ExtractXmlSummary(source, match.Index);
+            IReadOnlyList<string> props = ExtractProperties(source, match.Index);
+            List<string> units = partUnits.TryGetValue(name, out HashSet<string>? set)
+                ? [.. set.OrderBy(u => u, StringComparer.Ordinal)]
+                : [];
+
+            list.Add(new PartSummary
+            {
+                Name = name,
+                FileName = Path.GetFileName(file),
+                Summary = summary,
+                Properties = props,
+                UsedByUnits = units,
+                Snippet = $"u.With(new {name}())",
+            });
+        }
+    }
+
+    private async Task<Dictionary<string, HashSet<string>>> ScanUnitPartUsagesAsync(CancellationToken cancellationToken)
     {
         Dictionary<string, HashSet<string>> usageMap = new(StringComparer.Ordinal);
-        Dictionary<string, List<string>> methodToUnits = ParseDesignRegistry();
+        Dictionary<string, List<string>> methodToUnits = await ParseDesignRegistryAsync(cancellationToken).ConfigureAwait(false);
         if (methodToUnits.Count == 0 || !Directory.Exists(_paths.HarnessDir))
         {
             return usageMap;
@@ -68,13 +115,14 @@ public sealed partial class PartsCatalogService
 
         foreach (string file in Directory.EnumerateFiles(_paths.HarnessDir, "Designs*.cs"))
         {
-            IndexFilePartUsages(File.ReadAllText(file), methodToUnits, usageMap);
+            string source = await File.ReadAllTextAsync(file, cancellationToken).ConfigureAwait(false);
+            IndexFilePartUsages(source, methodToUnits, usageMap);
         }
 
         return usageMap;
     }
 
-    private Dictionary<string, List<string>> ParseDesignRegistry()
+    private async Task<Dictionary<string, List<string>>> ParseDesignRegistryAsync(CancellationToken cancellationToken)
     {
         Dictionary<string, List<string>> map = new(StringComparer.Ordinal);
         string designsPath = Path.Combine(_paths.HarnessDir, "Designs.cs");
@@ -83,7 +131,7 @@ public sealed partial class PartsCatalogService
             return map;
         }
 
-        string text = File.ReadAllText(designsPath);
+        string text = await File.ReadAllTextAsync(designsPath, cancellationToken).ConfigureAwait(false);
         foreach (Match m in RegistryEntryRegex().Matches(text))
         {
             string unitId = m.Groups["unit"].Value;
@@ -119,8 +167,7 @@ public sealed partial class PartsCatalogService
 
             int start = headers[i].Index;
             int end = i + 1 < headers.Count ? headers[i + 1].Index : source.Length;
-            string body = source[start..end];
-            RecordPartsInBody(body, units, usageMap);
+            RecordPartsInBody(source[start..end], units, usageMap);
         }
     }
 

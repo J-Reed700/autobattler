@@ -1,9 +1,18 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings><TreatWarningsAsErrors>false</TreatWarningsAsErrors><AnalysisLevel>none</AnalysisLevel><EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild></PropertyGroup>
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <AnalysisLevel>none</AnalysisLevel>
+    <EnforceCodeStyleInBuild>false</EnforceCodeStyleInBuild>
+    <ArtBinDir Condition="'$(ArtBinDir)' == ''">../lib/art-bin</ArtBinDir>
+  </PropertyGroup>
   <ItemGroup>
     <!-- A frozen copy of the game's Art and PixelForge builds, made by scripts/freeze.sh (see ../Directory.Build.props). Each sandbox carries its own copy. -->
-    <Reference Include="AstralBreach.Art"><HintPath>../lib/art-bin/AstralBreach.Art.dll</HintPath></Reference>
-    <Reference Include="PixelForge"><HintPath>../lib/art-bin/PixelForge.dll</HintPath></Reference>
+    <Reference Include="AstralBreach.Art"><HintPath>$(ArtBinDir)/AstralBreach.Art.dll</HintPath></Reference>
+    <Reference Include="PixelForge"><HintPath>$(ArtBinDir)/PixelForge.dll</HintPath></Reference>
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="SharpGLTF.Toolkit" Version="1.0.7" />

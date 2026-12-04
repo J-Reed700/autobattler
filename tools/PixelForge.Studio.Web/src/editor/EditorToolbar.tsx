@@ -61,6 +61,7 @@ interface EditorTopBarProps {
   onRedo: () => void;
   dirty: boolean;
   saving: boolean;
+  readOnly?: boolean;
   onSave: () => void;
   rendering: boolean;
 }
@@ -94,6 +95,7 @@ export function EditorTopBar({
   onRedo,
   dirty,
   saving,
+  readOnly,
   onSave,
   rendering,
 }: EditorTopBarProps) {
@@ -279,8 +281,8 @@ export function EditorTopBar({
         type="button"
         className={`btn btn-sm ${dirty ? "btn-primary" : "btn-secondary"}`}
         onClick={onSave}
-        disabled={saving}
-        title="Save .pfo.json (Cmd+S)"
+        disabled={saving || Boolean(readOnly)}
+        title={readOnly ? "Read-only view" : "Save .pfo.json (Cmd+S)"}
       >
         <Save size={13} />
         <span>{saving ? "Saving…" : dirty ? "Save .pfo*" : "Saved"}</span>

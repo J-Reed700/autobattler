@@ -1,61 +1,28 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-03T03:26:15.2802820Z",
-  "unitCount": 141,
+  "exportedAt": "2026-12-03T21:42:12.2894170Z",
+  "unitCount": 138,
   "units": [
     {
-      "unitId": "skeleton",
-      "spec": "u:skeleton:Sword_Idle:0.3",
+      "unitId": "eclipse_pyromancer",
+      "spec": "u:eclipse_pyromancer:Spell_Simple_Idle_Loop:0.3",
       "hasOverride": false,
       "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/skeleton_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/skeleton_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/skeleton_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/skeleton_strip.png"
+        "standard": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/eclipse_pyromancer_strip.png"
       }
     },
     {
-      "unitId": "wizard",
-      "spec": "u:wizard:Spell_Simple_Idle_Loop:0.3",
+      "unitId": "rift_hound",
+      "spec": "u:rift_hound:Idle:0.2:-28",
       "hasOverride": false,
       "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/wizard_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/wizard_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/wizard_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/wizard_strip.png"
-      }
-    },
-    {
-      "unitId": "goblin",
-      "spec": "u:goblin:Sword_Idle:0.3",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/goblin_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/goblin_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/goblin_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/goblin_strip.png"
-      }
-    },
-    {
-      "unitId": "hound",
-      "spec": "u:hound:Idle:0.2:-28",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/hound_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/hound_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/hound_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/hound_strip.png"
-      }
-    },
-    {
-      "unitId": "acolyte",
-      "spec": "u:acolyte:Spell_Simple_Idle_Loop:0.3",
-      "hasOverride": false,
-      "files": {
-        "standard": "src/AstralBreach.Client/Assets/Units/acolyte_standard.png",
-        "elite": "src/AstralBreach.Client/Assets/Units/acolyte_elite.png",
-        "champion": "src/AstralBreach.Client/Assets/Units/acolyte_champion.png",
-        "strip": "src/AstralBreach.Client/Assets/Units/acolyte_strip.png"
+        "standard": "src/AstralBreach.Client/Assets/Units/rift_hound_standard.png",
+        "elite": "src/AstralBreach.Client/Assets/Units/rift_hound_elite.png",
+        "champion": "src/AstralBreach.Client/Assets/Units/rift_hound_champion.png",
+        "strip": "src/AstralBreach.Client/Assets/Units/rift_hound_strip.png"
       }
     },
     {
@@ -325,7 +292,7 @@
     {
       "unitId": "aegis_siege_mortar",
       "spec": "u:aegis_siege_mortar:Sword_Idle:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/aegis_siege_mortar_elite.png",
@@ -358,7 +325,7 @@
     {
       "unitId": "chrono_sniper",
       "spec": "u:chrono_sniper:Sword_Idle:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/chrono_sniper_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/chrono_sniper_elite.png",
@@ -369,7 +336,7 @@
     {
       "unitId": "commander_selene",
       "spec": "u:commander_selene:Sword_Idle:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_selene_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_selene_elite.png",
@@ -380,7 +347,7 @@
     {
       "unitId": "eclipse_aphelion_archon",
       "spec": "u:eclipse_aphelion_archon:Idle_Loop:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_aphelion_archon_elite.png",
@@ -391,7 +358,7 @@
     {
       "unitId": "eclipse_astral_oracle",
       "spec": "u:eclipse_astral_oracle:Idle_Loop:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_astral_oracle_elite.png",
@@ -402,7 +369,7 @@
     {
       "unitId": "neutral_void_ronin",
       "spec": "u:neutral_void_ronin:Sword_Idle:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/neutral_void_ronin_elite.png",
@@ -413,7 +380,7 @@
     {
       "unitId": "vex9_rift_phantom",
       "spec": "u:vex9_rift_phantom:Idle_Loop:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/vex9_rift_phantom_elite.png",
@@ -435,7 +402,7 @@
     {
       "unitId": "eclipse_dawn_templar",
       "spec": "u:eclipse_dawn_templar:Sword_Idle:0.3",
-      "hasOverride": false,
+      "hasOverride": true,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/eclipse_dawn_templar_elite.png",

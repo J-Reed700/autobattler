@@ -1,14 +1,17 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using PixelForge.Imaging;
 using PixelForge.Passes;
 using PixelForge.Sdf;
 using PixelForge.Shading;
+using UnitForge.Harness;
 
 /// <summary>Loads optional non-destructive <c>.pfo.json</c> override files from <c>art/unitforge/overrides/</c>.</summary>
-public static class OverrideLoader
+public static partial class OverrideLoader
 {
+    private static readonly Regex SafeIdPattern = SafeIdRegex();
     private static readonly IReadOnlyDictionary<string, PixelOverrideSet> EmptyMap =
         new Dictionary<string, PixelOverrideSet>(StringComparer.OrdinalIgnoreCase);
 
@@ -19,8 +22,7 @@ public static class OverrideLoader
     /// <summary>Resolves the expected <c>.pfo.json</c> path for <paramref name="unitId"/>, or <c>null</c> if invalid.</summary>
     public static string? ResolvePath(string unitId, string? overridesDir = null)
     {
-        if (string.IsNullOrWhiteSpace(unitId) || unitId.Contains("..", StringComparison.Ordinal)
-            || unitId.Contains('/') || unitId.Contains('\\'))
+        if (string.IsNullOrWhiteSpace(unitId) || !SafeIdPattern.IsMatch(unitId))
         {
             return null;
         }
@@ -31,14 +33,10 @@ public static class OverrideLoader
             return Path.Combine(overridesDir, fileName);
         }
 
-        string relativeToHarness = Path.Combine("..", "overrides", fileName);
-        if (File.Exists(relativeToHarness))
-        {
-            return relativeToHarness;
-        }
-
-        string relativeToRoot = Path.Combine("overrides", fileName);
-        return File.Exists(relativeToRoot) ? relativeToRoot : relativeToHarness;
+        return HarnessPaths.ResolveUnitForgePath(
+            null,
+            Path.Combine("..", "overrides", fileName),
+            Path.Combine("overrides", fileName));
     }
 
     /// <summary>Loads overrides for one <paramref name="src"/> when it belongs to an authored unit; otherwise <c>null</c>.</summary>
@@ -211,19 +209,22 @@ public static class OverrideLoader
         bool visible = ReadBool(el, "visible", true);
         bool locked = ReadBool(el, "locked", false);
         float opacity = ReadFloat(el, "opacity", 1f);
-        RgbaBlendMode blendMode = ReadString(el, "blendMode", "normal").ToLowerInvariant() switch
-        {
-            "multiply" => RgbaBlendMode.Multiply,
-            "add" or "screen" => RgbaBlendMode.Add,
-            _ => RgbaBlendMode.Normal,
-        };
+        RgbaBlendMode blendMode = ParseBlendMode(ReadString(el, "blendMode", "normal"));
 
         var pixels = ImmutableArray.CreateBuilder<RgbaOverridePixel>();
         if (el.TryGetProperty("pixels", out JsonElement pxEl) && pxEl.ValueKind == JsonValueKind.Array)
         {
             foreach (JsonElement item in pxEl.EnumerateArray())
             {
-                if (item.ValueKind == JsonValueKind.Object && TryParseHexRgba(ReadString(item, "rgba"), out Rgba32 color))
+                if (item.ValueKind != JsonValueKind.Object)
+                {
+                    continue;
+                }
+
+                string rawColor = item.TryGetProperty("rgba", out _)
+                    ? ReadString(item, "rgba")
+                    : ReadString(item, "hex");
+                if (TryParseHexRgba(rawColor, out Rgba32 color))
                 {
                     pixels.Add(new RgbaOverridePixel(ReadInt(item, "x"), ReadInt(item, "y"), color));
                 }
@@ -231,6 +232,22 @@ public static class OverrideLoader
         }
 
         return new RgbaOverrideLayer(id, name, visible, locked, opacity, blendMode, pixels.ToImmutable());
+    }
+
+    public static RgbaBlendMode ParseBlendMode(string? raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+        {
+            return RgbaBlendMode.Normal;
+        }
+
+        return raw.Trim().ToLowerInvariant() switch
+        {
+            "normal" => RgbaBlendMode.Normal,
+            "multiply" => RgbaBlendMode.Multiply,
+            "add" or "screen" => RgbaBlendMode.Add,
+            _ => throw new InvalidDataException($"Unknown RGBA blendMode '{raw}'."),
+        };
     }
 
     private static bool TryParseHexRgba(string hex, out Rgba32 color)
@@ -252,6 +269,14 @@ public static class OverrideLoader
             return false;
         }
 
+        foreach (char c in span)
+        {
+            if (!char.IsAsciiHexDigit(c))
+            {
+                return false;
+            }
+        }
+
         if (!byte.TryParse(span[0..2], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte r)
             || !byte.TryParse(span[2..4], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte g)
             || !byte.TryParse(span[4..6], NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte b))
@@ -268,6 +293,9 @@ public static class OverrideLoader
         color = new Rgba32(r, g, b, a);
         return true;
     }
+
+    [GeneratedRegex("^[A-Za-z0-9_-]+$")]
+    private static partial Regex SafeIdRegex();
 
     private static string ReadString(JsonElement el, string prop, string fallback = "") =>
         el.TryGetProperty(prop, out JsonElement val) && val.ValueKind == JsonValueKind.String

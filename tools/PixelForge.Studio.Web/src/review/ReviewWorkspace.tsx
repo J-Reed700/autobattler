@@ -49,7 +49,20 @@ export function ReviewWorkspace({
   const [exporting, setExporting] = useState(false);
   const [exportResult, setExportResult] = useState<ExportBundleResponse | null>(null);
 
-  const saveTimerRef = useRef<number | null>(null);
+  const saveTimersRef = useRef<Map<string, number>>(new Map());
+  const pendingSavesRef = useRef<
+    Map<string, { batchId: string; unitId: string; state: UnitReviewState }>
+  >(new Map());
+
+  useEffect(() => {
+    const timers = saveTimersRef.current;
+    return () => {
+      for (const id of timers.values()) {
+        window.clearTimeout(id);
+      }
+      timers.clear();
+    };
+  }, []);
 
   // Auto-select first batch
   useEffect(() => {
@@ -104,6 +117,7 @@ export function ReviewWorkspace({
 
   const persistReviewState = useCallback(
     async (batchId: string, unitId: string, state: UnitReviewState) => {
+      pendingSavesRef.current.delete(`${batchId}:${unitId}`);
       setSavingUnit(true);
       try {
         await studioApi.saveUnitReview(batchId, unitId, state);
@@ -120,11 +134,27 @@ export function ReviewWorkspace({
     [onRefreshBatches, onToast]
   );
 
+  const flushPendingSaves = useCallback(async () => {
+    for (const id of saveTimersRef.current.values()) {
+      window.clearTimeout(id);
+    }
+    saveTimersRef.current.clear();
+
+    const entries = Array.from(pendingSavesRef.current.values());
+    if (entries.length === 0) return;
+    await Promise.all(
+      entries.map((entry) =>
+        persistReviewState(entry.batchId, entry.unitId, entry.state)
+      )
+    );
+  }, [persistReviewState]);
+
   const updateCurrentUnitState = useCallback(
     (mutator: (prev: UnitReviewState) => UnitReviewState, immediate = false) => {
       if (!batchDetail || !currentItem) return;
       const bId = batchDetail.batchId;
       const uId = currentItem.unitId;
+      const key = `${bId}:${uId}`;
       const prevState: UnitReviewState = currentItem.reviewState ?? {
         decision: "pending",
         overallNote: "",
@@ -147,16 +177,20 @@ export function ReviewWorkspace({
         };
       });
 
-      if (saveTimerRef.current !== null) {
-        window.clearTimeout(saveTimerRef.current);
+      const existingTimer = saveTimersRef.current.get(key);
+      if (existingTimer !== undefined) {
+        window.clearTimeout(existingTimer);
+        saveTimersRef.current.delete(key);
       }
       if (immediate) {
         void persistReviewState(bId, uId, nextState);
       } else {
-        saveTimerRef.current = window.setTimeout(() => {
-          saveTimerRef.current = null;
+        pendingSavesRef.current.set(key, { batchId: bId, unitId: uId, state: nextState });
+        const timerId = window.setTimeout(() => {
+          saveTimersRef.current.delete(key);
           void persistReviewState(bId, uId, nextState);
         }, 350);
+        saveTimersRef.current.set(key, timerId);
       }
     },
     [batchDetail, currentItem, persistReviewState]
@@ -190,6 +224,7 @@ export function ReviewWorkspace({
     if (!batchDetail) return;
     setExporting(true);
     try {
+      await flushPendingSaves();
       const res = await studioApi.exportReviewBatch(batchDetail.batchId);
       setExportResult(res);
       try {

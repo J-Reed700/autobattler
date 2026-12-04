@@ -1,36 +1,15 @@
 import type { LintFlagDto, RgbaPixel, SemanticOp } from "../types/studio";
 
-export const TONE_KIND_NAMES = [
-  "Empty",
-  "Surface",
-  "Glint",
-  "Rim",
-  "Outline",
-  "InnerLine",
-  "Glow",
-] as const;
+let toneKindNames: readonly string[] = [];
+let materialSlotNames: readonly string[] = [];
 
-export const MATERIAL_SLOT_NAMES = [
-  "None",
-  "Armor",
-  "Plate",
-  "Trim",
-  "Cloth",
-  "Gunmetal",
-  "Bone",
-  "Hide",
-  "Energy",
-  "Crystal",
-  "Plinth",
-  "PlinthTrim",
-  "Stone",
-  "Gold",
-  "Lava",
-  "Wood",
-  "Skin",
-  "Hair",
-  "Abyss",
-] as const;
+export function setEnumMetadata(
+  toneKinds: readonly string[],
+  materialSlots: readonly string[]
+): void {
+  toneKindNames = toneKinds;
+  materialSlotNames = materialSlots;
+}
 
 export interface ToneCell {
   kindIndex: number;
@@ -96,9 +75,9 @@ export function readToneCell(
   const tone = toneGrid[idx + 2];
   return {
     kindIndex,
-    kind: TONE_KIND_NAMES[kindIndex] ?? `Kind(${kindIndex})`,
+    kind: toneKindNames[kindIndex] || `Kind(${kindIndex})`,
     materialIndex,
-    material: MATERIAL_SLOT_NAMES[materialIndex] ?? `Mat(${materialIndex})`,
+    material: materialSlotNames[materialIndex] || `Mat(${materialIndex})`,
     tone,
   };
 }

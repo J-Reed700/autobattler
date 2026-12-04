@@ -42,48 +42,47 @@ public static class Proto
             rs, re, rw, ls, le, lw, rh, rk, ra, lh, lk, la);
     }
 
-    public static MaterialSlot BodyMat = Skin;
-    public static void Body(ModelBuilder m, Skel s, float muscle)
+    public static void Body(ModelBuilder m, Skel s, float muscle, MaterialSlot bodyMat = Skin)
     {
         var b = new SculptBuilder(m);
         float k = 1f + (muscle * 0.15f);
         // torso
-        b.Ellipsoid(s.Chest, new Vector3(0.165f * k, 0.18f, 0.11f), BodyMat)
-         .Ellipsoid(s.Chest + new Vector3(0, 0.05f, 0.04f), new Vector3(0.15f * k, 0.09f, 0.08f), BodyMat, null, 0.04f)
-         .Ellipsoid(s.Waist, new Vector3(0.125f, 0.12f, 0.09f), BodyMat, null, 0.06f)
-         .Ellipsoid(s.Pelvis, new Vector3(0.15f, 0.10f, 0.10f), BodyMat, null, 0.05f)
-         .Tube(s.Neck - new Vector3(0, 0.06f, 0), s.Neck + new Vector3(0, 0.08f, 0), 0.052f, 0.045f, BodyMat, 0.04f)
-         .Tube(s.Neck + new Vector3(0, -0.04f, -0.02f), s.RShoulder, 0.05f * k, 0.045f, BodyMat, 0.05f)
-         .Tube(s.Neck + new Vector3(0, -0.04f, -0.02f), s.LShoulder, 0.05f * k, 0.045f, BodyMat, 0.05f);
-        Limb(b, s.RShoulder, s.RElbow, s.RWrist, 0.058f * k, 0.036f, true);
-        Limb(b, s.LShoulder, s.LElbow, s.LWrist, 0.058f * k, 0.036f, true);
-        Limb(b, s.RHip, s.RKnee, s.RAnkle, 0.088f * k, 0.042f, false);
-        Limb(b, s.LHip, s.LKnee, s.LAnkle, 0.088f * k, 0.042f, false);
-        b.Sphere(s.RShoulder, 0.068f * k, BodyMat, 0.04f).Sphere(s.LShoulder, 0.068f * k, BodyMat, 0.04f);
-        Hand(b, s.RElbow, s.RWrist); Hand(b, s.LElbow, s.LWrist);
-        Foot(b, s.RAnkle); Foot(b, s.LAnkle);
+        b.Ellipsoid(s.Chest, new Vector3(0.165f * k, 0.18f, 0.11f), bodyMat)
+         .Ellipsoid(s.Chest + new Vector3(0, 0.05f, 0.04f), new Vector3(0.15f * k, 0.09f, 0.08f), bodyMat, null, 0.04f)
+         .Ellipsoid(s.Waist, new Vector3(0.125f, 0.12f, 0.09f), bodyMat, null, 0.06f)
+         .Ellipsoid(s.Pelvis, new Vector3(0.15f, 0.10f, 0.10f), bodyMat, null, 0.05f)
+         .Tube(s.Neck - new Vector3(0, 0.06f, 0), s.Neck + new Vector3(0, 0.08f, 0), 0.052f, 0.045f, bodyMat, 0.04f)
+         .Tube(s.Neck + new Vector3(0, -0.04f, -0.02f), s.RShoulder, 0.05f * k, 0.045f, bodyMat, 0.05f)
+         .Tube(s.Neck + new Vector3(0, -0.04f, -0.02f), s.LShoulder, 0.05f * k, 0.045f, bodyMat, 0.05f);
+        Limb(b, s.RShoulder, s.RElbow, s.RWrist, 0.058f * k, 0.036f, true, bodyMat);
+        Limb(b, s.LShoulder, s.LElbow, s.LWrist, 0.058f * k, 0.036f, true, bodyMat);
+        Limb(b, s.RHip, s.RKnee, s.RAnkle, 0.088f * k, 0.042f, false, bodyMat);
+        Limb(b, s.LHip, s.LKnee, s.LAnkle, 0.088f * k, 0.042f, false, bodyMat);
+        b.Sphere(s.RShoulder, 0.068f * k, bodyMat, 0.04f).Sphere(s.LShoulder, 0.068f * k, bodyMat, 0.04f);
+        Hand(b, s.RElbow, s.RWrist, bodyMat); Hand(b, s.LElbow, s.LWrist, bodyMat);
+        Foot(b, s.RAnkle, bodyMat); Foot(b, s.LAnkle, bodyMat);
     }
 
-    static void Limb(SculptBuilder b, Vector3 a, Vector3 mid, Vector3 end, float r0, float r2, bool arm)
+    static void Limb(SculptBuilder b, Vector3 a, Vector3 mid, Vector3 end, float r0, float r2, bool arm, MaterialSlot bodyMat)
     {
         float r1 = float.Lerp(r0, r2, 0.55f);
-        b.Tube(a, mid, r0, r1, BodyMat, 0.03f).Tube(mid, end, r1 * 1.02f, r2, BodyMat, 0.03f);
+        b.Tube(a, mid, r0, r1, bodyMat, 0.03f).Tube(mid, end, r1 * 1.02f, r2, bodyMat, 0.03f);
         // muscle bellies: biceps / quads front-upper, forearm / calf upper-back
         Vector3 up = Vector3.Lerp(a, mid, 0.45f) + (arm ? new Vector3(0, 0, 0.012f) : new Vector3(0, 0, 0.02f));
-        b.Ellipsoid(up, new Vector3(r0 * 0.95f, Vector3.Distance(a, mid) * 0.3f, r0 * 0.95f), BodyMat, Rotations.AimY(mid - a), 0.03f);
+        b.Ellipsoid(up, new Vector3(r0 * 0.95f, Vector3.Distance(a, mid) * 0.3f, r0 * 0.95f), bodyMat, Rotations.AimY(mid - a), 0.03f);
         Vector3 lo = Vector3.Lerp(mid, end, 0.3f) + (arm ? Vector3.Zero : new Vector3(0, 0, -0.025f));
-        b.Ellipsoid(lo, new Vector3(r1 * 1.05f, Vector3.Distance(mid, end) * 0.25f, r1 * 1.05f), BodyMat, Rotations.AimY(end - mid), 0.03f);
+        b.Ellipsoid(lo, new Vector3(r1 * 1.05f, Vector3.Distance(mid, end) * 0.25f, r1 * 1.05f), bodyMat, Rotations.AimY(end - mid), 0.03f);
     }
 
-    static void Hand(SculptBuilder b, Vector3 elbow, Vector3 wrist)
+    static void Hand(SculptBuilder b, Vector3 elbow, Vector3 wrist, MaterialSlot bodyMat)
     {
         Vector3 dir = Vector3.Normalize(wrist - elbow);
-        b.Ellipsoid(wrist + (dir * 0.05f), new Vector3(0.038f, 0.055f, 0.022f), BodyMat, Rotations.AimY(dir), 0.02f);
+        b.Ellipsoid(wrist + (dir * 0.05f), new Vector3(0.038f, 0.055f, 0.022f), bodyMat, Rotations.AimY(dir), 0.02f);
     }
 
-    static void Foot(SculptBuilder b, Vector3 ankle)
+    static void Foot(SculptBuilder b, Vector3 ankle, MaterialSlot bodyMat)
     {
-        b.Ellipsoid(new Vector3(ankle.X, 0.04f, ankle.Z + 0.06f), new Vector3(0.045f, 0.04f, 0.11f), BodyMat, null, 0.03f);
+        b.Ellipsoid(new Vector3(ankle.X, 0.04f, ankle.Z + 0.06f), new Vector3(0.045f, 0.04f, 0.11f), bodyMat, null, 0.03f);
     }
 
     public static void Face(SculptBuilder h, Vector3 c)
@@ -101,7 +100,7 @@ public static class Proto
 
     public static void Knight(ModelBuilder m, Skel s)
     {
-        BodyMat = MaterialSlot.Gunmetal; Body(m, s, 0.6f); BodyMat = Skin;
+        Body(m, s, 0.6f, MaterialSlot.Gunmetal);
         var b = new SculptBuilder(m);
         // cuirass hugging ribcage, abdomen lames, fauld
         b.Ellipsoid(s.Chest + new Vector3(0, 0.01f, 0.005f), new Vector3(0.20f, 0.20f, 0.135f), MaterialSlot.Armor)
@@ -225,20 +224,19 @@ public static class Proto
          .Ellipsoid(a + new Vector3(0, 0.03f, 0), new Vector3(0.085f, 0.06f, 0.085f), MaterialSlot.Cloth, null, 0.02f);
     }
 
-    public static Rgb HairColor = Rgb.FromHex("#e8e0d0");
-    public static ScenePalette Palette(FactionLook look)
+    public static ScenePalette Palette(FactionLook look, Rgb? hairColor = null)
     {
         ScenePalette basePal = UnitPaletteFactory.Create(look);
         var d = new Dictionary<MaterialSlot, SurfaceStyle>();
         foreach (MaterialSlot slot in Enum.GetValues<MaterialSlot>()) if (slot != MaterialSlot.None) d[slot] = basePal[slot];
         d[Skin] = new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#d8a07c"), RampStyle.Material), 0.15f, 10f, false);
-        d[Hair] = new SurfaceStyle(PaletteRamp.Create(HairColor, RampStyle.Material), 0.3f, 14f, false);
+        d[Hair] = new SurfaceStyle(PaletteRamp.Create(hairColor ?? Rgb.FromHex("#e8e0d0"), RampStyle.Material), 0.3f, 14f, false);
         return new ScenePalette(d, basePal.Ink);
     }
 
-    public static PixelCanvas Render(SdfModel model, FactionLook look, int size)
+    public static PixelCanvas Render(SdfModel model, FactionLook look, int size, Rgb? hairColor = null)
     {
         OrthoCamera cam = CameraFraming.Fit(model, CameraAngle.ThreeQuarter, size, size, new FrameMargins(3, 3, 3, 3));
-        return PortraitComposer.Compose(SpriteRenderer.Render(model, cam, Palette(look), LightRig.Portrait(look.Energy)), look.Backdrop, look.Energy);
+        return PortraitComposer.Compose(SpriteRenderer.Render(model, cam, Palette(look, hairColor), LightRig.Portrait(look.Energy)), look.Backdrop, look.Energy);
     }
 }

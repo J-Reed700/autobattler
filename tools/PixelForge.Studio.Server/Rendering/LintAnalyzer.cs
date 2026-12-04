@@ -222,10 +222,10 @@ public sealed class LintAnalyzer
     }
 
     private static bool IsThinPixel(bool[] opaque, int width, int height, int x, int y) =>
-        (RunLength(opaque, width, height, x, y, 1, 0) >= 5 && RunLength(opaque, width, height, x, y, 0, 1) == 1) ||
-        (RunLength(opaque, width, height, x, y, 0, 1) >= 5 && RunLength(opaque, width, height, x, y, 1, 0) == 1) ||
-        (RunLength(opaque, width, height, x, y, 1, 1) >= 5 && RunLength(opaque, width, height, x, y, 1, -1) == 1) ||
-        (RunLength(opaque, width, height, x, y, 1, -1) >= 5 && RunLength(opaque, width, height, x, y, 1, 1) == 1);
+        (RunLength(opaque, width, height, x, y, 1, 0) >= MinThinRun && RunLength(opaque, width, height, x, y, 0, 1) == 1) ||
+        (RunLength(opaque, width, height, x, y, 0, 1) >= MinThinRun && RunLength(opaque, width, height, x, y, 1, 0) == 1) ||
+        (RunLength(opaque, width, height, x, y, 1, 1) >= MinThinRun && RunLength(opaque, width, height, x, y, 1, -1) == 1) ||
+        (RunLength(opaque, width, height, x, y, 1, -1) >= MinThinRun && RunLength(opaque, width, height, x, y, 1, 1) == 1);
 
     private static int RunLength(bool[] opaque, int width, int height, int x, int y, int dx, int dy)
     {

@@ -32,7 +32,7 @@ public sealed record Source(Func<float, List<MeshTri>> Pose, Func<float, List<Pl
     }
 
     /// <summary>A posed unit turned about the vertical axis for presentation (portraits); designs always face +Z.</summary>
-    private static List<MeshTri> Turned(List<MeshTri> tris, Matrix4x4 yaw) => yaw.IsIdentity ? tris : tris.Select(t => t with
+    internal static List<MeshTri> Turned(List<MeshTri> tris, Matrix4x4 yaw) => yaw.IsIdentity ? tris : tris.Select(t => t with
     {
         A = Vector3.Transform(t.A, yaw), B = Vector3.Transform(t.B, yaw), C = Vector3.Transform(t.C, yaw),
         NA = Vector3.TransformNormal(t.NA, yaw), NB = Vector3.TransformNormal(t.NB, yaw), NC = Vector3.TransformNormal(t.NC, yaw),

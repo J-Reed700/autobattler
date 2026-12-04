@@ -1,5 +1,5 @@
 using System.Numerics;
-using AstralBreach.Art.Sheet;
+using UnitForge.Harness;
 using AstralBreach.Art.Units;
 using AstralBreach.Art.Units.Profile;
 using PixelForge.Composition;
@@ -40,10 +40,8 @@ if (args[3] == "proto")
     {
         int up = Math.Max(1, scale * size / sz);
         tiles.Add(Proto.Render(k.Build(), aegis, sz).Upscale(up));
-        Proto.HairColor = PixelForge.Palette.Rgb.FromHex("#e8e0d0");
-        tiles.Add(Proto.Render(m.Build(), ecl, sz).Upscale(up));
-        Proto.HairColor = PixelForge.Palette.Rgb.FromHex("#4a2e22");
-        tiles.Add(Proto.Render(r.Build(), kin, sz).Upscale(up));
+        tiles.Add(Proto.Render(m.Build(), ecl, sz, PixelForge.Palette.Rgb.FromHex("#e8e0d0")).Upscale(up));
+        tiles.Add(Proto.Render(r.Build(), kin, sz, PixelForge.Palette.Rgb.FromHex("#4a2e22")).Upscale(up));
     }
     File.WriteAllBytes(outFile, PngEncoder.Encode(ContactSheet.Build(tiles, 3)));
     return;

@@ -17,9 +17,11 @@
     <Project Path="tests/AstralBreach.TestSupport/AstralBreach.TestSupport.csproj" />
     <Project Path="tests/AstralBreach.TestSupport.Tests/AstralBreach.TestSupport.Tests.csproj" />
     <Project Path="tests/AstralBreach.Art.Tests/AstralBreach.Art.Tests.csproj" />
+    <Project Path="tests/PixelForge.Studio.Server.Tests/PixelForge.Studio.Server.Tests.csproj" />
   </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/AstralBreach.BalanceRunner/AstralBreach.BalanceRunner.csproj" />
     <Project Path="tools/AstralBreach.Art.Sheet/AstralBreach.Art.Sheet.csproj" />
+    <Project Path="tools/PixelForge.Studio.Server/PixelForge.Studio.Server.csproj" />
   </Folder>
 </Solution>

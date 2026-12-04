@@ -3,11 +3,12 @@ using System.Collections.Immutable;
 using System.Reflection;
 using PixelForge.Studio.Server.Assets;
 using PixelForge.Studio.Server.PixelOverrides;
+using PixelForge.Studio.Server.Web;
 
 namespace PixelForge.Studio.Server.Rendering;
 
 /// <summary>
-/// Orchestrates in-process UnitForge and SDF renders, applies saved or draft <c>.pfo.json</c> overrides,
+/// Orchestrates in-process UnitForge and SDF renders via the unified <see cref="UnitForgeApiExecutor"/>,
 /// caches raw channel buffers for binary streaming, and reports anchor drift.
 /// </summary>
 public sealed class StudioRenderService
@@ -20,7 +21,6 @@ public sealed class StudioRenderService
 
     private readonly HarnessAssemblyHost _harness;
     private readonly UnitForgeApiExecutor _apiExecutor;
-    private readonly HarnessPipelineExecutor _executor;
     private readonly SdfAssetRenderService _sdfRenderer;
     private readonly AssetCatalogService _catalog;
     private readonly OverrideStore _overrideStore;
@@ -32,7 +32,6 @@ public sealed class StudioRenderService
     public StudioRenderService(
         HarnessAssemblyHost harness,
         UnitForgeApiExecutor apiExecutor,
-        HarnessPipelineExecutor executor,
         SdfAssetRenderService sdfRenderer,
         AssetCatalogService catalog,
         OverrideStore overrideStore,
@@ -40,14 +39,12 @@ public sealed class StudioRenderService
     {
         ArgumentNullException.ThrowIfNull(harness);
         ArgumentNullException.ThrowIfNull(apiExecutor);
-        ArgumentNullException.ThrowIfNull(executor);
         ArgumentNullException.ThrowIfNull(sdfRenderer);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(overrideStore);
         ArgumentNullException.ThrowIfNull(encoder);
         _harness = harness;
         _apiExecutor = apiExecutor;
-        _executor = executor;
         _sdfRenderer = sdfRenderer;
         _catalog = catalog;
         _overrideStore = overrideStore;
@@ -63,16 +60,26 @@ public sealed class StudioRenderService
             return await _sdfRenderer.RenderAsync(request, StoreFrame, cancellationToken).ConfigureAwait(false);
         }
 
-        string unitId = request.UnitId.Trim();
-        string spec = string.IsNullOrWhiteSpace(request.Spec) ? _catalog.ResolveSpec(unitId) : request.Spec.Trim();
-        string tier = NormalizeTier(request.Tier);
+        string unitId = SafePathGuard.ValidateId(request.UnitId, nameof(request.UnitId));
+        string spec = string.IsNullOrWhiteSpace(request.Spec)
+            ? await _catalog.ResolveSpecAsync(unitId, cancellationToken).ConfigureAwait(false)
+            : request.Spec.Trim();
+        string tier = NormalizeUnitTier(request.Tier);
         int size = request.Size ?? (tier == "board" ? 96 : 150);
 
         OverrideDocument? savedOverride = _overrideStore.Load(unitId);
         OverrideDocument? activeOverride = request.OverrideDraft ?? savedOverride;
+        PfoProceduralTweaks? tweaks = request.ProceduralTweaks ?? activeOverride?.ProceduralTweaks;
+        PfoTierData? tierOverride = ResolveTierData(activeOverride, tier);
+        PfoTierData? boardOverride = request.IncludeBoard && tier != "board" ? ResolveTierData(activeOverride, "board_96") : null;
+        UnitForgeRenderJob job = new(unitId, spec, tier, size, tweaks, tierOverride)
+        {
+            BoardOverride = boardOverride,
+            IncludeBoard = request.IncludeBoard && tier != "board",
+        };
 
         (HarnessRenderResult main, HarnessRenderResult? board) = await _harness.RunAsync(
-            ctx => RenderBoth(ctx, request, spec, tier, size, activeOverride),
+            ctx => _apiExecutor.RenderFrame(ctx, job),
             cancellationToken).ConfigureAwait(false);
 
         string frameId = StoreFrame(main);
@@ -85,16 +92,23 @@ public sealed class StudioRenderService
     public async Task<AnimRenderResponse> RenderAnimAsync(AnimRenderRequest request, CancellationToken cancellationToken = default)
     {
         ArgumentNullException.ThrowIfNull(request);
-        string unitId = request.UnitId.Trim();
-        string defaultSpec = string.IsNullOrWhiteSpace(request.Spec) ? _catalog.ResolveSpec(unitId) : request.Spec.Trim();
+        string unitId = SafePathGuard.ValidateId(request.UnitId, nameof(request.UnitId));
+        string defaultSpec = string.IsNullOrWhiteSpace(request.Spec)
+            ? await _catalog.ResolveSpecAsync(unitId, cancellationToken).ConfigureAwait(false)
+            : request.Spec.Trim();
         string defaultClip = ExtractClip(defaultSpec);
         string requestedClip = string.IsNullOrWhiteSpace(request.Clip) ? defaultClip : request.Clip.Trim();
-        string tier = NormalizeTier(request.Tier);
+        string tier = NormalizeUnitTier(request.Tier);
         int count = Math.Clamp(request.Frames, 4, 16);
         int size = request.Size ?? 150;
-        PfoTierData? tierOverride = ResolveTierData(_overrideStore.Load(unitId), tier);
+        OverrideDocument? saved = _overrideStore.Load(unitId);
+        PfoTierData? tierOverride = ResolveTierData(saved, tier);
 
-        AnimRenderJob job = new(defaultSpec, defaultClip, requestedClip, tier, size, count, tierOverride);
+        AnimRenderJob job = new(unitId, defaultSpec, defaultClip, requestedClip, tier, size, count)
+        {
+            BaseTweaks = saved?.ProceduralTweaks,
+            TierOverride = tierOverride,
+        };
         (List<HarnessRenderResult> results, string usedClip, string? warning) = await _harness.RunAsync(
             ctx => RenderAnimFrames(ctx, job),
             cancellationToken).ConfigureAwait(false);
@@ -114,6 +128,18 @@ public sealed class StudioRenderService
             FrameIds = frameIds,
             Warning = warning,
         };
+    }
+
+    /// <summary>Attempts to retrieve raw RGBA8 channel bytes for a previously rendered <paramref name="frameId"/>.</summary>
+    public bool TryGetChannel(string frameId, string channel, out CachedRenderFrame frame, out byte[] bytes)
+    {
+        bytes = [];
+        if (!_frames.TryGetValue(frameId, out frame!))
+        {
+            return false;
+        }
+
+        return frame.TryGetChannel(channel, out bytes);
     }
 
     private RenderResponse BuildRenderResponse(
@@ -147,72 +173,6 @@ public sealed class StudioRenderService
             LintFlags = main.LintFlags,
             DriftInfo = _encoder.ComputeDrift(main.Anchor, savedAnchor),
         };
-
-    /// <summary>Attempts to retrieve raw RGBA8 channel bytes for a previously rendered <paramref name="frameId"/>.</summary>
-    public bool TryGetChannel(string frameId, string channel, out CachedRenderFrame frame, out byte[] bytes)
-    {
-        bytes = [];
-        if (!_frames.TryGetValue(frameId, out frame!))
-        {
-            return false;
-        }
-
-        return frame.TryGetChannel(channel, out bytes);
-    }
-
-    private (HarnessRenderResult Main, HarnessRenderResult? Board) RenderBoth(
-        HarnessPipelineContext ctx,
-        RenderRequest request,
-        string spec,
-        string tier,
-        int size,
-        OverrideDocument? activeOverride)
-    {
-        PfoProceduralTweaks? tweaks = request.ProceduralTweaks ?? activeOverride?.ProceduralTweaks;
-        PfoTierData? tierOverride = ResolveTierData(activeOverride, tier);
-        HarnessRenderResult main = RenderSingle(ctx, request.UnitId.Trim(), spec, tier, size, tweaks, tierOverride);
-        HarnessRenderResult? board = null;
-        if (request.IncludeBoard && tier != "board")
-        {
-            PfoTierData? boardOverride = ResolveTierData(activeOverride, "board_96");
-            board = RenderSingle(ctx, request.UnitId.Trim(), spec, "board", 96, tweaks, boardOverride);
-        }
-
-        return (main, board);
-    }
-
-    private HarnessRenderResult RenderSingle(
-        HarnessPipelineContext ctx,
-        string unitId,
-        string spec,
-        string tier,
-        int size,
-        PfoProceduralTweaks? tweaks,
-        PfoTierData? tierOverride)
-    {
-        bool hasProceduralTweaks = HasProceduralTweaks(tweaks);
-        if (!hasProceduralTweaks && _apiExecutor.TryRenderFrame(ctx, unitId, spec, tier, size, tierOverride) is { } apiResult)
-        {
-            return apiResult;
-        }
-
-        return _executor.RenderFrame(ctx, spec, tier, size, tweaks, tierOverride);
-    }
-
-    private static bool HasProceduralTweaks(PfoProceduralTweaks? tweaks)
-    {
-        if (tweaks is null)
-        {
-            return false;
-        }
-
-        bool nonDefaultMood = !string.IsNullOrWhiteSpace(tweaks.LightMood) &&
-            !string.Equals(tweaks.LightMood, "Portrait", StringComparison.OrdinalIgnoreCase);
-        return MathF.Abs(tweaks.ExtraYawDeg) > 0.001f ||
-            tweaks.PosePhase is not null ||
-            tweaks.PaletteOverrides.Count > 0 ||
-            nonDefaultMood;
-    }
 
     private string StoreFrame(HarnessRenderResult result) =>
         StoreFrame(result.Width, result.Height, result.Channels);
@@ -261,20 +221,33 @@ public sealed class StudioRenderService
         for (int i = 0; i < job.Count; i++)
         {
             float phase = i / (float)job.Count;
-            list.Add(_executor.RenderFrame(ctx, spec, job.Tier, job.Size, new PfoProceduralTweaks { PosePhase = phase }, job.TierOverride));
+            PfoProceduralTweaks phaseTweaks = new()
+            {
+                ExtraYawDeg = job.BaseTweaks?.ExtraYawDeg ?? 0f,
+                PosePhase = phase,
+                LightMood = job.BaseTweaks?.LightMood ?? "Portrait",
+                PaletteOverrides = job.BaseTweaks?.PaletteOverrides ?? new(StringComparer.OrdinalIgnoreCase),
+            };
+            UnitForgeRenderJob renderJob = new(job.UnitId, spec, job.Tier, job.Size, phaseTweaks, job.TierOverride);
+            list.Add(_apiExecutor.RenderFrame(ctx, renderJob).Main);
         }
 
         return list;
     }
 
     private sealed record AnimRenderJob(
+        string UnitId,
         string DefaultSpec,
         string DefaultClip,
         string RequestedClip,
         string Tier,
         int Size,
-        int Count,
-        PfoTierData? TierOverride);
+        int Count)
+    {
+        public PfoProceduralTweaks? BaseTweaks { get; init; }
+
+        public PfoTierData? TierOverride { get; init; }
+    }
 
     private static string ExtractClip(string spec)
     {
@@ -311,7 +284,7 @@ public sealed class StudioRenderService
     private static bool IsSdfKind(string? assetKind) =>
         (assetKind ?? "unitforge").Trim().ToLowerInvariant() is "emblem" or "card" or "backdrop";
 
-    private static string NormalizeTier(string? tier) => (tier ?? "standard").Trim().ToLowerInvariant() switch
+    private static string NormalizeUnitTier(string? tier) => (tier ?? "standard").Trim().ToLowerInvariant() switch
     {
         "elite" => "elite",
         "champion" => "champion",

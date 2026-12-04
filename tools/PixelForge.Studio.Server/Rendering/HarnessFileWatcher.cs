@@ -17,6 +17,7 @@ public sealed class HarnessFileWatcher : IHostedService, IDisposable
     private FileSystemWatcher? _unitsWatcher;
     private Timer? _debounceTimer;
     private int _rebuildRunning;
+    private int _pendingRebuild;
 
     /// <summary>Initializes the file watcher service.</summary>
     public HarnessFileWatcher(
@@ -95,9 +96,31 @@ public sealed class HarnessFileWatcher : IHostedService, IDisposable
     {
         if (Interlocked.Exchange(ref _rebuildRunning, 1) == 1)
         {
+            Interlocked.Exchange(ref _pendingRebuild, 1);
             return;
         }
 
+        try
+        {
+            do
+            {
+                Interlocked.Exchange(ref _pendingRebuild, 0);
+                await RunSingleRebuildAsync().ConfigureAwait(false);
+            }
+            while (Interlocked.CompareExchange(ref _pendingRebuild, 0, 1) == 1);
+        }
+        finally
+        {
+            Interlocked.Exchange(ref _rebuildRunning, 0);
+            if (Interlocked.CompareExchange(ref _pendingRebuild, 0, 1) == 1)
+            {
+                _ = TriggerRebuildAsync();
+            }
+        }
+    }
+
+    private async Task RunSingleRebuildAsync()
+    {
         try
         {
             RebuildResultDto result = await _harness.RebuildAsync(CancellationToken.None).ConfigureAwait(false);
@@ -111,10 +134,6 @@ public sealed class HarnessFileWatcher : IHostedService, IDisposable
         catch (Exception ex) when (ex is IOException or InvalidOperationException)
         {
             Console.Error.WriteLine($"Harness auto-rebuild failed: {ex.Message}");
-        }
-        finally
-        {
-            Interlocked.Exchange(ref _rebuildRunning, 0);
         }
     }
 

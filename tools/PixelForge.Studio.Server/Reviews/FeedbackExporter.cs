@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.Web;
 
@@ -13,13 +12,6 @@ namespace PixelForge.Studio.Server.Reviews;
 /// </summary>
 public sealed class FeedbackExporter
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        WriteIndented = true,
-    };
-
     private readonly StudioPaths _paths;
     private readonly ReviewQueueService _queue;
 
@@ -35,10 +27,11 @@ public sealed class FeedbackExporter
     /// <summary>Exports annotated PNGs, 8x crops, bundle JSON, and agent markdown prompt for <paramref name="batchId"/>.</summary>
     public ExportResultDto ExportBatch(string batchId)
     {
-        ReviewManifest manifest = _queue.GetBatch(batchId)
-            ?? throw new KeyNotFoundException($"Review batch '{batchId}' not found.");
+        string safeBatchId = SafePathGuard.ValidateId(batchId, nameof(batchId));
+        ReviewManifest manifest = _queue.GetBatch(safeBatchId)
+            ?? throw new KeyNotFoundException($"Review batch '{safeBatchId}' not found.");
 
-        string outDir = Path.Combine(_paths.ReviewsOutboxDir, batchId);
+        string outDir = Path.Combine(_paths.ReviewsOutboxDir, safeBatchId);
         string annotatedDir = Path.Combine(outDir, "annotated");
         string cropsDir = Path.Combine(outDir, "crops");
         Directory.CreateDirectory(annotatedDir);
@@ -51,7 +44,7 @@ public sealed class FeedbackExporter
         ExportDirs dirs = new(annotatedDir, cropsDir, annotatedFiles, cropFiles);
         foreach (ReviewManifestItem item in manifest.Items)
         {
-            units.Add(ExportUnit(manifest.BatchId, item, dirs));
+            units.Add(ExportUnit(safeBatchId, item, dirs));
         }
 
         FeedbackBundle bundle = BuildBundle(manifest, units);
@@ -59,12 +52,12 @@ public sealed class FeedbackExporter
         string promptPath = Path.Combine(outDir, "agent_prompt.md");
         string promptMd = BuildPromptMarkdown(manifest, bundle, units);
 
-        WriteAtomic(bundlePath, JsonSerializer.Serialize(bundle, JsonOptions));
-        WriteAtomic(promptPath, promptMd);
+        AtomicFileWriter.WriteAllText(bundlePath, JsonSerializer.Serialize(bundle, StudioJson.CamelCaseIndented));
+        AtomicFileWriter.WriteAllText(promptPath, promptMd);
 
         return new ExportResultDto
         {
-            BatchId = batchId,
+            BatchId = safeBatchId,
             BundlePath = _paths.ToRepoRelative(bundlePath),
             PromptPath = _paths.ToRepoRelative(promptPath),
             PromptMarkdown = promptMd,
@@ -75,17 +68,18 @@ public sealed class FeedbackExporter
 
     private FeedbackBundleUnit ExportUnit(string batchId, ReviewManifestItem item, ExportDirs dirs)
     {
+        string safeUnitId = SafePathGuard.ValidateId(item.UnitId, nameof(item.UnitId));
         UnitReviewState state = item.ReviewState ?? new UnitReviewState();
         List<FeedbackBundleAnnotation> exportedAnns = [];
 
         foreach (IGrouping<string, ReviewAnnotation> tierGroup in state.Annotations.GroupBy(a => a.Tier, StringComparer.OrdinalIgnoreCase))
         {
-            ExportTierGroup(batchId, item, tierGroup, dirs, exportedAnns);
+            ExportTierGroup(batchId, safeUnitId, item, tierGroup, dirs, exportedAnns);
         }
 
         return new FeedbackBundleUnit
         {
-            UnitId = item.UnitId,
+            UnitId = safeUnitId,
             Decision = state.Decision,
             DesignFile = item.DesignFile,
             OverallNote = state.OverallNote,
@@ -96,13 +90,14 @@ public sealed class FeedbackExporter
 
     private void ExportTierGroup(
         string batchId,
+        string safeUnitId,
         ReviewManifestItem item,
         IGrouping<string, ReviewAnnotation> tierGroup,
         ExportDirs dirs,
         List<FeedbackBundleAnnotation> exportedAnns)
     {
-        string tier = tierGroup.Key.ToLowerInvariant();
-        RgbaImage? src = LoadTierImage(batchId, item, tier);
+        string safeTier = SafePathGuard.ValidateId(tierGroup.Key, nameof(ReviewAnnotation.Tier)).ToLowerInvariant();
+        RgbaImage? src = LoadTierImage(batchId, item, safeTier);
         string? annotatedRel = null;
 
         if (src is not null)
@@ -113,7 +108,7 @@ public sealed class FeedbackExporter
                 RasterDrawer.DrawAnnotation(scaled4x, ann, 4);
             }
 
-            string annPath = Path.Combine(dirs.AnnotatedDir, $"{item.UnitId}_{tier}_annotated.png");
+            string annPath = Path.Combine(dirs.AnnotatedDir, $"{safeUnitId}_{safeTier}_annotated.png");
             File.WriteAllBytes(annPath, RawPngCodec.Encode(scaled4x));
             annotatedRel = _paths.ToRepoRelative(annPath);
             dirs.AnnotatedFiles.Add(annotatedRel);
@@ -121,7 +116,7 @@ public sealed class FeedbackExporter
 
         foreach (ReviewAnnotation ann in tierGroup)
         {
-            string? cropRel = src is null ? null : WriteCropImage(src, item.UnitId, tier, ann, dirs);
+            string? cropRel = src is null ? null : WriteCropImage(src, safeUnitId, safeTier, ann, dirs);
             exportedAnns.Add(ToBundleAnnotation(ann, annotatedRel, cropRel));
         }
     }
@@ -281,15 +276,6 @@ public sealed class FeedbackExporter
                 }
             }
         }
-    }
-
-    private static void WriteAtomic(string path, string content)
-    {
-        string dir = Path.GetDirectoryName(path)!;
-        Directory.CreateDirectory(dir);
-        string tmp = Path.Combine(dir, $".{Path.GetFileName(path)}.{Guid.NewGuid():N}.tmp");
-        File.WriteAllText(tmp, content);
-        File.Move(tmp, path, overwrite: true);
     }
 
     private sealed record ExportDirs(

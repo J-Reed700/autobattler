@@ -194,8 +194,9 @@ public static class MeshProto
         Look look,
         bool ao,
         IReadOnlyList<PlacedMark>? marks = null,
-        PixelOverrideSet? overrides = null) =>
-        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: false).Sprite;
+        PixelOverrideSet? overrides = null,
+        LightRig? lightOverride = null) =>
+        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: false, captureBase: false, lightOverride).Sprite;
 
     /// <summary>Full shading + optional override render returning sprite, ToneMap, GBuffer, aligned camera, and face landings.</summary>
     public static (PixelCanvas Sprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderDetailed(
@@ -204,27 +205,49 @@ public static class MeshProto
         Look look,
         bool ao,
         IReadOnlyList<PlacedMark>? marks = null,
-        PixelOverrideSet? overrides = null) =>
-        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: true);
+        PixelOverrideSet? overrides = null,
+        LightRig? lightOverride = null)
+    {
+        var r = RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: true, captureBase: false, lightOverride);
+        return (r.Sprite, r.Tones, r.Buffer, r.Camera, r.Faces);
+    }
 
-    private static (PixelCanvas Sprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderCore(
+    /// <summary>Full shading + optional override render returning both final and un-overridden base sprites.</summary>
+    public static (PixelCanvas Sprite, PixelCanvas BaseSprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderDetailedWithBase(
+        List<MeshTri> tris,
+        OrthoCamera camera,
+        Look look,
+        bool ao,
+        IReadOnlyList<PlacedMark>? marks = null,
+        PixelOverrideSet? overrides = null,
+        LightRig? lightOverride = null) =>
+        RenderCore(tris, camera, look, ao, marks, overrides, auditFaces: true, captureBase: true, lightOverride);
+
+    private static (PixelCanvas Sprite, PixelCanvas BaseSprite, ToneMap Tones, GBuffer Buffer, OrthoCamera Camera, FaceLanding[] Faces) RenderCore(
         List<MeshTri> tris,
         OrthoCamera camera,
         Look look,
         bool ao,
         IReadOnlyList<PlacedMark>? marks,
         PixelOverrideSet? overrides,
-        bool auditFaces)
+        bool auditFaces,
+        bool captureBase,
+        LightRig? lightOverride)
     {
         marks ??= [];
-        var (cam, light, buffer) = Frame(tris, camera, look, marks);
+        var (cam, light, buffer) = Frame(tris, camera, look, marks, lightOverride);
         if (ao) MeshRaster.ScreenOcclusionWithPalette(buffer, cam.PixelWorldSize, look.Palette);
         ToneMap tones = new CelShader(look.Palette, light, cam.Forward, cam.PixelWorldSize * 7.5f).Shade(buffer);
         EdgeLinePass.Standard(cam.PixelWorldSize).Apply(buffer, tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
         LineThinningPass.Apply(tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
-        if (overrides is { IsEmpty: false })
+
+        bool hasPreSemantic = overrides is { IsEmpty: false } && overrides.HasSemanticStage(OverrideStage.PreOutline);
+        bool hasPostSemantic = overrides is { IsEmpty: false } && overrides.HasSemanticStage(OverrideStage.PostOutline);
+        ToneMap? baseTones = captureBase && (hasPreSemantic || hasPostSemantic) ? tones.Clone() : null;
+
+        if (hasPreSemantic)
         {
             OverridePass.ApplySemantic(tones, look.Palette, overrides, OverrideStage.PreOutline);
         }
@@ -232,20 +255,39 @@ public static class MeshProto
         new OutlinePass(look.Palette).Apply(tones);
         new GlowPass(look.Palette).Apply(tones);
         FacePass.Shade(tones, buffer, cam, marks);
-        if (overrides is { IsEmpty: false })
+        if (hasPostSemantic)
         {
             OverridePass.ApplySemantic(tones, look.Palette, overrides, OverrideStage.PostOutline);
         }
 
         PixelCanvas sprite = new ToneResolver(look.Palette, light).Resolve(tones);
         FacePass.Ink(sprite, buffer, cam, marks);
+
+        PixelCanvas baseSprite;
+        if (!captureBase)
+        {
+            baseSprite = sprite;
+        }
+        else if (baseTones is not null)
+        {
+            new OutlinePass(look.Palette).Apply(baseTones);
+            new GlowPass(look.Palette).Apply(baseTones);
+            FacePass.Shade(baseTones, buffer, cam, marks);
+            baseSprite = new ToneResolver(look.Palette, light).Resolve(baseTones);
+            FacePass.Ink(baseSprite, buffer, cam, marks);
+        }
+        else
+        {
+            baseSprite = sprite.Clone();
+        }
+
         if (overrides is { IsEmpty: false })
         {
             OverridePass.ApplyRgba(sprite, overrides);
         }
 
         FaceLanding[] faces = auditFaces ? [.. FacePass.Audit(buffer, cam, marks)] : [];
-        return (sprite, tones, buffer, cam, faces);
+        return (sprite, baseSprite, tones, buffer, cam, faces);
     }
 
     /// <summary>For checks: each face mark <see cref="Render"/> would draw, with its stamp's ink pixels and how many land.</summary>
@@ -256,12 +298,12 @@ public static class MeshProto
     }
 
     /// <summary>The camera framed on the face, the light, and the rasterised surfaces a render shades and inks.</summary>
-    private static (OrthoCamera Cam, LightRig Light, GBuffer Buffer) Frame(List<MeshTri> tris, OrthoCamera camera, Look look, IReadOnlyList<PlacedMark> marks)
+    private static (OrthoCamera Cam, LightRig Light, GBuffer Buffer) Frame(List<MeshTri> tris, OrthoCamera camera, Look look, IReadOnlyList<PlacedMark> marks, LightRig? lightOverride = null)
     {
         OrthoCamera cam = FaceAlign.Centred(camera, marks);
         // One warm neutral rim for every unit, so a mixed board reads as lit by one lamp; a unit-coloured rim outlines each
         // figure like a selection highlight.
-        LightRig light = LightRig.Portrait(Rgb.FromHex("#d9cfc2"));
+        LightRig light = lightOverride ?? LightRig.Portrait(Rgb.FromHex("#d9cfc2"));
         var shadow = new ShadowMap(tris, light.ToKey, 640);
         return (cam, light, MeshRaster.RasterizeWithPalette(tris, cam, look.Map, shadow, 3, look.Palette));
     }
