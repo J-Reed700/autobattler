@@ -102,7 +102,9 @@ internal sealed class CardTargeting
         CommandResult result = _state.Binding.Presenter.PlayCard(card.InstanceId, targetHex);
         if (!result.Succeeded)
         {
-            _toast(BattleCommandErrorText.ForCardPlay(result.Error, card.InstanceId, targetHex, card.Cost, session.GetSnapshot().Resources));
+            BattleSnapshot current = session.GetSnapshot();
+            CardSnapshot fresh = current.Deck.Hand.FirstOrDefault(c => c.InstanceId == card.InstanceId) ?? card;
+            _toast(BattleCommandErrorText.ForCardPlay(result.Error, card.InstanceId, targetHex, fresh.Cost, current.Resources));
             return;
         }
 

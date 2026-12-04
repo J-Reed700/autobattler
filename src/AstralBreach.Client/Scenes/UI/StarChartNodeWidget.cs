@@ -17,6 +17,7 @@ internal sealed partial class StarChartNodeWidget : Control
     private readonly TextureRect _medallionRect;
     private float _hoverWeight;
     private bool _isHovered;
+    private bool _spotlighted;
 
     public event Action<MapNodeId>? Clicked;
     public event Action<StarChartNodeView?>? HoveredChanged;
@@ -62,25 +63,44 @@ internal sealed partial class StarChartNodeWidget : Control
 
     public void SetVisualFocus(bool dimmed, bool spotlighted)
     {
+        _spotlighted = spotlighted;
         _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
-        _material.SetShaderParameter("hover_boost", spotlighted ? 0.65f : _isHovered ? 1.0f : 0.0f);
+        _material.SetShaderParameter("hover_boost", MathF.Max(_hoverWeight, _spotlighted ? 0.65f : 0.0f));
 
-        Modulate = dimmed ? new Color(1f, 1f, 1f, 0.62f) : Colors.White;
+        Modulate = dimmed ? StarChartTheme.MedallionDimModulate : Colors.White;
     }
 
     public override void _Process(double delta)
     {
+        if (!IsVisibleInTree())
+        {
+            return;
+        }
+
         float target = _isHovered ? 1.0f : 0.0f;
-        if (Mathf.IsEqualApprox(_hoverWeight, target) && !_isHovered)
+        if (Mathf.IsEqualApprox(_hoverWeight, target))
         {
             return;
         }
 
         _hoverWeight = Mathf.Lerp(_hoverWeight, target, Math.Clamp((float)delta * 14f, 0f, 1f));
+        if (Mathf.IsEqualApprox(_hoverWeight, target))
+        {
+            _hoverWeight = target;
+        }
+
         float liftScale = _node.IsReachable ? 1.15f : 1.08f;
         float s = Mathf.Lerp(1.0f, liftScale, _hoverWeight);
         Scale = new Vector2(s, s);
-        _material.SetShaderParameter("hover_boost", _hoverWeight);
+        _material.SetShaderParameter("hover_boost", MathF.Max(_hoverWeight, _spotlighted ? 0.65f : 0.0f));
+    }
+
+    public override void _ExitTree()
+    {
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseExited;
+        GuiInput -= OnGuiInput;
+        base._ExitTree();
     }
 
     private Texture2D ResolveTexture(StarChartNodeView node) =>
@@ -113,12 +133,12 @@ internal sealed partial class StarChartNodeWidget : Control
 
         if (node.IsVisited)
         {
-            return new Color(0.62f, 0.24f, 0.22f, 0.90f);
+            return StarChartTheme.MedallionVisitedRim;
         }
 
         return node.IsInLiveSubgraph
-            ? typeColor.Lerp(new Color(0.24f, 0.18f, 0.12f), 0.35f)
-            : new Color(0.36f, 0.30f, 0.24f, 0.55f);
+            ? typeColor.Lerp(StarChartTheme.MedallionLiveRimBlend, 0.35f)
+            : StarChartTheme.MedallionDeadRim;
     }
 
     private void AttachMicroBadges(StarChartNodeView node, float diameter)
@@ -183,7 +203,7 @@ internal sealed partial class StarChartNodeWidget : Control
     }
 
     private static PanelContainer CreateWaxClearedPip(float diameter) =>
-        CreateCornerPip("✓", new Color(0.96f, 0.91f, 0.83f, 1.0f), new Color(0.54f, 0.14f, 0.14f, 0.98f), AstralPalette.AccentBrass, diameter);
+        CreateCornerPip("✓", StarChartTheme.MedallionWaxCheckInk, StarChartTheme.MedallionWaxSealBg, AstralPalette.AccentBrass, diameter);
 
     private static PanelContainer CreateCornerPip(string glyph, Color textCol, Color bgCol, Color borderCol, float diameter)
     {

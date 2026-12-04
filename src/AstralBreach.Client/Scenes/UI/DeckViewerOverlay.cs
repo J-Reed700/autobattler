@@ -38,7 +38,7 @@ public sealed partial class DeckViewerOverlay : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (!Visible)
+        if (!IsVisibleInTree())
         {
             return;
         }
@@ -47,6 +47,14 @@ public sealed partial class DeckViewerOverlay : Control
         {
             GetViewport().SetInputAsHandled();
             CloseRequested?.Invoke();
+            return;
+        }
+
+        if (@event is InputEventKey
+            || (@event is InputEventMouseButton mb
+                && mb.ButtonIndex is not (MouseButton.WheelUp or MouseButton.WheelDown or MouseButton.WheelLeft or MouseButton.WheelRight)))
+        {
+            GetViewport().SetInputAsHandled();
         }
     }
 

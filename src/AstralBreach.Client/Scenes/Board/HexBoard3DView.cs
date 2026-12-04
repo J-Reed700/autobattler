@@ -27,6 +27,7 @@ public sealed partial class HexBoard3DView : Control
     private ActTheme _actTheme = ActTheme.AstralPerimeter;
     private IReadOnlyList<HeroCosmeticDefinition> _commanderCosmetics = [];
     private LiveBoard? _live;
+    private object? _validatedBoard;
 
     public event Action<HexCoord>? HexClicked;
     public event Action<HexCoord?>? HexHovered;
@@ -63,6 +64,8 @@ public sealed partial class HexBoard3DView : Control
         EnsureSceneBuilt();
         MouseExited += OnMouseExited;
     }
+
+    public override void _ExitTree() => MouseExited -= OnMouseExited;
 
     /// <summary>Shows <paramref name="snapshot"/> of the battle that goes on: its units walk to where it puts them and the polarity lighting eases.</summary>
     /// <exception cref="ArgumentException">The battle's board is not the board this view is laid out for.</exception>
@@ -140,7 +143,22 @@ public sealed partial class HexBoard3DView : Control
         Live.Play(events);
     }
 
-    public override void _Process(double delta) => _live?.Frame((float)delta);
+    /// <summary>Clears any bound battle, standees, effects, and selection from the board.</summary>
+    public void Clear()
+    {
+        _validatedBoard = null;
+        _state.Battle.Clear();
+        _state.Interaction.Select(null, false, null, null);
+        _live?.Clear();
+    }
+
+    public override void _Process(double delta)
+    {
+        if (IsVisibleInTree())
+        {
+            _live?.Frame((float)delta);
+        }
+    }
 
     public override void _GuiInput(InputEvent @event) => Live.HandleInput(@event);
 
@@ -162,9 +180,14 @@ public sealed partial class HexBoard3DView : Control
     private void Attach(BattleSession session, BattleSnapshot snapshot)
     {
         EnsureSceneBuilt();
-        if (!session.Board.Hexes.ToHashSet().SetEquals(BattleFactory.Board.Hexes))
+        if (!ReferenceEquals(_validatedBoard, session.Board))
         {
-            throw new ArgumentException("The battle's board is not the board this view is laid out for.", nameof(session));
+            if (!session.Board.Hexes.ToHashSet().SetEquals(BattleFactory.Board.Hexes))
+            {
+                throw new ArgumentException("The battle's board is not the board this view is laid out for.", nameof(session));
+            }
+
+            _validatedBoard = session.Board;
         }
 
         _state.Battle.Bind(session, snapshot);

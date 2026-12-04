@@ -11,47 +11,64 @@ namespace AstralBreach.Client.Presentation;
 /// platform finds the same file. A missing manifest, or a file the manifest promises that will not load, is a broken
 /// build and throws.
 /// </summary>
-internal static class BakedUnitArt
+internal sealed class BakedUnitArt
 {
-    private static readonly Lazy<FrozenDictionary<string, string>> BakedIds = new(ReadManifest);
+    private readonly Lazy<FrozenDictionary<string, string>> _bakedIds;
+    private readonly Func<string, int, ImageTexture> _loadTexture;
+
+    public BakedUnitArt()
+        : this(() => BundledFiles.LoadText(UnitForgeAssetPaths.ManifestResPath), CreateUpscaledTexture)
+    {
+    }
+
+    internal BakedUnitArt(Func<string> readManifestJson, Func<string, int, ImageTexture> loadTexture)
+    {
+        ArgumentNullException.ThrowIfNull(readManifestJson);
+        ArgumentNullException.ThrowIfNull(loadTexture);
+        _bakedIds = new Lazy<FrozenDictionary<string, string>>(() => ReadManifest(readManifestJson()));
+        _loadTexture = loadTexture;
+    }
 
     /// <summary>
     /// The id the forge baked <paramref name="unitDefId"/>'s art under, matched regardless of case; null when the
     /// forge baked none for it.
     /// </summary>
-    public static string? BakedId(string unitDefId) => BakedIds.Value.GetValueOrDefault(unitDefId);
+    public string? BakedId(string unitDefId)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
+        return _bakedIds.Value.GetValueOrDefault(unitDefId.Trim());
+    }
 
     /// <summary>
     /// The portrait baked under <paramref name="bakedId"/> at <paramref name="tier"/> (1 to 3), scaled up
     /// <paramref name="upscale"/> times by nearest neighbour.
     /// </summary>
-    public static ImageTexture Portrait(string bakedId, int tier, int upscale) =>
-        Load(UnitForgeAssetPaths.PortraitResPath(bakedId, tier), upscale);
+    public ImageTexture Portrait(string bakedId, int tier, int upscale) =>
+        _loadTexture(UnitForgeAssetPaths.PortraitResPath(bakedId, tier), upscale);
 
     /// <summary>The card strip baked under <paramref name="bakedId"/>, scaled up <paramref name="upscale"/> times by nearest neighbour.</summary>
-    public static ImageTexture Strip(string bakedId, int upscale) =>
-        Load(UnitForgeAssetPaths.StripResPath(bakedId), upscale);
+    public ImageTexture Strip(string bakedId, int upscale) =>
+        _loadTexture(UnitForgeAssetPaths.StripResPath(bakedId), upscale);
 
-    private static ImageTexture Load(string resPath, int upscale)
+    private static ImageTexture CreateUpscaledTexture(string resPath, int upscale)
     {
-        var image = new Image();
-        Error loaded = image.Load(ProjectSettings.GlobalizePath(resPath));
-        if (loaded != Error.Ok)
-        {
-            throw new InvalidOperationException($"The unit forge's manifest promises {resPath}, which did not load: {loaded}.");
-        }
-
+        Image image = BundledFiles.LoadImage(resPath);
         image.Resize(image.GetWidth() * upscale, image.GetHeight() * upscale, Image.Interpolation.Nearest);
         return ImageTexture.CreateFromImage(image);
     }
 
     // Keyed regardless of case, so two ids that differ only in case are one unit, and the manifest listing both throws.
-    private static FrozenDictionary<string, string> ReadManifest()
+    private static FrozenDictionary<string, string> ReadManifest(string json)
     {
-        using JsonDocument manifest = JsonDocument.Parse(File.ReadAllText(ProjectSettings.GlobalizePath(UnitForgeAssetPaths.ManifestResPath)));
+        using JsonDocument manifest = JsonDocument.Parse(json);
         return manifest.RootElement.GetProperty("units").EnumerateArray()
-            .Select(unit => unit.GetProperty("unitId").GetString()
-                ?? throw new InvalidOperationException($"{UnitForgeAssetPaths.ManifestResPath} lists a unit with no id."))
+            .Select(unit =>
+            {
+                string? id = unit.GetProperty("unitId").GetString();
+                return string.IsNullOrWhiteSpace(id)
+                    ? throw new InvalidOperationException($"{UnitForgeAssetPaths.ManifestResPath} lists a unit with no id.")
+                    : id;
+            })
             .ToFrozenDictionary(id => id, id => id, StringComparer.OrdinalIgnoreCase);
     }
 }

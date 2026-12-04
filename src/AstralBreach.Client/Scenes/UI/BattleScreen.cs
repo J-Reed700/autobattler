@@ -66,7 +66,7 @@ public sealed partial class BattleScreen : Control
 
     public override void _Process(double delta)
     {
-        if (Visible)
+        if (IsVisibleInTree())
         {
             _live?.Advance(delta);
         }
@@ -74,7 +74,7 @@ public sealed partial class BattleScreen : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (Visible)
+        if (IsVisibleInTree())
         {
             _live?.HandleInput(@event);
         }

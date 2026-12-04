@@ -31,6 +31,28 @@ public sealed class ActMapMapperTests
         Assert.True(ActMapMapper.Map(state).ClearsSketch);
     }
 
+    [Fact]
+    public void TheChartWipesItsSketchAndResetsDismissedOutcomeForANewRunInActOne()
+    {
+        var state = new ActMapState();
+        RoomOutcomeSnapshot outcome = Shrine("The shrine offered a relic.");
+        state.Show(_samples.Reporting(outcome));
+        state.DismissToast();
+
+        var newRun = new ActMapSource(
+            _samples.Run with
+            {
+                Settings = _samples.Run.Settings with { RunId = new RunId("run_fresh") },
+                Progress = _samples.Run.Progress with { LastOutcome = outcome }
+            },
+            _samples.Catalog);
+        state.Show(newRun);
+
+        ActMapModel mapped = ActMapMapper.Map(state);
+        Assert.True(mapped.ClearsSketch);
+        Assert.Equal("The shrine offered a relic.", mapped.Toast);
+    }
+
     private static RoomOutcomeSnapshot Shrine(string text) => new(RoomOutcomeKind.ShrineChoice, Salvage: 0, text);
 
     [Fact]

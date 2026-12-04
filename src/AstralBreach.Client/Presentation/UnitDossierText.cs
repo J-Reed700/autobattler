@@ -118,15 +118,22 @@ public static class UnitDossierText
 
     private static string ArchetypeName(MovementArchetype archetype) => archetype switch
     {
+        MovementArchetype.Vanguard => "Vanguard",
         MovementArchetype.PhaseStalker => "Phase Stalker",
-        _ => archetype.ToString()
+        MovementArchetype.Skirmisher => "Skirmisher",
+        MovementArchetype.Bulwark => "Bulwark",
+        MovementArchetype.Anchor => "Anchor",
+        MovementArchetype.Swarm => "Swarm",
+        _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "Not a movement archetype.")
     };
 
     private static string TargetingName(TargetingPriority priority) => priority switch
     {
+        TargetingPriority.Nearest => "Nearest",
         TargetingPriority.LowestHp => "Lowest HP",
+        TargetingPriority.Furthest => "Furthest",
         TargetingPriority.HighestMana => "Highest Mana",
         TargetingPriority.CommanderHunter => "Commander Hunter",
-        _ => priority.ToString()
+        _ => throw new ArgumentOutOfRangeException(nameof(priority), priority, "Not a targeting priority.")
     };
 }

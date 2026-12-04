@@ -78,7 +78,14 @@ internal sealed class ChartView
         ArgumentNullException.ThrowIfNull(chart);
         _model = chart;
         _nodes = [.. chart.Nodes.Select(ChartNodeViews.From)];
+        _focus.EndPreview();
+        _lanes.SetHoverPreview(null, [], []);
         _medallions.Show(_nodes);
+        if (_focus.HasFilter)
+        {
+            _medallions.Refocus(_focus);
+        }
+
         Relayout();
         _dossier.ShowNode(null);
     }
@@ -105,7 +112,7 @@ internal sealed class ChartView
         _medallions.Place(_positions);
         _folio.SetChartState(chart.ActNumber, chart.Map, chart.Floors.Current, chart.Floors.Reachable, chart.SeedHash);
         _sketch.SetBounds(StarChartLayoutSolver.GetFolioRect(size));
-        _lanes.SetGraph(chart.ActNumber, chart.Map.TotalFloors, chart.Floors.Current, _nodes, chart.Edges, _positions);
+        _lanes.SetGraph(chart.ActNumber, chart.Floors.Current, _nodes, chart.Edges, _positions);
         _pin.UpdatePin(chart.Pin.Commander, PinAnchor(chart.Pin, size));
     }
 

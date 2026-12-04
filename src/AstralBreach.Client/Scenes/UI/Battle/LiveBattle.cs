@@ -76,6 +76,10 @@ internal sealed class LiveBattle
         }
         else if (binding.Run.GetSnapshot().Phase == RunPhase.BattleReward)
         {
+            _scene.Board.Clear();
+            _scene.Commands.Hand.SetHand([], null);
+            _scene.Commands.Toast(string.Empty);
+            _scene.Synergies.Clear();
             _reward.Show();
         }
     }

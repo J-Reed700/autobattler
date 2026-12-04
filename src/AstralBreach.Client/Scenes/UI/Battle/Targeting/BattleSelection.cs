@@ -63,14 +63,19 @@ internal sealed class BattleSelection
     }
 
     /// <summary>
-    /// Drops what <paramref name="battle"/> no longer allows: a selected card that left the hand, a step the commander
-    /// can't take, and a picked-up unit that died or can't move any more.
+    /// Drops what <paramref name="battle"/> no longer allows: a selected or hovered card that left the hand (refreshing
+    /// the kept snapshots), a step the commander can't take, and a picked-up unit that died or can't move any more.
     /// </summary>
     public void Reconcile(BattleSnapshot battle)
     {
-        if (SelectedCard is { } selected && !battle.Deck.Hand.Any(c => c.InstanceId == selected.InstanceId))
+        if (SelectedCard is { } selected)
         {
-            SelectedCard = null;
+            SelectedCard = battle.Deck.Hand.FirstOrDefault(c => c.InstanceId == selected.InstanceId);
+        }
+
+        if (HoveredCard is { } hovered)
+        {
+            HoveredCard = battle.Deck.Hand.FirstOrDefault(c => c.InstanceId == hovered.InstanceId);
         }
 
         if (!battle.Commander.StepAvailable)

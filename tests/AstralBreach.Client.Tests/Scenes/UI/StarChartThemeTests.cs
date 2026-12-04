@@ -80,4 +80,26 @@ public sealed class StarChartThemeTests
             Assert.Equal(StarChartTheme.GetNodeDiameter(type) / 2f, StarChartTheme.GetNodeRadius(type));
         }
     }
+
+    [Fact]
+    public void ModifierAndSpanAndSketchInkRejectUnsupportedValues()
+    {
+        foreach (SectorModifier modifier in Enum.GetValues<SectorModifier>())
+        {
+            if (modifier == SectorModifier.None)
+            {
+                Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetModifierColor(modifier));
+            }
+            else
+            {
+                _ = StarChartTheme.GetModifierColor(modifier);
+            }
+        }
+
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetModifierColor((SectorModifier)99));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorSpan(1, -1));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSectorSpan(1, 6));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSketchInkColor((SketchInk)99));
+        Assert.Throws<ArgumentOutOfRangeException>(() => StarChartTheme.GetSketchSwatchColor((SketchInk)99));
+    }
 }

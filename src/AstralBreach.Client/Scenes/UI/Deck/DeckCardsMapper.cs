@@ -28,11 +28,12 @@ internal static class DeckCardsMapper
     /// <summary>Whether <paramref name="filter"/> shows a card of <paramref name="type"/>.</summary>
     public static bool Admits(DeckFilter filter, CardType type) => filter switch
     {
+        DeckFilter.All => true,
         DeckFilter.Unit => type == CardType.Unit,
         DeckFilter.Banner => type == CardType.Banner,
         DeckFilter.Order => type == CardType.Order,
         DeckFilter.Augment => type == CardType.Augment,
-        _ => true
+        _ => throw new ArgumentOutOfRangeException(nameof(filter), filter, "Not a deck filter.")
     };
 
     private static DeckCardTileModel Tile(RunCardSnapshot card, StashPick? armed, int slots, IContentCatalog catalog)

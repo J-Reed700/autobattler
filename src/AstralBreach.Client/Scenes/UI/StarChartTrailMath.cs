@@ -39,10 +39,10 @@ internal static class StarChartTrailMath
         return (u * u * u) * p0 + (3f * u * u * t) * p1 + (3f * u * t * t) * p2 + (t * t * t) * p3;
     }
 
-    public static float HashSigned(uint seed, uint salt)
+    public static float HashSigned(uint seed, uint salt, int shift = 16)
     {
         uint h = (seed ^ salt) * 2654435761u;
-        h ^= h >> 16;
+        h ^= h >> shift;
         h *= 0x85ebca6bu;
         return ((h & 0xFFFFu) / 32767.5f) - 1.0f;
     }

@@ -14,7 +14,6 @@ internal static class DeckViewerFrame
     {
         ArgumentNullException.ThrowIfNull(overlay);
         overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        overlay.ZIndex = 120;
         overlay.MouseFilter = Control.MouseFilterEnum.Stop;
 
         var backdropDim = new ColorRect

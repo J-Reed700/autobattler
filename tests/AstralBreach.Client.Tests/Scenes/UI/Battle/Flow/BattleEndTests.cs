@@ -15,4 +15,8 @@ public sealed class BattleEndTests
     {
         Assert.Equal(new BattleEnd(isVictory, sound, endsRun), BattleEnd.For(outcome, phase));
     }
+
+    [Fact]
+    public void UnknownVictoryPhaseThrows() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => BattleEnd.For(BattleOutcome.Victory, (RunPhase)999));
 }

@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -10,18 +9,11 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartSketchCanvas : Control
 {
-    private static readonly ImmutableArray<Color> InkPalette =
-    [
-        new(0.72f, 0.16f, 0.16f, 0.88f), // Crimson Wax
-        new(0.78f, 0.54f, 0.12f, 0.90f), // Burnished Gold
-        new(0.14f, 0.28f, 0.48f, 0.88f)  // Deep Indigo
-    ];
-
     private readonly List<(Color Color, List<Vector2> Points)> _strokes = [];
     private ICanvas _canvas;
     private List<Vector2>? _activeStroke;
     private Rect2 _bounds;
-    private int _colorIndex;
+    private SketchInk _activeInk = SketchInk.CrimsonWax;
     private bool _sketchModeEnabled;
 
     public event Action<int>? StrokeCountChanged;
@@ -32,6 +24,12 @@ internal sealed partial class StarChartSketchCanvas : Control
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsPreset(LayoutPreset.FullRect);
         GuiInput += OnGuiInput;
+    }
+
+    public override void _ExitTree()
+    {
+        GuiInput -= OnGuiInput;
+        base._ExitTree();
     }
 
     /// <summary>
@@ -60,9 +58,10 @@ internal sealed partial class StarChartSketchCanvas : Control
         }
     }
 
-    public void SetInkColorIndex(int index)
+    public void SetInkColor(SketchInk ink)
     {
-        _colorIndex = Math.Clamp(index, 0, InkPalette.Length - 1);
+        _ = StarChartTheme.GetSketchInkColor(ink);
+        _activeInk = ink;
     }
 
     public void UndoStroke()
@@ -171,7 +170,7 @@ internal sealed partial class StarChartSketchCanvas : Control
     private void StartStroke(Vector2 pos)
     {
         _activeStroke = [pos];
-        _strokes.Add((InkPalette[_colorIndex], _activeStroke));
+        _strokes.Add((StarChartTheme.GetSketchInkColor(_activeInk), _activeStroke));
         StrokeCountChanged?.Invoke(_strokes.Count);
         QueueRedraw();
     }

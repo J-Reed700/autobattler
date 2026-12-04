@@ -40,6 +40,28 @@ public sealed class ArtLibrary
     private readonly object _cacheLock = new();
     private readonly Dictionary<string, Texture2D> _textures = new(StringComparer.Ordinal);
     private readonly Dictionary<string, BackdropTextures> _backdrops = new(StringComparer.Ordinal);
+    private readonly BakedUnitArt _bakedUnitArt;
+    private readonly Func<string, Texture2D> _renderUnitPortrait;
+    private readonly Action<Texture2D, Texture2D> _attachStrip;
+    private readonly Func<string, BackdropTextures> _renderBackdrop;
+
+    public ArtLibrary()
+        : this(new BakedUnitArt())
+    {
+    }
+
+    internal ArtLibrary(
+        BakedUnitArt bakedUnitArt,
+        Func<string, Texture2D>? renderUnitPortrait = null,
+        Action<Texture2D, Texture2D>? attachStrip = null,
+        Func<string, BackdropTextures>? renderBackdrop = null)
+    {
+        ArgumentNullException.ThrowIfNull(bakedUnitArt);
+        _bakedUnitArt = bakedUnitArt;
+        _renderUnitPortrait = renderUnitPortrait ?? RenderedPortrait;
+        _attachStrip = attachStrip ?? ((portrait, strip) => portrait.SetMeta(StripMeta, strip));
+        _renderBackdrop = renderBackdrop ?? RenderBackdropTextures;
+    }
 
     /// <summary>Returns the cached portrait for a domain <see cref="UnitDefId"/> at its base stage.</summary>
     public Texture2D GetUnitPortrait(UnitDefId unitDefId) => GetUnitPortrait(unitDefId.Value, PromotionStage.Base);
@@ -59,13 +81,13 @@ public sealed class ArtLibrary
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(unitDefId);
         string id = unitDefId.Trim();
-        string? bakedId = BakedUnitArt.BakedId(id);
+        int bakedTier = UnitForgeAssetPaths.TierNumber(stage);
+        string? bakedId = _bakedUnitArt.BakedId(id);
         if (bakedId is null)
         {
-            return GetOrGenerateTexture($"pixelforge:unit:{id}", () => RenderedPortrait(id));
+            return GetOrGenerateTexture($"pixelforge:unit:{id}", () => _renderUnitPortrait(id));
         }
 
-        int bakedTier = BakedTier(stage);
         return GetOrGenerateTexture($"unitforge:unit:{bakedId}:t{bakedTier}", () => BakedPortrait(bakedId, bakedTier));
     }
 
@@ -76,25 +98,7 @@ public sealed class ArtLibrary
     public BackdropTextures GetBackdrop(string key)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(key);
-        lock (_cacheLock)
-        {
-            if (_backdrops.TryGetValue(key, out BackdropTextures? cached))
-            {
-                return cached;
-            }
-        }
-
-        PixelBackdrop backdrop = BackdropRenderer.Render(key);
-        SdfOverrideApplier.ApplyIfPresent(backdrop.Sky, "backdrop", key, "sky");
-        SdfOverrideApplier.ApplyIfPresent(backdrop.Far, "backdrop", key, "far");
-        SdfOverrideApplier.ApplyIfPresent(backdrop.Near, "backdrop", key, "near");
-        var textures = new BackdropTextures(PixelArtTexture.From(backdrop.Sky, 1), PixelArtTexture.From(backdrop.Far, 1), PixelArtTexture.From(backdrop.Near, 1));
-        lock (_cacheLock)
-        {
-            _backdrops[key] = textures;
-        }
-
-        return textures;
+        return GetOrAdd(_cacheLock, _backdrops, key, () => _renderBackdrop(key));
     }
 
     /// <summary>Returns the cached PixelForge medallion for a map node icon key: the node's 3D emblem on a coin face, with any Studio override. A blank key throws.</summary>
@@ -149,21 +153,21 @@ public sealed class ArtLibrary
         return texture.HasMeta(StripMeta) ? texture.GetMeta(StripMeta).As<Texture2D>() : texture;
     }
 
-    // The forge bakes three portraits per unit, a standard, an elite and a champion one, numbered 1 to 3; a unit
-    // promoted past Apex keeps the champion portrait.
-    private static int BakedTier(PromotionStage stage) => stage switch
+    private Texture2D BakedPortrait(string bakedId, int bakedTier)
     {
-        PromotionStage.Base => 1,
-        PromotionStage.Veteran => 2,
-        PromotionStage.Apex or PromotionStage.PastApex => 3,
-        _ => throw new ArgumentOutOfRangeException(nameof(stage), stage, "The forge bakes no portrait for this promotion stage."),
-    };
-
-    private static Texture2D BakedPortrait(string bakedId, int bakedTier)
-    {
-        ImageTexture portrait = BakedUnitArt.Portrait(bakedId, bakedTier, PortraitUpscale);
-        portrait.SetMeta(StripMeta, BakedUnitArt.Strip(bakedId, BannerUpscale));
+        ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier, PortraitUpscale);
+        Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId, BannerUpscale));
+        _attachStrip(portrait, strip);
         return portrait;
+    }
+
+    private static BackdropTextures RenderBackdropTextures(string key)
+    {
+        PixelBackdrop backdrop = BackdropRenderer.Render(key);
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Sky, "backdrop", key, "sky");
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Far, "backdrop", key, "far");
+        SdfOverrideApplier.ApplyIfPresent(backdrop.Near, "backdrop", key, "near");
+        return new BackdropTextures(PixelArtTexture.From(backdrop.Sky, 1), PixelArtTexture.From(backdrop.Far, 1), PixelArtTexture.From(backdrop.Near, 1));
     }
 
     private static Texture2D RenderedPortrait(string unitDefId)
@@ -191,25 +195,28 @@ public sealed class ArtLibrary
         return texture;
     }
 
-    private Texture2D GetOrGenerateTexture(string key, Func<Texture2D> factory)
+    private Texture2D GetOrGenerateTexture(string key, Func<Texture2D> factory) =>
+        GetOrAdd(_cacheLock, _textures, key, factory);
+
+    private static T GetOrAdd<T>(object cacheLock, Dictionary<string, T> cache, string key, Func<T> factory)
     {
-        lock (_cacheLock)
+        lock (cacheLock)
         {
-            if (_textures.TryGetValue(key, out Texture2D? cached))
+            if (cache.TryGetValue(key, out T? cached))
             {
                 return cached;
             }
         }
 
-        Texture2D created = factory();
-        lock (_cacheLock)
+        T created = factory();
+        lock (cacheLock)
         {
-            if (_textures.TryGetValue(key, out Texture2D? existing))
+            if (cache.TryGetValue(key, out T? existing))
             {
                 return existing;
             }
 
-            _textures[key] = created;
+            cache[key] = created;
             return created;
         }
     }

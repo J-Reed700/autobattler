@@ -1,3 +1,4 @@
+using System.Globalization;
 using AstralBreach.Application.Rules;
 using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Combat;
@@ -25,7 +26,7 @@ public sealed class GlossaryFiguresTests
     [Fact]
     public void PlasmaBurnStatesItsDamageIntervalAndDecay() =>
         Assert.Contains(
-            $"Deals {PlasmaBurnHandler.DamagePerStack} Flux damage per stack every {(double)PlasmaBurnHandler.TickInterval / BattleTempo.TicksPerSecond:0.0}s, then decays by {PlasmaBurnHandler.StacksShedPerTick} stack",
+            string.Create(CultureInfo.InvariantCulture, $"Deals {PlasmaBurnHandler.DamagePerStack} Flux damage per stack every {(double)PlasmaBurnHandler.TickInterval / BattleTempo.TicksPerSecond:0.0}s, then decays by {PlasmaBurnHandler.StacksShedPerTick} stack"),
             BodyOf("plasma_burn"),
             StringComparison.Ordinal);
 
@@ -94,7 +95,7 @@ public sealed class GlossaryFiguresTests
         AegisBonuses aegis = TraitBonusTable.For(Faction.Player).Aegis;
 
         Assert.Contains($"+{Over(aegis.Shielding.Tier1)}% Shielding", BodyOf("trait_aegis"), StringComparison.Ordinal);
-        Assert.Contains($"+{aegis.PulseTeamShield.Tier2} Team Shield", BodyOf("trait_aegis"), StringComparison.Ordinal);
+        Assert.Contains($"+{aegis.PulseTeamShield.Tier2} Team Shield at the start of every Clash Pulse", BodyOf("trait_aegis"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -104,6 +105,14 @@ public sealed class GlossaryFiguresTests
 
         Assert.Contains($"+{(int)Math.Round(reaper.CritChance.Tier1 * 100.0)}% Crit Chance", BodyOf("trait_reaper"), StringComparison.Ordinal);
         Assert.Contains($"+{Over(1.0 + reaper.CritMultiplier.Tier2)}% Crit Damage", BodyOf("trait_reaper"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void TheForgeTraitStatesTier2ArmamentShield()
+    {
+        ForgeBonuses forge = TraitBonusTable.For(Faction.Player).Forge;
+
+        Assert.Contains($"+{forge.ArmamentShield.Tier2} Forge Shield", BodyOf("trait_forge"), StringComparison.Ordinal);
     }
 
     [Fact]
@@ -156,7 +165,10 @@ public sealed class GlossaryFiguresTests
         Assert.Contains($"by {Math.Round(StatusContainer.StasisSlowPerStack * 100)}% per stack", body, StringComparison.Ordinal);
         Assert.Contains($"up to {Math.Round(StatusContainer.StasisDeepestSlow * 100)}%", body, StringComparison.Ordinal);
         Assert.Contains($"At {StatusContainer.StasisFreezeThreshold} stacks", body, StringComparison.Ordinal);
-        Assert.Contains($"for {(double)StatusContainer.StasisFreezeDurationTicks / BattleTempo.TicksPerSecond:0.0}s", body, StringComparison.Ordinal);
+        Assert.Contains(
+            string.Create(CultureInfo.InvariantCulture, $"for {(double)StatusContainer.StasisFreezeDurationTicks / BattleTempo.TicksPerSecond:0.0}s"),
+            body,
+            StringComparison.Ordinal);
     }
 
     [Fact]

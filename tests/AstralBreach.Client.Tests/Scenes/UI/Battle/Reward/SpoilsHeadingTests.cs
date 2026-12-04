@@ -37,6 +37,12 @@ public sealed class SpoilsHeadingTests
         Assert.Null(SpoilsHeading.For(Spoils(MajorSpoilsOffer.AtMostOne, settled: false)));
     }
 
+    [Fact]
+    public void AnUnknownOfferThrows()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => SpoilsHeading.For(Spoils((MajorSpoilsOffer)999, settled: false)));
+    }
+
     private static MajorSpoilsSnapshot Spoils(MajorSpoilsOffer offer, bool settled) => new(
         new ClaimableRewardSnapshot<RelicDefId>(new RelicDefId("void_reaper"), Claimed: false, Forfeited: false),
         new ClaimableRewardSnapshot<ItemDefId>(new ItemDefId("item_executioners_edge"), Claimed: false, Forfeited: false),

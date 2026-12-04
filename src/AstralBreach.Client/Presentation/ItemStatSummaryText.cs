@@ -15,18 +15,15 @@ public static class ItemStatSummaryText
         ArgumentNullException.ThrowIfNull(item);
         var parts = new List<string>();
         StatModifier bonuses = item.StatBonuses;
-        if (bonuses.MaxHp != 0) parts.Add($"+{bonuses.MaxHp} HP");
-        if (bonuses.Attack != 0) parts.Add($"+{bonuses.Attack} ATK");
-        if (bonuses.Flux != 0) parts.Add($"+{bonuses.Flux} FLX");
-        if (bonuses.Armor != 0) parts.Add($"+{bonuses.Armor} ARM");
-        if (item.Opening.StartingShield != 0) parts.Add($"+{item.Opening.StartingShield} SHD");
-        if (bonuses.Haste > 0.0) parts.Add($"+{bonuses.Haste:0.##} HST");
-        if (bonuses.CritChance > 0.0) parts.Add($"+{bonuses.CritChance * 100:0}% CRIT");
-        if (bonuses.Leech > 0.0) parts.Add($"+{bonuses.Leech * 100:0}% LCH");
-        if (bonuses.ManaRegen > 0.0) parts.Add($"+{bonuses.ManaRegen:0.##} MP/s");
-        if (item.Opening.StartingManaPercent > 0.0) parts.Add($"+{item.Opening.StartingManaPercent * 100:0}% START MP");
-        if (item.Passives.ThornsDamage != 0) parts.Add($"+{item.Passives.ThornsDamage} THRN");
-        if (item.Passives.ExecuteThresholdPercent > 0.0) parts.Add($"{item.Passives.ExecuteThresholdPercent * 100:0}% EXEC");
+        StatModifierText.AppendCore(parts, bonuses);
+        StatModifierText.AddInt(parts, item.Opening.StartingShield, "SHD");
+        if (bonuses.Haste > 0.0) StatModifierText.AddDecimal(parts, bonuses.Haste, "HST");
+        if (bonuses.CritChance > 0.0) StatModifierText.AddPercent(parts, bonuses.CritChance, "CRIT");
+        if (bonuses.Leech > 0.0) StatModifierText.AddPercent(parts, bonuses.Leech, "LCH");
+        if (bonuses.ManaRegen > 0.0) StatModifierText.AddDecimal(parts, bonuses.ManaRegen, "MP/s");
+        if (item.Opening.StartingManaPercent > 0.0) StatModifierText.AddPercent(parts, item.Opening.StartingManaPercent, "START MP");
+        StatModifierText.AddInt(parts, item.Passives.ThornsDamage, "THRN");
+        if (item.Passives.ExecuteThresholdPercent > 0.0) StatModifierText.AddPercent(parts, item.Passives.ExecuteThresholdPercent, "EXEC", signed: false);
         return string.Join(" · ", parts);
     }
 }

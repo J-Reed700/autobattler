@@ -57,7 +57,7 @@ public sealed class CardClickTests
         battle = battle with { Resources = battle.Resources with { Stars = 1 } };
 
         Assert.Equal(
-            new CardClick(CardClickKind.Refused, card, "Need ★2 Stars for Test Card (have ★1)."),
+            new CardClick(CardClickKind.Refused, card, "Not enough Stars (need 2, have 1)."),
             CardClick.For(battle, card, _selection));
     }
 
@@ -66,7 +66,7 @@ public sealed class CardClickTests
     {
         CardSnapshot card = Costing(new EnergyCostSnapshot(3, false, 0), starCost: 2, hasEnergy: false, hasStars: false);
 
-        Assert.Equal("Need 3 Energy for Test Card.", CardClick.For(Holding(card), card, _selection)?.Toast);
+        Assert.Equal("Not enough Energy (need 3, have 0.0).", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
 
     [Fact]
@@ -74,7 +74,18 @@ public sealed class CardClickTests
     {
         CardSnapshot card = Costing(new EnergyCostSnapshot(0, true, 0), starCost: 0, hasEnergy: false, hasStars: true);
 
-        Assert.Equal("Need at least 1 Energy to cast Test Card.", CardClick.For(Holding(card), card, _selection)?.Toast);
+        Assert.Equal("X-Cost card requires at least 1 Energy.", CardClick.For(Holding(card), card, _selection)?.Toast);
+    }
+
+    [Fact]
+    public void ACardWhoseHealthCostExceedsCommanderHpRefusesWithLowHp()
+    {
+        CardSnapshot card = Targeted() with
+        {
+            Cost = new CardCostSnapshot(new EnergyCostSnapshot(0, false, 0), 0, HasEnoughEnergy: true, HasEnoughStars: true, CanPayHealthCost: false)
+        };
+
+        Assert.Equal("Commander HP too low to pay self-damage cost.", CardClick.For(Holding(card), card, _selection)?.Toast);
     }
 
     [Fact]

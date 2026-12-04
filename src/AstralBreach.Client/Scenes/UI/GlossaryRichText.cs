@@ -72,10 +72,11 @@ public sealed partial class GlossaryRichText : RichTextLabel
         string bbcode = GlossaryBbCode.ToClickable(plainText, excludeKeywordId);
         Text = align switch
         {
+            HorizontalAlignment.Left => bbcode,
             HorizontalAlignment.Center => $"[center]{bbcode}[/center]",
             HorizontalAlignment.Right => $"[right]{bbcode}[/right]",
             HorizontalAlignment.Fill => $"[fill]{bbcode}[/fill]",
-            _ => bbcode
+            _ => throw new ArgumentOutOfRangeException(nameof(align), align, "Unsupported horizontal alignment.")
         };
     }
 

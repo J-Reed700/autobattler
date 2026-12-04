@@ -40,36 +40,40 @@ public static class UnitArtCatalog
 
     public static SurfacePattern? ToSurfacePattern(ArmorPatternKind kind) => kind switch
     {
+        ArmorPatternKind.None => null,
         ArmorPatternKind.PanelLines => SurfacePattern.PanelLines(1.1f),
         ArmorPatternKind.Rivets => SurfacePattern.Rivets(1.1f),
         ArmorPatternKind.Scales => SurfacePattern.Scales(1.0f),
         ArmorPatternKind.Stripes => SurfacePattern.Stripes(1.0f, MaterialSlot.Trim),
         ArmorPatternKind.TrimBand => SurfacePattern.TrimBand(-0.08f, -0.02f, MaterialSlot.Trim),
         ArmorPatternKind.RuneGlow => SurfacePattern.RuneGlow(1.1f, MaterialSlot.Energy),
-        _ => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported armor pattern kind."),
     };
 
     public static LightRig ToLightRig(LightMood mood, Rgb energy) => mood switch
     {
+        LightMood.Standard => LightRig.Portrait(energy),
         LightMood.DramaticRim => LightRig.DramaticRim(energy),
         LightMood.ForgeUnderlight => LightRig.ForgeUnderlight(energy),
         LightMood.ZenithHero => LightRig.ZenithHero(energy),
-        _ => LightRig.Portrait(energy),
+        _ => throw new ArgumentOutOfRangeException(nameof(mood), mood, "Unsupported light mood."),
     };
 
     public static PixelStamp? ToFaceStamp(FaceExpression expression, Vector3 anchor) => expression switch
     {
+        FaceExpression.Neutral or FaceExpression.None => null,
         FaceExpression.Stern => StampLibrary.SternEyes(anchor),
         FaceExpression.Fierce => StampLibrary.FierceEyes(anchor),
         FaceExpression.ArcaneGlow => StampLibrary.ArcaneEyes(anchor),
         FaceExpression.Scarred => StampLibrary.ScarredEyes(anchor),
         FaceExpression.VisorSlit => StampLibrary.VisorSlit(anchor),
         FaceExpression.SkullGlow => StampLibrary.SkullSockets(anchor),
-        _ => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(expression), expression, "Unsupported face expression."),
     };
 
     public static PixelStamp? ToEmblemStamp(EmblemMark mark, Vector3 anchor) => mark switch
     {
+        EmblemMark.None => null,
         EmblemMark.Chevron => StampLibrary.ChevronEmblem(anchor),
         EmblemMark.Diamond => StampLibrary.DiamondEmblem(anchor),
         EmblemMark.Cross => StampLibrary.CrossEmblem(anchor),
@@ -77,7 +81,7 @@ public static class UnitArtCatalog
         EmblemMark.Skull => StampLibrary.SkullEmblem(anchor),
         EmblemMark.Gear => StampLibrary.GearEmblem(anchor),
         EmblemMark.VoidEye => StampLibrary.VoidEyeEmblem(anchor),
-        _ => null,
+        _ => throw new ArgumentOutOfRangeException(nameof(mark), mark, "Unsupported emblem mark."),
     };
 
     private static CameraAngle PickCamera(UnitArtProfile profile, uint seed)

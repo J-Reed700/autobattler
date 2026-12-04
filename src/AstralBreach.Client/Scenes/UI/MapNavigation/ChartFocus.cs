@@ -12,6 +12,9 @@ internal sealed class ChartFocus
     private bool _filterHazard;
     private IReadOnlySet<MapNodeId> _preview = new HashSet<MapNodeId>();
 
+    /// <summary>Whether the legend is currently filtering the chart by type or hazard.</summary>
+    public bool HasFilter => _filterType.HasValue || _filterHazard;
+
     /// <summary>Filters the chart by the legend's pick: a node type, modified sectors, both, or (null and false) neither.</summary>
     public void Filter(MapNodeType? type, bool hazard)
     {

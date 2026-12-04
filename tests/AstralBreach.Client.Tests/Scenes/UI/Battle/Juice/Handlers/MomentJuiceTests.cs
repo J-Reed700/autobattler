@@ -42,7 +42,7 @@ public sealed class MomentJuiceTests
         JuicePlan plan = _juices.Plan(_battle, new PolarityShiftedEvent(9, BattlePolarity.Solar, 1), new PolarityShiftedEvent(12, BattlePolarity.Umbral, 2));
 
         Assert.Equal("☾ UMBRAL PHASE", plan.Callout?.Headline);
-        Assert.Empty(plan.Sounds);
+        Assert.Equal<SfxCueId>([SfxCueId.PolarityShift], plan.Sounds);
     }
 
     [Theory]

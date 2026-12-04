@@ -95,8 +95,8 @@ internal sealed partial class StarChartFolioSurface : Control
     {
         Rect2 outer = folio.Grow(-10f);
         Rect2 inner = folio.Grow(-15f);
-        Color outerCol = WithAlpha(ink, 0.56f);
-        Color innerCol = WithAlpha(ink, 0.30f);
+        Color outerCol = StarChartTheme.WithAlpha(ink, 0.56f);
+        Color innerCol = StarChartTheme.WithAlpha(ink, 0.30f);
 
         _canvas.DrawRect(outer, outerCol, false, 1.5f, true);
         _canvas.DrawRect(inner, innerCol, false, 1.0f, true);
@@ -109,10 +109,9 @@ internal sealed partial class StarChartFolioSurface : Control
 
     private void DrawCornerRosette(Vector2 corner, Color ink)
     {
-        Color ringCol = WithAlpha(ink, 0.48f);
-        Color fillCol = new Color(0.76f, 0.55f, 0.18f, 0.55f);
+        Color ringCol = StarChartTheme.WithAlpha(ink, 0.48f);
         _canvas.DrawArc(new CanvasArc(corner, 9f, 0f, Mathf.Tau, 24), ringCol, 1.1f, true);
-        _canvas.DrawCircle(corner, 2.8f, fillCol, true, -1f, true);
+        _canvas.DrawCircle(corner, 2.8f, StarChartTheme.FolioRosetteFill, true, -1f, true);
     }
 
     private void DrawCompassRoseAndRhumbs(Rect2 folio, Color ink)
@@ -120,7 +119,7 @@ internal sealed partial class StarChartFolioSurface : Control
         Vector2 center = new(folio.Position.X + folio.Size.X * 0.105f, folio.Position.Y + folio.Size.Y * 0.74f);
         float radius = 38f;
 
-        Color rhumbCol = WithAlpha(ink, 0.065f);
+        Color rhumbCol = StarChartTheme.WithAlpha(ink, 0.065f);
         for (int i = 0; i < 16; i++)
         {
             float a = i * Mathf.Tau / 16f;
@@ -128,15 +127,15 @@ internal sealed partial class StarChartFolioSurface : Control
             _canvas.DrawLine(center + dir * (radius + 6f), center + dir * 920f, rhumbCol, 0.9f, true);
         }
 
-        _canvas.DrawArc(new CanvasArc(center, radius, 0f, Mathf.Tau, 48), WithAlpha(ink, 0.22f), 1.2f, true);
-        _canvas.DrawArc(new CanvasArc(center, radius - 5f, 0f, Mathf.Tau, 48), WithAlpha(ink, 0.14f), 0.9f, true);
+        _canvas.DrawArc(new CanvasArc(center, radius, 0f, Mathf.Tau, 48), StarChartTheme.WithAlpha(ink, 0.22f), 1.2f, true);
+        _canvas.DrawArc(new CanvasArc(center, radius - 5f, 0f, Mathf.Tau, 48), StarChartTheme.WithAlpha(ink, 0.14f), 0.9f, true);
         DrawCompassPoints(center, radius, ink);
     }
 
     private void DrawCompassPoints(Vector2 center, float radius, Color ink)
     {
-        Color dark = WithAlpha(ink, 0.24f);
-        Color light = WithAlpha(ink, 0.09f);
+        Color dark = StarChartTheme.WithAlpha(ink, 0.24f);
+        Color light = StarChartTheme.WithAlpha(ink, 0.09f);
         for (int i = 0; i < 16; i++)
         {
             float a = -Mathf.Pi * 0.5f + i * Mathf.Tau / 16f;
@@ -150,20 +149,20 @@ internal sealed partial class StarChartFolioSurface : Control
         }
 
         Font font = ClientFonts.DisplayBoldFont;
-        _canvas.DrawString(font, center + new Vector2(-5f, -radius - 6f), "N", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.34f));
-        _canvas.DrawString(font, center + new Vector2(-5f, radius + 14f), "S", HorizontalAlignment.Center, 10f, 9, WithAlpha(ink, 0.26f));
-        _canvas.DrawString(font, center + new Vector2(radius + 6f, 4f), "E", HorizontalAlignment.Left, 12f, 9, WithAlpha(ink, 0.26f));
-        _canvas.DrawString(font, center + new Vector2(-radius - 16f, 4f), "W", HorizontalAlignment.Right, 12f, 9, WithAlpha(ink, 0.26f));
+        _canvas.DrawString(font, center + new Vector2(-5f, -radius - 6f), "N", HorizontalAlignment.Center, 10f, 9, StarChartTheme.WithAlpha(ink, 0.34f));
+        _canvas.DrawString(font, center + new Vector2(-5f, radius + 14f), "S", HorizontalAlignment.Center, 10f, 9, StarChartTheme.WithAlpha(ink, 0.26f));
+        _canvas.DrawString(font, center + new Vector2(radius + 6f, 4f), "E", HorizontalAlignment.Left, 12f, 9, StarChartTheme.WithAlpha(ink, 0.26f));
+        _canvas.DrawString(font, center + new Vector2(-radius - 16f, 4f), "W", HorizontalAlignment.Right, 12f, 9, StarChartTheme.WithAlpha(ink, 0.26f));
     }
 
     private void DrawContoursAndStarCrosses(Rect2 folio, Color ink)
     {
-        Color contourCol = WithAlpha(ink, 0.085f);
+        Color contourCol = StarChartTheme.WithAlpha(ink, 0.085f);
         DrawContourCluster(folio.Position + new Vector2(folio.Size.X * 0.17f, folio.Size.Y * 0.22f), 52f, 0.3f, contourCol);
         DrawContourCluster(folio.Position + new Vector2(folio.Size.X * 0.54f, folio.Size.Y * 0.80f), 64f, 1.1f, contourCol);
         DrawContourCluster(folio.Position + new Vector2(folio.Size.X * 0.82f, folio.Size.Y * 0.23f), 58f, 2.0f, contourCol);
 
-        Color starCol = WithAlpha(ink, 0.20f);
+        Color starCol = StarChartTheme.WithAlpha(ink, 0.20f);
         for (int i = 0; i < 14; i++)
         {
             float px = HashUnit(_seedHash, i * 11 + 3);
@@ -198,7 +197,7 @@ internal sealed partial class StarChartFolioSurface : Control
         Font displayFont = ClientFonts.DisplayBoldFont;
         Font monoFont = ClientFonts.MonoBoldFont;
         float railY = folio.Position.Y + 46f;
-        _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), WithAlpha(ink, 0.26f), 1.0f, true);
+        _canvas.DrawLine(new Vector2(folio.Position.X + 34f, railY), new Vector2(folio.End.X - 34f, railY), StarChartTheme.WithAlpha(ink, 0.26f), 1.0f, true);
 
         DrawSectorTitles(folio, displayFont, ink);
         DrawMilestoneGuideline(ActMapSnapshot.VaultFloor, folio, ink);
@@ -213,7 +212,7 @@ internal sealed partial class StarChartFolioSurface : Control
     private void DrawSectorTitles(Rect2 folio, Font font, Color ink)
     {
         float textY = folio.Position.Y + 31f;
-        Color titleCol = WithAlpha(ink, 0.68f);
+        Color titleCol = StarChartTheme.WithAlpha(ink, 0.68f);
         for (int s = 0; s < StarChartLayoutSolver.SectorSpanCount; s++)
         {
             (string title, int startFloor, int endFloor) = StarChartTheme.GetSectorSpan(_actNumber, s);
@@ -237,7 +236,7 @@ internal sealed partial class StarChartFolioSurface : Control
         }
 
         float x = StarChartLayoutSolver.GetFloorX(floor, TotalFloors, Size);
-        Color guide = WithAlpha(ink, 0.13f);
+        Color guide = StarChartTheme.WithAlpha(ink, 0.13f);
         _canvas.DrawLine(new Vector2(x, folio.Position.Y + 52f), new Vector2(x, folio.End.Y - 26f), guide, 1.0f, true);
     }
 
@@ -249,10 +248,10 @@ internal sealed partial class StarChartFolioSurface : Control
         bool isBoss = floor == ActMapSnapshot.BossFloor;
 
         Color col = isReachable || isCurrent
-            ? new Color(0.62f, 0.15f, 0.12f, 0.94f)
+            ? StarChartTheme.FolioFloorActiveInk
             : isBoss
-                ? new Color(0.56f, 0.14f, 0.16f, 0.85f)
-                : WithAlpha(ink, 0.58f);
+                ? StarChartTheme.FolioFloorBossInk
+                : StarChartTheme.WithAlpha(ink, 0.58f);
 
         _canvas.DrawLine(new Vector2(x, railY - 3f), new Vector2(x, railY + 3f), col, 1.2f, true);
         if (isReachable || isCurrent)
@@ -265,8 +264,6 @@ internal sealed partial class StarChartFolioSurface : Control
         float w = isBoss ? 64f : 28f;
         _canvas.DrawString(font, new Vector2(x - w * 0.5f, railY - 5f), label, HorizontalAlignment.Center, w, 10, col);
     }
-
-    private static Color WithAlpha(Color c, float alpha) => new(c.R, c.G, c.B, alpha);
 
     private static float HashUnit(int seed, int salt)
     {

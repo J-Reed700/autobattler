@@ -95,6 +95,7 @@ internal static class JuicePlanner
 
         AddIf(sounds, batch.Has(BatchMoment.Damage) && !batch.Has(BatchMoment.Crit) && !batch.Has(BatchMoment.ShieldBreak), SfxCueId.Damage);
         AddIf(sounds, batch.Has(BatchMoment.StatusProc), SfxCueId.StatusProc);
+        AddIf(sounds, batch.ShiftedPolarity is not null, SfxCueId.PolarityShift);
         AddIf(sounds, batch.Has(BatchMoment.Cast), SfxCueId.AbilityCast);
         AddIf(sounds, batch.Has(BatchMoment.ShieldGain) && !batch.Has(BatchMoment.ShieldBreak), SfxCueId.Shield);
         return sounds;

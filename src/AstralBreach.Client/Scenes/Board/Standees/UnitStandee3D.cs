@@ -55,6 +55,11 @@ public sealed partial class UnitStandee3D : Node3D
 
     public override void _Process(double delta)
     {
+        if (!IsVisibleInTree())
+        {
+            return;
+        }
+
         float dt = (float)delta;
         StandeeSize size = Size;
         StandeePose pose = _motion.Advance(dt, size.CardRestHeight);

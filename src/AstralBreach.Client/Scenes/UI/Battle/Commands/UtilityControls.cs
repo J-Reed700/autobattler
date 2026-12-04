@@ -49,9 +49,9 @@ internal sealed class UtilityControls
 
     private void SwitchMode()
     {
-        _state.Sfx?.PlayUiClick();
         if (_state.Binding.Presenter.SwitchMode())
         {
+            _state.Sfx?.PlayUiClick();
             _rebind(_state.Binding, _state.Cosmetics);
         }
     }

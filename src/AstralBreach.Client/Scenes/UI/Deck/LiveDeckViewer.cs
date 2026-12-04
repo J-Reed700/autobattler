@@ -58,6 +58,8 @@ internal sealed class LiveDeckViewer
             case ManifestTab.Wardrobe:
                 WardrobePage.Build(_pageHost, WardrobePageMapper.Map(_state.Source), _signals.DressCommander);
                 break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(_state.Tab), _state.Tab, "Unsupported manifest tab.");
         }
     }
 

@@ -68,6 +68,7 @@ internal static class SectorPreviewMapper
     };
 
     // The sector's scaling of the enemies' HP and attack, as signed percentages.
+    // Uses Math.Round rather than FigureText.PercentOver because SectorScalingPolicy produces fractional multipliers (e.g. 0.015 per floor).
     private static string ThreatSummary(SectorThreatSnapshot threat)
     {
         int hpPct = (int)Math.Round((threat.EnemyHpMultiplier - 1.0) * 100.0);

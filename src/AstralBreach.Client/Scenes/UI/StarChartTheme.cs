@@ -12,6 +12,39 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal static class StarChartTheme
 {
+    public static readonly Color FolioRosetteFill = new(0.76f, 0.55f, 0.18f, 0.55f);
+    public static readonly Color FolioFloorActiveInk = new(0.62f, 0.15f, 0.12f, 0.94f);
+    public static readonly Color FolioFloorBossInk = new(0.56f, 0.14f, 0.16f, 0.85f);
+    public static readonly Color LegendPanelBg = new(0.065f, 0.055f, 0.050f, 0.94f);
+    public static readonly Color LegendSwatchInactiveBorder = new(0.20f, 0.20f, 0.22f, 0.9f);
+    public static readonly Color LegendPillPinnedBg = new(0.24f, 0.18f, 0.10f, 0.96f);
+    public static readonly Color LegendPillHoveredBg = new(0.16f, 0.14f, 0.12f, 0.92f);
+    public static readonly Color MedallionDimModulate = new(1f, 1f, 1f, 0.62f);
+    public static readonly Color MedallionVisitedRim = new(0.62f, 0.24f, 0.22f, 0.90f);
+    public static readonly Color MedallionLiveRimBlend = new(0.24f, 0.18f, 0.12f);
+    public static readonly Color MedallionDeadRim = new(0.36f, 0.30f, 0.24f, 0.55f);
+    public static readonly Color MedallionWaxCheckInk = new(0.96f, 0.91f, 0.83f, 1.0f);
+    public static readonly Color MedallionWaxSealBg = new(0.54f, 0.14f, 0.14f, 0.98f);
+    public static readonly Color EmbarkBrassRing = new(0.76f, 0.54f, 0.14f, 0.85f);
+    public static readonly Color BossSanctumCrimson = new(0.66f, 0.14f, 0.16f, 1.0f);
+    public static readonly Color BossSanctumBrassRing = new(0.76f, 0.54f, 0.16f, 0.52f);
+    public static readonly Color TrailTraversedGlow = new(0.54f, 0.12f, 0.12f, 1.0f);
+    public static readonly Color TrailTraversedStroke = new(0.56f, 0.11f, 0.11f, 1.0f);
+    public static readonly Color TrailTraversedWaxDot = new(0.84f, 0.62f, 0.20f, 1.0f);
+    public static readonly Color TrailPreviewGlow = new(0.88f, 0.60f, 0.14f, 0.38f);
+    public static readonly Color TrailPreviewStroke = new(0.76f, 0.20f, 0.12f, 0.96f);
+    public static readonly Color TrailPreviewMote = new(1.0f, 0.88f, 0.56f, 1.0f);
+    public static readonly Color TrailReachableGlow = new(0.86f, 0.60f, 0.14f, 1.0f);
+    public static readonly Color TrailReachableStroke = new(0.74f, 0.46f, 0.08f, 1.0f);
+    public static readonly Color TrailReachableMote = new(1.0f, 0.85f, 0.42f, 1.0f);
+    public static readonly Color HaloApexCrimson = new(0.76f, 0.16f, 0.16f, 1.0f);
+    public static readonly Color HaloReachableRing = new(0.78f, 0.22f, 0.12f, 0.85f);
+    public static readonly Color HaloReachablePulse = new(0.86f, 0.62f, 0.16f, 1.0f);
+    public static readonly Color HaloCurrentFocus = new(0.68f, 0.14f, 0.14f, 0.90f);
+    public static readonly Color HaloHoveredFocus = new(0.24f, 0.18f, 0.12f, 0.85f);
+    public static readonly Color HaloFilterInner = new(0.92f, 0.68f, 0.18f, 1.0f);
+    public static readonly Color HaloFilterOuter = new(0.74f, 0.22f, 0.14f, 1.0f);
+
     // The theme of each act, from the first to the last: an act number past them is a mistake, not the first act.
     private static readonly ImmutableArray<StarChartAct> Acts =
     [
@@ -118,11 +151,30 @@ internal static class StarChartTheme
 
     public static float GetNodeRadius(MapNodeType type) => GetNodeDiameter(type) / 2f;
 
+    public static Color WithAlpha(Color color, float alpha) => new(color.R, color.G, color.B, alpha);
+
+    public static Color GetSketchInkColor(SketchInk ink) => ink switch
+    {
+        SketchInk.CrimsonWax => new(0.72f, 0.16f, 0.16f, 0.88f),
+        SketchInk.BurnishedGold => new(0.78f, 0.54f, 0.12f, 0.90f),
+        SketchInk.DeepIndigo => new(0.14f, 0.28f, 0.48f, 0.88f),
+        _ => throw new ArgumentOutOfRangeException(nameof(ink), ink, "Not a sketch ink."),
+    };
+
+    public static Color GetSketchSwatchColor(SketchInk ink) => ink switch
+    {
+        SketchInk.CrimsonWax => new(0.76f, 0.20f, 0.20f, 1.0f),
+        SketchInk.BurnishedGold => new(0.84f, 0.62f, 0.20f, 1.0f),
+        SketchInk.DeepIndigo => new(0.26f, 0.48f, 0.78f, 1.0f),
+        _ => throw new ArgumentOutOfRangeException(nameof(ink), ink, "Not a sketch ink."),
+    };
+
     public static Color GetModifierColor(SectorModifier modifier) => modifier switch
     {
         SectorModifier.Overclocked => AstralPalette.EnemyAccent,
         SectorModifier.BountySignal or SectorModifier.FluxSurge => AstralPalette.AccentBrass,
-        _ => AstralPalette.PlayerAccent
+        SectorModifier.IonStorm or SectorModifier.ReinforcedPerimeter or SectorModifier.GravityWell => AstralPalette.PlayerAccent,
+        _ => throw new ArgumentOutOfRangeException(nameof(modifier), modifier, "Not a visible sector modifier."),
     };
 
     public static (string Title, int StartFloor, int EndFloor) GetSectorSpan(int actNumber, int spanIndex)
@@ -141,7 +193,8 @@ internal static class StarChartTheme
             2 => (title, ActMapSnapshot.VaultFloor, ActMapSnapshot.VaultFloor),
             3 => (title, ActMapSnapshot.VaultFloor + 1, ActMapSnapshot.ForgeFloor - 1),
             4 => (title, ActMapSnapshot.ForgeFloor, ActMapSnapshot.ForgeFloor),
-            _ => (title, ActMapSnapshot.BossFloor, ActMapSnapshot.BossFloor)
+            5 => (title, ActMapSnapshot.BossFloor, ActMapSnapshot.BossFloor),
+            _ => throw new ArgumentOutOfRangeException(nameof(spanIndex), spanIndex, "Not a sector span."),
         };
     }
 

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Battle.Reward;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
@@ -21,7 +22,7 @@ public sealed class SpoilCardModelTests
 
         SpoilCardModel card = SpoilCardModel.ForRelic(Open(VoidReaper), relic, MajorSpoilsOffer.Both);
 
-        Assert.Equal(new SpoilCardModel("ELITE RELIC", "RARE", "Void Reaper", relic.Description, "CLAIM RELIC", SpoilState.Open), card);
+        Assert.Equal(new SpoilCardModel(SpoilKind.Relic, "ELITE RELIC", "RARE", "Void Reaper", relic.Description, "CLAIM RELIC", SpoilState.Open), card);
         Assert.False(card.IsLocked);
     }
 
@@ -32,7 +33,7 @@ public sealed class SpoilCardModelTests
 
         SpoilCardModel card = SpoilCardModel.ForItem(Open(ExecutionersEdge), item, MajorSpoilsOffer.AtMostOne);
 
-        Assert.Equal(new SpoilCardModel("CYBERNETIC GEAR", "RARE", "Executioner's Edge", item.Description, "CLAIM GEAR", SpoilState.Open), card);
+        Assert.Equal(new SpoilCardModel(SpoilKind.Gear, "CYBERNETIC GEAR", "RARE", "Executioner's Edge", item.Description, "CLAIM GEAR", SpoilState.Open), card);
     }
 
     [Fact]

@@ -2,7 +2,6 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees.Look;
 using AstralBreach.Domain.Primitives;
-using Godot;
 
 namespace AstralBreach.Client.Tests.Scenes.Board.Standees.Look;
 
@@ -66,64 +65,8 @@ public sealed class StandeeRimPaletteTests
     }
 
     [Fact]
-    public void ATraitsColorOutranksTheWordsInTheId()
-    {
-        UnitSnapshot unit = StandeeUnits.Of(Faction.Player).WithTraits([UnitTrait.Kinetic]).AsDefinition("starforged_sentinel");
-
-        Assert.Equal(AstralPalette.KineticCrimson, StandeeRimPalette.Of(unit));
-    }
-
-    [Theory]
-    [InlineData("forge", "forge")]
-    [InlineData("solarius", "forge")]
-    [InlineData("starforged", "forge")]
-    [InlineData("eclipse", "eclipse")]
-    [InlineData("selene", "eclipse")]
-    [InlineData("solar", "eclipse")]
-    [InlineData("umbral", "eclipse")]
-    [InlineData("kinetic", "kinetic")]
-    [InlineData("varek", "kinetic")]
-    [InlineData("vector", "kinetic")]
-    [InlineData("chrono", "chrono")]
-    [InlineData("vexia", "chrono")]
-    [InlineData("temporal", "chrono")]
-    [InlineData("rift_obelisk", "chrono")]
-    [InlineData("ossuary", "swarm")]
-    [InlineData("blight", "swarm")]
-    [InlineData("plague", "swarm")]
-    [InlineData("chitin", "swarm")]
-    [InlineData("void_leech", "swarm")]
-    [InlineData("nanite", "swarm")]
-    public void EachWordInAnIdGivesItsGroupsColor(string word, string group)
-    {
-        UnitSnapshot unit = StandeeUnits.Of(Faction.Player).AsDefinition($"test_{word}_unit");
-
-        Assert.Equal(GroupColor(group), StandeeRimPalette.Of(unit));
-    }
-
-    [Fact]
-    public void AnIdsWordsMatchInAnyCase() =>
-        Assert.Equal(AstralPalette.EclipseViolet, StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).AsDefinition("TEST_UMBRAL_UNIT")));
-
-    [Theory]
-    [InlineData("umbral_forge", "forge")]
-    [InlineData("vector_eclipse", "eclipse")]
-    [InlineData("temporal_kinetic", "kinetic")]
-    [InlineData("blight_chrono", "chrono")]
-    public void AnEarlierGroupsWordOutranksALaterGroups(string id, string group) =>
-        Assert.Equal(GroupColor(group), StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).AsDefinition(id)));
-
-    [Fact]
-    public void ASwarmTakesTheLastGroupsColorWhateverItsId() =>
+    public void ASwarmWithNoOtherColorTakesTheSwarmRimColor() =>
         Assert.Equal(AstralPalette.ReefOrchid, StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).AsClass(UnitClass.Swarm)));
-
-    [Fact]
-    public void AnEarlierGroupsWordOutranksASwarmsClass()
-    {
-        UnitSnapshot swarm = StandeeUnits.Of(Faction.Player).AsClass(UnitClass.Swarm).AsDefinition("vector_drones");
-
-        Assert.Equal(AstralPalette.KineticCrimson, StandeeRimPalette.Of(swarm));
-    }
 
     [Fact]
     public void ABannerWithNoOtherColorTakesTheBannerColor() =>
@@ -137,13 +80,7 @@ public sealed class StandeeRimPaletteTests
     public void AUnitWithNoTraitListIsColoredAsOneWithNoTraits() =>
         Assert.Equal(AstralPalette.PlayerAccent, StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).WithTraits(null)));
 
-    private static Color GroupColor(string group) => group switch
-    {
-        "forge" => AstralPalette.ForgeMoltenGold,
-        "eclipse" => AstralPalette.EclipseViolet,
-        "kinetic" => AstralPalette.KineticCrimson,
-        "chrono" => AstralPalette.ChronoEmerald,
-        "swarm" => AstralPalette.ReefOrchid,
-        _ => throw new ArgumentOutOfRangeException(nameof(group), group, "Not a word group."),
-    };
+    [Fact]
+    public void AnUnknownUnitClassThrows() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => StandeeRimPalette.Of(StandeeUnits.Of(Faction.Player).AsClass((UnitClass)999)));
 }

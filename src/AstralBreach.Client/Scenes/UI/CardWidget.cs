@@ -77,6 +77,12 @@ public partial class CardWidget : PanelContainer
         RefreshVisuals();
     }
 
+    public override void _ExitTree()
+    {
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseExited;
+    }
+
     /// <summary>Shows <paramref name="card"/>, payable or not as its snapshot says, and whether it is selected.</summary>
     public void SetCard(CardSnapshot card, bool isSelected)
     {

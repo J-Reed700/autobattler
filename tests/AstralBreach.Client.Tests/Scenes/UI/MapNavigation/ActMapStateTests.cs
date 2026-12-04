@@ -71,4 +71,25 @@ public sealed class ActMapStateTests
 
         Assert.Equal(outcome, state.DismissedOutcome);
     }
+
+    [Fact]
+    public void StartingANewRunInTheSameActClearsSketchesAndDismissedToast()
+    {
+        var state = new ActMapState();
+        var outcome = new RoomOutcomeSnapshot(RoomOutcomeKind.VaultRelic, Salvage: 0, ResultText: "");
+        state.Show(_samples.Reporting(outcome));
+        state.DismissToast();
+
+        var secondRun = new ActMapSource(
+            _samples.Run with { Settings = _samples.Run.Settings with { RunId = new RunId("run_second") } },
+            _samples.Catalog);
+        state.Show(secondRun);
+
+        Assert.True(state.ShowsNewAct);
+        Assert.Null(state.DismissedOutcome);
+
+        state.Show(secondRun);
+
+        Assert.False(state.ShowsNewAct);
+    }
 }

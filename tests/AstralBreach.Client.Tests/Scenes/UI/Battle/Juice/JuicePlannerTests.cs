@@ -122,6 +122,7 @@ public sealed class JuicePlannerTests
 
         Assert.Equal(headline, callout?.Headline);
         Assert.Equal(polarity == BattlePolarity.Solar ? BattleTone.SolarAmber : BattleTone.UmbralViolet, callout?.Tone);
+        Assert.Contains(SfxCueId.PolarityShift, JuicePlanner.PlanFor(_batch).Sounds);
     }
 
     [Fact]
