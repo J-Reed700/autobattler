@@ -40,7 +40,7 @@ internal sealed class EffectArena
     /// </summary>
     public ArenaRoster Build(ArenaLayout layout, CardDefId? handCard, RelicDefId? extraRelic)
     {
-        BattleAggregate battle = CreateBattle(layout, handCard, extraRelic);
+        BattleAggregate battle = CreateBattle(layout, handCard, extraRelic, out DeckAggregate deck);
         ArenaRoster arena = layout switch
         {
             ArenaLayout.Crowded => ArenaSetups.Crowded(battle),
@@ -52,7 +52,7 @@ internal sealed class EffectArena
             ArenaLayout.Vigil => ArenaEdgeSetups.Vigil(battle),
             ArenaLayout.Synergy => ArenaEdgeSetups.Synergy(battle),
             ArenaLayout.Surge => ArenaEdgeSetups.Surge(battle),
-            ArenaLayout.Brink => ArenaEdgeSetups.Brink(battle),
+            ArenaLayout.Brink => ArenaEdgeSetups.Brink(battle, deck),
             _ => throw new HarnessFaultException($"The harness has no arena layout {layout}.")
         };
 
@@ -61,16 +61,17 @@ internal sealed class EffectArena
         return arena;
     }
 
-    private BattleAggregate CreateBattle(ArenaLayout layout, CardDefId? handCard, RelicDefId? extraRelic)
+    private BattleAggregate CreateBattle(ArenaLayout layout, CardDefId? handCard, RelicDefId? extraRelic, out DeckAggregate deck)
     {
         var rng = new DeterministicRng(Seed);
-        IEnumerable<CardDefId> deck = handCard.HasValue ? [.. _starterDeck, handCard.Value] : _starterDeck;
-        List<CardInstance> cards = deck
+        IEnumerable<CardDefId> cardIds = handCard.HasValue ? [.. _starterDeck, handCard.Value] : _starterDeck;
+        List<CardInstance> cards = cardIds
             .Select((cardId, index) => new CardInstance(new CardInstanceId(index + 1), _catalog.GetCard(cardId)))
             .ToList();
+        deck = new DeckAggregate(cards, rng);
         BattleAggregate battle = EffectSeam.NewBattle(
             _catalog,
-            new DeckAggregate(cards, rng),
+            deck,
             rng,
             CommanderHp,
             Relics(layout, extraRelic),
@@ -78,7 +79,7 @@ internal sealed class EffectArena
 
         // What a Tactical Clash battle does as it opens: the opening command phase grants energy and deals the hand.
         battle.BeginCommandPhase();
-        DrawIntoHand(battle, handCard.HasValue ? HandCardId : null);
+        DrawIntoHand(deck, rng, handCard.HasValue ? HandCardId : null);
         return battle;
     }
 
@@ -104,11 +105,11 @@ internal sealed class EffectArena
     }
 
     // Draws on until the extra card is in hand; the draw pile is never empty before it is, so this takes no RNG.
-    private static void DrawIntoHand(BattleAggregate battle, CardInstanceId? card)
+    private static void DrawIntoHand(DeckAggregate deck, DeterministicRng rng, CardInstanceId? card)
     {
-        while (card.HasValue && battle.Deck.FindInHand(card.Value) is null)
+        while (card.HasValue && deck.FindInHand(card.Value) is null)
         {
-            battle.Deck.Draw(1, battle.Rng);
+            deck.Draw(1, rng);
         }
     }
 }

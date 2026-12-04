@@ -33,6 +33,7 @@ internal static class ApplicationApiRule
     ];
 
     private const BindingFlags DeclaredPublic = BindingFlags.Public | BindingFlags.Instance | BindingFlags.Static | BindingFlags.DeclaredOnly;
+    private const BindingFlags DeclaredMembers = DeclaredPublic | BindingFlags.NonPublic;
 
     public static Assembly LoadApplicationAssembly() => Assembly.Load(new AssemblyName("AstralBreach.Application"));
 
@@ -67,6 +68,15 @@ internal static class ApplicationApiRule
 
     private static IEnumerable<(string Member, Type Exposed)> ExposedTypes(Type type)
     {
+        bool unsealed = !type.IsSealed;
+        return BaseAndInterfaceTypes(type)
+            .Concat(GenericTypeConstraints(type))
+            .Concat(FieldAndMemberTypes(type, unsealed))
+            .Concat(MethodTypes(type, unsealed));
+    }
+
+    private static IEnumerable<(string Member, Type Exposed)> BaseAndInterfaceTypes(Type type)
+    {
         if (type.BaseType is { } baseType && baseType != typeof(object) && baseType != typeof(ValueType) && baseType != typeof(Enum))
         {
             yield return ("(base type)", baseType);
@@ -76,13 +86,20 @@ internal static class ApplicationApiRule
         {
             yield return ("(interface)", iface);
         }
+    }
 
-        foreach (FieldInfo field in type.GetFields(DeclaredPublic).Where(IsUserCode))
+    private static IEnumerable<(string Member, Type Exposed)> GenericTypeConstraints(Type type) =>
+        type.IsGenericTypeDefinition ? GenericConstraints("(type)", type.GetGenericArguments()) : [];
+
+    private static IEnumerable<(string Member, Type Exposed)> FieldAndMemberTypes(Type type, bool unsealed)
+    {
+        foreach (FieldInfo field in type.GetFields(DeclaredMembers).Where(f => IsUserCode(f) && IsExternallyVisible(f, unsealed)))
         {
             yield return (field.Name, field.FieldType);
         }
 
-        foreach (PropertyInfo property in type.GetProperties(DeclaredPublic).Where(p => p.GetMethod?.IsPublic == true || p.SetMethod?.IsPublic == true))
+        foreach (PropertyInfo property in type.GetProperties(DeclaredMembers).Where(p =>
+            IsExternallyVisible(p.GetMethod, unsealed) || IsExternallyVisible(p.SetMethod, unsealed)))
         {
             string name = property.GetIndexParameters().Length > 0 ? $"this[]({property.GetIndexParameters().Length})" : property.Name;
             yield return (name, property.PropertyType);
@@ -92,23 +109,22 @@ internal static class ApplicationApiRule
             }
         }
 
-        foreach (EventInfo evt in type.GetEvents(DeclaredPublic))
+        foreach (EventInfo evt in type.GetEvents(DeclaredMembers).Where(e =>
+            IsExternallyVisible(e.AddMethod, unsealed) || IsExternallyVisible(e.RemoveMethod, unsealed)))
         {
             yield return (evt.Name, evt.EventHandlerType!);
         }
-
-        foreach ((string member, Type exposed) in MethodTypes(type))
-        {
-            yield return (member, exposed);
-        }
     }
 
-    private static IEnumerable<(string Member, Type Exposed)> MethodTypes(Type type)
+    private static IEnumerable<(string Member, Type Exposed)> MethodTypes(Type type, bool unsealed)
     {
         List<MethodBase> methods =
         [
-            .. type.GetConstructors(DeclaredPublic),
-            .. type.GetMethods(DeclaredPublic).Where(m => (!m.IsSpecialName || m.Name.StartsWith("op_", StringComparison.Ordinal)) && IsUserCode(m)),
+            .. type.GetConstructors(DeclaredMembers).Where(c => IsExternallyVisible(c, unsealed)),
+            .. type.GetMethods(DeclaredMembers).Where(m =>
+                (!m.IsSpecialName || m.Name.StartsWith("op_", StringComparison.Ordinal)) &&
+                IsUserCode(m) &&
+                IsExternallyVisible(m, unsealed)),
         ];
         Dictionary<string, int> overloads = methods.GroupBy(BaseName, StringComparer.Ordinal).ToDictionary(g => g.Key, g => g.Count(), StringComparer.Ordinal);
         foreach (MethodBase method in methods)
@@ -117,6 +133,13 @@ internal static class ApplicationApiRule
             if (method is MethodInfo info)
             {
                 yield return (name, info.ReturnType);
+                if (info.IsGenericMethodDefinition)
+                {
+                    foreach ((string member, Type constraint) in GenericConstraints(name, info.GetGenericArguments()))
+                    {
+                        yield return (member, constraint);
+                    }
+                }
             }
 
             foreach (ParameterInfo parameter in method.GetParameters())
@@ -125,6 +148,17 @@ internal static class ApplicationApiRule
             }
         }
     }
+
+    private static IEnumerable<(string Member, Type Constraint)> GenericConstraints(string owner, Type[] genericArguments) =>
+        from arg in genericArguments
+        from constraint in arg.GetGenericParameterConstraints()
+        select ($"{owner}<{arg.Name}>", constraint);
+
+    private static bool IsExternallyVisible(FieldInfo field, bool unsealed) =>
+        field.IsPublic || (unsealed && (field.IsFamily || field.IsFamilyOrAssembly));
+
+    private static bool IsExternallyVisible(MethodBase? method, bool unsealed) =>
+        method is not null && (method.IsPublic || (unsealed && (method.IsFamily || method.IsFamilyOrAssembly)));
 
     private static string BaseName(MethodBase method) =>
         $"{(method.IsConstructor ? "ctor" : method.Name)}({method.GetParameters().Length})";

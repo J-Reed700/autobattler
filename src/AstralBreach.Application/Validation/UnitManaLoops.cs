@@ -16,12 +16,12 @@ internal static class UnitManaLoops
     /// <summary>Each looping action, at its path under <paramref name="location"/>, with the kind of action it is.</summary>
     public static IEnumerable<(string At, string Kind)> In(UnitDefinition unit, string location)
     {
-        if (unit.ActiveAbility is null)
+        if (unit.Kit.ActiveAbility is null || unit.BaseStats.Mana.Max <= 0)
         {
             yield break;
         }
 
-        foreach ((string at, var part) in unit.ActiveAbility.Effects.SelectMany((step, i) => step.FlattenAt($"{location}[{i}]")))
+        foreach ((string at, var part) in unit.Kit.ActiveAbility.Effects.SelectMany((step, i) => step.FlattenAt($"{location}[{i}]")))
         {
             if (part is not TargetedStep step)
             {
@@ -34,9 +34,13 @@ internal static class UnitManaLoops
                 {
                     yield return ($"{at}.Actions[{i}]", "fillMana");
                 }
-                else if (step.Actions[i] is GrantManaAction grant && grant.Mana >= unit.BaseStats.MaxMana)
+                else if (step.Actions[i] is GrantManaAction grant && grant.Mana >= unit.BaseStats.Mana.Max)
                 {
                     yield return ($"{at}.Actions[{i}]", "grantMana");
+                }
+                else if (step.Actions[i] is SiphonManaAction siphon && siphon.MinimumGrant >= unit.BaseStats.Mana.Max)
+                {
+                    yield return ($"{at}.Actions[{i}]", "siphonMana");
                 }
             }
         }

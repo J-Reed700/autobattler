@@ -65,15 +65,15 @@ internal sealed class BattleTelemetryCollector
                 break;
 
             case AbilityCastEvent cast when TryGetPlayerTelemetry(cast.CasterId, out UnitBattleTelemetry? caster):
-                caster.TotalAbilityCasts++;
+                caster.AddAbilityCasts(1);
                 break;
 
             case ShieldGainedEvent shield when TryGetPlayerTelemetry(shield.SourceId, out UnitBattleTelemetry? shielder):
-                shielder.TotalShieldGranted += shield.Amount;
+                shielder.AddShieldGranted(shield.Amount);
                 break;
 
             case HealAppliedEvent heal when TryGetPlayerTelemetry(heal.SourceId, out UnitBattleTelemetry? healer):
-                healer.TotalHealApplied += heal.Amount;
+                healer.AddHealApplied(heal.Amount);
                 break;
 
             case StatusAppliedEvent status:
@@ -89,32 +89,34 @@ internal sealed class BattleTelemetryCollector
 
         if (countDeployment && !alreadyKnown && faction == Faction.Player)
         {
-            GetOrCreateUnitTelemetry(unitDefId).Deployments++;
+            GetOrCreateUnitTelemetry(unitDefId).AddDeployments(1);
         }
     }
 
     private void HandleDamageDealt(DamageDealtEvent dmg)
     {
-        if (dmg.FinalAmount <= 0)
+        int amount = dmg.Damage.FinalAmount;
+        if (amount <= 0)
         {
             return;
         }
 
-        if (dmg.SourceId is UnitId sourceId)
+        // A status is valued once, by the stacks it was applied with, so what it deals credits no unit.
+        if (dmg.Damage.Origin.IsStatusDamage())
         {
-            if (TryGetPlayerUnitDef(sourceId, out UnitDefId sourceDefId))
+            if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
             {
-                GetOrCreateUnitTelemetry(sourceDefId).TotalDamageDealt += dmg.FinalAmount;
+                UnattributedStatusDamage += amount;
             }
         }
-        else if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
+        else if (dmg.SourceId is UnitId sourceId && TryGetPlayerUnitDef(sourceId, out UnitDefId sourceDefId))
         {
-            UnattributedStatusDamage += dmg.FinalAmount;
+            GetOrCreateUnitTelemetry(sourceDefId).AddDamageDealt(amount);
         }
 
         if (TryGetPlayerUnitDef(dmg.TargetId, out UnitDefId targetDefId))
         {
-            GetOrCreateUnitTelemetry(targetDefId).TotalDamageTaken += dmg.FinalAmount;
+            GetOrCreateUnitTelemetry(targetDefId).AddDamageTaken(amount);
         }
     }
 
@@ -124,13 +126,13 @@ internal sealed class BattleTelemetryCollector
             died.KillerId is UnitId killerId &&
             TryGetPlayerUnitDef(killerId, out UnitDefId killerDefId))
         {
-            GetOrCreateUnitTelemetry(killerDefId).TotalKills++;
+            GetOrCreateUnitTelemetry(killerDefId).AddKills(1);
         }
 
         if (died.Faction == Faction.Player &&
             TryGetPlayerUnitDef(died.UnitId, out UnitDefId deadPlayerDefId))
         {
-            GetOrCreateUnitTelemetry(deadPlayerDefId).Deaths++;
+            GetOrCreateUnitTelemetry(deadPlayerDefId).AddDeaths(1);
         }
     }
 
@@ -143,25 +145,7 @@ internal sealed class BattleTelemetryCollector
             return;
         }
 
-        UnitBattleTelemetry telemetry = GetOrCreateUnitTelemetry(sourceDefId);
-        switch (status.Status)
-        {
-            case StatusType.Blight:
-                telemetry.TotalBlightApplied += status.StacksAdded;
-                break;
-
-            case StatusType.Stasis:
-                telemetry.TotalStasisApplied += status.StacksAdded;
-                break;
-
-            case StatusType.RiftBleed:
-                telemetry.TotalRiftBleedApplied += status.StacksAdded;
-                break;
-
-            case StatusType.PlasmaBurn:
-                telemetry.TotalBurnApplied += status.StacksAdded;
-                break;
-        }
+        GetOrCreateUnitTelemetry(sourceDefId).AddStatusStacks(status.Status, status.StacksAdded);
     }
 
     // The player unit behind an event, if any, with the telemetry it is credited to.

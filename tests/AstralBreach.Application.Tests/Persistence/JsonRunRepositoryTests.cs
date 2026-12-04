@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -14,7 +15,7 @@ public sealed class JsonRunRepositoryTests : IDisposable
     private const string SaveFileName = "run_save.json";
 
     private readonly TempSaveDirectory _directory = new();
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     public void Dispose() => _directory.Dispose();
 
@@ -31,9 +32,9 @@ public sealed class JsonRunRepositoryTests : IDisposable
 
         Assert.True(result.IsLoaded, result.Diagnostic);
         Assert.Null(result.Diagnostic);
-        Assert.Equal(saved.Memento.RunId, result.Value.Memento.RunId);
-        Assert.Equal(saved.Memento.Seed, result.Value.Memento.Seed);
-        Assert.Equal(saved.Memento.CommanderId, result.Value.Memento.CommanderId);
+        Assert.Equal(saved.Memento.Identity.RunId, result.Value.Memento.Identity.RunId);
+        Assert.Equal(saved.Memento.Identity.Seed, result.Value.Memento.Identity.Seed);
+        Assert.Equal(saved.Memento.Identity.CommanderId, result.Value.Memento.Identity.CommanderId);
         // Records compare their item lists by reference, so the deck is compared member by member.
         Assert.Equivalent(saved.Memento.Deck, result.Value.Memento.Deck, strict: true);
         MapAssertions.Equal(saved.Map, result.Value.Map);

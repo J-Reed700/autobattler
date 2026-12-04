@@ -10,46 +10,50 @@ internal static class RunRoomMapping
 {
     /// <summary>
     /// Each room's state is created on entering its phase and cleared on the only ways out of it, so it is held exactly
-    /// while the run is in that phase. The last event summary is written on the way back to the map and cleared when the
+    /// while the run is in that phase. The last room outcome is written on the way back to the map and cleared when the
     /// next node is selected. Entering a shrine opens the event on its node, which every shrine names
     /// (<see cref="MapContentAssignmentRule"/>), and resolving the event clears it.
     /// </summary>
     /// <exception cref="UnreachableStateException">The memento holds a room's state outside its phase, or not in it.</exception>
-    public static RunRoom FromMemento(RunMemento memento)
+    public static RunRoom FromMemento(RunPositionMemento position)
     {
-        RunPhase phase = memento.Phase;
+        RunPhase phase = position.Phase;
+        RunRoomMemento room = position.Room;
         RunRoom?[] stateRooms =
         [
-            HeldExactlyIn(phase, RunPhase.BattleReward, memento.PendingReward, "pending reward", static reward => new RewardRoom(reward)),
-            HeldExactlyIn(phase, RunPhase.VoidMarket, memento.ActiveShop, "open Void Market", static shop => new ShopRoom(shop)),
-            HeldExactlyIn(phase, RunPhase.TreasureVault, memento.ActiveVault, "open vault", static vault => new VaultRoom(vault)),
-            HeldExactlyIn(phase, RunPhase.ArmoryRelay, memento.ActiveArmory, "open armory", static armory => new ArmoryRoom(armory)),
+            HeldExactlyIn(phase, RunPhase.BattleReward, room.PendingReward, "pending reward", static reward => new RewardRoom(reward)),
+            HeldExactlyIn(phase, RunPhase.VoidMarket, room.ActiveShop, "open Void Market", static shop => new ShopRoom(shop)),
+            HeldExactlyIn(phase, RunPhase.TreasureVault, room.ActiveVault, "open vault", static vault => new VaultRoom(vault)),
+            HeldExactlyIn(phase, RunPhase.ArmoryRelay, room.ActiveArmory, "open armory", static armory => new ArmoryRoom(armory)),
             HeldExactlyIn(
-                phase, RunPhase.ActTransition, memento.PendingActTransition, "pending transition",
+                phase, RunPhase.ActTransition, room.PendingActTransition, "pending transition",
                 static transition => new ActTransitionRoom(transition))
         ];
         UnreachableStateException.ThrowUnless(
-            memento.LastEventSummary is null || phase == RunPhase.MapNavigation,
-            $"Saved run is in the {phase} phase but holds the last event's summary, which only the map shows.");
+            room.LastOutcome is null || phase == RunPhase.MapNavigation,
+            $"Saved run is in the {phase} phase but holds the last room's outcome, which only the map shows.");
         UnreachableStateException.ThrowUnless(
-            memento.ActiveEventId is null || phase == RunPhase.AnomalyShrine,
+            room.LastOutcome is null or { IsWellFormed: true },
+            $"Saved run holds a room outcome ({room.LastOutcome}) whose amounts don't fit its kind.");
+        UnreachableStateException.ThrowUnless(
+            room.ActiveEventId is null || phase == RunPhase.AnomalyShrine,
             $"Saved run is in the {phase} phase but holds an active event.");
-        return stateRooms.OfType<RunRoom>().SingleOrDefault() ?? RoomWithoutState(memento);
+        return stateRooms.OfType<RunRoom>().SingleOrDefault() ?? RoomWithoutState(phase, room);
     }
 
     /// <summary>
-    /// A room whose state, if any, the memento keeps beside the room fields: the map's summary and the shrine's event.
+    /// A room whose state, if any, the memento keeps beside the room fields: the map's outcome and the shrine's event.
     /// An ended run has no save and a phase no node holds isn't restored, both refused first by <see cref="RunPhaseRules"/>,
     /// so no other phase gets here.
     /// </summary>
-    private static RunRoom RoomWithoutState(RunMemento memento) => memento.Phase switch
+    private static RunRoom RoomWithoutState(RunPhase phase, RunRoomMemento room) => phase switch
     {
-        RunPhase.MapNavigation => new MapRoom(memento.LastEventSummary),
+        RunPhase.MapNavigation => new MapRoom(room.LastOutcome),
         RunPhase.InBattle => BattleRoom.Entered,
         RunPhase.ForgeCamp => ForgeRoom.Entered,
         RunPhase.AnomalyShrine => new ShrineRoom(
-            memento.ActiveEventId ?? throw new UnreachableStateException("Saved run is at a shrine but holds no active event.")),
-        var phase => throw new UnreachableStateException($"Saved run is in the {phase} phase, which has no room a save restores.")
+            room.ActiveEventId ?? throw new UnreachableStateException("Saved run is at a shrine but holds no active event.")),
+        _ => throw new UnreachableStateException($"Saved run is in the {phase} phase, which has no room a save restores.")
     };
 
     private static RunRoom? HeldExactlyIn<TState>(

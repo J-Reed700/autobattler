@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -49,7 +50,7 @@ public sealed class EnergyGrantingCardTests
     /// <summary>A Tactical battle in its opening Command Phase whose deck, and so whose hand, holds only <paramref name="cardId"/>.</summary>
     private static BattleSession BattleWithAHandOf(string cardId)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         return TestHelpers.CreateBattle(
             catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(Enumerable.Repeat(new CardDefId(cardId), DeckCopies)));

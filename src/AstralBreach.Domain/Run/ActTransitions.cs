@@ -21,15 +21,28 @@ internal static class ActTransitions
                 .In(new ActTransitionRoom(transition with { ClaimedRelicId = relicId })));
     }
 
+    /// <summary>The act a run at its act transition moves on to, or why it can't move on; <paramref name="actNumber"/> is meaningful only when nothing refuses.</summary>
+    public static RunOperationError NextAct(RunState state, out int actNumber)
+    {
+        actNumber = state.ActNumber + 1;
+        if (state.Position.Phase != RunPhase.ActTransition)
+        {
+            return RunOperationError.WrongPhase;
+        }
+
+        return RunActs.HasNext(state.ActNumber) ? RunOperationError.None : RunOperationError.InvalidNextAct;
+    }
+
     /// <summary>The next act starts on <paramref name="nextActMap"/>, on no node yet; an unclaimed relic is given up.</summary>
     public static RunChange Advance(RunState state, ActMap nextActMap)
     {
-        if (state.Position.Phase != RunPhase.ActTransition)
+        RunOperationError refusal = NextAct(state, out int nextActNumber);
+        if (refusal != RunOperationError.None)
         {
-            return RunChange.Refused(RunOperationError.WrongPhase);
+            return RunChange.Refused(refusal);
         }
 
-        return RunActs.HasNext(state.ActNumber) && nextActMap.ActNumber == state.ActNumber + 1
+        return nextActMap.ActNumber == nextActNumber
             ? RunChange.To(state with { Position = RunPosition.StartOf(nextActMap) })
             : RunChange.Refused(RunOperationError.InvalidNextAct);
     }

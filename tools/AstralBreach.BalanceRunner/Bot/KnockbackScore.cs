@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Battle.Movement;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Bot;
@@ -26,7 +27,7 @@ internal static class KnockbackScore
     /// </summary>
     public static int Of(UnitSnapshot enemy, HexCoord origin, int distance, BoardView view)
     {
-        HexCoord push = PushDirection.Away(origin, enemy.Position);
+        HexCoord push = KnockbackDirection.Away(origin, enemy.Position, enemy.Faction);
         HexCoord current = enemy.Position;
         int steps = Math.Max(MinPushSteps, distance);
 

@@ -2,12 +2,13 @@ using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
 public sealed class EncounterTrialRunnerTests
 {
-    private static readonly EncounterDefinition Encounter = GauntletEncounters.Resolve(ShippedCatalog.Instance)[0];
+    private static readonly EncounterDefinition Encounter = GauntletEncounters.Resolve(ShippedContent.Catalog)[0];
 
     [Fact]
     public void TheTallyHoldsEverySeedsBattleAndAddsTheirFiguresInSeedOrder()
@@ -15,7 +16,7 @@ public sealed class EncounterTrialRunnerTests
         var battles = new ScriptedBattles();
         var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, ScriptedBattles.Trials);
 
-        EncounterTally tally = new EncounterTrialRunner(ShippedCatalog.Instance, battles.Fight).Run(
+        EncounterTally tally = new EncounterTrialRunner(ShippedContent.Catalog, battles.Fight).Run(
             RealBattle.Vaelis,
             RealBattle.ProfileBuilder.Build(RealBattle.Vaelis, actNumber: 1),
             Encounter,
@@ -38,7 +39,7 @@ public sealed class EncounterTrialRunnerTests
     {
         var conditions = new TrialConditions(RealBattle.Mode, RealBattle.Depth, 2);
 
-        EncounterTally tally = new EncounterTrialRunner(ShippedCatalog.Instance).Run(
+        EncounterTally tally = new EncounterTrialRunner(ShippedContent.Catalog).Run(
             RealBattle.Vaelis,
             RealBattle.ProfileBuilder.Build(RealBattle.Vaelis, actNumber: 1),
             Encounter,

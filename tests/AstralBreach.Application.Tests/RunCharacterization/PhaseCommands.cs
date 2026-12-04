@@ -54,7 +54,7 @@ internal static class PhaseCommands
 
     private static IEnumerable<PhaseCommand> Forge(RunSnapshot snapshot, ContentPicks picks)
     {
-        int card = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId card = snapshot.Inventory.Deck[0].RunCardId;
         EnchantmentDefId enchantment = picks.Enchantments[0];
         const RunPhase owner = RunPhase.ForgeCamp;
         yield return new(owner, $"forge rest", RunOperationError.WrongPhase, static s => s.UseForgeRest());
@@ -65,7 +65,7 @@ internal static class PhaseCommands
 
     private static IEnumerable<PhaseCommand> Shop(RunSnapshot snapshot)
     {
-        int card = snapshot.Inventory.Deck[^1].RunCardId;
+        RunCardId card = snapshot.Inventory.Deck[^1].RunCardId;
         const RunPhase owner = RunPhase.VoidMarket;
         yield return new(owner, $"buy card #0", RunOperationError.NoActiveShop, static s => s.BuyShopCard(0));
         yield return new(owner, $"buy relic #0", RunOperationError.NoActiveShop, static s => s.BuyShopRelic(0));
@@ -86,7 +86,7 @@ internal static class PhaseCommands
     private static IEnumerable<PhaseCommand> Armory(RunSnapshot snapshot, ContentPicks picks)
     {
         CardDefId card = picks.CardNotIn([]);
-        int deckCard = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId deckCard = snapshot.Inventory.Deck[0].RunCardId;
         const RunPhase owner = RunPhase.ArmoryRelay;
         if (picks.ItemNotIn([]) is { } gear)
         {

@@ -21,14 +21,33 @@ public sealed class ProjectFilesTests : IDisposable
         ];
         foreach (string file in files)
         {
-            string path = Path.Combine(_folder.FullName, file);
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path, "");
+            Write(file, "");
         }
 
         Assert.Equal(
             ["A.csproj", "B.vbproj", "C.fsproj", "D.proj", "E.vbproj", "F.fsproj", "I.VBPROJ"],
             ProjectFiles.Under(_folder.FullName).Select(Path.GetFileName).OfType<string>().Order(StringComparer.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("bin")]
+    [InlineData("obj")]
+    [InlineData(".godot")]
+    [InlineData("node_modules")]
+    [InlineData("dist")]
+    public void SkippedDirectoriesAreNotEntered(string folder)
+    {
+        Write("Real.csproj", "");
+        Write($"{folder}/Ignored.csproj", "");
+
+        Assert.Equal(["Real.csproj"], ProjectFiles.Under(_folder.FullName).Select(Path.GetFileName));
+    }
+
+    private void Write(string relativePath, string content)
+    {
+        string path = Path.Combine(_folder.FullName, relativePath);
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        File.WriteAllText(path, content);
     }
 
     [Theory]

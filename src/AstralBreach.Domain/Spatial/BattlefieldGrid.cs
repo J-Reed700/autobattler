@@ -38,7 +38,7 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
 
     public int Columns { get; }
     public int Rows { get; }
-    public IReadOnlyCollection<HexCoord> AllHexes => _orderedHexes;
+    public IReadOnlyCollection<HexCoord> AllHexes => _orderedHexes.AsReadOnly();
 
     public bool IsInBounds(HexCoord coord) => _validHexes.Contains(coord);
 
@@ -71,7 +71,25 @@ public sealed class BattlefieldGrid : IHexGridReadOnly
         (int col, _) = coord.ToOffset();
         int playerMaxCol = (Columns / 2) - 1; // col 0..2 on 7-col grid
         int enemyMinCol = Columns - (Columns / 2); // col 4..6 on 7-col grid
-        return faction == Faction.Player ? col <= playerMaxCol : col >= enemyMinCol;
+        return faction switch
+        {
+            Faction.Player => col <= playerMaxCol,
+            Faction.Enemy => col >= enemyMinCol,
+            _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "Unknown faction.")
+        };
+    }
+
+    public bool IsOnFrontline(HexCoord coord)
+    {
+        if (!IsInBounds(coord))
+        {
+            return false;
+        }
+
+        (int col, _) = coord.ToOffset();
+        int firstFrontlineCol = (Columns / 2) - 1;
+        int lastFrontlineCol = Columns - (Columns / 2);
+        return col >= firstFrontlineCol && col <= lastFrontlineCol;
     }
 
     public bool TryPlace(UnitId unitId, HexCoord coord)

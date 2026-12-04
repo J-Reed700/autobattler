@@ -1,5 +1,4 @@
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Tests.Run.Restore;
@@ -35,6 +34,19 @@ public sealed class RunAggregateEdgeCaseTests
         Assert.Equal(1, run.ActNumber);
         Assert.Equal(0, run.BattlesWon);
         Assert.Equal(run.MaxHp, run.CurrentHp);
+    }
+
+    [Fact]
+    public void SettingModeIsRefusedOnceTheRunIsOver()
+    {
+        ActMap map = MapOf(1, MapNodeType.Skirmish);
+        RunAggregate run = Start(map, ContentFor(map, Cards));
+        Assert.Equal(RunOperationError.None, run.SelectNode(map.Nodes[0].Id));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Defeat, 0, NoCosmetics));
+        Assert.Equal(RunPhase.Defeat, run.Phase);
+
+        Assert.Equal(RunOperationError.WrongPhase, run.SetMode(BattleModeKind.RealtimeBlitz));
+        Assert.Equal(BattleModeKind.TacticalClash, run.Mode);
     }
 
     [Fact]
@@ -74,7 +86,7 @@ public sealed class RunAggregateEdgeCaseTests
         {
             Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [reactive] = new(reactive, "Reactive", "Test.") }
         });
-        int unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
 
         Assert.Equal(RunOperationError.UnknownEnchantment, run.UseForgeEnchant(unitCard, unknown));
         Assert.Equal(RunOperationError.WrongPhase, run.UseForgeEnchant(unitCard, reactive));
@@ -91,11 +103,11 @@ public sealed class RunAggregateEdgeCaseTests
     public void EquippingACardWithAnItemTheContentDoesNotDefineIsRefusedAsUnknownBeforeAnythingElse()
     {
         RunAggregate run = StartDefiningAnItem();
-        int unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == UnitCardId).RunCardId;
 
         Assert.Equal(RunOperationError.ItemNotInStash, run.EquipItemOnCard(unitCard, DefinedItemId));
         Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(unitCard, UnknownItemId));
-        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(runCardId: -1, UnknownItemId));
+        Assert.Equal(RunOperationError.UnknownItem, run.EquipItemOnCard(new RunCardId(int.MaxValue), UnknownItemId));
         Assert.All(run.Deck, static card => Assert.Empty(card.EquippedItemIds));
     }
 
@@ -112,15 +124,27 @@ public sealed class RunAggregateEdgeCaseTests
     [Fact]
     public void RemovingACardFromADeckAtItsMinimumIsRefusedForTheDeckBeforeTheSalvage()
     {
-        RunMemento broke = RestoreFixture.AtShop() with { Salvage = 0 };
-        RunAggregate atMinimum = RestoreFixture.Restore(broke with { Deck = [.. broke.Deck.Take(RunDeck.MinimumSize)] }, RestoreFixture.Map);
-        RunAggregate oneAbove = RestoreFixture.Restore(broke with { Deck = [.. broke.Deck.Take(RunDeck.MinimumSize + 1)] }, RestoreFixture.Map);
+        RunMemento broke = RestoreFixture.AtShop().WithResources(static resources => resources with { Salvage = 0 });
+        RunAggregate atMinimum = RestoreFixture.Restore(
+            broke.WithDeck(static deck => deck with { Cards = [.. deck.Cards.Take(RunDeck.MinimumSize)] }), RestoreFixture.Map);
+        RunAggregate oneAbove = RestoreFixture.Restore(
+            broke.WithDeck(static deck => deck with { Cards = [.. deck.Cards.Take(RunDeck.MinimumSize + 1)] }), RestoreFixture.Map);
 
         Assert.Equal(RunOperationError.DeckAtMinimumSize, atMinimum.RemoveCardAtShop(atMinimum.Deck[0].RunCardId));
         Assert.Equal(RunOperationError.InsufficientSalvage, oneAbove.RemoveCardAtShop(oneAbove.Deck[0].RunCardId));
 
         Assert.Equal(RunDeck.MinimumSize, atMinimum.Deck.Count);
         Assert.Equal(RunDeck.MinimumSize + 1, oneAbove.Deck.Count);
+    }
+
+    [Fact]
+    public void ABattleRewardFromContentWithTooFewCardsOfTheFactionIsRefused()
+    {
+        ActMap map = MapOf(1, MapNodeType.Skirmish);
+        RunAggregate run = Start(map, ContentFor(map, Cards));
+        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
+
+        Assert.Throws<InvalidOperationException>(() => run.CompleteBattle(BattleOutcome.Victory, 50, NoCosmetics));
     }
 
     [Theory]
@@ -131,7 +155,7 @@ public sealed class RunAggregateEdgeCaseTests
         // two just offered.
         RelicDefinition[] relics = [.. Relics, CommonRelic("relic_a"), CommonRelic("relic_b"), CommonRelic("relic_c")];
         ActMap map = MapOf(1, MapNodeType.VoidMarket);
-        RunAggregate run = Start(map, TestContent.ForRun(Commander, CommanderUnit, Cards, relics, map), seed);
+        RunAggregate run = Start(map, TestContent.ForRun(Commander, CommanderUnit, Cards, relics, map).WithStockedShelves(Commander.FactionTag), seed);
         Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
         RelicDefId[] offered = [.. run.ActiveShop!.Relics.Select(static offer => offer.RelicDefId)];
         RelicDefId leftOver = relics.Select(static relic => relic.Id).Except([StarterRelicId, .. offered]).Single();
@@ -149,30 +173,29 @@ public sealed class RunAggregateEdgeCaseTests
     public void AShrineChoiceGrantingARelicAndAnItemDrawsTheRelicBeforeTheItem(int stepCounter)
     {
         // Drawn first, the relic is the one the same step grants when the choice grants a relic alone.
-        RunMemento atShrine = RestoreFixture.AtShrine() with { StepCounter = stepCounter };
-        var both = new AnomalyChoiceDefinition("Both", "Both.", GrantRandomRelic: true, GrantRandomItem: true);
-        var relicOnly = new AnomalyChoiceDefinition("Relic", "Relic.", GrantRandomRelic: true);
+        RunMemento atShrine = RestoreFixture.AtShrine().WithProgress(progress => progress with { StepCounter = stepCounter });
+        var both = new AnomalyChoiceDefinition("Both", "Both.", Loadout: new AnomalyLoadoutChange(GrantRandomRelic: true, GrantRandomItem: true));
+        var relicOnly = new AnomalyChoiceDefinition("Relic", "Relic.", Loadout: new AnomalyLoadoutChange(GrantRandomRelic: true));
         TestContent content = RestoreContent.For(RestoreFixture.Map)
-            .WithEvents([new AnomalyEventDefinition(atShrine.ActiveEventId!.Value, "Altar", "An altar.", [both, relicOnly])]);
+            .WithEvents([new AnomalyEventDefinition(atShrine.Position.Room.ActiveEventId!.Value, "Altar", "An altar.", [both, relicOnly])]);
         RunAggregate grantingBoth = RunAggregate.FromMemento(atShrine, RestoreFixture.Map, content);
         RunAggregate grantingTheRelic = RunAggregate.FromMemento(atShrine, RestoreFixture.Map, content);
 
         Assert.Equal(RunOperationError.None, grantingBoth.ResolveAnomalyChoice(0));
         Assert.Equal(RunOperationError.None, grantingTheRelic.ResolveAnomalyChoice(1));
 
-        Assert.Equal(atShrine.Relics.Count + 1, grantingBoth.Relics.Count);
+        Assert.Equal(atShrine.Loadout.Relics.Length + 1, grantingBoth.Relics.Count);
         Assert.Equal(grantingTheRelic.Relics[^1], grantingBoth.Relics[^1]);
-        Assert.Equal(atShrine.ItemStash.Count + 1, grantingBoth.ItemStash.Count);
+        Assert.Equal(atShrine.Loadout.ItemStash.Length + 1, grantingBoth.ItemStash.Count);
     }
 
     [Fact]
     public void VaultSalvageWithEveryCardUpgradedPaysAndUpgradesNothing()
     {
-        RunMemento memento = RestoreFixture.AtVault();
-        RunMemento upgraded = memento with
+        RunMemento upgraded = RestoreFixture.AtVault().WithDeck(static deck => deck with
         {
-            Deck = [.. memento.Deck.Select(static card => card with { UpgradeLevel = CardInstance.UpgradedLevel })],
-        };
+            Cards = [.. deck.Cards.Select(static card => card with { UpgradeLevel = CardUpgradeLevel.Upgraded })],
+        });
         RunAggregate run = RestoreFixture.Restore(upgraded, RestoreFixture.Map);
         int salvage = run.Salvage;
         int offer = run.ActiveVault!.SalvageOffer;
@@ -180,7 +203,7 @@ public sealed class RunAggregateEdgeCaseTests
         Assert.Equal(RunOperationError.None, run.ClaimVaultSalvageCache());
 
         Assert.Equal(salvage + offer, run.Salvage);
-        Assert.All(run.Deck, static card => Assert.Equal(CardInstance.UpgradedLevel, card.UpgradeLevel));
+        Assert.All(run.Deck, static card => Assert.Equal(CardUpgradeLevel.Upgraded, card.UpgradeLevel));
         Assert.Equal(RunPhase.MapNavigation, run.Phase);
     }
 
@@ -211,7 +234,7 @@ public sealed class RunAggregateEdgeCaseTests
 
         IReadOnlyList<CardDefId> offered = run.PendingReward!.CardDraft.Choices;
         Assert.Equal(3, offered.Count);
-        Assert.Contains(offered, id => pool.Single(card => card.Id == id).CardType != CardType.Unit);
+        Assert.Contains(offered, id => pool.Single(card => card.Id == id).Play.CardType != CardType.Unit);
     }
 
     public static TheoryData<ulong> Seeds() => new(Enumerable.Range(1, 16).Select(static seed => (ulong)seed));

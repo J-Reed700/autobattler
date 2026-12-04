@@ -13,6 +13,6 @@ public static class DraftedCardUpgrade
     public static bool Applies(CardType cardType, IEnumerable<RelicDefinition> ownedRelics)
     {
         ArgumentNullException.ThrowIfNull(ownedRelics);
-        return RunCardKinds.TakesDraftUpgrade(cardType) && ownedRelics.Any(static relic => relic.Modifiers?.UpgradeDraftedUnits == true);
+        return RunCardKinds.TakesDraftUpgrade(cardType) && ownedRelics.Any(static relic => relic.Modifiers.Run.UpgradeDraftedUnits);
     }
 }

@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Traits;
@@ -34,10 +35,8 @@ public sealed class TraitSynergies
     /// <summary>The attack the side's Swarm units gain.</summary>
     public int SwarmAttackBonus => _table.Swarm.Attack.At(TierOf(UnitTrait.Swarm));
 
-    /// <summary>How many of the side's fallen units leave a <see cref="SwarmDeathSummon"/> each pulse.</summary>
+    /// <summary>How many of the side's fallen units leave the side's swarm summon each pulse.</summary>
     public int SwarmDeathSummonsPerPulse => _table.Swarm.DeathSummonsPerPulse.At(TierOf(UnitTrait.Swarm));
-
-    public UnitDefId SwarmDeathSummon => _table.Swarm.DeathSummon;
 
     /// <summary>The Flux damage each Blight stack on a foe burns each second.</summary>
     public int BlightDotPerStack => _table.Blight.DamagePerStack.At(TierOf(UnitTrait.Blight));

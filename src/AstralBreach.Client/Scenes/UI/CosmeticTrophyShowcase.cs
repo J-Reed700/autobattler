@@ -10,23 +10,25 @@ namespace AstralBreach.Client.Scenes.UI;
 
 /// <summary>
 /// The Hero cosmetic a run just awarded, shown as the commander wears it, with a button that asks to put it on or take
-/// it off. Hidden while there is no trophy to show.
+/// it off. Whether it is worn, and what its button asks for, it reads from <see cref="WardrobeShelf"/> as the wardrobes
+/// do. Hidden while there is no trophy to show.
 /// </summary>
 public sealed partial class CosmeticTrophyShowcase : VBoxContainer
 {
+    private readonly string _headerLabel;
     private HeroCosmeticDefinition? _trophy;
     private CommanderDefId _commanderId;
 
-    public CosmeticTrophyShowcase()
+    /// <summary>Builds a showcase captioned <paramref name="headerLabel"/> above its trophy, hidden until it has one.</summary>
+    public CosmeticTrophyShowcase(string headerLabel)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(headerLabel);
+        _headerLabel = headerLabel;
         SizeFlagsHorizontal = SizeFlags.ExpandFill;
         MouseFilter = MouseFilterEnum.Pass;
         Visible = false;
         AddThemeConstantOverride("separation", 8);
     }
-
-    /// <summary>The caption above the trophy.</summary>
-    public string HeaderLabel { get; set; } = string.Empty;
 
     /// <summary>Asks to dress the commander in the trophy, or (with null) to take it off, in the trophy's slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
@@ -38,7 +40,7 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
     public void ShowTrophy(CosmeticDefId? trophyId, CommanderDefId commanderId, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        _trophy = trophyId is { } id ? catalog.Cosmetics[id] : null;
+        _trophy = trophyId is { } id ? catalog.GetCosmetic(id) : null;
         _commanderId = commanderId;
         RefreshHeroCosmetics(cosmetics);
     }
@@ -56,11 +58,12 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
         }
 
         HeroCosmeticDefinition trophy = _trophy;
-        bool isEquipped = cosmetics.EquippedFor(_commanderId).TryGetValue(trophy.Slot, out CosmeticDefId worn) && worn == trophy.Id;
+        CosmeticDefId? worn = cosmetics.EquippedFor(_commanderId).TryGetValue(trophy.Slot, out CosmeticDefId id) ? id : null;
+        WardrobeWear wear = WardrobeShelf.Wear(trophy, cosmetics, worn);
         AddChild(AstralUiKit.BuildCosmeticDropShowcase(
             cosmetic: trophy,
-            isEquipped: isEquipped,
-            headerLabel: HeaderLabel,
-            onToggleEquip: () => EquipCosmeticRequested?.Invoke(_commanderId, trophy.Slot, isEquipped ? null : trophy.Id)));
+            isEquipped: wear == WardrobeWear.Worn,
+            headerLabel: _headerLabel,
+            onToggleEquip: () => EquipCosmeticRequested?.Invoke(_commanderId, trophy.Slot, WardrobeShelf.Request(trophy, wear))));
     }
 }

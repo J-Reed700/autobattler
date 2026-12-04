@@ -4,7 +4,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Progression;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
@@ -168,17 +167,17 @@ internal static class BotSituationBattles
     ];
 
     private static IEnumerable<string> Banners(IContentCatalog catalog) =>
-        CardsInIdOrder(catalog).Where(c => c.CardType == CardType.Banner).Select(c => c.Id.Value);
+        CardsInIdOrder(catalog).Where(c => c.Play.CardType == CardType.Banner).Select(c => c.Id.Value);
 
     private static IEnumerable<string> CheapUnits(IContentCatalog catalog) =>
-        CardsInIdOrder(catalog).Where(c => c.CardType == CardType.Unit && c.EnergyCost <= FloodedUnitMaxEnergyCost).Select(c => c.Id.Value);
+        CardsInIdOrder(catalog).Where(c => c.Play.CardType == CardType.Unit && c.Cost.Energy <= FloodedUnitMaxEnergyCost).Select(c => c.Id.Value);
 
     private static IEnumerable<CardDefinition> CardsInIdOrder(IContentCatalog catalog) =>
         catalog.Cards.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal);
 
     private static BattleDeckCard Plain(string cardId) => BattleDeckCard.Unmodified(new CardDefId(cardId));
 
-    private static BattleDeckCard Upgraded(string cardId) => new(new CardDefId(cardId), CardInstance.UpgradedLevel, null, []);
+    private static BattleDeckCard Upgraded(string cardId) => new(new CardDefId(cardId), CardUpgradeLevel.Upgraded, null, []);
 
     private sealed record Battle(Staging Staging, string Commander, string Encounter, int Depth, BattleModeKind Mode, ulong Seed);
 }

@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Battle.Units;
+using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -16,6 +17,7 @@ internal sealed class EnemyWaves
     private readonly BattleRoster _roster;
     private readonly UnitSpawner _spawner;
     private readonly List<EnemySpawnSpec> _pending;
+    private readonly List<SkippedSpawn> _skipped = [];
 
     public EnemyWaves(
         IReadOnlyList<EnemySpawnSpec> spawns,
@@ -30,70 +32,74 @@ internal sealed class EnemyWaves
         _units = units;
         _roster = roster;
         _spawner = spawner;
-        _pending = [.. spawns.Where(IsReinforcement).Select(spawn => Hastened(spawn, depth.WavePulseReduction))];
-        TotalWaves = _pending.Count > 0 ? _pending.Max(spawn => spawn.SpawnPulse) : 1;
+        _pending = [.. ReinforcementWaves.Of(spawns, depth.Enemies)];
+        TotalWaves = ReinforcementWaves.Total(_pending);
     }
 
-    /// <summary>The pulse of the last wave, counted when the battle opens; 1 when no wave is to come.</summary>
+    /// <summary>The pulse of the last wave, counted when the battle opens; the opening pulse when no wave is to come.</summary>
     public int TotalWaves { get; }
 
-    public IReadOnlyList<EnemySpawnSpec> Pending => _pending;
+    public IReadOnlyList<EnemySpawnSpec> Pending => _pending.AsReadOnly();
+
+    /// <summary>The spawns that never arrived, each with its reason, in the order they were due.</summary>
+    public IReadOnlyList<SkippedSpawn> Skipped => _skipped.AsReadOnly();
 
     public bool AnyPending => _pending.Count > 0;
+
+    public bool HasPendingBoss => _pending.Any(spawn => _units.Get(spawn.UnitDefId).Profile.UnitClass == UnitClass.Boss);
 
     public int? NextWavePulse => AnyPending ? _pending.Min(spawn => spawn.SpawnPulse) : null;
 
     public int NextWaveCount => NextWavePulse is int next ? _pending.Count(spawn => spawn.SpawnPulse == next) : 0;
 
-    public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, 1, TotalWaves);
+    public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, ReinforcementWaves.OpeningPulse, TotalWaves);
 
     public UnitId? DoctrineBearerId => _doctrine.BearerId;
 
     /// <summary>
-    /// Places the enemies of the first pulse. One whose hex is taken stands on the nearest open hex; when the board
-    /// is full it is offered its own hex, which is refused, so it never arrives, though its unit id is spent.
+    /// Places the enemies of the first pulse, each by the one spawn rule: on its own hex, or on the nearest open hex
+    /// when that is taken; when the board is full it does not arrive and is reported in <see cref="Skipped"/>.
     /// </summary>
+    /// <exception cref="InvalidOperationException">A spawn names a hex off the board.</exception>
     public void SpawnOpening()
     {
-        foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !IsReinforcement(spawn)))
+        foreach (EnemySpawnSpec spawn in _spawns.Where(spawn => !ReinforcementWaves.IsReinforcement(spawn)))
         {
-            HexCoord hex = HexCoord.FromOffset(spawn.Col, spawn.Row);
-            Spawn(spawn, _roster.Grid.IsOccupied(hex) ? _roster.Grid.FindNearestOpenHex(hex) ?? hex : hex);
+            Spawn(spawn);
         }
     }
 
-    /// <summary>
-    /// Brings in every wave due by <paramref name="pulseNumber"/>, the last listed first. One whose hex is taken
-    /// stands on the nearest open hex; when the board is full it does not arrive.
-    /// </summary>
+    /// <summary>Brings in every wave due by <paramref name="pulseNumber"/>, the last listed first, by the same spawn rule.</summary>
     public void SpawnDue(int pulseNumber)
     {
         for (int i = _pending.Count - 1; i >= 0; i--)
         {
             EnemySpawnSpec spawn = _pending[i];
-            if (spawn.SpawnPulse > pulseNumber)
+            if (spawn.SpawnPulse <= pulseNumber)
             {
-                continue;
-            }
-
-            _pending.RemoveAt(i);
-            HexCoord preferred = HexCoord.FromOffset(spawn.Col, spawn.Row);
-            HexCoord? hex = _roster.Grid.IsOccupied(preferred) ? _roster.Grid.FindNearestOpenHex(preferred) : preferred;
-            if (hex.HasValue)
-            {
-                Spawn(spawn, hex.Value);
+                _pending.RemoveAt(i);
+                Spawn(spawn);
             }
         }
     }
 
-    private void Spawn(EnemySpawnSpec spawn, HexCoord at) =>
-        _doctrine.Arrived(spawn, _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), at)));
+    private void Spawn(EnemySpawnSpec spawn)
+    {
+        HexCoord preferred = HexCoord.FromOffset(spawn.Col, spawn.Row);
+        if (!_roster.Grid.IsInBounds(preferred))
+        {
+            throw new InvalidOperationException($"The spawn of {spawn.UnitDefId.Value} names hex ({spawn.Col}, {spawn.Row}), which is off the board.");
+        }
 
-    private static bool IsReinforcement(EnemySpawnSpec spawn) => spawn.SpawnPulse > 1;
+        HexCoord? hex = _roster.Grid.IsOccupied(preferred) ? _roster.Grid.FindNearestOpenHex(preferred) : preferred;
+        if (!hex.HasValue)
+        {
+            _skipped.Add(new SkippedSpawn(spawn, SpawnSkipReason.NoOpenHex));
+            return;
+        }
 
-    /// <summary>A deep breach brings a wave due at pulse 3 or later sooner, though never before pulse 2.</summary>
-    private static EnemySpawnSpec Hastened(EnemySpawnSpec spawn, int pulseReduction) =>
-        pulseReduction > 0 && spawn.SpawnPulse >= 3
-            ? spawn with { SpawnPulse = Math.Max(2, spawn.SpawnPulse - pulseReduction) }
-            : spawn;
+        Unit unit = _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), hex.Value))
+            ?? throw new InvalidOperationException($"The spawn of {spawn.UnitDefId.Value} found hex {hex.Value} open, yet it was not placed.");
+        _doctrine.Arrived(spawn, unit);
+    }
 }

@@ -11,8 +11,6 @@ namespace AstralBreach.Client.Presentation.Audio;
 /// </summary>
 public sealed class SfxController
 {
-    private const string HeadlessDisplayServer = "headless";
-
     private readonly Func<string> _displayServerName;
     private readonly Func<ISfxOutput> _startOutput;
     private readonly Action<Exception> _reportStartFailure;
@@ -54,7 +52,7 @@ public sealed class SfxController
 
     private ISfxOutput Start()
     {
-        if (string.Equals(_displayServerName(), HeadlessDisplayServer, StringComparison.OrdinalIgnoreCase))
+        if (DisplayServers.IsHeadless(_displayServerName()))
         {
             return new SilentOutput();
         }

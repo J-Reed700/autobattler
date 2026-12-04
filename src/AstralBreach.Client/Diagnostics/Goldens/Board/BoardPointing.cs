@@ -20,7 +20,7 @@ internal sealed class BoardPointing
     {
         BattleSnapshot snapshot = _stage.Snapshot;
         HexCoord empty = BoardHexes.First("empty hex", hex => BoardHexes.IsEmpty(snapshot, hex));
-        UnitSnapshot commander = BoardHexes.Unit(snapshot, "commander", u => u.Profile.UnitClass == UnitClass.Commander);
+        UnitSnapshot commander = BoardHexes.Commander(snapshot);
 
         Pointer.Hover(empty);
         yield return GoldenCue.Checkpoint("pointer over an empty hex");

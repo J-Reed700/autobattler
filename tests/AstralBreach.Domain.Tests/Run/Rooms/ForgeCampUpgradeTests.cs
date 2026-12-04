@@ -22,7 +22,7 @@ public sealed class ForgeCampUpgradeTests
     [Fact]
     public void AnUpgradedCardCannotBeUpgradedAgain()
     {
-        int unitRunCardId = _run.Deck[0].RunCardId;
+        RunCardId unitRunCardId = _run.Deck[0].RunCardId;
         Assert.Equal(RunOperationError.None, _run.SelectNode(new MapNodeId(1)));
         Assert.Equal(RunOperationError.None, _run.UseForgeUpgrade(unitRunCardId));
         Assert.Equal(RunOperationError.None, _run.SelectNode(new MapNodeId(2)));

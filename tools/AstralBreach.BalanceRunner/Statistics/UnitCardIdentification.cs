@@ -19,8 +19,8 @@ internal static class UnitCardIdentification
 
         foreach (CardDefinition card in unitCards)
         {
-            UnitDefId unitDefId = card.DeployUnitDefId
-                ?? throw new InvalidOperationException($"The {card.CardType} card '{card.Id}' deploys no unit.");
+            UnitDefId unitDefId = card.Play.DeployUnitDefId
+                ?? throw new InvalidOperationException($"The {card.Play.CardType} card '{card.Id}' deploys no unit.");
 
             if (!deployedBy.TryAdd(unitDefId, card.Id))
             {
@@ -28,7 +28,7 @@ internal static class UnitCardIdentification
                     $"The cards '{deployedBy[unitDefId]}' and '{card.Id}' both deploy the unit '{unitDefId}', which the unit report would attribute to only one of them.");
             }
 
-            units.Add(unitDefId, new UnitIdentity(unitDefId.Value, card.FactionTag, catalog.GetUnit(unitDefId).UnitClass, card.EnergyCost));
+            units.Add(unitDefId, new UnitIdentity(unitDefId.Value, card.FactionTag, catalog.GetUnit(unitDefId).Profile.UnitClass, card.Cost.Energy));
         }
 
         return units;

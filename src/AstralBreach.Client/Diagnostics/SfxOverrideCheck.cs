@@ -12,7 +12,9 @@ namespace AstralBreach.Client.Diagnostics;
 /// mounts the pack in this process: ui_click at both its .ogg and .wav paths, deploy at its .wav path only, and
 /// nothing for card_select. <see cref="SfxOverrides"/> must then load ui_click's .ogg, deploy's .wav and nothing
 /// for card_select, and <see cref="SfxStreamBank"/> must play those two stand-ins while still synthesizing
-/// card_select.
+/// card_select. Last it mounts a remap at promote's .wav path whose imported resource is missing, so the file
+/// exists but does not load; <see cref="SfxOverrides"/> must refuse it by throwing rather than fall back to the
+/// synthesized cue.
 /// <para>
 /// The stand-ins are tiny <see cref="AudioStreamWav"/> resources, told apart by mix rate; no importer runs. So this
 /// checks which paths are looked up and loaded, not what Godot makes of a real .ogg or .wav file.
@@ -52,6 +54,7 @@ internal static class SfxOverrideCheck
             Require(
                 bank.StreamFor(none.Id) is AudioStreamWav { MixRate: not (OggStandInRate or WavStandInRate or WavOnlyStandInRate) },
                 $"SfxStreamBank does not synthesize {none.OverrideName}, which has no override.");
+            RequireRefusesUnloadable(scratch.FullName, SfxCueTable.Get(SfxCueId.Promote).OverrideName);
         }
         finally
         {
@@ -59,7 +62,32 @@ internal static class SfxOverrideCheck
         }
 
         return $"a recorded {both.OverrideName}.ogg loads ahead of its .wav, a lone {wavOnly.OverrideName}.wav loads, " +
-            $"both replace their synthesized cues, and {none.OverrideName} stays synthesized";
+            $"both replace their synthesized cues, {none.OverrideName} stays synthesized, and an override file that does not load is refused";
+    }
+
+    // Mounted after the bank checks, since a bank built with this file mounted would refuse it too.
+    private static void RequireRefusesUnloadable(string folder, string overrideName)
+    {
+        string pack = Path.Combine(folder, "sfx-unloadable-override.pck");
+        var packer = new PckPacker();
+        RequireOk(packer.PckStart(pack), "start the unloadable override pack");
+        string fileName = $"{overrideName}.wav";
+        string missing = $"res://.godot/imported/sfx-engine-check-{fileName}.res";
+        string remap = $"[remap]\n\ntype=\"AudioStreamWAV\"\npath=\"{missing}\"\n";
+        RequireOk(packer.AddFileFromBuffer($"{OverrideFolder}{fileName}.import", Encoding.UTF8.GetBytes(remap)), $"pack the {fileName} remap");
+        RequireOk(packer.Flush(), "write the unloadable override pack");
+        Require(ProjectSettings.LoadResourcePack(pack), $"Godot could not mount the override pack {pack}.");
+
+        try
+        {
+            SfxOverrides.TryLoad(overrideName);
+        }
+        catch (InvalidOperationException)
+        {
+            return;
+        }
+
+        throw new InvalidOperationException($"SfxOverrides let the override for {overrideName} fall back to its synthesized cue, though its file does not load.");
     }
 
     private static void RequireStandIn(AudioStream? stream, int mixRate, string loader)

@@ -18,24 +18,77 @@ public sealed record Stance(HumanPose Pose, Vector3 WeaponDirection, float OffHa
 
     public bool TwoHanded => OffHandOnHaft != 0f;
 
-    public static Stance For(WeaponKind weapon, OffHandKind offHand)
+    public static Stance For(WeaponKind weapon, OffHandKind offHand, int variant = 0)
     {
-        Stance stance = ForWeapon(weapon);
+        Stance stance = ForWeapon(weapon, Math.Abs(variant) % 3);
         return stance.TwoHanded ? stance : stance.WithOffHand(offHand);
     }
 
-    private static Stance ForWeapon(WeaponKind weapon) => weapon switch
+    private static Stance ForWeapon(WeaponKind weapon, int variant) => weapon switch
     {
-        WeaponKind.Sword => new(Guard with { RightHand = new(0.44f, 1.14f, 0.14f), RightElbow = new(0.5f, -0.8f, -0.35f) }, new(0.32f, 1f, -0.06f), 0f),
-        WeaponKind.Lance => new(Guard with { RightHand = new(0.36f, 1.12f, 0.16f), RightElbow = new(0.6f, -0.8f, -0.1f) }, new(0.62f, 0.78f, 0.12f), 0f),
-        WeaponKind.Hammer => new(Guard with { RightHand = new(0.42f, 1.3f, 0.1f), RightElbow = new(0.7f, -0.7f, -0.1f) }, new(0.18f, 1f, -0.05f), 0f),
-        WeaponKind.Staff => new(Upright with { RightHand = new(0.38f, 1.2f, 0.16f), RightElbow = new(0.6f, -0.8f, 0f) }, new(0.1f, 1f, 0.06f), 0f),
-        WeaponKind.Greatsword => new(Braced with { RightHand = new(0.3f, 1.12f, 0.26f) }, new(0.45f, 1f, -0.3f), -0.15f),
-        WeaponKind.Scythe => new(Braced with { RightHand = new(0.3f, 1.2f, 0.2f) }, new(0.4f, 1f, -0.15f), -0.32f),
-        WeaponKind.Rifle or WeaponKind.Railgun or WeaponKind.Carbine => new(PortArms, new(-0.65f, 0.72f, 0.2f), 0.3f),
-        WeaponKind.TwinBlades => new(Prowl, new(0.55f, 0.35f, 0.75f), 0f) { OffHandBlade = new(-0.4f, 0.8f, -0.3f) },
-        WeaponKind.Gauntlets or WeaponKind.Claws => new(BoxingGuard, Vector3.UnitY, 0f),
+        WeaponKind.Sword => SwordStance(variant),
+        WeaponKind.Lance => LanceStance(variant),
+        WeaponKind.Hammer => HammerStance(variant),
+        WeaponKind.Staff => StaffStance(variant),
+        WeaponKind.Greatsword => GreatswordStance(variant),
+        WeaponKind.Scythe => ScytheStance(variant),
+        WeaponKind.Rifle or WeaponKind.Railgun or WeaponKind.Carbine => RifleStance(variant),
+        WeaponKind.TwinBlades => TwinBladeStance(variant),
+        WeaponKind.Gauntlets or WeaponKind.Claws => GauntletStance(variant),
         _ => new(Guard, Vector3.UnitY, 0f),
+    };
+
+    private static Stance HammerStance(int variant) => new(
+        Guard with { RightHand = new(0.42f, 1.3f, 0.1f), RightElbow = new(0.7f, -0.7f, -0.1f), TwistDegrees = variant == 1 ? 16f : variant == 2 ? -6f : 12f },
+        new(0.18f, 1f, -0.05f),
+        0f);
+
+    private static Stance GreatswordStance(int variant) => new(
+        Braced with { RightHand = new(0.3f, 1.12f, 0.26f), TwistDegrees = variant == 1 ? 16f : 12f },
+        new(0.45f, 1f, -0.3f),
+        -0.15f);
+
+    private static Stance ScytheStance(int variant) => new(
+        Braced with { RightHand = new(0.3f, 1.2f, 0.2f), Crouch = variant == 1 ? 0.24f : 0.14f },
+        new(0.4f, 1f, -0.15f),
+        -0.32f);
+
+    private static Stance GauntletStance(int variant) => new(
+        BoxingGuard with { Crouch = variant == 1 ? 0.24f : 0.14f, TwistDegrees = variant == 2 ? -10f : 10f },
+        Vector3.UnitY,
+        0f);
+
+    private static Stance SwordStance(int variant) => variant switch
+    {
+        1 => new(Guard with { RightHand = new(0.34f, 1.36f, 0.26f), RightElbow = new(0.6f, -0.6f, -0.2f), TwistDegrees = 16f }, new(0.55f, 0.78f, 0.15f), 0f),
+        2 => new(Guard with { RightHand = new(0.46f, 1.04f, 0.20f), RightElbow = new(0.4f, -0.8f, -0.4f), Crouch = 0.20f, TwistDegrees = -8f }, new(0.28f, 0.96f, 0.12f), 0f),
+        _ => new(Guard with { RightHand = new(0.44f, 1.14f, 0.14f), RightElbow = new(0.5f, -0.8f, -0.35f) }, new(0.32f, 1f, -0.06f), 0f),
+    };
+
+    private static Stance LanceStance(int variant) => variant switch
+    {
+        1 => new(Guard with { RightHand = new(0.38f, 1.24f, 0.24f), RightElbow = new(0.6f, -0.7f, -0.2f), Crouch = 0.18f }, new(0.75f, 0.55f, 0.22f), 0f),
+        _ => new(Guard with { RightHand = new(0.36f, 1.12f, 0.16f), RightElbow = new(0.6f, -0.8f, -0.1f) }, new(0.62f, 0.78f, 0.12f), 0f),
+    };
+
+    private static Stance StaffStance(int variant) => variant switch
+    {
+        1 => new(Upright with { RightHand = new(0.32f, 1.38f, 0.26f), RightElbow = new(0.7f, -0.6f, -0.1f), LeftHand = new(-0.26f, 1.34f, 0.28f), TwistDegrees = 14f }, new(0.18f, 1f, 0.12f), 0f),
+        2 => new(Upright with { RightHand = new(0.42f, 1.12f, 0.18f), Crouch = 0.12f, TwistDegrees = -8f }, new(-0.12f, 1f, 0.10f), 0f),
+        _ => new(Upright with { RightHand = new(0.38f, 1.2f, 0.16f), RightElbow = new(0.6f, -0.8f, 0f) }, new(0.1f, 1f, 0.06f), 0f),
+    };
+
+    private static Stance RifleStance(int variant) => variant switch
+    {
+        1 => new(PortArms with { Crouch = 0.24f, TwistDegrees = 16f, RightHand = new(0.24f, 1.06f, 0.30f) }, new(-0.55f, 0.80f, 0.22f), 0.3f),
+        2 => new(PortArms with { TwistDegrees = 10f, RightHand = new(0.20f, 1.24f, 0.28f) }, new(-0.78f, 0.52f, 0.28f), 0.3f),
+        _ => new(PortArms, new(-0.65f, 0.72f, 0.2f), 0.3f),
+    };
+
+    private static Stance TwinBladeStance(int variant) => variant switch
+    {
+        1 => new(Prowl with { Crouch = 0.28f, LeanDegrees = 12f, TwistDegrees = -14f }, new(0.55f, 0.55f, 0.62f), 0f) { OffHandBlade = new(-0.45f, 0.78f, -0.30f) },
+        _ => new(Prowl, new(0.55f, 0.35f, 0.75f), 0f) { OffHandBlade = new(-0.4f, 0.8f, -0.3f) },
     };
 
     private Stance WithOffHand(OffHandKind offHand) => offHand switch
@@ -48,28 +101,28 @@ public sealed record Stance(HumanPose Pose, Vector3 WeaponDirection, float OffHa
     /// <summary>Off foot leading, weight settled, the free fist forward to balance the weapon arm.</summary>
     private static HumanPose Guard { get; } = new HumanPose(new(0.4f, 1.1f, 0.1f), new(-0.26f, 1.16f, 0.2f), new(0.2f, 0f, -0.12f), new(-0.17f, 0f, 0.18f))
     {
-        Crouch = 0.12f, TwistDegrees = 14f, LeanDegrees = 4f, HeadTurnDegrees = 6f,
+        Crouch = 0.12f, TwistDegrees = 12f, LeanDegrees = 4f, HeadTurnDegrees = 2f,
         LeftElbow = new(-0.25f, -0.35f, -1f), RightKnee = new(0.6f, 0f, 0.8f),
     };
 
     /// <summary>Standing tall beside a planted staff, feet together, the free hand ready to cast.</summary>
     private static HumanPose Upright { get; } = new HumanPose(new(0.38f, 1.2f, 0.16f), new(-0.3f, 1.12f, 0.16f), new(0.14f, 0f, 0.04f), new(-0.13f, 0f, -0.04f))
     {
-        Crouch = 0.04f, TwistDegrees = 10f, HeadTurnDegrees = 4f,
+        Crouch = 0.04f, TwistDegrees = 8f, HeadTurnDegrees = 0f,
         LeftElbow = new(-0.3f, -0.4f, -1f),
     };
 
     /// <summary>Wide and low behind a two-handed haft carried at the hip and sloped back over the shoulder.</summary>
     private static HumanPose Braced { get; } = new HumanPose(new(0.3f, 1.12f, 0.26f), new(0.1f, 1.04f, 0.32f), new(0.24f, 0f, -0.14f), new(-0.2f, 0f, 0.2f))
     {
-        Crouch = 0.16f, TwistDegrees = 22f, LeanDegrees = 6f,
+        Crouch = 0.16f, TwistDegrees = 15f, LeanDegrees = 5f,
         RightElbow = new(0.7f, -0.6f, -0.2f), LeftElbow = new(-0.4f, -0.8f, 0.2f), RightKnee = new(0.7f, 0f, 0.7f),
     };
 
     /// <summary>A rifle carried across the chest, muzzle high, trigger hand at the hip and support hand on the fore-grip.</summary>
     private static HumanPose PortArms { get; } = new HumanPose(new(0.22f, 1.14f, 0.28f), new(0f, 1.3f, 0.36f), new(0.19f, 0f, -0.1f), new(-0.17f, 0f, 0.14f))
     {
-        Crouch = 0.08f, TwistDegrees = 18f, HeadTurnDegrees = -6f,
+        Crouch = 0.08f, TwistDegrees = 14f, HeadTurnDegrees = -2f,
         RightElbow = new(0.7f, -0.5f, -0.3f), LeftElbow = new(-0.5f, -0.8f, 0.1f), RightKnee = new(0.5f, 0f, 0.85f),
     };
 

@@ -14,7 +14,7 @@ internal static class RunCardKindRules
     /// <exception cref="UnreachableStateException">A card breaks one of the rules.</exception>
     public static void Check(RunMemento memento, IContentDefinitions content)
     {
-        CheckGear(memento.Deck, content);
+        CheckGear(memento.Deck.Cards, content);
         CheckSpoils(memento, content);
     }
 
@@ -30,33 +30,29 @@ internal static class RunCardKindRules
 
             UnreachableStateException.ThrowUnless(
                 card.EquippedItemIds.Count == 0 || RunCardKinds.CanCarryItems(definition),
-                $"Saved deck card {card.RunCardId} carries items, but {definition.CardType} cards can't.");
+                $"Saved deck card {card.RunCardId} carries items, but {definition.Play.CardType} cards can't.");
             UnreachableStateException.ThrowUnless(
                 card.EnchantmentId is null || RunCardKinds.CanTakeEnchantment(definition),
-                $"Saved deck card {card.RunCardId} is enchanted, but {definition.CardType} cards can't be.");
+                $"Saved deck card {card.RunCardId} is enchanted, but {definition.Play.CardType} cards can't be.");
         }
     }
 
     /// <summary>
-    /// A battle reward's card choices and an armory's requisition cards come from the spoils picker, which only offers a
-    /// starter card when the content has no other.
+    /// A battle reward's card choices, an armory's requisition cards, and Void Market card offers come from the spoils
+    /// picker, which never offers a starter card.
     /// </summary>
     private static void CheckSpoils(RunMemento memento, IContentDefinitions content)
     {
-        if (!RewardCardPicks.ContentOffersSpoils(content.Cards.Values))
-        {
-            return;
-        }
-
         IEnumerable<(string Holder, CardDefId Card)> offered =
         [
-            .. (memento.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
-            .. (memento.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card))
+            .. (memento.Position.Room.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
+            .. (memento.Position.Room.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card)),
+            .. (memento.Position.Room.ActiveShop?.Cards ?? []).Select(static offer => ("Void Market card offer", offer.CardDefId))
         ];
         foreach ((string holder, CardDefId cardId) in offered)
         {
             UnreachableStateException.ThrowUnless(
-                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || RewardCardPicks.IsOfferedAsSpoil(definition),
+                !content.Cards.TryGetValue(cardId, out CardDefinition? definition) || !definition.IsStarter,
                 $"Saved {holder} {cardId} is a starter card, which spoils never offer.");
         }
     }

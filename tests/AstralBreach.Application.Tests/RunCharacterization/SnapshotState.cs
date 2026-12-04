@@ -29,7 +29,7 @@ internal static class SnapshotState
         state[EndPrefix + "hp"] = Number(end.Commander.CurrentHp) + "/" + Number(end.Commander.MaxHp);
         state[EndPrefix + "salvage"] = Number(end.Inventory.Salvage);
         state[EndPrefix + "won"] = Number(end.Progress.BattlesWon) + " elites " + Number(end.Progress.ElitesDefeated);
-        state[EndPrefix + "lastEvent"] = end.Progress.LastEventSummary ?? "none";
+        state[EndPrefix + "lastEvent"] = end.Progress.LastOutcome is { } outcome ? $"{outcome.Kind} {Number(outcome.Salvage)} {outcome.ResultText}".TrimEnd() : "none";
         state[EndPrefix + "deck"] = string.Join(' ', end.Inventory.Deck.Select(Card));
         state[EndPrefix + "relics"] = string.Join(' ', end.Inventory.Relics.Select(static r => r.Id.Value));
         state[EndPrefix + "stash"] = string.Join(' ', end.Inventory.ItemStash.Select(static i => i.Value));
@@ -38,7 +38,7 @@ internal static class SnapshotState
 
     private static string Card(RunCardSnapshot card) => string.Create(
         CultureInfo.InvariantCulture,
-        $"{card.RunCardId}:{card.Definition.Id}:{card.UpgradeLevel}:{card.Enchantment?.Id.Value ?? "-"}:{string.Join('+', card.EquippedItemIds)}");
+        $"{card.RunCardId}:{card.Definition.Id}:{card.Loadout.UpgradeLevel}:{card.Loadout.Enchantment?.Id.Value ?? "-"}:{string.Join('+', card.Loadout.Gear.EquippedItemIds)}");
 
     private static string Number(int value) => value.ToString(CultureInfo.InvariantCulture);
 }

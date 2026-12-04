@@ -83,5 +83,11 @@ public sealed class UnitTelemetryLedgerTests
     private static Dictionary<UnitDefId, UnitBattleTelemetry> Battle(params (UnitDefId Unit, int deployments, long damage)[] units) =>
         units.ToDictionary(
             u => u.Unit,
-            u => new UnitBattleTelemetry(u.Unit) { Deployments = u.deployments, TotalDamageDealt = u.damage });
+            u =>
+            {
+                var telemetry = new UnitBattleTelemetry(u.Unit);
+                telemetry.AddDeployments(u.deployments);
+                telemetry.AddDamageDealt(u.damage);
+                return telemetry;
+            });
 }

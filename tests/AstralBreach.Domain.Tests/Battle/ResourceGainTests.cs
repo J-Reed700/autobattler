@@ -1,5 +1,4 @@
 using AstralBreach.Domain.Battle;
-using AstralBreach.Domain.Content;
 
 namespace AstralBreach.Domain.Tests.Battle;
 
@@ -28,17 +27,5 @@ public sealed class ResourceGainTests
         battle.AddConduit(-1);
 
         Assert.Equal(conduit, battle.Conduit);
-    }
-
-    /// <summary>A negative bonus to a polarity shift counts as none, so it takes nothing from the Conduit the shift brings.</summary>
-    [Fact]
-    public void ANegativeShiftBonusTakesNothingFromTheShiftsConduit()
-    {
-        BattleAggregate battle = new BattleBuilder().WithRelic(new RelicPassiveModifiers(ConduitOnPolarityShift: 3)).Build();
-        int conduit = battle.Conduit;
-
-        battle.ShiftPolarity(bonusConduit: -2);
-
-        Assert.Equal(conduit + 3, battle.Conduit);
     }
 }

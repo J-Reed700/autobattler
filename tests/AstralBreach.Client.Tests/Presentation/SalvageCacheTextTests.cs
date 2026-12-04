@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Domain.Primitives;
 using static AstralBreach.Client.Tests.Presentation.TestDeckCards;
 
 namespace AstralBreach.Client.Tests.Presentation;
@@ -22,7 +23,7 @@ public sealed class SalvageCacheTextTests
     [Fact]
     public void OffersTheSalvageAloneOnceNoCardCanTakeAnUpgrade()
     {
-        IReadOnlyList<RunCardSnapshot> deck = [Upgraded, Upgraded with { RunCardId = 5 }];
+        IReadOnlyList<RunCardSnapshot> deck = [Upgraded, Upgraded with { RunCardId = new RunCardId(5) }];
 
         Assert.Equal("SALVAGE", SalvageCacheText.Eyebrow(deck));
         Assert.Equal("Heavy Salvage Cache", SalvageCacheText.MapPreviewName(deck));

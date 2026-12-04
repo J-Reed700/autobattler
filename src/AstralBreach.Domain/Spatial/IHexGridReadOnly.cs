@@ -13,5 +13,6 @@ public interface IHexGridReadOnly
     IReadOnlyCollection<HexCoord> AllHexes { get; }
     IEnumerable<HexCoord> GetValidNeighbors(HexCoord coord);
     bool IsInStartingZone(Faction faction, HexCoord coord);
+    bool IsOnFrontline(HexCoord coord);
     HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null);
 }

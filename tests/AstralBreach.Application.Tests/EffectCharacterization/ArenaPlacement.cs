@@ -20,7 +20,7 @@ internal static class ArenaPlacement
     public static Unit Place(BattleAggregate battle, UnitDefId definition, Faction faction, int column, int row)
     {
         HexCoord hex = HexCoord.FromOffset(column, row);
-        Unit unit = battle.SummonUnitNear(definition, faction, hex)
+        Unit unit = battle.TrySummonUnitNear(definition, faction, hex)
             ?? throw new HarnessFaultException($"Could not place {definition} at {hex}.");
         return battle.Grid.GetUnitPosition(unit.Id) == hex
             ? unit
@@ -28,19 +28,19 @@ internal static class ArenaPlacement
     }
 
     public static void Wound(BattleAggregate battle, Unit unit, int amount) =>
-        battle.DealDamage(null, unit.Id, amount, DamageType.True);
+        battle.DealDamage(null, unit.Id, amount, DamageType.True, DamageOrigin.Attack);
 
     /// <summary>Wounds a unit down to exactly the given health.</summary>
     public static void WoundTo(BattleAggregate battle, Unit unit, int health) => Wound(battle, unit, unit.CurrentHp - health);
 
     public static void Kill(BattleAggregate battle, Unit unit) =>
-        battle.DealDamage(null, unit.Id, unit.CurrentHp + unit.Shield + LethalMargin, DamageType.True);
+        battle.DealDamage(null, unit.Id, unit.CurrentHp + unit.Shield + LethalMargin, DamageType.True, DamageOrigin.Attack);
 
     public static void PromoteToApex(BattleAggregate battle, Unit unit)
     {
         while (unit.Tier < 3)
         {
-            if (!battle.PromoteUnit(unit.Id))
+            if (!battle.TryPromoteUnit(unit.Id))
             {
                 throw new HarnessFaultException($"Could not promote {unit.Id}.");
             }
@@ -75,14 +75,13 @@ internal static class ArenaPlacement
     /// Draws the whole draw pile and discards what it drew, so the next draw reshuffles the discard pile. The hand
     /// keeps what it held, and no shuffle runs, so this takes no randomness.
     /// </summary>
-    public static void EmptyDrawPile(BattleAggregate battle)
+    public static void EmptyDrawPile(BattleAggregate battle, DeckAggregate deck)
     {
-        foreach (CardInstance card in battle.Deck.Draw(battle.Deck.DrawPile.Count, battle.Rng))
+        int held = deck.Hand.Count;
+        deck.Draw(deck.DrawPile.Count, battle.Rng);
+        foreach (CardInstance card in deck.Hand.Skip(held).ToList())
         {
-            if (!battle.Deck.MoveFromHandToDiscard(card.Id))
-            {
-                throw new HarnessFaultException($"Drawn card {card.Id} is not in the hand.");
-            }
+            deck.MoveFromHandToDiscard(card.Id);
         }
     }
 }

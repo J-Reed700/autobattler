@@ -114,7 +114,7 @@ internal sealed class RouteWalker
             Assert.Equal(RunOperationError.None, session.ClaimRewardCard(reward.CardChoices[0].CardDefId).Error);
         }
 
-        if (reward.Relic is not null)
+        if (reward.MajorSpoils.Relic is not null)
         {
             Assert.Equal(RunOperationError.None, session.ClaimRewardRelic().Error);
         }
@@ -126,7 +126,7 @@ internal sealed class RouteWalker
     /// <summary>Upgrades the first card that has no upgrade, or rests when every card has one.</summary>
     private static void UseForge(RunSession session, RunSnapshot room)
     {
-        RunCardSnapshot? upgradable = room.Inventory.Deck.FirstOrDefault(static c => c.UpgradeLevel == 0);
+        RunCardSnapshot? upgradable = room.Inventory.Deck.FirstOrDefault(static c => c.Loadout.UpgradeLevel == 0);
         RunOperationResult used = upgradable is not null
             ? session.UseForgeUpgrade(upgradable.RunCardId)
             : session.UseForgeRest();
@@ -140,7 +140,7 @@ internal sealed class RouteWalker
     {
         Assert.NotNull(room.PhaseState.ActiveShop);
         ShopCardOfferSnapshot? affordable = room.PhaseState.ActiveShop.Cards
-            .FirstOrDefault(o => !o.IsPurchased && o.Price <= room.Inventory.Salvage);
+            .FirstOrDefault(o => !o.IsPurchased && o.Price.Amount <= room.Inventory.Salvage);
         if (affordable is not null)
         {
             Assert.Equal(RunOperationError.None, session.BuyShopCard(affordable.OfferIndex).Error);
@@ -186,7 +186,7 @@ internal sealed class RouteWalker
         for (int i = 0; i < anomaly.Choices.Count; i++)
         {
             AnomalyChoiceDefinition choice = anomaly.Choices[i];
-            if (choice.SalvageDelta >= -currentSalvage && choice.HpDelta >= 0 && choice.MaxHpDelta >= 0)
+            if (choice.Resources.SalvageDelta >= -currentSalvage && choice.Resources.HpDelta >= 0 && choice.Resources.MaxHpDelta >= 0)
             {
                 return i;
             }
@@ -194,7 +194,7 @@ internal sealed class RouteWalker
 
         for (int i = 0; i < anomaly.Choices.Count; i++)
         {
-            if (anomaly.Choices[i].SalvageDelta >= -currentSalvage)
+            if (anomaly.Choices[i].Resources.SalvageDelta >= -currentSalvage)
             {
                 return i;
             }

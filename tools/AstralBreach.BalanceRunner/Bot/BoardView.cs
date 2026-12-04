@@ -22,7 +22,7 @@ internal sealed class BoardView
         NonBannerAllies = [.. Allies.Where(u => u.Profile.UnitClass != UnitClass.Banner)];
 
         // The commander's death ends the battle, and the bot decides only while the battle is in progress.
-        Commander = Allies.FirstOrDefault(u => u.Profile.UnitClass == UnitClass.Commander)
+        Commander = snapshot.CommanderUnit
             ?? throw new InvalidOperationException("The player's commander is not on the board, so the battle is over and the bot has nothing to decide.");
     }
 

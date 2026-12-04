@@ -107,28 +107,22 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
         var completedAt = new DateTimeOffset(2026, 11, 29, 6, 30, 0, TimeSpan.Zero);
         return MetaProfile.Empty
             .RecordRun(new RunHistoryEntry(
-                RunId: RunIds.For(123456UL, Vaelis, TestHelpers.RunStamp),
-                Seed: 123456UL,
-                CommanderId: Vaelis,
-                CommanderName: "Vaelis",
-                Mode: BattleModeKind.TacticalClash,
-                BreachDepth: 3,
-                Victory: true,
-                ActReached: 3,
-                BattlesWon: 11,
-                ElitesDefeated: 2,
+                new RunIdentity(
+                    RunId: RunIds.For(123456UL, Vaelis, TestHelpers.RunStamp),
+                    Seed: 123456UL,
+                    CommanderId: Vaelis,
+                    Mode: BattleModeKind.TacticalClash,
+                    BreachDepth: 3),
+                new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 11, ElitesDefeated: 2),
                 CompletedAtUtc: completedAt))
             .RecordRun(new RunHistoryEntry(
-                RunId: RunIds.For(789012UL, Kaelen, TestHelpers.RunStamp),
-                Seed: 789012UL,
-                CommanderId: Kaelen,
-                CommanderName: "Kaelen",
-                Mode: BattleModeKind.RealtimeBlitz,
-                BreachDepth: 5,
-                Victory: false,
-                ActReached: 2,
-                BattlesWon: 5,
-                ElitesDefeated: 1,
+                new RunIdentity(
+                    RunId: RunIds.For(789012UL, Kaelen, TestHelpers.RunStamp),
+                    Seed: 789012UL,
+                    CommanderId: Kaelen,
+                    Mode: BattleModeKind.RealtimeBlitz,
+                    BreachDepth: 5),
+                new RunOutcome(Victory: false, ActReached: 2, BattlesWon: 5, ElitesDefeated: 1),
                 CompletedAtUtc: completedAt.AddHours(1)));
     }
 }

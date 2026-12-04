@@ -12,6 +12,6 @@ public static class CostedCardNameText
     public static string For(RunCardSnapshot card)
     {
         ArgumentNullException.ThrowIfNull(card);
-        return $"[{CardCostText.For(card.Cost)}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.UpgradeLevel)}";
+        return $"[{CardCostText.For(card.Cost)}⚡] {CardNameText.WithUpgrade(card.Definition.Name, card.Loadout.UpgradeLevel)}";
     }
 }

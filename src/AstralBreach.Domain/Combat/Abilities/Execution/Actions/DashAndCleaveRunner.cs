@@ -22,7 +22,7 @@ internal sealed class DashAndCleaveRunner : ActionRunner<DashAndCleaveAction>
         Unit? nearest = UnitQueries.NearestFirst(battle, enemies, start).FirstOrDefault();
         if (nearest is not null && battle.Grid.GetUnitPosition(nearest.Id) is HexCoord enemyHex)
         {
-            battle.DashUnitToward(target.Id, enemyHex, action.DashDistance);
+            battle.TryDashUnitToward(target.Id, enemyHex, action.DashDistance);
         }
 
         if (battle.Grid.GetUnitPosition(target.Id) is not HexCoord stop)

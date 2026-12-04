@@ -13,15 +13,17 @@
 #     attempted once, leaves no voice behind, and no play throws. SfxManager reports that failure to Godot's error
 #     log, and it is the one ERROR line the log may hold;
 #   - loads override stand-ins (an .ogg and a .wav for one cue, a lone .wav for another) through Godot's
-#     ResourceLoader, from a pack it writes to a temporary folder and mounts.
+#     ResourceLoader, from a pack it writes to a temporary folder and mounts; then a remap whose resource is
+#     missing, which SfxOverrides must refuse by throwing. Godot logs that load failure as ERROR lines, which are
+#     the only other ERROR lines the log may hold.
 # The one SfxManager line no check runs is its reading of the real display server's name: the check is headless,
 # so it names a stand-in display that can play.
 #
 # The golden has one writer, the Audio tests (ASTRAL_UPDATE_GOLDEN=1); this script only compares.
 #
 # Exits non-zero when Godot exits non-zero or hangs, when the log contains SFX ENGINE CHECK FAIL or "Unhandled
-# exception", when the deliberate start failure is not logged as an ERROR exactly once or the log holds any other
-# ERROR, when the check printed no pass line, or when any cue line differs from the golden.
+# exception", when the deliberate start failure is not logged as an ERROR exactly once or the log holds any ERROR
+# besides it and the unloadable override's load failure, when the check printed no pass line, or when any cue line differs from the golden.
 set -euo pipefail
 
 DOTNET="${DOTNET:-/usr/local/share/dotnet/dotnet}"
@@ -35,6 +37,8 @@ CHECK_SCENE="res://Diagnostics/SfxEngineCheck.tscn"
 PASS_MARKER='SFX ENGINE CHECK OK: '
 # What the failed-start check's deliberate failure says; stated here independently of SfxFailedStartCheck.
 FAILED_START_MARKER='sfx-engine-check: deliberate playback start failure'
+# The engine's own words for the stand-in override it cannot load: the missing resource, then the .wav that remaps to it.
+UNLOADABLE_MARKER='sfx-engine-check-promote.wav\|Assets/Audio/promote.wav'
 
 usage() {
   cat <<'EOF'
@@ -113,7 +117,9 @@ if grep -q 'SFX ENGINE CHECK FAIL' "$log"; then failures+=("the check reported S
 error_lines=$(grep -c 'ERROR' "$log" || true)
 logged_failures=$(grep 'ERROR' "$log" | grep -cF "$FAILED_START_MARKER" || true)
 if [[ "$logged_failures" -ne 1 ]]; then failures+=("the deliberate start failure was logged as an ERROR $logged_failures times, not once"); fi
-if [[ "$error_lines" -ne "$logged_failures" ]]; then failures+=("the log contains an ERROR besides the deliberate start failure"); fi
+unloadable_lines=$(grep 'ERROR' "$log" | grep -c "$UNLOADABLE_MARKER" || true)
+if [[ "$unloadable_lines" -eq 0 ]]; then failures+=("Godot logged no load failure for the unloadable override"); fi
+if [[ "$error_lines" -ne $((logged_failures + unloadable_lines)) ]]; then failures+=("the log contains an ERROR besides the deliberate start failure and the unloadable override"); fi
 if grep -q 'Unhandled exception' "$log"; then failures+=("the log contains an unhandled exception"); fi
 if [[ ! -s "$dump" ]]; then failures+=("the check wrote no cue lines"); fi
 if ! grep -q "^$PASS_MARKER" "$log"; then failures+=("the check printed no pass line"); fi

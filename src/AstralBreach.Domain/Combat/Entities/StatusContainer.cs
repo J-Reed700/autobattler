@@ -3,77 +3,87 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Combat.Entities;
 
 /// <summary>
-/// Tracks active status stacks and freeze duration for a single unit.
+/// The status stacks and freeze duration of a single unit. Only the unit changes them, so everything else reads them
+/// through <see cref="IStatusReadout"/>.
 /// </summary>
-public sealed class StatusContainer
+public sealed class StatusContainer : IStatusReadout
 {
     public const int StasisFreezeThreshold = 10;
-    public const int StasisFreezeDurationTicks = 30; // 1.5s at 20Hz
+
+    /// <summary>The share of haste and mana regeneration each Stasis stack takes away.</summary>
+    public const double StasisSlowPerStack = 0.06;
+
+    /// <summary>
+    /// The deepest slow Stasis gives. Stacks are spent on a freeze the moment they reach the freeze threshold, so a unit
+    /// never bears more than one stack fewer.
+    /// </summary>
+    public const double StasisDeepestSlow = (StasisFreezeThreshold - 1) * StasisSlowPerStack;
+
+    /// <summary>How long a freeze lasts, in ticks.</summary>
+    public static readonly int StasisFreezeDurationTicks = BattleTempo.Ticks(1.5);
 
     private readonly Dictionary<StatusType, int> _stacks = [];
 
     public int FreezeRemainingTicks { get; private set; }
+
     public bool IsFrozen => FreezeRemainingTicks > 0;
 
     public int GetStacks(StatusType status) =>
         _stacks.TryGetValue(status, out int count) ? count : 0;
 
-    public IReadOnlyDictionary<StatusType, int> AllStacks => _stacks;
+    public IReadOnlyDictionary<StatusType, int> AllStacks => _stacks.AsReadOnly();
 
-    /// <summary>
-    /// Adds stacks and returns true if Stasis threshold triggered a Freeze.
-    /// </summary>
-    public bool AddStacks(StatusType status, int amount)
+    public double StasisSlowFactor => 1.0 - (GetStacks(StatusType.Stasis) * StasisSlowPerStack);
+
+    /// <summary>Stasis never rests at the freeze threshold: reaching it spends the stacks on a freeze.</summary>
+    public bool WouldFreeze(StatusType status, int stacks) =>
+        status == StatusType.Stasis && stacks > 0 && GetStacks(status) + stacks >= StasisFreezeThreshold;
+
+    /// <summary>Adds stacks; Stasis that reaches the freeze threshold is consumed in the same call and freezes the unit.</summary>
+    internal void AddStacks(StatusType status, int amount)
     {
-        if (amount <= 0)
-        {
-            return false;
-        }
-
-        int current = GetStacks(status) + amount;
-        if (status == StatusType.Stasis && current >= StasisFreezeThreshold)
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        if (WouldFreeze(status, amount))
         {
             _stacks.Remove(StatusType.Stasis);
             FreezeRemainingTicks = Math.Max(FreezeRemainingTicks, StasisFreezeDurationTicks);
-            return true;
+            return;
         }
 
-        _stacks[status] = current;
-        return false;
+        _stacks[status] = GetStacks(status) + amount;
     }
 
-    public int ConsumeStacks(StatusType status, int amount)
+    /// <summary>Removes up to <paramref name="amount"/> stacks of <paramref name="status"/>; a unit bearing fewer loses them all.</summary>
+    internal void ConsumeStacks(StatusType status, int amount)
     {
-        if (amount <= 0 || !_stacks.TryGetValue(status, out int current) || current <= 0)
-        {
-            return 0;
-        }
-
-        int removed = Math.Min(current, amount);
-        int remaining = current - removed;
-        if (remaining <= 0)
-        {
-            _stacks.Remove(status);
-        }
-        else
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        int remaining = GetStacks(status) - amount;
+        if (remaining > 0)
         {
             _stacks[status] = remaining;
         }
-
-        return removed;
+        else
+        {
+            _stacks.Remove(status);
+        }
     }
 
-    public int ConsumeAll(StatusType status)
+    internal void ConsumeAll(StatusType status) => _stacks.Remove(status);
+
+    internal void CleanseNegative()
     {
-        if (!_stacks.Remove(status, out int current))
+        foreach (StatusType status in Enum.GetValues<StatusType>())
         {
-            return 0;
+            if (IsNegative(status))
+            {
+                _stacks.Remove(status);
+            }
         }
 
-        return current;
+        ClearFreeze();
     }
 
-    public void TickFreeze()
+    internal void TickFreeze()
     {
         if (FreezeRemainingTicks > 0)
         {
@@ -81,8 +91,12 @@ public sealed class StatusContainer
         }
     }
 
-    public void ClearFreeze()
+    internal void ClearFreeze() => FreezeRemainingTicks = 0;
+
+    private static bool IsNegative(StatusType status) => status switch
     {
-        FreezeRemainingTicks = 0;
-    }
+        StatusType.PlasmaBurn or StatusType.RiftBleed or StatusType.Stasis or
+            StatusType.Overload or StatusType.Blight => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Unknown status type.")
+    };
 }

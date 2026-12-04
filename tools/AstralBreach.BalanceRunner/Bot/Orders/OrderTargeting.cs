@@ -24,14 +24,14 @@ internal sealed class OrderTargeting(IContentCatalog catalog, UnitBaseStats base
     public TargetChoice Choose(CardSnapshot card, BoardView view)
     {
         CardDefinition order = catalog.GetCard(card.DefId);
-        int selfDamage = order.CommanderHealthCost();
-        if (selfDamage > 0 && !SelfDamagePolicy.Allows(card, order, selfDamage, view.Snapshot))
+        int selfDamage = order.Play.CommanderHealthCost();
+        if (selfDamage > 0 && !SelfDamagePolicy.Allows(card, order, view.Snapshot))
         {
             return TargetChoice.Skip;
         }
 
         var play = new OrderPlay(card, order, view);
-        return order.TargetRule switch
+        return order.Play.TargetRule switch
         {
             CardTargetRule.None => _untargeted.Choose(play),
             CardTargetRule.AnyEnemy => view.Enemies.IsEmpty ? TargetChoice.Skip : _againstEnemies.Choose(play),
@@ -39,7 +39,7 @@ internal sealed class OrderTargeting(IContentCatalog catalog, UnitBaseStats base
             CardTargetRule.AnyUnit => _onAnyUnit.Choose(play),
             CardTargetRule.AnyHex => _onHexes.Choose(play),
             CardTargetRule.OpenHexForCommander => _commanderEscapes.Choose(play),
-            _ => throw new InvalidOperationException($"Order {order.Id} has target rule {order.TargetRule}, which the bot has no tactic for."),
+            _ => throw new InvalidOperationException($"Order {order.Id} has target rule {order.Play.TargetRule}, which the bot has no tactic for."),
         };
     }
 }

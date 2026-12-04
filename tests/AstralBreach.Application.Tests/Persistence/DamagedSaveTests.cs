@@ -4,6 +4,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -89,7 +90,7 @@ public sealed class DamagedSaveTests : IDisposable
     [Fact]
     public void InspectAndResumeAgreeOnEveryDamagedRunSave()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         IReadOnlyList<string> failures = CheckEachVariant(SaveFileKind.Run, static _ => true, () =>
         {
@@ -126,7 +127,7 @@ public sealed class DamagedSaveTests : IDisposable
     [Fact]
     public void ValueDamageIsCorruptUnlessTheValueIsLegalWhereItLands()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var matched = new HashSet<string>(StringComparer.Ordinal);
         var corrupt = new HashSet<string>(StringComparer.Ordinal);
 

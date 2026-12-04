@@ -8,20 +8,21 @@ namespace AstralBreach.Domain.Battle.Units;
 
 /// <summary>
 /// What the battle's rules do to one living unit besides damage and movement: shield, heal, mana, statuses and stat
-/// changes, each with the event that reports it. A dead or unknown unit is left alone.
+/// changes, each with the event that reports it. A dead unit is left alone; a unit the battle never gave out is a
+/// fault.
 /// </summary>
 internal sealed class UnitEffects(BattleRoster roster, BattleSynergies synergies, BattleTimeline timeline, IDomainEventBus bus)
 {
     /// <summary>
-    /// Shields a living unit by <paramref name="rawAmount"/>, scaled by its own side's Aegis synergy, and returns how
+    /// Shields a living unit by <paramref name="rawAmount"/>, scaled by its own side's Aegis synergy, and reports how
     /// much it gained.
     /// </summary>
-    public int GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount)
+    public void GrantShield(UnitId? sourceId, UnitId targetId, int rawAmount)
     {
         Unit? target = roster.FindLiving(targetId);
         if (target is null || rawAmount <= 0)
         {
-            return 0;
+            return;
         }
 
         int scaledAmount = (int)Math.Round(rawAmount * synergies.For(target.Faction).ShieldMultiplier);
@@ -31,16 +32,15 @@ internal sealed class UnitEffects(BattleRoster roster, BattleSynergies synergies
         {
             bus.Publish(new ShieldGainedEvent(timeline.CurrentTick, sourceId, targetId, added));
         }
-
-        return added;
     }
 
-    public int Heal(UnitId? sourceId, UnitId targetId, int rawAmount)
+    /// <summary>Heals a living unit by <paramref name="rawAmount"/>, less what Blight takes, and reports how much it healed.</summary>
+    public void Heal(UnitId? sourceId, UnitId targetId, int rawAmount)
     {
         Unit? target = roster.FindLiving(targetId);
         if (target is null)
         {
-            return 0;
+            return;
         }
 
         int healed = target.Heal(rawAmount);
@@ -48,8 +48,6 @@ internal sealed class UnitEffects(BattleRoster roster, BattleSynergies synergies
         {
             bus.Publish(new HealAppliedEvent(timeline.CurrentTick, sourceId, targetId, healed));
         }
-
-        return healed;
     }
 
     public double GrantMana(UnitId? sourceId, UnitId targetId, double amount)
@@ -86,22 +84,26 @@ internal sealed class UnitEffects(BattleRoster roster, BattleSynergies synergies
         return drained;
     }
 
+    /// <summary>Puts <paramref name="stacks"/> stacks of a status on a living unit and reports it.</summary>
+    /// <exception cref="ArgumentOutOfRangeException"><paramref name="stacks"/> is not positive.</exception>
     public void ApplyStatus(UnitId? sourceId, UnitId targetId, StatusType status, int stacks)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(stacks);
         Unit? target = roster.FindLiving(targetId);
-        if (target is null || stacks <= 0)
+        if (target is null)
         {
             return;
         }
 
-        bool triggeredFreeze = target.Statuses.AddStacks(status, stacks);
+        bool triggeredFreeze = target.Statuses.WouldFreeze(status, stacks);
+        target.AddStatusStacks(status, stacks);
         bus.Publish(new StatusAppliedEvent(timeline.CurrentTick, sourceId, targetId, status, stacks, triggeredFreeze));
     }
 
     public void BuffStats(UnitId targetId, StatModifier modifier) => roster.FindLiving(targetId)?.ApplyStatModifier(modifier);
 
-    /// <summary>Strips up to <paramref name="maxAmount"/> shield from a living unit, all of it when 0, and returns how much.</summary>
-    public int StripShield(UnitId targetId, int maxAmount) => roster.FindLiving(targetId)?.StripShield(maxAmount) ?? 0;
+    /// <summary>Strips all the shield from a living unit.</summary>
+    public void StripAllShield(UnitId targetId) => roster.FindLiving(targetId)?.StripAllShield();
 
     public void CleanseStatuses(UnitId targetId) => roster.FindLiving(targetId)?.CleanseNegativeStatuses();
 }

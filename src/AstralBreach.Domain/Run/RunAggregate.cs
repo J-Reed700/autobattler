@@ -22,7 +22,7 @@ public sealed class RunAggregate
         _content = content;
     }
 
-    public string RunId => _state.Setup.RunId;
+    public RunId RunId => _state.Setup.RunId;
     public ulong Seed => _state.Setup.Seed;
     public CommanderDefinition Commander => _state.Setup.Commander;
     public BattleModeKind Mode => _state.Setup.Mode;
@@ -46,13 +46,28 @@ public sealed class RunAggregate
     public AnomalyEventDefId? ActiveEventId => _state.Position.ActiveEventId;
     public VaultCacheState? ActiveVault => _state.Position.ActiveVault;
     public ArmoryRelayState? ActiveArmory => _state.Position.ActiveArmory;
-    public string? LastEventSummary => _state.Position.LastEventSummary;
+    public RoomOutcome? LastOutcome => _state.Position.LastOutcome;
     public ActTransitionState? PendingActTransition => _state.Position.PendingActTransition;
     public CosmeticDefId? VictoryCosmeticReward => _state.Position.VictoryCosmeticReward;
     public CosmeticDefId? CosmeticDrop => _state.Position.CosmeticDrop;
     public int BattlesWon => _state.Progress.BattlesWon;
     public int ElitesDefeated => _state.Progress.ElitesDefeated;
     public int StepCounter => _state.Progress.StepCounter;
+
+    /// <summary>
+    /// How many floors the run has cleared across its acts. A node's floor is cleared once its battle is won or its room
+    /// is left for the map, so the node the commander fell on doesn't count.
+    /// </summary>
+    public int FloorsCleared => _state.Position.FloorsCleared;
+
+    /// <summary>Whether the deck is above its minimum size, so a card can still leave it.</summary>
+    public bool DeckCanLoseCard => _state.Deck.CanLoseCard;
+
+    /// <summary>
+    /// How the Void Market prices its stock for the run as it stands: the breach depth's multiplier, less the discount
+    /// the owned relics give.
+    /// </summary>
+    public ShopPricing ShopPricing => ShopStock.Pricing(_state, _content);
 
     /// <summary>
     /// Starts a run on the first act's <paramref name="map"/>, drawing from <paramref name="content"/>, with an ID that
@@ -87,18 +102,21 @@ public sealed class RunAggregate
     public static RunAggregate FromMemento(RunMemento memento, ActMap map, IContentDefinitions content)
     {
         RunRoom room = RunRestoreRules.CheckedRoom(memento, map, content);
-        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.CommanderId]);
+        RunState state = RunMementoMapping.ToState(memento, map, room, content.Commanders[memento.Identity.CommanderId]);
         return new RunAggregate(state, RunContent.From(content));
     }
 
     public RunMemento ToMemento() => RunMementoMapping.ToMemento(_state);
 
+    /// <summary>Whether the run's Salvage covers <paramref name="price"/>.</summary>
+    public bool CanAfford(int price) => _state.Resources.CanAfford(price);
+
     public RunOperationError SetMode(BattleModeKind mode) => Apply(BattleModeChoice.Choose(_state, mode));
 
-    public RunOperationError EquipItemOnCard(int runCardId, ItemDefId itemId) =>
+    public RunOperationError EquipItemOnCard(RunCardId runCardId, ItemDefId itemId) =>
         Apply(LoadoutActions.EquipOnCard(_state, _content, runCardId, itemId));
 
-    public RunOperationError UnequipItemFromCard(int runCardId, ItemDefId itemId) =>
+    public RunOperationError UnequipItemFromCard(RunCardId runCardId, ItemDefId itemId) =>
         Apply(LoadoutActions.UnequipFromCard(_state, runCardId, itemId));
 
     public RunOperationError EquipItemOnCommander(ItemDefId itemId) => Apply(LoadoutActions.EquipOnCommander(_state, _content, itemId));
@@ -125,6 +143,12 @@ public sealed class RunAggregate
 
     public RunOperationError ClaimActTransitionRelic(RelicDefId relicId) => Apply(ActTransitions.ClaimRelic(_state, relicId));
 
+    /// <summary>
+    /// The act the run moves on to from its act transition, in <paramref name="actNumber"/>, or the refusal that says why
+    /// it can't. The map for that act is made before <see cref="AdvanceToNextAct"/> is asked to start it.
+    /// </summary>
+    public RunOperationError NextAct(out int actNumber) => ActTransitions.NextAct(_state, out actNumber);
+
     /// <exception cref="UnknownContentException">An encounter or event on <paramref name="nextActMap"/> is one the run's content doesn't define.</exception>
     public RunOperationError AdvanceToNextAct(ActMap nextActMap)
     {
@@ -143,15 +167,15 @@ public sealed class RunAggregate
 
     public RunOperationError ClaimArmoryCard(CardDefId cardId) => Apply(ArmoryClaims.ClaimCard(_state, _content, cardId));
 
-    public RunOperationError ReplicateDeckCardAtArmory(int runCardId) => Apply(ArmoryClaims.Replicate(_state, runCardId));
+    public RunOperationError ReplicateDeckCardAtArmory(RunCardId runCardId) => Apply(ArmoryClaims.Replicate(_state, runCardId));
 
     public RunOperationError LeaveArmoryRelay() => Apply(ArmoryClaims.Leave(_state));
 
     public RunOperationError UseForgeRest() => Apply(ForgeActions.Rest(_state));
 
-    public RunOperationError UseForgeUpgrade(int runCardId) => Apply(ForgeActions.Upgrade(_state, runCardId));
+    public RunOperationError UseForgeUpgrade(RunCardId runCardId) => Apply(ForgeActions.Upgrade(_state, runCardId));
 
-    public RunOperationError UseForgeEnchant(int runCardId, EnchantmentDefId enchantmentId) =>
+    public RunOperationError UseForgeEnchant(RunCardId runCardId, EnchantmentDefId enchantmentId) =>
         Apply(ForgeActions.Enchant(_state, _content, runCardId, enchantmentId));
 
     public RunOperationError BuyShopCard(int offerIndex) => Apply(ShopTransactions.BuyCard(_state, _content, offerIndex));
@@ -162,7 +186,7 @@ public sealed class RunAggregate
 
     public RunOperationError BuyShopItem(int offerIndex) => Apply(ShopTransactions.BuyItem(_state, offerIndex));
 
-    public RunOperationError RemoveCardAtShop(int runCardId) => Apply(ShopTransactions.RemoveCard(_state, runCardId));
+    public RunOperationError RemoveCardAtShop(RunCardId runCardId) => Apply(ShopTransactions.RemoveCard(_state, runCardId));
 
     public RunOperationError LeaveShop() => Apply(ShopTransactions.Leave(_state));
 

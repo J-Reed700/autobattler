@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -12,39 +11,34 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartLegendBar : PanelContainer
 {
-    private static readonly ImmutableArray<Color> SwatchColors =
-    [
-        new(0.76f, 0.20f, 0.20f, 1.0f),
-        new(0.84f, 0.62f, 0.20f, 1.0f),
-        new(0.26f, 0.48f, 0.78f, 1.0f)
-    ];
-
+    private readonly ArtLibrary _art;
     private readonly List<(PanelContainer Pill, MapNodeType? Type, bool Hazard)> _pills = [];
-    private readonly List<Button> _swatchButtons = [];
-    private Button? _sketchToggle;
-    private Button? _undoButton;
-    private Button? _clearButton;
+    private readonly List<(SketchInk Ink, Button Button)> _swatchButtons = [];
+    private readonly Button _undoButton;
+    private readonly Button _clearButton;
+    private readonly Button _sketchToggle;
 
     private MapNodeType? _pinnedType;
     private bool _pinnedHazard;
     private MapNodeType? _hoveredType;
     private bool _hoveredHazard;
-    private int _activeColorIndex;
+    private SketchInk _activeInk = SketchInk.CrimsonWax;
     private bool _sketchMode;
 
     public event Action<MapNodeType?, bool>? FilterChanged;
     public event Action<bool>? SketchModeToggled;
-    public event Action<int>? InkColorSelected;
+    public event Action<SketchInk>? InkColorSelected;
     public event Action? UndoSketchRequested;
     public event Action? ClearSketchRequested;
 
-    public StarChartLegendBar()
+    public StarChartLegendBar(ArtLibrary art)
     {
+        _art = art;
         MouseFilter = MouseFilterEnum.Stop;
         AddThemeStyleboxOverride(
             "panel",
             AstralUiKit.MakeTacticalPanel(
-                new Color(0.065f, 0.055f, 0.050f, 0.94f),
+                StarChartTheme.LegendPanelBg,
                 AstralPalette.AccentBrass.Darkened(0.25f),
                 cornerRadius: 4,
                 borderWidth: 1,
@@ -63,33 +57,28 @@ internal sealed partial class StarChartLegendBar : PanelContainer
 
         AddLegendEntries(row);
         row.AddChild(AstralUiKit.CreateVerticalRule(18f, AstralPalette.HairlineStrong));
-        AddSketchControls(row);
+        _sketchToggle = AddSketchControls(row);
+        _undoButton = AddStrokeButton(row, "↶", fontSize: 11, "Undo last map stroke", () => UndoSketchRequested?.Invoke());
+        _clearButton = AddStrokeButton(row, "✕", fontSize: 10, "Clear map sketches", () => ClearSketchRequested?.Invoke());
         RefreshAllStyles();
     }
 
     public void UpdateStrokeCount(int count)
     {
-        if (_undoButton is not null)
-        {
-            _undoButton.Disabled = count <= 0;
-        }
-
-        if (_clearButton is not null)
-        {
-            _clearButton.Disabled = count <= 0;
-        }
+        _undoButton.Disabled = count <= 0;
+        _clearButton.Disabled = count <= 0;
     }
 
     private void AddLegendEntries(HBoxContainer row)
     {
-        AddPill(row, MapNodeType.Skirmish, false, "SKIRMISH", "Hover or click to highlight Skirmish sectors.");
-        AddPill(row, MapNodeType.Elite, false, "ELITE", "Hover or click to highlight Elite sectors.");
-        AddPill(row, MapNodeType.ForgeCamp, false, "FORGE", "Hover or click to highlight Forge Campfires.");
-        AddPill(row, MapNodeType.VoidMarket, false, "MARKET", "Hover or click to highlight Void Markets.");
-        AddPill(row, MapNodeType.AnomalyShrine, false, "SHRINE", "Hover or click to highlight Anomaly Shrines.");
-        AddPill(row, MapNodeType.TreasureVault, false, "VAULT", "Hover or click to highlight Treasure Vaults.");
-        AddPill(row, MapNodeType.ArmoryRelay, false, "ARMORY", "Hover or click to highlight Armory Relays.");
-        AddPill(row, MapNodeType.Boss, false, "BOSS", "Hover or click to highlight the Act Boss.");
+        AddPill(row, MapNodeType.Skirmish, false, StarChartTheme.FormatNodeType(MapNodeType.Skirmish), "Hover or click to highlight Skirmish sectors.");
+        AddPill(row, MapNodeType.Elite, false, StarChartTheme.FormatNodeType(MapNodeType.Elite), "Hover or click to highlight Elite sectors.");
+        AddPill(row, MapNodeType.ForgeCamp, false, StarChartTheme.FormatNodeType(MapNodeType.ForgeCamp), "Hover or click to highlight Forge Campfires.");
+        AddPill(row, MapNodeType.VoidMarket, false, StarChartTheme.FormatNodeType(MapNodeType.VoidMarket), "Hover or click to highlight Void Markets.");
+        AddPill(row, MapNodeType.AnomalyShrine, false, StarChartTheme.FormatNodeType(MapNodeType.AnomalyShrine), "Hover or click to highlight Anomaly Shrines.");
+        AddPill(row, MapNodeType.TreasureVault, false, StarChartTheme.FormatNodeType(MapNodeType.TreasureVault), "Hover or click to highlight Treasure Vaults.");
+        AddPill(row, MapNodeType.ArmoryRelay, false, StarChartTheme.FormatNodeType(MapNodeType.ArmoryRelay), "Hover or click to highlight Armory Relays.");
+        AddPill(row, MapNodeType.Boss, false, StarChartTheme.FormatNodeType(MapNodeType.Boss), "Hover or click to highlight the Act Boss.");
         AddPill(row, null, true, "◆ HAZARD", "Hover or click to highlight Sector Hazard nodes.");
     }
 
@@ -111,7 +100,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         row.AddChild(pill);
     }
 
-    private static MarginContainer CreatePillContent(MapNodeType? type, bool hazard, string labelText)
+    private MarginContainer CreatePillContent(MapNodeType? type, bool hazard, string labelText)
     {
         var inner = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore };
         inner.AddThemeConstantOverride("margin_left", 5);
@@ -123,11 +112,11 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         cell.AddThemeConstantOverride("separation", 4);
         inner.AddChild(cell);
 
-        if (type.HasValue && ArtRegistry.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)) is { } icon)
+        if (type.HasValue)
         {
             cell.AddChild(new TextureRect
             {
-                Texture = icon,
+                Texture = _art.GetMapIcon(StarChartTheme.GetNodeIconKey(type.Value)),
                 CustomMinimumSize = new Vector2(14f, 14f),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
@@ -141,16 +130,16 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         return inner;
     }
 
-    private void AddSketchControls(HBoxContainer row)
+    // The sketch toggle, then the ink swatches; returns the toggle.
+    private Button AddSketchControls(HBoxContainer row)
     {
-        _sketchToggle = AstralUiKit.CreateGhostButton("✎ SKETCH", minHeight: 24f, fontSize: 9);
-        _sketchToggle.TooltipText = "Toggle Left-Click Sketch Pen (or Right-Click Drag anytime on the map)";
-        _sketchToggle.Pressed += OnToggleSketchMode;
-        row.AddChild(_sketchToggle);
+        Button toggle = AstralUiKit.CreateGhostButton("✎ SKETCH", minHeight: 24f, fontSize: 9);
+        toggle.TooltipText = "Toggle Left-Click Sketch Pen (or Right-Click Drag anytime on the map)";
+        toggle.Pressed += OnToggleSketchMode;
+        row.AddChild(toggle);
 
-        for (int i = 0; i < SwatchColors.Length; i++)
+        foreach (SketchInk ink in Enum.GetValues<SketchInk>())
         {
-            int idx = i;
             var swatch = new Button
             {
                 CustomMinimumSize = new Vector2(18f, 18f),
@@ -159,24 +148,24 @@ internal sealed partial class StarChartLegendBar : PanelContainer
                 MouseDefaultCursorShape = CursorShape.PointingHand,
                 TooltipText = "Select cartographer ink color"
             };
-            swatch.Pressed += () => SelectInkColor(idx);
-            _swatchButtons.Add(swatch);
+            swatch.Pressed += () => SelectInkColor(ink);
+            _swatchButtons.Add((ink, swatch));
             row.AddChild(swatch);
         }
 
-        _undoButton = AstralUiKit.CreateGhostButton("↶", minHeight: 24f, fontSize: 11);
-        _undoButton.CustomMinimumSize = new Vector2(24f, 24f);
-        _undoButton.TooltipText = "Undo last map stroke";
-        _undoButton.Disabled = true;
-        _undoButton.Pressed += () => UndoSketchRequested?.Invoke();
-        row.AddChild(_undoButton);
+        return toggle;
+    }
 
-        _clearButton = AstralUiKit.CreateGhostButton("✕", minHeight: 24f, fontSize: 10);
-        _clearButton.CustomMinimumSize = new Vector2(24f, 24f);
-        _clearButton.TooltipText = "Clear map sketches";
-        _clearButton.Disabled = true;
-        _clearButton.Pressed += () => ClearSketchRequested?.Invoke();
-        row.AddChild(_clearButton);
+    // A small button, disabled until there is a stroke for it to act on.
+    private static Button AddStrokeButton(HBoxContainer row, string glyph, int fontSize, string tooltip, Action pressed)
+    {
+        Button button = AstralUiKit.CreateGhostButton(glyph, minHeight: 24f, fontSize: fontSize);
+        button.CustomMinimumSize = new Vector2(24f, 24f);
+        button.TooltipText = tooltip;
+        button.Disabled = true;
+        button.Pressed += pressed;
+        row.AddChild(button);
+        return button;
     }
 
     private void OnPillHover(MapNodeType? type, bool hazard, bool entering)
@@ -207,10 +196,10 @@ internal sealed partial class StarChartLegendBar : PanelContainer
         RefreshAllStyles();
     }
 
-    private void SelectInkColor(int idx)
+    private void SelectInkColor(SketchInk ink)
     {
-        _activeColorIndex = idx;
-        InkColorSelected?.Invoke(idx);
+        _activeInk = ink;
+        InkColorSelected?.Invoke(ink);
         RefreshAllStyles();
     }
 
@@ -226,18 +215,22 @@ internal sealed partial class StarChartLegendBar : PanelContainer
     {
         RefreshPillStyles();
 
-        if (_sketchToggle is not null)
-        {
-            AstralUiKit.ApplySegmentedState(_sketchToggle, _sketchMode, AstralPalette.AccentBrass);
-        }
+        AstralUiKit.ApplySegmentedState(_sketchToggle, _sketchMode, AstralPalette.AccentBrass);
 
         for (int i = 0; i < _swatchButtons.Count; i++)
         {
-            Color border = i == _activeColorIndex ? AstralPalette.TextPrimary : new Color(0.20f, 0.20f, 0.22f, 0.9f);
-            StyleBoxFlat box = AstralUiKit.MakeTacticalPanel(SwatchColors[i], border, cornerRadius: 9, borderWidth: i == _activeColorIndex ? 2 : 1, shadowSize: 0);
-            _swatchButtons[i].AddThemeStyleboxOverride("normal", box);
-            _swatchButtons[i].AddThemeStyleboxOverride("hover", box);
-            _swatchButtons[i].AddThemeStyleboxOverride("pressed", box);
+            (SketchInk ink, Button button) = _swatchButtons[i];
+            bool selected = ink == _activeInk;
+            Color border = selected ? AstralPalette.TextPrimary : StarChartTheme.LegendSwatchInactiveBorder;
+            StyleBoxFlat box = AstralUiKit.MakeTacticalPanel(
+                StarChartTheme.GetSketchSwatchColor(ink),
+                border,
+                cornerRadius: 9,
+                borderWidth: selected ? 2 : 1,
+                shadowSize: 0);
+            button.AddThemeStyleboxOverride("normal", box);
+            button.AddThemeStyleboxOverride("hover", box);
+            button.AddThemeStyleboxOverride("pressed", box);
         }
     }
 
@@ -249,7 +242,7 @@ internal sealed partial class StarChartLegendBar : PanelContainer
             bool hasKey = type.HasValue || hazard;
             bool pinned = hasKey && _pinnedType == type && _pinnedHazard == hazard;
             bool hovered = hasKey && _hoveredType == type && _hoveredHazard == hazard;
-            Color bg = pinned ? new Color(0.24f, 0.18f, 0.10f, 0.96f) : hovered ? new Color(0.16f, 0.14f, 0.12f, 0.92f) : Colors.Transparent;
+            Color bg = pinned ? StarChartTheme.LegendPillPinnedBg : hovered ? StarChartTheme.LegendPillHoveredBg : Colors.Transparent;
             Color border = pinned ? AstralPalette.AccentBrassBright : hovered ? AstralPalette.AccentBrass : Colors.Transparent;
             pill.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(bg, border, cornerRadius: 3, borderWidth: 1, shadowSize: 0));
         }

@@ -6,7 +6,4 @@ public readonly record struct AbilityCastEvent(
     int Tick,
     UnitId CasterId,
     AbilityDefId AbilityId,
-    UnitId? PrimaryTargetId) : IDomainEvent
-{
-    public string EventKind => "AbilityCast";
-}
+    UnitId? PrimaryTargetId) : IDomainEvent;

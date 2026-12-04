@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -30,7 +31,7 @@ public sealed class MetaSaveMappingTests : IDisposable
               "equippedCosmeticsByCommander": { "vaelis": { "{{slotName}}": "a" } } } }
             """);
 
-        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load(TestHelpers.LoadRealCatalog());
+        SaveLoadResult<MetaProfile> result = new JsonMetaRepository(path).Load(ShippedContent.Catalog);
 
         Assert.Equal(SaveLoadStatus.Corrupt, result.Status);
         Assert.Contains("vaelis", result.Diagnostic, StringComparison.Ordinal);

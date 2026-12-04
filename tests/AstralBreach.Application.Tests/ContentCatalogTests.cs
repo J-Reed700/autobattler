@@ -1,8 +1,10 @@
+using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -11,7 +13,7 @@ public sealed class ContentCatalogTests
     [Fact]
     public void LoadFromDirectoryLoadsExpectedEntityCounts()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         Assert.Equal(138, catalog.Units.Count);
         Assert.Equal(220, catalog.Cards.Count);
@@ -31,9 +33,31 @@ public sealed class ContentCatalogTests
     }
 
     [Fact]
+    public void EveryUnitsActiveAbilityIsFoundByItsId()
+    {
+        JsonContentCatalog catalog = ShippedContent.Catalog;
+
+        Assert.All(
+            catalog.Units.Values.Select(unit => unit.Kit.ActiveAbility).OfType<AbilityDefinition>(),
+            ability => Assert.Same(ability, catalog.GetAbility(ability.Id)));
+    }
+
+    [Fact]
+    public void AnAbilityCastByTwoUnitsIsReportedAsAProblem()
+    {
+        LoadedContent<JsonContentCatalog> loaded = ContentEdits.LoadWithTwoUnitsCastingOneAbility();
+
+        Assert.Contains(loaded.Problems, problem => problem.Kind == ContentProblemKind.DuplicateAbilityId);
+    }
+
+    [Fact]
+    public void AnAbilityNoUnitCastsIsRefused() =>
+        Assert.Throws<KeyNotFoundException>(() => ShippedContent.Catalog.GetAbility(new AbilityDefId("ab_nobody_casts")));
+
+    [Fact]
     public void EveryCommanderFactionHasAnAbundantDraftableCardPool()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         // Every Commander must have an abundant non-starter faction-specific + neutral draftable card pool.
         foreach (string factionTag in new[] { "aegis", "ossuary", "chrono", "forge", "eclipse", "kinetic" })
@@ -43,8 +67,8 @@ public sealed class ContentCatalogTests
                             string.Equals(c.FactionTag, factionTag, StringComparison.OrdinalIgnoreCase))
                 .ToList();
             Assert.True(factionDraftable.Count >= 20, $"Faction '{factionTag}' faction-only draftable pool too small: {factionDraftable.Count}");
-            Assert.True(factionDraftable.Any(c => c.CardType == CardType.Banner), $"Faction '{factionTag}' missing draftable Banner.");
-            Assert.True(factionDraftable.Count(c => c.CardType == CardType.Augment) >= 2, $"Faction '{factionTag}' missing draftable Augments.");
+            Assert.True(factionDraftable.Any(c => c.Play.CardType == CardType.Banner), $"Faction '{factionTag}' missing draftable Banner.");
+            Assert.True(factionDraftable.Count(c => c.Play.CardType == CardType.Augment) >= 2, $"Faction '{factionTag}' missing draftable Augments.");
             Assert.True(factionDraftable.Count(c => c.Rarity == CardRarity.Heroic) >= 2, $"Faction '{factionTag}' missing 2 Heroics.");
 
             var draftable = catalog.Cards.Values
@@ -59,14 +83,14 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryActHasSkirmishEliteAndBossEncounters()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         for (int act = 1; act <= 3; act++)
         {
             var actEncounters = catalog.Encounters.Values.Where(e => e.ActNumber == act).ToList();
             Assert.Contains(actEncounters, e => e.Tier == EncounterTier.Skirmish);
             Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Elite) >= 4, $"Act {act} needs >=4 Elites.");
-            Assert.True(actEncounters.Count(e => e.Tier == EncounterTier.Boss || e.IsBossEncounter) >= 2, $"Act {act} needs >=2 Bosses.");
+            Assert.True(actEncounters.Count(e => e.IsBoss) >= 2, $"Act {act} needs >=2 Bosses.");
         }
     }
 
@@ -76,7 +100,7 @@ public sealed class ContentCatalogTests
         var cmdId = new CommanderDefId("vaelis");
         var crownId = new CosmeticDefId("cos_crown_scrapyard_halo");
         var auraId = new CosmeticDefId("cos_aura_solar_corona");
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         MetaProfile profile = MetaProfile.Empty
             .UnlockCosmetic(crownId)
@@ -109,14 +133,14 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryUnitResolvesWithItsInnateTriggers()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         foreach ((UnitDefId unitId, UnitDefinition unit) in catalog.Units)
         {
             Assert.Same(unit, catalog.GetUnit(unitId));
             Assert.False(string.IsNullOrWhiteSpace(unit.Name));
 
-            foreach (TriggerDefinition innate in unit.InnateTriggers)
+            foreach (TriggerDefinition innate in unit.Kit.InnateTriggers)
             {
                 TriggerDefinition resolved = catalog.GetAugment(innate.Id);
                 Assert.Equal(innate.Id, resolved.Id);
@@ -127,23 +151,23 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryCardsDeployUnitAndAugmentResolve()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         foreach ((CardDefId cardId, CardDefinition card) in catalog.Cards)
         {
             Assert.Same(card, catalog.GetCard(cardId));
             Assert.False(string.IsNullOrWhiteSpace(card.Name));
 
-            if (card.DeployUnitDefId.HasValue)
+            if (card.Play.DeployUnitDefId.HasValue)
             {
-                UnitDefinition deployUnit = catalog.GetUnit(card.DeployUnitDefId.Value);
-                Assert.Equal(card.DeployUnitDefId.Value, deployUnit.Id);
+                UnitDefinition deployUnit = catalog.GetUnit(card.Play.DeployUnitDefId.Value);
+                Assert.Equal(card.Play.DeployUnitDefId.Value, deployUnit.Id);
             }
 
-            if (card.AugmentDefId.HasValue)
+            if (card.Play.AugmentDefId.HasValue)
             {
-                TriggerDefinition augment = catalog.GetAugment(card.AugmentDefId.Value);
-                Assert.Equal(card.AugmentDefId.Value, augment.Id);
+                TriggerDefinition augment = catalog.GetAugment(card.Play.AugmentDefId.Value);
+                Assert.Equal(card.Play.AugmentDefId.Value, augment.Id);
             }
         }
     }
@@ -151,14 +175,14 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryRelicDefinesATriggerOrModifiersAndItsTriggerResolves()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         foreach ((RelicDefId relicId, RelicDefinition relic) in catalog.Relics)
         {
             Assert.Same(relic, catalog.GetRelic(relicId));
             Assert.False(string.IsNullOrWhiteSpace(relic.Name));
             Assert.True(
-                relic.Trigger is not null || relic.Modifiers is not null,
+                relic.Trigger is not null || relic.Modifiers != RelicPassiveModifiers.None,
                 $"Relic '{relicId}' must define either a Trigger or passive Modifiers.");
 
             if (relic.Trigger is not null)
@@ -172,7 +196,7 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryItemsGrantedAugmentResolves()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         foreach ((ItemDefId itemId, ItemDefinition item) in catalog.Items)
         {
@@ -180,10 +204,10 @@ public sealed class ContentCatalogTests
             Assert.False(string.IsNullOrWhiteSpace(item.Name));
             Assert.False(string.IsNullOrWhiteSpace(item.Description));
 
-            if (item.GrantedAugmentId.HasValue)
+            if (item.Opening.GrantedAugmentId.HasValue)
             {
-                TriggerDefinition resolvedAugment = catalog.GetAugment(item.GrantedAugmentId.Value);
-                Assert.Equal(item.GrantedAugmentId.Value, resolvedAugment.Id);
+                TriggerDefinition resolvedAugment = catalog.GetAugment(item.Opening.GrantedAugmentId.Value);
+                Assert.Equal(item.Opening.GrantedAugmentId.Value, resolvedAugment.Id);
             }
         }
     }
@@ -191,7 +215,7 @@ public sealed class ContentCatalogTests
     [Fact]
     public void EveryEncountersSpawnsResolveAndSitOnTheGrid()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         foreach ((EncounterDefId encounterId, EncounterDefinition encounter) in catalog.Encounters)
         {
@@ -224,7 +248,7 @@ public sealed class ContentCatalogTests
     [Fact]
     public void LookupWithUnknownIdThrowsKeyNotFoundException()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         Assert.Throws<KeyNotFoundException>(() => catalog.GetUnit(new UnitDefId("unknown_unit")));
         Assert.Throws<KeyNotFoundException>(() => catalog.GetCard(new CardDefId("unknown_card")));
@@ -237,30 +261,29 @@ public sealed class ContentCatalogTests
     [Fact]
     public void VexiaChronoReaperCatalogEntriesLoadCleanly()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
         Assert.Equal(new UnitDefId("commander_vexia"), vexia.UnitDefId);
         Assert.Equal("chrono", vexia.FactionTag);
-        Assert.Equal(new RelicDefId("chronos_pendulum"), vexia.StartingRelicId);
-        Assert.Equal(12, vexia.StarterDeckCardIds.Count);
+        Assert.Equal(new RelicDefId("chronos_pendulum"), vexia.StartingKit.RelicId);
+        Assert.Equal(12, vexia.StartingKit.DeckCardIds.Count);
 
         UnitDefinition commanderUnit = catalog.GetUnit(vexia.UnitDefId);
-        Assert.Equal(UnitClass.Commander, commanderUnit.UnitClass);
-        Assert.NotNull(commanderUnit.Traits);
-        Assert.Contains(UnitTrait.Chrono, commanderUnit.Traits);
-        Assert.Contains(UnitTrait.Reaper, commanderUnit.Traits);
-        Assert.NotNull(commanderUnit.ActiveAbility);
-        Assert.Contains(commanderUnit.InnateTriggers, t => t.Id == new AugmentDefId("vexia_pulse_chrono"));
+        Assert.Equal(UnitClass.Commander, commanderUnit.Profile.UnitClass);
+        Assert.Contains(UnitTrait.Chrono, commanderUnit.Profile.Traits);
+        Assert.Contains(UnitTrait.Reaper, commanderUnit.Profile.Traits);
+        Assert.NotNull(commanderUnit.Kit.ActiveAbility);
+        Assert.Contains(commanderUnit.Kit.InnateTriggers, t => t.Id == new AugmentDefId("vexia_pulse_chrono"));
     }
 
     [Fact]
     public void VexiaChronoReaperStartingRelicAndHourglassScytheLoadCleanly()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
 
-        RelicDefinition startingRelic = catalog.GetRelic(vexia.StartingRelicId);
+        RelicDefinition startingRelic = catalog.GetRelic(vexia.StartingKit.RelicId);
         Assert.Equal("chrono", startingRelic.FactionTag);
         Assert.Equal(RelicRarity.Starter, startingRelic.Rarity);
         Assert.NotNull(startingRelic.Trigger);
@@ -269,28 +292,27 @@ public sealed class ContentCatalogTests
         RelicDefinition hourglassScythe = catalog.GetRelic(new RelicDefId("hourglass_scythe"));
         Assert.Equal("chrono", hourglassScythe.FactionTag);
         Assert.Equal(RelicRarity.Rare, hourglassScythe.Rarity);
-        Assert.NotNull(hourglassScythe.Modifiers);
-        Assert.Equal(1, hourglassScythe.Modifiers.FirstKillEnergyBankPerPulse);
-        Assert.Equal(1, hourglassScythe.Modifiers.BonusDrawPerPhase);
+        Assert.Equal(1, hourglassScythe.Modifiers.Command.FirstKillEnergyBankPerPulse);
+        Assert.Equal(1, hourglassScythe.Modifiers.Command.BonusDrawPerPhase);
     }
 
     [Fact]
     public void VexiaStarterDeckCardsResolveTheirUnitsAndAugments()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         CommanderDefinition vexia = catalog.GetCommander(new CommanderDefId("vexia"));
 
-        foreach (CardDefId cardId in vexia.StarterDeckCardIds)
+        foreach (CardDefId cardId in vexia.StartingKit.DeckCardIds)
         {
             CardDefinition card = catalog.GetCard(cardId);
             Assert.Equal(cardId, card.Id);
-            if (card.DeployUnitDefId.HasValue)
+            if (card.Play.DeployUnitDefId.HasValue)
             {
-                Assert.NotNull(catalog.GetUnit(card.DeployUnitDefId.Value));
+                Assert.NotNull(catalog.GetUnit(card.Play.DeployUnitDefId.Value));
             }
-            if (card.AugmentDefId.HasValue)
+            if (card.Play.AugmentDefId.HasValue)
             {
-                Assert.NotNull(catalog.GetAugment(card.AugmentDefId.Value));
+                Assert.NotNull(catalog.GetAugment(card.Play.AugmentDefId.Value));
             }
         }
     }
@@ -298,12 +320,12 @@ public sealed class ContentCatalogTests
     [Fact]
     public void TimeFractureIsARareChronoCardWithOrderEffects()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         CardDefinition timeFracture = catalog.GetCard(new CardDefId("card_time_fracture"));
         Assert.Equal("chrono", timeFracture.FactionTag);
         Assert.Equal(CardRarity.Rare, timeFracture.Rarity);
-        Assert.NotNull(timeFracture.OrderEffects);
+        Assert.NotNull(timeFracture.Play.OrderEffects);
     }
 
     [Theory]
@@ -319,39 +341,39 @@ public sealed class ContentCatalogTests
         string expectedFactionTag,
         string expectedStartingRelicId)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         CommanderDefinition commander = catalog.GetCommander(new CommanderDefId(commanderIdValue));
         Assert.Equal(new UnitDefId(expectedUnitDefId), commander.UnitDefId);
         Assert.Equal(expectedFactionTag, commander.FactionTag);
-        Assert.Equal(new RelicDefId(expectedStartingRelicId), commander.StartingRelicId);
-        Assert.Equal(12, commander.StarterDeckCardIds.Count);
+        Assert.Equal(new RelicDefId(expectedStartingRelicId), commander.StartingKit.RelicId);
+        Assert.Equal(12, commander.StartingKit.DeckCardIds.Count);
 
         UnitDefinition commanderUnit = catalog.GetUnit(commander.UnitDefId);
-        Assert.Equal(UnitClass.Commander, commanderUnit.UnitClass);
+        Assert.Equal(UnitClass.Commander, commanderUnit.Profile.UnitClass);
         Assert.False(string.IsNullOrWhiteSpace(commanderUnit.Name));
 
-        RelicDefinition startingRelic = catalog.GetRelic(commander.StartingRelicId);
+        RelicDefinition startingRelic = catalog.GetRelic(commander.StartingKit.RelicId);
         Assert.Equal(RelicRarity.Starter, startingRelic.Rarity);
         Assert.Equal(expectedFactionTag, startingRelic.FactionTag);
-        Assert.True(startingRelic.Trigger is not null || startingRelic.Modifiers is not null);
+        Assert.True(startingRelic.Trigger is not null || startingRelic.Modifiers != RelicPassiveModifiers.None);
         if (startingRelic.Trigger is not null)
         {
             Assert.Equal(startingRelic.Trigger.Id, catalog.GetAugment(startingRelic.Trigger.Id).Id);
         }
 
-        foreach (CardDefId cardId in commander.StarterDeckCardIds)
+        foreach (CardDefId cardId in commander.StartingKit.DeckCardIds)
         {
             CardDefinition card = catalog.GetCard(cardId);
             Assert.Equal(cardId, card.Id);
-            if (card.DeployUnitDefId.HasValue)
+            if (card.Play.DeployUnitDefId.HasValue)
             {
-                Assert.Equal(card.DeployUnitDefId.Value, catalog.GetUnit(card.DeployUnitDefId.Value).Id);
+                Assert.Equal(card.Play.DeployUnitDefId.Value, catalog.GetUnit(card.Play.DeployUnitDefId.Value).Id);
             }
 
-            if (card.AugmentDefId.HasValue)
+            if (card.Play.AugmentDefId.HasValue)
             {
-                Assert.Equal(card.AugmentDefId.Value, catalog.GetAugment(card.AugmentDefId.Value).Id);
+                Assert.Equal(card.Play.AugmentDefId.Value, catalog.GetAugment(card.Play.AugmentDefId.Value).Id);
             }
         }
     }

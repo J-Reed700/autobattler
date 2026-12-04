@@ -15,6 +15,8 @@ internal static class ContactSheet
             throw new ArgumentException("Nothing to lay out.", nameof(tiles));
         }
 
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columns);
+
         int tileW = tiles.Max(t => t.Width);
         int tileH = tiles.Max(t => t.Height);
         int rows = (tiles.Count + columns - 1) / columns;

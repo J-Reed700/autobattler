@@ -23,7 +23,7 @@ internal sealed class ShrineVisit(ExplorationContext context)
         int count = choices.Count;
         context.Recorder.Refused($"anomaly choice {count}", RunOperationError.InvalidChoiceIndex, s => s.ResolveAnomalyChoice(count));
         context.Recorder.Refused($"anomaly choice -1", RunOperationError.InvalidChoiceIndex, s => s.ResolveAnomalyChoice(-1));
-        int unaffordable = IndexWhere(choices, c => !Affordable(c, salvage));
+        int unaffordable = IndexWhere(choices, c => !c.Resources.IsAffordableWith(salvage));
         if (unaffordable >= 0)
         {
             context.Recorder.Refused($"anomaly choice {unaffordable} with {salvage} salvage", RunOperationError.InsufficientSalvage,
@@ -36,7 +36,7 @@ internal sealed class ShrineVisit(ExplorationContext context)
 
     private int Choose(IReadOnlyList<AnomalyChoiceDefinition> choices, int salvage, int hp)
     {
-        int lethal = IndexWhere(choices, c => Affordable(c, salvage) && hp + c.HpDelta <= 0);
+        int lethal = IndexWhere(choices, c => c.Resources.IsAffordableWith(salvage) && hp + c.Resources.HpDelta <= 0);
         if (lethal >= 0 && context.Run.RotationOffset % 2 == 1)
         {
             return lethal;
@@ -46,7 +46,7 @@ internal sealed class ShrineVisit(ExplorationContext context)
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (Affordable(choices[index], salvage))
+            if (choices[index].Resources.IsAffordableWith(salvage))
             {
                 return index;
             }
@@ -54,9 +54,6 @@ internal sealed class ShrineVisit(ExplorationContext context)
 
         throw new InvalidOperationException("No anomaly choice is affordable.");
     }
-
-    private static bool Affordable(AnomalyChoiceDefinition choice, int salvage) =>
-        choice.SalvageDelta >= 0 || salvage >= -choice.SalvageDelta;
 
     private static int IndexWhere(IReadOnlyList<AnomalyChoiceDefinition> choices, Func<AnomalyChoiceDefinition, bool> match)
     {

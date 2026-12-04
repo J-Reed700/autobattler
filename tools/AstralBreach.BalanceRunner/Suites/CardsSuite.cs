@@ -8,6 +8,7 @@ using AstralBreach.BalanceRunner.Simulation;
 using AstralBreach.BalanceRunner.Statistics;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.BalanceRunner.Suites;
 
@@ -20,16 +21,16 @@ internal sealed class CardsSuite(
 {
     public void Run(BalanceRunOptions options)
     {
-        var stopwatch = Stopwatch.StartNew();
         var gauntlet = new GauntletRunner(catalog, profiles, GauntletEncounters.Resolve(catalog));
         List<CardDefinition> auditCards = catalog.Cards.Values
-            .Where(c => c.Rarity != CardRarity.Starter)
+            .Where(OfferableCards.IsOffered)
             .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
             .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
             .ToList();
 
         foreach (BattleModeKind mode in options.Modes)
         {
+            var stopwatch = Stopwatch.StartNew();
             var conditions = new TrialConditions(mode, options.Depth, options.Trials);
             Dictionary<CommanderDefId, GauntletMetrics> baselines =
                 roster.Commanders.ToDictionary(c => c.Id, c => gauntlet.RunBaseline(c, conditions));
@@ -55,13 +56,13 @@ internal sealed class CardsSuite(
         double impactScore = CardAuditVerdict.ImpactScore(winDelta, hpPercentDelta, pulsesDelta);
         double playRate = variant.InjectedCardPlayRatePercent;
 
-        string costLabel = card.IsXCost
+        string costLabel = card.Cost.IsXCost
             ? "X"
-            : card.EnergyCost.ToString(CultureInfo.InvariantCulture);
+            : card.Cost.Energy.ToString(CultureInfo.InvariantCulture);
 
         return new MeasuredCard(
             commander,
-            new AuditedCard(card.Id.Value, card.FactionTag, card.CardType, card.Rarity, costLabel),
+            new AuditedCard(card.Id.Value, card.FactionTag, card.Play.CardType, card.Rarity, costLabel),
             new CardImpactMeasure(playRate, winDelta, hpPercentDelta, pulsesDelta, impactScore));
     }
 }

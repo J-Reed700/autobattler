@@ -20,7 +20,7 @@ internal sealed class BoardSecondBoard
     {
         HexBoard3DView board = _stage.Overlays.Build("SecondBoard");
         board.SetActTheme(3);
-        board.SetPolarityTheme(BattlePolarity.Umbral, active: true, instant: true);
+        board.SnapPolarityTheme(BattlePolarity.Umbral, active: true);
         board.SetInteractionState(null, commanderStepMode: false, cardOriginGlobal: null, pickedUpUnitId: null);
         board.SetPlayerCommanderCosmetics([]);
         board.TriggerCameraPunch(0.3f);

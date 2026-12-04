@@ -34,8 +34,12 @@ public sealed class BattleBoardSnapshot
 
     public bool IsInBounds(HexCoord hex) => _hexSet.Contains(hex);
 
-    public bool IsInStartingZone(Faction faction, HexCoord hex) =>
-        faction == Faction.Player ? _playerStartingZone.Contains(hex) : _enemyStartingZone.Contains(hex);
+    public bool IsInStartingZone(Faction faction, HexCoord hex) => faction switch
+    {
+        Faction.Player => _playerStartingZone.Contains(hex),
+        Faction.Enemy => _enemyStartingZone.Contains(hex),
+        _ => throw new ArgumentOutOfRangeException(nameof(faction), faction, "Unknown faction.")
+    };
 
     internal static BattleBoardSnapshot Of(IHexGridReadOnly grid)
     {

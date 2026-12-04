@@ -1,9 +1,9 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -12,7 +12,7 @@ public sealed class PlasmaBurnDetonationTests
 {
     private const string Corona = "card_corona_detonation";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(Corona));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(Corona));
 
     [Theory]
     [InlineData(18, 0, true)]

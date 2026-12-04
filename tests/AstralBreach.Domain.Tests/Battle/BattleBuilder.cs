@@ -34,13 +34,12 @@ internal sealed class BattleBuilder
     private readonly List<CardInstance> _cards = [];
     private List<EnemySpawnSpec> _spawns = [new(EnemyId, 5, 2)];
     private EncounterTier _tier = EncounterTier.Skirmish;
-    private bool _isBossEncounter;
     private int _actNumber = 1;
     private int _floorIndex;
     private int _breachDepth;
     private SectorModifier _sectorModifier = SectorModifier.None;
     private int _commanderHp = UnitDefinitionBuilder.DefaultMaxHp;
-    private int? _commanderMaxHp;
+    private int? _commanderRunMaxHp;
     private IReadOnlyList<IStatusEffectHandler> _statusHandlers = [];
     private IRandomNumberGenerator? _rng;
     private DoctrineDefinition? _doctrine;
@@ -91,10 +90,9 @@ internal sealed class BattleBuilder
         return this;
     }
 
-    public BattleBuilder InEncounter(EncounterTier tier, bool isBossEncounter)
+    public BattleBuilder InEncounter(EncounterTier tier)
     {
         _tier = tier;
-        _isBossEncounter = isBossEncounter;
         return this;
     }
 
@@ -107,10 +105,11 @@ internal sealed class BattleBuilder
         return this;
     }
 
-    public BattleBuilder WithCommanderHp(int startingHp, int? maxHpOverride)
+    /// <summary>Has the commander bring <paramref name="startingHp"/> and, when given, <paramref name="runMaxHp"/> from the run.</summary>
+    public BattleBuilder WithCommanderHp(int startingHp, int? runMaxHp)
     {
         _commanderHp = startingHp;
-        _commanderMaxHp = maxHpOverride;
+        _commanderRunMaxHp = runMaxHp;
         return this;
     }
 
@@ -138,13 +137,13 @@ internal sealed class BattleBuilder
     {
         IRandomNumberGenerator rng = _rng ?? new DeterministicRng(7UL);
         var encounter = new EncounterDefinition(
-            new EncounterDefId("enc_net"), "Net Encounter", _isBossEncounter, _spawns, _tier, DoctrineId: _doctrine?.Id);
+            new EncounterDefId("enc_net"), "Net Encounter", _spawns, _tier, DoctrineId: _doctrine?.Id);
         return new BattleAggregate(
             new BattleServices(Grid, new DeckAggregate(_cards, rng), Bus, rng, new EffectExecutor(), _statusHandlers),
             new BattleSetup(
                 encounter,
                 new BattleSector(_actNumber, _floorIndex, _breachDepth, _sectorModifier),
-                new BattleCommander(_units[CommanderId], _commanderHp, _commanderMaxHp, _commanderItems),
+                new BattleCommander(_units[CommanderId], _commanderHp, _commanderRunMaxHp, _commanderItems),
                 _relics,
                 _units,
                 _augments,

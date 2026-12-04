@@ -1,10 +1,11 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
-/// Every card in a run, in the deck or on an offer, is unupgraded or at <see cref="CardInstance.UpgradedLevel"/>: the
+/// Every card in a run, in the deck or on an offer, is unupgraded or at <see cref="CardUpgradeLevel.Upgraded"/>: the
 /// forge, the drops and the offers only ever set those levels. See <see cref="RunRestoreRules"/>.
 /// </summary>
 internal static class RunUpgradeLevelRules
@@ -19,18 +20,18 @@ internal static class RunUpgradeLevelRules
         {
             UnreachableStateException.ThrowUnless(
                 CardInstance.IsUpgradeLevel(level),
-                $"Saved {holder} is at upgrade level {level}; a card is at 0 to {CardInstance.UpgradedLevel}.");
+                $"Saved {holder} is at upgrade level {level}; a card is at 0 to {CardUpgradeLevel.Upgraded}.");
         }
     }
 
     private static IEnumerable<(string Holder, int Level)> SavedUpgradeLevels(RunMemento memento)
     {
-        foreach (RunCardEntry card in memento.Deck)
+        foreach (RunCardEntry card in memento.Deck.Cards)
         {
             yield return ($"deck card {card.RunCardId}", card.UpgradeLevel);
         }
 
-        if (memento.PendingReward is { } reward)
+        if (memento.Position.Room.PendingReward is { } reward)
         {
             for (int i = 0; i < reward.CardDraft.UpgradeLevels.Count; i++)
             {
@@ -38,7 +39,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.ActiveShop is { } shop)
+        if (memento.Position.Room.ActiveShop is { } shop)
         {
             foreach (ShopCardOffer offer in shop.Cards)
             {
@@ -46,7 +47,7 @@ internal static class RunUpgradeLevelRules
             }
         }
 
-        if (memento.ActiveArmory is { } armory)
+        if (memento.Position.Room.ActiveArmory is { } armory)
         {
             yield return ("armory requisition", armory.RequisitionUpgradeLevel);
         }

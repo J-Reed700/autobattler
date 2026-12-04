@@ -63,8 +63,8 @@ public sealed class EffectRuleTests
     [Fact]
     public void MostStacksGoesToTheLowerIdOnATie()
     {
-        _battle.AddUnit(HighEnemy, Faction.Enemy, HexCoord.FromOffset(5, 2)).Statuses.AddStacks(StatusType.PlasmaBurn, 2);
-        _battle.AddUnit(LowEnemy, Faction.Enemy, HexCoord.FromOffset(4, 2)).Statuses.AddStacks(StatusType.PlasmaBurn, 2);
+        _battle.AddUnit(HighEnemy, Faction.Enemy, HexCoord.FromOffset(5, 2)).AddStatusStacks(StatusType.PlasmaBurn, 2);
+        _battle.AddUnit(LowEnemy, Faction.Enemy, HexCoord.FromOffset(4, 2)).AddStatusStacks(StatusType.PlasmaBurn, 2);
 
         Run(On(new TargetOrMostStacksSelector(TargetSide.Enemies, StatusType.PlasmaBurn), Damage(new FlatAmount(5))));
 
@@ -92,6 +92,8 @@ public sealed class EffectRuleTests
         Run(new TargetedStep(new PrimaryTargetSelector(), [cleave], [new StatusOnHitRider(StatusType.Overload, 1)]), dasher);
 
         Assert.Equal(new UnitId(Ally), Assert.Single(_battle.StatusesApplied).Source);
+        Assert.Equal(dasher.Id, Assert.Single(_battle.DashCalls).UnitId);
+        Assert.Equal((dasher.Id, new UnitId(LowEnemy)), Assert.Single(_battle.KnockbackCalls));
     }
 
     [Fact]
@@ -106,7 +108,7 @@ public sealed class EffectRuleTests
         {
             if (hit.Id == new UnitId(LowEnemy))
             {
-                Assert.True(_battle.BlinkUnit(latecomer.Id, to));
+                Assert.True(_battle.TryBlinkUnit(latecomer.Id, to));
             }
         };
 
@@ -191,7 +193,7 @@ public sealed class EffectRuleTests
     public void ASplashTooSmallToHalveStillDealsOne()
     {
         Unit detonated = _battle.AddUnit(LowEnemy, Faction.Enemy, HexCoord.FromOffset(4, 2));
-        detonated.Statuses.AddStacks(StatusType.Blight, 1);
+        detonated.AddStatusStacks(StatusType.Blight, 1);
         _battle.AddUnit(HighEnemy, Faction.Enemy, HexCoord.FromOffset(5, 2));
 
         Run(On(new PrimaryTargetSelector(), new DetonateBlightAction(DamagePerStack: 1, DamageType.Flux, SplashRadius: 1)), detonated);

@@ -93,8 +93,8 @@ internal sealed class RunPolicy
         }
 
         RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner &&
-            c.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
+            c.Loadout.Gear.CanCarryItems &&
+            c.Loadout.Gear.EquippedItemIds.Count < snapshot.Inventory.MaxItemsPerUnit);
         return holder is null
             ? null
             : Do(session.EquipItemOnCard(holder.RunCardId, item), Describe($"equip {item} on card {holder.RunCardId}"));
@@ -128,24 +128,25 @@ internal sealed class RunPolicy
     // Relic and item are usually exclusive; alternate which one is preferred so runs take both kinds.
     private string? TryClaimMajorSpoil(RunSession session, BattleRewardSnapshot reward)
     {
-        bool relicOpen = reward.Relic is { Claimed: false } && (reward.Item is not { Claimed: true } || reward.AllowBothMajorSpoils);
-        bool itemOpen = reward.Item is { Claimed: false } && (reward.Relic is not { Claimed: true } || reward.AllowBothMajorSpoils);
+        MajorSpoilsSnapshot spoils = reward.MajorSpoils;
+        bool relicOpen = spoils.Relic is { Claimed: false } && (spoils.Item is not { Claimed: true } || spoils.AllowBoth);
+        bool itemOpen = spoils.Item is { Claimed: false } && (spoils.Relic is not { Claimed: true } || spoils.AllowBoth);
         bool preferRelic = _rewardsFinished % 2 == 0;
         if (relicOpen && (preferRelic || !itemOpen))
         {
-            return Do(session.ClaimRewardRelic(), $"claim relic {reward.Relic?.Id}");
+            return Do(session.ClaimRewardRelic(), $"claim relic {spoils.Relic?.Id}");
         }
 
-        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {reward.Item?.Id}") : null;
+        return itemOpen ? Do(session.ClaimRewardItem(), $"claim item {spoils.Item?.Id}") : null;
     }
 
     private string UseForge(RunSession session, RunSnapshot snapshot)
     {
         const int forgeOptions = 3;
         int option = _forgeVisits++ % forgeOptions;
-        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.UpgradeLevel == 0);
+        RunCardSnapshot? unupgraded = snapshot.Inventory.Deck.FirstOrDefault(c => c.Forge.Upgrade is not null);
         RunCardSnapshot? enchantable = snapshot.Inventory.Deck.FirstOrDefault(c =>
-            c.Definition.CardType is CardType.Unit or CardType.Banner && c.Enchantment is null);
+            c.Forge.CanTakeEnchantment && c.Loadout.Enchantment is null);
 
         if (option == 1 && unupgraded is not null)
         {
@@ -174,7 +175,7 @@ internal sealed class RunPolicy
         for (int offset = 0; offset < choices.Count; offset++)
         {
             int index = (start + offset) % choices.Count;
-            if (choices[index].SalvageDelta >= 0 || snapshot.Inventory.Salvage >= -choices[index].SalvageDelta)
+            if (choices[index].Resources.IsAffordableWith(snapshot.Inventory.Salvage))
             {
                 return Do(session.ResolveAnomalyChoice(index), Describe($"anomaly choice {index}"));
             }
@@ -218,7 +219,7 @@ internal sealed class RunPolicy
 
         if (option == 2 && snapshot.Inventory.Deck.Count > 0)
         {
-            int runCardId = snapshot.Inventory.Deck[0].RunCardId;
+            RunCardId runCardId = snapshot.Inventory.Deck[0].RunCardId;
             return Do(session.ReplicateDeckCardAtArmory(runCardId), Describe($"armory replicate card {runCardId}"));
         }
 

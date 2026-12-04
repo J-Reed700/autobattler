@@ -1,0 +1,54 @@
+using AstralBreach.Application.Snapshots;
+
+namespace AstralBreach.Client.Scenes.UI.CardFace;
+
+/// <summary>The words on a card in the hand.</summary>
+internal static class CardFaceText
+{
+    /// <summary>The cue of a card that breaks when played.</summary>
+    public const string Fractures = "FRACTURES";
+
+    /// <summary>The cue of a card the player lacks the Energy for.</summary>
+    public const string NoEnergy = "NO ENERGY";
+
+    /// <summary>The cue of a card the player has the Energy but not the Stars for.</summary>
+    public const string NeedStars = "NEED ★";
+
+    /// <summary>The cue of a legendary hero's card, played once.</summary>
+    public const string HeroOnce = "HERO · ONCE";
+
+    /// <summary>The cue of a unit card whose unit is reforming.</summary>
+    public const string Reforming = "REFORMING";
+
+    /// <summary>The cue of a unit card.</summary>
+    public const string PromoteOrDeploy = "PROMOTE / DEPLOY";
+
+    /// <summary>The cue of a banner, played once.</summary>
+    public const string BannerOnce = "BANNER · ONCE";
+
+    /// <summary>The type tag <paramref name="typeTag"/> of a hero's card.</summary>
+    public static string HeroTag(string typeTag) => $"{typeTag} · HERO";
+
+    /// <summary>The type tag <paramref name="baseTag"/> of <paramref name="card"/>, which says so when the card is a hero.</summary>
+    public static string TypeTag(CardSnapshot card, string baseTag)
+    {
+        ArgumentNullException.ThrowIfNull(card);
+        return card.Profile.IsHero ? HeroTag(baseTag) : baseTag;
+    }
+
+    /// <summary>A Star cost of <paramref name="stars"/>.</summary>
+    public static string StarCost(int stars) => $"★{stars}";
+
+    /// <summary>A grant of <paramref name="stars"/> Stars.</summary>
+    public static string StarsGranted(int stars) => $"+★{stars}";
+
+    /// <summary>The loadout line of a card carrying <paramref name="gearCount"/> items and no enchantment.</summary>
+    public static string Gear(int gearCount) => $"GEAR ×{gearCount}";
+
+    /// <summary>The loadout line of a card carrying <paramref name="gearCount"/> items and <paramref name="enchantment"/>.</summary>
+    public static string GearAndEnchantment(int gearCount, string enchantment) =>
+        $"GEAR ×{gearCount} · {enchantment}".ToUpperInvariant();
+
+    /// <summary>The loadout line of a card carrying <paramref name="enchantment"/> and no gear.</summary>
+    public static string Enchantment(string enchantment) => enchantment.ToUpperInvariant();
+}

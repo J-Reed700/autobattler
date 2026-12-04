@@ -40,8 +40,6 @@ public sealed class StandeeCosmeticsTests
         "A cosmetic for tests.",
         slot,
         CosmeticRarity.Rare,
-        "halo_torus",
-        "#FFFFFF",
-        "#FFFFFF",
+        new CosmeticLook("halo_torus", "#FFFFFF", "#FFFFFF"),
         "Elite & Boss Trophy Drop");
 }

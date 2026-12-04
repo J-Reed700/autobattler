@@ -5,7 +5,7 @@ namespace AstralBreach.Domain.Battle.Units;
 
 /// <summary>
 /// The unit definitions a battle looks ids up in. Content validation guarantees that every unit an encounter, a card,
-/// an effect or a side's Swarm synergy names is in the catalog.
+/// an effect names is in the catalog, and that it has exactly one swarm summon for each side.
 /// </summary>
 internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition> definitions)
 {
@@ -20,4 +20,8 @@ internal sealed class UnitCatalog(IReadOnlyDictionary<UnitDefId, UnitDefinition>
             : throw new InvalidOperationException($"Unit '{id}' is not in the battle's unit catalog.");
 
     public bool Contains(UnitDefId id) => definitions.ContainsKey(id);
+
+    /// <summary>The unit a unit of <paramref name="side"/> leaves where it falls under the side's Swarm synergy.</summary>
+    /// <exception cref="InvalidOperationException">The catalog does not have exactly one swarm summon for <paramref name="side"/>.</exception>
+    public UnitDefinition SwarmSummonOf(Faction side) => SwarmSummonUnits.Of(definitions.Values, side);
 }

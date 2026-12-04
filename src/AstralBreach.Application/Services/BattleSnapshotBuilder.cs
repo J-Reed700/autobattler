@@ -1,8 +1,13 @@
+using System.Collections.Frozen;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Damage;
+using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
+using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
@@ -21,6 +26,8 @@ internal sealed class BattleSnapshotBuilder
     private readonly ITargetingPolicy _targeting;
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
     private readonly IReadOnlyDictionary<AugmentDefId, TriggerDefinition> _augmentCatalog;
+    private readonly string _playerSwarmSummonName;
+    private readonly string _enemySwarmSummonName;
 
     public BattleSnapshotBuilder(
         BattleAggregate battle,
@@ -32,18 +39,24 @@ internal sealed class BattleSnapshotBuilder
         _targeting = targeting ?? throw new ArgumentNullException(nameof(targeting));
         _unitCatalog = unitCatalog ?? throw new ArgumentNullException(nameof(unitCatalog));
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
+        _playerSwarmSummonName = SwarmSummonUnits.Of(_unitCatalog.Values, Faction.Player).Name;
+        _enemySwarmSummonName = SwarmSummonUnits.Of(_unitCatalog.Values, Faction.Enemy).Name;
     }
 
-    public BattleSnapshot Build(BattleModeKind mode) =>
+    /// <summary>The battle as it stands, fought in <paramref name="mode"/>.</summary>
+    public BattleSnapshot Build(IBattleModeController mode) =>
         new(
             Flow: new BattleFlowSnapshot(
-                Mode: mode,
+                Mode: mode.ModeKind,
                 Phase: _battle.Phase,
                 Outcome: _battle.Outcome,
                 CurrentTick: _battle.CurrentTick,
-                PulseNumber: _battle.PulseNumber,
-                PulseTicksRemaining: _battle.PulseTicksRemaining,
-                Polarity: _battle.Polarity),
+                Pulse: new BattlePulseSnapshot(
+                    Number: _battle.PulseNumber,
+                    TicksRemaining: _battle.PulseTicksRemaining,
+                    CanStart: mode.CanStartClashPulse(_battle)),
+                Polarity: _battle.Polarity,
+                CanPlayCards: mode.CanPlayCards(_battle)),
             Resources: new PlayerResourcesSnapshot(
                 Energy: _battle.Energy,
                 WholeEnergy: EnergyAffordability.WholeEnergy(_battle.Energy),
@@ -53,6 +66,7 @@ internal sealed class BattleSnapshotBuilder
                 Stars: _battle.Stars,
                 Conduit: _battle.Conduit),
             Commander: new CommanderStatusSnapshot(
+                UnitId: _battle.PlayerCommanderId,
                 CurrentHp: _battle.PlayerCommander.CurrentHp,
                 MaxHp: _battle.PlayerCommander.Stats.MaxHp,
                 StepAvailable: _battle.CommanderStepAvailable),
@@ -77,10 +91,10 @@ internal sealed class BattleSnapshotBuilder
         new(
             Name: _battle.Encounter.Name,
             Tier: _battle.Encounter.Tier,
-            IsBossEncounter: _battle.Encounter.IsBossEncounter,
-            SectorModifier: _battle.SectorModifier,
-            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyHpMultiplier - 1.0) * 100.0),
-            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyDamageMultiplier - 1.0) * 100.0),
+            IsBoss: _battle.Encounter.IsBoss,
+            Sector: SectorModifierRules.For(_battle.SectorModifier),
+            EnemyHpBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.HpMultiplier - 1.0) * 100.0),
+            EnemyDamageBonusPercent: (int)Math.Round((_battle.SectorScaling.EnemyStats.DamageMultiplier - 1.0) * 100.0),
             Doctrine: BuildDoctrine());
 
     private DeckSnapshot BuildDeck() =>
@@ -100,30 +114,46 @@ internal sealed class BattleSnapshotBuilder
             Profile: new UnitProfileSnapshot(
                 DefId: u.Definition.Id,
                 Name: u.Definition.Name,
-                UnitClass: u.Definition.UnitClass,
-                MovementArchetype: u.Definition.MovementArchetype,
-                TargetingPriority: u.Definition.TargetingPriority,
-                Traits: u.Definition.Traits,
+                UnitClass: u.Definition.Profile.UnitClass,
+                MovementArchetype: u.Definition.Profile.MovementArchetype,
+                TargetingPriority: u.Definition.Profile.TargetingPriority,
+                Traits: u.Definition.Profile.Traits,
                 IsLegendaryHero: u.IsLegendaryHero),
             Condition: new UnitConditionSnapshot(
                 CurrentHp: u.CurrentHp,
                 Shield: u.Shield,
                 Mana: u.Mana,
                 IsFrozen: u.Statuses.IsFrozen,
-                Statuses: new Dictionary<StatusType, int>(u.Statuses.AllStacks),
+                Statuses: u.Statuses.AllStacks.ToFrozenDictionary(),
                 CanReposition: _battle.CanRepositionUnit(u.Id)),
-            Stats: new UnitStatsSnapshot(
-                MaxHp: u.Stats.MaxHp,
-                MaxMana: u.Stats.MaxMana,
-                Attack: u.Stats.Attack,
-                Flux: u.Stats.Flux,
-                Armor: u.Stats.Armor,
-                ThornsDamage: u.ThornsDamage),
-            Loadout: new UnitLoadoutSnapshot(
-                Tier: u.Tier,
-                UnlockedTierSummary: u.UnlockedTierSummary,
-                AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
-                EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList()));
+            Stats: BuildStats(u),
+            Loadout: BuildLoadout(u));
+
+    private static UnitStatsSnapshot BuildStats(Unit u) =>
+        new(
+            MaxHp: u.Stats.MaxHp,
+            MaxMana: u.Stats.Mana.Max,
+            Attack: u.Stats.Offense.Attack,
+            Flux: u.Stats.Offense.Flux,
+            Armor: u.Stats.Armor,
+            ThornsDamage: u.ThornsDamage,
+            Strike: new UnitStrikeSnapshot(Range: u.Stats.Range, Haste: u.Stats.Offense.Haste));
+
+    private static UnitLoadoutSnapshot BuildLoadout(Unit u)
+    {
+        UnitStats baseline = u.TierBaseline;
+        return new UnitLoadoutSnapshot(
+            Tier: u.Tier,
+            UnlockedTierBonuses: u.UnlockedTierBonuses,
+            TierBaseline: new UnitTierBaselineSnapshot(
+                Attack: baseline.Offense.Attack,
+                Flux: baseline.Offense.Flux,
+                Armor: baseline.Armor,
+                Range: baseline.Range,
+                Haste: baseline.Offense.Haste),
+            AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
+            EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+    }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
     // from the grid the moment it dies.
@@ -135,8 +165,8 @@ internal sealed class BattleSnapshotBuilder
     // one is a broken catalog and the lookup throws.
     private CardSnapshot BuildCard(CardInstance c)
     {
-        UnitDefinition? deployUnit = c.Definition.DeployUnitDefId is { } unitId ? _unitCatalog[unitId] : null;
-        string? augmentSlotCategory = c.Definition.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].SlotCategory : null;
+        UnitDefinition? deployUnit = c.Definition.Play.DeployUnitDefId is { } unitId ? _unitCatalog[unitId] : null;
+        ArmamentSlot? augmentSlot = c.Definition.Play.AugmentDefId is { } augmentId ? _augmentCatalog[augmentId].Attachment.Slot : null;
 
         return new CardSnapshot(
             InstanceId: c.Id,
@@ -146,18 +176,20 @@ internal sealed class BattleSnapshotBuilder
                 Name: c.Definition.Name,
                 Description: c.Definition.Description,
                 Rarity: c.Definition.Rarity,
-                Targeting: c.Definition.Targeting()),
+                IsHero: c.Definition.IsHero(_unitCatalog),
+                Targeting: c.Definition.Play.Targeting()),
             Cost: new CardCostSnapshot(
                 Energy: EnergyCostMapper.Of(c),
-                StarCost: c.Definition.StarCost,
+                StarCost: c.Definition.Cost.Stars,
                 HasEnoughEnergy: EnergyAffordability.CanPayFor(_battle.Energy, c.EnergyCost),
-                HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c)),
+                HasEnoughStars: StarAffordability.CanPayFor(_battle.Stars, c),
+                CanPayHealthCost: HealthAffordability.CanPayFor(_battle.PlayerCommander.CurrentHp, c)),
             Payload: new CardPayloadSnapshot(
-                DeployUnitDefId: c.Definition.DeployUnitDefId,
-                IsLegendaryHero: deployUnit is not null && deployUnit.IsLegendaryHero,
+                DeployUnitDefId: c.Definition.Play.DeployUnitDefId,
+                IsLegendaryHero: deployUnit is not null && deployUnit.Profile.IsLegendaryHero,
                 IsReforming: deployUnit is not null && deployUnit.Reforming,
-                AugmentSlotCategory: augmentSlotCategory,
-                StarsGranted: c.Definition.StarsGranted),
+                AugmentSlot: augmentSlot,
+                StarsGranted: c.Definition.Play.StarsGranted),
             Loadout: new CardLoadoutSnapshot(
                 UpgradeLevel: c.UpgradeLevel,
                 EnchantmentId: c.Enchantment?.Id,
@@ -173,15 +205,22 @@ internal sealed class BattleSnapshotBuilder
                 s.SpawnPulse))
             .ToList();
 
-    private List<TraitSynergySnapshot> BuildActiveTraits(Faction side) =>
-        _battle.SynergiesOf(side).Active
-            .Select(t => new TraitSynergySnapshot(
-                t.Trait,
-                t.UniqueUnitCount,
-                t.ActiveTier,
-                t.NextThreshold,
-                t.ActiveBonusSummary))
-            .ToList();
+    private List<TraitSynergySnapshot> BuildActiveTraits(Faction side)
+    {
+        IReadOnlyList<ActiveTraitSynergy> active = _battle.SynergiesOf(side).Active;
+        if (active.Count == 0)
+        {
+            return [];
+        }
+
+        var figures = new TraitSynergyFigures(
+            TraitSynergyService.Tier1Threshold,
+            TraitSynergyService.Tier2Threshold,
+            BlightBonuses.BurnIntervalSeconds,
+            BlightBonuses.StacksShedPerBurn,
+            side == Faction.Player ? _playerSwarmSummonName : _enemySwarmSummonName);
+        return [.. active.Select(t => new TraitSynergySnapshot(t.Trait, t.UniqueUnitCount, t.ActiveTier, t.NextThreshold, t.Bonuses, figures))];
+    }
 
     private DoctrineSnapshot? BuildDoctrine() =>
         _battle.Doctrine is DoctrineDefinition doctrine
@@ -197,6 +236,7 @@ internal sealed class BattleSnapshotBuilder
         List<PositionedUnit> playerTargets =
             _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
 
+        TraitSynergies enemySynergies = _battle.SynergiesOf(Faction.Enemy);
         var intents = new List<EnemyIntentSnapshot>();
         foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
         {
@@ -204,14 +244,14 @@ internal sealed class BattleSnapshotBuilder
             PositionedUnit? target = playerTargets.Count > 0
                 ? _targeting.SelectTarget(new PositionedUnit(enemy, enemyPos), playerTargets)
                 : null;
-            bool willCastAbilitySoon = enemy.Stats.MaxMana > 0 && enemy.Mana >= enemy.Stats.MaxMana * AbilityImminentManaFraction;
+            bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,
                 EnemyPosition: enemyPos,
                 TargetUnitId: target?.Unit.Id,
                 TargetPosition: target?.Pos,
-                PredictedDamage: enemy.EffectiveAttack,
+                PredictedDamage: BasicAttackDamage.For(enemy, enemySynergies),
                 WillCastAbilitySoon: willCastAbilitySoon));
         }
 

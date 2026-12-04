@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Domain.Run.MapGeneration;
 
@@ -11,7 +12,7 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 internal static class ConstrainedTypeRoll
 {
     public static MapNodeType Roll(MapDraftNode node, SpecialNodeTally tally, DeterministicRng rng) =>
-        WeightedRoll.Pick(
+        WeightedDraw.PickByFraction(
             [.. Candidates(node, tally).Select(type => new Weighted<MapNodeType>(type, MapNodeWeights.For(type, node.Floor)))],
             rng);
 

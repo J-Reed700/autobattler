@@ -1,6 +1,5 @@
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
-using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Bot.Orders;
 
@@ -10,10 +9,8 @@ namespace AstralBreach.BalanceRunner.Bot.Orders;
 /// </summary>
 internal sealed class SummonPlacement(DeployHexChoice deployHexes) : IOrderTactic
 {
-    private static readonly HexCoord FullZoneAim = HexCoord.FromOffset(2, 2);
-
     public bool Takes(CardDefinition order) => CardEffects.Has<SummonStep>(order);
 
     public TargetChoice Choose(OrderPlay play) =>
-        TargetChoice.At(deployHexes.FirstOpen(DeployHexChoice.FrontlineColumns) ?? FullZoneAim);
+        TargetChoice.At(deployHexes.FirstOpen(deployHexes.FrontlineColumns) ?? deployHexes.FullZoneAim);
 }

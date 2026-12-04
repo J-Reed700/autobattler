@@ -9,7 +9,7 @@ namespace AstralBreach.Application.Snapshots;
 public sealed record ShopCardOfferSnapshot(
     int OfferIndex,
     CardDefId CardDefId,
-    int Price,
+    ShopPriceSnapshot Price,
     bool IsPurchased,
     bool IsExotic,
     int UpgradeLevel,

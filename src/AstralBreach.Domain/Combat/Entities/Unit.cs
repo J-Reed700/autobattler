@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
@@ -12,20 +13,23 @@ public sealed class Unit
 {
     public const double OverloadDamageMultiplier = 1.20;
     public const double BlightHealingMultiplier = 0.65; // -35% healing & shielding
-    public const double StasisSlowPerStack = 0.06;      // -6% haste & mana regen per stack
 
     private readonly List<TriggerDefinition> _attachedAugments = [];
     private readonly List<ItemDefinition> _equippedItems = [];
     private readonly CooldownTimers _cooldowns = new();
+    private readonly StatusContainer _statuses = new();
 
+    /// <summary>
+    /// A unit entering the battle with <paramref name="stats"/>, or its definition's when none are given, at
+    /// <paramref name="startingHp"/> kept between 1 and its Max HP, or at full health when none is given.
+    /// </summary>
     public Unit(
         UnitId id,
         UnitDefinition definition,
         Faction faction,
         CardInstanceId? sourceCardId = null,
         int? startingHp = null,
-        int? maxHpOverride = null,
-        UnitStats? statsOverride = null)
+        UnitStats? stats = null)
     {
         ArgumentNullException.ThrowIfNull(definition);
 
@@ -33,14 +37,11 @@ public sealed class Unit
         Definition = definition;
         Faction = faction;
         SourceCardId = sourceCardId;
-        Stats = statsOverride
-            ?? (maxHpOverride.HasValue && maxHpOverride.Value > 0
-                ? definition.BaseStats with { MaxHp = maxHpOverride.Value }
-                : definition.BaseStats);
+        Stats = stats ?? definition.BaseStats;
         CurrentHp = startingHp.HasValue
             ? Math.Clamp(startingHp.Value, 1, Stats.MaxHp)
             : Stats.MaxHp;
-        Tier = 1;
+        Tier = PromotionTiers.Base;
     }
 
     public UnitId Id { get; }
@@ -50,68 +51,57 @@ public sealed class Unit
 
     public UnitStats Stats { get; private set; }
     public int Tier { get; private set; }
+
+    /// <summary>Where the unit stands on its promotion path.</summary>
+    public PromotionStage Stage => PromotionTiers.StageOf(Tier);
+
     public int CurrentHp { get; private set; }
     public int Shield { get; private set; }
     public double Mana { get; private set; }
     public double AttackCooldownTicks => _cooldowns.AttackTicks;
     public int MoveCooldownTicks => _cooldowns.MoveTicks;
     public int SkirmishDashCooldownTicks => _cooldowns.DashTicks;
-    public bool HasPerformedOpeningBlink { get; set; }
+    public bool HasPerformedOpeningBlink { get; private set; }
     public double EscalationMultiplier { get; private set; } = 1.0;
 
-    public StatusContainer Statuses { get; } = new();
-    public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments;
-    public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems;
+    public IStatusReadout Statuses => _statuses;
+    public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments.AsReadOnly();
+    public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems.AsReadOnly();
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
     public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
-    public string? UnlockedTierSummary { get; private set; }
+    public UnlockedTierBonuses UnlockedTierBonuses => UnitTierBonus.UnlockedAt(Tier, Definition);
+
+    /// <summary>
+    /// The stats the unit's tier gives it: its definition's base stats with each promotion's bonuses, as
+    /// <see cref="Promote"/> applies them, before gear, sector scaling and anything the battle changes.
+    /// </summary>
+    public UnitStats TierBaseline => UnitTierBonus.BaselineAt(Tier, Definition);
+
     public int ForgeCount { get; private set; }
 
     public bool IsAlive => CurrentHp > 0;
-    public bool IsCommander => Definition.UnitClass == UnitClass.Commander;
-    public bool IsChampion => Definition.UnitClass == UnitClass.Champion;
-    public bool IsBoss => Definition.UnitClass == UnitClass.Boss;
-    public bool IsLegendaryHero => Definition.IsLegendaryHero;
-    public bool IsImmobile => Definition.MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
+    public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
+    public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
+    public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
+    public bool IsLegendaryHero => Definition.Profile.IsLegendaryHero;
+    public bool IsImmobile => Definition.Profile.MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
 
-    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Attack * EscalationMultiplier));
-    public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Flux * EscalationMultiplier));
+    public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
+    public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
 
-    public double EffectiveHaste
-    {
-        get
-        {
-            if (Statuses.IsFrozen)
-            {
-                return 0.0;
-            }
+    public double EffectiveHaste =>
+        Statuses.IsFrozen ? 0.0 : Math.Max(UnitOffense.MinimumHaste, Stats.Offense.Haste * Statuses.StasisSlowFactor);
 
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
-            return Math.Max(0.1, Stats.Haste * slow);
-        }
-    }
-
-    public double EffectiveManaRegen
-    {
-        get
-        {
-            if (Statuses.IsFrozen || Stats.MaxMana <= 0)
-            {
-                return 0.0;
-            }
-
-            double slow = Math.Clamp(1.0 - (Statuses.GetStacks(StatusType.Stasis) * StasisSlowPerStack), 0.25, 1.0);
-            return Stats.ManaRegen * slow;
-        }
-    }
+    public double EffectiveManaRegen =>
+        Statuses.IsFrozen || Stats.Mana.Max <= 0 ? 0.0 : Stats.Mana.Regen * Statuses.StasisSlowFactor;
 
     public bool CanCastAbility =>
         IsAlive &&
         !Statuses.IsFrozen &&
-        Definition.ActiveAbility is not null &&
-        Stats.MaxMana > 0 &&
-        Mana >= Stats.MaxMana;
+        Definition.Kit.ActiveAbility is not null &&
+        Stats.Mana.Max > 0 &&
+        Mana >= Stats.Mana.Max;
 
     public void SetEscalationMultiplier(double multiplier)
     {
@@ -119,6 +109,21 @@ public sealed class Unit
     }
 
     public void RecordForge() => ForgeCount++;
+
+    /// <summary>The unit has used its opening blink, which a phase stalker makes once.</summary>
+    public void MarkOpeningBlink() => HasPerformedOpeningBlink = true;
+
+    /// <summary>Puts stacks of a status on the unit; Stasis that reaches the freeze threshold is spent on a freeze.</summary>
+    public void AddStatusStacks(StatusType status, int stacks) => _statuses.AddStacks(status, stacks);
+
+    /// <summary>Takes up to <paramref name="stacks"/> stacks of a status off the unit.</summary>
+    public void ConsumeStatusStacks(StatusType status, int stacks) => _statuses.ConsumeStacks(status, stacks);
+
+    /// <summary>Takes every stack of a status off the unit.</summary>
+    public void ClearStatus(StatusType status) => _statuses.ConsumeAll(status);
+
+    /// <summary>One tick of a freeze passes.</summary>
+    public void TickFreeze() => _statuses.TickFreeze();
 
     /// <summary>One tick passes: every running cooldown counts down toward zero and stops there.</summary>
     public void CountCooldownsDown() => _cooldowns.CountDown();
@@ -138,40 +143,34 @@ public sealed class Unit
     public void ApplyEquipmentTriggerStats(TriggerDefinition trigger)
     {
         ArgumentNullException.ThrowIfNull(trigger);
-        ChangeStats(Stats.WithEquipmentTrigger(trigger));
-        if (trigger.BonusThorns > 0)
+        ChangeStats(Stats.With(trigger.Attachment.StatBonuses));
+        if (trigger.Attachment.Thorns > 0)
         {
-            ThornsDamage += trigger.BonusThorns;
+            ThornsDamage += trigger.Attachment.Thorns;
         }
     }
 
+    /// <summary>A living unit reaches its next tier.</summary>
+    /// <exception cref="InvalidOperationException">The unit is dead.</exception>
     public void Promote()
     {
         if (!IsAlive)
         {
-            return;
+            throw new InvalidOperationException($"Unit {Id.Value} is dead and cannot be promoted.");
         }
 
-        ChangeStats(Stats.WithPromotionBonus());
         Tier++;
-
-        UnitTierBonus bonus = UnitTierBonus.For(Tier, Definition, Stats, ExecuteThresholdPercent, UnlockedTierSummary);
+        UnitTierBonus bonus = UnitTierBonus.OnPromotionTo(Tier, Definition, Stats, ExecuteThresholdPercent);
+        // Neither bonus lowers Max HP, so one change heals by their summed gain exactly as one change per bonus would.
         ChangeStats(bonus.StatsAfter);
         ThornsDamage += bonus.ThornsGained;
         ExecuteThresholdPercent = bonus.ExecuteThresholdAfter;
-        UnlockedTierSummary = bonus.SummaryAfter;
     }
 
     public void ApplyEnchantmentStats(CardEnchantmentDefinition enchantment)
     {
         ArgumentNullException.ThrowIfNull(enchantment);
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithEnchantment(enchantment);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
+        ChangeStats(Stats.With(enchantment.StatBonuses));
     }
 
     public void ApplyCardUpgradeStats(int upgradeLevel)
@@ -181,13 +180,7 @@ public sealed class Unit
             return;
         }
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithCardUpgradeBonus(upgradeLevel);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
-        {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
-        }
+        ChangeStats(Stats.WithCardUpgradeBonus(upgradeLevel));
     }
 
     public void AttachAugment(TriggerDefinition augment)
@@ -201,34 +194,22 @@ public sealed class Unit
         ArgumentNullException.ThrowIfNull(item);
         _equippedItems.Add(item);
 
-        int oldMaxHp = Stats.MaxHp;
-        Stats = Stats.WithItem(item);
-        int hpGain = Math.Max(0, Stats.MaxHp - oldMaxHp);
-        if (IsAlive && hpGain > 0)
+        ChangeStats(Stats.With(item.StatBonuses));
+
+        if (item.Passives.ThornsDamage > 0)
         {
-            CurrentHp = Math.Min(Stats.MaxHp, CurrentHp + hpGain);
+            ThornsDamage += item.Passives.ThornsDamage;
         }
 
-        if (item.ThornsDamage > 0)
+        if (item.Passives.ExecuteThresholdPercent > 0.0)
         {
-            ThornsDamage += item.ThornsDamage;
-        }
-
-        if (item.ExecuteThresholdPercent > 0.0)
-        {
-            ExecuteThresholdPercent = Math.Min(0.35, Math.Max(ExecuteThresholdPercent, item.ExecuteThresholdPercent));
-        }
-
-        if (item.StartingManaPercent > 0.0 && Stats.MaxMana > 0)
-        {
-            AddMana(Stats.MaxMana * item.StartingManaPercent);
+            ExecuteThresholdPercent = Math.Max(ExecuteThresholdPercent, item.Passives.ExecuteThresholdPercent);
         }
     }
 
     /// <summary>A combat buff lasts the rest of the battle; a dead unit's stats no longer change.</summary>
     public void ApplyStatModifier(StatModifier modifier)
     {
-        ArgumentNullException.ThrowIfNull(modifier);
         if (IsAlive)
         {
             ChangeStats(Stats.With(modifier));
@@ -250,27 +231,16 @@ public sealed class Unit
         }
     }
 
-    public int StripShield(int maxAmount)
+    /// <summary>A living unit loses all of its shield.</summary>
+    public void StripAllShield()
     {
-        if (!IsAlive || Shield <= 0)
+        if (IsAlive)
         {
-            return 0;
+            Shield = 0;
         }
-
-        int stripped = maxAmount <= 0 ? Shield : Math.Min(Shield, maxAmount);
-        Shield -= stripped;
-        return stripped;
     }
 
-    public void CleanseNegativeStatuses()
-    {
-        Statuses.ConsumeAll(StatusType.Blight);
-        Statuses.ConsumeAll(StatusType.PlasmaBurn);
-        Statuses.ConsumeAll(StatusType.RiftBleed);
-        Statuses.ConsumeAll(StatusType.Overload);
-        Statuses.ConsumeAll(StatusType.Stasis);
-        Statuses.ClearFreeze();
-    }
+    public void CleanseNegativeStatuses() => _statuses.CleanseNegative();
 
     public int AddShield(int rawAmount)
     {
@@ -279,10 +249,7 @@ public sealed class Unit
             return 0;
         }
 
-        int effective = Statuses.GetStacks(StatusType.Blight) > 0
-            ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
-            : rawAmount;
-
+        int effective = ApplyBlightReduction(rawAmount);
         if (effective <= 0)
         {
             return 0;
@@ -299,10 +266,7 @@ public sealed class Unit
             return 0;
         }
 
-        int effective = Statuses.GetStacks(StatusType.Blight) > 0
-            ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
-            : rawAmount;
-
+        int effective = ApplyBlightReduction(rawAmount);
         if (effective <= 0)
         {
             return 0;
@@ -314,21 +278,34 @@ public sealed class Unit
         return healed;
     }
 
+    private int ApplyBlightReduction(int rawAmount) => Statuses.GetStacks(StatusType.Blight) > 0
+        ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
+        : rawAmount;
+
     public double AddMana(double amount)
     {
-        if (!IsAlive || Stats.MaxMana <= 0 || amount <= 0)
+        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
         {
             return 0.0;
         }
 
         double before = Mana;
-        Mana = Math.Min(Stats.MaxMana, Mana + amount);
+        Mana = Math.Min(Stats.Mana.Max, Mana + amount);
         return Mana - before;
+    }
+
+    /// <summary>Fills <paramref name="share"/>, from 0 to 1, of the unit's mana; a unit without a cast gains none.</summary>
+    public void AddManaShare(double share)
+    {
+        if (share > 0.0 && Stats.Mana.Max > 0)
+        {
+            AddMana(Stats.Mana.Max * share);
+        }
     }
 
     public double DrainMana(double amount)
     {
-        if (!IsAlive || Stats.MaxMana <= 0 || amount <= 0)
+        if (!IsAlive || Stats.Mana.Max <= 0 || amount <= 0)
         {
             return 0.0;
         }
@@ -340,17 +317,21 @@ public sealed class Unit
 
     public void ConsumeManaForCast()
     {
-        if (Stats.MaxMana > 0)
+        if (Stats.Mana.Max > 0)
         {
-            Mana = Math.Max(0.0, Mana - Stats.MaxMana);
+            Mana = Math.Max(0.0, Mana - Stats.Mana.Max);
         }
     }
 
-    public DamageResult ApplyDamage(int rawAmount, DamageType damageType, bool isCritical = false)
+    /// <summary>
+    /// Takes a hit of <paramref name="rawAmount"/> through armor, Overload and shield, and reports how it landed. Whether
+    /// the hit was critical is for the caller, who rolled it, to say.
+    /// </summary>
+    public DamageResult ApplyDamage(int rawAmount, DamageType damageType)
     {
         if (!IsAlive || rawAmount <= 0)
         {
-            return new DamageResult(rawAmount, 0, 0, 0, isCritical, false);
+            return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
         }
 
         double amount = rawAmount;
@@ -375,7 +356,8 @@ public sealed class Unit
         int hpDamage = Math.Min(CurrentHp, remaining);
         CurrentHp -= hpDamage;
 
+        bool brokeShield = shieldAbsorbed > 0 && Shield == 0;
         bool killed = CurrentHp <= 0;
-        return new DamageResult(rawAmount, finalDamage, shieldAbsorbed, hpDamage, isCritical, killed);
+        return new DamageResult(rawAmount, finalDamage, shieldAbsorbed, hpDamage, false, brokeShield, killed);
     }
 }

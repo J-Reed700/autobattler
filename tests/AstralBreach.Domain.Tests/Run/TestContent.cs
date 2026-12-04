@@ -16,7 +16,7 @@ internal sealed record TestContent : IContentDefinitions
         MapNode[] nodes = [.. maps.SelectMany(static map => map.Nodes)];
         Encounters = nodes
             .Select(static node => node.EncounterId).OfType<EncounterDefId>().Distinct()
-            .ToDictionary(static id => id, static id => new EncounterDefinition(id, id.Value, IsBossEncounter: false, Spawns: []));
+            .ToDictionary(static id => id, static id => new EncounterDefinition(id, id.Value, Spawns: []));
         AnomalyEvents = nodes
             .Select(static node => node.EventId).OfType<AnomalyEventDefId>().Distinct()
             .ToDictionary(static id => id, static id => new AnomalyEventDefinition(id, id.Value, id.Value, Choices: []));
@@ -51,6 +51,13 @@ internal sealed record TestContent : IContentDefinitions
         Cards = cards.ToDictionary(static card => card.Id),
         Relics = relics.ToDictionary(static relic => relic.Id),
     }.WithUnit(commanderUnit);
+
+    /// <summary>
+    /// This content with the cards that stock every shelf of <paramref name="faction"/>'s shop added (see
+    /// <see cref="ShelfFillers"/>), for a test that opens a shop the pool it chose is too thin to fill.
+    /// </summary>
+    public TestContent WithStockedShelves(string faction) =>
+        this with { Cards = ShelfFillers.With(Cards.Values, faction).ToDictionary(static card => card.Id) };
 
     /// <summary>This content defining <paramref name="unit"/> too, as a run's commander needs its unit to start.</summary>
     public TestContent WithUnit(UnitDefinition unit) =>

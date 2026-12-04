@@ -11,21 +11,33 @@ namespace AstralBreach.Client.Scenes.Board.Lighting;
 /// </summary>
 internal sealed class PolarityLighting
 {
-    private const float BaseKeyEnergy = 1.25f;
+    /// <summary>The energy of the key light while no polarity is active.</summary>
+    public const float BaseKeyEnergy = 1.25f;
+
     private const float SolarKeyEnergy = 1.38f;
     private const float UmbralKeyEnergy = 1.14f;
     private const float EaseRate = 4.5f;
 
-    private Color _actKeyColor = BoardPalette.StarlightKey;
-    private Color _actPlayerRimColor = AstralPalette.PlayerAccent;
+    private Color _actKeyColor;
+    private Color _actPlayerRimColor;
     private bool _polarityActive;
     private BattlePolarity _polarity = BattlePolarity.Solar;
 
-    public Color KeyColor { get; private set; } = BoardPalette.StarlightKey;
+    /// <summary>Lights the board as <paramref name="theme"/> does, with no polarity active.</summary>
+    public PolarityLighting(ActTheme theme)
+    {
+        ArgumentNullException.ThrowIfNull(theme);
+        _actKeyColor = theme.KeyLight;
+        _actPlayerRimColor = theme.PlayerRim;
+        KeyColor = theme.KeyLight;
+        PlayerRimColor = theme.PlayerRim;
+    }
+
+    public Color KeyColor { get; private set; }
 
     public float KeyEnergy { get; private set; } = BaseKeyEnergy;
 
-    public Color PlayerRimColor { get; private set; } = AstralPalette.PlayerAccent;
+    public Color PlayerRimColor { get; private set; }
 
     public void SetPolarity(BattlePolarity polarity, bool active)
     {
@@ -33,10 +45,12 @@ internal sealed class PolarityLighting
         _polarityActive = active;
     }
 
-    public void SetActColors(Color keyColor, Color playerRimColor)
+    /// <summary>Takes the act's key and rim colors as the ones the polarity warms or cools; the lights keep what they show until they ease or snap.</summary>
+    public void SetTheme(ActTheme theme)
     {
-        _actKeyColor = keyColor;
-        _actPlayerRimColor = playerRimColor;
+        ArgumentNullException.ThrowIfNull(theme);
+        _actKeyColor = theme.KeyLight;
+        _actPlayerRimColor = theme.PlayerRim;
     }
 
     public void EaseTowardTarget(float dt)

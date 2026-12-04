@@ -4,11 +4,11 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -49,7 +49,7 @@ public sealed class SavedRunResumerTests : IDisposable
     ];
 
     private readonly TempSaveDirectory _directory = new();
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
     private readonly string _savePath;
     private readonly JsonRunRepository _repository;
 
@@ -99,7 +99,7 @@ public sealed class SavedRunResumerTests : IDisposable
     {
         var removed = new CommanderDefId("commander_removed_from_content");
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { CommanderId = removed, RunId = RunIds.For(m.Seed, removed, TestHelpers.RunStamp) });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Identity = m.Identity with { CommanderId = removed, RunId = RunIds.For(m.Identity.Seed, removed, TestHelpers.RunStamp) } });
 
         string? diagnostic = AssertInspectAndResumeAgree(SaveLoadStatus.Incompatible);
 
@@ -110,7 +110,7 @@ public sealed class SavedRunResumerTests : IDisposable
     public void MapFromAnotherActIsCorrupt()
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { ActNumber = m.ActNumber + 1 });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Position = m.Position with { ActNumber = m.Position.ActNumber + 1 } });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Corrupt);
     }
@@ -204,7 +204,7 @@ public sealed class SavedRunResumerTests : IDisposable
         foreach (UpgradeLevelCase holder in UpgradeLevelHolders)
         {
             cases.Add(holder.Name, -1);
-            cases.Add(holder.Name, CardInstance.UpgradedLevel + 1);
+            cases.Add(holder.Name, CardUpgradeLevel.Upgraded + 1);
         }
 
         return cases;
@@ -239,7 +239,7 @@ public sealed class SavedRunResumerTests : IDisposable
     public void RemovedCardInRecentOffersDoesNotBlockResume()
     {
         StartRun();
-        TestHelpers.SaveEditedRun(_repository, m => m with { RecentlyOfferedCardIds = [new CardDefId(MissingId)] });
+        TestHelpers.SaveEditedRun(_repository, m => m with { Offers = m.Offers with { RecentlyOffered = [new CardDefId(MissingId)] } });
 
         AssertInspectAndResumeAgree(SaveLoadStatus.Loaded);
     }

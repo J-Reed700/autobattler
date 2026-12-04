@@ -2,6 +2,7 @@ using System.Collections.Immutable;
 using System.Globalization;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner.Arguments;
 
@@ -32,14 +33,21 @@ internal static class OptionValueParsers
     };
 
     /// <summary>The act to run, or null for every act.</summary>
-    public static ParseResult<int?> Act(string text) => text.ToLowerInvariant() switch
+    public static ParseResult<int?> Act(string text)
     {
-        "all" => ParseResult.Ok<int?>(null),
-        "1" => ParseResult.Ok<int?>(1),
-        "2" => ParseResult.Ok<int?>(2),
-        "3" => ParseResult.Ok<int?>(3),
-        _ => ParseResult.Fail<int?>($"Invalid act '{text}'. Expected 1, 2, 3, or all.")
-    };
+        if (text.Equals("all", StringComparison.OrdinalIgnoreCase))
+        {
+            return ParseResult.Ok<int?>(null);
+        }
+
+        if (int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out int act) && RunActs.IsAct(act))
+        {
+            return ParseResult.Ok<int?>(act);
+        }
+
+        string actList = string.Join(", ", Enumerable.Range(RunActs.First, RunActs.Total));
+        return ParseResult.Fail<int?>($"Invalid act '{text}'. Expected {actList}, or all.");
+    }
 
     /// <summary>A Breach Depth the content scales to; one outside that range is rejected, not clamped.</summary>
     public static ParseResult<int> Depth(string text) =>

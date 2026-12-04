@@ -46,6 +46,7 @@ public static class StateHasher
         Mix(ref hash, (ulong)battle.Deck.Hand.Count);
         Mix(ref hash, (ulong)battle.Deck.DiscardPile.Count);
         Mix(ref hash, (ulong)battle.Deck.DeployedPile.Count);
+        Mix(ref hash, (ulong)battle.Deck.ExhaustedPile.Count);
         Mix(ref hash, (ulong)battle.Deck.FracturedPile.Count);
     }
 
@@ -56,6 +57,11 @@ public static class StateHasher
         Mix(ref hash, (ulong)unit.Shield);
         Mix(ref hash, (ulong)unit.Tier);
         Mix(ref hash, (ulong)Math.Round(unit.Mana * 100.0));
+        Mix(ref hash, (ulong)Math.Round(unit.AttackCooldownTicks * 100.0));
+        Mix(ref hash, (ulong)unit.MoveCooldownTicks);
+        Mix(ref hash, (ulong)unit.SkirmishDashCooldownTicks);
+        Mix(ref hash, (ulong)Math.Round(unit.EscalationMultiplier * 1000.0));
+        Mix(ref hash, (ulong)unit.AttachedAugments.Count);
         Mix(ref hash, (ulong)unit.EquippedItems.Count);
         if (pos.HasValue)
         {
@@ -63,6 +69,7 @@ public static class StateHasher
             Mix(ref hash, (ulong)(uint)pos.Value.R);
         }
 
+        Mix(ref hash, (ulong)unit.Statuses.FreezeRemainingTicks);
         foreach (StatusType st in Enum.GetValues<StatusType>())
         {
             Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));

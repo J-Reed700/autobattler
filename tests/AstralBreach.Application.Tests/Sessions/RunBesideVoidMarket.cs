@@ -12,7 +12,7 @@ internal sealed class RunBesideVoidMarket
     public RunBesideVoidMarket(RealContentFixture content, RunSaveFile save, ulong seed, int salvage)
     {
         content.StartRun(save.Repository, seed);
-        TestHelpers.SaveEditedRun(save.Repository, m => m with { Salvage = salvage });
+        TestHelpers.SaveEditedRun(save.Repository, m => m with { Resources = m.Resources with { Salvage = salvage } });
         _marketNode = TestHelpers.SaveRunNextToRoom(save.Repository, MapNodeType.VoidMarket);
         Session = content.Resume(save.Repository);
     }

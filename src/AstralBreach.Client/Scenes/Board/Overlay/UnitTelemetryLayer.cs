@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees;
+using AstralBreach.Domain.Primitives;
 using Godot;
 using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
@@ -29,7 +30,7 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
             if (frame.TryProject(Above(standee.HeadWorldPosition, 0.10f), out Vector2 headPx))
             {
                 PaintTierStars(frame, unit, headPx);
-                StatusChipRow.Paint(frame, unit, headPx + new Vector2(0.0f, unit.Loadout.Tier >= 2 ? -32.0f : -12.0f));
+                StatusChipRow.Paint(frame, unit, headPx + new Vector2(0.0f, unit.Loadout.Stage.IsPromoted() ? -32.0f : -12.0f));
             }
 
             // HP / Shield / Mana bars anchored at base of pedestal
@@ -42,13 +43,13 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
 
     private static void PaintTierStars(OverlayFrame frame, UnitSnapshot unit, Vector2 headPx)
     {
-        if (unit.Loadout.Tier < 2)
+        if (!unit.Loadout.Stage.IsPromoted())
         {
             return;
         }
 
-        bool isApex = unit.Loadout.Tier >= 3;
-        string stars = new('★', Math.Min(unit.Loadout.Tier, 4));
+        bool isApex = unit.Loadout.Stage.HasReachedApex();
+        string stars = new('★', unit.Loadout.Stage.Stars());
         Color starColor = isApex ? AstralPalette.TierApexGold : AstralPalette.ForgeMoltenGold;
         float pillW = isApex ? 48.0f : 34.0f;
         var starRect = new Rect2(headPx + new Vector2(-pillW * 0.5f, -26.0f), new Vector2(pillW, 16.0f));

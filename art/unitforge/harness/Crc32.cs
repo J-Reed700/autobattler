@@ -1,4 +1,4 @@
-namespace AstralBreach.Art.Sheet;
+namespace UnitForge.Harness;
 
 /// <summary>The CRC-32 (IEEE 802.3) checksum that PNG chunks carry, computed bit by bit (images here are small).</summary>
 internal static class Crc32

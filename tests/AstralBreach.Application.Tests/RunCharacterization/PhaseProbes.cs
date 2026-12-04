@@ -6,7 +6,7 @@ namespace AstralBreach.Application.Tests.RunCharacterization;
 /// <summary>
 /// Issues commands in phases they don't belong to: the first time any run enters a phase, every other phase's
 /// commands; the first time a run ends in victory and in defeat, every command there is, the loadout's included, all
-/// of which it must refuse (except setting the mode, which an ended run still takes).
+/// of which it must refuse (including setting the mode after the run has ended).
 /// </summary>
 internal sealed class PhaseProbes(ExplorationContext context, ISet<RunPhase> probed)
 {
@@ -44,13 +44,13 @@ internal sealed class PhaseProbes(ExplorationContext context, ISet<RunPhase> pro
         }
 
         BattleModeKind mode = snapshot.Settings.Mode;
-        recorder.Do($"set mode {mode} after the end", s => s.SetMode(mode));
+        recorder.Refused($"set mode {mode} after the end", RunOperationError.WrongPhase, s => s.SetMode(mode));
     }
 
     private void ProbeLoadout(RunSnapshot snapshot, ItemDefId item)
     {
         RunRecorder recorder = context.Recorder;
-        int card = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId card = snapshot.Inventory.Deck[0].RunCardId;
         const RunOperationError ended = RunOperationError.WrongPhase;
         recorder.Refused($"equip {item} on commander", ended, s => s.EquipItemOnCommander(item));
         recorder.Refused($"equip {item} on card {card}", ended, s => s.EquipItemOnCard(card, item));

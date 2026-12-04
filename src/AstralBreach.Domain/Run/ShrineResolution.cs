@@ -39,7 +39,7 @@ internal static class ShrineResolution
         }
 
         AnomalyChoiceDefinition choice = anomaly.Choices[choiceIndex];
-        if (choice.SalvageDelta < 0 && !state.Resources.CanAfford(-choice.SalvageDelta))
+        if (!choice.Resources.IsAffordableWith(state.Resources.Salvage))
         {
             return RunChange.Refused(RunOperationError.InsufficientSalvage);
         }
@@ -47,7 +47,7 @@ internal static class ShrineResolution
         (RunState stepped, DeterministicRng rng) = state.Step(ShrineSalt);
         RunState resolved = Outcomes.Aggregate(stepped, (current, outcome) => outcome.Apply(current, choice, content, rng));
         return RunChange.To(resolved.Resources.CurrentHp <= 0
-            ? resolved.Lost(choice.ResultText)
-            : resolved.BackOnMap(choice.ResultText));
+            ? resolved.Lost(RoomOutcome.ShrineChoice(choice.ResultText))
+            : resolved.BackOnMap(RoomOutcome.ShrineChoice(choice.ResultText)));
     }
 }

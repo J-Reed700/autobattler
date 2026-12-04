@@ -9,7 +9,9 @@ namespace AstralBreach.Domain.Battle.Modes;
 public sealed class RealtimeBlitzModeController : IBattleModeController
 {
     public const double EnergyPerSecond = 0.65;
-    public const int HandRefillIntervalTicks = 60; // Ticks between auto-draws of one card while the hand is below its draw size.
+
+    /// <summary>The ticks between the card a short hand is dealt.</summary>
+    public static readonly int HandRefillIntervalTicks = BattleTempo.Ticks(3.0);
 
     private readonly ICardPlayService _cardPlay;
     private readonly ICombatTickService _tickService;
@@ -28,13 +30,19 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
     public void Initialize(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        battle.EnterRealtimeMode(startingEnergy: BattleAggregate.OpeningCommandEnergy);
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
+    }
+
+    public bool CanPlayCards(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return battle.Outcome == BattleOutcome.InProgress;
     }
 
     public CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Outcome != BattleOutcome.InProgress)
+        if (!CanPlayCards(battle))
         {
             return CardPlayOutcome.Fail(BattleCommandError.BattleEnded);
         }
@@ -51,6 +59,9 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
 
     public bool TryRepositionUnit(BattleAggregate battle, UnitId unitId, HexCoord destination) => false;
 
+    // Blitz fights one endless clash, so no clash pulse ever starts.
+    public bool CanStartClashPulse(BattleAggregate battle) => false;
+
     public bool StartClashPulse(BattleAggregate battle) => false;
 
     public void AdvanceTicks(BattleAggregate battle, int tickCount)
@@ -63,11 +74,10 @@ public sealed class RealtimeBlitzModeController : IBattleModeController
                 break;
             }
 
-            battle.AddEnergy(EnergyPerSecond / BattleAggregate.TicksPerSecond);
-            if (battle.CurrentTick > 0 && battle.CurrentTick % HandRefillIntervalTicks == 0 &&
-                battle.Deck.Hand.Count < BattleAggregate.BaseHandDrawCount + battle.BonusDrawPerPhase)
+            battle.AddEnergy(EnergyPerSecond / BattleTempo.TicksPerSecond);
+            if (battle.CurrentTick > 0 && battle.CurrentTick % HandRefillIntervalTicks == 0)
             {
-                battle.Deck.Draw(1, battle.Rng);
+                battle.RefillRealtimeHand();
             }
 
             _tickService.StepTick(battle);

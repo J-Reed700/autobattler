@@ -24,7 +24,7 @@ internal sealed class RecordingCueStage : IShaderVfxStage, IPrimitiveVfxStage, I
 
     public CameraMotion Camera { get; } = new();
 
-    public PolarityLighting Lighting { get; } = new();
+    public PolarityLighting Lighting { get; } = new(ActTheme.AstralPerimeter);
 
     public void SlashArc(SlashArcCue cue) => Played.Add(cue);
 

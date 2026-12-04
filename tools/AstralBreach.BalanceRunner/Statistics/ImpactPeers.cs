@@ -11,7 +11,7 @@ internal sealed class ImpactPeers
     public const int MinimumPeers = 5;
 
     /// <summary>The modified z-score above which Iglewicz and Hoaglin call a value an outlier.</summary>
-    private const double ModifiedZScoreCutoff = 3.5;
+    public const double ModifiedZScoreCutoff = 3.5;
 
     /// <summary>The factor that makes the MAD of normally distributed values match their standard deviation.</summary>
     private const double MadToSigma = 1.4826;

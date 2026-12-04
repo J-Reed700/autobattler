@@ -22,7 +22,6 @@ internal static class EncounterMapper
     private static EncounterDefinition ToDefinition(EncounterDto encounter, EntryFields fields) => new(
         Id: new EncounterDefId(encounter.Id),
         Name: fields.StatedText(nameof(encounter.Name), encounter.Name),
-        IsBossEncounter: fields.Stated(nameof(encounter.IsBossEncounter), encounter.IsBossEncounter),
         Spawns: fields.StatedObjects(nameof(encounter.Spawns), encounter.Spawns, Spawn, UnloadedSpawn),
         Tier: fields.Stated(nameof(encounter.Tier), encounter.Tier),
         ActNumber: fields.Stated(nameof(encounter.ActNumber), encounter.ActNumber),
@@ -38,7 +37,6 @@ internal static class EncounterMapper
     private sealed class EncounterDto : ContentEntry
     {
         public string? Name { get; init; }
-        public bool? IsBossEncounter { get; init; }
         public List<EnemySpawnDto?>? Spawns { get; init; }
         public EncounterTier? Tier { get; init; }
         public int? ActNumber { get; init; }

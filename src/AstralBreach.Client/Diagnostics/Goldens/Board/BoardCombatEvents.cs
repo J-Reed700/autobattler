@@ -21,7 +21,7 @@ internal sealed class BoardCombatEvents
         _showcase = showcase;
     }
 
-    private UnitSnapshot Commander => _showcase.Unit("commander", u => u.Profile.UnitClass == UnitClass.Commander);
+    private UnitSnapshot Commander => _showcase.Commander;
 
     private UnitSnapshot Boss => _showcase.Unit("boss", u => u.Profile.UnitClass == UnitClass.Boss);
 
@@ -77,10 +77,10 @@ internal sealed class BoardCombatEvents
             Damage(Commander.Id, Turret, 6, DamageType.Kinetic),
             Damage(Bulwark.Id, Trooper, 20, DamageType.Kinetic),
             Damage(Bulwark.Id, Trooper, 25, DamageType.Kinetic),
-            Damage(oracle.Id, Boss, 12, DamageType.Flux) with { IsAbilityDamage = true },
+            Damage(oracle.Id, Boss, Landed(12, DamageType.Flux) with { Origin = DamageOrigin.Ability }),
             Damage(_showcase.Unit(BoardShowcase.BoneDrone).Id, _showcase.Unit(BoardShowcase.Hound), 7, DamageType.Flux),
-            Damage(sourceId: null, oracle, 5, DamageType.Flux),
-            Damage(sourceId: null, _showcase.Unit(BoardShowcase.Archon), 5, DamageType.Flux),
+            Damage(sourceId: null, oracle, Landed(5, DamageType.Flux) with { Origin = DamageOrigin.BlightBurn }),
+            Damage(sourceId: null, _showcase.Unit(BoardShowcase.Archon), Landed(5, DamageType.Flux) with { Origin = DamageOrigin.PlasmaBurn }),
             Damage(Commander.Id, Boss, 9, DamageType.True),
             Damage(Commander.Id, Trooper, 4, DamageType.Kinetic) with { TargetId = BoardShowcase.UnknownUnit },
             Damage(BoardShowcase.UnknownUnit, Trooper, 4, DamageType.Kinetic),
@@ -91,11 +91,11 @@ internal sealed class BoardCombatEvents
     public IReadOnlyList<IDomainEvent> CritsAndShields() =>
         [
             new AttackExecutedEvent(Tick, Commander.Id, Boss.Id, 30, IsCritical: true),
-            Damage(Commander.Id, Boss, 30, DamageType.Kinetic),
-            Damage(Commander.Id, _showcase.Unit(BoardShowcase.Oracle), 8, DamageType.Kinetic) with { ShieldAbsorbed = 8, HpDamage = 0 },
-            Damage(Commander.Id, Bulwark, 8, DamageType.Kinetic) with { ShieldAbsorbed = 5, HpDamage = 3 },
-            Damage(Commander.Id, Bulwark, 2, DamageType.Kinetic) with { ShieldAbsorbed = 2, HpDamage = 0 },
-            Damage(Commander.Id, Trooper, 4, DamageType.Kinetic) with { TargetId = BoardShowcase.UnknownUnit, ShieldAbsorbed = 4, HpDamage = 0 },
+            Damage(Commander.Id, Boss, Landed(30, DamageType.Kinetic) with { IsCritical = true }),
+            Damage(Commander.Id, _showcase.Unit(BoardShowcase.Oracle), Landed(8, DamageType.Kinetic) with { ShieldAbsorbed = 8, HpDamage = 0 }),
+            Damage(Commander.Id, Bulwark, Landed(8, DamageType.Kinetic) with { ShieldAbsorbed = 5, HpDamage = 3, BrokeShield = true }),
+            Damage(Commander.Id, Bulwark, Landed(2, DamageType.Kinetic) with { ShieldAbsorbed = 2, HpDamage = 0 }),
+            Damage(Commander.Id, Trooper, Landed(4, DamageType.Kinetic) with { ShieldAbsorbed = 4, HpDamage = 0, BrokeShield = true }) with { TargetId = BoardShowcase.UnknownUnit },
         ];
 
     /// <summary>More hits in one batch than the board keeps effects for, so the oldest give way.</summary>
@@ -109,5 +109,12 @@ internal sealed class BoardCombatEvents
         new(Tick, attacker.Id, target, 10, isCritical);
 
     private DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, int amount, DamageType type) =>
-        new(Tick, sourceId, target.Id, target.Position, amount, ShieldAbsorbed: 0, HpDamage: amount, type, IsAbilityDamage: false);
+        Damage(sourceId, target, Landed(amount, type));
+
+    private DamageDealtEvent Damage(UnitId? sourceId, UnitSnapshot target, LandedDamage damage) =>
+        new(Tick, sourceId, target.Id, target.Position, damage);
+
+    /// <summary>An attack's damage, all of it to HP.</summary>
+    private static LandedDamage Landed(int amount, DamageType type) =>
+        new(amount, ShieldAbsorbed: 0, HpDamage: amount, type, DamageOrigin.Attack, IsCritical: false, BrokeShield: false);
 }

@@ -5,10 +5,14 @@ public enum ContentProblemKind
     /// <summary>An effect holds a kind of part that the effect executor has no rule for.</summary>
     UnsupportedEffectKind = 0,
 
-    /// <summary>A trigger listens for an event kind that no domain event declares.</summary>
+    /// <summary>An augment names an event kind that no domain event declares; the value is the name as stated.</summary>
     UnknownEventKind = 1,
 
-    /// <summary>A trigger has effects but no event kind, so the effects can never fire.</summary>
+    /// <summary>
+    /// An augment states effects, a priority or a scope but no event kind, so it can never fire; or a relic or a unit
+    /// carries as its trigger an augment that only grants stats, which answers nothing. The value is empty, or the
+    /// augment's ID for a carried one.
+    /// </summary>
     MissingEventKind = 2,
 
     /// <summary>An ID reference points at a definition that is not in the catalog.</summary>
@@ -101,8 +105,8 @@ public enum ContentProblemKind
     BearerWithoutDoctrine = 23,
 
     /// <summary>
-    /// The units lack the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the entry
-    /// they lack, and the value is the side.
+    /// No unit is stated to be the unit a side's Swarm synergy leaves where one of the side's units falls; it lies at the
+    /// units' section, and the value is the side.
     /// </summary>
     MissingSwarmSummon = 24,
 
@@ -111,5 +115,59 @@ public enum ContentProblemKind
     /// <c>fillMana</c>, or it grants at least the unit's max mana, whatever its targets; it lies at the action and the
     /// value is the action's kind.
     /// </summary>
-    UnitManaLoop = 25
+    UnitManaLoop = 25,
+
+    /// <summary>
+    /// A second unit is stated to be a side's Swarm summon, though the synergy leaves exactly one; it lies at the second
+    /// unit, and the value is the side.
+    /// </summary>
+    DuplicateSwarmSummon = 26,
+
+    /// <summary>A trigger scoped to a unit or a side answers an event of a kind that is about no unit; the value is the scope.</summary>
+    ScopeWithoutActor = 27,
+
+    /// <summary>
+    /// No augment is the tier unlock a promotion needs: the tier 2 unlock of a movement archetype, or the tier 3 apex
+    /// unlock; the value names the archetype, or is <c>apex</c>.
+    /// </summary>
+    MissingTierUnlock = 28,
+
+    /// <summary>
+    /// More than one augment is the tier unlock a promotion needs, so which one a unit takes is unclear; the value names
+    /// the archetype, or is <c>apex</c>; it lies at each of the augments that repeat one.
+    /// </summary>
+    DuplicateTierUnlock = 29,
+
+    /// <summary>Two commanders stand at the same place in the roster; it lies at each of them, and the value is the place they share.</summary>
+    DuplicateRosterOrder = 30,
+
+    /// <summary>
+    /// An act has no encounter of a tier its map draws battles from, so the map could not be filled; it lies at the
+    /// encounters, and the value names the act and the tier.
+    /// </summary>
+    ActWithoutTier = 31,
+
+    /// <summary>
+    /// A boss-tier encounter spawns no unit of the boss class, so its battle has no boss to name or to end on; it lies at
+    /// the encounter, and the value is the encounter's name.
+    /// </summary>
+    BossEncounterWithoutBoss = 32,
+
+    /// <summary>
+    /// The card pool leaves a shelf of the Void Market too thin for a commander's faction, so a slot could not be filled; it
+    /// lies at the commanders, and the value names the faction and the shelf.
+    /// </summary>
+    ThinShopShelf = 33,
+
+    /// <summary>
+    /// An anomaly event leaves blank a text the map shows: its description, which the preview shows, or a choice's result,
+    /// which the toast shows. It lies at that text; the value is the event's title or the choice's label.
+    /// </summary>
+    BlankAnomalyText = 34,
+
+    /// <summary>
+    /// Two units define active abilities with the same id; it lies at the later unit's ability id, and the value is
+    /// that id.
+    /// </summary>
+    DuplicateAbilityId = 35
 }

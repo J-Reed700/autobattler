@@ -3,9 +3,11 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Deck;
 
 /// <summary>
-/// Deck Bounded Context Aggregate enforcing StS cycling + Deployed Deck Thinning + Champion Fracture vs Swarm Reforming.
+/// The player's cards in a battle and where each lies: cards cycle from the draw pile through the hand to the discard
+/// pile, a deployed unit's card is set aside while the unit lives, and a card falls out of play when its unit is
+/// lost, unless its kind reforms.
 /// </summary>
-public sealed class DeckAggregate
+public sealed class DeckAggregate : IDeckView
 {
     private readonly List<CardInstance> _drawPile = [];
     private readonly List<CardInstance> _hand = [];
@@ -23,12 +25,12 @@ public sealed class DeckAggregate
         rng.Shuffle(_drawPile);
     }
 
-    public IReadOnlyList<CardInstance> DrawPile => _drawPile;
-    public IReadOnlyList<CardInstance> Hand => _hand;
-    public IReadOnlyList<CardInstance> DiscardPile => _discardPile;
-    public IReadOnlyList<CardInstance> DeployedPile => _deployedPile;
-    public IReadOnlyList<CardInstance> ExhaustedPile => _exhaustedPile;
-    public IReadOnlyList<CardInstance> FracturedPile => _fracturedPile;
+    public IReadOnlyList<CardInstance> DrawPile => _drawPile.AsReadOnly();
+    public IReadOnlyList<CardInstance> Hand => _hand.AsReadOnly();
+    public IReadOnlyList<CardInstance> DiscardPile => _discardPile.AsReadOnly();
+    public IReadOnlyList<CardInstance> DeployedPile => _deployedPile.AsReadOnly();
+    public IReadOnlyList<CardInstance> ExhaustedPile => _exhaustedPile.AsReadOnly();
+    public IReadOnlyList<CardInstance> FracturedPile => _fracturedPile.AsReadOnly();
 
     public CardInstance? FindInHand(CardInstanceId id)
     {
@@ -43,10 +45,10 @@ public sealed class DeckAggregate
         return null;
     }
 
-    public IReadOnlyList<CardInstance> Draw(int count, IRandomNumberGenerator rng)
+    /// <summary>Deals up to <paramref name="count"/> cards into the hand, reshuffling the discard pile when the draw pile runs dry.</summary>
+    public void Draw(int count, IRandomNumberGenerator rng)
     {
         ArgumentNullException.ThrowIfNull(rng);
-        var drawn = new List<CardInstance>(Math.Max(0, count));
 
         for (int i = 0; i < count; i++)
         {
@@ -66,10 +68,7 @@ public sealed class DeckAggregate
             CardInstance card = _drawPile[lastIdx];
             _drawPile.RemoveAt(lastIdx);
             _hand.Add(card);
-            drawn.Add(card);
         }
-
-        return drawn;
     }
 
     public void DiscardHand()
@@ -83,48 +82,28 @@ public sealed class DeckAggregate
         _hand.Clear();
     }
 
-    public bool MoveFromHandToDiscard(CardInstanceId cardId)
+    /// <summary>Moves a card of the hand to the discard pile.</summary>
+    /// <exception cref="InvalidOperationException">The hand holds no card <paramref name="cardId"/>.</exception>
+    public void MoveFromHandToDiscard(CardInstanceId cardId) => _discardPile.Add(RemoveFromHand(cardId));
+
+    /// <summary>Moves a card of the hand to the exhausted pile.</summary>
+    /// <exception cref="InvalidOperationException">The hand holds no card <paramref name="cardId"/>.</exception>
+    public void MoveFromHandToExhausted(CardInstanceId cardId) => _exhaustedPile.Add(RemoveFromHand(cardId));
+
+    /// <summary>Sets a card of the hand aside while the unit it deployed lives.</summary>
+    /// <exception cref="InvalidOperationException">The hand holds no card <paramref name="cardId"/>.</exception>
+    public void MoveFromHandToDeployed(CardInstanceId cardId, UnitId deployedUnitId)
     {
-        CardInstance? card = RemoveFromHand(cardId);
-        if (card is null)
-        {
-            return false;
-        }
-
-        _discardPile.Add(card);
-        return true;
-    }
-
-    public bool MoveFromHandToExhausted(CardInstanceId cardId)
-    {
-        CardInstance? card = RemoveFromHand(cardId);
-        if (card is null)
-        {
-            return false;
-        }
-
-        _exhaustedPile.Add(card);
-        return true;
-    }
-
-    public bool MoveFromHandToDeployed(CardInstanceId cardId, UnitId deployedUnitId)
-    {
-        CardInstance? card = RemoveFromHand(cardId);
-        if (card is null)
-        {
-            return false;
-        }
-
+        CardInstance card = RemoveFromHand(cardId);
         card.MarkDeployed(deployedUnitId);
         _deployedPile.Add(card);
-        return true;
     }
 
     /// <summary>
-    /// Called when a deployed allied unit dies.
-    /// Champions/Banners Fracture (exhausted for rest of battle); Reforming Swarms recycle to Discard.
+    /// A deployed unit has fallen: its card fractures for the rest of the battle, or, for a reforming unit, goes back to
+    /// the discard pile. Reports whether the unit was one the deck had deployed.
     /// </summary>
-    public bool HandleDeployedUnitDeath(UnitId unitId, bool isReforming)
+    public bool TryHandleDeployedUnitDeath(UnitId unitId, bool isReforming)
     {
         int index = _deployedPile.FindIndex(c => c.DeployedUnitId == unitId);
         if (index < 0)
@@ -149,12 +128,12 @@ public sealed class DeckAggregate
         return true;
     }
 
-    private CardInstance? RemoveFromHand(CardInstanceId cardId)
+    private CardInstance RemoveFromHand(CardInstanceId cardId)
     {
         int index = _hand.FindIndex(c => c.Id == cardId);
         if (index < 0)
         {
-            return null;
+            throw new InvalidOperationException($"The hand holds no card {cardId.Value}.");
         }
 
         CardInstance card = _hand[index];

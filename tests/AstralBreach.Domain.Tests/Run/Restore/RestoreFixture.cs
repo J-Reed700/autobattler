@@ -21,7 +21,7 @@ internal static class RestoreFixture
     public static MapNode NodeOf(MapNodeType type) => NodeOf(Map, type);
 
     /// <summary>The first apex node on the Act 1 map: an Overclocked elite, whose reward allows both major spoils.</summary>
-    public static MapNode ApexElite => Map.Nodes.OrderBy(static node => (node.Floor, node.Lane)).First(static node => node.IsApex);
+    public static MapNode ApexElite => Map.Nodes.OrderBy(static node => (node.Placement.Floor, node.Placement.Lane)).First(static node => node.IsApex);
 
     /// <summary>The Act 1 map with <see cref="NodeOf(MapNodeType)"/> of <paramref name="type"/> changed.</summary>
     public static ActMap MapWithNode(MapNodeType type, Func<MapNode, MapNode> change)
@@ -121,33 +121,30 @@ internal static class RestoreFixture
     }
 
     /// <summary>The started run with the first card of its deck, a unit, changed.</summary>
-    public static RunMemento StartedWithFirstCard(Func<RunCardEntry, RunCardEntry> change)
-    {
-        RunMemento started = Started();
-        return started with { Deck = [change(started.Deck[0]), .. started.Deck.Skip(1)] };
-    }
+    public static RunMemento StartedWithFirstCard(Func<RunCardEntry, RunCardEntry> change) =>
+        Started().WithDeck(deck => deck with { Cards = [change(deck.Cards[0]), .. deck.Cards.Skip(1)] });
 
-    public static RunMemento AtReward(Func<BattleRewardState, BattleRewardState> change) => AtReward() with { PendingReward = change(Reward) };
+    public static RunMemento AtReward(Func<BattleRewardState, BattleRewardState> change) => AtReward().WithRoom(room => room with { PendingReward = change(Reward) });
 
-    public static RunMemento AtShop(Func<ShopState, ShopState> change) => AtShop() with { ActiveShop = change(Shop) };
+    public static RunMemento AtShop(Func<ShopState, ShopState> change) => AtShop().WithRoom(room => room with { ActiveShop = change(Shop) });
 
     public static RunMemento AtTransition(Func<ActTransitionState, ActTransitionState> change) =>
-        AtTransition() with { PendingActTransition = change(Transition) };
+        AtTransition().WithRoom(room => room with { PendingActTransition = change(Transition) });
 
-    public static BattleRewardState Reward => AtReward().PendingReward!;
+    public static BattleRewardState Reward => AtReward().Position.Room.PendingReward!;
 
-    public static ShopState Shop => AtShop().ActiveShop!;
+    public static ShopState Shop => AtShop().Position.Room.ActiveShop!;
 
-    public static VaultCacheState Vault => AtVault().ActiveVault!;
+    public static VaultCacheState Vault => AtVault().Position.Room.ActiveVault!;
 
-    public static ArmoryRelayState Armory => AtArmory().ActiveArmory!;
+    public static ArmoryRelayState Armory => AtArmory().Position.Room.ActiveArmory!;
 
-    public static ActTransitionState Transition => AtTransition().PendingActTransition!;
+    public static ActTransitionState Transition => AtTransition().Position.Room.PendingActTransition!;
 
     private static RunPlayer Start() => RunPlayer.Start(Seed, RestoreContent.CommanderUnit, breachDepth: 0);
 
     private static MapNode NodeOf(ActMap map, MapNodeType type) =>
-        map.Nodes.OrderBy(static node => (node.Floor, node.Lane)).First(node => node.NodeType == type && !node.IsApex);
+        map.Nodes.OrderBy(static node => (node.Placement.Floor, node.Placement.Lane)).First(node => node.NodeType == type && !node.IsApex);
 
     /// <summary>
     /// Plays to the forge, enchants the first unit card, plays on to the boss, then puts all the gear won on the way on
@@ -157,7 +154,7 @@ internal static class RestoreFixture
     {
         RunPlayer player = Start().SelectVia(NodeOf(MapNodeType.ForgeCamp));
         RunAggregate run = player.Run;
-        int unitCard = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
+        RunCardId unitCard = run.Deck.First(static card => card.CardDefId == RestoreContent.StarterUnit).RunCardId;
         player.Do(run.UseForgeEnchant(unitCard, RestoreContent.Enchantment));
         player.SelectVia(run.Map.GetNode(run.Map.BossNodeId));
         ItemDefId[] gear = [.. run.ItemStash];

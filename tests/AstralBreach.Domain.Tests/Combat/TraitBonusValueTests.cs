@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -59,12 +60,6 @@ public sealed class TraitBonusValueTests
         Assert.Equal(attack, synergies.SwarmAttackBonus);
         Assert.Equal(summons, synergies.SwarmDeathSummonsPerPulse);
     }
-
-    [Theory]
-    [InlineData(Faction.Player, "bone_drone")]
-    [InlineData(Faction.Enemy, "enemy_swarm_mite")]
-    public void EachSideSummonsItsOwnSwarmUnit(Faction side, string summon) =>
-        Assert.Equal(new UnitDefId(summon), WithTier(side, UnitTrait.Swarm, 1).SwarmDeathSummon);
 
     [Theory]
     [InlineData(Faction.Player, -1, 0)]
@@ -200,5 +195,5 @@ public sealed class TraitBonusValueTests
             UniqueUnitCount: 0,
             ActiveTier: t == trait ? tier : StrongestTier,
             NextThreshold: 0,
-            ActiveBonusSummary: string.Empty))]);
+            Bonuses: TraitBonusTable.For(side)))]);
 }

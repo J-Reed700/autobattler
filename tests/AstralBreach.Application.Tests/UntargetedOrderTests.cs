@@ -7,6 +7,7 @@ using AstralBreach.Domain.Content.Effects.Parts;
 using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -22,11 +23,11 @@ public sealed class UntargetedOrderTests
     [Fact]
     public void NoUntargetedOrderReachesForATargetOrAHexItIsNeverGiven()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         string[] aimedParts = catalog.Cards.Values
-            .Where(card => card.CardType == CardType.Order && card.TargetRule == CardTargetRule.None)
-            .SelectMany(card => (card.OrderEffects ?? []).SelectMany((step, i) => step.FlattenAt($"{card.Id}[{i}]")))
+            .Where(card => card.Play.CardType == CardType.Order && card.Play.TargetRule == CardTargetRule.None)
+            .SelectMany(card => (card.Play.OrderEffects ?? []).SelectMany((step, i) => step.FlattenAt($"{card.Id}[{i}]")))
             .Where(part => NeedsAnAim(part.Part))
             .Select(part => part.Name)
             .ToArray();
@@ -38,7 +39,7 @@ public sealed class UntargetedOrderTests
     [Fact]
     public void PhalanxProtocolPlayedAtNoHexShieldsEveryAlly()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         BattleSession session = TestHelpers.CreateBattle(
             catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(Enumerable.Repeat(new CardDefId("card_aegis_phalanx_surge"), DeckCopies)));

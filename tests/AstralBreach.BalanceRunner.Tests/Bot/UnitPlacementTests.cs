@@ -1,6 +1,6 @@
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -32,6 +32,6 @@ public sealed class UnitPlacementTests
         Assert.Equal(TargetChoice.Skip, Choose(StagedBattle.With(BoneDrone), new OpenHexesZone()));
 
     private static TargetChoice Choose(StagedBattle battle, IPlayerDeployZone zone) =>
-        new UnitPlacement(ShippedCatalog.Instance, new DeployHexChoice(zone, battle.Session.Board))
+        new UnitPlacement(ShippedContent.Catalog, new DeployHexChoice(zone, battle.Session.Board))
             .Choose(battle.InHand(BoneDrone), battle.View());
 }

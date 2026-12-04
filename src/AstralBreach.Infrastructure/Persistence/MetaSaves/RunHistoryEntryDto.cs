@@ -1,15 +1,15 @@
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Infrastructure.Persistence.MetaSaves;
 
 /// <summary>Save-file shape of one finished run in the meta profile's history (<see cref="RunHistoryEntry"/>).</summary>
 internal sealed class RunHistoryEntryDto
 {
-    public required string RunId { get; init; }
+    public required RunId RunId { get; init; }
     public required ulong Seed { get; init; }
     public required CommanderDefId CommanderId { get; init; }
-    public required string CommanderName { get; init; }
     public required BattleModeKind Mode { get; init; }
     public required int BreachDepth { get; init; }
     public required bool Victory { get; init; }
@@ -23,30 +23,21 @@ internal sealed class RunHistoryEntryDto
         ArgumentNullException.ThrowIfNull(entry);
         return new RunHistoryEntryDto
         {
-            RunId = entry.RunId,
-            Seed = entry.Seed,
-            CommanderId = entry.CommanderId,
-            CommanderName = entry.CommanderName,
-            Mode = entry.Mode,
-            BreachDepth = entry.BreachDepth,
-            Victory = entry.Victory,
-            ActReached = entry.ActReached,
-            BattlesWon = entry.BattlesWon,
-            ElitesDefeated = entry.ElitesDefeated,
+            RunId = entry.Identity.RunId,
+            Seed = entry.Identity.Seed,
+            CommanderId = entry.Identity.CommanderId,
+            Mode = entry.Identity.Mode,
+            BreachDepth = entry.Identity.BreachDepth,
+            Victory = entry.Outcome.Victory,
+            ActReached = entry.Outcome.ActReached,
+            BattlesWon = entry.Outcome.BattlesWon,
+            ElitesDefeated = entry.Outcome.ElitesDefeated,
             CompletedAtUtc = entry.CompletedAtUtc
         };
     }
 
     public RunHistoryEntry ToDomain() => new(
-        RunId,
-        Seed,
-        CommanderId,
-        CommanderName,
-        Mode,
-        BreachDepth,
-        Victory,
-        ActReached,
-        BattlesWon,
-        ElitesDefeated,
+        new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
+        new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated),
         CompletedAtUtc);
 }

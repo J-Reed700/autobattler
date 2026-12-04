@@ -4,6 +4,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Application.Tests.GoldenMaster;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -15,7 +16,7 @@ public sealed class HandAffordabilityTests
 {
     private const int RailgunnerCost = 3;
     private const int BulwarkCost = 3;
-    private const double EnergyPerTick = RealtimeBlitzModeController.EnergyPerSecond / BattlePacing.TicksPerSecond;
+    private const double EnergyPerTick = RealtimeBlitzModeController.EnergyPerSecond / BattleTempo.TicksPerSecond;
 
     // Blitz regenerates 13/400 Energy a tick, so 400 ticks add exactly 13 Energy in exact arithmetic but, summed as
     // doubles, can fall a few ulps short of it. Energy never comes that close to a whole number any sooner.
@@ -104,7 +105,7 @@ public sealed class HandAffordabilityTests
     public void AStarCostCardIsPayableOnlyOnceThePlayerHasItsStars()
     {
         BattleSession session = TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck([CelestialHoardId, StarfallBarrageId]));
         BattleSnapshot before = session.GetSnapshot();
         CardSnapshot unpaid = InHand(before, StarfallBarrageId);
@@ -131,7 +132,7 @@ public sealed class HandAffordabilityTests
         {
             Commander = new BattleCommanderSetup(TestHelpers.CommanderVaelisId, UnfallingCommanderHp, UnfallingCommanderHp, EquippedItemIds: [])
         };
-        BattleSession session = TestHelpers.CreateBattle(TestHelpers.LoadRealCatalog(), setup);
+        BattleSession session = TestHelpers.CreateBattle(ShippedContent.Catalog, setup);
         int bulwarkCost = InHand(session.GetSnapshot(), BulwarkId).Cost.Energy.EffectiveCost;
         Assert.True(bulwarkCost == BulwarkCost, $"Aegis Bulwark costs {bulwarkCost}; these deploy ticks are timed for a cost of {BulwarkCost}.");
         int[] deployTicks = [0, 40, 200, 340, 380];
@@ -149,7 +150,7 @@ public sealed class HandAffordabilityTests
     }
 
     private static BattleSession CreateBlitz(IReadOnlyList<BattleDeckCard> deck) =>
-        TestHelpers.CreateBattle(TestHelpers.LoadRealCatalog(), BlitzSetup(TestHelpers.SkirmishEncounterId, deck));
+        TestHelpers.CreateBattle(ShippedContent.Catalog, BlitzSetup(TestHelpers.SkirmishEncounterId, deck));
 
     private static BattleSetupConfig BlitzSetup(EncounterDefId encounterId, IReadOnlyList<BattleDeckCard> deck) =>
         TestHelpers.VaelisSetup(encounterId) with { Deck = deck, Mode = BattleModeKind.RealtimeBlitz };

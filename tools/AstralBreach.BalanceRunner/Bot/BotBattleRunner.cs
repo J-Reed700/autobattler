@@ -120,7 +120,7 @@ internal static class BotBattleRunner
         int hpLeft = won ? final.Commander.CurrentHp : 0;
         int maxHp = Math.Max(MinReportedMaxHp, final.Commander.MaxHp);
         double hpLeftPct = won ? (hpLeft * Percent) / maxHp : 0.0;
-        int pulses = Math.Max(MinReportedPulses, final.Flow.PulseNumber);
+        int pulses = Math.Max(MinReportedPulses, final.Flow.Pulse.Number);
 
         return new BattleTrialOutcome(won, hpLeft, maxHp, hpLeftPct, pulses, collector);
     }

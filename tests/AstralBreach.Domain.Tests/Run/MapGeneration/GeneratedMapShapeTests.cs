@@ -24,8 +24,8 @@ public sealed class GeneratedMapShapeTests
     {
         ActMap map = Generate(seed);
 
-        Assert.Equal(ActMapGenerator.DefaultTotalFloors, map.TotalFloors);
-        Assert.Equal(ActMapGenerator.DefaultLanesPerFloor, map.LanesPerFloor);
+        Assert.Equal(ActMapLayout.TotalFloors, map.TotalFloors);
+        Assert.Equal(ActMapLayout.LanesPerFloor, map.LanesPerFloor);
     }
 
     [Theory]
@@ -51,7 +51,7 @@ public sealed class GeneratedMapShapeTests
     [MemberData(nameof(Seeds))]
     public void TheVaultFloorHoldsOnlyVaults(ulong seed)
     {
-        IReadOnlyList<MapNode> floor6 = Generate(seed).GetFloorNodes(ActMapGenerator.MidActVaultFloor);
+        IReadOnlyList<MapNode> floor6 = Generate(seed).GetFloorNodes(ActMapLayout.MidActVaultFloor);
 
         Assert.NotEmpty(floor6);
         Assert.All(floor6, static n => Assert.Equal(MapNodeType.TreasureVault, n.NodeType));
@@ -61,7 +61,7 @@ public sealed class GeneratedMapShapeTests
     [MemberData(nameof(Seeds))]
     public void ThePreBossFloorHoldsOnlyForges(ulong seed)
     {
-        IReadOnlyList<MapNode> floor10 = Generate(seed).GetFloorNodes(ActMapGenerator.PreBossForgeFloor);
+        IReadOnlyList<MapNode> floor10 = Generate(seed).GetFloorNodes(ActMapLayout.PreBossForgeFloor);
 
         Assert.NotEmpty(floor10);
         Assert.All(floor10, static n => Assert.Equal(MapNodeType.ForgeCamp, n.NodeType));
@@ -73,7 +73,7 @@ public sealed class GeneratedMapShapeTests
     {
         ActMap map = Generate(seed);
 
-        MapNode boss = Assert.Single(map.GetFloorNodes(ActMapGenerator.BossFloor));
+        MapNode boss = Assert.Single(map.GetFloorNodes(ActMapLayout.BossFloor));
         Assert.Equal(MapNodeType.Boss, boss.NodeType);
         Assert.Equal(map.BossNodeId, boss.Id);
         Assert.Empty(boss.NextNodeIds);
@@ -97,14 +97,14 @@ public sealed class GeneratedMapShapeTests
 
         foreach (MapNode node in map.Nodes)
         {
-            if (node.Floor < ActMapGenerator.BossFloor)
+            if (node.Placement.Floor < ActMapLayout.BossFloor)
             {
-                Assert.True(node.NextNodeIds.Count >= 1, $"Seed {seed}: Node {node.Id} on floor {node.Floor} has no outgoing edges.");
+                Assert.True(node.NextNodeIds.Count >= 1, $"Seed {seed}: Node {node.Id} on floor {node.Placement.Floor} has no outgoing edges.");
             }
 
             foreach (MapNodeId childId in node.NextNodeIds)
             {
-                Assert.Equal(node.Floor + 1, map.GetNode(childId).Floor);
+                Assert.Equal(node.Placement.Floor + 1, map.GetNode(childId).Placement.Floor);
             }
         }
     }
@@ -166,7 +166,7 @@ public sealed class GeneratedMapShapeTests
         ActMap map = Generate(seed);
         Dictionary<MapNodeId, int> parentCounts = map.Nodes.SelectMany(static n => n.NextNodeIds).CountBy(static id => id).ToDictionary();
 
-        for (int f = 1; f <= ActMapGenerator.BossFloor; f++)
+        for (int f = 1; f <= ActMapLayout.BossFloor; f++)
         {
             foreach (MapNode node in map.GetFloorNodes(f))
             {
@@ -181,7 +181,7 @@ public sealed class GeneratedMapShapeTests
     {
         ActMap map = Generate(seed);
 
-        for (int f = 0; f < ActMapGenerator.BossFloor; f++)
+        for (int f = 0; f < ActMapLayout.BossFloor; f++)
         {
             IReadOnlyList<MapNode> floorNodes = map.GetFloorNodes(f);
             for (int i = 0; i < floorNodes.Count; i++)
@@ -190,14 +190,14 @@ public sealed class GeneratedMapShapeTests
                 {
                     MapNode a = floorNodes[i];
                     MapNode b = floorNodes[j];
-                    Assert.True(a.Lane < b.Lane);
+                    Assert.True(a.Placement.Lane < b.Placement.Lane);
 
-                    int maxChildLaneA = a.NextNodeIds.Max(id => map.GetNode(id).Lane);
-                    int minChildLaneB = b.NextNodeIds.Min(id => map.GetNode(id).Lane);
+                    int maxChildLaneA = a.NextNodeIds.Max(id => map.GetNode(id).Placement.Lane);
+                    int minChildLaneB = b.NextNodeIds.Min(id => map.GetNode(id).Placement.Lane);
 
                     Assert.True(
                         maxChildLaneA <= minChildLaneB,
-                        $"Seed {seed} floor {f}: crossing edge between lane {a.Lane} (max child {maxChildLaneA}) and lane {b.Lane} (min child {minChildLaneB}).");
+                        $"Seed {seed} floor {f}: crossing edge between lane {a.Placement.Lane} (max child {maxChildLaneA}) and lane {b.Placement.Lane} (min child {minChildLaneB}).");
                 }
             }
         }

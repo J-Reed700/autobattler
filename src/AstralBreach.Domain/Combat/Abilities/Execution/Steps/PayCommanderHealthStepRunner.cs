@@ -11,7 +11,7 @@ internal sealed class PayCommanderHealthStepRunner : StepRunner<PayCommanderHeal
     {
         if (context.Battle.GetCommander(context.SourceFaction) is Unit commander)
         {
-            context.Battle.DealDamage(null, commander.Id, step.Health, DamageType.True, isAbilityDamage: true);
+            context.Battle.DealDamage(null, commander.Id, step.Health, DamageType.True, DamageOrigin.HealthCost);
         }
     }
 }

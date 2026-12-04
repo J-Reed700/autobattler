@@ -1,116 +1,101 @@
-using System.Globalization;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Entities;
 
 /// <summary>
 /// What a unit gains on reaching a tier beyond the flat promotion bonus: the Veteran bonus of its movement archetype at
-/// tier 2 and the Apex bonus at tier 3. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state.
-/// The summaries shown to the player are built from the same constants the bonuses use.
+/// the Veteran stage and the Apex bonus at the Apex stage. A pure rule; <see cref="Unit.Promote"/> applies the result to its own state,
+/// and <see cref="BaselineAt"/> takes the same steps to work out the stats a tier gives a unit.
+/// A bonus to stats is a stat change like any other, so it keeps to the same bounds.
 /// </summary>
 /// <param name="StatsAfter">The unit's stats after the tier's bonus.</param>
 /// <param name="ThornsGained">Thorns the unit gains (a delta).</param>
 /// <param name="ExecuteThresholdAfter">The unit's execute threshold after the bonus.</param>
-/// <param name="SummaryAfter">The unlocked-tier summary after the bonus.</param>
 internal readonly record struct UnitTierBonus(
     UnitStats StatsAfter,
     int ThornsGained,
-    double ExecuteThresholdAfter,
-    string? SummaryAfter)
+    double ExecuteThresholdAfter)
 {
-    private const int VeteranThorns = 6;
-    private const double VeteranLeech = 0.12;
-    private const double LeechCap = 0.95;
-    private const int VeteranRange = 1;
-    private const double VeteranExecuteThreshold = 0.15;
-    private const double ExecuteThresholdCap = 0.35;
-    private const double VeteranHaste = 0.15;
-    private const int VeteranAnchorMaxHp = 25;
-
-    private const double ApexCritChance = 0.10;
-    private const int ApexArmor = 2;
-    private const double ApexAbilityMultiplier = 1.35;
-    private const double TierFourAbilityMultiplier = 1.60;
-
-    /// <summary>
-    /// What the Apex stats give, in words. The Apex Surge trigger it unlocks is shown to the player under its own
-    /// description, so this text states only the multiplier and the stats.
-    /// </summary>
-    private static readonly string DefaultApexSummary =
-        $"★★★ Apex: +{Percent(ApexAbilityMultiplier - 1.0)}% Ability Power, +{Percent(ApexCritChance)}% Crit Chance & +{ApexArmor} Armor";
+    private const double PastApexAbilityMultiplier = 1.60;
 
     /// <summary>The multiplier a unit of <paramref name="tier"/> applies to its ability damage and healing.</summary>
-    public static double AbilityMultiplierAt(int tier) =>
-        tier >= 4 ? TierFourAbilityMultiplier : tier == 3 ? ApexAbilityMultiplier : 1.0;
-
-    public static UnitTierBonus For(
-        int tier,
-        UnitDefinition definition,
-        UnitStats stats,
-        double executeThresholdPercent,
-        string? summary)
+    public static double AbilityMultiplierAt(int tier) => PromotionTiers.StageOf(tier) switch
     {
-        var unchanged = new UnitTierBonus(stats, 0, executeThresholdPercent, summary);
-        return tier switch
+        PromotionStage.Base or PromotionStage.Veteran => 1.0,
+        PromotionStage.Apex => ApexBonus.Standard.AbilityMultiplier,
+        PromotionStage.PastApex => PastApexAbilityMultiplier,
+        var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
+    };
+
+    /// <summary>
+    /// What a unit of <paramref name="definition"/> with <paramref name="stats"/> gains on its promotion to
+    /// <paramref name="tier"/>: the flat promotion bonus, then the bonus of the tier it reaches.
+    /// </summary>
+    public static UnitTierBonus OnPromotionTo(int tier, UnitDefinition definition, UnitStats stats, double executeThresholdPercent) =>
+        For(tier, definition, stats.WithPromotionBonus(), executeThresholdPercent);
+
+    /// <summary>
+    /// The stats a unit of <paramref name="definition"/> has at <paramref name="tier"/> from promotion alone: its
+    /// definition's base stats with each promotion's bonuses, before gear, sector scaling and anything a battle changes.
+    /// </summary>
+    public static UnitStats BaselineAt(int tier, UnitDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        UnitStats stats = definition.BaseStats;
+        for (int reached = 2; reached <= tier; reached++)
         {
-            2 => Veteran(definition, unchanged),
-            3 => Apex(definition, unchanged),
-            _ => unchanged
+            stats = OnPromotionTo(reached, definition, stats, executeThresholdPercent: 0.0).StatsAfter;
+        }
+
+        return stats;
+    }
+
+    /// <summary>The bonuses a unit of <paramref name="definition"/> has unlocked by reaching <paramref name="tier"/>.</summary>
+    public static UnlockedTierBonuses UnlockedAt(int tier, UnitDefinition definition)
+    {
+        ArgumentNullException.ThrowIfNull(definition);
+        VeteranBonus veteran = VeteranBonus.For(definition.Profile.MovementArchetype);
+        return PromotionTiers.StageOf(tier) switch
+        {
+            PromotionStage.Base => new UnlockedTierBonuses(null, null),
+            PromotionStage.Veteran => new UnlockedTierBonuses(veteran, null),
+            PromotionStage.Apex or PromotionStage.PastApex => new UnlockedTierBonuses(veteran, ApexBonus.Standard),
+            var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
         };
     }
 
-    private static UnitTierBonus Veteran(UnitDefinition definition, UnitTierBonus current)
+    private static UnitTierBonus For(int tier, UnitDefinition definition, UnitStats stats, double executeThresholdPercent)
     {
-        UnitStats stats = current.StatsAfter;
-        (UnitTierBonus bonus, string defaultSummary) = definition.MovementArchetype switch
+        var unchanged = new UnitTierBonus(stats, 0, executeThresholdPercent);
+        return PromotionTiers.StageOf(tier) switch
         {
-            MovementArchetype.Bulwark => (
-                current with { ThornsGained = VeteranThorns },
-                $"★★ Veteran: +{VeteranThorns} Thorns"),
-            MovementArchetype.Vanguard => (
-                current with { StatsAfter = stats with { Leech = Math.Clamp(stats.Leech + VeteranLeech, 0.0, LeechCap) } },
-                $"★★ Veteran: +{Percent(VeteranLeech)}% Leech"),
-            MovementArchetype.Skirmisher => (
-                current with { StatsAfter = stats with { Range = Math.Max(1, stats.Range + VeteranRange) } },
-                $"★★ Veteran: +{VeteranRange} Range"),
-            MovementArchetype.PhaseStalker => (
-                current with
-                {
-                    ExecuteThresholdAfter = Math.Min(ExecuteThresholdCap, current.ExecuteThresholdAfter + VeteranExecuteThreshold)
-                },
-                $"★★ Veteran: +{Percent(VeteranExecuteThreshold)}% Execute Threshold"),
-            MovementArchetype.Swarm => (
-                current with { StatsAfter = stats with { Haste = stats.Haste <= 0.0 ? stats.Haste : Math.Round(stats.Haste + VeteranHaste, 3) } },
-                $"★★ Veteran: +{VeteranHaste.ToString("0.##", CultureInfo.InvariantCulture)} Haste"),
-            MovementArchetype.Anchor => (
-                current with { StatsAfter = stats with { MaxHp = stats.MaxHp + VeteranAnchorMaxHp } },
-                $"★★ Veteran: +{VeteranAnchorMaxHp} Max HP"),
-            _ => throw new ArgumentOutOfRangeException(nameof(definition), definition.MovementArchetype, "Undefined movement archetype.")
-        };
-
-        return bonus with
-        {
-            SummaryAfter = string.IsNullOrWhiteSpace(definition.Tier2BonusSummary) ? defaultSummary : definition.Tier2BonusSummary
+            PromotionStage.Base or PromotionStage.PastApex => unchanged,
+            PromotionStage.Veteran => Veteran(VeteranBonus.For(definition.Profile.MovementArchetype), unchanged),
+            PromotionStage.Apex => Apex(ApexBonus.Standard, unchanged),
+            var stage => throw new ArgumentOutOfRangeException(nameof(tier), stage, "Undefined promotion stage.")
         };
     }
 
-    private static UnitTierBonus Apex(UnitDefinition definition, UnitTierBonus current)
+    private static UnitTierBonus Veteran(VeteranBonus veteran, UnitTierBonus current) => veteran.Kind switch
     {
-        string apexText = string.IsNullOrWhiteSpace(definition.Tier3BonusSummary)
-            ? DefaultApexSummary
-            : definition.Tier3BonusSummary;
-
-        return current with
+        VeteranBonusKind.Thorns => current with { ThornsGained = veteran.Whole },
+        VeteranBonusKind.Leech => current.Gaining(new StatModifier { Leech = veteran.Fraction }),
+        VeteranBonusKind.Range => current.Gaining(new StatModifier { Range = veteran.Whole }),
+        VeteranBonusKind.ExecuteThreshold => current with
         {
-            StatsAfter = current.StatsAfter with
-            {
-                CritChance = Math.Clamp(current.StatsAfter.CritChance + ApexCritChance, 0.0, 1.0),
-                Armor = current.StatsAfter.Armor + ApexArmor
-            },
-            SummaryAfter = string.IsNullOrWhiteSpace(current.SummaryAfter) ? apexText : $"{current.SummaryAfter} | {apexText}"
-        };
-    }
+            ExecuteThresholdAfter = Math.Min(ItemPassives.MaxExecuteThreshold, current.ExecuteThresholdAfter + veteran.Fraction)
+        },
+        VeteranBonusKind.Haste => current.Gaining(new StatModifier { Haste = veteran.Fraction }),
+        VeteranBonusKind.MaxHp => current.Gaining(new StatModifier { MaxHp = veteran.Whole }),
+        _ => throw new ArgumentOutOfRangeException(nameof(veteran), veteran.Kind, "Undefined Veteran bonus kind.")
+    };
 
-    private static int Percent(double fraction) => (int)Math.Round(fraction * 100.0);
+    private static UnitTierBonus Apex(ApexBonus apex, UnitTierBonus current) =>
+        current.Gaining(new StatModifier { CritChance = apex.CritChance, Armor = apex.Armor });
+
+    /// <summary>This bonus with <paramref name="gain"/> added to the stats after it.</summary>
+    private UnitTierBonus Gaining(StatModifier gain) => this with { StatsAfter = StatsAfter.With(gain) };
 }

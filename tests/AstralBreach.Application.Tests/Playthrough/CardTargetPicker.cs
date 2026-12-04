@@ -61,7 +61,7 @@ internal sealed class CardTargetPicker
     private bool IsFrontLine(UnitDefId deployedUnit)
     {
         UnitDefinition unit = _catalog.GetUnit(deployedUnit);
-        return unit.MovementArchetype is MovementArchetype.Bulwark or MovementArchetype.Vanguard or MovementArchetype.Swarm
+        return unit.Profile.MovementArchetype is MovementArchetype.Bulwark or MovementArchetype.Vanguard or MovementArchetype.Swarm
                && unit.BaseStats.Range < FrontLineRangeLimit;
     }
 
@@ -90,7 +90,7 @@ internal sealed class CardTargetPicker
             .FirstOrDefault();
 
     private PlayDecision DecideOrder(BattleSnapshot snapshot, CardSnapshot card) =>
-        _catalog.GetCard(card.DefId).TargetRule switch
+        _catalog.GetCard(card.DefId).Play.TargetRule switch
         {
             CardTargetRule.None => PlayDecision.Untargeted,
             CardTargetRule.AnyEnemy => PlayDecision.AtUnit(WeakestEnemy(snapshot)),

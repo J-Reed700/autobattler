@@ -24,7 +24,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Settings.Seed, actual.Settings.Seed);
         Assert.Equal(expected.Commander.Definition.Id, actual.Commander.Definition.Id);
         Assert.Equal(expected.Commander.Definition.Name, actual.Commander.Definition.Name);
-        Assert.Equal(expected.Commander.Definition.Title, actual.Commander.Definition.Title);
+        Assert.Equal(expected.Commander.Definition.Blurb.Title, actual.Commander.Definition.Blurb.Title);
         Assert.Equal(expected.Commander.Definition.FactionTag, actual.Commander.Definition.FactionTag);
         Assert.Equal(expected.Settings.Mode, actual.Settings.Mode);
         Assert.Equal(expected.Commander.CurrentHp, actual.Commander.CurrentHp);
@@ -36,10 +36,11 @@ internal static class RunSnapshotAssertions
     {
         Assert.Equal(expected.Progress.ActNumber, actual.Progress.ActNumber);
         Assert.Equal(expected.Phase, actual.Phase);
-        Assert.Equal(expected.Progress.LastEventSummary, actual.Progress.LastEventSummary);
+        Assert.Equal(expected.Progress.LastOutcome, actual.Progress.LastOutcome);
         Assert.Equal(expected.Progress.BattlesWon, actual.Progress.BattlesWon);
         Assert.Equal(expected.Progress.ElitesDefeated, actual.Progress.ElitesDefeated);
         Assert.Equal(expected.Progress.TotalActs, actual.Progress.TotalActs);
+        Assert.Equal(expected.Progress.FloorsCleared, actual.Progress.FloorsCleared);
     }
 
     private static void AssertRoute(RunSnapshot expected, RunSnapshot actual)
@@ -64,8 +65,9 @@ internal static class RunSnapshotAssertions
         {
             RunCardSnapshot expectedCard = expected.Inventory.Deck[i];
             RunCardSnapshot actualCard = actual.Inventory.Deck[i];
-            Assert.Equal(expectedCard, actualCard with { EquippedItemIds = expectedCard.EquippedItemIds });
-            Assert.Equal(expectedCard.EquippedItemIds, actualCard.EquippedItemIds);
+            RunCardGearSnapshot actualGear = actualCard.Loadout.Gear with { EquippedItemIds = expectedCard.Loadout.Gear.EquippedItemIds };
+            Assert.Equal(expectedCard, actualCard with { Loadout = actualCard.Loadout with { Gear = actualGear } });
+            Assert.Equal(expectedCard.Loadout.Gear.EquippedItemIds, actualCard.Loadout.Gear.EquippedItemIds);
         }
 
         Assert.Equal(expected.Inventory.Relics, actual.Inventory.Relics);
@@ -76,9 +78,9 @@ internal static class RunSnapshotAssertions
     {
         Assert.Equal(expected.SalvageReward, actual.SalvageReward);
         Assert.Equal(expected.CardChoices, actual.CardChoices);
-        Assert.Equal(expected.Relic, actual.Relic);
+        Assert.Equal(expected.MajorSpoils.Relic, actual.MajorSpoils.Relic);
         Assert.Equal(expected.CardClaimed, actual.CardClaimed);
-        Assert.Equal(expected.Item, actual.Item);
+        Assert.Equal(expected.MajorSpoils.Item, actual.MajorSpoils.Item);
     }
 
     private static void AssertShopEquivalent(ShopSnapshot expected, ShopSnapshot actual)
@@ -86,8 +88,7 @@ internal static class RunSnapshotAssertions
         Assert.Equal(expected.Cards, actual.Cards);
         Assert.Equal(expected.Relics, actual.Relics);
         Assert.Equal(expected.Items, actual.Items);
-        Assert.Equal(expected.CardRemovalPrice, actual.CardRemovalPrice);
-        Assert.Equal(expected.CardRemovalUsed, actual.CardRemovalUsed);
+        Assert.Equal(expected.CardRemoval, actual.CardRemoval);
     }
 
     private static void AssertTransitionEquivalent(ActTransitionSnapshot expected, ActTransitionSnapshot actual)

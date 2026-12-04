@@ -5,6 +5,7 @@ using AstralBreach.Application.Tests.Playthrough;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Battles;
 
@@ -42,7 +43,7 @@ public sealed class CommanderOpeningTests : IClassFixture<RealContentFixture>
     {
         CommanderDefinition commander = _content.Catalog.GetCommander(new CommanderDefId(commanderId));
 
-        Assert.Single(StartRun(commanderId).GetSnapshot().Inventory.Relics, r => r.Id == commander.StartingRelicId);
+        Assert.Single(StartRun(commanderId).GetSnapshot().Inventory.Relics, r => r.Id == commander.StartingKit.RelicId);
     }
 
     [Theory]
@@ -118,8 +119,8 @@ public sealed class CommanderOpeningTests : IClassFixture<RealContentFixture>
         BattleSnapshot afterPulse = battle.GetSnapshot();
         Assert.True(
             afterPulse.Flow.Outcome != BattleOutcome.InProgress ||
-            (afterPulse.Flow.Phase == BattlePhase.Command && afterPulse.Flow.PulseNumber >= 1),
-            $"Expected clean completion of Pulse 1 for '{commanderId}', got Outcome={afterPulse.Flow.Outcome}, Phase={afterPulse.Flow.Phase}, Pulse={afterPulse.Flow.PulseNumber}.");
+            (afterPulse.Flow.Phase == BattlePhase.Command && afterPulse.Flow.Pulse.Number >= 1),
+            $"Expected clean completion of Pulse 1 for '{commanderId}', got Outcome={afterPulse.Flow.Outcome}, Phase={afterPulse.Flow.Phase}, Pulse={afterPulse.Flow.Pulse.Number}.");
     }
 
     private RunSession StartRun(string commanderId) => _content.StartRun(new InMemoryRunRepository(), Seed, commanderId);

@@ -26,10 +26,10 @@ internal static class GeneratedMetaProfiles
             ("empty", MetaProfile.Empty),
             ("oneRun", MetaProfile.Empty.RecordRun(HistoryEntry(0, commanders))),
             ("firstFightLoss", MetaProfile.Empty.RecordRun(
-                HistoryEntry(0, commanders) with { Victory = false, ActReached = 1, BattlesWon = 0, ElitesDefeated = 0 })),
+                HistoryEntry(0, commanders) with { Outcome = new RunOutcome(Victory: false, ActReached: 1, BattlesWon: 0, ElitesDefeated: 0) })),
             ("shallowerVictory", MetaProfile.Empty
-                .RecordRun(HistoryEntry(0, commanders) with { BreachDepth = 4 })
-                .RecordRun(HistoryEntry(commanders.Length, commanders) with { BreachDepth = 2 })),
+                .RecordRun(AtBreachDepth(HistoryEntry(0, commanders), 4))
+                .RecordRun(AtBreachDepth(HistoryEntry(commanders.Length, commanders), 2))),
             ("fullHistory", Equip(Unlock(FullHistory(commanders), catalog), commanders, catalog))
         ];
     }
@@ -67,6 +67,9 @@ internal static class GeneratedMetaProfiles
         return profile;
     }
 
+    private static RunHistoryEntry AtBreachDepth(RunHistoryEntry entry, int breachDepth) =>
+        entry with { Identity = entry.Identity with { BreachDepth = breachDepth } };
+
     private static RunHistoryEntry HistoryEntry(int index, CommanderDefinition[] commanders)
     {
         CommanderDefinition commander = commanders[index % commanders.Length];
@@ -75,16 +78,17 @@ internal static class GeneratedMetaProfiles
         // One entry carries a non-UTC offset so the round trip covers how offsets are written.
         TimeSpan offset = index == 1 ? TimeSpan.FromHours(2) : TimeSpan.Zero;
         return new RunHistoryEntry(
-            RunId: RunIds.For(seed, commander.Id, TestHelpers.RunStamp),
-            Seed: seed,
-            CommanderId: commander.Id,
-            CommanderName: commander.Name,
-            Mode: index % 2 == 0 ? BattleModeKind.TacticalClash : BattleModeKind.RealtimeBlitz,
-            BreachDepth: index % 6,
-            Victory: victory,
-            ActReached: victory ? RunActs.Total : 1 + (index % 2),
-            BattlesWon: 3 + index,
-            ElitesDefeated: index % 4,
-            CompletedAtUtc: new DateTimeOffset(FirstRunCompletedAt.DateTime.AddHours(index * 7), offset));
+            new RunIdentity(
+                RunId: RunIds.For(seed, commander.Id, TestHelpers.RunStamp),
+                Seed: seed,
+                CommanderId: commander.Id,
+                Mode: index % 2 == 0 ? BattleModeKind.TacticalClash : BattleModeKind.RealtimeBlitz,
+                BreachDepth: index % 6),
+            new RunOutcome(
+                Victory: victory,
+                ActReached: victory ? RunActs.Total : 1 + (index % 2),
+                BattlesWon: 3 + index,
+                ElitesDefeated: index % 4),
+            new DateTimeOffset(FirstRunCompletedAt.DateTime.AddHours(index * 7), offset));
     }
 }

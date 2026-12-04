@@ -18,28 +18,28 @@ internal static class EdgeCaseRun
 
     public static CommanderDefinition Commander { get; } = new(
         new CommanderDefId("cmd_guard"),
+        0,
         new UnitDefId("unit_cmd_guard"),
         "Guard",
-        "Tester",
         "vanguard",
-        "Test commander.",
-        StarterRelicId,
-        [UnitCardId, OrderCardId, UnitCardId, OrderCardId, UnitCardId, OrderCardId]);
+        new CommanderBlurb("Tester", "Test commander."),
+        new StartingKit(StarterRelicId, [UnitCardId, OrderCardId, UnitCardId, OrderCardId, UnitCardId, OrderCardId]));
 
     public static UnitDefinition CommanderUnit { get; } = new(
         Commander.UnitDefId,
         "Guard",
-        UnitClass.Commander,
-        MovementArchetype.Vanguard,
-        TargetingPriority.Nearest,
-        new UnitStats(100, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-        Reforming: false, InnateTriggers: []);
+        new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+        new UnitStats(100, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
+        Reforming: false,
+        new UnitKit(InnateTriggers: []));
 
     /// <summary>The starter deck's two cards.</summary>
     public static IReadOnlyList<CardDefinition> Cards { get; } =
     [
-        new(UnitCardId, "Trooper", "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_trooper"), FactionTag: "vanguard", Rarity: CardRarity.Starter),
-        new(OrderCardId, "Strike", "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Starter),
+        new(UnitCardId, "Trooper", "Unit", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_trooper")), Rarity: CardRarity.Starter),
+        new(OrderCardId, "Strike", "Order", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Starter),
     ];
 
     /// <summary>The commander's starting relic.</summary>
@@ -56,17 +56,17 @@ internal static class EdgeCaseRun
         TestRuns.Start(Commander, map, seed, content);
 
     public static CardDefinition UnitCard(string id, CardRarity rarity = CardRarity.Common) =>
-        new(new CardDefId(id), id, "Unit", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_" + id), FactionTag: "vanguard", Rarity: rarity);
+        new(new CardDefId(id), id, "Unit", FactionTag: "vanguard", new CardCost(1), new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_" + id)), Rarity: rarity);
 
     public static CardDefinition OrderCard(string id, CardRarity rarity, string factionTag = "vanguard") =>
-        new(new CardDefId(id), id, "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: factionTag, Rarity: rarity);
+        new(new CardDefId(id), id, "Order", FactionTag: factionTag, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: rarity);
 
     /// <summary>An act map whose first room is <paramref name="firstRoom"/> and whose second is the boss.</summary>
     public static ActMap MapOf(int actNumber, MapNodeType firstRoom)
     {
         EncounterDefId? encounter = firstRoom is MapNodeType.Skirmish or MapNodeType.Elite ? new EncounterDefId("enc_first") : null;
-        var first = new MapNode(FirstRoomId, 0, 0, firstRoom, encounter, null, [BossRoomId]);
-        var boss = new MapNode(BossRoomId, 1, 0, MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
+        var first = new MapNode(FirstRoomId, new MapNodePlacement(0, 0), firstRoom, encounter, null, [BossRoomId]);
+        var boss = new MapNode(BossRoomId, new MapNodePlacement(1, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), null, []);
         return new ActMap(actNumber, 2, 1, [first, boss], boss.Id);
     }
 }

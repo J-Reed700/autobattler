@@ -33,11 +33,9 @@ internal sealed class DudCardCatalog : IContentCatalog
         new CardDefId("balance_runner_dud"),
         "Dud",
         "Costs more Energy than a battle holds, so it is never played.",
-        CardType.Order,
-        UnaffordableCost,
-        CardTargetRule.None,
         FactionTags.Neutral,
-        OrderEffects: []);
+        new CardCost(UnaffordableCost),
+        new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: []));
 
     public IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; }
 
@@ -51,6 +49,8 @@ internal sealed class DudCardCatalog : IContentCatalog
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items => _inner.Items;
     public IReadOnlyDictionary<CosmeticDefId, HeroCosmeticDefinition> Cosmetics => _inner.Cosmetics;
     public IReadOnlyDictionary<DoctrineDefId, DoctrineDefinition> Doctrines => _inner.Doctrines;
+
+    public AbilityDefinition GetAbility(AbilityDefId id) => _inner.GetAbility(id);
 
     public CardDefinition GetCard(CardDefId id) => id == Dud.Id ? Dud : _inner.GetCard(id);
 

@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -40,19 +41,15 @@ public sealed class TraitSynergyRankingTests
             synergies.Select(s => (s.Trait, s.UniqueUnitCount, s.ActiveTier, s.NextThreshold)));
     }
 
-    [Fact]
-    public void EachSynergyCarriesTheBonusTextOfItsTier()
+    [Theory]
+    [InlineData(Faction.Player)]
+    [InlineData(Faction.Enemy)]
+    public void EachSynergyCarriesItsSidesBonusTable(Faction side)
     {
-        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(Faction.Player,
+        IReadOnlyList<ActiveTraitSynergy> synergies = TraitSynergyService.ComputeActiveTraits(side,
             [.. Carrying(4, UnitTrait.Flux), .. Carrying(2, UnitTrait.Aegis), .. Carrying(1, UnitTrait.Reaper)]);
 
-        Assert.Equal(
-            [
-                "+65% Mana Regen & +35% Flux Power",
-                "+25% Allied Shielding",
-                "(2) +20% Crit/+25% DMG  (4) +40%/+50%",
-            ],
-            synergies.Select(s => s.ActiveBonusSummary));
+        Assert.All(synergies, synergy => Assert.Same(TraitBonusTable.For(side), synergy.Bonuses));
     }
 
     [Fact]
@@ -78,5 +75,5 @@ public sealed class TraitSynergyRankingTests
         [.. Enumerable.Range(0, count).Select(_ => new Unit(new UnitId(_nextUnitId++), Definition(trait), Faction.Player))];
 
     private UnitDefinition Definition(UnitTrait trait) =>
-        new UnitDefinitionBuilder().Named(new UnitDefId($"unit_{_nextUnitId++}"), "Unit").Build() with { Traits = [trait] };
+        new UnitDefinitionBuilder().Named(new UnitDefId($"unit_{_nextUnitId++}"), "Unit").WithTraits(trait).Build();
 }

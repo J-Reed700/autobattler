@@ -14,43 +14,48 @@ namespace AstralBreach.Art.Units.Humans;
 /// </summary>
 public static class HumanHead
 {
-    public static void Build(ModelBuilder model, HumanSkeleton skeleton, HeadKind kind, (HumanoidArchetype Archetype, HumanLook Look) wearer)
+    public static void Build(
+        ModelBuilder model,
+        HumanSkeleton skeleton,
+        HeadKind kind,
+        (HumanoidArchetype Archetype, HumanLook Look) wearer,
+        bool sculpt3DEyes = true)
     {
         ArgumentNullException.ThrowIfNull(model);
         ArgumentNullException.ThrowIfNull(skeleton);
         switch (kind)
         {
             case HeadKind.Visor when wearer.Archetype is HumanoidArchetype.Bulwark or HumanoidArchetype.Vanguard:
-                HelmSculptor.Sallet(model, skeleton);
+                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
                 break;
             case HeadKind.Crested:
-                HelmSculptor.Sallet(model, skeleton);
+                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
                 HelmSculptor.Crest(model, skeleton);
                 break;
             case HeadKind.Horned:
-                HelmSculptor.Sallet(model, skeleton);
+                HelmSculptor.Sallet(model, skeleton, sculpt3DEyes);
                 HelmSculptor.Horns(model, skeleton);
                 break;
             case HeadKind.Hood:
-                Hooded(model, skeleton);
+                Hooded(model, skeleton, sculpt3DEyes);
                 break;
             case HeadKind.Skull:
-                Skull(model, skeleton);
+                Skull(model, skeleton, sculpt3DEyes);
                 break;
             case HeadKind.Monoeye:
                 float h = skeleton.Build.HeadUnit;
-                HeadBuilder.Build(model, HeadKind.Monoeye, skeleton.Spine.Head, new Vector3(0.115f, 0.13f, 0.125f) * h, 0u);
+                HeadBuilder.Build(model, HeadKind.Monoeye, skeleton.Spine.Head, new Vector3(0.115f, 0.13f, 0.125f) * h, 0u, sculpt3DEyes);
                 break;
             default:
-                Bare(model, skeleton, wearer.Look);
+                Bare(model, skeleton, wearer.Look, sculpt3DEyes);
                 Regalia(model, skeleton, kind);
                 break;
         }
     }
 
-    private static void Bare(ModelBuilder model, HumanSkeleton skeleton, HumanLook look)
+    private static void Bare(ModelBuilder model, HumanSkeleton skeleton, HumanLook look, bool sculpt3DEyes)
     {
-        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair);
+        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, sculpt3DEyes);
         HairSculptor.Sculpt(model, skeleton, look.Style, MaterialSlot.Hair);
         if (look.Beard)
         {
@@ -84,28 +89,42 @@ public static class HumanHead
     /// A cowl standing well off the skull, peaked at the back and draped onto the shoulders, its opening carved deep
     /// so the face sits in shadow behind a cloth mask with two lit eyes. The mask and eyes go in after the carve.
     /// </summary>
-    private static void Hooded(ModelBuilder model, HumanSkeleton skeleton)
+    private static void Hooded(ModelBuilder model, HumanSkeleton skeleton, bool sculpt3DEyes)
     {
         float h = skeleton.Build.HeadUnit;
-        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair);
-        SculptBuilder head = skeleton.HeadFrame(model);
-        head.Ellipsoid(new Vector3(0f, 0.035f, -0.03f) * h, new Vector3(0.15f, 0.165f, 0.165f) * h, MaterialSlot.Armor)
-            .Add(new RoundConeShape(new Vector3(0f, 0.1f, -0.1f) * h, new Vector3(0f, 0.17f, -0.22f) * h, 0.08f * h, 0.012f * h), Vector3.Zero, MaterialSlot.Armor, null, 0.04f * h)
-            .Ellipsoid(new Vector3(0f, -0.2f, -0.03f) * h, new Vector3(0.19f, 0.08f, 0.16f) * h, MaterialSlot.Armor, null, 0.06f * h);
-        model.Carve(new EllipsoidShape(new Vector3(0.09f, 0.11f, 0.1f) * h), head.ToWorld(new Vector3(0f, -0.005f, 0.17f) * h), skeleton.Spine.HeadRotation, 0.015f * h);
-        head.Ellipsoid(new Vector3(0f, -0.075f, 0.05f) * h, new Vector3(0.08f, 0.045f, 0.06f) * h, MaterialSlot.Hide)
-            .Pair(new SphereShape(0.011f * h), new Vector3(0.036f, -0.004f, 0.095f) * h, MaterialSlot.Energy);
+        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Skin, MaterialSlot.Hair, sculpt3DEyes);
+        SculptBuilder head = skeleton.HeadFrame(model).NewGroup();
+        head.Scoped(Vector3.Zero, Quaternion.Identity, g =>
+        {
+            g.Ellipsoid(new Vector3(0f, 0.035f, -0.03f) * h, new Vector3(0.15f, 0.165f, 0.165f) * h, MaterialSlot.Armor)
+             .BezierTube(new Vector3(0f, 0.1f, -0.1f) * h, new Vector3(0f, 0.16f, -0.17f) * h, new Vector3(0f, 0.15f, -0.24f) * h, 0.08f * h, 0.012f * h, MaterialSlot.Armor, 0.03f * h)
+             .Ellipsoid(new Vector3(0f, -0.2f, -0.03f) * h, new Vector3(0.19f, 0.08f, 0.16f) * h, MaterialSlot.Armor, null, 0.06f * h)
+             .Carve(new EllipsoidShape(new Vector3(0.09f, 0.11f, 0.1f) * h), new Vector3(0f, -0.005f, 0.17f) * h, null, 0.015f * h);
+        });
+        head.Ellipsoid(new Vector3(0f, -0.075f, 0.05f) * h, new Vector3(0.08f, 0.045f, 0.06f) * h, MaterialSlot.Hide);
+        if (sculpt3DEyes)
+        {
+            head.Pair(new SphereShape(0.011f * h), new Vector3(0.036f, -0.004f, 0.095f) * h, MaterialSlot.Energy);
+        }
     }
 
     /// <summary>The bare skull of the risen dead, with witch-light in the sockets.</summary>
-    private static void Skull(ModelBuilder model, HumanSkeleton skeleton)
+    private static void Skull(ModelBuilder model, HumanSkeleton skeleton, bool sculpt3DEyes)
     {
         float h = skeleton.Build.HeadUnit;
-        FaceSculptor.Sculpt(model, skeleton, MaterialSlot.Bone, MaterialSlot.Bone);
-        SculptBuilder head = skeleton.HeadFrame(model);
-        model.Carve(new SphereShape(0.026f * h), head.ToWorld(new Vector3(0.037f, -0.004f, 0.1f) * h), Quaternion.Identity, 0.008f * h);
-        model.Carve(new SphereShape(0.026f * h), head.ToWorld(new Vector3(-0.037f, -0.004f, 0.1f) * h), Quaternion.Identity, 0.008f * h);
-        head.Pair(new SphereShape(0.012f * h), new Vector3(0.036f, -0.004f, 0.09f) * h, MaterialSlot.Energy)
-            .Pair(new RoundConeShape(Vector3.Zero, new Vector3(0.06f, 0.14f, -0.1f) * h, 0.026f * h, 0.006f * h), new Vector3(0.07f, 0.07f, -0.02f) * h, MaterialSlot.Bone);
+        SculptBuilder head = skeleton.HeadFrame(model).NewGroup();
+        head.Scoped(Vector3.Zero, Quaternion.Identity, g =>
+        {
+            g.Ellipsoid(Vector3.Zero, new Vector3(0.095f, 0.115f, 0.11f) * h, MaterialSlot.Bone)
+             .Ellipsoid(new Vector3(0f, -0.07f, 0.035f) * h, new Vector3(0.07f, 0.06f, 0.075f) * h, MaterialSlot.Bone, null, 0.04f * h)
+             .Carve(new SphereShape(0.026f * h), new Vector3(0.037f, -0.004f, 0.1f) * h, null, 0.008f * h)
+             .Carve(new SphereShape(0.026f * h), new Vector3(-0.037f, -0.004f, 0.1f) * h, null, 0.008f * h);
+        });
+        if (sculpt3DEyes)
+        {
+            head.Pair(new SphereShape(0.012f * h), new Vector3(0.036f, -0.004f, 0.09f) * h, MaterialSlot.Energy);
+        }
+
+        head.Pair(new QuadraticBezierShape(Vector3.Zero, new Vector3(0.04f, 0.07f, -0.04f) * h, new Vector3(0.06f, 0.15f, -0.1f) * h, 0.026f * h, 0.006f * h), new Vector3(0.07f, 0.07f, -0.02f) * h, MaterialSlot.Bone);
     }
 }

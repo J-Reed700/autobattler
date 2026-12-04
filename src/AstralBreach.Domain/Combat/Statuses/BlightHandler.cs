@@ -22,30 +22,18 @@ public sealed class BlightHandler : IStatusEffectHandler
             return;
         }
 
-        Unit? deadUnit = context.GetUnit(died.UnitId);
-        if (deadUnit is null)
-        {
-            return;
-        }
-
-        int stacks = deadUnit.Statuses.ConsumeAll(StatusType.Blight);
+        Unit deadUnit = context.GetUnit(died.UnitId);
+        int stacks = deadUnit.Statuses.GetStacks(StatusType.Blight);
         if (stacks <= 0)
         {
             return;
         }
 
+        deadUnit.ClearStatus(StatusType.Blight);
         int detonationDamage = stacks * DetonationDamagePerStack;
-        var nearby = context.Grid.GetValidNeighbors(died.LastPosition)
-            .Select(context.Grid.GetOccupant)
-            .Where(id => id.HasValue)
-            .Select(id => context.GetUnit(id!.Value))
-            .Where(u => u is not null && u.IsAlive && u.Faction == died.Faction)
-            .OrderBy(u => u!.Id)
-            .ToList();
-
-        foreach (Unit? victim in nearby)
+        foreach (Unit victim in context.LivingNeighbours(died.LastPosition, died.Faction))
         {
-            context.DealDamage(died.KillerId, victim!.Id, detonationDamage, DamageType.Flux, isAbilityDamage: false);
+            context.DealDamage(died.KillerId, victim.Id, detonationDamage, DamageType.Flux, DamageOrigin.BlightDetonation);
         }
     }
 }

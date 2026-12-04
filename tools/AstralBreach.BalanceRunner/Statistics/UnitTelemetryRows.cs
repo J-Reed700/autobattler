@@ -20,8 +20,7 @@ internal static class UnitTelemetryRows
         int deploys = telemetry.Deployments;
         double avgDamage = telemetry.TotalDamageDealt / (double)deploys;
         double avgShieldHeal = (telemetry.TotalShieldGranted + telemetry.TotalHealApplied) / (double)deploys;
-        int statusStacks = telemetry.TotalBlightApplied + telemetry.TotalStasisApplied + telemetry.TotalRiftBleedApplied + telemetry.TotalBurnApplied;
-        double avgStatusStacks = statusStacks / (double)deploys;
+        double avgStatusStacks = telemetry.TotalStatusStacks / (double)deploys;
 
         var averages = new UnitDeployAverages(
             AvgDamage: avgDamage,

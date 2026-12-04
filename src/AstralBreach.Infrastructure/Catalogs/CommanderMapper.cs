@@ -15,16 +15,20 @@ internal static class CommanderMapper
 
     private static CommanderDefinition ToDefinition(CommanderDto commander, EntryFields fields) => new(
         Id: new CommanderDefId(commander.Id),
+        RosterOrder: fields.Stated(nameof(commander.RosterOrder), commander.RosterOrder),
         UnitDefId: fields.Id(nameof(commander.UnitDefId), commander.UnitDefId, id => new UnitDefId(id)),
         Name: fields.StatedText(nameof(commander.Name), commander.Name),
-        Title: fields.StatedText(nameof(commander.Title), commander.Title),
         FactionTag: fields.NonBlankText(nameof(commander.FactionTag), commander.FactionTag),
-        Description: fields.StatedText(nameof(commander.Description), commander.Description),
-        StartingRelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),
-        StarterDeckCardIds: fields.Ids(nameof(commander.StarterDeckCardIds), commander.StarterDeckCardIds, id => new CardDefId(id)));
+        Blurb: new CommanderBlurb(
+            fields.NonBlankText(nameof(commander.Title), commander.Title),
+            fields.StatedText(nameof(commander.Description), commander.Description)),
+        StartingKit: new StartingKit(
+            RelicId: fields.Id(nameof(commander.StartingRelicId), commander.StartingRelicId, id => new RelicDefId(id)),
+            DeckCardIds: fields.Ids(nameof(commander.StarterDeckCardIds), commander.StarterDeckCardIds, id => new CardDefId(id))));
 
     private sealed class CommanderDto : ContentEntry
     {
+        public int? RosterOrder { get; init; }
         public string? UnitDefId { get; init; }
         public string? Name { get; init; }
         public string? Title { get; init; }

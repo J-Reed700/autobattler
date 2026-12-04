@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -9,6 +10,24 @@ namespace AstralBreach.Domain.Battle.Scaling;
 /// </summary>
 public static class SectorScalingPolicy
 {
+    /// <summary>What an act adds to every enemy: health and damage multipliers, armor and haste.</summary>
+    private readonly record struct ActScaling(double HpMultiplier, double DamageMultiplier, int BonusArmor, double BonusHaste);
+
+    // Act-level power jump calibrated for 3E/4E Champion pacing and Boss Relic (+1 Energy / +Draw) power spikes. Act 3
+    // sets the scaling of every later act.
+    private static readonly ImmutableArray<ActScaling> Acts =
+    [
+        new(1.00, 1.00, 0, 0.00),
+        new(1.18, 1.12, 1, 0.03),
+        new(1.36, 1.25, 2, 0.06),
+    ];
+
+    /// <summary>Intra-act sector depth escalation: what each floor adds to enemy health and damage.</summary>
+    private const double FloorHpStep = 0.015;
+
+    private const double FloorDamageStep = 0.012;
+
+    /// <exception cref="ArgumentOutOfRangeException">The act is below 1 or the floor is negative.</exception>
     public static SectorCombatScaling Compute(
         int actNumber,
         int floorIndex,
@@ -16,62 +35,29 @@ public static class SectorScalingPolicy
         SectorModifier modifier,
         int breachDepth)
     {
-        int clampedAct = Math.Max(1, actNumber);
-        int clampedFloor = Math.Max(0, floorIndex);
-        BreachDepthModifiers depthMods = BreachDepthModifiers.ForDepth(breachDepth);
+        ArgumentOutOfRangeException.ThrowIfLessThan(actNumber, 1);
+        ArgumentOutOfRangeException.ThrowIfNegative(floorIndex);
+        BreachEnemyModifiers depthEnemies = BreachDepthModifiers.ForDepth(breachDepth).Enemies;
+        ActScaling act = Acts[Math.Min(actNumber, Acts.Length) - 1];
+        double floorHp = 1.0 + (floorIndex * FloorHpStep);
+        double floorDmg = 1.0 + (floorIndex * FloorDamageStep);
 
-        // Act-level power jump calibrated for 3E/4E Champion pacing and Boss Relic (+1 Energy / +Draw) power spikes.
-        (double actHp, double actDmg, int actArmor, double actHaste) = clampedAct switch
-        {
-            1 => (1.00, 1.00, 0, 0.00),
-            2 => (1.18, 1.12, 1, 0.03),
-            _ => (1.36, 1.25, 2, 0.06)
-        };
+        SectorCombatEffect effect = SectorModifierRules.For(modifier).Combat;
 
-        // Smooth intra-Act sector depth escalation across floors 0..11.
-        double floorHp = 1.0 + (clampedFloor * 0.015);
-        double floorDmg = 1.0 + (clampedFloor * 0.012);
-
-        SectorModifierEffect effect = EffectOf(modifier, clampedAct);
-
-        double totalHp = actHp * floorHp * effect.HpMultiplier * depthMods.EnemyHpMultiplier *
-                         (isEliteOrBoss ? depthMods.EliteBossHpBonusMultiplier : 1.0);
-        double totalDmg = actDmg * floorDmg * effect.DamageMultiplier * depthMods.EnemyDamageMultiplier;
+        double totalHp = act.HpMultiplier * floorHp * effect.HpMultiplier * depthEnemies.HpMultiplier *
+                         depthEnemies.EliteBossHpBonusFor(isEliteOrBoss);
+        double totalDmg = act.DamageMultiplier * floorDmg * effect.DamageMultiplier * depthEnemies.DamageMultiplier;
 
         return new SectorCombatScaling(
-            EnemyHpMultiplier: Math.Round(totalHp, 4),
-            EnemyDamageMultiplier: Math.Round(totalDmg, 4),
-            EnemyBonusArmor: actArmor,
-            EnemyBonusHaste: actHaste,
-            EliteBossCooldownMultiplier: isEliteOrBoss ? depthMods.EliteBossCooldownMultiplier : 1.0,
-            EnemyStartingShieldFlat: effect.EnemyShieldFlat,
-            EnemyStartingShieldPercent: effect.EnemyShieldPercent,
+            EnemyStats: new EnemyStatScaling(
+                HpMultiplier: Math.Round(totalHp, 4),
+                DamageMultiplier: Math.Round(totalDmg, 4),
+                BonusArmor: act.BonusArmor,
+                BonusHaste: act.BonusHaste,
+                EliteBossCooldownMultiplier: depthEnemies.EliteBossCooldownFor(isEliteOrBoss)),
+            EnemyStartingShield: new EnemyStartingShield(Flat: effect.EnemyShield.FlatIn(actNumber), Percent: effect.EnemyShield.MaxHpFraction),
             PlayerOffenseMultiplier: effect.PlayerOffenseMultiplier,
             PulseStartManaBonus: effect.PulseManaBonus,
             OpeningFrontlineStasis: effect.OpeningStasis);
     }
-
-    private static SectorModifierEffect EffectOf(SectorModifier modifier, int clampedAct) => modifier switch
-    {
-        SectorModifier.Overclocked => new SectorModifierEffect(
-            HpMultiplier: 1.20,
-            DamageMultiplier: 1.15,
-            EnemyShieldFlat: 15 + ((clampedAct - 1) * 5)),
-        SectorModifier.IonStorm => new SectorModifierEffect(PulseManaBonus: 20),
-        SectorModifier.ReinforcedPerimeter => new SectorModifierEffect(EnemyShieldPercent: 0.18),
-        SectorModifier.FluxSurge => new SectorModifierEffect(DamageMultiplier: 1.15, PlayerOffenseMultiplier: 1.15),
-        SectorModifier.BountySignal => new SectorModifierEffect(HpMultiplier: 1.12),
-        SectorModifier.GravityWell => new SectorModifierEffect(OpeningStasis: 2),
-        SectorModifier.None => new SectorModifierEffect(),
-        _ => throw new ArgumentOutOfRangeException(nameof(modifier), modifier, "Undefined sector modifier.")
-    };
-
-    private sealed record SectorModifierEffect(
-        double HpMultiplier = 1.0,
-        double DamageMultiplier = 1.0,
-        int EnemyShieldFlat = 0,
-        double EnemyShieldPercent = 0.0,
-        double PlayerOffenseMultiplier = 1.0,
-        int PulseManaBonus = 0,
-        int OpeningStasis = 0);
 }

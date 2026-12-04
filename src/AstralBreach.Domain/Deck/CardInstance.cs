@@ -5,12 +5,6 @@ namespace AstralBreach.Domain.Deck;
 
 public sealed class CardInstance
 {
-    /// <summary>
-    /// The level an upgrade takes a card to, and the highest it goes: a card is upgraded once. The forge refuses an
-    /// upgraded card and the vault's calibration passes over it.
-    /// </summary>
-    public const int UpgradedLevel = 1;
-
     public CardInstance(
         CardInstanceId id,
         CardDefinition definition,
@@ -41,41 +35,35 @@ public sealed class CardInstance
     public int XBonus => XBonusAtUpgradeLevel(Definition, UpgradeLevel);
 
     /// <summary>The Energy the card costs to play at its upgrade level, which is what the Energy rules judge.</summary>
-    public CardEnergyCost EnergyCost => new(EffectiveCost, Definition.IsXCost, XBonus);
+    public CardEnergyCost EnergyCost => new(EffectiveCost, Definition.Cost.IsXCost, XBonus);
 
-    /// <summary>Whether a card can be at <paramref name="upgradeLevel"/>: unupgraded (zero) or <see cref="UpgradedLevel"/>.</summary>
-    public static bool IsUpgradeLevel(int upgradeLevel) => upgradeLevel is >= 0 and <= UpgradedLevel;
+    /// <summary>Whether a card can be at <paramref name="upgradeLevel"/>: unupgraded (zero) or <see cref="CardUpgradeLevel.Upgraded"/>.</summary>
+    public static bool IsUpgradeLevel(int upgradeLevel) => upgradeLevel is >= 0 and <= CardUpgradeLevel.Upgraded;
 
-    /// <summary>Whether a card at <paramref name="upgradeLevel"/> can take an upgrade to <see cref="UpgradedLevel"/>.</summary>
+    /// <summary>Whether a card at <paramref name="upgradeLevel"/> can take an upgrade to <see cref="CardUpgradeLevel.Upgraded"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
     public static bool CanBeUpgradedFrom(int upgradeLevel)
     {
         RequireUpgradeLevel(upgradeLevel);
-        return upgradeLevel < UpgradedLevel;
+        return upgradeLevel < CardUpgradeLevel.Upgraded;
     }
 
-    /// <summary>
-    /// The Energy the card costs to play at <paramref name="upgradeLevel"/>: each upgrade takes one off its cost, never
-    /// below zero. An X-cost card costs no fixed Energy.
-    /// </summary>
+    /// <summary>The Energy the card costs to play at <paramref name="upgradeLevel"/>; see <see cref="CardCost.EnergyAfter"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
     public static int CostAtUpgradeLevel(CardDefinition definition, int upgradeLevel)
     {
         ArgumentNullException.ThrowIfNull(definition);
         RequireUpgradeLevel(upgradeLevel);
-        return definition.IsXCost ? 0 : Math.Max(0, definition.EnergyCost - upgradeLevel);
+        return definition.Cost.EnergyAfter(upgradeLevel);
     }
 
-    /// <summary>
-    /// What an X-cost card adds to the X it is cast with at <paramref name="upgradeLevel"/>: one per upgrade. Other cards
-    /// have no X.
-    /// </summary>
+    /// <summary>What the card adds to the X it is cast with at <paramref name="upgradeLevel"/>; see <see cref="CardCost.XBonusAfter"/>.</summary>
     /// <exception cref="ArgumentOutOfRangeException">A card can't be at <paramref name="upgradeLevel"/>; see <see cref="IsUpgradeLevel"/>.</exception>
     public static int XBonusAtUpgradeLevel(CardDefinition definition, int upgradeLevel)
     {
         ArgumentNullException.ThrowIfNull(definition);
         RequireUpgradeLevel(upgradeLevel);
-        return definition.IsXCost ? upgradeLevel : 0;
+        return definition.Cost.XBonusAfter(upgradeLevel);
     }
 
     public void ApplyEnchantment(CardEnchantmentDefinition enchantment) => Enchantment = enchantment ?? throw new ArgumentNullException(nameof(enchantment));
@@ -102,7 +90,7 @@ public sealed class CardInstance
         if (!IsUpgradeLevel(upgradeLevel))
         {
             throw new ArgumentOutOfRangeException(
-                nameof(upgradeLevel), upgradeLevel, $"A card is unupgraded (0) or upgraded ({UpgradedLevel}).");
+                nameof(upgradeLevel), upgradeLevel, $"A card is unupgraded (0) or upgraded ({CardUpgradeLevel.Upgraded}).");
         }
     }
 }

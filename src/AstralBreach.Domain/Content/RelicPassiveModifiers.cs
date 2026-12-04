@@ -1,15 +1,14 @@
 namespace AstralBreach.Domain.Content;
 
-public sealed record RelicPassiveModifiers(
-    int BonusEnergyPerPhase = 0,
-    int BonusDrawPerPhase = 0,
-    int BonusMaxEnergy = 0,
-    bool PreserveUnspentEnergy = false,
-    int StartingCommanderShield = 0,
-    int FirstKillEnergyBankPerPulse = 0,
-    bool RefundFirstAugmentPerBattle = false,
-    double ShopDiscountPercent = 0.0,
-    bool UpgradeDraftedUnits = false,
-    int StartingStars = 0,
-    int StartingConduit = 0,
-    int ConduitOnPolarityShift = 0);
+/// <summary>What a relic changes while it is held, besides any trigger it carries; the default of each part changes nothing.</summary>
+/// <param name="Command">What the relic changes about the Energy and the draws of each command phase.</param>
+/// <param name="Battle">What the relic gives the player's side as a battle opens and as it goes on.</param>
+/// <param name="Run">What the relic changes about the run outside battle.</param>
+public readonly record struct RelicPassiveModifiers(
+    RelicCommandModifiers Command = default,
+    RelicBattleModifiers Battle = default,
+    RelicRunModifiers Run = default)
+{
+    /// <summary>The modifiers of a relic that changes nothing besides its trigger.</summary>
+    public static RelicPassiveModifiers None => default;
+}

@@ -15,12 +15,16 @@ internal static class RunSnapshotBuilder
         Progress: new RunProgressSnapshot(
             ActNumber: run.ActNumber,
             TotalActs: RunActs.Total,
+            FloorsCleared: run.FloorsCleared,
             BattlesWon: run.BattlesWon,
             ElitesDefeated: run.ElitesDefeated,
-            LastEventSummary: run.LastEventSummary),
+            LastOutcome: LastOutcome(run.LastOutcome)),
         Map: ActMapSnapshotBuilder.Build(run, catalog),
         Inventory: Inventory(run, catalog),
         PhaseState: PhaseState(run, catalog));
+
+    private static RoomOutcomeSnapshot? LastOutcome(RoomOutcome? outcome) =>
+        outcome is null ? null : new RoomOutcomeSnapshot(outcome.Kind, outcome.Salvage, outcome.ResultText);
 
     private static RunCommanderSnapshot Commander(RunAggregate run) => new(
         run.Commander,
@@ -48,16 +52,22 @@ internal static class RunSnapshotBuilder
         return new RunCardSnapshot(
             RunCardId: entry.RunCardId,
             Definition: cardDef,
+            IsHero: cardDef.IsHero(catalog.Units),
             Cost: EnergyCostMapper.AtUpgradeLevel(cardDef, entry.UpgradeLevel),
-            Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
-            UpgradeLevel: entry.UpgradeLevel,
-            Enchantment: enchantment,
-            EquippedItemIds: [.. entry.EquippedItemIds]);
+            Forge: new RunCardForgeSnapshot(
+                Upgrade: EnergyCostMapper.UpgradeFrom(cardDef, entry.UpgradeLevel),
+                CanTakeEnchantment: RunCardKinds.CanTakeEnchantment(cardDef)),
+            Loadout: new RunCardLoadoutSnapshot(
+                UpgradeLevel: entry.UpgradeLevel,
+                Enchantment: enchantment,
+                Gear: new RunCardGearSnapshot(
+                    CanCarryItems: RunCardKinds.CanCarryItems(cardDef),
+                    EquippedItemIds: [.. entry.EquippedItemIds])));
     }
 
     private static RunPhaseStateSnapshot PhaseState(RunAggregate run, IContentCatalog catalog) => new(
         PendingReward: run.PendingReward is { } reward ? RunPhaseStateMapper.ToSnapshot(reward, catalog) : null,
-        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, catalog) : null,
+        ActiveShop: run.ActiveShop is { } shop ? RunPhaseStateMapper.ToSnapshot(shop, run, catalog) : null,
         ActiveEvent: run.ActiveEventId is { } eventId ? catalog.GetAnomalyEvent(eventId) : null,
         ActiveVault: run.ActiveVault is { } vault ? RunPhaseStateMapper.ToSnapshot(vault) : null,
         ActiveArmory: run.ActiveArmory is { } armory ? RunPhaseStateMapper.ToSnapshot(armory, catalog) : null,

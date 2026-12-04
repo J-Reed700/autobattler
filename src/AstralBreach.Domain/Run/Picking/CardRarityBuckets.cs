@@ -24,10 +24,10 @@ internal static class CardRarityBuckets
     }
 
     public static List<CardDefinition> ExcludingType(List<CardDefinition> source, CardType excludedType) =>
-        source.FindAll(card => card.CardType != excludedType);
+        source.FindAll(card => card.Play.CardType != excludedType);
 
     public static bool AllOneType(List<CardDefinition> cards) =>
-        cards.Count >= 2 && cards.TrueForAll(card => card.CardType == cards[0].CardType);
+        cards.Count >= 2 && cards.TrueForAll(card => card.Play.CardType == cards[0].Play.CardType);
 
     private static List<CardDefinition> OfRarity(List<CardDefinition> candidates, CardRarity rarity) =>
         candidates.FindAll(card => card.Rarity == rarity);

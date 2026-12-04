@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Systems.SystemsContent;
@@ -16,7 +17,7 @@ public sealed class PassiveRelicTests
             new RelicDefId("execution_dynamo"),
             "Execution Dynamo",
             "First enemy kill each Clash Pulse banks +1 Energy.",
-            Modifiers: new RelicPassiveModifiers(FirstKillEnergyBankPerPulse: 1), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(FirstKillEnergyBankPerPulse: 1)), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = SystemsBattle.Create(new()
         {
@@ -29,11 +30,11 @@ public sealed class PassiveRelicTests
         List<Unit> enemies = battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id).ToList();
 
         // First kill in Pulse 1 banks +1 Energy.
-        battle.DealDamage(battle.PlayerCommanderId, enemies[0].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[0].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
 
         // Second kill in Pulse 1 must NOT bank additional Energy.
-        battle.DealDamage(battle.PlayerCommanderId, enemies[1].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[1].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
 
         // Transition to Pulse 2 Command Phase -> Energy is 4 + 1 = 5, Banked resets to 0.
@@ -43,7 +44,7 @@ public sealed class PassiveRelicTests
 
         // Start Pulse 2 -> first kill in Pulse 2 banks +1 Energy again.
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
-        battle.DealDamage(battle.PlayerCommanderId, enemies[2].Id, 500, DamageType.True);
+        battle.DealDamage(battle.PlayerCommanderId, enemies[2].Id, 500, DamageType.True, DamageOrigin.Attack);
         Assert.Equal(1, battle.BankedEnergyForNextPhase);
     }
 
@@ -86,7 +87,7 @@ public sealed class PassiveRelicTests
             new RelicDefId("aegis_aether_cell"),
             "Aegis Aether-Cell",
             "Commander starts battle with 20 Shield.",
-            Modifiers: new RelicPassiveModifiers(StartingCommanderShield: 20), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingCommanderShield: 20)), FactionTag: FactionTags.Neutral);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Relics = [aetherCell] });
 
@@ -100,18 +101,17 @@ public sealed class PassiveRelicTests
             new RelicDefId("prismatic_lens"),
             "Prismatic Lens",
             "First Augment played each battle refunds 1 Energy and draws 1 card.",
-            Modifiers: new RelicPassiveModifiers(RefundFirstAugmentPerBattle: true), FactionTag: FactionTags.Neutral);
+            Modifiers: new RelicPassiveModifiers(new RelicCommandModifiers(RefundFirstAugmentPerBattle: true)), FactionTag: FactionTags.Neutral);
 
         var augId = new AugmentDefId("aug_test_shell");
-        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", "PulseStarted", TriggerPriority.Augment, true, false, []);
+        var augTrigger = new TriggerDefinition(augId, "Test Shell", "Test", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(),TriggerPriority.Augment,TriggerScope.Any,[]), new TriggerAttachment());
         var augCardDef = new CardDefinition(
             new CardDefId("card_aug_test"),
             "Test Shell",
             "Attach augment",
-            CardType.Augment,
-            EnergyCost: 2,
-            CardTargetRule.AnyAlly,
-            AugmentDefId: augId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(Energy: 2),
+            new CardPlay(CardType.Augment, CardTargetRule.AnyAlly, AugmentDefId: augId));
 
         List<CardInstance> cards = Enumerable.Range(1, 10)
             .Select(i => new CardInstance(new CardInstanceId(i), augCardDef))

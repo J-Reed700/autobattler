@@ -1,6 +1,9 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Tests.Combat;
 
@@ -18,7 +21,7 @@ public sealed class PromotionTests
     {
         (BattleAggregate battle, Unit unit) = AnAllyNamingItsOwnUnlock();
 
-        Assert.True(battle.PromoteUnit(unit.Id));
+        Assert.True(battle.TryPromoteUnit(unit.Id));
 
         Assert.Equal(2, unit.Tier);
         Assert.Single(unit.AttachedAugments, augment => augment.Id == UnlockId);
@@ -29,30 +32,42 @@ public sealed class PromotionTests
     public void APromotionDoesNotFitAnUnlockTheUnitAlreadyCarries()
     {
         (BattleAggregate battle, Unit unit) = AnAllyNamingItsOwnUnlock();
-        Assert.True(battle.AttachAugment(unit.Id, UnlockId));
+        Assert.True(battle.TryAttachAugment(unit.Id, UnlockId));
 
-        Assert.True(battle.PromoteUnit(unit.Id));
+        Assert.True(battle.TryPromoteUnit(unit.Id));
 
         Assert.Equal(2, unit.Tier);
         Assert.Single(unit.AttachedAugments, augment => augment.Id == UnlockId);
     }
 
     /// <summary>
-    /// The engine names the tier-2 unlock of each archetype and the tier-3 one; content that leaves them out promotes
-    /// the unit all the same, with no unlock.
+    /// A unit that names no unlock of its own takes the catalog's tier 2 unlock for its movement archetype, then its
+    /// tier 3 unlock.
     /// </summary>
     [Fact]
-    public void APromotionWhoseBuiltInUnlockTheContentLeavesOutFitsNothing()
+    public void APromotionFitsTheCatalogsUnlockForTheUnitsArchetypeThenTheApexUnlock()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build()).Build();
-        Unit? unit = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build();
+        BattleBuilder builder = new BattleBuilder().WithUnit(ally);
+        TriggerDefinition[] unlocks = [.. PromotionUnlocks.Inert()];
+        foreach (TriggerDefinition unlock in unlocks)
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
         Assert.NotNull(unit);
 
-        Assert.True(battle.PromoteUnit(unit.Id));
-        Assert.True(battle.PromoteUnit(unit.Id));
+        Assert.True(battle.TryPromoteUnit(unit.Id));
+        Assert.True(battle.TryPromoteUnit(unit.Id));
 
-        Assert.Equal(3, unit.Tier);
-        Assert.Empty(unit.AttachedAugments);
+        Assert.Equal(
+            [
+                unlocks.Single(u => u.Attachment.Unlock is ArchetypeUnlock a && a.Archetype == ally.Profile.MovementArchetype).Id,
+                unlocks.Single(u => u.Attachment.Unlock is ApexUnlock).Id
+            ],
+            unit.AttachedAugments.Select(augment => augment.Id));
     }
 
     /// <summary>An unlock brings its stat bonuses with it: the unit gains the attack its unlock gives.</summary>
@@ -64,22 +79,75 @@ public sealed class PromotionTests
         Assert.Equal(plainAttack + 3, AttackAfterAPromotionWhoseUnlockGives(bonusAttack: 3));
     }
 
+    [Fact]
+    public void APromotingAugmentCanPromoteTheCommander()
+    {
+        var promotingAugmentId = new AugmentDefId("aug_arm_command_standard");
+        var promotingAugment = new TriggerDefinition(
+            promotingAugmentId,
+            "Field Officer Standard",
+            "",
+            null,
+            new TriggerAttachment(Shield: 18, PromotesTarget: true));
+        BattleBuilder builder = new BattleBuilder().WithAugment(promotingAugmentId, promotingAugment);
+        foreach (TriggerDefinition unlock in PromotionUnlocks.Inert())
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
+
+        Assert.True(battle.TryAttachAugment(battle.PlayerCommander.Id, promotingAugmentId));
+        Assert.Equal(2, battle.PlayerCommander.Tier);
+        Assert.Equal(18, battle.PlayerCommander.Shield);
+    }
+
+    [Fact]
+    public void APromoteOrderCanPromoteTheCommander()
+    {
+        BattleBuilder builder = new();
+        TriggerDefinition[] unlocks = [.. PromotionUnlocks.Inert()];
+        foreach (TriggerDefinition unlock in unlocks)
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
+        Unit commander = battle.PlayerCommander;
+        var ctx = new EffectContext(
+            Battle: battle,
+            SourceUnit: commander,
+            SourceFaction: Faction.Player,
+            PrimaryTarget: commander,
+            TargetHex: battle.Grid.GetUnitPosition(commander.Id),
+            SourceHex: null,
+            XValue: 0);
+
+        new EffectExecutor().Execute([TestSteps.PromoteTargetAlly(shield: 20)], ctx);
+
+        Assert.Equal(2, commander.Tier);
+        Assert.Equal(20, commander.Shield);
+        TriggerDefinition archetypeUnlock = unlocks.Single(u =>
+            u.Attachment.Unlock is ArchetypeUnlock a && a.Archetype == commander.Definition.Profile.MovementArchetype);
+        Assert.Contains(commander.AttachedAugments, a => a.Id == archetypeUnlock.Id);
+    }
+
     private static int AttackAfterAPromotionWhoseUnlockGives(int bonusAttack)
     {
         (BattleAggregate battle, Unit unit) = AnAllyNamingItsOwnUnlock(bonusAttack);
 
-        Assert.True(battle.PromoteUnit(unit.Id));
+        Assert.True(battle.TryPromoteUnit(unit.Id));
 
         Assert.Single(unit.AttachedAugments, augment => augment.Id == UnlockId);
-        return unit.Stats.Attack;
+        return unit.Stats.Offense.Attack;
     }
 
     private static (BattleAggregate Battle, Unit Unit) AnAllyNamingItsOwnUnlock(int bonusAttack = 0)
     {
-        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build() with { Tier2UnlockTriggerId = UnlockId };
-        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", "", TriggerPriority.Augment, false, false, [], BonusAttack: bonusAttack);
+        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").UnlockingAtTier2(UnlockId).Build();
+        var unlock = new TriggerDefinition(UnlockId, "Net Unlock", "", null, new TriggerAttachment(StatBonuses: new StatModifier { Attack = bonusAttack }));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithAugment(UnlockId, unlock).Build();
-        Unit? unit = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1));
+        Unit? unit = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(0, 2), new CardInstanceId(1), 0, null, []);
         Assert.NotNull(unit);
         return (battle, unit);
     }

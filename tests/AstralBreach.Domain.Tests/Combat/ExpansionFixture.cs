@@ -19,7 +19,6 @@ internal sealed class ExpansionFixture
             Encounter = encounter ?? new EncounterDefinition(
             new EncounterDefId("enc_expansion_test"),
             "Expansion Test",
-            false,
             [new EnemySpawnSpec(EnemyDummyDefId, 6, 3)]),
             Cards = cards,
             AugmentCatalog = CreateAugmentCatalog(),

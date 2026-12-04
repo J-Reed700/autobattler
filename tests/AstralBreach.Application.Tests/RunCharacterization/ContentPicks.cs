@@ -11,7 +11,7 @@ namespace AstralBreach.Application.Tests.RunCharacterization;
 internal sealed class ContentPicks
 {
     /// <summary>A run card id no deck reaches: runs hand out ids from 1, one per card joining the deck.</summary>
-    public const int MissingRunCardId = 9999;
+    public static readonly RunCardId MissingRunCardId = new(9999);
 
     private readonly CardDefId[] _cards;
     private readonly RelicDefId[] _relics;
@@ -60,13 +60,6 @@ internal sealed class ContentPicks
         ArgumentNullException.ThrowIfNull(snapshot);
         return ItemNotIn(snapshot.Inventory.ItemStash
             .Concat(snapshot.Commander.EquippedItemIds)
-            .Concat(snapshot.Inventory.Deck.SelectMany(static card => card.EquippedItemIds)));
-    }
-
-    /// <summary>Whether <paramref name="card"/> can carry items and take an enchantment.</summary>
-    public static bool IsHolder(RunCardSnapshot card)
-    {
-        ArgumentNullException.ThrowIfNull(card);
-        return card.Definition.CardType is CardType.Unit or CardType.Banner;
+            .Concat(snapshot.Inventory.Deck.SelectMany(static card => card.Loadout.Gear.EquippedItemIds)));
     }
 }

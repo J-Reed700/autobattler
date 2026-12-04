@@ -1,10 +1,19 @@
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Snapshots;
 
-/// <summary>How a unit has been built up: its promotion tier (with the bonuses that tier unlocked), augments and items.</summary>
+/// <summary>
+/// How a unit has been built up: its promotion tier (with the bonuses that tier unlocked and the stats it gives),
+/// augments and items.
+/// </summary>
 public sealed record UnitLoadoutSnapshot(
     int Tier,
-    string? UnlockedTierSummary,
+    UnlockedTierBonuses UnlockedTierBonuses,
+    UnitTierBaselineSnapshot TierBaseline,
     IReadOnlyList<AugmentDefId> AttachedAugments,
-    IReadOnlyList<ItemDefId> EquippedItemIds);
+    IReadOnlyList<ItemDefId> EquippedItemIds)
+{
+    /// <summary>Where the unit stands on its promotion path, which the Domain reads off its tier.</summary>
+    public PromotionStage Stage => PromotionTiers.StageOf(Tier);
+}

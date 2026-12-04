@@ -47,12 +47,12 @@ public sealed class ActMapGeneratorTests
             MapNode b = mapB.Nodes[i];
 
             Assert.Equal(a.Id, b.Id);
-            Assert.Equal(a.Floor, b.Floor);
-            Assert.Equal(a.Lane, b.Lane);
+            Assert.Equal(a.Placement.Floor, b.Placement.Floor);
+            Assert.Equal(a.Placement.Lane, b.Placement.Lane);
             Assert.Equal(a.NodeType, b.NodeType);
             Assert.Equal(a.Modifier, b.Modifier);
-            Assert.Equal(a.JitterX, b.JitterX);
-            Assert.Equal(a.JitterY, b.JitterY);
+            Assert.Equal(a.Placement.JitterX, b.Placement.JitterX);
+            Assert.Equal(a.Placement.JitterY, b.Placement.JitterY);
             Assert.Equal(a.EncounterId, b.EncounterId);
             Assert.Equal(a.EventId, b.EventId);
             Assert.Equal(a.NextNodeIds, b.NextNodeIds);
@@ -64,9 +64,9 @@ public sealed class ActMapGeneratorTests
     {
         var generator = new ActMapGenerator(ActMapRuleValidator.ForPlayableMaps());
 
-        ActMap seed1Act1 = generator.Generate(1, 1001UL, TestEncounters, TestEvents);
-        ActMap seed2Act1 = generator.Generate(1, 2002UL, TestEncounters, TestEvents);
-        ActMap seed1Act2 = generator.Generate(2, 1001UL, TestEncounters, TestEvents);
+        ActMap seed1Act1 = generator.Generate(1, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap seed2Act1 = generator.Generate(1, 2002UL, GeneratorTestContent.MultiActEncounters, TestEvents);
+        ActMap seed1Act2 = generator.Generate(2, 1001UL, GeneratorTestContent.MultiActEncounters, TestEvents);
 
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed2Act1));
         Assert.NotEqual(SerializeSignature(seed1Act1), SerializeSignature(seed1Act2));
@@ -147,7 +147,7 @@ public sealed class ActMapGeneratorTests
         return string.Join(
             "|",
             map.Nodes.Select(static n =>
-                $"{n.Id.Value}:{n.Floor}:{n.Lane}:{n.NodeType}:{n.Modifier}:{n.EncounterId?.Value}:{n.EventId?.Value}:[{string.Join(",", n.NextNodeIds.Select(static id => id.Value))}]"));
+                $"{n.Id.Value}:{n.Placement.Floor}:{n.Placement.Lane}:{n.NodeType}:{n.Modifier}:{n.EncounterId?.Value}:{n.EventId?.Value}:[{string.Join(",", n.NextNodeIds.Select(static id => id.Value))}]"));
     }
 
     private sealed class AlwaysFailRule : IActMapRule

@@ -17,7 +17,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
         ArgumentNullException.ThrowIfNull(snapshot);
         RunRecorder recorder = context.Recorder;
         ItemDefId missing = ContentPicks.MissingItem;
-        int firstCard = snapshot.Inventory.Deck[0].RunCardId;
+        RunCardId firstCard = snapshot.Inventory.Deck[0].RunCardId;
         recorder.Refused($"equip {missing} on commander", RunOperationError.UnknownItem, s => s.EquipItemOnCommander(missing));
         recorder.Refused($"equip {missing} on card {firstCard}", RunOperationError.UnknownItem, s => s.EquipItemOnCard(firstCard, missing));
         if (context.Picks.ItemHeldNowhere(snapshot) is { } nowhere)
@@ -29,7 +29,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
     private void ProbeItemHeldNowhere(RunSnapshot snapshot, ItemDefId nowhere)
     {
         RunRecorder recorder = context.Recorder;
-        const int noCard = ContentPicks.MissingRunCardId;
+        RunCardId noCard = ContentPicks.MissingRunCardId;
         bool commanderFull = snapshot.Commander.EquippedItemIds.Count >= snapshot.Inventory.MaxItemsPerUnit;
         recorder.Refused($"equip {nowhere} on commander",
             commanderFull ? RunOperationError.ItemSlotsFull : RunOperationError.ItemNotInStash, s => s.EquipItemOnCommander(nowhere));
@@ -37,13 +37,13 @@ internal sealed class LoadoutProbes(ExplorationContext context)
         recorder.Refused($"unequip {nowhere} from card {noCard}", RunOperationError.RunCardNotFound, s => s.UnequipItemFromCard(noCard, nowhere));
         recorder.Refused($"unequip {nowhere} from commander", RunOperationError.ItemNotEquipped, s => s.UnequipItemFromCommander(nowhere));
 
-        if (snapshot.Inventory.Deck.FirstOrDefault(static c => !ContentPicks.IsHolder(c)) is { } spell)
+        if (snapshot.Inventory.Deck.FirstOrDefault(static c => !c.Loadout.Gear.CanCarryItems) is { } spell)
         {
-            recorder.Refused($"equip {nowhere} on card {spell.RunCardId} ({spell.Definition.CardType})",
+            recorder.Refused($"equip {nowhere} on card {spell.RunCardId} ({spell.Definition.Play.CardType})",
                 RunOperationError.CardCannotEquipItems, s => s.EquipItemOnCard(spell.RunCardId, nowhere));
         }
 
-        if (snapshot.Inventory.Deck.FirstOrDefault(ContentPicks.IsHolder) is { } unit)
+        if (snapshot.Inventory.Deck.FirstOrDefault(static c => c.Loadout.Gear.CanCarryItems) is { } unit)
         {
             recorder.Refused($"equip {nowhere} on card {unit.RunCardId}", RunOperationError.ItemNotInStash,
                 s => s.EquipItemOnCard(unit.RunCardId, nowhere));
@@ -61,9 +61,9 @@ internal sealed class LoadoutProbes(ExplorationContext context)
             context.Recorder.Do($"unequip {item} from commander", s => s.UnequipItemFromCommander(item));
         }
 
-        if (snapshot.Inventory.Deck.FirstOrDefault(static c => c.EquippedItemIds.Count > 0) is { } card)
+        if (snapshot.Inventory.Deck.FirstOrDefault(static c => c.Loadout.Gear.EquippedItemIds.Count > 0) is { } card)
         {
-            ItemDefId item = card.EquippedItemIds[^1];
+            ItemDefId item = card.Loadout.Gear.EquippedItemIds[^1];
             context.Recorder.Do($"unequip {item} from card {card.RunCardId}", s => s.UnequipItemFromCard(card.RunCardId, item));
         }
     }
@@ -86,7 +86,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
         }
 
         ProbeFullSlots(snapshot, item);
-        RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c => ContentPicks.IsHolder(c) && c.EquippedItemIds.Count < slots);
+        RunCardSnapshot? holder = snapshot.Inventory.Deck.FirstOrDefault(c => c.Loadout.Gear.CanCarryItems && c.Loadout.Gear.EquippedItemIds.Count < slots);
         if (holder is null)
         {
             return false;
@@ -106,7 +106,7 @@ internal sealed class LoadoutProbes(ExplorationContext context)
         _fullProbedAct = snapshot.Progress.ActNumber;
         context.Recorder.Refused($"equip {item} on commander (full)", RunOperationError.ItemSlotsFull, s => s.EquipItemOnCommander(item));
         int slots = snapshot.Inventory.MaxItemsPerUnit;
-        if (snapshot.Inventory.Deck.FirstOrDefault(c => c.EquippedItemIds.Count >= slots) is { } full)
+        if (snapshot.Inventory.Deck.FirstOrDefault(c => c.Loadout.Gear.EquippedItemIds.Count >= slots) is { } full)
         {
             context.Recorder.Refused($"equip {item} on card {full.RunCardId} (full)", RunOperationError.ItemSlotsFull,
                 s => s.EquipItemOnCard(full.RunCardId, item));

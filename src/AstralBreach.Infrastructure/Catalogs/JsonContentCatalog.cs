@@ -17,6 +17,8 @@ public sealed class JsonContentCatalog : IContentCatalog
 
     public required IReadOnlyDictionary<AugmentDefId, TriggerDefinition> Augments { get; init; }
     public required IReadOnlyDictionary<UnitDefId, UnitDefinition> Units { get; init; }
+    /// <summary>The units' active abilities, by id.</summary>
+    public required IReadOnlyDictionary<AbilityDefId, AbilityDefinition> Abilities { get; init; }
     public required IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; init; }
     public required IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics { get; init; }
     public required IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters { get; init; }
@@ -29,6 +31,9 @@ public sealed class JsonContentCatalog : IContentCatalog
 
     public UnitDefinition GetUnit(UnitDefId id) =>
         Units.TryGetValue(id, out UnitDefinition? def) ? def : throw new KeyNotFoundException($"Unknown unit '{id}'.");
+
+    public AbilityDefinition GetAbility(AbilityDefId id) =>
+        Abilities.TryGetValue(id, out AbilityDefinition? def) ? def : throw new KeyNotFoundException($"Unknown ability '{id}'.");
 
     public CardDefinition GetCard(CardDefId id) =>
         Cards.TryGetValue(id, out CardDefinition? def) ? def : throw new KeyNotFoundException($"Unknown card '{id}'.");
@@ -77,10 +82,12 @@ public sealed class JsonContentCatalog : IContentCatalog
 
         var load = new ContentLoad(dataDirectory);
         Dictionary<AugmentDefId, TriggerDefinition> augments = AugmentMapper.Map(load);
+        Dictionary<UnitDefId, UnitDefinition> units = UnitMapper.Map(load, augments);
         var catalog = new JsonContentCatalog
         {
             Augments = augments,
-            Units = UnitMapper.Map(load, augments),
+            Units = units,
+            Abilities = AbilityIndex.Of(units.Values, load),
             Cards = CardMapper.Map(load),
             Relics = RelicMapper.Map(load, augments),
             Encounters = EncounterMapper.Map(load),

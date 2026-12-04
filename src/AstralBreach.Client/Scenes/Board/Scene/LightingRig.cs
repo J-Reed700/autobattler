@@ -1,4 +1,3 @@
-using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Lighting;
 using Godot;
 
@@ -18,13 +17,15 @@ internal sealed class LightingRig
         _enemyRim = enemyRim;
     }
 
-    public static LightingRig AddTo(SubViewport viewport)
+    /// <summary>Adds the lights to <paramref name="viewport"/>, lit as <paramref name="theme"/> says.</summary>
+    public static LightingRig AddTo(SubViewport viewport, ActTheme theme)
     {
+        ArgumentNullException.ThrowIfNull(theme);
         var key = new DirectionalLight3D
         {
             Name = "StarlightKey",
-            LightColor = BoardPalette.StarlightKey,
-            LightEnergy = 1.25f,
+            LightColor = theme.KeyLight,
+            LightEnergy = PolarityLighting.BaseKeyEnergy,
             ShadowEnabled = true
         };
         viewport.AddChild(key);
@@ -34,7 +35,7 @@ internal sealed class LightingRig
         {
             Name = "PlayerCyanRim",
             Position = new Vector3(-5.5f, 3.2f, 1.5f),
-            LightColor = AstralPalette.PlayerAccent,
+            LightColor = theme.PlayerRim,
             LightEnergy = 2.4f,
             OmniRange = 12.0f
         };
@@ -44,7 +45,7 @@ internal sealed class LightingRig
         {
             Name = "EnemyCrimsonRim",
             Position = new Vector3(5.5f, 3.2f, -1.0f),
-            LightColor = BoardPalette.EnemyCrimsonRim,
+            LightColor = theme.EnemyRim,
             LightEnergy = 2.4f,
             OmniRange = 12.0f
         };

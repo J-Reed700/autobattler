@@ -12,31 +12,31 @@ public sealed class CardUpgradeRulesTests
 {
     private static readonly CardDefinition Costly = MakeDef("costly", cost: 3);
     private static readonly CardDefinition Free = MakeDef("free", cost: 0);
-    private static readonly CardDefinition XCost = MakeDef("x_cost", cost: 2) with { IsXCost = true };
+    private static readonly CardDefinition XCost = MakeDef("x_cost", cost: 2, isXCost: true);
 
     [Fact]
     public void AnUpgradeTakesOneEnergyOffACardsCostButNeverBelowZero()
     {
         Assert.Equal(3, CardInstance.CostAtUpgradeLevel(Costly, upgradeLevel: 0));
-        Assert.Equal(2, CardInstance.CostAtUpgradeLevel(Costly, CardInstance.UpgradedLevel));
+        Assert.Equal(2, CardInstance.CostAtUpgradeLevel(Costly, CardUpgradeLevel.Upgraded));
         Assert.Equal(0, CardInstance.CostAtUpgradeLevel(Free, upgradeLevel: 0));
-        Assert.Equal(0, CardInstance.CostAtUpgradeLevel(Free, CardInstance.UpgradedLevel));
+        Assert.Equal(0, CardInstance.CostAtUpgradeLevel(Free, CardUpgradeLevel.Upgraded));
         Assert.Equal(0, CardInstance.CostAtUpgradeLevel(XCost, upgradeLevel: 0));
-        Assert.Equal(0, CardInstance.CostAtUpgradeLevel(XCost, CardInstance.UpgradedLevel));
+        Assert.Equal(0, CardInstance.CostAtUpgradeLevel(XCost, CardUpgradeLevel.Upgraded));
     }
 
     [Fact]
     public void AnUpgradeAddsOneToTheXOfAnXCostCardAndNothingToOtherCards()
     {
         Assert.Equal(0, CardInstance.XBonusAtUpgradeLevel(XCost, upgradeLevel: 0));
-        Assert.Equal(1, CardInstance.XBonusAtUpgradeLevel(XCost, CardInstance.UpgradedLevel));
-        Assert.Equal(0, CardInstance.XBonusAtUpgradeLevel(Costly, CardInstance.UpgradedLevel));
+        Assert.Equal(1, CardInstance.XBonusAtUpgradeLevel(XCost, CardUpgradeLevel.Upgraded));
+        Assert.Equal(0, CardInstance.XBonusAtUpgradeLevel(Costly, CardUpgradeLevel.Upgraded));
     }
 
     [Fact]
     public void ACardIsUnupgradedOrUpgradedOnce()
     {
-        Assert.Equal(1, CardInstance.UpgradedLevel);
+        Assert.Equal(1, CardUpgradeLevel.Upgraded);
         Assert.False(CardInstance.IsUpgradeLevel(-1));
         Assert.True(CardInstance.IsUpgradeLevel(0));
         Assert.True(CardInstance.IsUpgradeLevel(1));
@@ -47,7 +47,7 @@ public sealed class CardUpgradeRulesTests
     public void OnlyAnUnupgradedCardCanTakeTheUpgrade()
     {
         Assert.True(CardInstance.CanBeUpgradedFrom(0));
-        Assert.False(CardInstance.CanBeUpgradedFrom(CardInstance.UpgradedLevel));
+        Assert.False(CardInstance.CanBeUpgradedFrom(CardUpgradeLevel.Upgraded));
     }
 
     [Theory]
@@ -86,6 +86,6 @@ public sealed class CardUpgradeRulesTests
         Assert.Equal(upgradeLevel, error.ActualValue);
     }
 
-    private static CardDefinition MakeDef(string id, int cost) =>
-        new(new CardDefId(id), id, "Test card", CardType.Order, cost, CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral);
+    private static CardDefinition MakeDef(string id, int cost, bool isXCost = false) =>
+        new(new CardDefId(id), id, "Test card", FactionTags.Neutral, new CardCost(cost, isXCost), new CardPlay(CardType.Order, CardTargetRule.AnyAlly));
 }

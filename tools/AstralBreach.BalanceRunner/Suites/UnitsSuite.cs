@@ -23,7 +23,6 @@ internal sealed class UnitsSuite(
 
     public void Run(BalanceRunOptions options)
     {
-        var stopwatch = Stopwatch.StartNew();
         ImmutableArray<EncounterDefinition> gauntlet = GauntletEncounters.Resolve(catalog);
         List<CardDefinition> unitCards = SelectUnitCards();
         Dictionary<UnitDefId, UnitIdentity> units = UnitCardIdentification.Identify(catalog, unitCards);
@@ -37,6 +36,7 @@ internal sealed class UnitsSuite(
 
         foreach (BattleModeKind mode in options.Modes)
         {
+            var stopwatch = Stopwatch.StartNew();
             var conditions = new TrialConditions(mode, options.Depth, options.Trials);
             UnitTelemetryLedger ledger = _audit.Run(entries, gauntlet, conditions);
 
@@ -47,7 +47,7 @@ internal sealed class UnitsSuite(
 
     private List<CardDefinition> SelectUnitCards() =>
         catalog.Cards.Values
-            .Where(c => c.CardType is CardType.Unit or CardType.Banner)
+            .Where(c => c.Play.CardType is CardType.Unit or CardType.Banner)
             .OrderBy(c => c.FactionTag, StringComparer.Ordinal)
             .ThenBy(c => c.Id.Value, StringComparer.Ordinal)
             .ToList();

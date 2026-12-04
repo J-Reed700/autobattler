@@ -14,7 +14,7 @@ public sealed class PulseStartTests
     {
         BattleAggregate battle = new BattleBuilder().Build();
         Unit enemy = Assert.Single(battle.GetAliveUnits(Faction.Enemy));
-        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, enemy.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
@@ -52,17 +52,18 @@ public sealed class PulseStartTests
         UnitDefinition commander = new UnitDefinitionBuilder()
             .Named(BattleBuilder.CommanderId, "Net Commander")
             .OfClass(UnitClass.Commander)
-            .Build() with { Traits = [UnitTrait.Forge] };
+            .WithTraits(UnitTrait.Forge)
+            .Build();
         BattleAggregate battle = new BattleBuilder()
             .WithUnit(commander)
-            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").Build() with { Traits = [UnitTrait.Forge] })
+            .WithUnit(new UnitDefinitionBuilder().Named(allyId, "Net Forge Ally").WithTraits(UnitTrait.Forge).Build())
             .Build();
-        Assert.NotNull(battle.DeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1)));
+        Assert.NotNull(battle.TryDeployUnitFromCard(allyId, Faction.Player, HexCoord.FromOffset(0, 0), new CardInstanceId(1), 0, null, []));
         int stars = battle.Stars;
         int pulseStars = battle.SynergiesOf(Faction.Player).ForgePulseStars;
         Assert.True(pulseStars > 0);
 
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         Assert.Equal(stars + pulseStars, battle.Stars);
     }

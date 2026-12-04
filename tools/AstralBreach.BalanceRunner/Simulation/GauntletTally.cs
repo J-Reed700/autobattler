@@ -23,10 +23,13 @@ internal readonly record struct GauntletTally(int Wins, double HpLeftPercent, lo
             BattlesPlayingCard + other.BattlesPlayingCard);
 
     /// <summary>The averages over <paramref name="battles"/> battles.</summary>
-    public GauntletMetrics MetricsOver(int battles) =>
-        new(
+    public GauntletMetrics MetricsOver(int battles)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(battles);
+        return new(
             WinRatePercent: (Wins * 100.0) / battles,
             AvgHpLeftPercent: HpLeftPercent / battles,
             AvgPulses: (double)Pulses / battles,
             InjectedCardPlayRatePercent: (BattlesPlayingCard * 100.0) / battles);
+    }
 }

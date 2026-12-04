@@ -19,21 +19,16 @@ internal static class SystemsContent
     public static readonly UnitStats DefaultStats =
         new(
             MaxHp: 100,
-            Attack: 10,
-            Flux: 0,
-            Haste: 1.0,
+            Offense: new UnitOffense(Attack: 10, Flux: 0, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),
             Armor: 0,
-            MaxMana: 100,
-            ManaRegen: 0.0,
-            CritChance: 0.0,
-            CritMultiplier: 1.5,
+            Mana: new UnitMana(Max: 100, Regen: 0.0),
             Leech: 0.0,
             Range: 1,
             MoveTicks: 0);
 
     /// <summary>A unit that neither moves, attacks, regenerates nor casts.</summary>
     public static readonly UnitStats InertStats =
-        DefaultStats with { Attack = 0, Haste = 0.0, MaxMana = 0, Range = 0, MoveTicks = 0 };
+        DefaultStats with { Offense = DefaultStats.Offense with { Attack = 0, Haste = 0.0 }, Mana = DefaultStats.Mana with { Max = 0 }, Range = 0, MoveTicks = 0 };
 
     public static UnitDefinition UnitDef(
         UnitDefId id,
@@ -41,17 +36,15 @@ internal static class SystemsContent
         UnitStats? stats = null,
         IReadOnlyList<UnitTrait>? traits = null,
         int commandPhaseEnergyBonus = 0,
-        bool reforming = false) =>
+        bool reforming = false,
+        Faction? swarmSummonFor = null) =>
         new(
             id,
             id.Value,
-            unitClass,
-            MovementArchetype.Anchor,
-            TargetingPriority.Nearest,
+            new UnitProfile(unitClass, MovementArchetype.Anchor, TargetingPriority.Nearest, Traits: [.. traits ?? []], SwarmSummonFor: swarmSummonFor),
             stats ?? DefaultStats,
             Reforming: reforming,
-            Traits: traits,
-            CommandPhaseEnergyBonus: commandPhaseEnergyBonus, InnateTriggers: []);
+            Kit: new UnitKit(InnateTriggers: [], CommandPhaseEnergyBonus: commandPhaseEnergyBonus));
 
     public static Dictionary<UnitDefId, UnitDefinition> BaseUnitCatalog() => new()
     {
@@ -62,20 +55,21 @@ internal static class SystemsContent
         [AegisBulwarkId] = UnitDef(
             AegisBulwarkId,
             UnitClass.Champion,
-            DefaultStats with { MaxHp = 110, Armor = 5, MaxMana = 80 },
+            DefaultStats with { MaxHp = 110, Armor = 5, Mana = DefaultStats.Mana with { Max = 80 } },
             traits: [UnitTrait.Aegis]),
         [AetherExtractorId] = UnitDef(
             AetherExtractorId,
             UnitClass.Banner,
-            InertStats with { MaxHp = 80, Flux = 12, Armor = 3 },
+            InertStats with { MaxHp = 80, Offense = InertStats.Offense with { Flux = 12 }, Armor = 3 },
             traits: [UnitTrait.Flux, UnitTrait.Aegis],
             commandPhaseEnergyBonus: 1),
         [BoneDroneId] = UnitDef(
             BoneDroneId,
             UnitClass.Swarm,
-            DefaultStats with { MaxHp = 30, Attack = 8, MaxMana = 0 },
+            DefaultStats with { MaxHp = 30, Offense = DefaultStats.Offense with { Attack = 8 }, Mana = DefaultStats.Mana with { Max = 0 } },
             traits: [UnitTrait.Swarm],
-            reforming: true),
+            reforming: true,
+            swarmSummonFor: Faction.Player),
         [EnemyDummyId] = UnitDef(EnemyDummyId, UnitClass.Champion, InertStats),
         [EnemyBossId] = UnitDef(EnemyBossId, UnitClass.Boss, InertStats)
     };
@@ -86,15 +80,13 @@ internal static class SystemsContent
             new CardDefId(id),
             id,
             "Desc",
-            CardType.Unit,
-            1,
-            CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: deploys, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: deploys));
 
     public static EncounterDefinition EnemiesAt(string id, params (int Col, int Row)[] hexes) =>
         new(
             new EncounterDefId(id),
             id,
-            IsBossEncounter: false,
             hexes.Select(hex => new EnemySpawnSpec(EnemyDummyId, hex.Col, hex.Row)).ToList());
 }

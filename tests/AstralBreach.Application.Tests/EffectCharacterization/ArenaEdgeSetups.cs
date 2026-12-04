@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Application.Tests.EffectCharacterization.ArenaPlacement;
 
@@ -91,7 +92,7 @@ internal static class ArenaEdgeSetups
         battle.ApplyStatus(null, casterEnemy.Id, StatusType.Overload, 1);
         battle.ApplyStatus(null, casterEnemy.Id, StatusType.RiftBleed, 2);
         battle.ApplyStatus(null, caster.Id, StatusType.Blight, 1);
-        battle.ShiftPolarity();
+        battle.ShiftPolarity(0);
         battle.AddStars(2);
         battle.AddConduit(1);
         return new ArenaRoster
@@ -145,7 +146,7 @@ internal static class ArenaEdgeSetups
         return arena;
     }
 
-    public static ArenaRoster Brink(BattleAggregate battle)
+    public static ArenaRoster Brink(BattleAggregate battle, DeckAggregate deck)
     {
         Unit caster = Place(battle, ArenaUnits.Adept, Faction.Player, 1, 3);
         Unit frailAlly = Place(battle, ArenaUnits.Frail, Faction.Player, 1, 4);
@@ -167,7 +168,7 @@ internal static class ArenaEdgeSetups
         WoundTo(battle, threshold, threshold.Stats.MaxHp * BetweenExecuteThresholdsPercent / 100);
         battle.GrantShield(null, threshold.Id, TieShield);
         WoundTo(battle, boss, boss.Stats.MaxHp * BossUnderHalvedExecutePercent / 100);
-        EmptyDrawPile(battle);
+        EmptyDrawPile(battle, deck);
         return new ArenaRoster
         {
             Battle = battle,

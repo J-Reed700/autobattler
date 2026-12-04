@@ -44,7 +44,7 @@ public sealed class EffectJsonLoadingTests
             new(ContentProblemKind.WrongEffectFieldType, $"{at}[7]", "3")
         ];
         Assert.Equal(expected, content.Problems);
-        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).OrderEffects!);
+        Assert.Empty(content.Catalog.GetCard(new CardDefId(cardId)).Play.OrderEffects!);
     }
 
     [Fact]

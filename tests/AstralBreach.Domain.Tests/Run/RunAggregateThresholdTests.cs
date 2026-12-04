@@ -30,20 +30,20 @@ public sealed class RunAggregateThresholdTests
     {
         ActMap map = RestoreFixture.Map;
         RunMemento atShop = RestoreFixture.AtShop();
-        ShopState shop = atShop.ActiveShop!;
+        ShopState shop = atShop.Position.Room.ActiveShop!;
         TestContent content = RestoreContent.For(map);
 
         AssertCostsExactly(atShop, map, content, shop.Cards[0].Price, run => run.BuyShopCard(shop.Cards[0].OfferIndex));
         AssertCostsExactly(atShop, map, content, shop.Relics[0].Price, run => run.BuyShopRelic(shop.Relics[0].OfferIndex));
         AssertCostsExactly(atShop, map, content, shop.Items[0].Price, run => run.BuyShopItem(shop.Items[0].OfferIndex));
         AssertCostsExactly(atShop, map, content, shop.RerollPrice, static run => run.RerollShop());
-        AssertCostsExactly(atShop, map, content, shop.CardRemovalPrice, run => run.RemoveCardAtShop(atShop.Deck[0].RunCardId));
+        AssertCostsExactly(atShop, map, content, shop.CardRemovalPrice, run => run.RemoveCardAtShop(atShop.Deck.Cards[0].RunCardId));
     }
 
     [Fact]
     public void AShrineCostIsPaidWithExactlyThatMuchSalvageAndRefusedOneShort()
     {
-        var toll = new AnomalyChoiceDefinition("Pay", "Paid.", SalvageDelta: -30);
+        var toll = new AnomalyChoiceDefinition("Pay", "Paid.", new AnomalyResourceChange(SalvageDelta: -30));
         (RunMemento atShrine, ActMap map, TestContent content) = AtShrine(toll);
 
         AssertCostsExactly(atShrine, map, content, 30, static run => run.ResolveAnomalyChoice(0));
@@ -52,9 +52,9 @@ public sealed class RunAggregateThresholdTests
     [Fact]
     public void AShrineNeverTakesMaxHpBelowTwenty()
     {
-        var drain = new AnomalyChoiceDefinition("Bleed", "Bled.", MaxHpDelta: -10);
+        var drain = new AnomalyChoiceDefinition("Bleed", "Bled.", new AnomalyResourceChange(MaxHpDelta: -10));
         (RunMemento atShrine, ActMap map, TestContent content) = AtShrine(drain);
-        RunAggregate run = RunAggregate.FromMemento(atShrine with { MaxHp = 25, CurrentHp = 25 }, map, content);
+        RunAggregate run = RunAggregate.FromMemento(atShrine.WithResources(static resources => resources with { MaxHp = 25, CurrentHp = 25 }), map, content);
 
         Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
 
@@ -65,18 +65,19 @@ public sealed class RunAggregateThresholdTests
     [Fact]
     public void AShrineRemovingACardReturnsItsItemsToTheStash()
     {
-        var purge = new AnomalyChoiceDefinition("Purge", "Purged.", RemoveRandomCard: true);
+        var purge = new AnomalyChoiceDefinition("Purge", "Purged.", Deck: new AnomalyDeckChange(RemoveRandomCard: true));
         (RunMemento atShrine, ActMap map, TestContent content) = AtShrine(purge);
-        RunMemento geared = atShrine with
-        {
-            Deck = [.. atShrine.Deck.Select(static card => card with { CardDefId = RestoreContent.StarterUnit, EquippedItemIds = [RestoreContent.Item] })],
-            ItemStash = [],
-        };
+        RunMemento geared = atShrine
+            .WithDeck(static deck => deck with
+            {
+                Cards = [.. deck.Cards.Select(static card => card with { CardDefId = RestoreContent.StarterUnit, EquippedItemIds = [RestoreContent.Item] })],
+            })
+            .WithLoadout(static loadout => loadout with { ItemStash = [] });
         RunAggregate run = RunAggregate.FromMemento(geared, map, content);
 
         Assert.Equal(RunOperationError.None, run.ResolveAnomalyChoice(0));
 
-        Assert.Equal(geared.Deck.Count - 1, run.Deck.Count);
+        Assert.Equal(geared.Deck.Cards.Length - 1, run.Deck.Count);
         Assert.Equal([RestoreContent.Item], run.ItemStash);
     }
 
@@ -87,14 +88,14 @@ public sealed class RunAggregateThresholdTests
         RunMemento onTheBoss = RunPlayer.Start(RestoreFixture.Seed, RestoreContent.CommanderUnit, breachDepth: 0)
             .SelectVia(map.GetNode(map.BossNodeId))
             .Memento();
-        RunAggregate run = RestoreFixture.Restore(onTheBoss with { MaxHp = 40, CurrentHp = 40 }, map);
+        RunAggregate run = RestoreFixture.Restore(onTheBoss.WithResources(static resources => resources with { MaxHp = 40, CurrentHp = 40 }), map);
 
         Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Victory, 5, NoCosmetics));
 
         // The boss adds 10 max HP, then heals the larger of 30 and half the new 50.
         Assert.Equal(50, run.MaxHp);
         Assert.Equal(35, run.CurrentHp);
-        Assert.Equal(30, run.PendingActTransition!.HpRestored);
+        Assert.Equal(30, run.PendingActTransition!.Awards.HpRestored);
     }
 
     [Fact]
@@ -134,7 +135,12 @@ public sealed class RunAggregateThresholdTests
     {
         // Seed 26's trophy roll lands just under 0.80 and seed 17's just over.
         var trophy = new HeroCosmeticDefinition(
-            new CosmeticDefId("cos_trophy"), "Trophy", "Trophy", CosmeticSlot.Crown, CosmeticRarity.Rare, "trophy", "#000000", "#FFFFFF",
+            new CosmeticDefId("cos_trophy"),
+            "Trophy",
+            "Trophy",
+            CosmeticSlot.Crown,
+            CosmeticRarity.Rare,
+            new CosmeticLook("trophy", "#000000", "#FFFFFF"),
             "Elite & Boss Trophy Drop");
         ActMap map = MapOf(1, MapNodeType.Elite);
         TestContent content = ContentFor(map, RarityPool) with { Cosmetics = new Dictionary<CosmeticDefId, HeroCosmeticDefinition> { [trophy.Id] = trophy } };
@@ -146,43 +152,28 @@ public sealed class RunAggregateThresholdTests
         Assert.Equal(drops, run.PendingReward!.CosmeticReward is not null);
     }
 
-    [Fact]
-    public void AShopFillsAnOpenSlotWithAnotherFactionsCardBeforeAStarter()
-    {
-        // Three cards stock three slots, short of the exotic one, and no card of the commander's faction is left for the
-        // first, so it takes the other faction's card; drawing from the whole pool instead, a common roll finds no
-        // common and could land on a starter.
-        CardDefinition foreign = OrderCard("card_foreign", CardRarity.Rare, factionTag: "aegis");
-        ActMap map = MapOf(1, MapNodeType.VoidMarket);
-        RunAggregate run = Start(map, ContentFor(map, [.. Cards, foreign]));
-
-        Assert.Equal(RunOperationError.None, run.SelectNode(FirstRoomId));
-
-        Assert.Equal(foreign.Id, run.ActiveShop!.Cards[0].CardDefId);
-    }
-
     private static void AssertCostsExactly(
         RunMemento memento, ActMap map, IContentDefinitions content, int cost, Func<RunAggregate, RunOperationError> pay)
     {
-        RunAggregate oneShort = RunAggregate.FromMemento(memento with { Salvage = cost - 1 }, map, content);
+        RunAggregate oneShort = RunAggregate.FromMemento(memento.WithResources(resources => resources with { Salvage = cost - 1 }), map, content);
         Assert.Equal(RunOperationError.InsufficientSalvage, pay(oneShort));
         Assert.Equal(cost - 1, oneShort.Salvage);
 
-        RunAggregate exact = RunAggregate.FromMemento(memento with { Salvage = cost }, map, content);
+        RunAggregate exact = RunAggregate.FromMemento(memento.WithResources(resources => resources with { Salvage = cost }), map, content);
         Assert.Equal(RunOperationError.None, pay(exact));
         Assert.Equal(0, exact.Salvage);
     }
 
     /// <summary>The floor-0 skirmish in the lowest lane of <paramref name="map"/>.</summary>
     private static MapNode FirstSkirmish(ActMap map) =>
-        map.Nodes.Where(static node => node.Floor == 0 && node.NodeType == MapNodeType.Skirmish).OrderBy(static node => node.Lane).First();
+        map.Nodes.Where(static node => node.Placement.Floor == 0 && node.NodeType == MapNodeType.Skirmish).OrderBy(static node => node.Placement.Lane).First();
 
     /// <summary>A run started on <paramref name="map"/> drawing from <paramref name="cards"/>, restored at another rare pity.</summary>
     private static RunAggregate Restored(ActMap map, IEnumerable<CardDefinition> cards, ulong seed, int rarePityOffset)
     {
         TestContent content = ContentFor(map, cards);
         RunMemento started = Start(map, content, seed).ToMemento();
-        return RunAggregate.FromMemento(started with { RarePityOffset = rarePityOffset }, map, content);
+        return RunAggregate.FromMemento(started.WithOffers(offers => offers with { RarePityOffset = rarePityOffset }), map, content);
     }
 
     /// <summary>

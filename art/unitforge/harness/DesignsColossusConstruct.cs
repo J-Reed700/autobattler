@@ -27,17 +27,18 @@ public static partial class Designs
             .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Paint(MaterialSlot.Armor, "thigh.L", "thigh.R")
             .Bones(1.44f * girth, 0.98f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.24f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.12f * girth, 1f, "upper_arm.L", "upper_arm.R")
+            .Bones(1.24f * girth, 1f, "forearm.L", "forearm.R")
             .Bones(1.36f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.22f, 1.22f, "hand.L", "hand.R")
             .Bones(1.45f, 1.22f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Bone("neck", 1.1f, 0.38f)
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#8a5a3c")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#6a6460")))
-            .Style(MaterialSlot.Trim, SurfaceStyle.Satin(Rgb.FromHex("#f0b440")))
-            .Style(MaterialSlot.Gold, SurfaceStyle.Satin(Rgb.FromHex("#d8a238")))
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#f0b440", 0.12f))
+            .Style(MaterialSlot.Gold, MutedStyles.Dulled("#d8a238", 0.12f))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#7a2e1e")))
-            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Metal(Rgb.FromHex("#3e3a3a")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3e3a3a")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#120e12")))
             .Style(MaterialSlot.Lava, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#df540c"),
                 new RampStyle(4, 0.35f, 0.05f, 10f, 1.2f)), 0f, 1f, true))
@@ -145,6 +146,11 @@ public static partial class Designs
                 Belt = null,
                 Star = true,
             });
+        AttachColossusFlanks(u);
+    }
+
+    private static void AttachColossusFlanks(UnitBuild u)
+    {
         Matrix4x4 flank = Symmetry.ChestFrame(u, 1.24f, 0.02f, "spine.002");
         Symmetry.Pair(u, "spine.002", Box(MaterialSlot.Armor, 0.13f, 0.26f, 0.3f, 0.024f),
             Rot(0f, 0f, -8f) * At(0.22f, 0.03f, 0f), flank);

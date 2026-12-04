@@ -1,9 +1,10 @@
-using System.Collections.Frozen;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
+using System.Collections.Frozen;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
@@ -76,6 +77,9 @@ internal sealed class BoardShowcase
     /// <summary>The battle's snapshot with the showcase units added.</summary>
     public BattleSnapshot Snapshot { get; }
 
+    /// <summary>The player's commander on the showcase battlefield.</summary>
+    public UnitSnapshot Commander => BoardHexes.Commander(Snapshot);
+
     /// <summary>The first unit of the content unit <paramref name="defId"/> on the showcase battlefield.</summary>
     public UnitSnapshot Unit(string defId) => BoardHexes.Unit(Snapshot, defId, u => u.Profile.DefId.Value == defId);
 
@@ -93,14 +97,28 @@ internal sealed class BoardShowcase
     private void Add(string defId, Faction faction, int tier, UnitConditionSnapshot condition, Func<HexCoord, bool> where)
     {
         UnitDefinition definition = _catalog.Units[new UnitDefId(defId)];
+        UnitProfile profile = definition.Profile;
+        UnitStats stats = definition.BaseStats;
         HexCoord position = BoardHexes.First($"open hex for {defId}", hex => where(hex) && _units.All(u => u.Position != hex));
         _units.Add(new UnitSnapshot(
             new UnitId(_nextId++),
             faction,
             position,
-            new UnitProfileSnapshot(definition.Id, definition.Name, definition.UnitClass, definition.MovementArchetype, definition.TargetingPriority, definition.Traits, definition.IsLegendaryHero),
+            new UnitProfileSnapshot(definition.Id, definition.Name, profile.UnitClass, profile.MovementArchetype, profile.TargetingPriority, profile.Traits, profile.IsLegendaryHero),
             condition,
-            new UnitStatsSnapshot(definition.BaseStats.MaxHp, definition.BaseStats.MaxMana, definition.BaseStats.Attack, definition.BaseStats.Flux, definition.BaseStats.Armor, ThornsDamage: 0),
-            new UnitLoadoutSnapshot(tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: [])));
+            new UnitStatsSnapshot(
+                stats.MaxHp,
+                stats.Mana.Max,
+                stats.Offense.Attack,
+                stats.Offense.Flux,
+                stats.Armor,
+                ThornsDamage: 0,
+                new UnitStrikeSnapshot(stats.Range, stats.Offense.Haste)),
+            new UnitLoadoutSnapshot(
+                tier,
+                UnlockedTierBonuses: UnlockedTierBonuses.None,
+                new UnitTierBaselineSnapshot(stats.Offense.Attack, stats.Offense.Flux, stats.Armor, stats.Range, stats.Offense.Haste),
+                AttachedAugments: [],
+                EquippedItemIds: [])));
     }
 }

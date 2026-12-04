@@ -6,24 +6,24 @@ namespace AstralBreach.Domain.Tests.Run.Restore;
 
 /// <summary>
 /// One case per clause in RunPhaseRules: the phase against the node the run is on, one case for each phase a node
-/// type leads to; the room state each phase holds; the map's event summary; and the shrine's event.
+/// type leads to; the room state each phase holds; the map's room outcome; and the shrine's event.
 /// </summary>
 public sealed class RunPhaseRulesTests
 {
     private static readonly ImmutableArray<RestoreCase> Cases =
     [
         RestoreCase.OnMap("won run", "Saved run is in the Victory phase; a run that has ended deletes its save.",
-            static () => RestoreFixture.Started() with { Phase = RunPhase.Victory }),
+            static () => RestoreFixture.Started().WithPosition(static position => position with { Phase = RunPhase.Victory })),
         RestoreCase.OnMap("lost run", "Saved run is in the Defeat phase; a run that has ended deletes its save.",
-            static () => RestoreFixture.Started() with { Phase = RunPhase.Defeat }),
+            static () => RestoreFixture.Started().WithPosition(static position => position with { Phase = RunPhase.Defeat })),
         RestoreCase.OnMap("back on the map from the boss", $"Saved run is back on the map from boss node {RestoreFixture.Map.BossNodeId}; beating the boss leaves the act.",
-            static () => RestoreFixture.OnTheBoss() with { Phase = RunPhase.MapNavigation }),
+            static () => RestoreFixture.OnTheBoss().WithPosition(static position => position with { Phase = RunPhase.MapNavigation })),
         RestoreCase.OnMap("room phase on no node", "Saved run is in the ForgeCamp phase but on no map node.",
-            static () => RestoreFixture.Started() with { Phase = RunPhase.ForgeCamp }),
+            static () => RestoreFixture.Started().WithPosition(static position => position with { Phase = RunPhase.ForgeCamp })),
         InPhaseOn("battle", RunPhase.InBattle, MapNodeType.ForgeCamp, RestoreFixture.AtForge),
         InPhaseOn("battle reward", RunPhase.BattleReward, MapNodeType.ForgeCamp, RestoreFixture.AtForge),
         RestoreCase.OnMap("battle reward on the boss", $"Saved run is in the BattleReward phase on Boss node {RestoreFixture.Map.BossNodeId}.",
-            static () => RestoreFixture.OnTheBoss() with { Phase = RunPhase.BattleReward }),
+            static () => RestoreFixture.OnTheBoss().WithPosition(static position => position with { Phase = RunPhase.BattleReward })),
         InPhaseOn("act transition", RunPhase.ActTransition, MapNodeType.Elite, RestoreFixture.InBattleOnElite),
         InPhaseOn("forge", RunPhase.ForgeCamp, MapNodeType.Skirmish, RestoreFixture.InBattle),
         InPhaseOn("Void Market", RunPhase.VoidMarket, MapNodeType.Skirmish, RestoreFixture.InBattle),
@@ -31,33 +31,35 @@ public sealed class RunPhaseRulesTests
         InPhaseOn("vault", RunPhase.TreasureVault, MapNodeType.Skirmish, RestoreFixture.InBattle),
         InPhaseOn("armory", RunPhase.ArmoryRelay, MapNodeType.Skirmish, RestoreFixture.InBattle),
         RestoreCase.OnMap("reward phase without its reward", "Saved run is in the BattleReward phase but holds no pending reward.",
-            static () => RestoreFixture.AtReward() with { PendingReward = null }),
+            static () => RestoreFixture.AtReward().WithRoom(static room => room with { PendingReward = null })),
         RestoreCase.OnMap("Void Market phase without its shop", "Saved run is in the VoidMarket phase but holds no open Void Market.",
-            static () => RestoreFixture.AtShop() with { ActiveShop = null }),
+            static () => RestoreFixture.AtShop().WithRoom(static room => room with { ActiveShop = null })),
         RestoreCase.OnMap("vault phase without its vault", "Saved run is in the TreasureVault phase but holds no open vault.",
-            static () => RestoreFixture.AtVault() with { ActiveVault = null }),
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = null })),
         RestoreCase.OnMap("armory phase without its armory", "Saved run is in the ArmoryRelay phase but holds no open armory.",
-            static () => RestoreFixture.AtArmory() with { ActiveArmory = null }),
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = null })),
         RestoreCase.OnMap("transition phase without its transition", "Saved run is in the ActTransition phase but holds no pending transition.",
-            static () => RestoreFixture.AtTransition() with { PendingActTransition = null }),
+            static () => RestoreFixture.AtTransition().WithRoom(static room => room with { PendingActTransition = null })),
         RestoreCase.OnMap("reward held on the map", "Saved run is in the MapNavigation phase but holds the BattleReward phase's pending reward.",
-            static () => RestoreFixture.BackOnTheMap() with { PendingReward = RestoreFixture.Reward }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { PendingReward = RestoreFixture.Reward })),
         RestoreCase.OnMap("shop held on the map", "Saved run is in the MapNavigation phase but holds the VoidMarket phase's open Void Market.",
-            static () => RestoreFixture.BackOnTheMap() with { ActiveShop = RestoreFixture.Shop }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveShop = RestoreFixture.Shop })),
         RestoreCase.OnMap("vault held on the map", "Saved run is in the MapNavigation phase but holds the TreasureVault phase's open vault.",
-            static () => RestoreFixture.BackOnTheMap() with { ActiveVault = RestoreFixture.Vault }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault })),
         RestoreCase.OnMap("armory held on the map", "Saved run is in the MapNavigation phase but holds the ArmoryRelay phase's open armory.",
-            static () => RestoreFixture.BackOnTheMap() with { ActiveArmory = RestoreFixture.Armory }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory })),
         RestoreCase.OnMap("transition held on the map", "Saved run is in the MapNavigation phase but holds the ActTransition phase's pending transition.",
-            static () => RestoreFixture.BackOnTheMap() with { PendingActTransition = RestoreFixture.Transition }),
-        RestoreCase.OnMap("event summary off the map", "Saved run is in the ForgeCamp phase but holds the last event's summary, which only the map shows.",
-            static () => RestoreFixture.AtForge() with { LastEventSummary = "Rested." }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { PendingActTransition = RestoreFixture.Transition })),
+        RestoreCase.OnMap("room outcome off the map", "Saved run is in the ForgeCamp phase but holds the last room's outcome, which only the map shows.",
+            static () => RestoreFixture.AtForge().WithRoom(static room => room with { LastOutcome = RoomOutcome.Of(RoomOutcomeKind.VaultGear) })),
+        RestoreCase.OnMap("room outcome with an amount its kind lacks", "Saved run holds a room outcome (",
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { LastOutcome = RoomOutcome.Of(RoomOutcomeKind.VaultGear) with { Salvage = 4 } })),
         RestoreCase.OnMap("active event off the shrine", "Saved run is in the MapNavigation phase but holds an active event.",
-            static () => RestoreFixture.BackOnTheMap() with { ActiveEventId = ShrineEvent }),
+            static () => RestoreFixture.BackOnTheMap().WithRoom(static room => room with { ActiveEventId = ShrineEvent })),
         RestoreCase.OnMap("shrine holding no event", "Saved run is at a shrine but holds no active event.",
-            static () => RestoreFixture.AtShrine() with { ActiveEventId = null }),
+            static () => RestoreFixture.AtShrine().WithRoom(static room => room with { ActiveEventId = null })),
         RestoreCase.OnMap("shrine holding another event", $"Saved run's active event '{OtherEvent}' is not the event on its shrine node, '{ShrineEvent}'.",
-            static () => RestoreFixture.AtShrine() with { ActiveEventId = OtherEvent })
+            static () => RestoreFixture.AtShrine().WithRoom(static room => room with { ActiveEventId = OtherEvent }))
     ];
 
     /// <summary>The event on the shrine <see cref="RestoreFixture.AtShrine"/> is at.</summary>
@@ -76,5 +78,5 @@ public sealed class RunPhaseRulesTests
         RestoreCase.OnMap(
             $"{phaseName} phase on a {nodeType} node",
             $"Saved run is in the {phase} phase on {nodeType} node {RestoreFixture.NodeOf(nodeType).Id}.",
-            () => onNode() with { Phase = phase });
+            () => onNode().WithPosition(position => position with { Phase = phase }));
 }

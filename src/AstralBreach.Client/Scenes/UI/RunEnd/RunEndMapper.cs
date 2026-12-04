@@ -1,0 +1,87 @@
+using System.Globalization;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Client.Scenes.UI.RunEnd;
+
+/// <summary>
+/// Turns a finished run into what the run end shows: the backdrop, the outcome header, the commander, the telemetry,
+/// the debrief, the final boss's cosmetic drop and the relics recovered.
+/// </summary>
+internal static class RunEndMapper
+{
+    /// <summary>The breach's own backdrop: the one a run that ended in the first act shows.</summary>
+    public const string BreachBackdropKey = "bg_astral_breach";
+
+    /// <summary>
+    /// What the run end shows of <paramref name="run"/>. A lost run's post-mortem shows <paramref name="fatalSummary"/>
+    /// (null when no killing blow was recorded) and the last entries of <paramref name="fatalLog"/>.
+    /// </summary>
+    public static RunEndModel Map(RunSnapshot run, string? fatalSummary, IReadOnlyList<string> fatalLog)
+    {
+        ArgumentNullException.ThrowIfNull(run);
+        ArgumentNullException.ThrowIfNull(fatalLog);
+        bool victory = run.Phase == RunPhase.Victory;
+        RunEndTone accent = victory ? RunEndTone.AccentBrass : RunEndTone.EnemyAccent;
+        BreachDepthModifiers depth = BreachDepthModifiers.ForDepth(run.Settings.BreachDepth);
+
+        return new RunEndModel(
+            BackdropKey(run, victory),
+            Outcome(run, victory, accent),
+            Commander(run, depth),
+            RunEndStats.For(run, accent),
+            victory ? RunEndDebriefs.Commendation(run, depth) : RunEndDebriefs.PostMortem(run, fatalSummary, fatalLog),
+            run.PhaseState.VictoryCosmeticReward,
+            Relics(run.Inventory.Relics));
+    }
+
+    private static string BackdropKey(RunSnapshot run, bool victory)
+    {
+        if (victory)
+        {
+            return "bg_title_citadel";
+        }
+
+        // The first act's run end is the breach's own backdrop, where the act map's is the chart's.
+        return run.Progress.ActNumber == 1 ? BreachBackdropKey : StarChartTheme.GetActBackdropKey(run.Progress.ActNumber);
+    }
+
+    private static RunEndOutcomeModel Outcome(RunSnapshot run, bool victory, RunEndTone accent)
+    {
+        string eyebrow = string.Create(
+            CultureInfo.InvariantCulture,
+            $"{run.Commander.Definition.Name.ToUpperInvariant()}  ·  {BreachDepthText.Badge(run.Settings.BreachDepth)}  ·  {BattleModeText.NameCaps(run.Settings.Mode)}  ·  SEED {run.Settings.Seed}");
+        string subtitle = victory
+            ? string.Create(
+                CultureInfo.InvariantCulture,
+                $"Act {run.Progress.ActNumber} of {run.Progress.TotalActs} cleared. The Singularity Citadel core falls silent beneath your command.")
+            : string.Create(
+                CultureInfo.InvariantCulture,
+                $"Expedition signal lost in Act {run.Progress.ActNumber} of {run.Progress.TotalActs}. Telemetry archive sealed.");
+
+        return new RunEndOutcomeModel(accent, eyebrow, victory ? "BREACH CONQUERED" : "EXPEDITION TERMINATED", subtitle);
+    }
+
+    private static RunEndCommanderModel Commander(RunSnapshot run, BreachDepthModifiers depth)
+    {
+        CommanderDefinition commander = run.Commander.Definition;
+        string faction = FactionText.FullName(commander.FactionTag);
+        string hull = HullReadoutText.For(run.Commander.CurrentHp, run.Commander.MaxHp);
+        string meta = string.Create(
+            CultureInfo.InvariantCulture,
+            $"{faction}  ·  HP {hull}  ·  {BreachDepthText.Compact(depth)}  ·  {run.Progress.ElitesDefeated} ELITES SLAIN");
+
+        return new RunEndCommanderModel(
+            commander.Id,
+            commander.UnitDefId,
+            CommanderText.NameAndTitle(commander),
+            meta);
+    }
+
+    private static RunEndRelicsModel Relics(IReadOnlyList<RelicDefinition> relics) => new(
+        relics.Count == 1 ? "1 RELIC" : string.Create(CultureInfo.InvariantCulture, $"{relics.Count} RELICS"),
+        [.. relics.Select(RelicCardMapper.For)]);
+}

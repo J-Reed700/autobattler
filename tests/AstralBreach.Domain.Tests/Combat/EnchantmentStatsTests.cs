@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Combat.EnchantmentContent;
 
@@ -20,10 +21,10 @@ public sealed class EnchantmentStatsTests
         UnitStats upgraded = Base.WithCardUpgradeBonus(1);
 
         Assert.Equal(115, upgraded.MaxHp);
-        Assert.Equal(23, upgraded.Attack);
-        Assert.Equal(0, upgraded.Flux);
+        Assert.Equal(23, upgraded.Offense.Attack);
+        Assert.Equal(0, upgraded.Offense.Flux);
         Assert.Equal(2, upgraded.Armor);
-        Assert.Equal(1.0, upgraded.Haste, precision: 3);
+        Assert.Equal(1.0, upgraded.Offense.Haste, precision: 3);
     }
 
     [Fact]
@@ -33,20 +34,15 @@ public sealed class EnchantmentStatsTests
             new EnchantmentDefId("ench_blood_forge"),
             "Blood Forge",
             "Boosts stats",
-            BonusMaxHp: 25,
-            BonusAttack: 5,
-            BonusFlux: 12,
-            BonusArmor: 3,
-            BonusHaste: 0.25,
-            BonusLeech: 0.90);
+            new StatModifier { MaxHp = 25, Attack = 5, Flux = 12, Armor = 3, Haste = 0.25, Leech = 0.90 });
 
-        UnitStats enchanted = Base.WithCardUpgradeBonus(1).WithEnchantment(enchantment);
+        UnitStats enchanted = Base.WithCardUpgradeBonus(1).With(enchantment.StatBonuses);
 
         Assert.Equal(140, enchanted.MaxHp);
-        Assert.Equal(28, enchanted.Attack);
-        Assert.Equal(12, enchanted.Flux);
+        Assert.Equal(28, enchanted.Offense.Attack);
+        Assert.Equal(12, enchanted.Offense.Flux);
         Assert.Equal(5, enchanted.Armor);
-        Assert.Equal(1.25, enchanted.Haste, precision: 3);
+        Assert.Equal(1.25, enchanted.Offense.Haste, precision: 3);
         Assert.Equal(0.95, enchanted.Leech, precision: 3);
     }
 
@@ -58,20 +54,15 @@ public sealed class EnchantmentStatsTests
             new EnchantmentDefId("ench_cursed"),
             "Cursed",
             "Penalty",
-            BonusMaxHp: -50,
-            BonusAttack: -10,
-            BonusFlux: -10,
-            BonusArmor: -5,
-            BonusHaste: 0.5,
-            BonusLeech: -0.5);
+            new StatModifier { MaxHp = -50, Attack = -10, Flux = -10, Armor = -5, Haste = 0.5, Leech = -0.5 });
 
-        UnitStats clamped = immobile.WithEnchantment(penalty);
+        UnitStats clamped = immobile.With(penalty.StatBonuses);
 
         Assert.Equal(1, clamped.MaxHp);
-        Assert.Equal(0, clamped.Attack);
-        Assert.Equal(0, clamped.Flux);
+        Assert.Equal(0, clamped.Offense.Attack);
+        Assert.Equal(0, clamped.Offense.Flux);
         Assert.Equal(0, clamped.Armor);
-        Assert.Equal(0.0, clamped.Haste, precision: 3);
+        Assert.Equal(0.0, clamped.Offense.Haste, precision: 3);
         Assert.Equal(0.0, clamped.Leech, precision: 3);
     }
 }

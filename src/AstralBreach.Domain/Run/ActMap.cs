@@ -45,7 +45,7 @@ public sealed class ActMap
     public int ActNumber { get; }
     public int TotalFloors { get; }
     public int LanesPerFloor { get; }
-    public IReadOnlyList<MapNode> Nodes => _nodes;
+    public IReadOnlyList<MapNode> Nodes => _nodes.AsReadOnly();
     public MapNodeId BossNodeId { get; }
 
     public MapNode GetNode(MapNodeId id)
@@ -74,13 +74,13 @@ public sealed class ActMap
         for (int i = 0; i < _nodes.Count; i++)
         {
             MapNode node = _nodes[i];
-            if (node.Floor == floor)
+            if (node.Placement.Floor == floor)
             {
                 result.Add(node);
             }
         }
 
-        result.Sort(static (a, b) => a.Lane.CompareTo(b.Lane));
+        result.Sort(static (a, b) => a.Placement.Lane.CompareTo(b.Placement.Lane));
         return result;
     }
 
@@ -105,7 +105,7 @@ public sealed class ActMap
             reachable.Add(GetNode(current.NextNodeIds[i]));
         }
 
-        reachable.Sort(static (a, b) => a.Lane.CompareTo(b.Lane));
+        reachable.Sort(static (a, b) => a.Placement.Lane.CompareTo(b.Placement.Lane));
         return reachable;
     }
 }

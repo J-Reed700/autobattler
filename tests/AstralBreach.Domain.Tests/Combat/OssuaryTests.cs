@@ -88,14 +88,13 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_tide"),
             "Bone Tide",
             "Summon 2 Bone Thralls near target hex.",
-            CardType.Order,
-            2,
-            CardTargetRule.AnyHex,
-            OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(2),
+            new CardPlay(CardType.Order, CardTargetRule.AnyHex, OrderEffects: [TestSteps.SummonNearSource(SwarmDefId, 2)]));
 
         var boneTideCard = new CardInstance(new CardInstanceId(1), boneTideDef);
         BattleAggregate battle = _fixture.CreateBattle([boneTideCard]);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
 
         HexCoord commanderPos = battle.Grid.GetUnitPosition(battle.PlayerCommanderId)!.Value;
         HexCoord clickedTargetHex = HexCoord.FromOffset(5, 2);
@@ -133,7 +132,6 @@ public sealed class OssuaryTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_sacrifice"),
             "Sacrifice Test",
-            false,
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 5, 2), // Lower HP: 80
                 new EnemySpawnSpec(EnemyTankDefId, 6, 4)   // Higher HP: 160
@@ -143,10 +141,10 @@ public sealed class OssuaryTests
         var sacrificeCard = new CardInstance(new CardInstanceId(2), SacrificeCardDef());
 
         BattleAggregate battle = _fixture.CreateBattle([swarmCard, sacrificeCard], encounter);
-        battle.BeginCommandPhase(energyRefill: 5, drawCount: 5);
+        battle.BeginCommandPhase();
 
         // Damage Commander so heal is observable (120 -> 100).
-        battle.DealDamage(null, battle.PlayerCommanderId, 20, DamageType.True);
+        battle.DealDamage(null, battle.PlayerCommanderId, 20, DamageType.True, DamageOrigin.Attack);
         battle.EventBus.Flush();
         Assert.Equal(100, battle.PlayerCommander.CurrentHp);
 
@@ -163,10 +161,9 @@ public sealed class OssuaryTests
             new CardDefId("card_bone_thrall"),
             "Bone Thrall",
             "Reforming swarm",
-            CardType.Unit,
-            1,
-            CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: SwarmDefId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: SwarmDefId));
     }
 
     private static CardDefinition SacrificeCardDef()
@@ -175,12 +172,14 @@ public sealed class OssuaryTests
             new CardDefId("card_dark_ritual"),
             "Ossuary Offering",
             "Sacrifice ally, heal Commander, burst lowest-HP enemy.",
-            CardType.Order,
-            1,
-            CardTargetRule.AnyAlly,
-            OrderEffects:
-            [
-                TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
-            ], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyAlly,
+                OrderEffects:
+                [
+                    TestSteps.SacrificeTargetAlly(commanderHeal: 12, burstDamage: 25, blight: 2)
+                ]));
     }
 }

@@ -9,8 +9,8 @@ namespace AstralBreach.Domain.Tests.Battle.Synergies;
 /// <summary>
 /// Each side's Swarm synergy leaves that side's summon where one of its units falls, up to the side's cap each pulse:
 /// the enemy's a mite, one a pulse at the first tier; the player's a bone drone, two a pulse. A summon that falls
-/// leaves none, and one side's synergy summons nothing for the other. Content validation makes sure each side's summon
-/// is a unit, so a battle whose catalog lacks one was given broken content and faults rather than summon nothing.
+/// leaves none, and one side's synergy summons nothing for the other. Content validation makes sure each side has exactly one summon
+/// unit, so a battle whose catalog lacks one was given broken content and faults rather than summon nothing.
 /// </summary>
 public sealed class SwarmSummonTests
 {
@@ -78,15 +78,15 @@ public sealed class SwarmSummonTests
         UnitDefId first = new("unit_net_swarm_0");
         UnitDefId second = new("unit_net_swarm_1");
         BattleAggregate battle = new BattleBuilder()
-            .WithUnit(new UnitDefinitionBuilder().Named(first, "Net Swarm 0").Build() with { Traits = [UnitTrait.Swarm] })
-            .WithUnit(new UnitDefinitionBuilder().Named(second, "Net Swarm 1").Build() with { Traits = [UnitTrait.Swarm] })
+            .WithUnit(new UnitDefinitionBuilder().Named(first, "Net Swarm 0").WithTraits(UnitTrait.Swarm).Build())
+            .WithUnit(new UnitDefinitionBuilder().Named(second, "Net Swarm 1").WithTraits(UnitTrait.Swarm).Build())
             .WithSpawns(new EnemySpawnSpec(first, 6, 0), new EnemySpawnSpec(second, 6, 1))
             .Build();
         Unit fallen = battle.GetAliveUnits(Faction.Enemy)[0];
 
         InvalidOperationException error =
-            Assert.Throws<InvalidOperationException>(() => battle.DealDamage(null, fallen.Id, 10_000, DamageType.True));
+            Assert.Throws<InvalidOperationException>(() => battle.DealDamage(null, fallen.Id, 10_000, DamageType.True, DamageOrigin.Attack));
 
-        Assert.Contains(SquadBattle.MiteId.Value, error.Message, StringComparison.Ordinal);
+        Assert.Contains(nameof(Faction.Enemy), error.Message, StringComparison.Ordinal);
     }
 }

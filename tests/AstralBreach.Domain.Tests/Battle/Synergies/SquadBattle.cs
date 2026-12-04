@@ -33,8 +33,12 @@ internal sealed class SquadBattle
         Builder
             .WithUnit(Unarmoured(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build())
             .WithUnit(Unarmoured(PlainEnemyId, "Net Enemy").Build())
-            .WithUnit(Unarmoured(MiteId, "Net Mite").Build())
-            .WithUnit(Unarmoured(DroneId, "Net Drone").Build());
+            .WithUnit(Unarmoured(MiteId, "Net Mite").SummonedBySwarmOf(Faction.Enemy).Build())
+            .WithUnit(Unarmoured(DroneId, "Net Drone").SummonedBySwarmOf(Faction.Player).Build());
+        foreach (TriggerDefinition unlock in PromotionUnlocks.Inert())
+        {
+            Builder.WithAugment(unlock.Id, unlock);
+        }
     }
 
     /// <summary>The battle's builder, for what a test sets besides the squads.</summary>
@@ -46,7 +50,7 @@ internal sealed class SquadBattle
         for (int i = 0; i < size; i++)
         {
             UnitDefId id = new($"unit_net_{side}_{trait}_{i}".ToLowerInvariant());
-            Builder.WithUnit(Unarmoured(id, $"Net {side} {trait} {i}").Build() with { Traits = [trait] });
+            Builder.WithUnit(Unarmoured(id, $"Net {side} {trait} {i}").WithTraits(trait).Build());
             switch (side)
             {
                 case Faction.Player:
@@ -70,7 +74,7 @@ internal sealed class SquadBattle
         var playerSquad = new List<Unit>();
         for (int i = 0; i < _playerSquad.Count; i++)
         {
-            Unit? deployed = battle.DeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1));
+            Unit? deployed = battle.TryDeployUnitFromCard(_playerSquad[i], Faction.Player, PlayerSquadHexes[i], new CardInstanceId(i + 1), 0, null, []);
             playerSquad.Add(deployed ?? throw new InvalidOperationException($"{_playerSquad[i]} was not deployed."));
         }
 

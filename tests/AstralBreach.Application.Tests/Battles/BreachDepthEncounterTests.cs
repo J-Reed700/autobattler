@@ -11,6 +11,9 @@ namespace AstralBreach.Application.Tests.Battles;
 /// </summary>
 public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture>
 {
+    // Iron Phalanx's last wave arrives on pulse 3, the first pulse a deep breach hastens.
+    private static readonly EncounterDefId IronPhalanx = new("enc_elite_iron_phalanx");
+
     private readonly RealContentFixture _content;
     private readonly EncounterDefinition _encounter;
     private readonly BattleSnapshot _depthZero;
@@ -19,14 +22,12 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     public BreachDepthEncounterTests(RealContentFixture content)
     {
         _content = content;
-        _encounter = content.Catalog.Encounters.Values
-            .First(e => (e.Tier is EncounterTier.Elite or EncounterTier.Boss || e.IsBossEncounter) &&
-                        e.Spawns.Any(s => s.SpawnPulse >= 3));
+        _encounter = content.Catalog.Encounters[IronPhalanx];
 
         CommanderDefinition commander = content.Catalog.GetCommander(new CommanderDefId("vaelis"));
         UnitDefinition commanderUnit = content.Catalog.GetUnit(commander.UnitDefId);
         BattleSetupConfig depthZeroSetup = TestHelpers.StandardSetup(
-            _encounter.Id, commander.UnitDefId, commanderUnit.BaseStats.MaxHp, commander.StarterDeckCardIds, seed: 9999UL);
+            _encounter.Id, commander.UnitDefId, commanderUnit.BaseStats.MaxHp, commander.StartingKit.DeckCardIds, seed: 9999UL);
         BattleSetupConfig depthFiveSetup = depthZeroSetup with { Encounter = depthZeroSetup.Encounter with { BreachDepth = 5 } };
 
         _depthZero = content.BattleFactory.CreateBattle(depthZeroSetup).GetSnapshot();
@@ -44,10 +45,12 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     [Fact]
     public void DepthFiveEnemiesHaveTwelvePercentAndFifteenPercentMoreMaxHp()
     {
+        BreachEnemyModifiers modifiers = BreachDepthModifiers.ForDepth(5).Enemies;
+        double hpFactor = modifiers.HpMultiplier * modifiers.EliteBossHpBonusFor(_encounter.IsEliteOrBoss);
         foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
         {
             UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            int expectedHp = (int)Math.Round(baseStats.MaxHp * 1.12 * 1.15);
+            int expectedHp = (int)Math.Round(baseStats.MaxHp * hpFactor);
             Assert.Equal(expectedHp, scaledEnemy.Stats.MaxHp);
             Assert.Equal(expectedHp, scaledEnemy.Condition.CurrentHp);
         }
@@ -57,42 +60,36 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     [Fact]
     public void DepthFiveEnemiesHaveTwelvePercentMoreAttack()
     {
+        double damageFactor = BreachDepthModifiers.ForDepth(5).Enemies.DamageMultiplier;
         foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
         {
             UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            if (baseStats.Attack > 0)
+            if (baseStats.Offense.Attack > 0)
             {
-                int expectedAttack = (int)Math.Round(baseStats.Attack * 1.12);
+                int expectedAttack = (int)Math.Round(baseStats.Offense.Attack * damageFactor);
                 Assert.Equal(expectedAttack, scaledEnemy.Stats.Attack);
             }
         }
     }
 
     [Fact]
-    public void ADepthZeroEncounterHasAsManyWavesAsItsLatestSpawnPulse()
+    public void ADepthZeroEncounterHasAWavePerPulseUpToItsLatestSpawn()
     {
-        Assert.Equal(LatestSpawnPulse(), _depthZero.Forecast.TotalWaves);
+        Assert.Equal(3, _depthZero.Forecast.TotalWaves);
     }
 
     [Fact]
     public void DepthFiveSpawnsFromPulseThreeArriveOnePulseEarlier()
     {
-        // Pulse 3+ spawns arrive 1 pulse earlier at Depth 4+, reducing TotalWaves accordingly.
-        int expectedLatestPulse = _encounter.Spawns.Max(s => s.SpawnPulse >= 3 ? Math.Max(2, s.SpawnPulse - 1) : s.SpawnPulse);
-
-        Assert.Equal(expectedLatestPulse, _depthFive.Forecast.TotalWaves);
+        Assert.Equal(2, _depthFive.Forecast.TotalWaves);
     }
 
     [Fact]
     public void NoBreachIsUpcomingAtTheOriginalLatestPulseAtDepthFive()
     {
-        int latestPulse = LatestSpawnPulse();
-
-        Assert.DoesNotContain(_depthFive.Forecast.UpcomingBreaches, s => s.SpawnPulse >= latestPulse && latestPulse >= 3);
+        Assert.DoesNotContain(_depthFive.Forecast.UpcomingBreaches, s => s.SpawnPulse == 3);
     }
 
     private static List<UnitSnapshot> Enemies(BattleSnapshot battle) =>
         [.. battle.Battlefield.Units.Where(static u => u.Faction == Faction.Enemy)];
-
-    private int LatestSpawnPulse() => _encounter.Spawns.Max(s => s.SpawnPulse);
 }

@@ -211,7 +211,7 @@ public sealed class SkinnedMesh
     public readonly List<Vector3> N = [];
     public readonly List<(int A, int B, int C, int D)> J = [];
     public readonly List<Vector4> W = [];
-    public readonly List<(int A, int B, int C, Rgba32 Key)> Tris = [];
+    public readonly List<(int A, int B, int C, Rgba32 Key, int GroupId)> Tris = [];
 
     public int Add(Vector3 p, Vector3 n, (int, int, int, int) joints, Vector4 weights)
     {
@@ -236,7 +236,7 @@ public sealed class SkinnedMesh
             pos[i] = p * scale;
             nrm[i] = n.LengthSquared() > 1e-12f ? Vector3.Normalize(n) : Vector3.UnitY;
         }
-        foreach (var t in Tris) yield return new MeshTri(pos[t.A], pos[t.B], pos[t.C], nrm[t.A], nrm[t.B], nrm[t.C], t.Key);
+        foreach (var t in Tris) yield return new MeshTri(pos[t.A], pos[t.B], pos[t.C], nrm[t.A], nrm[t.B], nrm[t.C], t.Key, t.GroupId);
     }
 
     private void Accumulate(ref Vector3 p, ref Vector3 n, int i, Matrix4x4 m, float w)

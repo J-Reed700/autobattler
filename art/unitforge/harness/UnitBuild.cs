@@ -12,17 +12,13 @@ using SharpGLTF.Schema2;
 /// </summary>
 public sealed class UnitBuild
 {
-    private static readonly Dictionary<string, ISkeleton> RigCache = [];
     private readonly Dictionary<int, BoneShape> _bones = [];
     private readonly Dictionary<int, Quaternion> _tilts = [];
     private readonly Dictionary<MaterialSlot, SurfaceStyle> _styles;
     private readonly List<Mark> _marks = [];
     private readonly List<Range> _body = [];
-
-    public UnitBuild(string rigPath, UnitFaction faction)
-        : this(RigCache.TryGetValue(rigPath, out ISkeleton? r) ? r : RigCache[rigPath] = new Rig(rigPath), faction)
-    {
-    }
+    private int _currentGroupId = 1;
+    private int _nextGroupId = 1;
 
     public UnitBuild(ISkeleton rig, UnitFaction faction)
     {
@@ -75,7 +71,7 @@ public sealed class UnitBuild
                 foreach (var (a, b, c) in prim.GetTriangleIndices())
                 {
                     if (Owned(hidden, first + a) && Owned(hidden, first + b) && Owned(hidden, first + c)) continue;
-                    Mesh.Tris.Add((first + a, first + b, first + c, key));
+                    Mesh.Tris.Add((first + a, first + b, first + c, key, 1));
                 }
                 _body.Add(start..Mesh.Tris.Count);
             }
@@ -95,8 +91,8 @@ public sealed class UnitBuild
         {
             for (int t = r.Start.Value; t < r.End.Value; t++)
             {
-                var (a, b, c, _) = Mesh.Tris[t];
-                if (Owned(owners, a) && Owned(owners, b) && Owned(owners, c)) Mesh.Tris[t] = (a, b, c, key);
+                var (a, b, c, _, g) = Mesh.Tris[t];
+                if (Owned(owners, a) && Owned(owners, b) && Owned(owners, c)) Mesh.Tris[t] = (a, b, c, key, g);
             }
         }
         return this;
@@ -178,10 +174,22 @@ public sealed class UnitBuild
         return this;
     }
 
-    /// <summary>Attaches reusable parts, in order.</summary>
+    /// <summary>Attaches reusable parts, in order, each assigned a distinct <c>GroupId</c> for crisp overlap seams.</summary>
     public UnitBuild With(params IPart[] parts)
     {
-        foreach (IPart p in parts) p.Attach(this);
+        int prev = _currentGroupId;
+        try
+        {
+            foreach (IPart p in parts)
+            {
+                _currentGroupId = ++_nextGroupId;
+                p.Attach(this);
+            }
+        }
+        finally
+        {
+            _currentGroupId = prev;
+        }
         return this;
     }
 
@@ -322,7 +330,7 @@ public sealed class UnitBuild
         for (int i = 0; i < shape.P.Count; i += 3)
         {
             int a = Vertex(i), b = Vertex(i + 1), c = Vertex(i + 2);
-            Mesh.Tris.Add((a, b, c, key));
+            Mesh.Tris.Add((a, b, c, key, _currentGroupId));
         }
 
         int Vertex(int k)

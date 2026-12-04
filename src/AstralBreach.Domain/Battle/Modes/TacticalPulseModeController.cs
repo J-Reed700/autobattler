@@ -30,10 +30,16 @@ public sealed class TacticalPulseModeController : IBattleModeController
         battle.BeginCommandPhase();
     }
 
+    public bool CanPlayCards(BattleAggregate battle)
+    {
+        ArgumentNullException.ThrowIfNull(battle);
+        return battle.Phase == BattlePhase.Command;
+    }
+
     public CardPlayOutcome PlayCard(BattleAggregate battle, CardInstanceId cardId, HexCoord? targetHex)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Phase != BattlePhase.Command)
+        if (!CanPlayCards(battle))
         {
             return CardPlayOutcome.Fail(BattleCommandError.CardsOnlyInCommandPhase);
         }
@@ -67,10 +73,16 @@ public sealed class TacticalPulseModeController : IBattleModeController
         return battle.TryRepositionUnit(unitId, destination);
     }
 
-    public bool StartClashPulse(BattleAggregate battle)
+    /// <summary>A clash pulse starts from a Command Phase of a battle still in progress.</summary>
+    public bool CanStartClashPulse(BattleAggregate battle)
     {
         ArgumentNullException.ThrowIfNull(battle);
-        if (battle.Outcome != BattleOutcome.InProgress || battle.Phase != BattlePhase.Command)
+        return battle.Outcome == BattleOutcome.InProgress && battle.Phase == BattlePhase.Command;
+    }
+
+    public bool StartClashPulse(BattleAggregate battle)
+    {
+        if (!CanStartClashPulse(battle))
         {
             return false;
         }

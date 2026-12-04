@@ -20,13 +20,13 @@ internal static class CardEffects
 
     /// <summary>Whether any of the card's effect parts is a <typeparamref name="TPart"/>.</summary>
     public static bool Has<TPart>(CardDefinition card)
-        where TPart : EffectPart => card.OrderEffectParts().OfType<TPart>().Any();
+        where TPart : EffectPart => card.Play.OrderEffectParts().OfType<TPart>().Any();
 
     /// <summary>The card's first <typeparamref name="TPart"/>.</summary>
     /// <exception cref="InvalidOperationException">The card has none.</exception>
     public static TPart First<TPart>(CardDefinition card)
         where TPart : EffectPart =>
-        card.OrderEffectParts().OfType<TPart>().FirstOrDefault() ?? throw Missing(card, typeof(TPart).Name);
+        card.Play.OrderEffectParts().OfType<TPart>().FirstOrDefault() ?? throw Missing(card, typeof(TPart).Name);
 
     /// <summary>Whether a targeted step aims a <typeparamref name="TAction"/> at the units a <typeparamref name="TSelector"/> chooses.</summary>
     public static bool Aims<TSelector, TAction>(CardDefinition card)
@@ -58,51 +58,53 @@ internal static class CardEffects
     /// <summary>Whether a polarity step's Solar side targets with a <typeparamref name="TSelector"/>.</summary>
     public static bool HasPolarityStrikeWith<TSelector>(CardDefinition card)
         where TSelector : TargetSelector =>
-        card.OrderEffectParts().OfType<PolarityStep>().Any(step => step.Solar is TargetedStep { Targets: TSelector });
+        card.Play.OrderEffectParts().OfType<PolarityStep>().Any(step => step.Solar is TargetedStep { Targets: TSelector });
 
     /// <summary>Whether a targeted step, a polarity side's included, damages every enemy.</summary>
     public static bool StrikesEveryEnemy(CardDefinition card) =>
-        card.OrderEffectParts().OfType<TargetedStep>().Any(step =>
+        card.Play.OrderEffectParts().OfType<TargetedStep>().Any(step =>
             step.Targets is AllSelector { Side: TargetSide.Enemies } && step.Actions.OfType<DamageAction>().Any());
 
     /// <summary>Whether the card has a hit that grows with the stars spent.</summary>
     public static bool HasDamagePerStar(CardDefinition card) => StarScaledHits(card).Any();
 
-    /// <summary>The base damage and damage per star of the card's first hit that grows with the stars spent.</summary>
+    /// <summary>The base damage, commander flux scaling ratio and damage per star of the card's first hit that grows with the stars spent.</summary>
     /// <exception cref="InvalidOperationException">The card has none.</exception>
-    public static (int Base, int PerStar) DamagePerStar(CardDefinition card) =>
+    public static (int Base, double FluxRatio, int PerStar) DamagePerStar(CardDefinition card) =>
         StarScaledHits(card)
-            .Select(static amount => ((int Base, int PerStar)?)(((FluxScaledAmount)amount.Base).Base, amount.BonusPerStar))
+            .Select(amount => amount.Base is FluxScaledAmount flux
+                ? ((int Base, double FluxRatio, int PerStar)?)(flux.Base, flux.FluxRatio, amount.BonusPerStar)
+                : throw new InvalidOperationException($"Card {card.Id} star-scaled hit uses {amount.Base.GetType().Name} instead of FluxScaledAmount."))
             .FirstOrDefault() ?? throw Missing(card, "hit that grows with the stars spent");
 
     /// <summary>The energy the card's steps grant.</summary>
-    public static int EnergyGranted(CardDefinition card) => card.OrderEffectParts().OfType<GrantEnergyStep>().Sum(step => step.Energy);
+    public static int EnergyGranted(CardDefinition card) => card.Play.OrderEffectParts().OfType<GrantEnergyStep>().Sum(step => step.Energy);
 
     /// <summary>The radius of the card's first area selector; a card without one counts as hitting the hexes beside the aimed one.</summary>
     public static int AreaRadius(CardDefinition card) =>
-        card.OrderEffectParts().OfType<WithinRadiusSelector>().Select(selector => selector.Radius).DefaultIfEmpty(DefaultAreaRadius).First();
+        card.Play.OrderEffectParts().OfType<WithinRadiusSelector>().Select(selector => selector.Radius).DefaultIfEmpty(DefaultAreaRadius).First();
 
     /// <summary>Whether the card picks enemies in an area.</summary>
     public static bool HitsEnemyArea(CardDefinition card) =>
-        card.OrderEffectParts().OfType<WithinRadiusSelector>().Any(selector => selector.Side == TargetSide.Enemies);
+        card.Play.OrderEffectParts().OfType<WithinRadiusSelector>().Any(selector => selector.Side == TargetSide.Enemies);
 
     private static IEnumerable<(TSelector Selector, TAction Action)> Aimed<TSelector, TAction>(CardDefinition card)
         where TSelector : TargetSelector
         where TAction : UnitAction =>
-        card.OrderEffectParts()
+        card.Play.OrderEffectParts()
             .OfType<TargetedStep>()
             .Where(step => step.Targets is TSelector)
             .SelectMany(step => step.Actions.OfType<TAction>().Select(action => ((TSelector)step.Targets, action)));
 
     private static IEnumerable<PlusPerStarAmount> StarScaledHits(CardDefinition card) =>
-        card.OrderEffectParts()
+        card.Play.OrderEffectParts()
             .OfType<DamageAction>()
             .Select(action => action.Amount)
             .OfType<PlusPerStarAmount>()
             .Where(amount => amount.Base is FluxScaledAmount);
 
     private static bool RefundsKillOnTarget(CardDefinition card) =>
-        card.OrderEffectParts().OfType<TargetedStep>().Any(step =>
+        card.Play.OrderEffectParts().OfType<TargetedStep>().Any(step =>
             step.Targets is PrimaryTargetSelector &&
             step.Actions.OfType<DamageAction>().Any() &&
             step.Riders.OfType<RewardOnKillRider>().Any());

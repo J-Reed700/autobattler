@@ -19,7 +19,13 @@ internal sealed class AccessorParser
         int terminator = header.Terminator;
         if (_t[terminator].Is("=>"))
         {
-            return _context.Bodies.AnalyzeExpression(member, ".get", terminator, header.End) + 1;
+            int semicolon = _context.Bodies.AnalyzeExpression(member, ".get", terminator, header.End);
+            if (_context.HeaderHas(header.Start, terminator, "static") && ContainsFieldKeyword(terminator + 1, semicolon - 1))
+            {
+                AddStaticState(header, member.Name, StaticStateKind.MutableAutoProperty, member.Line);
+            }
+
+            return semicolon + 1;
         }
 
         if (!_t[terminator].Is("{"))
@@ -27,14 +33,35 @@ internal sealed class AccessorParser
             throw new ScanException($"line {_t[terminator].Line}: property '{member.Name}' without accessors.");
         }
 
-        bool hasAutoSetter = ParseAccessors(member, terminator);
-        if (hasAutoSetter && _context.HeaderHas(header.Start, terminator, "static"))
+        AccessorSummary summary = ParseAccessors(member, terminator);
+        if (_context.HeaderHas(header.Start, terminator, "static"))
         {
-            AddStaticState(header, member.Name, StaticStateKind.MutableAutoProperty, member.Line);
+            StaticStateKind? kind = ClassifyStaticProperty(header, summary);
+            if (kind is StaticStateKind k)
+            {
+                AddStaticState(header, member.Name, k, member.Line);
+            }
         }
 
         int close = _t.Match(terminator);
         return _t[close + 1].Is("=") ? _t.FindStatementEnd(close + 1, header.End) + 1 : close + 1;
+    }
+
+    private StaticStateKind? ClassifyStaticProperty(MemberHeader header, AccessorSummary summary)
+    {
+        if (summary.HasAutoSetter || summary.UsesFieldKeyword)
+        {
+            return StaticStateKind.MutableAutoProperty;
+        }
+
+        int nameIndex = header.Terminator - 1;
+        bool isGetOnlyAutoProperty = summary.HasAutoGetter && !summary.HasBodyGetter && !summary.HasSetterOrInit;
+        if (isGetOnlyAutoProperty && MutableCollectionTypeMatcher.Matches(_t, header.Start, nameIndex))
+        {
+            return StaticStateKind.ReadonlyMutableCollection;
+        }
+
+        return null;
     }
 
     public int ParseEvent(MemberHeader header)
@@ -64,34 +91,45 @@ internal sealed class AccessorParser
     private void AddStaticState(MemberHeader header, string name, StaticStateKind kind, int line) =>
         _context.File.StaticState.Add(new StaticStateDeclaration(header.Container.Path, name, kind, line));
 
-    /// <summary>Parses <c>{ get; set { ... } init =&gt; ...; }</c>; returns true when there is a bodiless <c>set</c>.</summary>
-    private bool ParseAccessors(MemberInfo member, int open)
+    /// <summary>Parses <c>{ get; set { ... } init =&gt; ...; }</c> and summarizes auto-accessors and C# 14 <c>field</c> backing.</summary>
+    private AccessorSummary ParseAccessors(MemberInfo member, int open)
     {
         int close = _t.Match(open);
         bool autoSetter = false;
+        bool autoGetter = false;
+        bool setterOrInit = false;
+        bool bodyGetter = false;
+        bool usesField = false;
         int i = open + 1;
         while (i < close)
         {
             if (_t[i].Is("["))
             {
                 i = _t.Match(i) + 1;
+                continue;
             }
-            else if (CSharpVocabulary.MemberModifiers.Contains(_t[i].Text))
+
+            if (CSharpVocabulary.MemberModifiers.Contains(_t[i].Text))
             {
                 i++;
+                continue;
             }
-            else
-            {
-                autoSetter |= _t[i].Is("set") && _t[i + 1].Is(";");
-                i = ParseAccessor(member, i, close);
-            }
+
+            string keyword = _t[i].Text;
+            bool isAuto = _t[i + 1].Is(";");
+            autoSetter |= keyword == "set" && isAuto;
+            autoGetter |= keyword == "get" && isAuto;
+            setterOrInit |= keyword is "set" or "init";
+            bodyGetter |= keyword == "get" && !isAuto;
+            (i, bool accessorUsesField) = ParseAccessor(member, i, close);
+            usesField |= accessorUsesField;
         }
 
-        return autoSetter;
+        return new AccessorSummary(autoSetter, autoGetter, setterOrInit, bodyGetter, usesField);
     }
 
-    /// <summary>Parses one accessor starting at its keyword; returns the index after it.</summary>
-    private int ParseAccessor(MemberInfo member, int keyword, int close)
+    /// <summary>Parses one accessor starting at its keyword; returns the index after it and whether it uses <c>field</c>.</summary>
+    private (int Next, bool UsesField) ParseAccessor(MemberInfo member, int keyword, int close)
     {
         if (!CSharpVocabulary.AccessorKeywords.Contains(_t[keyword].Text))
         {
@@ -102,20 +140,42 @@ internal sealed class AccessorParser
         int i = keyword + 1;
         if (_t[i].Is(";"))
         {
-            return i + 1;
+            return (i + 1, false);
         }
 
         if (_t[i].Is("=>"))
         {
-            return _context.Bodies.AnalyzeExpression(member, suffix, i, close) + 1;
+            int semicolon = _context.Bodies.AnalyzeExpression(member, suffix, i, close);
+            return (semicolon + 1, ContainsFieldKeyword(i + 1, semicolon - 1));
         }
 
         if (_t[i].Is("{"))
         {
+            int blockClose = _t.Match(i);
             _context.Bodies.AnalyzeBlock(member, suffix, i);
-            return _t.Match(i) + 1;
+            return (blockClose + 1, ContainsFieldKeyword(i + 1, blockClose - 1));
         }
 
         throw new ScanException($"line {_t[i].Line}: malformed accessor '{suffix}' of '{member.Name}'.");
     }
+
+    private bool ContainsFieldKeyword(int start, int end)
+    {
+        for (int i = start; i <= end; i++)
+        {
+            if (_t[i].IsKeyword("field") && !_t[i - 1].Is(".") && !_t[i - 1].Is("?.") && !_t[i - 1].Is("::"))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private readonly record struct AccessorSummary(
+        bool HasAutoSetter,
+        bool HasAutoGetter,
+        bool HasSetterOrInit,
+        bool HasBodyGetter,
+        bool UsesFieldKeyword);
 }

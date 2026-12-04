@@ -5,6 +5,7 @@ using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Amounts;
@@ -36,7 +37,7 @@ public sealed class BattleDecisionTests
     [Fact]
     public void ACommanderFelledAsAPulseOpensLosesTheBattleBeforeACommandPhaseTakesAPlay()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking("PulseStarted", Lethal)).WithCards(FreeOrder()).Build();
+        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<PulseStartedEvent>(), Lethal)).WithCards(FreeOrder()).Build();
         battle.BeginCommandPhase();
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
@@ -51,7 +52,7 @@ public sealed class BattleDecisionTests
     [Fact]
     public void ACommanderFelledByADoctrinesAnswerToAWaveLosesTheBattleAsThePulseOpens()
     {
-        var doctrine = new DoctrineDefinition(new DoctrineDefId("doctrine_net_strike"), "Net Strike", string.Empty, [Strike("UnitDeployed", Lethal, ownerOnly: true)]);
+        var doctrine = new DoctrineDefinition(new DoctrineDefId("doctrine_net_strike"), "Net Strike", string.Empty, [Strike(DomainEventKinds.For<UnitDeployedEvent>(), Lethal, TriggerScope.Owner)]);
         BattleAggregate battle = new BattleBuilder()
             .WithSpawns(new EnemySpawnSpec(BattleBuilder.EnemyId, 5, 2), new EnemySpawnSpec(BattleBuilder.EnemyId, 6, 2, SpawnPulse: 2, IsDoctrineBearer: true))
             .WithDoctrine(doctrine)
@@ -71,7 +72,7 @@ public sealed class BattleDecisionTests
     [Fact]
     public void TheLastEnemyFelledAsAPulseOpensWinsTheBattleThen()
     {
-        BattleAggregate battle = new BattleBuilder().WithRelic(RelicStriking("PulseStarted")).Build();
+        BattleAggregate battle = new BattleBuilder().WithRelic(RelicStriking(DomainEventKinds.For<PulseStartedEvent>())).Build();
         battle.BeginCommandPhase();
 
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
@@ -82,7 +83,7 @@ public sealed class BattleDecisionTests
     [Fact]
     public void ACommanderFelledAsAPulseEndsLosesTheBattleBeforeACommandPhaseTakesAPlay()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking("PulseEnded", Lethal)).WithCards(FreeOrder()).Build();
+        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<PulseEndedEvent>(), Lethal)).WithCards(FreeOrder()).Build();
         battle.BeginCommandPhase();
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
@@ -97,8 +98,8 @@ public sealed class BattleDecisionTests
     public void ACommanderFelledAsAWaveArrivesLosesTheRealtimeBattleBeforeTheNextPlay()
     {
         int strike = (UnitDefinitionBuilder.DefaultMaxHp / 2) + 1;
-        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking("PulseStarted", strike)).WithCards(FreeOrder()).Build();
-        battle.EnterRealtimeMode();
+        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<PulseStartedEvent>(), strike)).WithCards(FreeOrder()).Build();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
         Assert.Equal(BattleOutcome.InProgress, battle.Outcome);
 
         battle.AdvanceRealtimeWavePulse();
@@ -110,7 +111,7 @@ public sealed class BattleDecisionTests
     [Fact]
     public void ACommanderFelledAsTheBattleOpensLosesTheTacticalBattleBeforeACommandPhaseBegins()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking("UnitDeployed", Lethal)).Build();
+        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<UnitDeployedEvent>(), Lethal)).Build();
         var mode = new TacticalPulseModeController(
             new CardPlayService(new EffectExecutor()),
             new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), new EffectExecutor()),
@@ -124,9 +125,9 @@ public sealed class BattleDecisionTests
     [Fact]
     public void ACommanderFelledAsTheBattleOpensLosesTheRealtimeBattleBeforeItsFirstPlay()
     {
-        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking("UnitDeployed", Lethal)).WithCards(FreeOrder()).Build();
+        BattleAggregate battle = new BattleBuilder().WithUnit(EnemyStriking(DomainEventKinds.For<UnitDeployedEvent>(), Lethal)).WithCards(FreeOrder()).Build();
 
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         AssertLost(battle);
         Assert.Equal(BattleCommandError.BattleEnded, Play(battle, targetHex: null).Error);
@@ -138,7 +139,7 @@ public sealed class BattleDecisionTests
     {
         BattleAggregate battle = new BattleBuilder()
             .WithStatusHandlers([new RiftBleedHandler()])
-            .WithCommanderHp(RiftBleedHandler.DamagePerStack, maxHpOverride: null)
+            .WithCommanderHp(RiftBleedHandler.DamagePerStack, runMaxHp: null)
             .WithCards(FreeOrder())
             .Build();
         battle.BeginCommandPhase();
@@ -154,11 +155,11 @@ public sealed class BattleDecisionTests
     public void ACommanderFelledByARepositioningLosesTheBattleThen()
     {
         BattleAggregate battle = new BattleBuilder()
-            .WithUnit(EnemyStriking("UnitMoved", Lethal))
+            .WithUnit(EnemyStriking(DomainEventKinds.For<UnitMovedEvent>(), Lethal))
             .WithUnit(new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build())
             .Build();
         battle.BeginCommandPhase();
-        Unit? ally = battle.DeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9));
+        Unit? ally = battle.TryDeployUnitFromCard(AllyId, Faction.Player, HexCoord.FromOffset(1, 0), new CardInstanceId(9), 0, null, []);
         Assert.NotNull(ally);
 
         Assert.True(battle.TryRepositionUnit(ally.Id, PlayerZoneHex));
@@ -169,15 +170,19 @@ public sealed class BattleDecisionTests
     [Fact]
     public void TheLastEnemyFelledByTheArrivalACardDeploysWinsTheBattleThen()
     {
-        UnitDefinition ally = new UnitDefinitionBuilder().Named(AllyId, "Net Ally").Build() with
-        {
-            InnateTriggers = [Strike("UnitDeployed", Lethal, ownerOnly: true)],
-        };
+        UnitDefinition ally = new UnitDefinitionBuilder()
+            .Named(AllyId, "Net Ally")
+            .WithInnateTriggers(Strike(DomainEventKinds.For<UnitDeployedEvent>(), Lethal, TriggerScope.Owner))
+            .Build();
         var card = new CardDefinition(
-            new CardDefId("card_test_deploy"), "Test Deploy", string.Empty, CardType.Unit, EnergyCost: 1, CardTargetRule.DeployOrPromoteHex,
-            FactionTags.Neutral, DeployUnitDefId: AllyId);
+            new CardDefId("card_test_deploy"),
+            "Test Deploy",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: 1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AllyId));
         BattleAggregate battle = new BattleBuilder().WithUnit(ally).WithCards(new CardInstance(CardId, card)).Build();
-        battle.EnterRealtimeMode();
+        battle.EnterRealtimeMode(BattleAggregate.OpeningCommandEnergy);
 
         Assert.True(Play(battle, PlayerZoneHex).Succeeded);
 
@@ -188,26 +193,38 @@ public sealed class BattleDecisionTests
         Assert.Equal((BattleOutcome.Defeat, BattlePhase.Ended), (battle.Outcome, battle.Phase));
 
     /// <summary>The encounter's enemy, which strikes every unit on the player's side for <paramref name="damage"/> whenever <paramref name="eventKind"/> is reported.</summary>
-    private static UnitDefinition EnemyStriking(string eventKind, int damage) =>
-        new UnitDefinitionBuilder().Named(BattleBuilder.EnemyId, "Net Enemy").Build() with
-        {
-            InnateTriggers = [Strike(eventKind, damage, ownerOnly: false)],
-        };
+    private static UnitDefinition EnemyStriking(DomainEventKind eventKind, int damage) =>
+        new UnitDefinitionBuilder()
+            .Named(BattleBuilder.EnemyId, "Net Enemy")
+            .WithInnateTriggers(Strike(eventKind, damage, TriggerScope.Any))
+            .Build();
 
     /// <summary>A relic that fells every enemy whenever <paramref name="eventKind"/> is reported.</summary>
-    private static RelicDefinition RelicStriking(string eventKind) =>
-        new(new RelicDefId("relic_net_strike"), "Net Strike", string.Empty, FactionTags.Neutral, Trigger: Strike(eventKind, Lethal, ownerOnly: false));
+    private static RelicDefinition RelicStriking(DomainEventKind eventKind) =>
+        new(new RelicDefId("relic_net_strike"), "Net Strike", string.Empty, FactionTags.Neutral, Trigger: Strike(eventKind, Lethal, TriggerScope.Any));
 
     /// <summary>A trigger dealing <paramref name="damage"/> True damage to every unit on the other side.</summary>
-    private static TriggerDefinition Strike(string eventKind, int damage, bool ownerOnly) =>
+    private static TriggerDefinition Strike(DomainEventKind eventKind, int damage, TriggerScope scope) =>
         new(
-            new AugmentDefId($"trigger_net_strike_{eventKind}"), "Net Strike", string.Empty, eventKind, TriggerPriority.Innate, ownerOnly, AlliedOnly: false,
-            [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])]);
+            new AugmentDefId($"trigger_net_strike_{eventKind.Name}"),
+            "Net Strike",
+            string.Empty,
+            new TriggerReaction(
+                eventKind,
+                TriggerPriority.Innate,
+                scope,
+                [new TargetedStep(new AllSelector(TargetSide.Enemies), [new DamageAction(DamageType.True, new FlatAmount(damage))], [])]),
+            new TriggerAttachment());
 
     /// <summary>An order that costs nothing, needs no target and does nothing, so only the battle's end refuses it.</summary>
     private static CardInstance FreeOrder() =>
         new(CardId, new CardDefinition(
-            new CardDefId("card_test_order"), "Test Order", string.Empty, CardType.Order, EnergyCost: 0, CardTargetRule.None, FactionTags.Neutral));
+            new CardDefId("card_test_order"),
+            "Test Order",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: 0),
+            new CardPlay(CardType.Order, CardTargetRule.None)));
 
     private static CardPlayOutcome Play(BattleAggregate battle, HexCoord? targetHex) =>
         new CardPlayService(new EffectExecutor()).PlayCard(battle, CardId, targetHex);

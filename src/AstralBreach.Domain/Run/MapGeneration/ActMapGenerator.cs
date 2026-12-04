@@ -4,9 +4,9 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Run.MapGeneration;
 
 /// <summary>
-/// Deterministic Slay-the-Spire-inspired 6-path random-walk Act Star-Chart generator producing a
-/// rule-validated, crossing-free 12-floor x 6-lane DAG with organic jitter, mid-Act Reliquary Vaults,
-/// Armory Relays, Overclocked Apex Elites, and FTL-style Sector Modifiers.
+/// Deterministic random-walk generator of an act's star-chart: a rule-validated, crossing-free map on the
+/// <see cref="ActMapLayout"/> grid with organic jitter, mid-act Reliquary Vaults, Armory Relays, apex Elites and sector
+/// modifiers.
 /// </summary>
 /// <remarks>
 /// Each attempt carves the walks, places the nodes, types them, marks their sector modifiers, fills their content and
@@ -15,19 +15,12 @@ namespace AstralBreach.Domain.Run.MapGeneration;
 /// </remarks>
 public sealed class ActMapGenerator : IActMapGenerator
 {
-    public const int DefaultTotalFloors = ActMapLayout.TotalFloors;
-    public const int DefaultLanesPerFloor = ActMapLayout.LanesPerFloor;
-    public const int MidActVaultFloor = ActMapLayout.MidActVaultFloor;
-    public const int PreBossForgeFloor = ActMapLayout.PreBossForgeFloor;
-    public const int BossFloor = ActMapLayout.BossFloor;
     public const int MaxGenerationAttempts = 96;
 
     /// <summary>
-    /// Odd 64-bit constants (the golden ratio's and SplitMix64's) that spread the act and the attempt across the seed's
-    /// bits, so neighbouring acts and attempts draw unrelated maps.
+    /// Odd 64-bit constant (SplitMix64's) that spreads the attempt across the seed's bits, so neighbouring attempts draw
+    /// unrelated maps; <see cref="RunSeeds.ActSpread"/> does the same for acts.
     /// </summary>
-    private const ulong ActSeedSpread = 0x9E3779B97F4A7C15UL;
-
     private const ulong AttemptSeedSpread = 0xBF58476D1CE4E5B9UL;
 
     private readonly ActMapRuleValidator _validator;
@@ -57,7 +50,7 @@ public sealed class ActMapGenerator : IActMapGenerator
         IReadOnlyList<ActMapRuleViolation> lastViolations = [];
         for (int attempt = 0; attempt < MaxGenerationAttempts; attempt++)
         {
-            var rng = new DeterministicRng(seed ^ ((ulong)actNumber * ActSeedSpread) ^ ((ulong)attempt * AttemptSeedSpread));
+            var rng = new DeterministicRng(seed ^ ((ulong)actNumber * RunSeeds.ActSpread) ^ ((ulong)attempt * AttemptSeedSpread));
             ActMap candidate = GenerateCandidate(actNumber, pools, events, rng);
             ActMapValidationResult result = _validator.Validate(candidate);
             if (result.IsValid)

@@ -12,13 +12,13 @@ public sealed record MajorSpoils(RelicDefId? Relic, bool RelicClaimed, ItemDefId
     internal bool ClaimsKeepRelicOrItem => AllowsClaims(RelicClaimed, ItemClaimed);
 
     /// <summary>Why the relic can't be claimed now, or <see cref="RunOperationError.None"/> when it can.</summary>
-    internal RunOperationError RelicRefusal => Relic is null ? RunOperationError.RelicRewardUnavailable
+    public RunOperationError RelicRefusal => Relic is null ? RunOperationError.RelicRewardUnavailable
         : RelicClaimed ? RunOperationError.RelicAlreadyClaimed
         : !AllowsClaims(relicClaimed: true, ItemClaimed) ? RunOperationError.MajorSpoilAlreadyChosen
         : RunOperationError.None;
 
     /// <summary>Why the item can't be claimed now, or <see cref="RunOperationError.None"/> when it can.</summary>
-    internal RunOperationError ItemRefusal => Item is null ? RunOperationError.ItemRewardUnavailable
+    public RunOperationError ItemRefusal => Item is null ? RunOperationError.ItemRewardUnavailable
         : ItemClaimed ? RunOperationError.ItemAlreadyClaimed
         : !AllowsClaims(RelicClaimed, itemClaimed: true) ? RunOperationError.MajorSpoilAlreadyChosen
         : RunOperationError.None;

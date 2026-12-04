@@ -31,14 +31,14 @@ internal sealed record RunState(
     public RunState In(RunRoom room) => this with { Position = Position.In(room) };
 
     /// <summary>The run goes back to the map, telling what the room it left did.</summary>
-    public RunState BackOnMap(string summary) => In(new MapRoom(summary));
+    public RunState BackOnMap(RoomOutcome outcome) => In(new MapRoom(outcome));
 
     /// <summary>The run goes back to the map from a room that says nothing on leaving.</summary>
     public RunState BackOnMap() => In(MapRoom.Quiet);
 
     /// <summary>The commander's hull is gone, so the run is lost, telling what the shrine choice that lost it did, if one did.</summary>
-    public RunState Lost(string? lastEventSummary) =>
-        (this with { Resources = Resources with { CurrentHp = 0 } }).In(new DefeatRoom(lastEventSummary));
+    public RunState Lost(RoomOutcome? outcome) =>
+        (this with { Resources = Resources with { CurrentHp = 0 } }).In(new DefeatRoom(outcome));
 
     public RunState Paying(int price) => this with { Resources = Resources.Paying(price) };
 

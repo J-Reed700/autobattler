@@ -38,22 +38,25 @@ public sealed class RunRoomRulesTests
                     CompletedActNumber = RunActs.Total,
                     NextActNumber = RunActs.Total + 1
                 };
-                return (onTheLastBoss with { Phase = RunPhase.ActTransition, PendingActTransition = transition }, map);
+                RunMemento atTransition = onTheLastBoss
+                    .WithPosition(static position => position with { Phase = RunPhase.ActTransition })
+                    .WithRoom(room => room with { PendingActTransition = transition });
+                return (atTransition, map);
             }),
         RestoreCase.OnMap("transition out of another act", "Saved transition completes Act 2 in Act 1; it completes the act the run is in.",
             static () => RestoreFixture.AtTransition(static transition => transition with { CompletedActNumber = 2 })),
         RestoreCase.OnMap("transition skipping an act", "Saved transition leads to Act 3 from Act 1; it leads to the next act.",
             static () => RestoreFixture.AtTransition(static transition => transition with { NextActNumber = 3 })),
         RestoreCase.OnMap("transition taking Salvage away", "Saved transition awards -1 Salvage; a transition never takes Salvage away.",
-            static () => RestoreFixture.AtTransition(static transition => transition with { SalvageAwarded = -1 })),
+            static () => RestoreFixture.AtTransition(static transition => transition with { Awards = transition.Awards with { SalvageAwarded = -1 } })),
         RestoreCase.OnMap("transition taking HP away", "Saved transition awards -1 HP; a transition never takes HP away.",
-            static () => RestoreFixture.AtTransition(static transition => transition with { HpRestored = -1 })),
+            static () => RestoreFixture.AtTransition(static transition => transition with { Awards = transition.Awards with { HpRestored = -1 } })),
         RestoreCase.OnMap("transition taking max HP away", "Saved transition awards -1 max HP; a transition never takes max HP away.",
-            static () => RestoreFixture.AtTransition(static transition => transition with { MaxHpBonus = -1 })),
+            static () => RestoreFixture.AtTransition(static transition => transition with { Awards = transition.Awards with { MaxHpBonus = -1 } })),
         RestoreCase.OnMap("transition relic claimed but not offered", $"Saved transition has relic {RestoreContent.StartingRelic} claimed, which it didn't offer.",
             static () => RestoreFixture.AtTransition(static transition => transition with { ClaimedRelicId = RestoreContent.StartingRelic })),
         RestoreCase.OnMap("vault taking Salvage away", "Saved vault offers -1 Salvage; a cache never takes Salvage away.",
-            static () => RestoreFixture.AtVault() with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = -1 } })
+            static () => RestoreFixture.AtVault().WithRoom(static room => room with { ActiveVault = RestoreFixture.Vault with { SalvageOffer = -1 } }))
     ];
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));

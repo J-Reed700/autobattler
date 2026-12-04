@@ -2,7 +2,6 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Progression;
@@ -54,7 +53,7 @@ internal sealed class ProgressionProfileBuilder(IContentCatalog catalog, Progres
         List<BattleDeckCard> deck = new(cardIds.Count);
         for (int i = 0; i < cardIds.Count; i++)
         {
-            int upgradeLevel = i < upgradeCount ? CardInstance.UpgradedLevel : 0;
+            int upgradeLevel = i < upgradeCount ? CardUpgradeLevel.Upgraded : 0;
             deck.Add(new BattleDeckCard(cardIds[i], upgradeLevel, EnchantmentId: null, EquippedItemIds: []));
         }
 

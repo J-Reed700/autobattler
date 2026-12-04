@@ -1,7 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -11,14 +11,14 @@ public sealed class SelfDamagePolicyTests
     private const string DarkPact = "card_dark_pact";
     private const string BoneDrone = "card_bone_drone";
 
-    private static readonly CardDefinition Pact = ShippedCatalog.Instance.GetCard(new(DarkPact));
+    private static readonly CardDefinition Pact = ShippedContent.Catalog.GetCard(new(DarkPact));
 
     [Fact]
     public void AHealthyCommanderPaysForACardToPlayAfter()
     {
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot()));
+        Assert.True(Allows(battle, battle.Session.GetSnapshot()));
     }
 
     [Theory]
@@ -29,18 +29,18 @@ public sealed class SelfDamagePolicyTests
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
         UnitSnapshot commander = battle.View().Commander;
 
-        Assert.Equal(expected, Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithHealth(commander, commanderHp)));
+        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithHealth(commander, commanderHp)));
     }
 
     [Theory]
-    [InlineData(40, false)]
-    [InlineData(39, true)]
-    public void ACommanderNeverPaysAllItsHealth(int selfDamage, bool expected)
+    [InlineData(false, false)]
+    [InlineData(true, true)]
+    public void ACommanderTheGameWouldNotLetPayNeverPays(bool canPayHealthCost, bool expected)
     {
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
-        UnitSnapshot commander = battle.View().Commander;
+        CardSnapshot card = battle.InHand(DarkPact);
 
-        Assert.Equal(expected, Allows(battle, selfDamage, battle.Session.GetSnapshot().WithHealth(commander, 40)));
+        Assert.Equal(expected, SelfDamagePolicy.Allows(card with { Cost = card.Cost with { CanPayHealthCost = canPayHealthCost } }, Pact, battle.Session.GetSnapshot()));
     }
 
     [Fact]
@@ -48,7 +48,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact);
 
-        Assert.False(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot()));
+        Assert.False(Allows(battle, battle.Session.GetSnapshot()));
     }
 
     // Hammer of Dawn costs one energy and one star.
@@ -59,7 +59,7 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact, "card_hammer_of_dawn");
 
-        Assert.Equal(expected, Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithStars(stars)));
+        Assert.Equal(expected, Allows(battle, battle.Session.GetSnapshot().WithStars(stars)));
     }
 
     [Fact]
@@ -68,7 +68,7 @@ public sealed class SelfDamagePolicyTests
         // Starfall Barrage costs two energy and two stars.
         StagedBattle battle = StagedBattle.With(DarkPact, "card_starfall_barrage");
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0).WithStars(0)));
+        Assert.True(Allows(battle, battle.Session.GetSnapshot().WithEnergy(0).WithStars(0)));
     }
 
     [Fact]
@@ -76,9 +76,9 @@ public sealed class SelfDamagePolicyTests
     {
         StagedBattle battle = StagedBattle.With(DarkPact, BoneDrone);
 
-        Assert.True(Allows(battle, Pact.CommanderHealthCost(), battle.Session.GetSnapshot().WithEnergy(0)));
+        Assert.True(Allows(battle, battle.Session.GetSnapshot().WithEnergy(0)));
     }
 
-    private static bool Allows(StagedBattle battle, int selfDamage, BattleSnapshot snapshot) =>
-        SelfDamagePolicy.Allows(battle.InHand(DarkPact), Pact, selfDamage, snapshot);
+    private static bool Allows(StagedBattle battle, BattleSnapshot snapshot) =>
+        SelfDamagePolicy.Allows(battle.InHand(DarkPact), Pact, snapshot);
 }

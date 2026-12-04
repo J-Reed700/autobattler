@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 
@@ -9,7 +10,7 @@ namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 /// </summary>
 internal sealed class RunDto
 {
-    public required string RunId { get; init; }
+    public required RunId RunId { get; init; }
     public required ulong Seed { get; init; }
     public required CommanderDefId CommanderId { get; init; }
     public required BattleModeKind Mode { get; init; }
@@ -17,7 +18,7 @@ internal sealed class RunDto
     public required int CurrentHp { get; init; }
     public required int MaxHp { get; init; }
     public required int Salvage { get; init; }
-    public required int NextRunCardId { get; init; }
+    public required RunCardId NextRunCardId { get; init; }
     public required int StepCounter { get; init; }
     public required int BattlesWon { get; init; }
     public required int ElitesDefeated { get; init; }
@@ -29,7 +30,7 @@ internal sealed class RunDto
     public required BattleRewardDto? PendingReward { get; init; }
     public required ShopDto? ActiveShop { get; init; }
     public required AnomalyEventDefId? ActiveEventId { get; init; }
-    public required string? LastEventSummary { get; init; }
+    public required RoomOutcomeDto? LastOutcome { get; init; }
     public required IReadOnlyList<ItemDefId> ItemStash { get; init; }
     public required IReadOnlyList<ItemDefId> CommanderEquippedItemIds { get; init; }
     public required ActTransitionDto? PendingActTransition { get; init; }
@@ -44,67 +45,57 @@ internal sealed class RunDto
         ArgumentNullException.ThrowIfNull(memento);
         return new RunDto
         {
-            RunId = memento.RunId,
-            Seed = memento.Seed,
-            CommanderId = memento.CommanderId,
-            Mode = memento.Mode,
-            ActNumber = memento.ActNumber,
-            CurrentHp = memento.CurrentHp,
-            MaxHp = memento.MaxHp,
-            Salvage = memento.Salvage,
-            NextRunCardId = memento.NextRunCardId,
-            StepCounter = memento.StepCounter,
-            BattlesWon = memento.BattlesWon,
-            ElitesDefeated = memento.ElitesDefeated,
-            CurrentNodeId = memento.CurrentNodeId,
-            VisitedNodeIds = memento.VisitedNodeIds,
-            Phase = memento.Phase,
-            Deck = [.. memento.Deck.Select(RunCardDto.FromDomain)],
-            Relics = memento.Relics,
-            PendingReward = memento.PendingReward is null ? null : BattleRewardDto.FromDomain(memento.PendingReward),
-            ActiveShop = memento.ActiveShop is null ? null : ShopDto.FromDomain(memento.ActiveShop),
-            ActiveEventId = memento.ActiveEventId,
-            LastEventSummary = memento.LastEventSummary,
-            ItemStash = memento.ItemStash,
-            CommanderEquippedItemIds = memento.CommanderEquippedItemIds,
-            PendingActTransition = memento.PendingActTransition is null ? null : ActTransitionDto.FromDomain(memento.PendingActTransition),
-            BreachDepth = memento.BreachDepth,
-            RarePityOffset = memento.RarePityOffset,
-            ActiveVault = memento.ActiveVault is null ? null : VaultCacheDto.FromDomain(memento.ActiveVault),
-            ActiveArmory = memento.ActiveArmory is null ? null : ArmoryRelayDto.FromDomain(memento.ActiveArmory),
-            RecentlyOfferedCardIds = memento.RecentlyOfferedCardIds
+            RunId = memento.Identity.RunId,
+            Seed = memento.Identity.Seed,
+            CommanderId = memento.Identity.CommanderId,
+            Mode = memento.Identity.Mode,
+            ActNumber = memento.Position.ActNumber,
+            CurrentHp = memento.Resources.CurrentHp,
+            MaxHp = memento.Resources.MaxHp,
+            Salvage = memento.Resources.Salvage,
+            NextRunCardId = memento.Deck.NextRunCardId,
+            StepCounter = memento.Progress.StepCounter,
+            BattlesWon = memento.Progress.BattlesWon,
+            ElitesDefeated = memento.Progress.ElitesDefeated,
+            CurrentNodeId = memento.Position.CurrentNodeId,
+            VisitedNodeIds = memento.Position.VisitedNodeIds,
+            Phase = memento.Position.Phase,
+            Deck = [.. memento.Deck.Cards.Select(RunCardDto.FromDomain)],
+            Relics = memento.Loadout.Relics,
+            PendingReward = memento.Position.Room.PendingReward is null ? null : BattleRewardDto.FromDomain(memento.Position.Room.PendingReward),
+            ActiveShop = memento.Position.Room.ActiveShop is null ? null : ShopDto.FromDomain(memento.Position.Room.ActiveShop),
+            ActiveEventId = memento.Position.Room.ActiveEventId,
+            LastOutcome = memento.Position.Room.LastOutcome is null ? null : RoomOutcomeDto.FromDomain(memento.Position.Room.LastOutcome),
+            ItemStash = memento.Loadout.ItemStash,
+            CommanderEquippedItemIds = memento.Loadout.CommanderItems,
+            PendingActTransition = memento.Position.Room.PendingActTransition is null ? null : ActTransitionDto.FromDomain(memento.Position.Room.PendingActTransition),
+            BreachDepth = memento.Identity.BreachDepth,
+            RarePityOffset = memento.Offers.RarePityOffset,
+            ActiveVault = memento.Position.Room.ActiveVault is null ? null : VaultCacheDto.FromDomain(memento.Position.Room.ActiveVault),
+            ActiveArmory = memento.Position.Room.ActiveArmory is null ? null : ArmoryRelayDto.FromDomain(memento.Position.Room.ActiveArmory),
+            RecentlyOfferedCardIds = memento.Offers.RecentlyOffered
         };
     }
 
     /// <exception cref="InvalidDataException">The deck or a shop offer list contains a null entry.</exception>
     public RunMemento ToDomain() => new(
-        RunId,
-        Seed,
-        CommanderId,
-        Mode,
-        ActNumber,
-        CurrentHp,
-        MaxHp,
-        Salvage,
-        NextRunCardId,
-        StepCounter,
-        BattlesWon,
-        ElitesDefeated,
-        CurrentNodeId,
-        VisitedNodeIds,
-        Phase,
-        SaveDtoLists.ToDomain(Deck, static card => card.ToDomain(), "deck"),
-        Relics,
-        PendingReward?.ToDomain(),
-        ActiveShop?.ToDomain(),
-        ActiveEventId,
-        LastEventSummary,
-        ItemStash,
-        CommanderEquippedItemIds,
-        PendingActTransition?.ToDomain(),
-        BreachDepth,
-        RarePityOffset,
-        ActiveVault?.ToDomain(),
-        ActiveArmory?.ToDomain(),
-        RecentlyOfferedCardIds);
+        new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
+        new RunResources(CurrentHp, MaxHp, Salvage),
+        new RunProgress(BattlesWon, ElitesDefeated, StepCounter),
+        new RunDeck([.. SaveDtoLists.ToDomain(Deck, static card => card.ToDomain(), "deck")], NextRunCardId),
+        new RunLoadout([.. Relics], [.. ItemStash], [.. CommanderEquippedItemIds]),
+        new CardOfferHistory(RarePityOffset, [.. RecentlyOfferedCardIds]),
+        new RunPositionMemento(
+            ActNumber,
+            CurrentNodeId,
+            VisitedNodeIds,
+            Phase,
+            new RunRoomMemento(
+                PendingReward?.ToDomain(),
+                ActiveShop?.ToDomain(),
+                ActiveEventId,
+                LastOutcome?.ToDomain(),
+                PendingActTransition?.ToDomain(),
+                ActiveVault?.ToDomain(),
+                ActiveArmory?.ToDomain())));
 }

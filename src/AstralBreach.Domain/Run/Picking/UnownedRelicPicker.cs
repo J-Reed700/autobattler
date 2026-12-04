@@ -33,41 +33,20 @@ internal sealed class UnownedRelicPicker(IReadOnlyList<RelicDefinition> pool, IR
             .ToList();
         if (candidates.Count < count)
         {
-            AddMissing(candidates, unavailable, static relic => relic.Rarity != RelicRarity.Starter);
+            CandidateWidening.AddMissing(
+                candidates, pool, relic => !unavailable.Contains(relic.Id) && relic.Rarity != RelicRarity.Starter, static relic => relic.Id);
         }
 
         if (candidates.Count < count)
         {
-            AddMissing(candidates, unavailable, static _ => true);
+            CandidateWidening.AddMissing(candidates, pool, relic => !unavailable.Contains(relic.Id), static relic => relic.Id);
         }
 
         return candidates;
     }
 
-    private void AddMissing(List<RelicDefinition> candidates, HashSet<RelicDefId> unavailable, Func<RelicDefinition, bool> predicate)
-    {
-        foreach (RelicDefinition relic in pool)
-        {
-            if (!unavailable.Contains(relic.Id) && predicate(relic) && !candidates.Exists(candidate => candidate.Id == relic.Id))
-            {
-                candidates.Add(relic);
-            }
-        }
-    }
-
-    private static List<RelicDefinition> PickFavoringRare(List<RelicDefinition> candidates, int count, DeterministicRng rng)
-    {
-        int toPick = Math.Min(count, candidates.Count);
-        var picked = new List<RelicDefinition>(toPick);
-        for (int k = 0; k < toPick && candidates.Count > 0; k++)
-        {
-            int index = WeightedPick.Index(candidates, static relic => relic.Rarity == RelicRarity.Rare ? FavoredRareWeight : OtherWeight, rng);
-            picked.Add(candidates[index]);
-            candidates.RemoveAt(index);
-        }
-
-        return picked;
-    }
+    private static List<RelicDefinition> PickFavoringRare(List<RelicDefinition> candidates, int count, DeterministicRng rng) =>
+        [.. WeightedDraw.PickDistinct(candidates, count, static relic => relic.Rarity == RelicRarity.Rare ? FavoredRareWeight : OtherWeight, rng)];
 
     private static List<RelicDefinition> PickShuffled(List<RelicDefinition> candidates, int count, DeterministicRng rng)
     {

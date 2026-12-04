@@ -14,11 +14,11 @@ internal sealed class BannerPlacement(IPlayerDeployZone zone, DeployHexChoice de
             .GetNeighbors()
             .Where(h => view.Grid.IsInBounds(h) && zone.IsOpen(h))
             .OrderByDescending(h => h.ToOffset().Col)
-            .ThenBy(h => DeployHexChoice.MiddleFirstRows.IndexOf(h.ToOffset().Row))
+            .ThenBy(h => deployHexes.MiddleFirstRows.IndexOf(h.ToOffset().Row))
             .Select(static h => (HexCoord?)h)
             .FirstOrDefault();
 
-        return (besideCommander ?? deployHexes.FirstOpen(DeployHexChoice.BacklineColumns)) is { } hex
+        return (besideCommander ?? deployHexes.FirstOpen(deployHexes.BacklineColumns)) is { } hex
             ? TargetChoice.At(hex)
             : TargetChoice.Skip;
     }

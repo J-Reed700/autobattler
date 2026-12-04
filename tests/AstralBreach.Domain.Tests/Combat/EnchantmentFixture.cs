@@ -23,7 +23,6 @@ internal sealed class EnchantmentFixture
             Encounter = encounter ?? new EncounterDefinition(
             new EncounterDefId("enc_test"),
             "Test Encounter",
-            false,
             [new EnemySpawnSpec(EnemyGruntDefId, 6, 3)]),
             Cards = cards,
             AugmentCatalog = CreateAugmentCatalog(),

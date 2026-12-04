@@ -35,7 +35,7 @@ public static partial class Designs
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#5c6678")))
             .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#383e48")))
             .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#2d323d")))
-            .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#d0a048")))
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#d0a048"))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#12151c")))
             .Style(MaterialSlot.Crystal, MutedStyles.Capped("#5eb8ff"))
             .Style(MaterialSlot.Energy, Kit.Ember("#7ac8ff"))

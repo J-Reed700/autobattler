@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.Board.Camera;
+using AstralBreach.Client.Scenes.Board.Lighting;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Scene;
@@ -9,12 +10,13 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// </summary>
 internal static class BoardSceneBuilder
 {
-    public static BoardScene Build(Control board)
+    /// <summary>Builds the scene under <paramref name="board"/>, its lights set as <paramref name="theme"/> says.</summary>
+    public static BoardScene Build(Control board, ActTheme theme)
     {
         SubViewport viewport = AddViewport(board);
         BoardEnvironment.AddTo(viewport);
         BoardCamera camera = BoardCamera.AddTo(viewport);
-        LightingRig lights = LightingRig.AddTo(viewport);
+        LightingRig lights = LightingRig.AddTo(viewport, theme);
         SkyBackdrop sky = SkyBackdrop.AddTo(viewport);
 
         // Floating fractured obsidian monolith pillars around the arena perimeter

@@ -8,7 +8,7 @@ namespace AstralBreach.Infrastructure.Persistence.RunSaves;
 /// </summary>
 internal sealed class RunCardDto
 {
-    public required int RunCardId { get; init; }
+    public required RunCardId RunCardId { get; init; }
     public required CardDefId CardDefId { get; init; }
     public required int UpgradeLevel { get; init; }
     public required EnchantmentDefId? EnchantmentId { get; init; }

@@ -78,8 +78,12 @@ public static partial class Designs
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.55f, -1f, -0.2f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.35f, -0.6f, 0.85f));
         u.With(head, new GaleaHelm { Metal = MaterialSlot.Plate }, PraetorianMask,
-            new TransverseCrest { Reach = champion ? 0.31f : 0.27f, Rise = champion ? 0.27f : 0.19f,
-                Brush = MaterialSlot.Crystal },
+            new TransverseCrest
+            {
+                Reach = champion ? 0.31f : veteran ? 0.295f : 0.27f,
+                Rise = champion ? 0.27f : veteran ? 0.23f : 0.19f,
+                Brush = MaterialSlot.Crystal,
+            },
             new Lorica { Hoops = veteran ? 4 : 3, Waist = veteran ? 0.96f : 1f, Scarf = MaterialSlot.Cloth },
             new SegmentataShoulders { Lames = veteran ? 4 : 3,
                 Trim = veteran ? MaterialSlot.Gold : MaterialSlot.Plate },
@@ -102,7 +106,7 @@ public static partial class Designs
         {
             Tier.Champion => new GildedLongsword { Aim = aim, Facing = facing, Length = 0.8f, Width = 0.046f,
                 Quillons = 0.12f, Blade = MaterialSlot.Bone, Star = MaterialSlot.Lava, Fuller = MaterialSlot.Lava },
-            Tier.Elite => new Gladius { Aim = aim, Facing = facing, Length = 0.78f, Blade = MaterialSlot.Bone,
+            Tier.Elite => new Gladius { Aim = aim, Facing = facing, Length = 0.82f, Blade = MaterialSlot.Bone,
                 Guard = MaterialSlot.Gold },
             _ => new Gladius { Aim = aim, Length = 0.56f, Blade = MaterialSlot.Bone, Facing = facing },
         };
@@ -118,8 +122,8 @@ public static partial class Designs
         return new Scutum
         {
             Facing = new(-0.2f, 0, 1f),
-            Height = veteran ? 1.28f : 1.2f,
-            Width = veteran ? 0.76f : 0.7f,
+            Height = veteran ? 1.32f : 1.2f,
+            Width = veteran ? 0.80f : 0.7f,
             Thickness = veteran ? 0.045f : 0.03f,
             Rim = veteran ? MaterialSlot.Gold : MaterialSlot.Trim,
             Boss = veteran ? MaterialSlot.Lava : null,

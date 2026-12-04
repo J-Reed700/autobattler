@@ -66,6 +66,30 @@ public sealed class RuleTests
     }
 
     [Fact]
+    public void InfrastructureMayReferenceOnlyDomainAndApplication()
+    {
+        var tree = SourceTree.FromSources(
+        [
+            ("src/AstralBreach.Domain/Run/RunAggregate.cs", RunAggregate),
+            ("src/AstralBreach.Application/Ports/IStore.cs", "namespace AstralBreach.Application.Ports;\npublic interface IStore { }"),
+            ("src/AstralBreach.Art/Palette.cs", "namespace AstralBreach.Art;\npublic class Palette { }"),
+            ("src/AstralBreach.Infrastructure/Good.cs", "using AstralBreach.Domain.Run;\nusing AstralBreach.Application.Ports;\nnamespace AstralBreach.Infrastructure;\npublic class Good { }"),
+            ("src/AstralBreach.Infrastructure/BadClient.cs", "using AstralBreach.Client.Startup;\nnamespace AstralBreach.Infrastructure;\npublic class BadClient { }"),
+            ("src/AstralBreach.Infrastructure/BadGodot.cs", "using Godot;\nnamespace AstralBreach.Infrastructure;\npublic class BadGodot { }"),
+            ("src/AstralBreach.Infrastructure/BadPixel.cs", "namespace AstralBreach.Infrastructure;\npublic class BadPixel { PixelForge.Canvas? _c; }"),
+            ("src/AstralBreach.Infrastructure/BadArt.cs", "namespace AstralBreach.Infrastructure;\npublic class BadArt { AstralBreach.Art.Palette? _p; }"),
+        ], RuleTestProjects.All);
+        Assert.Equal(
+            [
+                "InfrastructureDependency | src/AstralBreach.Infrastructure/BadArt.cs | AstralBreach.Art",
+                "InfrastructureDependency | src/AstralBreach.Infrastructure/BadClient.cs | AstralBreach.Client.Startup",
+                "InfrastructureDependency | src/AstralBreach.Infrastructure/BadGodot.cs | Godot",
+                "InfrastructureDependency | src/AstralBreach.Infrastructure/BadPixel.cs | PixelForge",
+            ],
+            ViolationKeys.Of(LayerRules.InfrastructureDependency(tree)));
+    }
+
+    [Fact]
     public void DomainCyclesIncludeImplicitEnclosingNamespaceUsage()
     {
         var tree = SourceTree.FromSources(

@@ -7,13 +7,10 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
 /// The illustrated card standing on a standee's pedestal, pitched back toward the camera, which flashes when its unit
-/// is hit. It is drawn with the standee shader; a shader that fails to load stays missing, since
-/// <see cref="ArtRegistry"/> remembers the failure, and the card falls back to a <see cref="PlainCardSurface"/>.
+/// is hit. It is drawn with the standee shader.
 /// </summary>
 internal sealed class StandeeCard
 {
-    private const string ShaderPath = "res://Shaders/token_standee.gdshader";
-
     // The card's width and height as built, at the plain size.
     private const float BuiltSize = 1.28f;
 
@@ -22,13 +19,12 @@ internal sealed class StandeeCard
 
     private readonly MeshInstance3D _card;
     private readonly QuadMesh _quad = new() { Size = new Vector2(BuiltSize, BuiltSize) };
-    private readonly ICardSurface _surface;
+    private readonly ShadedCardSurface _surface;
     private readonly HitFlash _flash = new();
 
     public StandeeCard(Node3D standee)
     {
-        Shader? shader = ArtRegistry.LoadShaderSafe(ShaderPath);
-        _surface = shader is not null ? new ShadedCardSurface(shader) : new PlainCardSurface();
+        _surface = new ShadedCardSurface(ClientShaders.TokenStandee);
         _card = new MeshInstance3D
         {
             Name = "StandeeCard",
@@ -50,8 +46,8 @@ internal sealed class StandeeCard
         _card.Scale = pose.CardScale;
     }
 
-    /// <summary>Paints the card with <paramref name="paint"/> and <paramref name="portrait"/>, null when the unit's art is missing.</summary>
-    public void Paint(CardPaint paint, Texture2D? portrait)
+    /// <summary>Paints the card with <paramref name="paint"/> and <paramref name="portrait"/>.</summary>
+    public void Paint(CardPaint paint, Texture2D portrait)
     {
         _surface.Paint(paint, portrait);
         ShowHitFlash();

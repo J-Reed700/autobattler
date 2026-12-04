@@ -2,6 +2,7 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -24,7 +25,7 @@ public sealed class CommandPhaseRepositioningTests
             new("card_hardlight_pylon")
         };
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 101UL }));
 
         Assert.False(BattleSnapshotLookup.PlayerCommander(battle.Snapshot()).Condition.CanReposition);
@@ -98,7 +99,7 @@ public sealed class CommandPhaseRepositioningTests
     {
         var deck = Enumerable.Repeat(new CardDefId("card_aegis_bulwark"), 8).ToList();
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 303UL }));
 
         CardSnapshot round1Card = battle.Snapshot().Deck.Hand[0];

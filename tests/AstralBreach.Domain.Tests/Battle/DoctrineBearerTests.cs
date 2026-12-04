@@ -2,6 +2,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Amounts;
@@ -31,11 +32,12 @@ public sealed class DoctrineBearerTests
                 new AugmentDefId("doctrine_net_shield_wall_pulse"),
                 "Net Shield Wall",
                 string.Empty,
-                "PulseStarted",
-                TriggerPriority.Doctrine,
-                OwnerOnly: false,
-                AlliedOnly: false,
-                [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])])
+                new TriggerReaction(
+                    DomainEventKinds.For<PulseStartedEvent>(),
+                    TriggerPriority.Doctrine,
+                    TriggerScope.Any,
+                    [new TargetedStep(new AllSelector(TargetSide.Allies), [new GrantShieldAction(new FluxScaledAmount(0, 1.0))], [])]),
+                new TriggerAttachment())
         ]);
 
     [Fact]
@@ -61,7 +63,7 @@ public sealed class DoctrineBearerTests
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
         int shielded = guard.Shield;
 
-        battle.DealDamage(null, bearer.Id, 10_000, DamageType.True);
+        battle.DealDamage(null, bearer.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
 
         Assert.Equal(shielded, guard.Shield);
@@ -114,7 +116,7 @@ public sealed class DoctrineBearerTests
     public void ASetupRefusesADoctrineItsEncounterDoesNotName()
     {
         EncounterDefinition encounter = new(
-            new EncounterDefId("enc_net"), "Net Encounter", false, [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
+            new EncounterDefId("enc_net"), "Net Encounter", [new EnemySpawnSpec(GuardId, 6, 0, IsDoctrineBearer: true)],
             DoctrineId: new DoctrineDefId("doctrine_net_other"));
         UnitDefinition commander = new UnitDefinitionBuilder().Named(BattleBuilder.CommanderId, "Net Commander").OfClass(UnitClass.Commander).Build();
 

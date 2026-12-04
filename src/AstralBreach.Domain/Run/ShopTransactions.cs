@@ -69,7 +69,7 @@ internal static class ShopTransactions
     });
 
     /// <summary>The removed card's items go back to the stash.</summary>
-    public static RunChange RemoveCard(RunState state, int runCardId) => InShop(state, shop =>
+    public static RunChange RemoveCard(RunState state, RunCardId runCardId) => InShop(state, shop =>
     {
         RunOperationError refusal = shop.CardRemovalUsed ? RunOperationError.CardRemovalAlreadyUsed
             : !state.Deck.CanLoseCard ? RunOperationError.DeckAtMinimumSize

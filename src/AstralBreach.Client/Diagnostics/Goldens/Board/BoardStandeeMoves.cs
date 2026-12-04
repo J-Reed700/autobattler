@@ -76,7 +76,7 @@ internal sealed class BoardStandeeMoves
     // the board's first open hex in the same beat.
     private static List<IDomainEvent> KnockedThenBlinked(BattleSnapshot battle)
     {
-        UnitSnapshot unit = BoardHexes.Unit(battle, "player unit to knock back", u => u.Faction == Faction.Player && u.Profile.UnitClass != UnitClass.Commander);
+        UnitSnapshot unit = BoardHexes.Ally(battle, "player unit to knock back");
         HexCoord landing = BoardHexes.First("open hex to blink to", hex => BoardHexes.IsEmpty(battle, hex));
         return [SelfHit(unit), new UnitBlinkedEvent(Tick, unit.Id, unit.Position, landing)];
     }
@@ -84,7 +84,7 @@ internal sealed class BoardStandeeMoves
     // The battle with its first player unit other than the commander moved to the board's first open hex.
     private static BattleSnapshot WithAUnitMoved(BattleSnapshot battle)
     {
-        UnitSnapshot mover = BoardHexes.Unit(battle, "player unit to move", u => u.Faction == Faction.Player && u.Profile.UnitClass != UnitClass.Commander);
+        UnitSnapshot mover = BoardHexes.Ally(battle, "player unit to move");
         HexCoord open = BoardHexes.First("open hex to move to", hex => BoardHexes.IsEmpty(battle, hex));
         return battle with
         {
@@ -96,5 +96,5 @@ internal sealed class BoardStandeeMoves
         BoardHexes.Unit(snapshot, $"gallery unit {FirstId + index}", u => u.Id.Value == FirstId + index);
 
     private static DamageDealtEvent SelfHit(UnitSnapshot unit) =>
-        new(Tick, unit.Id, unit.Id, unit.Position, Amount, ShieldAbsorbed: 0, HpDamage: Amount, DamageType.Kinetic, IsAbilityDamage: false);
+        new(Tick, unit.Id, unit.Id, unit.Position, new LandedDamage(Amount, ShieldAbsorbed: 0, HpDamage: Amount, DamageType.Kinetic, DamageOrigin.Attack, IsCritical: false, BrokeShield: false));
 }
