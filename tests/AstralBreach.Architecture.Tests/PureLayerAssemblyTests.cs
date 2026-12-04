@@ -76,6 +76,53 @@ public sealed class PureLayerAssemblyTests
         Assert.Equal([CollectionsMarshal], PureLayerRules.TypesFrom(CompiledAssembly.Of(typeof(UnitDefId).Assembly), InteropServices));
 
     [Fact]
+    public void TheDomainUsesNoNonDeterministicClockOrRandomSource()
+    {
+        string[] found = [.. PureLayerRules.NonDeterministicCalls(CompiledAssembly.Of(typeof(UnitDefId).Assembly))];
+
+        Assert.True(found.Length == 0, $"AstralBreach.Domain uses non-deterministic API(s): {string.Join("; ", found)}");
+    }
+
+    [Theory]
+    [InlineData("System", "Random")]
+    [InlineData("System", "DateTime")]
+    [InlineData("System.Diagnostics", "Stopwatch")]
+    [InlineData("System", "TimeProvider")]
+    public void NonDeterministicTypesShow(string typeNamespace, string name) =>
+        Assert.Single(PureLayerRules.NonDeterministicCalls(AssemblyReferencing(typeNamespace, name)));
+
+    [Theory]
+    [InlineData("System", "Guid", "NewGuid", true)]
+    [InlineData("System", "Guid", "TryParseExact", false)]
+    [InlineData("System", "DateTimeOffset", "get_UtcNow", true)]
+    [InlineData("System", "DateTimeOffset", "get_Now", true)]
+    [InlineData("System", "DateTimeOffset", ".ctor", false)]
+    public void NonDeterministicMembersShowAndPassiveValueMembersPass(
+        string typeNamespace,
+        string name,
+        string member,
+        bool expectedViolation)
+    {
+        var sample = new CompiledAssembly(
+            "Sample",
+            ["System.Runtime"],
+            [new ReferencedType("System.Runtime", typeNamespace, name, [member])],
+            [],
+            [],
+            AllowsUnsafeCode: false);
+
+        IEnumerable<string> found = PureLayerRules.NonDeterministicCalls(sample);
+        if (expectedViolation)
+        {
+            Assert.Single(found);
+        }
+        else
+        {
+            Assert.Empty(found);
+        }
+    }
+
+    [Fact]
     public void AnAssemblyOffTheAllowlistShows() =>
         Assert.Equal(
             ["references System.Console, which is not listed"],

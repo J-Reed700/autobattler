@@ -18,11 +18,18 @@ internal static class CSharpVocabulary
     public static readonly FrozenSet<string> AccessorKeywords =
         new[] { "get", "set", "init", "add", "remove" }.ToFrozenSet(StringComparer.Ordinal);
 
-    /// <summary>Mutable BCL collections; a static readonly field declared as one of these is a static cache.</summary>
+    /// <summary>Mutable BCL collections; a static readonly field or get-only auto-property of one is a static cache.</summary>
     public static readonly FrozenSet<string> MutableCollectionTypes = new[]
     {
         "List", "Dictionary", "HashSet", "Queue", "Stack", "SortedDictionary", "SortedList", "SortedSet",
         "LinkedList", "ConcurrentDictionary", "ConcurrentBag", "ConcurrentQueue", "ConcurrentStack",
-        "Collection", "ObservableCollection", "PriorityQueue", "ArrayList", "Hashtable",
+        "BlockingCollection", "Collection", "ObservableCollection", "PriorityQueue", "OrderedDictionary",
+        "ArrayList", "Hashtable", "BitArray", "IList", "IDictionary", "ISet", "ICollection",
+    }.ToFrozenSet(StringComparer.Ordinal);
+
+    /// <summary>Non-generic mutable BCL collections recognized without type arguments.</summary>
+    public static readonly FrozenSet<string> NonGenericMutableCollectionTypes = new[]
+    {
+        "ArrayList", "Hashtable", "BitArray", "OrderedDictionary", "SortedList", "IList", "IDictionary", "ICollection",
     }.ToFrozenSet(StringComparer.Ordinal);
 }
