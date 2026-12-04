@@ -15037,20 +15037,20 @@ resource StandardMaterial3D#75a38f295c2f7273
   emission_enabled = true
   emission = rgba(0.9208, 0.7549, 0.3458, 1.0000)
   emission_energy_multiplier = 2.6000
-resource Image#4ddeb3b9f3906ec0
-  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #2a88535006d92520}
+resource Image#32a665721a4ae2d4
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #74fed6f21d5b8b09}
 resource Image#27147e8a47696f9f
   data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #1f322cd0be18aa82}
 resource ImageTexture#480943f0dc7506d4
   image = Image#27147e8a47696f9f
-resource ImageTexture#bb23adf5ea0adcd4
-  image = Image#4ddeb3b9f3906ec0
+resource ImageTexture#5c61fb435627c1fa
+  image = Image#32a665721a4ae2d4
   metadata/pixelforge_strip = ImageTexture#480943f0dc7506d4
-resource ShaderMaterial#4ca9ba08a897e487
+resource ShaderMaterial#0c64d508b27fa40b
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#bb23adf5ea0adcd4
+  shader_parameter/portrait_tex: Object = Object ImageTexture#5c61fb435627c1fa
   shader_parameter/rim_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -15194,20 +15194,20 @@ resource ShaderMaterial#b5ffeb6c9d733cb0
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource Image#6ac1f89441c09f09
-  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": false, "data": bytes[262144] #18f5f2b1cc37e640}
-resource Image#ed328e864d7b2c6d
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #dcda45e017d5817c}
-resource ImageTexture#478037158d16f94c
-  image = Image#ed328e864d7b2c6d
-resource ImageTexture#f597fdda1bd60e98
-  image = Image#6ac1f89441c09f09
-  metadata/pixelforge_strip = ImageTexture#478037158d16f94c
-resource ShaderMaterial#290fa6181b6bf92a
+resource Image#dcae3e6bb5a9ff06
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #5ec474974d23699d}
+resource Image#8916a669ce7b44ad
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #4692547d2636354f}
+resource ImageTexture#fa76a72fb016e48b
+  image = Image#8916a669ce7b44ad
+resource ImageTexture#2ee395e93f0b5e17
+  image = Image#dcae3e6bb5a9ff06
+  metadata/pixelforge_strip = ImageTexture#fa76a72fb016e48b
+resource ShaderMaterial#d019be43611d7d89
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#f597fdda1bd60e98
+  shader_parameter/portrait_tex: Object = Object ImageTexture#2ee395e93f0b5e17
   shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -15414,7 +15414,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[4]HeroAuraLight OmniLight3D visible
@@ -15549,7 +15549,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[4]HeroAuraLight OmniLight3D hidden
@@ -16096,7 +16096,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8040, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -16132,7 +16132,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(0.7473, 0.0000, 0.0000) y:(0.0000, 0.7473, 0.0000) z:(0.0000, 0.0000, 0.7473) o:(1.1438, 1.3641, -3.5389)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0864, 0.0536, -0.0508) y:(-0.0622, 0.6639, -0.6291) z:(0.0000, 0.6878, 0.7259) o:(0.0000, 0.7637, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -16529,20 +16529,20 @@ overlay draw calls of Board: 209
   string fallback-font (696.2340, 173.8898) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((696.2340, 186.8898) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((696.2340, 186.8898) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 159 at frame 436: #453850df546660aa over 229 blocks
--- checkpoint 160 at frame 441: #bfc51a2440d57712 over 229 blocks
--- checkpoint 161 at frame 446: #ebfeb7778bf1bcdd over 229 blocks
--- checkpoint 162 at frame 451: #d69cd3add1203a2d over 220 blocks
--- checkpoint 163 at frame 456: #6b3829c2a05eea38 over 208 blocks
--- checkpoint 164 at frame 461: #cf75bcbd74ea67ae over 200 blocks
--- checkpoint 165 at frame 466: #477019f998693b13 over 198 blocks
--- checkpoint 166 at frame 471: #b28bdbe6094182f0 over 197 blocks
--- checkpoint 167 at frame 476: #ee1d6e569b935590 over 197 blocks
--- checkpoint 168 at frame 481: #aa359f4eff15b5ab over 197 blocks
--- checkpoint 169 at frame 486: #aa3c9d891cbd5357 over 197 blocks
--- checkpoint 170 at frame 491: #0059034074efaf4a over 197 blocks
--- checkpoint 171 at frame 496: #70a8dd557a48a110 over 197 blocks
--- checkpoint 172 at frame 499: #4a1e9f2a5e106150 over 197 blocks
+-- checkpoint 159 at frame 436: #679a0e3ca3c6ce0e over 229 blocks
+-- checkpoint 160 at frame 441: #6bd05258d89fd6e7 over 229 blocks
+-- checkpoint 161 at frame 446: #3b4b4c3fc22ebd52 over 229 blocks
+-- checkpoint 162 at frame 451: #2e5512784b0e25f0 over 220 blocks
+-- checkpoint 163 at frame 456: #cf1134683f499f89 over 208 blocks
+-- checkpoint 164 at frame 461: #dd905e9ac726a1d6 over 200 blocks
+-- checkpoint 165 at frame 466: #094d8e8c894c0bab over 198 blocks
+-- checkpoint 166 at frame 471: #a2c1d2f5a8735e5c over 197 blocks
+-- checkpoint 167 at frame 476: #2478cc117e8b2f6a over 197 blocks
+-- checkpoint 168 at frame 481: #8d225b4cc50a0d95 over 197 blocks
+-- checkpoint 169 at frame 486: #ab69d8677ab99879 over 197 blocks
+-- checkpoint 170 at frame 491: #5c33c6d0f2bcb308 over 197 blocks
+-- checkpoint 171 at frame 496: #590d0cb36162b882 over 197 blocks
+-- checkpoint 172 at frame 499: #84b1fc079b840ff8 over 197 blocks
 == checkpoint 173 at frame 500: synthesized deployments, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0036) y:(0.0028, 0.6505, -0.7595) z:(-0.0024, 0.7595, 0.6505) o:(-0.0308, 9.5660, 8.8000)]
@@ -16627,7 +16627,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8578, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -16663,7 +16663,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.1951, 0.1700, -3.4500)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8017, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -17193,7 +17193,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0391, 0.0507, -0.0413) y:(-0.0602, 0.7422, -0.6041) z:(0.0000, 0.6313, 0.7756) o:(0.0000, 0.8577, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -17233,7 +17233,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.2877, 0.1700, -3.4500)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0391, -0.0507, 0.0413) y:(0.0602, 0.7422, -0.6041) z:(0.0000, 0.6313, 0.7756) o:(0.0000, 0.8010, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106 Node3D (UnitStandee3D) visible
@@ -17584,20 +17584,20 @@ overlay draw calls of Board: 209
   string fallback-font (681.1451, 185.0025) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((681.1451, 198.0025) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((681.1451, 198.0025) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 175 at frame 506: #695fc2de0744d143 over 219 blocks
--- checkpoint 176 at frame 511: #d9b85b095932f104 over 202 blocks
--- checkpoint 177 at frame 516: #ae04b21b0b8d4bab over 197 blocks
--- checkpoint 178 at frame 521: #e5ae429faa2622fc over 197 blocks
--- checkpoint 179 at frame 526: #6d3c64201e5ece29 over 197 blocks
--- checkpoint 180 at frame 531: #67ed9498fcc6d311 over 197 blocks
--- checkpoint 181 at frame 536: #f90474f020f08ce8 over 197 blocks
--- checkpoint 182 at frame 541: #048c7de4ca7c9344 over 197 blocks
--- checkpoint 183 at frame 546: #a4b398681d3e7fbe over 197 blocks
--- checkpoint 184 at frame 551: #1704308236455c65 over 197 blocks
--- checkpoint 185 at frame 556: #968187b2fbc27979 over 197 blocks
--- checkpoint 186 at frame 561: #a0cc927d41099e13 over 197 blocks
--- checkpoint 187 at frame 566: #4f6aaeea555c016d over 197 blocks
--- checkpoint 188 at frame 569: #86237572e990559d over 197 blocks
+-- checkpoint 175 at frame 506: #63b0eb24f7529fcd over 219 blocks
+-- checkpoint 176 at frame 511: #5706ba53da127160 over 202 blocks
+-- checkpoint 177 at frame 516: #0c873d3bfb73e832 over 197 blocks
+-- checkpoint 178 at frame 521: #a878557a33122863 over 197 blocks
+-- checkpoint 179 at frame 526: #fcda08390fd2d3b7 over 197 blocks
+-- checkpoint 180 at frame 531: #d3ecad69a0ec0f26 over 197 blocks
+-- checkpoint 181 at frame 536: #d0cd73c9c6c32df7 over 197 blocks
+-- checkpoint 182 at frame 541: #f29ebcf0cbeac4d7 over 197 blocks
+-- checkpoint 183 at frame 546: #dca74297476ed109 over 197 blocks
+-- checkpoint 184 at frame 551: #edbf3010afcdc846 over 197 blocks
+-- checkpoint 185 at frame 556: #0fe64582d6c69063 over 197 blocks
+-- checkpoint 186 at frame 561: #8283d71582ebc77c over 197 blocks
+-- checkpoint 187 at frame 566: #3801343fce9eae45 over 197 blocks
+-- checkpoint 188 at frame 569: #f50e46345380e4e3 over 197 blocks
 == checkpoint 189 at frame 570: synthesized attacks, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0059) y:(0.0044, 0.6505, -0.7595) z:(-0.0038, 0.7595, 0.6505) o:(-0.0495, 9.5655, 8.8000)]
@@ -17678,7 +17678,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8022, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -17718,7 +17718,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.1951, 0.1700, -3.4500)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7549, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106 Node3D (UnitStandee3D) visible
@@ -18108,7 +18108,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0396, 0.0439, -0.0358) y:(-0.0522, 0.7425, -0.6044) z:(0.0000, 0.6313, 0.7756) o:(0.0000, 0.8021, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -18148,7 +18148,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.2801, 0.1700, -3.4868)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0394, -0.0465, 0.0379) y:(0.0553, 0.7424, -0.6043) z:(0.0000, 0.6313, 0.7756) o:(0.0000, 0.7554, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106 Node3D (UnitStandee3D) visible
@@ -18519,20 +18519,20 @@ overlay draw calls of Board: 209
   string fallback-font (680.4871, 183.2941) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((680.4871, 196.2941) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((680.4871, 196.2941) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 191 at frame 576: #8d834d56a2f606c7 over 223 blocks
--- checkpoint 192 at frame 581: #9ebd237c1cd6d945 over 197 blocks
--- checkpoint 193 at frame 586: #640d51e024cf473f over 197 blocks
--- checkpoint 194 at frame 591: #72eb333c7cee12f3 over 197 blocks
--- checkpoint 195 at frame 596: #eed1a043078dbc9b over 197 blocks
--- checkpoint 196 at frame 601: #ebac4efa8fe8ae67 over 197 blocks
--- checkpoint 197 at frame 606: #5512b4523883333e over 197 blocks
--- checkpoint 198 at frame 611: #1d19341b50e0a978 over 197 blocks
--- checkpoint 199 at frame 616: #2e0a501702a67517 over 197 blocks
--- checkpoint 200 at frame 621: #c963cc9aa5cf8636 over 197 blocks
--- checkpoint 201 at frame 626: #f98c7723f1b5b167 over 197 blocks
--- checkpoint 202 at frame 631: #cca2e24b89785668 over 197 blocks
--- checkpoint 203 at frame 636: #d56284aa1546a045 over 197 blocks
--- checkpoint 204 at frame 639: #de475ee9fc1e7e90 over 197 blocks
+-- checkpoint 191 at frame 576: #fb4410542f0c8ea2 over 223 blocks
+-- checkpoint 192 at frame 581: #2ebe48b02e0bed79 over 197 blocks
+-- checkpoint 193 at frame 586: #e84bbc80a795d163 over 197 blocks
+-- checkpoint 194 at frame 591: #ff7cbed18bfc6453 over 197 blocks
+-- checkpoint 195 at frame 596: #98c3442dfc481fd2 over 197 blocks
+-- checkpoint 196 at frame 601: #f6cd4399afbe8e88 over 197 blocks
+-- checkpoint 197 at frame 606: #8d85c85e6e680ef2 over 197 blocks
+-- checkpoint 198 at frame 611: #9a47cd13e9229e31 over 197 blocks
+-- checkpoint 199 at frame 616: #c962a712fc3efad2 over 197 blocks
+-- checkpoint 200 at frame 621: #acecf2e9a36897da over 197 blocks
+-- checkpoint 201 at frame 626: #2b55b315b91a4298 over 197 blocks
+-- checkpoint 202 at frame 631: #e1e62f35cd67b417 over 197 blocks
+-- checkpoint 203 at frame 636: #9e6110474e101fa0 over 197 blocks
+-- checkpoint 204 at frame 639: #bf28b6e751a24871 over 197 blocks
 == checkpoint 205 at frame 640: synthesized ranged attacks from every weapon profile, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0065) y:(0.0049, 0.6503, -0.7596) z:(-0.0042, 0.7597, 0.6503) o:(-0.0549, 9.5707, 8.8000)]
@@ -18605,7 +18605,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8565, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101 Node3D (UnitStandee3D) visible
@@ -18645,7 +18645,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.1951, 0.1700, -3.4500)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8072, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106 Node3D (UnitStandee3D) visible
@@ -19116,7 +19116,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0603, 0.0000, 0.0000) y:(0.0000, 0.8791, -0.5929) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.9579, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -19146,7 +19146,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0603, 0.0000, 0.0000) y:(0.0000, 0.8791, -0.5929) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.9080, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -19704,20 +19704,20 @@ overlay draw calls of Board: 209
   string fallback-font (678.3680, 185.3075) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((678.3680, 198.3075) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((678.3680, 198.3075) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 207 at frame 646: #e853514eb9c8d424 over 262 blocks
--- checkpoint 208 at frame 651: #00f2528a4c0b84d5 over 258 blocks
--- checkpoint 209 at frame 656: #c27acc36591b0da4 over 236 blocks
--- checkpoint 210 at frame 661: #741c4243e1163d71 over 210 blocks
--- checkpoint 211 at frame 666: #b09e53a2c118e37e over 197 blocks
--- checkpoint 212 at frame 671: #58e021e1d67dbd77 over 197 blocks
--- checkpoint 213 at frame 676: #568a73518b01f21a over 197 blocks
--- checkpoint 214 at frame 681: #cfcec39c9885c884 over 197 blocks
--- checkpoint 215 at frame 686: #2a1be49741023f1b over 197 blocks
--- checkpoint 216 at frame 691: #b48b2e132a7df8e7 over 197 blocks
--- checkpoint 217 at frame 696: #d6737edaa843fc5d over 197 blocks
--- checkpoint 218 at frame 701: #a85a549ca19e31a2 over 197 blocks
--- checkpoint 219 at frame 706: #67242d78ea3d4535 over 197 blocks
--- checkpoint 220 at frame 709: #cbd21c60ab2c6ce9 over 197 blocks
+-- checkpoint 207 at frame 646: #3a0a1e2d0e56ef61 over 262 blocks
+-- checkpoint 208 at frame 651: #fcda9b483df9845f over 258 blocks
+-- checkpoint 209 at frame 656: #4b4a4a4c03b53ea3 over 236 blocks
+-- checkpoint 210 at frame 661: #d369c991df020c00 over 210 blocks
+-- checkpoint 211 at frame 666: #7bb0fa985b934e61 over 197 blocks
+-- checkpoint 212 at frame 671: #28f44890565ea684 over 197 blocks
+-- checkpoint 213 at frame 676: #bb81092b53700506 over 197 blocks
+-- checkpoint 214 at frame 681: #6189603b6e915875 over 197 blocks
+-- checkpoint 215 at frame 686: #b01dc570681809b1 over 197 blocks
+-- checkpoint 216 at frame 691: #24ab1f8c51f8b1f6 over 197 blocks
+-- checkpoint 217 at frame 696: #5f0169b491a4dc1c over 197 blocks
+-- checkpoint 218 at frame 701: #cc8e5899de195651 over 197 blocks
+-- checkpoint 219 at frame 706: #d92ed4405d227713 over 197 blocks
+-- checkpoint 220 at frame 709: #1d51c5eec9e2c35a over 197 blocks
 == checkpoint 221 at frame 710: synthesized ranged casts from every weapon profile, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0054) y:(0.0041, 0.6499, -0.7600) z:(-0.0035, 0.7600, 0.6499) o:(-0.0455, 9.5807, 8.8000)]
@@ -19782,7 +19782,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8063, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -19812,7 +19812,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7520, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -20165,11 +20165,11 @@ resource ShaderMaterial#5f5d708e37d5237c
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool false
-resource ShaderMaterial#003a16e6480857e0
+resource ShaderMaterial#bc5df6b684e38eb1
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#bb23adf5ea0adcd4
+  shader_parameter/portrait_tex: Object = Object ImageTexture#5c61fb435627c1fa
   shader_parameter/rim_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.8240, 0.6510, 0.3530, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.9250
@@ -20201,11 +20201,11 @@ resource ShaderMaterial#b7658a8fed858c9a
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#feeedab6104fd13a
+resource ShaderMaterial#9d5eeab1e8c0a6c3
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#f597fdda1bd60e98
+  shader_parameter/portrait_tex: Object = Object ImageTexture#2ee395e93f0b5e17
   shader_parameter/rim_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.7850, 0.3250, 0.3750, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.9250
@@ -20544,7 +20544,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8057, 0.0000)]
-  material_override = ShaderMaterial#003a16e6480857e0
+  material_override = ShaderMaterial#bc5df6b684e38eb1
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -20576,7 +20576,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.3129, 0.1700, -3.4908)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0799, -0.1078, 0.0882) y:(0.1173, 0.7038, -0.5754) z:(0.0000, 0.6329, 0.7742) o:(0.0000, 0.7520, 0.0000)]
-  material_override = ShaderMaterial#feeedab6104fd13a
+  material_override = ShaderMaterial#9d5eeab1e8c0a6c3
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -21169,20 +21169,20 @@ overlay draw calls of Board: 229
   string fallback-font (580.3970, 238.7229) "-4" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.9815)
   string fallback-font (581.3970, 239.7229) "-4" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string fallback-font (580.3970, 238.7229) "-4" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.9815)
--- checkpoint 223 at frame 716: #35025c083c02aec5 over 265 blocks
--- checkpoint 224 at frame 721: #a05489db3abfcbf5 over 255 blocks
--- checkpoint 225 at frame 726: #63c729bb527b0518 over 245 blocks
--- checkpoint 226 at frame 731: #a96115552fe65dfd over 242 blocks
--- checkpoint 227 at frame 736: #ee718524796cca3e over 214 blocks
--- checkpoint 228 at frame 741: #36a0560e56564c50 over 200 blocks
--- checkpoint 229 at frame 746: #52bb931899937b4b over 197 blocks
--- checkpoint 230 at frame 751: #d8fc793c5834518f over 197 blocks
--- checkpoint 231 at frame 756: #b56cba0dfe350424 over 197 blocks
--- checkpoint 232 at frame 761: #7e8d13aabeb90afc over 197 blocks
--- checkpoint 233 at frame 766: #1a9b8aa1b2b3a766 over 197 blocks
--- checkpoint 234 at frame 771: #956ee369fa703b12 over 197 blocks
--- checkpoint 235 at frame 776: #da7fd04f74ec0c62 over 197 blocks
--- checkpoint 236 at frame 779: #40c0937f5dc83e92 over 197 blocks
+-- checkpoint 223 at frame 716: #5fddb9beae712733 over 265 blocks
+-- checkpoint 224 at frame 721: #8b6e42c35b75317c over 255 blocks
+-- checkpoint 225 at frame 726: #d088f1f8bed12a9a over 245 blocks
+-- checkpoint 226 at frame 731: #3565f9457d9db0b4 over 242 blocks
+-- checkpoint 227 at frame 736: #8007107af5d7f776 over 214 blocks
+-- checkpoint 228 at frame 741: #e3b7dc5f662f03bf over 200 blocks
+-- checkpoint 229 at frame 746: #031eda82a65018bb over 197 blocks
+-- checkpoint 230 at frame 751: #1927000721a0b80b over 197 blocks
+-- checkpoint 231 at frame 756: #6dca32d80ff05341 over 197 blocks
+-- checkpoint 232 at frame 761: #e481438ac67f31e5 over 197 blocks
+-- checkpoint 233 at frame 766: #351c90829f7a847c over 197 blocks
+-- checkpoint 234 at frame 771: #5302ebf8271832cb over 197 blocks
+-- checkpoint 235 at frame 776: #88bcb027cfef02ef over 197 blocks
+-- checkpoint 236 at frame 779: #7cae8a0f1b8eec33 over 197 blocks
 == checkpoint 237 at frame 780: synthesized damage, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0028) y:(0.0021, 0.6494, -0.7604) z:(-0.0018, 0.7604, 0.6494) o:(-0.0238, 9.5939, 8.8000)]
@@ -21253,7 +21253,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8498, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -21285,7 +21285,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(1.1951, 0.1700, -3.4500)]
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8073, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -21905,7 +21905,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0832, -0.0831, 0.0744) y:(0.0939, 0.6796, -0.6079) z:(0.0000, 0.6667, 0.7453) o:(0.0000, 0.8506, 0.0000)]
-  material_override = ShaderMaterial#003a16e6480857e0
+  material_override = ShaderMaterial#bc5df6b684e38eb1
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -21935,7 +21935,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8076, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -22472,20 +22472,20 @@ overlay draw calls of Board: 223
   string fallback-font (580.6400, 241.0752) "(-4 SHD)" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.9815)
   string fallback-font (585.4178, 222.0919) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.8850)
   string fallback-font (584.4178, 221.0919) "SHIELD BROKEN!" Center width=100.0000 size=15 rgba(0.4850, 0.7100, 0.8200, 0.9833)
--- checkpoint 239 at frame 786: #2611478ece235b1c over 255 blocks
--- checkpoint 240 at frame 791: #1f3dab244692bb37 over 250 blocks
--- checkpoint 241 at frame 796: #6aaff7c071abde23 over 244 blocks
--- checkpoint 242 at frame 801: #3e14882e0fcfab78 over 231 blocks
--- checkpoint 243 at frame 806: #39cdba9e99ecaa56 over 217 blocks
--- checkpoint 244 at frame 811: #7ab0a25ce6667bd5 over 199 blocks
--- checkpoint 245 at frame 816: #95048e0cc6602c54 over 197 blocks
--- checkpoint 246 at frame 821: #12b71f901d4ff52b over 197 blocks
--- checkpoint 247 at frame 826: #214d3c9a91243dd7 over 197 blocks
--- checkpoint 248 at frame 831: #c6cb4d5ea8d08d6e over 197 blocks
--- checkpoint 249 at frame 836: #c392356908e8a0d2 over 197 blocks
--- checkpoint 250 at frame 841: #77b093126810d310 over 197 blocks
--- checkpoint 251 at frame 846: #1700823c16c817e0 over 197 blocks
--- checkpoint 252 at frame 849: #09d9afa01036b2fc over 197 blocks
+-- checkpoint 239 at frame 786: #cf984e8b0a22ee58 over 255 blocks
+-- checkpoint 240 at frame 791: #ecca3ac2853d7203 over 250 blocks
+-- checkpoint 241 at frame 796: #c3858be989846133 over 244 blocks
+-- checkpoint 242 at frame 801: #03f105e4c017d356 over 231 blocks
+-- checkpoint 243 at frame 806: #1df9bc299eaa1605 over 217 blocks
+-- checkpoint 244 at frame 811: #3a025602c8bb6ae0 over 199 blocks
+-- checkpoint 245 at frame 816: #85376035d95d5547 over 197 blocks
+-- checkpoint 246 at frame 821: #6889f44e1dfd05d8 over 197 blocks
+-- checkpoint 247 at frame 826: #ae026933466042aa over 197 blocks
+-- checkpoint 248 at frame 831: #0d8c66328c5064f3 over 197 blocks
+-- checkpoint 249 at frame 836: #d207bf38741a971f over 197 blocks
+-- checkpoint 250 at frame 841: #979ec97ee87c0aaa over 197 blocks
+-- checkpoint 251 at frame 846: #e57b1f3a6d21ac3f over 197 blocks
+-- checkpoint 252 at frame 849: #3db395b4cdbd2e76 over 197 blocks
 == checkpoint 253 at frame 850: synthesized a critical hit and shields, frame 70
 resource ShaderMaterial#5fba803d216f64a0
   shader = Shader#b644ded61e4d05e3
@@ -22576,7 +22576,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8151, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -22606,7 +22606,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7547, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -22974,7 +22974,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8141, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -22999,7 +22999,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7542, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -23246,20 +23246,20 @@ overlay draw calls of Board: 213
   string fallback-font (57.5345, 142.1608) "+12 SHD" Center width=100.0000 size=13 rgba(0.4850, 0.7100, 0.8200, 0.9815)
   string fallback-font (307.2401, 39.0905) "+12 HP" Center width=100.0000 size=13 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string fallback-font (306.2401, 38.0905) "+12 HP" Center width=100.0000 size=13 rgba(0.3550, 0.6850, 0.5250, 0.9815)
--- checkpoint 255 at frame 856: #ae42c147e0255f74 over 199 blocks
--- checkpoint 256 at frame 861: #f31fcd7c38a10801 over 199 blocks
--- checkpoint 257 at frame 866: #fecf68c7bc154723 over 199 blocks
--- checkpoint 258 at frame 871: #539257de96da3bff over 197 blocks
--- checkpoint 259 at frame 876: #0ec3c16b2922004b over 197 blocks
--- checkpoint 260 at frame 881: #35f2298d2ad65f80 over 197 blocks
--- checkpoint 261 at frame 886: #cbdb66b59d538f60 over 197 blocks
--- checkpoint 262 at frame 891: #18cf5a05ef403eaf over 197 blocks
--- checkpoint 263 at frame 896: #c8df560d6237b5e2 over 197 blocks
--- checkpoint 264 at frame 901: #51319c58ee4614a0 over 197 blocks
--- checkpoint 265 at frame 906: #62403733cc2e1b88 over 197 blocks
--- checkpoint 266 at frame 911: #84d6efa1608cedb7 over 197 blocks
--- checkpoint 267 at frame 916: #6ebeb5670aa9f409 over 197 blocks
--- checkpoint 268 at frame 919: #93441e3a791e8310 over 197 blocks
+-- checkpoint 255 at frame 856: #c7570b93bb5a8816 over 199 blocks
+-- checkpoint 256 at frame 861: #d0eaca967a4f3d9f over 199 blocks
+-- checkpoint 257 at frame 866: #12dcf47b02610c71 over 199 blocks
+-- checkpoint 258 at frame 871: #3c6a53c13a775260 over 197 blocks
+-- checkpoint 259 at frame 876: #388d863cbbf14575 over 197 blocks
+-- checkpoint 260 at frame 881: #1df8b937abd213de over 197 blocks
+-- checkpoint 261 at frame 886: #252665d70691e47e over 197 blocks
+-- checkpoint 262 at frame 891: #694ddd65246e5a84 over 197 blocks
+-- checkpoint 263 at frame 896: #cd576a24aaf4bd1e over 197 blocks
+-- checkpoint 264 at frame 901: #a4927be65d6e6399 over 197 blocks
+-- checkpoint 265 at frame 906: #417a29a48b5f7d86 over 197 blocks
+-- checkpoint 266 at frame 911: #09237f2b99f75e39 over 197 blocks
+-- checkpoint 267 at frame 916: #ee5da7695e69066d over 197 blocks
+-- checkpoint 268 at frame 919: #e6177322c626ae66 over 197 blocks
 == checkpoint 269 at frame 920: synthesized shields and heals, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0037) y:(-0.0028, 0.6484, -0.7613) z:(0.0024, 0.7613, 0.6484) o:(0.0311, 9.6210, 8.8000)]
@@ -23324,7 +23324,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8393, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -23354,7 +23354,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8020, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -23673,7 +23673,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0603, 0.0000, 0.0000) y:(0.0000, 0.8791, -0.5929) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.9414, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -23703,7 +23703,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8027, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -24091,20 +24091,20 @@ overlay draw calls of Board: 209
   string fallback-font (674.1995, 182.1489) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((674.1995, 195.1489) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((674.1995, 195.1489) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 271 at frame 926: #bafbc03470f9f545 over 228 blocks
--- checkpoint 272 at frame 931: #f532157998c72263 over 227 blocks
--- checkpoint 273 at frame 936: #adb63263a7528ead over 218 blocks
--- checkpoint 274 at frame 941: #94daa390e9fdd901 over 204 blocks
--- checkpoint 275 at frame 946: #591942d1ee821227 over 197 blocks
--- checkpoint 276 at frame 951: #cd1e169f6a437eb7 over 197 blocks
--- checkpoint 277 at frame 956: #9074ce0c4639fd17 over 197 blocks
--- checkpoint 278 at frame 961: #ed6789576122bba2 over 197 blocks
--- checkpoint 279 at frame 966: #7b25a6b2c6363e7f over 197 blocks
--- checkpoint 280 at frame 971: #0047f5577275f1fd over 197 blocks
--- checkpoint 281 at frame 976: #f83823e514b7f3fa over 197 blocks
--- checkpoint 282 at frame 981: #aba21f0ffa0686b7 over 197 blocks
--- checkpoint 283 at frame 986: #5cbcbbf973b8ce9a over 197 blocks
--- checkpoint 284 at frame 989: #454fa8a8a787c573 over 197 blocks
+-- checkpoint 271 at frame 926: #d5cc6ddb3b4eff8c over 228 blocks
+-- checkpoint 272 at frame 931: #456ba57917331e0d over 227 blocks
+-- checkpoint 273 at frame 936: #0594a08779ac59f9 over 218 blocks
+-- checkpoint 274 at frame 941: #0da70008ac4d3595 over 204 blocks
+-- checkpoint 275 at frame 946: #51e8abb61e211848 over 197 blocks
+-- checkpoint 276 at frame 951: #467a0ab81781580b over 197 blocks
+-- checkpoint 277 at frame 956: #c4005f01427b9c76 over 197 blocks
+-- checkpoint 278 at frame 961: #14006469524d6044 over 197 blocks
+-- checkpoint 279 at frame 966: #77ddf9f4d49fb70d over 197 blocks
+-- checkpoint 280 at frame 971: #d2e6fd5c3eb24480 over 197 blocks
+-- checkpoint 281 at frame 976: #65951a4c1d50024f over 197 blocks
+-- checkpoint 282 at frame 981: #08fd167d6d581a14 over 197 blocks
+-- checkpoint 283 at frame 986: #42403372a364f114 over 197 blocks
+-- checkpoint 284 at frame 989: #aab0a7ed4be10cf9 over 197 blocks
 == checkpoint 285 at frame 990: synthesized ability casts, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0059) y:(-0.0045, 0.6481, -0.7616) z:(0.0038, 0.7616, 0.6481) o:(0.0497, 9.6304, 8.8000)]
@@ -24169,7 +24169,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8269, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -24199,7 +24199,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7624, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -24647,7 +24647,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8257, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -24677,7 +24677,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7615, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -25037,20 +25037,20 @@ overlay draw calls of Board: 211
   rect rect((675.9634, 198.9153) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
   string fallback-font (352.6260, 90.9687) "FROZEN!" Center width=100.0000 size=16 rgba(0.0000, 0.0000, 0.0000, 0.8833)
   string fallback-font (351.6260, 89.9687) "FROZEN!" Center width=100.0000 size=16 rgba(0.4850, 0.7100, 0.8200, 0.9815)
--- checkpoint 287 at frame 996: #14229da5aa291bc4 over 222 blocks
--- checkpoint 288 at frame 1001: #c8ee4afdd2385ab6 over 222 blocks
--- checkpoint 289 at frame 1006: #a60debc9e4f1a3fe over 222 blocks
--- checkpoint 290 at frame 1011: #8e04695e2f88c442 over 215 blocks
--- checkpoint 291 at frame 1016: #7e46f4d9926598c4 over 206 blocks
--- checkpoint 292 at frame 1021: #242800982163dc28 over 197 blocks
--- checkpoint 293 at frame 1026: #14ddb6c292278d05 over 197 blocks
--- checkpoint 294 at frame 1031: #5f3a9bc3e0448260 over 197 blocks
--- checkpoint 295 at frame 1036: #7a02685cc36dc7f2 over 197 blocks
--- checkpoint 296 at frame 1041: #8a1afa1ba329ff18 over 197 blocks
--- checkpoint 297 at frame 1046: #ee3bd8a16b7adc84 over 197 blocks
--- checkpoint 298 at frame 1051: #5b8a63eaa943dc4d over 197 blocks
--- checkpoint 299 at frame 1056: #300a4441488c46ba over 197 blocks
--- checkpoint 300 at frame 1059: #4bdf67ec48e5026c over 197 blocks
+-- checkpoint 287 at frame 996: #b52d424c0ae8eb9b over 222 blocks
+-- checkpoint 288 at frame 1001: #956754a11dfed7c8 over 222 blocks
+-- checkpoint 289 at frame 1006: #4a68eba303a5f7fa over 222 blocks
+-- checkpoint 290 at frame 1011: #5e7673789892edfc over 215 blocks
+-- checkpoint 291 at frame 1016: #8849664717b9c913 over 206 blocks
+-- checkpoint 292 at frame 1021: #57e98181ed55a88b over 197 blocks
+-- checkpoint 293 at frame 1026: #781448c00e5715c3 over 197 blocks
+-- checkpoint 294 at frame 1031: #58c510522beba3aa over 197 blocks
+-- checkpoint 295 at frame 1036: #76f452bdd56e39d5 over 197 blocks
+-- checkpoint 296 at frame 1041: #3c7fdeb6701b9d0f over 197 blocks
+-- checkpoint 297 at frame 1046: #6998e49f2a0cba01 over 197 blocks
+-- checkpoint 298 at frame 1051: #905e3c0128f67d06 over 197 blocks
+-- checkpoint 299 at frame 1056: #56b41bc266045793 over 197 blocks
+-- checkpoint 300 at frame 1059: #8e064bf18a97d06a over 197 blocks
 == checkpoint 301 at frame 1060: synthesized statuses, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0065) y:(-0.0049, 0.6479, -0.7617) z:(0.0042, 0.7617, 0.6479) o:(0.0548, 9.6348, 8.8000)]
@@ -25115,7 +25115,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8268, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -25145,7 +25145,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7923, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -25481,7 +25481,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8280, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -25513,7 +25513,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7933, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -25771,20 +25771,20 @@ overlay draw calls of Board: 209
   string fallback-font (676.0027, 186.0176) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((676.0027, 199.0176) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((676.0027, 199.0176) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 303 at frame 1066: #f9854d5764be642d over 202 blocks
--- checkpoint 304 at frame 1071: #d020eec64d0c81c2 over 202 blocks
--- checkpoint 305 at frame 1076: #8207fdc24272268e over 200 blocks
--- checkpoint 306 at frame 1081: #e92c0761909969ea over 200 blocks
--- checkpoint 307 at frame 1086: #83f0f67563c515e4 over 197 blocks
--- checkpoint 308 at frame 1091: #4e68711cc7e94c0c over 197 blocks
--- checkpoint 309 at frame 1096: #fc0bc7ae0e7bc6f0 over 197 blocks
--- checkpoint 310 at frame 1101: #75d5e071a07c0f69 over 197 blocks
--- checkpoint 311 at frame 1106: #6bbc70a3dfbb9d59 over 197 blocks
--- checkpoint 312 at frame 1111: #83eb6da86e187b5b over 197 blocks
--- checkpoint 313 at frame 1116: #28dd345a02f54e89 over 197 blocks
--- checkpoint 314 at frame 1121: #29cdb7c951636f2e over 197 blocks
--- checkpoint 315 at frame 1126: #e327e44173defb3c over 197 blocks
--- checkpoint 316 at frame 1129: #192e62f5f8eee57e over 197 blocks
+-- checkpoint 303 at frame 1066: #ac8ebffb943ac2bd over 202 blocks
+-- checkpoint 304 at frame 1071: #5ab895e7f955adc0 over 202 blocks
+-- checkpoint 305 at frame 1076: #330056dc38574081 over 200 blocks
+-- checkpoint 306 at frame 1081: #429bca58ecf88a9b over 200 blocks
+-- checkpoint 307 at frame 1086: #22ae184a16e9a771 over 197 blocks
+-- checkpoint 308 at frame 1091: #0825b29e378278d7 over 197 blocks
+-- checkpoint 309 at frame 1096: #9e088479b9f44be6 over 197 blocks
+-- checkpoint 310 at frame 1101: #b125266990cfe0b7 over 197 blocks
+-- checkpoint 311 at frame 1106: #921f9f95782f5f97 over 197 blocks
+-- checkpoint 312 at frame 1111: #570c0c1a3c01a3e2 over 197 blocks
+-- checkpoint 313 at frame 1116: #76a1df97320353d6 over 197 blocks
+-- checkpoint 314 at frame 1121: #7629292395963dd2 over 197 blocks
+-- checkpoint 315 at frame 1126: #29d6d002abc64dfd over 197 blocks
+-- checkpoint 316 at frame 1129: #7016edec21f525a0 over 197 blocks
 == checkpoint 317 at frame 1130: synthesized blinks, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0053) y:(-0.0041, 0.6479, -0.7617) z:(0.0035, 0.7617, 0.6479) o:(0.0452, 9.6335, 8.8000)]
@@ -25849,7 +25849,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8393, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -25879,7 +25879,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7736, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -26339,7 +26339,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8382, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -26371,7 +26371,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7725, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -26820,20 +26820,20 @@ overlay draw calls of Board: 215
   string fallback-font (343.8425, 72.3636) "PROMOTED ★3!" Center width=100.0000 size=18 rgba(0.8240, 0.6510, 0.3530, 0.9855)
   string fallback-font (30.9301, 137.8058) "PROMOTED ★2!" Center width=100.0000 size=18 rgba(0.0000, 0.0000, 0.0000, 0.8870)
   string fallback-font (29.9301, 136.8058) "PROMOTED ★2!" Center width=100.0000 size=18 rgba(0.8240, 0.6510, 0.3530, 0.9855)
--- checkpoint 319 at frame 1136: #f5da98b59624ba8f over 239 blocks
--- checkpoint 320 at frame 1141: #5551149abeb88d73 over 239 blocks
--- checkpoint 321 at frame 1146: #a7db926e5caa5555 over 239 blocks
--- checkpoint 322 at frame 1151: #15efccfa3833719f over 225 blocks
--- checkpoint 323 at frame 1156: #d59d266cc7fab478 over 213 blocks
--- checkpoint 324 at frame 1161: #da5b5c838ba98631 over 201 blocks
--- checkpoint 325 at frame 1166: #cedee5546ffbec95 over 197 blocks
--- checkpoint 326 at frame 1171: #969386b810625d0c over 197 blocks
--- checkpoint 327 at frame 1176: #852e613e6fd0b47e over 197 blocks
--- checkpoint 328 at frame 1181: #a24edb209f8041c4 over 197 blocks
--- checkpoint 329 at frame 1186: #efbcc0f2ff707dd6 over 197 blocks
--- checkpoint 330 at frame 1191: #44bd2d2c0e412ecf over 197 blocks
--- checkpoint 331 at frame 1196: #10eb09a62969889d over 197 blocks
--- checkpoint 332 at frame 1199: #4222a3bf47a01499 over 197 blocks
+-- checkpoint 319 at frame 1136: #156fc1fba6aff74a over 239 blocks
+-- checkpoint 320 at frame 1141: #f30c4d1cd7383b13 over 239 blocks
+-- checkpoint 321 at frame 1146: #1fdbffe902713f5e over 239 blocks
+-- checkpoint 322 at frame 1151: #55865c7646a46aa3 over 225 blocks
+-- checkpoint 323 at frame 1156: #1d1acfba8ce0ca3d over 213 blocks
+-- checkpoint 324 at frame 1161: #a406a19f2c418ba0 over 201 blocks
+-- checkpoint 325 at frame 1166: #9517fd8106b4c322 over 197 blocks
+-- checkpoint 326 at frame 1171: #d47c823925b6265f over 197 blocks
+-- checkpoint 327 at frame 1176: #6682212c0277ad19 over 197 blocks
+-- checkpoint 328 at frame 1181: #446c2498ccb06fda over 197 blocks
+-- checkpoint 329 at frame 1186: #2c7f30356d5c8e07 over 197 blocks
+-- checkpoint 330 at frame 1191: #4082efd7347f62ab over 197 blocks
+-- checkpoint 331 at frame 1196: #7db1fd55bd9e4dd7 over 197 blocks
+-- checkpoint 332 at frame 1199: #5c424b9af4773484 over 197 blocks
 == checkpoint 333 at frame 1200: synthesized promotions, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0028) y:(-0.0021, 0.6482, -0.7615) z:(0.0018, 0.7615, 0.6482) o:(0.0234, 9.6267, 8.8000)]
@@ -26898,7 +26898,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8151, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_101/[3]StandeeCard MeshInstance3D visible
@@ -26930,7 +26930,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7801, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -27572,7 +27572,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7813, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[4]HeroAuraLight OmniLight3D hidden
@@ -28138,20 +28138,20 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_109/[2]ApexHaloRing
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_109/[3]StandeeCard
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_109/[4]HeroAuraLight
--- checkpoint 335 at frame 1206: #7e5cc38e4ffcf00c over 233 blocks
--- checkpoint 336 at frame 1211: #c7f084096300b9f7 over 233 blocks
--- checkpoint 337 at frame 1216: #7878aed54cadcb0c over 233 blocks
--- checkpoint 338 at frame 1221: #6de81c95d35886d5 over 221 blocks
--- checkpoint 339 at frame 1226: #892e62b19b0328af over 206 blocks
--- checkpoint 340 at frame 1231: #44ad9f1891ffd65f over 191 blocks
--- checkpoint 341 at frame 1236: #e3f1cd24fc532782 over 191 blocks
--- checkpoint 342 at frame 1241: #cde431e39f43805d over 191 blocks
--- checkpoint 343 at frame 1246: #0a0c8ebff8cfc1f2 over 191 blocks
--- checkpoint 344 at frame 1251: #a1b330e94590c2c5 over 191 blocks
--- checkpoint 345 at frame 1256: #fa95b96f80a74ddf over 191 blocks
--- checkpoint 346 at frame 1261: #0e04d5d535775ad5 over 191 blocks
--- checkpoint 347 at frame 1266: #0d4ec7cc45084abd over 191 blocks
--- checkpoint 348 at frame 1269: #ab11a86f99e72c74 over 191 blocks
+-- checkpoint 335 at frame 1206: #7f213329c9f571ac over 233 blocks
+-- checkpoint 336 at frame 1211: #5523f51afa778ea8 over 233 blocks
+-- checkpoint 337 at frame 1216: #9d467bbdd470ad98 over 233 blocks
+-- checkpoint 338 at frame 1221: #0cc86facd2a85e94 over 221 blocks
+-- checkpoint 339 at frame 1226: #950d10ffc77df96c over 206 blocks
+-- checkpoint 340 at frame 1231: #686a44108a96306f over 191 blocks
+-- checkpoint 341 at frame 1236: #30c08c2ea06b71a4 over 191 blocks
+-- checkpoint 342 at frame 1241: #1c680bd17a2b0fd6 over 191 blocks
+-- checkpoint 343 at frame 1246: #283dff980a2095c3 over 191 blocks
+-- checkpoint 344 at frame 1251: #5f839167ca752840 over 191 blocks
+-- checkpoint 345 at frame 1256: #11048c4b1e407ce4 over 191 blocks
+-- checkpoint 346 at frame 1261: #0761ebdbdb62b82d over 191 blocks
+-- checkpoint 347 at frame 1266: #615d8baddc692430 over 191 blocks
+-- checkpoint 348 at frame 1269: #c27d96f62639be1f over 191 blocks
 == checkpoint 349 at frame 1270: synthesized deaths, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0006) y:(0.0004, 0.6486, -0.7611) z:(-0.0004, 0.7611, 0.6486) o:(-0.0047, 9.6155, 8.8000)]
@@ -28246,7 +28246,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7861, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -28585,7 +28585,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7850, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -28627,7 +28627,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[4]HeroAuraLight OmniLight3D visible
@@ -28855,20 +28855,20 @@ overlay draw calls of Board: 209
   string fallback-font (676.1874, 184.4414) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((676.1874, 197.4414) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((676.1874, 197.4414) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 351 at frame 1276: #4900dd08d6f496e5 over 199 blocks
--- checkpoint 352 at frame 1281: #611f9b52cbe893ff over 199 blocks
--- checkpoint 353 at frame 1286: #b36ee96eb5690f05 over 199 blocks
--- checkpoint 354 at frame 1291: #94394a8e1f4dbfe5 over 199 blocks
--- checkpoint 355 at frame 1296: #dcf1cd73434fdeae over 198 blocks
--- checkpoint 356 at frame 1301: #9281dfd43dfe3469 over 198 blocks
--- checkpoint 357 at frame 1306: #735e27f9d81a10d5 over 198 blocks
--- checkpoint 358 at frame 1311: #de58bdc0e1d73ecb over 197 blocks
--- checkpoint 359 at frame 1316: #4d17aaf63100a50e over 197 blocks
--- checkpoint 360 at frame 1321: #eb869ca461dab6c9 over 197 blocks
--- checkpoint 361 at frame 1326: #35b296e5f733bf74 over 197 blocks
--- checkpoint 362 at frame 1331: #8c80eb5b96075169 over 197 blocks
--- checkpoint 363 at frame 1336: #2821c252c148e1b9 over 197 blocks
--- checkpoint 364 at frame 1339: #de0bcf77d128db44 over 197 blocks
+-- checkpoint 351 at frame 1276: #22a09b017dc54b28 over 199 blocks
+-- checkpoint 352 at frame 1281: #90471b96ef6dcb88 over 199 blocks
+-- checkpoint 353 at frame 1286: #9f95ccaf322d7d8c over 199 blocks
+-- checkpoint 354 at frame 1291: #512d1f788093be1b over 199 blocks
+-- checkpoint 355 at frame 1296: #d10e885122fe86a7 over 198 blocks
+-- checkpoint 356 at frame 1301: #5fae222a4692d6ff over 198 blocks
+-- checkpoint 357 at frame 1306: #549c072fb03629de over 198 blocks
+-- checkpoint 358 at frame 1311: #3799e5a9d8371439 over 197 blocks
+-- checkpoint 359 at frame 1316: #6d6469ed77f817e6 over 197 blocks
+-- checkpoint 360 at frame 1321: #f5bc2aab76b66ae6 over 197 blocks
+-- checkpoint 361 at frame 1326: #d7eb5efef3fb10ad over 197 blocks
+-- checkpoint 362 at frame 1331: #d231549ac1cfee76 over 197 blocks
+-- checkpoint 363 at frame 1336: #a688fd50de77185a over 197 blocks
+-- checkpoint 364 at frame 1339: #aa41c38044bb04ae over 197 blocks
 == checkpoint 365 at frame 1340: synthesized the polarity shifted to Solar, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0037) y:(0.0028, 0.6491, -0.7607) z:(-0.0024, 0.7607, 0.6491) o:(-0.0315, 9.6017, 8.8000)]
@@ -28963,7 +28963,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7679, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -28993,7 +28993,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8579, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 overlay draw calls of Board: 209
@@ -29307,7 +29307,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7690, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -29337,7 +29337,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8578, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ MeshInstance3D visible
@@ -29560,20 +29560,20 @@ overlay draw calls of Board: 209
   string fallback-font (675.6472, 183.7019) "80" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((675.6472, 196.7019) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((675.6472, 196.7019) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 367 at frame 1346: #7e5595c56c5664fd over 199 blocks
--- checkpoint 368 at frame 1351: #c87a236abdbaa64b over 199 blocks
--- checkpoint 369 at frame 1356: #50dc0b320bbe05d6 over 199 blocks
--- checkpoint 370 at frame 1361: #9ee7a39d08e2321e over 199 blocks
--- checkpoint 371 at frame 1366: #c49f0697fd562e3f over 198 blocks
--- checkpoint 372 at frame 1371: #3803a5af5d7b8791 over 198 blocks
--- checkpoint 373 at frame 1376: #051da4c95fdfe1ed over 198 blocks
--- checkpoint 374 at frame 1381: #58e5e149545da16e over 197 blocks
--- checkpoint 375 at frame 1386: #627f8f7b7694e298 over 197 blocks
--- checkpoint 376 at frame 1391: #6b554057d451457f over 197 blocks
--- checkpoint 377 at frame 1396: #19352608f0030abd over 197 blocks
--- checkpoint 378 at frame 1401: #13e51837410ce020 over 197 blocks
--- checkpoint 379 at frame 1406: #92e889f0aebc04e3 over 197 blocks
--- checkpoint 380 at frame 1409: #383e23f0fad77bc3 over 197 blocks
+-- checkpoint 367 at frame 1346: #ba78c7533a3934e5 over 199 blocks
+-- checkpoint 368 at frame 1351: #1d17858928f81c52 over 199 blocks
+-- checkpoint 369 at frame 1356: #14f356f130c2eba1 over 199 blocks
+-- checkpoint 370 at frame 1361: #6109286f18c867d8 over 199 blocks
+-- checkpoint 371 at frame 1366: #bfeb8053b6e05072 over 198 blocks
+-- checkpoint 372 at frame 1371: #823fcce79673bfdf over 198 blocks
+-- checkpoint 373 at frame 1376: #bbfad925996e9cff over 198 blocks
+-- checkpoint 374 at frame 1381: #aac3a458f30b2de1 over 197 blocks
+-- checkpoint 375 at frame 1386: #310ef333144b8dfa over 197 blocks
+-- checkpoint 376 at frame 1391: #8dd3fa3c3cbf0c85 over 197 blocks
+-- checkpoint 377 at frame 1396: #0fe8dbe5a5e0bda2 over 197 blocks
+-- checkpoint 378 at frame 1401: #cf392e5bd885f317 over 197 blocks
+-- checkpoint 379 at frame 1406: #691a873809d1cc25 over 197 blocks
+-- checkpoint 380 at frame 1409: #62ff34afd9c188cb over 197 blocks
 == checkpoint 381 at frame 1410: synthesized the polarity shifted to Umbral, frame 70
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, 0.0059) y:(0.0045, 0.6497, -0.7602) z:(-0.0038, 0.7602, 0.6497) o:(-0.0499, 9.5877, 8.8000)]
@@ -29668,7 +29668,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7974, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -29698,7 +29698,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8023, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 overlay draw calls of Board: 209
@@ -30196,7 +30196,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_105/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7965, 0.0000)]
-  material_override = ShaderMaterial#290fa6181b6bf92a
+  material_override = ShaderMaterial#d019be43611d7d89
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_106/[3]StandeeCard MeshInstance3D visible
@@ -30226,7 +30226,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_100/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0603, 0.0000, 0.0000) y:(0.0000, 0.8791, -0.5929) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.9032, 0.0000)]
-  material_override = ShaderMaterial#4ca9ba08a897e487
+  material_override = ShaderMaterial#0c64d508b27fa40b
   mesh = QuadMesh#1fe73a19093ef2aa
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~ OmniLight3D visible
@@ -54170,11 +54170,11 @@ resource ShaderMaterial#ce64c515b8db48b0
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#5c30d4ce6dda3389
+resource ShaderMaterial#275e72fda9455e94
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#f597fdda1bd60e98
+  shader_parameter/portrait_tex: Object = Object ImageTexture#2ee395e93f0b5e17
   shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -54197,38 +54197,11 @@ resource ImageTexture#02343b886df1395b
 resource ImageTexture#93547bb05c7850db
   image = Image#bda9f9a7248f17c0
   metadata/pixelforge_strip = ImageTexture#02343b886df1395b
-resource ShaderMaterial#5fc6cd5523abe70f
+resource ShaderMaterial#1431ffc735bb95d2
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#93547bb05c7850db
-  shader_parameter/rim_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 0.4500)
-  shader_parameter/hit_flash: Float = Float 0.0000
-  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
-  shader_parameter/frozen_amount: Float = Float 0.0000
-  shader_parameter/blight_amount: Float = Float 0.0000
-  shader_parameter/burn_amount: Float = Float 0.0000
-  shader_parameter/bleed_amount: Float = Float 0.0000
-  shader_parameter/overload_amount: Float = Float 0.0000
-  shader_parameter/tier_glow: Float = Float 0.0000
-  shader_parameter/shield_amount: Float = Float 0.0000
-  shader_parameter/is_commander: Float = Float 0.0000
-  shader_parameter/mirrored: Bool = Bool true
-resource Image#c14a99d1d05c18d4
-  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #37acf2854295ffb5}
-resource Image#f64e84bec6cb2251
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #2e4de4245b01fc6e}
-resource ImageTexture#b98b134ef20df9bf
-  image = Image#f64e84bec6cb2251
-resource ImageTexture#3b7b8c66b3f2bf4b
-  image = Image#c14a99d1d05c18d4
-  metadata/pixelforge_strip = ImageTexture#b98b134ef20df9bf
-resource ShaderMaterial#5b20dbeea469981c
-  shader = Shader#b644ded61e4d05e3
-  render_priority = 0
-  next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#3b7b8c66b3f2bf4b
   shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -54248,6 +54221,33 @@ resource StandardMaterial3D#bef4d7b65db49a0f
   emission_enabled = true
   emission = rgba(0.3950, 0.6550, 0.5450, 1.0000)
   emission_energy_multiplier = 1.8500
+resource Image#c14a99d1d05c18d4
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #37acf2854295ffb5}
+resource Image#f64e84bec6cb2251
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #2e4de4245b01fc6e}
+resource ImageTexture#b98b134ef20df9bf
+  image = Image#f64e84bec6cb2251
+resource ImageTexture#3b7b8c66b3f2bf4b
+  image = Image#c14a99d1d05c18d4
+  metadata/pixelforge_strip = ImageTexture#b98b134ef20df9bf
+resource ShaderMaterial#292fd389fcbbf3fc
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#3b7b8c66b3f2bf4b
+  shader_parameter/rim_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.3950, 0.6550, 0.5450, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
 resource Image#ffa48f49087dbb44
   data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #0da92f4720e45134}
 resource Image#446416dc7bc946e1
@@ -54738,7 +54738,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_314/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#5c30d4ce6dda3389
+  material_override = ShaderMaterial#275e72fda9455e94
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_314/[4]HeroAuraLight OmniLight3D hidden
@@ -54755,7 +54755,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_315/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#825ec6c1301827a9
+  material_override = StandardMaterial3D#0fce7168ad2115b3
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_315/[2]ApexHaloRing MeshInstance3D hidden
@@ -54765,12 +54765,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_315/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#5fc6cd5523abe70f
+  material_override = ShaderMaterial#1431ffc735bb95d2
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_315/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_316 Node3D (UnitStandee3D) visible
@@ -54782,7 +54782,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_316/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#bef4d7b65db49a0f
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_316/[2]ApexHaloRing MeshInstance3D hidden
@@ -54792,12 +54792,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_316/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#5b20dbeea469981c
+  material_override = ShaderMaterial#292fd389fcbbf3fc
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_316/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.3950, 0.6550, 0.5450, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_317 Node3D (UnitStandee3D) visible
@@ -55000,7 +55000,25 @@ overlay draw calls of Board: 172
   string fallback-font (363.5341, 320.5356) "60" Center width=60.0000 size=9 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((363.5341, 333.5356) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((363.5341, 333.5356) (30.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
-== checkpoint 722 at frame 2009: rim colors picked by the words of an id
+== checkpoint 722 at frame 2009: traitless champions take the player accent
+resource ShaderMaterial#da72d342cc8d388a
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#a71aa61388e1459a
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
 resource Image#03a5ae1f8a6f247d
   data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #85d62b61f74b930b}
 resource Image#3c615343782a6958
@@ -55010,13 +55028,31 @@ resource ImageTexture#aa8e11d792ae7690
 resource ImageTexture#aeba2562ff3f4327
   image = Image#03a5ae1f8a6f247d
   metadata/pixelforge_strip = ImageTexture#aa8e11d792ae7690
-resource ShaderMaterial#6c679ef31aec7d82
+resource ShaderMaterial#c8745244cbb2cc81
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#aeba2562ff3f4327
-  shader_parameter/rim_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#eb0bb7ad2d1fe074
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#f457d5e52a9bb89c
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55037,13 +55073,13 @@ resource ImageTexture#62058f7238323af1
 resource ImageTexture#9cf7163cc54a8f04
   image = Image#a7f731815957533d
   metadata/pixelforge_strip = ImageTexture#62058f7238323af1
-resource ShaderMaterial#7a2ad4a95ed0cf8f
+resource ShaderMaterial#697ce19d09add990
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#9cf7163cc54a8f04
-  shader_parameter/rim_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55055,13 +55091,13 @@ resource ShaderMaterial#7a2ad4a95ed0cf8f
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#738c6c57a6730129
+resource ShaderMaterial#1dea5b9bd8495c7d
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#4b8cbd62e7758f9d
-  shader_parameter/rim_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55082,13 +55118,31 @@ resource ImageTexture#62e7c959be5952b1
 resource ImageTexture#0dc872beca81d144
   image = Image#b6c5294782e6fc32
   metadata/pixelforge_strip = ImageTexture#62e7c959be5952b1
-resource ShaderMaterial#1a44cdc43de5a123
+resource ShaderMaterial#dea3ef02d253c526
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0dc872beca81d144
-  shader_parameter/rim_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.7600, 0.4800, 0.9800, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#ac53e48f502e6baa
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#64415fc9d7e14399
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55109,13 +55163,13 @@ resource ImageTexture#bb9bc5fa3da5787d
 resource ImageTexture#0a9fe64fc1f184ff
   image = Image#61cde03fa7d84e01
   metadata/pixelforge_strip = ImageTexture#bb9bc5fa3da5787d
-resource ShaderMaterial#dba0cd0e640d82a6
+resource ShaderMaterial#d0f8d3d898946d67
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0a9fe64fc1f184ff
-  shader_parameter/rim_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55136,13 +55190,31 @@ resource ImageTexture#5f228f2e95651339
 resource ImageTexture#2bc860651d63e5d5
   image = Image#edc8743d9e0bb36f
   metadata/pixelforge_strip = ImageTexture#5f228f2e95651339
-resource ShaderMaterial#fed21306f17fc7a8
+resource ShaderMaterial#1533db8fbc5bc688
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#2bc860651d63e5d5
-  shader_parameter/rim_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#04319813293e8f43
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#9787718a36ec83a6
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55163,13 +55235,13 @@ resource ImageTexture#0bb53d401b79373c
 resource ImageTexture#fc30bcb8915aa60d
   image = Image#a972fa5b6907631a
   metadata/pixelforge_strip = ImageTexture#0bb53d401b79373c
-resource ShaderMaterial#9864300100fb12d3
+resource ShaderMaterial#bd217497f8b81d8b
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#fc30bcb8915aa60d
-  shader_parameter/rim_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55190,13 +55262,13 @@ resource ImageTexture#4e22511f28ef632d
 resource ImageTexture#4f6017cc9f6a4a8a
   image = Image#c839338c54813911
   metadata/pixelforge_strip = ImageTexture#4e22511f28ef632d
-resource ShaderMaterial#31a77eeaded2509b
+resource ShaderMaterial#515f686c3d9450df
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#4f6017cc9f6a4a8a
-  shader_parameter/rim_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55217,13 +55289,13 @@ resource ImageTexture#f79e03fb103981a7
 resource ImageTexture#79af95be33ecacea
   image = Image#ce6a1120bc544e28
   metadata/pixelforge_strip = ImageTexture#f79e03fb103981a7
-resource ShaderMaterial#13f8f3254c99a73a
+resource ShaderMaterial#ac2d0591adb41ce6
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#79af95be33ecacea
-  shader_parameter/rim_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.3850, 0.6500, 0.5850, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55244,13 +55316,13 @@ resource ImageTexture#9d2bb051bff80f99
 resource ImageTexture#2ef830be8c490a0f
   image = Image#40874a810c198408
   metadata/pixelforge_strip = ImageTexture#9d2bb051bff80f99
-resource ShaderMaterial#aaf03d5132f92ad3
+resource ShaderMaterial#40be2f0457ce7e98
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#2ef830be8c490a0f
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55262,13 +55334,13 @@ resource ShaderMaterial#aaf03d5132f92ad3
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#1b46a8e243947bb6
+resource ShaderMaterial#ccb0ca9aa8c1e665
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#ca3546f0e4f559d9
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55289,13 +55361,31 @@ resource ImageTexture#19212889292b0458
 resource ImageTexture#f0fc377729c247c0
   image = Image#904a06467aed4cf1
   metadata/pixelforge_strip = ImageTexture#19212889292b0458
-resource ShaderMaterial#122663b5f11b596f
+resource ShaderMaterial#62ebd5676c90dab9
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#f0fc377729c247c0
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
+  shader_parameter/hit_flash: Float = Float 0.0000
+  shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
+  shader_parameter/frozen_amount: Float = Float 0.0000
+  shader_parameter/blight_amount: Float = Float 0.0000
+  shader_parameter/burn_amount: Float = Float 0.0000
+  shader_parameter/bleed_amount: Float = Float 0.0000
+  shader_parameter/overload_amount: Float = Float 0.0000
+  shader_parameter/tier_glow: Float = Float 0.0000
+  shader_parameter/shield_amount: Float = Float 0.0000
+  shader_parameter/is_commander: Float = Float 0.0000
+  shader_parameter/mirrored: Bool = Bool true
+resource ShaderMaterial#859477bc19c730ee
+  shader = Shader#b644ded61e4d05e3
+  render_priority = 0
+  next_pass = null
+  shader_parameter/portrait_tex: Object = Object ImageTexture#455fd9b063d2f7c1
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55316,13 +55406,13 @@ resource ImageTexture#e8aee12927af8b73
 resource ImageTexture#d3dde0f87683e0a3
   image = Image#bc3ccf18dd4d2445
   metadata/pixelforge_strip = ImageTexture#e8aee12927af8b73
-resource ShaderMaterial#7bb91fd659be94fb
+resource ShaderMaterial#140cd2248d2c36d8
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#d3dde0f87683e0a3
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55343,13 +55433,13 @@ resource ImageTexture#2735e4e72431494b
 resource ImageTexture#5094a6a4dfcba752
   image = Image#bcceb9ca2ce2139e
   metadata/pixelforge_strip = ImageTexture#2735e4e72431494b
-resource ShaderMaterial#1beb31fe19ef2dc5
+resource ShaderMaterial#8be64cb85a3e77b3
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#5094a6a4dfcba752
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55370,13 +55460,13 @@ resource ImageTexture#dbebf7424b067524
 resource ImageTexture#a8577fc6ad7d1257
   image = Image#79f87e54c71d41a2
   metadata/pixelforge_strip = ImageTexture#dbebf7424b067524
-resource ShaderMaterial#f57236cde221c4c5
+resource ShaderMaterial#81f23afb70fedc96
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#a8577fc6ad7d1257
-  shader_parameter/rim_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.6650, 0.4550, 0.5600, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -55463,7 +55553,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#825ec6c1301827a9
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[2]ApexHaloRing MeshInstance3D hidden
@@ -55473,12 +55563,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#968ecbbc4868cb34
+  material_override = ShaderMaterial#da72d342cc8d388a
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321 Node3D (UnitStandee3D) visible
@@ -55490,7 +55580,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#825ec6c1301827a9
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[2]ApexHaloRing MeshInstance3D hidden
@@ -55500,12 +55590,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#6c679ef31aec7d82
+  material_override = ShaderMaterial#c8745244cbb2cc81
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322 Node3D (UnitStandee3D) visible
@@ -55517,7 +55607,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322/[2]ApexHaloRing MeshInstance3D hidden
@@ -55527,12 +55617,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#789ae1daf72834e7
+  material_override = ShaderMaterial#eb0bb7ad2d1fe074
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323 Node3D (UnitStandee3D) visible
@@ -55544,7 +55634,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[2]ApexHaloRing MeshInstance3D hidden
@@ -55554,12 +55644,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#7a2ad4a95ed0cf8f
+  material_override = ShaderMaterial#697ce19d09add990
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324 Node3D (UnitStandee3D) visible
@@ -55571,7 +55661,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[2]ApexHaloRing MeshInstance3D hidden
@@ -55581,12 +55671,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#738c6c57a6730129
+  material_override = ShaderMaterial#1dea5b9bd8495c7d
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325 Node3D (UnitStandee3D) visible
@@ -55598,7 +55688,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[2]ApexHaloRing MeshInstance3D hidden
@@ -55608,12 +55698,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#1a44cdc43de5a123
+  material_override = ShaderMaterial#dea3ef02d253c526
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326 Node3D (UnitStandee3D) visible
@@ -55625,7 +55715,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#9437bc8b9bf4a7b6
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[2]ApexHaloRing MeshInstance3D hidden
@@ -55635,12 +55725,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#2a9ad323df2e1f2f
+  material_override = ShaderMaterial#ac53e48f502e6baa
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9600, 0.3800, 0.2400, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327 Node3D (UnitStandee3D) visible
@@ -55652,7 +55742,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#9437bc8b9bf4a7b6
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327/[2]ApexHaloRing MeshInstance3D hidden
@@ -55662,12 +55752,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#dba0cd0e640d82a6
+  material_override = ShaderMaterial#d0f8d3d898946d67
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9600, 0.3800, 0.2400, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328 Node3D (UnitStandee3D) visible
@@ -55679,7 +55769,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#9437bc8b9bf4a7b6
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328/[2]ApexHaloRing MeshInstance3D hidden
@@ -55689,12 +55779,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#fed21306f17fc7a8
+  material_override = ShaderMaterial#1533db8fbc5bc688
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9600, 0.3800, 0.2400, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_329 Node3D (UnitStandee3D) visible
@@ -55706,7 +55796,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_329/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#ed9e2019a968d478
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_329/[2]ApexHaloRing MeshInstance3D hidden
@@ -55716,12 +55806,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_329/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#a72a14430ec328a3
+  material_override = ShaderMaterial#04319813293e8f43
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[15]Standee_329/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_330 Node3D (UnitStandee3D) visible
@@ -55733,7 +55823,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_330/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#ed9e2019a968d478
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_330/[2]ApexHaloRing MeshInstance3D hidden
@@ -55743,12 +55833,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_330/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#9864300100fb12d3
+  material_override = ShaderMaterial#bd217497f8b81d8b
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[16]Standee_330/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[17]Standee_331 Node3D (UnitStandee3D) visible
@@ -55760,7 +55850,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[17]Standee_331/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#ed9e2019a968d478
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[17]Standee_331/[2]ApexHaloRing MeshInstance3D hidden
@@ -55770,12 +55860,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[17]Standee_331/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#31a77eeaded2509b
+  material_override = ShaderMaterial#515f686c3d9450df
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[17]Standee_331/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_332 Node3D (UnitStandee3D) visible
@@ -55787,7 +55877,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_332/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#ed9e2019a968d478
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_332/[2]ApexHaloRing MeshInstance3D hidden
@@ -55797,12 +55887,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_332/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#13f8f3254c99a73a
+  material_override = ShaderMaterial#ac2d0591adb41ce6
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[18]Standee_332/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.3850, 0.6500, 0.5850, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[19]Standee_333 Node3D (UnitStandee3D) visible
@@ -55814,7 +55904,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[19]Standee_333/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[19]Standee_333/[2]ApexHaloRing MeshInstance3D hidden
@@ -55824,12 +55914,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[19]Standee_333/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#aaf03d5132f92ad3
+  material_override = ShaderMaterial#40be2f0457ce7e98
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[19]Standee_333/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_334 Node3D (UnitStandee3D) visible
@@ -55841,7 +55931,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_334/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_334/[2]ApexHaloRing MeshInstance3D hidden
@@ -55851,12 +55941,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_334/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#1b46a8e243947bb6
+  material_override = ShaderMaterial#ccb0ca9aa8c1e665
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[20]Standee_334/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_335 Node3D (UnitStandee3D) visible
@@ -55868,7 +55958,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_335/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_335/[2]ApexHaloRing MeshInstance3D hidden
@@ -55878,12 +55968,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_335/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#122663b5f11b596f
+  material_override = ShaderMaterial#62ebd5676c90dab9
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[21]Standee_335/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_336 Node3D (UnitStandee3D) visible
@@ -55895,7 +55985,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_336/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_336/[2]ApexHaloRing MeshInstance3D hidden
@@ -55905,12 +55995,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_336/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#875dcd4e06513c8e
+  material_override = ShaderMaterial#859477bc19c730ee
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[22]Standee_336/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_337 Node3D (UnitStandee3D) visible
@@ -55922,7 +56012,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_337/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_337/[2]ApexHaloRing MeshInstance3D hidden
@@ -55932,12 +56022,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_337/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#7bb91fd659be94fb
+  material_override = ShaderMaterial#140cd2248d2c36d8
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_337/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[24]Standee_338 Node3D (UnitStandee3D) visible
@@ -55949,7 +56039,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[24]Standee_338/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[24]Standee_338/[2]ApexHaloRing MeshInstance3D hidden
@@ -55959,12 +56049,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[24]Standee_338/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#1beb31fe19ef2dc5
+  material_override = ShaderMaterial#8be64cb85a3e77b3
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[24]Standee_338/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_339 Node3D (UnitStandee3D) visible
@@ -55976,7 +56066,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_339/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0fce7168ad2115b3
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_339/[2]ApexHaloRing MeshInstance3D hidden
@@ -55986,12 +56076,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_339/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7800, 0.0000)]
-  material_override = ShaderMaterial#f57236cde221c4c5
+  material_override = ShaderMaterial#81f23afb70fedc96
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[25]Standee_339/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.6650, 0.4550, 0.5600, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 overlay draw calls of Board: 186
@@ -56290,24 +56380,24 @@ gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_317/[3]StandeeCard
 gone /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[23]Standee_317/[4]HeroAuraLight
 == checkpoint 723 at frame 2010: standees grown, one made the commander, given new portraits and past the look's limits
-resource StandardMaterial3D#5115a82f488041b2
-  albedo_color = rgba(0.6354, 0.5109, 0.1859, 1.0000)
+resource StandardMaterial3D#e686d35d72817efd
+  albedo_color = rgba(0.4847, 0.4977, 0.3591, 1.0000)
   roughness = 0.3000
   emission_enabled = true
-  emission = rgba(0.9775, 0.7860, 0.2860, 1.0000)
+  emission = rgba(0.7458, 0.7657, 0.5524, 1.0000)
   emission_energy_multiplier = 2.6000
 resource Image#7d4d71fd429f1ce8
   data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #762df4e093d35f80}
 resource ImageTexture#791d212e26875479
   image = Image#7d4d71fd429f1ce8
   metadata/pixelforge_strip = ImageTexture#6f2e98b7112a8110
-resource ShaderMaterial#303b84626d7feef7
+resource ShaderMaterial#89a6bc3700024e3b
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#791d212e26875479
-  shader_parameter/rim_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9500, 0.7200, 0.2200, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -56372,16 +56462,16 @@ resource StandardMaterial3D#33e62af401f49f36
   emission_enabled = true
   emission = rgba(0.8133, 0.6847, 0.5178, 1.0000)
   emission_energy_multiplier = 2.6000
-resource Image#806a7a4a18b005e6
-  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #0db1ffabc708148c}
-resource ImageTexture#ea1d10d403912aa7
-  image = Image#806a7a4a18b005e6
+resource Image#00ab4ad54bed2fab
+  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #0031495fc4b2cfea}
+resource ImageTexture#eb2759974145c9fd
+  image = Image#00ab4ad54bed2fab
   metadata/pixelforge_strip = ImageTexture#62058f7238323af1
-resource ShaderMaterial#3367237ff47577f6
+resource ShaderMaterial#61518ff7da205dbb
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
-  shader_parameter/portrait_tex: Object = Object ImageTexture#ea1d10d403912aa7
+  shader_parameter/portrait_tex: Object = Object ImageTexture#eb2759974145c9fd
   shader_parameter/rim_color: Color = Color rgba(0.5850, 0.4950, 0.7350, 1.0000)
   shader_parameter/inner_glow_color: Color = Color rgba(0.5850, 0.4950, 0.7350, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
@@ -56422,13 +56512,13 @@ resource ShaderMaterial#d839011d50a1581a
   shader_parameter/shield_amount: Float = Float 0.0000
   shader_parameter/is_commander: Float = Float 0.0000
   shader_parameter/mirrored: Bool = Bool true
-resource ShaderMaterial#a32d07d6962cc62c
+resource ShaderMaterial#ad324d621874bde4
   shader = Shader#b644ded61e4d05e3
   render_priority = 0
   next_pass = null
   shader_parameter/portrait_tex: Object = Object ImageTexture#0a9fe64fc1f184ff
-  shader_parameter/rim_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 1.0000)
-  shader_parameter/inner_glow_color: Color = Color rgba(0.9600, 0.3800, 0.2400, 0.4500)
+  shader_parameter/rim_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 1.0000)
+  shader_parameter/inner_glow_color: Color = Color rgba(0.4350, 0.6750, 0.8120, 0.4500)
   shader_parameter/hit_flash: Float = Float 0.0000
   shader_parameter/hit_flash_color: Color = Vector3 (1.0000, 1.0000, 1.0000)
   shader_parameter/frozen_amount: Float = Float 0.0000
@@ -56513,7 +56603,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.9266, 0.0000, -0.5350) y:(0.0000, 1.0000, 0.0000) z:(0.5350, 0.0000, 0.9266) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#5115a82f488041b2
+  material_override = StandardMaterial3D#e686d35d72817efd
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[2]ApexHaloRing MeshInstance3D visible
@@ -56523,7 +56613,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7525, 0.0000)]
-  material_override = ShaderMaterial#303b84626d7feef7
+  material_override = ShaderMaterial#89a6bc3700024e3b
   mesh = QuadMesh#738fc03b6061902c
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[4]HeroAuraLight OmniLight3D visible
@@ -56656,7 +56746,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8712, 0.0000)]
-  material_override = ShaderMaterial#3367237ff47577f6
+  material_override = ShaderMaterial#61518ff7da205dbb
   mesh = QuadMesh#951c897aceeae38b
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[4]HeroAuraLight OmniLight3D visible
@@ -56684,44 +56774,24 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   light_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   light_energy = 1.6500
   omni_range = 3.2000
-node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[1]PedestalRim MeshInstance3D visible
-  transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#863053816d319c66
-  mesh = CylinderMesh#33339ca069ab1c0e
-  surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7596, 0.0000)]
   material_override = ShaderMaterial#b9752d5c3b402897
   mesh = QuadMesh#6366c7dbb6438c01
-  surface_material_override/0 = null
-node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[11]Standee_325/[4]HeroAuraLight OmniLight3D hidden
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-  light_energy = 1.4000
-  omni_range = 3.2000
-node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[1]PedestalRim MeshInstance3D visible
-  transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#863053816d319c66
-  mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7948, 0.0000)]
   material_override = ShaderMaterial#d839011d50a1581a
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
-node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[12]Standee_326/[4]HeroAuraLight OmniLight3D hidden
-  transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
-  light_energy = 1.4000
-  omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[13]Standee_327/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.8063, 0.0000)]
-  material_override = ShaderMaterial#a32d07d6962cc62c
+  material_override = ShaderMaterial#ad324d621874bde4
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[14]Standee_328/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7757, 0.0000)]
-  material_override = ShaderMaterial#fed21306f17fc7a8
+  material_override = ShaderMaterial#1533db8fbc5bc688
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 overlay draw calls of Board: 134
@@ -57017,7 +57087,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#825ec6c1301827a9
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[2]ApexHaloRing MeshInstance3D hidden
@@ -57027,12 +57097,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7527, 0.0000)]
-  material_override = ShaderMaterial#968ecbbc4868cb34
+  material_override = ShaderMaterial#da72d342cc8d388a
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[6]Standee_320/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[0]PedestalBase MeshInstance3D visible
@@ -57042,17 +57112,17 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#825ec6c1301827a9
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7808, 0.0000)]
-  material_override = ShaderMaterial#6c679ef31aec7d82
+  material_override = ShaderMaterial#c8745244cbb2cc81
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[7]Standee_321/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[8]Standee_322/[1]PedestalRim MeshInstance3D visible
@@ -57083,7 +57153,7 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[2]ApexHaloRing MeshInstance3D hidden
@@ -57093,12 +57163,12 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7902, 0.0000)]
-  material_override = ShaderMaterial#7a2ad4a95ed0cf8f
+  material_override = ShaderMaterial#697ce19d09add990
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[9]Standee_323/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[0]PedestalBase MeshInstance3D visible
@@ -57108,17 +57178,17 @@ node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]Standee
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[1]PedestalRim MeshInstance3D visible
   transform = [x:(0.8660, 0.0000, -0.5000) y:(0.0000, 1.0000, 0.0000) z:(0.5000, 0.0000, 0.8660) o:(0.0000, 0.0200, 0.0000)]
-  material_override = StandardMaterial3D#0e2ad51848df1a58
+  material_override = StandardMaterial3D#863053816d319c66
   mesh = CylinderMesh#33339ca069ab1c0e
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[3]StandeeCard MeshInstance3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 0.8290, -0.5592) z:(0.0000, 0.5592, 0.8290) o:(0.0000, 0.7565, 0.0000)]
-  material_override = ShaderMaterial#738c6c57a6730129
+  material_override = ShaderMaterial#1dea5b9bd8495c7d
   mesh = QuadMesh#6366c7dbb6438c01
   surface_material_override/0 = null
 node /BoardGolden/[0]Board/[0]BoardViewportContainer/[0]BoardViewport/[9]StandeeLayer/[10]Standee_324/[4]HeroAuraLight OmniLight3D hidden
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.5500, 0.3500)]
-  light_color = rgba(0.7600, 0.4800, 0.9800, 1.0000)
+  light_color = rgba(0.4350, 0.6750, 0.8120, 1.0000)
   light_energy = 1.4000
   omni_range = 3.2000
 overlay draw calls of Board: 81
@@ -58549,12 +58619,6 @@ overlay draw calls of Board: 53
   rect rect((144.0009, 143.0046) (60.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((144.0009, 143.0046) (30.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 == checkpoint 759 at frame 2154: the hero's standee shown an apex unit instead, a size smaller
-resource StandardMaterial3D#e686d35d72817efd
-  albedo_color = rgba(0.4847, 0.4977, 0.3591, 1.0000)
-  roughness = 0.3000
-  emission_enabled = true
-  emission = rgba(0.7458, 0.7657, 0.5524, 1.0000)
-  emission_energy_multiplier = 2.6000
 resource Image#5730a588033547be
   data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #bcc9f989ba740a30}
 resource ImageTexture#4074ae982ee597d3
