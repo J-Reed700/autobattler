@@ -32,7 +32,7 @@ internal static class ChartDock
         var legend = new StarChartLegendBar(art);
         legend.FilterChanged += filter;
         legend.SketchModeToggled += sketch.SetSketchMode;
-        legend.InkColorSelected += sketch.SetInkColorIndex;
+        legend.InkColorSelected += sketch.SetInkColor;
         legend.UndoSketchRequested += sketch.UndoStroke;
         legend.ClearSketchRequested += sketch.ClearStrokes;
         sketch.StrokeCountChanged += legend.UpdateStrokeCount;

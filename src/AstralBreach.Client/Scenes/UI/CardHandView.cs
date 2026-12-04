@@ -39,6 +39,8 @@ public partial class CardHandView : Control
         RecalculateTargets();
     }
 
+    public override void _ExitTree() => Resized -= RecalculateTargets;
+
     public void SetHand(IReadOnlyList<CardSnapshot> hand, CardInstanceId? selectedCardId)
     {
         ArgumentNullException.ThrowIfNull(hand);
@@ -122,7 +124,7 @@ public partial class CardHandView : Control
 
     public override void _Process(double delta)
     {
-        if (_orderedSlots.Count == 0)
+        if (!IsVisibleInTree() || _orderedSlots.Count == 0)
         {
             return;
         }

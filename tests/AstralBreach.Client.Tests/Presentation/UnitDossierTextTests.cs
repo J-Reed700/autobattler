@@ -52,4 +52,11 @@ public sealed class UnitDossierTextTests
         Assert.Equal("★★ Veteran: +1 Range", UnitDossierText.VeteranPreview("+1 Range"));
         Assert.Equal("★★★ Apex: +2 Range", UnitDossierText.ApexPreview("+2 Range"));
     }
+
+    [Fact]
+    public void UnknownArchetypeOrTargetingPriorityThrows()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => UnitDossierText.ArchetypeTag((MovementArchetype)999));
+        Assert.Throws<ArgumentOutOfRangeException>(() => UnitDossierText.Targeting((TargetingPriority)999));
+    }
 }

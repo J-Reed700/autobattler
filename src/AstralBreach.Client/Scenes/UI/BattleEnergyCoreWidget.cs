@@ -18,9 +18,14 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
     private readonly PanelContainer[] _pipCells = new PanelContainer[MaxDisplayPips];
     private readonly Label[] _pileValueLabels = new Label[4];
     private readonly Label _toastLabel;
+    private readonly StyleBoxFlat _litPipStyle;
+    private readonly StyleBoxFlat _unlitPipStyle;
 
     public BattleEnergyCoreWidget()
     {
+        _litPipStyle = AstralUiKit.MakeTacticalPanel(AstralPalette.AccentBrassBright, AstralPalette.AccentBrass, cornerRadius: 2, borderWidth: 1, shadowSize: 3);
+        _unlitPipStyle = AstralUiKit.MakeTacticalPanel(AstralPalette.SurfaceInset, AstralPalette.Hairline, cornerRadius: 2, borderWidth: 1, shadowSize: 0);
+
         CustomMinimumSize = new Vector2(258f, 0f);
         AddThemeConstantOverride("separation", 8);
 
@@ -87,9 +92,7 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
             }
 
             bool lit = i < currentEnergy;
-            Color fill = lit ? AstralPalette.AccentBrassBright : AstralPalette.SurfaceInset;
-            Color rim = lit ? AstralPalette.AccentBrass : AstralPalette.Hairline;
-            pip.AddThemeStyleboxOverride("panel", AstralUiKit.MakeTacticalPanel(fill, rim, cornerRadius: 2, borderWidth: 1, shadowSize: lit ? 3 : 0));
+            pip.AddThemeStyleboxOverride("panel", lit ? _litPipStyle : _unlitPipStyle);
         }
     }
 

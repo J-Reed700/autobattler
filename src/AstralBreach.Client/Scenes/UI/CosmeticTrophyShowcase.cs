@@ -40,7 +40,7 @@ public sealed partial class CosmeticTrophyShowcase : VBoxContainer
     public void ShowTrophy(CosmeticDefId? trophyId, CommanderDefId commanderId, IContentCatalog catalog, HeroCosmeticsSnapshot cosmetics)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        _trophy = trophyId is { } id ? catalog.Cosmetics[id] : null;
+        _trophy = trophyId is { } id ? catalog.GetCosmetic(id) : null;
         _commanderId = commanderId;
         RefreshHeroCosmetics(cosmetics);
     }

@@ -6,6 +6,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 
 /// <summary>What a major spoil's card in the reward modal shows: the elite relic or the cybernetic gear.</summary>
+/// <param name="Kind">Whether the spoil is a relic or gear, for resolving its art.</param>
 /// <param name="Eyebrow">The kind of spoil, over its name.</param>
 /// <param name="RarityText">The spoil's rarity, on its badge.</param>
 /// <param name="Title">The spoil's name.</param>
@@ -13,6 +14,7 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 /// <param name="ButtonText">The claim button's text, which says when the spoil is claimed or forfeited.</param>
 /// <param name="State">Whether the spoil can still be claimed.</param>
 internal sealed record SpoilCardModel(
+    SpoilKind Kind,
     string Eyebrow,
     string RarityText,
     string Title,
@@ -29,6 +31,7 @@ internal sealed record SpoilCardModel(
         RelicDefinition definition,
         MajorSpoilsOffer offer) =>
         new(
+            SpoilKind.Relic,
             "ELITE RELIC",
             BadgeText.For(definition.Rarity),
             definition.Name,
@@ -42,6 +45,7 @@ internal sealed record SpoilCardModel(
         ItemDefinition definition,
         MajorSpoilsOffer offer) =>
         new(
+            SpoilKind.Gear,
             "CYBERNETIC GEAR",
             BadgeText.For(definition.Rarity),
             definition.Name,
@@ -61,6 +65,14 @@ internal sealed record SpoilCardModel(
     {
         SpoilState.Claimed => "CLAIMED",
         SpoilState.Forfeited => "FORFEITED",
-        _ => offer == MajorSpoilsOffer.EitherOne ? choose : claim
+        SpoilState.Open => OpenClaimText(offer, choose, claim),
+        _ => throw new ArgumentOutOfRangeException(nameof(state), state, "Unsupported spoil state.")
+    };
+
+    private static string OpenClaimText(MajorSpoilsOffer offer, string choose, string claim) => offer switch
+    {
+        MajorSpoilsOffer.EitherOne => choose,
+        MajorSpoilsOffer.AtMostOne or MajorSpoilsOffer.Both => claim,
+        _ => throw new ArgumentOutOfRangeException(nameof(offer), offer, "Unsupported major spoils offer.")
     };
 }

@@ -60,10 +60,12 @@ public static class CardArtResolver
     public static string ResolveGearKey(string? name, string? description) =>
         ResolveAugmentKey(null, $"{name} {description}");
 
-    public static string ResolveSpoilKey(string eyebrow, string? title, string? description) =>
-        eyebrow.Contains("RELIC", StringComparison.OrdinalIgnoreCase)
-            ? ResolveRelicKey(title, description)
-            : ResolveGearKey(title, description);
+    public static string ResolveSpoilKey(SpoilKind kind, string? title, string? description) => kind switch
+    {
+        SpoilKind.Relic => ResolveRelicKey(title, description),
+        SpoilKind.Gear => ResolveGearKey(title, description),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported spoil kind.")
+    };
 
     public static string ResolveRelicKey(string? name, string? description)
     {
