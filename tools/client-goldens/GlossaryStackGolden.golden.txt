@@ -10422,14 +10422,57 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_styles/focus = StyleBoxFlat#e7c059a8d1b889e9
   text = "Rift Bleed"
 gone /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[3]~
--- checkpoint 450 at frame 3643: #b4408679a44a01ad over 37 blocks
--- checkpoint 451 at frame 3644: #b83ebe9007541148 over 37 blocks
--- checkpoint 452 at frame 3646: #1a6f9a576de8c095 over 37 blocks
--- checkpoint 453 at frame 3650: #f3069b2a4c7badb9 over 37 blocks
--- checkpoint 454 at frame 3658: #f3069b2a4c7badb9 over 37 blocks
--- checkpoint 455 at frame 3674: #f3069b2a4c7badb9 over 37 blocks
--- checkpoint 456 at frame 3706: #f3069b2a4c7badb9 over 37 blocks
+-- checkpoint 450 at frame 3643: #a21d3108bf09fdef over 37 blocks
+-- checkpoint 451 at frame 3644: #5bd86a417283bd39 over 37 blocks
+-- checkpoint 452 at frame 3646: #5a8fbf86ea4d9bf5 over 37 blocks
+-- checkpoint 453 at frame 3650: #1e94e1c8ebf131bd over 37 blocks
+-- checkpoint 454 at frame 3658: #1e94e1c8ebf131bd over 37 blocks
+-- checkpoint 455 at frame 3674: #1e94e1c8ebf131bd over 37 blocks
+-- checkpoint 456 at frame 3706: #1e94e1c8ebf131bd over 37 blocks
 == checkpoint 457 at frame 3707: trait_forge opened on a closed overlay
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
+  position = (500.0000, 320.5000)
+  size = (440.0000, 259.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 0.5000
+  anchor_top = 0.5000
+  anchor_right = 0.5000
+  anchor_bottom = 0.5000
+  offset_left = -220.0000
+  offset_top = -129.5000
+  offset_right = 220.0000
+  offset_bottom = 129.5000
+  mouse_filter = 1
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (440.0000, 259.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 1
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (440.0000, 259.0000)
+  minimum_size = (440.0000, 259.0000)
+  custom_minimum_size = (440.0000, 0.0000)
+  clip_contents = true
+  layout_mode = 0
+  offset_right = 440.0000
+  offset_bottom = 259.0000
+  pivot_offset = (220.0000, 129.5000)
+  size_flags_vertical = 0
+  theme_override_styles/panel = StyleBoxFlat#9c2e7838b86611a8
+  metadata/depth_from_top = 0
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (438.0000, 257.0000)
+  minimum_size = (436.0000, 257.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/separation = 0
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (438.0000, 69.0000)
@@ -10469,11 +10512,30 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 20
   text = "Forge"
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 71.0000)
+  size = (438.0000, 186.0000)
+  minimum_size = (436.0000, 186.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 18
+  theme_override_constants/margin_bottom = 16
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~ VBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (402.0000, 158.0000)
+  minimum_size = (400.0000, 158.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/separation = 10
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[2]GlossaryBodyRichText RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 35.0000)
-  size = (402.0000, 38.0000)
-  minimum_size = (400.0000, 38.0000)
-  custom_minimum_size = (400.0000, 38.0000)
+  size = (402.0000, 54.0000)
+  minimum_size = (400.0000, 54.0000)
+  custom_minimum_size = (400.0000, 54.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 0
@@ -10488,10 +10550,35 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   theme_override_font_sizes/bold_italics_font_size = 13
   theme_override_font_sizes/italics_font_size = 13
   bbcode_enabled = true
-  text = text[475] #34a86c8c20fef058
+  text = text[540] #2cfeb11600de8c69
   fit_content = true
   scroll_active = false
   meta_underlined = false
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[3]~ ColorRect visible
+  position = (0.0000, 99.0000)
+  size = (402.0000, 1.0000)
+  minimum_size = (0.0000, 1.0000)
+  custom_minimum_size = (0.0000, 1.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.1850, 0.2180, 0.2780, 0.3500)
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[4]~ Label visible
+  position = (0.0000, 110.0000)
+  size = (402.0000, 14.0000)
+  minimum_size = (45.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_font_sizes/font_size = 10
+  text = "SEE ALSO"
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~ HFlowContainer visible
+  position = (0.0000, 134.0000)
+  size = (402.0000, 24.0000)
+  minimum_size = (400.0000, 24.0000)
+  custom_minimum_size = (400.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 6
+  theme_override_constants/v_separation = 6
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[0]~ Button visible
   position = (0.0000, 0.0000)
   size = (51.0000, 24.0000)
@@ -10576,6 +10663,49 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
 -- checkpoint 463 at frame 3739: #f9617f47ee645e12 over 38 blocks
 -- checkpoint 464 at frame 3771: #f9617f47ee645e12 over 38 blocks
 == checkpoint 465 at frame 3772: trait_eclipse opened on a closed overlay
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~ Control visible
+  position = (500.0000, 328.5000)
+  size = (440.0000, 243.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_left = 0.5000
+  anchor_top = 0.5000
+  anchor_right = 0.5000
+  anchor_bottom = 0.5000
+  offset_left = -220.0000
+  offset_top = -121.5000
+  offset_right = 220.0000
+  offset_bottom = 121.5000
+  mouse_filter = 1
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~ Control visible
+  position = (0.0000, 0.0000)
+  size = (440.0000, 243.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  mouse_filter = 1
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
+  size = (440.0000, 243.0000)
+  minimum_size = (440.0000, 243.0000)
+  custom_minimum_size = (440.0000, 0.0000)
+  clip_contents = true
+  layout_mode = 0
+  offset_right = 440.0000
+  offset_bottom = 243.0000
+  pivot_offset = (220.0000, 121.5000)
+  size_flags_vertical = 0
+  theme_override_styles/panel = StyleBoxFlat#9c2e7838b86611a8
+  metadata/depth_from_top = 0
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~ VBoxContainer visible
+  position = (1.0000, 1.0000)
+  size = (438.0000, 241.0000)
+  minimum_size = (436.0000, 241.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/separation = 0
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 2.0000)
   size = (438.0000, 69.0000)
@@ -10615,6 +10745,25 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 20
   text = "Eclipse"
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~ MarginContainer visible
+  position = (0.0000, 71.0000)
+  size = (438.0000, 170.0000)
+  minimum_size = (436.0000, 170.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/margin_left = 18
+  theme_override_constants/margin_top = 12
+  theme_override_constants/margin_right = 18
+  theme_override_constants/margin_bottom = 16
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~ VBoxContainer visible
+  position = (18.0000, 12.0000)
+  size = (402.0000, 142.0000)
+  minimum_size = (400.0000, 142.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 0
+  theme_override_constants/separation = 10
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[2]GlossaryBodyRichText RichTextLabel (GlossaryRichText) visible
   position = (0.0000, 35.0000)
   size = (402.0000, 38.0000)
@@ -10638,6 +10787,31 @@ node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[3]~ ColorRect visible
+  position = (0.0000, 83.0000)
+  size = (402.0000, 1.0000)
+  minimum_size = (0.0000, 1.0000)
+  custom_minimum_size = (0.0000, 1.0000)
+  layout_mode = 2
+  mouse_filter = 2
+  color = rgba(0.1850, 0.2180, 0.2780, 0.3500)
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[4]~ Label visible
+  position = (0.0000, 94.0000)
+  size = (402.0000, 14.0000)
+  minimum_size = (45.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.5450, 0.5920, 0.6680, 1.0000)
+  theme_override_font_sizes/font_size = 10
+  text = "SEE ALSO"
+node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~ HFlowContainer visible
+  position = (0.0000, 118.0000)
+  size = (402.0000, 24.0000)
+  minimum_size = (400.0000, 24.0000)
+  custom_minimum_size = (400.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  theme_override_constants/h_separation = 6
+  theme_override_constants/v_separation = 6
 node /GlossaryStackGolden/[0]Main/[0]GlossaryStack/[1]~/[1]~/[0]~/[0]~/[2]~/[0]~/[5]~/[0]~ Button visible
   position = (0.0000, 0.0000)
   size = (71.0000, 24.0000)
