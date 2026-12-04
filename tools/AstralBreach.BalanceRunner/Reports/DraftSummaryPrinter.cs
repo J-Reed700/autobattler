@@ -13,8 +13,9 @@ internal static class DraftSummaryPrinter
         int fights = DraftCampaign.Fights.Length;
 
         output.WriteLine();
-        output.WriteLine(
-            $"# Monte Carlo Drafted-Deck Run Simulation ({modeLabel}, {trials} runs/commander, {fights}-fight campaign, {elapsed.TotalSeconds:F2}s)");
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"# Monte Carlo Drafted-Deck Run Simulation ({modeLabel}, {trials} runs/commander, {fights}-fight campaign, {elapsed.TotalSeconds:F2}s)"));
         output.WriteLine();
         output.WriteLine($"| Commander | Act 1 Clear% | Act 2 Clear% | Full 3-Act Clear% | Avg Fights / {fights} | Avg HP% Remaining | Avg Unattributed DoT/Fight | Parity Status |");
         output.WriteLine("| --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |");

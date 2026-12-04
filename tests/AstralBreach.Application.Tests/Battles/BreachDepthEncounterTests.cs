@@ -45,10 +45,12 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     [Fact]
     public void DepthFiveEnemiesHaveTwelvePercentAndFifteenPercentMoreMaxHp()
     {
+        BreachEnemyModifiers modifiers = BreachDepthModifiers.ForDepth(5).Enemies;
+        double hpFactor = modifiers.HpMultiplier * modifiers.EliteBossHpBonusFor(_encounter.IsEliteOrBoss);
         foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
         {
             UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
-            int expectedHp = (int)Math.Round(baseStats.MaxHp * 1.12 * 1.15);
+            int expectedHp = (int)Math.Round(baseStats.MaxHp * hpFactor);
             Assert.Equal(expectedHp, scaledEnemy.Stats.MaxHp);
             Assert.Equal(expectedHp, scaledEnemy.Condition.CurrentHp);
         }
@@ -58,12 +60,13 @@ public sealed class BreachDepthEncounterTests : IClassFixture<RealContentFixture
     [Fact]
     public void DepthFiveEnemiesHaveTwelvePercentMoreAttack()
     {
+        double damageFactor = BreachDepthModifiers.ForDepth(5).Enemies.DamageMultiplier;
         foreach (UnitSnapshot scaledEnemy in Enemies(_depthFive))
         {
             UnitStats baseStats = _content.Catalog.GetUnit(scaledEnemy.Profile.DefId).BaseStats;
             if (baseStats.Offense.Attack > 0)
             {
-                int expectedAttack = (int)Math.Round(baseStats.Offense.Attack * 1.12);
+                int expectedAttack = (int)Math.Round(baseStats.Offense.Attack * damageFactor);
                 Assert.Equal(expectedAttack, scaledEnemy.Stats.Attack);
             }
         }

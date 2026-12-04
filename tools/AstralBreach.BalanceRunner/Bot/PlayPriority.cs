@@ -53,8 +53,9 @@ internal sealed class PlayPriority(IContentCatalog catalog)
 
         if (CardEffects.Has<ForgeConstructStep>(order))
         {
-            bool hasColossus = view.Allies.Any(u => u.Profile.DefId == ForgeColossus.Id);
-            return !hasColossus && card.Cost.StarCost == 0 ? PlayTier.Immediate : PlayTier.Setup;
+            UnitDefId construct = CardEffects.First<ForgeConstructStep>(order).Construct;
+            bool hasConstruct = view.Allies.Any(u => u.Profile.DefId == construct);
+            return !hasConstruct && card.Cost.StarCost == 0 ? PlayTier.Immediate : PlayTier.Setup;
         }
 
         // Conduit before the Eclipse payoffs that spend it; promotions after the units they promote.

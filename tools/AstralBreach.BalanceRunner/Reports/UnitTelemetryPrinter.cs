@@ -9,8 +9,9 @@ internal static class UnitTelemetryPrinter
     public static void Print(TextWriter output, string modeLabel, int trials, TimeSpan elapsed, UnitReport report)
     {
         output.WriteLine();
-        output.WriteLine(
-            $"# Unit Combat Telemetry & OP Outlier Detector ({modeLabel}, {trials} trials/cell, {elapsed.TotalSeconds:F2}s)");
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"# Unit Combat Telemetry & OP Outlier Detector ({modeLabel}, {trials} trials/cell, {elapsed.TotalSeconds:F2}s)"));
         output.WriteLine();
         output.WriteLine("Peer Median EfficiencyScore by UnitClass: " + string.Join(
             ", ",

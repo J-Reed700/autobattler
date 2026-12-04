@@ -129,4 +129,10 @@ public sealed class GauntletRunnerTests
 
         Assert.Throws<InvalidOperationException>(() => new DudCardCatalog(withDud));
     }
+
+    [Fact]
+    public void EmptyGauntletEncountersAreRefused()
+    {
+        Assert.Throws<ArgumentException>(() => new GauntletRunner(ShippedContent.Catalog, RealBattle.ProfileBuilder, []));
+    }
 }

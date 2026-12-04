@@ -21,7 +21,6 @@ internal sealed class CardsSuite(
 {
     public void Run(BalanceRunOptions options)
     {
-        var stopwatch = Stopwatch.StartNew();
         var gauntlet = new GauntletRunner(catalog, profiles, GauntletEncounters.Resolve(catalog));
         List<CardDefinition> auditCards = catalog.Cards.Values
             .Where(OfferableCards.IsOffered)
@@ -31,6 +30,7 @@ internal sealed class CardsSuite(
 
         foreach (BattleModeKind mode in options.Modes)
         {
+            var stopwatch = Stopwatch.StartNew();
             var conditions = new TrialConditions(mode, options.Depth, options.Trials);
             Dictionary<CommanderDefId, GauntletMetrics> baselines =
                 roster.Commanders.ToDictionary(c => c.Id, c => gauntlet.RunBaseline(c, conditions));

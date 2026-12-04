@@ -28,8 +28,9 @@ internal sealed class StarfallVolley : IOrderTactic
         }
 
         int stars = view.Snapshot.Resources.Stars;
-        (int baseDamage, int perStar) = CardEffects.DamagePerStar(play.Order);
-        int projectedDamage = baseDamage + (perStar * Math.Max(0, stars - play.Card.Cost.StarCost));
+        (int baseDamage, double fluxRatio, int perStar) = CardEffects.DamagePerStar(play.Order);
+        int fluxScaledBase = baseDamage + (int)Math.Round(view.Commander.Stats.Flux * fluxRatio);
+        int projectedDamage = fluxScaledBase + (perStar * Math.Max(0, stars - play.Card.Cost.StarCost));
         bool killsEveryEnemy = view.Enemies.All(e => e.Condition.CurrentHp + e.Condition.Shield <= projectedDamage);
 
         return (stars >= StarsForSeveralEnemies && view.Enemies.Length >= SeveralEnemies) || killsEveryEnemy || stars >= StarsToFireAnyway

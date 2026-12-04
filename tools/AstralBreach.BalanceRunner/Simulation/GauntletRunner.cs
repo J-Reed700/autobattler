@@ -8,11 +8,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.BalanceRunner.Simulation;
 
 /// <summary>Fights a commander through a fixed gauntlet, with extra copies of one card in its deck or of a card the bot never plays, with <c>fight</c> or the bot's battle.</summary>
-internal sealed class GauntletRunner(
-    IContentCatalog shippedCatalog,
-    ProgressionProfileBuilder profiles,
-    ImmutableArray<EncounterDefinition> gauntlet,
-    BattleFight? fight = null)
+internal sealed class GauntletRunner
 {
     private const int InjectedCopies = 2;
 
@@ -20,10 +16,29 @@ internal sealed class GauntletRunner(
     private const int FirstActNumber = 1;
     private const int SecondActNumber = 2;
 
-    private readonly BattleFight _fight = fight ?? BotBattleRunner.Run;
+    private readonly ProgressionProfileBuilder _profiles;
+    private readonly ImmutableArray<EncounterDefinition> _gauntlet;
+    private readonly BattleFight _fight;
 
     // Every deck carries the same number of extra cards, so the same seed shuffles the baseline's and the card's alike.
-    private readonly DudCardCatalog _catalog = new(shippedCatalog);
+    private readonly DudCardCatalog _catalog;
+
+    public GauntletRunner(
+        IContentCatalog shippedCatalog,
+        ProgressionProfileBuilder profiles,
+        ImmutableArray<EncounterDefinition> gauntlet,
+        BattleFight? fight = null)
+    {
+        if (gauntlet.IsDefaultOrEmpty)
+        {
+            throw new ArgumentException("Gauntlet encounters cannot be empty.", nameof(gauntlet));
+        }
+
+        _profiles = profiles;
+        _gauntlet = gauntlet;
+        _fight = fight ?? BotBattleRunner.Run;
+        _catalog = new DudCardCatalog(shippedCatalog);
+    }
 
     /// <summary>The commander's results with the deck it has at each act, plus <see cref="InjectedCopies"/> copies of a card the bot never plays.</summary>
     public GauntletMetrics RunBaseline(CommanderDefinition commander, TrialConditions conditions) =>
@@ -35,21 +50,21 @@ internal sealed class GauntletRunner(
 
     private GauntletMetrics Run(CommanderDefinition commander, TrialConditions conditions, CardDefId? injectedCardId)
     {
-        ProgressionProfile firstAct = profiles.Build(commander, FirstActNumber);
-        ProgressionProfile secondAct = profiles.Build(commander, SecondActNumber);
+        ProgressionProfile firstAct = _profiles.Build(commander, FirstActNumber);
+        ProgressionProfile secondAct = _profiles.Build(commander, SecondActNumber);
 
         CardDefId extraCardId = injectedCardId ?? DudCardCatalog.Dud.Id;
         firstAct = firstAct.WithInjectedCopies(extraCardId, InjectedCopies);
         secondAct = secondAct.WithInjectedCopies(extraCardId, InjectedCopies);
 
         var tally = default(GauntletTally);
-        foreach (EncounterDefinition encounter in gauntlet)
+        foreach (EncounterDefinition encounter in _gauntlet)
         {
             ProgressionProfile profile = encounter.ActNumber <= FirstActNumber ? firstAct : secondAct;
             tally = FightEncounter(tally, commander, profile, encounter, conditions, injectedCardId);
         }
 
-        return tally.MetricsOver(gauntlet.Length * conditions.Trials);
+        return tally.MetricsOver(_gauntlet.Length * conditions.Trials);
     }
 
     private GauntletTally FightEncounter(

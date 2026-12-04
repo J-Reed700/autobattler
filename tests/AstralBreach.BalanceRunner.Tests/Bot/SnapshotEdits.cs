@@ -30,6 +30,9 @@ internal static class SnapshotEdits
     public static BattleSnapshot WithShield(this BattleSnapshot snapshot, UnitSnapshot unit, int shield) =>
         snapshot.WithUnit(unit, u => u with { Condition = u.Condition with { Shield = shield } });
 
+    public static BattleSnapshot WithFlux(this BattleSnapshot snapshot, UnitSnapshot unit, int flux) =>
+        snapshot.WithUnit(unit, u => u with { Stats = u.Stats with { Flux = flux } });
+
     public static BattleSnapshot WithStatus(this BattleSnapshot snapshot, UnitSnapshot unit, StatusType status, int stacks) =>
         snapshot.WithUnit(unit, u => u with
         {

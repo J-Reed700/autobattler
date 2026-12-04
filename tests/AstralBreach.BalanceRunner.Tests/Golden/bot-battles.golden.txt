@@ -741,7 +741,7 @@ battle kaelen | act 1 | enc_01_skirmish | RealtimeBlitz | seed 2
   unit bone_drone deployments=2 damageDealt=20 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=40 deaths=1
 battle kaelen | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=95
+  unattributedStatusDamage=87
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=1
   card card_blight_spitter plays=2
@@ -772,7 +772,7 @@ battle kaelen | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 2
   unit plague_harvester deployments=1 damageDealt=179 kills=5 casts=2 shield=93 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=109 deaths=0
 battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=119
+  unattributedStatusDamage=108
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=1
   card card_blight_spitter plays=2
@@ -788,7 +788,7 @@ battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 1
   unit bone_drone deployments=4 damageDealt=44 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=98 deaths=2
 battle kaelen | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=5
-  unattributedStatusDamage=185
+  unattributedStatusDamage=150
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=2
@@ -822,7 +822,7 @@ battle kaelen | act 1 | enc_03_obsidian_warden | TacticalClash | seed 1
   unit plague_harvester deployments=1 damageDealt=104 kills=0 casts=1 shield=56 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=263 deaths=1
 battle kaelen | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=166
+  unattributedStatusDamage=132
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=3
@@ -838,7 +838,7 @@ battle kaelen | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   unit bone_drone deployments=9 damageDealt=169 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=375 deaths=7
 battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=89
+  unattributedStatusDamage=84
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=1
   card card_blight_spitter plays=2
@@ -853,7 +853,7 @@ battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   unit bone_drone deployments=3 damageDealt=24 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=107 deaths=2
 battle kaelen | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=82 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=197
+  unattributedStatusDamage=168
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=1
@@ -921,7 +921,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1
   unit nanite_wisp deployments=1 damageDealt=25 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=43 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=183
+  unattributedStatusDamage=178
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -937,7 +937,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 2
   unit plague_harvester deployments=1 damageDealt=65 kills=1 casts=1 shield=22 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=192 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=232
+  unattributedStatusDamage=177
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_bone_drone plays=2
@@ -953,7 +953,7 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   unit nanite_wisp deployments=1 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=28 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=155
+  unattributedStatusDamage=150
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -967,7 +967,7 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   unit ossuary_behemoth deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=188 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=368
+  unattributedStatusDamage=350
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_bone_drone plays=2
@@ -986,7 +986,7 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   unit nanite_wisp deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=45 deaths=1
 battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=134
+  unattributedStatusDamage=129
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1001,7 +1001,7 @@ battle kaelen | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 2
   unit plague_harvester deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=173 deaths=1
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   won=True hpLeft=28 maxHp=117 hpLeftPercent=23.931623931623932 pulses=7
-  unattributedStatusDamage=291
+  unattributedStatusDamage=282
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_bone_drone plays=3
@@ -1021,7 +1021,7 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   unit blight_spitter deployments=1 damageDealt=92 kills=1 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=92 deaths=1
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=167
+  unattributedStatusDamage=162
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1035,7 +1035,7 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   unit ossuary_behemoth deployments=1 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=136 deaths=0
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=246
+  unattributedStatusDamage=232
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_bone_drone plays=2
@@ -1053,7 +1053,7 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   unit nanite_wisp deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=47 deaths=1
 battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=128
+  unattributedStatusDamage=123
   card card_dark_pact plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1068,7 +1068,7 @@ battle kaelen | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 2
   unit plague_harvester deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=131 deaths=0
 battle kaelen | act 3 | enc_act3_astral_wardens | TacticalClash | seed 1
   won=True hpLeft=127 maxHp=127 hpLeftPercent=100 pulses=2
-  unattributedStatusDamage=370
+  unattributedStatusDamage=310
   card card_morthos_ossuary_sovereign plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1121,7 +1121,7 @@ battle kaelen | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 1
   unit plague_harvester deployments=2 damageDealt=42 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=336 deaths=2
 battle kaelen | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=239
+  unattributedStatusDamage=234
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=1
@@ -1141,7 +1141,7 @@ battle kaelen | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 2
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=8 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=232
+  unattributedStatusDamage=227
   card card_morthos_ossuary_sovereign plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1164,7 +1164,7 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   unit nanite_wisp deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=58 deaths=2
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=254
+  unattributedStatusDamage=240
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=2
@@ -1186,7 +1186,7 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=128
+  unattributedStatusDamage=123
   card card_morthos_ossuary_sovereign plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1201,7 +1201,7 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   unit plague_harvester deployments=1 damageDealt=14 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=179 deaths=1
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=77
+  unattributedStatusDamage=72
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=1
@@ -1215,7 +1215,7 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   unit plague_harvester deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=375
+  unattributedStatusDamage=340
   card card_morthos_ossuary_sovereign plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1239,7 +1239,7 @@ battle kaelen | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 1
   unit nanite_wisp deployments=1 damageDealt=8 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=35 deaths=1
 battle kaelen | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=182
+  unattributedStatusDamage=171
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=1
@@ -1257,7 +1257,7 @@ battle kaelen | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 2
   unit plague_harvester deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=72 deaths=0
 battle kaelen | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=105
+  unattributedStatusDamage=100
   card card_morthos_ossuary_sovereign plays=1
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -1270,7 +1270,7 @@ battle kaelen | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 1
   unit bone_drone deployments=4 damageDealt=64 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=208 deaths=4
 battle kaelen | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=71
+  unattributedStatusDamage=66
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=1
@@ -1332,7 +1332,7 @@ battle vexia | act 1 | enc_01_skirmish | RealtimeBlitz | seed 2
   unit bone_drone deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=1
 battle vexia | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=69
+  unattributedStatusDamage=64
   card card_temporal_executioner plays=2
   card card_bone_drone plays=1
   card card_chrono_lancer plays=1
@@ -1344,7 +1344,7 @@ battle vexia | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 overload=0 damageTaken=67 deaths=1
 battle vexia | act 1 | enc_act1_elite_brood_nest | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=4
-  unattributedStatusDamage=129
+  unattributedStatusDamage=124
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_bone_drone plays=2
@@ -1396,7 +1396,7 @@ battle vexia | act 1 | enc_act1_elite_brood_nest | RealtimeBlitz | seed 2
   unit chrono_warden deployments=1 damageDealt=90 kills=0 casts=1 shield=22 heal=0 blight=0 stasis=12 riftBleed=0 burn=0 overload=0 damageTaken=77 deaths=0
 battle vexia | act 1 | enc_03_obsidian_warden | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=67
+  unattributedStatusDamage=62
   card card_temporal_executioner plays=2
   card card_bone_drone plays=1
   card card_chrono_lancer plays=1
@@ -1408,7 +1408,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | TacticalClash | seed 1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=61
+  unattributedStatusDamage=56
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_bone_drone plays=2
@@ -1421,7 +1421,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | TacticalClash | seed 2
   unit temporal_executioner deployments=2 damageDealt=20 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=69 deaths=1
 battle vexia | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=83
+  unattributedStatusDamage=78
   card card_temporal_executioner plays=2
   card card_bone_drone plays=1
   card card_chrono_reaper_edge plays=1
@@ -1435,7 +1435,7 @@ battle vexia | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 1
   unit chrono_lancer deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=10 deaths=0
 battle vexia | act 1 | enc_03_obsidian_warden | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=78 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=115
+  unattributedStatusDamage=110
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_bone_drone plays=1
@@ -1518,7 +1518,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 2
   unit phase_stalker deployments=1 damageDealt=72 kills=1 casts=1 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=167
+  unattributedStatusDamage=162
   card card_temporal_executioner plays=2
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
@@ -1538,7 +1538,7 @@ battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 1
   unit phase_stalker deployments=1 damageDealt=22 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=183
+  unattributedStatusDamage=178
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_chrono_reaper_edge plays=1
@@ -1557,7 +1557,7 @@ battle vexia | act 2 | enc_act2_elite_crucible_guard | TacticalClash | seed 2
   unit phase_stalker deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=205
+  unattributedStatusDamage=200
   card card_temporal_executioner plays=1
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
@@ -1573,7 +1573,7 @@ battle vexia | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 1
   unit bone_drone deployments=1 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_elite_crucible_guard | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=165
+  unattributedStatusDamage=160
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_chrono_reaper_edge plays=1
@@ -1610,7 +1610,7 @@ battle vexia | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 1
   unit phase_stalker deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=1 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=64 deaths=1
 battle vexia | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=125
+  unattributedStatusDamage=120
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_chrono_reaper_edge plays=1
@@ -1624,7 +1624,7 @@ battle vexia | act 2 | enc_act2_boss_eclipse_archon | TacticalClash | seed 2
   unit chrono_warden deployments=1 damageDealt=59 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=114 deaths=1
 battle vexia | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=137
+  unattributedStatusDamage=132
   card card_temporal_executioner plays=1
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
@@ -1640,7 +1640,7 @@ battle vexia | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 1
   unit bone_drone deployments=1 damageDealt=4 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_boss_eclipse_archon | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=129
+  unattributedStatusDamage=124
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=1
   card card_chrono_reaper_edge plays=1
@@ -1730,7 +1730,7 @@ battle vexia | act 3 | enc_act3_astral_wardens | RealtimeBlitz | seed 2
   unit phase_stalker deployments=1 damageDealt=13 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=113
+  unattributedStatusDamage=108
   card card_vex9_rift_phantom plays=1
   card card_chrono_lancer plays=2
   card card_chrono_reaper_edge plays=1
@@ -1746,7 +1746,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   unit rift_obelisk deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=2 burn=0 overload=0 damageTaken=68 deaths=1
 battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=111
+  unattributedStatusDamage=106
   card card_vex9_rift_phantom plays=1
   card card_temporal_executioner plays=2
   card card_chrono_lancer plays=2
@@ -1770,7 +1770,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   unit chrono_warden deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=16 deaths=0
 battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=97
+  unattributedStatusDamage=92
   card card_vex9_rift_phantom plays=1
   card card_chrono_lancer plays=2
   card card_chrono_reaper_edge plays=1
@@ -1785,7 +1785,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   unit chronos4_temporal_archon deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=75
+  unattributedStatusDamage=70
   card card_vex9_rift_phantom plays=1
   card card_temporal_executioner plays=2
   card card_chrono_lancer plays=2
@@ -1803,7 +1803,7 @@ battle vexia | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 2
   unit phase_stalker deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 1
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=1
-  unattributedStatusDamage=25
+  unattributedStatusDamage=20
   card card_vex9_rift_phantom plays=1
   card card_chrono_lancer plays=2
   card card_chrono_reaper_edge plays=1
@@ -1812,7 +1812,7 @@ battle vexia | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 1
   unit chrono_lancer deployments=1 damageDealt=60 kills=0 casts=1 shield=0 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 overload=0 damageTaken=70 deaths=1
 battle vexia | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=103
+  unattributedStatusDamage=98
   card card_vex9_rift_phantom plays=1
   card card_temporal_executioner plays=2
   card card_chrono_lancer plays=2
@@ -1832,7 +1832,7 @@ battle vexia | act 3 | enc_act3_boss_apex_leviathan | TacticalClash | seed 2
   unit chrono_warden deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=117
+  unattributedStatusDamage=112
   card card_vex9_rift_phantom plays=1
   card card_chrono_lancer plays=2
   card card_chrono_reaper_edge plays=1
@@ -1849,7 +1849,7 @@ battle vexia | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 1
   unit chronos4_temporal_archon deployments=1 damageDealt=6 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=2 deaths=0
 battle vexia | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 2
   won=False hpLeft=0 maxHp=123 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=93
+  unattributedStatusDamage=88
   card card_vex9_rift_phantom plays=1
   card card_temporal_executioner plays=1
   card card_chrono_lancer plays=2
@@ -3572,7 +3572,7 @@ battle varek | act 3 | enc_act3_boss_apex_leviathan | RealtimeBlitz | seed 2
   unit kinetic_impact_warden deployments=1 damageDealt=10 kills=0 casts=0 shield=15 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=183 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_abyssal_bloom
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=131
+  unattributedStatusDamage=123
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_abyssal_bloom plays=1
@@ -3586,7 +3586,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_abys
   unit plague_harvester deployments=1 damageDealt=156 kills=0 casts=1 shield=60 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=98 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_abyssal_bloom
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=107
+  unattributedStatusDamage=84
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_blight_detonation plays=1
@@ -4970,7 +4970,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_c
   unit chrono_warden deployments=1 damageDealt=9 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_execution_matrix
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=95
+  unattributedStatusDamage=90
   card card_chrono_lancer plays=2
   card card_aug_execution_matrix plays=2
   card card_chrono_reaper_edge plays=1
@@ -5125,7 +5125,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_spore_reincarnation
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=38
+  unattributedStatusDamage=33
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_aug_spore_reincarnation plays=2
@@ -5230,7 +5230,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_aug_
   unit plague_harvester deployments=1 damageDealt=102 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=29 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_aug_venom_glands
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=1
-  unattributedStatusDamage=164
+  unattributedStatusDamage=159
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_aug_venom_glands plays=2
@@ -5373,7 +5373,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_blig
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_blight_detonation
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=1
-  unattributedStatusDamage=62
+  unattributedStatusDamage=57
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_blight_detonation plays=3
@@ -5400,7 +5400,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_blig
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_blight_spitter
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=41
+  unattributedStatusDamage=36
   card card_soul_furnace plays=1
   card card_blight_spitter plays=4
   card card_blight_detonation plays=1
@@ -5638,7 +5638,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_chron
   unit temporal_executioner deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=14 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_chrono_dilation_spire
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=54
+  unattributedStatusDamage=44
   card card_chrono_dilation_spire plays=2
   card card_chrono_lancer plays=2
   card card_chrono_reaper_edge plays=1
@@ -6204,7 +6204,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_dark
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=26 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_dark_pact
   won=True hpLeft=113 maxHp=117 hpLeftPercent=96.58119658119658 pulses=3
-  unattributedStatusDamage=136
+  unattributedStatusDamage=124
   card card_dark_pact plays=2
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -8069,19 +8069,20 @@ battle varek | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_kinet
   card card_kinetic_battering_charge plays=3
   card card_vector_swap plays=2
   card card_kinetic_grav_lancer plays=2
-  card card_shockwave_pulse plays=2
+  card card_shockwave_pulse plays=1
   card card_kinetic_impact_warden plays=1
   card card_kinetic_repulsor_pylon plays=1
   card card_kinetic_thruster_drone plays=1
+  card card_arm_piston_gauntlets plays=1
   card card_arm_inertial_plating plays=1
-  unit commander_varek deployments=1 damageDealt=146 kills=2 casts=1 shield=308 heal=0 blight=0 stasis=4 riftBleed=0 burn=0 overload=0 damageTaken=77 deaths=0
-  unit kinetic_ram_trooper deployments=2 damageDealt=300 kills=3 casts=3 shield=145 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=144 deaths=0
-  unit kinetic_grav_lancer deployments=2 damageDealt=106 kills=0 casts=1 shield=66 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=1 damageTaken=172 deaths=1
-  unit kinetic_impact_warden deployments=1 damageDealt=132 kills=0 casts=1 shield=138 heal=0 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=266 deaths=0
-  unit kinetic_repulsor_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=106 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=0
+  unit commander_varek deployments=1 damageDealt=113 kills=1 casts=1 shield=310 heal=0 blight=0 stasis=2 riftBleed=0 burn=0 overload=0 damageTaken=131 deaths=0
+  unit kinetic_ram_trooper deployments=2 damageDealt=313 kills=2 casts=3 shield=139 heal=0 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=132 deaths=0
+  unit kinetic_grav_lancer deployments=2 damageDealt=83 kills=1 casts=1 shield=87 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=1 damageTaken=143 deaths=1
+  unit kinetic_impact_warden deployments=1 damageDealt=186 kills=1 casts=1 shield=161 heal=0 blight=0 stasis=3 riftBleed=0 burn=0 overload=0 damageTaken=258 deaths=0
+  unit kinetic_repulsor_pylon deployments=1 damageDealt=0 kills=0 casts=0 shield=103 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=76 deaths=0
   unit kinetic_thruster_drone deployments=1 damageDealt=0 kills=0 casts=0 shield=45 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle varek | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_kinetic_battering_charge
-  won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=4
+  won=True hpLeft=84 maxHp=117 hpLeftPercent=71.7948717948718 pulses=3
   unattributedStatusDamage=0
   card card_kinetic_ram_trooper plays=2
   card card_kinetic_battering_charge plays=2
@@ -8090,12 +8091,10 @@ battle varek | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_kinet
   card card_shockwave_pulse plays=1
   card card_orbital_impact plays=1
   card card_kinetic_impact_warden plays=1
-  card card_arm_piston_gauntlets plays=1
-  card card_kinetic_ram plays=1
-  unit commander_varek deployments=1 damageDealt=329 kills=2 casts=2 shield=183 heal=0 blight=0 stasis=10 riftBleed=0 burn=0 overload=0 damageTaken=297 deaths=1
-  unit kinetic_ram_trooper deployments=2 damageDealt=144 kills=0 casts=2 shield=51 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=285 deaths=2
-  unit kinetic_grav_lancer deployments=2 damageDealt=50 kills=0 casts=0 shield=27 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=201 deaths=2
-  unit kinetic_impact_warden deployments=1 damageDealt=31 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=178 deaths=1
+  unit commander_varek deployments=1 damageDealt=219 kills=1 casts=1 shield=190 heal=0 blight=0 stasis=6 riftBleed=0 burn=0 overload=0 damageTaken=112 deaths=0
+  unit kinetic_ram_trooper deployments=1 damageDealt=331 kills=3 casts=2 shield=73 heal=18 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=144 deaths=0
+  unit kinetic_grav_lancer deployments=2 damageDealt=74 kills=0 casts=1 shield=60 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=1 damageTaken=127 deaths=1
+  unit kinetic_impact_warden deployments=1 damageDealt=55 kills=1 casts=1 shield=51 heal=0 blight=0 stasis=1 riftBleed=0 burn=0 overload=0 damageTaken=139 deaths=0
 battle varek | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_kinetic_concussion_wave
   won=True hpLeft=29 maxHp=141 hpLeftPercent=20.56737588652482 pulses=5
   unattributedStatusDamage=0
@@ -8732,7 +8731,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_nani
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_nanite_wisp
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=116
+  unattributedStatusDamage=111
   card card_soul_furnace plays=1
   card card_nanite_wisp plays=2
   card card_blight_spitter plays=2
@@ -8764,7 +8763,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_necr
   unit nanite_wisp deployments=1 damageDealt=7 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_necrotic_surge
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=38
+  unattributedStatusDamage=33
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_necrotic_surge plays=2
@@ -9210,7 +9209,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=21 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossuary_arm_spined_mandibles
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=176
+  unattributedStatusDamage=171
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_ossuary_arm_spined_mandibles plays=2
@@ -9224,7 +9223,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=74 kills=1 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=42 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_arm_spined_mandibles
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=152
+  unattributedStatusDamage=147
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_ossuary_arm_spined_mandibles plays=2
@@ -9317,7 +9316,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_blight_mist
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=194
+  unattributedStatusDamage=189
   card card_ossuary_blight_mist plays=2
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -9333,7 +9332,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=92 kills=0 casts=1 shield=35 heal=0 blight=2 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=250 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossuary_blight_ravager
   won=True hpLeft=95 maxHp=117 hpLeftPercent=81.19658119658119 pulses=2
-  unattributedStatusDamage=156
+  unattributedStatusDamage=150
   card card_ossuary_blight_ravager plays=2
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
@@ -9379,7 +9378,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=38 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=12 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_brood_hive
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=50
+  unattributedStatusDamage=45
   card card_ossuary_brood_hive plays=2
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -9437,7 +9436,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=146 kills=1 casts=1 shield=60 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=69 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_frenzy_graft
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=80
+  unattributedStatusDamage=75
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_ossuary_frenzy_graft plays=2
@@ -9463,7 +9462,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit plague_harvester deployments=1 damageDealt=135 kills=3 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=44 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_mire_totem
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=50
+  unattributedStatusDamage=45
   card card_ossuary_mire_totem plays=2
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
@@ -9475,7 +9474,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   unit bone_drone deployments=2 damageDealt=35 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=18 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossuary_rot_harvest
   won=True hpLeft=47 maxHp=117 hpLeftPercent=40.17094017094017 pulses=3
-  unattributedStatusDamage=192
+  unattributedStatusDamage=189
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_ossuary_rot_harvest plays=1
@@ -9493,7 +9492,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossuary_rot_harvest
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=1
-  unattributedStatusDamage=80
+  unattributedStatusDamage=75
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_blight_detonation plays=1
@@ -9737,7 +9736,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_plag
   unit nanite_wisp deployments=1 damageDealt=21 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_plague_harvester
   won=True hpLeft=99 maxHp=117 hpLeftPercent=84.61538461538461 pulses=3
-  unattributedStatusDamage=102
+  unattributedStatusDamage=93
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_plague_harvester plays=3
@@ -9765,7 +9764,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_plag
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_plague_miasma
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=134
+  unattributedStatusDamage=129
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_blight_detonation plays=1
@@ -9862,7 +9861,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_recy
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=12 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_recycle_protocol
   won=True hpLeft=117 maxHp=117 hpLeftPercent=100 pulses=3
-  unattributedStatusDamage=108
+  unattributedStatusDamage=102
   card card_soul_furnace plays=1
   card card_recycle_protocol plays=2
   card card_blight_spitter plays=2
@@ -9890,7 +9889,7 @@ battle vexia | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_rift_
   unit bone_drone deployments=1 damageDealt=25 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=26 deaths=0
 battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_rift_obelisk
   won=False hpLeft=0 maxHp=113 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=21
+  unattributedStatusDamage=16
   card card_chrono_lancer plays=2
   card card_rift_obelisk plays=2
   card card_chrono_reaper_edge plays=1
@@ -9903,7 +9902,7 @@ battle vexia | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_rift_
   unit temporal_executioner deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=8 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ritual_sacrifice
   won=True hpLeft=38 maxHp=117 hpLeftPercent=32.47863247863248 pulses=3
-  unattributedStatusDamage=132
+  unattributedStatusDamage=120
   card card_soul_furnace plays=1
   card card_ritual_sacrifice plays=2
   card card_blight_spitter plays=2
@@ -9920,7 +9919,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ritu
   unit ossuary_behemoth deployments=1 damageDealt=12 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=48 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ritual_sacrifice
   won=True hpLeft=30 maxHp=117 hpLeftPercent=25.641025641025642 pulses=3
-  unattributedStatusDamage=144
+  unattributedStatusDamage=141
   card card_soul_furnace plays=1
   card card_ritual_sacrifice plays=3
   card card_blight_spitter plays=2
@@ -9934,7 +9933,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ritu
   unit plague_harvester deployments=2 damageDealt=127 kills=1 casts=1 shield=22 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=235 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_sanguine_harvest
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=125
+  unattributedStatusDamage=120
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_sanguine_harvest plays=2
@@ -9948,7 +9947,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_sang
   unit plague_harvester deployments=1 damageDealt=26 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=14 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_sanguine_harvest
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=1
-  unattributedStatusDamage=80
+  unattributedStatusDamage=75
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_sanguine_harvest plays=2
@@ -10197,7 +10196,7 @@ battle selene | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_sola
   unit eclipse_star_moth deployments=1 damageDealt=28 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_soul_furnace
   won=True hpLeft=110 maxHp=117 hpLeftPercent=94.01709401709402 pulses=3
-  unattributedStatusDamage=259
+  unattributedStatusDamage=181
   card card_soul_furnace plays=3
   card card_blight_spitter plays=1
   card card_dark_pact plays=1
@@ -10215,7 +10214,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_soul
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_soul_furnace
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=44
+  unattributedStatusDamage=39
   card card_soul_furnace plays=3
   card card_blight_spitter plays=2
   card card_blight_detonation plays=1
@@ -10395,7 +10394,7 @@ battle solarius | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_st
   unit forge_ember_drone deployments=1 damageDealt=50 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=79 deaths=1
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_symbiotic_frenzy
   won=True hpLeft=9 maxHp=117 hpLeftPercent=7.6923076923076925 pulses=2
-  unattributedStatusDamage=174
+  unattributedStatusDamage=168
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
   card card_symbiotic_frenzy plays=2
@@ -10409,7 +10408,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_symb
   unit plague_harvester deployments=1 damageDealt=90 kills=0 casts=0 shield=22 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=61 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_symbiotic_frenzy
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=74
+  unattributedStatusDamage=69
   card card_soul_furnace plays=1
   card card_blight_spitter plays=2
   card card_symbiotic_frenzy plays=2
@@ -10727,7 +10726,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_void
   unit ossuary_behemoth deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_void_leech
   won=False hpLeft=0 maxHp=117 hpLeftPercent=0 pulses=2
-  unattributedStatusDamage=107
+  unattributedStatusDamage=102
   card card_soul_furnace plays=1
   card card_void_leech plays=1
   card card_blight_spitter plays=2
@@ -10740,7 +10739,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_void
   unit bone_drone deployments=4 damageDealt=36 kills=1 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=28 deaths=0
 battle FloodedWithBanners | solarius | enc_act3_boss_apex_leviathan | depth 5 | TacticalClash | seed 2
   won=True hpLeft=2337 maxHp=3025 hpLeftPercent=77.25619834710744 pulses=9
-  unattributedStatusDamage=525
+  unattributedStatusDamage=477
   card card_aether_extractor plays=2
   card card_mana_relay plays=1
   card card_ossuary_mire_totem plays=2
@@ -10838,7 +10837,7 @@ battle FloodedWithBanners | varek | enc_act3_boss_apex_leviathan | depth 5 | Tac
   unit mana_relay deployments=2 damageDealt=0 kills=0 casts=0 shield=10 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=79 deaths=0
 battle FloodedWithBanners | vexia | enc_act3_boss_apex_leviathan | depth 0 | TacticalClash | seed 2
   won=True hpLeft=2676 maxHp=3025 hpLeftPercent=88.46280991735537 pulses=5
-  unattributedStatusDamage=383
+  unattributedStatusDamage=377
   card card_aegis_overdrive_spire plays=2
   card card_aether_extractor plays=2
   card card_mana_relay plays=1

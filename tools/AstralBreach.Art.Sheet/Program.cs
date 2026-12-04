@@ -87,7 +87,7 @@ internal static class Program
     {
         string repoRoot = FindRepoRoot(AppContext.BaseDirectory);
         using JsonDocument units = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "units.json")));
-        return [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.Ordinal))];
+        return [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.OrdinalIgnoreCase))];
     }
 
     private static void RenderUnits(string outDir, List<string> ids, int scale)
@@ -100,12 +100,15 @@ internal static class Program
             tiles.Add(portrait.Upscale(scale));
         }
 
-        if (tiles.Count > 0)
+        if (tiles.Count == 0)
         {
-            File.WriteAllBytes(Path.Combine(outDir, "units.png"), PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
+            Console.WriteLine("0 units matched; skipped units.png");
+            return;
         }
 
-        Console.WriteLine($"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {Path.Combine(outDir, "units.png")}");
+        string outPath = Path.Combine(outDir, "units.png");
+        File.WriteAllBytes(outPath, PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {outPath}"));
         Console.WriteLine(string.Join(", ", ids));
     }
 

@@ -101,15 +101,15 @@ internal sealed class BattleTelemetryCollector
             return;
         }
 
-        // A status is valued once, by the stacks it was applied with, so what it deals credits no unit; neither does a hit with no unit behind it.
-        if (dmg.Damage.Origin.IsStatusDamage() || dmg.SourceId is null)
+        // A status is valued once, by the stacks it was applied with, so what it deals credits no unit.
+        if (dmg.Damage.Origin.IsStatusDamage())
         {
             if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
             {
                 UnattributedStatusDamage += amount;
             }
         }
-        else if (TryGetPlayerUnitDef(dmg.SourceId.Value, out UnitDefId sourceDefId))
+        else if (dmg.SourceId is UnitId sourceId && TryGetPlayerUnitDef(sourceId, out UnitDefId sourceDefId))
         {
             GetOrCreateUnitTelemetry(sourceDefId).AddDamageDealt(amount);
         }

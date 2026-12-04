@@ -68,11 +68,13 @@ internal static class CardEffects
     /// <summary>Whether the card has a hit that grows with the stars spent.</summary>
     public static bool HasDamagePerStar(CardDefinition card) => StarScaledHits(card).Any();
 
-    /// <summary>The base damage and damage per star of the card's first hit that grows with the stars spent.</summary>
+    /// <summary>The base damage, commander flux scaling ratio and damage per star of the card's first hit that grows with the stars spent.</summary>
     /// <exception cref="InvalidOperationException">The card has none.</exception>
-    public static (int Base, int PerStar) DamagePerStar(CardDefinition card) =>
+    public static (int Base, double FluxRatio, int PerStar) DamagePerStar(CardDefinition card) =>
         StarScaledHits(card)
-            .Select(static amount => ((int Base, int PerStar)?)(((FluxScaledAmount)amount.Base).Base, amount.BonusPerStar))
+            .Select(amount => amount.Base is FluxScaledAmount flux
+                ? ((int Base, double FluxRatio, int PerStar)?)(flux.Base, flux.FluxRatio, amount.BonusPerStar)
+                : throw new InvalidOperationException($"Card {card.Id} star-scaled hit uses {amount.Base.GetType().Name} instead of FluxScaledAmount."))
             .FirstOrDefault() ?? throw Missing(card, "hit that grows with the stars spent");
 
     /// <summary>The energy the card's steps grant.</summary>
