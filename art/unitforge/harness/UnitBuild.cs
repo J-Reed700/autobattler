@@ -12,7 +12,6 @@ using SharpGLTF.Schema2;
 /// </summary>
 public sealed class UnitBuild
 {
-    private static readonly Dictionary<string, ISkeleton> RigCache = [];
     private readonly Dictionary<int, BoneShape> _bones = [];
     private readonly Dictionary<int, Quaternion> _tilts = [];
     private readonly Dictionary<MaterialSlot, SurfaceStyle> _styles;
@@ -20,11 +19,6 @@ public sealed class UnitBuild
     private readonly List<Range> _body = [];
     private int _currentGroupId = 1;
     private int _nextGroupId = 1;
-
-    public UnitBuild(string rigPath, UnitFaction faction)
-        : this(RigCache.TryGetValue(rigPath, out ISkeleton? r) ? r : RigCache[rigPath] = new Rig(rigPath), faction)
-    {
-    }
 
     public UnitBuild(ISkeleton rig, UnitFaction faction)
     {

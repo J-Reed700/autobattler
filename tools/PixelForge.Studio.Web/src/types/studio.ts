@@ -98,8 +98,7 @@ export interface FaceBoxDto {
   h: number;
   landed: number;
   inks: number;
-  dropped: number;
-  droppedCoords?: [number, number][];
+  dropped: [number, number][];
 }
 
 export interface FaceCheckDto {
@@ -133,7 +132,7 @@ export interface PaletteSlotOverride {
 
 export interface ProceduralTweaks {
   extraYawDeg: number;
-  posePhase: number;
+  posePhase: number | null;
   lightMood: string;
   paletteOverrides?: Record<string, PaletteSlotOverride>;
 }
@@ -288,8 +287,12 @@ export interface AlignOverrideRequest {
 export interface HarnessRebuildResponse {
   ok: boolean;
   elapsedMs: number;
-  output: string;
   diagnostics: string[];
+}
+
+export interface StudioMetadataResponse {
+  toneKinds: string[];
+  materialSlots: string[];
 }
 
 export interface ReviewBatchSummary {

@@ -1,3 +1,5 @@
+using PixelForge.Studio.Server.Web;
+
 namespace PixelForge.Studio.Server.PixelOverrides;
 
 /// <summary>Shifts saved semantic and RGBA override coordinates when a unit's camera anchor drifts.</summary>
@@ -18,21 +20,23 @@ public sealed class OverrideMigrator
     /// </summary>
     public OverrideDocument? AlignTier(string unitId, AlignOverridesRequest request, string assetKind = "unitforge")
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
+        string safeId = SafePathGuard.ValidateId(unitId, nameof(unitId));
+        string kind = SafePathGuard.NormalizeAssetKind(assetKind);
         ArgumentNullException.ThrowIfNull(request);
-        OverrideDocument? existing = _store.Load(unitId, assetKind);
+
+        OverrideDocument? existing = _store.Load(safeId, kind);
         if (existing is null)
         {
             return null;
         }
 
-        string tierKey = NormalizeTierKey(request.Tier);
+        string tierKey = SafePathGuard.NormalizeTierKey(request.Tier);
         if (!existing.Tiers.TryGetValue(tierKey, out PfoTierData? tierData))
         {
             return existing;
         }
 
-        (int width, int height) = ResolveCanvasBounds(tierData, tierKey);
+        (int width, int height) = ResolveCanvasBounds(tierData, tierKey, kind);
         PfoTierData alignedTier = new()
         {
             CanvasSize = [width, height],
@@ -41,12 +45,21 @@ public sealed class OverrideMigrator
             RgbaLayers = [.. tierData.RgbaLayers.Select(l => ShiftRgbaLayer(l, request.Dx, request.Dy, width, height))],
         };
 
+        OverrideDocument updated = BuildUpdatedDocument(existing, tierKey, alignedTier);
+        return _store.Save(safeId, updated, kind);
+    }
+
+    private static OverrideDocument BuildUpdatedDocument(
+        OverrideDocument existing,
+        string tierKey,
+        PfoTierData alignedTier)
+    {
         Dictionary<string, PfoTierData> updatedTiers = new(existing.Tiers, StringComparer.OrdinalIgnoreCase)
         {
             [tierKey] = alignedTier,
         };
 
-        OverrideDocument updated = new()
+        return new OverrideDocument
         {
             SchemaVersion = existing.SchemaVersion,
             AssetKind = existing.AssetKind,
@@ -56,8 +69,6 @@ public sealed class OverrideMigrator
             ProceduralTweaks = existing.ProceduralTweaks,
             Tiers = updatedTiers,
         };
-
-        return _store.Save(unitId, updated, assetKind);
     }
 
     private static PfoSemanticLayer ShiftSemanticLayer(PfoSemanticLayer layer, int dx, int dy, int width, int height)
@@ -135,21 +146,20 @@ public sealed class OverrideMigrator
         };
     }
 
-    private static (int Width, int Height) ResolveCanvasBounds(PfoTierData tierData, string tierKey)
+    private static (int Width, int Height) ResolveCanvasBounds(PfoTierData tierData, string tierKey, string assetKind)
     {
         if (tierData.CanvasSize is { Length: 2 } && tierData.CanvasSize[0] > 0 && tierData.CanvasSize[1] > 0)
         {
             return (tierData.CanvasSize[0], tierData.CanvasSize[1]);
         }
 
-        return tierKey == "board_96" ? (96, 96) : (150, 150);
+        return (assetKind, tierKey) switch
+        {
+            (_, "board_96") => (96, 96),
+            ("backdrop", _) => (320, 180),
+            ("emblem", _) => (64, 64),
+            ("card", _) => (160, 80),
+            _ => (150, 150),
+        };
     }
-
-    private static string NormalizeTierKey(string? tier) => (tier ?? "standard").Trim().ToLowerInvariant() switch
-    {
-        "elite" => "elite",
-        "champion" => "champion",
-        "board" or "board_96" => "board_96",
-        _ => "standard",
-    };
 }

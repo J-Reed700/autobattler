@@ -4,13 +4,15 @@ namespace PixelForge.Studio.Server.Web;
 public sealed class StudioPaths
 {
     /// <summary>Initializes paths rooted at the detected repository root.</summary>
-    public StudioPaths(string repoRoot)
+    public StudioPaths(string repoRoot, string? harnessDllPathOverride = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(repoRoot);
         RepoRoot = Path.GetFullPath(repoRoot);
         UnitForgeDir = Path.Combine(RepoRoot, "art", "unitforge");
         HarnessDir = Path.Combine(UnitForgeDir, "harness");
-        HarnessDllPath = Path.Combine(HarnessDir, "bin", "Debug", "net11.0", "Harness.dll");
+        HarnessDllPath = string.IsNullOrWhiteSpace(harnessDllPathOverride)
+            ? Path.Combine(HarnessDir, "bin", "Debug", "net11.0", "Harness.dll")
+            : Path.GetFullPath(harnessDllPathOverride);
         BuildScriptPath = Path.Combine(UnitForgeDir, "scripts", "build.sh");
         UnitsTxtPath = Path.Combine(UnitForgeDir, "units.txt");
         DataUnitsJsonPath = Path.Combine(RepoRoot, "data", "units.json");

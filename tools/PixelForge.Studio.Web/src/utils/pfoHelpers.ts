@@ -4,6 +4,7 @@ import type {
   PfoDocument,
   PfoTierData,
   PfoTierKey,
+  ProceduralTweaks,
   RenderTier,
   RgbaLayer,
   RgbaPixel,
@@ -17,9 +18,39 @@ export function tierToPfoKey(tier: RenderTier): PfoTierKey {
 }
 
 export function getTierKeysForAsset(assetKind: string): PfoTierKey[] {
-  if (assetKind === "backdrop") return ["composite", "sky", "far", "near"];
+  if (assetKind === "backdrop") return ["sky", "far", "near"];
   if (assetKind === "emblem" || assetKind === "card") return ["default"];
   return ["standard", "elite", "champion"];
+}
+
+export function parsePhaseFromSpec(spec: string): number {
+  const parts = spec.split(":");
+  if (parts.length > 3) {
+    const parsed = Number.parseFloat(parts[3]);
+    if (Number.isFinite(parsed)) {
+      return Math.max(0, Math.min(1, parsed));
+    }
+  }
+  return 0.3;
+}
+
+export function createDefaultTweaks(): ProceduralTweaks {
+  return {
+    extraYawDeg: 0,
+    posePhase: null,
+    lightMood: "Portrait",
+    paletteOverrides: {},
+  };
+}
+
+export function hasModifiedTweaks(tweaks: ProceduralTweaks | undefined | null): boolean {
+  if (!tweaks) return false;
+  return (
+    Math.abs(tweaks.extraYawDeg) > 0.001 ||
+    tweaks.posePhase !== null ||
+    (tweaks.lightMood || "Portrait") !== "Portrait" ||
+    Object.keys(tweaks.paletteOverrides ?? {}).length > 0
+  );
 }
 
 export function createEmptyTierData(
@@ -72,14 +103,7 @@ export function createEmptyPfoDocument(
     unitId,
     spec,
     updatedAt: new Date().toISOString(),
-    proceduralTweaks:
-      assetKind === "unitforge"
-        ? {
-            extraYawDeg: 0,
-            posePhase: 0.3,
-            lightMood: "Portrait",
-          }
-        : undefined,
+    proceduralTweaks: undefined,
     tiers,
   };
 }

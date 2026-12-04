@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+using System.Collections;
 using System.Globalization;
 using System.Numerics;
 using System.Reflection;
@@ -7,18 +7,11 @@ using PixelForge.Studio.Server.PixelOverrides;
 namespace PixelForge.Studio.Server.Rendering;
 
 /// <summary>
-/// Encodes PixelForge <c>ToneMap</c>, <c>GBuffer</c>, <c>ScenePalette</c>, and <c>FaceLanding</c> objects
-/// into compact RGBA8 channel buffers and Studio JSON metadata.
+/// Converts compiled <c>UnitForgeApi</c> diagnostic structures and <c>PixelCanvas</c> buffers into
+/// Studio DTOs without per-pixel reflection.
 /// </summary>
 public sealed class DiagnosticEncoder
 {
-    private static readonly ImmutableArray<(byte R, byte G, byte B)> GroupColors =
-    [
-        (120, 128, 140), (235, 92, 92), (92, 200, 130), (92, 160, 240),
-        (240, 195, 78), (196, 110, 235), (84, 215, 215), (245, 140, 72),
-        (165, 224, 88), (236, 118, 185), (140, 135, 245), (220, 220, 175),
-    ];
-
     /// <summary>Extracts tightly-packed RGBA8 bytes from a <c>PixelCanvas</c> instance.</summary>
     public byte[] ExtractCanvasRgba(HarnessPipelineContext ctx, object pixelCanvas)
     {
@@ -47,110 +40,91 @@ public sealed class DiagnosticEncoder
         return cutout;
     }
 
-    /// <summary>Encodes a <c>ToneMap</c> into a false-color RGBA8 channel and a raw 3-byte-per-pixel grid.</summary>
-    public (byte[] ToneRgba, byte[] ToneGrid) EncodeToneMap(HarnessPipelineContext ctx, object toneMap)
+    /// <summary>Converts compiled <c>StudioPaletteRamp[]</c> objects into <see cref="PaletteRampDto"/> records.</summary>
+    public IReadOnlyList<PaletteRampDto> ReadPaletteRamps(IEnumerable ramps)
     {
-        ArgumentNullException.ThrowIfNull(ctx);
-        ArgumentNullException.ThrowIfNull(toneMap);
-        int width = (int)ctx.ToneMapType.GetProperty("Width")!.GetValue(toneMap)!;
-        int height = (int)ctx.ToneMapType.GetProperty("Height")!.GetValue(toneMap)!;
-        PropertyInfo indexer = ctx.ToneMapType.GetProperty("Item")!;
-        PropertyInfo kindProp = ctx.ToneTexelType.GetProperty("Kind")!;
-        PropertyInfo matProp = ctx.ToneTexelType.GetProperty("Material")!;
-        PropertyInfo toneProp = ctx.ToneTexelType.GetProperty("Tone")!;
-
-        byte[] rgba = new byte[width * height * 4];
-        byte[] grid = new byte[width * height * 3];
-        for (int y = 0; y < height; y++)
+        ArgumentNullException.ThrowIfNull(ramps);
+        List<PaletteRampDto> result = [];
+        foreach (object ramp in ramps)
         {
-            for (int x = 0; x < width; x++)
+            Type t = ramp.GetType();
+            result.Add(new PaletteRampDto
             {
-                object texel = indexer.GetValue(toneMap, [x, y])!;
-                int kind = Convert.ToInt32(kindProp.GetValue(texel)!, CultureInfo.InvariantCulture);
-                int mat = Convert.ToInt32(matProp.GetValue(texel)!, CultureInfo.InvariantCulture);
-                int tone = (int)toneProp.GetValue(texel)!;
-                WriteTonePixel(rgba, grid, (y * width) + x, kind, mat, tone);
-            }
+                Material = (string)t.GetProperty("Material")!.GetValue(ramp)!,
+                MaterialIndex = (int)t.GetProperty("MaterialIndex")!.GetValue(ramp)!,
+                Emissive = (bool)t.GetProperty("Emissive")!.GetValue(ramp)!,
+                Specular = (float)t.GetProperty("Specular")!.GetValue(ramp)!,
+                Colors = (string[])t.GetProperty("Colors")!.GetValue(ramp)!,
+            });
         }
 
-        return (rgba, grid);
+        return result;
     }
 
-    /// <summary>Encodes <c>material</c>, <c>group</c>, <c>normal</c>, <c>depth</c>, <c>occlusion</c>, and <c>shadow</c> RGBA8 channels from a <c>GBuffer</c>.</summary>
-    public GBufferChannels EncodeGBuffer(HarnessPipelineContext ctx, object gBuffer)
+    /// <summary>Converts compiled <c>StudioFaceBox[]</c> objects into a <see cref="FaceCheckDto"/>.</summary>
+    public FaceCheckDto ReadFaceCheck(IEnumerable faceBoxes)
     {
-        ArgumentNullException.ThrowIfNull(ctx);
-        ArgumentNullException.ThrowIfNull(gBuffer);
-        int width = (int)ctx.GBufferType.GetProperty("Width")!.GetValue(gBuffer)!;
-        int height = (int)ctx.GBufferType.GetProperty("Height")!.GetValue(gBuffer)!;
-        Type texelType = ctx.PixelForgeAssembly.GetType("PixelForge.Rendering.GBufferTexel", throwOnError: true)!;
-        GBufferAccessors acc = new(ctx.GBufferType, texelType);
+        ArgumentNullException.ThrowIfNull(faceBoxes);
+        List<FaceBoxDto> boxes = [];
+        int landedTotal = 0;
+        int inksTotal = 0;
+        int droppedTotal = 0;
+        List<string> rawParts = [];
 
-        (float minD, float maxD) = MeasureDepthRange(gBuffer, width, height, acc);
-        GBufferChannels channels = new(width * height, minD, maxD);
-        for (int y = 0; y < height; y++)
+        foreach (object box in faceBoxes)
         {
-            for (int x = 0; x < width; x++)
-            {
-                WriteGBufferPixel(gBuffer, acc, channels, x, y, width);
-            }
+            Type t = box.GetType();
+            int x = (int)t.GetProperty("X")!.GetValue(box)!;
+            int y = (int)t.GetProperty("Y")!.GetValue(box)!;
+            int w = (int)t.GetProperty("W")!.GetValue(box)!;
+            int h = (int)t.GetProperty("H")!.GetValue(box)!;
+            int landed = (int)t.GetProperty("Landed")!.GetValue(box)!;
+            int inks = (int)t.GetProperty("Inks")!.GetValue(box)!;
+            int[][] dropped = (int[][])t.GetProperty("Dropped")!.GetValue(box)!;
+
+            boxes.Add(new FaceBoxDto { X = x, Y = y, W = w, H = h, Landed = landed, Inks = inks, Dropped = dropped });
+            landedTotal += landed;
+            inksTotal += inks;
+            droppedTotal += dropped.Length;
+            rawParts.Add(string.Create(CultureInfo.InvariantCulture, $"{landed}/{inks}@{x},{y},{w}x{h}"));
         }
 
-        return channels;
-    }
-
-    /// <summary>Extracts all populated <c>MaterialSlot</c> OKLCH color ramps from a <c>ScenePalette</c>.</summary>
-    public IReadOnlyList<PaletteRampDto> ExtractPalette(HarnessPipelineContext ctx, object scenePalette)
-    {
-        ArgumentNullException.ThrowIfNull(ctx);
-        ArgumentNullException.ThrowIfNull(scenePalette);
-        MethodInfo tryGet = scenePalette.GetType().GetMethod("TryGet")!;
-        StyleAccessors styleAcc = new(ctx);
-        List<PaletteRampDto> ramps = [];
-        foreach (object slot in Enum.GetValues(ctx.MaterialSlotType))
+        return new FaceCheckDto
         {
-            int idx = Convert.ToInt32(slot, CultureInfo.InvariantCulture);
-            if (idx == 0)
-            {
-                continue;
-            }
-
-            object?[] args = [slot, null];
-            if (!(bool)tryGet.Invoke(scenePalette, args)! || args[1] is null)
-            {
-                continue;
-            }
-
-            ramps.Add(ReadRampDto(slot.ToString() ?? string.Empty, idx, args[1]!, styleAcc));
-        }
-
-        return ramps;
+            Raw = rawParts.Count == 0 ? "-" : string.Join(' ', rawParts),
+            Landed = landedTotal,
+            Inks = inksTotal,
+            DroppedCount = droppedTotal,
+            TierMismatch = false,
+            Boxes = boxes,
+        };
     }
 
-    /// <summary>Computes silhouette bounding box and face-centered anchor metadata.</summary>
-    public PfoAnchorData ComputeAnchor(
-        HarnessPipelineContext ctx,
-        byte[] spriteRgba,
-        int width,
-        int height,
-        object camera,
-        IReadOnlyList<FaceBoxDto> faceBoxes)
+    /// <summary>Reads <c>StudioAnchorInfo</c> returned by <c>UnitForgeApi.RenderStudioFrame</c>.</summary>
+    public PfoAnchorData ReadAnchor(object anchorInfo)
     {
-        ArgumentNullException.ThrowIfNull(ctx);
-        ArgumentNullException.ThrowIfNull(spriteRgba);
-        ArgumentNullException.ThrowIfNull(camera);
-        int[] bbox = ComputeSilhouetteBbox(spriteRgba, width, height);
-        int[] faceCenter = faceBoxes.Count > 0
-            ? [faceBoxes[0].X + (faceBoxes[0].W / 2), faceBoxes[0].Y + (faceBoxes[0].H / 2)]
-            : [bbox[0] + (bbox[2] / 2), bbox[1] + bbox[3]];
-        float pws = (float)ctx.OrthoCameraType.GetProperty("PixelWorldSize")!.GetValue(camera)!;
-        Vector3 target = (Vector3)ctx.OrthoCameraType.GetProperty("Target")!.GetValue(camera)!;
+        ArgumentNullException.ThrowIfNull(anchorInfo);
+        Type t = anchorInfo.GetType();
+        object bboxObj = t.GetProperty("SilhouetteBbox")!.GetValue(anchorInfo)!;
+        Type bt = bboxObj.GetType();
+        int[] bbox =
+        [
+            (int)bt.GetProperty("X")!.GetValue(bboxObj)!,
+            (int)bt.GetProperty("Y")!.GetValue(bboxObj)!,
+            (int)bt.GetProperty("Width")!.GetValue(bboxObj)!,
+            (int)bt.GetProperty("Height")!.GetValue(bboxObj)!,
+        ];
+
+        object? faceObj = t.GetProperty("FaceCenterPx")!.GetValue(anchorInfo);
+        int[]? faceCenter = ReadNullablePair(faceObj);
+        float pws = (float)t.GetProperty("PixelWorldSize")!.GetValue(anchorInfo)!;
+        var target = (Vector3)t.GetProperty("CameraTarget")!.GetValue(anchorInfo)!;
 
         return new PfoAnchorData
         {
             Mode = "face_or_silhouette_bottom",
             PixelWorldSize = pws,
-            FaceCenterPx = faceCenter,
+            FaceCenterPx = faceCenter ?? [bbox[0] + (bbox[2] / 2), bbox[1] + bbox[3]],
             SilhouetteBboxPx = bbox,
             CameraTarget = [target.X, target.Y, target.Z],
         };
@@ -178,209 +152,16 @@ public sealed class DiagnosticEncoder
         return new DriftInfoDto { HasDrift = hasDrift, Dx = dx, Dy = dy, ScaleDeltaPct = scaleDeltaPct };
     }
 
-    private static void WriteTonePixel(byte[] rgba, byte[] grid, int pixelIdx, int kind, int mat, int tone)
+    private static int[]? ReadNullablePair(object? pair)
     {
-        grid[pixelIdx * 3] = (byte)Math.Clamp(kind, 0, 255);
-        grid[(pixelIdx * 3) + 1] = (byte)Math.Clamp(mat, 0, 255);
-        grid[(pixelIdx * 3) + 2] = (byte)Math.Clamp(tone, 0, 255);
-
-        int o = pixelIdx * 4;
-        (byte r, byte g, byte b, byte a) = kind switch
+        if (pair is null)
         {
-            0 => ((byte)16, (byte)18, (byte)24, (byte)255),
-            2 => ((byte)255, (byte)255, (byte)255, (byte)255),
-            3 => ((byte)255, (byte)214, (byte)70, (byte)255),
-            4 => ((byte)230, (byte)75, (byte)110, (byte)255),
-            5 => ((byte)95, (byte)155, (byte)255, (byte)255),
-            6 => ((byte)80, (byte)240, (byte)240, (byte)255),
-            _ => SurfaceToneColor(tone),
-        };
-        rgba[o] = r;
-        rgba[o + 1] = g;
-        rgba[o + 2] = b;
-        rgba[o + 3] = a;
-    }
-
-    private static (byte R, byte G, byte B, byte A) SurfaceToneColor(int tone)
-    {
-        byte v = (byte)Math.Clamp(56 + (tone * 38), 40, 230);
-        return ((byte)(v * 0.7f), v, (byte)Math.Min(255, v + 20), 255);
-    }
-
-    private static (float MinD, float MaxD) MeasureDepthRange(object gBuffer, int width, int height, GBufferAccessors acc)
-    {
-        float minD = float.MaxValue;
-        float maxD = float.MinValue;
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                object texel = acc.Indexer.GetValue(gBuffer, [x, y])!;
-                if (!(bool)acc.Hit.GetValue(texel)!)
-                {
-                    continue;
-                }
-
-                float d = (float)acc.Depth.GetValue(texel)!;
-                minD = MathF.Min(minD, d);
-                maxD = MathF.Max(maxD, d);
-            }
+            return null;
         }
 
-        return minD <= maxD ? (minD, maxD) : (0f, 1f);
-    }
-
-    private static void WriteGBufferPixel(
-        object gBuffer,
-        GBufferAccessors acc,
-        GBufferChannels channels,
-        int x,
-        int y,
-        int width)
-    {
-        int o = ((y * width) + x) * 4;
-        object texel = acc.Indexer.GetValue(gBuffer, [x, y])!;
-        if (!(bool)acc.Hit.GetValue(texel)!)
-        {
-            SetBg(channels.Material, o, 20, 22, 30);
-            SetBg(channels.Group, o, 20, 22, 30);
-            SetBg(channels.Normal, o, 16, 18, 24);
-            SetBg(channels.Depth, o, 12, 14, 20);
-            SetBg(channels.Occlusion, o, 16, 18, 24);
-            SetBg(channels.Shadow, o, 16, 18, 24);
-            return;
-        }
-
-        int matIdx = Convert.ToInt32(acc.Material.GetValue(texel)!, CultureInfo.InvariantCulture);
-        (byte mr, byte mg, byte mb) = GroupColors[Math.Abs(matIdx) % GroupColors.Length];
-        SetBg(channels.Material, o, mr, mg, mb);
-
-        int grpIdx = (int)acc.GroupId.GetValue(texel)!;
-        (byte gr, byte gg, byte gb) = GroupColors[Math.Abs(grpIdx) % GroupColors.Length];
-        SetBg(channels.Group, o, gr, gg, gb);
-
-        Vector3 n = (Vector3)acc.Normal.GetValue(texel)!;
-        SetBg(channels.Normal, o, ToUnitByte((n.X * 0.5f) + 0.5f), ToUnitByte((n.Y * 0.5f) + 0.5f), ToUnitByte((n.Z * 0.5f) + 0.5f));
-
-        float d = (float)acc.Depth.GetValue(texel)!;
-        float normD = channels.MaxDepth > channels.MinDepth ? 1f - ((d - channels.MinDepth) / (channels.MaxDepth - channels.MinDepth)) : 1f;
-        byte dv = (byte)Math.Clamp((int)MathF.Round(40f + (normD * 210f)), 40, 250);
-        SetBg(channels.Depth, o, dv, dv, dv);
-
-        byte occV = ToUnitByte(0.1f + (0.9f * Math.Clamp((float)acc.Occlusion.GetValue(texel)!, 0f, 1f)));
-        SetBg(channels.Occlusion, o, occV, occV, occV);
-
-        byte shdV = ToUnitByte(0.1f + (0.9f * Math.Clamp((float)acc.Shadow.GetValue(texel)!, 0f, 1f)));
-        SetBg(channels.Shadow, o, shdV, shdV, shdV);
-    }
-
-    private static void SetBg(byte[] dst, int offset, byte r, byte g, byte b)
-    {
-        dst[offset] = r;
-        dst[offset + 1] = g;
-        dst[offset + 2] = b;
-        dst[offset + 3] = 255;
-    }
-
-    private static byte ToUnitByte(float v) => (byte)Math.Clamp((int)MathF.Round(v * 255f), 0, 255);
-
-    private static PaletteRampDto ReadRampDto(string name, int idx, object style, StyleAccessors acc)
-    {
-        object ramp = acc.Ramp.GetValue(style)!;
-        var steps = (System.Collections.IEnumerable)acc.Steps.GetValue(ramp)!;
-        List<string> colors = [];
-        foreach (object rgb in steps)
-        {
-            object rgba = acc.ToRgba.Invoke(rgb, [(byte)255])!;
-            byte r = (byte)acc.RgbaR.GetValue(rgba)!;
-            byte g = (byte)acc.RgbaG.GetValue(rgba)!;
-            byte b = (byte)acc.RgbaB.GetValue(rgba)!;
-            colors.Add($"#{r:x2}{g:x2}{b:x2}");
-        }
-
-        return new PaletteRampDto
-        {
-            Material = name,
-            MaterialIndex = idx,
-            Emissive = (bool)acc.Emissive.GetValue(style)!,
-            Specular = (float)acc.Specular.GetValue(style)!,
-            Colors = colors,
-        };
-    }
-
-    private static int[] ComputeSilhouetteBbox(byte[] rgba, int width, int height)
-    {
-        int minX = width;
-        int minY = height;
-        int maxX = -1;
-        int maxY = -1;
-        for (int y = 0; y < height; y++)
-        {
-            for (int x = 0; x < width; x++)
-            {
-                if (rgba[((y * width) + x) * 4 + 3] == 0)
-                {
-                    continue;
-                }
-
-                minX = Math.Min(minX, x);
-                minY = Math.Min(minY, y);
-                maxX = Math.Max(maxX, x);
-                maxY = Math.Max(maxY, y);
-            }
-        }
-
-        return maxX < minX ? [0, 0, 0, 0] : [minX, minY, maxX - minX + 1, maxY - minY + 1];
-    }
-
-    private sealed class StyleAccessors
-    {
-        public StyleAccessors(HarnessPipelineContext ctx)
-        {
-            Type styleType = ctx.PixelForgeAssembly.GetType("PixelForge.Shading.SurfaceStyle", throwOnError: true)!;
-            Type rampType = ctx.PixelForgeAssembly.GetType("PixelForge.Palette.PaletteRamp", throwOnError: true)!;
-            Type rgbaType = ctx.PixelForgeAssembly.GetType("PixelForge.Imaging.Rgba32", throwOnError: true)!;
-            Ramp = styleType.GetProperty("Ramp")!;
-            Emissive = styleType.GetProperty("Emissive")!;
-            Specular = styleType.GetProperty("Specular")!;
-            Steps = rampType.GetProperty("Steps")!;
-            ToRgba = ctx.RgbType.GetMethod("ToRgba32")!;
-            RgbaR = rgbaType.GetProperty("R")!;
-            RgbaG = rgbaType.GetProperty("G")!;
-            RgbaB = rgbaType.GetProperty("B")!;
-        }
-
-        public PropertyInfo Ramp { get; }
-        public PropertyInfo Emissive { get; }
-        public PropertyInfo Specular { get; }
-        public PropertyInfo Steps { get; }
-        public MethodInfo ToRgba { get; }
-        public PropertyInfo RgbaR { get; }
-        public PropertyInfo RgbaG { get; }
-        public PropertyInfo RgbaB { get; }
-    }
-
-    private sealed class GBufferAccessors
-    {
-        public GBufferAccessors(Type gBufferType, Type texelType)
-        {
-            Indexer = gBufferType.GetProperty("Item")!;
-            Hit = texelType.GetProperty("Hit")!;
-            Depth = texelType.GetProperty("Depth")!;
-            Normal = texelType.GetProperty("Normal")!;
-            Material = texelType.GetProperty("Material")!;
-            GroupId = texelType.GetProperty("GroupId")!;
-            Occlusion = texelType.GetProperty("Occlusion")!;
-            Shadow = texelType.GetProperty("Shadow")!;
-        }
-
-        public PropertyInfo Indexer { get; }
-        public PropertyInfo Hit { get; }
-        public PropertyInfo Depth { get; }
-        public PropertyInfo Normal { get; }
-        public PropertyInfo Material { get; }
-        public PropertyInfo GroupId { get; }
-        public PropertyInfo Occlusion { get; }
-        public PropertyInfo Shadow { get; }
+        Type pt = pair.GetType();
+        int x = (int)pt.GetField("Item1")!.GetValue(pair)!;
+        int y = (int)pt.GetField("Item2")!.GetValue(pair)!;
+        return [x, y];
     }
 }

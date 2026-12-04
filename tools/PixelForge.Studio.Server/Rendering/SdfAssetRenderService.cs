@@ -1,6 +1,8 @@
 using System.Collections.Immutable;
 using System.Reflection;
+using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
+using PixelForge.Studio.Server.Web;
 
 namespace PixelForge.Studio.Server.Rendering;
 
@@ -40,8 +42,8 @@ public sealed class SdfAssetRenderService
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(registerFrame);
-        string kind = request.AssetKind.Trim().ToLowerInvariant();
-        string key = request.UnitId.Trim();
+        string kind = SafePathGuard.NormalizeAssetKind(request.AssetKind);
+        string key = SafePathGuard.ValidateId(request.UnitId, nameof(request.UnitId));
         string tier = NormalizeSdfTier(kind, request.Tier);
 
         OverrideDocument? saved = _overrideStore.Load(key, kind);
@@ -141,7 +143,7 @@ public sealed class SdfAssetRenderService
         byte[] farFinal = ApplyTierRgba(farRaw, w, h, activeOverride, "far");
         byte[] nearFinal = ApplyTierRgba(nearRaw, w, h, activeOverride, "near");
         byte[] baseComposite = FlattenLayers(skyRaw, farRaw, nearRaw);
-        byte[] finalComposite = ApplyTierRgba(FlattenLayers(skyFinal, farFinal, nearFinal), w, h, activeOverride, "composite");
+        byte[] finalComposite = FlattenLayers(skyFinal, farFinal, nearFinal);
 
         (byte[] activeBase, byte[] activeFinal) = tier switch
         {
@@ -194,37 +196,9 @@ public sealed class SdfAssetRenderService
     private static byte[] FlattenLayers(byte[] sky, byte[] far, byte[] near)
     {
         byte[] dst = (byte[])sky.Clone();
-        BlendOver(dst, far);
-        BlendOver(dst, near);
+        RgbaBlending.BlendOver(dst, far);
+        RgbaBlending.BlendOver(dst, near);
         return dst;
-    }
-
-    private static void BlendOver(byte[] dst, byte[] src)
-    {
-        for (int i = 0; i < src.Length; i += 4)
-        {
-            byte sa = src[i + 3];
-            if (sa == 0)
-            {
-                continue;
-            }
-
-            if (sa == 255)
-            {
-                dst[i] = src[i];
-                dst[i + 1] = src[i + 1];
-                dst[i + 2] = src[i + 2];
-                dst[i + 3] = 255;
-                continue;
-            }
-
-            float a = sa / 255f;
-            float inv = 1f - a;
-            dst[i] = (byte)Math.Clamp((int)MathF.Round((src[i] * a) + (dst[i] * inv)), 0, 255);
-            dst[i + 1] = (byte)Math.Clamp((int)MathF.Round((src[i + 1] * a) + (dst[i + 1] * inv)), 0, 255);
-            dst[i + 2] = (byte)Math.Clamp((int)MathF.Round((src[i + 2] * a) + (dst[i + 2] * inv)), 0, 255);
-            dst[i + 3] = 255;
-        }
     }
 
     private static string NormalizeSdfTier(string kind, string? tier)
@@ -232,7 +206,7 @@ public sealed class SdfAssetRenderService
         string raw = (tier ?? string.Empty).Trim().ToLowerInvariant();
         if (kind == "backdrop")
         {
-            return raw is "sky" or "far" or "near" ? raw : "composite";
+            return raw is "sky" or "far" or "near" or "composite" ? raw : "near";
         }
 
         return kind == "card" && raw == "strip" ? "strip" : "default";

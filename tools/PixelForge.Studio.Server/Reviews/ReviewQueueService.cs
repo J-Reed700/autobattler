@@ -1,5 +1,4 @@
 using System.Text.Json;
-using System.Text.Json.Serialization;
 using PixelForge.Studio.Server.PixelOverrides;
 using PixelForge.Studio.Server.Web;
 
@@ -8,13 +7,6 @@ namespace PixelForge.Studio.Server.Reviews;
 /// <summary>Manages review batch manifests and persisted annotations under <c>art/unitforge/reviews/inbox/</c>.</summary>
 public sealed class ReviewQueueService
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-        WriteIndented = true,
-    };
-
     private readonly StudioPaths _paths;
     private readonly OverrideStore _overrideStore;
     private readonly Lock _stateLock = new();
@@ -31,57 +23,63 @@ public sealed class ReviewQueueService
     /// <summary>Lists all review batches in <c>inbox/</c> with decision counts.</summary>
     public IReadOnlyList<ReviewBatchSummary> ListBatches()
     {
-        if (!Directory.Exists(_paths.ReviewsInboxDir))
+        lock (_stateLock)
         {
-            return [];
-        }
-
-        List<ReviewBatchSummary> summaries = [];
-        foreach (string dir in Directory.EnumerateDirectories(_paths.ReviewsInboxDir))
-        {
-            string manifestPath = Path.Combine(dir, "review_manifest.json");
-            if (!File.Exists(manifestPath))
+            if (!Directory.Exists(_paths.ReviewsInboxDir))
             {
-                continue;
+                return [];
             }
 
-            ReviewManifest? manifest = ReadJson<ReviewManifest>(manifestPath);
-            if (manifest is null || string.IsNullOrWhiteSpace(manifest.BatchId))
+            List<ReviewBatchSummary> summaries = [];
+            foreach (string dir in Directory.EnumerateDirectories(_paths.ReviewsInboxDir))
             {
-                continue;
+                string manifestPath = Path.Combine(dir, "review_manifest.json");
+                if (!File.Exists(manifestPath))
+                {
+                    continue;
+                }
+
+                ReviewManifest? manifest = ReadJson<ReviewManifest>(manifestPath);
+                if (manifest is null || string.IsNullOrWhiteSpace(manifest.BatchId))
+                {
+                    continue;
+                }
+
+                ReviewStateFile state = ReadStateFile(dir);
+                summaries.Add(BuildSummary(manifest, state));
             }
 
-            ReviewStateFile state = ReadStateFile(dir);
-            summaries.Add(BuildSummary(manifest, state));
+            return [.. summaries.OrderByDescending(s => s.CreatedAt, StringComparer.Ordinal)];
         }
-
-        return [.. summaries.OrderByDescending(s => s.CreatedAt, StringComparer.Ordinal)];
     }
 
     /// <summary>Loads one batch manifest with merged per-unit review states, or null if missing.</summary>
     public ReviewManifest? GetBatch(string batchId)
     {
         string batchDir = ResolveBatchDir(batchId);
-        string manifestPath = Path.Combine(batchDir, "review_manifest.json");
-        if (!File.Exists(manifestPath))
+        lock (_stateLock)
         {
-            return null;
-        }
+            string manifestPath = Path.Combine(batchDir, "review_manifest.json");
+            if (!File.Exists(manifestPath))
+            {
+                return null;
+            }
 
-        ReviewManifest? manifest = ReadJson<ReviewManifest>(manifestPath);
-        if (manifest is null)
-        {
-            return null;
-        }
+            ReviewManifest? manifest = ReadJson<ReviewManifest>(manifestPath);
+            if (manifest is null)
+            {
+                return null;
+            }
 
-        ReviewStateFile state = ReadStateFile(batchDir);
-        foreach (ReviewManifestItem item in manifest.Items)
-        {
-            state.Units.TryGetValue(item.UnitId, out UnitReviewState? unitState);
-            item.ReviewState = MergeUnitState(item.UnitId, unitState);
-        }
+            ReviewStateFile state = ReadStateFile(batchDir);
+            foreach (ReviewManifestItem item in manifest.Items)
+            {
+                state.Units.TryGetValue(item.UnitId, out UnitReviewState? unitState);
+                item.ReviewState = MergeUnitState(item.UnitId, unitState);
+            }
 
-        return manifest;
+            return manifest;
+        }
     }
 
     /// <summary>Safely resolves a batch-relative file path inside <c>inbox/&lt;batchId&gt;/</c>.</summary>
@@ -92,11 +90,10 @@ public sealed class ReviewQueueService
             return null;
         }
 
-        string batchDir = Path.GetFullPath(ResolveBatchDir(batchId));
-        string prefix = batchDir.TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
+        string batchDir = ResolveBatchDir(batchId);
         string cleaned = relativePath.Replace('/', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
         string candidate = Path.GetFullPath(Path.Combine(batchDir, cleaned));
-        if (!candidate.StartsWith(prefix, StringComparison.Ordinal) || !File.Exists(candidate))
+        if (!SafePathGuard.IsContainedInRoot(candidate, batchDir) || !File.Exists(candidate))
         {
             return null;
         }
@@ -108,29 +105,32 @@ public sealed class ReviewQueueService
     public UnitReviewState? SaveUnitReview(string batchId, string unitId, UnitReviewState incoming)
     {
         ArgumentNullException.ThrowIfNull(incoming);
+        string safeUnitId = SafePathGuard.ValidateId(unitId, nameof(unitId));
         string batchDir = ResolveBatchDir(batchId);
-        if (!File.Exists(Path.Combine(batchDir, "review_manifest.json")))
-        {
-            return null;
-        }
-
-        UnitReviewState saved = new()
-        {
-            Decision = NormalizeDecision(incoming.Decision),
-            OverallNote = incoming.OverallNote ?? string.Empty,
-            OverrideFile = incoming.OverrideFile ?? _overrideStore.FindOverrideRepoPath(unitId),
-            UpdatedAt = DateTime.UtcNow.ToString("O"),
-            Annotations = incoming.Annotations ?? [],
-        };
 
         lock (_stateLock)
         {
-            ReviewStateFile state = ReadStateFile(batchDir);
-            state.Units[unitId] = saved;
-            WriteJsonAtomic(Path.Combine(batchDir, "review_state.json"), state);
-        }
+            if (!File.Exists(Path.Combine(batchDir, "review_manifest.json")))
+            {
+                return null;
+            }
 
-        return saved;
+            UnitReviewState saved = new()
+            {
+                Decision = NormalizeDecision(incoming.Decision),
+                OverallNote = incoming.OverallNote ?? string.Empty,
+                OverrideFile = incoming.OverrideFile ?? _overrideStore.FindOverrideRepoPath(safeUnitId),
+                UpdatedAt = DateTime.UtcNow.ToString("O"),
+                Annotations = incoming.Annotations ?? [],
+            };
+
+            ReviewStateFile state = ReadStateFile(batchDir);
+            state.Units[safeUnitId] = saved;
+            AtomicFileWriter.WriteAllText(
+                Path.Combine(batchDir, "review_state.json"),
+                JsonSerializer.Serialize(state, StudioJson.CamelCaseIndented));
+            return saved;
+        }
     }
 
     /// <summary>Imports a <c>review_manifest.json</c> file and its referenced images into <c>inbox/&lt;batchId&gt;/</c>.</summary>
@@ -154,35 +154,31 @@ public sealed class ReviewQueueService
     {
         ArgumentNullException.ThrowIfNull(manifest);
         string targetDir = ResolveBatchDir(manifest.BatchId);
-        Directory.CreateDirectory(targetDir);
-
-        if (sourceDir is not null && !PathsEqual(sourceDir, targetDir))
+        lock (_stateLock)
         {
-            CopyReferencedFiles(manifest, sourceDir, targetDir);
-        }
+            Directory.CreateDirectory(targetDir);
+            if (sourceDir is not null && !PathsEqual(sourceDir, targetDir))
+            {
+                CopyReferencedFiles(manifest, sourceDir, targetDir);
+            }
 
-        WriteJsonAtomic(Path.Combine(targetDir, "review_manifest.json"), manifest);
-        return manifest;
+            AtomicFileWriter.WriteAllText(
+                Path.Combine(targetDir, "review_manifest.json"),
+                JsonSerializer.Serialize(manifest, StudioJson.CamelCaseIndented));
+            return manifest;
+        }
     }
 
     private string ResolveBatchDir(string batchId)
     {
-        if (string.IsNullOrWhiteSpace(batchId) || !batchId.All(c => char.IsLetterOrDigit(c) || c == '_' || c == '-' || c == '.'))
-        {
-            throw new ArgumentException($"Invalid batchId '{batchId}'.", nameof(batchId));
-        }
-
-        if (batchId.Contains("..", StringComparison.Ordinal))
-        {
-            throw new ArgumentException($"Invalid batchId '{batchId}'.", nameof(batchId));
-        }
-
-        return Path.Combine(_paths.ReviewsInboxDir, batchId);
+        string safeBatchId = SafePathGuard.ValidateId(batchId, nameof(batchId));
+        return Path.Combine(_paths.ReviewsInboxDir, safeBatchId);
     }
 
     private UnitReviewState MergeUnitState(string unitId, UnitReviewState? existing)
     {
-        string? overrideFile = existing?.OverrideFile ?? _overrideStore.FindOverrideRepoPath(unitId);
+        string? overrideFile = existing?.OverrideFile ??
+            (SafePathGuard.IsSafeId(unitId) ? _overrideStore.FindOverrideRepoPath(unitId) : null);
         return new UnitReviewState
         {
             Decision = NormalizeDecision(existing?.Decision),
@@ -258,15 +254,13 @@ public sealed class ReviewQueueService
 
         string cleaned = relPath.Replace('/', Path.DirectorySeparatorChar).TrimStart(Path.DirectorySeparatorChar);
         string src = Path.GetFullPath(Path.Combine(sourceDir, cleaned));
-        string srcRoot = Path.GetFullPath(sourceDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        if (!src.StartsWith(srcRoot, StringComparison.Ordinal) || !File.Exists(src))
+        if (!SafePathGuard.IsContainedInRoot(src, sourceDir) || !File.Exists(src))
         {
             return;
         }
 
         string dst = Path.GetFullPath(Path.Combine(targetDir, cleaned));
-        string dstRoot = Path.GetFullPath(targetDir).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-        if (!dst.StartsWith(dstRoot, StringComparison.Ordinal))
+        if (!SafePathGuard.IsContainedInRoot(dst, targetDir))
         {
             return;
         }
@@ -283,16 +277,7 @@ public sealed class ReviewQueueService
         _ => "pending",
     };
 
-    private static T? ReadJson<T>(string path) => JsonSerializer.Deserialize<T>(File.ReadAllText(path), JsonOptions);
-
-    private static void WriteJsonAtomic<T>(string path, T value)
-    {
-        string dir = Path.GetDirectoryName(path)!;
-        Directory.CreateDirectory(dir);
-        string tmp = Path.Combine(dir, $".{Path.GetFileName(path)}.{Guid.NewGuid():N}.tmp");
-        File.WriteAllText(tmp, JsonSerializer.Serialize(value, JsonOptions));
-        File.Move(tmp, path, overwrite: true);
-    }
+    private static T? ReadJson<T>(string path) => JsonSerializer.Deserialize<T>(File.ReadAllText(path), StudioJson.CamelCaseIndented);
 
     private static bool PathsEqual(string a, string b) =>
         string.Equals(

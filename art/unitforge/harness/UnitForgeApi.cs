@@ -1,16 +1,56 @@
+using System.Collections.Immutable;
 using System.Numerics;
 using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Palette;
 using PixelForge.Passes;
 using PixelForge.Rendering;
+using PixelForge.Sdf;
 using PixelForge.Shading;
+using UnitForge.Harness;
 
 /// <summary>One authored unit entry parsed from <c>art/unitforge/units.txt</c>.</summary>
 public sealed record UnitEntry(string UnitId, string Spec);
 
 /// <summary>Axis-aligned tight bounding box of non-transparent sprite pixels in canvas pixel coordinates.</summary>
 public readonly record struct SilhouetteBbox(int X, int Y, int Width, int Height);
+
+/// <summary>Per-slot color and finish override passed to <see cref="UnitForgeApi"/>.</summary>
+public sealed record PaletteOverrideSpec(string Hex, string Finish = "Satin");
+
+/// <summary>Live procedural render tweaks applied uniformly across Studio previews and exports.</summary>
+public sealed record ProceduralTweaks(
+    float ExtraYawDeg = 0f,
+    float? PosePhase = null,
+    string? LightMood = null,
+    IReadOnlyDictionary<string, PaletteOverrideSpec>? PaletteOverrides = null);
+
+/// <summary>Flat semantic override layer payload constructed directly without JSON re-serialization.</summary>
+public sealed record SemanticLayerInput(
+    string Id,
+    string Name,
+    string Stage,
+    bool Visible,
+    bool Locked,
+    int[] Xs,
+    int[] Ys,
+    string[] Ops,
+    string?[] Kinds,
+    string?[] Materials,
+    int[] Tones,
+    int[] ToneDeltas);
+
+/// <summary>Flat RGBA override layer payload constructed directly without JSON re-serialization.</summary>
+public sealed record RgbaLayerInput(
+    string Id,
+    string Name,
+    bool Visible,
+    bool Locked,
+    float Opacity,
+    string BlendMode,
+    int[] Xs,
+    int[] Ys,
+    uint[] PackedRgba);
 
 /// <summary>Anchor metadata captured alongside a studio render for drift detection and alignment.</summary>
 public sealed record StudioAnchorInfo(
@@ -19,22 +59,38 @@ public sealed record StudioAnchorInfo(
     float PixelWorldSize,
     Vector3 CameraTarget);
 
-/// <summary>Complete in-process studio render output including sprite, 96px board preview, GBuffer, ToneMap, and anchors.</summary>
+/// <summary>Complete in-process studio render output including sprite, 96px board preview, pre-encoded diagnostics, and anchors.</summary>
 public sealed record StudioRenderFrame(
     string UnitId,
     string Spec,
     Tier Tier,
     PixelCanvas Sprite,
     PixelCanvas Composite,
-    PixelCanvas BoardComposite,
-    PixelCanvas BoardSprite,
+    PixelCanvas? BoardComposite,
+    PixelCanvas? BoardSprite,
     ToneMap Tones,
     GBuffer Buffer,
     ScenePalette Palette,
     OrthoCamera Camera,
-    OrthoCamera BoardCamera,
+    OrthoCamera? BoardCamera,
     FaceLanding[] Faces,
-    StudioAnchorInfo Anchor);
+    StudioAnchorInfo Anchor,
+    byte[] SpriteRgba,
+    byte[] BaseSpriteRgba,
+    byte[] CompositeRgba,
+    byte[] CutoutRgba,
+    byte[]? BoardSpriteRgba,
+    byte[]? BoardCompositeRgba,
+    byte[] ToneRgba,
+    byte[] ToneGrid,
+    byte[] MaterialRgba,
+    byte[] GroupRgba,
+    byte[] NormalRgba,
+    byte[] DepthRgba,
+    byte[] OcclusionRgba,
+    byte[] ShadowRgba,
+    StudioPaletteRamp[] PaletteRamps,
+    StudioFaceBox[] FaceBoxes);
 
 /// <summary>Baked Godot game asset bundle: 3 opaque 150x150 tokens (Standard/Elite/Champion) + 160x80 wide card strip.</summary>
 public sealed record GodotUnitPack(
@@ -75,31 +131,69 @@ public static class UnitForgeApi
         return entries;
     }
 
-    /// <summary>Renders one unit tier plus its 96px board preview in-process with optional non-destructive overrides.</summary>
+    /// <summary>Builds a <see cref="PixelOverrideSet"/> directly from in-memory layer inputs without JSON roundtripping.</summary>
+    public static PixelOverrideSet BuildOverrideSet(
+        SemanticLayerInput[] semanticLayers,
+        RgbaLayerInput[] rgbaLayers)
+    {
+        var semBuilder = ImmutableArray.CreateBuilder<SemanticOverrideLayer>(semanticLayers.Length);
+        foreach (SemanticLayerInput layer in semanticLayers)
+        {
+            semBuilder.Add(ConvertSemanticLayer(layer));
+        }
+
+        var rgbaBuilder = ImmutableArray.CreateBuilder<RgbaOverrideLayer>(rgbaLayers.Length);
+        foreach (RgbaLayerInput layer in rgbaLayers)
+        {
+            rgbaBuilder.Add(ConvertRgbaLayer(layer));
+        }
+
+        return new PixelOverrideSet(semBuilder.ToImmutable(), rgbaBuilder.ToImmutable());
+    }
+
+    /// <summary>Renders one unit tier plus its 96px board preview in-process with optional tweaks and non-destructive overrides.</summary>
     public static StudioRenderFrame RenderStudioFrame(
         string unitId,
         string spec,
         Tier tier,
         int size = 150,
-        PixelOverrideSet? overrides = null)
+        PixelOverrideSet? overrides = null,
+        ProceduralTweaks? tweaks = null,
+        PixelOverrideSet? boardOverrides = null,
+        bool includeBoard = true,
+        bool isBoardTier = false,
+        string? unitsTxtPath = null,
+        string? overridesDir = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(size);
 
-        string resolvedSpec = ResolveBaseSpec(unitId, spec);
+        string resolvedSpec = ResolveBaseSpec(unitId, spec, unitsTxtPath);
         LadderRow row = LadderRow.Of(resolvedSpec, size);
-        Source src = row.Tiers[(int)tier];
-        List<MeshTri> tris = src.Pose(src.Phase);
-        List<PlacedMark> marks = src.Marks(src.Phase);
+        Source baseSrc = row.Tiers[(int)tier];
+        (Source src, List<MeshTri> tris, List<PlacedMark> marks, LightRig light) = PrepareTweakState(baseSrc, tweaks);
 
-        PixelOverrideSet? effectiveOverrides = overrides ?? OverrideLoader.LoadForTier(unitId, tier, size);
-        var (sprite, tones, buffer, cam, faces) = MeshProto.RenderDetailed(tris, row.Camera, src.Look, src.Ao, marks, effectiveOverrides);
+        OrthoCamera mainCam = isBoardTier
+            ? MeshProto.Fit(MeshProto.Points(tris), size, size, LadderRow.Margins)
+            : row.Camera;
+        string tierKey = isBoardTier ? "board_96" : OverrideLoader.TierKey(tier, size);
+        PixelOverrideSet? effectiveOverrides = overrides ?? OverrideLoader.LoadForTier(unitId, tierKey, overridesDir);
+
+        var (sprite, baseSprite, tones, buffer, cam, faces) =
+            MeshProto.RenderDetailedWithBase(tris, mainCam, src.Look, src.Ao, marks, effectiveOverrides, light);
         PixelCanvas composite = Token.ComposeFromSprite(sprite, src, tris, cam);
 
-        (PixelCanvas boardSprite, PixelCanvas boardComposite, OrthoCamera boardCam) =
-            RenderBoardPreview(unitId, src, tris, marks, size, sprite, composite, cam);
+        (PixelCanvas? boardSprite, PixelCanvas? boardComposite, OrthoCamera? boardCam) = includeBoard && !isBoardTier
+            ? RenderBoardPreview(unitId, src, tris, marks, size, sprite, composite, cam, light, boardOverrides, overridesDir)
+            : (null, null, null);
 
-        StudioAnchorInfo anchor = BuildAnchorInfo(sprite, cam, faces);
+        byte[] spriteRgba = sprite.ToRgbaBytes();
+        byte[] baseSpriteRgba = baseSprite.ToRgbaBytes();
+        byte[] compositeRgba = composite.ToRgbaBytes();
+        byte[] cutoutRgba = StudioDiagnostics.BuildCutout(spriteRgba);
+        (byte[] toneRgba, byte[] toneGrid) = StudioDiagnostics.EncodeToneMap(tones);
+        (byte[] mat, byte[] grp, byte[] nrm, byte[] dep, byte[] occ, byte[] shd) = StudioDiagnostics.EncodeGBuffer(buffer);
+
         return new StudioRenderFrame(
             unitId,
             resolvedSpec,
@@ -114,7 +208,23 @@ public static class UnitForgeApi
             cam,
             boardCam,
             faces,
-            anchor);
+            BuildAnchorInfo(sprite, cam, faces),
+            spriteRgba,
+            baseSpriteRgba,
+            compositeRgba,
+            cutoutRgba,
+            boardSprite?.ToRgbaBytes(),
+            boardComposite?.ToRgbaBytes(),
+            toneRgba,
+            toneGrid,
+            mat,
+            grp,
+            nrm,
+            dep,
+            occ,
+            shd,
+            StudioDiagnostics.ExtractPalette(src.Look.Palette),
+            StudioDiagnostics.BuildFaceBoxes(faces));
     }
 
     /// <summary>Renders all three opaque unit tokens (<c>150x150</c>) plus a framed <c>160x80</c> wide card strip on one shared camera.</summary>
@@ -123,16 +233,22 @@ public static class UnitForgeApi
         string spec,
         PixelOverrideSet? standardOverride = null,
         PixelOverrideSet? eliteOverride = null,
-        PixelOverrideSet? championOverride = null)
+        PixelOverrideSet? championOverride = null,
+        ProceduralTweaks? tweaks = null,
+        string? unitsTxtPath = null,
+        string? overridesDir = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
 
-        string resolvedSpec = ResolveBaseSpec(unitId, spec);
+        string resolvedSpec = ResolveBaseSpec(unitId, spec, unitsTxtPath);
         LadderRow row = LadderRow.Of(resolvedSpec, 150);
 
-        (PixelCanvas standardSprite, PixelCanvas standardToken, Source standardSrc) = RenderPackTier(row, Tier.Standard, unitId, standardOverride);
-        (_, PixelCanvas eliteToken, _) = RenderPackTier(row, Tier.Elite, unitId, eliteOverride);
-        (_, PixelCanvas championToken, _) = RenderPackTier(row, Tier.Champion, unitId, championOverride);
+        (PixelCanvas standardSprite, PixelCanvas standardToken, Source standardSrc) =
+            RenderPackTier(row, Tier.Standard, unitId, standardOverride, tweaks, overridesDir);
+        (_, PixelCanvas eliteToken, _) =
+            RenderPackTier(row, Tier.Elite, unitId, eliteOverride, tweaks, overridesDir);
+        (_, PixelCanvas championToken, _) =
+            RenderPackTier(row, Tier.Champion, unitId, championOverride, tweaks, overridesDir);
         PixelCanvas strip = ComposeWideStrip(standardSprite, standardSrc.Look.Backdrop, standardSrc.Look.Energy);
 
         return new GodotUnitPack(standardToken, eliteToken, championToken, strip);
@@ -160,13 +276,14 @@ public static class UnitForgeApi
         LadderRow row,
         Tier tier,
         string unitId,
-        PixelOverrideSet? overrideSet)
+        PixelOverrideSet? overrideSet,
+        ProceduralTweaks? tweaks,
+        string? overridesDir)
     {
-        Source src = row.Tiers[(int)tier];
-        List<MeshTri> tris = src.Pose(src.Phase);
-        List<PlacedMark> marks = src.Marks(src.Phase);
-        PixelOverrideSet? effective = overrideSet ?? OverrideLoader.LoadForTier(unitId, tier, 150);
-        PixelCanvas sprite = MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks, effective);
+        Source baseSrc = row.Tiers[(int)tier];
+        (Source src, List<MeshTri> tris, List<PlacedMark> marks, LightRig light) = PrepareTweakState(baseSrc, tweaks);
+        PixelOverrideSet? effective = overrideSet ?? OverrideLoader.LoadForTier(unitId, tier, 150, overridesDir);
+        PixelCanvas sprite = MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks, effective, light);
         PixelCanvas token = Token.ComposeFromSprite(sprite, src, tris, row.Camera);
         return (sprite, token, src);
     }
@@ -179,18 +296,161 @@ public static class UnitForgeApi
         int size,
         PixelCanvas existingSprite,
         PixelCanvas existingComposite,
-        OrthoCamera existingCam)
+        OrthoCamera existingCam,
+        LightRig light,
+        PixelOverrideSet? boardOverrides,
+        string? overridesDir)
     {
-        if (size == BoardSize && src.UnitTier == Tier.Standard)
+        PixelOverrideSet? effectiveBoardOverrides = boardOverrides ?? OverrideLoader.LoadForTier(unitId, "board_96", overridesDir);
+        if (size == BoardSize && src.UnitTier == Tier.Standard && effectiveBoardOverrides is null)
         {
             return (existingSprite, existingComposite, existingCam);
         }
 
         OrthoCamera fittedBoardCam = MeshProto.Fit(MeshProto.Points(tris), BoardSize, BoardSize, LadderRow.Margins);
-        PixelOverrideSet? boardOverrides = OverrideLoader.LoadForTier(unitId, "board_96");
-        var (boardSprite, _, _, alignedBoardCam, _) = MeshProto.RenderDetailed(tris, fittedBoardCam, src.Look, src.Ao, marks, boardOverrides);
+        var (boardSprite, _, _, alignedBoardCam, _) = MeshProto.RenderDetailed(tris, fittedBoardCam, src.Look, src.Ao, marks, effectiveBoardOverrides, light);
         PixelCanvas boardComposite = Token.ComposeFromSprite(boardSprite, src, tris, alignedBoardCam);
         return (boardSprite, boardComposite, alignedBoardCam);
+    }
+
+    private static (Source Src, List<MeshTri> Tris, List<PlacedMark> Marks, LightRig Light) PrepareTweakState(
+        Source baseSrc,
+        ProceduralTweaks? tweaks)
+    {
+        float phase = tweaks?.PosePhase ?? baseSrc.Phase;
+        List<MeshTri> tris = baseSrc.Pose(phase);
+        List<PlacedMark> marks = baseSrc.Marks(phase);
+
+        if (tweaks is not null && MathF.Abs(tweaks.ExtraYawDeg) > 0.001f)
+        {
+            Matrix4x4 yaw = Matrix4x4.CreateRotationY(tweaks.ExtraYawDeg * (MathF.PI / 180f));
+            tris = Source.Turned(tris, yaw);
+            marks = [.. marks.Select(m => m.Moved(yaw))];
+        }
+
+        MeshProto.Look look = ApplyPaletteOverrides(baseSrc.Look, tweaks?.PaletteOverrides);
+        LightRig light = CreateLightRig(tweaks?.LightMood);
+        return (baseSrc with { Look = look }, tris, marks, light);
+    }
+
+    private static MeshProto.Look ApplyPaletteOverrides(
+        MeshProto.Look look,
+        IReadOnlyDictionary<string, PaletteOverrideSpec>? paletteOverrides)
+    {
+        if (paletteOverrides is null || paletteOverrides.Count == 0)
+        {
+            return look;
+        }
+
+        var styles = new Dictionary<MaterialSlot, SurfaceStyle>();
+        foreach (MaterialSlot slot in Enum.GetValues<MaterialSlot>())
+        {
+            if (look.Palette.TryGet(slot, out SurfaceStyle style))
+            {
+                styles[slot] = style;
+            }
+        }
+
+        foreach ((string slotName, PaletteOverrideSpec ov) in paletteOverrides)
+        {
+            if (!Enum.TryParse<MaterialSlot>(slotName, ignoreCase: true, out MaterialSlot slot))
+            {
+                continue;
+            }
+
+            Rgb rgb = Rgb.FromHex(ov.Hex);
+            SurfaceStyle nextStyle = (ov.Finish ?? "Satin").Trim().ToLowerInvariant() switch
+            {
+                "matte" => SurfaceStyle.Matte(rgb),
+                "metal" => SurfaceStyle.Metal(rgb),
+                "glow" => SurfaceStyle.Glow(rgb),
+                _ => SurfaceStyle.Satin(rgb),
+            };
+            styles[slot] = nextStyle;
+        }
+
+        return look with { Palette = new ScenePalette(styles, look.Palette.Ink) };
+    }
+
+    private static LightRig CreateLightRig(string? lightMood)
+    {
+        Rgb rim = Rgb.FromHex("#d9cfc2");
+        string mood = (lightMood ?? "Portrait").Trim();
+        if (string.Equals(mood, "Dramatic", StringComparison.OrdinalIgnoreCase) ||
+            string.Equals(mood, "DramaticRim", StringComparison.OrdinalIgnoreCase))
+        {
+            return LightRig.DramaticRim(rim);
+        }
+
+        if (string.Equals(mood, "Flat", StringComparison.OrdinalIgnoreCase))
+        {
+            return new LightRig(
+                Vector3.Normalize(new Vector3(-0.35f, 0.85f, 0.75f)),
+                Vector3.Normalize(new Vector3(0.85f, 0.35f, -0.65f)),
+                rim,
+                0.78f);
+        }
+
+        if (string.Equals(mood, "ForgeUnderlight", StringComparison.OrdinalIgnoreCase))
+        {
+            return LightRig.ForgeUnderlight(rim);
+        }
+
+        if (string.Equals(mood, "ZenithHero", StringComparison.OrdinalIgnoreCase))
+        {
+            return LightRig.ZenithHero(rim);
+        }
+
+        return LightRig.Portrait(rim);
+    }
+
+    private static SemanticOverrideLayer ConvertSemanticLayer(SemanticLayerInput input)
+    {
+        OverrideStage stage = string.Equals(input.Stage, "post_outline", StringComparison.OrdinalIgnoreCase)
+            ? OverrideStage.PostOutline
+            : OverrideStage.PreOutline;
+
+        int count = input.Xs.Length;
+        var ops = ImmutableArray.CreateBuilder<SemanticOverrideOp>(count);
+        for (int i = 0; i < count; i++)
+        {
+            string kind = (input.Ops[i] ?? "set").Trim().ToLowerInvariant();
+            if (kind == "erase")
+            {
+                ops.Add(SemanticOverrideOp.Erase(input.Xs[i], input.Ys[i]));
+            }
+            else if (kind == "delta")
+            {
+                ops.Add(SemanticOverrideOp.Delta(input.Xs[i], input.Ys[i], input.ToneDeltas[i]));
+            }
+            else
+            {
+                ToneKind toneKind = Enum.TryParse<ToneKind>(input.Kinds[i], ignoreCase: true, out ToneKind tk) ? tk : ToneKind.Surface;
+                MaterialSlot mat = Enum.TryParse<MaterialSlot>(input.Materials[i], ignoreCase: true, out MaterialSlot ms) ? ms : MaterialSlot.None;
+                ops.Add(SemanticOverrideOp.Set(input.Xs[i], input.Ys[i], toneKind, mat, input.Tones[i]));
+            }
+        }
+
+        return new SemanticOverrideLayer(input.Id, input.Name, stage, input.Visible, input.Locked, ops.ToImmutable());
+    }
+
+    private static RgbaOverrideLayer ConvertRgbaLayer(RgbaLayerInput input)
+    {
+        RgbaBlendMode blendMode = OverrideLoader.ParseBlendMode(input.BlendMode);
+        int count = input.Xs.Length;
+        var pixels = ImmutableArray.CreateBuilder<RgbaOverridePixel>(count);
+        for (int i = 0; i < count; i++)
+        {
+            uint packed = input.PackedRgba[i];
+            var color = new Rgba32(
+                (byte)(packed & 0xFFu),
+                (byte)((packed >> 8) & 0xFFu),
+                (byte)((packed >> 16) & 0xFFu),
+                (byte)((packed >> 24) & 0xFFu));
+            pixels.Add(new RgbaOverridePixel(input.Xs[i], input.Ys[i], color));
+        }
+
+        return new RgbaOverrideLayer(input.Id, input.Name, input.Visible, input.Locked, input.Opacity, blendMode, pixels.ToImmutable());
     }
 
     private static StudioAnchorInfo BuildAnchorInfo(PixelCanvas sprite, OrthoCamera cam, FaceLanding[] faces)
@@ -229,22 +489,14 @@ public static class UnitForgeApi
             : new SilhouetteBbox(0, 0, 0, 0);
     }
 
-    private static string ResolveUnitsTxtPath(string? unitsTxtPath)
-    {
-        if (!string.IsNullOrWhiteSpace(unitsTxtPath))
-        {
-            return unitsTxtPath;
-        }
+    private static string ResolveUnitsTxtPath(string? unitsTxtPath) =>
+        HarnessPaths.ResolveUnitForgePath(unitsTxtPath, Path.Combine("..", "units.txt"), "units.txt");
 
-        string relativeToHarness = Path.Combine("..", "units.txt");
-        return File.Exists(relativeToHarness) ? relativeToHarness : "units.txt";
-    }
-
-    private static string ResolveBaseSpec(string unitId, string spec)
+    private static string ResolveBaseSpec(string unitId, string spec, string? unitsTxtPath)
     {
         if (string.IsNullOrWhiteSpace(spec))
         {
-            foreach (UnitEntry entry in ListUnits())
+            foreach (UnitEntry entry in ListUnits(unitsTxtPath))
             {
                 if (string.Equals(entry.UnitId, unitId, StringComparison.OrdinalIgnoreCase))
                 {

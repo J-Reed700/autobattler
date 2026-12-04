@@ -1,6 +1,6 @@
 using PixelForge.Imaging;
 
-namespace AstralBreach.Art.Sheet;
+namespace UnitForge.Harness;
 
 /// <summary>Lays tiles out in a grid with a gutter, for side-by-side review.</summary>
 internal static class ContactSheet
