@@ -3,22 +3,3 @@
 # Size rules (FileLength, MethodLength, Complexity, ParameterCount) add | measure: the exact current
 # value. It may not grow, and a shrink must be locked in by regenerating.
 # Regenerate after fixing violations: ASTRAL_UPDATE_ARCH_BASELINE=1 dotnet test tests/AstralBreach.Architecture.Tests
-Complexity | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 24
-Complexity | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 35
-FileLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | (file) | 1044
-FileLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | (file) | 543
-FileLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | (file) | 765
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.ApplySegmentedState(3) | 73
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildCosmeticDropShowcase(4) | 96
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildGlobalTheme(0) | 91
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateActionButton(5) | 103
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateFiligreeDivider(2) | 45
-MethodLength | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.CreateGhostButton(3) | 44
-MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.BuildScreens(0) | 231
-MethodLength | src/AstralBreach.Client/Scenes/UI/GameApp.cs | GameApp.SyncCurrentPhaseScreen(0) | 67
-MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCard(2) | 137
-MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildCardHeader(2) | 64
-MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.BuildUiIfNeeded(0) | 108
-MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RebuildVisuals(1) | 50
-MethodLength | src/AstralBreach.Client/Scenes/UI/GlossaryStackOverlay.cs | GlossaryStackOverlay.RefitAndCenterCards(0) | 45
-ParameterCount | src/AstralBreach.Client/Presentation/AstralUiKit.cs | AstralUiKit.BuildStyleBox(10) | 10
