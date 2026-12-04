@@ -14,6 +14,7 @@ internal static class RuleNames
     public const string ParameterCount = "ParameterCount";
     public const string StaticMutableState = "StaticMutableState";
     public const string ClientDependency = "ClientDependency";
+    public const string InfrastructureDependency = "InfrastructureDependency";
     public const string ArtDependency = "ArtDependency";
     public const string DomainNamespaceCycle = "DomainNamespaceCycle";
     public const string DomainModuleOrder = "DomainModuleOrder";
@@ -22,7 +23,8 @@ internal static class RuleNames
     public static IReadOnlyList<string> All { get; } =
     [
         FileLength, TypesPerFile, FolderNamespace, NamespaceTypeName, MethodLength, Complexity, ParameterCount,
-        StaticMutableState, ClientDependency, ArtDependency, DomainNamespaceCycle, DomainModuleOrder, ApplicationApi,
+        StaticMutableState, ClientDependency, InfrastructureDependency, ArtDependency, DomainNamespaceCycle,
+        DomainModuleOrder, ApplicationApi,
     ];
 
     /// <summary>

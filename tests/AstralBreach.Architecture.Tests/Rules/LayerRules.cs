@@ -21,9 +21,19 @@ internal static class LayerRules
         "AstralBreach.Art",
     ];
 
+    private static readonly ImmutableArray<string> InfrastructureAllowed =
+    [
+        "AstralBreach.Domain",
+        "AstralBreach.Application",
+        "AstralBreach.Infrastructure",
+    ];
+
     private const string Art = "AstralBreach.Art";
 
     private const string Infrastructure = "AstralBreach.Infrastructure";
+
+    private const string Godot = "Godot";
+    private const string PixelForge = "PixelForge";
 
     /// <summary>
     /// The Client may reference the Application layer, the published-language Domain namespaces, Audio, Art and itself;
@@ -47,6 +57,35 @@ internal static class LayerRules
             foreach ((string ns, int line) in found)
             {
                 yield return new Violation(RuleNames.ClientDependency, file.RelativePath, ns, $"Client references {ns}", line);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Infrastructure implements Application ports (JSON content loading, persistence). It may reference only
+    /// Domain, Application, itself, and BCL/JSON types — never Client, Godot, Audio, Art, PixelForge, tools or tests.
+    /// </summary>
+    public static IEnumerable<Violation> InfrastructureDependency(SourceTree tree)
+    {
+        ArgumentNullException.ThrowIfNull(tree);
+        foreach (ParsedSourceFile file in tree.FilesUnder(SourceTree.InfrastructureRoot))
+        {
+            var found = new SortedDictionary<string, int>(StringComparer.Ordinal);
+            foreach ((string target, int line) in ResolvedReferences(tree, file))
+            {
+                bool forbiddenAstral = target.StartsWith("AstralBreach.", StringComparison.Ordinal) &&
+                    !InfrastructureAllowed.Any(allowed => NamespaceIndex.IsSameOrChild(target, allowed));
+                bool forbiddenEngine = NamespaceIndex.IsSameOrChild(target, Godot) ||
+                    NamespaceIndex.IsSameOrChild(target, PixelForge);
+                if (forbiddenAstral || forbiddenEngine)
+                {
+                    found.TryAdd(target, line);
+                }
+            }
+
+            foreach ((string ns, int line) in found)
+            {
+                yield return new Violation(RuleNames.InfrastructureDependency, file.RelativePath, ns, $"Infrastructure references {ns}", line);
             }
         }
     }
@@ -92,7 +131,7 @@ internal static class LayerRules
         foreach (QualifiedReference reference in file.QualifiedReferences)
         {
             string? target = tree.Namespaces.ResolveInCode(reference.Name, fileNamespace) ??
-                             UndeclaredAstralBreachNamespace(reference.Name);
+                             UndeclaredExternalNamespace(reference.Name);
             if (target is not null)
             {
                 yield return (target, reference.Line);
@@ -112,9 +151,19 @@ internal static class LayerRules
         found.TryAdd(target, line);
     }
 
-    /// <summary>An absolute <c>AstralBreach.X.Y...</c> name that matches no declared namespace keeps its first three segments.</summary>
-    private static string? UndeclaredAstralBreachNamespace(string name)
+    /// <summary>An absolute <c>AstralBreach.X.Y...</c> or engine (<c>Godot.*</c>, <c>PixelForge.*</c>) name that matches no declared namespace.</summary>
+    private static string? UndeclaredExternalNamespace(string name)
     {
+        if (name.StartsWith("Godot.", StringComparison.Ordinal))
+        {
+            return Godot;
+        }
+
+        if (name.StartsWith("PixelForge.", StringComparison.Ordinal))
+        {
+            return PixelForge;
+        }
+
         if (!name.StartsWith("AstralBreach.", StringComparison.Ordinal))
         {
             return null;
