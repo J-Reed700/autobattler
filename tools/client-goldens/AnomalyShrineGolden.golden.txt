@@ -651,7 +651,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ Panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (818.0000, 462.0000)
-  minimum_size = (523.0000, 462.0000)
+  minimum_size = (522.0000, 462.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
@@ -667,7 +667,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (818.0000, 460.0000)
-  minimum_size = (523.0000, 460.0000)
+  minimum_size = (522.0000, 460.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 32
   theme_override_constants/margin_top = 24
@@ -676,13 +676,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (32.0000, 24.0000)
   size = (754.0000, 408.0000)
-  minimum_size = (459.0000, 408.0000)
+  minimum_size = (458.0000, 408.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (754.0000, 38.0000)
-  minimum_size = (459.0000, 38.0000)
+  minimum_size = (458.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ TextureRect visible
@@ -700,7 +700,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   stretch_mode = 6
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (48.0000, 12.0000)
-  size = (565.0000, 14.0000)
+  size = (566.0000, 14.0000)
   minimum_size = (270.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -710,7 +710,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
   vertical_alignment = 1
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
-  position = (625.0000, 0.0000)
+  position = (626.0000, 0.0000)
   size = (58.0000, 38.0000)
   minimum_size = (58.0000, 38.0000)
   layout_mode = 2
@@ -752,7 +752,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
-  position = (695.0000, 7.0000)
+  position = (696.0000, 7.0000)
   size = (1.0000, 24.0000)
   minimum_size = (1.0000, 24.0000)
   custom_minimum_size = (1.0000, 24.0000)
@@ -761,9 +761,9 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
-  position = (708.0000, 2.0000)
-  size = (46.0000, 34.0000)
-  minimum_size = (46.0000, 34.0000)
+  position = (709.0000, 2.0000)
+  size = (45.0000, 33.0000)
+  minimum_size = (45.0000, 33.0000)
   layout_mode = 2
   size_flags_vertical = 4
   tooltip_text = "Salvage Currency"
@@ -771,7 +771,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_constants/separation = 1
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 13.0000)
+  size = (45.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
@@ -780,8 +780,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (46.0000, 20.0000)
-  minimum_size = (46.0000, 20.0000)
+  size = (45.0000, 19.0000)
+  minimum_size = (45.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -924,15 +924,15 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (60.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "+30 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
-  position = (169.0000, 0.0000)
+  position = (167.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -941,7 +941,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
-  position = (184.0000, 0.0000)
+  position = (182.0000, 0.0000)
   size = (113.0000, 16.0000)
   minimum_size = (113.0000, 16.0000)
   layout_mode = 2
@@ -972,7 +972,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 97.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -980,7 +980,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (752.0000, 64.0000)
-  minimum_size = (285.0000, 64.0000)
+  minimum_size = (283.0000, 64.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 18
@@ -990,14 +990,14 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (18.0000, 12.0000)
   size = (720.0000, 40.0000)
-  minimum_size = (253.0000, 40.0000)
+  minimum_size = (251.0000, 40.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (568.0000, 40.0000)
-  minimum_size = (101.0000, 40.0000)
+  minimum_size = (99.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -1015,22 +1015,22 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 24.0000)
   size = (568.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 4
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "+20 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (109.0000, 0.0000)
+  position = (107.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -1039,7 +1039,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
-  position = (124.0000, 0.0000)
+  position = (122.0000, 0.0000)
   size = (83.0000, 16.0000)
   minimum_size = (83.0000, 16.0000)
   layout_mode = 2
@@ -1067,7 +1067,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CHOOSE"
--- checkpoint 3 at frame 4: #79f4cd27f1f89f38 over 60 blocks
+-- checkpoint 3 at frame 4: #2bfca621b53fd627 over 60 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1112,7 +1112,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #81d86c0ba4a12d88 over 60 blocks
+-- checkpoint 5 at frame 6: #70991b101537c4c9 over 60 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the shrine leaves alone
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1320,13 +1320,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 97.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#dbbcaa391a38a224
 event unhandled input: WheelDown press at (720.0000, 533.5000)
--- checkpoint 10 at frame 11: #e68f544021a52b98 over 60 blocks
+-- checkpoint 10 at frame 11: #f0826bcd775d0715 over 60 blocks
 event unhandled input: WheelDown release at (720.0000, 533.5000)
 == checkpoint 11 at frame 12: a wheel notch over the first choice's card: lit again, the second dark, nothing chosen
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1382,7 +1382,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 97.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -1438,7 +1438,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 13 at frame 14: #3a3d00e357402e70 over 60 blocks
+-- checkpoint 13 at frame 14: #6e8392c2ca40a304 over 60 blocks
 event ChoiceSelected(1)
 == checkpoint 14 at frame 15: CHOOSE on the second choice: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -1541,7 +1541,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   expand_mode = 1
   stretch_mode = 6
 event ChoiceSelected(0)
--- checkpoint 16 at frame 17: #263f6a78f40fdd1c over 60 blocks
+-- checkpoint 16 at frame 17: #daef9fb45f09b58f over 60 blocks
 event unhandled input: Left release at (720.0000, 533.5000)
 == checkpoint 17 at frame 18: a click on the first choice's card: taken and back on the map
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView Control (AnomalyShrineView) hidden
@@ -1815,13 +1815,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ Panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (818.0000, 517.0000)
-  minimum_size = (523.0000, 517.0000)
+  minimum_size = (522.0000, 517.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (818.0000, 515.0000)
-  minimum_size = (523.0000, 515.0000)
+  minimum_size = (522.0000, 515.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 32
   theme_override_constants/margin_top = 24
@@ -1830,7 +1830,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (32.0000, 24.0000)
   size = (754.0000, 463.0000)
-  minimum_size = (459.0000, 463.0000)
+  minimum_size = (458.0000, 463.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
@@ -1873,7 +1873,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -1881,7 +1881,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (752.0000, 64.0000)
-  minimum_size = (285.0000, 64.0000)
+  minimum_size = (283.0000, 64.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 18
@@ -1891,14 +1891,14 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (18.0000, 12.0000)
   size = (720.0000, 40.0000)
-  minimum_size = (253.0000, 40.0000)
+  minimum_size = (251.0000, 40.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (568.0000, 40.0000)
-  minimum_size = (101.0000, 40.0000)
+  minimum_size = (99.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -1916,7 +1916,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 24.0000)
   size = (568.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/h_separation = 8
@@ -1959,8 +1959,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
   position = (166.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
@@ -2147,7 +2147,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~
 gone /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~
 event ChoiceSelected(2)
--- checkpoint 22 at frame 23: #f98d98df14c41157 over 68 blocks
+-- checkpoint 22 at frame 23: #ff703272d5752c9e over 68 blocks
 == checkpoint 23 at frame 24: a click on its third choice's card, which the run refuses, its own event having two: GameApp ignores it, the screen stays
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
@@ -2300,8 +2300,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
   position = (710.0000, 2.0000)
-  size = (44.0000, 34.0000)
-  minimum_size = (44.0000, 34.0000)
+  size = (44.0000, 33.0000)
+  minimum_size = (44.0000, 33.0000)
   layout_mode = 2
   size_flags_vertical = 4
   tooltip_text = "Salvage Currency"
@@ -2318,8 +2318,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (44.0000, 20.0000)
-  minimum_size = (38.0000, 20.0000)
+  size = (44.0000, 19.0000)
+  minimum_size = (37.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -2328,7 +2328,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   modulate = rgba(0.6500, 0.6700, 0.7200, 0.6200)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2346,8 +2346,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   autowrap_mode = 3
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
   position = (166.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
@@ -2425,7 +2425,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 26 at frame 27: #5eff2dfbe377b965 over 68 blocks
+-- checkpoint 26 at frame 27: #5e23bc5d8fce65fa over 68 blocks
 == checkpoint 27 at frame 28: a click on its card, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
@@ -2469,7 +2469,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
   texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 28 at frame 29: #75f0049baf9c1ea7 over 68 blocks
+-- checkpoint 28 at frame 29: #e07cf2ddca3204d3 over 68 blocks
 == checkpoint 29 at frame 30: its disabled NEED button, which does nothing
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
@@ -2602,13 +2602,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[0]~/[1]~/[2]~ TextureRec
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (818.0000, 517.0000)
-  minimum_size = (523.0000, 517.0000)
+  minimum_size = (522.0000, 517.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (818.0000, 515.0000)
-  minimum_size = (523.0000, 515.0000)
+  minimum_size = (522.0000, 515.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 32
   theme_override_constants/margin_top = 24
@@ -2617,18 +2617,18 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (32.0000, 24.0000)
   size = (754.0000, 463.0000)
-  minimum_size = (459.0000, 463.0000)
+  minimum_size = (458.0000, 463.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
   size = (754.0000, 38.0000)
-  minimum_size = (459.0000, 38.0000)
+  minimum_size = (458.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
   position = (48.0000, 12.0000)
-  size = (565.0000, 14.0000)
+  size = (566.0000, 14.0000)
   minimum_size = (270.0000, 14.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2638,7 +2638,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "SECTOR ANOMALY // SIGNAL INTERCEPT"
   vertical_alignment = 1
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ VBoxContainer visible
-  position = (625.0000, 0.0000)
+  position = (626.0000, 0.0000)
   size = (58.0000, 38.0000)
   minimum_size = (58.0000, 38.0000)
   layout_mode = 2
@@ -2647,7 +2647,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_filter = 0
   theme_override_constants/separation = 1
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ ColorRect visible
-  position = (695.0000, 7.0000)
+  position = (696.0000, 7.0000)
   size = (1.0000, 24.0000)
   minimum_size = (1.0000, 24.0000)
   custom_minimum_size = (1.0000, 24.0000)
@@ -2656,9 +2656,9 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ VBoxContainer visible
-  position = (708.0000, 2.0000)
-  size = (46.0000, 34.0000)
-  minimum_size = (46.0000, 34.0000)
+  position = (709.0000, 2.0000)
+  size = (45.0000, 33.0000)
+  minimum_size = (45.0000, 33.0000)
   layout_mode = 2
   size_flags_vertical = 4
   tooltip_text = "Salvage Currency"
@@ -2666,7 +2666,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_constants/separation = 1
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (46.0000, 13.0000)
+  size = (45.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
@@ -2675,8 +2675,8 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (46.0000, 20.0000)
-  minimum_size = (46.0000, 20.0000)
+  size = (45.0000, 19.0000)
+  minimum_size = (45.0000, 19.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -2898,7 +2898,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~ PanelContainer visible
   position = (0.0000, 152.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -2906,7 +2906,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (752.0000, 64.0000)
-  minimum_size = (285.0000, 64.0000)
+  minimum_size = (283.0000, 64.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 18
@@ -2916,14 +2916,14 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~ HBoxContainer visible
   position = (18.0000, 12.0000)
   size = (720.0000, 40.0000)
-  minimum_size = (253.0000, 40.0000)
+  minimum_size = (251.0000, 40.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (568.0000, 40.0000)
-  minimum_size = (101.0000, 40.0000)
+  minimum_size = (99.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -2941,15 +2941,15 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 24.0000)
   size = (568.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 4
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
@@ -3036,7 +3036,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -3044,7 +3044,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (752.0000, 64.0000)
-  minimum_size = (285.0000, 64.0000)
+  minimum_size = (283.0000, 64.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 18
@@ -3054,14 +3054,14 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (18.0000, 12.0000)
   size = (720.0000, 40.0000)
-  minimum_size = (253.0000, 40.0000)
+  minimum_size = (251.0000, 40.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (568.0000, 40.0000)
-  minimum_size = (101.0000, 40.0000)
+  minimum_size = (99.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3079,22 +3079,22 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 24.0000)
   size = (568.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 4
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "-45 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (109.0000, 0.0000)
+  position = (107.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -3103,7 +3103,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
-  position = (124.0000, 0.0000)
+  position = (122.0000, 0.0000)
   size = (83.0000, 16.0000)
   minimum_size = (83.0000, 16.0000)
   layout_mode = 2
@@ -3112,7 +3112,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "RANDOM CARD"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
-  position = (215.0000, 0.0000)
+  position = (213.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -3121,7 +3121,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
-  position = (230.0000, 0.0000)
+  position = (228.0000, 0.0000)
   size = (91.0000, 16.0000)
   minimum_size = (91.0000, 16.0000)
   layout_mode = 2
@@ -3141,15 +3141,15 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   autowrap_mode = 3
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "+55 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
-  position = (109.0000, 0.0000)
+  position = (107.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -3158,7 +3158,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
-  position = (124.0000, 0.0000)
+  position = (122.0000, 0.0000)
   size = (129.0000, 16.0000)
   minimum_size = (129.0000, 16.0000)
   layout_mode = 2
@@ -3297,13 +3297,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ Panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (818.0000, 440.0000)
-  minimum_size = (523.0000, 440.0000)
+  minimum_size = (522.0000, 440.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (818.0000, 438.0000)
-  minimum_size = (523.0000, 438.0000)
+  minimum_size = (522.0000, 438.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 32
   theme_override_constants/margin_top = 24
@@ -3312,7 +3312,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (32.0000, 24.0000)
   size = (754.0000, 386.0000)
-  minimum_size = (459.0000, 386.0000)
+  minimum_size = (458.0000, 386.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~ Label visible
@@ -3349,7 +3349,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~ VBoxContainer visible
   position = (0.0000, 245.0000)
   size = (754.0000, 141.0000)
-  minimum_size = (287.0000, 141.0000)
+  minimum_size = (285.0000, 141.0000)
   layout_mode = 2
   theme_override_constants/separation = 10
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -3418,7 +3418,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 75.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2
@@ -3426,7 +3426,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
   size = (752.0000, 64.0000)
-  minimum_size = (285.0000, 64.0000)
+  minimum_size = (283.0000, 64.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/margin_left = 18
@@ -3436,14 +3436,14 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (18.0000, 12.0000)
   size = (720.0000, 40.0000)
-  minimum_size = (253.0000, 40.0000)
+  minimum_size = (251.0000, 40.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (568.0000, 40.0000)
-  minimum_size = (101.0000, 40.0000)
+  minimum_size = (99.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
@@ -3461,22 +3461,22 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 24.0000)
   size = (568.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 4
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "+20 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
-  position = (124.0000, 0.0000)
+  position = (122.0000, 0.0000)
   size = (83.0000, 16.0000)
   minimum_size = (83.0000, 16.0000)
   layout_mode = 2
@@ -3569,13 +3569,13 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~ Panel
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (818.0000, 462.0000)
-  minimum_size = (523.0000, 462.0000)
+  minimum_size = (522.0000, 462.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (818.0000, 460.0000)
-  minimum_size = (523.0000, 460.0000)
+  minimum_size = (522.0000, 460.0000)
   layout_mode = 2
   theme_override_constants/margin_left = 32
   theme_override_constants/margin_top = 24
@@ -3584,7 +3584,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (32.0000, 24.0000)
   size = (754.0000, 408.0000)
-  minimum_size = (459.0000, 408.0000)
+  minimum_size = (458.0000, 408.0000)
   layout_mode = 2
   theme_override_constants/separation = 16
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~/[1]~ Label visible
@@ -3670,15 +3670,15 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[2]~ Label visible
   position = (60.0000, 0.0000)
-  size = (101.0000, 16.0000)
-  minimum_size = (101.0000, 16.0000)
+  size = (99.0000, 16.0000)
+  minimum_size = (99.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
   theme_override_font_sizes/font_size = 11
   text = "+30 ◈ SALVAGE"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[3]~ Label visible
-  position = (169.0000, 0.0000)
+  position = (167.0000, 0.0000)
   size = (7.0000, 16.0000)
   minimum_size = (7.0000, 16.0000)
   layout_mode = 2
@@ -3687,7 +3687,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 11
   text = "·"
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[0]~/[0]~/[1]~/[4]~ Label visible
-  position = (184.0000, 0.0000)
+  position = (182.0000, 0.0000)
   size = (113.0000, 16.0000)
   minimum_size = (113.0000, 16.0000)
   layout_mode = 2
@@ -3718,7 +3718,7 @@ node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/
 node /AnomalyShrineGolden/[0]Main/[0]AnomalyShrineView/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ PanelContainer visible
   position = (0.0000, 97.0000)
   size = (754.0000, 66.0000)
-  minimum_size = (287.0000, 66.0000)
+  minimum_size = (285.0000, 66.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_default_cursor_shape = 2

@@ -7,6 +7,17 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class ClientFonts
 {
+    private static readonly Lazy<Font> Symbols = new(() =>
+    {
+        Font font = BundledFiles.LoadFont("AstralSymbols.ttf");
+        if (font is FontFile fontFile)
+        {
+            fontFile.AllowSystemFallback = false;
+        }
+
+        return font;
+    });
+
     private static readonly Lazy<Font> Display = Bundled("ChakraPetch-SemiBold.ttf");
     private static readonly Lazy<Font> DisplayBold = Bundled("ChakraPetch-Bold.ttf");
     private static readonly Lazy<Font> Body = Bundled("Barlow-Regular.ttf");
@@ -23,6 +34,14 @@ public static class ClientFonts
     public static Font MonoFont => Mono.Value;
     public static Font MonoBoldFont => MonoBold.Value;
 
-    private static Lazy<Font> Bundled(string fileName) =>
-        new(() => BundledFiles.LoadFont(fileName));
+    private static Lazy<Font> Bundled(string fileName) => new(() =>
+    {
+        Font font = BundledFiles.LoadFont(fileName);
+        if (font is FontFile fontFile)
+        {
+            fontFile.Fallbacks = [Symbols.Value];
+        }
+
+        return font;
+    });
 }

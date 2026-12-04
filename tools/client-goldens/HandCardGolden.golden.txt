@@ -59,19 +59,19 @@ node /HandCardGolden/[0]Stage Control visible
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (55.0000, 97.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (53.0000, 90.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -79,7 +79,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (152.0000, 2.0000)
+  size = (160.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -89,26 +89,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (152.0000, 210.0000)
-  minimum_size = (55.0000, 95.0000)
+  size = (160.0000, 224.0000)
+  minimum_size = (53.0000, 88.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (134.0000, 197.0000)
-  minimum_size = (37.0000, 82.0000)
+  position = (8.0000, 5.0000)
+  size = (144.0000, 214.0000)
+  minimum_size = (37.0000, 78.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (134.0000, 28.0000)
+  size = (144.0000, 28.0000)
   minimum_size = (37.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -151,13 +151,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (97.0000, 28.0000)
+  size = (107.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (133.0000, 7.0000)
+  position = (143.0000, 7.0000)
   size = (1.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
@@ -167,8 +167,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (134.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (144.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -178,17 +178,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer hidden
   position = (0.0000, 0.0000)
-  size = (0.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (0.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (0.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
-  custom_minimum_size = (0.0000, 56.0000)
+  size = (0.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   expand_mode = 1
@@ -204,16 +204,16 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 58.0000)
-  size = (134.0000, 1.0000)
+  position = (0.0000, 56.0000)
+  size = (144.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 64.0000)
-  size = (134.0000, 115.0000)
+  position = (0.0000, 61.0000)
+  size = (144.0000, 136.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -232,15 +232,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 184.0000)
-  size = (134.0000, 13.0000)
+  position = (0.0000, 201.0000)
+  size = (144.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (134.0000, 13.0000)
+  size = (144.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -271,7 +271,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
 node /HandCardGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
 == checkpoint 2 at frame 3: pointed at before it has a card
 == checkpoint 3 at frame 4: pressed before it has a card: pressed
--- checkpoint 4 at frame 5: #5a0bf240b3df0c37 over 25 blocks
+-- checkpoint 4 at frame 5: #d37d2099880c9422 over 25 blocks
 event unhandled input: motion to (610.0000, 606.0000)
 == checkpoint 5 at frame 6: the pointer left
 == checkpoint 6 at frame 7: card_arm_starforged_glaive, opening
@@ -328,20 +328,20 @@ resource ImageTexture#aeba4da860bd3f0f
   image = Image#647e0adb03587b46
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (92.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (90.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -349,7 +349,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -359,26 +359,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.9400, 0.4600, 0.3200, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (92.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (90.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (74.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (74.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (74.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -405,13 +405,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (58.0000, 28.0000)
+  size = (68.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -422,8 +422,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -433,36 +433,36 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Starforged Glaive"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 58.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  position = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -482,15 +482,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 199.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -516,8 +516,8 @@ resource ImageTexture#4317512428274764
   image = Image#7424c22860e94b49
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 160.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 148.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -525,7 +525,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -535,39 +535,39 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 145.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 136.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -578,8 +578,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -590,19 +590,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 50.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 76.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -613,24 +613,24 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[353] #0da3a8783168860d
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 180.0000)
-  size = (132.0000, 15.0000)
-  minimum_size = (33.0000, 15.0000)
+  position = (0.0000, 197.0000)
+  size = (142.0000, 15.0000)
+  minimum_size = (32.0000, 15.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 1.0000)
-  size = (100.0000, 13.0000)
+  size = (111.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -642,17 +642,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer visible
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visible
   position = (4.0000, 1.0000)
-  size = (20.0000, 13.0000)
-  minimum_size = (20.0000, 13.0000)
+  size = (19.0000, 13.0000)
+  minimum_size = (19.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -675,8 +675,8 @@ resource ImageTexture#e5e5f98bd3030fc6
   image = Image#cad8565a3d0977c6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (92.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (90.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -684,7 +684,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -694,39 +694,39 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.3950, 0.6550, 0.5450, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (92.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (90.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (74.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (74.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (74.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (58.0000, 28.0000)
+  size = (68.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -737,8 +737,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -749,19 +749,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#3c9b8a98aa61e2ae
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -781,15 +781,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 199.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -801,9 +801,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hidden
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
@@ -856,21 +856,21 @@ resource ShaderMaterial#aa6c17d484be110d
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
   modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (152.0000, 212.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (118.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (116.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -878,7 +878,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -888,26 +888,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (118.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (116.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (100.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (100.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (100.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -924,7 +924,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
-  minimum_size = (18.0000, 16.0000)
+  minimum_size = (16.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -934,13 +934,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (32.0000, 28.0000)
+  size = (42.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -951,8 +951,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -963,19 +963,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -986,17 +986,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[308] #bbf0ead12604f173
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1014,20 +1014,20 @@ resource ImageTexture#272ab9c75636aa90
   image = Image#cf7c17404137a1d2
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1035,7 +1035,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1045,26 +1045,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1091,14 +1091,14 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1109,19 +1109,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#272ab9c75636aa90
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1132,17 +1132,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[288] #1f57c550005c703e
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1168,8 +1168,8 @@ resource ImageTexture#40e7603fe1c99974
   image = Image#09a98d90c0d7dcfd
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (79.0000, 176.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (77.0000, 163.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1177,7 +1177,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1187,26 +1187,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (79.0000, 174.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (77.0000, 161.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (61.0000, 161.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (61.0000, 151.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (61.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1224,13 +1224,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (71.0000, 28.0000)
+  size = (81.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (107.0000, 7.0000)
+  position = (117.0000, 7.0000)
   size = (25.0000, 13.0000)
   minimum_size = (25.0000, 13.0000)
   layout_mode = 2
@@ -1241,8 +1241,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1253,19 +1253,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#40e7603fe1c99974
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
@@ -1275,16 +1275,16 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 137.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 129.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 143.0000)
-  size = (132.0000, 34.0000)
+  position = (0.0000, 134.0000)
+  size = (142.0000, 61.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1305,7 +1305,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1323,8 +1323,8 @@ resource ImageTexture#acf659954292e2a8
   image = Image#34bdb44283161888
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (79.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (77.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1332,23 +1332,23 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (79.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (77.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (61.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (61.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visible
   position = (3.0000, 5.0000)
   size = (22.0000, 18.0000)
@@ -1361,8 +1361,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1373,19 +1373,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#acf659954292e2a8
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
-  position = (0.0000, 119.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
@@ -1395,16 +1395,16 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1425,7 +1425,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1443,8 +1443,8 @@ resource ImageTexture#33fb729a391ec571
   image = Image#8667a22193e9c4a9
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1452,7 +1452,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1462,26 +1462,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1499,13 +1499,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -1516,8 +1516,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1528,19 +1528,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#33fb729a391ec571
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1561,7 +1561,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1598,20 +1598,20 @@ resource ImageTexture#2abf9709b2650a0c
   image = Image#de469462f0fe2a7f
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#dc5d8be8e12f5c5c
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (124.0000, 173.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (122.0000, 161.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1619,7 +1619,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1629,26 +1629,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (124.0000, 171.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (122.0000, 159.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (106.0000, 158.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (106.0000, 149.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (106.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1666,13 +1666,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (26.0000, 28.0000)
+  size = (36.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (62.0000, 7.0000)
+  position = (72.0000, 7.0000)
   size = (70.0000, 13.0000)
   minimum_size = (70.0000, 13.0000)
   layout_mode = 2
@@ -1683,8 +1683,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 35.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 35.0000)
   minimum_size = (1.0000, 35.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1694,36 +1694,36 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Seraphina, Solar Vanguard"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 73.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  position = (0.0000, 71.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2abf9709b2650a0c
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 134.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 127.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 140.0000)
-  size = (132.0000, 37.0000)
+  position = (0.0000, 132.0000)
+  size = (142.0000, 63.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1734,17 +1734,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[374] #82feecd7c34b7c27
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1758,20 +1758,20 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 15 at frame 16: card_solar_flare, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1779,7 +1779,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -1789,26 +1789,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1826,13 +1826,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -1843,8 +1843,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -1854,36 +1854,36 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Solar Flare"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 58.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  position = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1894,17 +1894,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[627] #f231225957feb33d
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -1918,20 +1918,20 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 16 at frame 17: card_orbital_barrage, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#dc5d8be8e12f5c5c
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (130.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (128.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -1939,26 +1939,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (130.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (128.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (112.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (112.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (112.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -1976,13 +1976,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (20.0000, 28.0000)
+  size = (30.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (56.0000, 7.0000)
+  position = (66.0000, 7.0000)
   size = (76.0000, 13.0000)
   minimum_size = (76.0000, 13.0000)
   layout_mode = 2
@@ -1993,8 +1993,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2005,19 +2005,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#272ab9c75636aa90
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2028,17 +2028,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[372] #34f0f065e5869996
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2052,20 +2052,20 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 17 at frame 18: card_aegis_dome, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2073,26 +2073,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2110,13 +2110,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -2127,8 +2127,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2139,19 +2139,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2162,17 +2162,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[236] #eb3c7d5e60367952
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2190,8 +2190,8 @@ resource ImageTexture#26690887fa8fa236
   image = Image#3987d317f5ae05de
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (79.0000, 176.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (77.0000, 163.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2199,7 +2199,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -2209,26 +2209,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (79.0000, 174.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (77.0000, 161.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (61.0000, 161.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (61.0000, 151.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (61.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2246,13 +2246,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (71.0000, 28.0000)
+  size = (81.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (107.0000, 7.0000)
+  position = (117.0000, 7.0000)
   size = (25.0000, 13.0000)
   minimum_size = (25.0000, 13.0000)
   layout_mode = 2
@@ -2263,8 +2263,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2275,19 +2275,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#26690887fa8fa236
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
@@ -2297,16 +2297,16 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 137.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 129.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 143.0000)
-  size = (132.0000, 34.0000)
+  position = (0.0000, 134.0000)
+  size = (142.0000, 61.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2327,7 +2327,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2355,8 +2355,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   horizontal_alignment = 1
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2367,19 +2367,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#79d58518c63dd957
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
@@ -2389,8 +2389,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 143.0000)
-  size = (132.0000, 34.0000)
+  position = (0.0000, 134.0000)
+  size = (142.0000, 61.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2416,8 +2416,8 @@ resource ImageTexture#1ccdd07ec6a24490
   image = Image#511812ca352a9163
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 160.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 148.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2425,7 +2425,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -2435,26 +2435,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 145.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 136.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2472,13 +2472,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -2489,8 +2489,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2501,19 +2501,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#1ccdd07ec6a24490
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
-  position = (0.0000, 119.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.4850, 0.7100, 0.8200, 1.0000)
@@ -2523,16 +2523,16 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[3]~ Label hidden
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 50.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 76.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2552,15 +2552,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 180.0000)
-  size = (132.0000, 15.0000)
-  minimum_size = (33.0000, 15.0000)
+  position = (0.0000, 197.0000)
+  size = (142.0000, 15.0000)
+  minimum_size = (32.0000, 15.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 1.0000)
-  size = (100.0000, 13.0000)
+  size = (111.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2572,17 +2572,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer visible
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visible
   position = (4.0000, 1.0000)
-  size = (20.0000, 13.0000)
-  minimum_size = (20.0000, 13.0000)
+  size = (19.0000, 13.0000)
+  minimum_size = (19.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -2605,8 +2605,8 @@ resource ImageTexture#19fa999512b40252
   image = Image#91401be281918353
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (98.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (96.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2614,7 +2614,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -2624,26 +2624,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.8050, 0.6400, 0.3650, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (98.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (96.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (80.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (80.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (80.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2661,13 +2661,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (52.0000, 28.0000)
+  size = (62.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (88.0000, 7.0000)
+  position = (98.0000, 7.0000)
   size = (44.0000, 13.0000)
   minimum_size = (44.0000, 13.0000)
   layout_mode = 2
@@ -2678,8 +2678,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2690,19 +2690,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#afd3785a418e6b29
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2722,15 +2722,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 199.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2742,9 +2742,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hidden
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
@@ -2783,21 +2783,21 @@ resource ImageTexture#91e306b05e52be45
   image = Image#0f7a6b43545b0fc5
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (158.0000, 212.0000)
-  minimum_size = (158.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
   modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (152.0000, 212.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#a77a3e054d2085f6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (156.0000, 210.0000)
-  minimum_size = (156.0000, 173.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (154.0000, 161.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2805,7 +2805,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (156.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -2815,26 +2815,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.2393, 0.3548, 0.4263, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (156.0000, 208.0000)
-  minimum_size = (156.0000, 171.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (154.0000, 159.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (138.0000, 195.0000)
-  minimum_size = (138.0000, 158.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (138.0000, 149.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (138.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (138.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -2862,7 +2862,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
-  minimum_size = (18.0000, 16.0000)
+  minimum_size = (16.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -2872,13 +2872,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (0.0000, 28.0000)
+  size = (4.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (68.0000, 7.0000)
+  position = (72.0000, 7.0000)
   size = (70.0000, 13.0000)
   minimum_size = (70.0000, 13.0000)
   layout_mode = 2
@@ -2889,8 +2889,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (138.0000, 35.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 35.0000)
   minimum_size = (1.0000, 35.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -2900,36 +2900,36 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Summon Hyperion, Star-Titan"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 73.0000)
-  size = (138.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  position = (0.0000, 71.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (138.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#2352f9c449cf1757
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#91e306b05e52be45
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 134.0000)
-  size = (138.0000, 1.0000)
+  position = (0.0000, 127.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 140.0000)
-  size = (138.0000, 37.0000)
+  position = (0.0000, 132.0000)
+  size = (142.0000, 63.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2940,24 +2940,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[244] #89d5c2a6ffe19488
   scroll_active = false
   meta_underlined = false
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (138.0000, 13.0000)
-  minimum_size = (1.0000, 13.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (138.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -2971,20 +2964,20 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 23 at frame 24: card_bastion_protocol, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (94.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (92.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -2992,7 +2985,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3002,26 +2995,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (94.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (92.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (76.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (76.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (76.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3057,13 +3050,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (40.0000, 0.0000)
-  size = (56.0000, 28.0000)
+  size = (66.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -3074,8 +3067,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3085,36 +3078,36 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Bastion Protocol +1"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 58.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  position = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
+  position = (0.0000, 112.0000)
+  size = (142.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3133,16 +3126,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   text = text[274] #2d620249e539fd06
   scroll_active = false
   meta_underlined = false
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (132.0000, 13.0000)
-  minimum_size = (1.0000, 13.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3164,8 +3150,8 @@ resource ShaderMaterial#c7cf401ca586e864
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3173,7 +3159,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3183,26 +3169,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.4200, 0.7400, 0.8600, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3229,13 +3215,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -3246,8 +3232,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3258,19 +3244,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c7cf401ca586e864
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#19fa999512b40252
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3291,7 +3277,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3317,8 +3303,8 @@ resource ImageTexture#aeec639e4e93261b
   image = Image#13b871ad7d0066f0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (79.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (77.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3326,7 +3312,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3336,26 +3322,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.7400, 0.5200, 0.9600, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (79.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (77.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (61.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (61.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (61.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3373,13 +3359,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[0]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (71.0000, 28.0000)
+  size = (81.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (107.0000, 7.0000)
+  position = (117.0000, 7.0000)
   size = (25.0000, 13.0000)
   minimum_size = (25.0000, 13.0000)
   layout_mode = 2
@@ -3390,8 +3376,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3402,19 +3388,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#cde4e3f4a4311c10
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeec639e4e93261b
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3425,10 +3411,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[290] #bacecee84b800174
   scroll_active = false
@@ -3440,8 +3426,8 @@ resource ImageTexture#7957e3e29d2d6f3b
   image = Image#9e7fe334e92e12e6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (79.0000, 175.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (77.0000, 148.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3449,7 +3435,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3459,25 +3445,25 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.4350, 0.6450, 0.7750, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (79.0000, 173.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (77.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (61.0000, 160.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (61.0000, 136.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (107.0000, 7.0000)
+  position = (117.0000, 7.0000)
   size = (25.0000, 13.0000)
   minimum_size = (25.0000, 13.0000)
   layout_mode = 2
@@ -3488,9 +3474,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 35.0000)
-  minimum_size = (1.0000, 35.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
+  minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
@@ -3498,37 +3484,21 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   theme_override_font_sizes/font_size = 12
   text = "Deploy Sunblade Duelist"
   autowrap_mode = 3
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 73.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
-  clip_children = 2
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#7957e3e29d2d6f3b
   expand_mode = 1
   stretch_mode = 6
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 134.0000)
-  size = (132.0000, 1.0000)
-  minimum_size = (0.0000, 1.0000)
-  custom_minimum_size = (0.0000, 1.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 140.0000)
-  size = (132.0000, 35.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 76.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3548,15 +3518,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 180.0000)
-  size = (132.0000, 15.0000)
-  minimum_size = (33.0000, 15.0000)
+  position = (0.0000, 197.0000)
+  size = (142.0000, 15.0000)
+  minimum_size = (32.0000, 15.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 1.0000)
-  size = (100.0000, 13.0000)
+  size = (111.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3568,17 +3538,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer visible
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#68d57ef3b5135426
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visible
   position = (4.0000, 1.0000)
-  size = (20.0000, 13.0000)
-  minimum_size = (20.0000, 13.0000)
+  size = (19.0000, 13.0000)
+  minimum_size = (19.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -3589,21 +3559,21 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~ Label visibl
 == checkpoint 27 at frame 28: card_forge_masterwork_temper, opening
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
   modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (152.0000, 212.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (118.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (116.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3611,7 +3581,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3621,26 +3591,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (118.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (116.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (100.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (100.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (100.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3657,7 +3627,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
-  minimum_size = (18.0000, 16.0000)
+  minimum_size = (16.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.7850, 0.3250, 0.3750, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -3667,13 +3637,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (32.0000, 28.0000)
+  size = (42.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -3684,8 +3654,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3694,37 +3664,21 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   theme_override_font_sizes/font_size = 12
   text = "Masterwork Temper"
   autowrap_mode = 3
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~ PanelContainer visible
-  position = (0.0000, 58.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
-  clip_children = 2
-  layout_mode = 2
-  mouse_filter = 2
-  theme_override_styles/panel = StyleBoxFlat#8b7077f47f9afd90
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
-node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 119.0000)
-  size = (132.0000, 1.0000)
-  minimum_size = (0.0000, 1.0000)
-  custom_minimum_size = (0.0000, 1.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3744,15 +3698,15 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~ HBoxContainer visible
-  position = (0.0000, 182.0000)
-  size = (132.0000, 13.0000)
+  position = (0.0000, 199.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   mouse_filter = 2
   theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3764,9 +3718,9 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   clip_text = true
   text_overrun_behavior = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[1]~ PanelContainer hidden
-  position = (104.0000, 0.0000)
-  size = (28.0000, 15.0000)
-  minimum_size = (28.0000, 15.0000)
+  position = (115.0000, 0.0000)
+  size = (27.0000, 15.0000)
+  minimum_size = (27.0000, 15.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
@@ -3778,20 +3732,20 @@ resource ImageTexture#0b6577a29ee9bd00
   image = Image#d4f1388401527b7c
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (86.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (84.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3799,7 +3753,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -3809,26 +3763,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (86.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (84.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (68.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (68.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (68.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -3855,14 +3809,14 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#1c49afec8306ce32
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (64.0000, 28.0000)
+  size = (74.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3873,19 +3827,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#0b6577a29ee9bd00
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3896,17 +3850,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[221] #9d8e08b8089ce04e
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3919,8 +3873,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   text_overrun_behavior = 3
 == checkpoint 29 at frame 30: card_siphon_surge, opening
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -3930,8 +3884,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   text = "Siphon Surge"
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3942,17 +3896,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[157] #581495f281e78699
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -3984,8 +3938,8 @@ resource StyleBoxFlat#179d8cd7440be9c8
   shadow_offset = (0.0000, 3.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (118.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (116.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -3993,26 +3947,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (118.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (116.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (100.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (100.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (100.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4029,7 +3983,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (4.0000, 4.0000)
   size = (20.0000, 16.0000)
-  minimum_size = (18.0000, 16.0000)
+  minimum_size = (16.0000, 16.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.9500, 0.7200, 0.2200, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -4039,14 +3993,14 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ Label visibl
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (32.0000, 28.0000)
+  size = (42.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4057,19 +4011,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4080,10 +4034,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[308] #bbf0ead12604f173
   scroll_active = false
@@ -4117,21 +4071,21 @@ resource ShaderMaterial#44f247a30783a72e
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
   modulate = rgba(0.7600, 0.7800, 0.8400, 0.9000)
-  custom_minimum_size = (152.0000, 212.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#35e6226b2375a69b
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (92.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (90.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4139,7 +4093,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4149,26 +4103,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5170, 0.2530, 0.1760, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (92.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (90.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (74.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (74.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (74.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4204,13 +4158,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (58.0000, 28.0000)
+  size = (68.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -4221,8 +4175,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4233,19 +4187,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#44f247a30783a72e
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4266,7 +4220,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4288,7 +4242,7 @@ resource ShaderMaterial#1bbbd26555af9667
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4297,7 +4251,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   mouse_filter = 2
   color = rgba(0.2173, 0.3602, 0.2998, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -4308,8 +4262,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4320,19 +4274,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#1bbbd26555af9667
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4354,8 +4308,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
 == checkpoint 33 at frame 34: card_hammer_of_dawn, no Energy left
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (118.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (116.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4363,7 +4317,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4373,26 +4327,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.3273, 0.2778, 0.3988, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (118.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (116.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (100.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (100.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (100.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4408,13 +4362,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
   theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (32.0000, 28.0000)
+  size = (42.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -4425,8 +4379,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4437,19 +4391,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4460,10 +4414,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[308] #bbf0ead12604f173
   scroll_active = false
@@ -4471,20 +4425,20 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
 == checkpoint 34 at frame 35: synthesized: the banner fractured
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (92.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (90.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4492,7 +4446,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4502,26 +4456,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.3950, 0.6550, 0.5450, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (92.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (90.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (74.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (74.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (74.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4557,13 +4511,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (58.0000, 28.0000)
+  size = (68.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -4574,8 +4528,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4586,19 +4540,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#3c9b8a98aa61e2ae
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4619,7 +4573,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4633,8 +4587,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 35 at frame 36: synthesized: the hammer as an order for an empty deploy hex
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (118.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (116.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4642,7 +4596,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4652,26 +4606,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.5950, 0.5050, 0.7250, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (118.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (116.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (100.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (100.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (100.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4687,13 +4641,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer vi
   theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (64.0000, 0.0000)
-  size = (32.0000, 28.0000)
+  size = (42.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (100.0000, 7.0000)
+  position = (110.0000, 7.0000)
   size = (32.0000, 13.0000)
   minimum_size = (32.0000, 13.0000)
   layout_mode = 2
@@ -4704,8 +4658,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4716,19 +4670,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#4317512428274764
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4739,17 +4693,17 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   theme_override_fonts/bold_font = FontFile#3482bda287f5251f
   theme_override_fonts/bold_italics_font = FontFile#3482bda287f5251f
   theme_override_fonts/italics_font = FontFile#73d42da48a9fe225
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  theme_override_font_sizes/bold_italics_font_size = 11
-  theme_override_font_sizes/italics_font_size = 11
+  theme_override_font_sizes/normal_font_size = 10
+  theme_override_font_sizes/bold_font_size = 10
+  theme_override_font_sizes/bold_italics_font_size = 10
+  theme_override_font_sizes/italics_font_size = 10
   bbcode_enabled = true
   text = text[308] #bbf0ead12604f173
   scroll_active = false
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4763,8 +4717,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
 == checkpoint 36 at frame 37: synthesized: the glaive as an augment that deploys or promotes
 node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
-  size = (150.0000, 210.0000)
-  minimum_size = (92.0000, 158.0000)
+  size = (158.0000, 224.0000)
+  minimum_size = (90.0000, 146.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -4772,7 +4726,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~ VBoxContainer visible
   theme_override_constants/separation = 0
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
-  size = (150.0000, 2.0000)
+  size = (158.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
   custom_minimum_size = (0.0000, 2.0000)
   layout_mode = 2
@@ -4782,26 +4736,26 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[0]~ ColorRect visible
   color = rgba(0.9400, 0.4600, 0.3200, 1.0000)
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
-  size = (150.0000, 208.0000)
-  minimum_size = (92.0000, 156.0000)
+  size = (158.0000, 222.0000)
+  minimum_size = (90.0000, 144.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   mouse_filter = 2
-  theme_override_constants/margin_left = 9
-  theme_override_constants/margin_top = 6
-  theme_override_constants/margin_right = 9
-  theme_override_constants/margin_bottom = 7
+  theme_override_constants/margin_left = 8
+  theme_override_constants/margin_top = 5
+  theme_override_constants/margin_right = 8
+  theme_override_constants/margin_bottom = 5
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~ VBoxContainer visible
-  position = (9.0000, 6.0000)
-  size = (132.0000, 195.0000)
-  minimum_size = (74.0000, 143.0000)
+  position = (8.0000, 5.0000)
+  size = (142.0000, 212.0000)
+  minimum_size = (74.0000, 134.0000)
   layout_mode = 2
   mouse_filter = 2
-  theme_override_constants/separation = 5
+  theme_override_constants/separation = 4
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 28.0000)
+  size = (142.0000, 28.0000)
   minimum_size = (74.0000, 28.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -4817,13 +4771,13 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer hi
   theme_override_styles/panel = StyleBoxFlat#179d8cd7440be9c8
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[2]~ Control visible
   position = (32.0000, 0.0000)
-  size = (58.0000, 28.0000)
+  size = (68.0000, 28.0000)
   minimum_size = (0.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   mouse_filter = 2
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
-  position = (94.0000, 7.0000)
+  position = (104.0000, 7.0000)
   size = (38.0000, 13.0000)
   minimum_size = (38.0000, 13.0000)
   layout_mode = 2
@@ -4834,8 +4788,8 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[0]~/[3]~ Label visible
   horizontal_alignment = 2
   vertical_alignment = 1
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
-  position = (0.0000, 33.0000)
-  size = (132.0000, 20.0000)
+  position = (0.0000, 32.0000)
+  size = (142.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   custom_minimum_size = (0.0000, 20.0000)
   layout_mode = 2
@@ -4846,19 +4800,19 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[1]~ Label visible
   autowrap_mode = 3
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f
   expand_mode = 1
   stretch_mode = 6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
-  position = (0.0000, 125.0000)
-  size = (132.0000, 52.0000)
+  position = (0.0000, 117.0000)
+  size = (142.0000, 78.0000)
   minimum_size = (1.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4879,7 +4833,7 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[5]~ RichTextLabel visible
   meta_underlined = false
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[6]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 13.0000)
+  size = (142.0000, 13.0000)
   minimum_size = (1.0000, 13.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -4922,33 +4876,33 @@ resource ShaderMaterial#6f097fcd406cc2ea
   shader_parameter/bottom_fade: Float = never set, shader default 0.42
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#afd5a445b7580de6
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#6f097fcd406cc2ea
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 39 at frame 40: right-clicked: pressed
--- checkpoint 40 at frame 41: #0d25fcfdd79f586c over 25 blocks
+-- checkpoint 40 at frame 41: #696b0fe1e3a11956 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
 == checkpoint 41 at frame 42: clicked: pressed
--- checkpoint 42 at frame 43: #0d25fcfdd79f586c over 25 blocks
+-- checkpoint 42 at frame 43: #696b0fe1e3a11956 over 25 blocks
 == checkpoint 43 at frame 44: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
@@ -4971,15 +4925,15 @@ resource StyleBoxFlat#44ba342030667088
   shadow_offset = (0.0000, 3.0000)
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 == checkpoint 44 at frame 45: selected again, unchanged
 == checkpoint 45 at frame 46: hover cleared by its owner
@@ -4991,23 +4945,23 @@ event unhandled input: motion to (610.0000, 606.0000)
 == checkpoint 49 at frame 50: deselected by its owner
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#ef033303adf2c054
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f
@@ -5016,23 +4970,23 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
 == checkpoint 50 at frame 51: set again as selected
 node /HandCardGolden/[0]Stage/[0]Card PanelContainer (CardWidget) visible
   position = (384.0000, 9.0000)
-  size = (152.0000, 212.0000)
-  minimum_size = (152.0000, 212.0000)
-  custom_minimum_size = (152.0000, 212.0000)
+  size = (160.0000, 226.0000)
+  minimum_size = (160.0000, 226.0000)
+  custom_minimum_size = (160.0000, 226.0000)
   layout_mode = 0
   offset_left = 384.0000
   offset_top = 9.0000
-  offset_right = 536.0000
-  offset_bottom = 221.0000
-  pivot_offset = (76.0000, 106.0000)
+  offset_right = 544.0000
+  offset_bottom = 235.0000
+  pivot_offset = (80.0000, 113.0000)
   theme_override_styles/panel = StyleBoxFlat#44ba342030667088
 node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visible
   position = (0.0000, 0.0000)
-  size = (132.0000, 56.0000)
-  minimum_size = (0.0000, 56.0000)
+  size = (142.0000, 52.0000)
+  minimum_size = (0.0000, 52.0000)
   texture_filter = 4
   material = ShaderMaterial#6f097fcd406cc2ea
-  custom_minimum_size = (0.0000, 56.0000)
+  custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#aeba4da860bd3f0f

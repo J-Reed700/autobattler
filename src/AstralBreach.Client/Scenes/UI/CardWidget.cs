@@ -19,8 +19,8 @@ public partial class CardWidget : PanelContainer
         _art = art;
     }
 
-    public const float CardWidth = 152.0f;
-    public const float CardHeight = 212.0f;
+    public const float CardWidth = 160.0f;
+    public const float CardHeight = 226.0f;
 
     private CardFaceParts? _parts;
 
@@ -139,12 +139,12 @@ public partial class CardWidget : PanelContainer
         outerVBox.AddChild(topStrip);
 
         var margin = new MarginContainer { MouseFilter = MouseFilterEnum.Ignore, SizeFlagsHorizontal = SizeFlags.ExpandFill, SizeFlagsVertical = SizeFlags.ExpandFill };
-        margin.AddThemeConstantOverride("margin_left", 9); margin.AddThemeConstantOverride("margin_right", 9);
-        margin.AddThemeConstantOverride("margin_top", 6); margin.AddThemeConstantOverride("margin_bottom", 7);
+        margin.AddThemeConstantOverride("margin_left", 8); margin.AddThemeConstantOverride("margin_right", 8);
+        margin.AddThemeConstantOverride("margin_top", 5); margin.AddThemeConstantOverride("margin_bottom", 5);
         outerVBox.AddChild(margin);
 
         var rootVBox = new VBoxContainer { MouseFilter = MouseFilterEnum.Ignore };
-        rootVBox.AddThemeConstantOverride("separation", 5);
+        rootVBox.AddThemeConstantOverride("separation", 4);
         margin.AddChild(rootVBox);
 
         var header = new CardHeaderRow(rootVBox);
