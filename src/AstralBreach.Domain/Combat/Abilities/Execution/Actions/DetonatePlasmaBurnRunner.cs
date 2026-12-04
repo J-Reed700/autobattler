@@ -21,7 +21,7 @@ internal sealed class DetonatePlasmaBurnRunner : ActionRunner<DetonatePlasmaBurn
         target.ClearStatus(StatusType.PlasmaBurn);
 
         HexCoord? center = run.Context.PositionOf(target) ?? run.Context.TargetHex;
-        int perStack = action.DamagePerStack + (run.StartConduit / action.ConduitPerBonusDamage);
+        int perStack = action.DamagePerStackFor(run.StartConduit);
         int damage = stacks * perStack;
         run.Strike(run.Context.SourceId, target, damage, action.DamageType);
         SplashDamage.Around(run, target, center, action.SplashRadius, damage, action.DamageType);

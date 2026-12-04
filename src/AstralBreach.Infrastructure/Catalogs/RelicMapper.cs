@@ -1,4 +1,3 @@
-using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -14,9 +13,8 @@ internal static class RelicMapper
             .Select(entry => ToDefinition(entry.Entry, entry.Fields, augments))
             .ToDictionary(relic => relic.Id);
 
-    private static RelicDefinition ToDefinition(RelicDto relic, EntryFields fields, IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments)
-    {
-        var definition = new RelicDefinition(
+    private static RelicDefinition ToDefinition(RelicDto relic, EntryFields fields, IReadOnlyDictionary<AugmentDefId, TriggerDefinition> augments) =>
+        new(
             Id: new RelicDefId(relic.Id),
             Name: fields.StatedText(nameof(relic.Name), relic.Name),
             Description: fields.StatedText(nameof(relic.Description), relic.Description),
@@ -24,16 +22,6 @@ internal static class RelicMapper
             Trigger: fields.Resolve(nameof(relic.TriggerId), relic.TriggerId, id => new AugmentDefId(id), augments),
             Rarity: fields.Stated(nameof(relic.Rarity), relic.Rarity),
             Modifiers: fields.OptionalObject(nameof(relic.Modifiers), relic.Modifiers, Modifiers, RelicPassiveModifiers.None));
-
-        // Only the file tells a relic that names no trigger from one whose trigger was reported and left out, so
-        // this rule lies here rather than with the validator's checks of the loaded relic.
-        if (relic.TriggerId is null && relic.Modifiers is null)
-        {
-            fields.Report(ContentProblemKind.RelicWithoutEffect, string.Empty);
-        }
-
-        return definition;
-    }
 
     private static RelicPassiveModifiers Modifiers(RelicPassiveModifiersDto modifiers) => new(
         Command: new RelicCommandModifiers(

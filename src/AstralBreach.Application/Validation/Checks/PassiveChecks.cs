@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Validation.Checks;
 
@@ -20,6 +21,10 @@ internal sealed class PassiveChecks(ValueChecks values)
         NotNegative($"{at}.StartingStars", battle.StartingStars);
         NotNegative($"{at}.StartingConduit", battle.StartingConduit);
         NotNegative($"{at}.ConduitOnPolarityShift", battle.ConduitOnPolarityShift);
+        values.InRange(
+            $"{at}.ShopDiscountPercent",
+            modifiers.Run.ShopDiscountPercent is >= 0.0 and <= ShopPricing.MaxDiscount,
+            modifiers.Run.ShopDiscountPercent);
     }
 
     public void Item(string at, ItemPassives passives)

@@ -66,7 +66,7 @@ public sealed class VoidMarketRulesTests : IClassFixture<RealContentFixture>
             Position = m.Position with
             {
                 Phase = RunPhase.VoidMarket,
-                Room = m.Position.Room with { ActiveShop = Stock(m.Deck.Cards[0].CardDefId) },
+                Room = m.Position.Room with { ActiveShop = Stock(_content.Catalog.Cards.Values.First(static c => !c.IsStarter).Id) },
             },
         }));
         return _content.Resume(_repository).GetSnapshot().PhaseState.ActiveShop!;

@@ -101,9 +101,9 @@ internal sealed class SectorSpawnScaling(BattleSector sector, bool encounterIsEl
         {
             double baseTicks = BattleTempo.TicksPerSecond / hasted;
             double targetTicks = Math.Max(MinScaledCooldownTicks, baseTicks * cooldownMultiplier);
-            hasted = Math.Max(hasted, Math.Round(BattleTempo.TicksPerSecond / targetTicks, 3));
+            hasted = Math.Max(hasted, UnitOffense.RoundHaste(BattleTempo.TicksPerSecond / targetTicks));
         }
 
-        return Math.Round(hasted, 3);
+        return UnitOffense.RoundHaste(hasted);
     }
 }

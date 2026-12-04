@@ -13,11 +13,6 @@ namespace AstralBreach.Domain.Battle.Units;
 /// </summary>
 internal sealed class BattleRoster(BattlefieldGrid grid)
 {
-    /// <summary>The frontline is the board's middle columns, where the lines first meet.</summary>
-    private const int FrontlineFirstColumn = 2;
-
-    private const int FrontlineLastColumn = 4;
-
     private readonly Dictionary<UnitId, Unit> _units = [];
     private readonly List<UnitId> _arrivalOrder = [];
     private int _nextUnitIdValue = 1;
@@ -67,8 +62,7 @@ internal sealed class BattleRoster(BattlefieldGrid grid)
     public HexCoord? PositionOf(UnitId id) => Grid.GetUnitPosition(id);
 
     /// <summary>Whether <paramref name="unit"/> stands on the frontline.</summary>
-    public bool IsOnFrontline(Unit unit) =>
-        PositionOf(unit.Id) is HexCoord hex && hex.ToOffset().Col is >= FrontlineFirstColumn and <= FrontlineLastColumn;
+    public bool IsOnFrontline(Unit unit) => PositionOf(unit.Id) is HexCoord hex && Grid.IsOnFrontline(hex);
 
     /// <summary>
     /// The hex <paramref name="unit"/> stands on. A unit stands on the board from its arrival until its death is

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Ports;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
@@ -42,8 +43,12 @@ public sealed class ContentCatalogTests
     }
 
     [Fact]
-    public void AnAbilityCastByTwoUnitsStopsTheLoad() =>
-        Assert.Throws<InvalidDataException>(ContentEdits.LoadWithTwoUnitsCastingOneAbility);
+    public void AnAbilityCastByTwoUnitsIsReportedAsAProblem()
+    {
+        LoadedContent<JsonContentCatalog> loaded = ContentEdits.LoadWithTwoUnitsCastingOneAbility();
+
+        Assert.Contains(loaded.Problems, problem => problem.Kind == ContentProblemKind.DuplicateAbilityId);
+    }
 
     [Fact]
     public void AnAbilityNoUnitCastsIsRefused() =>

@@ -131,6 +131,7 @@ internal sealed class ContentValidationRun
         _values.InRange($"{at}.CritChance", offense.CritChance is >= 0 and <= 1, offense.CritChance);
         _values.InRange($"{at}.CritMultiplier", offense.CritMultiplier >= UnitOffense.MinimumCritMultiplier, offense.CritMultiplier);
         _values.InRange($"{at}.Armor", stats.Armor >= 0, stats.Armor);
+        _values.InRange($"{at}.MaxMana", stats.Mana.Max >= 0, stats.Mana.Max);
         _values.InRange($"{at}.ManaRegen", stats.Mana.Regen >= 0, stats.Mana.Regen);
         _values.InRange($"{at}.Leech", stats.IsLeechInRange, stats.Leech);
         _values.InRange($"{at}.Range", stats.Range >= 0, stats.Range);
@@ -272,6 +273,13 @@ internal sealed class ContentValidationRun
             _triggers.Answers($"{owner}.TriggerId", relic.Trigger);
             _triggers.NotOffered($"{owner}.TriggerId", relic.Trigger);
             _passives.Relic($"{owner}.Modifiers", relic.Modifiers);
+            if (relic.Trigger is null
+                && relic.Modifiers == RelicPassiveModifiers.None
+                && !_log.LoaderReportedAt($"{owner}.TriggerId")
+                && !_log.LoaderReportedAt($"{owner}.Modifiers"))
+            {
+                _log.Report(ContentProblemKind.RelicWithoutEffect, owner, string.Empty);
+            }
         }
     }
 

@@ -38,15 +38,16 @@ internal static class RunCardKindRules
     }
 
     /// <summary>
-    /// A battle reward's card choices and an armory's requisition cards come from the spoils picker, which never offers
-    /// a starter card.
+    /// A battle reward's card choices, an armory's requisition cards, and Void Market card offers come from the spoils
+    /// picker, which never offers a starter card.
     /// </summary>
     private static void CheckSpoils(RunMemento memento, IContentDefinitions content)
     {
         IEnumerable<(string Holder, CardDefId Card)> offered =
         [
             .. (memento.Position.Room.PendingReward?.CardDraft.Choices ?? []).Select(static card => ("reward card choice", card)),
-            .. (memento.Position.Room.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card))
+            .. (memento.Position.Room.ActiveArmory?.RequisitionCards ?? []).Select(static card => ("armory requisition card", card)),
+            .. (memento.Position.Room.ActiveShop?.Cards ?? []).Select(static offer => ("Void Market card offer", offer.CardDefId))
         ];
         foreach ((string holder, CardDefId cardId) in offered)
         {

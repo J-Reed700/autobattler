@@ -118,7 +118,7 @@
 0063 anomaly choice 0 -> WrongPhase
 0064 complete the unfinished battle -> BattleStillInProgress
 0065 set mode TacticalClash in battle -> None
-0066 battle Victory tick=174 pulses=2 cmdHp=56 alive=P4/E0 hash=BC6CADEE497C1D2F pulseHashes=2A32B0D4E92F4564 -> None
+0066 battle Victory tick=174 pulses=2 cmdHp=56 alive=P4/E0 hash=905BB5952CE98D04 pulseHashes=E0511F5999823A9B -> None
       run.battlesWon=1
       run.currentHp=56
       run.pendingReward.allowBothMajorSpoils=false
@@ -275,7 +275,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0146 battle Victory tick=243 pulses=3 cmdHp=78 alive=P6/E0 hash=3D97335DE57750BC pulseHashes=6BDDECC1285128EB -> None
+0146 battle Victory tick=243 pulses=3 cmdHp=78 alive=P6/E0 hash=5789B3A61714F407 pulseHashes=6D1A02F5451B09CE -> None
       run.battlesWon=2
       run.currentHp=78
       run.elitesDefeated=1
@@ -413,7 +413,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18]
       ~battle=active
-0183 battle Defeat tick=293 pulses=3 cmdHp=0 alive=P5/E3 hash=9E2923CA93F91708 pulseHashes=F926D2B455A8C068 -> None
+0183 battle Defeat tick=293 pulses=3 cmdHp=0 alive=P5/E3 hash=269490CD92B3DDE2 pulseHashes=18861B6C9C8B10D1 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_shock_ram_greaves
@@ -454,7 +454,7 @@
 0210 equip item_aegis_core on card 1 -> WrongPhase
 0211 unequip item_aegis_core from commander -> WrongPhase
 0212 unequip item_aegis_core from card 1 -> WrongPhase
-0213 set mode TacticalClash after the end -> None
+0213 set mode TacticalClash after the end -> WrongPhase
 === run selene TacticalClash seed=00000000C4A2101D depth=0 owned=EveryOther rotation=29 content=Full
 0000 start
       map=#4D6403F764A3C191
@@ -527,7 +527,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=263 pulses=3 cmdHp=76 alive=P3/E0 hash=2D8B89CD8D7A3232 pulseHashes=FDB6EFAFEB850A28 -> None
+0018 battle Victory tick=263 pulses=3 cmdHp=76 alive=P3/E0 hash=A240D32050227144 pulseHashes=DA043C6E70C8A185 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aether_surge","card_aug_vampiric_siphon","card_neutral_command_turret"]
@@ -617,7 +617,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0032 battle Victory tick=245 pulses=3 cmdHp=84 alive=P5/E0 hash=7BCF66533B841D5A pulseHashes=29CA9EFFEBD9DF87 -> None
+0032 battle Victory tick=245 pulses=3 cmdHp=84 alive=P5/E0 hash=A1BA8C661196CED8 pulseHashes=CE81E0CABC913C3E -> None
       run.battlesWon=2
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -735,7 +735,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18]
       ~battle=active
-0050 battle Victory tick=300 pulses=3 cmdHp=31 alive=P5/E0 hash=8D86A444BCFCFE21 pulseHashes=D953F611F848E2F1 -> None
+0050 battle Victory tick=300 pulses=3 cmdHp=31 alive=P5/E0 hash=C91E658086F2635E pulseHashes=ED93A350AB6CD33B -> None
       run.battlesWon=3
       run.currentHp=31
       run.elitesDefeated=2
@@ -858,7 +858,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0088 battle Defeat tick=76 pulses=1 cmdHp=0 alive=P1/E4 hash=2B9938AB867219C4 pulseHashes=2132C847F481DEA5 -> None
+0088 battle Defeat tick=76 pulses=1 cmdHp=0 alive=P1/E4 hash=B47CCB0F7B50BD40 pulseHashes=5E03E804E8063A2D -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_shock_ram_greaves item_stasis_emitter
@@ -942,7 +942,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=194 pulses=2 cmdHp=78 alive=P3/E0 hash=093BD38D11CA8641 pulseHashes=4CFD02EFEEB9E1C7 -> None
+0018 battle Victory tick=194 pulses=2 cmdHp=78 alive=P3/E0 hash=4B39EA9C0225028D pulseHashes=F4FF46E8B6012CD8 -> None
       run.battlesWon=1
       run.currentHp=78
       run.pendingReward.allowBothMajorSpoils=false
@@ -995,7 +995,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0028 battle Victory tick=209 pulses=3 cmdHp=57 alive=P6/E0 hash=8D94CCD04169B15C pulseHashes=74D41D241D4F424B -> None
+0028 battle Victory tick=209 pulses=3 cmdHp=57 alive=P6/E0 hash=3E68637F37827654 pulseHashes=249A121BD7F18267 -> None
       run.battlesWon=2
       run.currentHp=57
       run.pendingReward.allowBothMajorSpoils=false
@@ -1069,7 +1069,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14]
       ~battle=active
-0062 battle Victory tick=309 pulses=4 cmdHp=75 alive=P5/E0 hash=E81622E6588978E1 pulseHashes=35559656296E0F4D -> None
+0062 battle Victory tick=309 pulses=4 cmdHp=75 alive=P5/E0 hash=61395CC4B8A0428D pulseHashes=7DAD05F1484247E9 -> None
       run.battlesWon=3
       run.currentHp=75
       run.elitesDefeated=1
@@ -1141,7 +1141,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0075 battle Victory tick=301 pulses=4 cmdHp=46 alive=P4/E0 hash=AF3ECC17D12C6E27 pulseHashes=A13A216F815D046B -> None
+0075 battle Victory tick=301 pulses=4 cmdHp=46 alive=P4/E0 hash=3F27DBADB21EFB12 pulseHashes=8ACE26084E911652 -> None
       run.battlesWon=4
       run.currentHp=46
       run.pendingReward.allowBothMajorSpoils=false
@@ -1242,7 +1242,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0090 battle Victory tick=293 pulses=3 cmdHp=26 alive=P3/E0 hash=E2AC73DAF507CC8F pulseHashes=CBCF6FFA5E165FB9 -> None
+0090 battle Victory tick=293 pulses=3 cmdHp=26 alive=P3/E0 hash=ED6D59C212719EAA pulseHashes=CA3681CA8A2FC6DA -> None
       run.battlesWon=5
       run.currentHp=26
       run.elitesDefeated=2
@@ -1282,7 +1282,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35]
       ~battle=active
-0094 battle Victory tick=141 pulses=2 cmdHp=18 alive=P3/E0 hash=0AFD9281097CBCEB pulseHashes=DCC4CE4B747E12B1 -> None
+0094 battle Victory tick=141 pulses=2 cmdHp=18 alive=P3/E0 hash=89A78E3F42D564F9 pulseHashes=A86E4C563F6317B6 -> None
       run.battlesWon=6
       run.currentHp=18
       run.pendingReward.allowBothMajorSpoils=false
@@ -1341,7 +1341,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,22,25,28,32,35,39,43]
       ~battle=active
-0109 battle Victory tick=167 pulses=2 cmdHp=42 alive=P5/E6 hash=1C0B449FDC6FEA4E pulseHashes=ED9DB893C3D095ED -> None
+0109 battle Victory tick=167 pulses=2 cmdHp=42 alive=P5/E6 hash=37DDE1095E4AE036 pulseHashes=D3FF87F7E61BCBD5 -> None
       run.battlesWon=7
       run.currentHp=87
       run.maxHp=90
@@ -1419,7 +1419,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0148 battle Victory tick=335 pulses=4 cmdHp=11 alive=P6/E0 hash=42B3F8E2C701417C pulseHashes=DAD0213ED8F78907 -> None
+0148 battle Victory tick=335 pulses=4 cmdHp=11 alive=P6/E0 hash=2FBE45297E4883A1 pulseHashes=91791DF51DF1B658 -> None
       run.battlesWon=8
       run.currentHp=11
       run.pendingReward.allowBothMajorSpoils=false
@@ -1466,7 +1466,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0156 battle Defeat tick=107 pulses=2 cmdHp=0 alive=P2/E6 hash=E6A8EA6C3122D5AF pulseHashes=5C0E5DC665C63DC7 -> None
+0156 battle Defeat tick=107 pulses=2 cmdHp=0 alive=P2/E6 hash=5CB81318AF75E67D pulseHashes=900B0C15127A7AB6 -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=item_mana_prism item_dual_phase_prism
@@ -1550,7 +1550,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=232 pulses=3 cmdHp=118 alive=P4/E0 hash=09215D0C192E2DD8 pulseHashes=FAA42AE609F890AF -> None
+0018 battle Victory tick=232 pulses=3 cmdHp=118 alive=P4/E0 hash=7BB769C7B9C8388B pulseHashes=ABCB8695ED02DF25 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_orbital_lance","card_aegis_bulwark_bearer","card_aegis_shield_slam_order"]
@@ -1589,7 +1589,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0023 battle Victory tick=272 pulses=3 cmdHp=118 alive=P3/E0 hash=5D5BCF33B5981877 pulseHashes=E0D149603C0CD289 -> None
+0023 battle Victory tick=272 pulses=3 cmdHp=118 alive=P3/E0 hash=62418B0E168D87AA pulseHashes=61D737B45F9B3427 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aether_extractor","card_aegis_bastion_relay","card_neutral_flux_mechanic"]
@@ -1707,7 +1707,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,7,11]
       ~battle=active
-0041 battle Victory tick=264 pulses=3 cmdHp=118 alive=P4/E0 hash=5E7F05523CC0802F pulseHashes=687DC20DB30D00AD -> None
+0041 battle Victory tick=264 pulses=3 cmdHp=118 alive=P4/E0 hash=0004684B475E9DB0 pulseHashes=E018F66C55AC3267 -> None
       run.battlesWon=3
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_chrono_warden","card_battlefield_ascension","card_aug_vampiric_siphon"]
@@ -1759,7 +1759,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,7,11,15]
       ~battle=active
-0051 battle Victory tick=191 pulses=2 cmdHp=118 alive=P4/E0 hash=2DD8F4EE5CBD90ED pulseHashes=82B132779C922AA2 -> None
+0051 battle Victory tick=191 pulses=2 cmdHp=118 alive=P4/E0 hash=498CAD3CE13DF690 pulseHashes=C7AACA3F23A16CBA -> None
       run.battlesWon=4
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aegis_bastion_patch","card_emp_barrage","card_aug_aegis_plating"]
@@ -1799,7 +1799,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,7,11,15,19]
       ~battle=active
-0057 battle Victory tick=261 pulses=3 cmdHp=118 alive=P5/E0 hash=511540F8F2CE2760 pulseHashes=00005C8C76E9394F -> None
+0057 battle Victory tick=261 pulses=3 cmdHp=118 alive=P5/E0 hash=D0ECB8F7F4024FFA pulseHashes=877DBA938188407A -> None
       run.battlesWon=5
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_field_promotion","card_emergency_siphon","card_vex9_rift_phantom"]
@@ -1878,7 +1878,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0070 battle Victory tick=291 pulses=3 cmdHp=118 alive=P6/E0 hash=685F4B3A730B9766 pulseHashes=C7C8DA24CB22B3F6 -> None
+0070 battle Victory tick=291 pulses=3 cmdHp=118 alive=P6/E0 hash=15693AFB3085EADE pulseHashes=DC442623DB0EFEAE -> None
       run.battlesWon=6
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=true
@@ -1998,7 +1998,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,7,11,15,19,22,27,31,35,40,44]
       ~battle=active
-0097 battle Victory tick=200 pulses=2 cmdHp=110 alive=P5/E0 hash=B3B2E2E008FB4906 pulseHashes=4D8D111C970813B6 -> None
+0097 battle Victory tick=200 pulses=2 cmdHp=110 alive=P5/E0 hash=78E964FA8B950A55 pulseHashes=2200703D4045B9FC -> None
       run.battlesWon=7
       run.currentHp=90
       run.maxHp=90
@@ -2064,7 +2064,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0118 battle Victory tick=300 pulses=3 cmdHp=120 alive=P4/E0 hash=9C2A99A3346522CE pulseHashes=056FFB46A8BFC8D1 -> None
+0118 battle Victory tick=300 pulses=3 cmdHp=120 alive=P4/E0 hash=94012539765FBBD0 pulseHashes=71D188247A7CA894 -> None
       run.battlesWon=8
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aegis_bulwark_bearer","card_aegis_arc_dragoon","card_arm_command_standard"]
@@ -2125,7 +2125,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0128 battle Victory tick=400 pulses=4 cmdHp=134 alive=P7/E0 hash=3BEBF4CCBEB87CE0 pulseHashes=406CC02823E13445 -> None
+0128 battle Victory tick=400 pulses=4 cmdHp=134 alive=P7/E0 hash=2E1B5F6002931162 pulseHashes=054BF97EE91C1F35 -> None
       run.battlesWon=9
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_shield_reflect","card_emergency_repair","card_aug_plasma_capacitors"]
@@ -2177,7 +2177,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12]
       ~battle=active
-0138 battle Victory tick=300 pulses=3 cmdHp=114 alive=P5/E0 hash=C3DEFE1D10D9A31B pulseHashes=544D4E2DCFE94155 -> None
+0138 battle Victory tick=300 pulses=3 cmdHp=114 alive=P5/E0 hash=1B2D35625B063CD7 pulseHashes=83A698BDE56921AD -> None
       run.battlesWon=10
       run.elitesDefeated=2
       run.pendingReward.allowBothMajorSpoils=false
@@ -2230,7 +2230,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,17]
       ~battle=active
-0148 battle Victory tick=366 pulses=4 cmdHp=97 alive=P4/E0 hash=E37829C65CC1BBFA pulseHashes=96A464B7BB3639B4 -> None
+0148 battle Victory tick=366 pulses=4 cmdHp=97 alive=P4/E0 hash=BD7D1612D93E16B2 pulseHashes=D73F9A4FC80BB349 -> None
       run.battlesWon=11
       run.currentHp=97
       run.pendingReward.allowBothMajorSpoils=false
@@ -2270,7 +2270,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,17,21]
       ~battle=active
-0153 battle Victory tick=300 pulses=3 cmdHp=127 alive=P5/E0 hash=5BCA588F4D06C0CF pulseHashes=EE7658019EF985FC -> None
+0153 battle Victory tick=300 pulses=3 cmdHp=127 alive=P5/E0 hash=154F40CF2AFBBC38 pulseHashes=6C201DE5B8D42270 -> None
       run.battlesWon=12
       run.currentHp=104
       run.pendingReward.allowBothMajorSpoils=false
@@ -2343,7 +2343,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0164 battle Victory tick=701 pulses=8 cmdHp=46 alive=P4/E0 hash=BA1FB9376759DE17 pulseHashes=6B990A5F03449C96 -> None
+0164 battle Victory tick=701 pulses=8 cmdHp=46 alive=P4/E0 hash=BB6DB5C074E206A8 pulseHashes=88D89297F01501DC -> None
       run.battlesWon=13
       run.currentHp=46
       run.elitesDefeated=3
@@ -2424,7 +2424,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0179 battle Victory tick=201 pulses=3 cmdHp=81 alive=P6/E0 hash=CE03DE9914385DD0 pulseHashes=77CF77F695E09EA1 -> None
+0179 battle Victory tick=201 pulses=3 cmdHp=81 alive=P6/E0 hash=63A4F1AC660614EC pulseHashes=B1DF99F1A39CCBEC -> None
       run.battlesWon=14
       run.currentHp=81
       run.pendingReward.allowBothMajorSpoils=false
@@ -2477,7 +2477,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,17,21,25,28,33,37,40,43]
       ~battle=active
-0192 battle Victory tick=389 pulses=4 cmdHp=128 alive=P3/E0 hash=D2946B7E7FF31144 pulseHashes=9E9EF598B01A3091 -> None
+0192 battle Victory tick=389 pulses=4 cmdHp=128 alive=P3/E0 hash=60E67A1AD62F6FB5 pulseHashes=EA4C8C49A60931B3 -> None
       run.battlesWon=15
       run.currentHp=114
       run.maxHp=114
@@ -2540,7 +2540,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0212 battle Defeat tick=156 pulses=2 cmdHp=0 alive=P1/E6 hash=3D4E1405CE716E92 pulseHashes=23705A4C142814FB -> None
+0212 battle Defeat tick=156 pulses=2 cmdHp=0 alive=P1/E6 hash=1A33150A5F9D9D96 pulseHashes=45F47F1C039D5E20 -> None
       ~battle=none
       ~end.act=3
       ~end.commanderItems=item_thorns_carapace item_blight_reactor
@@ -2624,7 +2624,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=179 pulses=2 cmdHp=68 alive=P3/E0 hash=0DF73E41AFEBD989 pulseHashes=BCD04921AA21912A -> None
+0018 battle Victory tick=179 pulses=2 cmdHp=68 alive=P3/E0 hash=74BFF7260A2D40C8 pulseHashes=2B00FDAB59626106 -> None
       run.battlesWon=1
       run.currentHp=68
       run.pendingReward.allowBothMajorSpoils=false
@@ -2715,7 +2715,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0032 battle Victory tick=228 pulses=3 cmdHp=54 alive=P4/E0 hash=79B78AEF17AF7EA0 pulseHashes=9BBAA0427348735F -> None
+0032 battle Victory tick=228 pulses=3 cmdHp=54 alive=P4/E0 hash=B21EB48564B78C1F pulseHashes=5C1DB2592EBED393 -> None
       run.battlesWon=2
       run.currentHp=54
       run.elitesDefeated=1
@@ -2834,7 +2834,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18]
       ~battle=active
-0050 battle Defeat tick=207 pulses=3 cmdHp=0 alive=P3/E7 hash=B7CFC1468ED47ADF pulseHashes=540DEA0442B7EC3B -> None
+0050 battle Defeat tick=207 pulses=3 cmdHp=0 alive=P3/E7 hash=7C5F826DBDCB1206 pulseHashes=62E5FD9BC2802FBE -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_shock_ram_greaves
@@ -2918,7 +2918,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=155 pulses=2 cmdHp=78 alive=P4/E0 hash=98B987593ED9E8BF pulseHashes=4ECC622EAEB30FAB -> None
+0018 battle Victory tick=155 pulses=2 cmdHp=78 alive=P4/E0 hash=65317412D0B89E9E pulseHashes=5F79655517D202E0 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_emergency_repair","card_reapers_toll","card_arm_blood_reactor"]
@@ -3008,7 +3008,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0032 battle Victory tick=228 pulses=3 cmdHp=86 alive=P5/E0 hash=7146C5FD0582F0E1 pulseHashes=8E928742720FC9AB -> None
+0032 battle Victory tick=228 pulses=3 cmdHp=86 alive=P5/E0 hash=347D40F475DF718F pulseHashes=51A3C595D48663A2 -> None
       run.battlesWon=2
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -3126,7 +3126,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,6,9,11,14,18]
       ~battle=active
-0050 battle Victory tick=361 pulses=4 cmdHp=46 alive=P3/E0 hash=5BBCBEEEF87C8887 pulseHashes=A6D91E8BD9BE0AC0 -> None
+0050 battle Victory tick=361 pulses=4 cmdHp=46 alive=P3/E0 hash=5A0FBBB65E14CDB8 pulseHashes=F7C6605AD89813E0 -> None
       run.battlesWon=3
       run.currentHp=46
       run.elitesDefeated=2
@@ -3227,7 +3227,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0066 battle Defeat tick=200 pulses=2 cmdHp=0 alive=P2/E2 hash=83578FD677EB3851 pulseHashes=AC1C4A14325D4029 -> None
+0066 battle Defeat tick=200 pulses=2 cmdHp=0 alive=P2/E2 hash=2E4B958F3F3A71DE pulseHashes=3B5B8E1BFD67CAFB -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_shock_ram_greaves item_stasis_emitter
@@ -3311,7 +3311,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=229 pulses=3 cmdHp=105 alive=P4/E0 hash=48420114A9E0C386 pulseHashes=21FD131C89955447 -> None
+0018 battle Victory tick=229 pulses=3 cmdHp=105 alive=P4/E0 hash=3A1AE990AD357DCA pulseHashes=AEBCE074AF45C53E -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_masterwork_temper","card_arm_war_banner_aura","card_astral_ascension"]
@@ -3385,7 +3385,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0032 battle Victory tick=190 pulses=2 cmdHp=95 alive=P5/E0 hash=D96CE17283E8F8E7 pulseHashes=CDDE1981C6E23FE9 -> None
+0032 battle Victory tick=190 pulses=2 cmdHp=95 alive=P5/E0 hash=2211BA859C6BA18C pulseHashes=81567453337C83C3 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_blood_reactor","card_forge_arm_crucible_sledge","card_forge_star_barrage"]
@@ -3502,7 +3502,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13,16]
       ~battle=active
-0049 battle Victory tick=299 pulses=3 cmdHp=95 alive=P4/E0 hash=376897E81CBA7A0D pulseHashes=786B3F2B80258388 -> None
+0049 battle Victory tick=299 pulses=3 cmdHp=95 alive=P4/E0 hash=C364CC926C3B240F pulseHashes=676B842F9FF8E441 -> None
       run.battlesWon=3
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -3630,7 +3630,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13,16,20,24,27,31,34]
       ~battle=active
-0075 battle Victory tick=268 pulses=3 cmdHp=95 alive=P5/E0 hash=54046F4466625155 pulseHashes=05E019F5AA19F617 -> None
+0075 battle Victory tick=268 pulses=3 cmdHp=95 alive=P5/E0 hash=EE92E97163ADBD8C pulseHashes=3C03BBE5C4596BBF -> None
       run.battlesWon=4
       run.elitesDefeated=2
       run.pendingReward.allowBothMajorSpoils=true
@@ -3698,7 +3698,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,9,13,16,20,24,27,31,34,38,41]
       ~battle=active
-0093 battle Victory tick=110 pulses=2 cmdHp=95 alive=P4/E6 hash=56AE413B4436570C pulseHashes=3948A79921E7A7A8 -> None
+0093 battle Victory tick=110 pulses=2 cmdHp=95 alive=P4/E6 hash=14E7EBA0745F0765 pulseHashes=03E64A062D796583 -> None
       run.battlesWon=5
       run.currentHp=80
       run.maxHp=80
@@ -3760,7 +3760,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0112 battle Victory tick=291 pulses=3 cmdHp=85 alive=P4/E0 hash=47E9130B0A9939C9 pulseHashes=AA5EAF8B8E40295B -> None
+0112 battle Victory tick=291 pulses=3 cmdHp=85 alive=P4/E0 hash=9245357E507F1175 pulseHashes=462E86F40B8800A0 -> None
       run.battlesWon=6
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_siphon_surge","card_astral_ascension","card_forge_starlight_beacon"]
@@ -3877,7 +3877,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13]
       ~battle=active
-0130 battle Victory tick=249 pulses=3 cmdHp=45 alive=P5/E0 hash=6C67D8BDEA4C8B01 pulseHashes=C715743FA82BD031 -> None
+0130 battle Victory tick=249 pulses=3 cmdHp=45 alive=P5/E0 hash=B4ECE70394D76B8B pulseHashes=8D054E0AA94EA71E -> None
       run.battlesWon=7
       run.currentHp=45
       run.elitesDefeated=3
@@ -3917,7 +3917,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15]
       ~battle=active
-0134 battle Victory tick=207 pulses=3 cmdHp=53 alive=P6/E0 hash=8450AB96FA6F1010 pulseHashes=230F0041C4F6948B -> None
+0134 battle Victory tick=207 pulses=3 cmdHp=53 alive=P6/E0 hash=09C70AD2EAB07AE9 pulseHashes=309264831B3210AC -> None
       run.battlesWon=8
       run.currentHp=53
       run.pendingReward.allowBothMajorSpoils=false
@@ -3964,7 +3964,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15,18]
       ~battle=active
-0142 battle Victory tick=213 pulses=3 cmdHp=20 alive=P7/E0 hash=BE2D16A3036D1465 pulseHashes=B81BBAEB0C971B75 -> None
+0142 battle Victory tick=213 pulses=3 cmdHp=20 alive=P7/E0 hash=A8BBF8ADA71B28E6 pulseHashes=852E9953CC6087B2 -> None
       run.battlesWon=9
       run.currentHp=20
       run.pendingReward.allowBothMajorSpoils=false
@@ -4115,7 +4115,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15,18,20,25,29,32,37,41]
       ~battle=active
-0177 battle Victory tick=261 pulses=3 cmdHp=40 alive=P5/E4 hash=35BE682663CC41CC pulseHashes=050CB8797CBB1272 -> None
+0177 battle Victory tick=261 pulses=3 cmdHp=40 alive=P5/E4 hash=8A1AFDE3BCE2D324 pulseHashes=BBB9DAA4F7490109 -> None
       run.battlesWon=10
       run.currentHp=85
       run.maxHp=90
@@ -4182,7 +4182,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0199 battle Victory tick=359 pulses=4 cmdHp=90 alive=P7/E0 hash=E14E20BFD28B8D7C pulseHashes=0807C3213160F04A -> None
+0199 battle Victory tick=359 pulses=4 cmdHp=90 alive=P7/E0 hash=C55398ECEB4D8F50 pulseHashes=2E4824187104090C -> None
       run.battlesWon=11
       run.currentHp=90
       run.pendingReward.allowBothMajorSpoils=false
@@ -4222,7 +4222,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0204 battle Victory tick=283 pulses=3 cmdHp=139 alive=P8/E0 hash=DA3097A9D33A44B5 pulseHashes=8E516F500B9DBF41 -> None
+0204 battle Victory tick=283 pulses=3 cmdHp=139 alive=P8/E0 hash=4548EA65AF8EBB9A pulseHashes=D68FCF466C751D41 -> None
       run.battlesWon=12
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_stasis_bolt","card_aegis_cleanse","card_neutral_flux_mechanic"]
@@ -4381,7 +4381,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14]
       ~battle=active
-0228 battle Victory tick=300 pulses=3 cmdHp=157 alive=P9/E0 hash=538237DFF24A94C6 pulseHashes=AD9CB35624046295 -> None
+0228 battle Victory tick=300 pulses=3 cmdHp=157 alive=P9/E0 hash=6F089FFC2EFC939A pulseHashes=E1C91FAB819E57D6 -> None
       run.battlesWon=13
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_molten_quench","card_forge_arm_crucible_sledge","card_forge_hyperion_dreadnought"]
@@ -4433,7 +4433,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14,18]
       ~battle=active
-0238 battle Victory tick=248 pulses=3 cmdHp=115 alive=P8/E0 hash=1ADE148133CB46EB pulseHashes=AA2CB7161761899B -> None
+0238 battle Victory tick=248 pulses=3 cmdHp=115 alive=P8/E0 hash=7D693D72188B99DD pulseHashes=628AC7DC0FFBED6B -> None
       run.battlesWon=14
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_titan_plating","card_neutral_emergency_shielding","card_emergency_repair"]
@@ -4509,7 +4509,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0252 battle Victory tick=306 pulses=4 cmdHp=70 alive=P8/E0 hash=20A609C5CBD203FC pulseHashes=27F69F9E1444C317 -> None
+0252 battle Victory tick=306 pulses=4 cmdHp=70 alive=P8/E0 hash=3934D926DA235D6F pulseHashes=5B18BFB020D8C5C2 -> None
       run.battlesWon=15
       run.currentHp=70
       run.elitesDefeated=4
@@ -4596,7 +4596,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0268 battle Victory tick=275 pulses=3 cmdHp=95 alive=P8/E0 hash=8360670772993FF4 pulseHashes=1003A55F885F4E3F -> None
+0268 battle Victory tick=275 pulses=3 cmdHp=95 alive=P8/E0 hash=852E6CD35191385F pulseHashes=157A060559445EB9 -> None
       run.battlesWon=16
       run.currentHp=90
       run.pendingReward.allowBothMajorSpoils=false
@@ -4661,7 +4661,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,10,14,18,21,25,29,32,36,38,41]
       ~battle=active
-0285 battle Victory tick=323 pulses=4 cmdHp=115 alive=P6/E4 hash=BD1BA8EE0C79A6D9 pulseHashes=65F748CECF4A0211 -> None
+0285 battle Victory tick=323 pulses=4 cmdHp=115 alive=P6/E4 hash=3C8D3C349131E297 pulseHashes=952C80DA0E4A80C1 -> None
       ~battle=none
       ~end.act=3
       ~end.commanderItems=item_aegis_core item_mana_prism
@@ -4703,7 +4703,7 @@
 0312 equip item_aegis_core on card 2 -> WrongPhase
 0313 unequip item_aegis_core from commander -> WrongPhase
 0314 unequip item_aegis_core from card 2 -> WrongPhase
-0315 set mode TacticalClash after the end -> None
+0315 set mode TacticalClash after the end -> WrongPhase
 === run kaelen TacticalClash seed=00000000C4A20003 depth=1 owned=All rotation=40 content=Full
 0000 start
       map=#43E8CCFA71A77AFC
@@ -4776,7 +4776,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=135 pulses=2 cmdHp=60 alive=P3/E0 hash=2B989C26F440D10C pulseHashes=6352C2B5C66750FF -> None
+0018 battle Victory tick=135 pulses=2 cmdHp=60 alive=P3/E0 hash=9616220C125A0B08 pulseHashes=07E365FAE8FFF606 -> None
       run.battlesWon=1
       run.currentHp=60
       run.pendingReward.allowBothMajorSpoils=false
@@ -4881,7 +4881,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0039 battle Victory tick=183 pulses=2 cmdHp=73 alive=P3/E0 hash=F5BAA5343EFE15C4 pulseHashes=37BF4E8B979B13DF -> None
+0039 battle Victory tick=183 pulses=2 cmdHp=73 alive=P3/E0 hash=56011628A5711AC5 pulseHashes=F23CC6FAE9A0A642 -> None
       run.battlesWon=2
       run.currentHp=73
       run.pendingReward.allowBothMajorSpoils=false
@@ -4922,7 +4922,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16]
       ~battle=active
-0045 battle Defeat tick=81 pulses=1 cmdHp=0 alive=P0/E2 hash=B64AE524C0ABC089 pulseHashes=BC7DBE91C226D0CC -> None
+0045 battle Defeat tick=81 pulses=1 cmdHp=0 alive=P0/E2 hash=47F4EBF24951AE34 pulseHashes=872C78FD8EC45623 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_mana_prism item_overclocked_injector
@@ -5006,7 +5006,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=215 pulses=3 cmdHp=76 alive=P4/E0 hash=1E810FDA4B56AEE8 pulseHashes=02A6046D9ACFF54A -> None
+0018 battle Victory tick=215 pulses=3 cmdHp=76 alive=P4/E0 hash=34956A7293BD1C3D pulseHashes=97B6804BC3223E4A -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aug_tactical_uplink","card_eclipse_pyromancer","card_temporal_battery"]
@@ -5045,7 +5045,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0023 battle Victory tick=327 pulses=4 cmdHp=76 alive=P5/E0 hash=743F5E8A0B6F2DE4 pulseHashes=BABF6FC3716FB10D -> None
+0023 battle Victory tick=327 pulses=4 cmdHp=76 alive=P5/E0 hash=33E645AB84B34F8F pulseHashes=A1C9694EFCA562E1 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_siphon_surge","card_neutral_combat_stim","card_arm_titan_plating"]
@@ -5121,7 +5121,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16]
       ~battle=active
-0041 battle Victory tick=235 pulses=3 cmdHp=20 alive=P3/E0 hash=BD7DE0FB4097A886 pulseHashes=54FA79F657A81925 -> None
+0041 battle Victory tick=235 pulses=3 cmdHp=20 alive=P3/E0 hash=A8481E9622F49FCF pulseHashes=78920B5A06751039 -> None
       run.battlesWon=3
       run.currentHp=20
       run.pendingReward.allowBothMajorSpoils=false
@@ -5174,7 +5174,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20]
       ~battle=active
-0051 battle Victory tick=406 pulses=5 cmdHp=45 alive=P5/E0 hash=5DA3C99B56C33FAC pulseHashes=E18DC476185E6C42 -> None
+0051 battle Victory tick=406 pulses=5 cmdHp=45 alive=P5/E0 hash=583A82806DF7ED03 pulseHashes=2F30567F747FB1F1 -> None
       run.battlesWon=4
       run.currentHp=45
       run.pendingReward.allowBothMajorSpoils=false
@@ -5241,7 +5241,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0059 battle Defeat tick=198 pulses=2 cmdHp=0 alive=P0/E5 hash=0D4762A19B509BAA pulseHashes=C5282A5B4698FFC4 -> None
+0059 battle Defeat tick=198 pulses=2 cmdHp=0 alive=P0/E5 hash=1FCF31ED274BC36C pulseHashes=A25DE77D90C33992 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_dual_phase_prism item_aegis_core
@@ -5325,7 +5325,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=240 pulses=3 cmdHp=80 alive=P4/E0 hash=233885A0A49067EC pulseHashes=14DE35733F44727C -> None
+0018 battle Victory tick=240 pulses=3 cmdHp=80 alive=P4/E0 hash=D749A8096FC0B1E7 pulseHashes=4C077C0730BD0AEC -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_arm_bastion_rivets","card_neutral_void_ronin","card_forge_arm_crucible_sledge"]
@@ -5377,7 +5377,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0028 battle Victory tick=294 pulses=3 cmdHp=80 alive=P4/E0 hash=968EBF1D57866867 pulseHashes=E8B8AAAA8C031FAE -> None
+0028 battle Victory tick=294 pulses=3 cmdHp=80 alive=P4/E0 hash=3E49EC7C86D69343 pulseHashes=25DC2703AAE7E290 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_siphon_surge","card_battlefield_ascension","card_arm_war_banner_aura"]
@@ -5423,7 +5423,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8]
       ~battle=active
-0036 battle Victory tick=288 pulses=3 cmdHp=23 alive=P5/E0 hash=6348B61D151E0969 pulseHashes=C676F03515E9F943 -> None
+0036 battle Victory tick=288 pulses=3 cmdHp=23 alive=P5/E0 hash=D0D2D850FE6E60BC pulseHashes=BA7BB8375214693C -> None
       run.battlesWon=3
       run.currentHp=23
       run.pendingReward.allowBothMajorSpoils=false
@@ -5463,7 +5463,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,11]
       ~battle=active
-0041 battle Defeat tick=156 pulses=2 cmdHp=0 alive=P2/E5 hash=062B27CAA59B863B pulseHashes=40C7BE89A7A72113 -> None
+0041 battle Defeat tick=156 pulses=2 cmdHp=0 alive=P2/E5 hash=A3D3B3C27479F567 pulseHashes=C3172E2C5BECF3E1 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_flux_amplifier item_overclocked_injector
@@ -5547,7 +5547,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=299 pulses=3 cmdHp=88 alive=P4/E0 hash=731F59D743E2F102 pulseHashes=6FA61835EC7014A2 -> None
+0018 battle Victory tick=299 pulses=3 cmdHp=88 alive=P4/E0 hash=59509E66BAFA5A2A pulseHashes=D8E5F3FB4A0CE8B5 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aegis_arc_dragoon","card_aegis_bastion_relay","card_stasis_bolt"]
@@ -5599,7 +5599,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0028 battle Victory tick=202 pulses=3 cmdHp=133 alive=P3/E0 hash=A65AE411C2A76907 pulseHashes=BAE240B9249DC174 -> None
+0028 battle Victory tick=202 pulses=3 cmdHp=133 alive=P3/E0 hash=7F1917DFAF02BEB1 pulseHashes=D04E2B5403885707 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aegis_siege_mortar","card_field_promotion","card_neutral_field_rations"]
@@ -5674,7 +5674,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0044 battle Victory tick=378 pulses=4 cmdHp=133 alive=P4/E0 hash=980328470E2B39E6 pulseHashes=351D34C8BE212086 -> None
+0044 battle Victory tick=378 pulses=4 cmdHp=133 alive=P4/E0 hash=1C82E32A0E6BEFA7 pulseHashes=165858D62137BAA0 -> None
       run.battlesWon=3
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -5724,7 +5724,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20]
       ~battle=active
-0053 battle Victory tick=247 pulses=3 cmdHp=133 alive=P4/E0 hash=092D32F18EC0FD4F pulseHashes=C143F504571713F5 -> None
+0053 battle Victory tick=247 pulses=3 cmdHp=133 alive=P4/E0 hash=AE093E4C4D8FB3E7 pulseHashes=11C040D4846AD6D5 -> None
       run.battlesWon=4
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_command_overdrive","card_arm_flux_reactor","card_aether_extractor"]
@@ -5819,7 +5819,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0069 battle Victory tick=141 pulses=2 cmdHp=133 alive=P4/E0 hash=D59772B867CD2E43 pulseHashes=E1EC55B84A568825 -> None
+0069 battle Victory tick=141 pulses=2 cmdHp=133 alive=P4/E0 hash=EA8F04C64B2C6670 pulseHashes=D7EF1C3120A921C5 -> None
       run.battlesWon=5
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_astral_nova","card_orbital_lance","card_arm_rail_carbine"]
@@ -5936,7 +5936,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20,23,28,32,36,40,45]
       ~battle=active
-0090 battle Victory tick=413 pulses=5 cmdHp=105 alive=P1/E14 hash=13068A0635DD9717 pulseHashes=08A05B5F89788D70 -> None
+0090 battle Victory tick=413 pulses=5 cmdHp=105 alive=P1/E14 hash=210D0F2D1D46D0EB pulseHashes=ADB0F8A7DDAB9B48 -> None
       run.battlesWon=6
       run.currentHp=98
       run.maxHp=98
@@ -5998,7 +5998,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0109 battle Victory tick=266 pulses=3 cmdHp=143 alive=P5/E0 hash=8D7C47993CE03E20 pulseHashes=0EA20413F989F92E -> None
+0109 battle Victory tick=266 pulses=3 cmdHp=143 alive=P5/E0 hash=3BC7F9C8FC041276 pulseHashes=9D4EB6697C0F4EC7 -> None
       run.battlesWon=7
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arc_sentinel","card_emergency_siphon","card_vex9_rift_phantom"]
@@ -6073,7 +6073,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0124 battle Victory tick=245 pulses=3 cmdHp=143 alive=P4/E0 hash=31A8BDE0D09D5995 pulseHashes=3738071DA08E0AB3 -> None
+0124 battle Victory tick=245 pulses=3 cmdHp=143 alive=P4/E0 hash=96BC75AD31B14193 pulseHashes=84FC516DD9797F74 -> None
       run.battlesWon=8
       run.currentHp=98
       run.pendingReward.allowBothMajorSpoils=false
@@ -6120,7 +6120,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,8,11]
       ~battle=active
-0132 battle Victory tick=304 pulses=4 cmdHp=143 alive=P4/E0 hash=88EE4A4FAE3D137D pulseHashes=BF26CA846FCDB10D -> None
+0132 battle Victory tick=304 pulses=4 cmdHp=143 alive=P4/E0 hash=BABB13BAD10B5390 pulseHashes=E69BD391D4CCEE1E -> None
       run.battlesWon=9
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_neutral_emergency_shielding","card_neutral_command_turret","card_overclock_protocol"]
@@ -6159,7 +6159,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,8,11,16]
       ~battle=active
-0137 battle Victory tick=313 pulses=4 cmdHp=143 alive=P4/E0 hash=20A58667B7231F04 pulseHashes=E7C55D59EA82D48A -> None
+0137 battle Victory tick=313 pulses=4 cmdHp=143 alive=P4/E0 hash=5D6B664CDCD237D3 pulseHashes=4C251D46B35FFA36 -> None
       run.battlesWon=10
       run.elitesDefeated=2
       run.pendingReward.allowBothMajorSpoils=false
@@ -6285,7 +6285,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0154 battle Defeat tick=294 pulses=3 cmdHp=0 alive=P0/E7 hash=7CB829FC920608B7 pulseHashes=A88B80C58285242E -> None
+0154 battle Defeat tick=294 pulses=3 cmdHp=0 alive=P0/E7 hash=052BD6E593E6D0A3 pulseHashes=1EFEEBA6DEC53365 -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=item_bulwark_exoskeleton item_vampiric_fang
@@ -6369,7 +6369,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=306 pulses=4 cmdHp=97 alive=P4/E0 hash=D8F6F89A285EB125 pulseHashes=62244FF12AC12C01 -> None
+0018 battle Victory tick=306 pulses=4 cmdHp=97 alive=P4/E0 hash=51A4AB17E21601AE pulseHashes=E25CA09C80832D7C -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_kinetic_arm_pile_driver","card_arm_inertial_plating","card_orbital_impact"]
@@ -6428,7 +6428,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0027 battle Victory tick=482 pulses=5 cmdHp=97 alive=P5/E0 hash=2A929165A1E85843 pulseHashes=40FAED3DC7CFC4D2 -> None
+0027 battle Victory tick=482 pulses=5 cmdHp=97 alive=P5/E0 hash=D6F927606284B70C pulseHashes=858DBF91C1F0030E -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aug_tactical_uplink","card_aug_aegis_plating","card_emergency_siphon"]
@@ -6474,7 +6474,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14]
       ~battle=active
-0035 battle Defeat tick=282 pulses=3 cmdHp=0 alive=P2/E3 hash=3F881AC6D5B8BB6B pulseHashes=30984155EF8D90BA -> None
+0035 battle Defeat tick=282 pulses=3 cmdHp=0 alive=P2/E3 hash=DE7A11537EF6EE5F pulseHashes=DE313A0B64DDD38E -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_aegis_core
@@ -6558,7 +6558,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode TacticalClash in battle -> None
-0018 battle Victory tick=157 pulses=2 cmdHp=83 alive=P5/E0 hash=DFABE9DB3F635895 pulseHashes=9AFFD782AAFAE3AA -> None
+0018 battle Victory tick=157 pulses=2 cmdHp=83 alive=P5/E0 hash=C2DCFB45BAE1AE4D pulseHashes=2A72C189709D45F1 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aug_phase_reactor","card_arm_surge_halo","card_aether_surge"]
@@ -6610,7 +6610,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0028 battle Victory tick=278 pulses=3 cmdHp=69 alive=P3/E0 hash=5C537E80E025A579 pulseHashes=5B6FF87E339E53DE -> None
+0028 battle Victory tick=278 pulses=3 cmdHp=69 alive=P3/E0 hash=CCF12293237BF217 pulseHashes=B21E250243C2EB0B -> None
       run.battlesWon=2
       run.currentHp=69
       run.pendingReward.allowBothMajorSpoils=false
@@ -6711,7 +6711,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,13]
       ~battle=active
-0045 battle Victory tick=284 pulses=3 cmdHp=87 alive=P4/E0 hash=3BFE4E6343B30A0E pulseHashes=F303284A971A6A85 -> None
+0045 battle Victory tick=284 pulses=3 cmdHp=87 alive=P4/E0 hash=E4620ADF73E71DFD pulseHashes=D3573AB8DB9F5220 -> None
       run.battlesWon=3
       run.currentHp=78
       run.elitesDefeated=1
@@ -6751,7 +6751,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,13,18]
       ~battle=active
-0049 battle Victory tick=156 pulses=2 cmdHp=98 alive=P5/E0 hash=A548F79A3370E0E5 pulseHashes=35EB0A5EC778B657 -> None
+0049 battle Victory tick=156 pulses=2 cmdHp=98 alive=P5/E0 hash=FEA9802DD04A2FD7 pulseHashes=C83B7C11036900A3 -> None
       run.battlesWon=4
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_chrono_lancer","card_singularity_collapse","card_aegis_cleanse"]
@@ -6797,7 +6797,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,13,18,22]
       ~battle=active
-0057 battle Victory tick=209 pulses=3 cmdHp=98 alive=P3/E0 hash=090872DC0282BC7A pulseHashes=3B0487EB9624FD9F -> None
+0057 battle Victory tick=209 pulses=3 cmdHp=98 alive=P3/E0 hash=AC987C561BCA68D5 pulseHashes=D88F70EFB6DB1770 -> None
       run.battlesWon=5
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_stasis_field","card_neutral_scrap_golem","card_chrono_sniper"]
@@ -6877,7 +6877,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0071 battle Victory tick=284 pulses=3 cmdHp=61 alive=P3/E0 hash=28B8D65AC6322556 pulseHashes=F154CFFA82BAFE94 -> None
+0071 battle Victory tick=284 pulses=3 cmdHp=61 alive=P3/E0 hash=D66BFDA348653DF9 pulseHashes=2F8FC51D47EEF5B0 -> None
       run.battlesWon=6
       run.currentHp=61
       run.elitesDefeated=2
@@ -6947,7 +6947,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0080 battle Victory tick=300 pulses=3 cmdHp=45 alive=P3/E0 hash=FD232EE466F80335 pulseHashes=6D0BE0D0C4FC402B -> None
+0080 battle Victory tick=300 pulses=3 cmdHp=45 alive=P3/E0 hash=AB5770976DF77E84 pulseHashes=1EA8523307A42ABF -> None
       run.battlesWon=7
       run.currentHp=45
       run.pendingReward.allowBothMajorSpoils=false
@@ -7011,7 +7011,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,13,18,22,25,27,32,37,40,44]
       ~battle=active
-0096 battle Victory tick=288 pulses=3 cmdHp=45 alive=P2/E3 hash=4F3B506A42C1D1A6 pulseHashes=58A6CB1E8BC92B40 -> None
+0096 battle Victory tick=288 pulses=3 cmdHp=45 alive=P2/E3 hash=42D1899B76F13DA6 pulseHashes=BC2594B5475AD77C -> None
       run.battlesWon=8
       run.currentHp=88
       run.maxHp=88
@@ -7073,7 +7073,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0115 battle Defeat tick=118 pulses=2 cmdHp=0 alive=P1/E4 hash=E1EB32A1522A95E4 pulseHashes=B9FF611996A0F76C -> None
+0115 battle Defeat tick=118 pulses=2 cmdHp=0 alive=P1/E4 hash=4FF54917D53EE19E pulseHashes=E5812578CB72930E -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=item_blight_reactor item_siphon_rig
@@ -7157,7 +7157,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Victory tick=208 pulses=3 cmdHp=71 alive=P2/E0 hash=40A2748B5DE6DC69 pulseHashes=E553A42D09CCFABA -> None
+0018 battle Victory tick=208 pulses=3 cmdHp=71 alive=P2/E0 hash=A98EEE01B09C72DB pulseHashes=500869FEF726ACCB -> None
       run.battlesWon=1
       run.currentHp=71
       run.pendingReward.allowBothMajorSpoils=false
@@ -7197,7 +7197,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0023 battle Victory tick=288 pulses=3 cmdHp=48 alive=P4/E0 hash=FAF0CD1CB4E93C2A pulseHashes=0000E9E0102AD008 -> None
+0023 battle Victory tick=288 pulses=3 cmdHp=48 alive=P4/E0 hash=969DBE78AE339182 pulseHashes=9696F15052CA88AA -> None
       run.battlesWon=2
       run.currentHp=48
       run.pendingReward.allowBothMajorSpoils=false
@@ -7275,7 +7275,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16]
       ~battle=active
-0041 battle Defeat tick=104 pulses=2 cmdHp=0 alive=P2/E4 hash=C2F5AC7FD36499E1 pulseHashes=6501CF45C0400891 -> None
+0041 battle Defeat tick=104 pulses=2 cmdHp=0 alive=P2/E4 hash=015ECDA23113D4F4 pulseHashes=2FB3A709B511147E -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_dual_phase_prism
@@ -7359,7 +7359,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Victory tick=345 pulses=4 cmdHp=65 alive=P4/E0 hash=C02308207C14607A pulseHashes=DA228DB39BE9D403 -> None
+0018 battle Victory tick=345 pulses=4 cmdHp=65 alive=P4/E0 hash=4FE252ADDA42E96C pulseHashes=7773656B58A40EC8 -> None
       run.battlesWon=1
       run.currentHp=65
       run.pendingReward.allowBothMajorSpoils=false
@@ -7412,7 +7412,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0028 battle Victory tick=138 pulses=2 cmdHp=65 alive=P2/E0 hash=D9F1BBF4FEA59694 pulseHashes=55DBA5817A2EDAEA -> None
+0028 battle Victory tick=138 pulses=2 cmdHp=65 alive=P2/E0 hash=3015E2610951F59E pulseHashes=B2EBA0C4E1468CA9 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_eclipse_twin_alignment","card_eclipse_conduit_surge","card_arm_war_banner_aura"]
@@ -7458,7 +7458,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8]
       ~battle=active
-0036 battle Defeat tick=162 pulses=2 cmdHp=0 alive=P1/E2 hash=9D16D4476D286CC1 pulseHashes=505964B3A8A4A618 -> None
+0036 battle Defeat tick=162 pulses=2 cmdHp=0 alive=P1/E2 hash=3099B3537658429E pulseHashes=541FC320CC43D9A3 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_flux_amplifier item_overclocked_injector
@@ -7542,7 +7542,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Defeat tick=272 pulses=3 cmdHp=0 alive=P3/E4 hash=5C4D90C4E6DEA126 pulseHashes=09DA62FB2F4714A0 -> None
+0018 battle Defeat tick=272 pulses=3 cmdHp=0 alive=P3/E4 hash=5097AD473F727B2B pulseHashes=91A06D9DE54BBDFA -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_vampiric_fang
@@ -7626,7 +7626,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Victory tick=286 pulses=3 cmdHp=113 alive=P4/E0 hash=C8B94A53D4B49120 pulseHashes=9956A7603ACAAE57 -> None
+0018 battle Victory tick=286 pulses=3 cmdHp=113 alive=P4/E0 hash=03CB02C7CA808C90 pulseHashes=884E22A7DCB6D364 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_blood_reactor","card_aegis_shield_slam_order","card_aegis_paladin_mech"]
@@ -7685,7 +7685,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0027 battle Victory tick=290 pulses=3 cmdHp=107 alive=P5/E0 hash=1A6423027088BC7B pulseHashes=A49BA34A7C9FA684 -> None
+0027 battle Victory tick=290 pulses=3 cmdHp=107 alive=P5/E0 hash=905ECE85A94E7CA7 pulseHashes=6160C83452D38E51 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_aug_aegis_plating","card_aegis_siege_mortar","card_siphon_surge"]
@@ -7731,7 +7731,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14]
       ~battle=active
-0035 battle Victory tick=308 pulses=4 cmdHp=113 alive=P5/E0 hash=032318659D72875C pulseHashes=7CD8CB8A406DD8EB -> None
+0035 battle Victory tick=308 pulses=4 cmdHp=113 alive=P5/E0 hash=97DB98C6BD714783 pulseHashes=CD8F010D04D99E7D -> None
       run.battlesWon=3
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_emergency_siphon","card_neutral_flux_mechanic","card_chronos4_temporal_archon"]
@@ -7870,7 +7870,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,21]
       ~battle=active
-0056 battle Victory tick=239 pulses=3 cmdHp=113 alive=P6/E0 hash=3B38EEF5A5A2AD7F pulseHashes=142D3DEF2AA13DC5 -> None
+0056 battle Victory tick=239 pulses=3 cmdHp=113 alive=P6/E0 hash=ECD65085EB463F10 pulseHashes=11655CBAEB65F354 -> None
       run.battlesWon=4
       run.elitesDefeated=1
       run.pendingReward.allowBothMajorSpoils=false
@@ -7935,7 +7935,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0062 battle Victory tick=399 pulses=4 cmdHp=113 alive=P5/E0 hash=8BFC15776208DE04 pulseHashes=86D10E40E31834AE -> None
+0062 battle Victory tick=399 pulses=4 cmdHp=113 alive=P5/E0 hash=A836AD83B1ECACA3 pulseHashes=34D26F7C2000689D -> None
       run.battlesWon=5
       run.elitesDefeated=2
       run.pendingReward.allowBothMajorSpoils=false
@@ -7997,7 +7997,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,21,23,26,30,33]
       ~battle=active
-0078 battle Victory tick=255 pulses=3 cmdHp=113 alive=P3/E0 hash=174DC3636E6E4C83 pulseHashes=E604D0B1BC7F91BD -> None
+0078 battle Victory tick=255 pulses=3 cmdHp=113 alive=P3/E0 hash=948CA2DDE9C3AFFD pulseHashes=2613F4F143359A09 -> None
       run.battlesWon=6
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_emergency_repair","card_arm_flux_reactor","card_emergency_siphon"]
@@ -8054,7 +8054,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,14,18,21,23,26,30,33,37,41]
       ~battle=active
-0093 battle Defeat tick=432 pulses=5 cmdHp=0 alive=P0/E4 hash=DCA29F12AB4D63A9 pulseHashes=9EE4663CE31444FF -> None
+0093 battle Defeat tick=432 pulses=5 cmdHp=0 alive=P0/E4 hash=61DC477462047206 pulseHashes=83D5A8FB94565287 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_aegis_core item_overclocked_injector
@@ -8138,7 +8138,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Victory tick=262 pulses=3 cmdHp=95 alive=P4/E0 hash=60E421B23E3FD0AF pulseHashes=B8723738D7580429 -> None
+0018 battle Victory tick=262 pulses=3 cmdHp=95 alive=P4/E0 hash=4553099839786063 pulseHashes=3107834567162AE1 -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_kinetic_flank_maneuver","card_kinetic_rocket_hook","card_neutral_scrap_golem"]
@@ -8190,7 +8190,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0028 battle Defeat tick=713 pulses=8 cmdHp=0 alive=P0/E4 hash=3602103CD770A001 pulseHashes=1D471B738C9B8D8C -> None
+0028 battle Defeat tick=713 pulses=8 cmdHp=0 alive=P0/E4 hash=D4FFA10EACB008DE pulseHashes=0CC8D3780CBB29C3 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=item_siphon_rig item_blight_reactor
@@ -8274,7 +8274,7 @@
       ~battle=active
 0016 complete the unfinished battle -> BattleStillInProgress
 0017 set mode RealtimeBlitz in battle -> None
-0018 battle Victory tick=140 pulses=2 cmdHp=78 alive=P3/E0 hash=8AE42A8C6A252059 pulseHashes=6A973C5C1A14F75F -> None
+0018 battle Victory tick=140 pulses=2 cmdHp=78 alive=P3/E0 hash=C6F1DEA63FA3B576 pulseHashes=13C9CDE99203441E -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_siphon_surge","card_arm_siphon_blade","card_chrono_sniper"]
@@ -8326,7 +8326,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0028 battle Victory tick=135 pulses=2 cmdHp=73 alive=P3/E0 hash=1B5742248DF19AB8 pulseHashes=9CEF1495672A9E36 -> None
+0028 battle Victory tick=135 pulses=2 cmdHp=73 alive=P3/E0 hash=F8B6A144AC437DC3 pulseHashes=CFDB636F126220E0 -> None
       run.battlesWon=2
       run.currentHp=73
       run.pendingReward.allowBothMajorSpoils=false
@@ -8367,7 +8367,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9]
       ~battle=active
-0034 battle Victory tick=145 pulses=2 cmdHp=2 alive=P4/E0 hash=00C440B244FB7812 pulseHashes=9E9393335BA5DA11 -> None
+0034 battle Victory tick=145 pulses=2 cmdHp=2 alive=P4/E0 hash=2A45181116EAEA2B pulseHashes=E85A42AD8D4DD13E -> None
       run.battlesWon=3
       run.currentHp=2
       run.pendingReward.allowBothMajorSpoils=false
@@ -8440,7 +8440,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,17]
       ~battle=active
-0050 battle Victory tick=103 pulses=2 cmdHp=2 alive=P3/E0 hash=F0EBD209DBE992BC pulseHashes=EC7C284E74FB519F -> None
+0050 battle Victory tick=103 pulses=2 cmdHp=2 alive=P3/E0 hash=0CC10CF7C91DA838 pulseHashes=3F2700384B188A55 -> None
       run.battlesWon=4
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_chrono_time_bank","card_chrono_overclock","card_chrono_sovereign_valkyrie"]
@@ -8546,7 +8546,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0070 battle Victory tick=216 pulses=3 cmdHp=35 alive=P4/E0 hash=B83DDAB7B0168A71 pulseHashes=2857195E0EABC756 -> None
+0070 battle Victory tick=216 pulses=3 cmdHp=35 alive=P4/E0 hash=6A17220D3BB97979 pulseHashes=474CB00810AABF61 -> None
       run.battlesWon=5
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_chrono_arm_chrono_rapier","card_neutral_scrap_golem","card_rift_obelisk"]
@@ -8627,7 +8627,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,17,22,27,30,32,36,40,45]
       ~battle=active
-0087 battle Victory tick=209 pulses=3 cmdHp=51 alive=P3/E6 hash=994F6E79DC6033AA pulseHashes=C6CED8AD8FDC5592 -> None
+0087 battle Victory tick=209 pulses=3 cmdHp=51 alive=P3/E6 hash=44D0CA4BE6EB7E57 pulseHashes=2ABE1A51F1D910C3 -> None
       run.battlesWon=6
       run.currentHp=88
       run.maxHp=88
@@ -8689,7 +8689,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0106 battle Victory tick=168 pulses=2 cmdHp=60 alive=P3/E0 hash=6F284B749E7D13E6 pulseHashes=BBFABCFB5023E2F7 -> None
+0106 battle Victory tick=168 pulses=2 cmdHp=60 alive=P3/E0 hash=E8AFF8AF63F115F1 pulseHashes=41054A09BBEC50E3 -> None
       run.battlesWon=7
       run.currentHp=60
       run.pendingReward.allowBothMajorSpoils=false
@@ -8742,7 +8742,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4]
       ~battle=active
-0116 battle Victory tick=260 pulses=3 cmdHp=32 alive=P3/E0 hash=F798518CF391EA31 pulseHashes=87437B342568B90D -> None
+0116 battle Victory tick=260 pulses=3 cmdHp=32 alive=P3/E0 hash=FA2E01D406E7668E pulseHashes=0C9FF02682F0E79B -> None
       run.battlesWon=8
       run.currentHp=32
       run.pendingReward.allowBothMajorSpoils=false
@@ -8789,7 +8789,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8]
       ~battle=active
-0124 battle Defeat tick=84 pulses=1 cmdHp=0 alive=P3/E3 hash=8AD47453EE2A44F4 pulseHashes=CBF29CE484222325 -> None
+0124 battle Defeat tick=84 pulses=1 cmdHp=0 alive=P3/E3 hash=D102AB2AD7E3CD07 pulseHashes=CBF29CE484222325 -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=item_executioners_edge item_dual_phase_prism
@@ -8870,7 +8870,7 @@
       ~battle=active
 0015 complete the unfinished battle -> BattleStillInProgress
 0016 set mode TacticalClash in battle -> None
-0017 battle Victory tick=258 pulses=3 cmdHp=25 alive=P5/E0 hash=670CA02AAEBAE1F9 pulseHashes=122E079F0E4ABB8F -> None
+0017 battle Victory tick=258 pulses=3 cmdHp=25 alive=P5/E0 hash=30DB2A1D4CA0CC99 pulseHashes=901FF8737BB057F9 -> None
       run.battlesWon=1
       run.currentHp=25
       run.pendingReward.allowBothMajorSpoils=false
@@ -8910,7 +8910,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5]
       ~battle=active
-0022 battle Defeat tick=84 pulses=1 cmdHp=0 alive=P3/E3 hash=D9A6810CC7A66D45 pulseHashes=06F5A2F429855F02 -> None
+0022 battle Defeat tick=84 pulses=1 cmdHp=0 alive=P3/E3 hash=F3BCA3C99D510B6A pulseHashes=540F2ACEF2699321 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=
@@ -8991,7 +8991,7 @@
       ~battle=active
 0015 complete the unfinished battle -> BattleStillInProgress
 0016 set mode TacticalClash in battle -> None
-0017 battle Victory tick=300 pulses=3 cmdHp=5 alive=P3/E0 hash=E9F23A1B2FC41B26 pulseHashes=178F85351B9ABF10 -> None
+0017 battle Victory tick=300 pulses=3 cmdHp=5 alive=P3/E0 hash=D5E05333326B3372 pulseHashes=216F3EE29F7AA2A2 -> None
       run.battlesWon=1
       run.currentHp=5
       run.pendingReward.allowBothMajorSpoils=false
@@ -9111,7 +9111,7 @@
       ~battle=active
 0008 complete the unfinished battle -> BattleStillInProgress
 0009 set mode TacticalClash in battle -> None
-0010 battle Victory tick=408 pulses=5 cmdHp=76 alive=P3/E0 hash=DF7EA9D8DF0C34D3 pulseHashes=942868BA5CCA232D -> None
+0010 battle Victory tick=408 pulses=5 cmdHp=76 alive=P3/E0 hash=C9418D33B7989FB2 pulseHashes=C72DB01E63305A1B -> None
       run.battlesWon=1
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_eclipse_arm_solstice_edge","card_eclipse_dawn_templar","card_scavengers_mark"]
@@ -9230,7 +9230,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,12]
       ~battle=active
-0028 battle Victory tick=212 pulses=3 cmdHp=84 alive=P4/E0 hash=A67BBA1144BB2B0C pulseHashes=4A048A7757FD036F -> None
+0028 battle Victory tick=212 pulses=3 cmdHp=84 alive=P4/E0 hash=F2AB582409CB2EB0 pulseHashes=3E3D71B170E38CF8 -> None
       run.battlesWon=2
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_eclipse_arm_conduit_crown","card_arm_aegis_carapace","card_neutral_scrap_golem"]
@@ -9333,7 +9333,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0050 battle Victory tick=257 pulses=3 cmdHp=122 alive=P4/E0 hash=3C9E3BDEF9CC6E7E pulseHashes=B39EE86DA10441D0 -> None
+0050 battle Victory tick=257 pulses=3 cmdHp=122 alive=P4/E0 hash=288A2ECD54A43859 pulseHashes=746F8F0FDFF08C84 -> None
       run.battlesWon=3
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_eclipse_arm_solstice_edge","card_eclipse_corona_detonation","card_arm_surge_halo"]
@@ -9400,7 +9400,7 @@
       -run.lastOutcome.kind
       -run.lastOutcome.resultText
       -run.lastOutcome.salvage
-0062 battle Victory tick=294 pulses=3 cmdHp=73 alive=P4/E0 hash=C942363E4D7C1658 pulseHashes=ABE9896202EA6A9A -> None
+0062 battle Victory tick=294 pulses=3 cmdHp=73 alive=P4/E0 hash=CCA41ACFEF14860A pulseHashes=9466D0F1B6024450 -> None
       run.battlesWon=4
       run.currentHp=73
       run.elitesDefeated=1
@@ -9454,7 +9454,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,4,8,12,15,18,21,25,30,34,39,42]
       ~battle=active
-0075 battle Victory tick=359 pulses=4 cmdHp=122 alive=P2/E1 hash=5D1685BF475F6976 pulseHashes=50266246DF4AD0C7 -> None
+0075 battle Victory tick=359 pulses=4 cmdHp=122 alive=P2/E1 hash=1388B6A33344E69D pulseHashes=EC9BAAAB5B3A068A -> None
       run.battlesWon=5
       run.currentHp=94
       run.maxHp=94
@@ -9496,7 +9496,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0082 battle Defeat tick=220 pulses=3 cmdHp=0 alive=P2/E3 hash=E890D88D8EA791B0 pulseHashes=0A0A9D2175BE6596 -> None
+0082 battle Defeat tick=220 pulses=3 cmdHp=0 alive=P2/E3 hash=61E227519EF0DE73 pulseHashes=FE1DF3D7B0372DCF -> None
       ~battle=none
       ~end.act=2
       ~end.commanderItems=
@@ -9562,7 +9562,7 @@
       ~battle=active
 0008 complete the unfinished battle -> BattleStillInProgress
 0009 set mode TacticalClash in battle -> None
-0010 battle Defeat tick=171 pulses=2 cmdHp=0 alive=P2/E4 hash=BEB1047EA201E50A pulseHashes=DFC2820707BC96E4 -> None
+0010 battle Defeat tick=171 pulses=2 cmdHp=0 alive=P2/E4 hash=F3F22885B0B16EF4 pulseHashes=5AED4FB5FA9787B6 -> None
       ~battle=none
       ~end.act=1
       ~end.commanderItems=

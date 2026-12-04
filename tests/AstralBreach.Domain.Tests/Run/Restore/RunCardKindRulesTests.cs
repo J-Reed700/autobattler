@@ -19,7 +19,9 @@ public sealed class RunCardKindRulesTests
         RestoreCase.OnMap("starter card as a reward choice", $"Saved reward card choice {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
             static () => RestoreFixture.AtReward(static reward => reward with { CardDraft = reward.CardDraft with { Choices = [RestoreContent.StarterUnit, .. reward.CardDraft.Choices.Skip(1)] } })),
         RestoreCase.OnMap("starter card as an armory requisition", $"Saved armory requisition card {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
-            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] } }))
+            static () => RestoreFixture.AtArmory().WithRoom(static room => room with { ActiveArmory = RestoreFixture.Armory with { RequisitionCards = [RestoreContent.StarterUnit, .. RestoreFixture.Armory.RequisitionCards.Skip(1)] } })),
+        RestoreCase.OnMap("starter card in Void Market shop", $"Saved Void Market card offer {RestoreContent.StarterUnit} is a starter card, which spoils never offer.",
+            static () => RestoreFixture.AtShop(static shop => shop with { Cards = [shop.Cards[0] with { CardDefId = RestoreContent.StarterUnit }, .. shop.Cards.Skip(1)] }))
     ];
 
     /// <summary>The run-card ID of the first Order card in the started run's deck.</summary>

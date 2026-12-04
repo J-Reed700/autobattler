@@ -37,6 +37,19 @@ public sealed class RunAggregateEdgeCaseTests
     }
 
     [Fact]
+    public void SettingModeIsRefusedOnceTheRunIsOver()
+    {
+        ActMap map = MapOf(1, MapNodeType.Skirmish);
+        RunAggregate run = Start(map, ContentFor(map, Cards));
+        Assert.Equal(RunOperationError.None, run.SelectNode(map.Nodes[0].Id));
+        Assert.Equal(RunOperationError.None, run.CompleteBattle(BattleOutcome.Defeat, 0, NoCosmetics));
+        Assert.Equal(RunPhase.Defeat, run.Phase);
+
+        Assert.Equal(RunOperationError.WrongPhase, run.SetMode(BattleModeKind.RealtimeBlitz));
+        Assert.Equal(BattleModeKind.TacticalClash, run.Mode);
+    }
+
+    [Fact]
     public void SelectingANodeWhoseTypeLeadsToNoRoomThrows()
     {
         const MapNodeType undefinedType = (MapNodeType)99;

@@ -26,14 +26,14 @@ everything else in an entry.
 | `BearerWithoutDoctrine` | An encounter with no `doctrineId` marks a spawn `isDoctrineBearer`; it lies at that spawn. | (empty) |
 | `MissingSwarmSummon` | No unit in `units.json` states `swarmSummonFor` for a side: the unit a side's Swarm synergy leaves where one of the side's units falls. It lies at the section, `units.json: Units`. | the side, `Player` or `Enemy` |
 | `DuplicateSwarmSummon` | A second unit states `swarmSummonFor` for a side that already has one; it lies at that unit. | the side, `Player` or `Enemy` |
-| `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana` or `grantMana` |
-
+| `UnitManaLoop` | A unit's `activeAbility` uses `fillMana`, or `grantMana` or `siphonMana` (`minimumGrant`) of at least the unit's `maxMana`, whatever its targets. The cast spends the caster's mana before its effects run, so a refill that reaches the caster, or a copy of it in the same squad, makes it cast again next tick; a whole pool given to foes has no use. Cards and orders may use `fillMana`: the player pays Energy for them. | the action's kind, `fillMana`, `grantMana` or `siphonMana` |
 | `UnknownEventKind` | An augment's `eventKind` names no event the battle publishes. | the name, as spelled |
 | `MissingEventKind` | An augment states effects, `priority` or `scope` but no `eventKind`; or a relic's `triggerId` or a unit's `innateTriggerIds` names an augment that states none, which only grants stats and so answers nothing. | (empty), or the augment's ID for a reference |
 | `ScopeWithoutActor` | An augment is scoped `Allied` or `Owner` but its event is about no unit (such as `PulseStarted`), so it has no unit to be scoped by. | the scope |
 | `MissingTierUnlock` | No augment is the tier 2 unlock of a movement archetype, or the tier 3 apex unlock. It lies at `augments.json: Augments`. | the archetype, or `apex` |
 | `DuplicateTierUnlock` | More than one augment is the tier 2 unlock of an archetype, or the apex unlock; it lies at each of them. | the archetype, or `apex` |
 | `DuplicateRosterOrder` | Two commanders state the same `rosterOrder`; it lies at each of them. | the place they share |
+| `DuplicateAbilityId` | Two units define active abilities with the same `id`; it lies at the later unit's `ActiveAbility.Id`. | the ability's ID |
 
 A problem lies at the field, named as its key is but in PascalCase, with an index for a list entry: a blank third
 starter card is `MissingReference at commanders.json: Commanders[vaelis].StarterDeckCardIds[2]`, and a field of an
@@ -60,7 +60,7 @@ Each of these keys is a `MissingField` when left out or `null`, unless noted:
   states none of the four. A tier unlock states `unlocks`: `tier` 2 with the `archetype` it is for, or `tier` 3 with
   no archetype;
 - **a relic:** `name`, `description`, `rarity` and `factionTag`;
-- **an encounter:** `name`, `isBossEncounter`, `tier`, `actNumber` and `spawns`, and each spawn's `col`, `row` and
+- **an encounter:** `name`, `tier`, `actNumber` and `spawns`, and each spawn's `col`, `row` and
   `spawnPulse`; its `unitDefId` left out is a `MissingReference`;
 - **a commander:** `rosterOrder` (the place it stands in the roster), `name`, `title`, `description`, `factionTag` and
   `starterDeckCardIds`; its `unitDefId` and
@@ -79,13 +79,12 @@ cosmetic's `sourceHint` must not be blank either. The effect lists are stated as
 
 ## What may be left out
 
-Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `commandPhaseEnergyBonus`,
+Every other key may be left out: a unit's `traits`, `isLegendaryHero`, `swarmSummonFor`, `commandPhaseEnergyBonus`,
 `tier2UnlockTriggerId`, `tier2BonusSummary` and `tier3BonusSummary`; a card's `isXCost`, `exhaustsOnPlay`,
 `starCost` and `starsGranted`; an augment's bonuses and `unlocks`; a relic's
 `triggerId` and `modifiers`, and each modifier; an encounter's `doctrineId` and a spawn's `isDoctrineBearer`; an
-enchantment's and an item's bonuses and `grantedAugmentId`; a choice's changes and grants. A `slotCategory` left
-out is none; every other number is
-0 and every other flag `false`.
+enchantment's and an item's bonuses and `grantedAugmentId`; a choice's changes and grants. Every optional number
+left out is `0`, every optional flag is `false`, and an omitted `swarmSummonFor` is `null`.
 
 A key that may be left out is still checked when it is stated: a bonus summary stated blank shows
 nothing, so it is a `MissingField`, and a blank reference is a `MissingReference`. A unit's `traits` stated as
@@ -97,12 +96,12 @@ Each rule has one place:
 
 - **The load** reports what only the file shows: a key the entry does not have; a key, list, text or reference
   left out, `null` or blank; a reference the definition holds as the definition itself rather than its ID (a
-  unit's innate triggers, a relic's trigger), which it leaves out so that nothing runs on it; and a relic that
-  names neither a trigger nor modifiers, since only the file tells a relic without a trigger from one whose
-  trigger was reported and left out.
-- **Validation** checks what the loaded catalog shows: the references held as IDs, a spawn on the board, at least
-  one commander, the least size of a starter deck, an event's choices and an encounter's spawns, the ranges of
-  numbers, costs and event kinds.
+  unit's innate triggers, a relic's trigger), which it leaves out so that nothing runs on it; and two units
+  declaring the same active ability ID (`DuplicateAbilityId`).
+- **Validation** checks what the loaded catalog shows: the references held as IDs, a relic with neither a
+  `triggerId` nor effective `modifiers` (`RelicWithoutEffect`, suppressed when `TriggerId` or `Modifiers` failed
+  at load), a spawn on the board, at least one commander, the least size of a starter deck, an event's choices and
+  an encounter's spawns, and the ranges of numbers, costs, passives and event kinds.
 
 A check never reports at or under a field the load found missing, blank or unreadable, since it would only see
 that defect again, through the stand-in the load put in its place: a blank `startingRelicId` is one
