@@ -29,11 +29,14 @@ internal readonly record struct EncounterTally(int Wins, long HpLeft, double HpL
             UnattributedDot + other.UnattributedDot);
 
     /// <summary>The averages over <paramref name="trials"/> trials.</summary>
-    public TrialAverages AveragesOver(int trials) =>
-        new(
+    public TrialAverages AveragesOver(int trials)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(trials);
+        return new(
             WinRatePercent: (Wins * 100.0) / trials,
             AvgHpLeft: (double)HpLeft / trials,
             AvgHpLeftPercent: HpLeftPercent / trials,
             AvgPulses: (double)Pulses / trials,
             AvgUnattributedDot: (double)UnattributedDot / trials);
+    }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.BalanceRunner.Scenarios;
 
@@ -14,12 +15,12 @@ internal static class DraftCampaign
     [
         new(1, EncounterTier.Skirmish, 2),
         new(1, EncounterTier.Elite, 6),
-        new(1, EncounterTier.Boss, 11),
+        new(1, EncounterTier.Boss, ActMapLayout.BossFloor),
         new(2, EncounterTier.Skirmish, 3),
         new(2, EncounterTier.Elite, 7),
-        new(2, EncounterTier.Boss, 11),
+        new(2, EncounterTier.Boss, ActMapLayout.BossFloor),
         new(3, EncounterTier.Elite, 7),
-        new(3, EncounterTier.Boss, 11)
+        new(3, EncounterTier.Boss, ActMapLayout.BossFloor)
     ];
 
     /// <summary>How many fights a run has cleared once it has beaten the last fight of <paramref name="act"/>.</summary>

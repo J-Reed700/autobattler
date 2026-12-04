@@ -2,6 +2,8 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Content.Effects.Actions;
+using AstralBreach.Domain.Content.Effects.Amounts;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
@@ -146,8 +148,7 @@ public sealed class SynergyChainTests
         CardSnapshot stasisCard = before.Deck.Hand[0];
         UnitSnapshot targetEnemy = before.Battlefield.Units.First(u => u.Faction == Faction.Enemy);
         _ = session.DrainVisualEvents();
-
-        int expectedDamage = 24 + (int)Math.Round(before.Battlefield.Units.Single(u => u.Profile.UnitClass == UnitClass.Commander).Stats.Flux * 0.6);
+        int expectedDamage = ExpectedStasisBoltDamage(catalog, before);
 
         CommandResult result = session.Execute(new PlayCardCommand(stasisCard.InstanceId, targetEnemy.Position));
         Assert.True(result.Succeeded);
@@ -174,6 +175,14 @@ public sealed class SynergyChainTests
         UnitSnapshot afterTicks = Assert.Single(session.GetSnapshot().Battlefield.Units, u => u.Id == targetEnemy.Id);
         Assert.True(afterTicks.Condition.IsFrozen);
         Assert.Equal(targetEnemy.Position, afterTicks.Position);
+    }
+
+    private static int ExpectedStasisBoltDamage(JsonContentCatalog catalog, BattleSnapshot before)
+    {
+        FluxScaledAmount damageAmount = catalog.GetCard(new CardDefId("card_stasis_bolt"))
+            .Play.OrderEffectParts().OfType<DamageAction>().Select(a => a.Amount).OfType<FluxScaledAmount>().Single();
+        int commanderFlux = before.Battlefield.Units.Single(u => u.Profile.UnitClass == UnitClass.Commander).Stats.Flux;
+        return damageAmount.Base + (int)Math.Round(commanderFlux * damageAmount.FluxRatio);
     }
 
     [Fact]

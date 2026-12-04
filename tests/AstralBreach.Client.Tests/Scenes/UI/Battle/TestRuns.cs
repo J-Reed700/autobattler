@@ -4,6 +4,7 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Client.Tests.Scenes.UI.Battle;
 
@@ -44,7 +45,7 @@ internal static class TestRuns
         RunPositionMemento position = saved.Memento.Position with
         {
             CurrentNodeId = room.Id,
-            VisitedNodeIds = RouteTo(saved.Map, room),
+            VisitedNodeIds = ActMapRoutes.RouteTo(saved.Map, room),
             Phase = RunPhase.BattleReward,
             Room = saved.Memento.Position.Room with { PendingReward = reward },
         };
@@ -59,17 +60,4 @@ internal static class TestRuns
         catalog,
         new BattleFactory(catalog),
         store);
-
-    // A route to room: one node a floor from floor 0, each linking to the next.
-    private static List<MapNodeId> RouteTo(ActMap map, MapNode room)
-    {
-        var route = new List<MapNodeId> { room.Id };
-        for (MapNode node = room; node.Placement.Floor > 0;)
-        {
-            node = map.Nodes.First(parent => parent.NextNodeIds.Contains(node.Id));
-            route.Insert(0, node.Id);
-        }
-
-        return route;
-    }
 }

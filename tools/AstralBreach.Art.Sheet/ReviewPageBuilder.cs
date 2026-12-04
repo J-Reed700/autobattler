@@ -1,5 +1,6 @@
 using AstralBreach.Art.Units;
 using AstralBreach.Art.Units.Profile;
+using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Rendering;
 using PixelForge.Shading;
@@ -30,12 +31,19 @@ internal static class ReviewPageBuilder
         }
 
         List<string> flagship = PickFlagships(allIds);
+        if (ids.Count == 0 && flagship.Count == 0)
+        {
+            Console.WriteLine($"No units matched to generate review pages in {outDir}");
+            return;
+        }
+
         if (flagship.Count > 0)
         {
             SaveGrid(flagship, Path.Combine(outDir, "flagship_fixes.png"));
         }
 
-        Console.WriteLine($"Generated {page - 1} review pages + flagship_fixes.png in {outDir}");
+        string suffix = flagship.Count > 0 ? " + flagship_fixes.png" : string.Empty;
+        Console.WriteLine($"Generated {page - 1} review pages{suffix} in {outDir}");
     }
 
     private static void SaveGrid(List<string> unitIds, string path)
@@ -58,16 +66,14 @@ internal static class ReviewPageBuilder
         UnitModelAssembly assembly = UnitModelFactory.BuildDetailed(profile, recipe);
         ScenePalette palette = UnitPaletteFactory.Create(look, HumanLook.For(profile), recipe.AccentHueShift);
         LightRig light = UnitArtCatalog.ToLightRig(recipe.Light, look.Energy);
+        var margins = new FrameMargins(6, 6, 6, 6);
+        var renderOptions = new SpriteRenderOptions(MarchSettings.Standard, assembly.Stamps);
 
-        PixelCanvas sprite = UnitPortraitRenderer.RenderSprite(unitId);
-        PixelCanvas portrait = UnitPortraitRenderer.RenderPortrait(unitId);
-        OrthoCamera frontCam = CameraFraming.Fit(assembly.Model, CameraAngle.Front, 128, 128, new FrameMargins(6, 6, 6, 6));
-        PixelCanvas front = SpriteRenderer.Render(
-            assembly.Model,
-            frontCam,
-            palette,
-            light,
-            new SpriteRenderOptions(MarchSettings.Standard, assembly.Stamps));
+        OrthoCamera heroCam = CameraFraming.Fit(assembly.Model, recipe.Camera, UnitPortraitRenderer.NativeSize, UnitPortraitRenderer.NativeSize, margins);
+        PixelCanvas sprite = SpriteRenderer.Render(assembly.Model, heroCam, palette, light, renderOptions);
+        PixelCanvas portrait = PortraitComposer.Compose(sprite, look.Backdrop, look.Energy, recipe.Backdrop, groundShadow: true);
+        OrthoCamera frontCam = CameraFraming.Fit(assembly.Model, CameraAngle.Front, UnitPortraitRenderer.NativeSize, UnitPortraitRenderer.NativeSize, margins);
+        PixelCanvas front = SpriteRenderer.Render(assembly.Model, frontCam, palette, light, renderOptions);
 
         tiles.Add(portrait.Upscale(3));
         tiles.Add(OnSlate(sprite).Upscale(3));
@@ -94,8 +100,8 @@ internal static class ReviewPageBuilder
     {
         (int minX, int maxX, int minY) = OpaqueBounds(sprite);
         int centerX = (minX + maxX) / 2;
-        int cropW = 64;
-        int cropH = 64;
+        int cropW = Math.Min(64, sprite.Width);
+        int cropH = Math.Min(64, sprite.Height);
         int startX = Math.Clamp(centerX - (cropW / 2), 0, Math.Max(0, sprite.Width - cropW));
         int startY = Math.Clamp(minY - 6, 0, Math.Max(0, sprite.Height - cropH));
         var crop = new PixelCanvas(cropW, cropH);

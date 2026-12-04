@@ -12,12 +12,14 @@ internal static class CardAuditPrinter
     public static void Print(TextWriter output, string modeLabel, int trials, TimeSpan elapsed, IReadOnlyList<CardAuditRow> rows)
     {
         output.WriteLine();
-        output.WriteLine(
-            $"# Card A/B Marginal Power Audit ({modeLabel}, {trials} paired seeds/encounter, {elapsed.TotalSeconds:F2}s)");
-        output.WriteLine(
-            "DEAD: played in under 15% of battles, or no better than a card the bot never plays. " +
-            "OP: impact is a modified z-score outlier (Iglewicz-Hoaglin, 3.5) above the median of the played cards audited with the same commander. " +
-            $"n/a: that commander has fewer than {ImpactPeers.MinimumPeers} played cards, or more than half of them share one impact (a MAD of 0), so there is nothing to judge OP against.");
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"# Card A/B Marginal Power Audit ({modeLabel}, {trials} paired seeds/encounter, {elapsed.TotalSeconds:F2}s)"));
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"DEAD: played in under {CardAuditVerdict.DeadBelowPlayRatePercent:0.##}% of battles, or no better than a card the bot never plays. " +
+            $"OP: impact is a modified z-score outlier (Iglewicz-Hoaglin, {ImpactPeers.ModifiedZScoreCutoff:0.0##}) above the median of the played cards audited with the same commander. " +
+            $"n/a: that commander has fewer than {ImpactPeers.MinimumPeers} played cards, or more than half of them share one impact (a MAD of 0), so there is nothing to judge OP against."));
 
         PrintSection(
             output,

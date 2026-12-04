@@ -61,4 +61,12 @@ public sealed class GauntletTallyTests
         Assert.Equal(7.5, metrics.AvgPulses);
         Assert.Equal(25.0, metrics.InjectedCardPlayRatePercent);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void MetricsOverNonPositiveBattlesAreRefused(int battles)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => default(GauntletTally).MetricsOver(battles));
+    }
 }

@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Battle.Movement;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Bot;
@@ -29,7 +30,7 @@ internal static class DashScore
         return (adjacentEnemies * PerAdjacentEnemy) + roleBonus + movedBonus;
     }
 
-    // Each step goes to the open neighbour closest to the nearest enemy, the first in neighbour order on a tie, and the
+    // Each step goes to the open neighbour closest to the nearest enemy, the lowest in HexCoord order on a tie, and the
     // walk stops beside that enemy or where no step gets closer.
     private static HexCoord Landing(UnitSnapshot ally, int maxSteps, BoardView view)
     {
@@ -38,40 +39,12 @@ internal static class DashScore
             .ThenBy(e => e.Id.Value)
             .First();
 
-        HexCoord simulated = ally.Position;
-        for (int step = 0; step < maxSteps && simulated.DistanceTo(nearestEnemy.Position) > HexRange.Adjacent; step++)
-        {
-            HexCoord? closer = CloserOpenNeighbour(simulated, nearestEnemy.Position, view);
-            if (closer is not { } next)
-            {
-                break;
-            }
-
-            simulated = next;
-        }
-
-        return simulated;
-    }
-
-    private static HexCoord? CloserOpenNeighbour(HexCoord from, HexCoord goal, BoardView view)
-    {
-        HexCoord? bestNext = null;
-        int bestDist = from.DistanceTo(goal);
-        foreach (HexCoord neighbor in from.GetNeighbors().Where(view.Grid.IsInBounds))
-        {
-            if (view.IsOccupied(neighbor))
-            {
-                continue;
-            }
-
-            int d = neighbor.DistanceTo(goal);
-            if (d < bestDist)
-            {
-                bestDist = d;
-                bestNext = neighbor;
-            }
-        }
-
-        return bestNext;
+        return DashPath.Landing(
+            ally.Position,
+            nearestEnemy.Position,
+            maxSteps,
+            view.Grid.IsInBounds,
+            view.IsOccupied,
+            HexRange.Adjacent);
     }
 }

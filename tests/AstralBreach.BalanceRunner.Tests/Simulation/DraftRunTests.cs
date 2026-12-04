@@ -109,6 +109,14 @@ public sealed class DraftRunTests
         Assert.Equal(0.0, run.ToOutcome().FinalHpPercent);
     }
 
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-10)]
+    public void NonPositiveMaxHpIsRefused(int maxHp)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new DraftRun([], [], maxHp));
+    }
+
     private static BattleTrialOutcome Fight(bool won, int hpLeft) =>
         RealBattle.Outcome(won, hpLeft, maxHp: 100, hpLeftPercent: hpLeft, pulses: 5);
 }

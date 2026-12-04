@@ -1,5 +1,7 @@
+using System.Globalization;
 using AstralBreach.Art.Units;
 using AstralBreach.Art.Units.Profile;
+using PixelForge.Composition;
 using PixelForge.Imaging;
 
 namespace AstralBreach.Art.Sheet;
@@ -58,22 +60,28 @@ internal static class SilhouetteAnalyzer
 
     public static void AnalyzeRoster(IReadOnlyList<string> ids, string outDir)
     {
+        if (ids.Count == 0)
+        {
+            Console.WriteLine("Roster is empty.");
+            return;
+        }
+
         var sprites = ids.ToDictionary(id => id, id => UnitPortraitRenderer.RenderSprite(id));
         List<(string A, string B, float Iou)> intraPairs = CollectIntraFactionPairs(ids, sprites);
         intraPairs.Sort((x, y) => y.Iou.CompareTo(x.Iou));
 
-        float meanPeak = ids.Average(id => MaxPeerIoU(id, ids, sprites));
-        Console.WriteLine($"Roster size: {ids.Count}, intra-faction pairs: {intraPairs.Count}, mean nearest-peer IoU: {meanPeak:F3}");
+        float meanPeak = MeanPeakIoU(ids, intraPairs);
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"Roster size: {ids.Count}, intra-faction pairs: {intraPairs.Count}, mean nearest-peer IoU: {meanPeak:F3}"));
         foreach ((string a, string b, float iou) in intraPairs.Take(20))
         {
-            Console.WriteLine($"  IoU {iou:F3} : {a}  <->  {b}");
+            Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"  IoU {iou:F3} : {a}  <->  {b}"));
         }
 
         List<PixelCanvas> tiles = [];
         foreach ((string a, string b, _) in intraPairs.Take(10))
         {
-            tiles.Add(UnitPortraitRenderer.RenderPortrait(a).Upscale(2));
-            tiles.Add(UnitPortraitRenderer.RenderPortrait(b).Upscale(2));
+            tiles.Add(ComposePortrait(a, sprites[a]).Upscale(2));
+            tiles.Add(ComposePortrait(b, sprites[b]).Upscale(2));
         }
 
         if (tiles.Count > 0)
@@ -85,17 +93,26 @@ internal static class SilhouetteAnalyzer
         }
     }
 
+    private static PixelCanvas ComposePortrait(string unitId, PixelCanvas sprite)
+    {
+        UnitArtProfile profile = UnitProfileResolver.Resolve(unitId);
+        UnitArtRecipe recipe = UnitArtCatalog.For(unitId, profile);
+        FactionLook look = FactionLook.For(profile.Faction);
+        return PortraitComposer.Compose(sprite, look.Backdrop, look.Energy, recipe.Backdrop, groundShadow: true);
+    }
+
     private static List<(string A, string B, float Iou)> CollectIntraFactionPairs(
         IReadOnlyList<string> ids,
         Dictionary<string, PixelCanvas> sprites)
     {
+        var factions = ids.ToDictionary(id => id, id => UnitProfileResolver.Resolve(id).Faction, StringComparer.Ordinal);
         var pairs = new List<(string A, string B, float Iou)>();
         for (int i = 0; i < ids.Count; i++)
         {
-            UnitFaction fi = UnitProfileResolver.Resolve(ids[i]).Faction;
+            UnitFaction fi = factions[ids[i]];
             for (int j = i + 1; j < ids.Count; j++)
             {
-                if (UnitProfileResolver.Resolve(ids[j]).Faction != fi)
+                if (factions[ids[j]] != fi)
                 {
                     continue;
                 }
@@ -107,19 +124,16 @@ internal static class SilhouetteAnalyzer
         return pairs;
     }
 
-    private static float MaxPeerIoU(string target, IReadOnlyList<string> ids, Dictionary<string, PixelCanvas> sprites)
+    private static float MeanPeakIoU(IReadOnlyList<string> ids, List<(string A, string B, float Iou)> intraPairs)
     {
-        UnitFaction faction = UnitProfileResolver.Resolve(target).Faction;
-        float best = 0f;
-        foreach (string other in ids)
+        var peaks = ids.ToDictionary(id => id, _ => 0f, StringComparer.Ordinal);
+        foreach ((string a, string b, float iou) in intraPairs)
         {
-            if (other != target && UnitProfileResolver.Resolve(other).Faction == faction)
-            {
-                best = MathF.Max(best, ComputeIoU(sprites[target], sprites[other]));
-            }
+            peaks[a] = MathF.Max(peaks[a], iou);
+            peaks[b] = MathF.Max(peaks[b], iou);
         }
 
-        return best;
+        return peaks.Values.Average();
     }
 
     private static int CountIslands(PixelCanvas sprite)

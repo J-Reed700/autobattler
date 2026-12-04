@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -34,5 +35,24 @@ public sealed class DashScoreTests
         UnitSnapshot bulwark = StagedBattle.UnitAt(view, 2, 2);
 
         Assert.Equal(expected, DashScore.Of(bulwark, maxSteps, view));
+    }
+
+    // Equal-distance neighbors break ties by HexCoord.CompareTo (North-East (2,1) beats East (2,2)), matching Domain movement.
+    [Fact]
+    public void EqualDistanceStepsBreakTiesByHexCoordOrder()
+    {
+        StagedBattle battle = StagedBattle.With(Bulwark);
+        battle.Deploy(Bulwark, 2, 2);
+        BoardView raw = battle.View();
+        UnitSnapshot bulwark = StagedBattle.UnitAt(raw, 2, 2);
+
+        BoardView view = battle.View(s => s
+            .WithPosition(raw.Enemies[0], HexCoord.FromOffset(3, 1))
+            .WithPosition(raw.Enemies[1], HexCoord.FromOffset(2, 0))
+            .WithPosition(raw.Enemies[2], HexCoord.FromOffset(5, 4)));
+
+        Assert.Equal(
+            (2 * DashScore.PerAdjacentEnemy) + DashScore.FrontlinerBonus + DashScore.MovedBonus,
+            DashScore.Of(bulwark, maxSteps: 1, view));
     }
 }
