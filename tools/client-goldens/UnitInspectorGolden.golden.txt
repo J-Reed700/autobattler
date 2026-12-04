@@ -19486,8 +19486,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (119.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (119.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -19529,25 +19529,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -19583,7 +19583,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -19609,7 +19609,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "AEGIS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -19617,7 +19617,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -19638,7 +19638,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -19646,7 +19646,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -19655,7 +19655,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (82.0000, 17.0000)
   layout_mode = 2
@@ -20300,8 +20300,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 425.0000)
-  minimum_size = (119.0000, 425.0000)
+  size = (276.0000, 453.0000)
+  minimum_size = (119.0000, 453.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -20354,25 +20354,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (276.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (276.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (274.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (274.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#40e7603fe1c99974
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (276.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -20408,7 +20408,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (276.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -20434,7 +20434,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "AEGIS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (276.0000, 42.0000)
   minimum_size = (20.0000, 42.0000)
   layout_mode = 2
@@ -20487,7 +20487,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ ColorRect visible
-  position = (0.0000, 245.0000)
+  position = (0.0000, 273.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -20495,7 +20495,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 253.0000)
+  position = (0.0000, 281.0000)
   size = (276.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -20516,7 +20516,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 290.0000)
+  position = (0.0000, 318.0000)
   size = (276.0000, 13.0000)
   minimum_size = (96.0000, 13.0000)
   layout_mode = 2
@@ -20525,7 +20525,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CYBERNETIC GEAR"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (0.0000, 310.0000)
+  position = (0.0000, 338.0000)
   size = (276.0000, 42.0000)
   minimum_size = (20.0000, 42.0000)
   layout_mode = 2
@@ -20578,7 +20578,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ ColorRect visible
-  position = (0.0000, 359.0000)
+  position = (0.0000, 387.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -20586,7 +20586,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~ Label visible
-  position = (0.0000, 367.0000)
+  position = (0.0000, 395.0000)
   size = (276.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -20595,7 +20595,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~ HFlowContainer visible
-  position = (0.0000, 387.0000)
+  position = (0.0000, 415.0000)
   size = (276.0000, 38.0000)
   minimum_size = (82.0000, 38.0000)
   layout_mode = 2
@@ -20731,8 +20731,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (119.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (119.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -20785,32 +20785,32 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#acf659954292e2a8
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
   theme_override_constants/v_separation = 4
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -20836,7 +20836,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#40aa41b8d0a34bb0
   text = "SWARM"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -20844,7 +20844,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -20865,7 +20865,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -20873,7 +20873,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -20882,7 +20882,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (82.0000, 17.0000)
   layout_mode = 2
@@ -21243,8 +21243,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 322.0000)
-  minimum_size = (119.0000, 322.0000)
+  size = (276.0000, 350.0000)
+  minimum_size = (119.0000, 350.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -21297,25 +21297,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (276.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (276.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (274.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (274.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2abf9709b2650a0c
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (276.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -21370,7 +21370,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (276.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -21415,7 +21415,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#977bef6a2f67adcd
   text = "CHRONO"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -21423,7 +21423,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (276.0000, 45.0000)
   minimum_size = (1.0000, 45.0000)
   layout_mode = 2
@@ -21444,7 +21444,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 256.0000)
+  position = (0.0000, 284.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -21452,7 +21452,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 264.0000)
+  position = (0.0000, 292.0000)
   size = (276.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -21461,7 +21461,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 284.0000)
+  position = (0.0000, 312.0000)
   size = (276.0000, 38.0000)
   minimum_size = (82.0000, 38.0000)
   layout_mode = 2
@@ -21604,12 +21604,12 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[0]~
 == checkpoint 183 at frame 184: card_seraphina_solar_vanguard, opening: HERO · ONCE scrolled into view
--- checkpoint 184 at frame 185: #e26c68cfab050d7f over 39 blocks
+-- checkpoint 184 at frame 185: #0705a5c02c492b38 over 39 blocks
 event GlossaryRequested("legendary_hero")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 185 at frame 186: card_seraphina_solar_vanguard, opening: HERO · ONCE clicked, the pointer gone
 == checkpoint 186 at frame 187: card_seraphina_solar_vanguard, opening: AEGIS scrolled into view
--- checkpoint 187 at frame 188: #ff087a8802ba116e over 39 blocks
+-- checkpoint 187 at frame 188: #98ab5c6ec043cd6d over 39 blocks
 event GlossaryRequested("trait_aegis")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 188 at frame 189: card_seraphina_solar_vanguard, opening: AEGIS clicked, the pointer gone
@@ -22504,8 +22504,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 356.0000)
-  minimum_size = (119.0000, 356.0000)
+  size = (276.0000, 384.0000)
+  minimum_size = (119.0000, 384.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -22558,25 +22558,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (276.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (276.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (274.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (274.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#26690887fa8fa236
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (276.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -22612,7 +22612,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (276.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -22657,7 +22657,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#977bef6a2f67adcd
   text = "CHRONO"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ PanelContainer visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (276.0000, 42.0000)
   minimum_size = (20.0000, 42.0000)
   layout_mode = 2
@@ -22710,7 +22710,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ ColorRect visible
-  position = (0.0000, 245.0000)
+  position = (0.0000, 273.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -22718,7 +22718,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 253.0000)
+  position = (0.0000, 281.0000)
   size = (276.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -22739,7 +22739,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ ColorRect visible
-  position = (0.0000, 290.0000)
+  position = (0.0000, 318.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -22747,7 +22747,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ Label visible
-  position = (0.0000, 298.0000)
+  position = (0.0000, 326.0000)
   size = (276.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -22756,7 +22756,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ HFlowContainer visible
-  position = (0.0000, 318.0000)
+  position = (0.0000, 346.0000)
   size = (276.0000, 38.0000)
   minimum_size = (76.0000, 38.0000)
   layout_mode = 2
@@ -22866,8 +22866,8 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 == checkpoint 193 at frame 194: card: card_railgunner, opening
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (276.0000, 404.0000)
-  minimum_size = (119.0000, 404.0000)
+  size = (276.0000, 432.0000)
+  minimum_size = (119.0000, 432.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -22895,10 +22895,10 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (274.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (274.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#79d58518c63dd957
@@ -22924,7 +22924,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c1dac2b10a85de43
   text = "REAPER"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -22932,7 +22932,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (276.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -22953,7 +22953,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ Label visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (276.0000, 13.0000)
   minimum_size = (96.0000, 13.0000)
   layout_mode = 2
@@ -22962,7 +22962,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CYBERNETIC GEAR"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ PanelContainer visible
-  position = (0.0000, 261.0000)
+  position = (0.0000, 289.0000)
   size = (276.0000, 42.0000)
   minimum_size = (20.0000, 42.0000)
   layout_mode = 2
@@ -23015,7 +23015,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ PanelContainer visible
-  position = (0.0000, 310.0000)
+  position = (0.0000, 338.0000)
   size = (276.0000, 42.0000)
   minimum_size = (20.0000, 42.0000)
   layout_mode = 2
@@ -23068,7 +23068,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[9]~ ColorRect visible
-  position = (0.0000, 359.0000)
+  position = (0.0000, 387.0000)
   size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -23076,7 +23076,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[10]~ Label visible
-  position = (0.0000, 367.0000)
+  position = (0.0000, 395.0000)
   size = (276.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -23085,7 +23085,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[11]~ HFlowContainer visible
-  position = (0.0000, 387.0000)
+  position = (0.0000, 415.0000)
   size = (276.0000, 17.0000)
   minimum_size = (82.0000, 17.0000)
   layout_mode = 2
@@ -23657,8 +23657,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (144.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (144.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -23731,25 +23731,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#91e306b05e52be45
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -23804,7 +23804,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -23849,7 +23849,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "AEGIS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -23857,7 +23857,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -23878,7 +23878,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -23886,7 +23886,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -23895,7 +23895,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -24748,8 +24748,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (119.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (119.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -24791,25 +24791,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#7957e3e29d2d6f3b
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -24864,7 +24864,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -24909,7 +24909,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c1dac2b10a85de43
   text = "REAPER"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -24917,7 +24917,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -24938,7 +24938,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -24946,7 +24946,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -24955,7 +24955,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (50.0000, 17.0000)
   layout_mode = 2
@@ -26010,8 +26010,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (119.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (119.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -26053,25 +26053,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -26107,7 +26107,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   horizontal_alignment = 1
   vertical_alignment = 1
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -26133,7 +26133,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "AEGIS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -26141,7 +26141,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -26162,7 +26162,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -26170,7 +26170,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -26179,7 +26179,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (82.0000, 17.0000)
   layout_mode = 2
@@ -26564,8 +26564,8 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~ Scrol
   horizontal_scroll_mode = 0
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 286.0000)
-  minimum_size = (119.0000, 286.0000)
+  size = (282.0000, 314.0000)
+  minimum_size = (119.0000, 314.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
@@ -26607,25 +26607,25 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   autowrap_mode = 3
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (282.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (280.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#e5e5f98bd3030fc6
   expand_mode = 1
   stretch_mode = 6
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
+  position = (0.0000, 174.0000)
   size = (282.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
@@ -26680,7 +26680,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c1dac2b10a85de43
   text = "FRACTURED"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
+  position = (0.0000, 200.0000)
   size = (282.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
@@ -26706,7 +26706,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_styles/focus = StyleBoxFlat#c358611298d782d6
   text = "AEGIS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
+  position = (0.0000, 224.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -26714,7 +26714,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
+  position = (0.0000, 232.0000)
   size = (282.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
@@ -26735,7 +26735,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   scroll_active = false
   meta_underlined = false
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
+  position = (0.0000, 269.0000)
   size = (282.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
@@ -26743,7 +26743,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
+  position = (0.0000, 277.0000)
   size = (282.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
@@ -26752,7 +26752,7 @@ node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
+  position = (0.0000, 297.0000)
   size = (282.0000, 17.0000)
   minimum_size = (82.0000, 17.0000)
   layout_mode = 2
@@ -26844,7 +26844,7 @@ gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[2]~
 gone /UnitInspectorGolden/[0]Main/[0]RightDock/[0]Inspector/[0]~/[1]~/[0]~/[0]~/[6]~/[3]~
 == checkpoint 212 at frame 213: synthesized: the banner fractured: FRACTURED scrolled into view
--- checkpoint 213 at frame 214: #9ab52cbbdc17f4d3 over 35 blocks
+-- checkpoint 213 at frame 214: #ebeac707d5b166eb over 35 blocks
 event GlossaryRequested("fracture")
 event unhandled input: motion to (1072.0000, 98.0000)
 == checkpoint 214 at frame 215: synthesized: the banner fractured: FRACTURED clicked, the pointer gone
