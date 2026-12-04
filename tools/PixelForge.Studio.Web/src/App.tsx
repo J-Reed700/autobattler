@@ -8,6 +8,7 @@ import { ToastBar, type ToastMessage } from "./components/ToastBar";
 import { TopNavBar } from "./components/TopNavBar";
 import { StudioEditorWorkspace } from "./editor/StudioEditorWorkspace";
 import { ReviewWorkspace } from "./review/ReviewWorkspace";
+import { setEnumMetadata } from "./utils/pixelMath";
 import type {
   AssetSummary,
   ReviewBatchSummary,
@@ -80,10 +81,20 @@ export function App() {
     }
   }, []);
 
+  const fetchMetadata = useCallback(async () => {
+    try {
+      const meta = await studioApi.getMetadata();
+      setEnumMetadata(meta.toneKinds ?? [], meta.materialSlots ?? []);
+    } catch {
+      // Server may not be running during standalone build checks
+    }
+  }, []);
+
   useEffect(() => {
     void fetchAssets();
     void fetchReviews();
-  }, [fetchAssets, fetchReviews]);
+    void fetchMetadata();
+  }, [fetchAssets, fetchReviews, fetchMetadata]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -138,6 +149,7 @@ export function App() {
         }
         case "harness_reloaded":
           pushToast("success", "Harness.dll hot-reloaded");
+          void fetchMetadata();
           setReloadTrigger((n) => n + 1);
           break;
         case "batch_exported":
@@ -147,7 +159,7 @@ export function App() {
     };
 
     return connectStudioWs(handleEvent, setWsStatus);
-  }, [fetchReviews, pushToast]);
+  }, [fetchReviews, fetchMetadata, pushToast]);
 
   const handleRebuildHarness = async () => {
     setRebuilding(true);

@@ -2,12 +2,9 @@
 # its design stands in. scripts/regress.sh renders them all at every tier. Append each new unit at the end, so the
 # sheets already rendered keep their contents.
 
-# Wave 1: the showcase units and the acolyte
-u:skeleton:Sword_Idle:0.3
-u:wizard:Spell_Simple_Idle_Loop:0.3
-u:goblin:Sword_Idle:0.3
-u:hound:Idle:0.2:-28
-u:acolyte:Spell_Simple_Idle_Loop:0.3
+# Wave 1: migrated showcase units
+u:eclipse_pyromancer:Spell_Simple_Idle_Loop:0.3
+u:rift_hound:Idle:0.2:-28
 
 # The Forge
 u:forge_anvil_smith:Sword_Idle:0.3

@@ -16,6 +16,7 @@ import type {
   RenderResponse,
   ReviewBatchDetail,
   ReviewBatchSummary,
+  StudioMetadataResponse,
   UnitReviewState,
 } from "../types/studio";
 
@@ -43,6 +44,10 @@ function overrideUrl(unitId: string, assetKind?: string): string {
 }
 
 export const studioApi = {
+  getMetadata(): Promise<StudioMetadataResponse> {
+    return jsonRequest<StudioMetadataResponse>("/api/metadata");
+  },
+
   listAssets(): Promise<AssetSummary[]> {
     return jsonRequest<AssetSummary[]>("/api/assets");
   },
@@ -106,7 +111,7 @@ export const studioApi = {
     download = true
   ): string {
     const clamped = Math.max(1, Math.min(8, Math.round(scale)));
-    return `/api/render/${encodeURIComponent(frameId)}/png?scale=${clamped}&channel=${encodeURIComponent(channel)}&download=${download ? 1 : 0}`;
+    return `/api/render/${encodeURIComponent(frameId)}/png?scale=${clamped}&channel=${encodeURIComponent(channel)}&download=${download ? "true" : "false"}`;
   },
 
   async getOverride(unitId: string, assetKind?: string): Promise<PfoDocument | null> {

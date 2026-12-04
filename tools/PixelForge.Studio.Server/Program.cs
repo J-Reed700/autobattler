@@ -45,13 +45,54 @@ public static class Program
         return 2;
     }
 
+    /// <summary>Registers PixelForge Studio services onto <paramref name="services"/>.</summary>
+    public static void ConfigureStudioServices(IServiceCollection services, StudioPaths paths, int port = DefaultPort)
+    {
+        ArgumentNullException.ThrowIfNull(services);
+        ArgumentNullException.ThrowIfNull(paths);
+
+        services.Configure<JsonOptions>(opts =>
+            opts.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
+
+        services.AddCors(opts => opts.AddPolicy("StudioDev", policy =>
+            policy.WithOrigins(
+                    $"http://127.0.0.1:{port}",
+                    $"http://localhost:{port}",
+                    "http://localhost:5173",
+                    "http://127.0.0.1:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+                .AllowCredentials()));
+
+        services.AddSingleton(paths);
+        services.AddSingleton<StudioWebSocketHub>();
+        services.AddSingleton<OverrideStore>();
+        services.AddSingleton<OverrideApplier>();
+        services.AddSingleton<OverrideMigrator>();
+        services.AddSingleton<DiagnosticEncoder>();
+        services.AddSingleton<LintAnalyzer>();
+        services.AddSingleton<HarnessAssemblyHost>();
+        services.AddSingleton<SdfAssetCatalog>();
+        services.AddSingleton<PartsCatalogService>();
+        services.AddSingleton<AssetCatalogService>();
+        services.AddSingleton<UnitForgeApiExecutor>();
+        services.AddSingleton<SdfAssetRenderService>();
+        services.AddSingleton<StudioRenderService>();
+        services.AddSingleton<UnitExportRunner>();
+        services.AddSingleton<SpriteExportService>();
+        services.AddSingleton<GodotAssetExportService>();
+        services.AddSingleton<ReviewQueueService>();
+        services.AddSingleton<FeedbackExporter>();
+        services.AddHostedService<HarnessFileWatcher>();
+    }
+
     private static async Task RunServerAsync(int port)
     {
         StudioPaths paths = new(StudioPaths.FindRepoRoot());
         WebApplicationBuilder builder = WebApplication.CreateBuilder();
         builder.Logging.AddFilter("Microsoft.AspNetCore", LogLevel.Warning);
         builder.WebHost.UseUrls($"http://127.0.0.1:{port}");
-        ConfigureServices(builder, paths, port);
+        ConfigureStudioServices(builder.Services, paths, port);
 
         WebApplication app = builder.Build();
         app.UseCors("StudioDev");
@@ -63,44 +104,6 @@ public static class Program
 
         Console.WriteLine($"PixelForge Studio Server listening on http://127.0.0.1:{port}");
         await app.RunAsync().ConfigureAwait(false);
-    }
-
-    private static void ConfigureServices(WebApplicationBuilder builder, StudioPaths paths, int port)
-    {
-        builder.Services.Configure<JsonOptions>(opts =>
-            opts.SerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase);
-
-        builder.Services.AddCors(opts => opts.AddPolicy("StudioDev", policy =>
-            policy.WithOrigins(
-                    $"http://127.0.0.1:{port}",
-                    $"http://localhost:{port}",
-                    "http://localhost:5173",
-                    "http://127.0.0.1:5173")
-                .AllowAnyHeader()
-                .AllowAnyMethod()
-                .AllowCredentials()));
-
-        builder.Services.AddSingleton(paths);
-        builder.Services.AddSingleton<StudioWebSocketHub>();
-        builder.Services.AddSingleton<OverrideStore>();
-        builder.Services.AddSingleton<OverrideApplier>();
-        builder.Services.AddSingleton<OverrideMigrator>();
-        builder.Services.AddSingleton<DiagnosticEncoder>();
-        builder.Services.AddSingleton<LintAnalyzer>();
-        builder.Services.AddSingleton<ProceduralTweaksApplier>();
-        builder.Services.AddSingleton<HarnessAssemblyHost>();
-        builder.Services.AddSingleton<SdfAssetCatalog>();
-        builder.Services.AddSingleton<PartsCatalogService>();
-        builder.Services.AddSingleton<AssetCatalogService>();
-        builder.Services.AddSingleton<UnitForgeApiExecutor>();
-        builder.Services.AddSingleton<HarnessPipelineExecutor>();
-        builder.Services.AddSingleton<SdfAssetRenderService>();
-        builder.Services.AddSingleton<StudioRenderService>();
-        builder.Services.AddSingleton<SpriteExportService>();
-        builder.Services.AddSingleton<GodotAssetExportService>();
-        builder.Services.AddSingleton<ReviewQueueService>();
-        builder.Services.AddSingleton<FeedbackExporter>();
-        builder.Services.AddHostedService<HarnessFileWatcher>();
     }
 
     private static async Task<int> RunSubmitAsync(string[] args)
@@ -127,17 +130,15 @@ public static class Program
     {
         StudioPaths paths = new(StudioPaths.FindRepoRoot());
         OverrideStore overrideStore = new(paths);
-        OverrideApplier overrideApplier = new();
         DiagnosticEncoder encoder = new();
         LintAnalyzer lintAnalyzer = new();
-        ProceduralTweaksApplier tweaksApplier = new();
         using HarnessAssemblyHost harness = new(paths);
         harness.TryPreload();
-        SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
-        AssetCatalogService catalog = new(paths, sdfCatalog);
-        UnitForgeApiExecutor apiExecutor = new(encoder, lintAnalyzer);
-        HarnessPipelineExecutor pipelineExecutor = new(overrideApplier, encoder, tweaksApplier, lintAnalyzer);
-        SpriteExportService exporter = new(paths, catalog, overrideStore, harness, apiExecutor, pipelineExecutor);
+        using SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
+        using AssetCatalogService catalog = new(paths, sdfCatalog, harness, overrideStore);
+        UnitExportRunner runner = new(paths, catalog, overrideStore);
+        UnitForgeApiExecutor apiExecutor = new(paths, encoder, lintAnalyzer);
+        SpriteExportService exporter = new(paths, runner, overrideStore, harness, apiExecutor);
 
         SpriteExportRequest req = new()
         {
@@ -157,9 +158,10 @@ public static class Program
         DiagnosticEncoder encoder = new();
         using HarnessAssemblyHost harness = new(paths);
         harness.TryPreload();
-        SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
-        AssetCatalogService catalog = new(paths, sdfCatalog);
-        GodotAssetExportService exporter = new(paths, catalog, overrideStore, harness, encoder);
+        using SdfAssetCatalog sdfCatalog = new(harness, overrideStore);
+        using AssetCatalogService catalog = new(paths, sdfCatalog, harness, overrideStore);
+        UnitExportRunner runner = new(paths, catalog, overrideStore);
+        GodotAssetExportService exporter = new(paths, runner, overrideStore, harness, encoder);
 
         GodotExportRequest req = new()
         {
@@ -185,11 +187,9 @@ public static class Program
                 Console.WriteLine($"Notified running Studio server on port {port}.");
             }
         }
-        catch (HttpRequestException)
+        catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
         {
-        }
-        catch (TaskCanceledException)
-        {
+            Console.Error.WriteLine($"Studio server notification skipped (port {port}): {ex.Message}");
         }
     }
 

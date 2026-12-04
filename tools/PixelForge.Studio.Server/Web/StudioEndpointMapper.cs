@@ -1,24 +1,17 @@
+using System.Globalization;
 using System.Net.WebSockets;
-using System.Text.Json;
-using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.FileProviders;
 using PixelForge.Studio.Server.Assets;
 using PixelForge.Studio.Server.Export;
 using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
 using PixelForge.Studio.Server.Rendering;
-using PixelForge.Studio.Server.Reviews;
 
 namespace PixelForge.Studio.Server.Web;
 
 /// <summary>Maps PixelForge Studio REST endpoints, <c>/ws/studio</c>, and compiled static SPA assets.</summary>
 public static class StudioEndpointMapper
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-    };
-
     /// <summary>Maps all Studio HTTP and WebSocket endpoints onto <paramref name="app"/>.</summary>
     public static void MapStudioEndpoints(this WebApplication app, StudioPaths paths)
     {
@@ -28,39 +21,46 @@ public static class StudioEndpointMapper
         MapAssetAndRenderRoutes(app);
         MapOverrideAndHarnessRoutes(app);
         MapExportRoutes(app);
-        MapReviewReadRoutes(app);
-        MapReviewMutationRoutes(app);
+        app.MapReviewRoutes();
         MapWebSocketAndStaticSpa(app, paths);
     }
 
     private static void MapAssetAndRenderRoutes(WebApplication app)
     {
-        app.MapGet("/api/health", (HarnessAssemblyHost harness, AssetCatalogService catalog) =>
-            Results.Ok(new
-            {
-                ok = true,
-                harnessLoaded = harness.IsLoaded,
-                hasUnitForgeApi = harness.HasUnitForgeApi,
-                unitCount = catalog.ListAssets().Count,
-            }));
-
-        app.MapGet("/api/assets", (AssetCatalogService catalog) => Results.Ok(catalog.ListAssets()));
-
-        app.MapGet("/api/parts", (PartsCatalogService parts) => Results.Ok(parts.ListParts()));
-
+        app.MapGet("/api/health", GetHealthAsync);
+        app.MapGet("/api/metadata", GetMetadata);
+        app.MapGet("/api/assets", async (AssetCatalogService catalog, CancellationToken ct) =>
+            Results.Ok(await catalog.ListAssetsAsync(ct).ConfigureAwait(false)));
+        app.MapGet("/api/parts", async (PartsCatalogService parts, CancellationToken ct) =>
+            Results.Ok(await parts.ListPartsAsync(ct).ConfigureAwait(false)));
         app.MapPost("/api/render", RenderFrameAsync);
-
         app.MapPost("/api/render/anim", RenderAnimAsync);
+        app.MapGet("/api/render/{frameId}/png", ExportRenderPng);
+        app.MapGet("/api/render/{frameId}/{channel}", GetRenderChannel);
+    }
 
-        app.MapGet("/api/render/{frameId}/png", (
-            string frameId,
-            int? scale,
-            string? channel,
-            bool? download,
-            StudioRenderService render) => ExportRenderPng(frameId, scale, channel, download, render));
+    private static async Task<IResult> GetHealthAsync(
+        HarnessAssemblyHost harness,
+        AssetCatalogService catalog,
+        CancellationToken ct)
+    {
+        IReadOnlyList<AssetSummary> assets = await catalog.ListAssetsAsync(ct).ConfigureAwait(false);
+        (IReadOnlyList<string> toneKinds, IReadOnlyList<string> materialSlots) = harness.GetEnumMetadata();
+        return Results.Ok(new
+        {
+            ok = true,
+            harnessLoaded = harness.IsLoaded,
+            hasUnitForgeApi = harness.HasUnitForgeApi,
+            unitCount = assets.Count,
+            toneKinds,
+            materialSlots,
+        });
+    }
 
-        app.MapGet("/api/render/{frameId}/{channel}", (string frameId, string channel, StudioRenderService render, HttpResponse res) =>
-            GetRenderChannel(frameId, channel, render, res));
+    private static IResult GetMetadata(HarnessAssemblyHost harness)
+    {
+        (IReadOnlyList<string> toneKinds, IReadOnlyList<string> materialSlots) = harness.GetEnumMetadata();
+        return Results.Ok(new { toneKinds, materialSlots });
     }
 
     private static async Task<IResult> RenderFrameAsync(RenderRequest req, StudioRenderService render, CancellationToken ct)
@@ -70,7 +70,14 @@ public static class StudioEndpointMapper
             return Results.BadRequest(new { error = "unitId or spec is required." });
         }
 
-        return Results.Ok(await render.RenderAsync(req, ct).ConfigureAwait(false));
+        try
+        {
+            return Results.Ok(await render.RenderAsync(req, ct).ConfigureAwait(false));
+        }
+        catch (ArgumentException ex)
+        {
+            return Results.BadRequest(new { error = ex.Message });
+        }
     }
 
     private static async Task<IResult> RenderAnimAsync(AnimRenderRequest req, StudioRenderService render, CancellationToken ct)
@@ -80,7 +87,14 @@ public static class StudioEndpointMapper
             return Results.BadRequest(new { error = "unitId or spec is required." });
         }
 
-        return Results.Ok(await render.RenderAnimAsync(req, ct).ConfigureAwait(false));
+        try
+        {
+            return Results.Ok(await render.RenderAnimAsync(req, ct).ConfigureAwait(false));
+        }
+        catch (ArgumentException ex)
+        {
+            return Results.BadRequest(new { error = ex.Message });
+        }
     }
 
     private static IResult GetRenderChannel(string frameId, string channel, StudioRenderService render, HttpResponse res)
@@ -90,8 +104,8 @@ public static class StudioEndpointMapper
             return Results.NotFound();
         }
 
-        res.Headers["X-Image-Width"] = frame.Width.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        res.Headers["X-Image-Height"] = frame.Height.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        res.Headers["X-Image-Width"] = frame.Width.ToString(CultureInfo.InvariantCulture);
+        res.Headers["X-Image-Height"] = frame.Height.ToString(CultureInfo.InvariantCulture);
         return Results.Bytes(bytes, "application/octet-stream");
     }
 
@@ -123,214 +137,170 @@ public static class StudioEndpointMapper
 
     private static void MapOverrideAndHarnessRoutes(WebApplication app)
     {
-        app.MapGet("/api/overrides/{unitId}", (string unitId, string? assetKind, OverrideStore store) =>
+        app.MapGet("/api/overrides/{unitId}", GetOverride);
+        app.MapPut("/api/overrides/{unitId}", SaveOverrideAsync);
+        app.MapPost("/api/overrides/{unitId}/align", AlignOverridesAsync);
+        app.MapPost("/api/harness/rebuild", RebuildHarnessAsync);
+    }
+
+    private static IResult GetOverride(string unitId, string? assetKind, OverrideStore store)
+    {
+        try
         {
             OverrideDocument? doc = store.Load(unitId, assetKind ?? "unitforge");
             return doc is null ? Results.NoContent() : Results.Ok(doc);
-        });
+        }
+        catch (ArgumentException ex)
+        {
+            return Results.BadRequest(new { error = ex.Message });
+        }
+    }
 
-        app.MapPut("/api/overrides/{unitId}", async (
-            string unitId,
-            string? assetKind,
-            OverrideDocument doc,
-            OverrideStore store,
-            StudioWebSocketHub ws,
-            CancellationToken ct) =>
+    private static async Task<IResult> SaveOverrideAsync(
+        string unitId,
+        string? assetKind,
+        OverrideDocument doc,
+        OverrideStore store,
+        StudioWebSocketHub ws,
+        CancellationToken ct)
+    {
+        try
         {
             string kind = assetKind ?? doc.AssetKind;
             OverrideDocument saved = store.Save(unitId, doc, kind);
-            await ws.BroadcastAsync("override_saved", new { unitId, assetKind = saved.AssetKind }, ct).ConfigureAwait(false);
+            await ws.BroadcastAsync("override_saved", new { unitId = saved.UnitId, assetKind = saved.AssetKind }, ct)
+                .ConfigureAwait(false);
             return Results.Ok(saved);
-        });
-
-        app.MapPost("/api/overrides/{unitId}/align", async (
-            string unitId,
-            string? assetKind,
-            AlignOverridesRequest req,
-            OverrideMigrator migrator,
-            StudioWebSocketHub ws,
-            CancellationToken ct) => await AlignOverridesAsync(unitId, assetKind ?? "unitforge", req, migrator, ws, ct).ConfigureAwait(false));
-
-        app.MapPost("/api/harness/rebuild", async (HarnessAssemblyHost harness, StudioWebSocketHub ws, CancellationToken ct) =>
+        }
+        catch (ArgumentException ex)
         {
-            RebuildResultDto result = await harness.RebuildAsync(ct).ConfigureAwait(false);
-            await ws.BroadcastAsync("harness_reloaded", new { ok = result.Ok, elapsedMs = result.ElapsedMs }, ct).ConfigureAwait(false);
-            return Results.Ok(result);
-        });
-    }
-
-    private static void MapExportRoutes(WebApplication app)
-    {
-        app.MapPost("/api/export/sprites", async (
-            SpriteExportRequest req,
-            SpriteExportService exporter,
-            StudioWebSocketHub ws,
-            CancellationToken ct) =>
-        {
-            SpriteExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
-            await ws.BroadcastAsync("sprites_exported", new { result.ExportedUnits, result.ManifestPath }, ct).ConfigureAwait(false);
-            return Results.Ok(result);
-        });
-
-        app.MapPost("/api/export/godot", async (
-            GodotExportRequest req,
-            GodotAssetExportService exporter,
-            StudioWebSocketHub ws,
-            CancellationToken ct) =>
-        {
-            GodotExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
-            await ws.BroadcastAsync("godot_exported", new { result.ExportedUnits, result.ManifestPath }, ct).ConfigureAwait(false);
-            return Results.Ok(result);
-        });
+            return Results.BadRequest(new { error = ex.Message });
+        }
     }
 
     private static async Task<IResult> AlignOverridesAsync(
         string unitId,
-        string assetKind,
+        string? assetKind,
         AlignOverridesRequest req,
         OverrideMigrator migrator,
         StudioWebSocketHub ws,
         CancellationToken ct)
     {
-        OverrideDocument? aligned = migrator.AlignTier(unitId, req, assetKind);
-        if (aligned is null)
+        try
         {
-            return Results.NotFound();
+            OverrideDocument? aligned = migrator.AlignTier(unitId, req, assetKind ?? "unitforge");
+            if (aligned is null)
+            {
+                return Results.NotFound();
+            }
+
+            await ws.BroadcastAsync("override_saved", new { unitId = aligned.UnitId, assetKind = aligned.AssetKind }, ct)
+                .ConfigureAwait(false);
+            return Results.Ok(aligned);
         }
-
-        await ws.BroadcastAsync("override_saved", new { unitId, assetKind = aligned.AssetKind }, ct).ConfigureAwait(false);
-        return Results.Ok(aligned);
+        catch (ArgumentException ex)
+        {
+            return Results.BadRequest(new { error = ex.Message });
+        }
     }
 
-    private static void MapReviewReadRoutes(WebApplication app)
+    private static async Task<IResult> RebuildHarnessAsync(
+        HarnessAssemblyHost harness,
+        StudioWebSocketHub ws,
+        CancellationToken ct)
     {
-        app.MapGet("/api/reviews", (ReviewQueueService queue) => Results.Ok(queue.ListBatches()));
-
-        app.MapGet("/api/reviews/{batchId}", (string batchId, ReviewQueueService queue) =>
-        {
-            ReviewManifest? batch = queue.GetBatch(batchId);
-            return batch is null ? Results.NotFound() : Results.Ok(batch);
-        });
-
-        app.MapGet("/api/reviews/{batchId}/files/{*relPath}", (string batchId, string relPath, ReviewQueueService queue) =>
-        {
-            string? fullPath = queue.ResolveBatchFile(batchId, relPath);
-            if (fullPath is null)
-            {
-                return Results.NotFound();
-            }
-
-            FileExtensionContentTypeProvider provider = new();
-            string contentType = provider.TryGetContentType(fullPath, out string? mime) ? mime : "application/octet-stream";
-            return Results.File(fullPath, contentType);
-        });
+        RebuildResultDto result = await harness.RebuildAsync(ct).ConfigureAwait(false);
+        await ws.BroadcastAsync("harness_reloaded", new { ok = result.Ok, elapsedMs = result.ElapsedMs }, ct)
+            .ConfigureAwait(false);
+        return Results.Ok(result);
     }
 
-    private static void MapReviewMutationRoutes(WebApplication app)
+    private static void MapExportRoutes(WebApplication app)
     {
-        app.MapPost("/api/reviews/submit", async (HttpRequest httpReq, ReviewQueueService queue, StudioWebSocketHub ws) =>
-            await HandleSubmitAsync(httpReq, queue, ws).ConfigureAwait(false));
+        app.MapPost("/api/export/sprites", ExportSpritesAsync);
+        app.MapPost("/api/export/godot", ExportGodotAsync);
+    }
 
-        app.MapPut("/api/reviews/{batchId}/units/{unitId}", async (
-            string batchId,
-            string unitId,
-            UnitReviewState state,
-            ReviewQueueService queue,
-            StudioWebSocketHub ws) =>
+    private static async Task<IResult> ExportSpritesAsync(
+        SpriteExportRequest req,
+        SpriteExportService exporter,
+        StudioWebSocketHub ws,
+        CancellationToken ct)
+    {
+        try
         {
-            UnitReviewState? saved = queue.SaveUnitReview(batchId, unitId, state);
-            if (saved is null)
-            {
-                return Results.NotFound();
-            }
-
-            await ws.BroadcastAsync("review_updated", new { batchId, unitId, decision = saved.Decision }).ConfigureAwait(false);
-            return Results.Ok(saved);
-        });
-
-        app.MapPost("/api/reviews/{batchId}/export", async (string batchId, FeedbackExporter exporter, StudioWebSocketHub ws) =>
-        {
-            ExportResultDto result = exporter.ExportBatch(batchId);
-            await ws.BroadcastAsync("batch_exported", new { batchId, bundlePath = result.BundlePath }).ConfigureAwait(false);
+            SpriteExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
+            await ws.BroadcastAsync("sprites_exported", new { result.ExportedUnits, result.ManifestPath }, ct)
+                .ConfigureAwait(false);
             return Results.Ok(result);
-        });
+        }
+        catch (ArgumentException ex)
+        {
+            return Results.BadRequest(new { error = ex.Message });
+        }
     }
 
-    private static async Task<IResult> HandleSubmitAsync(
-        HttpRequest httpReq,
-        ReviewQueueService queue,
-        StudioWebSocketHub ws)
+    private static async Task<IResult> ExportGodotAsync(
+        GodotExportRequest req,
+        GodotAssetExportService exporter,
+        StudioWebSocketHub ws,
+        CancellationToken ct)
     {
-        using StreamReader reader = new(httpReq.Body);
-        string body = await reader.ReadToEndAsync().ConfigureAwait(false);
-        if (string.IsNullOrWhiteSpace(body))
+        try
         {
-            return Results.BadRequest(new { error = "Empty request body." });
+            GodotExportResponse result = await exporter.ExportAsync(req, ct).ConfigureAwait(false);
+            await ws.BroadcastAsync("godot_exported", new { result.ExportedUnits, result.ManifestPath }, ct)
+                .ConfigureAwait(false);
+            return Results.Ok(result);
         }
-
-        SubmitManifestRequest? wrapper = JsonSerializer.Deserialize<SubmitManifestRequest>(body, JsonOptions);
-        ReviewManifest registered;
-        if (!string.IsNullOrWhiteSpace(wrapper?.ManifestPath))
+        catch (ArgumentException ex)
         {
-            registered = queue.RegisterFromManifestFile(wrapper.ManifestPath);
+            return Results.BadRequest(new { error = ex.Message });
         }
-        else if (wrapper?.Manifest is not null)
-        {
-            registered = queue.RegisterManifest(wrapper.Manifest);
-        }
-        else
-        {
-            ReviewManifest direct = JsonSerializer.Deserialize<ReviewManifest>(body, JsonOptions)
-                ?? throw new InvalidDataException("Invalid review_manifest JSON.");
-            registered = queue.RegisterManifest(direct);
-        }
-
-        await ws.BroadcastAsync("batch_submitted", new
-        {
-            batchId = registered.BatchId,
-            title = registered.Title,
-            unitCount = registered.Items.Count,
-        }).ConfigureAwait(false);
-
-        return Results.Ok(new { batchId = registered.BatchId, url = $"/api/reviews/{registered.BatchId}" });
     }
 
     private static void MapWebSocketAndStaticSpa(WebApplication app, StudioPaths paths)
     {
-        app.Map("/ws/studio", async (
-            HttpContext ctx,
-            StudioWebSocketHub hub,
-            HarnessAssemblyHost harness,
-            AssetCatalogService catalog) =>
+        app.Map("/ws/studio", HandleWebSocketAsync);
+        if (!Directory.Exists(paths.WebDistDir))
         {
-            if (!ctx.WebSockets.IsWebSocketRequest)
-            {
-                ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
-                return;
-            }
-
-            using WebSocket socket = await ctx.WebSockets.AcceptWebSocketAsync().ConfigureAwait(false);
-            var payload = new { harnessLoaded = harness.IsLoaded, unitCount = catalog.ListAssets().Count };
-            await hub.HandleConnectionAsync(socket, payload, ctx.RequestAborted).ConfigureAwait(false);
-        });
-
-        if (Directory.Exists(paths.WebDistDir))
-        {
-            PhysicalFileProvider provider = new(paths.WebDistDir);
-            app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = provider });
-            app.UseStaticFiles(new StaticFileOptions { FileProvider = provider });
-            app.MapFallback(async ctx =>
-            {
-                string index = Path.Combine(paths.WebDistDir, "index.html");
-                if (File.Exists(index) && !ctx.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
-                {
-                    ctx.Response.ContentType = "text/html; charset=utf-8";
-                    await ctx.Response.SendFileAsync(index).ConfigureAwait(false);
-                    return;
-                }
-
-                ctx.Response.StatusCode = StatusCodes.Status404NotFound;
-            });
+            return;
         }
+
+        PhysicalFileProvider provider = new(paths.WebDistDir);
+        app.UseDefaultFiles(new DefaultFilesOptions { FileProvider = provider });
+        app.UseStaticFiles(new StaticFileOptions { FileProvider = provider });
+        app.MapFallback(ctx => ServeSpaFallbackAsync(ctx, paths.WebDistDir));
+    }
+
+    private static async Task HandleWebSocketAsync(
+        HttpContext ctx,
+        StudioWebSocketHub hub,
+        HarnessAssemblyHost harness,
+        AssetCatalogService catalog)
+    {
+        if (!ctx.WebSockets.IsWebSocketRequest)
+        {
+            ctx.Response.StatusCode = StatusCodes.Status400BadRequest;
+            return;
+        }
+
+        using WebSocket socket = await ctx.WebSockets.AcceptWebSocketAsync().ConfigureAwait(false);
+        IReadOnlyList<AssetSummary> assets = await catalog.ListAssetsAsync(ctx.RequestAborted).ConfigureAwait(false);
+        var payload = new { harnessLoaded = harness.IsLoaded, unitCount = assets.Count };
+        await hub.HandleConnectionAsync(socket, payload, ctx.RequestAborted).ConfigureAwait(false);
+    }
+
+    private static async Task ServeSpaFallbackAsync(HttpContext ctx, string webDistDir)
+    {
+        string index = Path.Combine(webDistDir, "index.html");
+        if (File.Exists(index) && !ctx.Request.Path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Response.ContentType = "text/html; charset=utf-8";
+            await ctx.Response.SendFileAsync(index).ConfigureAwait(false);
+            return;
+        }
+
+        ctx.Response.StatusCode = StatusCodes.Status404NotFound;
     }
 }

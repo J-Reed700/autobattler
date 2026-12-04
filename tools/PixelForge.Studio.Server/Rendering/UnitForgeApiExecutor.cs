@@ -1,231 +1,261 @@
 using System.Collections;
 using System.Reflection;
-using System.Text.Json;
-using System.Text.Json.Serialization;
+using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.PixelOverrides;
+using PixelForge.Studio.Server.Web;
 
 namespace PixelForge.Studio.Server.Rendering;
 
 /// <summary>Invokes <c>UnitForgeApi.RenderStudioFrame</c> directly inside the loaded <c>Harness.dll</c> context.</summary>
 public sealed class UnitForgeApiExecutor
 {
-    private static readonly JsonSerializerOptions JsonOptions = new()
-    {
-        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
-        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
-    };
-
+    private const int BoardSize = 96;
+    private readonly StudioPaths _paths;
     private readonly DiagnosticEncoder _encoder;
     private readonly LintAnalyzer _lintAnalyzer;
 
     /// <summary>Initializes the <c>UnitForgeApi</c> executor.</summary>
-    public UnitForgeApiExecutor(DiagnosticEncoder encoder, LintAnalyzer lintAnalyzer)
+    public UnitForgeApiExecutor(StudioPaths paths, DiagnosticEncoder encoder, LintAnalyzer lintAnalyzer)
     {
+        ArgumentNullException.ThrowIfNull(paths);
         ArgumentNullException.ThrowIfNull(encoder);
         ArgumentNullException.ThrowIfNull(lintAnalyzer);
+        _paths = paths;
         _encoder = encoder;
         _lintAnalyzer = lintAnalyzer;
     }
 
-    /// <summary>
-    /// Attempts to render via <c>UnitForgeApi.RenderStudioFrame</c>; returns <c>null</c> if
-    /// <c>UnitForgeApi</c> is absent from <c>Harness.dll</c>.
-    /// </summary>
-    public HarnessRenderResult? TryRenderFrame(
+    /// <summary>Renders one unit frame (and optional 96px board preview) via <c>UnitForgeApi.RenderStudioFrame</c>.</summary>
+    public (HarnessRenderResult Main, HarnessRenderResult? Board) RenderFrame(
         HarnessPipelineContext ctx,
-        string unitId,
-        string spec,
-        string tier,
-        int size,
-        PfoTierData? tierOverride)
+        UnitForgeRenderJob job)
     {
         ArgumentNullException.ThrowIfNull(ctx);
+        ArgumentNullException.ThrowIfNull(job);
         if (ctx.UnitForgeApiType is null)
         {
-            return null;
+            throw new InvalidOperationException("Harness.dll does not expose UnitForgeApi.");
         }
 
-        MethodInfo? renderMethod = ctx.UnitForgeApiType.GetMethod("RenderStudioFrame");
-        Type? tierEnumType = ctx.HarnessAssembly.GetType("Tier", throwOnError: false);
-        if (renderMethod is null || tierEnumType is null)
+        MethodInfo renderMethod = ctx.UnitForgeApiType.GetMethod("RenderStudioFrame")
+            ?? throw new MissingMethodException("UnitForgeApi.RenderStudioFrame not found.");
+        Type tierEnumType = ctx.HarnessAssembly.GetType("Tier", throwOnError: true)!;
+        bool isBoardTier = string.Equals(job.Tier, "board", StringComparison.OrdinalIgnoreCase);
+
+        object tierEnum = ParseTierEnum(tierEnumType, job.Tier);
+        object overrideSet = BuildOverrideSet(ctx, job.TierOverride);
+        object? harnessTweaks = BuildTweaks(ctx, job.Tweaks);
+        object? boardOverrides = job.IncludeBoard && !isBoardTier && job.BoardOverride is not null
+            ? BuildOverrideSet(ctx, job.BoardOverride)
+            : null;
+
+        object frame = renderMethod.Invoke(null, [
+            job.UnitId,
+            job.Spec,
+            tierEnum,
+            job.Size,
+            overrideSet,
+            harnessTweaks,
+            boardOverrides,
+            job.IncludeBoard && !isBoardTier,
+            isBoardTier,
+            _paths.UnitsTxtPath,
+            _paths.OverridesDir,
+        ])!;
+
+        HarnessRenderResult main = PackMainResult(frame);
+        HarnessRenderResult? board = job.IncludeBoard && !isBoardTier ? PackBoardResult(frame) : null;
+        return (main, board);
+    }
+
+    /// <summary>Builds a harness <c>PixelOverrideSet</c> directly from <paramref name="tierData"/> without JSON roundtrips.</summary>
+    public static object BuildOverrideSet(HarnessPipelineContext ctx, PfoTierData? tierData)
+    {
+        ArgumentNullException.ThrowIfNull(ctx);
+        if (tierData is null)
+        {
+            return EmptyOverrideSet(ctx);
+        }
+
+        if (ctx.UnitForgeApiType is null)
+        {
+            return EmptyOverrideSet(ctx);
+        }
+
+        MethodInfo buildMethod = ctx.UnitForgeApiType.GetMethod("BuildOverrideSet")
+            ?? throw new MissingMethodException("UnitForgeApi.BuildOverrideSet not found.");
+        Array semInputs = BuildSemanticLayerInputs(ctx, tierData.SemanticLayers);
+        Array rgbaInputs = BuildRgbaLayerInputs(ctx, tierData.RgbaLayers);
+        return buildMethod.Invoke(null, [semInputs, rgbaInputs])!;
+    }
+
+    /// <summary>Constructs a harness <c>ProceduralTweaks</c> object from <paramref name="tweaks"/>.</summary>
+    public static object? BuildTweaks(HarnessPipelineContext ctx, PfoProceduralTweaks? tweaks)
+    {
+        ArgumentNullException.ThrowIfNull(ctx);
+        if (tweaks is null)
         {
             return null;
         }
 
-        object tierEnum = ParseTierEnum(tierEnumType, tier);
-        object overrideSet = BuildOverrideSet(ctx, tierOverride);
-        object frame = renderMethod.Invoke(null, [unitId, spec, tierEnum, size, overrideSet])!;
-
-        byte[] finalSprite = _encoder.ExtractCanvasRgba(ctx, GetProp(frame, "Sprite"));
-        byte[] baseSprite = HasAnyOverrides(tierOverride)
-            ? _encoder.ExtractCanvasRgba(ctx, GetProp(renderMethod.Invoke(null, [unitId, spec, tierEnum, size, EmptyOverrideSet(ctx)])!, "Sprite"))
-            : (byte[])finalSprite.Clone();
-
-        return PackFrameResult(ctx, frame, finalSprite, baseSprite);
+        Type tweaksType = ctx.HarnessAssembly.GetType("ProceduralTweaks", throwOnError: true)!;
+        Type specType = ctx.HarnessAssembly.GetType("PaletteOverrideSpec", throwOnError: true)!;
+        IDictionary? palDict = BuildPaletteDict(specType, tweaks.PaletteOverrides);
+        return Activator.CreateInstance(
+            tweaksType,
+            [tweaks.ExtraYawDeg, tweaks.PosePhase, tweaks.LightMood, palDict])!;
     }
 
-    private HarnessRenderResult PackFrameResult(
-        HarnessPipelineContext ctx,
-        object frame,
-        byte[] finalSprite,
-        byte[] baseSprite)
+    private HarnessRenderResult PackMainResult(object frame)
     {
-        object tones = GetProp(frame, "Tones");
-        object buffer = GetProp(frame, "Buffer");
-        object palette = GetProp(frame, "Palette");
-        object camera = GetProp(frame, "Camera");
         object spriteObj = GetProp(frame, "Sprite");
-        int width = (int)ctx.PixelCanvasType.GetProperty("Width")!.GetValue(spriteObj)!;
-        int height = (int)ctx.PixelCanvasType.GetProperty("Height")!.GetValue(spriteObj)!;
-
-        byte[] composite = _encoder.ExtractCanvasRgba(ctx, GetProp(frame, "Composite"));
-        (byte[] toneRgba, byte[] toneGrid) = _encoder.EncodeToneMap(ctx, tones);
-        GBufferChannels gbuf = _encoder.EncodeGBuffer(ctx, buffer);
-        FaceCheckDto faceCheck = ReadFaces((IEnumerable)GetProp(frame, "Faces"));
-        PfoAnchorData anchor = ReadAnchor(ctx, GetProp(frame, "Anchor"), camera);
-        IReadOnlyList<LintFlagDto> lintFlags = _lintAnalyzer.Analyze(finalSprite, width, height, faceCheck.Boxes);
+        int width = (int)GetProp(spriteObj, "Width");
+        int height = (int)GetProp(spriteObj, "Height");
+        byte[] finalSprite = (byte[])GetProp(frame, "SpriteRgba");
+        FaceCheckDto faceCheck = _encoder.ReadFaceCheck((IEnumerable)GetProp(frame, "FaceBoxes"));
+        PfoAnchorData anchor = _encoder.ReadAnchor(GetProp(frame, "Anchor"));
 
         return new HarnessRenderResult
         {
             Width = width,
             Height = height,
-            ToneGrid = toneGrid,
+            ToneGrid = (byte[])GetProp(frame, "ToneGrid"),
             PixelWorldSize = anchor.PixelWorldSize,
-            Palette = _encoder.ExtractPalette(ctx, palette),
+            Palette = _encoder.ReadPaletteRamps((IEnumerable)GetProp(frame, "PaletteRamps")),
             Anchor = anchor,
             FaceCheck = faceCheck,
-            LintFlags = lintFlags,
-            Channels = new Dictionary<string, byte[]>(StringComparer.OrdinalIgnoreCase)
-            {
-                ["final"] = finalSprite,
-                ["base"] = baseSprite,
-                ["composite"] = composite,
-                ["cutout"] = _encoder.BuildCutout(finalSprite),
-                ["tonemap"] = toneRgba,
-                ["material"] = gbuf.Material,
-                ["group"] = gbuf.Group,
-                ["normal"] = gbuf.Normal,
-                ["depth"] = gbuf.Depth,
-                ["occlusion"] = gbuf.Occlusion,
-                ["shadow"] = gbuf.Shadow,
-            },
+            LintFlags = _lintAnalyzer.Analyze(finalSprite, width, height, faceCheck.Boxes),
+            Channels = BuildMainChannels(frame, finalSprite),
         };
     }
 
-    private static object BuildOverrideSet(HarnessPipelineContext ctx, PfoTierData? tierOverride)
+    private static Dictionary<string, byte[]> BuildMainChannels(object frame, byte[] finalSprite) =>
+        new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["final"] = finalSprite,
+            ["base"] = (byte[])GetProp(frame, "BaseSpriteRgba"),
+            ["composite"] = (byte[])GetProp(frame, "CompositeRgba"),
+            ["cutout"] = (byte[])GetProp(frame, "CutoutRgba"),
+            ["tonemap"] = (byte[])GetProp(frame, "ToneRgba"),
+            ["material"] = (byte[])GetProp(frame, "MaterialRgba"),
+            ["group"] = (byte[])GetProp(frame, "GroupRgba"),
+            ["normal"] = (byte[])GetProp(frame, "NormalRgba"),
+            ["depth"] = (byte[])GetProp(frame, "DepthRgba"),
+            ["occlusion"] = (byte[])GetProp(frame, "OcclusionRgba"),
+            ["shadow"] = (byte[])GetProp(frame, "ShadowRgba"),
+        };
+
+    private static HarnessRenderResult? PackBoardResult(object frame)
     {
-        if (tierOverride is null)
+        object? boardSpriteObj = frame.GetType().GetProperty("BoardSpriteRgba")?.GetValue(frame);
+        if (boardSpriteObj is not byte[] boardSprite)
         {
-            return EmptyOverrideSet(ctx);
+            return null;
         }
 
-        Type? loaderType = ctx.HarnessAssembly.GetType("OverrideLoader", throwOnError: false);
-        MethodInfo? parseMethod = loaderType?.GetMethod("ParseTierElement");
-        if (parseMethod is null)
+        byte[]? boardComposite = frame.GetType().GetProperty("BoardCompositeRgba")?.GetValue(frame) as byte[];
+        Dictionary<string, byte[]> channels = new(StringComparer.OrdinalIgnoreCase)
         {
-            return EmptyOverrideSet(ctx);
+            ["final"] = boardSprite,
+            ["composite"] = boardComposite ?? boardSprite,
+        };
+        return new HarnessRenderResult { Width = BoardSize, Height = BoardSize, Channels = channels };
+    }
+
+    private static Array BuildSemanticLayerInputs(HarnessPipelineContext ctx, List<PfoSemanticLayer> layers)
+    {
+        Type inputType = ctx.HarnessAssembly.GetType("SemanticLayerInput", throwOnError: true)!;
+        Array arr = Array.CreateInstance(inputType, layers.Count);
+        for (int i = 0; i < layers.Count; i++)
+        {
+            PfoSemanticLayer layer = layers[i];
+            int count = layer.Ops.Count;
+            int[] xs = new int[count];
+            int[] ys = new int[count];
+            string[] ops = new string[count];
+            string?[] kinds = new string?[count];
+            string?[] mats = new string?[count];
+            int[] tones = new int[count];
+            int[] deltas = new int[count];
+
+            for (int j = 0; j < count; j++)
+            {
+                PfoSemanticOp op = layer.Ops[j];
+                xs[j] = op.X;
+                ys[j] = op.Y;
+                ops[j] = op.Op;
+                kinds[j] = op.Kind;
+                mats[j] = op.Material;
+                tones[j] = op.Tone ?? 0;
+                deltas[j] = op.ToneDelta ?? 0;
+            }
+
+            object instance = Activator.CreateInstance(
+                inputType,
+                [layer.Id, layer.Name, layer.Stage, layer.Visible, layer.Locked, xs, ys, ops, kinds, mats, tones, deltas])!;
+            arr.SetValue(instance, i);
         }
 
-        JsonElement element = JsonSerializer.SerializeToElement(tierOverride, JsonOptions);
-        return parseMethod.Invoke(null, [element])!;
+        return arr;
+    }
+
+    private static Array BuildRgbaLayerInputs(HarnessPipelineContext ctx, List<PfoRgbaLayer> layers)
+    {
+        Type inputType = ctx.HarnessAssembly.GetType("RgbaLayerInput", throwOnError: true)!;
+        Array arr = Array.CreateInstance(inputType, layers.Count);
+        for (int i = 0; i < layers.Count; i++)
+        {
+            PfoRgbaLayer layer = layers[i];
+            string blendMode = RgbaBlending.NormalizeBlendMode(layer.BlendMode);
+            (int[] xs, int[] ys, uint[] packed) = PackLayerPixels(layer.Pixels);
+            object instance = Activator.CreateInstance(
+                inputType,
+                [layer.Id, layer.Name, layer.Visible, layer.Locked, layer.Opacity, blendMode, xs, ys, packed])!;
+            arr.SetValue(instance, i);
+        }
+
+        return arr;
+    }
+
+    private static (int[] Xs, int[] Ys, uint[] Packed) PackLayerPixels(List<PfoRgbaPixel> pixels)
+    {
+        List<int> xs = new(pixels.Count);
+        List<int> ys = new(pixels.Count);
+        List<uint> packed = new(pixels.Count);
+        foreach (PfoRgbaPixel px in pixels)
+        {
+            if (RgbaBlending.TryParseHexRgba(px.Rgba, out byte r, out byte g, out byte b, out byte a))
+            {
+                xs.Add(px.X);
+                ys.Add(px.Y);
+                packed.Add((uint)(r | (g << 8) | (b << 16) | (a << 24)));
+            }
+        }
+
+        return ([.. xs], [.. ys], [.. packed]);
+    }
+
+    private static IDictionary? BuildPaletteDict(Type specType, Dictionary<string, PfoPaletteOverride> overrides)
+    {
+        if (overrides.Count == 0)
+        {
+            return null;
+        }
+
+        Type dictType = typeof(Dictionary<,>).MakeGenericType(typeof(string), specType);
+        IDictionary dict = (IDictionary)Activator.CreateInstance(dictType)!;
+        foreach ((string slot, PfoPaletteOverride ov) in overrides)
+        {
+            dict[slot] = Activator.CreateInstance(specType, [ov.Hex, ov.Finish ?? "Satin"])!;
+        }
+
+        return dict;
     }
 
     private static object EmptyOverrideSet(HarnessPipelineContext ctx)
     {
         Type setType = ctx.PixelForgeAssembly.GetType("PixelForge.Passes.PixelOverrideSet", throwOnError: true)!;
         return setType.GetProperty("Empty", BindingFlags.Public | BindingFlags.Static)!.GetValue(null)!;
-    }
-
-    private static FaceCheckDto ReadFaces(IEnumerable landings)
-    {
-        List<FaceBoxDto> boxes = [];
-        int landedTotal = 0;
-        int inksTotal = 0;
-        int droppedTotal = 0;
-        List<string> rawParts = [];
-
-        foreach (object landing in landings)
-        {
-            Type t = landing.GetType();
-            int x = (int)t.GetProperty("X")!.GetValue(landing)!;
-            int y = (int)t.GetProperty("Y")!.GetValue(landing)!;
-            int w = (int)t.GetProperty("Width")!.GetValue(landing)!;
-            int h = (int)t.GetProperty("Height")!.GetValue(landing)!;
-            int landed = (int)t.GetProperty("Landed")!.GetValue(landing)!;
-            int inks = (int)t.GetProperty("Inks")!.GetValue(landing)!;
-            List<int[]> dropped = ReadDropped((IEnumerable)t.GetProperty("Dropped")!.GetValue(landing)!);
-
-            boxes.Add(new FaceBoxDto { X = x, Y = y, W = w, H = h, Landed = landed, Inks = inks, Dropped = dropped });
-            landedTotal += landed;
-            inksTotal += inks;
-            droppedTotal += dropped.Count;
-            rawParts.Add($"{landed}/{inks}@{x},{y},{w}x{h}");
-        }
-
-        return new FaceCheckDto
-        {
-            Raw = rawParts.Count == 0 ? "-" : string.Join(' ', rawParts),
-            Landed = landedTotal,
-            Inks = inksTotal,
-            DroppedCount = droppedTotal,
-            TierMismatch = false,
-            Boxes = boxes,
-        };
-    }
-
-    private static List<int[]> ReadDropped(IEnumerable droppedRaw)
-    {
-        List<int[]> dropped = [];
-        foreach (object pt in droppedRaw)
-        {
-            Type ptType = pt.GetType();
-            int px = (int)ptType.GetField("Item1")!.GetValue(pt)!;
-            int py = (int)ptType.GetField("Item2")!.GetValue(pt)!;
-            dropped.Add([px, py]);
-        }
-
-        return dropped;
-    }
-
-    private static PfoAnchorData ReadAnchor(HarnessPipelineContext ctx, object anchorInfo, object camera)
-    {
-        Type t = anchorInfo.GetType();
-        object bboxObj = t.GetProperty("SilhouetteBbox")!.GetValue(anchorInfo)!;
-        Type bt = bboxObj.GetType();
-        int[] bbox =
-        [
-            (int)bt.GetProperty("X")!.GetValue(bboxObj)!,
-            (int)bt.GetProperty("Y")!.GetValue(bboxObj)!,
-            (int)bt.GetProperty("Width")!.GetValue(bboxObj)!,
-            (int)bt.GetProperty("Height")!.GetValue(bboxObj)!,
-        ];
-
-        object? faceObj = t.GetProperty("FaceCenterPx")!.GetValue(anchorInfo);
-        int[]? faceCenter = ReadNullablePair(faceObj);
-        float pws = (float)t.GetProperty("PixelWorldSize")!.GetValue(anchorInfo)!;
-        var target = (System.Numerics.Vector3)ctx.OrthoCameraType.GetProperty("Target")!.GetValue(camera)!;
-
-        return new PfoAnchorData
-        {
-            Mode = "face_or_silhouette_bottom",
-            PixelWorldSize = pws,
-            FaceCenterPx = faceCenter ?? [bbox[0] + (bbox[2] / 2), bbox[1] + bbox[3]],
-            SilhouetteBboxPx = bbox,
-            CameraTarget = [target.X, target.Y, target.Z],
-        };
-    }
-
-    private static int[]? ReadNullablePair(object? pair)
-    {
-        if (pair is null)
-        {
-            return null;
-        }
-
-        Type pt = pair.GetType();
-        int x = (int)pt.GetField("Item1")!.GetValue(pair)!;
-        int y = (int)pt.GetField("Item2")!.GetValue(pair)!;
-        return [x, y];
     }
 
     private static object ParseTierEnum(Type tierEnumType, string tier)
@@ -238,11 +268,6 @@ public sealed class UnitForgeApiExecutor
         };
         return Enum.Parse(tierEnumType, enumName, ignoreCase: true);
     }
-
-    private static bool HasAnyOverrides(PfoTierData? tierOverride) =>
-        tierOverride is not null &&
-        (tierOverride.SemanticLayers.Any(l => l.Visible && l.Ops.Count > 0) ||
-         tierOverride.RgbaLayers.Any(l => l.Visible && l.Opacity > 0f && l.Pixels.Count > 0));
 
     private static object GetProp(object instance, string name) =>
         instance.GetType().GetProperty(name)!.GetValue(instance)!;

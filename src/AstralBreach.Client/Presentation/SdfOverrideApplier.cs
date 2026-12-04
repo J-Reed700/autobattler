@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Text.Json;
+using System.Text.RegularExpressions;
 using PixelForge.Imaging;
 using PixelForge.Passes;
 
@@ -10,8 +11,10 @@ namespace AstralBreach.Client.Presentation;
 /// Stateless reader that applies PixelForge Studio <c>.pfo.json</c> RGBA pixel overrides onto
 /// procedurally generated SDF canvases (<c>emblem</c>, <c>card</c>, <c>backdrop</c>) when present on disk.
 /// </summary>
-public static class SdfOverrideApplier
+public static partial class SdfOverrideApplier
 {
+    private static readonly Regex SafeIdPattern = SafeIdRegex();
+
     /// <summary>Applies any saved RGBA overrides for (<paramref name="kind"/>, <paramref name="key"/>, <paramref name="tierKey"/>) to <paramref name="canvas"/>.</summary>
     public static bool ApplyIfPresent(
         PixelCanvas canvas,
@@ -21,8 +24,7 @@ public static class SdfOverrideApplier
         string? overridesRoot = null)
     {
         ArgumentNullException.ThrowIfNull(canvas);
-        if (string.IsNullOrWhiteSpace(kind) || string.IsNullOrWhiteSpace(key)
-            || key.Contains("..", StringComparison.Ordinal) || key.Contains('/') || key.Contains('\\'))
+        if (!IsSafeIdentifier(kind) || !IsSafeIdentifier(key))
         {
             return false;
         }
@@ -48,6 +50,9 @@ public static class SdfOverrideApplier
         OverridePass.ApplyRgba(canvas, set);
         return true;
     }
+
+    private static bool IsSafeIdentifier(string? value) =>
+        !string.IsNullOrWhiteSpace(value) && SafeIdPattern.IsMatch(value);
 
     private static PixelOverrideSet? TryLoadTierOverride(string filePath, string tierKey)
     {
@@ -138,13 +143,13 @@ public static class SdfOverrideApplier
     private static bool TryParseHexRgba(string raw, out Rgba32 color)
     {
         color = default;
-        string s = raw.Trim();
+        ReadOnlySpan<char> s = raw.AsSpan().Trim();
         if (s.StartsWith('#'))
         {
             s = s[1..];
         }
 
-        if (s.Length is not 6 and not 8)
+        if (s.Length is not 6 and not 8 || !AllHexDigits(s))
         {
             return false;
         }
@@ -166,12 +171,30 @@ public static class SdfOverrideApplier
         return true;
     }
 
-    private static RgbaBlendMode ParseBlendMode(string raw) => raw.Trim().ToLowerInvariant() switch
+    private static bool AllHexDigits(ReadOnlySpan<char> span)
     {
-        "multiply" => RgbaBlendMode.Multiply,
-        "add" => RgbaBlendMode.Add,
-        _ => RgbaBlendMode.Normal,
-    };
+        foreach (char c in span)
+        {
+            if (!char.IsAsciiHexDigit(c))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static RgbaBlendMode ParseBlendMode(string raw)
+    {
+        string normalized = raw.Trim().ToLowerInvariant();
+        return normalized switch
+        {
+            "" or "normal" => RgbaBlendMode.Normal,
+            "multiply" => RgbaBlendMode.Multiply,
+            "add" or "screen" => RgbaBlendMode.Add,
+            _ => throw new InvalidDataException($"Unknown RGBA blendMode '{raw}'."),
+        };
+    }
 
     private static string ReadString(JsonElement el, string prop, string fallback) =>
         el.TryGetProperty(prop, out JsonElement val) && val.ValueKind == JsonValueKind.String
@@ -199,4 +222,7 @@ public static class SdfOverrideApplier
 
         return null;
     }
+
+    [GeneratedRegex("^[A-Za-z0-9_-]+$")]
+    private static partial Regex SafeIdRegex();
 }
