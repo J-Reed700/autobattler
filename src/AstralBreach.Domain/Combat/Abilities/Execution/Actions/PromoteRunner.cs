@@ -3,14 +3,9 @@ using AstralBreach.Domain.Content.Effects.Actions;
 
 namespace AstralBreach.Domain.Combat.Abilities.Execution.Actions;
 
-/// <summary>The target is promoted a tier; a commander is not.</summary>
+/// <summary>The target is promoted a tier.</summary>
 internal sealed class PromoteRunner : ActionRunner<PromoteAction>
 {
-    protected override void Apply(PromoteAction action, StepRun run, Unit target)
-    {
-        if (!target.IsCommander)
-        {
-            run.Battle.TryPromoteUnit(target.Id);
-        }
-    }
+    protected override void Apply(PromoteAction action, StepRun run, Unit target) =>
+        run.Battle.TryPromoteUnit(target.Id);
 }

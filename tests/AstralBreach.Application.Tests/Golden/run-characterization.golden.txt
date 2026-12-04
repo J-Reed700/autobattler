@@ -3877,9 +3877,9 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13]
       ~battle=active
-0130 battle Victory tick=249 pulses=3 cmdHp=45 alive=P5/E0 hash=B4ECE70394D76B8B pulseHashes=8D054E0AA94EA71E -> None
+0130 battle Victory tick=305 pulses=4 cmdHp=28 alive=P4/E0 hash=9FD6F753904747E3 pulseHashes=C6343A6CF8D16B58 -> None
       run.battlesWon=7
-      run.currentHp=45
+      run.currentHp=28
       run.elitesDefeated=3
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_forge_arm_forge_beacon_core","card_forge_star_barrage","card_aug_vampiric_siphon"]
@@ -3917,9 +3917,9 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15]
       ~battle=active
-0134 battle Victory tick=207 pulses=3 cmdHp=53 alive=P6/E0 hash=09C70AD2EAB07AE9 pulseHashes=309264831B3210AC -> None
+0134 battle Victory tick=207 pulses=3 cmdHp=36 alive=P6/E0 hash=08803890BFEB19C7 pulseHashes=43ED0624A3A4B556 -> None
       run.battlesWon=8
-      run.currentHp=53
+      run.currentHp=36
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_astral_ascension","card_neutral_tactician_standard","card_forge_stoke_bellows"]
       run.pendingReward.cardClaimed=false
@@ -3964,9 +3964,9 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15,18]
       ~battle=active
-0142 battle Victory tick=213 pulses=3 cmdHp=20 alive=P7/E0 hash=A8BBF8ADA71B28E6 pulseHashes=852E9953CC6087B2 -> None
+0142 battle Victory tick=244 pulses=3 cmdHp=24 alive=P7/E0 hash=0F6435654FEB72C2 pulseHashes=2B36A102201BE4D1 -> None
       run.battlesWon=9
-      run.currentHp=20
+      run.currentHp=24
       run.pendingReward.allowBothMajorSpoils=false
       run.pendingReward.cardChoices=["card_arm_solar_aura_core","card_arm_command_standard","card_forge_anvil_foundry_banner"]
       run.pendingReward.cardClaimed=false
@@ -4076,7 +4076,7 @@
 0162 forge upgrade card 8 (upgraded) -> CardAlreadyUpgraded
 0163 forge enchant card 7 (Augment) -> CardCannotBeEnchanted
 0164 forge rest -> None
-      run.currentHp=44
+      run.currentHp=48
       run.phase="mapNavigation"
 0165 travel 32 (AnomalyShrine None) -> None
       run.activeEventId="evt_fractured_monolith"
@@ -4087,7 +4087,7 @@
 0167 anomaly choice -1 -> InvalidChoiceIndex
 0168 anomaly evt_fractured_monolith choice 2 -> None
       run.activeEventId=null
-      run.currentHp=56
+      run.currentHp=60
       run.lastOutcome.kind="shrineChoice"
       run.lastOutcome.resultText="You sit quietly in its blind spot while it dutifully seals the dents in your hull. Nobody mentions the bay is empty."
       run.lastOutcome.salvage=0
@@ -4115,9 +4115,9 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,13,15,18,20,25,29,32,37,41]
       ~battle=active
-0177 battle Victory tick=261 pulses=3 cmdHp=40 alive=P5/E4 hash=8A1AFDE3BCE2D324 pulseHashes=BBB9DAA4F7490109 -> None
+0177 battle Victory tick=261 pulses=3 cmdHp=44 alive=P5/E4 hash=99AE7DF95F0B27E0 pulseHashes=62FE239A4BFBCA9F -> None
       run.battlesWon=10
-      run.currentHp=85
+      run.currentHp=89
       run.maxHp=90
       run.pendingActTransition.claimedRelicId=null
       run.pendingActTransition.completedActNumber=2
@@ -4182,7 +4182,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1]
       ~battle=active
-0199 battle Victory tick=359 pulses=4 cmdHp=90 alive=P7/E0 hash=C55398ECEB4D8F50 pulseHashes=2E4824187104090C -> None
+0199 battle Victory tick=299 pulses=3 cmdHp=166 alive=P5/E0 hash=36D14EA88A3EFCE0 pulseHashes=3063CAA09CB5C3A7 -> None
       run.battlesWon=11
       run.currentHp=90
       run.pendingReward.allowBothMajorSpoils=false
@@ -5936,7 +5936,7 @@
       run.phase="inBattle"
       run.visitedNodeIds=[1,5,9,12,16,20,23,28,32,36,40,45]
       ~battle=active
-0090 battle Victory tick=413 pulses=5 cmdHp=105 alive=P1/E14 hash=210D0F2D1D46D0EB pulseHashes=ADB0F8A7DDAB9B48 -> None
+0090 battle Victory tick=365 pulses=4 cmdHp=193 alive=P2/E8 hash=F6FD6FB46C0DACE3 pulseHashes=ABE15873E5385F2A -> None
       run.battlesWon=6
       run.currentHp=98
       run.maxHp=98

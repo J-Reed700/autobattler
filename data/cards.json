@@ -1720,7 +1720,7 @@
       {
         "kind": "targeted",
         "targets": {
-          "kind": "targetNonCommanderAlly"
+          "kind": "targetAllyOrSelf"
         },
         "actions": [
           {
@@ -3424,7 +3424,7 @@
   {
     "id": "card_battlefield_ascension",
     "name": "Battlefield Ascension",
-    "description": "Promote any living allied Champion or Swarm to the next Tier and grant it 16 Shield.",
+    "description": "Promote any living allied unit to the next Tier and grant it 16 Shield.",
     "cardType": "Order",
     "energyCost": 2,
     "targetRule": "AnyAlly",

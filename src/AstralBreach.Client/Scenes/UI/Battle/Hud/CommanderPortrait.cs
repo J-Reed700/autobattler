@@ -38,8 +38,9 @@ internal sealed class CommanderPortrait
         frame.AddChild(_avatar);
     }
 
-    /// <summary>Shows the portrait of the commander's unit, <paramref name="unitDefId"/>.</summary>
-    public void Show(UnitDefId unitDefId) => _avatar.Texture = _art.GetUnitPortrait(unitDefId);
+    /// <summary>Shows the portrait of the commander's unit, <paramref name="unitDefId"/>, at <paramref name="stage"/>.</summary>
+    public void Show(UnitDefId unitDefId, PromotionStage stage = PromotionStage.Base) =>
+        _avatar.Texture = _art.GetUnitPortrait(unitDefId, stage);
 
     /// <summary>Frames the portrait in <paramref name="faction"/>'s color.</summary>
     public void ApplyTheme(Color faction) => _frameStyle.BorderColor = BattleScreenPalette.PortraitBorder(faction);

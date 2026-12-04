@@ -154,7 +154,7 @@ internal static class TestSteps
         On(new TargetAllyOrSelfSelector(), new BuffAction(modifier), new GrantShieldAction(new FlatAmount(shield)));
 
     public static TargetedStep PromoteTargetAlly(int shield) =>
-        On(new TargetNonCommanderAllySelector(), new PromoteAction(), new GrantShieldAction(new FlatAmount(shield)));
+        On(new TargetAllyOrSelfSelector(), new PromoteAction(), new GrantShieldAction(new FlatAmount(shield)));
 
     public static TargetedStep FillTargetAllyMana(int flux) =>
         On(new TargetAllyOrSelfSelector(), new FillManaAction(), new BuffAction(new StatModifier { Flux = flux }));

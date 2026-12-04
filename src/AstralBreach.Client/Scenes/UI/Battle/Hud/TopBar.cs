@@ -1,6 +1,7 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
+using AstralBreach.Domain.Primitives;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI.Battle.Hud;
@@ -65,7 +66,7 @@ internal sealed class TopBar
     /// <summary>Shows <paramref name="battle"/>, and the run it is part of, <paramref name="run"/>, across the bar.</summary>
     public void Show(BattleSnapshot battle, RunSnapshot run)
     {
-        Portrait.Show(run.Commander.Definition.UnitDefId);
+        Portrait.Show(run.Commander.Definition.UnitDefId, battle.CommanderUnit?.Loadout.Stage ?? PromotionStage.Base);
         ShowRun(run);
         Encounter.Show(battle);
         Telemetry.ShowHullSalvage(HullSalvageMapper.For(battle.Commander.CurrentHp, battle.Commander.MaxHp, run.Inventory.Salvage));
