@@ -385,7 +385,13 @@ resource StandardMaterial3D#7e913e0a2bade9d3
   emission_energy_multiplier = 1.9000
 resource BoxMesh#cf3a4c8526a0579f
   size = (0.0900, 2.3870, 0.0500)
-resource ParticleProcessMaterial#728b2681507dcab8
+resource Gradient#eff63cbd3d9d3f2a
+  offsets = float32[4] #29fbdf09d25a7597
+  colors = color[4] #fca4b5b97ef88743
+resource GradientTexture1D#b80d2a11f9ae7e02
+  gradient = Gradient#eff63cbd3d9d3f2a
+  width = 64
+resource ParticleProcessMaterial#efe90939fbdbff9c
   emission_shape = 3
   emission_box_extents = (7.5000, 0.4000, 5.2000)
   initial_velocity_min = 0.1200
@@ -393,28 +399,29 @@ resource ParticleProcessMaterial#728b2681507dcab8
   gravity = (0.0000, 0.3400, 0.0000)
   scale_min = 0.4500
   color = rgba(0.4800, 0.8600, 1.0000, 0.7200)
-resource Gradient#d409ac09b11873d4
+  color_ramp = GradientTexture1D#b80d2a11f9ae7e02
+resource Gradient#390a47b9676103fc
   offsets = float32[3] #473ba1ab73b4c468
-  colors = color[3] #ed1ccfc44efcdc2a
-resource GradientTexture2D#9eea4d4b6c363aff
-  gradient = Gradient#d409ac09b11873d4
+  colors = color[3] #1989cfce4484df46
+resource GradientTexture2D#c1fbecac4ecec20d
+  gradient = Gradient#390a47b9676103fc
   width = 32
   height = 32
   fill = 1
   fill_from = (0.5000, 0.5000)
   fill_to = (0.5000, 0.0000)
-resource StandardMaterial3D#bf7eebddfcaeed44
+resource StandardMaterial3D#78a3739ec48cfd9e
   transparency = 1
   blend_mode = 1
   shading_mode = 0
   albedo_color = rgba(0.5800, 0.9000, 1.0000, 0.5500)
-  albedo_texture = GradientTexture2D#9eea4d4b6c363aff
+  albedo_texture = GradientTexture2D#c1fbecac4ecec20d
   billboard_mode = 3
   particles_anim_h_frames = 1
   particles_anim_v_frames = 1
   particles_anim_loop = false
-resource QuadMesh#c3bb954d0d9a3c4d
-  material = StandardMaterial3D#bf7eebddfcaeed44
+resource QuadMesh#cf3ae5afab4d4046
+  material = StandardMaterial3D#78a3739ec48cfd9e
   size = (0.0650, 0.0650)
 resource Shader#1405bf9314c9eed3
   code = text[3884] #1a3738bd70693699
@@ -2242,8 +2249,8 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
   amount = 96
   lifetime = 5.5000
   preprocess = 2.0000
-  process_material = ParticleProcessMaterial#728b2681507dcab8
-  draw_pass_1 = QuadMesh#c3bb954d0d9a3c4d
+  process_material = ParticleProcessMaterial#efe90939fbdbff9c
+  draw_pass_1 = QuadMesh#cf3ae5afab4d4046
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs Node3D visible
   transform = [x:(1.0000, 0.0000, 0.0000) y:(0.0000, 1.0000, 0.0000) z:(0.0000, 0.0000, 1.0000) o:(0.0000, 0.0000, 0.0000)]
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[8]HexBoardSlabs/[0]Hex_0_0 MeshInstance3D visible
@@ -4915,27 +4922,60 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[2]~/[0]~/[0]~/[0]~/[2]~ ColorRe
   size_flags_vertical = 0
   mouse_filter = 2
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~ PanelContainer hidden
-  position = (325.0000, 230.0000)
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay Control hidden
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  z_index = 100
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[0]~ ColorRect visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (0.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  color = rgba(0.0150, 0.0180, 0.0280, 0.8200)
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~ ScrollContainer visible
+  position = (0.0000, 0.0000)
+  size = (1440.0000, 900.0000)
+  minimum_size = (838.0000, 0.0000)
+  layout_mode = 0
+  anchor_right = 1.0000
+  anchor_bottom = 1.0000
+  horizontal_scroll_mode = 0
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~ CenterContainer visible
+  position = (0.0000, 0.0000)
+  size = (0.0000, 0.0000)
+  minimum_size = (838.0000, 488.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~ MarginContainer visible
+  position = (0.0000, 0.0000)
+  size = (48.0000, 48.0000)
+  minimum_size = (838.0000, 488.0000)
+  layout_mode = 2
+  theme_override_constants/margin_left = 24
+  theme_override_constants/margin_top = 24
+  theme_override_constants/margin_right = 24
+  theme_override_constants/margin_bottom = 24
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~ PanelContainer visible
+  position = (0.0000, 0.0000)
   size = (790.0000, 440.0000)
   minimum_size = (790.0000, 440.0000)
-  z_index = 100
   custom_minimum_size = (790.0000, 440.0000)
-  layout_mode = 0
-  anchor_left = 0.5000
-  anchor_top = 0.5000
-  anchor_right = 0.5000
-  anchor_bottom = 0.5000
-  grow_horizontal = 2
-  grow_vertical = 2
+  layout_mode = 2
   theme_override_styles/panel = StyleBoxFlat#8ae71a2ee982b184
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~ VBoxContainer visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
   minimum_size = (48.0000, 42.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~/[0]~ ColorRect visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[0]~ ColorRect visible
   position = (0.0000, 0.0000)
   size = (0.0000, 2.0000)
   minimum_size = (0.0000, 2.0000)
@@ -4945,7 +4985,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~/[0]~ ColorRect visible
   size_flags_vertical = 0
   mouse_filter = 2
   color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~/[1]~ MarginContainer visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (48.0000, 40.0000)
   minimum_size = (48.0000, 40.0000)
@@ -4954,7 +4994,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~/[1]~ MarginContainer v
   theme_override_constants/margin_top = 20
   theme_override_constants/margin_right = 24
   theme_override_constants/margin_bottom = 20
-node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]~/[0]~/[1]~/[0]~ VBoxContainer visible
+node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[3]RewardModalOverlay/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
   minimum_size = (0.0000, 0.0000)
@@ -5088,14 +5128,14 @@ overlay draw calls of the battle board: 126
   string FontFile "" (528.3502, 247.6349) "72" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((528.3502, 261.6349) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((528.3502, 261.6349) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 2 at frame 7: #4c99fd8255885ff3 over 461 blocks
--- checkpoint 3 at frame 12: #08bba80d23404759 over 461 blocks
--- checkpoint 4 at frame 17: #b0c3f21bf37cb146 over 461 blocks
--- checkpoint 5 at frame 22: #00adda5f0a0cab2b over 461 blocks
--- checkpoint 6 at frame 27: #8802d6882444ed6a over 461 blocks
--- checkpoint 7 at frame 32: #273b57403f160d21 over 461 blocks
--- checkpoint 8 at frame 37: #7d389499f9207d87 over 461 blocks
--- checkpoint 9 at frame 40: #bf7153f58b46b61d over 461 blocks
+-- checkpoint 2 at frame 7: #1b2a3c0b2f57cb40 over 466 blocks
+-- checkpoint 3 at frame 12: #9b505ce6f0afaf48 over 466 blocks
+-- checkpoint 4 at frame 17: #97170c71b8f2ae18 over 466 blocks
+-- checkpoint 5 at frame 22: #b393678e8049de93 over 466 blocks
+-- checkpoint 6 at frame 27: #035c694c980bd8fb over 466 blocks
+-- checkpoint 7 at frame 32: #a70a85acf3e75596 over 466 blocks
+-- checkpoint 8 at frame 37: #dd810c027b0ca745 over 466 blocks
+-- checkpoint 9 at frame 40: #018ed161dfa7808c over 466 blocks
 == checkpoint 10 at frame 41: the battle bound tactical, frame 40
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0019) y:(-0.0014, 0.6479, -0.7617) z:(0.0012, 0.7617, 0.6479) o:(0.0159, 9.6341, 8.8000)]
@@ -5372,7 +5412,7 @@ overlay draw calls of the battle board: 126
   string FontFile "" (528.2574, 247.8386) "72" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((528.2574, 261.8386) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((528.2574, 261.8386) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 11 at frame 42: #79b23f8d1c2c98dd over 461 blocks
+-- checkpoint 11 at frame 42: #f1575ad68f8ccd86 over 466 blocks
 event sfx UiClick
 == checkpoint 12 at frame 43: the mode button: blitz
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -5765,12 +5805,12 @@ overlay draw calls of the battle board: 38
   rect rect((528.2627, 261.8464) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 14 at frame 49: #c27bb9c5bb4af52a over 477 blocks
--- checkpoint 15 at frame 54: #97ee1b56b5170689 over 477 blocks
--- checkpoint 16 at frame 59: #3bbc1e1709005d88 over 471 blocks
--- checkpoint 17 at frame 64: #3c41933d94b84b10 over 469 blocks
--- checkpoint 18 at frame 69: #2e765ecac7b3a34b over 465 blocks
--- checkpoint 19 at frame 72: #0a6f046cd0c1c65e over 463 blocks
+-- checkpoint 14 at frame 49: #65d7353f70d36c69 over 482 blocks
+-- checkpoint 15 at frame 54: #111d3c9ac39258d7 over 482 blocks
+-- checkpoint 16 at frame 59: #fa1e472096931fa5 over 476 blocks
+-- checkpoint 17 at frame 64: #74ca49b7cd7f4863 over 474 blocks
+-- checkpoint 18 at frame 69: #5942c00bef8ee4e9 over 470 blocks
+-- checkpoint 19 at frame 72: #19dacb3c8eb6474a over 468 blocks
 == checkpoint 20 at frame 73: the battle restarted in blitz, frame 30
 resource StandardMaterial3D#306dc451a04ea81c
   transparency = 1
@@ -5959,10 +5999,10 @@ overlay draw calls of the battle board: 42
   string FontFile "" (421.3601, 247.6588) "65" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((421.3601, 261.6588) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((421.3601, 261.6588) (3.0222, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
-  string FontFile "" (454.0543, 149.9251) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
-  string FontFile "" (453.0543, 148.9251) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
-  string FontFile "" (140.2789, 179.0374) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
-  string FontFile "" (139.2789, 178.0374) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
+  string FontFile "" (384.0543, 149.9251) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
+  string FontFile "" (383.0543, 148.9251) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
+  string FontFile "" (70.2789, 179.0374) "-11" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4667)
+  string FontFile "" (69.2789, 178.0374) "-11" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5185)
 == checkpoint 21 at frame 74: hovering the drone card: bullet time
 resource StandardMaterial3D#f7ec084918dab5ea
   transparency = 1
@@ -6245,7 +6285,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportC
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (306.0000, 339.0000)
-  minimum_size = (143.0000, 22.0000)
+  minimum_size = (149.0000, 22.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6263,7 +6303,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[0]~ Co
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (306.0000, 337.0000)
-  minimum_size = (143.0000, 20.0000)
+  minimum_size = (149.0000, 20.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -6274,21 +6314,21 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~ Ma
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~ ScrollContainer visible
   position = (12.0000, 10.0000)
   size = (282.0000, 317.0000)
-  minimum_size = (119.0000, 0.0000)
+  minimum_size = (125.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 307.0000)
-  minimum_size = (119.0000, 307.0000)
+  size = (276.0000, 335.0000)
+  minimum_size = (119.0000, 335.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 7
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ HBoxContainer visible
   position = (0.0000, 0.0000)
-  size = (282.0000, 34.0000)
+  size = (276.0000, 34.0000)
   minimum_size = (63.0000, 34.0000)
   layout_mode = 2
   mouse_filter = 2
@@ -6315,7 +6355,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   vertical_alignment = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~ VBoxContainer visible
   position = (38.0000, 0.0000)
-  size = (244.0000, 34.0000)
+  size = (238.0000, 34.0000)
   minimum_size = (25.0000, 34.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -6324,7 +6364,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   theme_override_constants/separation = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~ Label visible
   position = (0.0000, 0.0000)
-  size = (244.0000, 13.0000)
+  size = (238.0000, 13.0000)
   minimum_size = (25.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.4812, 0.6500, 0.7650, 1.0000)
@@ -6333,7 +6373,7 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   text = "UNIT"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~ Label visible
   position = (0.0000, 14.0000)
-  size = (244.0000, 20.0000)
+  size = (238.0000, 20.0000)
   minimum_size = (1.0000, 20.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -6344,26 +6384,26 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   autowrap_mode = 3
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ PanelContainer visible
   position = (0.0000, 41.0000)
-  size = (282.0000, 98.0000)
-  minimum_size = (2.0000, 98.0000)
+  size = (276.0000, 126.0000)
+  minimum_size = (2.0000, 126.0000)
   clip_children = 2
   layout_mode = 2
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#c51b87f4db6e84fd
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (1.0000, 1.0000)
-  size = (280.0000, 96.0000)
-  minimum_size = (0.0000, 96.0000)
+  size = (274.0000, 124.0000)
+  minimum_size = (0.0000, 124.0000)
   texture_filter = 4
-  custom_minimum_size = (0.0000, 96.0000)
+  custom_minimum_size = (0.0000, 124.0000)
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#92bd3be8e09b714c
   expand_mode = 1
   stretch_mode = 6
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ HFlowContainer visible
-  position = (0.0000, 146.0000)
-  size = (282.0000, 19.0000)
+  position = (0.0000, 174.0000)
+  size = (276.0000, 19.0000)
   minimum_size = (119.0000, 19.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
@@ -6398,8 +6438,8 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   horizontal_alignment = 1
   vertical_alignment = 1
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[3]~ HFlowContainer visible
-  position = (0.0000, 172.0000)
-  size = (282.0000, 17.0000)
+  position = (0.0000, 200.0000)
+  size = (276.0000, 17.0000)
   minimum_size = (44.0000, 17.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
@@ -6443,16 +6483,16 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   theme_override_styles/focus = StyleBoxFlat#40aa41b8d0a34bb0
   text = "SWARM"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[4]~ ColorRect visible
-  position = (0.0000, 196.0000)
-  size = (282.0000, 1.0000)
+  position = (0.0000, 224.0000)
+  size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[5]~ RichTextLabel (GlossaryRichText) visible
-  position = (0.0000, 204.0000)
-  size = (282.0000, 30.0000)
+  position = (0.0000, 232.0000)
+  size = (276.0000, 30.0000)
   minimum_size = (1.0000, 30.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -6472,16 +6512,16 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   scroll_active = false
   meta_underlined = false
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[6]~ ColorRect visible
-  position = (0.0000, 241.0000)
-  size = (282.0000, 1.0000)
+  position = (0.0000, 269.0000)
+  size = (276.0000, 1.0000)
   minimum_size = (0.0000, 1.0000)
   custom_minimum_size = (0.0000, 1.0000)
   layout_mode = 2
   mouse_filter = 2
   color = rgba(0.1550, 0.1820, 0.2320, 0.9500)
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~ Label visible
-  position = (0.0000, 249.0000)
-  size = (282.0000, 13.0000)
+  position = (0.0000, 277.0000)
+  size = (276.0000, 13.0000)
   minimum_size = (89.0000, 13.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
@@ -6489,8 +6529,8 @@ node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0
   theme_override_font_sizes/font_size = 9
   text = "CODEX KEYWORDS"
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[2]~/[0]~/[0]~/[1]~/[0]~/[0]~/[8]~ HFlowContainer visible
-  position = (0.0000, 269.0000)
-  size = (282.0000, 38.0000)
+  position = (0.0000, 297.0000)
+  size = (276.0000, 38.0000)
   minimum_size = (82.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/h_separation = 4
@@ -6725,10 +6765,10 @@ overlay draw calls of the battle board: 42
   string FontFile "" (421.3612, 247.6577) "65" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((421.3612, 261.6577) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((421.3612, 261.6577) (3.0222, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
-  string FontFile "" (454.0828, 148.9503) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4500)
-  string FontFile "" (453.0828, 147.9503) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5000)
-  string FontFile "" (139.9521, 178.0540) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4500)
-  string FontFile "" (138.9521, 177.0540) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5000)
+  string FontFile "" (384.0828, 148.9503) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4500)
+  string FontFile "" (383.0828, 147.9503) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5000)
+  string FontFile "" (69.9521, 178.0540) "-11" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4500)
+  string FontFile "" (68.9521, 177.0540) "-11" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.5000)
 == checkpoint 22 at frame 75: the clock in bullet time
 resource StandardMaterial3D#0ab1864a3507647c
   transparency = 1
@@ -6908,16 +6948,16 @@ overlay draw calls of the battle board: 42
   string FontFile "" (421.3622, 247.6567) "65" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((421.3622, 261.6567) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((421.3622, 261.6567) (3.0222, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
-  string FontFile "" (454.1113, 147.9734) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
-  string FontFile "" (453.1113, 146.9734) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
-  string FontFile "" (139.6246, 177.0687) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
-  string FontFile "" (138.6246, 176.0687) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
--- checkpoint 23 at frame 80: #1d11d1929dbdb795 over 484 blocks
--- checkpoint 24 at frame 85: #e3cedc263afdabbc over 484 blocks
--- checkpoint 25 at frame 90: #7d9f482d10f32791 over 484 blocks
--- checkpoint 26 at frame 95: #437f1166e4a17c5f over 484 blocks
--- checkpoint 27 at frame 100: #99a443ebb3b10887 over 484 blocks
--- checkpoint 28 at frame 103: #fcb6b7844f2b106f over 484 blocks
+  string FontFile "" (384.1113, 147.9734) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
+  string FontFile "" (383.1113, 146.9734) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
+  string FontFile "" (69.6246, 177.0687) "-11" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
+  string FontFile "" (68.6246, 176.0687) "-11" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
+-- checkpoint 23 at frame 80: #7e05ed10e4d8c579 over 489 blocks
+-- checkpoint 24 at frame 85: #5f15dd638c74f687 over 489 blocks
+-- checkpoint 25 at frame 90: #82567cc4d0713e73 over 489 blocks
+-- checkpoint 26 at frame 95: #d33ae696371bbed8 over 489 blocks
+-- checkpoint 27 at frame 100: #76b2681b3dcf9c0f over 489 blocks
+-- checkpoint 28 at frame 103: #51cfc0ad9d0a4db1 over 489 blocks
 == checkpoint 29 at frame 104: the clock in bullet time, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0045) y:(-0.0034, 0.6481, -0.7615) z:(0.0029, 0.7615, 0.6481) o:(0.0381, 9.6290, 8.8000)]
@@ -7097,7 +7137,7 @@ overlay draw calls of the battle board: 38
   rect rect((421.3902, 261.6271) (3.3778, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[10]Vfx3DLayer/[0]~
 event sfx CardSelect
--- checkpoint 30 at frame 105: #4bcc31bdd99a3fa2 over 484 blocks
+-- checkpoint 30 at frame 105: #2db83b6eae294050 over 489 blocks
 == checkpoint 31 at frame 106: the drone selected while the battle runs
 resource ShaderMaterial#7e8296725ad73ea9
   shader = Shader#1405bf9314c9eed3
@@ -7325,7 +7365,7 @@ overlay draw calls of the battle board: 41
   polyline [(502.0000, 561.2200), (481.0833, 532.6449), (460.1667, 504.5211), (439.2500, 476.8488), (418.3333, 449.6278), (397.4167, 422.8582), (376.5000, 396.5400), (355.5834, 370.6732), (334.6666, 345.2578), (313.7500, 320.2938), (292.8334, 295.7812), (271.9167, 271.7198), (251.0000, 248.1100), (230.0833, 224.9515), (209.1667, 202.2445), (188.2500, 179.9888), (167.3333, 158.1844), (146.4167, 136.8315), (125.5000, 115.9300), (104.5833, 95.4799), (83.6667, 75.4811), (62.7500, 55.9338), (41.8333, 36.8378), (20.9167, 18.1932), (0.0000, 0.0000)] rgba(0.4350, 0.6450, 0.7750, 1.0000) width=3.0000 antialiased=True
   circle (0.0000, 0.0000) radius=6.5000 rgba(0.4350, 0.6450, 0.7750, 1.0000)
 event sfx Deploy
--- checkpoint 32 at frame 107: #0bb13c1c7c1ebc47 over 474 blocks
+-- checkpoint 32 at frame 107: #4aecdeaf16b0fed6 over 479 blocks
 == checkpoint 33 at frame 108: the drone deployed in real time
 resource StyleBoxFlat#bf35cbaae6fbe252
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
@@ -8395,14 +8435,14 @@ overlay draw calls of the battle board: 43
   string FontFile "" (167.2717, 76.5835) "48" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 35 at frame 114: #ffa18a52896c9ad1 over 482 blocks
--- checkpoint 36 at frame 119: #b54f8e2f80d3b01f over 481 blocks
+-- checkpoint 35 at frame 114: #2551f96ecac4a3f1 over 487 blocks
+-- checkpoint 36 at frame 119: #24690b15cdf00a2c over 486 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 37 at frame 124: #3ee80e508249616f over 485 blocks
--- checkpoint 38 at frame 129: #4cb4903b8b80ea83 over 484 blocks
--- checkpoint 39 at frame 134: #e6443143be190c8b over 482 blocks
--- checkpoint 40 at frame 137: #a352ad3a85494eba over 478 blocks
+-- checkpoint 37 at frame 124: #c7657c6fee1ca993 over 490 blocks
+-- checkpoint 38 at frame 129: #336d15395e6fffe3 over 489 blocks
+-- checkpoint 39 at frame 134: #8b137b495a1b032a over 487 blocks
+-- checkpoint 40 at frame 137: #d24f698a82881d73 over 483 blocks
 == checkpoint 41 at frame 138: the clock back to speed, frame 30
 resource StandardMaterial3D#feff96c179466367
   transparency = 1
@@ -8700,12 +8740,12 @@ overlay draw calls of the battle board: 47
   rect rect((237.7654, 132.7117) (52.0000, 7.5000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
   string FontFile "" (238.7654, 129.2117) "39" Center width=64.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (237.7654, 128.2117) "39" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  string FontFile "" (150.3861, -16.9928) "-9" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
-  string FontFile "" (149.3861, -17.9928) "-9" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
-  string FontFile "" (178.5613, 158.5091) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
-  string FontFile "" (177.5613, 157.5091) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
+  string FontFile "" (80.3861, -16.9928) "-9" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4333)
+  string FontFile "" (79.3861, -17.9928) "-9" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4815)
+  string FontFile "" (108.5613, 158.5091) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6333)
+  string FontFile "" (107.5613, 157.5091) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7037)
 event unhandled input: "Space"
--- checkpoint 42 at frame 139: #6852d2487dec22b8 over 478 blocks
+-- checkpoint 42 at frame 139: #158eb4e91b4fe45f over 483 blocks
 event unhandled input: "Space"
 == checkpoint 43 at frame 140: Space in blitz: no pulse to start
 resource StandardMaterial3D#733e4bb41f7cc118
@@ -8860,11 +8900,11 @@ overlay draw calls of the battle board: 47
   rect rect((237.7740, 132.7043) (52.0000, 7.5000)) rgba(0.3550, 0.6850, 0.5250, 1.0000)
   string FontFile "" (238.7740, 129.2043) "39" Center width=64.0000 size=10 rgba(0.0000, 0.0000, 0.0000, 1.0000)
   string FontFile "" (237.7740, 128.2043) "39" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
-  string FontFile "" (149.8331, -19.1323) "-9" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4000)
-  string FontFile "" (148.8331, -20.1323) "-9" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
-  string FontFile "" (178.0161, 156.5871) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
-  string FontFile "" (177.0161, 155.5871) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
--- checkpoint 44 at frame 141: #5ed107376b838ae7 over 478 blocks
+  string FontFile "" (79.8331, -19.1323) "-9" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.4000)
+  string FontFile "" (78.8331, -20.1323) "-9" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.4444)
+  string FontFile "" (108.0161, 156.5871) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.6000)
+  string FontFile "" (107.0161, 155.5871) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.6667)
+-- checkpoint 44 at frame 141: #29932565cc19f73c over 483 blocks
 event sfx UiClick
 == checkpoint 45 at frame 142: the mode button: tactical
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -10059,12 +10099,12 @@ overlay draw calls of the battle board: 126
   string FontFile "" (528.4277, 248.0330) "72" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((528.4277, 262.0330) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((528.4277, 262.0330) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 47 at frame 148: #44feac6dd1821e46 over 461 blocks
--- checkpoint 48 at frame 153: #a92062822b79e1bf over 461 blocks
--- checkpoint 49 at frame 158: #6d594cdcd25dd383 over 461 blocks
--- checkpoint 50 at frame 163: #3db89737401bef85 over 461 blocks
--- checkpoint 51 at frame 168: #ba376f950179f8f3 over 461 blocks
--- checkpoint 52 at frame 171: #133e64994adfa511 over 461 blocks
+-- checkpoint 47 at frame 148: #6decff2dc50b81f3 over 466 blocks
+-- checkpoint 48 at frame 153: #5df0734f1579dafb over 466 blocks
+-- checkpoint 49 at frame 158: #269958476e601782 over 466 blocks
+-- checkpoint 50 at frame 163: #d3d91a43a5eb55f3 over 466 blocks
+-- checkpoint 51 at frame 168: #9e87bada7d2b79f6 over 466 blocks
+-- checkpoint 52 at frame 171: #80b60a2f39cfe617 over 466 blocks
 == checkpoint 53 at frame 172: the battle restarted tactical, frame 30
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[1]~/[0]BoardViewportContainer/[0]BoardViewport/[1]BattleCamera3D Camera3D visible
   transform = [x:(1.0000, 0.0000, -0.0062) y:(-0.0047, 0.6485, -0.7612) z:(0.0040, 0.7612, 0.6485) o:(0.0526, 9.6192, 8.8000)]
@@ -10342,7 +10382,7 @@ overlay draw calls of the battle board: 126
   string FontFile "" (528.4668, 248.0529) "72" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((528.4668, 262.0529) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((528.4668, 262.0529) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
--- checkpoint 54 at frame 173: #1e528b019bb9f701 over 461 blocks
+-- checkpoint 54 at frame 173: #b498fa831cd558ba over 466 blocks
 event sfx UiClick
 == checkpoint 55 at frame 174: the mode button: blitz again
 node /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~ VBoxContainer visible
@@ -10636,36 +10676,36 @@ overlay draw calls of the battle board: 38
   rect rect((528.4693, 262.0536) (0.0000, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
 event sfx Attack
 event sfx Damage
--- checkpoint 56 at frame 184: #5b3cbefc1303d804 over 477 blocks
--- checkpoint 57 at frame 194: #73e7e6ed1514f070 over 469 blocks
--- checkpoint 58 at frame 204: #8df6563b2f67ffb3 over 463 blocks
--- checkpoint 59 at frame 214: #5a9e1b9e88990277 over 461 blocks
--- checkpoint 60 at frame 224: #2b17dc4f158f77f6 over 461 blocks
+-- checkpoint 56 at frame 184: #35f21a7b1e1d2b98 over 482 blocks
+-- checkpoint 57 at frame 194: #7f946df0b1b60b33 over 474 blocks
+-- checkpoint 58 at frame 204: #3011d1c24f5c5490 over 468 blocks
+-- checkpoint 59 at frame 214: #d1725f576796d265 over 466 blocks
+-- checkpoint 60 at frame 224: #0ad56e23cdfca068 over 466 blocks
 event sfx Attack
 event sfx Damage
--- checkpoint 61 at frame 234: #400b3593b81f1425 over 482 blocks
--- checkpoint 62 at frame 244: #1ceb3f3cd77f5db3 over 473 blocks
+-- checkpoint 61 at frame 234: #a174211d9ba4595f over 487 blocks
+-- checkpoint 62 at frame 244: #26b0b9b2b1b00ed4 over 478 blocks
 event sfx Attack
 event sfx Damage
 event sfx Attack
 event sfx Damage
--- checkpoint 63 at frame 254: #9e7d1603215acabf over 480 blocks
--- checkpoint 64 at frame 264: #f84304f18f5365f8 over 470 blocks
--- checkpoint 65 at frame 274: #f02a3ad7e11b17f3 over 467 blocks
--- checkpoint 66 at frame 284: #ace910aef5025240 over 461 blocks
--- checkpoint 67 at frame 294: #adf9c3dd6828ef1c over 461 blocks
--- checkpoint 68 at frame 304: #153e31a38b1da3bf over 461 blocks
+-- checkpoint 63 at frame 254: #83a5ac183eed9ceb over 485 blocks
+-- checkpoint 64 at frame 264: #db20b9696a65c047 over 475 blocks
+-- checkpoint 65 at frame 274: #4d19536158b568ce over 472 blocks
+-- checkpoint 66 at frame 284: #2f874a6cb732bdd5 over 466 blocks
+-- checkpoint 67 at frame 294: #4198b2a30b04c5ba over 466 blocks
+-- checkpoint 68 at frame 304: #82f603af8ea7d834 over 466 blocks
 event sfx CriticalHit
--- checkpoint 69 at frame 314: #066eb4981ce4357c over 475 blocks
--- checkpoint 70 at frame 324: #f1e1e416821b3c20 over 471 blocks
+-- checkpoint 69 at frame 314: #eeca5634ba9c93e8 over 480 blocks
+-- checkpoint 70 at frame 324: #b2d5e51b567054fc over 476 blocks
 event sfx CriticalHit
--- checkpoint 71 at frame 334: #957cc0dc6ea01351 over 492 blocks
+-- checkpoint 71 at frame 334: #31c8100fecd428d6 over 497 blocks
 event sfx UnitDeath
 event sfx Attack
 event sfx Damage
 event sfx Defeat
 event RunEndedRequested()
--- checkpoint 72 at frame 344: #dd6050cd1a7df560 over 494 blocks
+-- checkpoint 72 at frame 344: #bedbf91b5deb1df6 over 499 blocks
 == checkpoint 73 at frame 345: the battle lost in real time
 resource ShaderMaterial#3e7de75f5537f003
   shader = Shader#99d3e5aa370c3f56
@@ -11518,16 +11558,16 @@ overlay draw calls of the battle board: 41
   string FontFile "" (239.1813, 126.7707) "46" Center width=64.0000 size=10 rgba(1.0000, 1.0000, 1.0000, 1.0000)
   rect rect((239.1813, 140.7707) (64.0000, 4.0000)) rgba(0.0800, 0.0900, 0.1400, 0.9500)
   rect rect((239.1813, 140.7707) (28.0889, 4.0000)) rgba(0.4550, 0.5750, 0.7650, 1.0000)
-  string FontFile "" (107.7132, 28.4042) "CRIT! -13" Center width=100.0000 size=20 rgba(0.0000, 0.0000, 0.0000, 0.4000)
-  string FontFile "" (106.7132, 27.4042) "CRIT! -13" Center width=100.0000 size=20 rgba(0.8240, 0.6510, 0.3530, 0.4444)
-  string FontFile "" (227.8365, 70.3633) "CRIT! -12" Center width=100.0000 size=20 rgba(0.0000, 0.0000, 0.0000, 0.7167)
-  string FontFile "" (226.8365, 69.3633) "CRIT! -12" Center width=100.0000 size=20 rgba(0.8240, 0.6510, 0.3530, 0.7963)
-  string FontFile "" (113.4832, 46.6668) "-8" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7167)
-  string FontFile "" (112.4832, 45.6668) "-8" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7963)
-  string FontFile "" (113.4832, 46.6668) "-7" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7167)
-  string FontFile "" (112.4832, 45.6668) "-7" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7963)
-  string FontFile "" (117.7707, 56.2986) "-11" Center width=100.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.8833)
-  string FontFile "" (116.7707, 55.2986) "-11" Center width=100.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.9815)
+  string FontFile "" (37.7132, 28.4042) "CRIT! -13" Center width=240.0000 size=20 rgba(0.0000, 0.0000, 0.0000, 0.4000)
+  string FontFile "" (36.7132, 27.4042) "CRIT! -13" Center width=240.0000 size=20 rgba(0.8240, 0.6510, 0.3530, 0.4444)
+  string FontFile "" (157.8365, 70.3633) "CRIT! -12" Center width=240.0000 size=20 rgba(0.0000, 0.0000, 0.0000, 0.7167)
+  string FontFile "" (156.8365, 69.3633) "CRIT! -12" Center width=240.0000 size=20 rgba(0.8240, 0.6510, 0.3530, 0.7963)
+  string FontFile "" (43.4832, 46.6668) "-8" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7167)
+  string FontFile "" (42.4832, 45.6668) "-8" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7963)
+  string FontFile "" (43.4832, 46.6668) "-7" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.7167)
+  string FontFile "" (42.4832, 45.6668) "-7" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.7963)
+  string FontFile "" (47.7707, 56.2986) "-11" Center width=240.0000 size=15 rgba(0.0000, 0.0000, 0.0000, 0.8833)
+  string FontFile "" (46.7707, 55.2986) "-11" Center width=240.0000 size=15 rgba(0.7650, 0.3100, 0.3550, 0.9815)
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~
 gone /BattleBlitzGolden/[0]Main/[1]BattleScreen/[0]~/[2]~/[0]~/[0]~/[0]~/[2]~/[0]~/[0]~/[0]~/[0]~/[0]~

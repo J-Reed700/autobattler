@@ -25,8 +25,8 @@ internal sealed class FloatingTextLayer : IOverlayLayer
             float alpha = text.Opacity;
             Color shadow = new(0.0f, 0.0f, 0.0f, alpha * 0.9f);
             Color col = new(text.Color.R, text.Color.G, text.Color.B, alpha);
-            frame.Canvas.DrawString(frame.Font, px + new Vector2(-49.0f, 1.0f), text.Text, HorizontalAlignment.Center, 100.0f, text.FontSize, shadow);
-            frame.Canvas.DrawString(frame.Font, px + new Vector2(-50.0f, 0.0f), text.Text, HorizontalAlignment.Center, 100.0f, text.FontSize, col);
+            frame.Canvas.DrawString(frame.Font, px + new Vector2(-119.0f, 1.0f), text.Text, HorizontalAlignment.Center, 240.0f, text.FontSize, shadow);
+            frame.Canvas.DrawString(frame.Font, px + new Vector2(-120.0f, 0.0f), text.Text, HorizontalAlignment.Center, 240.0f, text.FontSize, col);
         }
     }
 }

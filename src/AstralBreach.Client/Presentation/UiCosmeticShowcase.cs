@@ -87,14 +87,23 @@ internal static class UiCosmeticShowcase
 
         var slotLbl = new Label
         {
-            Text = BadgeText.For(slot)[..2],
+            Text = SlotSymbol(slot),
             HorizontalAlignment = HorizontalAlignment.Center,
             VerticalAlignment = VerticalAlignment.Center
         };
-        AstralUiKit.StyleMonoLabel(slotLbl, 12, primarySwatch, bold: true, letterSpacing: 1);
+        AstralUiKit.StyleMonoLabel(slotLbl, 18, primarySwatch, bold: true, letterSpacing: 0);
         swatchChip.AddChild(slotLbl);
         return swatchChip;
     }
+
+    private static string SlotSymbol(CosmeticSlot slot) => slot switch
+    {
+        CosmeticSlot.Crown => "★",
+        CosmeticSlot.Aura => "◈",
+        CosmeticSlot.Frame => "◆",
+        CosmeticSlot.Mantle => "✦",
+        _ => throw new ArgumentOutOfRangeException(nameof(slot), slot, "Unknown cosmetic slot.")
+    };
 
     private static VBoxContainer BuildInfoColumn(HeroCosmeticDefinition cosmetic, string headerLabel, Color rarityColor)
     {

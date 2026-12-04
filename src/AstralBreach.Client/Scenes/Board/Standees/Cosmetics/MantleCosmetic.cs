@@ -35,13 +35,56 @@ internal sealed class MantleCosmetic
             {
                 _pivot.AddChild(new MeshInstance3D
                 {
-                    Mesh = new BoxMesh { Size = new Vector3(0.42f - (t * 0.10f), 0.12f, 0.04f) },
+                    Mesh = CreateFinMesh(0.42f - (t * 0.10f), side),
                     MaterialOverride = t == 0 ? primary : secondary,
                     Position = new Vector3(side * (0.72f - (t * 0.06f)), 0.14f - (t * 0.22f), -0.04f),
                     RotationDegrees = new Vector3(0.0f, -side * 16.0f, side * (22.0f - (t * 18.0f)))
                 });
             }
         }
+    }
+
+    private static ArrayMesh CreateFinMesh(float length, int side)
+    {
+        float halfLen = length * 0.5f;
+        float rootX = -side * halfLen;
+        var rootCap = new Vector3(rootX - (side * 0.03f), 0.0f, 0.0f);
+        var tip = new Vector3(side * halfLen, 0.032f, 0.0f);
+        Vector3[] ring =
+        [
+            new Vector3(rootX, 0.068f, 0.0f),
+            new Vector3(rootX, 0.0f, 0.022f),
+            new Vector3(rootX, -0.068f, 0.0f),
+            new Vector3(rootX, 0.0f, -0.022f),
+        ];
+
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int i = 0; i < 4; i++)
+        {
+            int next = (i + 1) % 4;
+            EmitOutwardTri(st, tip, ring[i], ring[next]);
+            EmitOutwardTri(st, rootCap, ring[next], ring[i]);
+        }
+
+        st.GenerateNormals();
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, st.CommitToArrays());
+        return mesh;
+    }
+
+    private static void EmitOutwardTri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
+    {
+        // Godot front-face winding is CW when viewed from outside, so (b - a) x (c - a) points inward.
+        Vector3 centroid = (a + b + c) * (1.0f / 3.0f);
+        if ((b - a).Cross(c - a).Dot(centroid) > 0.0f)
+        {
+            (b, c) = (c, b);
+        }
+
+        st.AddVertex(a);
+        st.AddVertex(b);
+        st.AddVertex(c);
     }
 
     /// <summary>
