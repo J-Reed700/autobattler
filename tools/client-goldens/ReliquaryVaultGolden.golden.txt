@@ -516,10 +516,10 @@ resource ShaderMaterial#7b7ef9a8d5332366
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#0e9f2276b7295ffe
-  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #bda6955123ba3eb3}
-resource ImageTexture#a67e119b6933e62a
-  image = Image#0e9f2276b7295ffe
+resource Image#61fc8a1d1dc1bcc3
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": true, "data": bytes[196600] #cabcf3b962b280b2}
+resource ImageTexture#41172e8580053356
+  image = Image#61fc8a1d1dc1bcc3
 resource StyleBoxFlat#d2a1dbef7bf1f6b8
   bg_color = rgba(0.0744, 0.1000, 0.1257, 0.8820)
   border_width_left = 2
@@ -618,15 +618,15 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#cde750a6ad06bbae
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #f01984778983af27}
-resource Image#697c2187049ccd77
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #c99bb06d4a7d7932}
-resource ImageTexture#767410e315e27217
-  image = Image#697c2187049ccd77
-resource ImageTexture#c960037b5749fc28
-  image = Image#cde750a6ad06bbae
-  metadata/pixelforge_strip = ImageTexture#767410e315e27217
+resource Image#e9a0e38b16e6b35a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #9a2cc0a86ccac50e}
+resource Image#1a14d9da89bb68de
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #ac6cb9d2ee9a329b}
+resource ImageTexture#8435d28ab99970ca
+  image = Image#1a14d9da89bb68de
+resource ImageTexture#4a77b03634873275
+  image = Image#e9a0e38b16e6b35a
+  metadata/pixelforge_strip = ImageTexture#8435d28ab99970ca
 resource ShaderMaterial#cc655a50be11e171
   shader = Shader#56964ebf58a895dd
   render_priority = 0
@@ -640,10 +640,10 @@ resource ShaderMaterial#cc655a50be11e171
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#7304bb4ca5f6e32e
-  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": false, "data": bytes[147456] #268de04ad9df8b11}
-resource ImageTexture#671c58371ca75144
-  image = Image#7304bb4ca5f6e32e
+resource Image#7e12c899243f2f24
+  data = {"width": 192, "height": 192, "format": "RGBA8", "mipmaps": true, "data": bytes[196600] #4e1ee2086176902a}
+resource ImageTexture#47597931ff7a0f74
+  image = Image#7e12c899243f2f24
 resource StyleBoxFlat#c5ba6b1726933e96
   bg_color = rgba(0.0784, 0.1028, 0.1263, 0.8820)
   border_width_left = 2
@@ -1069,13 +1069,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#a67e119b6933e62a
+  texture = ImageTexture#41172e8580053356
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1257,13 +1257,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c960037b5749fc28
+  texture = ImageTexture#4a77b03634873275
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1435,13 +1435,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#cc655a50be11e171
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#671c58371ca75144
+  texture = ImageTexture#47597931ff7a0f74
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1558,7 +1558,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #3fe1ff70e5966838 over 93 blocks
+-- checkpoint 3 at frame 4: #6920ca99014f0e59 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
@@ -1603,7 +1603,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #a675d54f70eadc01 over 93 blocks
+-- checkpoint 5 at frame 6: #3101e788131a2b84 over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
@@ -1648,7 +1648,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #b293d6098e696768 over 93 blocks
+-- checkpoint 7 at frame 8: #e3490c2bba1382e1 over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1750,7 +1750,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #ab1e44af79a73c37 over 93 blocks
+-- checkpoint 10 at frame 11: #3ca7255b9ed4d1e5 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1852,7 +1852,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#91081b0b18f44ffa
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #9e2e0b60b5870270 over 93 blocks
+-- checkpoint 13 at frame 14: #123ea62ae06937cb over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -2326,7 +2326,7 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #6fe0a8251a1b7075 over 91 blocks
+-- checkpoint 19 at frame 20: #c799fe822fce9a93 over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2496,13 +2496,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#a67e119b6933e62a
+  texture = ImageTexture#41172e8580053356
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -3076,13 +3076,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c960037b5749fc28
+  texture = ImageTexture#4a77b03634873275
   expand_mode = 1
   stretch_mode = 6
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible

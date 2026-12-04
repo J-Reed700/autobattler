@@ -53,7 +53,12 @@ internal sealed class BakedUnitArt
     private static ImageTexture CreateUpscaledTexture(string resPath, int upscale)
     {
         Image image = BundledFiles.LoadImage(resPath);
-        image.Resize(image.GetWidth() * upscale, image.GetHeight() * upscale, Image.Interpolation.Nearest);
+        if (upscale > 1)
+        {
+            image.Resize(image.GetWidth() * upscale, image.GetHeight() * upscale, Image.Interpolation.Nearest);
+        }
+
+        image.GenerateMipmaps();
         return ImageTexture.CreateFromImage(image);
     }
 

@@ -30,10 +30,10 @@ public sealed class ArtLibraryTests
 
         Assert.Equal(
             [
-                ("res://Assets/Units/Forge_Hero_standard.png", 2),
-                ("res://Assets/Units/Forge_Hero_strip.png", 2),
-                ("res://Assets/Units/Forge_Hero_elite.png", 2),
-                ("res://Assets/Units/Forge_Hero_champion.png", 2),
+                ("res://Assets/Units/Forge_Hero_standard.png", 1),
+                ("res://Assets/Units/Forge_Hero_strip.png", 1),
+                ("res://Assets/Units/Forge_Hero_elite.png", 1),
+                ("res://Assets/Units/Forge_Hero_champion.png", 1),
             ],
             requests);
         Assert.Equal(3, stripAttachedCount);

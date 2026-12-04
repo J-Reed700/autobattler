@@ -8,15 +8,15 @@ using PixelForge.Studio.Server.Web;
 namespace PixelForge.Studio.Server.Export;
 
 /// <summary>
-/// Bakes opaque <c>150x150</c> portraits across Standard/Elite/Champion tiers plus a <c>160x80</c> wide
-/// card strip per UnitForge unit (with saved <c>.pfo.json</c> overrides applied) into
+/// Bakes opaque <c>256x256</c> portraits across Standard/Elite/Champion tiers plus a <c>320x160</c> wide
+/// card strip per UnitForge unit (with procedural tweaks applied) into
 /// <c>src/AstralBreach.Client/Assets/Units</c>.
 /// </summary>
 public sealed class GodotAssetExportService
 {
-    private const int TokenSize = 150;
-    private const int StripWidth = 160;
-    private const int StripHeight = 80;
+    private const int TokenSize = 256;
+    private const int StripWidth = 320;
+    private const int StripHeight = 160;
 
     private readonly StudioPaths _paths;
     private readonly UnitExportRunner _runner;
@@ -105,9 +105,10 @@ public sealed class GodotAssetExportService
     private object InvokeRenderPack(HarnessPipelineContext ctx, AssetSummary unit, OverrideDocument? saved)
     {
         MethodInfo renderPack = ctx.UnitForgeApiType!.GetMethod("RenderGodotPack")!;
-        object? stdOvr = BuildTierOverride(ctx, saved, "standard");
-        object? eltOvr = BuildTierOverride(ctx, saved, "elite");
-        object? chmOvr = BuildTierOverride(ctx, saved, "champion");
+        // Pixel overrides in .pfo.json are authored at 150x150; skip pixel stamps when exporting at higher token sizes.
+        object? stdOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "standard") : null;
+        object? eltOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "elite") : null;
+        object? chmOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "champion") : null;
         object? tweaks = UnitForgeApiExecutor.BuildTweaks(ctx, saved?.ProceduralTweaks);
         return renderPack.Invoke(
             null,

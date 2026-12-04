@@ -16,9 +16,9 @@ internal static class BoardEnvironment
             AmbientLightEnergy = 0.65f,
             TonemapMode = Godot.Environment.ToneMapper.Aces,
             GlowEnabled = true,
-            GlowIntensity = 0.75f,
-            GlowBloom = 0.25f,
-            GlowHdrThreshold = 0.9f,
+            GlowIntensity = 0.45f,
+            GlowBloom = 0.08f,
+            GlowHdrThreshold = 1.15f,
             FogEnabled = true,
             FogLightColor = BoardPalette.Fog,
             FogDensity = 0.018f
