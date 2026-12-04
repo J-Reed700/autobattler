@@ -13,6 +13,7 @@ internal sealed class SourceTree
 {
     public const string DomainRoot = "src/AstralBreach.Domain/";
     public const string ApplicationRoot = "src/AstralBreach.Application/";
+    public const string InfrastructureRoot = "src/AstralBreach.Infrastructure/";
     public const string AudioRoot = "src/AstralBreach.Audio/";
     public const string ClientRoot = "src/AstralBreach.Client/";
     public const string ArtRoot = "src/AstralBreach.Art/";
