@@ -12,15 +12,15 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 internal sealed record StandeeSize(float PedestalScale, float CardSize, float CardRestHeight, float HeadHeight, float HaloScale)
 {
     // The card's width and height at the plain size, which the hero and apex sizes scale up.
-    private const float PlainCard = 1.28f;
+    private const float PlainCard = 1.40f;
 
-    public static StandeeSize Plain { get; } = new(1.0f, PlainCard, 0.78f, 1.38f, 1.08f);
+    public static StandeeSize Plain { get; } = new(1.0f, PlainCard, 0.84f, 1.48f, 1.08f);
 
-    public static StandeeSize Apex { get; } = new(1.07f, PlainCard * 1.07f, 0.78f, 1.38f, 1.08f);
+    public static StandeeSize Apex { get; } = new(1.07f, PlainCard * 1.07f, 0.84f, 1.48f, 1.08f);
 
-    public static StandeeSize Hero { get; } = new(1.12f, PlainCard * 1.12f, 0.83f, 1.52f, 1.12f);
+    public static StandeeSize Hero { get; } = new(1.12f, PlainCard * 1.12f, 0.90f, 1.62f, 1.12f);
 
-    public static StandeeSize Large { get; } = new(1.18f, 1.55f, 0.86f, 1.65f, 1.18f);
+    public static StandeeSize Large { get; } = new(1.18f, 1.68f, 0.94f, 1.76f, 1.18f);
 
     public static StandeeSize Of(StandeeRank rank) =>
         rank.Large ? Large

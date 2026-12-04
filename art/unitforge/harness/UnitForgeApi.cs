@@ -92,7 +92,7 @@ public sealed record StudioRenderFrame(
     StudioPaletteRamp[] PaletteRamps,
     StudioFaceBox[] FaceBoxes);
 
-/// <summary>Baked Godot game asset bundle: 3 opaque 150x150 tokens (Standard/Elite/Champion) + 160x80 wide card strip.</summary>
+/// <summary>Baked Godot game asset bundle: 3 opaque 256x256 tokens (Standard/Elite/Champion) + 320x160 wide card strip.</summary>
 public sealed record GodotUnitPack(
     PixelCanvas StandardToken,
     PixelCanvas EliteToken,
@@ -102,7 +102,11 @@ public sealed record GodotUnitPack(
 /// <summary>Public in-process entry point for PixelForge Studio hosting <c>Harness.dll</c> directly.</summary>
 public static class UnitForgeApi
 {
+    public const int GodotTokenSize = 256;
+    public const int GodotStripWidth = 320;
+    public const int GodotStripHeight = 160;
     private const int BoardSize = 96;
+    private static readonly FrameMargins GodotTokenMargins = new(Left: 10, Top: 10, Right: 10, Bottom: 10);
 
     /// <summary>Parses <c>art/unitforge/units.txt</c> into ordered <see cref="UnitEntry"/> records.</summary>
     public static IReadOnlyList<UnitEntry> ListUnits(string? unitsTxtPath = null)
@@ -227,7 +231,7 @@ public static class UnitForgeApi
             StudioDiagnostics.BuildFaceBoxes(faces));
     }
 
-    /// <summary>Renders all three opaque unit tokens (<c>150x150</c>) plus a framed <c>160x80</c> wide card strip on one shared camera.</summary>
+    /// <summary>Renders all three opaque unit tokens (<c>256x256</c>) plus a framed <c>320x160</c> wide card strip, each tightly fitted per tier.</summary>
     public static GodotUnitPack RenderGodotPack(
         string unitId,
         string spec,
@@ -241,7 +245,7 @@ public static class UnitForgeApi
         ArgumentException.ThrowIfNullOrWhiteSpace(unitId);
 
         string resolvedSpec = ResolveBaseSpec(unitId, spec, unitsTxtPath);
-        LadderRow row = LadderRow.Of(resolvedSpec, 150);
+        LadderRow row = LadderRow.Of(resolvedSpec, GodotTokenSize);
 
         (PixelCanvas standardSprite, PixelCanvas standardToken, Source standardSrc) =
             RenderPackTier(row, Tier.Standard, unitId, standardOverride, tweaks, overridesDir);
@@ -254,8 +258,8 @@ public static class UnitForgeApi
         return new GodotUnitPack(standardToken, eliteToken, championToken, strip);
     }
 
-    /// <summary>Composes a <c>160x80</c> wide card banner with upper-body head framing on the unit's faction halo backdrop.</summary>
-    public static PixelCanvas ComposeWideStrip(PixelCanvas sprite, Rgb backdrop, Rgb energy, int width = 160, int height = 80)
+    /// <summary>Composes a <c>320x160</c> wide card banner with upper-body head framing on the unit's faction halo backdrop.</summary>
+    public static PixelCanvas ComposeWideStrip(PixelCanvas sprite, Rgb backdrop, Rgb energy, int width = GodotStripWidth, int height = GodotStripHeight)
     {
         ArgumentNullException.ThrowIfNull(sprite);
         PixelCanvas strip = PortraitComposer.Compose(new PixelCanvas(width, height), backdrop, energy);
@@ -264,7 +268,7 @@ public static class UnitForgeApi
         {
             int centerX = bbox.X + (bbox.Width / 2);
             int dstX = (width / 2) - centerX;
-            int idealTop = bbox.Height <= height - 8 ? (height - bbox.Height) / 2 : 4;
+            int idealTop = bbox.Height <= height - 8 ? (height - bbox.Height) / 2 : 8;
             int dstY = idealTop - bbox.Y;
             strip.Blit(sprite, dstX, dstY);
         }
@@ -282,9 +286,9 @@ public static class UnitForgeApi
     {
         Source baseSrc = row.Tiers[(int)tier];
         (Source src, List<MeshTri> tris, List<PlacedMark> marks, LightRig light) = PrepareTweakState(baseSrc, tweaks);
-        PixelOverrideSet? effective = overrideSet ?? OverrideLoader.LoadForTier(unitId, tier, 150, overridesDir);
-        PixelCanvas sprite = MeshProto.Render(tris, row.Camera, src.Look, src.Ao, marks, effective, light);
-        PixelCanvas token = Token.ComposeFromSprite(sprite, src, tris, row.Camera);
+        OrthoCamera tierCam = MeshProto.Fit(MeshProto.Points(tris), GodotTokenSize, GodotTokenSize, GodotTokenMargins);
+        PixelCanvas sprite = MeshProto.Render(tris, tierCam, src.Look, src.Ao, marks, overrideSet, light);
+        PixelCanvas token = Token.ComposeFromSprite(sprite, src, tris, tierCam);
         return (sprite, token, src);
     }
 

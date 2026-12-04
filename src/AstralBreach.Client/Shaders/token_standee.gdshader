@@ -1,7 +1,7 @@
 shader_type spatial;
 render_mode cull_disabled;
 
-uniform sampler2D portrait_tex : source_color, filter_nearest;
+uniform sampler2D portrait_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform vec4 rim_color : source_color = vec4(0.18, 0.85, 0.98, 1.0);
 uniform vec4 inner_glow_color : source_color = vec4(0.18, 0.85, 0.98, 0.4);
 uniform float hit_flash : hint_range(0.0, 1.0) = 0.0;
@@ -50,13 +50,13 @@ float frostFacet(vec2 p) {
 
 void fragment() {
 	vec2 centered = UV - 0.5;
-	float d = sdHexagon(centered, 0.455);
+	float d = sdHexagon(centered, 0.475);
 	if (d > 0.0) {
 		discard;
 	}
 
 	float aa = max(fwidth(d), 0.0015);
-	vec2 p_uv = (centered / 1.14) + 0.5;
+	vec2 p_uv = (centered / 0.96) + 0.5;
 	if (mirrored) {
 		p_uv.x = 1.0 - p_uv.x;
 	}
@@ -78,13 +78,13 @@ void fragment() {
 	float sobel_x = (tr + 2.0 * mr + br) - (tl + 2.0 * ml + bl);
 	float sobel_y = (bl + 2.0 * bc + br) - (tl + 2.0 * tc + tr);
 
-	float border_mask = smoothstep(-0.055 - aa, -0.055 + aa, d);
-	float inner_rim_band = smoothstep(-0.115, -0.055, d) * (1.0 - border_mask);
+	float border_mask = smoothstep(-0.036 - aa, -0.036 + aa, d);
+	float inner_rim_band = smoothstep(-0.068, -0.036, d) * (1.0 - border_mask);
 
 	// Outward hex gradient for beveled metallic frame normal.
 	vec2 hex_grad = normalize(vec2(dFdx(d), dFdy(d)) + vec2(1e-5));
-	float bevel_profile = sin(clamp((d + 0.055) / 0.055, 0.0, 1.0) * 3.14159265);
-	vec2 portrait_grad = vec2(-sobel_x, -sobel_y) * 0.35;
+	float bevel_profile = sin(clamp((d + 0.036) / 0.036, 0.0, 1.0) * 3.14159265);
+	vec2 portrait_grad = vec2(-sobel_x, -sobel_y) * 0.10;
 	vec2 frame_grad = -hex_grad * bevel_profile * 0.85;
 	vec2 combined_grad = mix(portrait_grad, frame_grad, border_mask);
 
@@ -97,7 +97,7 @@ void fragment() {
 	float sat = max(portrait.r, max(portrait.g, portrait.b)) - min(portrait.r, min(portrait.g, portrait.b));
 	float biolum_mask = smoothstep(0.55, 0.92, luma) * smoothstep(0.12, 0.45, sat);
 
-	vec3 body_col = mix(portrait, inner_glow_color.rgb, inner_rim_band * inner_glow_color.a * 0.85);
+	vec3 body_col = mix(portrait, inner_glow_color.rgb, inner_rim_band * inner_glow_color.a * 0.35);
 
 	// Frost crystalline tint (Stasis).
 	if (frozen_amount > 0.001) {
@@ -149,7 +149,7 @@ void fragment() {
 	vec3 overload_emit = vec3(0.0);
 	if (overload_amount > 0.001) {
 		float angle = atan(centered.y, centered.x);
-		float frame_band = smoothstep(0.042, 0.0, abs(d + 0.056));
+		float frame_band = smoothstep(0.036, 0.0, abs(d + 0.036));
 		float arc_a = abs(sin(angle * 13.0 + TIME * 24.0 + sin(TIME * 11.0) * 2.0));
 		float arc_b = abs(cos(angle * 7.0 - TIME * 19.0));
 		float crackle = smoothstep(0.45, 0.96, arc_a * arc_b + 0.25 * hash21(vec2(floor(angle * 6.0), floor(TIME * 22.0))));
@@ -162,7 +162,7 @@ void fragment() {
 	// Crystalline cyan shield energy ring inside the bevel.
 	vec3 shield_emit = vec3(0.0);
 	if (shield_amount > 0.001) {
-		float ring_dist = abs(d + 0.072);
+		float ring_dist = abs(d + 0.048);
 		float ring = smoothstep(0.018, 0.002, ring_dist);
 		float wave = 0.78 + 0.22 * sin(TIME * 5.0 - atan(centered.y, centered.x) * 6.0);
 		vec3 shield_col = vec3(0.22, 0.92, 1.0);
@@ -172,7 +172,7 @@ void fragment() {
 	}
 
 	// Forged dark-iron metallic bevel border + rim color + gold foil shimmer for tiered/commander tokens.
-	float border_t = clamp((d + 0.055) / 0.055, 0.0, 1.0);
+	float border_t = clamp((d + 0.036) / 0.036, 0.0, 1.0);
 	float inner_ridge = smoothstep(0.18, 0.0, abs(border_t - 0.14));
 	float outer_ridge = smoothstep(0.20, 0.0, abs(border_t - 0.86));
 	vec3 forged_iron = vec3(0.075, 0.09, 0.13);
@@ -186,7 +186,7 @@ void fragment() {
 		float gold_band = smoothstep(0.25, 0.0, abs(border_t - 0.52)) + shimmer * 0.85;
 		vec3 gold_col = vec3(1.0, 0.82, 0.28);
 		bevel_col = mix(bevel_col, gold_col, clamp(foil_active * (0.42 + 0.55 * shimmer), 0.0, 0.95));
-		gold_emit = gold_col * foil_active * (0.35 + 1.15 * gold_band) * border_mask;
+		gold_emit = gold_col * foil_active * (0.22 + 0.65 * gold_band) * border_mask;
 	}
 
 	// Outer anti-aliased edge darkening so hex cuts cleanly against the 3D scene.
@@ -194,9 +194,9 @@ void fragment() {
 	vec3 final_albedo = mix(body_col, bevel_col, border_mask) * mix(0.6, 1.0, edge_aa);
 
 	// HDR Emission: rim glow, bioluminescent portrait highlights, status & shield accents.
-	vec3 rim_emit = rim_color.rgb * border_mask * (0.45 + 1.15 * (inner_ridge + outer_ridge));
-	vec3 inner_emit = inner_glow_color.rgb * inner_rim_band * inner_glow_color.a * 0.9;
-	vec3 portrait_emit = portrait * biolum_mask * (1.0 - border_mask) * 0.22;
+	vec3 rim_emit = rim_color.rgb * border_mask * (0.30 + 0.70 * (inner_ridge + outer_ridge));
+	vec3 inner_emit = inner_glow_color.rgb * inner_rim_band * inner_glow_color.a * 0.32;
+	vec3 portrait_emit = portrait * biolum_mask * (1.0 - border_mask) * 0.12;
 	vec3 frost_emit = vec3(0.32, 0.78, 1.0) * frozen_amount * border_mask * 0.45;
 	vec3 final_emit = rim_emit + inner_emit + portrait_emit + gold_emit + shield_emit + blight_emit + burn_emit + bleed_emit + overload_emit + frost_emit;
 
@@ -205,7 +205,7 @@ void fragment() {
 	final_emit = mix(final_emit, hit_flash_color * 2.4, hit_flash);
 
 	ALBEDO = final_albedo;
-	METALLIC = mix(0.16, 0.86, border_mask) * (1.0 - hit_flash * 0.8);
-	ROUGHNESS = mix(0.46, 0.24, border_mask);
+	METALLIC = mix(0.04, 0.86, border_mask) * (1.0 - hit_flash * 0.8);
+	ROUGHNESS = mix(0.78, 0.24, border_mask);
 	EMISSION = final_emit;
 }

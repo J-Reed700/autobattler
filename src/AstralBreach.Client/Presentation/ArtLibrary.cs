@@ -20,17 +20,19 @@ namespace AstralBreach.Client.Presentation;
 public sealed class ArtLibrary
 {
     /// <summary>
-    /// Unit portraits are 128 px rendered and 150 px baked; two-times nearest-neighbour keeps them crisp at card and token
-    /// sizes.
+    /// Unit portraits are 128 px rendered (2× upscale to 256 px) and 256 px baked; crisp at card and token sizes.
     /// </summary>
     private const int PortraitUpscale = 2;
+
+    /// <summary>Baked UnitForge portraits (256×256) and strips (320×160) already ship at target resolution.</summary>
+    private const int BakedUpscale = 1;
 
     /// <summary>Map emblems are 64 px; three-times gives the 192 px medallion texture the star chart expects.</summary>
     private const int EmblemUpscale = 3;
 
     /// <summary>
     /// Card banners are 160×80 and rendered strips 320×50, so two-times gives a 320×160 banner and a 640×100 strip; a
-    /// unit's baked strip is 160×80, so it becomes 320×160.
+    /// unit's baked strip is already 320×160.
     /// </summary>
     private const int BannerUpscale = 2;
 
@@ -155,8 +157,8 @@ public sealed class ArtLibrary
 
     private Texture2D BakedPortrait(string bakedId, int bakedTier)
     {
-        ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier, PortraitUpscale);
-        Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId, BannerUpscale));
+        ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier, BakedUpscale);
+        Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId, BakedUpscale));
         _attachStrip(portrait, strip);
         return portrait;
     }
@@ -172,8 +174,8 @@ public sealed class ArtLibrary
 
     private static Texture2D RenderedPortrait(string unitDefId)
     {
-        ImageTexture portrait = PixelArtTexture.From(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
-        portrait.SetMeta(StripMeta, PixelArtTexture.From(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
+        ImageTexture portrait = PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderPortrait(unitDefId), PortraitUpscale);
+        portrait.SetMeta(StripMeta, PixelArtTexture.Mipmapped(UnitPortraitRenderer.RenderStrip(unitDefId), BannerUpscale));
         return portrait;
     }
 
@@ -181,7 +183,7 @@ public sealed class ArtLibrary
     {
         PixelCanvas emblem = MapEmblemRenderer.Render(key);
         SdfOverrideApplier.ApplyIfPresent(emblem, "emblem", key, "default");
-        return PixelArtTexture.From(emblem, EmblemUpscale);
+        return PixelArtTexture.Mipmapped(emblem, EmblemUpscale);
     }
 
     private static Texture2D CardArt(string key)
@@ -190,8 +192,8 @@ public sealed class ArtLibrary
         SdfOverrideApplier.ApplyIfPresent(banner, "card", key, "default");
         PixelCanvas strip = CardArtRenderer.Render(key, CardArtFormat.Strip);
         SdfOverrideApplier.ApplyIfPresent(strip, "card", key, "strip");
-        ImageTexture texture = PixelArtTexture.From(banner, BannerUpscale);
-        texture.SetMeta(StripMeta, PixelArtTexture.From(strip, BannerUpscale));
+        ImageTexture texture = PixelArtTexture.Mipmapped(banner, BannerUpscale);
+        texture.SetMeta(StripMeta, PixelArtTexture.Mipmapped(strip, BannerUpscale));
         return texture;
     }
 

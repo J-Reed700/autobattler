@@ -62,10 +62,10 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
 
         // Damage badge near curve apex
         Vector2 badgePos = (0.25f * fromPx) + (0.5f * mid) + (0.25f * toPx);
-        string badgeText = $"{(intent.WillCastAbilitySoon ? "★" : "⚔")}{intent.PredictedDamage}";
-        var pill = new Rect2(badgePos + new Vector2(-20.0f, -9.0f), new Vector2(40.0f, 16.0f));
+        string badgeText = intent.WillCastAbilitySoon ? $"★ {intent.PredictedDamage}" : $"{intent.PredictedDamage} DMG";
+        var pill = new Rect2(badgePos + new Vector2(-27.0f, -10.0f), new Vector2(54.0f, 18.0f));
         frame.Canvas.DrawRect(pill, BoardPalette.IntentBadgeFill);
         frame.Canvas.DrawRect(pill, arcCol, false, 1.2f);
-        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-20.0f, 3.0f), badgeText, HorizontalAlignment.Center, 40.0f, 10, Colors.White);
+        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-27.0f, 3.0f), badgeText, HorizontalAlignment.Center, 54.0f, 11, Colors.White);
     }
 }

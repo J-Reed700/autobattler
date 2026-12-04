@@ -11,9 +11,22 @@ internal static class PixelArtTexture
 {
     public static ImageTexture From(PixelCanvas canvas, int upscale)
     {
+        Image image = BuildImage(canvas, upscale);
+        return ImageTexture.CreateFromImage(image);
+    }
+
+    /// <summary>Creates a mipmapped GPU texture so downscaled banners, emblems and portraits stay smooth without aliasing.</summary>
+    public static ImageTexture Mipmapped(PixelCanvas canvas, int upscale)
+    {
+        Image image = BuildImage(canvas, upscale);
+        image.GenerateMipmaps();
+        return ImageTexture.CreateFromImage(image);
+    }
+
+    private static Image BuildImage(PixelCanvas canvas, int upscale)
+    {
         ArgumentNullException.ThrowIfNull(canvas);
         PixelCanvas scaled = upscale > 1 ? canvas.Upscale(upscale) : canvas;
-        Image image = Image.CreateFromData(scaled.Width, scaled.Height, false, Image.Format.Rgba8, scaled.ToRgbaBytes());
-        return ImageTexture.CreateFromImage(image);
+        return Image.CreateFromData(scaled.Width, scaled.Height, false, Image.Format.Rgba8, scaled.ToRgbaBytes());
     }
 }

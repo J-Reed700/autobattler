@@ -21,10 +21,12 @@ internal static class DossierPortrait
     public static void AddToColumn(VBoxContainer content, Texture2D portrait)
     {
         PanelContainer portraitFrame = Frame();
+        portraitFrame.ClipChildren = CanvasItem.ClipChildrenMode.AndDraw;
         content.AddChild(portraitFrame);
 
         TextureRect picture = Picture(portrait);
-        picture.CustomMinimumSize = new Vector2(0, 88);
+        picture.StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered;
+        picture.CustomMinimumSize = new Vector2(0, 96);
         portraitFrame.AddChild(picture);
     }
 
@@ -48,6 +50,7 @@ internal static class DossierPortrait
         Texture = portrait,
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
         StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
         MouseFilter = Control.MouseFilterEnum.Ignore
     };
 }

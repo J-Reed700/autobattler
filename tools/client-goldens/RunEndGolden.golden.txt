@@ -484,6 +484,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2
   position = (0.0000, 0.0000)
   size = (0.0000, 0.0000)
   minimum_size = (0.0000, 0.0000)
+  texture_filter = 4
   layout_mode = 2
   expand_mode = 1
   stretch_mode = 5
@@ -744,15 +745,15 @@ resource Image#716833b2df39a79d
   data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #db62c7ee6f26c0dd}
 resource ImageTexture#0072b74933e26624
   image = Image#716833b2df39a79d
-resource Image#2572d03855512cc8
-  data = {"width": 300, "height": 300, "format": "RGBA8", "mipmaps": false, "data": bytes[360000] #7f2c7e40a596c0fb}
-resource Image#3a5bdbaee2aeded6
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #62f20d486862ff3a}
-resource ImageTexture#e5594891ae2c4e85
-  image = Image#3a5bdbaee2aeded6
-resource ImageTexture#d64006f711e88d5c
-  image = Image#2572d03855512cc8
-  metadata/pixelforge_strip = ImageTexture#e5594891ae2c4e85
+resource Image#166af1fc67864818
+  data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7dcdce9ebb4633cb}
+resource Image#63ef75e6967be47c
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #a5b09680784336a1}
+resource ImageTexture#77e5d35b146931a3
+  image = Image#63ef75e6967be47c
+resource ImageTexture#c93466a112ba6031
+  image = Image#166af1fc67864818
+  metadata/pixelforge_strip = ImageTexture#77e5d35b146931a3
 resource StyleBoxFlat#a33d975b4969068c
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
   border_width_left = 1
@@ -796,15 +797,15 @@ resource ShaderMaterial#dc3ad6a8c55e718f
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#20554feb02ae590e
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #b33078c7750ff6c6}
-resource Image#8b82124afad9bae0
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #9ed5bf7a7909a5e8}
-resource ImageTexture#c22ce20c8a893923
-  image = Image#8b82124afad9bae0
-resource ImageTexture#d50953d144a954e7
-  image = Image#20554feb02ae590e
-  metadata/pixelforge_strip = ImageTexture#c22ce20c8a893923
+resource Image#2ba0e2346539a7ac
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #87648f338feb7a3a}
+resource Image#828593ebcd898842
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #d0ee284136881bc6}
+resource ImageTexture#d100b9930647976c
+  image = Image#828593ebcd898842
+resource ImageTexture#6c95138e7b2cd4e7
+  image = Image#2ba0e2346539a7ac
+  metadata/pixelforge_strip = ImageTexture#d100b9930647976c
 resource ShaderMaterial#f6bb965176c29f61
   shader = Shader#56964ebf58a895dd
   render_priority = 0
@@ -818,15 +819,15 @@ resource ShaderMaterial#f6bb965176c29f61
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#a02c433d1c4d9194
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #cbb68fcd85b87a09}
-resource Image#52b7dc9f85db187f
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #f411d17eea2bc13d}
-resource ImageTexture#df24697c7bc85696
-  image = Image#52b7dc9f85db187f
-resource ImageTexture#1b9799139f8e18db
-  image = Image#a02c433d1c4d9194
-  metadata/pixelforge_strip = ImageTexture#df24697c7bc85696
+resource Image#1c6c78746cfcc95a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #c9b0da55cb8f1931}
+resource Image#ef20f917eec8e183
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #e72e002eb421b746}
+resource ImageTexture#6d0c9dd60a0c049b
+  image = Image#ef20f917eec8e183
+resource ImageTexture#42a553b66ee1250b
+  image = Image#1c6c78746cfcc95a
+  metadata/pixelforge_strip = ImageTexture#6d0c9dd60a0c049b
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -1086,8 +1087,9 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2
   position = (4.0000, 4.0000)
   size = (62.0000, 62.0000)
   minimum_size = (0.0000, 0.0000)
+  texture_filter = 4
   layout_mode = 2
-  texture = ImageTexture#d64006f711e88d5c
+  texture = ImageTexture#c93466a112ba6031
   expand_mode = 1
   stretch_mode = 5
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[2]~/[0]~/[0]~/[1]~ VBoxContainer visible
@@ -1576,13 +1578,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#dc3ad6a8c55e718f
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#d50953d144a954e7
+  texture = ImageTexture#6c95138e7b2cd4e7
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1695,13 +1697,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#1b9799139f8e18db
+  texture = ImageTexture#42a553b66ee1250b
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1840,7 +1842,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #3916fc1bc1c084eb over 113 blocks
+-- checkpoint 3 at frame 4: #8228d81fdfd42616 over 113 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
@@ -1885,7 +1887,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #9f7761639a798480 over 113 blocks
+-- checkpoint 5 at frame 6: #69a6b76bc8363b9f over 113 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1930,7 +1932,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #220f90b3e838a176 over 113 blocks
+-- checkpoint 7 at frame 8: #c26a07ae513687e5 over 113 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2032,7 +2034,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #6f35b3f0e6495918 over 113 blocks
+-- checkpoint 10 at frame 11: #3c833b1c6f16cdd2 over 113 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -3414,13 +3416,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#dc3ad6a8c55e718f
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#d50953d144a954e7
+  texture = ImageTexture#6c95138e7b2cd4e7
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -3647,13 +3649,13 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#1b9799139f8e18db
+  texture = ImageTexture#42a553b66ee1250b
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~/[0]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -4194,7 +4196,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   layout_mode = 2
   theme_override_constants/separation = 16
   alignment = 1
--- checkpoint 24 at frame 25: #991be70434ad4edc over 126 blocks
+-- checkpoint 24 at frame 25: #cda9c095dff9eda2 over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
@@ -4283,7 +4285,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 26 at frame 27: #e3ead37c0392a19b over 126 blocks
+-- checkpoint 26 at frame 27: #5c6e5631beac74cf over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off

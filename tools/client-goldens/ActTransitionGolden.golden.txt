@@ -468,15 +468,15 @@ resource ShaderMaterial#f6bb965176c29f61
   shader_parameter/brightness_scale: Float = never set, shader default 1.0
   shader_parameter/legend_dim: Float = never set, shader default 0.0
   shader_parameter/visited_sepia: Float = never set, shader default 0.0
-resource Image#a02c433d1c4d9194
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #cbb68fcd85b87a09}
-resource Image#52b7dc9f85db187f
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #f411d17eea2bc13d}
-resource ImageTexture#df24697c7bc85696
-  image = Image#52b7dc9f85db187f
-resource ImageTexture#1b9799139f8e18db
-  image = Image#a02c433d1c4d9194
-  metadata/pixelforge_strip = ImageTexture#df24697c7bc85696
+resource Image#1c6c78746cfcc95a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #c9b0da55cb8f1931}
+resource Image#ef20f917eec8e183
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #e72e002eb421b746}
+resource ImageTexture#6d0c9dd60a0c049b
+  image = Image#ef20f917eec8e183
+resource ImageTexture#42a553b66ee1250b
+  image = Image#1c6c78746cfcc95a
+  metadata/pixelforge_strip = ImageTexture#6d0c9dd60a0c049b
 resource FontVariation#b414380c9d46ce0c
   base_font = FontFile#7d16b7034a926d63
   spacing_glyph = 1
@@ -552,24 +552,24 @@ resource StyleBoxFlat#8ce7311bb4452fa7
   corner_radius_bottom_left = 3
   corner_detail = 4
   shadow_color = rgba(1.0000, 1.0000, 1.0000, 0.0000)
-resource Image#20554feb02ae590e
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #b33078c7750ff6c6}
-resource Image#8b82124afad9bae0
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #9ed5bf7a7909a5e8}
-resource ImageTexture#c22ce20c8a893923
-  image = Image#8b82124afad9bae0
-resource ImageTexture#d50953d144a954e7
-  image = Image#20554feb02ae590e
-  metadata/pixelforge_strip = ImageTexture#c22ce20c8a893923
-resource Image#cde750a6ad06bbae
-  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": false, "data": bytes[204800] #f01984778983af27}
-resource Image#697c2187049ccd77
-  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": false, "data": bytes[256000] #c99bb06d4a7d7932}
-resource ImageTexture#767410e315e27217
-  image = Image#697c2187049ccd77
-resource ImageTexture#c960037b5749fc28
-  image = Image#cde750a6ad06bbae
-  metadata/pixelforge_strip = ImageTexture#767410e315e27217
+resource Image#2ba0e2346539a7ac
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #87648f338feb7a3a}
+resource Image#828593ebcd898842
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #d0ee284136881bc6}
+resource ImageTexture#d100b9930647976c
+  image = Image#828593ebcd898842
+resource ImageTexture#6c95138e7b2cd4e7
+  image = Image#2ba0e2346539a7ac
+  metadata/pixelforge_strip = ImageTexture#d100b9930647976c
+resource Image#e9a0e38b16e6b35a
+  data = {"width": 320, "height": 160, "format": "RGBA8", "mipmaps": true, "data": bytes[273052] #9a2cc0a86ccac50e}
+resource Image#1a14d9da89bb68de
+  data = {"width": 640, "height": 100, "format": "RGBA8", "mipmaps": true, "data": bytes[341112] #ac6cb9d2ee9a329b}
+resource ImageTexture#8435d28ab99970ca
+  image = Image#1a14d9da89bb68de
+resource ImageTexture#4a77b03634873275
+  image = Image#e9a0e38b16e6b35a
+  metadata/pixelforge_strip = ImageTexture#8435d28ab99970ca
 resource StyleBoxFlat#2c808935c1ff3614
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
@@ -842,13 +842,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#1b9799139f8e18db
+  texture = ImageTexture#42a553b66ee1250b
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -970,13 +970,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#d50953d144a954e7
+  texture = ImageTexture#6c95138e7b2cd4e7
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1098,13 +1098,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c960037b5749fc28
+  texture = ImageTexture#4a77b03634873275
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -1482,7 +1482,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "ADVANCE TO NEXT ACT"
--- checkpoint 4 at frame 5: #b5af7c1458d1b82b over 94 blocks
+-- checkpoint 4 at frame 5: #10d3c8496bfa2168 over 94 blocks
 == checkpoint 5 at frame 6: a click on the backdrop beside the dossiers
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
@@ -1527,7 +1527,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 6 at frame 7: #e69557cd44bb07f1 over 94 blocks
+-- checkpoint 6 at frame 7: #d98324def45e002a over 94 blocks
 event unhandled input: "Escape"
 == checkpoint 7 at frame 8: Escape, which the transition leaves alone
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -1795,7 +1795,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 12 at frame 13: #15b4d3f5c7105d28 over 94 blocks
+-- checkpoint 12 at frame 13: #bcd5f5947d49affb over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 13 at frame 14: EQUIP ON HERO: the trophy worn
@@ -1940,7 +1940,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 14 at frame 15: #4d6710f004a436f0 over 94 blocks
+-- checkpoint 14 at frame 15: #638f7a4c061c0963 over 94 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1103.0000, 575.0000)
 == checkpoint 15 at frame 16: EQUIPPED: the trophy taken off
@@ -2014,7 +2014,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[2]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP ON HERO"
--- checkpoint 16 at frame 17: #fcad1d69f63ca622 over 94 blocks
+-- checkpoint 16 at frame 17: #da9a023c60b3bec1 over 94 blocks
 event RelicSelected(void_capacitor_core)
 event unhandled input: Left release at (719.5000, 481.0000)
 == checkpoint 17 at frame 18: CLAIM RELIC on the second dossier: claimed, the others closed
@@ -2379,7 +2379,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 19 at frame 20: #aa88693c786bc48f over 95 blocks
+-- checkpoint 19 at frame 20: #c8f6462eae5c7813 over 95 blocks
 == checkpoint 20 at frame 21: a closed dossier's disabled UNAVAILABLE button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
@@ -2423,7 +2423,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 21 at frame 22: #5a8f79c820b31abe over 95 blocks
+-- checkpoint 21 at frame 22: #867da83b8343656f over 95 blocks
 == checkpoint 22 at frame 23: the claimed dossier's disabled RELIC CLAIMED button, which does nothing
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9831, 0.0000)
@@ -2467,7 +2467,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[0]~/[0]~/[1]~/[2]~ Tex
   texture = ImageTexture#0072b74933e26624
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 23 at frame 24: #52a88da6bc615c7a over 95 blocks
+-- checkpoint 23 at frame 24: #159270066271f991 over 95 blocks
 event ProceedToNextActRequested()
 == checkpoint 24 at frame 25: ADVANCE TO NEXT ACT: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -2729,7 +2729,7 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "CLAIM RELIC"
 gone /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[2]~
--- checkpoint 26 at frame 27: #727c8b9b4614a36b over 94 blocks
+-- checkpoint 26 at frame 27: #24073726da8fc7b5 over 94 blocks
 event ProceedToNextActRequested()
 == checkpoint 27 at frame 28: ADVANCE TO NEXT ACT with no relic claimed: on to the second act's map
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen Control (ActTransitionScreen) hidden
@@ -4380,13 +4380,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#1b9799139f8e18db
+  texture = ImageTexture#42a553b66ee1250b
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -4508,13 +4508,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#d50953d144a954e7
+  texture = ImageTexture#6c95138e7b2cd4e7
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[1]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible
@@ -4636,13 +4636,13 @@ node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 1
+  texture_filter = 4
   material = ShaderMaterial#f6bb965176c29f61
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
   size_flags_vertical = 4
   mouse_filter = 2
-  texture = ImageTexture#c960037b5749fc28
+  texture = ImageTexture#4a77b03634873275
   expand_mode = 1
   stretch_mode = 6
 node /ActTransitionGolden/[0]Main/[0]ActTransitionScreen/[1]~/[0]~/[0]~/[0]~/[1]~/[1]~/[2]~/[0]~/[1]~/[0]~/[0]~/[1]~ Label visible

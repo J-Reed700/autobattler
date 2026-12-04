@@ -14,8 +14,8 @@ internal static class AstralEmbers
             Gravity = new Vector3(0.0f, 0.34f, 0.0f),
             InitialVelocityMin = 0.12f,
             InitialVelocityMax = 0.40f,
-            ScaleMin = 0.6f,
-            ScaleMax = 1.4f,
+            ScaleMin = 0.45f,
+            ScaleMax = 1.0f,
             Color = BoardPalette.EmberGlow
         };
         var emberDrawMat = new StandardMaterial3D
@@ -24,7 +24,8 @@ internal static class AstralEmbers
             Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
             BlendMode = BaseMaterial3D.BlendModeEnum.Add,
             BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles,
-            AlbedoColor = BoardPalette.EmberSprite
+            AlbedoTexture = EmberGlowTexture(),
+            AlbedoColor = new Color(BoardPalette.EmberSprite.R, BoardPalette.EmberSprite.G, BoardPalette.EmberSprite.B, 0.55f)
         };
         var embers = new GpuParticles3D
         {
@@ -36,11 +37,28 @@ internal static class AstralEmbers
             ProcessMaterial = emberMat,
             DrawPass1 = new QuadMesh
             {
-                Size = new Vector2(0.08f, 0.08f),
+                Size = new Vector2(0.065f, 0.065f),
                 Material = emberDrawMat
             },
             Position = new Vector3(0.0f, -0.3f, 0.0f)
         };
         viewport.AddChild(embers);
+    }
+
+    private static GradientTexture2D EmberGlowTexture()
+    {
+        var gradient = new Gradient();
+        gradient.SetColor(0, Colors.White);
+        gradient.AddPoint(0.35f, new Color(1.0f, 1.0f, 1.0f, 0.35f));
+        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        return new GradientTexture2D
+        {
+            Width = 32,
+            Height = 32,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(0.5f, 0.0f),
+            Gradient = gradient
+        };
     }
 }

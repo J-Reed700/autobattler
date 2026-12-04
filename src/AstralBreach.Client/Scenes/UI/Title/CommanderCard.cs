@@ -101,7 +101,7 @@ internal sealed class CommanderCard
     {
         var portraitFrame = new PanelContainer
         {
-            CustomMinimumSize = new Vector2(64.0f, 64.0f),
+            CustomMinimumSize = new Vector2(76.0f, 76.0f),
             SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
@@ -117,6 +117,7 @@ internal sealed class CommanderCard
         Texture = art.GetUnitPortrait(identity.Unit),
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
         StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
+        TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
         MouseFilter = Control.MouseFilterEnum.Ignore
     };
 

@@ -214,7 +214,7 @@ internal sealed partial class BattleEnergyCoreWidget : VBoxContainer
         margin.AddChild(col);
 
         var cap = new Label { Text = caption, HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
-        AstralUiKit.StyleMonoLabel(cap, 8, AstralPalette.TextDim, bold: true, letterSpacing: 1);
+        AstralUiKit.StyleMonoLabel(cap, 10, AstralPalette.TextDim, bold: true, letterSpacing: 1);
         col.AddChild(cap);
 
         valLbl = new Label { Text = "0", HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };

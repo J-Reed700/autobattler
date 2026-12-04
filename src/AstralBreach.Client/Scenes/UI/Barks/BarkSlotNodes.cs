@@ -75,6 +75,7 @@ internal static class BarkSlotNodes
         CustomMinimumSize = new Vector2(48.0f, 48.0f),
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
         StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+        TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
         MouseFilter = Control.MouseFilterEnum.Ignore
     };
 
