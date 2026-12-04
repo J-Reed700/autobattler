@@ -104,7 +104,9 @@
     },
     "innateTriggerIds": [
       "vaelis_pulse_aegis"
-    ]
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "aegis_bulwark",
@@ -774,7 +776,9 @@
     },
     "innateTriggerIds": [
       "ossuary_pulse_blight"
-    ]
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "chitin_reaver",
@@ -2468,7 +2472,9 @@
     },
     "innateTriggerIds": [
       "vexia_pulse_chrono"
-    ]
+    ],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "temporal_executioner",
@@ -3505,7 +3511,9 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "forge_colossus_construct",
@@ -4029,7 +4037,9 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +1 Range",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "eclipse_sun_acolyte",
@@ -4574,7 +4584,9 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "tier2BonusSummary": "\u2605\u2605 Veteran: +12% Leech",
+    "tier3BonusSummary": "\u2605\u2605\u2605 Apex: +35% Ability Power, +10% Crit Chance & +2 Armor"
   },
   {
     "id": "kinetic_ram_trooper",

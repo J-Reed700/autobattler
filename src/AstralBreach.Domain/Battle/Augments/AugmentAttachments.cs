@@ -36,7 +36,6 @@ internal sealed class AugmentAttachments(
         effects.GrantShield(target.Id, target.Id, augment.Attachment.Shield);
         effects.GrantShield(target.Id, target.Id, synergies.For(target.Faction).ForgeArmamentShield);
 
-        // Preserves existing gameplay: promoting augments (unlike Order PromoteRunner) may also promote a commander.
         if (augment.Attachment.PromotesTarget)
         {
             promotions.TryPromote(target.Id);

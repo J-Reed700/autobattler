@@ -1,4 +1,6 @@
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Stats;
@@ -98,6 +100,36 @@ public sealed class PromotionTests
         Assert.True(battle.TryAttachAugment(battle.PlayerCommander.Id, promotingAugmentId));
         Assert.Equal(2, battle.PlayerCommander.Tier);
         Assert.Equal(18, battle.PlayerCommander.Shield);
+    }
+
+    [Fact]
+    public void APromoteOrderCanPromoteTheCommander()
+    {
+        BattleBuilder builder = new();
+        TriggerDefinition[] unlocks = [.. PromotionUnlocks.Inert()];
+        foreach (TriggerDefinition unlock in unlocks)
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
+        Unit commander = battle.PlayerCommander;
+        var ctx = new EffectContext(
+            Battle: battle,
+            SourceUnit: commander,
+            SourceFaction: Faction.Player,
+            PrimaryTarget: commander,
+            TargetHex: battle.Grid.GetUnitPosition(commander.Id),
+            SourceHex: null,
+            XValue: 0);
+
+        new EffectExecutor().Execute([TestSteps.PromoteTargetAlly(shield: 20)], ctx);
+
+        Assert.Equal(2, commander.Tier);
+        Assert.Equal(20, commander.Shield);
+        TriggerDefinition archetypeUnlock = unlocks.Single(u =>
+            u.Attachment.Unlock is ArchetypeUnlock a && a.Archetype == commander.Definition.Profile.MovementArchetype);
+        Assert.Contains(commander.AttachedAugments, a => a.Id == archetypeUnlock.Id);
     }
 
     private static int AttackAfterAPromotionWhoseUnlockGives(int bonusAttack)
