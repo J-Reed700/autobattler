@@ -11,4 +11,8 @@ public sealed record DetonatePlasmaBurnAction(
     int DamagePerStack,
     int ConduitPerBonusDamage,
     DamageType DamageType,
-    int SplashRadius) : UnitAction;
+    int SplashRadius) : UnitAction
+{
+    /// <summary>The damage each stack of Plasma Burn deals at <paramref name="conduit"/>.</summary>
+    public int DamagePerStackFor(int conduit) => DamagePerStack + (conduit / ConduitPerBonusDamage);
+}

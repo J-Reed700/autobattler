@@ -31,6 +31,10 @@ public sealed class UnitManaLoopContentTests
     [InlineData(Acolyte + "{\"kind\":\"grantMana\",\"mana\":85}", "UnitManaLoop at " + AcolyteAt + ": 'grantMana'")]
     // The whole pool to the allies beside the caster: two acolytes side by side refill each other.
     [InlineData(BesideTheCaster + Acolyte + "{\"kind\":\"grantMana\",\"mana\":85}", "UnitManaLoop at " + AcolyteAt + ": 'grantMana'")]
+    // siphonMana whose guaranteed minimum equals or exceeds the caster's mana pool refills it for free too.
+    [InlineData(
+        Acolyte + "{\"kind\":\"siphonMana\",\"manaDrained\":85,\"minimumGrant\":85,\"recipients\":1,\"recipientsNear\":{\"firstOf\":[\"SourceHex\"]}}",
+        "UnitManaLoop at " + AcolyteAt + ": 'siphonMana'")]
     public void AManaLoopIsReportedAtItsAction(string edits, string expected)
     {
         ContentValidationReport report = ContentEdits.ValidateEdited(edits);
@@ -45,5 +49,14 @@ public sealed class UnitManaLoopContentTests
         ContentValidationReport report = ContentEdits.ValidateEdited(Acolyte + "{\"kind\":\"grantMana\",\"mana\":84}");
 
         Assert.Empty(report.Problems);
+    }
+
+    [Fact]
+    public void AZeroMaxManaPoolIsNotReportedAsALoop()
+    {
+        ContentValidationReport report = ContentEdits.ValidateEdited(
+            "units.json enemy_chrono_temporal_acolyte set /baseStats/maxMana 0 | " + Acolyte + "{\"kind\":\"grantMana\",\"mana\":10}");
+
+        Assert.DoesNotContain(report.Problems, problem => problem.Kind == ContentProblemKind.UnitManaLoop);
     }
 }

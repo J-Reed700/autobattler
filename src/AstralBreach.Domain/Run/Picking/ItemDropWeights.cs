@@ -16,14 +16,25 @@ internal static class ItemDropWeights
         : Act1Weight(rarity);
 
     /// <summary>A high-rarity draw's weights by act: a mythic's grows each act and a rare's eases in act 3, so later draws lean mythic.</summary>
-    private static int HighRarityWeight(ItemRarity rarity, int actNumber) => (actNumber, rarity) switch
+    private static int HighRarityWeight(ItemRarity rarity, int actNumber) => rarity switch
     {
-        (1, ItemRarity.Mythic) => 3,
-        (2, ItemRarity.Mythic) => 5,
-        (_, ItemRarity.Mythic) => 7,
-        (1 or 2, ItemRarity.Rare) => 5,
-        (_, ItemRarity.Rare) => 4,
-        _ => 1
+        ItemRarity.Mythic => actNumber switch
+        {
+            1 => 3,
+            2 => 5,
+            3 => 7,
+            _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
+        },
+        ItemRarity.Rare => actNumber switch
+        {
+            1 or 2 => 5,
+            3 => 4,
+            _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights.")
+        },
+        ItemRarity.Common => actNumber is 1 or 2 or 3
+            ? 1
+            : throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no item drop weights."),
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown item rarity.")
     };
 
     /// <summary>An act 1 draw's weights: a common twice as likely as a rare, and a mythic least likely, so the first act's gear stays plain.</summary>
@@ -31,6 +42,7 @@ internal static class ItemDropWeights
     {
         ItemRarity.Common => 6,
         ItemRarity.Rare => 3,
-        _ => 1
+        ItemRarity.Mythic => 1,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown item rarity.")
     };
 }

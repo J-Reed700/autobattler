@@ -1164,7 +1164,7 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 1
   unit nanite_wisp deployments=3 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=58 deaths=2
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=3
-  unattributedStatusDamage=247
+  unattributedStatusDamage=254
   card card_morthos_ossuary_sovereign plays=1
   card card_blight_spitter plays=2
   card card_nanite_wisp plays=2
@@ -1176,14 +1176,14 @@ battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | TacticalClash | seed 2
   card card_soul_furnace plays=1
   card card_blight_capacitor plays=1
   card card_bone_tide plays=1
-  unit commander_ossuary deployments=1 damageDealt=248 kills=2 casts=2 shield=0 heal=24 blight=48 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=187 deaths=1
+  unit commander_ossuary deployments=1 damageDealt=213 kills=1 casts=2 shield=0 heal=22 blight=46 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=196 deaths=1
   unit morthos_ossuary_sovereign deployments=1 damageDealt=43 kills=0 casts=1 shield=0 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=145 deaths=1
   unit blight_spitter deployments=1 damageDealt=62 kills=0 casts=1 shield=0 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=92 deaths=1
-  unit nanite_wisp deployments=2 damageDealt=19 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=67 deaths=2
-  unit bone_drone deployments=11 damageDealt=131 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=319 deaths=6
+  unit nanite_wisp deployments=2 damageDealt=19 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=1
+  unit bone_drone deployments=10 damageDealt=125 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=323 deaths=6
   unit ossuary_behemoth deployments=1 damageDealt=16 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=185 deaths=1
-  unit plague_harvester deployments=1 damageDealt=83 kills=0 casts=1 shield=35 heal=0 blight=8 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=227 deaths=1
-  unit soul_furnace deployments=1 damageDealt=12 kills=0 casts=0 shield=48 heal=0 blight=3 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
+  unit plague_harvester deployments=1 damageDealt=77 kills=0 casts=1 shield=35 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=191 deaths=0
+  unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
 battle kaelen | act 3 | enc_act3_elite_abyssal_phalanx | RealtimeBlitz | seed 1
   won=False hpLeft=0 maxHp=127 hpLeftPercent=0 pulses=3
   unattributedStatusDamage=128
@@ -6196,9 +6196,9 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_dark
   card card_bone_drone plays=2
   card card_nanite_wisp plays=1
   card card_ritual_sacrifice plays=1
-  unit commander_ossuary deployments=1 damageDealt=90 kills=2 casts=1 shield=0 heal=3 blight=17 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=36 deaths=0
-  unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=24 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=10 deaths=0
-  unit blight_spitter deployments=1 damageDealt=155 kills=0 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=58 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=90 kills=2 casts=1 shield=0 heal=5 blight=17 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=0
+  unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=24 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=0 deaths=0
+  unit blight_spitter deployments=1 damageDealt=155 kills=0 casts=2 shield=0 heal=0 blight=6 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=48 deaths=0
   unit plague_harvester deployments=1 damageDealt=160 kills=0 casts=2 shield=81 heal=0 blight=4 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=240 deaths=0
   unit bone_drone deployments=2 damageDealt=103 kills=2 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=38 deaths=0
   unit nanite_wisp deployments=1 damageDealt=0 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=26 deaths=1
@@ -9474,7 +9474,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | RealtimeBlitz | seed 1 | +card_ossu
   unit blight_spitter deployments=2 damageDealt=18 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=63 deaths=1
   unit bone_drone deployments=2 damageDealt=35 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=18 deaths=0
 battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossuary_rot_harvest
-  won=True hpLeft=49 maxHp=117 hpLeftPercent=41.88034188034188 pulses=3
+  won=True hpLeft=47 maxHp=117 hpLeftPercent=40.17094017094017 pulses=3
   unattributedStatusDamage=192
   card card_soul_furnace plays=1
   card card_blight_spitter plays=1
@@ -9485,7 +9485,7 @@ battle kaelen | act 2 | enc_act2_arc_relay | TacticalClash | seed 1 | +card_ossu
   card card_plague_harvester plays=2
   card card_ritual_sacrifice plays=1
   card card_ossuary_behemoth plays=1
-  unit commander_ossuary deployments=1 damageDealt=255 kills=1 casts=1 shield=0 heal=29 blight=32 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=130 deaths=0
+  unit commander_ossuary deployments=1 damageDealt=255 kills=1 casts=1 shield=0 heal=29 blight=32 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=132 deaths=0
   unit soul_furnace deployments=1 damageDealt=4 kills=0 casts=0 shield=16 heal=0 blight=1 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=62 deaths=1
   unit blight_spitter deployments=1 damageDealt=10 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=78 deaths=1
   unit bone_drone deployments=4 damageDealt=41 kills=0 casts=0 shield=0 heal=0 blight=0 stasis=0 riftBleed=0 burn=0 overload=0 damageTaken=127 deaths=3

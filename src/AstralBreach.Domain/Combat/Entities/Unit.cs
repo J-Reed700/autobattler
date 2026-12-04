@@ -65,8 +65,8 @@ public sealed class Unit
     public double EscalationMultiplier { get; private set; } = 1.0;
 
     public IStatusReadout Statuses => _statuses;
-    public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments;
-    public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems;
+    public IReadOnlyList<TriggerDefinition> AttachedAugments => _attachedAugments.AsReadOnly();
+    public IReadOnlyList<ItemDefinition> EquippedItems => _equippedItems.AsReadOnly();
     public int ThornsDamage { get; private set; }
     public double ExecuteThresholdPercent { get; private set; }
     public double ApexAbilityMultiplier => UnitTierBonus.AbilityMultiplierAt(Tier);
@@ -240,15 +240,7 @@ public sealed class Unit
         }
     }
 
-    public void CleanseNegativeStatuses()
-    {
-        _statuses.ConsumeAll(StatusType.Blight);
-        _statuses.ConsumeAll(StatusType.PlasmaBurn);
-        _statuses.ConsumeAll(StatusType.RiftBleed);
-        _statuses.ConsumeAll(StatusType.Overload);
-        _statuses.ConsumeAll(StatusType.Stasis);
-        _statuses.ClearFreeze();
-    }
+    public void CleanseNegativeStatuses() => _statuses.CleanseNegative();
 
     public int AddShield(int rawAmount)
     {
@@ -257,10 +249,7 @@ public sealed class Unit
             return 0;
         }
 
-        int effective = Statuses.GetStacks(StatusType.Blight) > 0
-            ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
-            : rawAmount;
-
+        int effective = ApplyBlightReduction(rawAmount);
         if (effective <= 0)
         {
             return 0;
@@ -277,10 +266,7 @@ public sealed class Unit
             return 0;
         }
 
-        int effective = Statuses.GetStacks(StatusType.Blight) > 0
-            ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
-            : rawAmount;
-
+        int effective = ApplyBlightReduction(rawAmount);
         if (effective <= 0)
         {
             return 0;
@@ -291,6 +277,10 @@ public sealed class Unit
         CurrentHp += healed;
         return healed;
     }
+
+    private int ApplyBlightReduction(int rawAmount) => Statuses.GetStacks(StatusType.Blight) > 0
+        ? (int)Math.Floor(rawAmount * BlightHealingMultiplier)
+        : rawAmount;
 
     public double AddMana(double amount)
     {

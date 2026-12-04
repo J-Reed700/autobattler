@@ -72,7 +72,7 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
         HexCoord current = origin.Value;
         for (int step = 0; step < steps && current != towardHex; step++)
         {
-            HexCoord? next = BestOpenStepToward(current, towardHex);
+            HexCoord? next = DashPath.BestOpenStepToward(current, towardHex, roster.Grid.IsInBounds, roster.Grid.IsOccupied);
             if (!next.HasValue || !roster.Grid.TryMove(unitId, next.Value))
             {
                 break;
@@ -88,28 +88,5 @@ internal sealed class UnitMovement(BattleRoster roster, UnitShifts shifts, Battl
 
         shifts.Notify(unitId, origin.Value, current, wasForced);
         return true;
-    }
-
-    /// <summary>The open neighbour of <paramref name="current"/> closest to <paramref name="towardHex"/>, the lowest of equals; null when none is closer.</summary>
-    private HexCoord? BestOpenStepToward(HexCoord current, HexCoord towardHex)
-    {
-        HexCoord? best = null;
-        int bestDistance = current.DistanceTo(towardHex);
-        foreach (HexCoord neighbour in roster.Grid.GetValidNeighbors(current))
-        {
-            if (roster.Grid.IsOccupied(neighbour))
-            {
-                continue;
-            }
-
-            int distance = neighbour.DistanceTo(towardHex);
-            if (distance < bestDistance || (distance == bestDistance && best.HasValue && neighbour.CompareTo(best.Value) < 0))
-            {
-                best = neighbour;
-                bestDistance = distance;
-            }
-        }
-
-        return best;
     }
 }

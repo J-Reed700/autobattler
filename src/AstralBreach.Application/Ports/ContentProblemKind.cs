@@ -163,5 +163,11 @@ public enum ContentProblemKind
     /// An anomaly event leaves blank a text the map shows: its description, which the preview shows, or a choice's result,
     /// which the toast shows. It lies at that text; the value is the event's title or the choice's label.
     /// </summary>
-    BlankAnomalyText = 34
+    BlankAnomalyText = 34,
+
+    /// <summary>
+    /// Two units define active abilities with the same id; it lies at the later unit's ability id, and the value is
+    /// that id.
+    /// </summary>
+    DuplicateAbilityId = 35
 }

@@ -36,7 +36,7 @@ internal sealed class RunPlayabilityChecks
         }
     }
 
-    /// <summary>A boss-tier encounter spawns a unit of the boss class. A spawn of an unknown unit is the reference check's to report.</summary>
+    /// <summary>A boss-tier encounter spawns an opening-wave unit of the boss class. A spawn of an unknown unit is the reference check's to report.</summary>
     public void BossFieldsBoss(EncounterDefinition encounter, string at)
     {
         if (!encounter.IsBoss)
@@ -45,7 +45,9 @@ internal sealed class RunPlayabilityChecks
         }
 
         bool fieldsBoss = encounter.Spawns.Any(spawn =>
-            _catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? unit) && unit.Profile.UnitClass == UnitClass.Boss);
+            !ReinforcementWaves.IsReinforcement(spawn) &&
+            _catalog.Units.TryGetValue(spawn.UnitDefId, out UnitDefinition? unit) &&
+            unit.Profile.UnitClass == UnitClass.Boss);
         bool unknownUnit = encounter.Spawns.Any(spawn => !_catalog.Units.ContainsKey(spawn.UnitDefId));
         if (!fieldsBoss && !unknownUnit)
         {

@@ -1,5 +1,7 @@
+using System.Collections.Frozen;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Damage;
 using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
@@ -24,6 +26,8 @@ internal sealed class BattleSnapshotBuilder
     private readonly ITargetingPolicy _targeting;
     private readonly IReadOnlyDictionary<UnitDefId, UnitDefinition> _unitCatalog;
     private readonly IReadOnlyDictionary<AugmentDefId, TriggerDefinition> _augmentCatalog;
+    private readonly string _playerSwarmSummonName;
+    private readonly string _enemySwarmSummonName;
 
     public BattleSnapshotBuilder(
         BattleAggregate battle,
@@ -35,6 +39,8 @@ internal sealed class BattleSnapshotBuilder
         _targeting = targeting ?? throw new ArgumentNullException(nameof(targeting));
         _unitCatalog = unitCatalog ?? throw new ArgumentNullException(nameof(unitCatalog));
         _augmentCatalog = augmentCatalog ?? throw new ArgumentNullException(nameof(augmentCatalog));
+        _playerSwarmSummonName = SwarmSummonUnits.Of(_unitCatalog.Values, Faction.Player).Name;
+        _enemySwarmSummonName = SwarmSummonUnits.Of(_unitCatalog.Values, Faction.Enemy).Name;
     }
 
     /// <summary>The battle as it stands, fought in <paramref name="mode"/>.</summary>
@@ -118,7 +124,7 @@ internal sealed class BattleSnapshotBuilder
                 Shield: u.Shield,
                 Mana: u.Mana,
                 IsFrozen: u.Statuses.IsFrozen,
-                Statuses: new Dictionary<StatusType, int>(u.Statuses.AllStacks),
+                Statuses: u.Statuses.AllStacks.ToFrozenDictionary(),
                 CanReposition: _battle.CanRepositionUnit(u.Id)),
             Stats: BuildStats(u),
             Loadout: BuildLoadout(u));
@@ -212,7 +218,7 @@ internal sealed class BattleSnapshotBuilder
             TraitSynergyService.Tier2Threshold,
             BlightBonuses.BurnIntervalSeconds,
             BlightBonuses.StacksShedPerBurn,
-            SwarmSummonUnits.Of(_unitCatalog.Values, side).Name);
+            side == Faction.Player ? _playerSwarmSummonName : _enemySwarmSummonName);
         return [.. active.Select(t => new TraitSynergySnapshot(t.Trait, t.UniqueUnitCount, t.ActiveTier, t.NextThreshold, t.Bonuses, figures))];
     }
 
@@ -230,6 +236,7 @@ internal sealed class BattleSnapshotBuilder
         List<PositionedUnit> playerTargets =
             _battle.GetAliveUnits(Faction.Player).Select(u => new PositionedUnit(u, PositionOf(u))).ToList();
 
+        TraitSynergies enemySynergies = _battle.SynergiesOf(Faction.Enemy);
         var intents = new List<EnemyIntentSnapshot>();
         foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
         {
@@ -244,7 +251,7 @@ internal sealed class BattleSnapshotBuilder
                 EnemyPosition: enemyPos,
                 TargetUnitId: target?.Unit.Id,
                 TargetPosition: target?.Pos,
-                PredictedDamage: enemy.EffectiveAttack,
+                PredictedDamage: BasicAttackDamage.For(enemy, enemySynergies),
                 WillCastAbilitySoon: willCastAbilitySoon));
         }
 

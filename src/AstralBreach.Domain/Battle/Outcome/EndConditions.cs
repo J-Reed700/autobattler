@@ -47,7 +47,7 @@ internal sealed class EndConditions(
     }
 
     private bool EnemyIsBeaten() => isBossEncounter
-        ? !roster.GetAlive(Faction.Enemy).Any(unit => unit.IsBoss)
+        ? !roster.GetAlive(Faction.Enemy).Any(unit => unit.IsBoss) && !waves.HasPendingBoss
         : roster.GetAlive(Faction.Enemy).Count == 0 && !waves.AnyPending;
 
     private void End(BattleOutcome outcome, int commanderHpLeft)

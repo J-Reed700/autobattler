@@ -53,6 +53,20 @@ public sealed class RunPlayabilityChecksTests
     }
 
     [Fact]
+    public void ABossEncounterWhoseOnlyBossArrivesAsAReinforcementIsReportedAtTheEncounter()
+    {
+        SyntheticContentCatalog catalog = Real();
+        UnitDefId trooper = catalog.Units.Values.First(static unit => unit.Profile.UnitClass != UnitClass.Boss).Id;
+        UnitDefId bossUnit = catalog.Units.Values.First(static unit => unit.Profile.UnitClass == UnitClass.Boss).Id;
+        EncounterDefinition boss = catalog.Encounters.Values.First(static encounter => encounter.IsBoss);
+        catalog.Put(boss with { Spawns = [new EnemySpawnSpec(trooper, 4, 2), new EnemySpawnSpec(bossUnit, 5, 2, SpawnPulse: 2)] });
+
+        Assert.Equal(
+            [new ContentProblem(ContentProblemKind.BossEncounterWithoutBoss, $"{EncountersSection}[{boss.Id.Value}]", boss.Name)],
+            Problems(catalog, ContentProblemKind.BossEncounterWithoutBoss));
+    }
+
+    [Fact]
     public void ABossEncounterWhoseSpawnIsUnknownRaisesOnlyTheReferenceProblem()
     {
         SyntheticContentCatalog catalog = Real();
