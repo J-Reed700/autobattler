@@ -2,7 +2,7 @@ using System.Buffers.Binary;
 using System.IO.Compression;
 using PixelForge.Imaging;
 
-namespace AstralBreach.Art.Sheet;
+namespace UnitForge.Harness;
 
 /// <summary>Encodes a <see cref="PixelCanvas"/> as an RGBA8 PNG (the game uploads raw RGBA bytes instead).</summary>
 public static class PngEncoder

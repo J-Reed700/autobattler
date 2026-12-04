@@ -34,14 +34,14 @@ internal static class TriggerSeam
         ArgumentNullException.ThrowIfNull(content);
         return content.Units.Values
             .OrderBy(unit => unit.Id.Value, StringComparer.Ordinal)
-            .SelectMany(unit => unit.InnateTriggers.Select(innate => (innate.Id, unit.Id)));
+            .SelectMany(unit => unit.Kit.InnateTriggers.Select(innate => (innate.Id, unit.Id)));
     }
 
     /// <summary>The triggers that items grant to the commander who carries them.</summary>
     public static IEnumerable<AugmentDefId> ItemTriggers(IContentCatalog content)
     {
         ArgumentNullException.ThrowIfNull(content);
-        return content.Items.Values.Select(item => item.GrantedAugmentId).OfType<AugmentDefId>();
+        return content.Items.Values.Select(item => item.Opening.GrantedAugmentId).OfType<AugmentDefId>();
     }
 
     /// <summary>The triggers that doctrines attach to the enemy that bears them.</summary>
@@ -51,21 +51,24 @@ internal static class TriggerSeam
         return content.Doctrines.Values.SelectMany(doctrine => doctrine.Triggers).Select(trigger => trigger.Id);
     }
 
-    // A passive trigger names no event. Content names events as the battle's events do, in any case.
+    // A passive trigger names no event. Content names events exactly as the battle's events are named.
     private static TriggerEvent EventOf(TriggerDefinition definition)
     {
-        if (definition.EventKind.Length == 0)
+        if (definition.Reaction is not { } reaction)
         {
             return TriggerEvent.None;
         }
 
-        return Enum.TryParse(definition.EventKind, ignoreCase: true, out TriggerEvent kind) && Enum.IsDefined(kind)
+        return Enum.TryParse(reaction.Event.Name, out TriggerEvent kind) && Enum.IsDefined(kind)
             ? kind
-            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {definition.EventKind}, which the harness cannot raise.");
+            : throw new HarnessFaultException($"Trigger {definition.Id} waits for {reaction.Event.Name}, which the harness cannot raise.");
     }
 
-    private static TriggerFilter FilterOf(TriggerDefinition definition) =>
-        definition.OwnerOnly ? TriggerFilter.Owner
-        : definition.AlliedOnly ? TriggerFilter.Allies
-        : TriggerFilter.Anyone;
+    private static TriggerFilter FilterOf(TriggerDefinition definition) => definition.Reaction?.Scope switch
+    {
+        TriggerScope.Owner => TriggerFilter.Owner,
+        TriggerScope.Allied => TriggerFilter.Allies,
+        TriggerScope.Any or null => TriggerFilter.Anyone,
+        _ => throw new HarnessFaultException($"Trigger {definition.Id} has a scope the harness does not know.")
+    };
 }

@@ -8,6 +8,7 @@ using AstralBreach.Domain.Content.Effects.Riders;
 using AstralBreach.Domain.Content.Effects.Targeting;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -19,7 +20,7 @@ namespace AstralBreach.Application.Tests;
 /// </summary>
 public sealed class ContentTextPromiseTests
 {
-    private readonly JsonContentCatalog _content = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _content = ShippedContent.Catalog;
 
     /// <summary>Overcharge Thrust: "Fire a 2-hex Flux line for 16 damage + 2 Overload and shield self 16."</summary>
     [Fact]
@@ -53,7 +54,7 @@ public sealed class ContentTextPromiseTests
     [Fact]
     public void CommandGuidonShieldsTheAlliesBesideIt()
     {
-        TargetedStep step = Assert.Single(_content.GetAugment(new AugmentDefId("innate_banner_tactician")).Effects.OfType<TargetedStep>());
+        TargetedStep step = Assert.Single(_content.GetAugment(new AugmentDefId("innate_banner_tactician")).Reaction!.Effects.OfType<TargetedStep>());
 
         Assert.Equal(TargetSide.Allies, Assert.IsType<AdjacentSelector>(step.Targets).Side);
         Assert.Contains(new GrantShieldAction(new FlatAmount(10)), step.Actions);
@@ -111,16 +112,15 @@ public sealed class ContentTextPromiseTests
 
     /// <summary>Each augment, card that attaches one, item and enchantment, with its text and the Haste it adds.</summary>
     private IEnumerable<(string Owner, string Text, double Haste)> HasteBonuses() =>
-        _content.Augments.Values.Select(augment => (augment.Id.Value, augment.Description, augment.BonusHaste))
+        _content.Augments.Values.Select(augment => (augment.Id.Value, augment.Description, augment.Attachment.StatBonuses.Haste))
             .Concat(_content.Cards.Values
-                .Where(card => card.AugmentDefId.HasValue)
-                .Select(card => (card.Id.Value, card.Description, _content.Augments[card.AugmentDefId!.Value].BonusHaste)))
-            .Concat(_content.Items.Values.Select(item => (item.Id.Value, item.Description, item.BonusHaste)))
-            .Concat(_content.Enchantments.Values.Select(enchantment => (enchantment.Id.Value, enchantment.Description, enchantment.BonusHaste)));
+                .Where(card => card.Play.AugmentDefId.HasValue)
+                .Select(card => (card.Id.Value, card.Description, _content.Augments[card.Play.AugmentDefId!.Value].Attachment.StatBonuses.Haste)))
+            .Concat(_content.Items.Values.Select(item => (item.Id.Value, item.Description, item.StatBonuses.Haste)))
+            .Concat(_content.Enchantments.Values.Select(enchantment => (enchantment.Id.Value, enchantment.Description, enchantment.StatBonuses.Haste)));
 
     /// <summary>
-    /// A unit's tier summary states what promotion gives it: the Veteran text, written into its data or defaulted by the
-    /// rule, names exactly the gains tier 2 adds beyond the flat promotion bonus.
+    /// A unit's tier summary states what promotion gives it: the Veteran text its data states names exactly the gains tier 2 adds beyond the flat promotion bonus.
     /// </summary>
     [Fact]
     public void EveryVeteranSummaryStatesWhatTierTwoGives()
@@ -129,15 +129,14 @@ public sealed class ContentTextPromiseTests
         {
             string expected = "★★ Veteran: " + GainsText(VeteranGains(definition));
 
-            Assert.Equal(expected, PromotedUnit(definition with { Tier2BonusSummary = null }, 2).UnlockedTierSummary);
             Assert.True(
-                definition.Tier2BonusSummary is null || definition.Tier2BonusSummary == expected,
-                $"{definition.Id.Value} ({definition.MovementArchetype}) says \"{definition.Tier2BonusSummary}\" but tier 2 gives: {expected}");
+                definition.Promotion.Tier2BonusSummary is null || definition.Promotion.Tier2BonusSummary == expected,
+                $"{definition.Id.Value} ({definition.Profile.MovementArchetype}) says \"{definition.Promotion.Tier2BonusSummary}\" but tier 2 gives: {expected}");
         });
     }
 
     /// <summary>
-    /// The Apex text, written into data or defaulted by the rule, names exactly the ability multiplier and the stats
+    /// The Apex text its data states names exactly the ability multiplier and the stats
     /// tier 3 adds, and claims no per-Pulse effect: Apex Surge shows under its own description.
     /// </summary>
     [Fact]
@@ -146,12 +145,10 @@ public sealed class ContentTextPromiseTests
         Assert.All(_content.Units.Values, definition =>
         {
             string expected = "★★★ Apex: " + GainsText(ApexGains(definition));
-            string defaulted = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 3).UnlockedTierSummary!;
 
-            Assert.EndsWith(expected, defaulted, StringComparison.Ordinal);
             Assert.True(
-                definition.Tier3BonusSummary is null || definition.Tier3BonusSummary == expected,
-                $"{definition.Id.Value} says \"{definition.Tier3BonusSummary}\" but tier 3 gives: {expected}");
+                definition.Promotion.Tier3BonusSummary is null || definition.Promotion.Tier3BonusSummary == expected,
+                $"{definition.Id.Value} says \"{definition.Promotion.Tier3BonusSummary}\" but tier 3 gives: {expected}");
         });
     }
 
@@ -163,7 +160,7 @@ public sealed class ContentTextPromiseTests
     public void ApexSurgeStatesTheShieldAndManaItGrants()
     {
         TriggerDefinition surge = _content.GetAugment(new AugmentDefId("tier3_apex_surge"));
-        List<TargetedStep> steps = [.. surge.Effects.OfType<TargetedStep>()];
+        List<TargetedStep> steps = [.. surge.Reaction!.Effects.OfType<TargetedStep>()];
         int shield = Assert.IsType<FluxScaledAmount>(Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantShieldAction>()).Amount).Base;
         int mana = Assert.Single(steps.SelectMany(step => step.Actions).OfType<GrantManaAction>()).Mana;
 
@@ -176,15 +173,15 @@ public sealed class ContentTextPromiseTests
     private static List<string> VeteranGains(UnitDefinition definition)
     {
         UnitStats flat = definition.BaseStats.WithPromotionBonus();
-        Unit unit = PromotedUnit(definition with { Tier2BonusSummary = null }, 2);
+        Unit unit = PromotedUnit(definition with { Promotion = definition.Promotion with { Tier2BonusSummary = null } }, 2);
         return [.. StatGains(flat, unit.Stats), .. ThornsAndExecuteGains(unit)];
     }
 
     /// <summary>What tier 3 adds to <paramref name="definition"/>'s unit beyond the flat promotion bonus.</summary>
     private static List<string> ApexGains(UnitDefinition definition)
     {
-        Unit veteran = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 2);
-        Unit apex = PromotedUnit(definition with { Tier2BonusSummary = null, Tier3BonusSummary = null }, 3);
+        Unit veteran = PromotedUnit(definition with { Promotion = definition.Promotion with { Tier2BonusSummary = null, Tier3BonusSummary = null } }, 2);
+        Unit apex = PromotedUnit(definition with { Promotion = definition.Promotion with { Tier2BonusSummary = null, Tier3BonusSummary = null } }, 3);
         List<string> gains = [];
         if (apex.ApexAbilityMultiplier > 1.0)
         {
@@ -211,10 +208,10 @@ public sealed class ContentTextPromiseTests
         (string Name, double Gain, string Unit)[] deltas =
         [
             ("Max HP", actual.MaxHp - flat.MaxHp, ""),
-            ("Attack", actual.Attack - flat.Attack, ""),
-            ("Flux", actual.Flux - flat.Flux, ""),
-            ("Haste", actual.Haste - flat.Haste, ""),
-            ("Crit Chance", (actual.CritChance - flat.CritChance) * 100, "%"),
+            ("Attack", actual.Offense.Attack - flat.Offense.Attack, ""),
+            ("Flux", actual.Offense.Flux - flat.Offense.Flux, ""),
+            ("Haste", actual.Offense.Haste - flat.Offense.Haste, ""),
+            ("Crit Chance", (actual.Offense.CritChance - flat.Offense.CritChance) * 100, "%"),
             ("Armor", actual.Armor - flat.Armor, ""),
             ("Leech", (actual.Leech - flat.Leech) * 100, "%"),
             ("Range", actual.Range - flat.Range, "")
@@ -246,7 +243,7 @@ public sealed class ContentTextPromiseTests
 
     private AbilityDefinition AbilityNamed(string abilityId) =>
         _content.Units.Values
-            .Select(unit => unit.ActiveAbility)
+            .Select(unit => unit.Kit.ActiveAbility)
             .OfType<AbilityDefinition>()
             .Single(ability => ability.Id == new AbilityDefId(abilityId));
 
@@ -257,10 +254,10 @@ public sealed class ContentTextPromiseTests
     {
         if (_content.Cards.TryGetValue(new CardDefId(owner), out CardDefinition? card))
         {
-            return card.OrderEffects ?? throw new InvalidOperationException($"{owner} is not an order card.");
+            return card.Play.OrderEffects ?? throw new InvalidOperationException($"{owner} is not an order card.");
         }
 
-        return _content.Augments.TryGetValue(new AugmentDefId(owner), out TriggerDefinition? trigger) ? trigger.Effects : Ability(owner);
+        return _content.Augments.TryGetValue(new AugmentDefId(owner), out TriggerDefinition? trigger) ? trigger.Reaction?.Effects ?? [] : Ability(owner);
     }
 
     /// <summary>The text of the card, augment or ability named <paramref name="owner"/>.</summary>

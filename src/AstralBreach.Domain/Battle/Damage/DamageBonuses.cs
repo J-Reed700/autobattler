@@ -15,9 +15,9 @@ internal sealed class DamageBonuses(BattleSynergies synergies, IRandomNumberGene
     /// <paramref name="amount"/> raised by the source's side's Flux synergy, and its Forge synergy for a unit of the
     /// Forge offense's tier, when it is ability Flux damage from a unit; otherwise as it is.
     /// </summary>
-    public int WithFlux(Unit? source, int amount, DamageType damageType, bool isAbilityDamage)
+    public int WithFlux(Unit? source, int amount, DamageType damageType, DamageOrigin origin)
     {
-        if (!isAbilityDamage || damageType != DamageType.Flux || source is null)
+        if (!origin.IsAbility() || damageType != DamageType.Flux || source is null)
         {
             return amount;
         }
@@ -28,19 +28,19 @@ internal sealed class DamageBonuses(BattleSynergies synergies, IRandomNumberGene
     }
 
     /// <summary>
-    /// Rolls whether a hit that may crit does, at the source's chance raised by its side's Reaper synergy, and returns
+    /// Rolls whether a hit that may crit, as its origin decides, does, at the source's chance raised by its side's Reaper synergy, and returns
     /// the critical amount; null when it does not crit. A roll is drawn only when the chance is above 0.
     /// </summary>
-    public int? Critical(Unit? source, int amount, bool allowCrit)
+    public int? Critical(Unit? source, int amount, DamageOrigin origin)
     {
-        if (!allowCrit || source is null)
+        if (!origin.CanCrit() || source is null)
         {
             return null;
         }
 
         TraitSynergies side = synergies.For(source.Faction);
-        double chance = Math.Clamp(source.Stats.CritChance + side.BonusCritChance, 0.0, 1.0);
-        double multiplier = Math.Max(1.0, source.Stats.CritMultiplier) + side.BonusCritMultiplier;
+        double chance = Math.Clamp(source.Stats.Offense.CritChance + side.BonusCritChance, 0.0, 1.0);
+        double multiplier = source.Stats.Offense.CritMultiplier + side.BonusCritMultiplier;
         return chance > 0.0 && rng.NextDouble() < chance ? (int)Math.Round(amount * multiplier) : null;
     }
 }

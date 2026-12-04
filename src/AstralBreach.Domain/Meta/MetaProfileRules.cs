@@ -30,7 +30,7 @@ internal static class MetaProfileRules
     /// </summary>
     private static void CheckTotals(MetaProfile profile)
     {
-        int recentVictories = profile.RecentRuns.Count(static entry => entry.Victory);
+        int recentVictories = profile.RecentRuns.Count(static entry => entry.Outcome.Victory);
         int recentDefeats = profile.RecentRuns.Count - recentVictories;
         UnreachableStateException.ThrowUnless(
             profile.RecentRuns.Count <= MetaProfile.MaxRecentRuns,
@@ -42,7 +42,7 @@ internal static class MetaProfileRules
             profile.TotalRuns - profile.TotalVictories >= recentDefeats,
             $"Saved profile counts {profile.TotalRuns} runs and {profile.TotalVictories} victories but recent runs hold {recentDefeats} defeats.");
         UnreachableStateException.ThrowUnless(
-            profile.RecentRuns.Select(static entry => entry.RunId).Distinct(StringComparer.Ordinal).Count() == profile.RecentRuns.Count,
+            profile.RecentRuns.Select(static entry => entry.Identity.RunId).Distinct().Count() == profile.RecentRuns.Count,
             "Saved profile records a run twice.");
     }
 
@@ -52,21 +52,23 @@ internal static class MetaProfileRules
     /// </summary>
     private static void CheckEntry(RunHistoryEntry entry)
     {
+        RunIdentity run = entry.Identity;
+        RunOutcome outcome = entry.Outcome;
         UnreachableStateException.ThrowUnless(
-            RunIds.Names(entry.RunId, entry.Seed, entry.CommanderId),
-            $"Saved run history entry '{entry.RunId}' is not named for its seed and commander.");
-        RequireBreachDepth(entry.BreachDepth, $"run '{entry.RunId}' was played at breach depth");
+            run.IsNamedForSeedAndCommander,
+            $"Saved run history entry '{run.RunId}' is not named for its seed and commander.");
+        RequireBreachDepth(run.BreachDepth, $"run '{run.RunId}' was played at breach depth");
         UnreachableStateException.ThrowUnless(
-            RunActs.IsAct(entry.ActReached),
-            $"Saved run '{entry.RunId}' reached Act {entry.ActReached}; {RunActs.PlayedRange}.");
+            RunActs.IsAct(outcome.ActReached),
+            $"Saved run '{run.RunId}' reached Act {outcome.ActReached}; {RunActs.PlayedRange}.");
         UnreachableStateException.ThrowUnless(
-            !entry.Victory || RunActs.IsLast(entry.ActReached),
-            $"Saved run '{entry.RunId}' was won in Act {entry.ActReached}; a run is won by beating Act {RunActs.Total}.");
-        RequireAtLeast(entry.BattlesWon, 0, $"run '{entry.RunId}' has battles won");
-        RequireAtLeast(entry.ElitesDefeated, 0, $"run '{entry.RunId}' has elites defeated");
+            !outcome.Victory || RunActs.IsLast(outcome.ActReached),
+            $"Saved run '{run.RunId}' was won in Act {outcome.ActReached}; a run is won by beating Act {RunActs.Total}.");
+        RequireAtLeast(outcome.BattlesWon, 0, $"run '{run.RunId}' has battles won");
+        RequireAtLeast(outcome.ElitesDefeated, 0, $"run '{run.RunId}' has elites defeated");
         UnreachableStateException.ThrowUnless(
-            entry.ElitesDefeated <= entry.BattlesWon,
-            $"Saved run '{entry.RunId}' defeated {entry.ElitesDefeated} elites in {entry.BattlesWon} battles won; every elite defeated is a battle won.");
+            outcome.ElitesDefeated <= outcome.BattlesWon,
+            $"Saved run '{run.RunId}' defeated {outcome.ElitesDefeated} elites in {outcome.BattlesWon} battles won; every elite defeated is a battle won.");
     }
 
     /// <summary>
@@ -83,14 +85,14 @@ internal static class MetaProfileRules
         UnreachableStateException.ThrowUnless(
             profile.HighestDepthByCommander.Count <= profile.TotalVictories,
             $"Saved profile has depths cleared for {profile.HighestDepthByCommander.Count} commanders in {profile.TotalVictories} victories.");
-        foreach (RunHistoryEntry victory in profile.RecentRuns.Where(static entry => entry.Victory))
+        foreach (RunIdentity won in profile.RecentRuns.Where(static entry => entry.Outcome.Victory).Select(static entry => entry.Identity))
         {
             UnreachableStateException.ThrowUnless(
-                profile.HighestDepthByCommander.TryGetValue(victory.CommanderId, out int highest),
-                $"Saved run '{victory.RunId}' was won, but {victory.CommanderId} has no depth cleared.");
+                profile.HighestDepthByCommander.TryGetValue(won.CommanderId, out int highest),
+                $"Saved run '{won.RunId}' was won, but {won.CommanderId} has no depth cleared.");
             UnreachableStateException.ThrowUnless(
-                highest >= victory.BreachDepth,
-                $"Saved run '{victory.RunId}' was won at breach depth {victory.BreachDepth}, deeper than {victory.CommanderId} has cleared, {highest}.");
+                highest >= won.BreachDepth,
+                $"Saved run '{won.RunId}' was won at breach depth {won.BreachDepth}, deeper than {won.CommanderId} has cleared, {highest}.");
         }
     }
 

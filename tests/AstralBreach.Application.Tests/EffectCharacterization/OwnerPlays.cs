@@ -46,7 +46,7 @@ internal sealed class OwnerPlays
 
     private IEnumerable<OwnerPlay> Cards(CardDefId card, ArenaLayout layout)
     {
-        CardTargetRule rule = _content.GetCard(card).TargetRule;
+        CardTargetRule rule = _content.GetCard(card).Play.TargetRule;
         for (int choice = 0; choice < PlayTargets.Count(rule); choice++)
         {
             int aim = choice;
@@ -73,7 +73,7 @@ internal sealed class OwnerPlays
             return;
         }
 
-        battle.GrantMana(null, caster.Id, caster.Stats.MaxMana);
+        battle.GrantMana(null, caster.Id, caster.Stats.Mana.Max);
         if (battle.Phase == BattlePhase.Command)
         {
             battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
@@ -124,7 +124,7 @@ internal sealed class OwnerPlays
             : arena.Caster;
         if (bearer is not null)
         {
-            arena.Battle.AttachAugment(bearer.Id, trigger);
+            arena.Battle.TryAttachAugment(bearer.Id, trigger);
         }
 
         return bearer;
@@ -151,6 +151,6 @@ internal sealed class OwnerPlays
         HexCoord near = beside is not null ? arena.PositionOf(beside)
             : faction == Faction.Player ? PlayerSpawnHex
             : EnemySpawnHex;
-        return arena.Battle.SummonUnitNear(unit, faction, near);
+        return arena.Battle.TrySummonUnitNear(unit, faction, near);
     }
 }

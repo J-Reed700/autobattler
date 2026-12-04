@@ -1,30 +1,29 @@
 using System.Collections.Immutable;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.BalanceRunner.Simulation;
 
-/// <summary>Picks the relic an act's boss rewards: one of the boss relics, and once they are all owned, one of the rare relics.</summary>
+/// <summary>Picks the relic an act's boss rewards from the first tier the game offers that holds one the run lacks.</summary>
 internal static class RewardRelicPicker
 {
     /// <summary>
-    /// A relic the run does not own, drawn with <paramref name="rng"/>. The boss pool is drawn from first, and the rare pool
-    /// only when the boss pool has nothing left, so a run draws from <paramref name="rng"/> once either way.
+    /// A relic the run does not own, drawn with <paramref name="rng"/> from the first of <see cref="BossRelicTiers"/>'s
+    /// tiers that has one, so a run draws from <paramref name="rng"/> once.
     /// </summary>
-    /// <exception cref="InvalidOperationException">The run owns every relic of both pools.</exception>
+    /// <exception cref="InvalidOperationException">The run owns every relic a boss can offer.</exception>
     public static RelicDefId Pick(
         IReadOnlyCollection<RelicDefId> owned,
-        RewardRelicPools pools,
+        ImmutableArray<RelicDefinition> relics,
         string commanderId,
         int fightNumber,
-        DeterministicRng rng) =>
-        RandomUnowned(owned, pools.Boss, rng)
-            ?? RandomUnowned(owned, pools.Rare, rng)
-            ?? throw new InvalidOperationException(
-                $"Commander '{commanderId}' owns every boss relic and rare relic, so the boss of fight {fightNumber} has none to reward.");
-
-    private static RelicDefId? RandomUnowned(IReadOnlyCollection<RelicDefId> owned, ImmutableArray<RelicDefId> pool, DeterministicRng rng)
+        DeterministicRng rng)
     {
-        List<RelicDefId> available = pool.Where(relic => !owned.Contains(relic)).ToList();
-        return available.Count > 0 ? available[rng.NextInt(available.Count)] : null;
+        ImmutableArray<RelicDefinition> available = BossRelicTiers.Unowned(relics, owned).FirstOrDefault(tier => !tier.IsEmpty);
+        return available.IsDefaultOrEmpty
+            ? throw new InvalidOperationException(
+                $"Commander '{commanderId}' owns every relic a boss offers, so the boss of fight {fightNumber} has none to reward.")
+            : available[rng.NextInt(available.Length)].Id;
     }
 }

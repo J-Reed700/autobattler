@@ -1,7 +1,7 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Geometry;
-using AstralBreach.Client.Scenes.Board.Standees.Look;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -14,12 +14,15 @@ namespace AstralBreach.Client.Scenes.Board.Standees;
 /// </summary>
 internal sealed class StandeeRoster
 {
+    private readonly ArtLibrary _art;
     private readonly Node3D _layer;
     private readonly RemovedUnits _removed;
     private readonly Dictionary<UnitId, UnitStandee3D> _standees = [];
+    private UnitId? _commander;
 
-    public StandeeRoster(Node3D layer, RemovedUnits removed)
+    public StandeeRoster(ArtLibrary art, Node3D layer, RemovedUnits removed)
     {
+        _art = art;
         _layer = layer;
         _removed = removed;
     }
@@ -33,13 +36,14 @@ internal sealed class StandeeRoster
     /// </summary>
     public void Sync(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics)
     {
+        _commander = snapshot.Commander.UnitId;
         var aliveIds = new HashSet<UnitId>();
         foreach (UnitSnapshot unit in snapshot.Battlefield.Units)
         {
             aliveIds.Add(unit.Id);
             UnitStandee3D standee = _standees.TryGetValue(unit.Id, out UnitStandee3D? existing) ? existing : AddStandee(unit.Id);
             standee.SyncState(unit, BoardGeometry.FloorOf(unit.Position), instant);
-            if (PlayerCommander.Is(unit))
+            if (unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(commanderCosmetics);
             }
@@ -53,7 +57,7 @@ internal sealed class StandeeRoster
     {
         foreach (UnitStandee3D standee in _standees.Values)
         {
-            if (standee.Snapshot is { } unit && PlayerCommander.Is(unit))
+            if (standee.Snapshot is { } unit && unit.Id == _commander)
             {
                 standee.ApplyHeroCosmetics(cosmetics);
             }
@@ -96,13 +100,25 @@ internal sealed class StandeeRoster
             .Where(pair => pair.Key != excluded && pair.Value.Position.DistanceSquaredTo(epicenter) <= reachSquared)
             .Select(pair => pair.Value);
 
+    /// <summary>Removes every standee immediately without recording deaths.</summary>
+    public void Clear()
+    {
+        foreach (UnitStandee3D standee in _standees.Values)
+        {
+            _layer.RemoveChild(standee);
+            standee.QueueFree();
+        }
+
+        _standees.Clear();
+    }
+
     // Sync shows each standee its unit's snapshot as it adds it, so a standee without one is a broken roster.
     private static BoardUnit UnitOf(UnitId id, UnitStandee3D standee) =>
         new(id, standee.Position, standee.Snapshot ?? throw new InvalidOperationException($"Unit {id.Value}'s standee has shown no snapshot."));
 
     private UnitStandee3D AddStandee(UnitId id)
     {
-        var standee = new UnitStandee3D { Name = $"Standee_{id.Value}" };
+        var standee = new UnitStandee3D(_art) { Name = $"Standee_{id.Value}" };
         _layer.AddChild(standee);
         _standees[id] = standee;
         return standee;

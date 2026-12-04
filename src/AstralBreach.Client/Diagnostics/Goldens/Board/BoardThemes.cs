@@ -1,4 +1,6 @@
+using AstralBreach.Application.Rules;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -36,15 +38,15 @@ internal sealed class BoardThemes
 
     private IEnumerable<GoldenCue> Polarities()
     {
-        _stage.Board.SetPolarityTheme(BattlePolarity.Solar, active: true, instant: true);
+        _stage.Board.SnapPolarityTheme(BattlePolarity.Solar, active: true);
         yield return GoldenCue.Checkpoint("Solar polarity lighting, set at once");
-        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: true, instant: false);
+        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: true);
         foreach (GoldenCue cue in BoardWatch.Frames("Umbral polarity lighting, eased to", SettleFrames))
         {
             yield return cue;
         }
 
-        _stage.Board.SetPolarityTheme(BattlePolarity.Umbral, active: false, instant: true);
+        _stage.Board.SnapPolarityTheme(BattlePolarity.Umbral, active: false);
         yield return GoldenCue.Checkpoint("polarity lighting off, set at once");
     }
 
@@ -89,7 +91,19 @@ internal sealed class BoardThemes
         {
             Battlefield = battle.Battlefield with
             {
-                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, ActiveBonusSummary: "")],
+                ActiveTraits = [.. battle.Battlefield.ActiveTraits, new TraitSynergySnapshot(UnitTrait.Eclipse, units, ActiveTier: units, NextThreshold: 2, Bonuses: TraitBonusTable.For(Faction.Player), Figures: EclipseFigures())],
             },
         };
+
+    // An Eclipse synergy's words never name the Swarm summon, so the golden's synergy has none.
+    private static TraitSynergyFigures EclipseFigures()
+    {
+        RuleFigures rules = RuleFigures.Current;
+        return new TraitSynergyFigures(
+            rules.Traits.Tier1Threshold,
+            rules.Traits.Tier2Threshold,
+            rules.Statuses.Blight.TraitBurnIntervalSeconds,
+            rules.Statuses.Blight.TraitStacksShedPerBurn,
+            SwarmSummonName: string.Empty);
+    }
 }

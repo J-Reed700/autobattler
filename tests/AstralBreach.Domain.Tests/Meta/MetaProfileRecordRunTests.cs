@@ -1,5 +1,6 @@
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Tests.Meta;
 
@@ -14,16 +15,24 @@ public sealed class MetaProfileRecordRunTests
     private static readonly CommanderDefId Kaelen = new("kaelen");
 
     private static readonly RunHistoryEntry VaelisDefeat = new(
-        "run-1", 1UL, Vaelis, "Vaelis", BattleModeKind.TacticalClash, 2, false, 2, 3, 1, T0);
+        new RunIdentity(new RunId("run-1"), 1UL, Vaelis, BattleModeKind.TacticalClash, 2),
+        new RunOutcome(false, 2, 3, 1),
+        T0);
 
     private static readonly RunHistoryEntry VaelisWin = new(
-        "run-2", 2UL, Vaelis, "Vaelis", BattleModeKind.TacticalClash, 2, true, 3, 9, 2, T0.AddMinutes(10));
+        new RunIdentity(new RunId("run-2"), 2UL, Vaelis, BattleModeKind.TacticalClash, 2),
+        new RunOutcome(true, 3, 9, 2),
+        T0.AddMinutes(10));
 
     private static readonly RunHistoryEntry KaelenDeepWin = new(
-        "run-3", 3UL, Kaelen, "Kaelen", BattleModeKind.RealtimeBlitz, 4, true, 3, 10, 3, T0.AddMinutes(20));
+        new RunIdentity(new RunId("run-3"), 3UL, Kaelen, BattleModeKind.RealtimeBlitz, 4),
+        new RunOutcome(true, 3, 10, 3),
+        T0.AddMinutes(20));
 
     private static readonly RunHistoryEntry KaelenShallowWin = new(
-        "run-4", 4UL, Kaelen, "Kaelen", BattleModeKind.TacticalClash, 1, true, 3, 8, 1, T0.AddMinutes(30));
+        new RunIdentity(new RunId("run-4"), 4UL, Kaelen, BattleModeKind.TacticalClash, 1),
+        new RunOutcome(true, 3, 8, 1),
+        T0.AddMinutes(30));
 
     [Fact]
     public void AnEmptyProfileHasRecordedNothing()
@@ -99,13 +108,15 @@ public sealed class MetaProfileRecordRunTests
         for (int i = 5; i <= 25; i++)
         {
             profile = profile.RecordRun(new RunHistoryEntry(
-                $"run-{i}", (ulong)i, Vaelis, "Vaelis", BattleModeKind.TacticalClash, 0, false, 1, 1, 0, T0.AddMinutes(i)));
+                new RunIdentity(new RunId($"run-{i}"), (ulong)i, Vaelis, BattleModeKind.TacticalClash, 0),
+                new RunOutcome(false, 1, 1, 0),
+                T0.AddMinutes(i)));
         }
 
         Assert.Equal(25, profile.TotalRuns);
         Assert.Equal(MetaProfile.MaxRecentRuns, profile.RecentRuns.Count);
-        Assert.Equal("run-25", profile.RecentRuns[0].RunId);
-        Assert.Equal("run-6", profile.RecentRuns[^1].RunId);
+        Assert.Equal(new RunId("run-25"), profile.RecentRuns[0].Identity.RunId);
+        Assert.Equal(new RunId("run-6"), profile.RecentRuns[^1].Identity.RunId);
     }
 
     private static MetaProfile AfterTheDefeatAndTheWin() => MetaProfile.Empty.RecordRun(VaelisDefeat).RecordRun(VaelisWin);

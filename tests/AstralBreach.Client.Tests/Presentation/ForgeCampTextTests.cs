@@ -56,16 +56,15 @@ public sealed class ForgeCampTextTests
     {
         Assert.Equal(
             "Repair Hull (+25% Max HP) or Enchant a Unit/Banner.",
-            ForgeCampText.MapPreview(QuarterRest, [Upgraded, Upgraded with { RunCardId = 5 }]));
+            ForgeCampText.MapPreview(QuarterRest, [Upgraded, Upgraded with { RunCardId = new RunCardId(5) }]));
     }
 
     private static CommanderDefinition Commander() => new(
         new CommanderDefId("commander_test"),
+        0,
         new UnitDefId("unit_test"),
         "Test Commander",
-        "Tester",
         FactionTags.Neutral,
-        "A test commander.",
-        new RelicDefId("relic_test"),
-        StarterDeckCardIds: []);
+        new CommanderBlurb("Tester", "A test commander."),
+        new StartingKit(new RelicDefId("relic_test"), DeckCardIds: []));
 }

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using static AstralBreach.Client.Tests.Presentation.TestDeckCards;
 
@@ -6,10 +7,10 @@ namespace AstralBreach.Client.Tests.Presentation;
 public sealed class CardUpgradeTextTests
 {
     [Fact]
-    public void PreviewsTheCostBeforeAndAfterTheUpgrade()
+    public void TheCostAfterTheUpgradeIsTheUpgradesCost()
     {
-        Assert.Equal("2 → 1 ⚡", CardUpgradeText.CostPreview(Costly));
-        Assert.Equal("X → X+1 ⚡", CardUpgradeText.CostPreview(XCost));
+        Assert.Equal(new EnergyCostSnapshot(1, false, 0), CardUpgradeText.CostAfter(Costly));
+        Assert.Equal(new EnergyCostSnapshot(0, true, 1), CardUpgradeText.CostAfter(XCost));
     }
 
     [Fact]
@@ -29,13 +30,13 @@ public sealed class CardUpgradeTextTests
     public void NamesTheCardAtTheLevelItsUpgradeCarries()
     {
         Assert.Equal("Test Card +1", CardUpgradeText.UpgradedName(Costly));
-        Assert.Equal("Test Card +2", CardUpgradeText.UpgradedName(Costly with { Upgrade = Costly.Upgrade! with { Level = 2 } }));
+        Assert.Equal("Test Card +2", CardUpgradeText.UpgradedName(Costly with { Forge = Costly.Forge with { Upgrade = Costly.Forge.Upgrade! with { Level = 2 } } }));
     }
 
     [Fact]
     public void ACardThatCanTakeNoUpgradeIsACallerBug()
     {
-        Assert.Throws<ArgumentException>(() => CardUpgradeText.CostPreview(Upgraded));
+        Assert.Throws<ArgumentException>(() => CardUpgradeText.CostAfter(Upgraded));
         Assert.Throws<ArgumentException>(() => CardUpgradeText.CostChange(Upgraded));
         Assert.Throws<ArgumentException>(() => CardUpgradeText.UpgradedName(Upgraded));
     }

@@ -6,6 +6,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence;
 
@@ -20,7 +21,7 @@ public sealed class JsonMetaRepositoryTests : IDisposable
 
     private static readonly CommanderDefId Vaelis = new("vaelis");
 
-    private static readonly JsonContentCatalog Catalog = TestHelpers.LoadRealCatalog();
+    private static readonly JsonContentCatalog Catalog = ShippedContent.Catalog;
 
     private readonly TempSaveDirectory _directory = new();
 
@@ -162,15 +163,12 @@ public sealed class JsonMetaRepositoryTests : IDisposable
     }
 
     private static RunHistoryEntry SampleRun() => new(
-        RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
-        Seed: 99UL,
-        CommanderId: Vaelis,
-        CommanderName: "Vaelis",
-        Mode: BattleModeKind.TacticalClash,
-        BreachDepth: 2,
-        Victory: true,
-        ActReached: 3,
-        BattlesWon: 9,
-        ElitesDefeated: 1,
-        CompletedAtUtc: new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
+        new RunIdentity(
+            RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
+            Seed: 99UL,
+            CommanderId: Vaelis,
+            Mode: BattleModeKind.TacticalClash,
+            BreachDepth: 2),
+        new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 1),
+        new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
 }

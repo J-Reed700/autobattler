@@ -4,6 +4,7 @@ using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.MapGeneration;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Playthrough;
 

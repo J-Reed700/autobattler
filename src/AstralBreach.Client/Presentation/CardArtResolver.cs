@@ -1,6 +1,4 @@
-using AstralBreach.Domain.Primitives;
-using Godot;
-
+using AstralBreach.Domain.Content;
 namespace AstralBreach.Client.Presentation;
 
 /// <summary>
@@ -9,31 +7,6 @@ namespace AstralBreach.Client.Presentation;
 /// </summary>
 public static class CardArtResolver
 {
-    public static Texture2D? ResolveCardArtwork(
-        CardType cardType,
-        UnitDefId? deployUnitDefId,
-        string? augmentSlotCategory = null,
-        string? cardName = null,
-        string? description = null)
-    {
-        if (deployUnitDefId.HasValue)
-        {
-            Texture2D? unitTex = ArtRegistry.GetUnitPortrait(deployUnitDefId.Value);
-            if (unitTex is not null)
-            {
-                return unitTex;
-            }
-        }
-
-        string text = $"{cardName} {description}";
-        return cardType switch
-        {
-            CardType.Augment => ArtRegistry.GetCardArt(ResolveAugmentKey(augmentSlotCategory, text)),
-            CardType.Order => ArtRegistry.GetCardArt(ResolveOrderKey(cardName, description)),
-            _ => ArtRegistry.GetCardArt("card_art_relic_cache"),
-        };
-    }
-
     public static string ResolveOrderKey(string? cardName, string? description)
     {
         string text = $"{cardName} {description}";
@@ -52,12 +25,22 @@ public static class CardArtResolver
         return "card_art_order_tactical";
     }
 
-    public static string ResolveAugmentKey(string? augmentSlotCategory, string? textFallback = null)
+    public static string ResolveAugmentKey(ArmamentSlot? augmentSlot, string? textFallback = null)
     {
-        string normalized = (augmentSlotCategory ?? string.Empty).Trim().ToLowerInvariant();
-        if (normalized == "armor") return "card_art_augment_armor";
-        if (normalized == "aura") return "card_art_augment_aura";
-        if (normalized == "weapon") return "card_art_augment_weapon";
+        switch (augmentSlot)
+        {
+            case ArmamentSlot.Armor:
+                return "card_art_augment_armor";
+            case ArmamentSlot.Aura:
+                return "card_art_augment_aura";
+            case ArmamentSlot.Weapon:
+                return "card_art_augment_weapon";
+            case ArmamentSlot.Augment:
+            case null:
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(augmentSlot), augmentSlot, "The slot has no art.");
+        }
 
         if (!string.IsNullOrWhiteSpace(textFallback))
         {
@@ -77,10 +60,12 @@ public static class CardArtResolver
     public static string ResolveGearKey(string? name, string? description) =>
         ResolveAugmentKey(null, $"{name} {description}");
 
-    public static string ResolveSpoilKey(string eyebrow, string? title, string? description) =>
-        eyebrow.Contains("RELIC", StringComparison.OrdinalIgnoreCase)
-            ? ResolveRelicKey(title, description)
-            : ResolveGearKey(title, description);
+    public static string ResolveSpoilKey(SpoilKind kind, string? title, string? description) => kind switch
+    {
+        SpoilKind.Relic => ResolveRelicKey(title, description),
+        SpoilKind.Gear => ResolveGearKey(title, description),
+        _ => throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unsupported spoil kind.")
+    };
 
     public static string ResolveRelicKey(string? name, string? description)
     {

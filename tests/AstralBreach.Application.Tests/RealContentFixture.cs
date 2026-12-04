@@ -1,6 +1,7 @@
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -13,7 +14,7 @@ public sealed class RealContentFixture
 {
     public RealContentFixture()
     {
-        Catalog = TestHelpers.LoadRealCatalog();
+        Catalog = ShippedContent.Catalog;
         BattleFactory = new BattleFactory(Catalog);
     }
 

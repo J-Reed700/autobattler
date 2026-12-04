@@ -188,7 +188,7 @@ public sealed class PolicyBoundaryTests
     {
         var board = new MovementScenario();
         var stalkerUnit = NewUnit(1, Faction.Player).Moving(MovementArchetype.PhaseStalker).WithRange(1).Build();
-        stalkerUnit.HasPerformedOpeningBlink = true;
+        stalkerUnit.MarkOpeningBlink();
         var stalker = board.Place(stalkerUnit, HexCoord.FromOffset(0, 2));
         var enemy = board.Place(NewUnit(2, Faction.Enemy).Build(), HexCoord.FromOffset(2, 2));
         Assert.Equal(2, stalker.Pos.DistanceTo(enemy.Pos));

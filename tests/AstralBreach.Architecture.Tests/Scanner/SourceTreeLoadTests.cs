@@ -44,6 +44,8 @@ public sealed class SourceTreeLoadTests : IDisposable
     [InlineData("bin")]
     [InlineData("obj")]
     [InlineData(".godot")]
+    [InlineData("node_modules")]
+    [InlineData("dist")]
     public void SkipsGeneratedFolders(string folder)
     {
         Write("src/Game/Game.csproj", Plain);

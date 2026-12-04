@@ -1,6 +1,7 @@
 using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
 using static AstralBreach.Domain.Tests.Systems.SystemsContent;
@@ -14,9 +15,8 @@ public sealed class UnitItemTests
         "Thorns Carapace",
         "+30 Max HP, +4 Armor, and 6 Thorns damage.",
         ItemRarity.Common,
-        BonusMaxHp: 30,
-        BonusArmor: 4,
-        ThornsDamage: 6);
+        new StatModifier { MaxHp = 30, Armor = 4 },
+        Passives: new ItemPassives(ThornsDamage: 6));
 
     [Fact]
     public void ThornsCarapaceRaisesItsHoldersStatsAndGrantsThornsToBothItsHolderAndAnEnemyThatEquipsIt()
@@ -38,7 +38,7 @@ public sealed class UnitItemTests
 
         // Enemy basic attack (isAbilityDamage: false) hits playerBulwark for 12 Kinetic -> mitigated to 3 HP damage (12 - 9 Armor).
         // PlayerBulwark's Thorns reflects 6 Flux back to enemy WITHOUT triggering enemy's Thorns in an infinite loop!
-        battle.DealDamage(enemy.Id, playerBulwark.Id, 12, DamageType.Kinetic, isAbilityDamage: false);
+        battle.DealDamage(enemy.Id, playerBulwark.Id, 12, DamageType.Kinetic, DamageOrigin.Attack);
 
         Assert.Equal(playerHpBefore - 3, playerBulwark.CurrentHp);
         Assert.Equal(enemyHpBefore - 6, enemy.CurrentHp);
@@ -52,18 +52,17 @@ public sealed class UnitItemTests
             "Executioner's Edge",
             "Executes enemies at <= 18% HP.",
             ItemRarity.Rare,
-            BonusAttack: 8,
-            BonusCritChance: 0.20,
-            ExecuteThresholdPercent: 0.18);
+            new StatModifier { Attack = 8, CritChance = 0.20 },
+            Passives: new ItemPassives(ExecuteThresholdPercent: 0.18));
 
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_exec_test"),
             "Execute Test",
-            IsBossEncounter: true,
             [
                 new EnemySpawnSpec(EnemyDummyId, 5, 1),
                 new EnemySpawnSpec(EnemyBossId, 5, 3)
-            ]);
+            ],
+            EncounterTier.Boss);
 
         BattleAggregate battle = SystemsBattle.Create(new() { Encounter = encounter, CommanderItems = [execEdge] });
         Unit commander = battle.PlayerCommander;
@@ -73,17 +72,17 @@ public sealed class UnitItemTests
         Unit boss = battle.GetAliveUnits(Faction.Enemy).First(u => u.IsBoss);
 
         // Non-boss (100 MaxHp): hit for 82 -> 18 HP (18% <= 18%) -> executed immediately!
-        battle.DealDamage(commander.Id, nonBoss.Id, 82, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, nonBoss.Id, 82, DamageType.True, DamageOrigin.Ability);
         Assert.False(nonBoss.IsAlive);
         Assert.Equal(0, nonBoss.CurrentHp);
 
         // Boss (100 MaxHp, half threshold = 9%): hit for 85 -> 15 HP (15% > 9%) -> NOT executed!
-        battle.DealDamage(commander.Id, boss.Id, 85, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, boss.Id, 85, DamageType.True, DamageOrigin.Ability);
         Assert.True(boss.IsAlive);
         Assert.Equal(15, boss.CurrentHp);
 
         // Boss hit for 6 more -> 9 HP (9% <= 9%) -> executed immediately!
-        battle.DealDamage(commander.Id, boss.Id, 6, DamageType.True, isAbilityDamage: false);
+        battle.DealDamage(commander.Id, boss.Id, 6, DamageType.True, DamageOrigin.Ability);
         Assert.False(boss.IsAlive);
         Assert.Equal(0, boss.CurrentHp);
     }
@@ -96,23 +95,20 @@ public sealed class UnitItemTests
             "Mana Prism",
             "+5.0 Mana Regen and starts battle with 50% Mana.",
             ItemRarity.Common,
-            BonusManaRegen: 5.0,
-            StartingManaPercent: 0.50);
+            new StatModifier { ManaRegen = 5.0 },
+            new LoadoutOpening(StartingManaPercent: 0.50));
 
         var unitCardDef = new CardDefinition(
             new CardDefId("card_aegis_bulwark"),
             "Aegis Bulwark",
             "Deploy Bulwark",
-            CardType.Unit,
-            1,
-            CardTargetRule.DeployOrPromoteHex,
-            DeployUnitDefId: AegisBulwarkId, FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: AegisBulwarkId));
 
         Dictionary<UnitDefId, UnitDefinition> units = BaseUnitCatalog();
-        units[AegisBulwarkId] = units[AegisBulwarkId] with
-        {
-            BaseStats = units[AegisBulwarkId].BaseStats with { MaxMana = 80, ManaRegen = 2.0 }
-        };
+        UnitDefinition aegisBulwark = units[AegisBulwarkId];
+        units[AegisBulwarkId] = aegisBulwark with { BaseStats = aegisBulwark.BaseStats with { Mana = new UnitMana(Max: 80, Regen: 2.0) } };
 
         var cards = new List<CardInstance>
         {

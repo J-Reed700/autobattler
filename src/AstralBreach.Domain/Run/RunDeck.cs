@@ -1,14 +1,14 @@
 using System.Collections.Immutable;
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Run;
 
 /// <summary>
 /// The run's deck and the run-card ID the next card to join it takes. IDs count up from
-/// <see cref="RunCardEntry.FirstRunCardId"/> and are never given back, so each card in a run keeps an ID of its own.
+/// <see cref="RunCardId.First"/> and are never given back, so each card in a run keeps an ID of its own.
 /// </summary>
-public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, int NextRunCardId)
+public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, RunCardId NextRunCardId)
 {
     /// <summary>The run never removes a card from a deck this small.</summary>
     public const int MinimumSize = 4;
@@ -16,7 +16,7 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, int NextRunCard
     /// <summary>A new run's deck: the commander's starter cards, unupgraded, in their listed order.</summary>
     public static RunDeck Starting(IEnumerable<CardDefId> starterCardIds)
     {
-        var deck = new RunDeck([], RunCardEntry.FirstRunCardId);
+        var deck = new RunDeck([], RunCardId.First);
         foreach (CardDefId cardId in starterCardIds)
         {
             deck = deck.Joining(cardId, upgradeLevel: 0);
@@ -27,7 +27,7 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, int NextRunCard
 
     public bool CanLoseCard => Cards.Length > MinimumSize;
 
-    public RunCardEntry? Find(int runCardId) => Cards.FirstOrDefault(card => card.RunCardId == runCardId);
+    public RunCardEntry? Find(RunCardId runCardId) => Cards.FirstOrDefault(card => card.RunCardId == runCardId);
 
     public RunDeck Joining(CardDefId cardId, int upgradeLevel) => Adding(RunCardEntry.Joining(NextRunCardId, cardId, upgradeLevel));
 
@@ -51,8 +51,8 @@ public sealed record RunDeck(ImmutableArray<RunCardEntry> Cards, int NextRunCard
         }
 
         RunCardEntry chosen = upgradable[rng.NextInt(upgradable.Length)];
-        return Replacing(chosen with { UpgradeLevel = CardInstance.UpgradedLevel });
+        return Replacing(chosen with { UpgradeLevel = CardUpgradeLevel.Upgraded });
     }
 
-    private RunDeck Adding(RunCardEntry card) => new(Cards.Add(card), NextRunCardId + 1);
+    private RunDeck Adding(RunCardEntry card) => new(Cards.Add(card), NextRunCardId.Next());
 }

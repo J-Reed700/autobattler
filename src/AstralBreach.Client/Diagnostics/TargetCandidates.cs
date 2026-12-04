@@ -17,8 +17,7 @@ public static class TargetCandidates
     {
         ArgumentNullException.ThrowIfNull(card);
         ArgumentNullException.ThrowIfNull(battle);
-        UnitSnapshot commander = battle.Battlefield.Units.FirstOrDefault(
-                u => u.Faction == Faction.Player && u.Profile.UnitClass == UnitClass.Commander)
+        UnitSnapshot commander = battle.CommanderUnit
             ?? throw new SmokeTestFailure("the battle snapshot has no player commander");
 
         // Weakest enemies first so damage cards finish units off; the commander last so buffs land on the board.
@@ -28,7 +27,7 @@ public static class TargetCandidates
             .ToList();
         List<UnitSnapshot> allies = battle.Battlefield.Units
             .Where(u => u.Faction == Faction.Player)
-            .OrderBy(u => u.Profile.UnitClass == UnitClass.Commander)
+            .OrderBy(u => u.Id == commander.Id)
             .ToList();
 
         return card.Profile.TargetRule switch

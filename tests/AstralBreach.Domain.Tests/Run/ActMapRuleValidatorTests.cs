@@ -47,7 +47,7 @@ public sealed class ActMapRuleValidatorTests
     /// one of whose battles has no encounter.
     /// </summary>
     private static ActMap BrokenByEveryRule() => CraftedActMap.Standard()
-        .With(0, 0, static node => node with { JitterX = 0.5f })
+        .With(0, 0, static node => node with { Placement = node.Placement with { JitterX = 0.5f } })
         .WithType(1, 0, MapNodeType.VoidMarket)
         .WithType(3, 0, MapNodeType.ForgeCamp)
         .WithType(4, 1, MapNodeType.ArmoryRelay)

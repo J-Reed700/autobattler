@@ -1,0 +1,376 @@
+{
+  "schemaVersion": 1,
+  "assetKind": "unitforge",
+  "unitId": "eclipse_aphelion_archon",
+  "spec": "u:eclipse_aphelion_archon:Idle_Loop:0.3",
+  "updatedAt": "2026-12-03T04:07:53.3583700Z",
+  "proceduralTweaks": {
+    "extraYawDeg": 0,
+    "posePhase": 0.3,
+    "lightMood": "Portrait",
+    "paletteOverrides": {}
+  },
+  "tiers": {
+    "standard": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "elite": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": []
+        }
+      ]
+    },
+    "champion": {
+      "canvasSize": [
+        150,
+        150
+      ],
+      "anchor": {
+        "mode": "face_or_silhouette_bottom",
+        "pixelWorldSize": 0.020827897,
+        "faceCenterPx": [
+          72,
+          49
+        ],
+        "silhouetteBboxPx": [
+          31,
+          6,
+          88,
+          139
+        ],
+        "cameraTarget": [
+          -0.014078464,
+          1.4117525,
+          -0.10916947
+        ]
+      },
+      "semanticLayers": [
+        {
+          "id": "sem-1",
+          "name": "Semantic Override",
+          "stage": "pre_outline",
+          "visible": true,
+          "locked": false,
+          "ops": []
+        }
+      ],
+      "rgbaLayers": [
+        {
+          "id": "rgba-1",
+          "name": "RGBA Polish Layer",
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "blendMode": "normal",
+          "pixels": [
+            {
+              "x": 84,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 83,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 82,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 74,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 73,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 72,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 71,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 70,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 69,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 68,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 67,
+              "y": 88,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 79,
+              "y": 84,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 66,
+              "y": 83,
+              "rgba": "#040025ff"
+            },
+            {
+              "x": 78,
+              "y": 89,
+              "rgba": "#41235dff"
+            },
+            {
+              "x": 79,
+              "y": 89,
+              "rgba": "#41235dff"
+            },
+            {
+              "x": 81,
+              "y": 89,
+              "rgba": "#41235dff"
+            },
+            {
+              "x": 78,
+              "y": 93,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 78,
+              "y": 92,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 78,
+              "y": 91,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 77,
+              "y": 89,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 79,
+              "y": 95,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 79,
+              "y": 96,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 79,
+              "y": 97,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 98,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 99,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 100,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 101,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 102,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 103,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 82,
+              "y": 104,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 83,
+              "y": 104,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 84,
+              "y": 103,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 84,
+              "y": 102,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 84,
+              "y": 101,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 84,
+              "y": 100,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 83,
+              "y": 98,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 83,
+              "y": 97,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 83,
+              "y": 96,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 95,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 94,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 93,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 92,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 91,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 90,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 89,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 81,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 80,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 79,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 78,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 77,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 76,
+              "y": 88,
+              "rgba": "#02001aff"
+            },
+            {
+              "x": 75,
+              "y": 88,
+              "rgba": "#02001aff"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -18,8 +18,10 @@ public sealed class VoidMarketStockTests
         List<CardDefinition> richPool =
         [
             .. VanguardWorld.CardPool(),
-            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_chrono"), FactionTag: "chrono", Rarity: CardRarity.Rare),
-            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "ossuary", Rarity: CardRarity.Heroic)
+            new CardDefinition(new CardDefId("card_exotic_chrono"), "Chrono Reaver", "Exotic unit", FactionTag: "chrono", new CardCost(2),
+                new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_chrono")), Rarity: CardRarity.Rare),
+            new CardDefinition(new CardDefId("card_exotic_ossuary"), "Ossuary Malediction", "Exotic order", FactionTag: "ossuary", new CardCost(1),
+                new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Heroic)
         ];
         _richPoolById = richPool.ToDictionary(static c => c.Id);
         TestContent content = TestContent.ForRun(_commander, VanguardWorld.CommanderUnit(VanguardWorld.StartingMaxHp), richPool, VanguardWorld.RelicPool(), _map);
@@ -38,11 +40,11 @@ public sealed class VoidMarketStockTests
     [Fact]
     public void TheFirstFiveSlotsAreCuratedByCardType()
     {
-        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[0].CardDefId].CardType);
-        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[1].CardDefId].CardType);
-        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[2].CardDefId].CardType);
-        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[3].CardDefId].CardType);
-        Assert.True(_richPoolById[_shop.Cards[4].CardDefId].CardType is CardType.Banner or CardType.Augment);
+        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[0].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Unit, _richPoolById[_shop.Cards[1].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[2].CardDefId].Play.CardType);
+        Assert.Equal(CardType.Order, _richPoolById[_shop.Cards[3].CardDefId].Play.CardType);
+        Assert.True(_richPoolById[_shop.Cards[4].CardDefId].Play.CardType is CardType.Banner or CardType.Augment);
     }
 
     [Fact]
@@ -57,13 +59,17 @@ public sealed class VoidMarketStockTests
     }
 
     [Fact]
-    public void APoolWithoutOffFactionCardsFallsBackToSixCardsNoneExotic()
+    public void APoolWithoutOffFactionCardsCannotStockAMarket()
     {
-        // Synthetic pool with no off-faction cards falls back gracefully with IsExotic = false.
-        RunAggregate monoRun = Start(_commander, _map, 0xCAFE02UL, VanguardWorld.Content(_commander, _map));
-        Assert.Equal(RunOperationError.None, monoRun.SelectNode(new MapNodeId(1)));
+        // Content must stock the exotic shelf; a pool with none is refused rather than quietly stocking five cards or a starter.
+        TestContent monoPool = VanguardWorld.Content(_commander, _map) with
+        {
+            Cards = VanguardWorld.Content(_commander, _map).Cards.Values
+                .Where(static card => card.FactionTag != ShelfFillers.ForeignFaction)
+                .ToDictionary(static card => card.Id)
+        };
+        RunAggregate run = Start(_commander, _map, 0xCAFE02UL, monoPool);
 
-        Assert.Equal(6, monoRun.ActiveShop!.Cards.Count);
-        Assert.All(monoRun.ActiveShop.Cards, static offer => Assert.False(offer.IsExotic));
+        Assert.Throws<InvalidOperationException>(() => run.SelectNode(new MapNodeId(1)));
     }
 }

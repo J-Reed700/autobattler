@@ -1,0 +1,91 @@
+using AstralBreach.Client.Presentation;
+using Godot;
+
+namespace AstralBreach.Client.Scenes.UI.Deck;
+
+/// <summary>
+/// A deck card's art on its tile: a banner of its own art for a card that deploys no unit, or the unit it deploys,
+/// framed beside the unit's stats.
+/// </summary>
+internal static class DeckCardArt
+{
+    /// <summary>Adds <paramref name="art"/> to <paramref name="col"/>; a banner takes <paramref name="typeColor"/>.</summary>
+    public static void Add(ArtLibrary library, VBoxContainer col, DeckCardArtModel art, Color typeColor)
+    {
+        ArgumentNullException.ThrowIfNull(col);
+        ArgumentNullException.ThrowIfNull(art);
+        if (art.Banner is { } banner)
+        {
+            Texture2D texture = library.ResolveCardArtwork(
+                banner.Type,
+                banner.DeployUnit,
+                null,
+                banner.Name,
+                banner.Description);
+            col.AddChild(CardBannerBuilder.CreateArtBanner(texture, typeColor, 54f, BannerBrightness.Lit, AstralPalette.SurfaceElevated));
+        }
+
+        if (art.Unit is { } unit)
+        {
+            AddUnitInset(library, col, unit);
+        }
+    }
+
+    // The unit's portrait beside its stats.
+    private static void AddUnitInset(ArtLibrary library, VBoxContainer col, DeckUnitInsetModel unit)
+    {
+        var unitInset = new PanelContainer { MouseFilter = Control.MouseFilterEnum.Ignore, SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
+        unitInset.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
+        col.AddChild(unitInset);
+
+        var unitPad = new MarginContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        unitPad.AddThemeConstantOverride("margin_left", 6);
+        unitPad.AddThemeConstantOverride("margin_right", 6);
+        unitPad.AddThemeConstantOverride("margin_top", 5);
+        unitPad.AddThemeConstantOverride("margin_bottom", 5);
+        unitInset.AddChild(unitPad);
+
+        var unitRow = new HBoxContainer { MouseFilter = Control.MouseFilterEnum.Ignore };
+        unitRow.AddThemeConstantOverride("separation", 8);
+        unitPad.AddChild(unitRow);
+
+        unitRow.AddChild(new TextureRect
+        {
+            Texture = library.GetUnitPortrait(unit.Unit),
+            CustomMinimumSize = new Vector2(44f, 44f),
+            ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        });
+
+        AddStats(unitRow, unit.Stats);
+    }
+
+    private static void AddStats(HBoxContainer unitRow, DeckUnitStatsModel stats)
+    {
+        var statsCol = new VBoxContainer
+        {
+            SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
+            SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        statsCol.AddThemeConstantOverride("separation", 2);
+        unitRow.AddChild(statsCol);
+
+        var primaryStatsLbl = new Label
+        {
+            Text = stats.Primary,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        AstralUiKit.StyleMonoLabel(primaryStatsLbl, 10, AstralPalette.TextPrimary, bold: true);
+        statsCol.AddChild(primaryStatsLbl);
+
+        var secondaryStatsLbl = new Label
+        {
+            Text = stats.Secondary,
+            MouseFilter = Control.MouseFilterEnum.Ignore
+        };
+        AstralUiKit.StyleMonoLabel(secondaryStatsLbl, 9, AstralPalette.TextDim);
+        statsCol.AddChild(secondaryStatsLbl);
+    }
+}

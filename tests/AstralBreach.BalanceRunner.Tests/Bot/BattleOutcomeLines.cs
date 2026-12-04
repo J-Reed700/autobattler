@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Globalization;
 using AstralBreach.Domain.Primitives;
 
@@ -10,6 +11,10 @@ namespace AstralBreach.BalanceRunner.Tests.Bot;
 /// </summary>
 internal static class BattleOutcomeLines
 {
+    // Every status the battle can apply, each by its golden name. A status missing from the order fails the first line
+    // written, so the lines cannot silently leave one out.
+    private static readonly ImmutableArray<StatusType> StatusOrder = [StatusType.Blight, StatusType.Stasis, StatusType.RiftBleed, StatusType.PlasmaBurn, StatusType.Overload];
+
     public static IEnumerable<string> Of(BotBattleCase battle, BattleTrialOutcome outcome)
     {
         yield return "battle " + battle.Key;
@@ -28,7 +33,27 @@ internal static class BattleOutcomeLines
     }
 
     private static string UnitLine(UnitBattleTelemetry unit) =>
-        Invariant($"  unit {unit.UnitDefId.Value} deployments={unit.Deployments} damageDealt={unit.TotalDamageDealt} kills={unit.TotalKills} casts={unit.TotalAbilityCasts} shield={unit.TotalShieldGranted} heal={unit.TotalHealApplied} blight={unit.TotalBlightApplied} stasis={unit.TotalStasisApplied} riftBleed={unit.TotalRiftBleedApplied} burn={unit.TotalBurnApplied} damageTaken={unit.TotalDamageTaken} deaths={unit.Deaths}");
+        Invariant($"  unit {unit.UnitDefId.Value} deployments={unit.Deployments} damageDealt={unit.TotalDamageDealt} kills={unit.TotalKills} casts={unit.TotalAbilityCasts} shield={unit.TotalShieldGranted} heal={unit.TotalHealApplied} {StatusFields(unit)} damageTaken={unit.TotalDamageTaken} deaths={unit.Deaths}");
+
+    private static string StatusFields(UnitBattleTelemetry unit)
+    {
+        if (!Enum.GetValues<StatusType>().All(StatusOrder.Contains))
+        {
+            throw new InvalidOperationException("The golden lines leave a status out.");
+        }
+
+        return string.Join(' ', StatusOrder.Select(status => Invariant($"{Name(status)}={unit.StatusStacks(status)}")));
+    }
+
+    private static string Name(StatusType status) => status switch
+    {
+        StatusType.Blight => "blight",
+        StatusType.Stasis => "stasis",
+        StatusType.RiftBleed => "riftBleed",
+        StatusType.PlasmaBurn => "burn",
+        StatusType.Overload => "overload",
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "A status the golden lines do not name."),
+    };
 
     private static string Invariant(FormattableString text) => text.ToString(CultureInfo.InvariantCulture);
 }

@@ -15,12 +15,13 @@ internal sealed class CardOfferPicker(CommanderFaction faction, int actNumber, C
     /// <summary>The history the offer started from; picks read it, and the offer records into it once it is complete.</summary>
     public CardOfferHistory History => history;
 
-    public bool Fits(CardDefinition card) => faction.Fits(card.FactionTag);
+    /// <summary>Whether a reward for the commander's faction can offer <paramref name="card"/>.</summary>
+    public bool Offers(CardDefinition card) => OfferableCards.IsOfferedTo(card, faction);
 
     public CardRarity RollRarity(bool eliteOdds, int rarePityOffset) =>
         CardRarityOdds.For(actNumber, eliteOdds).Roll(rarePityOffset, rng);
 
-    public CardDefinition PickWeighted(List<CardDefinition> bucket) => bucket[WeightedPick.Index(bucket, OfferWeight, rng)];
+    public CardDefinition PickWeighted(List<CardDefinition> bucket) => WeightedDraw.Pick(bucket, OfferWeight, rng);
 
     /// <summary>A card from <paramref name="pool"/> not yet <paramref name="taken"/>, or null when none is left.</summary>
     public CardDefinition? PickAmong(IEnumerable<CardDefinition> pool, IReadOnlySet<CardDefId> taken, bool eliteOdds)

@@ -9,17 +9,69 @@ using PixelForge.Imaging;
 
 namespace AstralBreach.Art.Sheet;
 
-/// <summary>Renders contact sheets of every unit portrait, emblem, card, strip and backdrop for a visual check.</summary>
+/// <summary>
+/// Renders contact sheets of every unit portrait, emblem, card, strip and backdrop for a visual check, or with a mode
+/// flag builds review pages, inspects one unit, or looks for clones across the roster.
+/// </summary>
 internal static class Program
 {
     private static int Main(string[] args)
     {
         if (args.Length < 1)
         {
-            Console.Error.WriteLine("usage: <out-dir> [id-filter] [scale]");
+            Console.Error.WriteLine("usage: <out-dir> [id-filter] [scale] | --inspect <unit-id> <out-dir> | --clones <out-dir> | --review-pages <out-dir> [per-page] [filter]");
             return 2;
         }
 
+        return args[0] switch
+        {
+            "--review-pages" => ReviewPages(args),
+            "--inspect" => Inspect(args),
+            "--clones" => Clones(args),
+            _ => ContactSheets(args),
+        };
+    }
+
+    private static int ReviewPages(string[] args)
+    {
+        if (args.Length < 2)
+        {
+            Console.Error.WriteLine("usage: --review-pages <out-dir> [per-page] [filter]");
+            return 2;
+        }
+
+        int perPage = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 4;
+        string pageFilter = args.Length > 3 ? args[3] : string.Empty;
+        ReviewPageBuilder.BuildPages(ReadUnitIds(string.Empty), args[1], perPage, pageFilter);
+        return 0;
+    }
+
+    private static int Inspect(string[] args)
+    {
+        if (args.Length < 3)
+        {
+            Console.Error.WriteLine("usage: --inspect <unit-id> <out-dir>");
+            return 2;
+        }
+
+        UnitInspector.Inspect(args[1], ReadUnitIds(string.Empty), args[2]);
+        return 0;
+    }
+
+    private static int Clones(string[] args)
+    {
+        if (args.Length < 2)
+        {
+            Console.Error.WriteLine("usage: --clones <out-dir>");
+            return 2;
+        }
+
+        SilhouetteAnalyzer.AnalyzeRoster(ReadUnitIds(string.Empty), args[1]);
+        return 0;
+    }
+
+    private static int ContactSheets(string[] args)
+    {
         string outDir = args[0];
         string filter = args.Length > 1 ? args[1] : string.Empty;
         int scale = args.Length > 2 ? int.Parse(args[2], CultureInfo.InvariantCulture) : 2;
@@ -35,7 +87,7 @@ internal static class Program
     {
         string repoRoot = FindRepoRoot(AppContext.BaseDirectory);
         using JsonDocument units = JsonDocument.Parse(File.ReadAllText(Path.Combine(repoRoot, "data", "units.json")));
-        return [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.Ordinal))];
+        return [.. units.RootElement.EnumerateArray().Select(u => u.GetProperty("id").GetString()!).Where(id => id.Contains(filter, StringComparison.OrdinalIgnoreCase))];
     }
 
     private static void RenderUnits(string outDir, List<string> ids, int scale)
@@ -48,12 +100,15 @@ internal static class Program
             tiles.Add(portrait.Upscale(scale));
         }
 
-        if (tiles.Count > 0)
+        if (tiles.Count == 0)
         {
-            File.WriteAllBytes(Path.Combine(outDir, "units.png"), PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
+            Console.WriteLine("0 units matched; skipped units.png");
+            return;
         }
 
-        Console.WriteLine($"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {Path.Combine(outDir, "units.png")}");
+        string outPath = Path.Combine(outDir, "units.png");
+        File.WriteAllBytes(outPath, PngEncoder.Encode(ContactSheet.Build(tiles, Math.Min(10, tiles.Count))));
+        Console.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{ids.Count} units in {timer.ElapsedMilliseconds} ms -> {outPath}"));
         Console.WriteLine(string.Join(", ", ids));
     }
 

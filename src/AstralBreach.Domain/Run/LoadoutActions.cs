@@ -10,7 +10,7 @@ namespace AstralBreach.Domain.Run;
 /// </summary>
 internal static class LoadoutActions
 {
-    public static RunChange EquipOnCard(RunState state, RunContent content, int runCardId, ItemDefId itemId)
+    public static RunChange EquipOnCard(RunState state, RunContent content, RunCardId runCardId, ItemDefId itemId)
     {
         if (!content.Items.ContainsKey(itemId))
         {
@@ -40,7 +40,7 @@ internal static class LoadoutActions
             });
     }
 
-    public static RunChange UnequipFromCard(RunState state, int runCardId, ItemDefId itemId)
+    public static RunChange UnequipFromCard(RunState state, RunCardId runCardId, ItemDefId itemId)
     {
         if (state.Position.IsOver)
         {

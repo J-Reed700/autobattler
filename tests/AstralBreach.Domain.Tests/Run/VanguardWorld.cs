@@ -1,4 +1,6 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 
@@ -32,40 +34,47 @@ internal static class VanguardWorld
     public static CommanderDefinition Commander(IReadOnlyList<CardDefId> starterDeck) =>
         new(
             CommanderId,
+            0,
             CommanderUnitId,
             "Kael",
-            "Breach Captain",
             "vanguard",
-            "Test commander.",
-            StartingRelicId,
-            starterDeck);
+            new CommanderBlurb("Breach Captain", "Test commander."),
+            new StartingKit(StartingRelicId, starterDeck));
 
     public static UnitDefinition CommanderUnit(int maxHp) =>
         new(
             CommanderUnitId,
             "Kael",
-            UnitClass.Commander,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
-            new UnitStats(maxHp, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 12),
-            Reforming: false, InnateTriggers: []);
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
+            new UnitStats(maxHp, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 12),
+            Reforming: false,
+            new UnitKit(InnateTriggers: []));
 
     public static IReadOnlyList<CardDefinition> CardPool() =>
     [
-        new CardDefinition(UnitCardId, "Trooper", "Deploy trooper", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_trooper"), FactionTag: "vanguard", Rarity: CardRarity.Starter),
-        new CardDefinition(BannerCardId, "Aegis Banner", "Deploy banner", CardType.Banner, 1, CardTargetRule.EmptyDeployHex, DeployUnitDefId: new UnitDefId("u_banner"), FactionTag: "vanguard", Rarity: CardRarity.Common),
-        new CardDefinition(OrderCardId, "Tactical Strike", "Order", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Starter),
-        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", CardType.Augment, 1, CardTargetRule.AnyAlly, AugmentDefId: new AugmentDefId("aug_shell"), FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_1"), "Skirmisher", "Deploy skirmisher", CardType.Unit, 1, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_skirmisher"), FactionTag: "vanguard", Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_2"), "Pulse Surge", "Order", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_rare_1"), "Solar Lance", "Rare Order", CardType.Order, 2, CardTargetRule.AnyEnemy, FactionTag: "vanguard", Rarity: CardRarity.Rare),
-        new CardDefinition(new CardDefId("card_common_3"), "Bulwark Guard", "Unit", CardType.Unit, 2, CardTargetRule.DeployOrPromoteHex, DeployUnitDefId: new UnitDefId("u_guard"), FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
-        new CardDefinition(new CardDefId("card_common_4"), "Beacon Ward", "Banner", CardType.Banner, 1, CardTargetRule.EmptyDeployHex, DeployUnitDefId: new UnitDefId("u_ward"), FactionTag: "vanguard", Rarity: CardRarity.Common)
+        new CardDefinition(UnitCardId, "Trooper", "Deploy trooper", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_trooper")), Rarity: CardRarity.Starter),
+        new CardDefinition(BannerCardId, "Aegis Banner", "Deploy banner", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, new UnitDefId("u_banner")), Rarity: CardRarity.Common),
+        new CardDefinition(OrderCardId, "Tactical Strike", "Order", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Starter),
+        new CardDefinition(AugmentCardId, "Reactive Shell", "Augment", FactionTags.Neutral, new CardCost(1),
+            new CardPlay(CardType.Augment, CardTargetRule.AnyAlly, AugmentDefId: new AugmentDefId("aug_shell")), Rarity: CardRarity.Common),
+        new CardDefinition(new CardDefId("card_common_1"), "Skirmisher", "Deploy skirmisher", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_skirmisher")), Rarity: CardRarity.Common),
+        new CardDefinition(new CardDefId("card_common_2"), "Pulse Surge", "Order", FactionTags.Neutral, new CardCost(1),
+            new CardPlay(CardType.Order, CardTargetRule.AnyAlly), Rarity: CardRarity.Common),
+        new CardDefinition(new CardDefId("card_rare_1"), "Solar Lance", "Rare Order", FactionTag: "vanguard", new CardCost(2),
+            new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Rare),
+        new CardDefinition(new CardDefId("card_common_3"), "Bulwark Guard", "Unit", FactionTags.Neutral, new CardCost(2),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, new UnitDefId("u_guard")), Rarity: CardRarity.Common),
+        new CardDefinition(new CardDefId("card_common_4"), "Beacon Ward", "Banner", FactionTag: "vanguard", new CardCost(1),
+            new CardPlay(CardType.Banner, CardTargetRule.EmptyDeployHex, new UnitDefId("u_ward")), Rarity: CardRarity.Common)
     ];
 
     /// <summary>The cards of <paramref name="commander"/>'s starter deck as starter cards, which are never offered, for a test with a pool of its own.</summary>
     public static IEnumerable<CardDefinition> StarterDeckCards(CommanderDefinition commander) =>
-        CardPool().Where(card => commander.StarterDeckCardIds.Contains(card.Id)).Select(static card => card with { Rarity = CardRarity.Starter });
+        CardPool().Where(card => commander.StartingKit.DeckCardIds.Contains(card.Id)).Select(static card => card with { Rarity = CardRarity.Starter });
 
     public static IReadOnlyList<RelicDefinition> RelicPool()
     {
@@ -95,21 +104,21 @@ internal static class VanguardWorld
     /// <summary>One item of each rarity a room can offer.</summary>
     public static IReadOnlyList<ItemDefinition> ItemPool() =>
     [
-        new ItemDefinition(new ItemDefId("item_a"), "Arc Core", "Bonus attack", ItemRarity.Common, BonusAttack: 4),
-        new ItemDefinition(new ItemDefId("item_b"), "Aegis Matrix", "Bonus shield", ItemRarity.Rare, StartingShield: 15),
-        new ItemDefinition(new ItemDefId("item_c"), "Singularity Coil", "Mythic boost", ItemRarity.Mythic, BonusFlux: 12)
+        new ItemDefinition(new ItemDefId("item_a"), "Arc Core", "Bonus attack", ItemRarity.Common, new StatModifier { Attack = 4 }),
+        new ItemDefinition(new ItemDefId("item_b"), "Aegis Matrix", "Bonus shield", ItemRarity.Rare, Opening: new LoadoutOpening(StartingShield: 15)),
+        new ItemDefinition(new ItemDefId("item_c"), "Singularity Coil", "Mythic boost", ItemRarity.Mythic, new StatModifier { Flux = 12 })
     ];
 
-    /// <summary>Content of <paramref name="commander"/> with a unit of <see cref="StartingMaxHp"/>, the card and relic pools, on <paramref name="map"/>.</summary>
+    /// <summary>Content of <paramref name="commander"/> with a unit of <see cref="StartingMaxHp"/>, the card and relic pools (the cards stocking every shop shelf too), on <paramref name="map"/>.</summary>
     public static TestContent Content(CommanderDefinition commander, ActMap map) => Content(commander, map, StartingMaxHp);
 
     /// <summary>Content of <paramref name="commander"/> with a unit of <paramref name="maxHp"/>, the card and relic pools, on <paramref name="map"/>.</summary>
     public static TestContent Content(CommanderDefinition commander, ActMap map, int maxHp) =>
-        TestContent.ForRun(commander, CommanderUnit(maxHp), CardPool(), RelicPool(), map) with
+        TestContent.ForRun(commander, CommanderUnit(maxHp), CardPool(), RelicPool(), map).WithStockedShelves(commander.FactionTag) with
         {
             Enchantments = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition> { [EnchantmentId] = new(EnchantmentId, "Reactive", "Test.") }
         };
 
     private static TriggerDefinition RelicTrigger() =>
-        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", "PulseStarted", TriggerPriority.Relic, false, false, []);
+        new(new AugmentDefId("aug_relic"), "Relic Trigger", "Trigger", new TriggerReaction(DomainEventKinds.For<PulseStartedEvent>(),TriggerPriority.Relic,TriggerScope.Any,[]), new TriggerAttachment());
 }

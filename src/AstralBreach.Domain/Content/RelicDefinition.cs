@@ -9,4 +9,4 @@ public sealed record RelicDefinition(
     string FactionTag,
     TriggerDefinition? Trigger = null,
     RelicRarity Rarity = RelicRarity.Common,
-    RelicPassiveModifiers? Modifiers = null);
+    RelicPassiveModifiers Modifiers = default);

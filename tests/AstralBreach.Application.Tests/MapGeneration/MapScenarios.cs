@@ -1,16 +1,17 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.MapGeneration;
 
 /// <summary>
 /// What the map golden generates from. First the game's content, in the order a run hands it to the generator, on
 /// enough seeds to take every branch of the generator that content can reach. Then content shapes the game never ships,
-/// each taking a branch the game's content can't: a missing tier, a pool of one, no encounters or no events at all. The
-/// shapes' encounters belong to Act 1, so in Acts 2 and 3 the generator falls back to every encounter; but the last
-/// shape gives Act 1 a single encounter of its own and Act 2 the rest, so Act 1 draws from that one alone.
+/// each taking a branch the game's content can't: a pool of one in every tier, or no events at all. Content with a tier
+/// missing from an act is refused, so no shape lacks one.
 /// </summary>
 internal static class MapScenarios
 {
@@ -32,29 +33,29 @@ internal static class MapScenarios
 
     public static IEnumerable<MapScenario> All()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         yield return new MapScenario(
             "game content",
             ContentOrder.ById(catalog.Encounters.Values, static encounter => encounter.Id.Value),
             ContentOrder.ById(catalog.AnomalyEvents.Values, static anomalyEvent => anomalyEvent.Id.Value),
             [.. RunSeeds, .. Seeds(GameContentSeeds), .. RareBranchSeeds]);
 
-        IReadOnlyList<AnomalyEventDefinition> events = [Event("event_a"), Event("event_b")];
-        yield return Shape("no skirmish tier", [Elite("e1"), Elite("e2"), Boss("b1")], events);
-        yield return Shape("no elite tier", [Skirmish("s1"), Skirmish("s2"), Boss("b1")], events);
-        yield return Shape("no boss tier", [Skirmish("s1"), Elite("e1"), Skirmish("s2")], events);
-        yield return Shape(
-            "boss flag on an elite, boss tier without the flag",
-            [Skirmish("s1"), Skirmish("s2"), Elite("e1") with { IsBossEncounter = true }, Boss("b1") with { IsBossEncounter = false }],
-            events);
-        yield return Shape("one encounter a tier", [Skirmish("s1"), Elite("e1"), Boss("b1")], [Event("event_a")]);
-        yield return Shape("no encounters", [], events);
-        yield return Shape("no events", [Skirmish("s1"), Skirmish("s2"), Elite("e1"), Boss("b1")], []);
-        yield return Shape(
-            "an act with one encounter of its own",
-            [Skirmish("s1"), Skirmish("s2") with { ActNumber = 2 }, Elite("e2") with { ActNumber = 2 }, Boss("b2") with { ActNumber = 2 }],
-            events);
+        yield return Shape("one encounter a tier", EveryAct(skirmishes: 1), [Event("event_a")]);
+        yield return Shape("no events", EveryAct(skirmishes: 2), []);
     }
+
+    // Content stocks every act with a skirmish, an elite and a boss, so a shape varies only how many skirmishes it has.
+    private static IReadOnlyList<EncounterDefinition> EveryAct(int skirmishes) =>
+    [
+        .. Enumerable.Range(RunActs.First, RunActs.Total).SelectMany(act => ActEncounters(act, skirmishes))
+    ];
+
+    private static IEnumerable<EncounterDefinition> ActEncounters(int act, int skirmishes) =>
+    [
+        .. Enumerable.Range(1, skirmishes).Select(number => Skirmish($"a{act}s{number}") with { ActNumber = act }),
+        Elite($"a{act}e1") with { ActNumber = act },
+        Boss($"a{act}b1") with { ActNumber = act }
+    ];
 
     private static MapScenario Shape(
         string name,
@@ -64,11 +65,11 @@ internal static class MapScenarios
 
     private static ImmutableArray<ulong> Seeds(int count) => [.. Enumerable.Range(1, count).Select(static seed => (ulong)seed)];
 
-    private static EncounterDefinition Skirmish(string id) => new(new EncounterDefId(id), id, false, [], EncounterTier.Skirmish);
+    private static EncounterDefinition Skirmish(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Skirmish);
 
-    private static EncounterDefinition Elite(string id) => new(new EncounterDefId(id), id, false, [], EncounterTier.Elite);
+    private static EncounterDefinition Elite(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Elite);
 
-    private static EncounterDefinition Boss(string id) => new(new EncounterDefId(id), id, true, [], EncounterTier.Boss);
+    private static EncounterDefinition Boss(string id) => new(new EncounterDefId(id), id, [], EncounterTier.Boss);
 
     private static AnomalyEventDefinition Event(string id) => new(new AnomalyEventDefId(id), id, id, []);
 }

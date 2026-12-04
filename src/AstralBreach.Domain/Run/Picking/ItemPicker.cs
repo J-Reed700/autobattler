@@ -12,7 +12,7 @@ internal static class ItemPicker
     public static ItemDefinition PickWeighted(IReadOnlyList<ItemDefinition> pool, DeterministicRng rng, ItemDraw draw)
     {
         List<ItemDefinition> candidates = Candidates(pool, draw);
-        return candidates[WeightedPick.Index(candidates, item => ItemDropWeights.For(item.Rarity, draw), rng)];
+        return WeightedDraw.Pick(candidates, item => ItemDropWeights.For(item.Rarity, draw), rng);
     }
 
     private static List<ItemDefinition> Candidates(IReadOnlyList<ItemDefinition> pool, ItemDraw draw)

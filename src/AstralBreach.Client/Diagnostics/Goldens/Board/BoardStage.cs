@@ -54,11 +54,16 @@ internal sealed class BoardStage
     /// What BattleScreen's refresh does to the board: bind the latest snapshot, show the events since the last, drop a
     /// selection the battle has made stale, then set the interaction state.
     /// </summary>
-    public void Refresh(bool resetActors)
+    public void Refresh() => Show(Board.BindSession);
+
+    /// <summary>What the refresh that starts a battle does to the board: the same, with the actors rebuilt from scratch.</summary>
+    public void RefreshAfresh() => Show(Board.BindNewSession);
+
+    private void Show(Action<BattleSession, BattleSnapshot> bind)
     {
         BattleSnapshot snapshot = Session.GetSnapshot();
         IReadOnlyList<IDomainEvent> events = Session.DrainVisualEvents();
-        Board.BindSession(Session, snapshot, resetActors);
+        bind(Session, snapshot);
         if (events.Count > 0)
         {
             Board.ProcessVisualEvents(events);
@@ -74,14 +79,14 @@ internal sealed class BoardStage
     /// <summary>Binds a snapshot the scenario made, the way a refresh with no events binds a real one.</summary>
     public void Bind(BattleSnapshot snapshot)
     {
-        Board.BindSession(Session, snapshot, resetActors: false);
+        Board.BindSession(Session, snapshot);
         ApplyInteraction();
     }
 
     /// <summary>Binds a snapshot the scenario made with a reset, the way the refresh that starts a battle binds a real one.</summary>
     public void BindAfresh(BattleSnapshot snapshot)
     {
-        Board.BindSession(Session, snapshot, resetActors: true);
+        Board.BindNewSession(Session, snapshot);
         ApplyInteraction();
     }
 
@@ -89,7 +94,7 @@ internal sealed class BoardStage
     public void Show(BattleSnapshot snapshot, IReadOnlyList<IDomainEvent> events)
     {
         ArgumentOutOfRangeException.ThrowIfZero(events.Count);
-        Board.BindSession(Session, snapshot, resetActors: false);
+        Board.BindSession(Session, snapshot);
         Board.ProcessVisualEvents(events);
         ApplyInteraction();
     }
@@ -119,7 +124,7 @@ internal sealed class BoardStage
         SelectedCard = null;
         PickedUpUnitId = null;
         CommanderStepMode = !CommanderStepMode;
-        Refresh(resetActors: false);
+        Refresh();
     }
 
     /// <summary>Clears every selection, as Escape or an unchanged placement does.</summary>
@@ -128,7 +133,7 @@ internal sealed class BoardStage
         SelectedCard = null;
         CommanderStepMode = false;
         PickedUpUnitId = null;
-        Refresh(resetActors: false);
+        Refresh();
     }
 
     /// <summary>Runs a command the way BattleScreen does after a board event asks for it: execute, then refresh.</summary>
@@ -139,7 +144,7 @@ internal sealed class BoardStage
         SelectedCard = null;
         CommanderStepMode = false;
         PickedUpUnitId = null;
-        Refresh(resetActors: false);
+        Refresh();
     }
 
     /// <summary>Starts a clash pulse the way BattleScreen's pulse button does.</summary>
@@ -149,7 +154,7 @@ internal sealed class BoardStage
     public void AdvanceTicks(int ticks)
     {
         Run(session => session.Execute(new AdvanceTicksCommand(ticks)));
-        Refresh(resetActors: false);
+        Refresh();
     }
 
     /// <summary>Runs a command the session must refuse, then drops the pickup and refreshes, as BattleScreen does after a refused drop.</summary>
@@ -162,7 +167,7 @@ internal sealed class BoardStage
         }
 
         PickedUpUnitId = null;
-        Refresh(resetActors: false);
+        Refresh();
     }
 
     private void Run(Func<BattleSession, CommandResult> command)

@@ -13,17 +13,17 @@ public static class LeatherOutfit
         .With(MaterialSlot.Gunmetal, BodyRegion.Hand, BodyRegion.Foot)
         .With(MaterialSlot.Cloth, BodyRegion.Neck);
 
-    public static void Dress(ModelBuilder model, HumanSkeleton skeleton)
+    public static void Dress(ModelBuilder model, HumanSkeleton skeleton, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
         float h = skeleton.Build.Height;
         float g = skeleton.Build.Girth;
         ArmourKit.Belt(model, skeleton, MaterialSlot.Gunmetal);
-        skeleton.TorsoFrame(model)
+        skeleton.TorsoFrame(model).NewGroup().WithPattern(pattern)
             .Tube(new Vector3(0.15f * g, 0.16f, 0.06f) * h, new Vector3(-0.13f * g, -0.16f, 0.11f) * h, 0.016f * h, 0.016f * h, MaterialSlot.Gunmetal)
             .RoundBox(new Vector3(0.02f, 0f, 0.13f * g) * h, new Vector3(0.026f, 0.02f, 0.012f) * h, 0.006f * h, MaterialSlot.Trim)
-            .Tube(new Vector3(0f, 0.25f, -0.04f) * h, new Vector3(-0.14f, 0.18f, -0.2f) * h, 0.04f * h, 0.03f * h, MaterialSlot.Trim, 0.02f * h)
-            .Tube(new Vector3(-0.14f, 0.18f, -0.2f) * h, new Vector3(-0.34f, -0.02f, -0.3f) * h, 0.03f * h, 0.014f * h, MaterialSlot.Trim, 0.02f * h);
+            .WithPattern(null)
+            .BezierTube(new Vector3(0f, 0.25f, -0.04f) * h, new Vector3(-0.16f, 0.22f, -0.22f) * h, new Vector3(-0.36f, -0.02f, -0.32f) * h, 0.042f * h, 0.014f * h, MaterialSlot.Trim, 0.02f * h);
         ArmourKit.Pauldron(model, skeleton, skeleton.LeftArm, (MaterialSlot.Plate, MaterialSlot.Gunmetal, 0.7f));
         ArmourKit.Vambrace(model, skeleton, skeleton.RightArm, MaterialSlot.Gunmetal);
         ArmourKit.Vambrace(model, skeleton, skeleton.LeftArm, MaterialSlot.Gunmetal);

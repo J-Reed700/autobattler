@@ -25,27 +25,28 @@ internal sealed class DamageResolver(
 
     private const double MaxManaPerHit = 12.0;
 
-    public DamageResult Deal(UnitId? sourceId, UnitId targetId, int rawAmount, DamageType damageType, bool isAbilityDamage, bool allowCrit)
+    public DamageResult Deal(UnitId? sourceId, UnitId targetId, int rawAmount, DamageType damageType, DamageOrigin origin)
     {
         Unit? target = roster.FindLiving(targetId);
         if (target is null || rawAmount <= 0)
         {
-            return new DamageResult(rawAmount, 0, 0, 0, false, false);
+            return new DamageResult(rawAmount, 0, 0, 0, false, false, false);
         }
 
-        Unit? source = sourceId.HasValue ? roster.Find(sourceId.Value) : null;
-        int amount = bonuses.WithFlux(source, rawAmount, damageType, isAbilityDamage);
-        int? critical = bonuses.Critical(source, amount, allowCrit);
+        Unit? source = sourceId.HasValue ? roster.Get(sourceId.Value) : null;
+        int amount = bonuses.WithFlux(source, rawAmount, damageType, origin);
+        int? critical = bonuses.Critical(source, amount, origin);
         HexCoord targetHex = roster.PositionOfPlaced(target);
-        DamageResult result = target.ApplyDamage(critical ?? amount, damageType, critical.HasValue);
+        DamageResult result = target.ApplyDamage(critical ?? amount, damageType) with { WasCritical = critical.HasValue };
         if (result.FinalAmount > 0)
         {
-            bus.Publish(new DamageDealtEvent(
-                timeline.CurrentTick, sourceId, targetId, targetHex, result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, isAbilityDamage));
+            var landed = new LandedDamage(
+                result.FinalAmount, result.ShieldAbsorbed, result.HpDamage, damageType, origin, result.WasCritical, result.BrokeShield);
+            bus.Publish(new DamageDealtEvent(timeline.CurrentTick, sourceId, targetId, targetHex, landed));
             AfterLanding(sourceId, source, target, result);
         }
 
-        if (!isAbilityDamage)
+        if (!origin.IsAbility())
         {
             Thorns(source, target);
         }
@@ -62,7 +63,7 @@ internal sealed class DamageResolver(
     /// <summary>A landed hit fills the target's mana, heals a leeching source, and reports the commander's wounds.</summary>
     private void AfterLanding(UnitId? sourceId, Unit? source, Unit target, DamageResult result)
     {
-        if (target.IsAlive && target.Stats.MaxMana > 0)
+        if (target.IsAlive && target.Stats.Mana.Max > 0)
         {
             effects.GrantMana(sourceId, target.Id, Math.Min(MaxManaPerHit, result.FinalAmount * ManaPerDamage));
         }
@@ -86,7 +87,7 @@ internal sealed class DamageResolver(
     {
         if (target.ThornsDamage > 0 && source is not null && source.IsAlive && source.Faction != target.Faction)
         {
-            Deal(target.Id, source.Id, target.ThornsDamage, DamageType.Flux, isAbilityDamage: true, allowCrit: false);
+            Deal(target.Id, source.Id, target.ThornsDamage, DamageType.Flux, DamageOrigin.Reflected);
         }
     }
 
@@ -96,7 +97,7 @@ internal sealed class DamageResolver(
         if (target.IsAlive && source is not null && source.Faction != target.Faction &&
             source.ExecuteThresholdPercent > 0.0 && ExecuteRule.Executes(target, source.ExecuteThresholdPercent))
         {
-            Deal(source.Id, target.Id, LethalDamage.For(target), DamageType.True, isAbilityDamage: true, allowCrit: false);
+            Deal(source.Id, target.Id, LethalDamage.For(target), DamageType.True, DamageOrigin.Lethal);
         }
     }
 }

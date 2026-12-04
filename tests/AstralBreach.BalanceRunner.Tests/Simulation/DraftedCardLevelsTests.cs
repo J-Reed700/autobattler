@@ -1,20 +1,20 @@
 using AstralBreach.BalanceRunner.Simulation;
-using AstralBreach.BalanceRunner.Tests.Support;
-using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Simulation;
 
 /// <summary>The runner drafts a card at the level the run itself would: the relics' modifiers and the card's type decide.</summary>
 public sealed class DraftedCardLevelsTests
 {
-    private static readonly DraftedCardLevels Levels = new(ShippedCatalog.Instance);
+    private static readonly DraftedCardLevels Levels = new(ShippedContent.Catalog);
 
     private static RelicDefId[] UpgradingRelics =>
-        [.. ShippedCatalog.Instance.Relics.Values.Where(r => r.Modifiers?.UpgradeDraftedUnits == true).Select(r => r.Id)];
+        [.. ShippedContent.Catalog.Relics.Values.Where(r => r.Modifiers.Run.UpgradeDraftedUnits == true).Select(r => r.Id)];
 
     private static CardDefId CardOf(CardType type) =>
-        ShippedCatalog.Instance.Cards.Values.First(c => c.CardType == type).Id;
+        ShippedContent.Catalog.Cards.Values.First(c => c.Play.CardType == type).Id;
 
     [Fact]
     public void EveryRelicThatUpgradesDraftedUnitsUpgradesAUnitAndABannerCard()
@@ -23,8 +23,8 @@ public sealed class DraftedCardLevelsTests
 
         foreach (RelicDefId relic in UpgradingRelics)
         {
-            Assert.Equal(CardInstance.UpgradedLevel, Levels.LevelFor(CardOf(CardType.Unit), [relic]));
-            Assert.Equal(CardInstance.UpgradedLevel, Levels.LevelFor(CardOf(CardType.Banner), [relic]));
+            Assert.Equal(CardUpgradeLevel.Upgraded, Levels.LevelFor(CardOf(CardType.Unit), [relic]));
+            Assert.Equal(CardUpgradeLevel.Upgraded, Levels.LevelFor(CardOf(CardType.Banner), [relic]));
         }
     }
 
@@ -38,7 +38,7 @@ public sealed class DraftedCardLevelsTests
     [Fact]
     public void WithoutAnUpgradingRelicACardIsNotUpgraded()
     {
-        RelicDefId plain = ShippedCatalog.Instance.Relics.Values.First(r => r.Modifiers?.UpgradeDraftedUnits != true).Id;
+        RelicDefId plain = ShippedContent.Catalog.Relics.Values.First(r => r.Modifiers.Run.UpgradeDraftedUnits != true).Id;
 
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), []));
         Assert.Equal(0, Levels.LevelFor(CardOf(CardType.Unit), [plain]));

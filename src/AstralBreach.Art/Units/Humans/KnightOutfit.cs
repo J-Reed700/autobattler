@@ -9,10 +9,10 @@ public static class KnightOutfit
 {
     public static BodyCovering Covering { get; } = BodyCovering.Uniform(MaterialSlot.Gunmetal);
 
-    public static void Dress(ModelBuilder model, HumanSkeleton skeleton)
+    public static void Dress(ModelBuilder model, HumanSkeleton skeleton, SurfacePattern? pattern = null)
     {
         ArgumentNullException.ThrowIfNull(skeleton);
-        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, 1f));
+        ArmourKit.Cuirass(model, skeleton, (MaterialSlot.Armor, MaterialSlot.Trim, 1f), pattern);
         ArmourKit.Faulds(model, skeleton, MaterialSlot.Plate, MaterialSlot.Trim);
         ArmourKit.Tabard(model, skeleton, 0.36f, MaterialSlot.Cloth);
         Gorget(model, skeleton);

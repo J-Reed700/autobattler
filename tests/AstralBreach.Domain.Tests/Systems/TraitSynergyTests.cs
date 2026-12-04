@@ -4,6 +4,7 @@ using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Tests.Battle;
 using static AstralBreach.Domain.Tests.Systems.SystemsContent;
 
 namespace AstralBreach.Domain.Tests.Systems;
@@ -45,7 +46,7 @@ public sealed class TraitSynergyTests
 
         // Before deploying Bulwark: Aegis Tier 0 (only Commander Vaelis) -> 20 Shield grants 20.
         Assert.Equal(0, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Aegis));
-        int shieldBefore = battle.GrantShield(battle.PlayerCommanderId, battle.PlayerCommanderId, 20);
+        int shieldBefore = battle.GrantedShield(battle.PlayerCommanderId, battle.PlayerCommanderId, 20);
         Assert.Equal(20, shieldBefore);
 
         // Deploy Aegis Bulwark -> Aegis Tier 1 (+25%) -> 20 Shield grants 25!
@@ -54,7 +55,7 @@ public sealed class TraitSynergyTests
         Assert.True(deployed.Succeeded);
         Assert.Equal(1, TraitSynergyService.GetTier(battle.SynergiesOf(Faction.Player).Active, UnitTrait.Aegis));
 
-        int shieldWithTier1 = battle.GrantShield(battle.PlayerCommanderId, deployed.AffectedUnitId!.Value, 20);
+        int shieldWithTier1 = battle.GrantedShield(battle.PlayerCommanderId, deployed.AffectedUnitId!.Value, 20);
         Assert.Equal(25, shieldWithTier1);
     }
 }

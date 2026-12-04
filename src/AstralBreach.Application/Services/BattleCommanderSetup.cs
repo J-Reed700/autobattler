@@ -9,5 +9,5 @@ namespace AstralBreach.Application.Services;
 public sealed record BattleCommanderSetup(
     UnitDefId UnitId,
     int CurrentHp,
-    int? MaxHpOverride,
+    int? RunMaxHp,
     IReadOnlyList<ItemDefId> EquippedItemIds);

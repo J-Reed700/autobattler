@@ -45,19 +45,19 @@ public sealed class AnomalyShrineTests
             "Shattered Forge",
             "Choice test",
             [
-                new AnomalyChoiceDefinition("Pay 150 Salvage", "Paid", SalvageDelta: -150),
-                new AnomalyChoiceDefinition("Gain +10 MaxHp & +5 Hp", "No double heal", HpDelta: 5, MaxHpDelta: 10)
+                new AnomalyChoiceDefinition("Pay 150 Salvage", "Paid", new AnomalyResourceChange(SalvageDelta: -150)),
+                new AnomalyChoiceDefinition("Gain +10 MaxHp & +5 Hp", "No double heal", new AnomalyResourceChange(HpDelta: 5, MaxHpDelta: 10))
             ]),
         new(
             WellShrineId,
             "Vitality Well",
             "MaxHp only test",
-            [new AnomalyChoiceDefinition("Gain +10 MaxHp only", "Healed by MaxHp delta", HpDelta: 0, MaxHpDelta: 10)]),
+            [new AnomalyChoiceDefinition("Gain +10 MaxHp only", "Healed by MaxHp delta", new AnomalyResourceChange(HpDelta: 0, MaxHpDelta: 10))]),
         new(
             LethalShrineId,
             "Blood Altar",
             "Lethal test",
-            [new AnomalyChoiceDefinition("Bleed out", "Fatal", HpDelta: -200)])
+            [new AnomalyChoiceDefinition("Bleed out", "Fatal", new AnomalyResourceChange(HpDelta: -200))])
     ];
 
     [Fact]

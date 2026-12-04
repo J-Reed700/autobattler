@@ -4,7 +4,7 @@ namespace AstralBreach.Application.Services;
 
 /// <summary>
 /// Paces a live battle against real time. Frame time accumulates and is paid out as whole fixed-step
-/// simulation ticks at <see cref="BattlePacing.TicksPerSecond"/>, scaled by the player's speed setting and slowed by
+/// simulation ticks at <see cref="BattleTempo.TicksPerSecond"/>, scaled by the player's speed setting and slowed by
 /// bullet time. The caller decides when combat is running, feeds it frame deltas and executes the ticks.
 /// </summary>
 public sealed class BattleClock
@@ -18,7 +18,7 @@ public sealed class BattleClock
     /// </summary>
     public const int MaxTicksPerFrame = 6;
 
-    private const double TickIntervalSeconds = 1.0 / BattlePacing.TicksPerSecond;
+    private const double TickIntervalSeconds = 1.0 / BattleTempo.TicksPerSecond;
 
     private double _bankedSeconds;
 

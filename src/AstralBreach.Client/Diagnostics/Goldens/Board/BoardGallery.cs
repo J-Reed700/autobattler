@@ -1,5 +1,6 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Domain.Content.Promotions;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Board;
@@ -14,6 +15,8 @@ internal sealed class BoardGallery
     private const int MaxMana = 40;
     private const double Mana = 20.0;
     private const int Attack = 10;
+    private const int Range = 1;
+    private const double Haste = 1.0;
 
     private readonly BattleSnapshot _battle;
     private readonly List<HexCoord> _open;
@@ -24,17 +27,33 @@ internal sealed class BoardGallery
         _open = [.. BattleFactory.Board.Hexes.Where(hex => BoardHexes.IsEmpty(battle, hex))];
     }
 
-    /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>.</summary>
+    /// <summary>The battle with <paramref name="units"/> on its first open hexes, their ids counted up from <paramref name="firstId"/>, and the battle's own commander still its commander.</summary>
     /// <exception cref="InvalidOperationException">The battle has too few open hexes, so the scenario lost its way.</exception>
-    public BattleSnapshot With(int firstId, IReadOnlyList<BoardGalleryUnit> units)
+    public BattleSnapshot With(int firstId, IReadOnlyList<BoardGalleryUnit> units) => Stand(firstId, units).Battle;
+
+    /// <summary>
+    /// The battle with <paramref name="units"/> stood as <see cref="With"/> does, the one at <paramref name="commanderIndex"/>
+    /// the player's commander. A battle fields one commander, so it replaces the battle's own.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The battle has too few open hexes, or the unit at the index is not a player's commander.</exception>
+    public BattleSnapshot WithCommander(int firstId, IReadOnlyList<BoardGalleryUnit> units, int commanderIndex)
+    {
+        (BattleSnapshot battle, List<UnitSnapshot> made) = Stand(firstId, units);
+        UnitSnapshot commander = made[commanderIndex];
+        return commander is { Faction: Faction.Player, Profile.UnitClass: UnitClass.Commander }
+            ? battle with { Commander = battle.Commander with { UnitId = commander.Id } }
+            : throw new InvalidOperationException($"Gallery unit {commanderIndex} is not a player's commander, so it cannot lead the battle.");
+    }
+
+    private (BattleSnapshot Battle, List<UnitSnapshot> Made) Stand(int firstId, IReadOnlyList<BoardGalleryUnit> units)
     {
         if (units.Count > _open.Count)
         {
             throw new InvalidOperationException($"The board has {_open.Count} open hexes for {units.Count} gallery units.");
         }
 
-        IEnumerable<UnitSnapshot> made = units.Select((unit, i) => Snapshot(new UnitId(firstId + i), _open[i], unit));
-        return _battle with { Battlefield = _battle.Battlefield with { Units = [.. _battle.Battlefield.Units, .. made] } };
+        List<UnitSnapshot> made = [.. units.Select((unit, i) => Snapshot(new UnitId(firstId + i), _open[i], unit))];
+        return (_battle with { Battlefield = _battle.Battlefield with { Units = [.. _battle.Battlefield.Units, .. made] } }, made);
     }
 
     private static UnitSnapshot Snapshot(UnitId id, HexCoord hex, BoardGalleryUnit unit) =>
@@ -44,6 +63,11 @@ internal sealed class BoardGallery
             hex,
             new UnitProfileSnapshot(new UnitDefId(unit.DefId), unit.DefId, unit.Class, MovementArchetype.Vanguard, TargetingPriority.Nearest, unit.Traits, unit.IsHero),
             new UnitConditionSnapshot(CurrentHp, unit.Shield, Mana, IsFrozen: false, unit.Statuses, CanReposition: false),
-            new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0),
-            new UnitLoadoutSnapshot(unit.Tier, UnlockedTierSummary: null, AttachedAugments: [], EquippedItemIds: []));
+            new UnitStatsSnapshot(unit.MaxHp, MaxMana, Attack, Flux: Attack, Armor: 0, ThornsDamage: 0, new UnitStrikeSnapshot(Range, Haste)),
+            new UnitLoadoutSnapshot(
+                unit.Tier,
+                UnlockedTierBonuses: UnlockedTierBonuses.None,
+                new UnitTierBaselineSnapshot(Attack, Flux: Attack, Armor: 0, Range, Haste),
+                AttachedAugments: [],
+                EquippedItemIds: []));
 }

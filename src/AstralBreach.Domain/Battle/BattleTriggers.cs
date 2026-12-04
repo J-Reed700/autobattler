@@ -28,6 +28,10 @@ internal sealed class BattleTriggers(IBattleCombatContext battle, IEffectExecuto
         }
     }
 
-    public void Register(TriggerDefinition trigger, UnitId? ownerId, Faction ownerFaction) =>
-        bus.RegisterListener(new DomainTriggerListener(battle, effects, trigger, ownerId, ownerFaction));
+    public void Register(TriggerDefinition trigger, UnitId? ownerId, Faction ownerFaction)
+    {
+        TriggerReaction reaction = trigger.Reaction
+            ?? throw new InvalidOperationException($"Trigger '{trigger.Id}' answers no event, so it cannot be put into play.");
+        bus.RegisterListener(new DomainTriggerListener(battle, effects, reaction, ownerId, ownerFaction));
+    }
 }

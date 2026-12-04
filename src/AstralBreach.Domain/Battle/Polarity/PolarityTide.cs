@@ -41,7 +41,7 @@ internal sealed class PolarityTide(
     /// </summary>
     public void Shift(int bonusConduit, UnitId commanderId)
     {
-        AddConduit(Math.Max(0, bonusConduit) + relics.ConduitOnPolarityShift + synergies.For(Faction.Player).EclipseShiftConduit);
+        AddConduit(bonusConduit + relics.ConduitOnPolarityShift + synergies.For(Faction.Player).EclipseShiftConduit);
         Polarity = Polarity switch
         {
             BattlePolarity.Solar => BattlePolarity.Umbral,
@@ -64,6 +64,11 @@ internal sealed class PolarityTide(
                 effects.GrantShield(sourceId, ally.Id, eclipse.EclipseUmbralShield);
             }
 
+            return;
+        }
+
+        if (eclipse.EclipseSolarBurn <= 0)
+        {
             return;
         }
 

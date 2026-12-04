@@ -9,10 +9,12 @@ internal static class CardAuditVerdict
     /// <summary>The flag of a card that is not dead and has no peers to be judged OP or OK against.</summary>
     public const string NotJudged = "n/a";
 
+    /// <summary>Minimum play-rate percentage required for a card to avoid being judged dead.</summary>
+    public const double DeadBelowPlayRatePercent = 15.0;
+
     private const double WinDeltaWeight = 2.0;
     private const double HpDeltaWeight = 0.8;
     private const double PulsesDeltaWeight = 12.0;
-    private const double DeadBelowPlayRatePercent = 15.0;
 
     /// <summary>The impact of a card that does no more than a card the bot never plays.</summary>
     private const double DeadAtOrBelowImpact = 0.0;

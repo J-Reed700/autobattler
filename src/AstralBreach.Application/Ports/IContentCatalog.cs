@@ -9,6 +9,9 @@ namespace AstralBreach.Application.Ports;
 public interface IContentCatalog : IContentDefinitions
 {
     UnitDefinition GetUnit(UnitDefId id);
+    /// <summary>The active ability <paramref name="id"/>, which one unit of the content casts.</summary>
+    /// <exception cref="KeyNotFoundException">No unit casts it.</exception>
+    AbilityDefinition GetAbility(AbilityDefId id);
     CardDefinition GetCard(CardDefId id);
     TriggerDefinition GetAugment(AugmentDefId id);
     RelicDefinition GetRelic(RelicDefId id);

@@ -29,7 +29,7 @@ internal sealed class BoardOpening
         _stage.Board.SetPlayerCommanderCosmetics(OnePerSlot(_stage.Catalog));
         _stage.Board.SetActTheme(1);
         _stage.DiscardPendingEvents();
-        _stage.Refresh(resetActors: true);
+        _stage.RefreshAfresh();
         _stage.Board.TriggerBossArrivalImpact();
         foreach (GoldenCue cue in BoardWatch.UntilEffectsEnd("battle bound, the boss arrives", _stage.Board))
         {

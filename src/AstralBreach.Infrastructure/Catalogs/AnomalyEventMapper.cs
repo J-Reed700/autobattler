@@ -25,14 +25,9 @@ internal static class AnomalyEventMapper
     private static AnomalyChoiceDefinition Choice(AnomalyChoiceDto choice, EntryFields fields) => new(
         Label: fields.StatedText(nameof(choice.Label), choice.Label),
         ResultText: fields.StatedText(nameof(choice.ResultText), choice.ResultText),
-        SalvageDelta: choice.SalvageDelta,
-        HpDelta: choice.HpDelta,
-        MaxHpDelta: choice.MaxHpDelta,
-        GrantRandomRelic: choice.GrantRandomRelic,
-        GrantRandomCard: choice.GrantRandomCard,
-        UpgradeRandomCard: choice.UpgradeRandomCard,
-        RemoveRandomCard: choice.RemoveRandomCard,
-        GrantRandomItem: choice.GrantRandomItem);
+        Resources: new AnomalyResourceChange(choice.SalvageDelta, choice.HpDelta, choice.MaxHpDelta),
+        Deck: new AnomalyDeckChange(choice.GrantRandomCard, choice.UpgradeRandomCard, choice.RemoveRandomCard),
+        Loadout: new AnomalyLoadoutChange(choice.GrantRandomRelic, choice.GrantRandomItem));
 
     private sealed class AnomalyEventDto : ContentEntry
     {

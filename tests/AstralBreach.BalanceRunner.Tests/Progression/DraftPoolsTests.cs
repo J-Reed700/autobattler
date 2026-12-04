@@ -1,36 +1,34 @@
 using AstralBreach.BalanceRunner.Progression;
-using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.BalanceRunner.Tests.Progression;
 
 public sealed class DraftPoolsTests
 {
-    private static readonly CommanderDefinition Commander = ShippedCatalog.Instance.GetCommander(new CommanderDefId("kaelen"));
+    private static readonly CommanderDefinition Commander = ShippedContent.Catalog.GetCommander(new CommanderDefId("kaelen"));
 
     [Fact]
     public void ThePoolHoldsTheNonStarterCardsOfTheFactionAndOfNoFactionInIdOrder()
     {
-        var pool = DraftPools.CardsFor(ShippedCatalog.Instance, Commander);
+        var pool = DraftPools.CardsFor(ShippedContent.Catalog, Commander);
 
         Assert.NotEmpty(pool);
         Assert.Equal(pool.OrderBy(id => id.Value, StringComparer.Ordinal), pool);
         Assert.All(pool, id =>
         {
-            CardDefinition card = ShippedCatalog.Instance.GetCard(id);
-            Assert.NotEqual(CardRarity.Starter, card.Rarity);
-            Assert.True(
-                string.Equals(card.FactionTag, Commander.FactionTag, StringComparison.OrdinalIgnoreCase) || CommanderRoster.IsNeutral(card.FactionTag));
+            Assert.True(OfferableCards.IsOfferedTo(ShippedContent.Catalog.GetCard(id), Commander.FactionTag));
         });
     }
 
     [Fact]
     public void ACommanderWithNothingToDraftIsRejectedByName()
     {
-        string[] allDraftable = [.. ShippedCatalog.Instance.Cards.Values.Where(c => c.Rarity != CardRarity.Starter).Select(c => c.Id.Value)];
-        var catalog = new CatalogWithout(ShippedCatalog.Instance, allDraftable);
+        string[] allDraftable = [.. ShippedContent.Catalog.Cards.Values.Where(c => !c.IsStarter).Select(c => c.Id.Value)];
+        var catalog = new CatalogWithout(ShippedContent.Catalog, allDraftable);
 
         InvalidOperationException error = Assert.Throws<InvalidOperationException>(() => DraftPools.CardsFor(catalog, Commander));
 
@@ -38,11 +36,11 @@ public sealed class DraftPoolsTests
     }
 
     [Fact]
-    public void TheRelicsOfARarityAreInIdOrder()
+    public void TheRelicsAreInIdOrder()
     {
-        var bosses = DraftPools.RelicsOf(ShippedCatalog.Instance, RelicRarity.Boss);
+        var relics = DraftPools.Relics(ShippedContent.Catalog);
 
-        Assert.NotEmpty(bosses);
-        Assert.Equal(bosses.OrderBy(id => id.Value, StringComparer.Ordinal), bosses);
+        Assert.NotEmpty(relics);
+        Assert.Equal(relics.OrderBy(relic => relic.Id.Value, StringComparer.Ordinal), relics);
     }
 }

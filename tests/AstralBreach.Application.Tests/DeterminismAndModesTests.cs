@@ -6,6 +6,7 @@ using AstralBreach.Domain.Battle.Modes;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -14,7 +15,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void IdenticalSeedAndCommandsProduceIdenticalStateHashesAndEventHistoryAcrossPulses()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         const ulong seed = 424242UL;
         IReadOnlyList<RelicDefId> relics = [new("vanguard_core"), new("void_reaper")];
 
@@ -47,7 +48,7 @@ public sealed class DeterminismAndModesTests
     [Fact]
     public void DifferentSeedsProduceDifferentOpeningHandsAndStateHashes()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         BattleSession sessionA = TestHelpers.CreateBattle(
             catalog,
@@ -71,7 +72,7 @@ public sealed class DeterminismAndModesTests
         BattleSnapshot initial = session.GetSnapshot();
         Assert.Equal(BattleModeKind.RealtimeBlitz, initial.Flow.Mode);
         Assert.Equal(BattlePhase.ClashPulse, initial.Flow.Phase);
-        Assert.Equal(1, initial.Flow.PulseNumber);
+        Assert.Equal(1, initial.Flow.Pulse.Number);
         Assert.Equal((double)BattleAggregate.OpeningCommandEnergy, initial.Resources.Energy);
         Assert.Equal(BattleAggregate.OpeningHandDrawCount, initial.Deck.Hand.Count);
 
@@ -110,7 +111,7 @@ public sealed class DeterminismAndModesTests
         };
 
         return TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck)
                 with { Seed = 555UL, Mode = BattleModeKind.RealtimeBlitz });
     }
@@ -133,12 +134,12 @@ public sealed class DeterminismAndModesTests
     /// <summary>One tick past HandRefillIntervalTicks: Energy has regenerated continuously and one card has auto-drawn.</summary>
     private static void AssertEnergyRegeneratedAndOneCardAutoDrew(BattleSnapshot afterTicks, double energyAfterPlay)
     {
-        const int ticksAdvanced = RealtimeBlitzModeController.HandRefillIntervalTicks + 1;
+        int ticksAdvanced = RealtimeBlitzModeController.HandRefillIntervalTicks + 1;
         Assert.Equal(ticksAdvanced, afterTicks.Flow.CurrentTick);
         Assert.True(afterTicks.Resources.Energy > energyAfterPlay);
         double expectedEnergy = Math.Min(
             afterTicks.Resources.MaxEnergy,
-            energyAfterPlay + (ticksAdvanced * (RealtimeBlitzModeController.EnergyPerSecond / BattleAggregate.TicksPerSecond)));
+            energyAfterPlay + (ticksAdvanced * (RealtimeBlitzModeController.EnergyPerSecond / BattleTempo.TicksPerSecond)));
         Assert.Equal(expectedEnergy, afterTicks.Resources.Energy, precision: 6);
         Assert.Equal(5, afterTicks.Deck.Hand.Count);
     }
@@ -148,24 +149,24 @@ public sealed class DeterminismAndModesTests
     {
         const int pulseDurationTicks = 40;
         BattleSession session = TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId)
                 with { Mode = BattleModeKind.RealtimeBlitz, PulseDurationTicks = pulseDurationTicks });
-        int openingPulse = session.GetSnapshot().Flow.PulseNumber;
+        int openingPulse = session.GetSnapshot().Flow.Pulse.Number;
 
         Assert.True(session.Execute(new AdvanceTicksCommand(pulseDurationTicks - 1)).Succeeded);
-        Assert.Equal(openingPulse, session.GetSnapshot().Flow.PulseNumber);
+        Assert.Equal(openingPulse, session.GetSnapshot().Flow.Pulse.Number);
 
         Assert.True(session.Execute(new AdvanceTicksCommand(1)).Succeeded);
         BattleSnapshot afterWave = session.GetSnapshot();
         Assert.Equal(BattleOutcome.InProgress, afterWave.Flow.Outcome);
-        Assert.Equal(openingPulse + 1, afterWave.Flow.PulseNumber);
+        Assert.Equal(openingPulse + 1, afterWave.Flow.Pulse.Number);
     }
 
     [Fact]
     public void RealtimeBlitzAdvancesWaveClockAndSpawnsScheduledPulseTwoReinforcements()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = new List<CardDefId>
         {
             new("card_aegis_bulwark"),
@@ -192,7 +193,7 @@ public sealed class DeterminismAndModesTests
 
         BattleSnapshot afterWave = session.GetSnapshot();
         Assert.Equal(BattleOutcome.InProgress, afterWave.Flow.Outcome);
-        Assert.Equal(2, afterWave.Flow.PulseNumber);
+        Assert.Equal(2, afterWave.Flow.Pulse.Number);
         PendingBreachSnapshot pulse3Breach = Assert.Single(afterWave.Forecast.UpcomingBreaches);
         Assert.Equal(3, pulse3Breach.SpawnPulse);
     }

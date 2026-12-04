@@ -69,31 +69,24 @@ internal static class CardFrameStyler
     }
 
     public static void ApplyCardArt(
-        PanelContainer? portraitFrame,
-        TextureRect? portraitRect,
+        ArtLibrary art,
+        PanelContainer portraitFrame,
+        TextureRect portraitRect,
         CardSnapshot card,
         Color typeColor,
         bool isAffordable,
         Color bodyBg)
     {
-        if (portraitFrame is null || portraitRect is null)
-        {
-            return;
-        }
-
-        Texture2D? tex = CardArtResolver.ResolveCardArtwork(
+        Texture2D tex = art.ResolveCardArtwork(
             card.Profile.CardType,
             card.Payload.DeployUnitDefId,
-            card.Payload.AugmentSlotCategory,
+            CardSlot.Of(card),
             card.Profile.Name,
             card.Profile.Description);
 
-        portraitRect.Texture = tex is null ? null : ArtRegistry.WideVariant(tex);
+        portraitRect.Texture = ArtLibrary.WideVariant(tex);
         portraitRect.TextureFilter = CanvasItem.TextureFilterEnum.Nearest;
-        portraitFrame.Visible = tex is not null;
-        if (tex is not null)
-        {
-            CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, !isAffordable, bodyBg);
-        }
+        portraitFrame.Visible = true;
+        CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, isAffordable ? BannerBrightness.Lit : BannerBrightness.Dimmed, bodyBg);
     }
 }

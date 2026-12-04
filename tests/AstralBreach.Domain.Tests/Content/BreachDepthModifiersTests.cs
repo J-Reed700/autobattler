@@ -5,28 +5,25 @@ namespace AstralBreach.Domain.Tests.Content;
 
 /// <summary>
 /// The breach depths a run is played at, 0 to 5: the standard rules, then each depth adding its rule. Every field of
-/// every depth is written out as the game plays it, so building each depth from the one before it changes no value,
-/// title or summary, nor the order of the summaries. A summary states what its rule's values do: the damage rule
-/// raises enemy Attack and Flux alike, and the elite and boss cooldown multiplier of 0.85 shortens their attack
-/// cooldowns by 15%, which is not a 15% rise in attack speed.
+/// every depth is written out as the game plays it, so building each depth from the one before it changes no value
+/// or title, nor the order of the rules in force.
 /// </summary>
 public sealed class BreachDepthModifiersTests
 {
-    private const string StandardRule = "Standard campaign rules across Acts 1–3.";
-    private const string Rule1 = "Enemies gain +12% Max HP.";
-    private const string Rule2 = "Enemies gain +12% Attack & Flux.";
-    private const string Rule3 = "Void Market prices +15%; start with -15 Salvage.";
-    private const string Rule4 = "Reinforcement waves (Pulse 3+) arrive 1 Pulse sooner.";
-    private const string Rule5 = "Elites & Bosses gain +15% HP & 15% shorter attack cooldowns; Commander -10 Max HP.";
+    private const BreachDepthRuleKind Rule1 = BreachDepthRuleKind.ReinforcedVanguard;
+    private const BreachDepthRuleKind Rule2 = BreachDepthRuleKind.HardenedOrdnance;
+    private const BreachDepthRuleKind Rule3 = BreachDepthRuleKind.VolatileEconomy;
+    private const BreachDepthRuleKind Rule4 = BreachDepthRuleKind.AcceleratedWaves;
+    private const BreachDepthRuleKind Rule5 = BreachDepthRuleKind.AstralSingularity;
 
     private static readonly ImmutableArray<BreachDepthModifiers> Expected =
     [
-        new(0, "Standard Breach", 1.0, 1.0, 1.0, 0, 0, 1.0, 1.0, 0, [StandardRule]),
-        new(1, "Reinforced Vanguard", 1.12, 1.0, 1.0, 0, 0, 1.0, 1.0, 0, [Rule1]),
-        new(2, "Hardened Ordnance", 1.12, 1.12, 1.0, 0, 0, 1.0, 1.0, 0, [Rule1, Rule2]),
-        new(3, "Volatile Economy", 1.12, 1.12, 1.15, -15, 0, 1.0, 1.0, 0, [Rule1, Rule2, Rule3]),
-        new(4, "Accelerated Waves", 1.12, 1.12, 1.15, -15, 1, 1.0, 1.0, 0, [Rule1, Rule2, Rule3, Rule4]),
-        new(5, "Astral Singularity", 1.12, 1.12, 1.15, -15, 1, 1.15, 0.85, -10, [Rule1, Rule2, Rule3, Rule4, Rule5]),
+        new(0, new BreachEnemyModifiers(1.0, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, []),
+        new(1, new BreachEnemyModifiers(1.12, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, [Rule1]),
+        new(2, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, [Rule1, Rule2]),
+        new(3, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(-15, 0), 1.15, [Rule1, Rule2, Rule3]),
+        new(4, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 1), new BreachStartModifiers(-15, 0), 1.15, [Rule1, Rule2, Rule3, Rule4]),
+        new(5, new BreachEnemyModifiers(1.12, 1.12, 1.15, 0.85, 1), new BreachStartModifiers(-15, -10), 1.15, [Rule1, Rule2, Rule3, Rule4, Rule5]),
     ];
 
     [Theory]
@@ -42,16 +39,15 @@ public sealed class BreachDepthModifiersTests
         BreachDepthModifiers actual = BreachDepthModifiers.ForDepth(depth);
 
         Assert.Equal(expected.Depth, actual.Depth);
-        Assert.Equal(expected.Title, actual.Title);
-        Assert.Equal(expected.EnemyHpMultiplier, actual.EnemyHpMultiplier);
-        Assert.Equal(expected.EnemyDamageMultiplier, actual.EnemyDamageMultiplier);
+        Assert.Equal(expected.Enemies.HpMultiplier, actual.Enemies.HpMultiplier);
+        Assert.Equal(expected.Enemies.DamageMultiplier, actual.Enemies.DamageMultiplier);
         Assert.Equal(expected.ShopPriceMultiplier, actual.ShopPriceMultiplier);
-        Assert.Equal(expected.StartingSalvageDelta, actual.StartingSalvageDelta);
-        Assert.Equal(expected.WavePulseReduction, actual.WavePulseReduction);
-        Assert.Equal(expected.EliteBossHpBonusMultiplier, actual.EliteBossHpBonusMultiplier);
-        Assert.Equal(expected.EliteBossCooldownMultiplier, actual.EliteBossCooldownMultiplier);
-        Assert.Equal(expected.StartingCommanderMaxHpDelta, actual.StartingCommanderMaxHpDelta);
-        Assert.Equal(expected.ActiveRuleSummaries, actual.ActiveRuleSummaries);
+        Assert.Equal(expected.Start.SalvageDelta, actual.Start.SalvageDelta);
+        Assert.Equal(expected.Enemies.WavePulseReduction, actual.Enemies.WavePulseReduction);
+        Assert.Equal(expected.Enemies.EliteBossHpBonusMultiplier, actual.Enemies.EliteBossHpBonusMultiplier);
+        Assert.Equal(expected.Enemies.EliteBossCooldownMultiplier, actual.Enemies.EliteBossCooldownMultiplier);
+        Assert.Equal(expected.Start.CommanderMaxHpDelta, actual.Start.CommanderMaxHpDelta);
+        Assert.Equal(expected.ActiveRules, actual.ActiveRules);
     }
 
     [Fact]

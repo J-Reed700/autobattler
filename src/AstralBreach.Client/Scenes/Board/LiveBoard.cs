@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Camera;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
@@ -33,15 +34,23 @@ internal sealed class LiveBoard
     private readonly BoardInput _input;
 
     /// <summary>Builds the scene under <paramref name="board"/>, then its overlay on top.</summary>
+    /// <param name="art">The art the board draws.</param>
     /// <param name="board">The Control the scene and overlay are built under, which takes the player's input.</param>
     /// <param name="state">What the board kept before the scene existed, which the scene shows and changes.</param>
+    /// <param name="theme">The act whose look the scene is built in.</param>
     /// <param name="overlayCanvasFor">Makes the canvas the overlay draws through each time, for the overlay Control.</param>
     /// <param name="signals">Where the board tells the battle screen what the player did.</param>
-    public LiveBoard(Control board, BoardState state, Func<CanvasItem, IBoardCanvas> overlayCanvasFor, BoardSignals signals)
+    public LiveBoard(
+        ArtLibrary art,
+        Control board,
+        BoardState state,
+        ActTheme theme,
+        Func<CanvasItem, IBoardCanvas> overlayCanvasFor,
+        BoardSignals signals)
     {
         _state = state;
-        _scene = BoardSceneBuilder.Build(board);
-        _roster = new StandeeRoster(_scene.StandeeLayer, _removed);
+        _scene = BoardSceneBuilder.Build(board, theme);
+        _roster = new StandeeRoster(art, _scene.StandeeLayer, _removed);
         _units = new ShownUnits(_roster, _removed);
         _stage = StageFor(signals.HitstopRequested);
         _effects = new BoardEventEffects(_stage);
@@ -58,6 +67,16 @@ internal sealed class LiveBoard
         _vfx.Clear();
         _removed.Forget();
         _state.CameraMotion.Settle();
+    }
+
+    /// <summary>Clears every standee, effect, bound snapshot, and selection from the board.</summary>
+    public void Clear()
+    {
+        Reset();
+        _roster.Clear();
+        _state.Battle.Clear();
+        _state.Interaction.Select(null, false, null, null);
+        _refresh.All();
     }
 
     public void ShowUnits(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics) =>

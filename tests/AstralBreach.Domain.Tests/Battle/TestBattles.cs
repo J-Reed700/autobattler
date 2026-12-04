@@ -30,7 +30,6 @@ internal static class TestBattles
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_test"),
             "Test Encounter",
-            IsBossEncounter: false,
             [new EnemySpawnSpec(EnemyId, 5, 2)],
             tier);
 
@@ -39,7 +38,7 @@ internal static class TestBattles
             new BattleSetup(
                 encounter,
                 new BattleSector(ActNumber: 1, FloorIndex: 0, breachDepth, SectorModifier.None),
-                new BattleCommander(units[CommanderId], commanderStartingHp, MaxHpOverride: null, Items: []),
+                new BattleCommander(units[CommanderId], commanderStartingHp, RunMaxHp: null, Items: []),
                 Relics: [],
                 units,
                 new Dictionary<AugmentDefId, TriggerDefinition>()));
@@ -49,21 +48,15 @@ internal static class TestBattles
         new(
             id,
             id.Value,
-            unitClass,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
+            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
             new UnitStats(
                 MaxHp: 100,
-                Attack: 10,
-                Flux: 10,
-                Haste: 1.0,
+                Offense: new UnitOffense(Attack: 10, Flux: 10, Haste: 1.0, CritChance: 0.0, CritMultiplier: 1.5),
                 Armor: 0,
-                MaxMana: 100,
-                ManaRegen: 5.0,
-                CritChance: 0.0,
-                CritMultiplier: 1.5,
+                Mana: new UnitMana(Max: 100, Regen: 5.0),
                 Leech: 0.0,
                 Range: 1,
                 MoveTicks: 10),
-            Reforming: false, InnateTriggers: []);
+            Reforming: false,
+            new UnitKit(InnateTriggers: []));
 }

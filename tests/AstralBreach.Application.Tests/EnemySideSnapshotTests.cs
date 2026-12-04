@@ -1,7 +1,7 @@
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Application.Tests;
@@ -22,7 +22,7 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
     /// enemy's synergies.
     /// </summary>
     [Fact]
-    public void TheSnapshotCarriesTheEnemysSynergiesDescribedFromTheEnemysTable()
+    public void TheSnapshotCarriesTheEnemysSynergiesBackedByTheEnemysTable()
     {
         BattlefieldSnapshot battlefield = Battle(ScrapTurrets).GetSnapshot().Battlefield;
 
@@ -30,8 +30,8 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
             [(UnitTrait.Forge, 2, 1), (UnitTrait.Aegis, 1, 0)],
             battlefield.EnemyActiveTraits.Select(trait => (trait.Trait, trait.UniqueUnitCount, trait.ActiveTier)));
         TraitSynergySnapshot forge = battlefield.EnemyActiveTraits[0];
-        Assert.Equal(TraitSynergyService.DescribeTraitBonus(Faction.Enemy, UnitTrait.Forge, 1), forge.ActiveBonusSummary);
-        Assert.NotEqual(TraitSynergyService.DescribeTraitBonus(Faction.Player, UnitTrait.Forge, 1), forge.ActiveBonusSummary);
+        Assert.Equal(TraitBonusTable.For(Faction.Enemy), forge.Bonuses);
+        Assert.NotEqual(TraitBonusTable.For(Faction.Player), forge.Bonuses);
         Assert.Equal([UnitTrait.Aegis, UnitTrait.Flux], battlefield.ActiveTraits.Select(trait => trait.Trait).Order());
     }
 
@@ -57,6 +57,39 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
         Assert.Null(Battle(TestHelpers.SkirmishEncounterId).GetSnapshot().Encounter.Doctrine);
     }
 
+    [Fact]
+    public void EnemyIntentsIncludeEnemySwarmAttackSynergyBonus()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(content.Catalog);
+        UnitDefinition template = catalog.GetUnit(new UnitDefId("aegis_corruptor"));
+        UnitDefinition alpha = template with
+        {
+            Id = new UnitDefId("zz_swarm_alpha"),
+            Profile = template.Profile with { Traits = [UnitTrait.Swarm] },
+        };
+        UnitDefinition beta = template with
+        {
+            Id = new UnitDefId("zz_swarm_beta"),
+            Profile = template.Profile with { Traits = [UnitTrait.Swarm] },
+        };
+        catalog.Put(alpha);
+        catalog.Put(beta);
+        EncounterDefinition encounter = new(
+            new EncounterDefId("zz_swarm_intent_encounter"),
+            "Swarm Intent",
+            [new EnemySpawnSpec(alpha.Id, 4, 2), new EnemySpawnSpec(beta.Id, 5, 2)],
+            EncounterTier.Skirmish);
+        catalog.Put(encounter);
+
+        BattleSnapshot snapshot = new BattleFactory(catalog).CreateBattle(TestHelpers.VaelisSetup(encounter.Id)).GetSnapshot();
+        UnitSnapshot unit = snapshot.Battlefield.Units.First(u => u.Profile.DefId == alpha.Id);
+        EnemyIntentSnapshot intent = snapshot.Forecast.EnemyIntents.Single(i => i.EnemyUnitId == unit.Id);
+
+        int swarmBonus = TraitBonusTable.For(Faction.Enemy).Swarm.Attack.At(1);
+        Assert.Equal(unit.Stats.Attack + swarmBonus, intent.PredictedDamage);
+        Assert.True(swarmBonus > 0);
+    }
+
     /// <summary>
     /// A bearer of 1 HP stands where Vaelis's first shot reaches it, and a guard far off keeps the battle going once it
     /// falls. The doctrine then no longer holds, and the snapshot still names the unit that bore it.
@@ -71,7 +104,6 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
         EncounterDefinition encounter = new(
             new EncounterDefId("zz_frail_bearer_encounter"),
             "Frail Bearer",
-            IsBossEncounter: false,
             [new EnemySpawnSpec(frail.Id, 1, 3, IsDoctrineBearer: true), new EnemySpawnSpec(new UnitDefId("aegis_corruptor"), 6, 0)],
             EncounterTier.Elite,
             DoctrineId: new DoctrineDefId("doctrine_feedback_loop"));

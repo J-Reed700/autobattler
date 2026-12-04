@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Timeline;
@@ -8,8 +9,6 @@ namespace AstralBreach.Domain.Battle.Timeline;
 /// </summary>
 internal sealed class BattleTimeline
 {
-    public const int TicksPerSecond = 20;
-
     /// <summary>The standard length of a Clash Pulse, in battle ticks.</summary>
     public const int DefaultPulseDurationTicks = 100;
 
@@ -52,7 +51,7 @@ internal sealed class BattleTimeline
     public void EnterRealtime()
     {
         IsRealtime = true;
-        PulseNumber = 1;
+        PulseNumber = ReinforcementWaves.OpeningPulse;
         Phase = BattlePhase.ClashPulse;
     }
 

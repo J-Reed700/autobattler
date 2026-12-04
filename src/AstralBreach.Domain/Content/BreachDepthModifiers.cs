@@ -5,18 +5,17 @@ namespace AstralBreach.Domain.Content;
 /// <summary>
 /// Cumulative difficulty modifiers for Breach Depth ascension levels (0..5).
 /// </summary>
+/// <param name="Depth">The breach depth these modifiers are for.</param>
+/// <param name="Enemies">How much tougher and sooner the enemies come.</param>
+/// <param name="Start">How much less a run starts with.</param>
+/// <param name="ShopPriceMultiplier">What the Void Market's prices are multiplied by.</param>
+/// <param name="ActiveRules">The rules in force at the depth, in depth order; their figures are the modifiers above.</param>
 public sealed record BreachDepthModifiers(
     int Depth,
-    string Title,
-    double EnemyHpMultiplier,
-    double EnemyDamageMultiplier,
+    BreachEnemyModifiers Enemies,
+    BreachStartModifiers Start,
     double ShopPriceMultiplier,
-    int StartingSalvageDelta,
-    int WavePulseReduction,
-    double EliteBossHpBonusMultiplier,
-    double EliteBossCooldownMultiplier,
-    int StartingCommanderMaxHpDelta,
-    IReadOnlyList<string> ActiveRuleSummaries)
+    IReadOnlyList<BreachDepthRuleKind> ActiveRules)
 {
     public const int MinBreachDepth = 0;
     public const int MaxBreachDepth = 5;
@@ -39,13 +38,13 @@ public sealed record BreachDepthModifiers(
     {
         ImmutableArray<BreachDepthModifiers>.Builder presets =
             ImmutableArray.CreateBuilder<BreachDepthModifiers>(MaxBreachDepth - MinBreachDepth + 1);
-        ImmutableArray<string> activeRuleSummaries = [];
+        ImmutableArray<BreachDepthRuleKind> activeRules = [];
         BreachDepthModifiers preset = BreachDepthRules.Standard;
         presets.Add(preset);
         foreach (BreachDepthRule rule in BreachDepthRules.Deeper)
         {
-            activeRuleSummaries = activeRuleSummaries.Add(rule.Summary);
-            preset = rule.ApplyTo(preset, activeRuleSummaries);
+            activeRules = activeRules.Add(rule.Kind);
+            preset = rule.ApplyTo(preset, activeRules);
             presets.Add(preset);
         }
 

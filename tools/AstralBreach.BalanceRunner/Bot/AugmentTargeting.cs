@@ -11,26 +11,22 @@ namespace AstralBreach.BalanceRunner.Bot;
 /// </summary>
 internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats baseStats)
 {
-    private const string WeaponSlot = "Weapon";
-    private const string ArmorSlot = "Armor";
-    private const string AuraSlot = "Aura";
-
     /// <exception cref="InvalidOperationException">The card attaches no augment.</exception>
     public TargetChoice Choose(CardSnapshot card, BoardView view)
     {
         CardDefinition definition = catalog.GetCard(card.DefId);
-        TriggerDefinition augment = catalog.GetAugment(definition.AugmentDefId
+        TriggerDefinition augment = catalog.GetAugment(definition.Play.AugmentDefId
             ?? throw new InvalidOperationException($"Augment card {card.DefId} attaches no augment."));
-        string slot = augment.SlotCategory;
-
-        UnitSnapshot bearer = IsSlot(slot, WeaponSlot) ? WeaponBearer(augment, view)
-            : IsSlot(slot, ArmorSlot) ? ArmorBearer(view)
-            : IsSlot(slot, AuraSlot) ? AuraBearer(view)
-            : GenericBearer(view);
+        UnitSnapshot bearer = augment.Attachment.Slot switch
+        {
+            ArmamentSlot.Weapon => WeaponBearer(augment, view),
+            ArmamentSlot.Armor => ArmorBearer(view),
+            ArmamentSlot.Aura => AuraBearer(view),
+            ArmamentSlot.Augment => GenericBearer(view),
+            _ => throw new InvalidOperationException($"Augment {augment.Id} fills a slot the bot has no bearer for.")
+        };
         return TargetChoice.At(bearer.Position);
     }
-
-    private static bool IsSlot(string slot, string name) => string.Equals(slot, name, StringComparison.OrdinalIgnoreCase);
 
     // The Champion that hits hardest, or for a Flux weapon (one that gives more Flux than attack) the mana user with
     // the most Flux; any fighting ally when there is no Champion.
@@ -38,7 +34,7 @@ internal sealed class AugmentTargeting(IContentCatalog catalog, UnitBaseStats ba
     {
         List<UnitSnapshot> champions = [.. view.NonBannerAllies.Where(u => u.Profile.UnitClass == UnitClass.Champion)];
         IEnumerable<UnitSnapshot> pool = champions.Count > 0 ? champions : view.NonBannerAllies;
-        return weapon.BonusFlux > weapon.BonusAttack
+        return weapon.Attachment.StatBonuses.Flux > weapon.Attachment.StatBonuses.Attack
             ? pool
                 .OrderByDescending(u => u.Stats.MaxMana > 0 ? 1 : 0)
                 .ThenByDescending(u => u.Stats.Flux > 0 ? u.Stats.Flux : baseStats.Flux(u.Profile.DefId))

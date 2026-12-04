@@ -46,13 +46,13 @@ internal sealed record FieldedSquads(BattleAggregate Battle, IReadOnlyList<Unit>
     {
         HexCoord at = Battle.Grid.GetUnitPosition(foe.Id) ?? throw new InvalidOperationException($"{foe.Id} is not on the board.");
         HexCoord open = Battle.Grid.GetValidNeighbors(at).First(hex => !Battle.Grid.IsOccupied(hex));
-        Assert.True(Battle.BlinkUnit(unit.Id, open));
+        Assert.True(Battle.TryBlinkUnit(unit.Id, open));
     }
 
     /// <summary>Kills <paramref name="unit"/> outright.</summary>
     public void Kill(Unit unit)
     {
-        Battle.DealDamage(null, unit.Id, 10_000, DamageType.True);
+        Battle.DealDamage(null, unit.Id, 10_000, DamageType.True, DamageOrigin.Attack);
         Assert.False(unit.IsAlive);
     }
 

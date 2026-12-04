@@ -34,7 +34,7 @@ public sealed class SideFoeSynergyTests
             .WithSquad(Faction.Player, UnitTrait.Blight, 2)
             .Build();
         Unit forward = squads.PlayerSquad[0];
-        Assert.True(squads.Battle.BlinkUnit(forward.Id, HexCoord.FromOffset(2, 0)));
+        Assert.True(squads.Battle.TryBlinkUnit(forward.Id, HexCoord.FromOffset(2, 0)));
 
         squads.BeginPulse();
 
@@ -91,7 +91,7 @@ public sealed class SideFoeSynergyTests
         FieldedSquads squads = new SquadBattle().WithSquad(side, UnitTrait.Eclipse, 4).Build();
         int before = squads.Battle.Conduit;
 
-        squads.Battle.ShiftPolarity();
+        squads.Battle.ShiftPolarity(0);
 
         Assert.Equal(before + conduit, squads.Battle.Conduit);
     }
@@ -136,8 +136,8 @@ public sealed class SideFoeSynergyTests
     /// <summary>Turns the tide from Solar to Umbral and back, so the second turn is the one to Solar.</summary>
     private static void TurnTheTideBackToSolar(BattleAggregate battle)
     {
-        battle.ShiftPolarity();
-        battle.ShiftPolarity();
+        battle.ShiftPolarity(0);
+        battle.ShiftPolarity(0);
         Assert.Equal(BattlePolarity.Solar, battle.Polarity);
     }
 
@@ -148,6 +148,6 @@ public sealed class SideFoeSynergyTests
         (int col, int row) = at.ToOffset();
         HexCoord inside = HexCoord.FromOffset(col == 0 ? 1 : col - 1, row);
 
-        Assert.Equal(1, battle.KnockbackUnit(sourceId, knocked.Id, inside, distance: 1, CollisionDamage));
+        battle.KnockbackUnit(sourceId, knocked.Id, inside, distance: 1, CollisionDamage);
     }
 }

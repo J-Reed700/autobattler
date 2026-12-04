@@ -33,7 +33,7 @@ internal sealed class ArmoryVisit(ExplorationContext context)
         }
         else if (option == 2)
         {
-            int card = deck[_visits % deck.Count].RunCardId;
+            RunCardId card = deck[_visits % deck.Count].RunCardId;
             recorder.Do($"armory replicate card {card}", s => s.ReplicateDeckCardAtArmory(card));
         }
         else
@@ -46,7 +46,7 @@ internal sealed class ArmoryVisit(ExplorationContext context)
     {
         RunRecorder recorder = context.Recorder;
         CardDefId card = context.Picks.CardNotIn(armory.RequisitionCards.Select(static c => c.CardDefId));
-        const int noCard = ContentPicks.MissingRunCardId;
+        RunCardId noCard = ContentPicks.MissingRunCardId;
         if (context.Picks.ItemNotIn(armory.GearChoices) is { } gear)
         {
             recorder.Refused($"armory gear {gear} (not offered)", RunOperationError.ItemNotOffered, s => s.ClaimArmoryGear(gear));

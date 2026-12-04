@@ -2,6 +2,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Infrastructure.Persistence;
 
 namespace AstralBreach.Application.Tests.Sessions;
 

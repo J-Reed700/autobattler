@@ -15,7 +15,7 @@ internal static class MetaProfileContentReferences
         IEnumerable<string> missing =
         [
             .. Missing(content.Commanders, profile.HighestDepthByCommander.Keys, "commander with a depth cleared"),
-            .. Missing(content.Commanders, profile.RecentRuns.Select(static entry => entry.CommanderId), "commander in the run history"),
+            .. Missing(content.Commanders, profile.RecentRuns.Select(static entry => entry.Identity.CommanderId), "commander in the run history"),
             .. Missing(content.Commanders, profile.EquippedCosmeticsByCommander.Keys, "commander wearing cosmetics"),
             .. Missing(content.Cosmetics, profile.UnlockedCosmeticIds, "unlocked cosmetic"),
             .. Missing(content.Cosmetics, profile.EquippedCosmeticsByCommander.Values.SelectMany(static slots => slots.Values), "worn cosmetic")

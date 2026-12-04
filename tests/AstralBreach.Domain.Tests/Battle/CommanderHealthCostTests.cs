@@ -60,14 +60,24 @@ public sealed class CommanderHealthCostTests
     {
         CardDefinition card = Order(new PayCommanderHealthStep(2), Paying(1, 3), new PayCommanderHealthStep(4));
 
-        Assert.Equal(2 + 3 + 4, card.CommanderHealthCost());
+        Assert.Equal(2 + 3 + 4, card.Play.CommanderHealthCost());
+    }
+
+    [Theory]
+    [InlineData(MostPaid, false)]
+    [InlineData(MostPaid + 1, true)]
+    public void TheCommanderPaysForACardOnlyWhileItsHealthStaysAboveTheCost(int commanderHp, bool canPay)
+    {
+        var card = new CardInstance(CardId, Order(new PayCommanderHealthStep(MostPaid)));
+
+        Assert.Equal(canPay, HealthAffordability.CanPayFor(commanderHp, card));
     }
 
     private static PolarityStep Paying(int solar, int umbral) =>
         new(new PayCommanderHealthStep(solar), new PayCommanderHealthStep(umbral));
 
     private static CardDefinition Order(params EffectStep[] effects) =>
-        new(new CardDefId("card_test_pact"), "Test Pact", "Test card", CardType.Order, EnergyCost: 0, CardTargetRule.None, OrderEffects: effects, FactionTag: FactionTags.Neutral);
+        new(new CardDefId("card_test_pact"), "Test Pact", "Test card", FactionTags.Neutral, new CardCost(Energy: 0), new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: effects));
 
     private static BattleAggregate BattleHolding(CardDefinition card, int commanderHp)
     {

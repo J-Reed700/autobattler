@@ -29,7 +29,8 @@ public static partial class Designs
             .Bones(1.18f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.12f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c8ccd4")))
+            .Style(MaterialSlot.Plate, Dulled("#c8ccd4", 0.12f))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#484c56")))
             .Style(MaterialSlot.Trim, Dulled("#ee9a3a"))
             .Style(MaterialSlot.Lava, Capped("#ff7a3a"))
             .Scaled(tier.Size() * 1.06f);

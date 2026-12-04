@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -14,57 +15,55 @@ public sealed class HeroCosmeticsTests
 
     private static IReadOnlyList<HeroCosmeticDefinition> CreateCosmeticPool() =>
     [
-        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, "halo_torus", "#FF8C3B", "#B8C4D4", "Elite & Boss Trophy Drop"),
-        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, "corona_rings", "#FFB347", "#A66BFF", "Elite & Boss Trophy Drop")
+        new(CrownId, "Scrapyard Halo", "Zero-stat crown", CosmeticSlot.Crown, CosmeticRarity.Uncommon, new CosmeticLook("halo_torus", "#FF8C3B", "#B8C4D4"), "Elite & Boss Trophy Drop"),
+        new(AuraId, "Corona Orbit", "Zero-stat aura", CosmeticSlot.Aura, CosmeticRarity.Mythic, new CosmeticLook("corona_rings", "#FFB347", "#A66BFF"), "Elite & Boss Trophy Drop")
     ];
 
     private static CommanderDefinition CreateCommander() =>
         new(
             CmdId,
+            0,
             CmdUnitId,
             "Vaelis",
-            "Shield Marshal",
             "aegis",
-            "Test commander",
-            new RelicDefId("relic_starter"),
-            [new CardDefId("card_starter")]);
+            new CommanderBlurb("Shield Marshal", "Test commander"),
+            new StartingKit(new RelicDefId("relic_starter"), [new CardDefId("card_starter")]));
 
     private static UnitDefinition CreateCommanderUnit() =>
         new(
             CmdUnitId,
             "Vaelis",
-            UnitClass.Commander,
-            MovementArchetype.Bulwark,
-            TargetingPriority.Nearest,
-            new UnitStats(120, 12, 10, 1.0, 2, 100, 10.0, 0.0, 1.5, 0.0, 1, 15),
-            Reforming: false, InnateTriggers: []);
+            new UnitProfile(UnitClass.Commander, MovementArchetype.Bulwark, TargetingPriority.Nearest, Traits: []),
+            new UnitStats(120, new UnitOffense(12, 10, 1.0, 0.0, 1.5), 2, new UnitMana(100, 10.0), 0.0, 1, 15),
+            Reforming: false,
+            new UnitKit(InnateTriggers: []));
 
     private static IReadOnlyList<CardDefinition> CreateCardPool() =>
     [
-        new(new CardDefId("card_starter"), "Strike", "Starter", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Starter),
-        new(new CardDefId("card_c1"), "Guard", "Common", CardType.Order, 1, CardTargetRule.AnyAlly, FactionTag: "aegis", Rarity: CardRarity.Common),
-        new(new CardDefId("card_c2"), "Pulse", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: FactionTags.Neutral, Rarity: CardRarity.Common),
-        new(new CardDefId("card_c3"), "Wave", "Common", CardType.Order, 1, CardTargetRule.AnyEnemy, FactionTag: "aegis", Rarity: CardRarity.Rare)
+        new(new CardDefId("card_starter"), "Strike", "Starter", FactionTag: "aegis", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Starter),
+        new(new CardDefId("card_c1"), "Guard", "Common", FactionTag: "aegis", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyAlly), Rarity: CardRarity.Common),
+        new(new CardDefId("card_c2"), "Pulse", "Common", FactionTags.Neutral, new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Common),
+        new(new CardDefId("card_c3"), "Wave", "Common", FactionTag: "aegis", new CardCost(1), new CardPlay(CardType.Order, CardTargetRule.AnyEnemy), Rarity: CardRarity.Rare)
     ];
 
     private static IReadOnlyList<RelicDefinition> CreateRelicPool() =>
     [
-        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", "aegis", Trigger: null, RelicRarity.Starter, new RelicPassiveModifiers(StartingCommanderShield: 10)),
-        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", "aegis", Trigger: null, RelicRarity.Common, new RelicPassiveModifiers(BonusMaxEnergy: 1)),
-        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss, new RelicPassiveModifiers(BonusEnergyPerPhase: 1))
+        new(new RelicDefId("relic_starter"), "Starter Core", "Desc", "aegis", Trigger: null, RelicRarity.Starter, new RelicPassiveModifiers(Battle: new RelicBattleModifiers(StartingCommanderShield: 10))),
+        new(new RelicDefId("relic_elite"), "Elite Core", "Desc", "aegis", Trigger: null, RelicRarity.Common, new RelicPassiveModifiers(new RelicCommandModifiers(BonusMaxEnergy: 1))),
+        new(new RelicDefId("relic_boss"), "Boss Core", "Desc", FactionTags.Neutral, Trigger: null, RelicRarity.Boss, new RelicPassiveModifiers(new RelicCommandModifiers(BonusEnergyPerPhase: 1)))
     ];
 
     private static IReadOnlyList<ItemDefinition> CreateItemPool() =>
     [
-        new(new ItemDefId("item_armor"), "Alloy Plate", "Desc", ItemRarity.Common, BonusMaxHp: 20)
+        new(new ItemDefId("item_armor"), "Alloy Plate", "Desc", ItemRarity.Common, new StatModifier { MaxHp = 20 })
     ];
 
     private static ActMap CreateNodeTestMap(int actNumber = 1)
     {
         var nodes = new List<MapNode>
         {
-            new(new MapNodeId(1), 0, 0, MapNodeType.Elite, EncounterId: new EncounterDefId("enc_elite"), EventId: null, NextNodeIds: [new MapNodeId(2)], Modifier: SectorModifier.Overclocked),
-            new(new MapNodeId(2), 1, 0, MapNodeType.Boss, EncounterId: new EncounterDefId("enc_boss"), EventId: null, NextNodeIds: [], Modifier: SectorModifier.None)
+            new(new MapNodeId(1), new MapNodePlacement(0, 0), MapNodeType.Elite, new EncounterDefId("enc_elite"), EventId: null, NextNodeIds: [new MapNodeId(2)], Modifier: SectorModifier.Overclocked),
+            new(new MapNodeId(2), new MapNodePlacement(1, 0), MapNodeType.Boss, new EncounterDefId("enc_boss"), EventId: null, NextNodeIds: [], Modifier: SectorModifier.None)
         };
         return new ActMap(actNumber, 2, 1, nodes, new MapNodeId(2));
     }
@@ -157,6 +156,19 @@ public sealed class HeroCosmeticsTests
         Assert.Same(dressed, dressed.ClearCosmetic(CmdId, CosmeticSlot.Aura));
         MetaProfile undressed = MetaProfile.Empty;
         Assert.Same(undressed, undressed.ClearCosmetic(CmdId, CosmeticSlot.Crown));
+    }
+
+    [Fact]
+    public void MetaProfileValueEqualityAndHashCodeMatchForEqualProfiles()
+    {
+        HeroCosmeticDefinition crown = CreateCosmeticPool()[0];
+        MetaProfile first = MetaProfile.Empty.UnlockCosmetic(CrownId).EquipCosmetic(CmdId, crown);
+        MetaProfile second = MetaProfile.Empty.UnlockCosmetic(CrownId).EquipCosmetic(CmdId, crown);
+
+        Assert.Equal(first, second);
+        Assert.True(first == second);
+        Assert.Equal(first.GetHashCode(), second.GetHashCode());
+        Assert.NotEqual(first, second.ClearCosmetic(CmdId, CosmeticSlot.Crown));
     }
 
     /// <summary>Wins the act's elite, leaves its spoils, then wins its boss.</summary>

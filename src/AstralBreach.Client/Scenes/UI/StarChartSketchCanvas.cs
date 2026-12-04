@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.UI;
@@ -10,26 +9,37 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartSketchCanvas : Control
 {
-    private static readonly ImmutableArray<Color> InkPalette =
-    [
-        new(0.72f, 0.16f, 0.16f, 0.88f), // Crimson Wax
-        new(0.78f, 0.54f, 0.12f, 0.90f), // Burnished Gold
-        new(0.14f, 0.28f, 0.48f, 0.88f)  // Deep Indigo
-    ];
-
     private readonly List<(Color Color, List<Vector2> Points)> _strokes = [];
+    private ICanvas _canvas;
     private List<Vector2>? _activeStroke;
     private Rect2 _bounds;
-    private int _colorIndex;
+    private SketchInk _activeInk = SketchInk.CrimsonWax;
     private bool _sketchModeEnabled;
 
     public event Action<int>? StrokeCountChanged;
 
     public StarChartSketchCanvas()
     {
+        _canvas = new ItemCanvas(this);
         MouseFilter = MouseFilterEnum.Ignore;
         SetAnchorsPreset(LayoutPreset.FullRect);
         GuiInput += OnGuiInput;
+    }
+
+    public override void _ExitTree()
+    {
+        GuiInput -= OnGuiInput;
+        base._ExitTree();
+    }
+
+    /// <summary>
+    /// Makes the sketch layer draw through <paramref name="canvas"/> instead of straight onto itself: the act map golden's,
+    /// which records each call before passing it on.
+    /// </summary>
+    internal void DrawOn(ICanvas canvas)
+    {
+        ArgumentNullException.ThrowIfNull(canvas);
+        _canvas = canvas;
     }
 
     public void SetBounds(Rect2 bounds)
@@ -48,9 +58,10 @@ internal sealed partial class StarChartSketchCanvas : Control
         }
     }
 
-    public void SetInkColorIndex(int index)
+    public void SetInkColor(SketchInk ink)
     {
-        _colorIndex = Math.Clamp(index, 0, InkPalette.Length - 1);
+        _ = StarChartTheme.GetSketchInkColor(ink);
+        _activeInk = ink;
     }
 
     public void UndoStroke()
@@ -102,16 +113,16 @@ internal sealed partial class StarChartSketchCanvas : Control
             Color bleed = new(col.R, col.G, col.B, 0.20f);
             if (pts.Count == 1)
             {
-                DrawCircle(pts[0], 3.4f, bleed, true, -1f, true);
-                DrawCircle(pts[0], 1.8f, col, true, -1f, true);
+                _canvas.DrawCircle(pts[0], 3.4f, bleed, true, -1f, true);
+                _canvas.DrawCircle(pts[0], 1.8f, col, true, -1f, true);
                 continue;
             }
 
             Vector2[] arr = pts.ToArray();
-            DrawPolyline(arr, bleed, 6.2f, true);
-            DrawPolyline(arr, col, 3.0f, true);
-            DrawCircle(arr[0], 1.6f, col, true, -1f, true);
-            DrawCircle(arr[^1], 1.6f, col, true, -1f, true);
+            _canvas.DrawPolyline(arr, bleed, 6.2f, true);
+            _canvas.DrawPolyline(arr, col, 3.0f, true);
+            _canvas.DrawCircle(arr[0], 1.6f, col, true, -1f, true);
+            _canvas.DrawCircle(arr[^1], 1.6f, col, true, -1f, true);
         }
     }
 
@@ -159,7 +170,7 @@ internal sealed partial class StarChartSketchCanvas : Control
     private void StartStroke(Vector2 pos)
     {
         _activeStroke = [pos];
-        _strokes.Add((InkPalette[_colorIndex], _activeStroke));
+        _strokes.Add((StarChartTheme.GetSketchInkColor(_activeInk), _activeStroke));
         StrokeCountChanged?.Invoke(_strokes.Count);
         QueueRedraw();
     }

@@ -11,21 +11,22 @@ namespace AstralBreach.Client.Scenes.UI;
 /// </summary>
 internal sealed partial class StarChartNodeWidget : Control
 {
-    private const string MedallionShaderPath = "res://Shaders/map_medallion_clip.gdshader";
-
+    private readonly ArtLibrary _art;
     private readonly StarChartNodeView _node;
-    private readonly ShaderMaterial? _material;
+    private readonly ShaderMaterial _material;
     private readonly TextureRect _medallionRect;
     private float _hoverWeight;
     private bool _isHovered;
+    private bool _spotlighted;
 
     public event Action<MapNodeId>? Clicked;
     public event Action<StarChartNodeView?>? HoveredChanged;
 
-    public StarChartNodeWidget(StarChartNodeView node)
+    public StarChartNodeWidget(ArtLibrary art, StarChartNodeView node)
     {
+        _art = art;
         _node = node;
-        float diameter = GetDiameter(node.NodeType);
+        float diameter = StarChartTheme.GetNodeDiameter(node.NodeType);
         Size = new Vector2(diameter, diameter);
         PivotOffset = Size * 0.5f;
         MouseFilter = MouseFilterEnum.Stop;
@@ -40,13 +41,9 @@ internal sealed partial class StarChartNodeWidget : Control
         };
         _medallionRect.SetAnchorsPreset(LayoutPreset.FullRect);
 
-        Shader? shader = ArtRegistry.LoadShaderSafe(MedallionShaderPath);
-        if (shader is not null)
-        {
-            _material = new ShaderMaterial { Shader = shader };
-            ConfigureMaterial(node);
-            _medallionRect.Material = _material;
-        }
+        _material = new ShaderMaterial { Shader = ClientShaders.MapMedallionClip };
+        ConfigureMaterial(node);
+        _medallionRect.Material = _material;
 
         AddChild(_medallionRect);
         AttachMicroBadges(node, diameter);
@@ -66,58 +63,53 @@ internal sealed partial class StarChartNodeWidget : Control
 
     public void SetVisualFocus(bool dimmed, bool spotlighted)
     {
-        if (_material is not null)
-        {
-            _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
-            _material.SetShaderParameter("hover_boost", spotlighted ? 0.65f : _isHovered ? 1.0f : 0.0f);
-        }
+        _spotlighted = spotlighted;
+        _material.SetShaderParameter("legend_dim", dimmed ? 1.0f : 0.0f);
+        _material.SetShaderParameter("hover_boost", MathF.Max(_hoverWeight, _spotlighted ? 0.65f : 0.0f));
 
-        Modulate = dimmed ? new Color(1f, 1f, 1f, 0.62f) : Colors.White;
+        Modulate = dimmed ? StarChartTheme.MedallionDimModulate : Colors.White;
     }
 
     public override void _Process(double delta)
     {
+        if (!IsVisibleInTree())
+        {
+            return;
+        }
+
         float target = _isHovered ? 1.0f : 0.0f;
-        if (Mathf.IsEqualApprox(_hoverWeight, target) && !_isHovered)
+        if (Mathf.IsEqualApprox(_hoverWeight, target))
         {
             return;
         }
 
         _hoverWeight = Mathf.Lerp(_hoverWeight, target, Math.Clamp((float)delta * 14f, 0f, 1f));
+        if (Mathf.IsEqualApprox(_hoverWeight, target))
+        {
+            _hoverWeight = target;
+        }
+
         float liftScale = _node.IsReachable ? 1.15f : 1.08f;
         float s = Mathf.Lerp(1.0f, liftScale, _hoverWeight);
         Scale = new Vector2(s, s);
-        _material?.SetShaderParameter("hover_boost", _hoverWeight);
+        _material.SetShaderParameter("hover_boost", MathF.Max(_hoverWeight, _spotlighted ? 0.65f : 0.0f));
     }
 
-    private static float GetDiameter(MapNodeType type) => type switch
+    public override void _ExitTree()
     {
-        MapNodeType.Boss => 114f,
-        MapNodeType.Elite => 64f,
-        _ => 54f
-    };
-
-    private static Texture2D? ResolveTexture(StarChartNodeView node)
-    {
-        if (node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue)
-        {
-            Texture2D? bossPortrait = ArtRegistry.GetUnitPortrait(node.BossUnitDefId.Value);
-            if (bossPortrait is not null)
-            {
-                return bossPortrait;
-            }
-        }
-
-        return ArtRegistry.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
+        MouseEntered -= OnMouseEntered;
+        MouseExited -= OnMouseExited;
+        GuiInput -= OnGuiInput;
+        base._ExitTree();
     }
+
+    private Texture2D ResolveTexture(StarChartNodeView node) =>
+        node.NodeType == MapNodeType.Boss && node.BossUnitDefId.HasValue
+            ? _art.GetUnitPortrait(node.BossUnitDefId.Value)
+            : _art.GetMapIcon(StarChartTheme.GetNodeIconKey(node.NodeType));
 
     private void ConfigureMaterial(StarChartNodeView node)
     {
-        if (_material is null)
-        {
-            return;
-        }
-
         Color typeColor = StarChartTheme.GetNodeColor(node.NodeType);
         bool isActive = node.IsInLiveSubgraph || node.IsCurrent;
         bool isCompleted = node.IsVisited && !node.IsCurrent;
@@ -141,12 +133,12 @@ internal sealed partial class StarChartNodeWidget : Control
 
         if (node.IsVisited)
         {
-            return new Color(0.62f, 0.24f, 0.22f, 0.90f);
+            return StarChartTheme.MedallionVisitedRim;
         }
 
         return node.IsInLiveSubgraph
-            ? typeColor.Lerp(new Color(0.24f, 0.18f, 0.12f), 0.35f)
-            : new Color(0.36f, 0.30f, 0.24f, 0.55f);
+            ? typeColor.Lerp(StarChartTheme.MedallionLiveRimBlend, 0.35f)
+            : StarChartTheme.MedallionDeadRim;
     }
 
     private void AttachMicroBadges(StarChartNodeView node, float diameter)
@@ -156,9 +148,9 @@ internal sealed partial class StarChartNodeWidget : Control
             AttachBossNameplate(node.BossDisplayName, diameter);
         }
 
-        if (node.Modifier == SectorModifier.Overclocked && !node.IsVisited)
+        if (node.Sector.IsApex && !node.IsVisited)
         {
-            PanelContainer apexBadge = AstralUiKit.CreateBadge("APEX", AstralPalette.EnemyAccent, fontSize: 8);
+            PanelContainer apexBadge = AstralUiKit.CreateBadge(SectorModifierInfo.For(node.Sector).ShortTag, AstralPalette.EnemyAccent, fontSize: 8);
             apexBadge.MouseFilter = MouseFilterEnum.Ignore;
             apexBadge.Position = new Vector2((diameter - 42f) * 0.5f, -15f);
             AddChild(apexBadge);
@@ -211,7 +203,7 @@ internal sealed partial class StarChartNodeWidget : Control
     }
 
     private static PanelContainer CreateWaxClearedPip(float diameter) =>
-        CreateCornerPip("✓", new Color(0.96f, 0.91f, 0.83f, 1.0f), new Color(0.54f, 0.14f, 0.14f, 0.98f), AstralPalette.AccentBrass, diameter);
+        CreateCornerPip("✓", StarChartTheme.MedallionWaxCheckInk, StarChartTheme.MedallionWaxSealBg, AstralPalette.AccentBrass, diameter);
 
     private static PanelContainer CreateCornerPip(string glyph, Color textCol, Color bgCol, Color borderCol, float diameter)
     {

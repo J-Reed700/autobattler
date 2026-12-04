@@ -3,6 +3,7 @@ using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Traits;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Battle.Pulses;
@@ -39,15 +40,24 @@ internal sealed class PulseOpening(
         ApplySectorModifiers();
     }
 
-    /// <summary>
-    /// Staggers the first move and attack of each ready unit by its id, so the units do not all lurch a hex on the
-    /// pulse's first tick: 0.30s to 0.65s to move, 0.20s to 0.35s to attack.
-    /// </summary>
+    // The first move and attack of each unit wait by its id, so the units do not all lurch a hex on the pulse's first
+    // tick. A move waits MoveStaggerBaseTicks plus up to MoveStaggerSteps - 1 strides of MoveStaggerIdStride ticks (modulo
+    // the step count); an attack waits AttackStaggerBaseTicks plus up to AttackStaggerSteps - 1 ticks.
+    private const int MoveStaggerBaseTicks = 6;
+    private const int MoveStaggerIdStride = 3;
+    private const int MoveStaggerSteps = 8;
+    private const int AttackStaggerBaseTicks = 4;
+    private const int AttackStaggerSteps = 4;
+
+    /// <summary>Staggers the first move and attack of each ready unit by its id.</summary>
     public void StaggerCooldowns()
     {
         foreach (Unit unit in roster.GetAlive(faction: null))
         {
-            unit.StaggerOpeningCooldowns(moveTicks: 6 + ((unit.Id.Value * 3) % 8), attackTicks: 4 + (unit.Id.Value % 4));
+            int id = unit.Id.Value;
+            unit.StaggerOpeningCooldowns(
+                moveTicks: MoveStaggerBaseTicks + ((id * MoveStaggerIdStride) % MoveStaggerSteps),
+                attackTicks: AttackStaggerBaseTicks + (id % AttackStaggerSteps));
         }
     }
 
@@ -76,8 +86,13 @@ internal sealed class PulseOpening(
         TraitSynergies bonuses = synergies.For(side);
         foreach (Unit ally in roster.GetAlive(side))
         {
-            int forgeShield = ally.Definition.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
+            int forgeShield = ally.Definition.Profile.HasTrait(UnitTrait.Forge) ? bonuses.ForgePulseShield : 0;
             effects.GrantShield(sourceId, ally.Id, bonuses.PulseTeamShield + forgeShield);
+        }
+
+        if (bonuses.PulseFoeStasis <= 0)
+        {
+            return;
         }
 
         foreach (Unit foe in reaches.Of(side, bonuses.PulseStasisReach))
@@ -91,13 +106,13 @@ internal sealed class PulseOpening(
     {
         if (sectorScaling.PulseStartManaBonus > 0)
         {
-            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.Stats.MaxMana > 0))
+            foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => unit.Stats.Mana.Max > 0))
             {
                 effects.GrantMana(unit.Id, unit.Id, sectorScaling.PulseStartManaBonus);
             }
         }
 
-        if (timeline.PulseNumber == 1 && sectorScaling.OpeningFrontlineStasis > 0)
+        if (timeline.PulseNumber == ReinforcementWaves.OpeningPulse && sectorScaling.OpeningFrontlineStasis > 0)
         {
             foreach (Unit unit in roster.GetAlive(faction: null).Where(unit => !unit.IsCommander && roster.IsOnFrontline(unit)))
             {

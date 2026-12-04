@@ -15,7 +15,7 @@ internal sealed class SummonStepRunner : StepRunner<SummonStep>
 
         for (int i = 0; i < step.Count; i++)
         {
-            context.Battle.SummonUnitNear(step.Unit, context.SourceFaction, anchor);
+            context.Battle.TrySummonUnitNear(step.Unit, context.SourceFaction, anchor);
         }
     }
 }

@@ -1,8 +1,8 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.BalanceRunner.Bot;
 using AstralBreach.BalanceRunner.Bot.Orders;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Content;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
@@ -14,7 +14,7 @@ public sealed class PolarityShiftTests
     private const string SolarFlare = "card_solar_flare";
     private const string Bulwark = "card_aegis_bulwark";
 
-    private static readonly CardDefinition Order = ShippedCatalog.Instance.GetCard(new(PhaseShift));
+    private static readonly CardDefinition Order = ShippedContent.Catalog.GetCard(new(PhaseShift));
 
     [Fact]
     public void AFlipIntoThePolarityTheBotWantsIsPlayed()
@@ -71,7 +71,7 @@ public sealed class PolarityShiftTests
     }
 
     private static TargetChoice Flip(CardSnapshot card, BoardView view) =>
-        new PolarityShift(ShippedCatalog.Instance).Choose(new OrderPlay(card, Order, view));
+        new PolarityShift(ShippedContent.Catalog).Choose(new OrderPlay(card, Order, view));
 
     private static BattleSnapshot Unaffordable(BattleSnapshot snapshot, string cardId) =>
         snapshot with

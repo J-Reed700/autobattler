@@ -3,6 +3,7 @@ using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -21,7 +22,7 @@ public sealed class BattleBoardQueryTests
     private static readonly CardDefId FluxBatteryId = new("card_flux_battery");
     private static readonly HexCoord DeployHex = HexCoord.FromOffset(1, 1);
 
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
 
     [Fact]
     public void BoardIsTheStandardSevenBySixGridWithThreeColumnStartingZones()

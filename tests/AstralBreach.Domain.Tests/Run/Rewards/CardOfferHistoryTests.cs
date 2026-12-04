@@ -49,10 +49,9 @@ public sealed class CardOfferHistoryTests
                 new CardDefId($"big_card_{i}"),
                 $"Big {i}",
                 "Desc",
-                i % 2 == 0 ? CardType.Unit : CardType.Order,
-                1,
-                CardTargetRule.None,
                 FactionTag: "vanguard",
+                new CardCost(1),
+                new CardPlay(i % 2 == 0 ? CardType.Unit : CardType.Order, CardTargetRule.None),
                 Rarity: CardRarity.Common));
         }
 

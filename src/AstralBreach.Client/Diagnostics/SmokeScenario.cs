@@ -7,9 +7,6 @@ namespace AstralBreach.Client.Diagnostics;
 /// </summary>
 public sealed class SmokeScenario
 {
-    // An act has twelve floors and the walk stops at the act transition, so this only trips on a broken map flow.
-    private const int MaxNodesPerAct = 14;
-
     // Each run takes a few seconds; three tries reach the act transition on most seeds without nearing the watchdog.
     private const int MaxActOneAttempts = 3;
 
@@ -51,7 +48,10 @@ public sealed class SmokeScenario
 
     private async Task<NodeOutcome> WalkToActEndAsync()
     {
-        for (int visited = 0; visited < MaxNodesPerAct; visited++)
+        // The walk takes one node a floor and stops at the act transition, so no act takes more visits than it has
+        // floors. The walk past that only happens on a broken map flow.
+        int maxNodes = _ctx.Probe.Run.Map.TotalFloors;
+        for (int visited = 0; visited < maxNodes; visited++)
         {
             NodeOutcome outcome = await _walker.VisitNextNodeAsync();
             if (outcome != NodeOutcome.BackOnMap)
@@ -60,7 +60,7 @@ public sealed class SmokeScenario
             }
         }
 
-        throw new SmokeTestFailure($"act did not end within {MaxNodesPerAct} map nodes");
+        throw new SmokeTestFailure($"act did not end within {maxNodes} map nodes");
     }
 
     private async Task RestartIfEndedAsync(NodeOutcome outcome)

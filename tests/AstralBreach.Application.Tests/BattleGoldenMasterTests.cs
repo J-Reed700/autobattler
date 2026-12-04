@@ -21,7 +21,7 @@ public sealed class BattleGoldenMasterTests
     [InlineData(BattleModeKind.RealtimeBlitz)]
     public void EveryEncounterAgainstEveryCommanderPlaysOutAsRecorded(BattleModeKind mode)
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var factory = new BattleFactory(catalog);
         var lines = new List<string>();
 
@@ -50,10 +50,10 @@ public sealed class BattleGoldenMasterTests
             Commander: new BattleCommanderSetup(
                 commander.UnitDefId,
                 catalog.GetUnit(commander.UnitDefId).BaseStats.MaxHp,
-                MaxHpOverride: null,
+                RunMaxHp: null,
                 EquippedItemIds: []),
-            Deck: commander.StarterDeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
-            RelicIds: [commander.StartingRelicId],
+            Deck: commander.StartingKit.DeckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
+            RelicIds: [commander.StartingKit.RelicId],
             Mode: mode,
             PulseDurationTicks: BattlePacing.StandardPulseDurationTicks,
             Seed: Seed);

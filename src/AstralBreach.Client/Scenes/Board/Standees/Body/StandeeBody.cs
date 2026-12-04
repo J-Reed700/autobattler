@@ -8,21 +8,24 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
 /// What a standee is made of: its pedestal, its card, and the light its pedestal casts. Shown in a unit's look, it
-/// resizes only when the size changes, and loads the unit's portrait only when the unit changes or its portrait is
-/// still missing.
+/// resizes only when the size changes, and loads the unit's portrait only when the unit or its promotion stage changes,
+/// or its portrait is still missing.
 /// </summary>
 internal sealed class StandeeBody
 {
+    private readonly ArtLibrary _art;
     private readonly StandeePedestal _pedestal;
     private readonly StandeeCard _card;
     private readonly OmniLight3D _light;
     private StandeeSize? _size;
     private UnitDefId _portraitUnit;
+    private PromotionStage _portraitStage;
     private Texture2D? _portrait;
 
     /// <summary>Builds the body onto <paramref name="standee"/>: the pedestal, then the card, then the light.</summary>
-    public StandeeBody(Node3D standee)
+    public StandeeBody(ArtLibrary art, Node3D standee)
     {
+        _art = art;
         _pedestal = new StandeePedestal(standee);
         _card = new StandeeCard(standee);
         _light = AddLight(standee);
@@ -37,7 +40,7 @@ internal sealed class StandeeBody
         _light.Visible = look.Aura.Visible;
         _light.LightColor = look.Aura.Color;
         _light.LightEnergy = look.Aura.Energy;
-        _card.Paint(look.Card, PortraitOf(unit));
+        _card.Paint(look.Card, PortraitOf(unit, look.Stage));
     }
 
     /// <summary>Poses the card and turns the apex halo to <paramref name="beat"/>, <paramref name="haloScale"/> times as wide as built.</summary>
@@ -81,12 +84,13 @@ internal sealed class StandeeBody
         _card.Resize(size.CardSize);
     }
 
-    private Texture2D? PortraitOf(UnitDefId unit)
+    private Texture2D PortraitOf(UnitDefId unit, PromotionStage stage)
     {
-        if (_portrait is null || _portraitUnit != unit)
+        if (_portrait is null || _portraitUnit != unit || _portraitStage != stage)
         {
             _portraitUnit = unit;
-            _portrait = ArtRegistry.GetUnitPortrait(unit);
+            _portraitStage = stage;
+            _portrait = _art.GetUnitPortrait(unit, stage);
         }
 
         return _portrait;

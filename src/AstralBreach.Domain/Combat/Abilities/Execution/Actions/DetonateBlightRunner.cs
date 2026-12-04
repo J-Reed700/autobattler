@@ -20,7 +20,7 @@ internal sealed class DetonateBlightRunner : ActionRunner<DetonateBlightAction>
 
         HexCoord? center = run.Context.PositionOf(target) ?? run.Context.TargetHex;
         int damage = stacks * action.DamagePerStack;
-        target.Statuses.ConsumeStacks(StatusType.Blight, stacks);
+        target.ClearStatus(StatusType.Blight);
         run.Strike(run.Context.SourceId, target, damage, action.DamageType);
         SplashDamage.Around(run, target, center, action.SplashRadius, damage, action.DamageType);
     }

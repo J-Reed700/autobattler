@@ -13,7 +13,8 @@ public sealed record ShopPricing(double Discount, double Multiplier)
     /// <summary>Each reroll raises the next one's base price by this much.</summary>
     public const int RerollIncrement = 15;
 
-    private const double MaxDiscount = 0.5;
+    /// <summary>Maximum cumulative relic shop discount fraction.</summary>
+    public const double MaxDiscount = 0.5;
 
     public int CardRemovalPrice => Price(CardRemovalBasePrice);
 

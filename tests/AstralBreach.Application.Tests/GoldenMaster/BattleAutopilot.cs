@@ -14,13 +14,13 @@ internal static class BattleAutopilot
 {
     // Battles have no timeout, so stalemates are cut off. Generous enough that real games end on their own.
     private const int MaxTacticalPulses = 40;
-    private const int MaxBlitzTicks = BattlePacing.TicksPerSecond * 300;
+    private const int MaxBlitzTicks = BattleTempo.TicksPerSecond * 300;
 
     // A Tactical pulse ends itself well within this; the budget only bounds a single advance call.
     private const int TacticalAdvanceTicks = BattlePacing.StandardPulseDurationTicks * 10;
 
     // Blitz decisions are made once per game second, which divides the wave-pulse length evenly.
-    private const int BlitzDecisionTicks = BattlePacing.TicksPerSecond;
+    private const int BlitzDecisionTicks = BattleTempo.TicksPerSecond;
 
     // Bounds a decision in case some card can be replayed forever (e.g. a zero-cost card that returns to hand).
     private const int MaxPlaysPerDecision = 30;
@@ -44,7 +44,7 @@ internal static class BattleAutopilot
 
     private static void PlayTactical(BattleSession session, Fnv1aHash pulseHashes)
     {
-        while (IsInProgress(session) && session.GetSnapshot().Flow.PulseNumber < MaxTacticalPulses)
+        while (IsInProgress(session) && session.GetSnapshot().Flow.Pulse.Number < MaxTacticalPulses)
         {
             PlayAffordableCards(session);
             if (!IsInProgress(session))
@@ -65,13 +65,13 @@ internal static class BattleAutopilot
 
     private static void PlayBlitz(BattleSession session, Fnv1aHash pulseHashes)
     {
-        int pulse = session.GetSnapshot().Flow.PulseNumber;
+        int pulse = session.GetSnapshot().Flow.Pulse.Number;
         while (IsInProgress(session) && session.GetSnapshot().Flow.CurrentTick < MaxBlitzTicks)
         {
             PlayAffordableCards(session);
             Require(session.Execute(new AdvanceTicksCommand(BlitzDecisionTicks)), "advance realtime ticks");
 
-            int currentPulse = session.GetSnapshot().Flow.PulseNumber;
+            int currentPulse = session.GetSnapshot().Flow.Pulse.Number;
             if (currentPulse != pulse)
             {
                 pulseHashes.Add(session.ComputeStateHash());

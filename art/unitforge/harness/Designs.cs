@@ -1,22 +1,29 @@
+using System.Collections.Frozen;
 using System.Numerics;
 using AstralBreach.Art.Units.Profile;
 using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
+using UnitForge.Harness;
 using static Kit;
 
 /// <summary>Human-authored unit designs: each reads like its brief and is built only from kit parts on the shared rig.</summary>
 public static partial class Designs
 {
-    public const string Ual = "../assets/AnimationLibrary_Godot_Standard.glb";
+    private static readonly Lazy<ISkeleton> UalSkeleton = new(
+        () => new Rig(HarnessPaths.ResolveRigPath("../assets/AnimationLibrary_Godot_Standard.glb")));
 
-    private static Dictionary<string, Func<Tier, UnitBuild>> All => new()
-    {
+    /// <summary>The shared humanoid skeleton, loaded once on first use.</summary>
+    public static ISkeleton Ual => UalSkeleton.Value;
+
+    private static readonly FrozenDictionary<string, Func<Tier, UnitBuild>> All =
+        new Dictionary<string, Func<Tier, UnitBuild>>(StringComparer.OrdinalIgnoreCase)
+        {
         ["probe"] = _ => Probe(),
         ["skeleton"] = MarrowRavager,
-        ["wizard"] = SolarArcanist,
+        ["eclipse_pyromancer"] = SolarArcanist,
         ["goblin"] = ScrapGoblin,
-        ["hound"] = RiftHound,
+        ["rift_hound"] = RiftHound,
         ["acolyte"] = HollowAcolyte,
         ["forge_anvil_smith"] = StarlightArtificer,
         ["forge_bastion_knight"] = GildedParagon,
@@ -140,9 +147,23 @@ public static partial class Designs
         ["enemy_singularity_bulwark"] = SingularityBulwark,
         ["enemy_plague_reaper"] = PlagueReaper,
         ["enemy_rift_ravager"] = RiftRavager,
-    };
+        ["enemy_blight_spitter"] = EnemyBlightSpitter,
+        ["enemy_kinetic_mortar"] = EnemyKineticMortar,
+        ["enemy_aegis_bastion_knight"] = AegisBastionKnight,
+        ["enemy_hardlight_arc_sentinel"] = HardlightArcSentinel,
+        ["enemy_kinetic_railgun_sniper"] = KineticRailgunSniper,
+        ["enemy_eclipse_dawn_oracle"] = EclipseDawnOracle,
+        ["enemy_chrono_stasis_weaver"] = EnemyChronoStasisWeaver,
+        ["enemy_chrono_slip_stalker"] = EnemyChronoSlipStalker,
+        ["enemy_chrono_temporal_acolyte"] = EnemyChronoTemporalAcolyte,
+        ["enemy_horizon_rift_weaver"] = EnemyHorizonRiftWeaver,
+        ["boss_apex_leviathan"] = ApexLeviathan,
+        ["enemy_scrap_golem"] = EnemyScrapGolem,
+        ["enemy_rift_phantom"] = EnemyRiftPhantom,
+        ["enemy_eclipse_penumbra_sentinel"] = EclipsePenumbraSentinel,
+    }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>A design by name, optionally escalated ("hound", "hound@elite", "hound@champion").</summary>
+    /// <summary>A design by name, optionally escalated ("rift_hound", "rift_hound@elite", "rift_hound@champion").</summary>
     public static UnitBuild Get(string name)
     {
         string[] p = name.Split('@');

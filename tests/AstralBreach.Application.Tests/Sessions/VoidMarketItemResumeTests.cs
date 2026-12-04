@@ -13,7 +13,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
 {
     private readonly RunSaveFile _save = new();
     private readonly ItemDefId _starterItem;
-    private readonly int _unitCardId;
+    private readonly RunCardId _unitCardId;
     private readonly int _salvageBeforeBuying;
     private readonly ShopItemOfferSnapshot _firstOffer;
     private readonly ShopItemOfferSnapshot _secondOffer;
@@ -30,7 +30,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
             RunSession session = market.Session;
 
             _starterItem = Assert.Single(session.GetSnapshot().Inventory.ItemStash);
-            _unitCardId = session.GetSnapshot().Inventory.Deck.First(c => c.Definition.CardType == CardType.Unit).RunCardId;
+            _unitCardId = session.GetSnapshot().Inventory.Deck.First(c => c.Definition.Play.CardType == CardType.Unit).RunCardId;
             Assert.Equal(RunOperationError.None, session.EquipItemOnCard(_unitCardId, _starterItem).Error);
 
             market.Enter();
@@ -63,7 +63,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
     [Fact]
     public void BuyingAnItemCostsItsPrice()
     {
-        Assert.Equal(_salvageBeforeBuying - _firstOffer.Price, _afterFirstPurchase.Inventory.Salvage);
+        Assert.Equal(_salvageBeforeBuying - _firstOffer.Price.Amount, _afterFirstPurchase.Inventory.Salvage);
     }
 
     [Fact]
@@ -88,7 +88,7 @@ public sealed class VoidMarketItemResumeTests : IClassFixture<RealContentFixture
     [Fact]
     public void TheUnitCardKeepsTheStarterItemEquippedBeforeTheMarket()
     {
-        Assert.Equal([_starterItem], _saved.Inventory.Deck.First(c => c.RunCardId == _unitCardId).EquippedItemIds);
+        Assert.Equal([_starterItem], _saved.Inventory.Deck.First(c => c.RunCardId == _unitCardId).Loadout.Gear.EquippedItemIds);
     }
 
     [Fact]

@@ -11,7 +11,7 @@ internal sealed class ShrineRemovalOutcome : IShrineOutcome
 {
     public RunState Apply(RunState state, AnomalyChoiceDefinition choice, RunContent content, DeterministicRng rng)
     {
-        if (!choice.RemoveRandomCard || !state.Deck.CanLoseCard)
+        if (!choice.Deck.RemoveRandomCard || !state.Deck.CanLoseCard)
         {
             return state;
         }

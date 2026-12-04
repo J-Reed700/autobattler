@@ -52,6 +52,11 @@ internal sealed class CatalogWithout : IContentCatalog
 
     public UnitDefinition GetUnit(UnitDefId id) => Find(Units, id, "unit", id.Value);
 
+    // AbilityIndex is Infrastructure's internal; this double has no loader, so it searches its own units.
+    public AbilityDefinition GetAbility(AbilityDefId id) =>
+        Units.Values.Select(unit => unit.Kit.ActiveAbility).OfType<AbilityDefinition>().SingleOrDefault(ability => ability.Id == id)
+        ?? throw new KeyNotFoundException($"Unknown ability '{id.Value}'.");
+
     public CardDefinition GetCard(CardDefId id) => Find(Cards, id, "card", id.Value);
 
     public TriggerDefinition GetAugment(AugmentDefId id) => Find(Augments, id, "augment", id.Value);

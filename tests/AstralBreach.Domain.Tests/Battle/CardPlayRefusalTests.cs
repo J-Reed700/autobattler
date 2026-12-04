@@ -2,6 +2,7 @@ using AstralBreach.Domain.Battle;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Deck;
 using AstralBreach.Domain.Primitives;
@@ -31,7 +32,7 @@ public sealed class CardPlayRefusalTests
     public void ACardPlayedOnceTheBattleHasEndedIsRefusedForThat()
     {
         BattleAggregate battle = BattleHolding(CardOf(CardType.Unit, UnitInTheCatalog));
-        battle.DealDamage(null, battle.GetAliveUnits(Faction.Enemy)[0].Id, 10_000, DamageType.True);
+        battle.DealDamage(null, battle.GetAliveUnits(Faction.Enemy)[0].Id, 10_000, DamageType.True, DamageOrigin.Attack);
         battle.EvaluateOutcome();
 
         Assert.Equal(BattleCommandError.BattleEnded, PlayChangingNothing(battle, PlayerZoneHex).Error);
@@ -52,7 +53,8 @@ public sealed class CardPlayRefusalTests
     [Fact]
     public void ACardTheEnergyDoesNotCoverIsRefusedForItsCostBeforeItsTarget()
     {
-        BattleAggregate battle = BattleHolding(CardOf(CardType.Unit, UnitInTheCatalog) with { EnergyCost = Energy + 1 });
+        CardDefinition card = CardOf(CardType.Unit, UnitInTheCatalog);
+        BattleAggregate battle = BattleHolding(card with { Cost = card.Cost with { Energy = Energy + 1 } });
 
         Assert.Equal(BattleCommandError.NotEnoughEnergy, PlayChangingNothing(battle, EnemyHex(battle)).Error);
     }
@@ -60,7 +62,8 @@ public sealed class CardPlayRefusalTests
     [Fact]
     public void ACardTheStarsDoNotCoverIsRefusedForThemBeforeItsTarget()
     {
-        BattleAggregate battle = BattleHolding(CardOf(CardType.Unit, UnitInTheCatalog) with { StarCost = Stars + 1 });
+        CardDefinition card = CardOf(CardType.Unit, UnitInTheCatalog);
+        BattleAggregate battle = BattleHolding(card with { Cost = card.Cost with { Stars = Stars + 1 } });
 
         Assert.Equal(BattleCommandError.NotEnoughStars, PlayChangingNothing(battle, EnemyHex(battle)).Error);
     }
@@ -68,7 +71,8 @@ public sealed class CardPlayRefusalTests
     [Fact]
     public void ACardShortOfBothItsEnergyAndItsStarsIsRefusedForItsEnergy()
     {
-        BattleAggregate battle = BattleHolding(CardOf(CardType.Unit, UnitInTheCatalog) with { EnergyCost = Energy + 1, StarCost = Stars + 1 });
+        CardDefinition card = CardOf(CardType.Unit, UnitInTheCatalog);
+        BattleAggregate battle = BattleHolding(card with { Cost = card.Cost with { Energy = Energy + 1, Stars = Stars + 1 } });
 
         Assert.Equal(BattleCommandError.NotEnoughEnergy, PlayChangingNothing(battle, PlayerZoneHex).Error);
     }
@@ -77,7 +81,7 @@ public sealed class CardPlayRefusalTests
     public void AnOrderIsRefusedForItsTargetBeforeTheCommandersHealthCost()
     {
         const int CommanderHp = 5;
-        CardDefinition order = Card(CardType.Order, CardTargetRule.AnyEnemy) with { OrderEffects = [new PayCommanderHealthStep(CommanderHp)] };
+        CardDefinition order = Card(new CardPlay(CardType.Order, CardTargetRule.AnyEnemy, OrderEffects: [new PayCommanderHealthStep(CommanderHp)]));
         BattleAggregate battle = BattleHolding(order, CommanderHp);
 
         Assert.Equal(BattleCommandError.OrderNeedsLivingEnemy, PlayChangingNothing(battle, PlayerZoneHex).Error);
@@ -101,7 +105,8 @@ public sealed class CardPlayRefusalTests
     [InlineData(CardType.Banner)]
     public void AUnitOrBannerCardNamingAUnitTheCatalogLacksFaultsBeforeItSpendsAnything(CardType cardType)
     {
-        BattleAggregate battle = BattleHolding(CardOf(cardType, UnitNotInTheCatalog) with { StarCost = 1 });
+        CardDefinition card = CardOf(cardType, UnitNotInTheCatalog);
+        BattleAggregate battle = BattleHolding(card with { Cost = card.Cost with { Stars = 1 } });
         Assert.True(battle.IsValidPlayerDeployHex(PlayerZoneHex));
         string before = Ledger(battle);
 
@@ -114,10 +119,11 @@ public sealed class CardPlayRefusalTests
     [Fact]
     public void AnAugmentCardCarryingAnAugmentTheCatalogLacksFaultsBeforeItSpendsAnything()
     {
-        BattleAggregate battle = BattleHolding(CardOf(CardType.Augment, UnitInTheCatalog) with
+        CardDefinition card = CardOf(CardType.Augment, UnitInTheCatalog);
+        BattleAggregate battle = BattleHolding(card with
         {
-            AugmentDefId = new AugmentDefId(AugmentNotInTheCatalog),
-            StarCost = 1,
+            Cost = card.Cost with { Stars = 1 },
+            Play = card.Play with { AugmentDefId = new AugmentDefId(AugmentNotInTheCatalog) },
         });
         HexCoord commander = battle.Grid.GetUnitPosition(battle.PlayerCommanderId) ?? throw new InvalidOperationException("The commander is off the board.");
         string before = Ledger(battle);
@@ -135,15 +141,15 @@ public sealed class CardPlayRefusalTests
     /// </summary>
     private static CardDefinition CardOf(CardType cardType, string unitDefId) => cardType switch
     {
-        CardType.Unit => Card(cardType, CardTargetRule.DeployOrPromoteHex) with { DeployUnitDefId = new UnitDefId(unitDefId) },
-        CardType.Banner => Card(cardType, CardTargetRule.EmptyDeployHex) with { DeployUnitDefId = new UnitDefId(unitDefId) },
-        CardType.Augment => Card(cardType, CardTargetRule.AnyAlly) with { AugmentDefId = AugmentInTheCatalog },
-        CardType.Order => Card(cardType, CardTargetRule.AnyHex),
+        CardType.Unit => Card(new CardPlay(cardType, CardTargetRule.DeployOrPromoteHex, new UnitDefId(unitDefId))),
+        CardType.Banner => Card(new CardPlay(cardType, CardTargetRule.EmptyDeployHex, new UnitDefId(unitDefId))),
+        CardType.Augment => Card(new CardPlay(cardType, CardTargetRule.AnyAlly, AugmentDefId: AugmentInTheCatalog)),
+        CardType.Order => Card(new CardPlay(cardType, CardTargetRule.AnyHex)),
         _ => throw new ArgumentOutOfRangeException(nameof(cardType), cardType, "The test makes no card of that type."),
     };
 
-    private static CardDefinition Card(CardType cardType, CardTargetRule targetRule) =>
-        new(new CardDefId("card_test"), "Test Card", "Test card", cardType, EnergyCost: 1, targetRule, FactionTag: FactionTags.Neutral);
+    private static CardDefinition Card(CardPlay play) =>
+        new(new CardDefId("card_test"), "Test Card", "Test card", FactionTags.Neutral, new CardCost(Energy: 1), play);
 
     /// <summary>
     /// A real-time battle against one enemy, with <see cref="Energy"/> Energy, <see cref="Stars"/> Stars and
@@ -153,9 +159,13 @@ public sealed class CardPlayRefusalTests
     {
         BattleAggregate battle = new BattleBuilder()
             .WithAugment(AugmentInTheCatalog, new TriggerDefinition(
-                AugmentInTheCatalog, "Test Augment", string.Empty, "UnitDied", TriggerPriority.Augment, OwnerOnly: true, AlliedOnly: false, []))
+                AugmentInTheCatalog,
+                "Test Augment",
+                string.Empty,
+                new TriggerReaction(DomainEventKinds.For<UnitDiedEvent>(),TriggerPriority.Augment,TriggerScope.Owner,[]),
+                new TriggerAttachment()))
             .WithCards(new CardInstance(CardId, card))
-            .WithCommanderHp(commanderHp, maxHpOverride: null)
+            .WithCommanderHp(commanderHp, runMaxHp: null)
             .Build();
         battle.EnterRealtimeMode(Energy);
         battle.AddStars(Stars);
@@ -184,7 +194,7 @@ public sealed class CardPlayRefusalTests
     /// <summary>What a play spends or moves: the Energy, the Stars and every card's pile.</summary>
     private static string Ledger(BattleAggregate battle)
     {
-        DeckAggregate deck = battle.Deck;
+        IDeckView deck = battle.Deck;
         return $"energy {battle.Energy} stars {battle.Stars} hand {Ids(deck.Hand)} draw {Ids(deck.DrawPile)} " +
                $"discard {Ids(deck.DiscardPile)} deployed {Ids(deck.DeployedPile)} exhausted {Ids(deck.ExhaustedPile)} " +
                $"fractured {Ids(deck.FracturedPile)}";

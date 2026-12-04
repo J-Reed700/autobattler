@@ -8,9 +8,9 @@ internal sealed class FillManaRunner : ActionRunner<FillManaAction>
 {
     protected override void Apply(FillManaAction action, StepRun run, Unit target)
     {
-        if (target.Stats.MaxMana > 0 && target.Mana < target.Stats.MaxMana)
+        if (target.Stats.Mana.Max > 0 && target.Mana < target.Stats.Mana.Max)
         {
-            run.Battle.GrantMana(run.Context.SourceId, target.Id, target.Stats.MaxMana - target.Mana);
+            run.Battle.GrantMana(run.Context.SourceId, target.Id, target.Stats.Mana.Max - target.Mana);
         }
     }
 }

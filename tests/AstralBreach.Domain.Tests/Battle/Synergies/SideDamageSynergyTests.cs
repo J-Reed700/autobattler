@@ -24,7 +24,7 @@ public sealed class SideDamageSynergyTests
         Assert.Equal(raised, AbilityFluxHit(squads, flux, foe));
         Assert.Equal(raised, AbilityFluxHit(squads, squads.Plain(side), foe));
         Assert.Equal(Hit, AbilityFluxHit(squads, foe, flux));
-        Assert.Equal(Hit, squads.Battle.DealDamage(flux.Id, foe.Id, Hit, DamageType.Flux, isAbilityDamage: false).FinalAmount);
+        Assert.Equal(Hit, squads.Battle.DealDamage(flux.Id, foe.Id, Hit, DamageType.Flux, DamageOrigin.Attack).FinalAmount);
     }
 
     /// <summary>
@@ -51,7 +51,7 @@ public sealed class SideDamageSynergyTests
         FieldedSquads squads = new SquadBattle().WithSquad(Faction.Player, UnitTrait.Forge, 4).Build();
         Unit forge = squads.PlayerSquad[0];
 
-        Assert.True(squads.Battle.PromoteUnit(forge.Id));
+        Assert.True(squads.Battle.TryPromoteUnit(forge.Id));
 
         Assert.Equal(2, forge.Tier);
         Assert.Equal(12, AbilityFluxHit(squads, forge, squads.PlainEnemy)); // 10 x 1.15 = 11.5, rounded to even
@@ -72,8 +72,8 @@ public sealed class SideDamageSynergyTests
         Unit reaper = squads.Squad(side)[0];
         Unit foe = squads.Plain(side.Opposing());
 
-        DamageResult hit = squads.Battle.DealDamage(reaper.Id, foe.Id, Hit, DamageType.True, isAbilityDamage: false, allowCrit: true);
-        DamageResult reply = squads.Battle.DealDamage(foe.Id, reaper.Id, Hit, DamageType.True, isAbilityDamage: false, allowCrit: true);
+        DamageResult hit = squads.Battle.DealDamage(reaper.Id, foe.Id, Hit, DamageType.True, DamageOrigin.Attack);
+        DamageResult reply = squads.Battle.DealDamage(foe.Id, reaper.Id, Hit, DamageType.True, DamageOrigin.Attack);
 
         Assert.True(hit.WasCritical);
         Assert.Equal(critical, hit.FinalAmount);
@@ -82,7 +82,7 @@ public sealed class SideDamageSynergyTests
     }
 
     private static int AbilityFluxHit(FieldedSquads squads, Unit source, Unit target) =>
-        squads.Battle.DealDamage(source.Id, target.Id, Hit, DamageType.Flux, isAbilityDamage: true).FinalAmount;
+        squads.Battle.DealDamage(source.Id, target.Id, Hit, DamageType.Flux, DamageOrigin.Ability).FinalAmount;
 
     /// <summary>Rolls the same number every time, and leaves a shuffle as it is.</summary>
     private sealed class FixedRoll(double roll) : IRandomNumberGenerator

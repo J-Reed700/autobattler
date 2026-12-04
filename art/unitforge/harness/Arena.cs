@@ -1,4 +1,4 @@
-using AstralBreach.Art.Sheet;
+using UnitForge.Harness;
 using System.Numerics;
 using PixelForge.Imaging;
 using PixelForge.Palette;
@@ -84,6 +84,7 @@ public static class Arena
     private static void Shadow(PixelCanvas c, Vector2 at, float pws)
     {
         float rx = 0.62f / pws, ry = rx * 0.3f;
+        float inkHue = Oklch.FromRgb(Rgb.FromHex("#0c0a14")).H;
         for (int y = (int)(at.Y - ry) - 1; y <= at.Y + ry + 1; y++)
         {
             for (int x = (int)(at.X - rx) - 1; x <= at.X + rx + 1; x++)
@@ -91,9 +92,12 @@ public static class Arena
                 if (!c.Contains(x, y)) continue;
                 float dx = (x - at.X) / rx, dy = (y - at.Y) / ry, d = (dx * dx) + (dy * dy);
                 if (d > 1f) continue;
-                float k = d < 0.5f ? 0.42f : 0.66f;
                 Rgba32 p = c[x, y];
-                c[x, y] = new Rgba32((byte)(p.R * k), (byte)(p.G * k), (byte)(p.B * k), p.A);
+                Oklch lch = Oklch.FromRgb(new Rgb(p.R / 255f, p.G / 255f, p.B / 255f));
+                float delta = ((inkHue - lch.H + 540f) % 360f) - 180f;
+                float hue = (lch.H + Math.Clamp(delta, -14f, 14f) + 360f) % 360f;
+                float lDrop = d < 0.5f ? 0.16f : 0.09f;
+                c[x, y] = new Oklch(Math.Clamp(lch.L - lDrop, 0.04f, 0.98f), lch.C * 0.90f, hue).ToRgb().ToRgba32() with { A = p.A };
             }
         }
     }

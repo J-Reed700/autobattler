@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Content.Stats;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using static AstralBreach.Domain.Tests.Run.TestRuns;
@@ -42,7 +43,7 @@ public sealed class MajorSpoilsTests
 
     private static RunAggregate StartAndWinAnElite()
     {
-        var item = new ItemDefinition(new ItemDefId("item_test_core"), "Aegis Core", "Grants +10 Max HP.", ItemRarity.Rare, BonusMaxHp: 10);
+        var item = new ItemDefinition(new ItemDefId("item_test_core"), "Aegis Core", "Grants +10 Max HP.", ItemRarity.Rare, new StatModifier { MaxHp = 10 });
         var items = new Dictionary<ItemDefId, ItemDefinition> { [item.Id] = item };
         ActMap map = TestMaps.Linear(1, (MapNodeType.Elite, new EncounterDefId("enc_elite_1"), null));
         CommanderDefinition commander = VanguardWorld.Commander();

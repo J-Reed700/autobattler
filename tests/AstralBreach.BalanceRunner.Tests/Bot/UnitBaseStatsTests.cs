@@ -1,13 +1,13 @@
 using AstralBreach.BalanceRunner.Bot;
-using AstralBreach.BalanceRunner.Tests.Support;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.BalanceRunner.Tests.Bot;
 
 // The figures are the shipped content's, from units.json and cards.json.
 public sealed class UnitBaseStatsTests
 {
-    private static readonly UnitBaseStats BaseStats = new(ShippedCatalog.Instance);
+    private static readonly UnitBaseStats BaseStats = new(ShippedContent.Catalog);
 
     [Theory]
     [InlineData("commander_vaelis", 12, 16, 3)]

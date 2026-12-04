@@ -3,6 +3,7 @@ using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
 using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests.Persistence.GeneratedSaves;
 
@@ -27,12 +28,10 @@ internal static class GeneratedSaveSet
         new(new CommanderDefId("solarius"), BattleModeKind.TacticalClash, 0x5EED1001UL, BreachDepth: 0, RotationOffset: 4, SeeksApexElites: true)
     ];
 
-    private static readonly Lazy<JsonContentCatalog> LoadedCatalog = new(TestHelpers.LoadRealCatalog);
-
     private static readonly Lazy<IReadOnlyList<GeneratedSave>> Saves = new(Generate);
 
     /// <summary>The game's content, which the saves are generated with and load against.</summary>
-    public static JsonContentCatalog Catalog => LoadedCatalog.Value;
+    public static JsonContentCatalog Catalog => ShippedContent.Catalog;
 
     public static IReadOnlyList<GeneratedSave> All => Saves.Value;
 

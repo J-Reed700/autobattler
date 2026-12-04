@@ -33,6 +33,8 @@ public sealed class ContentEntryDamageTests
     private const string VaelisAt = "commanders.json: Commanders[vaelis]";
     private const string Fang = "items.json item_vampiric_fang";
     private const string FangAt = "items.json: Items[item_vampiric_fang]";
+    private const string Warhead = "items.json item_apex_warhead";
+    private const string WarheadAt = "items.json: Items[item_apex_warhead]";
     private const string Vampiric = "enchantments.json ench_vampiric";
     private const string VampiricAt = "enchantments.json: Enchantments[ench_vampiric]";
     private const string Monolith = "events.json evt_fractured_monolith";
@@ -69,9 +71,8 @@ public sealed class ContentEntryDamageTests
     [InlineData(Skirmish + " remove /tier", "MissingField at " + SkirmishAt + ".Tier")]
     [InlineData(Skirmish + " remove /actNumber", "MissingField at " + SkirmishAt + ".ActNumber")]
     [InlineData(Skirmish + " remove /name", "MissingField at " + SkirmishAt + ".Name")]
-    [InlineData("encounters.json enc_03_obsidian_warden rename /isBossEncounter IsBossEncounter",
-        "UnknownField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter: 'IsBossEncounter'",
-        "MissingField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter")]
+    [InlineData("encounters.json enc_03_obsidian_warden set /isBossEncounter true",
+        "UnknownField at encounters.json: Encounters[enc_03_obsidian_warden].IsBossEncounter: 'isBossEncounter'")]
     [InlineData(Skirmish + " set /spawns/0/elite true", "UnknownField at " + SkirmishAt + ".Spawns[0].Elite: 'elite'")]
     [InlineData(Skirmish + " remove /spawns/0/col", "MissingField at " + SkirmishAt + ".Spawns[0].Col")]
     [InlineData(Skirmish + " remove /spawns/0/spawnPulse", "MissingField at " + SkirmishAt + ".Spawns[0].SpawnPulse")]
@@ -113,15 +114,58 @@ public sealed class ContentEntryDamageTests
     [InlineData(Lancer + " rename /activeAbility activeAbilty",
         "UnknownField at " + LancerAt + ".ActiveAbilty: 'activeAbilty'", "MissingField at " + LancerAt + ".ActiveAbility")]
     // A number outside its range, which loaded as the lowest one in range: an act before the first or after the
-    // last, a spawn before the first pulse and a critical multiplier of 0.
+    // last, a spawn before the first pulse and a critical multiplier below 1.
     [InlineData(Skirmish + " set /actNumber 0", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '0'")]
     [InlineData(Skirmish + " set /actNumber 4", "ValueOutOfRange at " + SkirmishAt + ".ActNumber: '4'")]
     [InlineData(Skirmish + " set /spawns/0/spawnPulse 0", "ValueOutOfRange at " + SkirmishAt + ".Spawns[0].SpawnPulse: '0'")]
     [InlineData(Lancer + " set /baseStats/critMultiplier 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0'")]
-    [InlineData(Lancer + " set /baseStats/critMultiplier 0.25")]
+    [InlineData(Lancer + " set /baseStats/critMultiplier 0.99", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritMultiplier: '0.99'")]
+    [InlineData(Lancer + " set /baseStats/critMultiplier 1")]
+    // A relic's or an item's passive outside the range its rule keeps it in, which was clamped where it was used: a
+    // relic that takes energy, cards, shield, stars or conduit away, an item with negative thorns or an execute
+    // threshold over the cap.
+    [InlineData(Reactor + " set /modifiers/bonusEnergyPerPhase -1", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusEnergyPerPhase: '-1'")]
+    [InlineData(Reactor + " set /modifiers/startingConduit -2", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingConduit: '-2'")]
+    [InlineData(Reactor + " set /modifiers/bonusDrawPerPhase -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusDrawPerPhase: '-3'")]
+    [InlineData(Reactor + " set /modifiers/bonusMaxEnergy -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.BonusMaxEnergy: '-3'")]
+    [InlineData(Reactor + " set /modifiers/firstKillEnergyBankPerPulse -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.FirstKillEnergyBankPerPulse: '-3'")]
+    [InlineData(Reactor + " set /modifiers/startingCommanderShield -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingCommanderShield: '-3'")]
+    [InlineData(Reactor + " set /modifiers/startingStars -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingStars: '-3'")]
+    [InlineData(Reactor + " set /modifiers/conduitOnPolarityShift -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ConduitOnPolarityShift: '-3'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent -0.1", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '-0.1'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent 0.6", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '0.6'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent 0.5")]
+    [InlineData(Core + " set /triggerId null | " + Core + " set /modifiers {}", "RelicWithoutEffect at " + CoreAt)]
+    [InlineData(Warhead + " set /executeThresholdPercent 0.36", "ValueOutOfRange at " + WarheadAt + ".Passives.ExecuteThresholdPercent: '0.36'")]
+    [InlineData(Warhead + " set /executeThresholdPercent 0.35")]
+    [InlineData(Warhead + " set /thornsDamage -1", "ValueOutOfRange at " + WarheadAt + ".Passives.ThornsDamage: '-1'")]
+    // A unit's stat outside the bounds a stat change keeps it in, so it would shift at the unit's first change: a Max
+    // HP below 1; an attack, flux, armor, mana regeneration or range below 0; a haste below 0.1 or finer than a
+    // thousandth, or of 0 on a unit with an attack; a critical chance outside 0 to 1; and a leech outside 0 to 0.95.
+    // The bounds themselves are in range, and so is a haste of 0 on a unit with no attack, which never attacks.
+    [InlineData(Lancer + " set /baseStats/maxHp 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.MaxHp: '0'")]
+    [InlineData(Lancer + " set /baseStats/maxHp 1")]
+    [InlineData(Lancer + " set /baseStats/attack -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Attack: '-1'")]
+    [InlineData(Lancer + " set /baseStats/flux -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Flux: '-1'")]
+    [InlineData(Lancer + " set /baseStats/armor -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Armor: '-1'")]
+    [InlineData(Lancer + " set /baseStats/maxMana -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.MaxMana: '-1'")]
+    [InlineData(Lancer + " set /baseStats/attack 0 | " + Lancer + " set /baseStats/flux 0 | " + Lancer + " set /baseStats/armor 0")]
+    [InlineData(Lancer + " set /baseStats/haste 0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '0.05'")]
+    [InlineData(Lancer + " set /baseStats/haste -0.5", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '-0.5'")]
+    [InlineData(Lancer + " set /baseStats/haste 1.2345", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '1.2345'")]
+    [InlineData(Lancer + " set /baseStats/haste 0", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '0'")]
+    [InlineData(Lancer + " set /baseStats/haste 0.1")]
+    [InlineData(Lancer + " set /baseStats/haste 0 | " + Lancer + " set /baseStats/attack 0")]
+    [InlineData(Lancer + " set /baseStats/critChance -0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritChance: '-0.05'")]
+    [InlineData(Lancer + " set /baseStats/critChance 1.25", "ValueOutOfRange at " + LancerAt + ".BaseStats.CritChance: '1.25'")]
+    [InlineData(Lancer + " set /baseStats/critChance 1 | " + Lancer + " set /baseStats/manaRegen 0 | " + Lancer + " set /baseStats/range 0")]
+    [InlineData(Lancer + " set /baseStats/manaRegen -0.5", "ValueOutOfRange at " + LancerAt + ".BaseStats.ManaRegen: '-0.5'")]
+    [InlineData(Lancer + " set /baseStats/leech -0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.Leech: '-0.05'")]
+    [InlineData(Lancer + " set /baseStats/leech 0.96", "ValueOutOfRange at " + LancerAt + ".BaseStats.Leech: '0.96'")]
+    [InlineData(Lancer + " set /baseStats/leech 0.95")]
+    [InlineData(Lancer + " set /baseStats/range -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Range: '-1'")]
     // A text stated blank where it shows something, which loaded as its default or as none; left out, it keeps it.
-    [InlineData(Plate + " set /slotCategory \"\"", "MissingField at " + PlateAt + ".SlotCategory")]
-    [InlineData(Plate + " remove /slotCategory")]
+    [InlineData(Plate + " remove /slotCategory", "MissingField at " + PlateAt + ".SlotCategory")]
     [InlineData(Halo + " set /sourceHint \" \"", "MissingField at " + HaloAt + ".SourceHint")]
     [InlineData(Duelist + " set /tier2BonusSummary \"\"", "MissingField at " + DuelistAt + ".Tier2BonusSummary")]
     [InlineData(Duelist + " set /tier3BonusSummary \" \"", "MissingField at " + DuelistAt + ".Tier3BonusSummary")]
@@ -135,6 +179,15 @@ public sealed class ContentEntryDamageTests
     [InlineData(Skirmish + " set /spawns []", "TooFewEntries at " + SkirmishAt + ".Spawns: '0, under the minimum of 1'")]
     // R16 a blank trigger on a relic without modifiers names nothing, which is the one problem: the relic states one.
     [InlineData(Core + " set /triggerId \"\"", "MissingReference at " + CoreAt + ".TriggerId")]
+    // Two units omitting their active ability id load as missing fields rather than colliding on 'unloaded'.
+    [InlineData(
+        Lancer + " remove /activeAbility/id | " + Duelist + " remove /activeAbility/id",
+        "MissingField at " + LancerAt + ".ActiveAbility.Id",
+        "MissingField at " + DuelistAt + ".ActiveAbility.Id")]
+    // Two units declaring the same active ability id report DuplicateAbilityId rather than throwing.
+    [InlineData(
+        Duelist + " set /activeAbility/id \"ab_kinetic_grav_harpoon\"",
+        "DuplicateAbilityId at " + DuelistAt + ".ActiveAbility.Id: 'ab_kinetic_grav_harpoon'")]
     public void EachEntryDefectIsReportedAtItsFileOwnerAndField(string edits, params string[] expected)
     {
         ContentValidationReport report = ContentEdits.ValidateEdited(edits);

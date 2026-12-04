@@ -13,6 +13,7 @@ internal sealed class SourceTree
 {
     public const string DomainRoot = "src/AstralBreach.Domain/";
     public const string ApplicationRoot = "src/AstralBreach.Application/";
+    public const string InfrastructureRoot = "src/AstralBreach.Infrastructure/";
     public const string AudioRoot = "src/AstralBreach.Audio/";
     public const string ClientRoot = "src/AstralBreach.Client/";
     public const string ArtRoot = "src/AstralBreach.Art/";
@@ -20,13 +21,15 @@ internal sealed class SourceTree
     public const string ArchitectureTestsRoot = "tests/AstralBreach.Architecture.Tests/";
 
     /// <summary>
-    /// The client's composition roots, the only client files that may reference Infrastructure: the game's, and the
-    /// content loader it shares with the client goldens, so a golden scene drives its view with the game's own content.
+    /// The client's composition roots, the only client files that may reference Infrastructure: the game's, the
+    /// content loader it shares with the client goldens, so a golden scene drives its view with the game's own content,
+    /// and the goldens' in-memory run store, so no golden names Infrastructure or calls a port's members.
     /// </summary>
     public static readonly FrozenSet<string> CompositionRoots = new[]
     {
         "src/AstralBreach.Client/Scenes/UI/GameApp.cs",
         "src/AstralBreach.Client/Startup/GameContent.cs",
+        "src/AstralBreach.Client/Startup/GoldenRunStore.cs",
     }.ToFrozenSet(StringComparer.Ordinal);
 
     /// <summary>Matched without regard to case, as MSBuild compiles a <c>.CS</c> file too.</summary>

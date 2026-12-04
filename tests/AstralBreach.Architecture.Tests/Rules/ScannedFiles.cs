@@ -5,14 +5,16 @@ namespace AstralBreach.Architecture.Tests.Rules;
 
 /// <summary>
 /// Every file under the scanned folders, listed once: the one walk behind the source scan and the project scan,
-/// so both see the same files. Generated folders (<c>bin/</c>, <c>obj/</c>, <c>.godot/</c>) are never entered, and
-/// no file is skipped for being hidden or a system file.
+/// so both see the same files. Generated and frontend dependency/build folders (<c>bin/</c>, <c>obj/</c>,
+/// <c>.godot/</c>, <c>node_modules/</c>, <c>dist/</c>) are never entered, and no file is skipped for being hidden
+/// or a system file.
 /// </summary>
 internal static class ScannedFiles
 {
     public static readonly ImmutableArray<string> Roots = ["src", "tools", "tests"];
 
-    private static readonly FrozenSet<string> SkippedDirectories = new[] { "bin", "obj", ".godot" }.ToFrozenSet(StringComparer.Ordinal);
+    public static readonly FrozenSet<string> SkippedDirectories =
+        new[] { "bin", "obj", ".godot", "node_modules", "dist" }.ToFrozenSet(StringComparer.Ordinal);
 
     /// <summary>The absolute path of every file under each of <paramref name="roots"/>; a missing root throws.</summary>
     public static IReadOnlyList<string> Under(string repositoryRoot, IEnumerable<string> roots)

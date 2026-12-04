@@ -26,7 +26,7 @@ internal sealed class PlasmaBurnDetonation : IOrderTactic
         BoardView view = play.View;
         DetonatePlasmaBurnAction detonation = CardEffects.First<DetonatePlasmaBurnAction>(play.Order);
         int radius = Math.Max(MinSplashRadius, detonation.SplashRadius);
-        int perStack = Math.Max(MinDamagePerStack, detonation.DamagePerStack + (view.Snapshot.Resources.Conduit / detonation.ConduitPerBonusDamage));
+        int perStack = Math.Max(MinDamagePerStack, detonation.DamagePerStackFor(view.Snapshot.Resources.Conduit));
 
         UnitSnapshot target = view.Enemies
             .OrderByDescending(Stacks)

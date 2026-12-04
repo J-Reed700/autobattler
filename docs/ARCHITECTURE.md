@@ -38,14 +38,15 @@ Outside the Domain/Application boundary, only these Domain namespaces are visibl
 | Namespace | Contents |
 |---|---|
 | `AstralBreach.Domain.Primitives` | Strongly typed IDs, `HexCoord`, shared enums (including `BattleModeKind`), the deterministic RNG, small value types |
-| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), and the Breach Depth difficulty presets |
+| `AstralBreach.Domain.Content` | Immutable content definitions loaded from `data/*.json` (units, cards, relics, items, cosmetics, encounters, commanders, enchantments, anomaly events), the value objects they are built from (`UnitStats`, `StatModifier`, the typed effect steps in `Content.Effects`), the Breach Depth difficulty presets, the sector modifier rules (`SectorModifierRules`), each side's trait synergy bonus tables (`Content.Traits`) and the promotion bonuses (`Content.Promotions`): the figures the rules read and the Client's text is written from |
 | `AstralBreach.Domain.Events` | Immutable domain event records (read-only consumers) |
 
 - The **Client** may reference `AstralBreach.Application.*`, the published-language namespaces, `AstralBreach.Audio.*`,
   `AstralBreach.Art.*`, the `PixelForge.*` engine and its own code. The composition roots may additionally reference
-  `AstralBreach.Infrastructure.*`: `GameApp`, the game's, and `Startup/GameContent`, which loads and validates the
+  `AstralBreach.Infrastructure.*`: `GameApp`, the game's, `Startup/GameContent`, which loads and validates the
   content for both `GameApp` and the client goldens, so a golden scene drives its view with exactly the content the
-  game plays.
+  game plays, and `Startup/GoldenRunStore`, which hands the goldens an in-memory run store and reads its latest save
+  back, so no golden calls a port's members.
 - **Audio** references only the BCL and its own namespaces: no type from `Godot`, `System.IO` or `System.Net`, no
   native call, no game layer. Its built assembly references only `System.Runtime`, `System.Collections`,
   `System.Collections.Immutable` and `System.Memory`, and its project file declares no project, package or framework
@@ -75,11 +76,11 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
 ```
 
 - `Primitives`: IDs, `HexCoord`, shared enums, the deterministic RNG.
-- `Content`: content definitions; references only `Primitives`.
+- `Content`: content definitions and the rule tables built on them (sector modifier rules, trait bonus tables in `Content.Traits`, promotion bonuses in `Content.Promotions`, Breach Depth rules); references only `Primitives`.
 - `Events`: domain event records and the event bus.
 - `Spatial`: battlefield grid, pathfinding.
 - `Deck`: in-battle deck (`DeckAggregate`, `CardInstance`).
-- `Combat`: units, statuses, ability effects (`Combat.Abilities`: the effect executor, with one rule per kind of effect part in `Combat.Abilities.Execution`), traits, targeting/movement policies.
+- `Combat`: units, statuses, ability effects (`Combat.Abilities`: the effect executor, with one rule per kind of effect part in `Combat.Abilities.Execution`), trait synergies (which read the bonus tables in `Content.Traits`), targeting/movement policies.
 - `Battle`: `BattleAggregate` and its collaborators, battle modes, the tick loop, sector enemy scaling (`Battle.Scaling`).
 - `Run`: `RunAggregate` and its collaborators, run phases and rooms, rewards, shop, map generation, and the offer
   pickers for cards, relics, items and cosmetics (`Run.Picking`).
@@ -117,8 +118,14 @@ Primitives ← Content ← Events ← Spatial ← Deck ← Combat ← Battle ←
   collaborators with the scene, which share that state and live exactly as long as the scene (the hex board's
   `BoardState` and `LiveBoard`). Board effects, audio and the combat log each register one handler per event type
   instead of using large type switches. Colors and fonts come from the palette and theme. Client
-  services (art cache, audio, glossary) are owned by the game's composition root and passed in. There are
-  no static mutable caches and no static event hubs.
+  services are owned by the game's composition root and passed in: `GameApp` makes the `ArtLibrary` (the
+  texture cache) and hands it to the screens that draw art, and each passes it down to what draws; fonts and
+  shaders are bundled files that `ClientFonts` and `ClientShaders` load once; audio is the `SfxManager`, which
+  `GameApp` builds and passes in. A missing bundled file, or art asked for with a blank or unknown id (a backdrop
+  included), throws, so no screen carries a fallback for missing art. A glossary link raises a request that
+  travels up the node tree to the nearest `IGlossaryRequestHandler` (`GameApp` in play, the golden's host in a
+  golden); a blank or unknown id, or no handler, throws. There are no static mutable caches and no static event
+  hubs.
 
 ## 3. Code rules
 
@@ -233,7 +240,9 @@ tools/client-goldens.sh                                                   # clie
   `ASTRAL_UPDATE_GOLDEN=1` rewrites the golden. Only exactly `1` updates; any other value, or none, compares
   (`GoldenFolder.ModeFrom`, tested). Review the diff before committing it.
 - **Test support.** `tests/AstralBreach.TestSupport` is a plain library for helpers the test projects share:
-  `GoldenFile` (over `GoldenFolder`) and `RepositoryRoot`, the one place a test finds the checkout.
+  `GoldenFile` (over `GoldenFolder`), `RepositoryRoot`, the one place a test finds the checkout, and `ShippedContent`,
+  the shipped catalog loaded and validated once for every test project. `ShippedContent` makes TestSupport reference
+  Infrastructure, privately, so a test project sees a layer only if it references that layer itself.
   `AstralBreach.TestSupport.Tests` tests it. It is not a test project: its own project file names no
   `Microsoft.NET.Test.Sdk` and sets `IsTestProject` to false. Only test projects may use it or xunit: no assembly
   built from `src/` or `tools/`, nor any assembly one of them references, may reference `AstralBreach.TestSupport`

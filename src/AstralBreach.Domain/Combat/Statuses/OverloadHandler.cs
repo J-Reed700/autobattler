@@ -18,40 +18,28 @@ public sealed class OverloadHandler : IStatusEffectHandler
 
     public void OnDomainEvent(IBattleCombatContext context, IDomainEvent domainEvent)
     {
-        if (domainEvent is not DamageDealtEvent dmg || !dmg.IsAbilityDamage)
+        if (domainEvent is not DamageDealtEvent dmg || !dmg.Damage.IsAbilityDamage)
         {
             return;
         }
 
-        Unit? target = context.GetUnit(dmg.TargetId);
-        if (target is null)
-        {
-            return;
-        }
-
-        int stacks = target.Statuses.ConsumeAll(StatusType.Overload);
+        Unit target = context.GetUnit(dmg.TargetId);
+        int stacks = target.Statuses.GetStacks(StatusType.Overload);
         if (stacks <= 0)
         {
             return;
         }
 
+        target.ClearStatus(StatusType.Overload);
+
         // Use TargetPosition captured on the event so Overload still arcs if the ability killed the target.
         HexCoord targetPos = dmg.TargetPosition;
 
         int arcDamage = stacks * ArcDamagePerStack;
-        var adjacentAlliesOfTarget = context.Grid.GetValidNeighbors(targetPos)
-            .Select(context.Grid.GetOccupant)
-            .Where(id => id.HasValue)
-            .Select(id => context.GetUnit(id!.Value))
-            .Where(u => u is not null && u.IsAlive && u.Faction == target.Faction)
-            .OrderBy(u => u!.Id)
-            .Take(MaxArcTargets)
-            .ToList();
-
-        foreach (Unit? arcTarget in adjacentAlliesOfTarget)
+        foreach (Unit arcTarget in context.LivingNeighbours(targetPos, target.Faction).Take(MaxArcTargets))
         {
-            // Non-ability flag prevents infinite Overload ping-pong chains.
-            context.DealDamage(dmg.SourceId, arcTarget!.Id, arcDamage, DamageType.Flux, isAbilityDamage: false);
+            // An arc is not ability damage, so it cannot set Overload arcing again.
+            context.DealDamage(dmg.SourceId, arcTarget.Id, arcDamage, DamageType.Flux, DamageOrigin.OverloadArc);
         }
     }
 }

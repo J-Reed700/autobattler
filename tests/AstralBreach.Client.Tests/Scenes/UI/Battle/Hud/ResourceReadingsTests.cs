@@ -1,0 +1,121 @@
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Scenes.UI.Battle;
+using AstralBreach.Client.Scenes.UI.Battle.Hud;
+using AstralBreach.Client.Tests.Scenes.Board;
+using AstralBreach.Domain.Content.Traits;
+using AstralBreach.Domain.Primitives;
+
+namespace AstralBreach.Client.Tests.Scenes.UI.Battle.Hud;
+
+public sealed class ResourceReadingsTests
+{
+    private static readonly HexCoord Hex = new(2, 2);
+
+    [Fact]
+    public void AQuietBattleShowsNoPills()
+    {
+        ResourceReadings readings = ResourceReadings.For(TestBattle.With());
+
+        Assert.Equal(new ResourceReadings(Stars: null, Polarity: null), readings);
+        Assert.False(readings.AnyShown);
+    }
+
+    [Fact]
+    public void BankedStarsShowTheStarsPill()
+    {
+        BattleSnapshot battle = TestBattle.With();
+        battle = battle with { Resources = battle.Resources with { Stars = 2 } };
+
+        Assert.Equal(
+            new PillReading(
+                "★ 2 STARS",
+                BattleTone.ForgeMoltenGold,
+                "Persistent Stars: 2\nCarry across Clash Pulses to pay Star costs and fuel Starforged Ascensions.\n\nClick to open Codex"),
+            ResourceReadings.For(battle).Stars);
+    }
+
+    [Fact]
+    public void AHandCardThatSpendsOrGrantsStarsShowsThePill()
+    {
+        CardSnapshot card = TestBattle.Card(CardType.Order, CardTargetRule.None);
+        CardSnapshot spends = card with { Cost = card.Cost with { StarCost = 1 } };
+        CardSnapshot grants = card with { Payload = card.Payload with { StarsGranted = 1 } };
+
+        Assert.Equal("★ 0 STARS", ResourceReadings.For(Holding(spends)).Stars?.Text);
+        Assert.Equal("★ 0 STARS", ResourceReadings.For(Holding(grants)).Stars?.Text);
+    }
+
+    [Fact]
+    public void AFieldedForgeUnitOrSynergyShowsThePill()
+    {
+        BattleSnapshot synergy = TestBattle.With() with
+        {
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 1, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
+        };
+
+        Assert.NotNull(ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Forge))).Stars);
+        Assert.NotNull(ResourceReadings.For(synergy).Stars);
+    }
+
+    [Fact]
+    public void AnEnemysForgeOrASynergyWithNoUnitsShowsNoPill()
+    {
+        BattleSnapshot empty = TestBattle.With() with
+        {
+            Battlefield = new BattlefieldSnapshot([], [new TraitSynergySnapshot(UnitTrait.Forge, 0, 0, 2, TraitBonusTable.For(Faction.Player), TestTraitFigures.For(Faction.Player))], [])
+        };
+
+        Assert.Null(ResourceReadings.For(TestBattle.With(Carrying(Faction.Enemy, UnitTrait.Forge))).Stars);
+        Assert.Null(ResourceReadings.For(empty).Stars);
+    }
+
+    [Fact]
+    public void ConduitShowsTheSolarPolarity()
+    {
+        Assert.Equal(
+            new PillReading(
+                "☀ SOLAR · CONDUIT +2",
+                BattleTone.SolarAmber,
+                "Polarity: SOLAR · Conduit +2\nRadiant offensive alignment empowering Plasma Burn and Solar abilities.\n\nClick to open Codex"),
+            ResourceReadings.For(WithConduit(2, BattlePolarity.Solar)).Polarity);
+    }
+
+    [Fact]
+    public void ConduitShowsTheUmbralPolarity()
+    {
+        Assert.Equal(
+            new PillReading(
+                "☾ UMBRAL · CONDUIT +2",
+                BattleTone.UmbralViolet,
+                "Polarity: UMBRAL · Conduit +2\nTwilight defensive alignment empowering Shields and Umbral abilities.\n\nClick to open Codex"),
+            ResourceReadings.For(WithConduit(2, BattlePolarity.Umbral)).Polarity);
+    }
+
+    [Fact]
+    public void AFieldedEclipseUnitShowsThePolarityBeforeAnyConduit()
+    {
+        ResourceReadings readings = ResourceReadings.For(TestBattle.With(Carrying(Faction.Player, UnitTrait.Eclipse)));
+
+        Assert.Equal("☀ SOLAR · CONDUIT +0", readings.Polarity?.Text);
+        Assert.True(readings.AnyShown);
+    }
+
+    private static UnitSnapshot Carrying(Faction faction, UnitTrait trait)
+    {
+        UnitSnapshot unit = TestBattle.Unit(1, faction, Hex);
+        return unit with { Profile = unit.Profile with { Traits = [trait] } };
+    }
+
+    private static BattleSnapshot Holding(CardSnapshot card) =>
+        TestBattle.With() with { Deck = new DeckSnapshot([card], 0, 0, 0, 0, 0) };
+
+    private static BattleSnapshot WithConduit(int conduit, BattlePolarity polarity)
+    {
+        BattleSnapshot battle = TestBattle.With();
+        return battle with
+        {
+            Resources = battle.Resources with { Conduit = conduit },
+            Flow = battle.Flow with { Polarity = polarity }
+        };
+    }
+}

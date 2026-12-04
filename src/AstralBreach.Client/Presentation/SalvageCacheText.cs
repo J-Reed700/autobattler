@@ -19,8 +19,8 @@ public static class SalvageCacheText
     /// <summary>The cache's headline, e.g. "+40 ◈ SALVAGE + UPGRADE 1 RANDOM CARD".</summary>
     public static string Headline(int salvage, IEnumerable<RunCardSnapshot> deck) =>
         CardUpgradeText.AnyCardCanTakeOne(deck)
-            ? $"+{salvage} ◈ SALVAGE + UPGRADE 1 RANDOM CARD"
-            : $"+{salvage} ◈ SALVAGE";
+            ? $"{SalvageAmountText.Delta(salvage)} SALVAGE + UPGRADE 1 RANDOM CARD"
+            : $"{SalvageAmountText.Delta(salvage)} SALVAGE";
 
     /// <summary>What claiming the cache does, with the cost changes the upgrade could make.</summary>
     public static string Description(int salvage, IEnumerable<RunCardSnapshot> deck) =>

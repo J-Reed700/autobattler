@@ -6,7 +6,4 @@ public readonly record struct HealAppliedEvent(
     int Tick,
     UnitId? SourceId,
     UnitId TargetId,
-    int Amount) : IDomainEvent
-{
-    public string EventKind => "HealApplied";
-}
+    int Amount) : IDomainEvent;

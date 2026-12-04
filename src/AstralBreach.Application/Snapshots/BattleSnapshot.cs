@@ -12,4 +12,8 @@ public sealed record BattleSnapshot(
     DeckSnapshot Deck,
     BattlefieldSnapshot Battlefield,
     EnemyForecastSnapshot Forecast,
-    EncounterSnapshot Encounter);
+    EncounterSnapshot Encounter)
+{
+    /// <summary>The player's commander on the battlefield, or null once it has fallen and left the board.</summary>
+    public UnitSnapshot? CommanderUnit => Battlefield.Units.FirstOrDefault(unit => unit.Id == Commander.UnitId);
+}

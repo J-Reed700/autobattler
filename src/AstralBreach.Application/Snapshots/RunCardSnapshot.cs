@@ -4,14 +4,13 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
-/// A card in the run's deck: its content, what it costs to play now, what its upgrade would make it (null once it can
-/// take none), and its upgrade level, enchantment and gear.
+/// A card in the run's deck: its content, whether it is a hero as <see cref="CardDefinition.IsHero"/> judges it, what it
+/// costs to play now, what the forge can do to it, and how the run has built it up.
 /// </summary>
 public sealed record RunCardSnapshot(
-    int RunCardId,
+    RunCardId RunCardId,
     CardDefinition Definition,
+    bool IsHero,
     EnergyCostSnapshot Cost,
-    CardUpgradeSnapshot? Upgrade,
-    int UpgradeLevel,
-    CardEnchantmentDefinition? Enchantment,
-    IReadOnlyList<ItemDefId> EquippedItemIds);
+    RunCardForgeSnapshot Forge,
+    RunCardLoadoutSnapshot Loadout);

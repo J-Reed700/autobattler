@@ -76,7 +76,7 @@ internal sealed class StepRun
     public void Strike(UnitId? attackerId, Unit victim, int amount, DamageType damageType)
     {
         DamageResult result = amount > 0
-            ? Battle.DealDamage(attackerId, victim.Id, amount, damageType, isAbilityDamage: true)
+            ? Battle.DealDamage(attackerId, victim.Id, amount, damageType, DamageOrigin.Ability)
             : default;
         foreach (StepRider rider in _riders)
         {

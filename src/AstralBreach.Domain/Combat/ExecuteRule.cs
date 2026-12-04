@@ -6,10 +6,10 @@ namespace AstralBreach.Domain.Combat;
 /// When an execute ends a unit: its health, as a share of its maximum health, is at or below the threshold, or half
 /// of it for a boss. The execute action and a unit's execute threshold on its hits both follow it.
 /// </summary>
-internal static class ExecuteRule
+public static class ExecuteRule
 {
-    // A boss is the fight an encounter builds to, so an execute must bring it twice as low before it ends it.
-    private const double BossThresholdShare = 0.5;
+    /// <summary>A boss is the fight an encounter builds to, so an execute must bring it twice as low before it ends it.</summary>
+    public const double BossThresholdShare = 0.5;
 
     public static bool Executes(Unit target, double healthThreshold)
     {

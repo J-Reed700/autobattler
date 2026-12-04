@@ -3,7 +3,6 @@ using PixelForge.Composition;
 using PixelForge.Imaging;
 using PixelForge.Rendering;
 using PixelForge.Sdf;
-using PixelForge.Shading;
 
 namespace AstralBreach.Art.Units;
 
@@ -30,22 +29,34 @@ public static class UnitPortraitRenderer
     private static PixelCanvas Render(string unitDefId, int width, int height, FrameMargins margins)
     {
         UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
+        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
         FactionLook look = FactionLook.For(profile.Faction);
-        SdfModel model = UnitModelFactory.Build(profile);
-        return SpriteRenderer.Render(model, Frame(model, width, height, margins), UnitPaletteFactory.Create(look, HumanLook.For(profile)), LightRig.Portrait(look.Energy));
+        UnitModelAssembly assembly = UnitModelFactory.BuildDetailed(profile, recipe);
+        return SpriteRenderer.Render(
+            assembly.Model,
+            Frame(assembly.Model, recipe.Camera, width, height, margins),
+            UnitPaletteFactory.Create(look, HumanLook.For(profile), recipe.AccentHueShift),
+            UnitArtCatalog.ToLightRig(recipe.Light, look.Energy),
+            new SpriteRenderOptions(MarchSettings.Standard, assembly.Stamps));
     }
 
     /// <summary>The camera that frames a unit's native sprite; tests read its scale to hold every figure to a readable size.</summary>
-    public static OrthoCamera SpriteCamera(string unitDefId) =>
-        Frame(UnitModelFactory.Build(UnitProfileResolver.Resolve(unitDefId)), NativeSize, NativeSize, Margins);
+    public static OrthoCamera SpriteCamera(string unitDefId)
+    {
+        UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
+        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
+        UnitModelAssembly assembly = UnitModelFactory.BuildDetailed(profile, recipe);
+        return Frame(assembly.Model, recipe.Camera, NativeSize, NativeSize, Margins);
+    }
 
-    private static OrthoCamera Frame(SdfModel model, int width, int height, FrameMargins margins) =>
-        CameraFraming.Fit(model, CameraAngle.ThreeQuarter, width, height, margins);
+    private static OrthoCamera Frame(SdfModel model, CameraAngle angle, int width, int height, FrameMargins margins) =>
+        CameraFraming.Fit(model, angle, width, height, margins);
 
     public static PixelCanvas RenderPortrait(string unitDefId, int size = NativeSize)
     {
         UnitArtProfile profile = UnitProfileResolver.Resolve(unitDefId);
+        UnitArtRecipe recipe = UnitArtCatalog.For(unitDefId, profile);
         FactionLook look = FactionLook.For(profile.Faction);
-        return PortraitComposer.Compose(RenderSprite(unitDefId, size), look.Backdrop, look.Energy);
+        return PortraitComposer.Compose(RenderSprite(unitDefId, size), look.Backdrop, look.Energy, recipe.Backdrop, groundShadow: true);
     }
 }

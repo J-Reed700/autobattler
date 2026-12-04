@@ -19,6 +19,16 @@ internal static class BoardHexes
         snapshot.Battlefield.Units.FirstOrDefault(match)
             ?? throw new InvalidOperationException($"The battlefield has no {what}.");
 
+    /// <summary>The player's commander, which the snapshot names by id.</summary>
+    /// <exception cref="InvalidOperationException">The commander has fallen, so the scenario lost its way.</exception>
+    public static UnitSnapshot Commander(BattleSnapshot snapshot) =>
+        snapshot.CommanderUnit ?? throw new InvalidOperationException("The battlefield has no commander.");
+
+    /// <summary>The first of the player's units other than its commander.</summary>
+    /// <exception cref="InvalidOperationException">There is none, so the scenario lost its way.</exception>
+    public static UnitSnapshot Ally(BattleSnapshot snapshot, string what) =>
+        Unit(snapshot, what, u => u.Faction == Faction.Player && u.Id != snapshot.Commander.UnitId);
+
     /// <summary>The hand card for <paramref name="cardId"/>.</summary>
     /// <exception cref="InvalidOperationException">The hand doesn't hold it, so the scenario lost its way.</exception>
     public static CardSnapshot Card(BattleSnapshot snapshot, string cardId) =>

@@ -1,8 +1,8 @@
-using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -26,7 +26,7 @@ public sealed class EnemyVarietyFloorTests
     [InlineData(3, EncounterTier.Boss, 10)]
     public void EachActAndTierFieldsManyDistinctEnemyTypes(int act, EncounterTier tier, int minimum)
     {
-        List<EncounterDefinition> pool = PoolOf(TestHelpers.LoadRealCatalog(), act, tier);
+        List<EncounterDefinition> pool = PoolOf(ShippedContent.Catalog, act, tier);
 
         int types = pool.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId).Distinct().Count();
         Assert.True(types >= minimum, $"Act {act}'s {tier} fights use only {types} unit types.");
@@ -38,7 +38,7 @@ public sealed class EnemyVarietyFloorTests
     [InlineData(3)]
     public void EachActsSkirmishPoolHoldsManyFights(int act)
     {
-        int count = PoolOf(TestHelpers.LoadRealCatalog(), act, EncounterTier.Skirmish).Count;
+        int count = PoolOf(ShippedContent.Catalog, act, EncounterTier.Skirmish).Count;
 
         Assert.True(count >= SkirmishesPerAct, $"Act {act} has only {count} skirmishes.");
     }
@@ -46,7 +46,7 @@ public sealed class EnemyVarietyFloorTests
     [Fact]
     public void NoTwoEncountersFieldTheSameComposition()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         IEnumerable<string[]> duplicates = catalog.Encounters.Values
             .GroupBy(encounter => string.Join(',', encounter.Spawns.Select(spawn => spawn.UnitDefId.Value).Order(StringComparer.Ordinal)))
@@ -59,7 +59,7 @@ public sealed class EnemyVarietyFloorTests
     [Fact]
     public void EveryEliteAndBossFightCarriesADoctrine()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         IEnumerable<string> bare = catalog.Encounters.Values
             .Where(encounter => encounter.Tier != EncounterTier.Skirmish && encounter.DoctrineId is null)
@@ -71,7 +71,7 @@ public sealed class EnemyVarietyFloorTests
     [Fact]
     public void EveryDoctrineBearerSpawnsAtPulseOne()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
 
         IEnumerable<string> late = catalog.Encounters.Values
             .Where(encounter => encounter.Spawns.Any(spawn => spawn.IsDoctrineBearer && spawn.SpawnPulse != 1))
@@ -83,14 +83,14 @@ public sealed class EnemyVarietyFloorTests
     [Fact]
     public void EveryEnemyOnlyUnitAppearsInAnEncounterOrIsSummoned()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
-        HashSet<UnitDefId> playable = [.. catalog.Cards.Values.Select(card => card.DeployUnitDefId).OfType<UnitDefId>(),
+        JsonContentCatalog catalog = ShippedContent.Catalog;
+        HashSet<UnitDefId> playable = [.. catalog.Cards.Values.Select(card => card.Play.DeployUnitDefId).OfType<UnitDefId>(),
             .. catalog.Commanders.Values.Select(commander => commander.UnitDefId)];
         HashSet<UnitDefId> reached =
         [
             .. catalog.Encounters.Values.SelectMany(encounter => encounter.Spawns).Select(spawn => spawn.UnitDefId),
             .. SummonedUnits(catalog),
-            TraitSynergyService.SwarmSummonOf(Faction.Enemy),
+            .. catalog.Units.Values.Where(unit => unit.Profile.SwarmSummonFor is not null).Select(unit => unit.Id),
         ];
 
         IEnumerable<string> unused = catalog.Units.Keys
@@ -102,8 +102,8 @@ public sealed class EnemyVarietyFloorTests
 
     /// <summary>Every unit a unit ability or trigger summons.</summary>
     private static IEnumerable<UnitDefId> SummonedUnits(JsonContentCatalog catalog) =>
-        catalog.Units.Values.Where(unit => unit.ActiveAbility is not null).SelectMany(unit => unit.ActiveAbility!.Effects)
-            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Effects))
+        catalog.Units.Values.Where(unit => unit.Kit.ActiveAbility is not null).SelectMany(unit => unit.Kit.ActiveAbility!.Effects)
+            .Concat(catalog.Augments.Values.SelectMany(trigger => trigger.Reaction?.Effects ?? []))
             .SelectMany(step => step.Flatten())
             .OfType<SummonStep>()
             .Select(step => step.Unit);

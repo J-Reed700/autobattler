@@ -7,7 +7,8 @@ namespace AstralBreach.Client.Startup;
 /// <summary>
 /// The game's content, loaded from data/*.json and checked. GameApp and the client goldens both load it here, so a
 /// golden scene drives its view with exactly the content the game plays. With GameApp it is one of the client's two
-/// composition roots, the only files there that may reference Infrastructure.
+/// composition roots, the only files there that may reference Infrastructure. The goldens' run store,
+/// <see cref="GoldenRunStore"/>, is the third.
 /// </summary>
 internal static class GameContent
 {

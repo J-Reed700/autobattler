@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -15,7 +16,7 @@ internal static class EnchantmentContent
     public static readonly AugmentDefId PulseBarrierId = new("aug_pulse_barrier");
 
     public static UnitStats BaseStats(int maxHp = 100, int attack = 20, int flux = 20, int armor = 0, double haste = 1.0, double leech = 0.0) =>
-        new(maxHp, attack, flux, haste, armor, MaxMana: 100, ManaRegen: 5.0, CritChance: 0.0, CritMultiplier: 1.5, leech, Range: 1, MoveTicks: 10);
+        new(maxHp, new UnitOffense(attack, flux, haste, CritChance: 0.0, CritMultiplier: 1.5), armor, new UnitMana(Max: 100, Regen: 5.0), leech, Range: 1, MoveTicks: 10);
 
     public static Dictionary<UnitDefId, UnitDefinition> CreateUnitCatalog() => new()
     {
@@ -32,29 +33,30 @@ internal static class EnchantmentContent
             VolatileReactorId,
             "Volatile Reactor",
             "On death, deal 20 Flux damage to adjacent enemies.",
-            "UnitDied",
-            TriggerPriority.Augment,
-            OwnerOnly: true,
-            AlliedOnly: false,
-            Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)]),
+            new TriggerReaction(
+                DomainEventKinds.For<UnitDiedEvent>(),
+                TriggerPriority.Augment,
+                TriggerScope.Owner,
+                Effects: [TestSteps.DamageEnemiesAroundSource(20, radius: 1)]),
+            new TriggerAttachment()),
         [PulseBarrierId] = new TriggerDefinition(
             PulseBarrierId,
             "Pulse Barrier",
             "On PulseStarted, grant 12 shield to self.",
-            "PulseStarted",
-            TriggerPriority.Augment,
-            OwnerOnly: false,
-            AlliedOnly: false,
-            Effects: [TestSteps.ShieldSelf(12)])
+            new TriggerReaction(
+                DomainEventKinds.For<PulseStartedEvent>(),
+                TriggerPriority.Augment,
+                TriggerScope.Any,
+                Effects: [TestSteps.ShieldSelf(12)]),
+            new TriggerAttachment())
     };
 
     private static UnitDefinition CreateUnitDef(UnitDefId id, UnitClass unitClass, UnitStats stats, bool reforming = false) =>
         new(
             id,
             id.Value,
-            unitClass,
-            MovementArchetype.Vanguard,
-            TargetingPriority.Nearest,
+            new UnitProfile(unitClass, MovementArchetype.Vanguard, TargetingPriority.Nearest, Traits: []),
             stats,
-            reforming, InnateTriggers: []);
+            reforming,
+            new UnitKit(InnateTriggers: []));
 }

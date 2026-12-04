@@ -31,6 +31,16 @@ internal static class PureLayerRules
 
     public const string UnsafeCode = "unsafe code allowed (AllowUnsafeBlocks), which function pointers need";
 
+    /// <summary>Non-deterministic types forbidden in the Domain layer.</summary>
+    public static readonly ImmutableArray<string> NonDeterministicTypes =
+        ["System.Random", "System.DateTime", "System.Diagnostics.Stopwatch", "System.TimeProvider"];
+
+    private static readonly ImmutableArray<(string TypeName, ImmutableArray<string> Members)> NonDeterministicMembers =
+    [
+        ("System.DateTimeOffset", ["get_Now", "get_UtcNow"]),
+        ("System.Guid", ["NewGuid", "CreateVersion7"]),
+    ];
+
     /// <summary>
     /// Each referenced type from <see cref="ForbiddenNamespaces"/>, and each of <see cref="PathTakingTypes"/>, with the
     /// members used on it.
@@ -86,5 +96,26 @@ internal static class PureLayerRules
                 .Select(type => type.ToString()))
             .Concat(assembly.DefinedTypes.Where(type => type.IsComImport).Select(type => $"COM import {type.FullName}"));
         return assembly.AllowsUnsafeCode ? calls.Append(UnsafeCode) : calls;
+    }
+
+    /// <summary>
+    /// Non-deterministic RNGs, clocks, timers and GUID generators forbidden in the Domain layer.
+    /// <c>DateTimeOffset</c> clock getters (<c>Now</c>/<c>UtcNow</c>) and <c>Guid.NewGuid</c> are checked by member so
+    /// passive data values (<c>RunHistoryEntry.CompletedAtUtc</c>, <c>RunIds.For</c>) remain valid.
+    /// </summary>
+    public static IEnumerable<string> NonDeterministicCalls(CompiledAssembly assembly)
+    {
+        ArgumentNullException.ThrowIfNull(assembly);
+        IEnumerable<string> badTypes = assembly.ReferencedTypes
+            .Where(type => NonDeterministicTypes.Contains(type.FullName))
+            .Select(type => type.ToString());
+        IEnumerable<string> badMembers =
+            from rule in NonDeterministicMembers
+            from type in assembly.ReferencedTypes
+            where string.Equals(type.FullName, rule.TypeName, StringComparison.Ordinal)
+            let hit = type.Members.Where(m => rule.Members.Contains(m)).ToArray()
+            where hit.Length > 0
+            select $"{type.FullName} ({string.Join(", ", hit)})";
+        return badTypes.Concat(badMembers);
     }
 }

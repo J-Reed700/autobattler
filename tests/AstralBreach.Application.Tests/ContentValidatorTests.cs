@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Content.Effects;
 using AstralBreach.Domain.Content.Effects.Actions;
 using AstralBreach.Domain.Content.Effects.Amounts;
@@ -10,6 +11,7 @@ using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Spatial;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -18,14 +20,14 @@ public sealed class ContentValidatorTests
     private static readonly ContentProblem LoadProblem =
         new(ContentProblemKind.UnknownEffectKind, "cards.json: Cards[zz_loaded].OrderEffects[0].Kind", "teleport");
     private const int EffectAmount = 3;
-    private const int CardCost = 1;
+    private const int EnergyCost = 1;
     private const string SmallDeckCommanderId = "zz_small_deck";
 
     [Fact]
     public void RealContentHasNoProblems()
     {
         ContentValidationReport report =
-            ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(TestHelpers.ResolveDataDirectory()));
+            ContentValidator.CreateDefault().Validate(JsonContentCatalog.LoadFromDirectory(ShippedContent.DataDirectory));
 
         Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
     }
@@ -41,9 +43,8 @@ public sealed class ContentValidatorTests
         [
             LoadProblem,
             new(ContentProblemKind.KeyMismatch, "units.json: Units[zz_alias]", aliasedUnitId.Value),
-            new(ContentProblemKind.UnknownEventKind, "augments.json: Augments[zz_broken_trigger].EventKind", "UnitExploded"),
             new(ContentProblemKind.DanglingReference, "augments.json: Augments[zz_broken_trigger].Effects[0].Unit", "zz_missing_unit"),
-            new(ContentProblemKind.MissingEventKind, "augments.json: Augments[zz_silent_trigger].EventKind", string.Empty),
+            new(ContentProblemKind.ScopeWithoutActor, "augments.json: Augments[zz_unscopable_trigger].Scope", nameof(TriggerScope.Owner)),
             new(ContentProblemKind.UnsupportedEffectKind, "cards.json: Cards[zz_broken_order].OrderEffects[1]", nameof(UnsupportedStep)),
             new(ContentProblemKind.UnsupportedEffectKind, "cards.json: Cards[zz_broken_order].OrderEffects[2].Actions[0]", nameof(UnsupportedAction)),
             new(ContentProblemKind.MissingEffectField, "cards.json: Cards[zz_effectless_order].OrderEffects", string.Empty),
@@ -57,11 +58,21 @@ public sealed class ContentValidatorTests
     [Fact]
     public void ANegativePrintedEnergyOrStarCostIsReported()
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
-        catalog.Put(new CardDefinition(new CardDefId("zz_negative_energy"), "Energy Refund", string.Empty,
-            CardType.Order, EnergyCost: -1, CardTargetRule.None, OrderEffects: [Strike()], FactionTag: FactionTags.Neutral));
-        catalog.Put(new CardDefinition(new CardDefId("zz_negative_stars"), "Star Refund", string.Empty,
-            CardType.Order, CardCost, CardTargetRule.None, OrderEffects: [Strike()], StarCost: -2, FactionTag: FactionTags.Neutral));
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_negative_energy"),
+            "Energy Refund",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(Energy: -1),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [Strike()])));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_negative_stars"),
+            "Star Refund",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost, Stars: -2),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [Strike()])));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -94,6 +105,38 @@ public sealed class ContentValidatorTests
         Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
     }
 
+    [Fact]
+    public void ACatalogWithNoCommandersIsReportedAndNeverHandedOut()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        catalog.RetainCommanders(_ => false);
+        var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
+        ContentValidator validator = ContentValidator.CreateDefault();
+        var expected = new ContentProblem(ContentProblemKind.TooFewEntries, "commanders.json: Commanders", "0, under the minimum of 1");
+
+        ContentValidationReport report = validator.Validate(content);
+        ContentValidationException error = Assert.Throws<ContentValidationException>(() => validator.ValidCatalog(content));
+
+        Assert.Equal([expected], report.Problems);
+        Assert.Equal([expected], error.Problems);
+    }
+
+    [Fact]
+    public void ACatalogWithOneCommanderPasses()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
+        CommanderDefId first = catalog.Commanders.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
+        catalog.RetainCommanders(commander => commander.Id == first);
+        var content = new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources());
+        ContentValidator validator = ContentValidator.CreateDefault();
+
+        ContentValidationReport report = validator.Validate(content);
+        SyntheticContentCatalog valid = validator.ValidCatalog(content);
+
+        Assert.True(report.IsValid, string.Join(Environment.NewLine, report.Problems));
+        Assert.Same(catalog, valid);
+    }
+
     /// <summary>
     /// A load problem hides no check: what the checks find at the place the loader reported, or under it, is
     /// reported after it. Only a check at a field the loader found missing, blank or unreadable stays quiet, since it
@@ -105,7 +148,7 @@ public sealed class ContentValidatorTests
     [InlineData("cards.json: Cards[zz_broken_order].OrderEffects[2].Actions[0]")]
     public void ALoadProblemHidesNoCheckAtOrUnderItsPlace(string loadedAt)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         var loaded = new ContentProblem(ContentProblemKind.UnknownEffectKind, loadedAt, "teleport");
 
@@ -190,10 +233,9 @@ public sealed class ContentValidatorTests
     [InlineData(BattlefieldGrid.DefaultColumns - 1, BattlefieldGrid.DefaultRows - 1, false)]
     public void ASpawnOffTheBoardIsReportedAtTheSpawn(int col, int row, bool offBoard)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefId someUnit = catalog.Units.Keys.OrderBy(id => id.Value, StringComparer.Ordinal).First();
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", false,
-            [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_edge_encounter"), "Edge Ambush", [new EnemySpawnSpec(someUnit, 0, 0), new EnemySpawnSpec(someUnit, col, row)]));
 
         ContentValidationReport report = Validate(catalog);
 
@@ -211,34 +253,44 @@ public sealed class ContentValidatorTests
     // Starts from the valid real content so the only problems are the ones injected here.
     private static SyntheticContentCatalog BuildBrokenCatalog(out UnitDefId aliasedUnitId)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         UnitDefinition someUnit = catalog.Units.Values.OrderBy(u => u.Id.Value, StringComparer.Ordinal).First();
         aliasedUnitId = someUnit.Id;
 
         catalog.PutUnderKey(new UnitDefId("zz_alias"), someUnit);
-        catalog.Put(Trigger("zz_broken_trigger", "UnitExploded",
+        catalog.Put(Trigger("zz_broken_trigger", DomainEventKinds.For<UnitDiedEvent>(), TriggerScope.Any,
             new SummonStep(new UnitDefId("zz_missing_unit"), 1, new HexPoint([HexAnchor.SourceHex], null))));
-        catalog.Put(Trigger("zz_silent_trigger", string.Empty, Strike()));
+        catalog.Put(Trigger("zz_unscopable_trigger", DomainEventKinds.For<PulseStartedEvent>(), TriggerScope.Owner, Strike()));
         catalog.Put(Order("zz_broken_order", [Strike(), new UnsupportedStep(), new TargetedStep(new SelfSelector(), [new UnsupportedAction()], [])]));
         catalog.Put(Order("zz_effectless_order", null));
-        catalog.Put(new CardDefinition(new CardDefId("zz_unit_card"), "Unitless Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTag: FactionTags.Neutral));
-        catalog.Put(new CardDefinition(new CardDefId("zz_unit_with_orders"), "Ordering Unit", string.Empty,
-            CardType.Unit, CardCost, CardTargetRule.DeployOrPromoteHex, FactionTags.Neutral, someUnit.Id, OrderEffects: [Strike()]));
-        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", false,
-            [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_unit_card"),
+            "Unitless Unit",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex)));
+        catalog.Put(new CardDefinition(
+            new CardDefId("zz_unit_with_orders"),
+            "Ordering Unit",
+            string.Empty,
+            FactionTags.Neutral,
+            new CardCost(EnergyCost),
+            new CardPlay(CardType.Unit, CardTargetRule.DeployOrPromoteHex, someUnit.Id, OrderEffects: [Strike()])));
+        catalog.Put(new EncounterDefinition(new EncounterDefId("zz_broken_encounter"), "Ghost Ambush", [new EnemySpawnSpec(new UnitDefId("zz_ghost"), 0, 0)]));
         return catalog;
     }
 
     /// <summary>The real content plus one commander, copied from a real one, whose starter deck holds <paramref name="cardCount"/> real cards.</summary>
     private static SyntheticContentCatalog CatalogWithStarterDeckOf(int cardCount)
     {
-        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(TestHelpers.LoadRealCatalog());
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(ShippedContent.Catalog);
         CommanderDefinition model = catalog.Commanders.Values.OrderBy(c => c.Id.Value, StringComparer.Ordinal).First();
         catalog.Put(model with
         {
             Id = new CommanderDefId(SmallDeckCommanderId),
-            StarterDeckCardIds = [.. model.StarterDeckCardIds.Take(cardCount)]
+            RosterOrder = catalog.Commanders.Count,
+            StartingKit = model.StartingKit with { DeckCardIds = [.. model.StartingKit.DeckCardIds.Take(cardCount)] }
         });
         return catalog;
     }
@@ -247,11 +299,19 @@ public sealed class ContentValidatorTests
         new(new PrimaryTargetSelector(), [new DamageAction(DamageType.Flux, new FlatAmount(EffectAmount))], []);
 
     private static CardDefinition Order(string id, IReadOnlyList<EffectStep>? effects) =>
-        new(new CardDefId(id), id, string.Empty, CardType.Order, CardCost, CardTargetRule.None, OrderEffects: effects, FactionTag: FactionTags.Neutral);
+        new(new CardDefId(id), id, string.Empty, FactionTags.Neutral, new CardCost(EnergyCost), new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: effects));
 
-    private static TriggerDefinition Trigger(string id, string eventKind, EffectStep effect) =>
-        new(new AugmentDefId(id), id, string.Empty, eventKind, TriggerPriority.Augment,
-            OwnerOnly: true, AlliedOnly: false, Effects: [effect]);
+    private static TriggerDefinition Trigger(string id, DomainEventKind eventKind, TriggerScope scope, EffectStep effect) =>
+        new(
+            new AugmentDefId(id),
+            id,
+            string.Empty,
+            new TriggerReaction(
+                eventKind,
+                TriggerPriority.Augment,
+                scope,
+                Effects: [effect]),
+            new TriggerAttachment());
 
     /// <summary>Loads a copy of the real content with <paramref name="edit"/> applied to the entries of one file.</summary>
     private static LoadedContent<JsonContentCatalog> LoadEditedContent(string fileName, Action<JsonArray> edit)

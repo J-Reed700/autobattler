@@ -30,7 +30,7 @@ public sealed class SimEventBusTests
 
         public void OnEvent(IDomainEvent domainEvent)
         {
-            _log.Add($"{Name}:{domainEvent.EventKind}");
+            _log.Add($"{Name}:{DomainEventKinds.ForType(domainEvent.GetType()).Name}");
             _onEvent?.Invoke(domainEvent);
         }
     }

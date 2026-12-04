@@ -1,15 +1,15 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Ports;
-using AstralBreach.BalanceRunner.Scenarios;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run.Picking;
 
 namespace AstralBreach.BalanceRunner.Progression;
 
 /// <summary>The cards and relics a drafted run can be offered.</summary>
 internal static class DraftPools
 {
-    /// <summary>The non-starter cards of the commander's faction and of no faction, ordered by id; a commander with none throws.</summary>
+    /// <summary>The cards a reward offers the commander, ordered by id; a commander with none throws.</summary>
     public static ImmutableArray<CardDefId> CardsFor(IContentCatalog catalog, CommanderDefinition commander)
     {
         ArgumentNullException.ThrowIfNull(catalog);
@@ -17,9 +17,7 @@ internal static class DraftPools
         ImmutableArray<CardDefId> pool =
         [
             .. catalog.Cards.Values
-                .Where(c => c.Rarity != CardRarity.Starter &&
-                            (string.Equals(c.FactionTag, commander.FactionTag, StringComparison.OrdinalIgnoreCase) ||
-                             CommanderRoster.IsNeutral(c.FactionTag)))
+                .Where(c => OfferableCards.IsOfferedTo(c, commander.FactionTag))
                 .OrderBy(c => c.Id.Value, StringComparer.Ordinal)
                 .Select(c => c.Id)
         ];
@@ -29,16 +27,10 @@ internal static class DraftPools
             : pool;
     }
 
-    /// <summary>The relics of <paramref name="rarity"/>, ordered by id.</summary>
-    public static ImmutableArray<RelicDefId> RelicsOf(IContentCatalog catalog, RelicRarity rarity)
+    /// <summary>Every relic, ordered by id.</summary>
+    public static ImmutableArray<RelicDefinition> Relics(IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        return
-        [
-            .. catalog.Relics.Values
-                .Where(r => r.Rarity == rarity)
-                .OrderBy(r => r.Id.Value, StringComparer.Ordinal)
-                .Select(r => r.Id)
-        ];
+        return [.. catalog.Relics.Values.OrderBy(r => r.Id.Value, StringComparer.Ordinal)];
     }
 }

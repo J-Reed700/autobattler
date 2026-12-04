@@ -43,7 +43,7 @@ internal sealed class BoardEventEffects
     /// </summary>
     public void Play(IReadOnlyList<IDomainEvent> events, IBoardUnits units, BattleSnapshot? snapshot)
     {
-        var batch = new EffectBatch(events, units, snapshot);
+        var batch = new EffectBatch(units, snapshot);
         foreach (IDomainEvent ev in events)
         {
             if (_effects.TryGetValue(ev.GetType(), out IBoardEventEffect? effect))

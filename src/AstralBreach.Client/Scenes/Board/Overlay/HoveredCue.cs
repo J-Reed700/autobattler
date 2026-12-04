@@ -44,9 +44,7 @@ internal readonly record struct HoveredCue(string Text, Color Color)
         CardType.Unit => "DEPLOY",
         CardType.Order => "CAST",
         CardType.Banner => "ANCHOR",
-        CardType.Augment => !string.IsNullOrWhiteSpace(card.Payload.AugmentSlotCategory)
-            ? $"EQUIP {card.Payload.AugmentSlotCategory.Trim().ToUpperInvariant()}"
-            : "AUGMENT",
+        CardType.Augment => $"EQUIP {BadgeText.For(CardSlot.OfAugment(card))}",
         _ => throw new ArgumentOutOfRangeException(nameof(card), card.Profile.CardType, "The card is of a type the board doesn't know.")
     };
 }

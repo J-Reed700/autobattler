@@ -4,6 +4,8 @@ using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.Infrastructure.Persistence;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -12,7 +14,7 @@ public sealed class ForgeRestSnapshotTests
 {
     private const ulong Seed = 0x5EED1001UL;
 
-    private readonly JsonContentCatalog _catalog = TestHelpers.LoadRealCatalog();
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
     private readonly InMemoryRunRepository _repository = new();
 
     [Theory]
@@ -23,8 +25,8 @@ public sealed class ForgeRestSnapshotTests
         StartRun();
         TestHelpers.SaveRunEnteringRoom(_repository, MapNodeType.ForgeCamp, (m, _) => m with
         {
-            Phase = RunPhase.ForgeCamp,
-            CurrentHp = Math.Max(1, m.MaxHp - missingHp)
+            Position = m.Position with { Phase = RunPhase.ForgeCamp },
+            Resources = m.Resources with { CurrentHp = Math.Max(1, m.Resources.MaxHp - missingHp) },
         });
         RunSession forge = Resume();
         RunCommanderSnapshot before = forge.GetSnapshot().Commander;

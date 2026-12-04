@@ -1,7 +1,6 @@
 using System.Collections.Frozen;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Services;
-using AstralBreach.Application.Validation;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
 using AstralBreach.Domain.Run.MapGeneration;
@@ -60,7 +59,7 @@ internal static class TestHelpers
     {
         SavedRun saved = LoadSavedRun(repository);
         MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType);
-        RunMemento entered = saved.Memento with { CurrentNodeId = room.Id, VisitedNodeIds = RouteTo(saved.Map, room) };
+        RunMemento entered = saved.Memento with { Position = saved.Memento.Position with { CurrentNodeId = room.Id, VisitedNodeIds = ActMapRoutes.RouteTo(saved.Map, room) } };
         repository.Save(saved with { Memento = enter(entered, room) });
     }
 
@@ -71,32 +70,17 @@ internal static class TestHelpers
     public static MapNodeId SaveRunNextToRoom(IRunRepository repository, MapNodeType nodeType)
     {
         SavedRun saved = LoadSavedRun(repository);
-        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType && node.Floor > 0);
+        MapNode room = saved.Map.Nodes.First(node => node.NodeType == nodeType && node.Placement.Floor > 0);
         MapNode parent = saved.Map.Nodes.First(node => node.NextNodeIds.Contains(room.Id));
-        RunMemento beside = saved.Memento with { CurrentNodeId = parent.Id, VisitedNodeIds = RouteTo(saved.Map, parent) };
+        RunMemento beside = saved.Memento with { Position = saved.Memento.Position with { CurrentNodeId = parent.Id, VisitedNodeIds = ActMapRoutes.RouteTo(saved.Map, parent) } };
         repository.Save(saved with { Memento = beside });
         return room.Id;
     }
 
-    /// <summary>A route to <paramref name="room"/>: one node a floor from floor 0, each linking to the next.</summary>
-    private static List<MapNodeId> RouteTo(ActMap map, MapNode room)
-    {
-        var route = new List<MapNodeId> { room.Id };
-        for (MapNode node = room; node.Floor > 0;)
-        {
-            node = map.Nodes.First(parent => parent.NextNodeIds.Contains(node.Id));
-            route.Insert(0, node.Id);
-        }
-
-        return route;
-    }
-
-    public static string ResolveDataDirectory() => Path.Combine(RepositoryRoot.Find(), "data");
-
     /// <summary>Copies the content files to a new temporary directory a test may edit; the test deletes it.</summary>
     public static string CopyDataDirectory()
     {
-        string source = ResolveDataDirectory();
+        string source = ShippedContent.DataDirectory;
         string target = Path.Combine(Path.GetTempPath(), "astral-breach-data-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(target);
         foreach (string file in Directory.GetFiles(source, "*.json"))
@@ -107,14 +91,14 @@ internal static class TestHelpers
         return target;
     }
 
-    /// <summary>The real content's catalog, which the validator has found clean.</summary>
-    public static JsonContentCatalog LoadRealCatalog() =>
-        ContentValidator.CreateDefault().ValidCatalog(JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()));
-
     /// <summary>Where the loader reads each section of the real content from.</summary>
     public static IReadOnlyDictionary<string, string> RealSources() =>
-        JsonContentCatalog.LoadFromDirectory(ResolveDataDirectory()).Sources;
+        ShippedContent.Sources;
 
+    /// <summary>
+    /// Frozen 12-card test deck for Vaelis battle setups; intentionally decoupled from live <c>data/commanders.json</c>
+    /// so starter-deck balance edits do not invalidate <c>effects.golden.txt</c> or fixed-seed battle scripts.
+    /// </summary>
     public static IReadOnlyList<CardDefId> BuildVaelisStarterDeck() =>
     [
         new("card_aegis_bulwark"),
@@ -158,7 +142,7 @@ internal static class TestHelpers
         ulong seed) =>
         new(
             Encounter: FirstFloorOfActOne(encounterId),
-            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, MaxHpOverride: null, EquippedItemIds: []),
+            Commander: new BattleCommanderSetup(commanderUnitId, commanderHp, RunMaxHp: null, EquippedItemIds: []),
             Deck: deckCardIds.Select(BattleDeckCard.Unmodified).ToList(),
             RelicIds: [],
             Mode: BattleModeKind.TacticalClash,

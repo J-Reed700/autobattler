@@ -4,11 +4,11 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Board;
 
 /// <summary>
 /// A standee of each rim color a unit's look picks, stood beside the battle's units: first the colors its class,
-/// faction, hero flag and traits pick, then those the words of its id pick when it has no trait to go by.
+/// faction, hero flag and traits pick, then synthetic traitless player champions that fall back to the player accent.
 /// </summary>
 internal sealed class BoardRimColors
 {
-    /// <summary>The first id of the units whose rim only the words of their ids pick.</summary>
+    /// <summary>The first id of the synthetic traitless player champions.</summary>
     public const int FirstNamedId = 320;
 
     // Ids above the showcase's.
@@ -21,7 +21,7 @@ internal sealed class BoardRimColors
         _stage = stage;
     }
 
-    /// <summary>Units with no traits, each picking its rim by the words of its id; an id no content unit has shows no portrait.</summary>
+    /// <summary>Synthetic traitless player champions verifying fallback to the player accent (and missing portraits on unknown ids).</summary>
     public static IReadOnlyList<BoardGalleryUnit> Named() =>
     [
         .. new[]
@@ -39,11 +39,11 @@ internal sealed class BoardRimColors
         _stage.Bind(gallery.With(FirstId, ByProfile()));
         yield return GoldenCue.Checkpoint("rim colors picked by class, faction, hero flag and traits");
         _stage.Bind(gallery.With(FirstNamedId, Named()));
-        yield return GoldenCue.Checkpoint("rim colors picked by the words of an id");
+        yield return GoldenCue.Checkpoint("traitless champions take the player accent");
     }
 
     // A boss or commander on either side, an enemy hero, a hero with a trait, each trait with a color, traits in
-    // either order with and without a color, no traits at all, and classes whose rim an id's words can override.
+    // either order with and without a color, no traits at all, and classes falling back to swarm/banner/player colors.
     private static List<BoardGalleryUnit> ByProfile() =>
     [
         new("forge_colossus", UnitClass.Boss, Faction.Player, [UnitTrait.Forge]),

@@ -2,6 +2,7 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
@@ -21,7 +22,7 @@ public sealed class MetaProgression
         _repository = repository;
         _catalog = catalog;
         _profile = profile;
-        _snapshot = MetaSnapshotBuilder.Build(profile);
+        _snapshot = MetaSnapshotBuilder.Build(profile, catalog);
     }
 
     /// <summary>
@@ -35,6 +36,16 @@ public sealed class MetaProgression
         SaveLoadResult<MetaProfile> saved = repository.Load(catalog);
         var progression = new MetaProgression(repository, catalog, saved.Value ?? MetaProfile.Empty);
         return new MetaProgressionLoad(progression, saved.Status, saved.Diagnostic);
+    }
+
+    /// <summary>
+    /// Progress that starts empty and is never saved: the player owns nothing yet, and every change lasts only as long as
+    /// the progression. A run played apart from the player, such as a client golden's, can't touch their profile with it.
+    /// </summary>
+    public static MetaProgression Unsaved(IContentCatalog catalog)
+    {
+        ArgumentNullException.ThrowIfNull(catalog);
+        return new MetaProgression(new UnsavedMetaRepository(), catalog, MetaProfile.Empty);
     }
 
     public MetaSnapshot GetSnapshot() => _snapshot;
@@ -93,16 +104,17 @@ public sealed class MetaProgression
     }
 
     private static RunHistoryEntry ToHistoryEntry(RunSnapshot run, DateTimeOffset completedAtUtc) => new(
-        RunId: run.Settings.RunId,
-        Seed: run.Settings.Seed,
-        CommanderId: run.Commander.Definition.Id,
-        CommanderName: run.Commander.Definition.Name,
-        Mode: run.Settings.Mode,
-        BreachDepth: run.Settings.BreachDepth,
-        Victory: run.Phase == RunPhase.Victory,
-        ActReached: run.Progress.ActNumber,
-        BattlesWon: run.Progress.BattlesWon,
-        ElitesDefeated: run.Progress.ElitesDefeated,
+        Identity: new RunIdentity(
+            RunId: run.Settings.RunId,
+            Seed: run.Settings.Seed,
+            CommanderId: run.Commander.Definition.Id,
+            Mode: run.Settings.Mode,
+            BreachDepth: run.Settings.BreachDepth),
+        Outcome: new RunOutcome(
+            Victory: run.Phase == RunPhase.Victory,
+            ActReached: run.Progress.ActNumber,
+            BattlesWon: run.Progress.BattlesWon,
+            ElitesDefeated: run.Progress.ElitesDefeated),
         CompletedAtUtc: completedAtUtc);
 
     private void Apply(MetaProfile updated)
@@ -113,7 +125,7 @@ public sealed class MetaProgression
         }
 
         _profile = updated;
-        _snapshot = MetaSnapshotBuilder.Build(updated);
+        _snapshot = MetaSnapshotBuilder.Build(updated, _catalog);
         _repository.Save(updated);
     }
 }

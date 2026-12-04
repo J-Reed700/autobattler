@@ -10,5 +10,5 @@ public sealed record EnemySpawnSpec(
     UnitDefId UnitDefId,
     int Col,
     int Row,
-    int SpawnPulse = 1,
+    int SpawnPulse = ReinforcementWaves.OpeningPulse,
     bool IsDoctrineBearer = false);

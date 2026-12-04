@@ -15,13 +15,15 @@ internal static class CosmeticDropWeights
         {
             CosmeticRarity.Mythic => 4,
             CosmeticRarity.Rare => 5,
-            _ => 2
+            CosmeticRarity.Uncommon => 2,
+            _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
         },
-        _ => rarity switch
+        (false, false) => rarity switch
         {
             CosmeticRarity.Mythic => 2,
             CosmeticRarity.Rare => 4,
-            _ => 5
+            CosmeticRarity.Uncommon => 5,
+            _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
         }
     };
 
@@ -29,6 +31,7 @@ internal static class CosmeticDropWeights
     {
         CosmeticRarity.Mythic => isBoss ? 8 : 5,
         CosmeticRarity.Rare => 4,
-        _ => 1
+        CosmeticRarity.Uncommon => 1,
+        _ => throw new ArgumentOutOfRangeException(nameof(rarity), rarity, "Unknown cosmetic rarity.")
     };
 }

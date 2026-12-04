@@ -147,8 +147,8 @@ public sealed class Shape
                 Vector2 n0 = VertexNormal(k, k), n1 = VertexNormal(k + 1, k);
                 Vector3 A = At(p0, a0), B = At(p1, a0), C = At(p1, a1), D = At(p0, a1);
                 Vector3 nA = Nrm(n0, faceted ? am : a0), nB = Nrm(n1, faceted ? am : a0), nC = Nrm(n1, faceted ? am : a1), nD = Nrm(n0, faceted ? am : a1);
-                if (Vector3.DistanceSquared(A, D) > 1e-12f) s.Tri(A, B, C, nA, nB, nC);
-                if (Vector3.DistanceSquared(B, C) > 1e-12f || true) s.Tri(A, C, D, nA, nC, nD);
+                if (Vector3.DistanceSquared(B, C) > 1e-12f) s.Tri(A, B, C, nA, nB, nC);
+                if (Vector3.DistanceSquared(A, D) > 1e-12f) s.Tri(A, C, D, nA, nC, nD);
             }
         }
         return s;

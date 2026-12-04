@@ -61,7 +61,7 @@ public sealed class CommanderBacklineMovementPolicy(IHexPathfinder pathfinder) :
     }
 
     private static bool HasAlliedFrontline(MovementSituation situation) =>
-        situation.Allies.Any(a => a.Unit.IsAlive && a.Unit.Definition.UnitClass != UnitClass.Banner);
+        situation.Allies.Any(a => a.Unit.IsAlive && a.Unit.Definition.Profile.UnitClass != UnitClass.Banner);
 
     private MovementDecision EdgeTowardTarget(MovementSituation situation)
     {

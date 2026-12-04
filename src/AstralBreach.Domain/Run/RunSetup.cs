@@ -8,7 +8,7 @@ namespace AstralBreach.Domain.Run;
 /// What a run was started with: its ID, seed, commander and breach depth, which never change, and the battle mode the
 /// player can switch at any time.
 /// </summary>
-internal sealed record RunSetup(string RunId, ulong Seed, CommanderDefinition Commander, int BreachDepth, BattleModeKind Mode)
+internal sealed record RunSetup(RunId RunId, ulong Seed, CommanderDefinition Commander, int BreachDepth, BattleModeKind Mode)
 {
     /// <summary>A run setup named by <paramref name="runStamp"/>, the stamp that tells its ID from every other run's.</summary>
     /// <exception cref="ArgumentOutOfRangeException"><paramref name="breachDepth"/> is not a depth a run is played at.</exception>

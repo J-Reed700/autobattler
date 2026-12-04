@@ -1,7 +1,6 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
-using AstralBreach.Domain.Run.MapGeneration;
 
 namespace AstralBreach.Domain.Tests.Run;
 
@@ -42,28 +41,28 @@ internal sealed class CraftedActMap
 
     private CraftedActMap(ImmutableList<MapNode> nodes) => _nodes = nodes;
 
-    public static MapNodeId BossId => NodeId(ActMapGenerator.BossFloor, BossLane);
+    public static MapNodeId BossId => NodeId(ActMapLayout.BossFloor, BossLane);
 
     /// <summary>The map as built, every node in floor then lane order and the boss last.</summary>
     public static CraftedActMap Standard()
     {
         ImmutableList<MapNode>.Builder nodes = ImmutableList.CreateBuilder<MapNode>();
-        for (int floor = 0; floor <= ActMapGenerator.PreBossForgeFloor; floor++)
+        for (int floor = 0; floor <= ActMapLayout.PreBossForgeFloor; floor++)
         {
             for (int lane = 0; lane < Lanes; lane++)
             {
-                MapNodeId next = floor < ActMapGenerator.PreBossForgeFloor ? NodeId(floor + 1, lane) : BossId;
+                MapNodeId next = floor < ActMapLayout.PreBossForgeFloor ? NodeId(floor + 1, lane) : BossId;
                 nodes.Add(Node(floor, lane, Types[floor][lane], [next]));
             }
         }
 
-        nodes.Add(new MapNode(BossId, ActMapGenerator.BossFloor, BossLane, MapNodeType.Boss, BossEncounter, null, []));
+        nodes.Add(new MapNode(BossId, new MapNodePlacement(ActMapLayout.BossFloor, BossLane), MapNodeType.Boss, BossEncounter, null, []));
         return new CraftedActMap(nodes.ToImmutable());
     }
 
     /// <summary>The boss is the one node of its floor, so any lane names it.</summary>
     public static MapNodeId NodeId(int floor, int lane) =>
-        floor == ActMapGenerator.BossFloor ? new MapNodeId((ActMapGenerator.BossFloor * Lanes) + 1) : new MapNodeId((floor * Lanes) + lane + 1);
+        floor == ActMapLayout.BossFloor ? new MapNodeId((ActMapLayout.BossFloor * Lanes) + 1) : new MapNodeId((floor * Lanes) + lane + 1);
 
     /// <summary>The node built at a place, holding what a node of <paramref name="type"/> holds there.</summary>
     public static MapNode Node(int floor, int lane, MapNodeType type, IReadOnlyList<MapNodeId> next)
@@ -76,7 +75,7 @@ internal sealed class CraftedActMap
         };
         AnomalyEventDefId? anomalyEvent = type == MapNodeType.AnomalyShrine ? ShrineEvent : null;
         SectorModifier modifier = (floor, lane, type) == (ApexFloor, ApexLane, MapNodeType.Elite) ? SectorModifier.Overclocked : SectorModifier.None;
-        return new MapNode(NodeId(floor, lane), floor, lane, type, encounter, anomalyEvent, next, modifier);
+        return new MapNode(NodeId(floor, lane), new MapNodePlacement(floor, lane), type, encounter, anomalyEvent, next, modifier);
     }
 
     /// <summary>The node at a place rebuilt as a <paramref name="type"/> node, keeping its links.</summary>
@@ -102,8 +101,8 @@ internal sealed class CraftedActMap
     /// <summary>The map with <paramref name="node"/> added after the others.</summary>
     public CraftedActMap Plus(MapNode node) => new(_nodes.Add(node));
 
-    public ActMap Build() => Build(ActMapGenerator.DefaultTotalFloors, BossId);
+    public ActMap Build() => Build(ActMapLayout.TotalFloors, BossId);
 
     public ActMap Build(int totalFloors, MapNodeId bossId) =>
-        new(RunActs.First, totalFloors, ActMapGenerator.DefaultLanesPerFloor, _nodes, bossId);
+        new(RunActs.First, totalFloors, ActMapLayout.LanesPerFloor, _nodes, bossId);
 }

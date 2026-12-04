@@ -78,7 +78,6 @@ public sealed class BlightDetonationTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_blight_target"),
             "Blight Target",
-            false,
             [
                 new EnemySpawnSpec(EnemyGruntDefId, 4, 2), // Primary target
                 new EnemySpawnSpec(EnemyTankDefId, 5, 2),  // Adjacent to primary (distance 1)
@@ -89,10 +88,12 @@ public sealed class BlightDetonationTests
             new CardDefId("card_blight_burst"),
             "Necrotic Detonation",
             "Detonate Blight on target.",
-            CardType.Order,
-            1,
-            CardTargetRule.AnyEnemy,
-            OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(
+                CardType.Order,
+                CardTargetRule.AnyEnemy,
+                OrderEffects: [TestSteps.DetonateTargetBlight(6, splashRadius: 1)]));
 
         var detonateCard = new CardInstance(new CardInstanceId(1), detonateCardDef);
         BattleAggregate battle = _fixture.CreateBattle([detonateCard], encounter);
@@ -108,7 +109,6 @@ public sealed class BlightDetonationTests
         var encounter = new EncounterDefinition(
             new EncounterDefId("enc_blight_all"),
             "Blight All",
-            false,
             [
                 new EnemySpawnSpec(EnemyTankDefId, 4, 1), // 4 stacks -> dmg 20, consume (4+1)/2 = 2 -> 2 left
                 new EnemySpawnSpec(EnemyTankDefId, 5, 2), // 5 stacks -> dmg 25, consume (5+1)/2 = 3 -> 2 left
@@ -119,10 +119,9 @@ public sealed class BlightDetonationTests
             new CardDefId("card_pandemic_burst"),
             "Pandemic Rupture",
             "Detonate all blighted enemies.",
-            CardType.Order,
-            1,
-            CardTargetRule.None,
-            OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)], FactionTag: FactionTags.Neutral);
+            FactionTags.Neutral,
+            new CardCost(1),
+            new CardPlay(CardType.Order, CardTargetRule.None, OrderEffects: [TestSteps.BurstAllEnemiesBlight(5)]));
 
         var plagueCard = new CardInstance(new CardInstanceId(1), plagueCardDef);
         BattleAggregate battle = _fixture.CreateBattle([plagueCard], encounter);

@@ -2,9 +2,12 @@ using AstralBreach.Application.Commands;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Content.Effects.Actions;
+using AstralBreach.Domain.Content.Effects.Amounts;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
 
 namespace AstralBreach.Application.Tests;
 
@@ -49,17 +52,17 @@ public sealed class SynergyChainTests
             .OfType<DamageDealtEvent>()
             .Where(e =>
                 e.SourceId == bulwarkId &&
-                e.DamageType == DamageType.Flux &&
-                e.IsAbilityDamage &&
-                e.FinalAmount >= shieldReflectDamage)
+                e.Damage.DamageType == DamageType.Flux &&
+                e.Damage.IsAbilityDamage &&
+                e.Damage.FinalAmount >= shieldReflectDamage)
             .ToList();
 
         Assert.True(
             fluxSplashHits.Count >= 2,
             $"Expected both Hardlight Bastion and Shield Reflect to deal Flux damage (observed {fluxSplashHits.Count} hits).");
 
-        HashSet<UnitId> shockwaveTargets = fluxSplashHits.Where(e => e.FinalAmount != shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
-        HashSet<UnitId> reflectTargets = fluxSplashHits.Where(e => e.FinalAmount == shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
+        HashSet<UnitId> shockwaveTargets = fluxSplashHits.Where(e => e.Damage.FinalAmount != shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
+        HashSet<UnitId> reflectTargets = fluxSplashHits.Where(e => e.Damage.FinalAmount == shieldReflectDamage).Select(e => e.TargetId).ToHashSet();
         Assert.NotEmpty(shockwaveTargets);
         Assert.Equal(shockwaveTargets, reflectTargets);
     }
@@ -75,7 +78,7 @@ public sealed class SynergyChainTests
             new("card_mana_relay")
         };
 
-        var factory = new BattleFactory(TestHelpers.LoadRealCatalog());
+        var factory = new BattleFactory(ShippedContent.Catalog);
         return new BattleDriver(factory.CreateBattle(
             TestHelpers.StandardSetup(TestHelpers.SkirmishEncounterId, TestHelpers.CommanderVaelisId, commanderHp: 80, deck, seed: 2026UL)
                 with { PulseDurationTicks = pulseDurationTicks }));
@@ -134,7 +137,7 @@ public sealed class SynergyChainTests
     [Fact]
     public void StasisBoltAppliesTenStasisAndFreezesEnemyImmediately()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_stasis_bolt"), 8).ToList();
 
         BattleSession session = TestHelpers.CreateBattle(
@@ -145,8 +148,7 @@ public sealed class SynergyChainTests
         CardSnapshot stasisCard = before.Deck.Hand[0];
         UnitSnapshot targetEnemy = before.Battlefield.Units.First(u => u.Faction == Faction.Enemy);
         _ = session.DrainVisualEvents();
-
-        int expectedDamage = 24 + (int)Math.Round(before.Battlefield.Units.Single(u => u.Profile.UnitClass == UnitClass.Commander).Stats.Flux * 0.6);
+        int expectedDamage = ExpectedStasisBoltDamage(catalog, before);
 
         CommandResult result = session.Execute(new PlayCardCommand(stasisCard.InstanceId, targetEnemy.Position));
         Assert.True(result.Succeeded);
@@ -175,10 +177,18 @@ public sealed class SynergyChainTests
         Assert.Equal(targetEnemy.Position, afterTicks.Position);
     }
 
+    private static int ExpectedStasisBoltDamage(JsonContentCatalog catalog, BattleSnapshot before)
+    {
+        FluxScaledAmount damageAmount = catalog.GetCard(new CardDefId("card_stasis_bolt"))
+            .Play.OrderEffectParts().OfType<DamageAction>().Select(a => a.Amount).OfType<FluxScaledAmount>().Single();
+        int commanderFlux = before.Battlefield.Units.Single(u => u.Profile.UnitClass == UnitClass.Commander).Stats.Flux;
+        return damageAmount.Base + (int)Math.Round(commanderFlux * damageAmount.FluxRatio);
+    }
+
     [Fact]
     public void PhaseStepBlinksCommanderToAnyOpenHexOnBoard()
     {
-        JsonContentCatalog catalog = TestHelpers.LoadRealCatalog();
+        JsonContentCatalog catalog = ShippedContent.Catalog;
         var deck = Enumerable.Repeat(new CardDefId("card_phase_step"), 6).ToList();
 
         BattleSession session = TestHelpers.CreateBattle(
@@ -230,7 +240,7 @@ public sealed class SynergyChainTests
         };
 
         BattleSession session = TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.BossEncounterId).WithDeck(deck)
                 with { Seed = 101UL, RelicIds = [new("vanguard_core"), new("astral_capacitor"), new("void_reaper")] });
 
@@ -257,7 +267,7 @@ public sealed class SynergyChainTests
         };
 
         var battle = new BattleDriver(TestHelpers.CreateBattle(
-            TestHelpers.LoadRealCatalog(),
+            ShippedContent.Catalog,
             TestHelpers.VaelisSetup(TestHelpers.SkirmishEncounterId).WithDeck(deck) with { Seed = 404UL }));
 
         BattleSnapshot snap = battle.Snapshot();

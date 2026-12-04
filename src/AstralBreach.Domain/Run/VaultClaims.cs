@@ -9,12 +9,12 @@ internal static class VaultClaims
 
     public static RunChange ClaimItem(RunState state) => WithVault(state, vault => vault.OfferedItemId is { } itemId
         ? RunChange.To((state with { Loadout = state.Loadout.Stashing(itemId) })
-            .BackOnMap("Recovered Cybernetic Gear from the Reliquary Vault."))
+            .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.VaultGear)))
         : RunChange.Refused(RunOperationError.VaultItemUnavailable));
 
     public static RunChange ClaimRelic(RunState state) => WithVault(state, vault => vault.OfferedRelicId is { } relicId
         ? RunChange.To((state with { Loadout = state.Loadout.Gaining(relicId) })
-            .BackOnMap("Secured an ancient Relic from the Reliquary Vault."))
+            .BackOnMap(RoomOutcome.Of(RoomOutcomeKind.VaultRelic)))
         : RunChange.Refused(RunOperationError.VaultRelicUnavailable));
 
     /// <summary>The Salvage cache also upgrades a random card of the deck.</summary>
@@ -23,7 +23,7 @@ internal static class VaultClaims
         int salvage = vault.SalvageOffer;
         (RunState stepped, DeterministicRng rng) = state.Earning(salvage).Step(SalvageCacheSalt);
         return RunChange.To((stepped with { Deck = stepped.Deck.UpgradingRandomCard(rng) })
-            .BackOnMap($"Extracted +{salvage} Salvage & calibrated a random deck schematic."));
+            .BackOnMap(RoomOutcome.SalvageCache(salvage)));
     });
 
     private static RunChange WithVault(RunState state, Func<VaultCacheState, RunChange> claim) =>

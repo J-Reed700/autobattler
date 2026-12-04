@@ -26,6 +26,7 @@ public sealed class TestSupportBoundaryTests
     [
         "AstralBreach.Application", "AstralBreach.Art", "AstralBreach.Art.Sheet", "AstralBreach.Audio",
         "AstralBreach.BalanceRunner", "AstralBreach.Client", "AstralBreach.Domain", "AstralBreach.Infrastructure",
+        "PixelForge.Studio.Server",
     ];
 
     private static readonly ImmutableArray<string> ShippingFolders = ["src", "tools"];
