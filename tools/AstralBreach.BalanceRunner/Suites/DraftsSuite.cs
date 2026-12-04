@@ -20,10 +20,9 @@ internal sealed class DraftsSuite(
 
     public void Run(BalanceRunOptions options)
     {
-        var stopwatch = Stopwatch.StartNew();
-
         foreach (BattleModeKind mode in options.Modes)
         {
+            var stopwatch = Stopwatch.StartNew();
             var conditions = new TrialConditions(mode, options.Depth, options.Trials);
             List<DraftCommanderAverages> commanders =
             [

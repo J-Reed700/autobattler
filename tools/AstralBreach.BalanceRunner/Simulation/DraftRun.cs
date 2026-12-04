@@ -17,6 +17,7 @@ internal sealed class DraftRun
 
     public DraftRun(IEnumerable<BattleDeckCard> starterDeck, IEnumerable<RelicDefId> startingRelics, int maxHp)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maxHp);
         _deck = [.. starterDeck];
         _relics = [.. startingRelics];
         MaxHp = maxHp;

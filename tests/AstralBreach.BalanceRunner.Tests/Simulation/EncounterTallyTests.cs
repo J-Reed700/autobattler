@@ -72,4 +72,12 @@ public sealed class EncounterTallyTests
         Assert.Equal(7.5, averages.AvgPulses);
         Assert.Equal(3.0, averages.AvgUnattributedDot);
     }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void AveragesOverNonPositiveTrialsAreRefused(int trials)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => default(EncounterTally).AveragesOver(trials));
+    }
 }

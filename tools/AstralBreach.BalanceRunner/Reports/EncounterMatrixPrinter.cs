@@ -12,8 +12,9 @@ internal static class EncounterMatrixPrinter
             ? options.ActFilter.Value.ToString(CultureInfo.InvariantCulture)
             : "all";
 
-        output.WriteLine(
-            $"# Astral Breach Balance Report ({options.Trials} trials/cell, act {actLabel}, depth {options.Depth}, {elapsed.TotalSeconds:F2}s)");
+        output.WriteLine(string.Create(
+            CultureInfo.InvariantCulture,
+            $"# Astral Breach Balance Report ({options.Trials} trials/cell, act {actLabel}, depth {options.Depth}, {elapsed.TotalSeconds:F2}s)"));
         output.WriteLine();
         output.WriteLine("| Commander | Mode | Act | Encounter | Tier | Win% | Avg HP Left | Avg Pulses | Status |");
         output.WriteLine("| --- | --- | ---: | --- | --- | ---: | ---: | ---: | --- |");
@@ -25,8 +26,9 @@ internal static class EncounterMatrixPrinter
             string avgPulsesText = string.Create(CultureInfo.InvariantCulture, $"{row.Averages.AvgPulses:F1}");
             EncounterCell cell = row.Cell;
 
-            output.WriteLine(
-                $"| {cell.CommanderId} | {cell.ModeLabel} | {cell.ActNumber} | {cell.EncounterId} | {cell.Tier} | {winPctText} | {avgHpText} | {avgPulsesText} | {row.Status} |");
+            output.WriteLine(string.Create(
+                CultureInfo.InvariantCulture,
+                $"| {cell.CommanderId} | {cell.ModeLabel} | {cell.ActNumber} | {cell.EncounterId} | {cell.Tier} | {winPctText} | {avgHpText} | {avgPulsesText} | {row.Status} |"));
         }
     }
 }
