@@ -90,7 +90,7 @@ internal static class CardDossierView
             return;
         }
 
-        DossierPortrait.AddToColumn(content, art.GetUnitPortrait(unitId));
+        DossierPortrait.AddToColumn(content, ArtLibrary.WideVariant(art.GetUnitPortrait(unitId)));
     }
 
     private static void AddKeywords(VBoxContainer content, IReadOnlyList<DossierBadgeModel>? keywords)

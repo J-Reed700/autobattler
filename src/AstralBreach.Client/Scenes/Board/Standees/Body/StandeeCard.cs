@@ -12,10 +12,10 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 internal sealed class StandeeCard
 {
     // The card's width and height as built, at the plain size.
-    private const float BuiltSize = 1.28f;
+    private const float BuiltSize = 1.40f;
 
     // How high the card's center stands as built.
-    private const float BuiltHeight = 0.78f;
+    private const float BuiltHeight = 0.84f;
 
     private readonly MeshInstance3D _card;
     private readonly QuadMesh _quad = new() { Size = new Vector2(BuiltSize, BuiltSize) };

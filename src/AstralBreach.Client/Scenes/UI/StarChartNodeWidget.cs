@@ -37,6 +37,7 @@ internal sealed partial class StarChartNodeWidget : Control
             Texture = ResolveTexture(node),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
+            TextureFilter = TextureFilterEnum.LinearWithMipmaps,
             MouseFilter = MouseFilterEnum.Ignore
         };
         _medallionRect.SetAnchorsPreset(LayoutPreset.FullRect);
@@ -150,7 +151,7 @@ internal sealed partial class StarChartNodeWidget : Control
 
         if (node.Sector.IsApex && !node.IsVisited)
         {
-            PanelContainer apexBadge = AstralUiKit.CreateBadge(SectorModifierInfo.For(node.Sector).ShortTag, AstralPalette.EnemyAccent, fontSize: 8);
+            PanelContainer apexBadge = AstralUiKit.CreateBadge(SectorModifierInfo.For(node.Sector).ShortTag, AstralPalette.EnemyAccent, fontSize: 10);
             apexBadge.MouseFilter = MouseFilterEnum.Ignore;
             apexBadge.Position = new Vector2((diameter - 42f) * 0.5f, -15f);
             AddChild(apexBadge);
@@ -191,7 +192,7 @@ internal sealed partial class StarChartNodeWidget : Control
         margin.AddChild(col);
 
         var ey = new Label { Text = "SANCTUM BOSS", HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
-        AstralUiKit.StyleMonoLabel(ey, 8, AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrass, 0.35f), bold: true, letterSpacing: 1);
+        AstralUiKit.StyleMonoLabel(ey, 10, AstralPalette.EnemyAccent.Lerp(AstralPalette.AccentBrass, 0.35f), bold: true, letterSpacing: 1);
         col.AddChild(ey);
 
         var title = new Label { Text = bossDisplayName.ToUpperInvariant(), HorizontalAlignment = HorizontalAlignment.Center, MouseFilter = MouseFilterEnum.Ignore };
