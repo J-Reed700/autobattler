@@ -46,6 +46,9 @@ internal sealed class HoledHexGrid : IHexGridReadOnly
     public bool IsInStartingZone(Faction faction, HexCoord coord) =>
         throw new NotSupportedException("A pathfinder grid has no starting zones.");
 
+    public bool IsOnFrontline(HexCoord coord) =>
+        throw new NotSupportedException("A pathfinder grid has no frontline.");
+
     public HexCoord? FindNearestOpenHex(HexCoord origin, HexCoord? preferCloserTo = null) =>
         throw new NotSupportedException("A pathfinder grid does not place units.");
 }

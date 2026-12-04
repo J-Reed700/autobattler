@@ -31,7 +31,7 @@ public sealed class StatusContainer : IStatusReadout
     public int GetStacks(StatusType status) =>
         _stacks.TryGetValue(status, out int count) ? count : 0;
 
-    public IReadOnlyDictionary<StatusType, int> AllStacks => _stacks;
+    public IReadOnlyDictionary<StatusType, int> AllStacks => _stacks.AsReadOnly();
 
     public double StasisSlowFactor => 1.0 - (GetStacks(StatusType.Stasis) * StasisSlowPerStack);
 
@@ -70,6 +70,19 @@ public sealed class StatusContainer : IStatusReadout
 
     internal void ConsumeAll(StatusType status) => _stacks.Remove(status);
 
+    internal void CleanseNegative()
+    {
+        foreach (StatusType status in Enum.GetValues<StatusType>())
+        {
+            if (IsNegative(status))
+            {
+                _stacks.Remove(status);
+            }
+        }
+
+        ClearFreeze();
+    }
+
     internal void TickFreeze()
     {
         if (FreezeRemainingTicks > 0)
@@ -79,4 +92,11 @@ public sealed class StatusContainer : IStatusReadout
     }
 
     internal void ClearFreeze() => FreezeRemainingTicks = 0;
+
+    private static bool IsNegative(StatusType status) => status switch
+    {
+        StatusType.PlasmaBurn or StatusType.RiftBleed or StatusType.Stasis or
+            StatusType.Overload or StatusType.Blight => true,
+        _ => throw new ArgumentOutOfRangeException(nameof(status), status, "Unknown status type.")
+    };
 }

@@ -34,6 +34,9 @@ public readonly record struct UnitStats(
     /// <summary>The armor a promotion adds.</summary>
     public const int PromotionArmor = 2;
 
+    /// <summary>What each card upgrade level adds to Max HP, Attack, and Flux.</summary>
+    public const double CardUpgradeStatStep = 0.15;
+
     /// <summary>Whether the leech is in its range, from 0 to 0.95, as a stat change keeps it.</summary>
     public bool IsLeechInRange => Leech is >= 0.0 and <= MaxLeech;
 
@@ -44,7 +47,7 @@ public readonly record struct UnitStats(
         {
             Attack = (int)Math.Round(Offense.Attack * PromotionOffenseMultiplier),
             Flux = (int)Math.Round(Offense.Flux * PromotionOffenseMultiplier),
-            Haste = Math.Round(Offense.Haste * PromotionHasteMultiplier, 3)
+            Haste = UnitOffense.RoundHaste(Offense.Haste * PromotionHasteMultiplier)
         },
         Armor = Armor + PromotionArmor
     };
@@ -56,7 +59,7 @@ public readonly record struct UnitStats(
             return this;
         }
 
-        double factor = 1.0 + (0.15 * upgradeLevel);
+        double factor = 1.0 + (CardUpgradeStatStep * upgradeLevel);
         return this with
         {
             MaxHp = (int)Math.Round(MaxHp * factor),

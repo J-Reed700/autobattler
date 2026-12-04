@@ -98,8 +98,9 @@ public sealed class RunSession
 
     public RunOperationResult SetMode(BattleModeKind mode)
     {
+        BattleModeKind previousMode = Run.Mode;
         RunOperationResult result = new(Run.SetMode(mode));
-        if (!result.Succeeded)
+        if (!result.Succeeded || mode == previousMode)
         {
             return result;
         }

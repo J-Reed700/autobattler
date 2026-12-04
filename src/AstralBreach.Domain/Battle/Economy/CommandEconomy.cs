@@ -127,6 +127,9 @@ internal sealed class CommandEconomy(
         }
     }
 
+    public const int FirstAugmentRefundEnergy = 1;
+    public const int FirstAugmentRefundCards = 1;
+
     /// <summary>With the relic that refunds it, the battle's first augment gives back 1 energy and a card, once.</summary>
     public bool TryRefundFirstAugment()
     {
@@ -136,8 +139,8 @@ internal sealed class CommandEconomy(
         }
 
         FirstAugmentRefundUsed = true;
-        AddPlayerEnergy(1);
-        DrawCards(1);
+        AddPlayerEnergy(FirstAugmentRefundEnergy);
+        DrawCards(FirstAugmentRefundCards);
         return true;
     }
 

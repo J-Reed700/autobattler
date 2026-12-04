@@ -77,6 +77,29 @@ public sealed class PromotionTests
         Assert.Equal(plainAttack + 3, AttackAfterAPromotionWhoseUnlockGives(bonusAttack: 3));
     }
 
+    [Fact]
+    public void APromotingAugmentCanPromoteTheCommander()
+    {
+        var promotingAugmentId = new AugmentDefId("aug_arm_command_standard");
+        var promotingAugment = new TriggerDefinition(
+            promotingAugmentId,
+            "Field Officer Standard",
+            "",
+            null,
+            new TriggerAttachment(Shield: 18, PromotesTarget: true));
+        BattleBuilder builder = new BattleBuilder().WithAugment(promotingAugmentId, promotingAugment);
+        foreach (TriggerDefinition unlock in PromotionUnlocks.Inert())
+        {
+            builder.WithAugment(unlock.Id, unlock);
+        }
+
+        BattleAggregate battle = builder.Build();
+
+        Assert.True(battle.TryAttachAugment(battle.PlayerCommander.Id, promotingAugmentId));
+        Assert.Equal(2, battle.PlayerCommander.Tier);
+        Assert.Equal(18, battle.PlayerCommander.Shield);
+    }
+
     private static int AttackAfterAPromotionWhoseUnlockGives(int bonusAttack)
     {
         (BattleAggregate battle, Unit unit) = AnAllyNamingItsOwnUnlock(bonusAttack);

@@ -7,6 +7,7 @@ namespace AstralBreach.Domain.Combat.Statuses;
 public sealed class RiftBleedHandler : IStatusEffectHandler
 {
     public const int DamagePerStack = 2;
+    public const int StacksShedPerTrigger = 1;
 
     public StatusType Status => StatusType.RiftBleed;
 
@@ -36,7 +37,7 @@ public sealed class RiftBleedHandler : IStatusEffectHandler
         if (stacks > 0)
         {
             context.DealDamage(null, unit.Id, stacks * DamagePerStack, DamageType.True, DamageOrigin.RiftBleed);
-            unit.ConsumeStatusStacks(StatusType.RiftBleed, 1);
+            unit.ConsumeStatusStacks(StatusType.RiftBleed, StacksShedPerTrigger);
         }
     }
 }

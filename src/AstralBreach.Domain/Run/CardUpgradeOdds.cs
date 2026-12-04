@@ -8,6 +8,7 @@ internal static class CardUpgradeOdds
 
     private const int NoUpgradesInAct = 1;
     private const int RewardChanceGrowsInAct = 2;
+    private const int LateRewardAct = 3;
     private const double EarlyRewardChance = 0.25;
     private const double LateRewardChance = 0.50;
 
@@ -16,7 +17,8 @@ internal static class CardUpgradeOdds
     {
         NoUpgradesInAct => 0.0,
         RewardChanceGrowsInAct => EarlyRewardChance,
-        _ => LateRewardChance
+        LateRewardAct => LateRewardChance,
+        _ => throw new ArgumentOutOfRangeException(nameof(actNumber), actNumber, $"Act {actNumber} has no card upgrade odds.")
     };
 
     /// <summary>The chance a card on sale comes upgraded: a battle reward's in the first acts, then a little below it.</summary>

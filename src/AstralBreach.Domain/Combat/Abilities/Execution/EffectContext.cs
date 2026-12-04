@@ -22,7 +22,12 @@ public readonly record struct EffectContext(
 
     public Faction EnemyFaction => SourceFaction.Opposing();
 
-    public Faction FactionOf(TargetSide side) => side == TargetSide.Allies ? SourceFaction : EnemyFaction;
+    public Faction FactionOf(TargetSide side) => side switch
+    {
+        TargetSide.Allies => SourceFaction,
+        TargetSide.Enemies => EnemyFaction,
+        _ => throw new ArgumentOutOfRangeException(nameof(side), side, "Unknown target side.")
+    };
 
     public HexCoord? PositionOf(Unit? unit) => unit is null ? null : Battle.Grid.GetUnitPosition(unit.Id);
 

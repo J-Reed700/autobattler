@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 using AstralBreach.Domain.Run;
@@ -13,12 +14,12 @@ public sealed record MetaProfile
     public const int MaxRecentRuns = 20;
 
     private MetaProfile(
-        IReadOnlyDictionary<CommanderDefId, int> highestDepthByCommander,
+        ImmutableDictionary<CommanderDefId, int> highestDepthByCommander,
         int totalRuns,
         int totalVictories,
-        IReadOnlyList<RunHistoryEntry> recentRuns,
-        IReadOnlyList<CosmeticDefId> unlockedCosmeticIds,
-        IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander)
+        ImmutableArray<RunHistoryEntry> recentRuns,
+        ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
+        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander)
     {
         HighestDepthByCommander = highestDepthByCommander;
         TotalRuns = totalRuns;
@@ -29,12 +30,12 @@ public sealed record MetaProfile
     }
 
     public static MetaProfile Empty => new(
-        highestDepthByCommander: new Dictionary<CommanderDefId, int>(),
+        highestDepthByCommander: ImmutableDictionary<CommanderDefId, int>.Empty,
         totalRuns: 0,
         totalVictories: 0,
-        recentRuns: [],
-        unlockedCosmeticIds: [],
-        equippedCosmeticsByCommander: new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>());
+        recentRuns: ImmutableArray<RunHistoryEntry>.Empty,
+        unlockedCosmeticIds: ImmutableArray<CosmeticDefId>.Empty,
+        equippedCosmeticsByCommander: ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>.Empty);
 
     /// <summary>The highest Breach Depth each commander has won a run at; a commander who never won has no entry.</summary>
     public IReadOnlyDictionary<CommanderDefId, int> HighestDepthByCommander { get; private init; }
@@ -71,14 +72,14 @@ public sealed record MetaProfile
     {
         ArgumentNullException.ThrowIfNull(content);
         var profile = new MetaProfile(
-            new Dictionary<CommanderDefId, int>(highestDepthByCommander),
+            highestDepthByCommander.ToImmutableDictionary(),
             totalRuns,
             totalVictories,
             [.. recentRuns],
             [.. unlockedCosmeticIds],
-            equippedCosmeticsByCommander.ToDictionary(
+            equippedCosmeticsByCommander.ToImmutableDictionary(
                 static byCommander => byCommander.Key,
-                static byCommander => (IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>)new Dictionary<CosmeticSlot, CosmeticDefId>(byCommander.Value)));
+                static byCommander => (IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>)byCommander.Value.ToImmutableDictionary()));
         MetaProfileRules.Check(profile, content);
         MetaProfileContentReferences.Check(profile, content);
         return profile;
@@ -112,31 +113,31 @@ public sealed record MetaProfile
     public IReadOnlyDictionary<CosmeticSlot, CosmeticDefId> GetEquippedCosmetics(CommanderDefId commanderId) =>
         EquippedCosmeticsByCommander.TryGetValue(commanderId, out IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>? slots)
             ? slots
-            : new Dictionary<CosmeticSlot, CosmeticDefId>();
+            : ImmutableDictionary<CosmeticSlot, CosmeticDefId>.Empty;
 
     public MetaProfile RecordRun(RunHistoryEntry entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
-
-        for (int i = 0; i < RecentRuns.Count; i++)
+        if (RecentRuns.Any(existing => existing.Identity.RunId == entry.Identity.RunId))
         {
-            if (RecentRuns[i].Identity.RunId == entry.Identity.RunId)
-            {
-                return this;
-            }
+            return this;
         }
 
-        var byCommander = new Dictionary<CommanderDefId, int>(HighestDepthByCommander);
+        ImmutableDictionary<CommanderDefId, int> byCommander =
+            HighestDepthByCommander is ImmutableDictionary<CommanderDefId, int> immutable
+                ? immutable
+                : HighestDepthByCommander.ToImmutableDictionary();
         if (entry.Outcome.Victory)
         {
             RunIdentity run = entry.Identity;
-            byCommander[run.CommanderId] = byCommander.TryGetValue(run.CommanderId, out int existing)
-                ? Math.Max(existing, run.BreachDepth)
-                : run.BreachDepth;
+            byCommander = byCommander.SetItem(
+                run.CommanderId,
+                byCommander.TryGetValue(run.CommanderId, out int existing) ? Math.Max(existing, run.BreachDepth) : run.BreachDepth);
         }
 
         int keepExistingCount = Math.Min(MaxRecentRuns - 1, RecentRuns.Count);
-        var updatedRecent = new List<RunHistoryEntry>(keepExistingCount + 1) { entry };
+        ImmutableArray<RunHistoryEntry>.Builder updatedRecent = ImmutableArray.CreateBuilder<RunHistoryEntry>(keepExistingCount + 1);
+        updatedRecent.Add(entry);
         for (int i = 0; i < keepExistingCount; i++)
         {
             updatedRecent.Add(RecentRuns[i]);
@@ -147,8 +148,52 @@ public sealed record MetaProfile
             HighestDepthByCommander = byCommander,
             TotalRuns = TotalRuns + 1,
             TotalVictories = TotalVictories + (entry.Outcome.Victory ? 1 : 0),
-            RecentRuns = updatedRecent
+            RecentRuns = updatedRecent.MoveToImmutable()
         };
+    }
+
+    public bool Equals(MetaProfile? other) =>
+        other is not null &&
+        TotalRuns == other.TotalRuns &&
+        TotalVictories == other.TotalVictories &&
+        RecentRuns.SequenceEqual(other.RecentRuns) &&
+        UnlockedCosmeticIds.SequenceEqual(other.UnlockedCosmeticIds) &&
+        DictionariesEqual(HighestDepthByCommander, other.HighestDepthByCommander) &&
+        EquippedDictionariesEqual(EquippedCosmeticsByCommander, other.EquippedCosmeticsByCommander);
+
+    public override int GetHashCode()
+    {
+        var hash = new HashCode();
+        hash.Add(TotalRuns);
+        hash.Add(TotalVictories);
+        foreach (RunHistoryEntry entry in RecentRuns)
+        {
+            hash.Add(entry);
+        }
+
+        foreach (CosmeticDefId unlocked in UnlockedCosmeticIds)
+        {
+            hash.Add(unlocked);
+        }
+
+        foreach (KeyValuePair<CommanderDefId, int> pair in HighestDepthByCommander.OrderBy(static p => p.Key.Value, StringComparer.Ordinal))
+        {
+            hash.Add(pair.Key);
+            hash.Add(pair.Value);
+        }
+
+        foreach (KeyValuePair<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> pair in
+            EquippedCosmeticsByCommander.OrderBy(static p => p.Key.Value, StringComparer.Ordinal))
+        {
+            hash.Add(pair.Key);
+            foreach (KeyValuePair<CosmeticSlot, CosmeticDefId> slot in pair.Value.OrderBy(static s => (int)s.Key))
+            {
+                hash.Add(slot.Key);
+                hash.Add(slot.Value);
+            }
+        }
+
+        return hash.ToHashCode();
     }
 
     private CosmeticDefId? WornInSlot(CommanderDefId commanderId, CosmeticSlot slot) =>
@@ -157,26 +202,30 @@ public sealed record MetaProfile
     /// <summary>This profile with the commander's slot holding the cosmetic, or emptied when it is null.</summary>
     private MetaProfile WithSlot(CommanderDefId commanderId, CosmeticSlot slot, CosmeticDefId? cosmeticId)
     {
-        var commanderSlots = new Dictionary<CosmeticSlot, CosmeticDefId>(GetEquippedCosmetics(commanderId));
-        if (cosmeticId.HasValue)
-        {
-            commanderSlots[slot] = cosmeticId.Value;
-        }
-        else
-        {
-            commanderSlots.Remove(slot);
-        }
-
-        var updatedAll = new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>(EquippedCosmeticsByCommander);
-        if (commanderSlots.Count == 0)
-        {
-            updatedAll.Remove(commanderId);
-        }
-        else
-        {
-            updatedAll[commanderId] = commanderSlots;
-        }
-
+        ImmutableDictionary<CosmeticSlot, CosmeticDefId> commanderSlots =
+            GetEquippedCosmetics(commanderId).ToImmutableDictionary();
+        commanderSlots = cosmeticId.HasValue ? commanderSlots.SetItem(slot, cosmeticId.Value) : commanderSlots.Remove(slot);
+        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> updatedAll =
+            EquippedCosmeticsByCommander is ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> immutable
+                ? immutable
+                : EquippedCosmeticsByCommander.ToImmutableDictionary();
+        updatedAll = commanderSlots.Count == 0
+            ? updatedAll.Remove(commanderId)
+            : updatedAll.SetItem(commanderId, commanderSlots);
         return this with { EquippedCosmeticsByCommander = updatedAll };
     }
+
+    private static bool DictionariesEqual<TKey, TValue>(
+        IReadOnlyDictionary<TKey, TValue> left,
+        IReadOnlyDictionary<TKey, TValue> right)
+        where TKey : notnull =>
+        left.Count == right.Count &&
+        left.All(pair => right.TryGetValue(pair.Key, out TValue? value) && EqualityComparer<TValue>.Default.Equals(pair.Value, value));
+
+    private static bool EquippedDictionariesEqual(
+        IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> left,
+        IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> right) =>
+        left.Count == right.Count &&
+        left.All(pair => right.TryGetValue(pair.Key, out IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>? slots) &&
+            DictionariesEqual(pair.Value, slots));
 }

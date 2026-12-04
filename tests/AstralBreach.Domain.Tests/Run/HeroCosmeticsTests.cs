@@ -158,6 +158,19 @@ public sealed class HeroCosmeticsTests
         Assert.Same(undressed, undressed.ClearCosmetic(CmdId, CosmeticSlot.Crown));
     }
 
+    [Fact]
+    public void MetaProfileValueEqualityAndHashCodeMatchForEqualProfiles()
+    {
+        HeroCosmeticDefinition crown = CreateCosmeticPool()[0];
+        MetaProfile first = MetaProfile.Empty.UnlockCosmetic(CrownId).EquipCosmetic(CmdId, crown);
+        MetaProfile second = MetaProfile.Empty.UnlockCosmetic(CrownId).EquipCosmetic(CmdId, crown);
+
+        Assert.Equal(first, second);
+        Assert.True(first == second);
+        Assert.Equal(first.GetHashCode(), second.GetHashCode());
+        Assert.NotEqual(first, second.ClearCosmetic(CmdId, CosmeticSlot.Crown));
+    }
+
     /// <summary>Wins the act's elite, leaves its spoils, then wins its boss.</summary>
     private static void WinTheActsBoss(RunAggregate run)
     {

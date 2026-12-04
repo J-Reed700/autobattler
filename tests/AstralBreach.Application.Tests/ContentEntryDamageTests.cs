@@ -132,6 +132,10 @@ public sealed class ContentEntryDamageTests
     [InlineData(Reactor + " set /modifiers/startingCommanderShield -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingCommanderShield: '-3'")]
     [InlineData(Reactor + " set /modifiers/startingStars -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.StartingStars: '-3'")]
     [InlineData(Reactor + " set /modifiers/conduitOnPolarityShift -3", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ConduitOnPolarityShift: '-3'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent -0.1", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '-0.1'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent 0.6", "ValueOutOfRange at " + ReactorAt + ".Modifiers.ShopDiscountPercent: '0.6'")]
+    [InlineData(Reactor + " set /modifiers/shopDiscountPercent 0.5")]
+    [InlineData(Core + " set /triggerId null | " + Core + " set /modifiers {}", "RelicWithoutEffect at " + CoreAt)]
     [InlineData(Warhead + " set /executeThresholdPercent 0.36", "ValueOutOfRange at " + WarheadAt + ".Passives.ExecuteThresholdPercent: '0.36'")]
     [InlineData(Warhead + " set /executeThresholdPercent 0.35")]
     [InlineData(Warhead + " set /thornsDamage -1", "ValueOutOfRange at " + WarheadAt + ".Passives.ThornsDamage: '-1'")]
@@ -144,6 +148,7 @@ public sealed class ContentEntryDamageTests
     [InlineData(Lancer + " set /baseStats/attack -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Attack: '-1'")]
     [InlineData(Lancer + " set /baseStats/flux -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Flux: '-1'")]
     [InlineData(Lancer + " set /baseStats/armor -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.Armor: '-1'")]
+    [InlineData(Lancer + " set /baseStats/maxMana -1", "ValueOutOfRange at " + LancerAt + ".BaseStats.MaxMana: '-1'")]
     [InlineData(Lancer + " set /baseStats/attack 0 | " + Lancer + " set /baseStats/flux 0 | " + Lancer + " set /baseStats/armor 0")]
     [InlineData(Lancer + " set /baseStats/haste 0.05", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '0.05'")]
     [InlineData(Lancer + " set /baseStats/haste -0.5", "ValueOutOfRange at " + LancerAt + ".BaseStats.Haste: '-0.5'")]
@@ -174,6 +179,15 @@ public sealed class ContentEntryDamageTests
     [InlineData(Skirmish + " set /spawns []", "TooFewEntries at " + SkirmishAt + ".Spawns: '0, under the minimum of 1'")]
     // R16 a blank trigger on a relic without modifiers names nothing, which is the one problem: the relic states one.
     [InlineData(Core + " set /triggerId \"\"", "MissingReference at " + CoreAt + ".TriggerId")]
+    // Two units omitting their active ability id load as missing fields rather than colliding on 'unloaded'.
+    [InlineData(
+        Lancer + " remove /activeAbility/id | " + Duelist + " remove /activeAbility/id",
+        "MissingField at " + LancerAt + ".ActiveAbility.Id",
+        "MissingField at " + DuelistAt + ".ActiveAbility.Id")]
+    // Two units declaring the same active ability id report DuplicateAbilityId rather than throwing.
+    [InlineData(
+        Duelist + " set /activeAbility/id \"ab_kinetic_grav_harpoon\"",
+        "DuplicateAbilityId at " + DuelistAt + ".ActiveAbility.Id: 'ab_kinetic_grav_harpoon'")]
     public void EachEntryDefectIsReportedAtItsFileOwnerAndField(string edits, params string[] expected)
     {
         ContentValidationReport report = ContentEdits.ValidateEdited(edits);

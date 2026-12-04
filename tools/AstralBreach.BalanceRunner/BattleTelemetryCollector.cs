@@ -102,7 +102,7 @@ internal sealed class BattleTelemetryCollector
         }
 
         // A status is valued once, by the stacks it was applied with, so what it deals credits no unit; neither does a hit with no unit behind it.
-        if (IsStatusDamage(dmg.Damage.Origin) || dmg.SourceId is null)
+        if (dmg.Damage.Origin.IsStatusDamage() || dmg.SourceId is null)
         {
             if (KnownUnit(dmg.TargetId).Faction == Faction.Enemy)
             {
@@ -119,15 +119,6 @@ internal sealed class BattleTelemetryCollector
             GetOrCreateUnitTelemetry(targetDefId).AddDamageTaken(amount);
         }
     }
-
-    // The hits a status deals by itself: its ticks and its arcs, rather than a unit's attack or ability or a burst that has a killer.
-    private static bool IsStatusDamage(DamageOrigin origin) => origin switch
-    {
-        DamageOrigin.BlightBurn or DamageOrigin.PlasmaBurn or DamageOrigin.RiftBleed or DamageOrigin.OverloadArc => true,
-        DamageOrigin.Attack or DamageOrigin.Ability or DamageOrigin.Reflected or DamageOrigin.Lethal or
-            DamageOrigin.Collision or DamageOrigin.BlightDetonation => false,
-        _ => throw new ArgumentOutOfRangeException(nameof(origin), origin, "A damage origin the telemetry does not place."),
-    };
 
     private void HandleUnitDied(UnitDiedEvent died)
     {

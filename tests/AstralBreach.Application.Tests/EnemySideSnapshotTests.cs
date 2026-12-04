@@ -57,6 +57,39 @@ public sealed class EnemySideSnapshotTests(RealContentFixture content) : IClassF
         Assert.Null(Battle(TestHelpers.SkirmishEncounterId).GetSnapshot().Encounter.Doctrine);
     }
 
+    [Fact]
+    public void EnemyIntentsIncludeEnemySwarmAttackSynergyBonus()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(content.Catalog);
+        UnitDefinition template = catalog.GetUnit(new UnitDefId("aegis_corruptor"));
+        UnitDefinition alpha = template with
+        {
+            Id = new UnitDefId("zz_swarm_alpha"),
+            Profile = template.Profile with { Traits = [UnitTrait.Swarm] },
+        };
+        UnitDefinition beta = template with
+        {
+            Id = new UnitDefId("zz_swarm_beta"),
+            Profile = template.Profile with { Traits = [UnitTrait.Swarm] },
+        };
+        catalog.Put(alpha);
+        catalog.Put(beta);
+        EncounterDefinition encounter = new(
+            new EncounterDefId("zz_swarm_intent_encounter"),
+            "Swarm Intent",
+            [new EnemySpawnSpec(alpha.Id, 4, 2), new EnemySpawnSpec(beta.Id, 5, 2)],
+            EncounterTier.Skirmish);
+        catalog.Put(encounter);
+
+        BattleSnapshot snapshot = new BattleFactory(catalog).CreateBattle(TestHelpers.VaelisSetup(encounter.Id)).GetSnapshot();
+        UnitSnapshot unit = snapshot.Battlefield.Units.First(u => u.Profile.DefId == alpha.Id);
+        EnemyIntentSnapshot intent = snapshot.Forecast.EnemyIntents.Single(i => i.EnemyUnitId == unit.Id);
+
+        int swarmBonus = TraitBonusTable.For(Faction.Enemy).Swarm.Attack.At(1);
+        Assert.Equal(unit.Stats.Attack + swarmBonus, intent.PredictedDamage);
+        Assert.True(swarmBonus > 0);
+    }
+
     /// <summary>
     /// A bearer of 1 HP stands where Vaelis's first shot reaches it, and a guard far off keeps the battle going once it
     /// falls. The doctrine then no longer holds, and the snapshot still names the unit that bore it.

@@ -6,7 +6,7 @@ public enum DamageOrigin
     /// <summary>A unit's basic attack, the only hit that can be critical.</summary>
     Attack = 0,
 
-    /// <summary>An ability or order: its steps, its splash, a commander's health cost.</summary>
+    /// <summary>An ability or order: its steps and its splash.</summary>
     Ability = 1,
 
     /// <summary>A target's thorns striking back at the unit that hit it.</summary>
@@ -32,4 +32,7 @@ public enum DamageOrigin
 
     /// <summary>An Overload status arcing from the target of an ability hit to the units beside it.</summary>
     OverloadArc = 9,
+
+    /// <summary>A commander's health cost paid to cast an order or card.</summary>
+    HealthCost = 10,
 }

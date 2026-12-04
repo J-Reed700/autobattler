@@ -45,7 +45,7 @@ public sealed class ActMap
     public int ActNumber { get; }
     public int TotalFloors { get; }
     public int LanesPerFloor { get; }
-    public IReadOnlyList<MapNode> Nodes => _nodes;
+    public IReadOnlyList<MapNode> Nodes => _nodes.AsReadOnly();
     public MapNodeId BossNodeId { get; }
 
     public MapNode GetNode(MapNodeId id)

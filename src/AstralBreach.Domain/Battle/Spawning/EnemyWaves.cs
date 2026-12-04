@@ -39,12 +39,14 @@ internal sealed class EnemyWaves
     /// <summary>The pulse of the last wave, counted when the battle opens; the opening pulse when no wave is to come.</summary>
     public int TotalWaves { get; }
 
-    public IReadOnlyList<EnemySpawnSpec> Pending => _pending;
+    public IReadOnlyList<EnemySpawnSpec> Pending => _pending.AsReadOnly();
 
     /// <summary>The spawns that never arrived, each with its reason, in the order they were due.</summary>
-    public IReadOnlyList<SkippedSpawn> Skipped => _skipped;
+    public IReadOnlyList<SkippedSpawn> Skipped => _skipped.AsReadOnly();
 
     public bool AnyPending => _pending.Count > 0;
+
+    public bool HasPendingBoss => _pending.Any(spawn => _units.Get(spawn.UnitDefId).Profile.UnitClass == UnitClass.Boss);
 
     public int? NextWavePulse => AnyPending ? _pending.Min(spawn => spawn.SpawnPulse) : null;
 

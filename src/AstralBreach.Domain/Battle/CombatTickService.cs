@@ -1,3 +1,4 @@
+using AstralBreach.Domain.Battle.Damage;
 using AstralBreach.Domain.Combat.Abilities;
 using AstralBreach.Domain.Combat.Abilities.Execution;
 using AstralBreach.Domain.Combat.Entities;
@@ -5,7 +6,6 @@ using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
-using AstralBreach.Domain.Content.Traits;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -49,7 +49,7 @@ public sealed class CombatTickService : ICombatTickService
         var aliveUnits = battle.GetAliveUnits().OrderBy(u => u.Id).ToList();
 
         TickTimersAndMana(battle, aliveUnits);
-        BurnBlightOnInterval(battle);
+        BlightBurn.OnInterval(battle);
 
         foreach (Unit unit in aliveUnits)
         {
@@ -67,18 +67,6 @@ public sealed class CombatTickService : ICombatTickService
         {
             TickUnitTimers(battle, unit, tick);
         }
-    }
-
-    /// <summary>Step 1b: every <see cref="BlightBonuses.BurnIntervalSeconds"/> second each side's Blight burns, which can kill units; then the bus flushes.</summary>
-    private static void BurnBlightOnInterval(BattleAggregate battle)
-    {
-        if (battle.CurrentTick % (BattleTempo.TicksPerSecond * BlightBonuses.BurnIntervalSeconds) == 0)
-        {
-            BurnBlight(battle, Faction.Enemy);
-            BurnBlight(battle, Faction.Player);
-        }
-
-        battle.EventBus.Flush();
     }
 
     private static void TickUnitTimers(BattleAggregate battle, Unit unit, int tick)
@@ -164,7 +152,8 @@ public sealed class CombatTickService : ICombatTickService
         {
             MovementActionType.Blink => battle.TryBlinkUnit(unit.Id, destination),
             MovementActionType.Step or MovementActionType.Retreat => battle.TryMoveUnit(unit.Id, destination),
-            _ => false
+            MovementActionType.Stay => false,
+            _ => throw new ArgumentOutOfRangeException(paramName: null, decision.Action, "Unknown movement action type.")
         };
         if (!moved)
         {
@@ -229,17 +218,7 @@ public sealed class CombatTickService : ICombatTickService
     private static void ExecuteBasicAttack(BattleAggregate battle, Unit attacker, Unit target)
     {
         TraitSynergies synergies = battle.SynergiesOf(attacker.Faction);
-        int attackDamage = attacker.EffectiveAttack;
-        if (attacker.Definition.Profile.HasTrait(UnitTrait.Swarm))
-        {
-            attackDamage += synergies.SwarmAttackBonus;
-        }
-
-        double forgeMult = synergies.ForgeOffenseFor(attacker);
-        if (forgeMult > 1.0)
-        {
-            attackDamage = (int)Math.Round(attackDamage * forgeMult);
-        }
+        int attackDamage = BasicAttackDamage.For(attacker, synergies);
 
         var dmg = battle.DealDamage(attacker.Id, target.Id, attackDamage, DamageType.Kinetic, DamageOrigin.Attack);
 
@@ -258,29 +237,6 @@ public sealed class CombatTickService : ICombatTickService
             target.Id,
             dmg.FinalAmount,
             dmg.WasCritical));
-    }
-
-    /// <summary>
-    /// Once a second, each of <paramref name="burning"/>'s units with Blight takes the opposing side's Blight synergy
-    /// damage per stack and sheds a stack; a side without the synergy burns nothing.
-    /// </summary>
-    private static void BurnBlight(BattleAggregate battle, Faction burning)
-    {
-        int blightDot = battle.SynergiesOf(burning.Opposing()).BlightDotPerStack;
-        if (blightDot <= 0)
-        {
-            return;
-        }
-
-        foreach (Unit unit in battle.GetAliveUnits(burning).OrderBy(u => u.Id))
-        {
-            int stacks = unit.Statuses.GetStacks(StatusType.Blight);
-            if (stacks > 0)
-            {
-                battle.DealDamage(sourceId: null, unit.Id, stacks * blightDot, DamageType.Flux, DamageOrigin.BlightBurn);
-                unit.ConsumeStatusStacks(StatusType.Blight, BlightBonuses.StacksShedPerBurn);
-            }
-        }
     }
 
     private static MovementSituation MovementSituationFor(

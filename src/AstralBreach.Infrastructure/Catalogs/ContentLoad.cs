@@ -25,6 +25,9 @@ internal sealed class ContentLoad
     /// <summary>Reads the effect lists of the entries, reporting into this load's problems.</summary>
     public EffectJsonReader Effects { get; }
 
+    /// <summary>Records a problem discovered during this load.</summary>
+    public void Report(ContentProblemKind kind, string at, string value) => _problems.Add(new ContentProblem(kind, at, value));
+
     /// <summary>
     /// The entries of the file that fills <paramref name="section"/>, in file order, each with its fields, which
     /// report into this load's problems under the entry's location, e.g. <c>cards.json: Cards[card_x]</c>, starting

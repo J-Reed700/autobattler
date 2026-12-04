@@ -87,7 +87,7 @@ public sealed class JsonContentCatalog : IContentCatalog
         {
             Augments = augments,
             Units = units,
-            Abilities = AbilityIndex.Of(units.Values),
+            Abilities = AbilityIndex.Of(units.Values, load),
             Cards = CardMapper.Map(load),
             Relics = RelicMapper.Map(load, augments),
             Encounters = EncounterMapper.Map(load),
