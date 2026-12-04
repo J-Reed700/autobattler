@@ -24,6 +24,15 @@ internal sealed record BattleEnd(bool IsVictory, SfxCueId? Sound, bool EndsRun)
         RunPhase.Victory => SfxCueId.ActClear,
         // ActTransition fanfare is owned by GameApp.SyncCurrentPhaseScreen to avoid double-triggering.
         RunPhase.ActTransition => null,
-        _ => SfxCueId.Victory
+        RunPhase.BattleReward
+            or RunPhase.MapNavigation
+            or RunPhase.InBattle
+            or RunPhase.ForgeCamp
+            or RunPhase.VoidMarket
+            or RunPhase.AnomalyShrine
+            or RunPhase.Defeat
+            or RunPhase.TreasureVault
+            or RunPhase.ArmoryRelay => SfxCueId.Victory,
+        _ => throw new ArgumentOutOfRangeException(nameof(phase), phase, "Unsupported run phase.")
     };
 }

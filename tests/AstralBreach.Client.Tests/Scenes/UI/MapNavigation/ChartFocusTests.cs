@@ -72,9 +72,13 @@ public sealed class ChartFocusTests
     public void ClearingTheFilterLeavesNoMedallionDimmed()
     {
         var focus = new ChartFocus();
-        focus.Filter(MapNodeType.Elite, hazard: true);
-        focus.Filter(type: null, hazard: false);
+        Assert.False(focus.HasFilter);
 
+        focus.Filter(MapNodeType.Elite, hazard: true);
+        Assert.True(focus.HasFilter);
+
+        focus.Filter(type: null, hazard: false);
+        Assert.False(focus.HasFilter);
         Assert.Equal(new MedallionFocus(false, false), focus.For(Id(3), MapNodeType.Skirmish, SectorModifier.None));
     }
 }

@@ -58,6 +58,9 @@ internal sealed class SynergyDock
         _enemy.Show(battlefield);
     }
 
+    /// <summary>Clears both synergy lists back to the empty hint state.</summary>
+    public void Clear() => Show(new BattlefieldSnapshot([], [], []));
+
     private static VBoxContainer AddList(VBoxContainer dock)
     {
         var scroll = new ScrollContainer

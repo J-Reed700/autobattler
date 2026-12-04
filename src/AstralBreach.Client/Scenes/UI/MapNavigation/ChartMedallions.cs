@@ -37,8 +37,11 @@ internal sealed class ChartMedallions
         // A hovered medallion taken out of the tree reports the pointer leaving it, while the old medallions are still kept.
         for (int i = 0; i < _medallions.Count; i++)
         {
-            _layer.RemoveChild(_medallions[i]);
-            _medallions[i].QueueFree();
+            StarChartNodeWidget existing = _medallions[i];
+            existing.Clicked -= _select;
+            existing.HoveredChanged -= _hover;
+            _layer.RemoveChild(existing);
+            existing.QueueFree();
         }
 
         _medallions.Clear();

@@ -24,6 +24,7 @@ internal static class BattleSounds
         [SfxCueId.HeroDeploy] = sfx => sfx.PlayHeroDeploy(),
         [SfxCueId.WaveHorn] = sfx => sfx.PlayWaveHorn(),
         [SfxCueId.StatusProc] = sfx => sfx.PlayStatusProc(),
+        [SfxCueId.PolarityShift] = sfx => sfx.PlayPolarityShift(),
         [SfxCueId.Victory] = sfx => sfx.PlayVictory(),
         [SfxCueId.Defeat] = sfx => sfx.PlayDefeat(),
         [SfxCueId.ActClear] = sfx => sfx.PlayActClear()

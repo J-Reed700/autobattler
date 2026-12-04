@@ -101,6 +101,36 @@ public sealed class BattleSelectionTests
         Assert.Equal(kept, _selection.SelectedCard is not null);
     }
 
+    [Fact]
+    public void ReconcilingRefreshesTheSelectedAndHoveredCardSnapshotsAndDropsMissingHover()
+    {
+        CardSnapshot second = TestBattle.Card(CardType.Unit, CardTargetRule.DeployOrPromoteHex) with
+        {
+            InstanceId = new CardInstanceId(2)
+        };
+        _selection.ToggleCard(_card);
+        _selection.Hover(second);
+
+        CardSnapshot updatedSelected = _card with
+        {
+            Cost = _card.Cost with { Energy = _card.Cost.Energy with { EffectiveCost = _card.Cost.Energy.EffectiveCost + 1 } }
+        };
+        CardSnapshot updatedHovered = second with
+        {
+            Cost = second.Cost with { Energy = second.Cost.Energy with { EffectiveCost = second.Cost.Energy.EffectiveCost + 2 } }
+        };
+
+        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected, updatedHovered], 0, 0, 0, 0, 0) });
+
+        Assert.Same(updatedSelected, _selection.SelectedCard);
+        Assert.Same(updatedHovered, _selection.HoveredCard);
+
+        _selection.Reconcile(TestBattle.With() with { Deck = new DeckSnapshot([updatedSelected], 0, 0, 0, 0, 0) });
+
+        Assert.Same(updatedSelected, _selection.SelectedCard);
+        Assert.Null(_selection.HoveredCard);
+    }
+
     [Theory]
     [InlineData(true, true)]
     [InlineData(false, false)]

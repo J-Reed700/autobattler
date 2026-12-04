@@ -71,7 +71,7 @@ internal static class StarChartLayoutSolver
         }
 
         int safeFloors = Math.Max(1, totalFloors);
-        int safeLanes = Math.Max(2, lanesPerFloor);
+        int safeLanes = Math.Max(1, lanesPerFloor);
         (float leftPad, float usableW) = GetHorizontalSpan(canvasSize);
         (float topY, float usableH) = GetVerticalSpan(canvasSize);
         var bounds = new Rect2(leftPad, topY, usableW, usableH);
@@ -117,10 +117,11 @@ internal static class StarChartLayoutSolver
         float floorStep = bounds.Size.X / Math.Max(1, totalFloors - 1);
         float laneStep = bounds.Size.Y / Math.Max(1, lanesPerFloor - 1);
         float wave = MathF.Sin(floorT * MathF.PI * 1.75f + 0.6f) * 14f;
-        float driftX = Math.Clamp(node.JitterX * 0.65f + HashSigned(node.Id.Value, 17u) * 0.45f, -1.0f, 1.0f);
-        float driftY = Math.Clamp(node.JitterY * 0.65f + HashSigned(node.Id.Value, 53u) * 0.45f, -1.0f, 1.0f);
+        float driftX = Math.Clamp(node.JitterX * 0.65f + StarChartTrailMath.HashSigned((uint)node.Id.Value, 17u, shift: 15) * 0.45f, -1.0f, 1.0f);
+        float driftY = Math.Clamp(node.JitterY * 0.65f + StarChartTrailMath.HashSigned((uint)node.Id.Value, 53u, shift: 15) * 0.45f, -1.0f, 1.0f);
 
-        float baseY = bounds.Position.Y + (node.Lane / (float)(lanesPerFloor - 1)) * bounds.Size.Y + wave;
+        float laneT = lanesPerFloor <= 1 ? 0.5f : node.Lane / (float)(lanesPerFloor - 1);
+        float baseY = bounds.Position.Y + laneT * bounds.Size.Y + wave;
         x = Math.Clamp(x + driftX * floorStep * 0.42f, bounds.Position.X - 6f, bounds.End.X - 18f);
         float y = Math.Clamp(baseY + driftY * laneStep * 0.44f, bounds.Position.Y, bounds.End.Y);
         return new Vector2(x, y);
@@ -215,12 +216,4 @@ internal static class StarChartLayoutSolver
 
     private static Vector2 ClampInside(Vector2 pos, Rect2 bounds) =>
         new(Math.Clamp(pos.X, bounds.Position.X - 6f, bounds.End.X - 8f), Math.Clamp(pos.Y, bounds.Position.Y, bounds.End.Y));
-
-    private static float HashSigned(int value, uint salt)
-    {
-        uint h = ((uint)value ^ salt) * 2654435761u;
-        h ^= h >> 15;
-        h *= 0x85ebca6bu;
-        return ((h & 0xFFFFu) / 32767.5f) - 1.0f;
-    }
 }

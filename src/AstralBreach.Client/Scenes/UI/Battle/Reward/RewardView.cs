@@ -63,9 +63,9 @@ internal sealed class RewardView
     /// <summary>Finishes the reward and goes back to the star chart, as the modal's last button does.</summary>
     public void Finish()
     {
-        _state.Sfx?.PlayUiClick();
         if (_state.Binding.Presenter.FinishReward())
         {
+            _state.Sfx?.PlayUiClick();
             Leave();
         }
     }
@@ -114,18 +114,18 @@ internal sealed class RewardView
 
     private void ClaimRelic()
     {
-        _state.Sfx?.PlayPromote();
         if (_state.Binding.Presenter.ClaimRelic())
         {
+            _state.Sfx?.PlayPromote();
             Show();
         }
     }
 
     private void ClaimItem()
     {
-        _state.Sfx?.PlayPromote();
         if (_state.Binding.Presenter.ClaimItem())
         {
+            _state.Sfx?.PlayPromote();
             Show();
         }
     }
@@ -141,12 +141,12 @@ internal sealed class RewardView
     // refused finish shows the modal afresh.
     private void PickCard(CardDefId card, bool majorSpoilsSettled)
     {
-        _state.Sfx?.PlayPurchase();
         if (!_state.Binding.Presenter.ClaimCard(card))
         {
             return;
         }
 
+        _state.Sfx?.PlayPurchase();
         if (majorSpoilsSettled && _state.Binding.Presenter.FinishReward())
         {
             Leave();

@@ -69,6 +69,16 @@ internal sealed class LiveBoard
         _state.CameraMotion.Settle();
     }
 
+    /// <summary>Clears every standee, effect, bound snapshot, and selection from the board.</summary>
+    public void Clear()
+    {
+        Reset();
+        _roster.Clear();
+        _state.Battle.Clear();
+        _state.Interaction.Select(null, false, null, null);
+        _refresh.All();
+    }
+
     public void ShowUnits(BattleSnapshot snapshot, bool instant, IReadOnlyList<HeroCosmeticDefinition> commanderCosmetics) =>
         _roster.Sync(snapshot, instant, commanderCosmetics);
 

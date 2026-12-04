@@ -37,6 +37,11 @@ public sealed partial class TitleScreen : Control
 
     public override void _UnhandledInput(InputEvent @event)
     {
+        if (!IsVisibleInTree())
+        {
+            return;
+        }
+
         if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape } && _live is { AnyModalOpen: true } live)
         {
             live.CloseTopModal();

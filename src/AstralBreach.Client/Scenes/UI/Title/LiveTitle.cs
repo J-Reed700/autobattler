@@ -63,6 +63,8 @@ internal sealed class LiveTitle
     /// </summary>
     public void ShowConfigured()
     {
+        _wardrobe.Close();
+        _codex.Close();
         _commanders.Show(CommanderCardMapper.Roster(_state.Catalog, _state.Meta.Records), _state.Commander);
         _protocol.Show(RunSetupMapper.Protocol(_state.Mode));
         _depth.Show(RunSetupMapper.Depth(_state.BreachDepth));

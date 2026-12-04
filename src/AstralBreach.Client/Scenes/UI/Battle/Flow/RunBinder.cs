@@ -52,6 +52,7 @@ internal sealed class RunBinder
         _state.Bind(binding, cosmetics);
         RunSnapshot run = binding.Run.GetSnapshot();
         _inspector.BindCatalog(binding.Catalog);
+        _inspector.Clear();
         Dress(run);
         _reward.Close();
         _callout.Stop();

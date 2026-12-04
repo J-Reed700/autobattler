@@ -100,6 +100,18 @@ internal sealed class StandeeRoster
             .Where(pair => pair.Key != excluded && pair.Value.Position.DistanceSquaredTo(epicenter) <= reachSquared)
             .Select(pair => pair.Value);
 
+    /// <summary>Removes every standee immediately without recording deaths.</summary>
+    public void Clear()
+    {
+        foreach (UnitStandee3D standee in _standees.Values)
+        {
+            _layer.RemoveChild(standee);
+            standee.QueueFree();
+        }
+
+        _standees.Clear();
+    }
+
     // Sync shows each standee its unit's snapshot as it adds it, so a standee without one is a broken roster.
     private static BoardUnit UnitOf(UnitId id, UnitStandee3D standee) =>
         new(id, standee.Position, standee.Snapshot ?? throw new InvalidOperationException($"Unit {id.Value}'s standee has shown no snapshot."));

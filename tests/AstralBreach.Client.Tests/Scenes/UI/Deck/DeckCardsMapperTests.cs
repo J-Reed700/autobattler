@@ -177,6 +177,10 @@ public sealed class DeckCardsMapperTests
             select (filter, type));
     }
 
+    [Fact]
+    public void UnknownFilterThrows() =>
+        Assert.Throws<ArgumentOutOfRangeException>(() => DeckCardsMapper.Admits((DeckFilter)999, CardType.Unit));
+
     private DeckCardTileModel Single(RunCardSnapshot card) =>
         Assert.Single(DeckCardsMapper.Map(Shown(_samples.Source(_samples.Run(Inventory([card], [], []))))));
 

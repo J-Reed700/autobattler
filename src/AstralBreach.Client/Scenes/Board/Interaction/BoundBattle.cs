@@ -15,4 +15,10 @@ internal sealed class BoundBattle
         Rules = new SessionBoardRules(session);
         Snapshot = snapshot;
     }
+
+    public void Clear()
+    {
+        Rules = null;
+        Snapshot = null;
+    }
 }
