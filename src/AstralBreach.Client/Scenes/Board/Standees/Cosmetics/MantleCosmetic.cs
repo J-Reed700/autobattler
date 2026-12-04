@@ -10,8 +10,8 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 internal sealed class MantleCosmetic
 {
     // Where behind the card the mantle spreads from: this high, and this far back.
-    private const float Height = 0.84f;
-    private const float Back = -0.20f;
+    private const float Height = 0.92f;
+    private const float Back = -0.28f;
 
     // How far the mantle leans back, as a share of the card's tilt.
     private const float Lean = 0.45f;
@@ -37,7 +37,7 @@ internal sealed class MantleCosmetic
                 {
                     Mesh = new BoxMesh { Size = new Vector3(0.42f - (t * 0.10f), 0.12f, 0.04f) },
                     MaterialOverride = t == 0 ? primary : secondary,
-                    Position = new Vector3(side * (0.58f - (t * 0.06f)), 0.14f - (t * 0.22f), -0.04f),
+                    Position = new Vector3(side * (0.72f - (t * 0.06f)), 0.14f - (t * 0.22f), -0.04f),
                     RotationDegrees = new Vector3(0.0f, -side * 16.0f, side * (22.0f - (t * 18.0f)))
                 });
             }

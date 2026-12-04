@@ -20566,7 +20566,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[3]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
   position = (0.0000, 121.0000)
   size = (1294.0000, 735.0000)
-  minimum_size = (977.0000, 0.0000)
+  minimum_size = (978.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20574,14 +20574,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1288.0000, 996.0000)
-  minimum_size = (971.0000, 996.0000)
+  minimum_size = (972.0000, 996.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (1288.0000, 996.0000)
-  minimum_size = (971.0000, 996.0000)
+  minimum_size = (972.0000, 996.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -20590,7 +20590,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (313.0000, 240.0000)
-  minimum_size = (236.0000, 240.0000)
+  minimum_size = (237.0000, 240.0000)
   custom_minimum_size = (216.0000, 240.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -20598,7 +20598,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (311.0000, 238.0000)
-  minimum_size = (234.0000, 231.0000)
+  minimum_size = (235.0000, 231.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20606,7 +20606,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (311.0000, 236.0000)
-  minimum_size = (234.0000, 229.0000)
+  minimum_size = (235.0000, 229.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20617,7 +20617,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (287.0000, 216.0000)
-  minimum_size = (210.0000, 209.0000)
+  minimum_size = (211.0000, 209.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -20634,15 +20634,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 188.0000)
   size = (287.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 4
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (210.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  size = (211.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[107] #3f93de8654fa6369
@@ -21182,7 +21182,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 51 at frame 52: #540eb3361e6c35cf over 306 blocks
+-- checkpoint 51 at frame 52: #edf8cbf43a8dc1a3 over 306 blocks
 == checkpoint 52 at frame 53: the armory tab: the first card's row carries the module
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -21785,15 +21785,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (210.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  size = (211.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[107] #3f93de8654fa6369
@@ -22639,7 +22639,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 53 at frame 54: #3924e3f6f938dece over 184 blocks
+-- checkpoint 53 at frame 54: #9de91e945c6bc61b over 184 blocks
 == checkpoint 54 at frame 55: the first module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -23272,13 +23272,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (612.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (216.0000, 0.0000)
+  position = (217.0000, 0.0000)
   size = (76.0000, 28.0000)
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -23962,7 +23962,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 55 at frame 56: #28be7314f8034df9 over 190 blocks
+-- checkpoint 55 at frame 56: #f41c9b05f217955e over 190 blocks
 event EquipItemOnCommanderRequested(item_vampiric_fang)
 == checkpoint 56 at frame 57: mounted on the commander
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -24161,15 +24161,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -24431,7 +24431,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -25041,7 +25041,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
--- checkpoint 57 at frame 58: #2ee55065be487d10 over 173 blocks
+-- checkpoint 57 at frame 58: #8840f107eea0e5f5 over 173 blocks
 == checkpoint 58 at frame 59: the last module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -25279,7 +25279,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~ Button visible
-  position = (176.0000, 0.0000)
+  position = (177.0000, 0.0000)
   size = (178.0000, 28.0000)
   minimum_size = (178.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -25552,13 +25552,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (612.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (216.0000, 0.0000)
+  position = (217.0000, 0.0000)
   size = (76.0000, 28.0000)
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -26242,7 +26242,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 59 at frame 60: #72a988e7e9b47e3a over 180 blocks
+-- checkpoint 59 at frame 60: #80156649b210a49b over 180 blocks
 event EquipItemOnCommanderRequested(item_phase_cloak)
 == checkpoint 60 at frame 61: the commander's second slot filled, and the stash empty
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -26441,15 +26441,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~ Button visible
-  position = (176.0000, 0.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  position = (177.0000, 0.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -26609,7 +26609,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -27218,7 +27218,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~
 == checkpoint 61 at frame 62: the first card's mounted module in view
--- checkpoint 62 at frame 63: #22462bc0c74a0ef5 over 165 blocks
+-- checkpoint 62 at frame 63: #be9c0c027534d6ef over 165 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 63 at frame 64: the first card's module taken off from its row, back in the stash
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -27526,7 +27526,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#677af3efe8c4e924
--- checkpoint 64 at frame 65: #a0616c56caa2a3f2 over 174 blocks
+-- checkpoint 64 at frame 65: #e4786f808c202e8f over 174 blocks
 == checkpoint 65 at frame 66: armed with the commander full: only the deployables offer a slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -27758,7 +27758,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1170.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -28708,7 +28708,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 66 at frame 67: the first row's free slot in view
--- checkpoint 67 at frame 68: #df1b380dc3ea1d73 over 179 blocks
+-- checkpoint 67 at frame 68: #5bf2b5baa25055cf over 179 blocks
 event EquipItemOnCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 68 at frame 69: mounted on the first card from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -28907,7 +28907,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -29055,15 +29055,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (210.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  size = (211.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[107] #3f93de8654fa6369
@@ -29683,7 +29683,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 69 at frame 70: the commander's modules in view
--- checkpoint 70 at frame 71: #3e8efd3140379871 over 165 blocks
+-- checkpoint 70 at frame 71: #d775c66e771875a3 over 165 blocks
 event UnequipItemFromCommanderRequested(item_vampiric_fang)
 == checkpoint 71 at frame 72: the commander's first module taken off
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -29731,15 +29731,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -29916,7 +29916,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/v_separation = 10
   columns = 2
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~
--- checkpoint 72 at frame 73: #f452501e64e3aea4 over 173 blocks
+-- checkpoint 72 at frame 73: #0284fabe5bac9c9f over 173 blocks
 == checkpoint 73 at frame 74: that module armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -30154,7 +30154,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[1]~ Button visible
-  position = (162.0000, 0.0000)
+  position = (163.0000, 0.0000)
   size = (178.0000, 28.0000)
   minimum_size = (178.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -30427,13 +30427,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (612.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (216.0000, 0.0000)
+  position = (217.0000, 0.0000)
   size = (76.0000, 28.0000)
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -31118,7 +31118,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
 == checkpoint 74 at frame 75: the first row's last free slot in view
--- checkpoint 75 at frame 76: #09a9aae00e5da0be over 180 blocks
+-- checkpoint 75 at frame 76: #482e59cbc9a5d071 over 180 blocks
 event EquipItemOnCardRequested(1, item_vampiric_fang)
 == checkpoint 76 at frame 77: the first card's second slot filled from its row
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -31317,7 +31317,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
@@ -31465,15 +31465,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (216.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  position = (217.0000, 0.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -32094,7 +32094,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 77 at frame 78: the commander's last module in view
--- checkpoint 78 at frame 79: #7593028f1b0f4050 over 165 blocks
+-- checkpoint 78 at frame 79: #b25eea29c960f1c0 over 165 blocks
 event UnequipItemFromCommanderRequested(item_phase_cloak)
 == checkpoint 79 at frame 80: the commander's last module taken off: the commander is bare
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -32323,7 +32323,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_constants/h_separation = 12
   theme_override_constants/v_separation = 10
   columns = 2
--- checkpoint 80 at frame 81: #07ec80806b47dcc4 over 174 blocks
+-- checkpoint 80 at frame 81: #c76c05fe1a0666e2 over 174 blocks
 == checkpoint 81 at frame 82: armed with the first card full: its row offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -32834,7 +32834,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (612.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -33504,7 +33504,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "+ EQUIP"
--- checkpoint 82 at frame 83: #90d41dd7811092d1 over 179 blocks
+-- checkpoint 82 at frame 83: #42c1188586403e4a over 179 blocks
 == checkpoint 83 at frame 84: the deck tab, armed: the full first card's tile offers no slot
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -33695,7 +33695,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[2]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~ ScrollContainer visible
   position = (0.0000, 181.0000)
   size = (1294.0000, 675.0000)
-  minimum_size = (977.0000, 0.0000)
+  minimum_size = (978.0000, 0.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -33703,14 +33703,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~ VBoxContainer visible
   position = (0.0000, 0.0000)
   size = (1288.0000, 1029.0000)
-  minimum_size = (971.0000, 1029.0000)
+  minimum_size = (972.0000, 1029.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 16
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~ GridContainer visible
   position = (0.0000, 0.0000)
   size = (1288.0000, 1029.0000)
-  minimum_size = (971.0000, 1029.0000)
+  minimum_size = (972.0000, 1029.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 12
@@ -33719,7 +33719,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~ PanelContainer visible
   position = (0.0000, 0.0000)
   size = (313.0000, 265.0000)
-  minimum_size = (236.0000, 265.0000)
+  minimum_size = (237.0000, 265.0000)
   custom_minimum_size = (216.0000, 240.0000)
   layout_mode = 2
   size_flags_horizontal = 3
@@ -33727,7 +33727,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~ VBoxContainer visible
   position = (1.0000, 1.0000)
   size = (311.0000, 263.0000)
-  minimum_size = (234.0000, 263.0000)
+  minimum_size = (235.0000, 263.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -33745,7 +33745,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~ MarginContainer visible
   position = (0.0000, 2.0000)
   size = (311.0000, 261.0000)
-  minimum_size = (234.0000, 261.0000)
+  minimum_size = (235.0000, 261.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -33756,7 +33756,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (12.0000, 10.0000)
   size = (287.0000, 241.0000)
-  minimum_size = (210.0000, 241.0000)
+  minimum_size = (211.0000, 241.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   size_flags_vertical = 3
@@ -33917,15 +33917,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 181.0000)
   size = (287.0000, 60.0000)
-  minimum_size = (210.0000, 60.0000)
+  minimum_size = (211.0000, 60.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 4
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (210.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  size = (211.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[107] #3f93de8654fa6369
@@ -33944,8 +33944,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "⚙ Bulwark Exoskeleton  [×]"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ Button visible
   position = (0.0000, 32.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -36284,7 +36284,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[7]~/[0]~/[1]~/[0]~/[1]~/[0]~
 == checkpoint 84 at frame 85: the first tile's modules in view
--- checkpoint 85 at frame 86: #5d19e247f8620423 over 318 blocks
+-- checkpoint 85 at frame 86: #0ce16a66fea060eb over 318 blocks
 event UnequipItemFromCardRequested(1, item_bulwark_exoskeleton)
 == checkpoint 86 at frame 87: a module taken off the first card from its tile: still armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[1]~/[0]~/[0]~/[7]~/[1]~ Label visible
@@ -36411,15 +36411,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 188.0000)
   size = (287.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 4
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -36437,7 +36437,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "⚙ Vampiric Fang  [×]"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ Button visible
-  position = (174.0000, 0.0000)
+  position = (175.0000, 0.0000)
   size = (76.0000, 28.0000)
   minimum_size = (76.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
@@ -36766,7 +36766,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#a9e1ce9a06cafd20
 == checkpoint 87 at frame 88: the first tile's freed slot in view
--- checkpoint 88 at frame 89: #63377e3a96980906 over 318 blocks
+-- checkpoint 88 at frame 89: #48c0e0a5231e9a4e over 318 blocks
 event EquipItemOnCardRequested(1, item_phase_cloak)
 == checkpoint 89 at frame 90: the armed module mounted on the first card from its tile
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -36970,15 +36970,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 181.0000)
   size = (287.0000, 60.0000)
-  minimum_size = (168.0000, 60.0000)
+  minimum_size = (169.0000, 60.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 4
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ Button visible
   position = (0.0000, 32.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -37606,7 +37606,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[6]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[8]~/[0]~/[1]~/[0]~/[6]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~/[0]~
--- checkpoint 90 at frame 91: #72a99ecaba920245 over 307 blocks
+-- checkpoint 90 at frame 91: #e0ccab6a9700c45e over 307 blocks
 == checkpoint 91 at frame 92: the wardrobe tab: three trophies unlocked, none worn
 resource StyleBoxFlat#cef48edbf4721ca9
   content_margin_left = 14.0000
@@ -41905,15 +41905,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -41931,9 +41931,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "⚙ Vampiric Fang  [×]"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (174.0000, 0.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  position = (175.0000, 0.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -42538,7 +42538,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_fonts/font = FontFile#acd9ab5f92756a64
   theme_override_font_sizes/font_size = 10
   text = "OPEN SLOTS"
--- checkpoint 114 at frame 115: #45bf7fff7d2e16f5 over 174 blocks
+-- checkpoint 114 at frame 115: #7362fcf1640b9493 over 174 blocks
 == checkpoint 115 at frame 116: made: the empty relics tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -43475,15 +43475,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 184.0000)
   size = (287.0000, 60.0000)
-  minimum_size = (168.0000, 60.0000)
+  minimum_size = (169.0000, 60.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 4
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -43502,8 +43502,8 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   text = "⚙ Vampiric Fang  [×]"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~/[1]~ Button visible
   position = (0.0000, 32.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -43698,14 +43698,14 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~ PanelContainer visible
   position = (0.0000, 150.0000)
   size = (287.0000, 42.0000)
-  minimum_size = (140.0000, 42.0000)
+  minimum_size = (139.0000, 42.0000)
   layout_mode = 2
   mouse_filter = 1
   theme_override_styles/panel = StyleBoxFlat#e88f6a148b54ab13
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~ HBoxContainer visible
   position = (1.0000, 1.0000)
   size = (285.0000, 40.0000)
-  minimum_size = (138.0000, 40.0000)
+  minimum_size = (137.0000, 40.0000)
   layout_mode = 2
   theme_override_constants/separation = 0
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~ ColorRect visible
@@ -43721,7 +43721,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~ MarginContainer visible
   position = (2.0000, 0.0000)
   size = (283.0000, 40.0000)
-  minimum_size = (136.0000, 40.0000)
+  minimum_size = (135.0000, 40.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/margin_left = 8
@@ -43731,13 +43731,13 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~ VBoxContainer visible
   position = (8.0000, 5.0000)
   size = (267.0000, 30.0000)
-  minimum_size = (120.0000, 30.0000)
+  minimum_size = (119.0000, 30.0000)
   layout_mode = 2
   theme_override_constants/separation = 2
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~ Label visible
   position = (0.0000, 0.0000)
   size = (267.0000, 14.0000)
-  minimum_size = (120.0000, 14.0000)
+  minimum_size = (119.0000, 14.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.5850, 0.4950, 0.7350, 1.0000)
   theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
@@ -45784,7 +45784,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6]~ HFlowContainer visible
   position = (0.0000, 181.0000)
   size = (287.0000, 60.0000)
-  minimum_size = (168.0000, 60.0000)
+  minimum_size = (169.0000, 60.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -46108,7 +46108,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[0]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[4]~/[0]~/[1]~/[0]~/[1]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~/[7]~
--- checkpoint 120 at frame 121: #945fb08a76d6442d over 307 blocks
+-- checkpoint 120 at frame 121: #0adfdfb2b47c7357 over 307 blocks
 == checkpoint 121 at frame 122: made: both copies on the armory tab
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -46711,15 +46711,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (168.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  size = (169.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[75] #20ad557c320a53d4
@@ -46737,9 +46737,9 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "⚙ Vampiric Fang  [×]"
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ Button visible
-  position = (174.0000, 0.0000)
-  size = (154.0000, 28.0000)
-  minimum_size = (154.0000, 28.0000)
+  position = (175.0000, 0.0000)
+  size = (155.0000, 28.0000)
+  minimum_size = (155.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[131] #4d73231b9b59aa20
@@ -47586,7 +47586,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[4]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[5]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[12]~/[0]~/[1]~/[0]~/[6]~
--- checkpoint 122 at frame 123: #b05aeed4752cde8b over 185 blocks
+-- checkpoint 122 at frame 123: #96a12a2999a8576a over 185 blocks
 == checkpoint 123 at frame 124: made: the second copy armed
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
@@ -48219,7 +48219,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (612.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -49079,7 +49079,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~/[4]~
 == checkpoint 125 at frame 126: opened on the run again, still armed
--- checkpoint 126 at frame 127: #dc5397cc1d16eb6a over 179 blocks
+-- checkpoint 126 at frame 127: #d382cf27252ecbf9 over 179 blocks
 event CloseRequested()
 == checkpoint 127 at frame 128: closed by its button
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden
@@ -49210,7 +49210,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
   size_flags_horizontal = 3
   size_flags_vertical = 3
   horizontal_scroll_mode = 0
--- checkpoint 130 at frame 131: #1d6d15029c8f45a0 over 179 blocks
+-- checkpoint 130 at frame 131: #0b4de117982cbb85 over 179 blocks
 event EquipItemOnCommanderRequested(item_bulwark_exoskeleton)
 == checkpoint 131 at frame 132: the armed module mounted on the commander in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~ MarginContainer visible
@@ -49409,15 +49409,15 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (1176.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 8
   theme_override_constants/v_separation = 6
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[0]~/[1]~/[0]~/[1]~/[1]~/[0]~ Button visible
   position = (0.0000, 0.0000)
-  size = (210.0000, 28.0000)
-  minimum_size = (210.0000, 28.0000)
+  size = (211.0000, 28.0000)
+  minimum_size = (211.0000, 28.0000)
   custom_minimum_size = (0.0000, 28.0000)
   layout_mode = 2
   tooltip_text = text[107] #3f93de8654fa6369
@@ -49577,7 +49577,7 @@ node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[1]~ HFlowContainer visible
   position = (0.0000, 27.0000)
   size = (615.0000, 28.0000)
-  minimum_size = (168.0000, 28.0000)
+  minimum_size = (169.0000, 28.0000)
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/h_separation = 6
@@ -50185,7 +50185,7 @@ gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[3]~
 gone /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay/[1]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~/[4]~
 event CloseRequested()
--- checkpoint 132 at frame 133: #72551587c7a95519 over 165 blocks
+-- checkpoint 132 at frame 133: #bb848b9f737c6f83 over 165 blocks
 event unhandled input: "Escape"
 == checkpoint 133 at frame 134: closed by Escape in battle
 node /DeckViewerGolden/[1]Main/[0]DeckViewerOverlay Control (DeckViewerOverlay) hidden

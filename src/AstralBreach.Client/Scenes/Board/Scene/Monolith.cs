@@ -37,12 +37,19 @@ internal sealed class Monolith
         {
             Name = $"Monolith_{index}",
             Position = new Vector3(x, baseY, z),
-            RotationDegrees = new Vector3((index % 2 == 0 ? 5.0f : -4.0f), -angleDeg + 90.0f, (index % 3 - 1) * 4.5f)
+            RotationDegrees = new Vector3((index % 2 == 0 ? 5.0f : -4.0f), -angleDeg - 90.0f, (index % 3 - 1) * 4.5f)
         };
 
         pillar.AddChild(new MeshInstance3D
         {
-            Mesh = new BoxMesh { Size = new Vector3(0.58f, height, 0.48f) },
+            Mesh = new CylinderMesh
+            {
+                TopRadius = 0.24f,
+                BottomRadius = 0.36f,
+                Height = height,
+                RadialSegments = 6,
+                Rings = 1
+            },
             MaterialOverride = bodyMaterial
         });
 
@@ -76,9 +83,9 @@ internal sealed class Monolith
         };
         pillar.AddChild(new MeshInstance3D
         {
-            Mesh = new BoxMesh { Size = new Vector3(0.10f, height * 0.65f, 0.06f) },
+            Mesh = new BoxMesh { Size = new Vector3(0.09f, height * 0.62f, 0.05f) },
             MaterialOverride = runeMat,
-            Position = new Vector3(0.0f, 0.08f, 0.24f)
+            Position = new Vector3(0.0f, 0.08f, 0.28f)
         });
         return runeMat;
     }

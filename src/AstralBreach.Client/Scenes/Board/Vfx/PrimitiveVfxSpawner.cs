@@ -14,7 +14,7 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
 
     // Seeded, so the same battle throws the same sparks.
     private readonly Random _rng = new(0xA574A1);
-    private BoxMesh? _sparkMesh;
+    private ArrayMesh? _sparkMesh;
 
     public PrimitiveVfxSpawner(Node3D layer, LiveVfx live)
     {
@@ -26,7 +26,7 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
 
     public void Sparks(SparkBurstCue cue)
     {
-        _sparkMesh ??= new BoxMesh { Size = new Vector3(0.085f, 0.085f, 0.085f) };
+        _sparkMesh ??= SparkVfx.CreateShardMesh();
 
         for (int i = 0; i < cue.Count; i++)
         {

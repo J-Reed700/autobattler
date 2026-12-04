@@ -32,7 +32,7 @@ internal sealed class CardBodyStack
         _portraitRect = new TextureRect
         {
             MouseFilter = Control.MouseFilterEnum.Ignore,
-            CustomMinimumSize = new Vector2(0, 56),
+            CustomMinimumSize = new Vector2(0, 52),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered
         };
@@ -76,6 +76,11 @@ internal sealed class CardBodyStack
 
         _divider.Color = AstralPalette.Hairline;
 
+        int descriptionSize = card.Profile.Description.Length > 90 ? 10 : 11;
+        _descriptionLabel.AddThemeFontSizeOverride("normal_font_size", descriptionSize);
+        _descriptionLabel.AddThemeFontSizeOverride("bold_font_size", descriptionSize);
+        _descriptionLabel.AddThemeFontSizeOverride("italics_font_size", descriptionSize);
+        _descriptionLabel.AddThemeFontSizeOverride("bold_italics_font_size", descriptionSize);
         _descriptionLabel.AddThemeColorOverride("default_color", body.Description.Ink);
         _descriptionLabel.Text = body.Description.Text;
     }
