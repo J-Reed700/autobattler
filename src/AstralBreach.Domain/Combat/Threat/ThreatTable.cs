@@ -72,6 +72,54 @@ public sealed class ThreatTable : IReadOnlyThreatTable
 
     public void LockTarget(UnitId actorId, UnitId targetId) => _locks[actorId] = targetId;
 
+    public void ClearActor(UnitId actorId)
+    {
+        _locks.Remove(actorId);
+        foreach ((UnitId ActorId, UnitId OpponentId) key in _threat.Keys.Where(k => k.ActorId == actorId).ToList())
+        {
+            _threat.Remove(key);
+        }
+    }
+
+    public void SeedSquadThreat(IEnumerable<Unit> actors, UnitId targetId, double amount)
+    {
+        if (amount <= 0.0)
+        {
+            return;
+        }
+
+        foreach (Unit actor in actors)
+        {
+            if (actor.IsAlive)
+            {
+                AddThreat(actor.Id, targetId, amount);
+            }
+        }
+    }
+
+    public UnitId? HighestThreatOpponentOf(UnitId actorId, IEnumerable<Unit> candidates)
+    {
+        UnitId? bestId = null;
+        double bestValue = 0.0;
+        foreach (Unit candidate in candidates)
+        {
+            if (!candidate.IsAlive)
+            {
+                continue;
+            }
+
+            double value = ThreatOf(actorId, candidate.Id);
+            if (value > bestValue + ThreatTuning.ThreatTieEpsilon ||
+                (value > 0.0 && Math.Abs(value - bestValue) <= ThreatTuning.ThreatTieEpsilon && (!bestId.HasValue || candidate.Id < bestId.Value)))
+            {
+                bestValue = value;
+                bestId = candidate.Id;
+            }
+        }
+
+        return bestId;
+    }
+
     public void DecayTick()
     {
         if (_threat.Count == 0)
@@ -120,7 +168,7 @@ public sealed class ThreatTable : IReadOnlyThreatTable
     }
 
     private static double ArchetypeMultiplier(Unit unit) =>
-        unit.Definition.Profile.MovementArchetype == MovementArchetype.Bulwark
+        unit.MovementArchetype == MovementArchetype.Bulwark
             ? ThreatTuning.BulwarkThreatMultiplier
             : 1.0;
 }

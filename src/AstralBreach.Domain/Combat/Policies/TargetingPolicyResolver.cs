@@ -30,7 +30,7 @@ public sealed class TargetingPolicyResolver : ITargetingPolicy
 
         IReadOnlyList<PositionedUnit> eligible = CommanderScreening.Filter(context.Actor.Unit, context.Enemies);
         TargetSelection? picked = ThreatTargetEvaluator.TrySelectByThreat(context, eligible)
-            ?? PolicyFor(context.Actor.Unit.Definition.Profile.TargetingPriority)
+            ?? PolicyFor(context.Actor.Unit.TargetingPriority)
                 .SelectTarget(new TargetingContext(context.Actor, eligible, context.Threat));
 
         return picked.HasValue

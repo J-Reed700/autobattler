@@ -152,7 +152,8 @@ public sealed class BattleAggregate : IBattleCombatContext
         }
 
         _a.Timeline.BeginClashPulse(pulseDurationTicks);
-        _a.PulseStart.Start(PlayerCommanderId);
+        IReadOnlyList<Unit> arrived = _a.PulseStart.Start(PlayerCommanderId);
+        _a.BossPhases.ApplyActiveOrderToWave(arrived);
         _a.PulseOpening.StaggerCooldowns();
         AnnouncePulse();
     }
@@ -187,7 +188,8 @@ public sealed class BattleAggregate : IBattleCombatContext
         }
 
         _a.Timeline.AdvanceRealtimePulse();
-        _a.PulseStart.Start(PlayerCommanderId);
+        IReadOnlyList<Unit> arrived = _a.PulseStart.Start(PlayerCommanderId);
+        _a.BossPhases.ApplyActiveOrderToWave(arrived);
         AnnouncePulse();
     }
 

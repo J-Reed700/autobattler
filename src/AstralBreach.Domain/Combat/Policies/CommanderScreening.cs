@@ -11,7 +11,7 @@ internal static class CommanderScreening
 {
     public static IReadOnlyList<PositionedUnit> Filter(Unit? actor, IReadOnlyList<PositionedUnit> enemies)
     {
-        if (actor?.Definition.Profile.TargetingPriority == TargetingPriority.CommanderHunter)
+        if (actor?.TargetingPriority == TargetingPriority.CommanderHunter)
         {
             return enemies;
         }
@@ -22,7 +22,7 @@ internal static class CommanderScreening
 
     public static IReadOnlyList<Unit> FilterUnits(Unit? actor, IReadOnlyList<Unit> enemies)
     {
-        if (actor?.Definition.Profile.TargetingPriority == TargetingPriority.CommanderHunter)
+        if (actor?.TargetingPriority == TargetingPriority.CommanderHunter)
         {
             return enemies;
         }

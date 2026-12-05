@@ -3,6 +3,7 @@ using AstralBreach.Domain.Battle.Polarity;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
+using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -22,8 +23,8 @@ internal sealed class PulseStart(
     PulseOpening opening,
     BattleTimeline timeline)
 {
-    /// <summary>Starts the timeline's current pulse, in the name of <paramref name="commanderId"/>.</summary>
-    public void Start(UnitId commanderId)
+    /// <summary>Starts the timeline's current pulse in the name of <paramref name="commanderId"/> and returns the newly arrived enemies.</summary>
+    public IReadOnlyList<Unit> Start(UnitId commanderId)
     {
         RenewAllowances();
         if (timeline.PulseNumber > ReinforcementWaves.OpeningPulse)
@@ -32,8 +33,9 @@ internal sealed class PulseStart(
         }
 
         GrantForgeStars();
-        waves.SpawnDue(timeline.PulseNumber);
+        IReadOnlyList<Unit> arrived = waves.SpawnDue(timeline.PulseNumber);
         opening.Apply(commanderId);
+        return arrived;
     }
 
     /// <summary>

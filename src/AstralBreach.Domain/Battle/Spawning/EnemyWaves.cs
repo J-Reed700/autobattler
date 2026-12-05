@@ -18,6 +18,7 @@ internal sealed class EnemyWaves
     private readonly UnitSpawner _spawner;
     private readonly List<EnemySpawnSpec> _pending;
     private readonly List<SkippedSpawn> _skipped = [];
+    private int _highestSpawnedPulse = ReinforcementWaves.OpeningPulse;
 
     public EnemyWaves(
         IReadOnlyList<EnemySpawnSpec> spawns,
@@ -52,7 +53,8 @@ internal sealed class EnemyWaves
 
     public int NextWaveCount => NextWavePulse is int next ? _pending.Count(spawn => spawn.SpawnPulse == next) : 0;
 
-    public int CurrentWave(int pulseNumber) => Math.Clamp(pulseNumber, ReinforcementWaves.OpeningPulse, TotalWaves);
+    public int CurrentWave(int pulseNumber) =>
+        Math.Clamp(Math.Max(pulseNumber, _highestSpawnedPulse), ReinforcementWaves.OpeningPulse, TotalWaves);
 
     public UnitId? DoctrineBearerId => _doctrine.BearerId;
 
@@ -70,20 +72,47 @@ internal sealed class EnemyWaves
     }
 
     /// <summary>Brings in every wave due by <paramref name="pulseNumber"/>, the last listed first, by the same spawn rule.</summary>
-    public void SpawnDue(int pulseNumber)
+    public IReadOnlyList<Unit> SpawnDue(int pulseNumber) =>
+        SpawnWhere(spawn => spawn.SpawnPulse <= pulseNumber, pulseNumber);
+
+    /// <summary>Brings in the earliest pending wave ahead of its scheduled pulse, if any remain.</summary>
+    public IReadOnlyList<Unit> SpawnNextWave()
     {
+        if (NextWavePulse is not int nextPulse)
+        {
+            return [];
+        }
+
+        return SpawnWhere(spawn => spawn.SpawnPulse == nextPulse, nextPulse);
+    }
+
+    private List<Unit> SpawnWhere(Func<EnemySpawnSpec, bool> due, int wavePulse)
+    {
+        var spawned = new List<Unit>();
+        bool anyMatched = false;
         for (int i = _pending.Count - 1; i >= 0; i--)
         {
             EnemySpawnSpec spawn = _pending[i];
-            if (spawn.SpawnPulse <= pulseNumber)
+            if (due(spawn))
             {
+                anyMatched = true;
                 _pending.RemoveAt(i);
-                Spawn(spawn);
+                if (Spawn(spawn) is { } arrived)
+                {
+                    spawned.Add(arrived);
+                }
             }
         }
+
+        if (anyMatched)
+        {
+            _highestSpawnedPulse = Math.Max(_highestSpawnedPulse, wavePulse);
+        }
+
+        return spawned;
     }
 
-    private void Spawn(EnemySpawnSpec spawn)
+    private Unit? Spawn(EnemySpawnSpec spawn)
     {
         HexCoord preferred = HexCoord.FromOffset(spawn.Col, spawn.Row);
         if (!_roster.Grid.IsInBounds(preferred))
@@ -95,11 +124,12 @@ internal sealed class EnemyWaves
         if (!hex.HasValue)
         {
             _skipped.Add(new SkippedSpawn(spawn, SpawnSkipReason.NoOpenHex));
-            return;
+            return null;
         }
 
         Unit unit = _spawner.TrySpawn(_doctrine.ArrivalOf(spawn, _units.Get(spawn.UnitDefId), hex.Value))
             ?? throw new InvalidOperationException($"The spawn of {spawn.UnitDefId.Value} found hex {hex.Value} open, yet it was not placed.");
         _doctrine.Arrived(spawn, unit);
+        return unit;
     }
 }

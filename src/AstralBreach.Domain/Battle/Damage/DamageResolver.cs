@@ -2,7 +2,6 @@ using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
-using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -11,14 +10,13 @@ namespace AstralBreach.Domain.Battle.Damage;
 
 /// <summary>
 /// Resolves one hit on a living unit, in order: its bonuses and critical roll, the hit itself through shield and
-/// armour, what a landed hit sets off, the target's thorns, the source's execute, and the target's death.
+/// armour, what a landed hit sets off, the target's thorns, the source's execute, and the target's death or survival.
 /// </summary>
 internal sealed class DamageResolver(
     BattleRoster roster,
     DamageBonuses bonuses,
     UnitEffects effects,
-    UnitDeaths deaths,
-    ThreatTable threat,
+    DamageSinks sinks,
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
@@ -56,7 +54,11 @@ internal sealed class DamageResolver(
         Execute(source, target);
         if (result.KilledTarget)
         {
-            deaths.Handle(target, sourceId);
+            sinks.Deaths.Handle(target, sourceId);
+        }
+        else if (target.IsAlive && result.HpDamage > 0)
+        {
+            sinks.OnDamageSurvived(target, source);
         }
 
         return result;
@@ -82,7 +84,7 @@ internal sealed class DamageResolver(
 
         if (target.IsAlive && source is not null && source.IsAlive && source.Faction != target.Faction)
         {
-            threat.RecordDamage(source, target, result.FinalAmount);
+            sinks.Threat.RecordDamage(source, target, result.FinalAmount);
         }
     }
 

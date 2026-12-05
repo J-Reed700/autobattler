@@ -67,6 +67,12 @@ internal static class UnitDossierView
             content.AddChild(DossierSubCard.Create(innate));
         }
 
+        // Boss Phases
+        foreach (DossierSubCardModel phase in sections.BossPhases)
+        {
+            content.AddChild(DossierSubCard.Create(phase));
+        }
+
         // Active Statuses
         if (sections.Statuses is { } statuses)
         {

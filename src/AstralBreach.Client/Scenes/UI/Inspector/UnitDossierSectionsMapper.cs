@@ -24,6 +24,7 @@ internal static class UnitDossierSectionsMapper
             active is null ? null : DossierSubCardModel.Titled(UnitDossierText.Active(active.Name), active.Description, AstralPalette.ManaBlue),
             [.. kit.InnateTriggers.Select(innate =>
                 DossierSubCardModel.Titled(UnitDossierText.Innate(innate.Name), innate.Description, AstralPalette.AccentBrass))],
+            BossPhaseCardMapper.Map(unit, definition),
             DossierBadges.Statuses(unit.Condition.Statuses),
             [.. unit.Loadout.AttachedAugments.Select(augmentId => ArmamentCardMapper.Map(augmentId, catalog))],
             DossierGearMapper.Map(unit.Loadout.EquippedItemIds, catalog));

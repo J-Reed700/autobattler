@@ -24,13 +24,18 @@ internal static class JuicePlanner
             batch.Streak.Called());
     }
 
-    // Dramatic center-screen callouts, prioritized so overlapping events stay crisp: a boss's arrival, then an apex
-    // or veteran promotion, then a kill streak, then a polarity shift.
+    // Dramatic center-screen callouts, prioritized so overlapping events stay crisp: a boss's arrival, a boss's phase
+    // shift, an apex or veteran promotion, a kill streak, then a polarity shift.
     private static MomentCue? CalloutFor(JuiceBatch batch, StreakCallout? streak)
     {
-        if (batch.Boss is not null)
+        if (batch.Boss is { PhaseNumber: null })
         {
             return MomentCue.BossContact;
+        }
+
+        if (batch.BossPhase is { } shift)
+        {
+            return new MomentCue($"PHASE {shift.PhaseNumber} · {shift.PhaseName.ToUpperInvariant()}", BattleTone.EnemyAccent);
         }
 
         if (PromotionCue(batch.MaxPromotedStage) is { } promotion)
@@ -95,7 +100,7 @@ internal static class JuicePlanner
 
         AddIf(sounds, batch.Has(BatchMoment.Damage) && !batch.Has(BatchMoment.Crit) && !batch.Has(BatchMoment.ShieldBreak), SfxCueId.Damage);
         AddIf(sounds, batch.Has(BatchMoment.StatusProc), SfxCueId.StatusProc);
-        AddIf(sounds, batch.ShiftedPolarity is not null, SfxCueId.PolarityShift);
+        AddIf(sounds, batch.ShiftedPolarity is not null || batch.Has(BatchMoment.BossPhaseShift), SfxCueId.PolarityShift);
         AddIf(sounds, batch.Has(BatchMoment.Cast), SfxCueId.AbilityCast);
         AddIf(sounds, batch.Has(BatchMoment.ShieldGain) && !batch.Has(BatchMoment.ShieldBreak), SfxCueId.Shield);
         return sounds;

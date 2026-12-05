@@ -28,6 +28,9 @@ internal static class VitalBars
     private const float LabelRise = 4.5f;
     private const int LabelFontSize = 10;
 
+    // Width of each boss phase threshold notch along the HP bar.
+    private const float PhaseNotchWidth = 2.0f;
+
     /// <summary>The dark plate behind <paramref name="unit"/>'s bars when they are centred under <paramref name="anchor"/>.</summary>
     public static Rect2 Plate(UnitSnapshot unit, Vector2 anchor) => new(
         BarsOrigin(anchor) + new Vector2(-PlatePadding, -PlateTopPadding),
@@ -67,6 +70,11 @@ internal static class VitalBars
         Color hpColor = unit.Faction == Faction.Player ? AstralPalette.HpGreen : AstralPalette.HpRed;
         frame.Canvas.DrawRect(new Rect2(origin, new Vector2(Width * hpRatio, HpHeight)), hpColor);
 
+        if (unit.Condition.BossPhase is { Thresholds.Count: > 0 } phase)
+        {
+            PaintPhaseNotches(frame, origin, hpRatio, phase);
+        }
+
         // Shield cyan overlay strip
         if (unit.Condition.Shield > 0 && unit.Stats.MaxHp > 0)
         {
@@ -76,5 +84,15 @@ internal static class VitalBars
         // Crisp numeric HP
         string hpLabel = unit.Condition.Shield > 0 ? $"{unit.Condition.CurrentHp}+{unit.Condition.Shield}" : $"{unit.Condition.CurrentHp}";
         ShadowedText.Draw(frame, origin + new Vector2(0.0f, -LabelRise), hpLabel, Width, LabelFontSize, Colors.White, Colors.Black);
+    }
+
+    private static void PaintPhaseNotches(OverlayFrame frame, Vector2 origin, float hpRatio, BossPhaseSnapshot phase)
+    {
+        foreach (double threshold in phase.Thresholds)
+        {
+            float notchX = origin.X + (Width * Mathf.Clamp((float)threshold, 0.0f, 1.0f)) - (PhaseNotchWidth * 0.5f);
+            Color notchColor = hpRatio > threshold ? AstralPalette.Gold : BoardPalette.TelemetryPlate;
+            frame.Canvas.DrawRect(new Rect2(new Vector2(notchX, origin.Y), new Vector2(PhaseNotchWidth, HpHeight)), notchColor);
+        }
     }
 }

@@ -169,5 +169,11 @@ public enum ContentProblemKind
     /// Two units define active abilities with the same id; it lies at the later unit's ability id, and the value is
     /// that id.
     /// </summary>
-    DuplicateAbilityId = 35
+    DuplicateAbilityId = 35,
+
+    /// <summary>A unit other than a boss declares boss phases, which only bosses enter.</summary>
+    BossPhasesOnNonBoss = 36,
+
+    /// <summary>A boss phase states an HP threshold that is not strictly lower than the phase before it.</summary>
+    BossPhaseThresholdsNotDescending = 37
 }

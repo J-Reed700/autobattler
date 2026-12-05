@@ -27,7 +27,8 @@ internal sealed class EventJuices
         new PolarityShiftedJuice(),
         new CommanderDamagedJuice(),
         new AbilityCastJuice(),
-        new ShieldGainedJuice()
+        new ShieldGainedJuice(),
+        new BossPhaseShiftedJuice()
     ];
 
     /// <summary>

@@ -190,8 +190,8 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("ACT FINALE • APEX ENCOUNTER", AstralPalette.BossAccent),
             pattern: @"Boss(?:es)?",
-            body: $"Act-ending apex encounter guarding progression through {Acts}. Execute thresholds are {Halved(Rules.Combat.ExecuteBossThresholdShare)} against Bosses, and at Breach Depth {Amount(Breach.EliteBossDepth)} Bosses gain {EliteBossBoost}.",
-            relatedIds: ["elite", "execute", "breach_depth"]),
+            body: $"Act-ending apex encounter guarding progression through {Acts}. Bosses shift phases at marked HP bar notches—swapping AI stance, surging pending waves early, and broadcasting squad focus orders. Execute thresholds are {Halved(Rules.Combat.ExecuteBossThresholdShare)} against Bosses, and at Breach Depth {Amount(Breach.EliteBossDepth)} Bosses gain {EliteBossBoost}.",
+            relatedIds: ["elite", "execute", "threat", "breach_depth"]),
 
         GlossaryTerm.Of(
             id: "polarity",

@@ -38,7 +38,7 @@ public sealed class MovementPolicyResolver : IMovementPolicy
 
         return actor.IsCommander
             ? _commander.DecideMove(situation)
-            : PolicyFor(actor.Definition.Profile.MovementArchetype).DecideMove(situation);
+            : PolicyFor(actor.MovementArchetype).DecideMove(situation);
     }
 
     private IMovementPolicy PolicyFor(MovementArchetype archetype) => archetype switch

@@ -2956,31 +2956,31 @@ log text lines: 59
 -- checkpoint 246 at frame 247: #cca60e9ce8946d12 over 18 blocks
 -- checkpoint 247 at frame 248: #cca60e9ce8946d12 over 18 blocks
 -- checkpoint 248 at frame 249: #7fe1e6a10f6f17f1 over 18 blocks
--- checkpoint 249 at frame 250: #a865c6c8e3b9e8f7 over 18 blocks
--- checkpoint 250 at frame 251: #6a31ea961fcc6263 over 18 blocks
--- checkpoint 251 at frame 252: #acdd9528f00e4235 over 18 blocks
--- checkpoint 252 at frame 253: #62aee609ef7b8ab7 over 18 blocks
--- checkpoint 253 at frame 254: #62aee609ef7b8ab7 over 18 blocks
--- checkpoint 254 at frame 255: #62aee609ef7b8ab7 over 18 blocks
--- checkpoint 255 at frame 256: #f6633c3aad261037 over 18 blocks
--- checkpoint 256 at frame 257: #f6633c3aad261037 over 18 blocks
--- checkpoint 257 at frame 258: #f6633c3aad261037 over 18 blocks
--- checkpoint 258 at frame 259: #f6633c3aad261037 over 18 blocks
--- checkpoint 259 at frame 260: #ea208aa584d0ff27 over 18 blocks
--- checkpoint 260 at frame 261: #04a67a9c05315948 over 18 blocks
--- checkpoint 261 at frame 262: #04a67a9c05315948 over 18 blocks
--- checkpoint 262 at frame 263: #04a67a9c05315948 over 18 blocks
--- checkpoint 263 at frame 264: #04a67a9c05315948 over 18 blocks
--- checkpoint 264 at frame 265: #04a67a9c05315948 over 18 blocks
--- checkpoint 265 at frame 266: #04a67a9c05315948 over 18 blocks
--- checkpoint 266 at frame 267: #656afa37fc5275ff over 18 blocks
--- checkpoint 267 at frame 268: #656afa37fc5275ff over 18 blocks
--- checkpoint 268 at frame 269: #7baa540692a67d39 over 18 blocks
--- checkpoint 269 at frame 270: #7baa540692a67d39 over 18 blocks
--- checkpoint 270 at frame 271: #7baa540692a67d39 over 18 blocks
--- checkpoint 271 at frame 272: #5088aec86bff5d78 over 18 blocks
--- checkpoint 272 at frame 273: #5088aec86bff5d78 over 18 blocks
--- checkpoint 273 at frame 274: #5088aec86bff5d78 over 18 blocks
+-- checkpoint 249 at frame 250: #b557160b4c440549 over 18 blocks
+-- checkpoint 250 at frame 251: #250057515c8fd743 over 18 blocks
+-- checkpoint 251 at frame 252: #be00ca54da529aaf over 18 blocks
+-- checkpoint 252 at frame 253: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 253 at frame 254: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 254 at frame 255: #2a3468dcfd92376d over 18 blocks
+-- checkpoint 255 at frame 256: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 256 at frame 257: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 257 at frame 258: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 258 at frame 259: #9e0b9977adc68dd5 over 18 blocks
+-- checkpoint 259 at frame 260: #a5146c0ed0877f03 over 18 blocks
+-- checkpoint 260 at frame 261: #f749f592948ccc81 over 18 blocks
+-- checkpoint 261 at frame 262: #f749f592948ccc81 over 18 blocks
+-- checkpoint 262 at frame 263: #f749f592948ccc81 over 18 blocks
+-- checkpoint 263 at frame 264: #f749f592948ccc81 over 18 blocks
+-- checkpoint 264 at frame 265: #f749f592948ccc81 over 18 blocks
+-- checkpoint 265 at frame 266: #f749f592948ccc81 over 18 blocks
+-- checkpoint 266 at frame 267: #f9aa6dbbf3876596 over 18 blocks
+-- checkpoint 267 at frame 268: #f9aa6dbbf3876596 over 18 blocks
+-- checkpoint 268 at frame 269: #ec284197881149f3 over 18 blocks
+-- checkpoint 269 at frame 270: #ec284197881149f3 over 18 blocks
+-- checkpoint 270 at frame 271: #ec284197881149f3 over 18 blocks
+-- checkpoint 271 at frame 272: #7f1a9b81525ddaf9 over 18 blocks
+-- checkpoint 272 at frame 273: #7f1a9b81525ddaf9 over 18 blocks
+-- checkpoint 273 at frame 274: #7f1a9b81525ddaf9 over 18 blocks
 == checkpoint 274 at frame 275: boss beaten: pulse 3 over after 50 steps, InProgress
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~ MarginContainer visible
   position = (1.0000, 1.0000)
@@ -3022,165 +3022,6 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "123"
-  horizontal_alignment = 2
-  vertical_alignment = 1
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
-  position = (0.0000, 35.0000)
-  size = (286.0000, 200.0000)
-  minimum_size = (1.0000, 0.0000)
-  layout_mode = 2
-  size_flags_horizontal = 3
-  size_flags_vertical = 3
-  focus_mode = 2
-  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
-  theme_override_fonts/normal_font = FontFile#acd9ab5f92756a64
-  theme_override_fonts/bold_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/bold_italics_font = FontFile#bf31b866a38f2505
-  theme_override_fonts/italics_font = FontFile#acd9ab5f92756a64
-  theme_override_font_sizes/normal_font_size = 11
-  theme_override_font_sizes/bold_font_size = 11
-  bbcode_enabled = true
-  text = text[19732] #e7fc49bbf7504710
-  scroll_following = true
-  selection_enabled = true
-log text lines: 123
-  "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
-  "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
-  "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Hardlight Pylon[/color]"
-  "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
-  "[color=#636E80][0.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
-  "[color=#636E80][2.1s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][2.2s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][3.3s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][3.5s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][4.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
-  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Hardlight Pylon[/color]: [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][5.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Spore Skitterer[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Plasma Marksman[/color]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
-  "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
-  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
-  "[color=#636E80][5.4s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-17 HP[/color]"
-  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][5.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][5.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Breach Trooper[/color] [color=#636E80]by[/color] [color=#ECEFF4]Commander Vaelis[/color]"
-  "[color=#636E80][6.2s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][6.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][6.4s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][6.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][6.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][6.7s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][7.3s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][7.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][7.5s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][7.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][7.6s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Rotary Scrap Barrage[/color]"
-  "[color=#636E80][7.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-8 shd[/color]"
-  "[color=#636E80][7.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-16 shd[/color]"
-  "[color=#636E80][7.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#E6BE78](8)[/color]"
-  "[color=#636E80][7.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][8.2s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
-  "[color=#636E80][8.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
-  "[color=#636E80][8.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
-  "[color=#636E80][8.9s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-8 shd[/color]"
-  "[color=#636E80][8.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][9.1s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
-  "[color=#636E80][9.1s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][9.9s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-18 HP[/color]"
-  "[color=#636E80][9.9s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
-  "[color=#636E80][10.0s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
-  "[color=#636E80][10.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][10.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Flux Battery[/color]"
-  "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Breach Trooper[/color]"
-  "[color=#636E80][10.0s][/color] [b][color=#D2A65A]── PULSE 3 ──[/color][/b]"
-  "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
-  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-7 shd[/color] [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-1 HP[/color]"
-  "[color=#636E80][10.2s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]by[/color] [color=#ECEFF4]Flux Battery[/color]"
-  "[color=#636E80][10.9s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][10.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][11.0s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][11.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][11.4s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][11.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][11.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
-  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-20 HP[/color]"
-  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][11.8s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][11.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.1s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][12.1s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.5s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][12.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
-  "[color=#636E80][12.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]·[/color] [color=#9EAABB]Capacitor Surge[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-13 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Rotary Scrap Barrage[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-6 shd[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-14 shd[/color]"
-  "[color=#636E80][12.7s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
-  "[color=#636E80][12.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][12.8s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]·[/color] [color=#9EAABB]Superheated Bolt[/color]"
-  "[color=#636E80][12.8s][/color] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-22 shd[/color]"
-  "[color=#636E80][12.9s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-14 shd[/color]"
-  "[color=#636E80][12.9s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](14)[/color]"
-  "[color=#636E80][12.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][13.2s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color] [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][13.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][13.6s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][13.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][13.7s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-3 HP[/color]"
-  "[color=#636E80][13.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
-  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][14.5s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
-  "[color=#636E80][14.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][14.8s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
-  "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
-  "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
--- checkpoint 275 at frame 276: #e89cd298013a8811 over 18 blocks
--- checkpoint 276 at frame 277: #e89cd298013a8811 over 18 blocks
--- checkpoint 277 at frame 278: #e89cd298013a8811 over 18 blocks
--- checkpoint 278 at frame 279: #e89cd298013a8811 over 18 blocks
-== checkpoint 279 at frame 280: boss beaten: the hand played before pulse 4
-node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
-  position = (184.0000, 4.0000)
-  size = (18.0000, 14.0000)
-  minimum_size = (18.0000, 14.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 10
   text = "124"
   horizontal_alignment = 2
   vertical_alignment = 1
@@ -3200,7 +3041,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[19858] #adb941099b129583
+  text = text[19981] #00abc155a4550985
   scroll_following = true
   selection_enabled = true
 log text lines: 124
@@ -3287,15 +3128,16 @@ log text lines: 124
   "[color=#636E80][12.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]·[/color] [color=#9EAABB]Capacitor Surge[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#C85360]PHASE 2[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Crusher Overdrive[/color] [color=#636E80]· Focus Spore Skitterer[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-8 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
@@ -3327,8 +3169,11 @@ log text lines: 124
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
   "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
-  "[color=#636E80][15.0s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Flux Battery[/color] [color=#9EAABB]→ T2[/color]"
-== checkpoint 280 at frame 281: boss beaten: pulse 4 started
+-- checkpoint 275 at frame 276: #9280b74653c68d18 over 18 blocks
+-- checkpoint 276 at frame 277: #9280b74653c68d18 over 18 blocks
+-- checkpoint 277 at frame 278: #9280b74653c68d18 over 18 blocks
+-- checkpoint 278 at frame 279: #9280b74653c68d18 over 18 blocks
+== checkpoint 279 at frame 280: boss beaten: the hand played before pulse 4
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -3337,7 +3182,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "126"
+  text = "125"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
@@ -3356,10 +3201,10 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[20040] #98d9dc894c1fd115
+  text = text[20107] #261a0945a1b39417
   scroll_following = true
   selection_enabled = true
-log text lines: 126
+log text lines: 125
   "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
   "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
   "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Hardlight Pylon[/color]"
@@ -3443,15 +3288,16 @@ log text lines: 126
   "[color=#636E80][12.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]·[/color] [color=#9EAABB]Capacitor Surge[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#C85360]PHASE 2[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Crusher Overdrive[/color] [color=#636E80]· Focus Spore Skitterer[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-8 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
@@ -3484,24 +3330,7 @@ log text lines: 126
   "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
   "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][15.0s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Flux Battery[/color] [color=#9EAABB]→ T2[/color]"
-  "[color=#636E80][15.0s][/color] [b][color=#D2A65A]── PULSE 4 ──[/color][/b]"
-  "[color=#636E80][15.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
--- checkpoint 281 at frame 282: #7821b5a0ed5c980c over 18 blocks
--- checkpoint 282 at frame 283: #7821b5a0ed5c980c over 18 blocks
--- checkpoint 283 at frame 284: #7821b5a0ed5c980c over 18 blocks
--- checkpoint 284 at frame 285: #a3f375c032df3655 over 18 blocks
--- checkpoint 285 at frame 286: #a3f375c032df3655 over 18 blocks
--- checkpoint 286 at frame 287: #160bc2f0b5502239 over 18 blocks
--- checkpoint 287 at frame 288: #160bc2f0b5502239 over 18 blocks
--- checkpoint 288 at frame 289: #160bc2f0b5502239 over 18 blocks
--- checkpoint 289 at frame 290: #160bc2f0b5502239 over 18 blocks
--- checkpoint 290 at frame 291: #c5c046e25c687bca over 18 blocks
--- checkpoint 291 at frame 292: #c5c046e25c687bca over 18 blocks
--- checkpoint 292 at frame 293: #c5c046e25c687bca over 18 blocks
--- checkpoint 293 at frame 294: #a1a89cc1e00ca76c over 18 blocks
--- checkpoint 294 at frame 295: #a1a89cc1e00ca76c over 18 blocks
--- checkpoint 295 at frame 296: #8d1788eec54493ea over 18 blocks
-== checkpoint 296 at frame 297: boss beaten: pulse 4 over after 15 steps, Victory
+== checkpoint 280 at frame 281: boss beaten: pulse 4 started
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
   position = (184.0000, 4.0000)
   size = (18.0000, 14.0000)
@@ -3510,7 +3339,7 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visi
   theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 10
-  text = "140"
+  text = "127"
   horizontal_alignment = 2
   vertical_alignment = 1
 node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
@@ -3529,10 +3358,18 @@ node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel v
   theme_override_font_sizes/normal_font_size = 11
   theme_override_font_sizes/bold_font_size = 11
   bbcode_enabled = true
-  text = text[22948] #d1ca383f585d74aa
+  text = text[20289] #d80087d018c71650
   scroll_following = true
   selection_enabled = true
-log text lines: 140
+log text lines: 127
+  "[color=#D2A65A]── BATTLE ENGAGED · WAVE 1/3 ──[/color]"
+  "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Aegis Bulwark[/color]"
+  "[color=#636E80][0.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Hardlight Pylon[/color]"
+  "[color=#636E80][0.0s][/color] [b][color=#D2A65A]── PULSE 1 ──[/color][/b]"
+  "[color=#636E80][0.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
+  "[color=#636E80][2.1s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
+  "[color=#636E80][2.2s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
+  "[color=#636E80][3.3s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
   "[color=#636E80][3.5s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
   "[color=#636E80][4.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
   "[color=#636E80][4.8s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
@@ -3608,15 +3445,181 @@ log text lines: 140
   "[color=#636E80][12.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]·[/color] [color=#9EAABB]Capacitor Surge[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#C85360]PHASE 2[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Crusher Overdrive[/color] [color=#636E80]· Focus Spore Skitterer[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-8 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
-  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Rotary Scrap Barrage[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-6 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-14 shd[/color]"
+  "[color=#636E80][12.7s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
+  "[color=#636E80][12.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.8s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]·[/color] [color=#9EAABB]Superheated Bolt[/color]"
+  "[color=#636E80][12.8s][/color] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-22 shd[/color]"
+  "[color=#636E80][12.9s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-14 shd[/color]"
+  "[color=#636E80][12.9s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](14)[/color]"
+  "[color=#636E80][12.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][13.2s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color] [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][13.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][13.6s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][13.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][13.7s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][13.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][14.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][14.5s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][14.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][14.8s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][14.8s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
+  "[color=#636E80][14.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][15.0s][/color] [color=#D2A65A]PROMOTE[/color] [color=#ECEFF4]Flux Battery[/color] [color=#9EAABB]→ T2[/color]"
+  "[color=#636E80][15.0s][/color] [b][color=#D2A65A]── PULSE 4 ──[/color][/b]"
+  "[color=#636E80][15.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
+-- checkpoint 281 at frame 282: #66f42b10c233e65a over 18 blocks
+-- checkpoint 282 at frame 283: #66f42b10c233e65a over 18 blocks
+-- checkpoint 283 at frame 284: #66f42b10c233e65a over 18 blocks
+-- checkpoint 284 at frame 285: #c8e3ad49c0a6553f over 18 blocks
+-- checkpoint 285 at frame 286: #c8e3ad49c0a6553f over 18 blocks
+-- checkpoint 286 at frame 287: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 287 at frame 288: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 288 at frame 289: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 289 at frame 290: #4e7b8eeed8d01c2f over 18 blocks
+-- checkpoint 290 at frame 291: #ae6bb4c6b5439cd2 over 18 blocks
+-- checkpoint 291 at frame 292: #8c8639194515c2a2 over 18 blocks
+-- checkpoint 292 at frame 293: #8c8639194515c2a2 over 18 blocks
+-- checkpoint 293 at frame 294: #cf770979e9be4078 over 18 blocks
+-- checkpoint 294 at frame 295: #cf770979e9be4078 over 18 blocks
+-- checkpoint 295 at frame 296: #4d9c5af38b7b6a51 over 18 blocks
+== checkpoint 296 at frame 297: boss beaten: pulse 4 over after 15 steps, Victory
+node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[0]~/[1]~ Label visible
+  position = (184.0000, 4.0000)
+  size = (18.0000, 14.0000)
+  minimum_size = (18.0000, 14.0000)
+  layout_mode = 2
+  theme_override_colors/font_color = rgba(0.3900, 0.4320, 0.5020, 1.0000)
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 10
+  text = "140"
+  horizontal_alignment = 2
+  vertical_alignment = 1
+node /CombatLogGolden/[0]Main/[0]RightDock/[1]Log/[0]~/[0]~/[2]~ RichTextLabel visible
+  position = (0.0000, 35.0000)
+  size = (286.0000, 200.0000)
+  minimum_size = (1.0000, 0.0000)
+  layout_mode = 2
+  size_flags_horizontal = 3
+  size_flags_vertical = 3
+  focus_mode = 2
+  theme_override_colors/default_color = rgba(0.6200, 0.6650, 0.7350, 1.0000)
+  theme_override_fonts/normal_font = FontFile#acd9ab5f92756a64
+  theme_override_fonts/bold_font = FontFile#bf31b866a38f2505
+  theme_override_fonts/bold_italics_font = FontFile#bf31b866a38f2505
+  theme_override_fonts/italics_font = FontFile#acd9ab5f92756a64
+  theme_override_font_sizes/normal_font_size = 11
+  theme_override_font_sizes/bold_font_size = 11
+  bbcode_enabled = true
+  text = text[23037] #845b0398e9641190
+  scroll_following = true
+  selection_enabled = true
+log text lines: 140
+  "[color=#636E80][4.4s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-10 HP[/color]"
+  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][4.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Hardlight Pylon[/color]: [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][5.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Spore Skitterer[/color]"
+  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Plasma Marksman[/color]"
+  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Void Assassin[/color]"
+  "[color=#636E80][5.0s][/color] [b][color=#D2A65A]── PULSE 2 ──[/color][/b]"
+  "[color=#636E80][5.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
+  "[color=#636E80][5.4s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
+  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
+  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-17 HP[/color]"
+  "[color=#636E80][5.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][5.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Breach Trooper[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][5.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Breach Trooper[/color] [color=#636E80]by[/color] [color=#ECEFF4]Commander Vaelis[/color]"
+  "[color=#636E80][6.2s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][6.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][6.4s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][6.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][6.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
+  "[color=#636E80][6.7s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][6.7s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][7.3s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][7.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][7.5s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][7.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][7.6s][/color] [color=#9EAABB]CAST[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Rotary Scrap Barrage[/color]"
+  "[color=#636E80][7.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color]: [color=#7CB5D1]-8 shd[/color]"
+  "[color=#636E80][7.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-16 shd[/color]"
+  "[color=#636E80][7.7s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Plasma Marksman[/color] [color=#636E80]→[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#E6BE78](8)[/color]"
+  "[color=#636E80][7.7s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
+  "[color=#636E80][8.2s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
+  "[color=#636E80][8.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-3 shd[/color]"
+  "[color=#636E80][8.8s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-12 HP[/color]"
+  "[color=#636E80][8.9s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-8 shd[/color]"
+  "[color=#636E80][8.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][9.1s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
+  "[color=#636E80][9.1s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][9.9s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-18 HP[/color]"
+  "[color=#636E80][9.9s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color] [color=#E6BE78](18)[/color]"
+  "[color=#636E80][10.0s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-4 shd[/color]"
+  "[color=#636E80][10.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][10.0s][/color] [color=#6FACCF]DEPLOY[/color] [color=#ECEFF4]Flux Battery[/color]"
+  "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Breach Trooper[/color]"
+  "[color=#636E80][10.0s][/color] [b][color=#D2A65A]── PULSE 3 ──[/color][/b]"
+  "[color=#636E80][10.0s][/color] [color=#C85360]BREACH[/color] [color=#ECEFF4]Automated Scrap Turret[/color]"
+  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-7 shd[/color] [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][10.2s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Void Assassin[/color]: [color=#C85360]-1 HP[/color]"
+  "[color=#636E80][10.2s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Void Assassin[/color] [color=#636E80]by[/color] [color=#ECEFF4]Flux Battery[/color]"
+  "[color=#636E80][10.9s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][10.9s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][11.0s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][11.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][11.4s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][11.4s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Spore Skitterer[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][11.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
+  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-20 HP[/color]"
+  "[color=#636E80][11.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][11.8s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
+  "[color=#636E80][11.8s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.1s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][12.1s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.5s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-6 HP[/color]"
+  "[color=#636E80][12.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](6)[/color]"
+  "[color=#636E80][12.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]·[/color] [color=#9EAABB]Capacitor Surge[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-13 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#C85360]PHASE 2[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]·[/color] [color=#9EAABB]Crusher Overdrive[/color] [color=#636E80]· Focus Spore Skitterer[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-8 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]·[/color] [color=#9EAABB]Aegis Overdrive[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#C85360]-5 HP[/color]"
+  "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-12 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-17 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-7 HP[/color]"
   "[color=#636E80][12.6s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-2 shd[/color]"
@@ -3665,12 +3668,12 @@ log text lines: 140
   "[color=#636E80][16.0s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][16.0s][/color] [color=#ECEFF4]Flux Battery[/color] [color=#636E80]→[/color] [color=#ECEFF4]Automated Scrap Turret[/color]: [color=#7CB5D1]-5 shd[/color] [color=#C85360]-3 HP[/color]"
   "[color=#636E80][16.0s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-1 shd[/color]"
+  "[color=#636E80][16.1s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
+  "[color=#636E80][16.1s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-20 HP[/color]"
+  "[color=#636E80][16.1s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-1 shd[/color]"
   "[color=#636E80][16.3s][/color] [color=#ECEFF4]Spore Skitterer[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-4 HP[/color]"
   "[color=#636E80][16.3s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][16.5s][/color] [color=#6FACCF]CAST[/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]·[/color] [color=#9EAABB]Hardlight Bastion[/color]"
-  "[color=#636E80][16.5s][/color] [color=#ECEFF4]Aegis Bulwark[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-20 HP[/color]"
-  "[color=#636E80][16.5s][/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]→[/color] [color=#ECEFF4]Flux Battery[/color]: [color=#7CB5D1]-1 shd[/color]"
-  "[color=#636E80][16.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-2 HP[/color]"
+  "[color=#636E80][16.5s][/color] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color]: [color=#C85360]-12 HP[/color]"
   "[color=#636E80][16.5s][/color] [b][color=#5BAF86]KILL[/color][/b] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#636E80]by[/color] [color=#ECEFF4]Commander Vaelis[/color]"
   "[color=#636E80][16.5s][/color] [b][color=#E6BE78]CRIT[/color][/b] [color=#ECEFF4]Commander Vaelis[/color] [color=#636E80]→[/color] [color=#ECEFF4]Scrapyard Sovereign[/color] [color=#E6BE78](14)[/color]"
 == checkpoint 297 at frame 298: Kaelen overrun: the log reset as the battle opens
