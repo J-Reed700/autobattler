@@ -1,4 +1,5 @@
 # client golden: RunEndGolden
+# canvas texture filter: Linear
 == checkpoint 1 at frame 2: added as GameApp adds it, before any run ends: built and hidden, no backdrop until its summary arrives
 resource FontFile#73d42da48a9fe225
   data = bytes[104068] #95aa02c7c43096e0

@@ -14,14 +14,14 @@ namespace AstralBreach.Client.Presentation;
 internal sealed class BakedUnitArt
 {
     private readonly Lazy<FrozenDictionary<string, string>> _bakedIds;
-    private readonly Func<string, int, ImageTexture> _loadTexture;
+    private readonly Func<string, ImageTexture> _loadTexture;
 
     public BakedUnitArt()
-        : this(() => BundledFiles.LoadText(UnitForgeAssetPaths.ManifestResPath), CreateUpscaledTexture)
+        : this(() => BundledFiles.LoadText(UnitForgeAssetPaths.ManifestResPath), CreateMipmappedTexture)
     {
     }
 
-    internal BakedUnitArt(Func<string> readManifestJson, Func<string, int, ImageTexture> loadTexture)
+    internal BakedUnitArt(Func<string> readManifestJson, Func<string, ImageTexture> loadTexture)
     {
         ArgumentNullException.ThrowIfNull(readManifestJson);
         ArgumentNullException.ThrowIfNull(loadTexture);
@@ -39,25 +39,18 @@ internal sealed class BakedUnitArt
         return _bakedIds.Value.GetValueOrDefault(unitDefId.Trim());
     }
 
-    /// <summary>
-    /// The portrait baked under <paramref name="bakedId"/> at <paramref name="tier"/> (1 to 3), scaled up
-    /// <paramref name="upscale"/> times by nearest neighbour.
-    /// </summary>
-    public ImageTexture Portrait(string bakedId, int tier, int upscale) =>
-        _loadTexture(UnitForgeAssetPaths.PortraitResPath(bakedId, tier), upscale);
+    /// <summary>The portrait baked under <paramref name="bakedId"/> at <paramref name="tier"/> (1 to 3).</summary>
+    public ImageTexture Portrait(string bakedId, int tier) =>
+        _loadTexture(UnitForgeAssetPaths.PortraitResPath(bakedId, tier));
 
-    /// <summary>The card strip baked under <paramref name="bakedId"/>, scaled up <paramref name="upscale"/> times by nearest neighbour.</summary>
-    public ImageTexture Strip(string bakedId, int upscale) =>
-        _loadTexture(UnitForgeAssetPaths.StripResPath(bakedId), upscale);
+    /// <summary>The card strip baked under <paramref name="bakedId"/>.</summary>
+    public ImageTexture Strip(string bakedId) =>
+        _loadTexture(UnitForgeAssetPaths.StripResPath(bakedId));
 
-    private static ImageTexture CreateUpscaledTexture(string resPath, int upscale)
+    // Mipmapped so the baked art stays smooth when a card or token draws it far below its baked size.
+    private static ImageTexture CreateMipmappedTexture(string resPath)
     {
         Image image = BundledFiles.LoadImage(resPath);
-        if (upscale > 1)
-        {
-            image.Resize(image.GetWidth() * upscale, image.GetHeight() * upscale, Image.Interpolation.Nearest);
-        }
-
         image.GenerateMipmaps();
         return ImageTexture.CreateFromImage(image);
     }

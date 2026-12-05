@@ -8,13 +8,13 @@ public sealed class ArtLibraryTests
     [Fact]
     public void BakedPortraitsMapPromotionStagesAndCacheStripOnceAcrossTiers()
     {
-        var requests = new List<(string Path, int Upscale)>();
+        var requests = new List<string>();
         int stripAttachedCount = 0;
         var baked = new BakedUnitArt(
             () => """{"units":[{"unitId":"Forge_Hero"}]}""",
-            (path, upscale) =>
+            path =>
             {
-                requests.Add((path, upscale));
+                requests.Add(path);
                 return null!;
             });
         var art = new ArtLibrary(
@@ -30,10 +30,10 @@ public sealed class ArtLibraryTests
 
         Assert.Equal(
             [
-                ("res://Assets/Units/Forge_Hero_standard.png", 1),
-                ("res://Assets/Units/Forge_Hero_strip.png", 1),
-                ("res://Assets/Units/Forge_Hero_elite.png", 1),
-                ("res://Assets/Units/Forge_Hero_champion.png", 1),
+                "res://Assets/Units/Forge_Hero_standard.png",
+                "res://Assets/Units/Forge_Hero_strip.png",
+                "res://Assets/Units/Forge_Hero_elite.png",
+                "res://Assets/Units/Forge_Hero_champion.png",
             ],
             requests);
         Assert.Equal(3, stripAttachedCount);
@@ -42,7 +42,7 @@ public sealed class ArtLibraryTests
     [Fact]
     public void InvalidPromotionStageThrowsArgumentOutOfRangeException()
     {
-        var baked = new BakedUnitArt(() => """{"units":[{"unitId":"forge_hero"}]}""", (_, _) => null!);
+        var baked = new BakedUnitArt(() => """{"units":[{"unitId":"forge_hero"}]}""", _ => null!);
         var art = new ArtLibrary(baked, _ => null!, (_, _) => { });
 
         Assert.Throws<ArgumentOutOfRangeException>(() => art.GetUnitPortrait("forge_hero", (PromotionStage)99));
@@ -53,7 +53,7 @@ public sealed class ArtLibraryTests
     public void UnbakedUnitFallsBackToRenderedPortraitAndCachesIt()
     {
         var rendered = new List<string>();
-        var baked = new BakedUnitArt(() => """{"units":[{"unitId":"forge_hero"}]}""", (_, _) => null!);
+        var baked = new BakedUnitArt(() => """{"units":[{"unitId":"forge_hero"}]}""", _ => null!);
         var art = new ArtLibrary(
             baked,
             renderUnitPortrait: id =>
@@ -75,7 +75,7 @@ public sealed class ArtLibraryTests
         const int callers = 4;
         var barrier = new Barrier(callers);
         int factoryCalls = 0;
-        var baked = new BakedUnitArt(() => """{"units":[]}""", (_, _) => null!);
+        var baked = new BakedUnitArt(() => """{"units":[]}""", _ => null!);
         var art = new ArtLibrary(
             baked,
             renderBackdrop: _ =>

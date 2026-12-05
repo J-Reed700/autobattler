@@ -168,6 +168,26 @@ public sealed class CardFaceMapperTests
     }
 
     [Fact]
+    public void ADescriptionAtTheLongThresholdKeepsTheRegularSize() => Assert.Equal(
+        CardDescriptionSize.Regular,
+        Look(Order.Described(new string('a', CardDescriptionSize.LongAboveLength))).Body.DescriptionSize);
+
+    [Fact]
+    public void ADescriptionPastTheLongThresholdStepsDown() => Assert.Equal(
+        CardDescriptionSize.Compact,
+        Look(Order.Described(new string('a', CardDescriptionSize.LongAboveLength + 1))).Body.DescriptionSize);
+
+    [Fact]
+    public void TheDescriptionIsMeasuredBeforeItsKeywordsAreLinked()
+    {
+        string text = "Gain Shield. " + new string('a', CardDescriptionSize.LongAboveLength - 13);
+        CardFaceLook look = Look(Order.Described(text));
+
+        Assert.True(look.Body.Description.Text.Length > CardDescriptionSize.LongAboveLength);
+        Assert.Equal(CardDescriptionSize.Regular, look.Body.DescriptionSize);
+    }
+
+    [Fact]
     public void TheDescriptionOfACardThePlayerCantPayForIsDimmed() =>
         Assert.Equal(AstralPalette.TextDim, Look(Order.ShortOfEnergy()).Body.Description.Ink);
 
