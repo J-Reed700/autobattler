@@ -4,6 +4,7 @@ using AstralBreach.Domain.Battle.Deployment;
 using AstralBreach.Domain.Battle.Economy;
 using AstralBreach.Domain.Battle.Movement;
 using AstralBreach.Domain.Battle.Outcome;
+using AstralBreach.Domain.Battle.Phases;
 using AstralBreach.Domain.Battle.Polarity;
 using AstralBreach.Domain.Battle.Pulses;
 using AstralBreach.Domain.Battle.Scaling;
@@ -11,6 +12,7 @@ using AstralBreach.Domain.Battle.Setup;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
 
@@ -25,6 +27,7 @@ internal sealed class BattleAssembly
     private BattleAssembly() { }
 
     public BattleTimeline Timeline { get; private set; } = null!;
+    public ThreatTable Threat { get; private set; } = null!;
     public CommanderStep CommanderStep { get; } = new();
     public BattleRoster Roster { get; private set; } = null!;
     public BattleSynergies Synergies { get; private set; } = null!;
@@ -50,6 +53,7 @@ internal sealed class BattleAssembly
     public UnitKnockback Knockback { get; private set; } = null!;
     public PulseOpening PulseOpening { get; private set; } = null!;
     public PulseStart PulseStart { get; private set; } = null!;
+    public BossPhaseController BossPhases { get; private set; } = null!;
     public EndConditions EndConditions { get; private set; } = null!;
     public UnitId PlayerCommanderId { get; private set; }
 
@@ -59,7 +63,7 @@ internal sealed class BattleAssembly
         var reaches = assembly.WireCore(services, setup);
         var triggers = new BattleTriggers(battle, services.EffectExecutor, services.EventBus);
         var swarm = assembly.WireSpawningAndAugments(services, setup, triggers);
-        assembly.WireCombatAndFlow(services, setup, reaches, swarm);
+        assembly.WireCombatAndFlow(battle, services, setup, reaches, swarm);
         triggers.RegisterStanding(services.StatusHandlers, setup.Relics);
         assembly.PlayerCommanderId = assembly.Spawner.DeployCommander(setup.Commander, assembly.Zone.CommanderStart).Id;
         return assembly;
@@ -69,10 +73,11 @@ internal sealed class BattleAssembly
     {
         IDomainEventBus bus = services.EventBus;
         Timeline = new BattleTimeline();
+        Threat = new ThreatTable();
         Roster = new BattleRoster(services.Grid);
         Synergies = new BattleSynergies(Roster);
         var reaches = new FoeReaches(Roster);
-        Effects = new UnitEffects(Roster, Synergies, Timeline, bus);
+        Effects = new UnitEffects(Roster, Synergies, Threat, Timeline, bus);
         Relics = RelicPassives.Of(setup.Relics, CommandEconomy.DefaultMaxEnergy);
         Economy = new CommandEconomy(Relics, Roster, Timeline, services.Deck, services.Rng);
         Tide = new PolarityTide(Relics, Roster, Synergies, reaches, Effects, Timeline, bus);
@@ -101,15 +106,22 @@ internal sealed class BattleAssembly
         return swarm;
     }
 
-    private void WireCombatAndFlow(BattleServices services, BattleSetup setup, FoeReaches reaches, SwarmSummons swarm)
+    private void WireCombatAndFlow(BattleAggregate battle, BattleServices services, BattleSetup setup, FoeReaches reaches, SwarmSummons swarm)
     {
         IDomainEventBus bus = services.EventBus;
         Shifts = new UnitShifts(Roster, Synergies, Effects, Timeline, bus);
         Movement = new UnitMovement(Roster, Shifts, Timeline, bus);
-        var deaths = new UnitDeaths(Roster, Repositioning, Economy, swarm, Synergies, Timeline, bus);
-        Damage = new DamageResolver(Roster, new DamageBonuses(Synergies, services.Rng), Effects, deaths, Timeline, bus);
-        Knockback = new UnitKnockback(Roster, Synergies, Shifts, Effects, Damage);
         PulseOpening = new PulseOpening(setup.Encounter.IsBoss, SectorScaling, Roster, Synergies, reaches, Effects, Timeline);
+        BossPhases = new BossPhaseController(battle, Roster, Waves, Threat, services.EffectExecutor, Timeline);
+        var deaths = new UnitDeaths(Roster, [Repositioning.Forget, Threat.Forget], Economy, swarm, Synergies, Timeline, bus);
+        Damage = new DamageResolver(
+            Roster,
+            new DamageBonuses(Synergies, services.Rng),
+            Effects,
+            new DamageSinks(deaths, Threat, BossPhases.EvaluateAfterDamage),
+            Timeline,
+            bus);
+        Knockback = new UnitKnockback(Roster, Synergies, Shifts, Effects, Damage);
         PulseStart = new PulseStart([Economy, swarm, Shifts], Tide, Economy, Synergies, Waves, PulseOpening, Timeline);
         EndConditions = new EndConditions(setup.Encounter.IsBoss, Roster, Waves, Timeline, bus);
     }

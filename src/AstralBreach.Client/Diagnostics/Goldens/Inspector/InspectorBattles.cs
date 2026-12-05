@@ -64,7 +64,7 @@ internal sealed class InspectorBattles
         fight.PlayOn("card_aegis_dome", 5);
         yield return fight.Unit(5, "the tier 2 interceptor shielded by an aegis dome");
         fight.ClashToTheEnd();
-        yield return fight.Unit(2, "a breach trooper after a pulse: wounded, its mana filling");
+        yield return fight.Unit(3, "a breach trooper after a pulse: wounded, its mana filling");
         yield return fight.Unit(1, "the commander, Varek, after a pulse");
         fight.PlayOn("card_kinetic_vector_interceptor", 5);
         yield return fight.Unit(5, "the shielded interceptor promoted to tier 3: Apex");

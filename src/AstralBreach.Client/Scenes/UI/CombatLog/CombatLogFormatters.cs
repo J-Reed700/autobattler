@@ -22,7 +22,8 @@ internal sealed class CombatLogFormatters
         new DamageDealtFormatter(),
         new CommanderDamagedFormatter(),
         new UnitDiedFormatter(),
-        new StatusAppliedFormatter()
+        new StatusAppliedFormatter(),
+        new BossPhaseShiftedFormatter()
     ];
 
     /// <summary>What the log makes of <paramref name="ev"/>, naming its units through <paramref name="names"/>.</summary>

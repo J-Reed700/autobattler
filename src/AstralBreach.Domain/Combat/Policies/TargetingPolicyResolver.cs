@@ -4,36 +4,38 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
-/// Resolves unit targeting while enforcing Bulwark Taunt within 2 hexes.
+/// Five-layer tactical targeting AI: direct Bulwark Taunt, Commander screening behind surviving allies, dynamic
+/// WoW-style threat with hysteresis, role/lethal utility scoring, and adjacent Bulwark Bodyguard interception.
 /// </summary>
 public sealed class TargetingPolicyResolver : ITargetingPolicy
 {
-    public const int BulwarkTauntRadius = 2;
-
     private readonly NearestTargetingPolicy _nearest = new();
     private readonly LowestHpTargetingPolicy _lowestHp = new();
     private readonly FurthestTargetingPolicy _furthest = new();
     private readonly HighestManaTargetingPolicy _highestMana = new();
     private readonly CommanderHunterTargetingPolicy _commanderHunter = new();
 
-    public PositionedUnit? SelectTarget(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    public TargetSelection? SelectTarget(TargetingContext context)
     {
-        ArgumentNullException.ThrowIfNull(enemies);
-
-        // Bulwark units project Taunt within 2 hexes, overriding non-taunt targeting.
-        var nearbyBulwarks = enemies
-            .Where(e => e.Unit.Definition.Profile.MovementArchetype == MovementArchetype.Bulwark &&
-                        actor.Pos.DistanceTo(e.Pos) <= BulwarkTauntRadius)
-            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
-            .ThenBy(e => e.Unit.Id)
-            .ToList();
-
-        if (nearbyBulwarks.Count > 0)
+        ArgumentNullException.ThrowIfNull(context);
+        if (context.Enemies.Count == 0)
         {
-            return nearbyBulwarks[0];
+            return null;
         }
 
-        return PolicyFor(actor.Unit.Definition.Profile.TargetingPriority).SelectTarget(actor, enemies);
+        if (BulwarkInterception.FindDirectTaunt(context.Actor, context.Enemies) is { } taunted)
+        {
+            return taunted;
+        }
+
+        IReadOnlyList<PositionedUnit> eligible = CommanderScreening.Filter(context.Actor.Unit, context.Enemies);
+        TargetSelection? picked = ThreatTargetEvaluator.TrySelectByThreat(context, eligible)
+            ?? PolicyFor(context.Actor.Unit.TargetingPriority)
+                .SelectTarget(new TargetingContext(context.Actor, eligible, context.Threat));
+
+        return picked.HasValue
+            ? BulwarkInterception.GuardIfProtected(context.Actor, picked.Value, context.Enemies)
+            : null;
     }
 
     private ITargetingPolicy PolicyFor(TargetingPriority priority) => priority switch

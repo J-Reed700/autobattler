@@ -17,6 +17,7 @@ public static class StateHasher
         ulong hash = Fnv1a.OffsetBasis;
         MixBattle(ref hash, battle);
         MixDeck(ref hash, battle);
+        MixThreat(ref hash, battle);
 
         foreach (Unit unit in battle.GetAliveUnits().OrderBy(u => u.Id))
         {
@@ -63,6 +64,10 @@ public static class StateHasher
         Mix(ref hash, (ulong)Math.Round(unit.EscalationMultiplier * 1000.0));
         Mix(ref hash, (ulong)unit.AttachedAugments.Count);
         Mix(ref hash, (ulong)unit.EquippedItems.Count);
+        if (unit.ActivePhaseIndex > 0)
+        {
+            Mix(ref hash, (ulong)unit.ActivePhaseIndex);
+        }
         if (pos.HasValue)
         {
             Mix(ref hash, (ulong)(uint)pos.Value.Q);
@@ -73,6 +78,22 @@ public static class StateHasher
         foreach (StatusType st in Enum.GetValues<StatusType>())
         {
             Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));
+        }
+    }
+
+    private static void MixThreat(ref ulong hash, BattleAggregate battle)
+    {
+        foreach ((UnitId actorId, UnitId targetId) in battle.Threat.OrderedLocks())
+        {
+            Mix(ref hash, (ulong)actorId.Value);
+            Mix(ref hash, (ulong)targetId.Value);
+        }
+
+        foreach ((UnitId actorId, UnitId opponentId, double value) in battle.Threat.OrderedEntries())
+        {
+            Mix(ref hash, (ulong)actorId.Value);
+            Mix(ref hash, (ulong)opponentId.Value);
+            Mix(ref hash, (ulong)Math.Round(value * 100.0));
         }
     }
 

@@ -21,9 +21,9 @@ public sealed class BoardEventEffectsTests
 
         Assert.Equal<string>(
             [
-                nameof(AbilityCastEvent), nameof(AttackExecutedEvent), nameof(DamageDealtEvent), nameof(HealAppliedEvent),
-                nameof(PolarityShiftedEvent), nameof(ShieldGainedEvent), nameof(StatusAppliedEvent), nameof(UnitBlinkedEvent),
-                nameof(UnitDeployedEvent), nameof(UnitDiedEvent), nameof(UnitPromotedEvent)
+                nameof(AbilityCastEvent), nameof(AttackExecutedEvent), nameof(BossPhaseShiftedEvent), nameof(DamageDealtEvent),
+                nameof(HealAppliedEvent), nameof(PolarityShiftedEvent), nameof(ShieldGainedEvent), nameof(StatusAppliedEvent),
+                nameof(UnitBlinkedEvent), nameof(UnitDeployedEvent), nameof(UnitDiedEvent), nameof(UnitPromotedEvent)
             ],
             shown);
     }

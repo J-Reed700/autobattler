@@ -22,7 +22,7 @@ public sealed class EventJuicesTests
         [
             typeof(PulseStartedEvent), typeof(AttackExecutedEvent), typeof(DamageDealtEvent), typeof(UnitDiedEvent),
             typeof(UnitDeployedEvent), typeof(StatusAppliedEvent), typeof(UnitPromotedEvent), typeof(PolarityShiftedEvent),
-            typeof(CommanderDamagedEvent), typeof(AbilityCastEvent), typeof(ShieldGainedEvent)
+            typeof(CommanderDamagedEvent), typeof(AbilityCastEvent), typeof(ShieldGainedEvent), typeof(BossPhaseShiftedEvent)
         ];
 
         Assert.Equal(answered.Select(type => type.Name).Order(), EventJuices.All().Select(juice => juice.EventType.Name).Order());

@@ -69,6 +69,9 @@ internal static class BoardPalette
     public static readonly Color BreachBadgeFill = new(0.18f, 0.06f, 0.04f, 0.86f);
     public static readonly Color IntentAbilityArc = new(1.0f, 0.55f, 0.18f, 0.90f);
     public static readonly Color IntentAttackArc = new(0.96f, 0.28f, 0.36f, 0.82f);
+    public static readonly Color IntentGuardArc = new(0.24f, 0.86f, 0.98f, 0.88f);
+    public static readonly Color IntentHuntArc = new(1.0f, 0.18f, 0.42f, 0.94f);
+    public static readonly Color IntentThreatArc = new(1.0f, 0.68f, 0.20f, 0.90f);
     public static readonly Color IntentBadgeFill = new(0.10f, 0.04f, 0.06f, 0.90f);
     public static readonly Color TierStarsFill = new(0.06f, 0.05f, 0.03f, 0.90f);
     public static readonly Color TelemetryPlate = new(0.03f, 0.04f, 0.08f, 0.84f);

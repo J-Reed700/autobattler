@@ -18,6 +18,9 @@ internal sealed class BarkLineTurns
     /// <summary>The turns of the boss <paramref name="bossId"/>'s taunts.</summary>
     public static string BossKey(UnitDefId bossId) => $"boss:{bossId.Value}";
 
+    /// <summary>The turns of the boss <paramref name="bossId"/>'s phase-shift taunts at <paramref name="phaseNumber"/>.</summary>
+    public static string BossPhaseKey(UnitDefId bossId, int phaseNumber) => $"boss:{bossId.Value}:phase:{phaseNumber}";
+
     /// <summary>
     /// Draws the next of <paramref name="lines"/> for the turns <paramref name="key"/>: the one after the line drawn
     /// last, or one <paramref name="random"/> picks when none has been drawn yet.

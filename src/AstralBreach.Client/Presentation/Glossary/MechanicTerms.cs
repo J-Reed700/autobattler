@@ -56,7 +56,16 @@ internal static class MechanicTerms
             badge: new GlossaryBadge($"TARGETING CONTROL • {Amount(Rules.Combat.TauntRadius)}-HEX AURA", AstralPalette.Gold),
             pattern: @"Taunt(?:ed|s|ing)?",
             body: $"Compels enemies within {Amount(Rules.Combat.TauntRadius)} hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
-            relatedIds: ["bulwark", "armor", "shield"]),
+            relatedIds: ["bulwark", "threat", "armor", "shield"]),
+
+        GlossaryTerm.Of(
+            id: "threat",
+            title: "Combat Threat",
+            kind: GlossaryKind.Mechanic,
+            badge: new GlossaryBadge("AGGRO • TARGET SWITCHING", AstralPalette.Gold),
+            pattern: @"Aggro|Combat\s+Threat",
+            body: $"Damage, nearby healing/shielding, and status stacks build threat against enemies; Bulwark hits generate {Figure(Rules.Combat.Threat.BulwarkThreatMultiplier)}× threat. Switching away from a locked target requires +{PercentOver(Rules.Combat.Threat.MeleePullMultiplier)}% more threat in melee or +{PercentOver(Rules.Combat.Threat.RangedPullMultiplier)}% at range.",
+            relatedIds: ["taunt", "bulwark"]),
 
         GlossaryTerm.Of(
             id: "shield",
@@ -181,8 +190,8 @@ internal static class MechanicTerms
             kind: GlossaryKind.Mechanic,
             badge: new GlossaryBadge("ACT FINALE • APEX ENCOUNTER", AstralPalette.BossAccent),
             pattern: @"Boss(?:es)?",
-            body: $"Act-ending apex encounter guarding progression through {Acts}. Execute thresholds are {Halved(Rules.Combat.ExecuteBossThresholdShare)} against Bosses, and at Breach Depth {Amount(Breach.EliteBossDepth)} Bosses gain {EliteBossBoost}.",
-            relatedIds: ["elite", "execute", "breach_depth"]),
+            body: $"Act-ending apex encounter guarding progression through {Acts}. Bosses shift phases at marked HP bar notches—swapping AI stance, surging pending waves early, and broadcasting squad focus orders. Execute thresholds are {Halved(Rules.Combat.ExecuteBossThresholdShare)} against Bosses, and at Breach Depth {Amount(Breach.EliteBossDepth)} Bosses gain {EliteBossBoost}.",
+            relatedIds: ["elite", "execute", "threat", "breach_depth"]),
 
         GlossaryTerm.Of(
             id: "polarity",

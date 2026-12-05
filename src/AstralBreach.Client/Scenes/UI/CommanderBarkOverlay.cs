@@ -106,6 +106,19 @@ public sealed partial class CommanderBarkOverlay : Control
         _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds);
     }
 
+    /// <summary>Has the boss <paramref name="bossUnitDefId"/> shout its phase-shift taunt as it enters <paramref name="phaseNumber"/>.</summary>
+    /// <exception cref="ArgumentException">The boss's name is blank.</exception>
+    public void ShowBossPhaseTaunt(UnitDefId bossUnitDefId, string bossDisplayName, int phaseNumber)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(bossDisplayName);
+        EnsureBuilt();
+
+        ImmutableArray<string> lines = BossPhaseTaunts.For(bossUnitDefId, phaseNumber);
+        string turns = BarkLineTurns.BossPhaseKey(bossUnitDefId, phaseNumber);
+        _lineTurns.Draw(turns, lines, _rng);
+        _bossSlot.Show(BarkCues.ForBoss(bossUnitDefId, bossDisplayName, _lineTurns.Drawn(turns, lines)), delaySeconds: 0.0f);
+    }
+
     /// <summary>Runs the commander's cooldown down and moves both slots' barks on.</summary>
     public override void _Process(double delta)
     {

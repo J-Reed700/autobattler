@@ -57,11 +57,11 @@ public sealed class PolicyTests
         Unit highestManaActor = NewUnit(13, Faction.Player).Targeting(TargetingPriority.HighestMana).Build();
         Unit hunterActor = NewUnit(14, Faction.Player).Targeting(TargetingPriority.CommanderHunter).Build();
 
-        Assert.Equal(nearFull.Id, resolver.SelectTarget(new PositionedUnit(nearestActor, actorPos), enemies)?.Unit.Id);
-        Assert.Equal(midLowHp.Id, resolver.SelectTarget(new PositionedUnit(lowestHpActor, actorPos), enemies)?.Unit.Id);
-        Assert.Equal(farHighMana.Id, resolver.SelectTarget(new PositionedUnit(furthestActor, actorPos), enemies)?.Unit.Id);
-        Assert.Equal(farHighMana.Id, resolver.SelectTarget(new PositionedUnit(highestManaActor, actorPos), enemies)?.Unit.Id);
-        Assert.Equal(commander.Id, resolver.SelectTarget(new PositionedUnit(hunterActor, actorPos), enemies)?.Unit.Id);
+        Assert.Equal(nearFull.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(nearestActor, actorPos), enemies))?.Target.Unit.Id);
+        Assert.Equal(midLowHp.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(lowestHpActor, actorPos), enemies))?.Target.Unit.Id);
+        Assert.Equal(farHighMana.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(furthestActor, actorPos), enemies))?.Target.Unit.Id);
+        Assert.Equal(farHighMana.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(highestManaActor, actorPos), enemies))?.Target.Unit.Id);
+        Assert.Equal(commander.Id, resolver.SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(hunterActor, actorPos), enemies))?.Target.Unit.Id);
     }
 
     [Fact]
@@ -77,20 +77,22 @@ public sealed class PolicyTests
         Unit bulwarkAt2 = NewUnit(2, Faction.Enemy).Moving(MovementArchetype.Bulwark).Build();
         HexCoord bulwarkAt2Pos = HexCoord.FromOffset(3, 2); // distance 2
 
-        PositionedUnit? selectedWithin2 = resolver.SelectTarget(
-            new PositionedUnit(furthestHunter, actorPos),
-            [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt2, bulwarkAt2Pos)]);
+        TargetSelection? selectedWithin2 = resolver.SelectTarget(
+            TargetingContext.WithoutThreat(
+                new PositionedUnit(furthestHunter, actorPos),
+                [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt2, bulwarkAt2Pos)]));
 
-        Assert.Equal(bulwarkAt2.Id, selectedWithin2?.Unit.Id);
+        Assert.Equal(bulwarkAt2.Id, selectedWithin2?.Target.Unit.Id);
 
         Unit bulwarkAt3 = NewUnit(3, Faction.Enemy).Moving(MovementArchetype.Bulwark).Build();
         HexCoord bulwarkAt3Pos = HexCoord.FromOffset(4, 2); // distance 3
 
-        PositionedUnit? selectedAt3 = resolver.SelectTarget(
-            new PositionedUnit(furthestHunter, actorPos),
-            [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt3, bulwarkAt3Pos)]);
+        TargetSelection? selectedAt3 = resolver.SelectTarget(
+            TargetingContext.WithoutThreat(
+                new PositionedUnit(furthestHunter, actorPos),
+                [new PositionedUnit(backlineTarget, backlinePos), new PositionedUnit(bulwarkAt3, bulwarkAt3Pos)]));
 
-        Assert.Equal(backlineTarget.Id, selectedAt3?.Unit.Id);
+        Assert.Equal(backlineTarget.Id, selectedAt3?.Target.Unit.Id);
     }
 
     [Fact]
