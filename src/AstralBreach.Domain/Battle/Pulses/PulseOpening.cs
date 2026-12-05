@@ -54,11 +54,17 @@ internal sealed class PulseOpening(
     {
         foreach (Unit unit in roster.GetAlive(faction: null))
         {
-            int id = unit.Id.Value;
-            unit.StaggerOpeningCooldowns(
-                moveTicks: MoveStaggerBaseTicks + ((id * MoveStaggerIdStride) % MoveStaggerSteps),
-                attackTicks: AttackStaggerBaseTicks + (id % AttackStaggerSteps));
+            StaggerUnit(unit);
         }
+    }
+
+    /// <summary>Staggers a unit's opening move and attack waits deterministically by its id.</summary>
+    public static void StaggerUnit(Unit unit)
+    {
+        int id = unit.Id.Value;
+        unit.StaggerOpeningCooldowns(
+            moveTicks: MoveStaggerBaseTicks + ((id * MoveStaggerIdStride) % MoveStaggerSteps),
+            attackTicks: AttackStaggerBaseTicks + (id % AttackStaggerSteps));
     }
 
     private void EscalateEnemies()

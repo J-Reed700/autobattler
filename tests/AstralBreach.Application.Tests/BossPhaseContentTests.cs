@@ -1,0 +1,114 @@
+using AstralBreach.Application.Ports;
+using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
+using AstralBreach.Application.Validation;
+using AstralBreach.Domain.Battle;
+using AstralBreach.Domain.Battle.Modes;
+using AstralBreach.Domain.Battle.Setup;
+using AstralBreach.Domain.Combat.Abilities;
+using AstralBreach.Domain.Combat.Policies;
+using AstralBreach.Domain.Content;
+using AstralBreach.Domain.Deck;
+using AstralBreach.Domain.Events;
+using AstralBreach.Domain.Primitives;
+using AstralBreach.Domain.Spatial;
+using AstralBreach.Infrastructure.Catalogs;
+using AstralBreach.TestSupport;
+
+namespace AstralBreach.Application.Tests;
+
+public sealed class BossPhaseContentTests
+{
+    private readonly JsonContentCatalog _catalog = ShippedContent.Catalog;
+
+    [Fact]
+    public void EveryShippedBossHasValidDescendingPhases()
+    {
+        List<UnitDefinition> bosses = _catalog.Units.Values
+            .Where(u => u.Profile.UnitClass == UnitClass.Boss)
+            .ToList();
+
+        Assert.Equal(9, bosses.Count);
+        foreach (UnitDefinition boss in bosses)
+        {
+            Assert.NotEmpty(boss.Kit.Phases);
+            for (int i = 0; i < boss.Kit.Phases.Count; i++)
+            {
+                BossPhaseDefinition phase = boss.Kit.Phases[i];
+                Assert.False(string.IsNullOrWhiteSpace(phase.Name));
+                Assert.InRange(phase.HpThresholdPercent, 0.01, 0.99);
+                if (i > 0)
+                {
+                    Assert.True(phase.HpThresholdPercent < boss.Kit.Phases[i - 1].HpThresholdPercent);
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void ValidationRejectsNonBossPhasesInvalidThresholdAndNonDescendingOrder()
+    {
+        SyntheticContentCatalog catalog = SyntheticContentCatalog.CopyOf(_catalog);
+        UnitDefinition trooper = _catalog.GetUnit(new UnitDefId("breach_trooper"));
+        BossPhaseDefinition pHigh = new("P2", 0.60, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, BossSquadOrder.None), []);
+        BossPhaseDefinition pBadOrder = new("P3", 0.70, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, BossSquadOrder.None), []);
+        BossPhaseDefinition pOutOfRange = new("P4", 1.20, MovementArchetype.Vanguard, TargetingPriority.Nearest, new(false, false, BossSquadOrder.None), []);
+
+        catalog.Put(trooper with
+        {
+            Kit = trooper.Kit with { BossPhases = [pHigh, pBadOrder, pOutOfRange] }
+        });
+
+        ContentValidationReport report = ContentValidator.CreateDefault().Validate(
+            new LoadedContent<SyntheticContentCatalog>(catalog, [], TestHelpers.RealSources()));
+
+        Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhasesOnNonBoss);
+        Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.BossPhaseThresholdsNotDescending);
+        Assert.Contains(report.Problems, p => p.Kind == ContentProblemKind.ValueOutOfRange && p.Location.EndsWith("HpThresholdPercent", StringComparison.Ordinal));
+    }
+
+    [Fact]
+    public void BattleSnapshotBuilderProjectsLiveStanceAndBossPhaseProgress()
+    {
+        var rng = new DeterministicRng(19UL);
+        EncounterDefinition bossEnc = _catalog.Encounters.Values.First(e => e.Id.Value == "enc_03_obsidian_warden");
+        CommanderDefinition cmd = _catalog.Commanders.Values.First();
+        var battle = new BattleAggregate(
+            new BattleServices(new BattlefieldGrid(), new DeckAggregate([], rng), new SynchronousDomainEventBus(), rng, new EffectExecutor(), []),
+            new BattleSetup(
+                bossEnc,
+                new BattleSector(1, 0, BreachDepth: 1, SectorModifier.None),
+                new BattleCommander(_catalog.GetUnit(cmd.UnitDefId), 100, null, []),
+                Relics: [],
+                _catalog.Units,
+                _catalog.Augments,
+                bossEnc.DoctrineId is { } docId ? _catalog.Doctrines[docId] : null));
+
+        var effects = new EffectExecutor();
+        var mode = new TacticalPulseModeController(
+            new CardPlayService(effects),
+            new CombatTickService(new TargetingPolicyResolver(), new MovementPolicyResolver(new AStarHexPathfinder()), effects),
+            BattleAggregate.DefaultPulseDurationTicks);
+        var builder = new BattleSnapshotBuilder(battle, new TargetingPolicyResolver(), _catalog.Units, _catalog.Augments);
+
+        BattleSnapshot before = builder.Build(mode);
+        UnitSnapshot bossBefore = Assert.Single(before.Battlefield.Units, u => u.Profile.UnitClass == UnitClass.Boss);
+        Assert.Equal(1, bossBefore.Condition.BossPhase?.PhaseNumber);
+        Assert.Equal(2, bossBefore.Condition.BossPhase?.TotalPhases);
+        Assert.Null(bossBefore.Condition.BossPhase?.ActivePhaseName);
+        Assert.Equal(0.60, bossBefore.Condition.BossPhase?.NextThresholdPercent);
+        Assert.Equal(MovementArchetype.Bulwark, bossBefore.Profile.MovementArchetype);
+
+        battle.BeginClashPulse(BattleAggregate.DefaultPulseDurationTicks);
+        var liveBoss = battle.GetAliveUnits(Faction.Enemy).First(u => u.IsBoss);
+        battle.DealDamage(battle.PlayerCommanderId, liveBoss.Id, liveBoss.CurrentHp - (liveBoss.Stats.MaxHp / 2), DamageType.True, DamageOrigin.Ability);
+
+        BattleSnapshot after = builder.Build(mode);
+        UnitSnapshot bossAfter = Assert.Single(after.Battlefield.Units, u => u.Id == liveBoss.Id);
+        Assert.Equal(2, bossAfter.Condition.BossPhase?.PhaseNumber);
+        Assert.Equal("Breach Lockdown", bossAfter.Condition.BossPhase?.ActivePhaseName);
+        Assert.Null(bossAfter.Condition.BossPhase?.NextThresholdPercent);
+        Assert.Equal(MovementArchetype.Anchor, bossAfter.Profile.MovementArchetype);
+        Assert.Equal(TargetingPriority.HighestMana, bossAfter.Profile.TargetingPriority);
+    }
+}

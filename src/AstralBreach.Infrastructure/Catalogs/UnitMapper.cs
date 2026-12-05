@@ -33,7 +33,8 @@ internal static class UnitMapper
             Kit: new UnitKit(
                 ActiveAbility: ActiveAbility(unit, fields, effects),
                 InnateTriggers: fields.ResolveAll(nameof(unit.InnateTriggerIds), unit.InnateTriggerIds, id => new AugmentDefId(id), augments),
-                CommandPhaseEnergyBonus: unit.CommandPhaseEnergyBonus),
+                CommandPhaseEnergyBonus: unit.CommandPhaseEnergyBonus,
+                BossPhases: BossPhases(unit, fields, effects)),
             Promotion: new UnitPromotionPath(
                 Tier2UnlockTriggerId: fields.OptionalId(nameof(unit.Tier2UnlockTriggerId), unit.Tier2UnlockTriggerId, id => new AugmentDefId(id)),
                 Tier2BonusSummary: fields.OptionalText(nameof(unit.Tier2BonusSummary), unit.Tier2BonusSummary),
@@ -70,6 +71,32 @@ internal static class UnitMapper
             effects.ReadSteps(ability.Effects, fields.At(nameof(ability.Effects)), minCount: 1));
     }
 
+    private static IReadOnlyList<BossPhaseDefinition> BossPhases(UnitDto unit, EntryFields unitFields, EffectJsonReader effects) =>
+        unit.BossPhases is null
+            ? []
+            : unitFields.StatedObjects(
+                nameof(unit.BossPhases),
+                unit.BossPhases,
+                (phase, fields) => BossPhase(phase, fields, effects),
+                unloaded: new BossPhaseDefinition(
+                    EntryFields.UnloadedName,
+                    0.0,
+                    default,
+                    default,
+                    new BossPhaseTransition(false, false, BossSquadOrder.None),
+                    []));
+
+    private static BossPhaseDefinition BossPhase(BossPhaseDto phase, EntryFields fields, EffectJsonReader effects) => new(
+        Name: fields.NonBlankText(nameof(phase.Name), phase.Name),
+        HpThresholdPercent: fields.Stated(nameof(phase.HpThresholdPercent), phase.HpThresholdPercent),
+        MovementArchetype: fields.Stated(nameof(phase.MovementArchetype), phase.MovementArchetype),
+        TargetingPriority: fields.Stated(nameof(phase.TargetingPriority), phase.TargetingPriority),
+        Transition: new BossPhaseTransition(
+            SurgeNextWave: fields.Stated(nameof(phase.SurgeNextWave), phase.SurgeNextWave),
+            ClearThreat: fields.Stated(nameof(phase.ClearThreat), phase.ClearThreat),
+            SquadOrder: fields.Stated(nameof(phase.SquadOrder), phase.SquadOrder)),
+        TransitionEffects: effects.ReadSteps(phase.TransitionEffects, fields.At(nameof(phase.TransitionEffects)), minCount: 0));
+
     private sealed class UnitDto : ContentEntry
     {
         public string? Name { get; init; }
@@ -102,6 +129,21 @@ internal static class UnitMapper
         public string? Tier2UnlockTriggerId { get; init; }
         public string? Tier2BonusSummary { get; init; }
         public string? Tier3BonusSummary { get; init; }
+        public List<BossPhaseDto?>? BossPhases { get; init; }
+    }
+
+    private sealed class BossPhaseDto : KeyCheckedObject
+    {
+        public string? Name { get; init; }
+        public double? HpThresholdPercent { get; init; }
+        public MovementArchetype? MovementArchetype { get; init; }
+        public TargetingPriority? TargetingPriority { get; init; }
+        public bool? SurgeNextWave { get; init; }
+        public bool? ClearThreat { get; init; }
+        public BossSquadOrder? SquadOrder { get; init; }
+
+        [JsonConverter(typeof(EffectJsonConverter))]
+        public JsonElement TransitionEffects { get; init; }
     }
 
     private sealed class UnitStatsDto : KeyCheckedObject

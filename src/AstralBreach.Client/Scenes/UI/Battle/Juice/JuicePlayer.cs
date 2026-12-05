@@ -50,7 +50,14 @@ internal sealed class JuicePlayer
 
         if (plan.BossTaunt is { } boss)
         {
-            _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntOnArrivalSeconds);
+            if (boss.PhaseNumber is int phaseNumber)
+            {
+                _barks.ShowBossPhaseTaunt(boss.DefId, boss.Name, phaseNumber);
+            }
+            else
+            {
+                _barks.ShowBossEntranceTaunt(boss.DefId, boss.Name, delaySeconds: BarkCues.BossTauntOnArrivalSeconds);
+            }
         }
 
         if (plan.Bark is { } bark)

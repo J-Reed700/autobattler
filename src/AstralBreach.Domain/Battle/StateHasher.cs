@@ -64,6 +64,10 @@ public static class StateHasher
         Mix(ref hash, (ulong)Math.Round(unit.EscalationMultiplier * 1000.0));
         Mix(ref hash, (ulong)unit.AttachedAugments.Count);
         Mix(ref hash, (ulong)unit.EquippedItems.Count);
+        if (unit.ActivePhaseIndex > 0)
+        {
+            Mix(ref hash, (ulong)unit.ActivePhaseIndex);
+        }
         if (pos.HasValue)
         {
             Mix(ref hash, (ulong)(uint)pos.Value.Q);

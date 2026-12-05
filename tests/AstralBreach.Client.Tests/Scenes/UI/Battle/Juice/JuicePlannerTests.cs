@@ -36,7 +36,7 @@ public sealed class JuicePlannerTests
         }
 
         Assert.Equal<SfxCueId>(
-            [SfxCueId.HeroDeploy, SfxCueId.WaveHorn, SfxCueId.Promote, SfxCueId.UnitDeath, SfxCueId.ShieldBreak, SfxCueId.CriticalHit, SfxCueId.StatusProc, SfxCueId.AbilityCast],
+            [SfxCueId.HeroDeploy, SfxCueId.WaveHorn, SfxCueId.Promote, SfxCueId.UnitDeath, SfxCueId.ShieldBreak, SfxCueId.CriticalHit, SfxCueId.StatusProc, SfxCueId.PolarityShift, SfxCueId.AbilityCast],
             JuicePlanner.PlanFor(_batch).Sounds);
     }
 

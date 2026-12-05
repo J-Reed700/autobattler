@@ -37,6 +37,8 @@ internal sealed class JuiceBatch
 
     public BossArrival? Boss { get; private set; }
 
+    public BossPhaseShiftNotice? BossPhase { get; private set; }
+
     public void Mark(BatchMoment moment) => _moments.Add(moment);
 
     public bool Has(BatchMoment moment) => _moments.Contains(moment);
@@ -54,6 +56,12 @@ internal sealed class JuiceBatch
     public void PolarityShifted(BattlePolarity polarity) => ShiftedPolarity = polarity;
 
     public void BossArrived(BossArrival boss) => Boss = boss;
+
+    public void BossPhaseShifted(BossPhaseShiftNotice shift)
+    {
+        BossPhase = shift;
+        Boss ??= new BossArrival(shift.DefId, shift.Name, shift.PhaseNumber);
+    }
 
     /// <summary>Whether <paramref name="unitId"/> is on the player's side; false once it has left the battlefield.</summary>
     public bool IsPlayerUnit(UnitId unitId) => UnitOf(unitId) is { Faction: Faction.Player };

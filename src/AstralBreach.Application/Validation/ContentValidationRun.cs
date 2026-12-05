@@ -32,6 +32,7 @@ internal sealed class ContentValidationRun
     private readonly SwarmSummonChecks _swarmSummons;
     private readonly PassiveChecks _passives;
     private readonly RunPlayabilityChecks _playability;
+    private readonly BossPhaseChecks _bossPhases;
 
     public ContentValidationRun(
         IContentCatalog catalog,
@@ -50,6 +51,7 @@ internal sealed class ContentValidationRun
         _swarmSummons = new SwarmSummonChecks(_log, catalog);
         _passives = new PassiveChecks(_values);
         _playability = new RunPlayabilityChecks(_log, catalog);
+        _bossPhases = new BossPhaseChecks(_log, _values, _effects);
     }
 
     /// <summary>The load's problems, then the checks on its catalog.</summary>
@@ -114,6 +116,8 @@ internal sealed class ContentValidationRun
                 _triggers.Answers($"{at}.InnateTriggerIds", innate);
                 _triggers.NotOffered($"{at}.InnateTriggerIds", innate);
             }
+
+            _bossPhases.Check(at, unit);
         }
     }
 

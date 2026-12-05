@@ -58,4 +58,7 @@ public static class ThreatTuning
 
     /// <summary>Decayed threat entries below this floor are pruned.</summary>
     public const double PruneThreshold = 0.5;
+
+    /// <summary>Initial aggro seeded across the enemy squad when a boss phase broadcasts a focus order.</summary>
+    public const double BossOrderSeedThreat = 45.0;
 }

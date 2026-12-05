@@ -115,8 +115,8 @@ internal sealed class BattleSnapshotBuilder
                 DefId: u.Definition.Id,
                 Name: u.Definition.Name,
                 UnitClass: u.Definition.Profile.UnitClass,
-                MovementArchetype: u.Definition.Profile.MovementArchetype,
-                TargetingPriority: u.Definition.Profile.TargetingPriority,
+                MovementArchetype: u.MovementArchetype,
+                TargetingPriority: u.TargetingPriority,
                 Traits: u.Definition.Profile.Traits,
                 IsLegendaryHero: u.IsLegendaryHero),
             Condition: new UnitConditionSnapshot(
@@ -125,7 +125,8 @@ internal sealed class BattleSnapshotBuilder
                 Mana: u.Mana,
                 IsFrozen: u.Statuses.IsFrozen,
                 Statuses: u.Statuses.AllStacks.ToFrozenDictionary(),
-                CanReposition: _battle.CanRepositionUnit(u.Id)),
+                CanReposition: _battle.CanRepositionUnit(u.Id),
+                BossPhase: BuildBossPhase(u)),
             Stats: BuildStats(u),
             Loadout: BuildLoadout(u));
 
@@ -153,6 +154,24 @@ internal sealed class BattleSnapshotBuilder
                 Haste: baseline.Offense.Haste),
             AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
             EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+    }
+
+    private static BossPhaseSnapshot? BuildBossPhase(Unit u)
+    {
+        IReadOnlyList<BossPhaseDefinition> phases = u.Definition.Kit.Phases;
+        if (phases.Count == 0)
+        {
+            return null;
+        }
+
+        BossPhaseDefinition? next = u.NextPhase;
+        return new BossPhaseSnapshot(
+            PhaseNumber: u.ActivePhaseIndex + 1,
+            TotalPhases: phases.Count + 1,
+            ActivePhaseName: u.ActivePhase?.Name,
+            NextThresholdPercent: next?.HpThresholdPercent,
+            NextPhaseName: next?.Name,
+            Thresholds: phases.Select(p => p.HpThresholdPercent).ToList());
     }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it

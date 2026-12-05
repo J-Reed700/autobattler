@@ -13,7 +13,7 @@ internal static class ThreatTargetEvaluator
     public static TargetSelection? TrySelectByThreat(TargetingContext context, IReadOnlyList<PositionedUnit> eligible)
     {
         PositionedUnit actor = context.Actor;
-        TargetingPriority priority = actor.Unit.Definition.Profile.TargetingPriority;
+        TargetingPriority priority = actor.Unit.TargetingPriority;
         double threshold = ThresholdFor(priority);
         IReadOnlyList<PositionedUnit> pool = priority == TargetingPriority.CommanderHunter
             ? eligible.Where(e => !e.Unit.IsCommander).ToList()

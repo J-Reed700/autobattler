@@ -60,7 +60,7 @@ public sealed class BulwarkMovementPolicy(IHexPathfinder pathfinder, IMovementPo
     }
 
     private static bool IsWoundedProtectee(Unit unit) =>
-        unit.Definition.Profile.MovementArchetype != MovementArchetype.Bulwark &&
+        unit.MovementArchetype != MovementArchetype.Bulwark &&
         unit.CurrentHp / (double)unit.Stats.MaxHp < ProtectedAllyHpRatio;
 
     private static HexCoord? ChooseInterceptHex(HexCoord actorPos, HexCoord vipPos, HexCoord threatPos, IHexGridReadOnly grid) =>

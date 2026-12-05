@@ -18,9 +18,9 @@ public sealed class CombatLogFormattersTests
 
         Assert.Equal<string>(
             [
-                nameof(AbilityCastEvent), nameof(AttackExecutedEvent), nameof(CommanderDamagedEvent), nameof(DamageDealtEvent),
-                nameof(PulseStartedEvent), nameof(StatusAppliedEvent), nameof(UnitDeployedEvent), nameof(UnitDiedEvent),
-                nameof(UnitPromotedEvent)
+                nameof(AbilityCastEvent), nameof(AttackExecutedEvent), nameof(BossPhaseShiftedEvent), nameof(CommanderDamagedEvent),
+                nameof(DamageDealtEvent), nameof(PulseStartedEvent), nameof(StatusAppliedEvent), nameof(UnitDeployedEvent),
+                nameof(UnitDiedEvent), nameof(UnitPromotedEvent)
             ],
             written);
     }

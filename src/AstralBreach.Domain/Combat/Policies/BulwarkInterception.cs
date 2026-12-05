@@ -47,5 +47,5 @@ internal static class BulwarkInterception
     }
 
     private static bool IsBulwark(PositionedUnit unit) =>
-        unit.Unit.Definition.Profile.MovementArchetype == MovementArchetype.Bulwark;
+        unit.Unit.MovementArchetype == MovementArchetype.Bulwark;
 }

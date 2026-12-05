@@ -28,7 +28,7 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
 
     private static HexCoord ChooseAnchor(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
     {
-        TargetingPriority priority = actor.Unit.Definition.Profile.TargetingPriority;
+        TargetingPriority priority = actor.Unit.TargetingPriority;
         if (priority == TargetingPriority.CommanderHunter)
         {
             PositionedUnit? commander = enemies.Where(e => e.Unit.IsCommander).OrderBy(e => e.Unit.Id).Cast<PositionedUnit?>().FirstOrDefault();
@@ -51,7 +51,7 @@ public sealed class PhaseStalkerMovementPolicy(IMovementPolicy approach) : IMove
         IHexGridReadOnly grid)
     {
         List<PositionedUnit> bulwarks = enemies
-            .Where(e => e.Unit.Definition.Profile.MovementArchetype == MovementArchetype.Bulwark)
+            .Where(e => e.Unit.MovementArchetype == MovementArchetype.Bulwark)
             .ToList();
 
         return grid.GetValidNeighbors(anchorPos)
