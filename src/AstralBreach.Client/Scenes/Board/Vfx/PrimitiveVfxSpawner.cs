@@ -1,4 +1,5 @@
 using AstralBreach.Client.Scenes.Board.Effects.Cues;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Vfx;
@@ -8,6 +9,10 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
 {
     // Past this many live sparks, a burst throws no more.
     private const int MaxActiveSparks = 48;
+
+    // How far a spark's diamond reaches along its length and out to the side, from its middle.
+    private const float SparkHalfLength = 0.11f;
+    private const float SparkHalfWidth = 0.032f;
 
     private readonly Node3D _layer;
     private readonly LiveVfx _live;
@@ -26,7 +31,7 @@ internal sealed class PrimitiveVfxSpawner : IPrimitiveVfxStage
 
     public void Sparks(SparkBurstCue cue)
     {
-        _sparkMesh ??= SparkVfx.CreateShardMesh();
+        _sparkMesh ??= FaceMesh.Create(Bipyramid.Diamond(SparkHalfLength, SparkHalfWidth));
 
         for (int i = 0; i < cue.Count; i++)
         {

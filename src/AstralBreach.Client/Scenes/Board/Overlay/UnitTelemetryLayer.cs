@@ -3,7 +3,6 @@ using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Standees;
 using AstralBreach.Domain.Primitives;
 using Godot;
-using static AstralBreach.Client.Scenes.Board.Geometry.BoardGeometry;
 
 namespace AstralBreach.Client.Scenes.Board.Overlay;
 
@@ -27,14 +26,14 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
             UnitStandee3D standee = _roster.StandeeOf(unit.Id);
 
             // Tier stars & Status chips above standee head
-            if (frame.TryProject(Above(standee.HeadWorldPosition, 0.10f), out Vector2 headPx))
+            if (UnitHudAnchors.TryProjectHead(frame, standee, out Vector2 headPx))
             {
                 PaintTierStars(frame, unit, headPx);
                 StatusChipRow.Paint(frame, unit, headPx + new Vector2(0.0f, unit.Loadout.Stage.IsPromoted() ? -32.0f : -12.0f));
             }
 
             // HP / Shield / Mana bars anchored at base of pedestal
-            if (frame.TryProject(standee.GlobalPosition + new Vector3(0.0f, 0.02f, 0.62f), out Vector2 barPx))
+            if (UnitHudAnchors.TryProjectBars(frame, standee, out Vector2 barPx))
             {
                 VitalBars.Paint(frame, unit, barPx);
             }

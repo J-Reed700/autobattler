@@ -16,17 +16,7 @@ internal sealed class TitleModal
     {
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(look);
-        _overlay = new Control
-        {
-            Name = look.Name,
-            Visible = false,
-            MouseFilter = Control.MouseFilterEnum.Stop,
-            ZIndex = look.ZIndex
-        };
-        _overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        title.AddChild(_overlay);
-
-        _overlay.AddChild(CreateScrim());
+        _overlay = AstralUiKit.CreateModalOverlay(title, look.Name, look.ZIndex, TitlePalette.ModalScrim);
         PanelContainer card = AddCard(_overlay, look);
         Column = AddColumn(card, look);
         AddHeader(Column, eyebrow, heading, look.Accent, Close);
@@ -50,17 +40,6 @@ internal sealed class TitleModal
 
     /// <summary>Closes the modal.</summary>
     public void Close() => _overlay.Visible = false;
-
-    private static ColorRect CreateScrim()
-    {
-        var scrim = new ColorRect
-        {
-            Color = TitlePalette.ModalScrim,
-            MouseFilter = Control.MouseFilterEnum.Stop
-        };
-        scrim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        return scrim;
-    }
 
     private static PanelContainer AddCard(Control overlay, TitleModalLook look)
     {

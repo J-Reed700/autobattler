@@ -1,3 +1,5 @@
+using System.Collections.Immutable;
+using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Client.Scenes.Board.Standees.Motion;
 using Godot;
 
@@ -20,6 +22,13 @@ internal sealed class MantleCosmetic
     private const float Sway = 2.6f;
     private const float SwaySpeed = 2.4f;
 
+    // A fin's shape: its tip sits this far above its length's middle line, its root cap this far past the ring, and the
+    // ring around its root is this tall and this deep from its middle.
+    private const float FinTipRise = 0.032f;
+    private const float FinRootCap = 0.03f;
+    private const float FinRootHalfHeight = 0.068f;
+    private const float FinRootHalfDepth = 0.022f;
+
     private readonly Node3D _pivot = new() { Name = "CosmeticMantlePivot", Position = new Vector3(0.0f, Height, Back) };
 
     /// <summary>Builds a mantle of <paramref name="style"/> in <paramref name="paint"/> onto <paramref name="root"/>.</summary>
@@ -35,7 +44,7 @@ internal sealed class MantleCosmetic
             {
                 _pivot.AddChild(new MeshInstance3D
                 {
-                    Mesh = CreateFinMesh(0.42f - (t * 0.10f), side),
+                    Mesh = FaceMesh.Create(FinFaces(0.42f - (t * 0.10f), side)),
                     MaterialOverride = t == 0 ? primary : secondary,
                     Position = new Vector3(side * (0.72f - (t * 0.06f)), 0.14f - (t * 0.22f), -0.04f),
                     RotationDegrees = new Vector3(0.0f, -side * 16.0f, side * (22.0f - (t * 18.0f)))
@@ -44,47 +53,22 @@ internal sealed class MantleCosmetic
         }
     }
 
-    private static ArrayMesh CreateFinMesh(float length, int side)
+    /// <summary>The faces of a fin <paramref name="length"/> long that spreads toward <paramref name="side"/>, 1 for the right and -1 for the left.</summary>
+    internal static ImmutableArray<Triangle> FinFaces(float length, int side)
     {
         float halfLen = length * 0.5f;
         float rootX = -side * halfLen;
-        var rootCap = new Vector3(rootX - (side * 0.03f), 0.0f, 0.0f);
-        var tip = new Vector3(side * halfLen, 0.032f, 0.0f);
+        var rootCap = new Vector3(rootX - (side * FinRootCap), 0.0f, 0.0f);
+        var tip = new Vector3(side * halfLen, FinTipRise, 0.0f);
         Vector3[] ring =
         [
-            new Vector3(rootX, 0.068f, 0.0f),
-            new Vector3(rootX, 0.0f, 0.022f),
-            new Vector3(rootX, -0.068f, 0.0f),
-            new Vector3(rootX, 0.0f, -0.022f),
+            new Vector3(rootX, FinRootHalfHeight, 0.0f),
+            new Vector3(rootX, 0.0f, FinRootHalfDepth),
+            new Vector3(rootX, -FinRootHalfHeight, 0.0f),
+            new Vector3(rootX, 0.0f, -FinRootHalfDepth),
         ];
 
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-        for (int i = 0; i < 4; i++)
-        {
-            int next = (i + 1) % 4;
-            EmitOutwardTri(st, tip, ring[i], ring[next]);
-            EmitOutwardTri(st, rootCap, ring[next], ring[i]);
-        }
-
-        st.GenerateNormals();
-        var mesh = new ArrayMesh();
-        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, st.CommitToArrays());
-        return mesh;
-    }
-
-    private static void EmitOutwardTri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
-    {
-        // Godot front-face winding is CW when viewed from outside, so (b - a) x (c - a) points inward.
-        Vector3 centroid = (a + b + c) * (1.0f / 3.0f);
-        if ((b - a).Cross(c - a).Dot(centroid) > 0.0f)
-        {
-            (b, c) = (c, b);
-        }
-
-        st.AddVertex(a);
-        st.AddVertex(b);
-        st.AddVertex(c);
+        return Bipyramid.Faces(tip, rootCap, ring);
     }
 
     /// <summary>

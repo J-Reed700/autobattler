@@ -1,4 +1,5 @@
 # client golden: HandGolden
+# canvas texture filter: Linear
 == checkpoint 1 at frame 2: the payment battle's opening hand, dealt before the dock's first layout: the first frame
 resource StyleBoxFlat#62891dfc6847340d
   bg_color = rgba(0.0590, 0.0680, 0.0880, 0.9000)

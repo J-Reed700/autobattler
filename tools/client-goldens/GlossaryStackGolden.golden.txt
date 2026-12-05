@@ -1,4 +1,5 @@
 # client golden: GlossaryStackGolden
+# canvas texture filter: Linear
 == checkpoint 1 at frame 2: built: the overlay hidden
 resource StyleBoxFlat#9daeffbe4cb6bb28
   bg_color = rgba(0.0120, 0.0150, 0.0220, 0.7800)

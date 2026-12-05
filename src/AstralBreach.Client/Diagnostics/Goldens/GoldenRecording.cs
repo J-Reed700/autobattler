@@ -1,11 +1,14 @@
 using System.Security.Cryptography;
 using System.Text;
+using Godot;
 
 namespace AstralBreach.Client.Diagnostics.Goldens;
 
 /// <summary>
 /// The text a golden scene writes.
 /// <list type="bullet">
+/// <item>The header names the scene and the texture filter its viewport gives every canvas item that sets none of
+/// its own, which no node's block records.</item>
 /// <item>A full checkpoint writes the resources no earlier checkpoint wrote, every block that is new or differs from
 /// the last full checkpoint, and the key of every block gone since. So the first holds the whole state and each later
 /// one exactly what changed, and two recordings are equal only when every checkpoint's whole state is.</item>
@@ -22,10 +25,11 @@ internal sealed class GoldenRecording
     private Dictionary<string, string> _lastBlocks = new(StringComparer.Ordinal);
     private List<string> _lastOrder = [];
 
-    public GoldenRecording(string sceneName)
+    public GoldenRecording(string sceneName, Viewport.DefaultCanvasItemTextureFilter canvasTextureFilter)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(sceneName);
         _text.Append("# client golden: ").Append(sceneName).Append('\n');
+        _text.Append("# canvas texture filter: ").Append(canvasTextureFilter).Append('\n');
     }
 
     public int Checkpoints { get; private set; }

@@ -11,8 +11,11 @@ internal static class BundledFiles
 {
     private const string FontDir = "res://Assets/Fonts";
 
-    /// <summary>Loads the bundled font file called <paramref name="fileName"/>, or throws when neither path finds it.</summary>
-    public static Font LoadFont(string fileName)
+    /// <summary>
+    /// Loads the bundled font file called <paramref name="fileName"/>, or throws when neither path finds it or the
+    /// resource it finds is not a <see cref="FontFile"/>.
+    /// </summary>
+    public static FontFile LoadFont(string fileName)
     {
         string resPath = $"{FontDir}/{fileName}";
         if (TryGlobalPath(resPath, out string absPath))
@@ -26,9 +29,15 @@ internal static class BundledFiles
             }
         }
 
-        return ResourceLoader.Exists(resPath)
-            ? ResourceLoader.Load<Font>(resPath) ?? throw new FileNotFoundException($"The bundled font {fileName} did not load.", resPath)
-            : throw new FileNotFoundException($"The bundled font {fileName} is missing.", resPath);
+        if (!ResourceLoader.Exists(resPath))
+        {
+            throw new FileNotFoundException($"The bundled font {fileName} is missing.", resPath);
+        }
+
+        Resource resource = ResourceLoader.Load(resPath)
+            ?? throw new FileNotFoundException($"The bundled font {fileName} did not load.", resPath);
+        return resource as FontFile
+            ?? throw new InvalidDataException($"The bundled font {fileName} loaded as {resource.GetType().Name}, not a FontFile.");
     }
 
     /// <summary>Loads the bundled shader at <paramref name="resPath"/>, or throws when neither path finds it.</summary>

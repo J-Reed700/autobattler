@@ -20,23 +20,23 @@ namespace AstralBreach.Client.Presentation;
 public sealed class ArtLibrary
 {
     /// <summary>
-    /// Unit portraits are 128 px rendered (2× upscale to 256 px) and 256 px baked; crisp at card and token sizes.
+    /// Rendered portraits are enlarged so they carry as much detail as the baked tokens do and stay crisp at card and
+    /// token sizes.
     /// </summary>
     private const int PortraitUpscale = 2;
 
-    /// <summary>Baked UnitForge portraits (256×256) and strips (320×160) already ship at target resolution.</summary>
-    private const int BakedUpscale = 1;
-
-    /// <summary>Map emblems are 64 px; three-times gives the 192 px medallion texture the star chart expects.</summary>
+    /// <summary>Map emblems are enlarged to the medallion size the star chart draws them at.</summary>
     private const int EmblemUpscale = 3;
 
     /// <summary>
-    /// Card banners are 160×80 and rendered strips 320×50, so two-times gives a 320×160 banner and a 640×100 strip; a
-    /// unit's baked strip is already 320×160.
+    /// Rendered card banners and strips are enlarged to the sizes the card frames draw them at. A unit's baked strip
+    /// needs no enlarging.
     /// </summary>
     private const int BannerUpscale = 2;
 
-    /// <summary>Backdrops are 320×180; three-times gives 960×540 integer-upscaled pixel art that drifts without shimmer.</summary>
+    /// <summary>
+    /// Backdrops are enlarged by a whole number, so their pixels stay even and their drift shows no shimmer.
+    /// </summary>
     private const int BackdropUpscale = 3;
 
     /// <summary>Texture metadata: the wide strip of a portrait or diorama, which a wide banner shows in its place.</summary>
@@ -160,8 +160,8 @@ public sealed class ArtLibrary
 
     private Texture2D BakedPortrait(string bakedId, int bakedTier)
     {
-        ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier, BakedUpscale);
-        Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId, BakedUpscale));
+        ImageTexture portrait = _bakedUnitArt.Portrait(bakedId, bakedTier);
+        Texture2D strip = GetOrGenerateTexture($"unitforge:strip:{bakedId}", () => _bakedUnitArt.Strip(bakedId));
         _attachStrip(portrait, strip);
         return portrait;
     }

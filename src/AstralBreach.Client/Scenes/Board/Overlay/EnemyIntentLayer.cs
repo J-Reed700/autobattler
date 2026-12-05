@@ -1,4 +1,5 @@
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Effects;
 using AstralBreach.Domain.Primitives;
 using Godot;
@@ -11,6 +12,12 @@ namespace AstralBreach.Client.Scenes.Board.Overlay;
 /// </summary>
 internal sealed class EnemyIntentLayer : IOverlayLayer
 {
+    // The damage badge: its size, how far it rises above its anchor, and how far down its text sits from the anchor.
+    private const float BadgeWidth = 54.0f;
+    private const float BadgeHeight = 18.0f;
+    private const float BadgeRise = 10.0f;
+    private const float BadgeTextDrop = 3.0f;
+
     private readonly IBoardUnits _units;
 
     public EnemyIntentLayer(IBoardUnits units)
@@ -62,10 +69,12 @@ internal sealed class EnemyIntentLayer : IOverlayLayer
 
         // Damage badge near curve apex
         Vector2 badgePos = (0.25f * fromPx) + (0.5f * mid) + (0.25f * toPx);
-        string badgeText = intent.WillCastAbilitySoon ? $"★ {intent.PredictedDamage}" : $"{intent.PredictedDamage} DMG";
-        var pill = new Rect2(badgePos + new Vector2(-27.0f, -10.0f), new Vector2(54.0f, 18.0f));
+        string badgeText = intent.WillCastAbilitySoon
+            ? BoardOverlayText.ForAbility(intent.PredictedDamage)
+            : BoardOverlayText.ForStrike(intent.PredictedDamage);
+        var pill = new Rect2(badgePos + new Vector2(-BadgeWidth * 0.5f, -BadgeRise), new Vector2(BadgeWidth, BadgeHeight));
         frame.Canvas.DrawRect(pill, BoardPalette.IntentBadgeFill);
         frame.Canvas.DrawRect(pill, arcCol, false, 1.2f);
-        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-27.0f, 3.0f), badgeText, HorizontalAlignment.Center, 54.0f, 11, Colors.White);
+        frame.Canvas.DrawString(frame.Font, badgePos + new Vector2(-BadgeWidth * 0.5f, BadgeTextDrop), badgeText, HorizontalAlignment.Center, BadgeWidth, 11, Colors.White);
     }
 }

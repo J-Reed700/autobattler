@@ -1,4 +1,5 @@
 # client golden: UnitInspectorGolden
+# canvas texture filter: Linear
 == checkpoint 1 at frame 2: built in the dock and cleared, its catalog bound
 resource FontFile#73d42da48a9fe225
   data = bytes[104068] #95aa02c7c43096e0
