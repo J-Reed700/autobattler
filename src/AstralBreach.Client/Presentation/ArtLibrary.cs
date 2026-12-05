@@ -36,6 +36,9 @@ public sealed class ArtLibrary
     /// </summary>
     private const int BannerUpscale = 2;
 
+    /// <summary>Backdrops are 320×180; three-times gives 960×540 integer-upscaled pixel art that drifts without shimmer.</summary>
+    private const int BackdropUpscale = 3;
+
     /// <summary>Texture metadata: the wide strip of a portrait or diorama, which a wide banner shows in its place.</summary>
     private const string StripMeta = "pixelforge_strip";
 
@@ -94,8 +97,8 @@ public sealed class ArtLibrary
     }
 
     /// <summary>
-    /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers. The layers stay at
-    /// native resolution; <see cref="ProceduralBackdropLibrary"/> draws them with nearest filtering.
+    /// Returns the cached PixelForge vista for a backdrop key as its three parallax layers, enlarged cleanly by a
+    /// whole-number factor so <see cref="ProceduralBackdropLibrary"/> can drift them smoothly with linear filtering.
     /// </summary>
     public BackdropTextures GetBackdrop(string key)
     {
@@ -169,7 +172,10 @@ public sealed class ArtLibrary
         SdfOverrideApplier.ApplyIfPresent(backdrop.Sky, "backdrop", key, "sky");
         SdfOverrideApplier.ApplyIfPresent(backdrop.Far, "backdrop", key, "far");
         SdfOverrideApplier.ApplyIfPresent(backdrop.Near, "backdrop", key, "near");
-        return new BackdropTextures(PixelArtTexture.From(backdrop.Sky, 1), PixelArtTexture.From(backdrop.Far, 1), PixelArtTexture.From(backdrop.Near, 1));
+        return new BackdropTextures(
+            PixelArtTexture.From(backdrop.Sky, BackdropUpscale),
+            PixelArtTexture.From(backdrop.Far, BackdropUpscale),
+            PixelArtTexture.From(backdrop.Near, BackdropUpscale));
     }
 
     private static Texture2D RenderedPortrait(string unitDefId)

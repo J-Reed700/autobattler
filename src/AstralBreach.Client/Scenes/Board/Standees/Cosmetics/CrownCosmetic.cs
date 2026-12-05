@@ -7,8 +7,8 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Cosmetics;
 internal sealed class CrownCosmetic
 {
     // Where over the standee the crown floats before it bobs: this high, and this far back.
-    private const float Height = 1.62f;
-    private const float Back = -0.10f;
+    private const float Height = 1.78f;
+    private const float Back = -0.36f;
 
     // How far the crown bobs and how fast, in radians a second.
     private const float BobHeight = 0.032f;

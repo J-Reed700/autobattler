@@ -8,8 +8,8 @@ namespace AstralBreach.Client.Scenes.Board.Overlay;
 /// <summary>A unit's HP, shield and mana bars on a dark plate, with its HP spelled out.</summary>
 internal static class VitalBars
 {
-    private const float Width = 60.0f;
-    private const float HpHeight = 7.0f;
+    private const float Width = 64.0f;
+    private const float HpHeight = 7.5f;
     private const float ManaHeight = 4.0f;
 
     /// <summary>Paints <paramref name="unit"/>'s bars centred under <paramref name="anchor"/>.</summary>
@@ -48,7 +48,7 @@ internal static class VitalBars
 
         // Crisp numeric HP
         string hpLabel = unit.Condition.Shield > 0 ? $"{unit.Condition.CurrentHp}+{unit.Condition.Shield}" : $"{unit.Condition.CurrentHp}";
-        frame.Canvas.DrawString(frame.Font, origin + new Vector2(1.0f, -3.0f), hpLabel, HorizontalAlignment.Center, Width, 9, Colors.Black);
-        frame.Canvas.DrawString(frame.Font, origin + new Vector2(0.0f, -4.0f), hpLabel, HorizontalAlignment.Center, Width, 9, Colors.White);
+        frame.Canvas.DrawString(frame.Font, origin + new Vector2(1.0f, -3.5f), hpLabel, HorizontalAlignment.Center, Width, 10, Colors.Black);
+        frame.Canvas.DrawString(frame.Font, origin + new Vector2(0.0f, -4.5f), hpLabel, HorizontalAlignment.Center, Width, 10, Colors.White);
     }
 }

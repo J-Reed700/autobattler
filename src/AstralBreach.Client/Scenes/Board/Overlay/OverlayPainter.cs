@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using AstralBreach.Application.Snapshots;
+using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.Board.Camera;
 using AstralBreach.Client.Scenes.Board.Interaction;
-using Godot;
 
 namespace AstralBreach.Client.Scenes.Board.Overlay;
 
@@ -36,7 +36,7 @@ internal sealed class OverlayPainter
             return;
         }
 
-        var frame = new OverlayFrame(canvas, ThemeDB.FallbackFont, snapshot, _projection, _clock.Elapsed);
+        var frame = new OverlayFrame(canvas, ClientFonts.MonoBoldFont, snapshot, _projection, _clock.Elapsed);
         foreach (IOverlayLayer layer in _layers)
         {
             layer.Paint(frame);

@@ -26,7 +26,7 @@ internal static class DossierPortrait
 
         TextureRect picture = Picture(portrait);
         picture.StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered;
-        picture.CustomMinimumSize = new Vector2(0, 96);
+        picture.CustomMinimumSize = new Vector2(0, 124);
         portraitFrame.AddChild(picture);
     }
 

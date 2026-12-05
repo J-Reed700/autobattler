@@ -65,7 +65,41 @@ internal sealed class AuraCosmetic
         _pivot.Scale = new Vector3(pulse, 1.0f, pulse);
     }
 
-    private static Mesh Shard() => new BoxMesh { Size = new Vector3(0.075f, 0.12f, 0.075f) };
+    private static Mesh Shard()
+    {
+        const float halfHeight = 0.095f;
+        const float halfWidth = 0.048f;
+        var top = new Vector3(0.0f, halfHeight, 0.0f);
+        var bottom = new Vector3(0.0f, -halfHeight, 0.0f);
+        Vector3[] ring =
+        [
+            new Vector3(0.0f, 0.0f, -halfWidth),
+            new Vector3(halfWidth, 0.0f, 0.0f),
+            new Vector3(0.0f, 0.0f, halfWidth),
+            new Vector3(-halfWidth, 0.0f, 0.0f),
+        ];
+
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int i = 0; i < 4; i++)
+        {
+            int next = (i + 1) % 4;
+            EmitTri(st, top, ring[i], ring[next]);
+            EmitTri(st, bottom, ring[next], ring[i]);
+        }
+
+        st.GenerateNormals();
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, st.CommitToArrays());
+        return mesh;
+    }
+
+    private static void EmitTri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
+    {
+        st.AddVertex(a);
+        st.AddVertex(b);
+        st.AddVertex(c);
+    }
 
     private static Mesh Orb() => new SphereMesh { Radius = 0.055f, RadialSegments = 10, Rings = 6 };
 

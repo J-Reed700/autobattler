@@ -4,8 +4,8 @@ namespace AstralBreach.Client.Presentation;
 
 /// <summary>
 /// Builds full-screen backdrops from PixelForge vistas: the sky, the hazed far skyline and the foreground as
-/// stacked nearest-filtered layers that drift sideways at different rates, so the scene has depth without a
-/// single raster asset. A flat scrim on top keeps the UI readable.
+/// stacked layers that drift sideways at different rates, so the scene has depth without a single raster asset.
+/// A flat scrim on top keeps the UI readable.
 /// </summary>
 public static class ProceduralBackdropLibrary
 {
@@ -48,7 +48,7 @@ public static class ProceduralBackdropLibrary
             Texture = texture,
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-            TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
+            TextureFilter = CanvasItem.TextureFilterEnum.Linear,
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         rect.SetAnchorsPreset(Control.LayoutPreset.FullRect);
