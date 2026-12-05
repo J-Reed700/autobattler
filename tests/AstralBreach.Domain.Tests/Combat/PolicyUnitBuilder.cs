@@ -1,4 +1,5 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Tests.Combat;
@@ -65,6 +66,24 @@ internal sealed class PolicyUnitBuilder
     public PolicyUnitBuilder WithMaxMana(int maxMana)
     {
         _definition.WithMaxMana(maxMana);
+        return this;
+    }
+
+    public PolicyUnitBuilder WithAttack(int attack)
+    {
+        _definition.WithAttack(attack);
+        return this;
+    }
+
+    public PolicyUnitBuilder WithArmor(int armor)
+    {
+        _definition.WithArmor(armor);
+        return this;
+    }
+
+    public PolicyUnitBuilder WithAbility(AbilityDefinition ability)
+    {
+        _definition.WithAbility(ability);
         return this;
     }
 

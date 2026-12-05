@@ -2,6 +2,7 @@ using AstralBreach.Domain.Battle.Timeline;
 using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Events;
 using AstralBreach.Domain.Primitives;
@@ -17,6 +18,7 @@ internal sealed class DamageResolver(
     DamageBonuses bonuses,
     UnitEffects effects,
     UnitDeaths deaths,
+    ThreatTable threat,
     BattleTimeline timeline,
     IDomainEventBus bus)
 {
@@ -76,6 +78,11 @@ internal sealed class DamageResolver(
         if (target.IsCommander && result.HpDamage > 0)
         {
             bus.Publish(new CommanderDamagedEvent(timeline.CurrentTick, target.Id, result.HpDamage, target.CurrentHp));
+        }
+
+        if (target.IsAlive && source is not null && source.IsAlive && source.Faction != target.Faction)
+        {
+            threat.RecordDamage(source, target, result.FinalAmount);
         }
     }
 

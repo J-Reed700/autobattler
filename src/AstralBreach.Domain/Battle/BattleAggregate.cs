@@ -5,6 +5,7 @@ using AstralBreach.Domain.Battle.Units;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Statuses;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Combat.ValueObjects;
 using AstralBreach.Domain.Content;
@@ -62,6 +63,9 @@ public sealed class BattleAggregate : IBattleCombatContext
     public SectorCombatScaling SectorScaling => _a.SectorScaling;
     public DoctrineDefinition? Doctrine => _setup.Doctrine;
     public UnitId PlayerCommanderId => _a.PlayerCommanderId;
+    public IReadOnlyThreatTable Threat => _a.Threat;
+
+    internal void LockTarget(UnitId actorId, UnitId targetId) => _a.Threat.LockTarget(actorId, targetId);
 
     public int CurrentTick => _a.Timeline.CurrentTick;
     public int PulseNumber => _a.Timeline.PulseNumber;
@@ -242,7 +246,12 @@ public sealed class BattleAggregate : IBattleCombatContext
     }
 
     public bool TryPromoteUnit(UnitId unitId) => _a.Promotions.TryPromote(unitId);
-    public void AdvanceTickCounters() => _a.Timeline.AdvanceTick();
+
+    public void AdvanceTickCounters()
+    {
+        _a.Timeline.AdvanceTick();
+        _a.Threat.DecayTick();
+    }
     public bool TryMoveUnit(UnitId unitId, HexCoord destination) => _a.Movement.TryMove(unitId, destination);
     public bool TryBlinkUnit(UnitId unitId, HexCoord destination) => _a.Movement.TryBlink(unitId, destination);
 

@@ -2,6 +2,7 @@ using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
 using AstralBreach.Domain.Combat.Statuses;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Content.Traits;
@@ -48,7 +49,15 @@ public sealed record RuleFigures(
             UnitStats.PromotionHasteMultiplier,
             UnitStats.PromotionArmor),
         new TraitFigures(TraitBonusTable.For(Faction.Player), TraitSynergyService.Tier1Threshold, TraitSynergyService.Tier2Threshold),
-        new CombatFigures(TargetingPolicyResolver.BulwarkTauntRadius, ExecuteRule.BossThresholdShare, SkirmisherMovementPolicy.DashHexes),
+        new CombatFigures(
+            ThreatTuning.BulwarkTauntRadius,
+            ExecuteRule.BossThresholdShare,
+            SkirmisherMovementPolicy.DashHexes,
+            new ThreatFigures(
+                ThreatTuning.BulwarkGuardRadius,
+                ThreatTuning.BulwarkThreatMultiplier,
+                ThreatTuning.MeleePullMultiplier,
+                ThreatTuning.RangedPullMultiplier)),
         new RunFigures(RunActs.First, RunActs.Total, BreachFiguresNow()));
 
     private static BreachFigures BreachFiguresNow()

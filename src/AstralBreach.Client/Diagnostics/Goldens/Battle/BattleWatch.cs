@@ -13,7 +13,7 @@ internal static class BattleWatch
     // Far longer than any battle the scenes watch, so only a stuck one hits it.
     private const int MostFrames = 12000;
 
-    // Long enough for an opening hand to glide up into its fan.
+    // Long enough for a dealt hand to glide up into its fan.
     private const int HandDealt = 40;
 
     /// <summary>The node's battle bound, and watched while its opening hand is dealt into the fan.</summary>
@@ -40,9 +40,24 @@ internal static class BattleWatch
         yield return GoldenCue.Checkpoint(label);
     }
 
-    /// <summary>The pulse plays out: until the battle pauses for its next command phase, or ends.</summary>
-    public static IEnumerable<GoldenCue> Pulse(BattleStage stage, string label) =>
-        Until(() => stage.Run.ActiveBattle?.GetSnapshot() is not { Flow: { Phase: BattlePhase.ClashPulse, Outcome: BattleOutcome.InProgress } }, label);
+    /// <summary>
+    /// The pulse plays out until the battle pauses for its next command phase or ends; if a new command phase starts,
+    /// waits for its dealt cards to fan out.
+    /// </summary>
+    public static IEnumerable<GoldenCue> Pulse(BattleStage stage, string label)
+    {
+        foreach (GoldenCue cue in Until(
+                     () => stage.Run.ActiveBattle?.GetSnapshot() is not { Flow: { Phase: BattlePhase.ClashPulse, Outcome: BattleOutcome.InProgress } },
+                     label))
+        {
+            yield return cue;
+        }
+
+        if (stage.Run.ActiveBattle?.GetSnapshot() is { Flow: { Phase: BattlePhase.Command, Outcome: BattleOutcome.InProgress } })
+        {
+            yield return GoldenCue.Wait(HandDealt);
+        }
+    }
 
     /// <summary>The battle plays on until it ends and the screen has handed it to the run.</summary>
     public static IEnumerable<GoldenCue> End(BattleStage stage, string label) =>

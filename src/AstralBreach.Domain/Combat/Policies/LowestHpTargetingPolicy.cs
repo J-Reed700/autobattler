@@ -1,16 +1,22 @@
 using AstralBreach.Domain.Combat.Entities;
+using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Domain.Combat.Policies;
 
 public sealed class LowestHpTargetingPolicy : ITargetingPolicy
 {
-    public PositionedUnit? SelectTarget(PositionedUnit actor, IReadOnlyList<PositionedUnit> enemies)
+    public TargetSelection? SelectTarget(TargetingContext context)
     {
-        return enemies
-            .OrderBy(e => e.Unit.CurrentHp + e.Unit.Shield)
+        PositionedUnit actor = context.Actor;
+
+        PositionedUnit? chosen = context.Enemies
+            .OrderBy(e => LethalConfirm.CanKillWithBasicAttack(actor, e) ? 0 : 1)
+            .ThenBy(e => e.Unit.CurrentHp + e.Unit.Shield)
             .ThenBy(e => actor.Pos.DistanceTo(e.Pos))
             .ThenBy(e => e.Unit.Id)
             .Cast<PositionedUnit?>()
             .FirstOrDefault();
+
+        return chosen.HasValue ? new TargetSelection(chosen.Value, TargetReason.Role) : null;
     }
 }

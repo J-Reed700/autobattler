@@ -17,6 +17,7 @@ public static class StateHasher
         ulong hash = Fnv1a.OffsetBasis;
         MixBattle(ref hash, battle);
         MixDeck(ref hash, battle);
+        MixThreat(ref hash, battle);
 
         foreach (Unit unit in battle.GetAliveUnits().OrderBy(u => u.Id))
         {
@@ -73,6 +74,22 @@ public static class StateHasher
         foreach (StatusType st in Enum.GetValues<StatusType>())
         {
             Mix(ref hash, (ulong)unit.Statuses.GetStacks(st));
+        }
+    }
+
+    private static void MixThreat(ref ulong hash, BattleAggregate battle)
+    {
+        foreach ((UnitId actorId, UnitId targetId) in battle.Threat.OrderedLocks())
+        {
+            Mix(ref hash, (ulong)actorId.Value);
+            Mix(ref hash, (ulong)targetId.Value);
+        }
+
+        foreach ((UnitId actorId, UnitId opponentId, double value) in battle.Threat.OrderedEntries())
+        {
+            Mix(ref hash, (ulong)actorId.Value);
+            Mix(ref hash, (ulong)opponentId.Value);
+            Mix(ref hash, (ulong)Math.Round(value * 100.0));
         }
     }
 

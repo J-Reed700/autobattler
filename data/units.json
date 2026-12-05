@@ -517,7 +517,7 @@
     "name": "Plasma Marksman",
     "unitClass": "Champion",
     "movementArchetype": "Skirmisher",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "Nearest",
     "reforming": false,
     "traits": [
       "Flux"
@@ -5168,7 +5168,7 @@
       "critChance": 0.08,
       "critMultiplier": 1.5,
       "leech": 0.0,
-      "range": 2,
+      "range": 1,
       "moveTicks": 24
     },
     "activeAbility": {
@@ -5283,7 +5283,7 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "self"
           },
           "actions": [
             {
@@ -6891,7 +6891,7 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "self"
           },
           "actions": [
             {
@@ -7584,7 +7584,7 @@
     "name": "Rift Phantom",
     "unitClass": "Champion",
     "movementArchetype": "PhaseStalker",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "CommanderHunter",
     "reforming": false,
     "traits": [
       "Reaper"
@@ -8175,8 +8175,8 @@
               "side": "Enemies",
               "center": {
                 "firstOf": [
-                  "SourceHex",
-                  "TargetHex"
+                  "TargetHex",
+                  "SourceHex"
                 ]
               },
               "radius": 2
@@ -8355,7 +8355,7 @@
     "name": "Slip Stalker",
     "unitClass": "Champion",
     "movementArchetype": "PhaseStalker",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "CommanderHunter",
     "reforming": false,
     "traits": [
       "Chrono",
