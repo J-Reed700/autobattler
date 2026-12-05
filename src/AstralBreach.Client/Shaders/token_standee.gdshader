@@ -16,6 +16,8 @@ uniform float shield_amount : hint_range(0.0, 1.0) = 0.0;
 uniform float is_commander : hint_range(0.0, 1.0) = 0.0;
 // Mirrors the portrait left to right: unit art faces left, and the player's units face right, toward the enemy.
 uniform bool mirrored = false;
+// The hexagon's circumradius on the card's texture, which the card's mesh is cut to. It has no default, so a material that forgets to set it is plainly broken.
+uniform float hex_radius;
 
 float sdHexagon(vec2 p, float r) {
 	// Pointy-top hexagon signed distance field (r = circumradius).
@@ -50,10 +52,7 @@ float frostFacet(vec2 p) {
 
 void fragment() {
 	vec2 centered = UV - 0.5;
-	float d = sdHexagon(centered, 0.475);
-	if (d > 0.004) {
-		discard;
-	}
+	float d = sdHexagon(centered, hex_radius);
 
 	float aa = max(fwidth(d), 0.0015);
 	vec2 p_uv = (centered / 0.96) + 0.5;

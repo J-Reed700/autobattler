@@ -30,7 +30,6 @@ internal sealed partial class StarChartCommanderPin : Control
             Size = new Vector2(PinSize, PinSize),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
             MouseFilter = MouseFilterEnum.Ignore
         };
 

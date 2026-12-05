@@ -1,10 +1,12 @@
+using PixelForge.Studio.Server.Imaging;
+
 namespace PixelForge.Studio.Server.PixelOverrides;
 
 /// <summary>Override layers and framing anchor for one unit tier.</summary>
 public sealed class PfoTierData
 {
-    /// <summary>Canvas width and height in native art pixels.</summary>
-    public int[] CanvasSize { get; init; } = [150, 150];
+    /// <summary>The canvas the layers were painted on.</summary>
+    public required CanvasSize CanvasSize { get; init; }
 
     /// <summary>Framing anchor recorded when the overrides were authored.</summary>
     public PfoAnchorData? Anchor { get; init; }

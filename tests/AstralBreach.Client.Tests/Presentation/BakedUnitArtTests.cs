@@ -9,7 +9,7 @@ public sealed class BakedUnitArtTests
     {
         var baked = new BakedUnitArt(
             () => """{"units":[{"unitId":"Forge_Sunblade_Duelist"}]}""",
-            (_, _) => null!);
+            _ => null!);
 
         Assert.Equal("Forge_Sunblade_Duelist", baked.BakedId("forge_sunblade_duelist"));
         Assert.Equal("Forge_Sunblade_Duelist", baked.BakedId("  FORGE_SUNBLADE_DUELIST  "));
@@ -21,7 +21,7 @@ public sealed class BakedUnitArtTests
     {
         var baked = new BakedUnitArt(
             () => """{"units":[{"unitId":"  "}]}""",
-            (_, _) => null!);
+            _ => null!);
 
         Assert.Throws<InvalidOperationException>(() => baked.BakedId("anything"));
     }
@@ -31,7 +31,7 @@ public sealed class BakedUnitArtTests
     {
         var baked = new BakedUnitArt(
             () => """{"units":[{"unitId":"forge_unit"},{"unitId":"FORGE_UNIT"}]}""",
-            (_, _) => null!);
+            _ => null!);
 
         Assert.Throws<ArgumentException>(() => baked.BakedId("forge_unit"));
     }
@@ -39,37 +39,37 @@ public sealed class BakedUnitArtTests
     [Fact]
     public void PortraitAndStripResolveCanonicalPathsAndRejectInvalidTiers()
     {
-        var loaded = new List<(string Path, int Upscale)>();
+        var loaded = new List<string>();
         var baked = new BakedUnitArt(
             () => """{"units":[{"unitId":"forge_unit"}]}""",
-            (path, upscale) =>
+            path =>
             {
-                loaded.Add((path, upscale));
+                loaded.Add(path);
                 return null!;
             });
 
-        baked.Portrait("forge_unit", 1, 2);
-        baked.Portrait("forge_unit", 2, 2);
-        baked.Portrait("forge_unit", 3, 2);
-        baked.Strip("forge_unit", 2);
+        baked.Portrait("forge_unit", 1);
+        baked.Portrait("forge_unit", 2);
+        baked.Portrait("forge_unit", 3);
+        baked.Strip("forge_unit");
 
         Assert.Equal(
             [
-                ("res://Assets/Units/forge_unit_standard.png", 2),
-                ("res://Assets/Units/forge_unit_elite.png", 2),
-                ("res://Assets/Units/forge_unit_champion.png", 2),
-                ("res://Assets/Units/forge_unit_strip.png", 2),
+                "res://Assets/Units/forge_unit_standard.png",
+                "res://Assets/Units/forge_unit_elite.png",
+                "res://Assets/Units/forge_unit_champion.png",
+                "res://Assets/Units/forge_unit_strip.png",
             ],
             loaded);
-        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 0, 2));
-        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 4, 2));
+        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 0));
+        Assert.Throws<ArgumentOutOfRangeException>(() => baked.Portrait("forge_unit", 4));
     }
 
     [Fact]
     public void InstancesDoNotShareManifestState()
     {
-        var first = new BakedUnitArt(() => """{"units":[{"unitId":"unit_a"}]}""", (_, _) => null!);
-        var second = new BakedUnitArt(() => """{"units":[{"unitId":"unit_b"}]}""", (_, _) => null!);
+        var first = new BakedUnitArt(() => """{"units":[{"unitId":"unit_a"}]}""", _ => null!);
+        var second = new BakedUnitArt(() => """{"units":[{"unitId":"unit_b"}]}""", _ => null!);
 
         Assert.Equal("unit_a", first.BakedId("unit_a"));
         Assert.Null(first.BakedId("unit_b"));

@@ -5,6 +5,13 @@ namespace AstralBreach.Client.Scenes.Board.Scene;
 /// <summary>Rising astral dust embers drifting up through the board.</summary>
 internal static class AstralEmbers
 {
+    // Where along a mote's glow, from its middle to its edge, the glow has dimmed to a faint shoulder.
+    private const float GlowShoulder = 0.35f;
+
+    // How far through its life an ember has faded in, and when it starts to fade out.
+    private const float FadedIn = 0.18f;
+    private const float FadingOut = 0.72f;
+
     public static void AddTo(SubViewport viewport)
     {
         var emberMat = new ParticleProcessMaterial
@@ -26,7 +33,7 @@ internal static class AstralEmbers
             BlendMode = BaseMaterial3D.BlendModeEnum.Add,
             BillboardMode = BaseMaterial3D.BillboardModeEnum.Particles,
             AlbedoTexture = EmberGlowTexture(),
-            AlbedoColor = new Color(BoardPalette.EmberSprite.R, BoardPalette.EmberSprite.G, BoardPalette.EmberSprite.B, 0.55f)
+            AlbedoColor = BoardPalette.EmberSprite
         };
         var embers = new GpuParticles3D
         {
@@ -51,7 +58,7 @@ internal static class AstralEmbers
         var gradient = new Gradient();
         gradient.SetColor(0, Colors.White);
         gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.AddPoint(0.35f, new Color(1.0f, 1.0f, 1.0f, 0.35f));
+        gradient.AddPoint(GlowShoulder, new Color(1.0f, 1.0f, 1.0f, 0.35f));
         return new GradientTexture2D
         {
             Width = 32,
@@ -68,8 +75,8 @@ internal static class AstralEmbers
         var gradient = new Gradient();
         gradient.SetColor(0, new Color(1.0f, 1.0f, 1.0f, 0.0f));
         gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
-        gradient.AddPoint(0.18f, Colors.White);
-        gradient.AddPoint(0.72f, Colors.White);
+        gradient.AddPoint(FadedIn, Colors.White);
+        gradient.AddPoint(FadingOut, Colors.White);
         return new GradientTexture1D
         {
             Width = 64,

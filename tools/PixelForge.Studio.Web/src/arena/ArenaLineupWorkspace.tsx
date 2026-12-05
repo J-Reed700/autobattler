@@ -164,7 +164,6 @@ export function ArenaLineupWorkspace({
           unitId: asset.unitId,
           spec: asset.spec,
           tier: targetTier,
-          size: 150,
           includeBoard: true,
         });
         const targetId = res.boardFrameId || res.frameId;

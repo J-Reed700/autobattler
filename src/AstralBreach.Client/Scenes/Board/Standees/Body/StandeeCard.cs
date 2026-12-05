@@ -11,25 +11,20 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 /// </summary>
 internal sealed class StandeeCard
 {
-    // The card's width and height as built, at the plain size.
-    private const float BuiltSize = 1.40f;
-
-    // How high the card's center stands as built.
-    private const float BuiltHeight = 0.84f;
-
     private readonly MeshInstance3D _card;
     private readonly ShadedCardSurface _surface;
     private readonly HitFlash _flash = new();
 
-    public StandeeCard(Node3D standee)
+    /// <summary>Builds the card onto <paramref name="standee"/>, as big as <paramref name="size"/> and at its rest height until it is resized or posed.</summary>
+    public StandeeCard(Node3D standee, StandeeSize size)
     {
         _surface = new ShadedCardSurface(ClientShaders.TokenStandee);
         _card = new MeshInstance3D
         {
             Name = "StandeeCard",
-            Mesh = StandeeHexMesh.Create(BuiltSize),
+            Mesh = StandeeHexMesh.Create(size.CardSize),
             MaterialOverride = _surface.Material,
-            Position = new Vector3(0.0f, BuiltHeight, 0.0f),
+            Position = new Vector3(0.0f, size.CardRestHeight, 0.0f),
             RotationDegrees = new Vector3(StandeeMotion.CardTiltDegrees, 0.0f, 0.0f)
         };
         standee.AddChild(_card);

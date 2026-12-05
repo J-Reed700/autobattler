@@ -14,6 +14,7 @@ internal sealed class ShadedCardSurface
     public ShadedCardSurface(Shader shader)
     {
         _material = new ShaderMaterial { Shader = shader };
+        _material.SetShaderParameter("hex_radius", StandeeHexGeometry.CircumradiusRatio);
     }
 
     public Material Material => _material;

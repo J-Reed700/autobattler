@@ -19,12 +19,13 @@ internal static class RuleNames
     public const string DomainNamespaceCycle = "DomainNamespaceCycle";
     public const string DomainModuleOrder = "DomainModuleOrder";
     public const string ApplicationApi = "ApplicationApi";
+    public const string TextureFilterPolicy = "TextureFilterPolicy";
 
     public static IReadOnlyList<string> All { get; } =
     [
         FileLength, TypesPerFile, FolderNamespace, NamespaceTypeName, MethodLength, Complexity, ParameterCount,
         StaticMutableState, ClientDependency, InfrastructureDependency, ArtDependency, DomainNamespaceCycle,
-        DomainModuleOrder, ApplicationApi,
+        DomainModuleOrder, ApplicationApi, TextureFilterPolicy,
     ];
 
     /// <summary>

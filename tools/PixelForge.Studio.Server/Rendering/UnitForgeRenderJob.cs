@@ -7,7 +7,6 @@ public sealed record UnitForgeRenderJob(
     string UnitId,
     string Spec,
     string Tier,
-    int Size,
     PfoProceduralTweaks? Tweaks,
     PfoTierData? TierOverride)
 {

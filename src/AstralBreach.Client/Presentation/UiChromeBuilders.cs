@@ -147,6 +147,24 @@ internal static class UiChromeBuilders
         return root;
     }
 
+    public static Control CreateModalOverlay(Control host, string name, int zIndex)
+    {
+        var overlay = new Control { Name = name, Visible = false, ZIndex = zIndex };
+        ConfigureModalOverlay(overlay);
+        host.AddChild(overlay);
+        return overlay;
+    }
+
+    public static void ConfigureModalOverlay(Control overlay)
+    {
+        overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        overlay.MouseFilter = Control.MouseFilterEnum.Stop;
+
+        var scrim = new ColorRect { Color = AstralPalette.ModalScrim, MouseFilter = Control.MouseFilterEnum.Stop };
+        scrim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+        overlay.AddChild(scrim);
+    }
+
     private static ColorRect CreateRuleSegment(Color color, Vector2 size, bool expand)
     {
         var rect = new ColorRect

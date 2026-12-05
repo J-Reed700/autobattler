@@ -1,3 +1,5 @@
+using PixelForge.Studio.Server.Imaging;
+
 namespace PixelForge.Studio.Server.Reviews;
 
 /// <summary>Exported annotation entry inside a <see cref="FeedbackBundleUnit"/>.</summary>
@@ -12,8 +14,8 @@ public sealed class FeedbackBundleAnnotation
     /// <summary>Whether the note applies across all tiers.</summary>
     public bool AllTiers { get; init; }
 
-    /// <summary>Native pixel dimensions <c>[width, height]</c>.</summary>
-    public int[] CanvasSize { get; init; } = [150, 150];
+    /// <summary>The size of the annotated tier image.</summary>
+    public required CanvasSize CanvasSize { get; init; }
 
     /// <summary>Vector tool used (<c>lasso</c>, <c>box</c>, <c>arrow</c>, <c>pin</c>).</summary>
     public string Tool { get; init; } = "box";

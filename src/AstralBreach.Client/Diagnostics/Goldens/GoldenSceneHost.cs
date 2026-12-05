@@ -45,7 +45,7 @@ internal sealed class GoldenSceneHost
         _scene = scene;
         _sceneName = Path.GetFileNameWithoutExtension(scene.SceneFilePath);
         _setUp = setUp;
-        _recording = new GoldenRecording(_sceneName);
+        _recording = new GoldenRecording(_sceneName, scene.GetViewport().CanvasItemDefaultTextureFilter);
     }
 
     /// <summary>Plays one frame. Call it from the scene root's <c>_Process</c>.</summary>

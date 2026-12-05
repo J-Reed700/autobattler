@@ -120,7 +120,6 @@ internal sealed partial class StarChartLegendBar : PanelContainer
                 CustomMinimumSize = new Vector2(14f, 14f),
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                TextureFilter = TextureFilterEnum.LinearWithMipmaps,
                 MouseFilter = MouseFilterEnum.Ignore
             });
         }

@@ -13,16 +13,7 @@ internal static class DeckViewerFrame
     public static VBoxContainer Build(Control overlay)
     {
         ArgumentNullException.ThrowIfNull(overlay);
-        overlay.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        overlay.MouseFilter = Control.MouseFilterEnum.Stop;
-
-        var backdropDim = new ColorRect
-        {
-            Color = DeckViewerPalette.BackdropScrim,
-            MouseFilter = Control.MouseFilterEnum.Stop
-        };
-        backdropDim.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        overlay.AddChild(backdropDim);
+        AstralUiKit.ConfigureModalOverlay(overlay);
 
         var outerMargin = new MarginContainer();
         outerMargin.SetAnchorsPreset(Control.LayoutPreset.FullRect);

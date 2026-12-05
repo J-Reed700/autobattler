@@ -22,7 +22,8 @@ internal static class CardFaceMapper
             new CardBodyLook(
                 CardNameText.WithUpgrade(card.Profile.Name, card.Loadout.UpgradeLevel),
                 LoadoutLine(card.Loadout),
-                Description(card)),
+                Description(card),
+                CardDescriptionSize.For(card.Profile.Description)),
             new CardFooterLook(Cue(card), StarsGranted(card.Payload)));
     }
 
