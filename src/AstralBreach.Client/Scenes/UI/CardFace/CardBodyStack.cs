@@ -51,7 +51,7 @@ internal sealed class CardBodyStack
         };
         parent.AddChild(_divider);
 
-        // Description (Barlow 11px, keyword-highlighted BBCode, MouseFilter=Ignore)
+        // Description (Barlow, keyword-highlighted BBCode, MouseFilter=Ignore)
         _descriptionLabel = CreateDescriptionLabel();
         parent.AddChild(_descriptionLabel);
     }
@@ -76,13 +76,17 @@ internal sealed class CardBodyStack
 
         _divider.Color = AstralPalette.Hairline;
 
-        int descriptionSize = card.Profile.Description.Length > 90 ? 10 : 11;
-        _descriptionLabel.AddThemeFontSizeOverride("normal_font_size", descriptionSize);
-        _descriptionLabel.AddThemeFontSizeOverride("bold_font_size", descriptionSize);
-        _descriptionLabel.AddThemeFontSizeOverride("italics_font_size", descriptionSize);
-        _descriptionLabel.AddThemeFontSizeOverride("bold_italics_font_size", descriptionSize);
+        SetDescriptionSize(_descriptionLabel, body.DescriptionSize);
         _descriptionLabel.AddThemeColorOverride("default_color", body.Description.Ink);
         _descriptionLabel.Text = body.Description.Text;
+    }
+
+    private static void SetDescriptionSize(RichTextLabel label, int size)
+    {
+        label.AddThemeFontSizeOverride("normal_font_size", size);
+        label.AddThemeFontSizeOverride("bold_font_size", size);
+        label.AddThemeFontSizeOverride("italics_font_size", size);
+        label.AddThemeFontSizeOverride("bold_italics_font_size", size);
     }
 
     private static Label CreateNameLabel()
@@ -148,10 +152,7 @@ internal sealed class CardBodyStack
         descriptionLabel.AddThemeFontOverride("italics_font", ClientFonts.BodyFont);
         descriptionLabel.AddThemeFontOverride("bold_font", ClientFonts.BodySemiBoldFont);
         descriptionLabel.AddThemeFontOverride("bold_italics_font", ClientFonts.BodySemiBoldFont);
-        descriptionLabel.AddThemeFontSizeOverride("normal_font_size", 11);
-        descriptionLabel.AddThemeFontSizeOverride("bold_font_size", 11);
-        descriptionLabel.AddThemeFontSizeOverride("italics_font_size", 11);
-        descriptionLabel.AddThemeFontSizeOverride("bold_italics_font_size", 11);
+        SetDescriptionSize(descriptionLabel, CardDescriptionSize.Regular);
         descriptionLabel.AddThemeColorOverride("default_color", AstralPalette.TextSecondary);
         return descriptionLabel;
     }

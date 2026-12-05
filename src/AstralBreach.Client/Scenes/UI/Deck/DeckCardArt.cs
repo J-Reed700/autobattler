@@ -55,7 +55,6 @@ internal static class DeckCardArt
             CustomMinimumSize = new Vector2(44f, 44f),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
             MouseFilter = Control.MouseFilterEnum.Ignore
         });
 

@@ -27,7 +27,7 @@ internal sealed class StandeeBody
     {
         _art = art;
         _pedestal = new StandeePedestal(standee);
-        _card = new StandeeCard(standee);
+        _card = new StandeeCard(standee, StandeeSize.Plain);
         _light = AddLight(standee);
     }
 

@@ -50,7 +50,6 @@ internal static class DossierPortrait
         Texture = portrait,
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
         StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-        TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
         MouseFilter = Control.MouseFilterEnum.Ignore
     };
 }

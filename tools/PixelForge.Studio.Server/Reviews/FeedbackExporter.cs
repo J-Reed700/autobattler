@@ -173,8 +173,8 @@ public sealed class FeedbackExporter
         string? annotatedImage,
         string? cropImage)
     {
-        float cw = ann.CanvasSize.Length >= 1 && ann.CanvasSize[0] > 0 ? ann.CanvasSize[0] : 150f;
-        float ch = ann.CanvasSize.Length >= 2 && ann.CanvasSize[1] > 0 ? ann.CanvasSize[1] : 150f;
+        float cw = ann.CanvasSize.Width;
+        float ch = ann.CanvasSize.Height;
         int[] bbox = ann.BboxPx.Length == 4 ? ann.BboxPx : [0, 0, 0, 0];
 
         return new FeedbackBundleAnnotation

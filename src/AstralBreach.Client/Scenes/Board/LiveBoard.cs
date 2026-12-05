@@ -147,7 +147,7 @@ internal sealed class LiveBoard
 
     private OverlayPainter PainterFor(Control board, BoardProjection projection) =>
         new(_state.Battle, projection, _clock, [
-            new BreachBadgeLayer(),
+            new BreachBadgeLayer(_roster),
             new EnemyIntentLayer(_units),
             new UnitTelemetryLayer(_roster),
             new HoveredCueLayer(_state.Interaction, _state.Battle),

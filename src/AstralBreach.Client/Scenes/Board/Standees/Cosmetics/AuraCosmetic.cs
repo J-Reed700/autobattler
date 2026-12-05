@@ -1,3 +1,4 @@
+using AstralBreach.Client.Scenes.Board.Geometry;
 using AstralBreach.Client.Scenes.Board.Standees.Motion;
 using Godot;
 
@@ -15,6 +16,10 @@ internal sealed class AuraCosmetic
     // How many motes circle, and how far out.
     private const int Motes = 6;
     private const float Radius = 0.74f;
+
+    // How far a shard mote reaches up and down from its middle, and out to the side.
+    private const float ShardHalfHeight = 0.095f;
+    private const float ShardHalfWidth = 0.048f;
 
     // How fast the aura turns, in degrees a second.
     private const float TurnSpeed = 42.0f;
@@ -65,41 +70,7 @@ internal sealed class AuraCosmetic
         _pivot.Scale = new Vector3(pulse, 1.0f, pulse);
     }
 
-    private static Mesh Shard()
-    {
-        const float halfHeight = 0.095f;
-        const float halfWidth = 0.048f;
-        var top = new Vector3(0.0f, halfHeight, 0.0f);
-        var bottom = new Vector3(0.0f, -halfHeight, 0.0f);
-        Vector3[] ring =
-        [
-            new Vector3(0.0f, 0.0f, -halfWidth),
-            new Vector3(halfWidth, 0.0f, 0.0f),
-            new Vector3(0.0f, 0.0f, halfWidth),
-            new Vector3(-halfWidth, 0.0f, 0.0f),
-        ];
-
-        var st = new SurfaceTool();
-        st.Begin(Mesh.PrimitiveType.Triangles);
-        for (int i = 0; i < 4; i++)
-        {
-            int next = (i + 1) % 4;
-            EmitTri(st, top, ring[i], ring[next]);
-            EmitTri(st, bottom, ring[next], ring[i]);
-        }
-
-        st.GenerateNormals();
-        var mesh = new ArrayMesh();
-        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, st.CommitToArrays());
-        return mesh;
-    }
-
-    private static void EmitTri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
-    {
-        st.AddVertex(a);
-        st.AddVertex(b);
-        st.AddVertex(c);
-    }
+    private static Mesh Shard() => FaceMesh.Create(Bipyramid.Diamond(ShardHalfHeight, ShardHalfWidth));
 
     private static Mesh Orb() => new SphereMesh { Radius = 0.055f, RadialSegments = 10, Rings = 6 };
 

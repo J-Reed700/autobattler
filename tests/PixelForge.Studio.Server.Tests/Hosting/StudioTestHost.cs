@@ -44,7 +44,24 @@ public sealed class StudioTestHost : IAsyncDisposable
         StudioPaths basePaths = new(root);
         BuiltHarnessFixture? harnessFixture = useRealRepo ? BuiltHarnessFixture.EnsureBuilt(basePaths) : null;
         StudioPaths paths = harnessFixture is null ? basePaths : new StudioPaths(root, harnessFixture.HarnessDllPath);
+        return await StartHostAsync(paths, tempRoot, harnessFixture).ConfigureAwait(false);
+    }
 
+    /// <summary>
+    /// Starts a Studio Server on a temp tree that has <paramref name="unitsTxt"/> as its unit list and the real built harness,
+    /// so a test can save overrides and export without touching the live repo's files.
+    /// </summary>
+    public static async Task<StudioTestHost> StartWithHarnessAsync(string unitsTxt)
+    {
+        string root = CreateTempRepoRoot(out string tempRoot);
+        File.WriteAllText(Path.Combine(root, "art", "unitforge", "units.txt"), unitsTxt);
+        BuiltHarnessFixture harnessFixture = BuiltHarnessFixture.EnsureBuilt(new StudioPaths(StudioPaths.FindRepoRoot()));
+        StudioPaths paths = new(root, harnessFixture.HarnessDllPath);
+        return await StartHostAsync(paths, tempRoot, harnessFixture).ConfigureAwait(false);
+    }
+
+    private static async Task<StudioTestHost> StartHostAsync(StudioPaths paths, string? tempRoot, BuiltHarnessFixture? harnessFixture)
+    {
         WebApplicationBuilder builder = WebApplication.CreateBuilder();
         builder.Logging.SetMinimumLevel(LogLevel.Warning);
         builder.WebHost.UseUrls("http://127.0.0.1:0");
@@ -53,7 +70,7 @@ public sealed class StudioTestHost : IAsyncDisposable
         WebApplication app = builder.Build();
         app.UseWebSockets();
         app.MapStudioEndpoints(paths);
-        if (useRealRepo)
+        if (harnessFixture is not null)
         {
             app.Services.GetRequiredService<HarnessAssemblyHost>().TryPreload();
         }

@@ -50,7 +50,7 @@ public sealed class SdfAssetRenderService
         OverrideDocument? active = request.OverrideDraft ?? saved;
 
         SdfRenderedData rendered = await _harness.RunAsync(
-            ctx => RenderOnHarness(ctx, kind, key, tier, request.Size, active),
+            ctx => RenderOnHarness(ctx, kind, key, tier, active),
             cancellationToken).ConfigureAwait(false);
 
         string frameId = registerFrame(rendered.Width, rendered.Height, rendered.Channels);
@@ -80,10 +80,9 @@ public sealed class SdfAssetRenderService
         string kind,
         string key,
         string tier,
-        int? requestedSize,
         OverrideDocument? activeOverride) => kind switch
         {
-            "emblem" => RenderEmblem(ctx, key, tier, requestedSize ?? 64, activeOverride),
+            "emblem" => RenderEmblem(ctx, key, tier, activeOverride),
             "card" => RenderCard(ctx, key, tier, activeOverride),
             "backdrop" => RenderBackdrop(ctx, key, tier, activeOverride),
             _ => throw new ArgumentException($"Unsupported SDF assetKind '{kind}'.", nameof(kind)),
@@ -93,13 +92,13 @@ public sealed class SdfAssetRenderService
         HarnessPipelineContext ctx,
         string key,
         string tier,
-        int size,
         OverrideDocument? activeOverride)
     {
+        int size = (int)ctx.MapEmblemRendererType.GetField("NativeSize")!.GetRawConstantValue()!;
         MethodInfo render = ctx.MapEmblemRendererType.GetMethod("Render")!;
         object canvas = render.Invoke(null, [key, size])!;
         byte[] baseRgba = _encoder.ExtractCanvasRgba(ctx, canvas);
-        byte[] finalRgba = ApplyTierRgba(baseRgba, size, size, activeOverride, tier);
+        byte[] finalRgba = ApplyTierRgba(baseRgba, size, size, activeOverride, key, tier);
         return BuildSingleLayerData(size, size, baseRgba, finalRgba);
     }
 
@@ -117,7 +116,7 @@ public sealed class SdfAssetRenderService
         MethodInfo render = ctx.CardArtRendererType.GetMethod("Render", [typeof(string), ctx.CardArtFormatType])!;
         object canvas = render.Invoke(null, [key, format])!;
         byte[] baseRgba = _encoder.ExtractCanvasRgba(ctx, canvas);
-        byte[] finalRgba = ApplyTierRgba(baseRgba, w, h, activeOverride, tier);
+        byte[] finalRgba = ApplyTierRgba(baseRgba, w, h, activeOverride, key, tier);
         return BuildSingleLayerData(w, h, baseRgba, finalRgba);
     }
 
@@ -139,9 +138,9 @@ public sealed class SdfAssetRenderService
         byte[] farRaw = _encoder.ExtractCanvasRgba(ctx, farCanvas);
         byte[] nearRaw = _encoder.ExtractCanvasRgba(ctx, nearCanvas);
 
-        byte[] skyFinal = ApplyTierRgba(skyRaw, w, h, activeOverride, "sky");
-        byte[] farFinal = ApplyTierRgba(farRaw, w, h, activeOverride, "far");
-        byte[] nearFinal = ApplyTierRgba(nearRaw, w, h, activeOverride, "near");
+        byte[] skyFinal = ApplyTierRgba(skyRaw, w, h, activeOverride, key, "sky");
+        byte[] farFinal = ApplyTierRgba(farRaw, w, h, activeOverride, key, "far");
+        byte[] nearFinal = ApplyTierRgba(nearRaw, w, h, activeOverride, key, "near");
         byte[] baseComposite = FlattenLayers(skyRaw, farRaw, nearRaw);
         byte[] finalComposite = FlattenLayers(skyFinal, farFinal, nearFinal);
 
@@ -173,12 +172,12 @@ public sealed class SdfAssetRenderService
         ["near"] = nearRgba,
     };
 
-    private byte[] ApplyTierRgba(byte[] source, int w, int h, OverrideDocument? doc, string tierKey)
+    private byte[] ApplyTierRgba(byte[] source, int w, int h, OverrideDocument? doc, string assetId, string tierKey)
     {
         byte[] copy = (byte[])source.Clone();
         if (doc is not null && doc.Tiers.TryGetValue(tierKey, out PfoTierData? tierData))
         {
-            _overrideApplier.ApplyRgba(copy, w, h, tierData);
+            _overrideApplier.ApplyRgba(copy, new CanvasSize(w, h), tierData, assetId, tierKey);
         }
 
         return copy;

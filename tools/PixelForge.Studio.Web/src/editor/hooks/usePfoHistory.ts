@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { studioApi } from "../../api/client";
 import type {
   AnchorInfo,
@@ -18,13 +18,15 @@ import {
   clonePfo,
   createDefaultTweaks,
   createEmptyPfoDocument,
-  getTierData,
+  findTierData,
   hasModifiedTweaks,
   nextUniqueLayerId,
   normalizePfoDocument,
+  requireTierData,
   resolveActiveLayer,
   upsertRgbaPixel,
   upsertSemanticOp,
+  withTierData,
 } from "../../utils/pfoHelpers";
 
 interface UsePfoHistoryArgs {
@@ -76,6 +78,8 @@ export function usePfoHistory({
   const [activeLayerId, setActiveLayerId] = useState<string>("rgba-1");
 
   const activeTierKey = getActivePfoTierKey(activeKind, tier, backdropLayer);
+  const pfoRef = useRef(pfoDoc);
+  pfoRef.current = pfoDoc;
 
   useEffect(() => {
     let cancelled = false;
@@ -107,11 +111,11 @@ export function usePfoHistory({
         } else {
           onHydrateTweaks(createDefaultTweaks());
         }
-        const td = getTierData(doc, activeTierKey);
-        if (td.rgbaLayers.length > 0) {
+        const td = findTierData(doc, activeTierKey);
+        if (td && td.rgbaLayers.length > 0) {
           setActiveLayerKind("rgba");
           setActiveLayerId(td.rgbaLayers[0].id);
-        } else if (td.semanticLayers.length > 0) {
+        } else if (td && td.semanticLayers.length > 0) {
           setActiveLayerKind("semantic");
           setActiveLayerId(td.semanticLayers[0].id);
         }
@@ -130,8 +134,23 @@ export function usePfoHistory({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [unitId, activeKind, loadSeq]);
 
+  // A tier's canvas is the size the server rendered it at, so the tier is added when its first render arrives.
+  const ensureTier = useCallback(
+    (tierKey: PfoTierKey, width: number, height: number) => {
+      setPfoDoc((prev) =>
+        prev ? withTierData(prev, tierKey, width, height) : prev
+      );
+    },
+    []
+  );
+
   const mutatePfo = useCallback(
     (updater: (doc: PfoDocument) => PfoDocument, recordUndo = true) => {
+      const current = pfoRef.current;
+      if (current && !findTierData(current, activeTierKey)) {
+        onToast("info", "Wait for the first render: it sets the canvas to paint on.");
+        return;
+      }
       setPfoDoc((prev) => {
         if (!prev) return prev;
         const next = updater(clonePfo(prev));
@@ -143,7 +162,7 @@ export function usePfoHistory({
         return next;
       });
     },
-    []
+    [activeTierKey, onToast]
   );
 
   const handleUndo = useCallback(() => {
@@ -168,9 +187,14 @@ export function usePfoHistory({
     });
   }, [pfoDoc]);
 
-  const currentTierData: PfoTierData = pfoDoc
-    ? getTierData(pfoDoc, activeTierKey)
-    : { canvasSize: [64, 64], semanticLayers: [], rgbaLayers: [] };
+  const foundTierData = pfoDoc ? findTierData(pfoDoc, activeTierKey) : undefined;
+  const hasTierData = foundTierData !== undefined;
+  // Until the first render reports the canvas there is no tier to show, so a blank placeholder stands in.
+  const currentTierData: PfoTierData = foundTierData ?? {
+    canvasSize: [64, 64],
+    semanticLayers: [],
+    rgbaLayers: [],
+  };
 
   const activeLayerResolved = resolveActiveLayer(currentTierData, {
     kind: activeLayerKind,
@@ -181,7 +205,7 @@ export function usePfoHistory({
     (edits: { x: number; y: number; rgba: string | null }[]) => {
       if (edits.length === 0) return;
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const resolved = resolveActiveLayer(td, {
           kind: activeLayerKind,
           id: activeLayerId,
@@ -205,7 +229,7 @@ export function usePfoHistory({
     ) => {
       if (edits.length === 0) return;
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const resolved = resolveActiveLayer(td, {
           kind: activeLayerKind,
           id: activeLayerId,
@@ -298,7 +322,7 @@ export function usePfoHistory({
 
   const handleAddRgbaLayer = useCallback(() => {
     mutatePfo((doc) => {
-      const td = getTierData(doc, activeTierKey);
+      const td = requireTierData(doc, activeTierKey);
       const id = nextUniqueLayerId(
         "rgba",
         td.rgbaLayers.map((l) => l.id)
@@ -321,7 +345,7 @@ export function usePfoHistory({
 
   const handleAddSemanticLayer = useCallback(() => {
     mutatePfo((doc) => {
-      const td = getTierData(doc, activeTierKey);
+      const td = requireTierData(doc, activeTierKey);
       const id = nextUniqueLayerId(
         "sem",
         td.semanticLayers.map((l) => l.id)
@@ -344,7 +368,7 @@ export function usePfoHistory({
   const handleUpdateRgbaLayer = useCallback(
     (id: string, patch: Partial<RgbaLayer>) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const idx = td.rgbaLayers.findIndex((l) => l.id === id);
         if (idx >= 0) {
           td.rgbaLayers[idx] = { ...td.rgbaLayers[idx], ...patch };
@@ -358,7 +382,7 @@ export function usePfoHistory({
   const handleUpdateSemanticLayer = useCallback(
     (id: string, patch: Partial<SemanticLayer>) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const idx = td.semanticLayers.findIndex((l) => l.id === id);
         if (idx >= 0) {
           td.semanticLayers[idx] = { ...td.semanticLayers[idx], ...patch };
@@ -372,7 +396,7 @@ export function usePfoHistory({
   const handleDeleteRgbaLayer = useCallback(
     (id: string) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         td.rgbaLayers = td.rgbaLayers.filter((l) => l.id !== id);
         return doc;
       });
@@ -383,7 +407,7 @@ export function usePfoHistory({
   const handleDeleteSemanticLayer = useCallback(
     (id: string) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         td.semanticLayers = td.semanticLayers.filter((l) => l.id !== id);
         return doc;
       });
@@ -394,7 +418,7 @@ export function usePfoHistory({
   const handleDuplicateRgbaLayer = useCallback(
     (id: string) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const idx = td.rgbaLayers.findIndex((l) => l.id === id);
         if (idx < 0) return doc;
         const src = td.rgbaLayers[idx];
@@ -419,7 +443,7 @@ export function usePfoHistory({
   const handleMoveRgbaLayer = useCallback(
     (id: string, dir: -1 | 1) => {
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const idx = td.rgbaLayers.findIndex((l) => l.id === id);
         const nextIdx = idx + dir;
         if (idx < 0 || nextIdx < 0 || nextIdx >= td.rgbaLayers.length) {
@@ -441,6 +465,8 @@ export function usePfoHistory({
     pfoDoc,
     activeTierKey,
     currentTierData,
+    hasTierData,
+    ensureTier,
     activeLayerKind: activeLayerResolved.kind,
     activeLayerId: activeLayerResolved.layer.id,
     activeLayerLocked: activeLayerResolved.layer.locked,

@@ -85,7 +85,6 @@ internal static class CardFrameStyler
             card.Profile.Description);
 
         portraitRect.Texture = ArtLibrary.WideVariant(tex);
-        portraitRect.TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps;
         portraitFrame.Visible = true;
         CardBannerBuilder.ApplyBannerShader(portraitRect, typeColor, isAffordable ? BannerBrightness.Lit : BannerBrightness.Dimmed, bodyBg);
     }

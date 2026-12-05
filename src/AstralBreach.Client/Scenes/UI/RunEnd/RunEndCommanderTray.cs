@@ -24,8 +24,7 @@ internal sealed class RunEndCommanderTray
         _portrait = new TextureRect
         {
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
         };
         portraitPad.AddChild(_portrait);
 

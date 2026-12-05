@@ -1,3 +1,4 @@
+using PixelForge.Studio.Server.Imaging;
 using PixelForge.Studio.Server.Web;
 
 namespace PixelForge.Studio.Server.PixelOverrides;
@@ -36,13 +37,13 @@ public sealed class OverrideMigrator
             return existing;
         }
 
-        (int width, int height) = ResolveCanvasBounds(tierData, tierKey, kind);
+        CanvasSize canvas = tierData.CanvasSize;
         PfoTierData alignedTier = new()
         {
-            CanvasSize = [width, height],
+            CanvasSize = canvas,
             Anchor = request.NewAnchor ?? ShiftAnchor(tierData.Anchor, request.Dx, request.Dy),
-            SemanticLayers = [.. tierData.SemanticLayers.Select(l => ShiftSemanticLayer(l, request.Dx, request.Dy, width, height))],
-            RgbaLayers = [.. tierData.RgbaLayers.Select(l => ShiftRgbaLayer(l, request.Dx, request.Dy, width, height))],
+            SemanticLayers = [.. tierData.SemanticLayers.Select(l => ShiftSemanticLayer(l, request.Dx, request.Dy, canvas.Width, canvas.Height))],
+            RgbaLayers = [.. tierData.RgbaLayers.Select(l => ShiftRgbaLayer(l, request.Dx, request.Dy, canvas.Width, canvas.Height))],
         };
 
         OverrideDocument updated = BuildUpdatedDocument(existing, tierKey, alignedTier);
@@ -143,23 +144,6 @@ public sealed class OverrideMigrator
             FaceCenterPx = anchor.FaceCenterPx is { Length: 2 } f ? [f[0] + dx, f[1] + dy] : null,
             SilhouetteBboxPx = anchor.SilhouetteBboxPx is { Length: 4 } b ? [b[0] + dx, b[1] + dy, b[2], b[3]] : null,
             CameraTarget = anchor.CameraTarget,
-        };
-    }
-
-    private static (int Width, int Height) ResolveCanvasBounds(PfoTierData tierData, string tierKey, string assetKind)
-    {
-        if (tierData.CanvasSize is { Length: 2 } && tierData.CanvasSize[0] > 0 && tierData.CanvasSize[1] > 0)
-        {
-            return (tierData.CanvasSize[0], tierData.CanvasSize[1]);
-        }
-
-        return (assetKind, tierKey) switch
-        {
-            (_, "board_96") => (96, 96),
-            ("backdrop", _) => (320, 180),
-            ("emblem", _) => (64, 64),
-            ("card", _) => (160, 80),
-            _ => (150, 150),
         };
     }
 }

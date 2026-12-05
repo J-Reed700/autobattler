@@ -194,7 +194,6 @@ export interface RenderRequest {
   unitId: string;
   spec?: string;
   tier: RenderTier;
-  size?: number;
   includeBoard?: boolean;
   proceduralTweaks?: Partial<ProceduralTweaks>;
   overrideDraft?: PfoDocument;
@@ -228,7 +227,6 @@ export interface AnimRenderRequest {
   tier?: TierId;
   clip?: string;
   frames?: number;
-  size?: number;
 }
 
 export interface AnimRenderResponse {

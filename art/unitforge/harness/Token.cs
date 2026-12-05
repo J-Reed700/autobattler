@@ -14,7 +14,7 @@ public static class Token
 
     public static PixelCanvas Compose(Source src, List<MeshTri> tris, OrthoCamera cam, IReadOnlyList<PlacedMark> marks)
     {
-        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks, OverrideLoader.LoadForSource(src, cam.Width));
+        PixelCanvas sprite = MeshProto.Render(tris, cam, src.Look, src.Ao, marks);
         return ComposeFromSprite(sprite, src, tris, cam);
     }
 
