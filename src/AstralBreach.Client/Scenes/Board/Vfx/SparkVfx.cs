@@ -69,6 +69,43 @@ internal sealed class SparkVfx : IBoardVfx
         return new SparkVfx(node, material, burst.Color, velocity, Tumble(rng), baseScale, lifetime);
     }
 
+    /// <summary>Creates a tapered octahedral diamond shard mesh for impact sparks.</summary>
+    public static ArrayMesh CreateShardMesh()
+    {
+        const float halfLength = 0.11f;
+        const float halfWidth = 0.032f;
+        var top = new Vector3(0.0f, halfLength, 0.0f);
+        var bottom = new Vector3(0.0f, -halfLength, 0.0f);
+        Vector3[] ring =
+        [
+            new Vector3(0.0f, 0.0f, -halfWidth),
+            new Vector3(halfWidth, 0.0f, 0.0f),
+            new Vector3(0.0f, 0.0f, halfWidth),
+            new Vector3(-halfWidth, 0.0f, 0.0f),
+        ];
+
+        var st = new SurfaceTool();
+        st.Begin(Mesh.PrimitiveType.Triangles);
+        for (int i = 0; i < 4; i++)
+        {
+            int next = (i + 1) % 4;
+            EmitTri(st, top, ring[i], ring[next]);
+            EmitTri(st, bottom, ring[next], ring[i]);
+        }
+
+        st.GenerateNormals();
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, st.CommitToArrays());
+        return mesh;
+    }
+
+    private static void EmitTri(SurfaceTool st, Vector3 a, Vector3 b, Vector3 c)
+    {
+        st.AddVertex(a);
+        st.AddVertex(b);
+        st.AddVertex(c);
+    }
+
     public void Advance(float dt)
     {
         _lifetime -= dt;

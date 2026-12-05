@@ -733,18 +733,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   text = "RETURN TO TITLE"
 node /RunEndGolden/[1]UnhandledInput Node (UnhandledInputSentinel)
 == checkpoint 2 at frame 3: the run lost in the second act: the post-mortem of its killing blow
-resource Image#0d9df8d983620d79
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #7c4e2e8985e52e20}
-resource ImageTexture#3e960a8b7c20b80e
-  image = Image#0d9df8d983620d79
-resource Image#c301074e8f98168d
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #efa01a83b5f8f958}
-resource ImageTexture#b2664541af2109fa
-  image = Image#c301074e8f98168d
-resource Image#716833b2df39a79d
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #db62c7ee6f26c0dd}
-resource ImageTexture#0072b74933e26624
-  image = Image#716833b2df39a79d
+resource Image#fdcb08c7916288fa
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #6032e20e2f7a21a1}
+resource ImageTexture#ae7d91747d7d0010
+  image = Image#fdcb08c7916288fa
+resource Image#8f24c8030ef32d50
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #7d5b08ab5b8cb4ab}
+resource ImageTexture#e9e42291650b310d
+  image = Image#8f24c8030ef32d50
+resource Image#345d76fd775e971a
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #0469342c0a4f37af}
+resource ImageTexture#7d9873a63c68760a
+  image = Image#345d76fd775e971a
 resource Image#166af1fc67864818
   data = {"width": 256, "height": 256, "format": "RGBA8", "mipmaps": true, "data": bytes[349524] #7dcdce9ebb4633cb}
 resource Image#63ef75e6967be47c
@@ -865,42 +865,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[3]~ ColorRect visible
@@ -1298,7 +1298,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3]~/[3]~/[0]~/[0]~/[1]~ Label visible
   position = (0.0000, 19.0000)
   size = (227.0000, 27.0000)
-  minimum_size = (66.0000, 27.0000)
+  minimum_size = (64.0000, 27.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
@@ -1842,97 +1842,97 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "RETURN TO TITLE"
--- checkpoint 3 at frame 4: #8228d81fdfd42616 over 113 blocks
+-- checkpoint 3 at frame 4: #9b805ac064e53390 over 113 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the archive
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9997
   offset_right = 35.0003
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9992, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9992
   offset_right = 28.0008
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9984, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9984
   offset_right = 14.0016
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #69a6b76bc8363b9f over 113 blocks
+-- checkpoint 5 at frame 6: #49f84842aee12080 over 113 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the archive leaves alone
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9991
   offset_right = 35.0009
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9979, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9979
   offset_right = 28.0021
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9955, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9955
   offset_right = 14.0045
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #c26a07ae513687e5 over 113 blocks
+-- checkpoint 7 at frame 8: #364633d2bfd44893 over 113 blocks
 event PlayAgainRequested()
 == checkpoint 8 at frame 9: NEW EXPEDITION: a new run begins, the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -1946,42 +1946,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9983, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9983
   offset_right = 35.0017
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9959, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9959
   offset_right = 28.0041
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9911
   offset_right = 14.0089
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 9 at frame 10: the lost run shown again
@@ -1996,45 +1996,45 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9978, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9978
   offset_right = 35.0022
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9946, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9946
   offset_right = 28.0054
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9884, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9884
   offset_right = 14.0116
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #3c833b1c6f16cdd2 over 113 blocks
+-- checkpoint 10 at frame 11: #776acbb88cbbcfbb over 113 blocks
 event ReturnToTitleRequested()
 == checkpoint 11 at frame 12: RETURN TO TITLE: the archive hidden
 node /RunEndGolden/[0]Main/[0]RunEndScreen Control (RunEndScreen) hidden
@@ -2048,42 +2048,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9965, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9965
   offset_right = 35.0035
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9916, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9916
   offset_right = 28.0084
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9818, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9818
   offset_right = 14.0182
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 12 at frame 13: the lost run shown a third time
@@ -2098,42 +2098,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9958, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9958
   offset_right = 35.0042
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9898, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9898
   offset_right = 28.0102
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9780, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9780
   offset_right = 14.0220
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 event ReturnToTitleRequested()
@@ -2149,42 +2149,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9950, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9950
   offset_right = 35.0050
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9879, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9879
   offset_right = 28.0121
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9738, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9738
   offset_right = 14.0262
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 14 at frame 15: the lost run shown a fourth time
@@ -2199,42 +2199,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9941, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9941
   offset_right = 35.0059
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9858, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9858
   offset_right = 28.0142
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9693, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9693
   offset_right = 14.0307
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 15 at frame 16: made: a battle log with no killing blow and no blow to the commander
@@ -2242,42 +2242,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9931, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9931
   offset_right = 35.0069
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9836, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9836
   offset_right = 28.0164
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9644, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9644
   offset_right = 14.0356
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
@@ -2448,42 +2448,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9921, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9921
   offset_right = 35.0079
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9811, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9811
   offset_right = 28.0189
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9591, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9591
   offset_right = 14.0409
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
@@ -2625,42 +2625,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9911
   offset_right = 35.0089
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9785, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9785
   offset_right = 28.0215
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9535, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9535
   offset_right = 14.0465
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
@@ -2827,58 +2827,58 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   theme_override_constants/separation = 16
   alignment = 1
 == checkpoint 18 at frame 19: made: lost in the first act, on its backdrop
-resource Image#7451daacbb067d26
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #405b950be1134aca}
-resource ImageTexture#25dcba5733ea6f77
-  image = Image#7451daacbb067d26
-resource Image#312dc684a96b8265
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #194d91f33e6dab5c}
-resource ImageTexture#87eb40368ab767b3
-  image = Image#312dc684a96b8265
-resource Image#fdc0111e1fb4040c
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #0ab7c818f8002441}
-resource ImageTexture#5aaf8c48c01e01f2
-  image = Image#fdc0111e1fb4040c
+resource Image#df5526cf1ac1c817
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #b8a4a4003b7402f6}
+resource ImageTexture#903a631265177fe8
+  image = Image#df5526cf1ac1c817
+resource Image#7bfe58aaf4a764dd
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #68e2d7845c4873c4}
+resource ImageTexture#68b8e1dfb8d8b1f3
+  image = Image#7bfe58aaf4a764dd
+resource Image#d776d9a9e6ff79d1
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #4cd4f02baca11700}
+resource ImageTexture#742e68a1bd16d54e
+  image = Image#d776d9a9e6ff79d1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#25dcba5733ea6f77
+  texture = ImageTexture#903a631265177fe8
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#87eb40368ab767b3
+  texture = ImageTexture#68b8e1dfb8d8b1f3
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#5aaf8c48c01e01f2
+  texture = ImageTexture#742e68a1bd16d54e
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
@@ -2913,58 +2913,58 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[3
   text = "0"
   horizontal_alignment = 1
 == checkpoint 19 at frame 20: made: lost in the third act, on its backdrop
-resource Image#4a3ff64cf3fb3e75
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #b6591be78542b626}
-resource ImageTexture#bedb17b21b6fb522
-  image = Image#4a3ff64cf3fb3e75
-resource Image#aba76f3287515778
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #72283aaeb3c5c3dd}
-resource ImageTexture#4f5c691080cd2a34
-  image = Image#aba76f3287515778
-resource Image#8118f8e685c63fc7
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #b7bba8e454447de0}
-resource ImageTexture#351502bb5d9422a8
-  image = Image#8118f8e685c63fc7
+resource Image#f3aa381633a32980
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #e4bc79450abcb880}
+resource ImageTexture#703b844ab53266bf
+  image = Image#f3aa381633a32980
+resource Image#c04f929f5a0495b6
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #e44cfb6f433109d0}
+resource ImageTexture#00277d08cf576297
+  image = Image#c04f929f5a0495b6
+resource Image#c9d5d0cb7b13107d
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #3e5a3bf494fbb628}
+resource ImageTexture#e520d1c7bb1a028c
+  image = Image#c9d5d0cb7b13107d
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#bedb17b21b6fb522
+  texture = ImageTexture#703b844ab53266bf
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#4f5c691080cd2a34
+  texture = ImageTexture#00277d08cf576297
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#351502bb5d9422a8
+  texture = ImageTexture#e520d1c7bb1a028c
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~/[2]~ Label visible
@@ -3003,42 +3003,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
@@ -3226,42 +3226,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9999
   offset_right = 35.0001
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9997
   offset_right = 28.0003
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9993, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9993
   offset_right = 14.0007
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
@@ -3499,42 +3499,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9997
   offset_right = 35.0003
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9992, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9992
   offset_right = 28.0008
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9984, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9984
   offset_right = 14.0016
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[0]~ VBoxContainer visible
@@ -3712,18 +3712,18 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[6
   scroll_active = false
   meta_underlined = false
 == checkpoint 23 at frame 24: made: the run won, the final boss's trophy shown
-resource Image#e63359be0b610878
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #5fdf1bde2430adcd}
-resource ImageTexture#c8e3a715f01303f7
-  image = Image#e63359be0b610878
-resource Image#28e51b339d930a02
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #deb205ae62629c59}
-resource ImageTexture#853465a37032024d
-  image = Image#28e51b339d930a02
-resource Image#98b0f2aad3189df3
-  data = {"width": 320, "height": 180, "format": "RGBA8", "mipmaps": false, "data": bytes[230400] #1465c04be23852e0}
-resource ImageTexture#1be94248e0cebdb2
-  image = Image#98b0f2aad3189df3
+resource Image#161f771cd76d2285
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #618faad7011de35d}
+resource ImageTexture#2ad7ef3c09d2de03
+  image = Image#161f771cd76d2285
+resource Image#d7bd0538419850a0
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #09b55e1cb18d49c3}
+resource ImageTexture#dfd70353cbb89cda
+  image = Image#d7bd0538419850a0
+resource Image#660abc3c03f37179
+  data = {"width": 960, "height": 540, "format": "RGBA8", "mipmaps": false, "data": bytes[2073600] #69fa640b35c2dd3f}
+resource ImageTexture#ffbc3920e5d68815
+  image = Image#660abc3c03f37179
 resource StyleBoxFlat#2c808935c1ff3614
   bg_color = rgba(0.0980, 0.1140, 0.1480, 0.9700)
   border_width_left = 1
@@ -3757,42 +3757,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#c8e3a715f01303f7
+  texture = ImageTexture#2ad7ef3c09d2de03
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#853465a37032024d
+  texture = ImageTexture#dfd70353cbb89cda
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#1be94248e0cebdb2
+  texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~ MarginContainer visible
@@ -4102,14 +4102,14 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   mouse_filter = 2
   theme_override_styles/panel = StyleBoxFlat#aad5eadfe035213d
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0]~/[0]~ Label visible
-  position = (2.0000, 13.0000)
-  size = (40.0000, 17.0000)
-  minimum_size = (16.0000, 17.0000)
+  position = (2.0000, 10.0000)
+  size = (40.0000, 24.0000)
+  minimum_size = (15.0000, 24.0000)
   layout_mode = 2
   theme_override_colors/font_color = rgba(0.1961, 0.9098, 0.6078, 1.0000)
-  theme_override_fonts/font = FontVariation#d0d6dfcdf3ca5137
-  theme_override_font_sizes/font_size = 12
-  text = "FR"
+  theme_override_fonts/font = FontFile#bf31b866a38f2505
+  theme_override_font_sizes/font_size = 18
+  text = "◆"
   horizontal_alignment = 1
   vertical_alignment = 1
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~/[0]~/[1]~/[0]~/[1]~ VBoxContainer visible
@@ -4196,7 +4196,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[8
   layout_mode = 2
   theme_override_constants/separation = 16
   alignment = 1
--- checkpoint 24 at frame 25: #cda9c095dff9eda2 over 126 blocks
+-- checkpoint 24 at frame 25: #26504f0833b6171f over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, cos_frame_chrono_jade)
 event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 25 at frame 26: EQUIP ON HERO: the trophy worn
@@ -4219,42 +4219,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9997
   offset_right = 35.0003
   mouse_filter = 2
-  texture = ImageTexture#c8e3a715f01303f7
+  texture = ImageTexture#2ad7ef3c09d2de03
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9992, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9992
   offset_right = 28.0008
   mouse_filter = 2
-  texture = ImageTexture#853465a37032024d
+  texture = ImageTexture#dfd70353cbb89cda
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9984, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9984
   offset_right = 14.0016
   mouse_filter = 2
-  texture = ImageTexture#1be94248e0cebdb2
+  texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -4285,7 +4285,7 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIPPED ✓"
--- checkpoint 26 at frame 27: #5c6e5631beac74cf over 126 blocks
+-- checkpoint 26 at frame 27: #8dcad2c21efde372 over 126 blocks
 event EquipCosmeticRequested(vaelis, Frame, null)
 event unhandled input: Left release at (1033.0000, 638.0000)
 == checkpoint 27 at frame 28: EQUIPPED: the trophy taken off
@@ -4293,42 +4293,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9991, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9991
   offset_right = 35.0009
   mouse_filter = 2
-  texture = ImageTexture#c8e3a715f01303f7
+  texture = ImageTexture#2ad7ef3c09d2de03
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9979, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9979
   offset_right = 28.0021
   mouse_filter = 2
-  texture = ImageTexture#853465a37032024d
+  texture = ImageTexture#dfd70353cbb89cda
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9955, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9955
   offset_right = 14.0045
   mouse_filter = 2
-  texture = ImageTexture#1be94248e0cebdb2
+  texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -4364,42 +4364,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9987, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9987
   offset_right = 35.0013
   mouse_filter = 2
-  texture = ImageTexture#c8e3a715f01303f7
+  texture = ImageTexture#2ad7ef3c09d2de03
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9970, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9970
   offset_right = 28.0030
   mouse_filter = 2
-  texture = ImageTexture#853465a37032024d
+  texture = ImageTexture#dfd70353cbb89cda
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9935, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9935
   offset_right = 14.0065
   mouse_filter = 2
-  texture = ImageTexture#1be94248e0cebdb2
+  texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[5]~/[0]~ PanelContainer visible
@@ -4435,42 +4435,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-44.9983, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -44.9983
   offset_right = 35.0017
   mouse_filter = 2
-  texture = ImageTexture#c8e3a715f01303f7
+  texture = ImageTexture#2ad7ef3c09d2de03
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9959, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9959
   offset_right = 28.0041
   mouse_filter = 2
-  texture = ImageTexture#853465a37032024d
+  texture = ImageTexture#dfd70353cbb89cda
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9911
   offset_right = 14.0089
   mouse_filter = 2
-  texture = ImageTexture#1be94248e0cebdb2
+  texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible
@@ -4640,42 +4640,42 @@ node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visib
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -45.0000
   offset_right = 35.0000
   mouse_filter = 2
-  texture = ImageTexture#3e960a8b7c20b80e
+  texture = ImageTexture#ae7d91747d7d0010
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -51.9999
   offset_right = 28.0001
   mouse_filter = 2
-  texture = ImageTexture#b2664541af2109fa
+  texture = ImageTexture#e9e42291650b310d
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 1
+  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
   offset_left = -65.9998
   offset_right = 14.0002
   mouse_filter = 2
-  texture = ImageTexture#0072b74933e26624
+  texture = ImageTexture#7d9873a63c68760a
   expand_mode = 1
   stretch_mode = 6
 node /RunEndGolden/[0]Main/[0]RunEndScreen/[1]~ ScrollContainer visible

@@ -16,7 +16,8 @@ internal static class AstralEmbers
             InitialVelocityMax = 0.40f,
             ScaleMin = 0.45f,
             ScaleMax = 1.0f,
-            Color = BoardPalette.EmberGlow
+            Color = BoardPalette.EmberGlow,
+            ColorRamp = EmberLifetimeRamp()
         };
         var emberDrawMat = new StandardMaterial3D
         {
@@ -49,8 +50,8 @@ internal static class AstralEmbers
     {
         var gradient = new Gradient();
         gradient.SetColor(0, Colors.White);
-        gradient.AddPoint(0.35f, new Color(1.0f, 1.0f, 1.0f, 0.35f));
         gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        gradient.AddPoint(0.35f, new Color(1.0f, 1.0f, 1.0f, 0.35f));
         return new GradientTexture2D
         {
             Width = 32,
@@ -58,6 +59,20 @@ internal static class AstralEmbers
             Fill = GradientTexture2D.FillEnum.Radial,
             FillFrom = new Vector2(0.5f, 0.5f),
             FillTo = new Vector2(0.5f, 0.0f),
+            Gradient = gradient
+        };
+    }
+
+    private static GradientTexture1D EmberLifetimeRamp()
+    {
+        var gradient = new Gradient();
+        gradient.SetColor(0, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        gradient.SetColor(1, new Color(1.0f, 1.0f, 1.0f, 0.0f));
+        gradient.AddPoint(0.18f, Colors.White);
+        gradient.AddPoint(0.72f, Colors.White);
+        return new GradientTexture1D
+        {
+            Width = 64,
             Gradient = gradient
         };
     }

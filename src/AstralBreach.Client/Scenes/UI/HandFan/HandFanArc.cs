@@ -13,10 +13,10 @@ namespace AstralBreach.Client.Scenes.UI.HandFan;
 internal readonly record struct HandFanArc(int Count, float CenterX, float BaseY, float TotalSpan, float MaxAngleDeg)
 {
     private const float MaxSpread = 860.0f;
-    private const float CardSlotSpacing = 144.0f;
+    private const float CardSlotSpacing = 152.0f;
     private const float MaxFanAngleDeg = 4.8f;
     private const float ArcDropPx = 12.0f;
-    private const float BottomPadding = 22.0f;
+    private const float BottomPadding = 12.0f;
 
     /// <summary>
     /// The arc for <paramref name="count"/> cards of <paramref name="cardSize"/> along the bottom of a hand area of

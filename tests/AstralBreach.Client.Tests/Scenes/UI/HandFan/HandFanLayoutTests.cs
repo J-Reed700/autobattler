@@ -17,22 +17,22 @@ public sealed class HandFanLayoutTests
     private static readonly float PartedOneStep = 24.0f / 1.35f;
     private static readonly float PartedTwoSteps = 24.0f / 2.35f;
 
-    private readonly HandFanLayout _layout = new(new Vector2(152, 212));
+    private readonly HandFanLayout _layout = new(new Vector2(160, 226));
 
     [Fact]
     public void AnEmptyHandHasNoPoses() => Assert.Empty(_layout.Arrange(HandArea, []));
 
     [Fact]
-    public void ALoneCardStandsUprightInTheMiddle22PixelsAboveTheBottom() =>
-        AssertPoses([new HandFanPose(new Vector2(564, 66), 0, 0, 1)], _layout.Arrange(HandArea, [Resting]));
+    public void ALoneCardStandsUprightInTheMiddle12PixelsAboveTheBottom() =>
+        AssertPoses([new HandFanPose(new Vector2(560, 62), 0, 0, 1)], _layout.Arrange(HandArea, [Resting]));
 
     [Fact]
-    public void CardsStand144PixelsApartWithTheEndCardsDroppedAndTiltedOutward() =>
+    public void CardsStand152PixelsApartWithTheEndCardsDroppedAndTiltedOutward() =>
         AssertPoses(
             [
-                new HandFanPose(new Vector2(420, 78), -Tilt, 0, 1),
-                new HandFanPose(new Vector2(564, 66), 0, 1, 1),
-                new HandFanPose(new Vector2(708, 78), Tilt, 2, 1)
+                new HandFanPose(new Vector2(408, 74), -Tilt, 0, 1),
+                new HandFanPose(new Vector2(560, 62), 0, 1, 1),
+                new HandFanPose(new Vector2(712, 74), Tilt, 2, 1)
             ],
             _layout.Arrange(HandArea, [Resting, Resting, Resting]));
 
@@ -41,18 +41,18 @@ public sealed class HandFanLayoutTests
     {
         ImmutableArray<HandFanPose> poses = _layout.Arrange(HandArea, Hand(8));
 
-        AssertPose(new HandFanPose(new Vector2(134, 78), -WidestTilt, 0, 1), poses[0]);
-        AssertPose(new HandFanPose(new Vector2(994, 78), WidestTilt, 7, 1), poses[7]);
+        AssertPose(new HandFanPose(new Vector2(130, 74), -WidestTilt, 0, 1), poses[0]);
+        AssertPose(new HandFanPose(new Vector2(990, 74), WidestTilt, 7, 1), poses[7]);
     }
 
     [Fact]
     public void ANarrowHandAreaSpreadsTheCardsOnlyAsFarAsItHasRoomFor()
     {
-        // 900 pixels leave 900 - 152 - 40 = 708 between the end cards.
+        // 900 pixels leave 900 - 160 - 40 = 700 between the end cards.
         ImmutableArray<HandFanPose> poses = _layout.Arrange(new Vector2(900, 300), Hand(8));
 
         Assert.Equal(20, poses[0].Position.X, 3);
-        Assert.Equal(728, poses[7].Position.X, 3);
+        Assert.Equal(720, poses[7].Position.X, 3);
     }
 
     [Fact]
@@ -60,17 +60,17 @@ public sealed class HandFanLayoutTests
     {
         ImmutableArray<HandFanPose> poses = _layout.Arrange(Vector2.Zero, Hand(8));
 
-        AssertPose(new HandFanPose(new Vector2(134, 12), -WidestTilt, 0, 1), poses[0]);
-        AssertPose(new HandFanPose(new Vector2(994, 12), WidestTilt, 7, 1), poses[7]);
+        AssertPose(new HandFanPose(new Vector2(130, 12), -WidestTilt, 0, 1), poses[0]);
+        AssertPose(new HandFanPose(new Vector2(990, 12), WidestTilt, 7, 1), poses[7]);
     }
 
     [Fact]
     public void TheSelectedCardRises46PixelsUprightInFrontOfTheRestAndItsNeighborsPartAroundIt() =>
         AssertPoses(
             [
-                new HandFanPose(new Vector2(420 - PartedOneStep, 78), -Tilt, 0, 1),
-                new HandFanPose(new Vector2(564, 20), 0, 60, 1.09f),
-                new HandFanPose(new Vector2(708 + PartedOneStep, 78), Tilt, 2, 1)
+                new HandFanPose(new Vector2(408 - PartedOneStep, 74), -Tilt, 0, 1),
+                new HandFanPose(new Vector2(560, 16), 0, 60, 1.09f),
+                new HandFanPose(new Vector2(712 + PartedOneStep, 74), Tilt, 2, 1)
             ],
             _layout.Arrange(HandArea, [Resting, Selected, Resting]));
 
@@ -78,16 +78,16 @@ public sealed class HandFanLayoutTests
     public void AHoveredCardRises36PixelsUprightInFrontOfTheRestAndTheFartherCardsPartLess() =>
         AssertPoses(
             [
-                new HandFanPose(new Vector2(420, 30), 0, 50, 1.06f),
-                new HandFanPose(new Vector2(564 + PartedOneStep, 66), 0, 1, 1),
-                new HandFanPose(new Vector2(708 + PartedTwoSteps, 78), Tilt, 2, 1)
+                new HandFanPose(new Vector2(408, 26), 0, 50, 1.06f),
+                new HandFanPose(new Vector2(560 + PartedOneStep, 62), 0, 1, 1),
+                new HandFanPose(new Vector2(712 + PartedTwoSteps, 74), Tilt, 2, 1)
             ],
             _layout.Arrange(HandArea, [Hovered, Resting, Resting]));
 
     [Fact]
     public void ACardBothSelectedAndHoveredTakesTheSelectedPose() =>
         AssertPoses(
-            [new HandFanPose(new Vector2(564, 20), 0, 60, 1.09f)],
+            [new HandFanPose(new Vector2(560, 16), 0, 60, 1.09f)],
             _layout.Arrange(HandArea, [new HandFanCard(IsSelected: true, IsHovered: true)]));
 
     [Fact]
@@ -96,8 +96,8 @@ public sealed class HandFanLayoutTests
         ImmutableArray<HandFanPose> poses = _layout.Arrange(HandArea, [Selected, Resting, Hovered]);
 
         // The selected card stays lifted in front but steps aside, two steps from the hovered card.
-        AssertPose(new HandFanPose(new Vector2(420 - PartedTwoSteps, 20), 0, 60, 1.09f), poses[0]);
-        AssertPose(new HandFanPose(new Vector2(708, 30), 0, 50, 1.06f), poses[2]);
+        AssertPose(new HandFanPose(new Vector2(408 - PartedTwoSteps, 16), 0, 60, 1.09f), poses[0]);
+        AssertPose(new HandFanPose(new Vector2(712, 26), 0, 50, 1.06f), poses[2]);
     }
 
     [Fact]
@@ -111,7 +111,7 @@ public sealed class HandFanLayoutTests
     [Fact]
     public void ADrawnCardStartsCenteredJustBelowWhereTheHandRests()
     {
-        Assert.Equal(new Vector2(564, 136), _layout.SpawnPoint(HandArea));
+        Assert.Equal(new Vector2(560, 122), _layout.SpawnPoint(HandArea));
         Assert.Equal(new Vector2(0, 48), _layout.SpawnPoint(Vector2.Zero));
     }
 

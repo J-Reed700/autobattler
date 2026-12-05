@@ -18,7 +18,6 @@ internal sealed class StandeeCard
     private const float BuiltHeight = 0.84f;
 
     private readonly MeshInstance3D _card;
-    private readonly QuadMesh _quad = new() { Size = new Vector2(BuiltSize, BuiltSize) };
     private readonly ShadedCardSurface _surface;
     private readonly HitFlash _flash = new();
 
@@ -28,7 +27,7 @@ internal sealed class StandeeCard
         _card = new MeshInstance3D
         {
             Name = "StandeeCard",
-            Mesh = _quad,
+            Mesh = StandeeHexMesh.Create(BuiltSize),
             MaterialOverride = _surface.Material,
             Position = new Vector3(0.0f, BuiltHeight, 0.0f),
             RotationDegrees = new Vector3(StandeeMotion.CardTiltDegrees, 0.0f, 0.0f)
@@ -37,7 +36,7 @@ internal sealed class StandeeCard
     }
 
     /// <summary>Makes the card <paramref name="size"/> wide and high.</summary>
-    public void Resize(float size) => _quad.Size = new Vector2(size, size);
+    public void Resize(float size) => _card.Mesh = StandeeHexMesh.Create(size);
 
     public void Pose(StandeePose pose)
     {
