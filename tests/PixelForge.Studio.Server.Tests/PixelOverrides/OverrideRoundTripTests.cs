@@ -44,7 +44,7 @@ public sealed class OverrideRoundTripTests : IDisposable
             {
                 ["near"] = new PfoTierData
                 {
-                    CanvasSize = [64, 64],
+                    CanvasSize = new CanvasSize(64, 64),
                     RgbaLayers =
                     [
                         new PfoRgbaLayer

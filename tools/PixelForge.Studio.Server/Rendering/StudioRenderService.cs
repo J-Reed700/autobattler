@@ -65,14 +65,13 @@ public sealed class StudioRenderService
             ? await _catalog.ResolveSpecAsync(unitId, cancellationToken).ConfigureAwait(false)
             : request.Spec.Trim();
         string tier = NormalizeUnitTier(request.Tier);
-        int size = request.Size ?? (tier == "board" ? 96 : 150);
 
         OverrideDocument? savedOverride = _overrideStore.Load(unitId);
         OverrideDocument? activeOverride = request.OverrideDraft ?? savedOverride;
         PfoProceduralTweaks? tweaks = request.ProceduralTweaks ?? activeOverride?.ProceduralTweaks;
         PfoTierData? tierOverride = ResolveTierData(activeOverride, tier);
         PfoTierData? boardOverride = request.IncludeBoard && tier != "board" ? ResolveTierData(activeOverride, "board_96") : null;
-        UnitForgeRenderJob job = new(unitId, spec, tier, size, tweaks, tierOverride)
+        UnitForgeRenderJob job = new(unitId, spec, tier, tweaks, tierOverride)
         {
             BoardOverride = boardOverride,
             IncludeBoard = request.IncludeBoard && tier != "board",
@@ -100,14 +99,12 @@ public sealed class StudioRenderService
         string requestedClip = string.IsNullOrWhiteSpace(request.Clip) ? defaultClip : request.Clip.Trim();
         string tier = NormalizeUnitTier(request.Tier);
         int count = Math.Clamp(request.Frames, 4, 16);
-        int size = request.Size ?? 150;
         OverrideDocument? saved = _overrideStore.Load(unitId);
-        PfoTierData? tierOverride = ResolveTierData(saved, tier);
 
-        AnimRenderJob job = new(unitId, defaultSpec, defaultClip, requestedClip, tier, size, count)
+        // Painted pixels belong to the still pose they were painted on, so an animation frame, which fits its own camera, carries none.
+        AnimRenderJob job = new(unitId, defaultSpec, defaultClip, requestedClip, tier, count)
         {
             BaseTweaks = saved?.ProceduralTweaks,
-            TierOverride = tierOverride,
         };
         (List<HarnessRenderResult> results, string usedClip, string? warning) = await _harness.RunAsync(
             ctx => RenderAnimFrames(ctx, job),
@@ -228,7 +225,7 @@ public sealed class StudioRenderService
                 LightMood = job.BaseTweaks?.LightMood ?? "Portrait",
                 PaletteOverrides = job.BaseTweaks?.PaletteOverrides ?? new(StringComparer.OrdinalIgnoreCase),
             };
-            UnitForgeRenderJob renderJob = new(job.UnitId, spec, job.Tier, job.Size, phaseTweaks, job.TierOverride);
+            UnitForgeRenderJob renderJob = new(job.UnitId, spec, job.Tier, phaseTweaks, null);
             list.Add(_apiExecutor.RenderFrame(ctx, renderJob).Main);
         }
 
@@ -241,12 +238,9 @@ public sealed class StudioRenderService
         string DefaultClip,
         string RequestedClip,
         string Tier,
-        int Size,
         int Count)
     {
         public PfoProceduralTweaks? BaseTweaks { get; init; }
-
-        public PfoTierData? TierOverride { get; init; }
     }
 
     private static string ExtractClip(string spec)

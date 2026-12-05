@@ -5,13 +5,20 @@ namespace PixelForge.Studio.Server.PixelOverrides;
 /// <summary>Applies <see cref="PfoTierData"/> RGBA override layers to rendered SDF buffers.</summary>
 public sealed class OverrideApplier
 {
-    /// <summary>Composites visible <see cref="PfoRgbaLayer"/> entries onto <paramref name="rgbaBytes"/> in-place.</summary>
-    public void ApplyRgba(byte[] rgbaBytes, int width, int height, PfoTierData? tierData)
+    /// <summary>
+    /// Composites the visible layers of <paramref name="tierData"/> onto <paramref name="rgbaBytes"/>, a render of
+    /// <paramref name="render"/>. Painted pixels are coordinates on the canvas they were painted on, so overrides painted on
+    /// another canvas are refused, naming the asset, the tier and both sizes, rather than painted shifted.
+    /// </summary>
+    public void ApplyRgba(byte[] rgbaBytes, CanvasSize render, PfoTierData tierData, string assetId, string tierKey)
     {
         ArgumentNullException.ThrowIfNull(rgbaBytes);
-        if (tierData is null || tierData.RgbaLayers.Count == 0 || width <= 0 || height <= 0)
+        ArgumentNullException.ThrowIfNull(render);
+        ArgumentNullException.ThrowIfNull(tierData);
+        if (tierData.CanvasSize != render)
         {
-            return;
+            throw new ArgumentException(
+                $"The overrides of {assetId}'s {tierKey} tier were painted on a {tierData.CanvasSize} canvas, but the render is {render}.");
         }
 
         foreach (PfoRgbaLayer layer in tierData.RgbaLayers)
@@ -23,7 +30,7 @@ public sealed class OverrideApplier
 
             foreach (PfoRgbaPixel px in layer.Pixels)
             {
-                RgbaBlending.BlendHexPixel(rgbaBytes, width, px.X, px.Y, px.Rgba, layer.Opacity, layer.BlendMode);
+                RgbaBlending.BlendHexPixel(rgbaBytes, render.Width, px.X, px.Y, px.Rgba, layer.Opacity, layer.BlendMode);
             }
         }
     }

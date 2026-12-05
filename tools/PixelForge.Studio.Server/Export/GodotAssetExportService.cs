@@ -8,16 +8,12 @@ using PixelForge.Studio.Server.Web;
 namespace PixelForge.Studio.Server.Export;
 
 /// <summary>
-/// Bakes opaque <c>256x256</c> portraits across Standard/Elite/Champion tiers plus a <c>320x160</c> wide
-/// card strip per UnitForge unit (with procedural tweaks applied) into
-/// <c>src/AstralBreach.Client/Assets/Units</c>.
+/// Bakes the opaque tier portraits plus a wide card strip per UnitForge unit, with its procedural tweaks and saved pixel
+/// overrides applied, into <c>src/AstralBreach.Client/Assets/Units</c>. Each file takes its size from the canvas the
+/// harness rendered.
 /// </summary>
 public sealed class GodotAssetExportService
 {
-    private const int TokenSize = 256;
-    private const int StripWidth = 320;
-    private const int StripHeight = 160;
-
     private readonly StudioPaths _paths;
     private readonly UnitExportRunner _runner;
     private readonly OverrideStore _overrideStore;
@@ -105,14 +101,13 @@ public sealed class GodotAssetExportService
     private object InvokeRenderPack(HarnessPipelineContext ctx, AssetSummary unit, OverrideDocument? saved)
     {
         MethodInfo renderPack = ctx.UnitForgeApiType!.GetMethod("RenderGodotPack")!;
-        // Pixel overrides in .pfo.json are authored at 150x150; skip pixel stamps when exporting at higher token sizes.
-        object? stdOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "standard") : null;
-        object? eltOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "elite") : null;
-        object? chmOvr = TokenSize == 150 ? BuildTierOverride(ctx, saved, "champion") : null;
+        object? stdOvr = BuildTierOverride(ctx, saved, "standard");
+        object? eltOvr = BuildTierOverride(ctx, saved, "elite");
+        object? chmOvr = BuildTierOverride(ctx, saved, "champion");
         object? tweaks = UnitForgeApiExecutor.BuildTweaks(ctx, saved?.ProceduralTweaks);
-        return renderPack.Invoke(
-            null,
-            [unit.UnitId, unit.Spec, stdOvr, eltOvr, chmOvr, tweaks, _paths.UnitsTxtPath, _paths.OverridesDir])!;
+        return UnitForgeApiExecutor.InvokeRejectingBadOverrides(
+            renderPack,
+            [unit.UnitId, unit.Spec, stdOvr, eltOvr, chmOvr, tweaks, _paths.UnitsTxtPath]);
     }
 
     private void WritePackOutputs(
@@ -123,27 +118,29 @@ public sealed class GodotAssetExportService
         Dictionary<string, string> files,
         List<string> allFiles)
     {
-        (string Prop, int W, int H, string Key, string FileName)[] outputs =
+        (string Prop, string Key, string FileName)[] outputs =
         [
-            ("StandardToken", TokenSize, TokenSize, "standard", $"{unitId}_standard.png"),
-            ("EliteToken", TokenSize, TokenSize, "elite", $"{unitId}_elite.png"),
-            ("ChampionToken", TokenSize, TokenSize, "champion", $"{unitId}_champion.png"),
-            ("WideStrip", StripWidth, StripHeight, "strip", $"{unitId}_strip.png"),
+            ("StandardToken", "standard", $"{unitId}_standard.png"),
+            ("EliteToken", "elite", $"{unitId}_elite.png"),
+            ("ChampionToken", "champion", $"{unitId}_champion.png"),
+            ("WideStrip", "strip", $"{unitId}_strip.png"),
         ];
 
-        foreach ((string prop, int w, int h, string key, string fileName) in outputs)
+        foreach ((string prop, string key, string fileName) in outputs)
         {
             object canvas = pack.GetType().GetProperty(prop)!.GetValue(pack)!;
             string fullPath = Path.Combine(outDir, fileName);
-            WriteCanvas(ctx, canvas, w, h, fullPath);
+            WriteCanvas(ctx, canvas, fullPath);
             string formatted = _runner.FormatPath(fullPath);
             files[key] = formatted;
             allFiles.Add(formatted);
         }
     }
 
-    private void WriteCanvas(HarnessPipelineContext ctx, object canvas, int width, int height, string fullPath)
+    private void WriteCanvas(HarnessPipelineContext ctx, object canvas, string fullPath)
     {
+        int width = (int)canvas.GetType().GetProperty("Width")!.GetValue(canvas)!;
+        int height = (int)canvas.GetType().GetProperty("Height")!.GetValue(canvas)!;
         byte[] rgba = _encoder.ExtractCanvasRgba(ctx, canvas);
         byte[] png = RawPngCodec.Encode(new RgbaImage(width, height, rgba));
         File.WriteAllBytes(fullPath, png);

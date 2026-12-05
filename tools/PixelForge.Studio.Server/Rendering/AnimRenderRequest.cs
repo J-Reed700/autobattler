@@ -17,7 +17,4 @@ public sealed class AnimRenderRequest
 
     /// <summary>Number of evenly-spaced frames in <c>[0, 1)</c> (clamped <c>4..16</c>).</summary>
     public int Frames { get; init; } = 8;
-
-    /// <summary>Square frame size in native pixels (defaults to <c>150</c>).</summary>
-    public int? Size { get; init; }
 }

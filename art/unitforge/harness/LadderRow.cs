@@ -9,12 +9,18 @@ public sealed record LadderRow(string Unit, IReadOnlyList<Source> Tiers, OrthoCa
     /// <summary>The empty pixels kept round a fitted figure, on the ladder and on the board alike.</summary>
     public static readonly FrameMargins Margins = new(Left: 6, Top: 6, Right: 6, Bottom: 6);
 
-    /// <summary>The row for <paramref name="spec"/> ("u:goblin:Sword_Idle:0.3"), fitted to a square <paramref name="size"/> pixels across.</summary>
-    public static LadderRow Of(string spec, int size)
+    /// <summary>The standard, elite and champion sources of <paramref name="spec"/> ("u:goblin:Sword_Idle:0.3"), in tier order.</summary>
+    public static IReadOnlyList<Source> TiersOf(string spec)
     {
         string[] p = spec.Split(':');
-        var tiers = new[] { "", "@elite", "@champion" }.Select(t => Source.Parse(string.Join(':', p.Select((s, i) => i == 1 ? s + t : s)))).ToList();
+        return new[] { "", "@elite", "@champion" }.Select(t => Source.Parse(string.Join(':', p.Select((s, i) => i == 1 ? s + t : s)))).ToList();
+    }
+
+    /// <summary>The row for <paramref name="spec"/>, fitted to a square <paramref name="size"/> pixels across.</summary>
+    public static LadderRow Of(string spec, int size)
+    {
+        IReadOnlyList<Source> tiers = TiersOf(spec);
         var cam = MeshProto.Fit(MeshProto.Points(tiers.SelectMany(t => t.Pose(t.Phase)).ToList()), size, size, Margins);
-        return new LadderRow(p[1], tiers, cam);
+        return new LadderRow(spec.Split(':')[1], tiers, cam);
     }
 }

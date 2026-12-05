@@ -16,7 +16,7 @@ import {
   type FloatingSelection,
 } from "../../utils/pixelMath";
 import {
-  getTierData,
+  requireTierData,
   resolveActiveLayer,
   upsertRgbaPixel,
   upsertSemanticOp,
@@ -124,7 +124,7 @@ export function usePixelSelection({
       };
 
       mutatePfo((doc) => {
-        const td = getTierData(doc, activeTierKey);
+        const td = requireTierData(doc, activeTierKey);
         const r = resolveActiveLayer(td, {
           kind: activeLayerKind,
           id: activeLayerId,
@@ -166,7 +166,7 @@ export function usePixelSelection({
     if (!floatingSelection || readOnly) return;
     const sel = floatingSelection;
     mutatePfo((doc) => {
-      const td = getTierData(doc, activeTierKey);
+      const td = requireTierData(doc, activeTierKey);
       const resolved = resolveActiveLayer(td, {
         kind: activeLayerKind,
         id: activeLayerId,
@@ -342,7 +342,7 @@ export function usePixelSelection({
     }
     if (!selectionMask || !selectionMaskHasPixels(selectionMask)) return;
     mutatePfo((doc) => {
-      const td = getTierData(doc, activeTierKey);
+      const td = requireTierData(doc, activeTierKey);
       const r = resolveActiveLayer(td, {
         kind: activeLayerKind,
         id: activeLayerId,

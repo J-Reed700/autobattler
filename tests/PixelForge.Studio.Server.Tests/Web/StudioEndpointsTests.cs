@@ -1,4 +1,5 @@
 using System.Net;
+using System.Text;
 using System.Text.Json;
 using PixelForge.Studio.Server.Tests.Hosting;
 
@@ -75,6 +76,21 @@ public sealed class StudioEndpointsTests
         Assert.Equal(HttpStatusCode.OK, getRes.StatusCode);
         using JsonDocument body = JsonDocument.Parse(await getRes.Content.ReadAsStringAsync());
         Assert.True(body.RootElement.GetProperty("tiers").TryGetProperty("near", out _));
+    }
+
+    /// <summary>An override whose canvasSize is no canvas is refused when it is saved, so no render or bake ever reads it.</summary>
+    [Fact]
+    public async Task AnOverrideOnNoCanvasIsRefusedWhenSaved()
+    {
+        await using StudioTestHost host = await StudioTestHost.StartAsync();
+        const string doc = """{"schemaVersion": 1, "assetKind": "backdrop", "unitId": "void_arena", "spec": "", "tiers": {"near": {"canvasSize": [0, 64], "semanticLayers": [], "rgbaLayers": []}}}""";
+
+        using StringContent body = new(doc, Encoding.UTF8, "application/json");
+        HttpResponseMessage putRes = await host.Client.PutAsync("/api/overrides/void_arena?assetKind=backdrop", body);
+        Assert.Equal(HttpStatusCode.BadRequest, putRes.StatusCode);
+
+        HttpResponseMessage getRes = await host.Client.GetAsync("/api/overrides/void_arena?assetKind=backdrop");
+        Assert.Equal(HttpStatusCode.NoContent, getRes.StatusCode);
     }
 
     /// <summary>Verifies live UnitForge metadata, render, and PNG download bool query parsing when Harness.dll is built.</summary>
