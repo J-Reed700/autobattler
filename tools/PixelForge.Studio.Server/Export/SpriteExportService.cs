@@ -8,18 +8,12 @@ using PixelForge.Studio.Server.Web;
 namespace PixelForge.Studio.Server.Export;
 
 /// <summary>
-/// Bakes transparent cutout PNGs (<c>150x150</c> across tiers + <c>96x96</c> board) with saved
-/// <c>.pfo.json</c> overrides applied and writes <c>sprites_manifest.json</c>.
+/// Bakes transparent cutout PNGs of each tier and the board preview, on the renders the Studio paints on, with saved
+/// <c>.pfo.json</c> overrides applied, and writes <c>sprites_manifest.json</c>.
 /// </summary>
 public sealed class SpriteExportService
 {
-    private static readonly ImmutableArray<(string Key, string TierArg, int Size)> ExportTargets =
-    [
-        ("standard", "standard", 150),
-        ("elite", "elite", 150),
-        ("champion", "champion", 150),
-        ("board", "board", 96),
-    ];
+    private static readonly ImmutableArray<string> ExportTiers = ["standard", "elite", "champion", "board"];
 
     private readonly StudioPaths _paths;
     private readonly UnitExportRunner _runner;
@@ -93,12 +87,12 @@ public sealed class SpriteExportService
 
         await _harness.RunAsync(ctx =>
         {
-            foreach ((string key, string tierArg, int size) in ExportTargets)
+            foreach (string tier in ExportTiers)
             {
-                PfoTierData? tierOverride = ResolveTierData(saved, tierArg);
-                UnitForgeRenderJob job = new(unit.UnitId, unit.Spec, tierArg, size, saved?.ProceduralTweaks, tierOverride);
+                PfoTierData? tierOverride = ResolveTierData(saved, tier);
+                UnitForgeRenderJob job = new(unit.UnitId, unit.Spec, tier, saved?.ProceduralTweaks, tierOverride);
                 HarnessRenderResult rendered = _apiExecutor.RenderFrame(ctx, job).Main;
-                WriteTierPng(unit.UnitId, key, size, unitDir, rendered, tierFiles, allFiles);
+                WriteTierPng(unit.UnitId, tier, unitDir, rendered, tierFiles, allFiles);
             }
 
             return true;
@@ -116,7 +110,6 @@ public sealed class SpriteExportService
     private void WriteTierPng(
         string unitId,
         string key,
-        int size,
         string unitDir,
         HarnessRenderResult rendered,
         Dictionary<string, string> tierFiles,
@@ -124,7 +117,7 @@ public sealed class SpriteExportService
     {
         byte[] rgba = rendered.Channels["final"];
         byte[] png = RawPngCodec.Encode(new RgbaImage(rendered.Width, rendered.Height, rgba));
-        string fileName = $"{unitId}_{key}_{size}.png";
+        string fileName = $"{unitId}_{key}_{rendered.Width}.png";
         string fullPath = Path.Combine(unitDir, fileName);
         File.WriteAllBytes(fullPath, png);
         string formatted = _runner.FormatPath(fullPath);

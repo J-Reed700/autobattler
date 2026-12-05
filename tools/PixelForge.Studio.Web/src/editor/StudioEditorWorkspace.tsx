@@ -172,12 +172,16 @@ export function StudioEditorWorkspace({
 
   const isCompositeReadOnly =
     activeKind === "backdrop" && backdropLayer === "composite";
-  const isReadOnly = Boolean(history.overrideLoadError) || isCompositeReadOnly;
+  const awaitingCanvas = !history.hasTierData && !isCompositeReadOnly;
+  const isReadOnly =
+    Boolean(history.overrideLoadError) || isCompositeReadOnly || awaitingCanvas;
   const readOnlyMessage = history.overrideLoadError
     ? `Override failed to load (${history.overrideLoadError}). Editing is locked to protect saved work.`
     : isCompositeReadOnly
       ? "Composite backdrop preview is read-only. Select Sky, Far, or Near to paint overrides."
-      : null;
+      : awaitingCanvas
+        ? "Waiting for the first render: it sets the canvas to paint on."
+        : null;
 
   const render = useAssetRender({
     unitId: selectedUnitId,
@@ -196,6 +200,15 @@ export function StudioEditorWorkspace({
       setSelectedColor((prev) => prev || hex);
     }, []),
   });
+
+  const { pfoDoc, activeTierKey, ensureTier } = history;
+  const rendered = render.renderData;
+  useEffect(() => {
+    if (!rendered || !pfoDoc || isCompositeReadOnly) return;
+    if (rendered.unitId !== selectedUnitId || rendered.tier !== activeTierKey) return;
+    if (pfoDoc.unitId !== selectedUnitId) return;
+    ensureTier(activeTierKey, rendered.width, rendered.height);
+  }, [rendered, pfoDoc, activeTierKey, selectedUnitId, isCompositeReadOnly, ensureTier]);
 
   const anim = useAnimationReel({
     unitId: selectedUnitId,

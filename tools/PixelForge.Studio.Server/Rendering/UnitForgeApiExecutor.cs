@@ -9,7 +9,6 @@ namespace PixelForge.Studio.Server.Rendering;
 /// <summary>Invokes <c>UnitForgeApi.RenderStudioFrame</c> directly inside the loaded <c>Harness.dll</c> context.</summary>
 public sealed class UnitForgeApiExecutor
 {
-    private const int BoardSize = 96;
     private readonly StudioPaths _paths;
     private readonly DiagnosticEncoder _encoder;
     private readonly LintAnalyzer _lintAnalyzer;
@@ -25,7 +24,7 @@ public sealed class UnitForgeApiExecutor
         _lintAnalyzer = lintAnalyzer;
     }
 
-    /// <summary>Renders one unit frame (and optional 96px board preview) via <c>UnitForgeApi.RenderStudioFrame</c>.</summary>
+    /// <summary>Renders one unit frame (and optional board preview) via <c>UnitForgeApi.RenderStudioFrame</c>.</summary>
     public (HarnessRenderResult Main, HarnessRenderResult? Board) RenderFrame(
         HarnessPipelineContext ctx,
         UnitForgeRenderJob job)
@@ -43,50 +42,61 @@ public sealed class UnitForgeApiExecutor
         bool isBoardTier = string.Equals(job.Tier, "board", StringComparison.OrdinalIgnoreCase);
 
         object tierEnum = ParseTierEnum(tierEnumType, job.Tier);
-        object overrideSet = BuildOverrideSet(ctx, job.TierOverride);
+        object? overrideSet = BuildOverrideSet(ctx, job.TierOverride);
         object? harnessTweaks = BuildTweaks(ctx, job.Tweaks);
-        object? boardOverrides = job.IncludeBoard && !isBoardTier && job.BoardOverride is not null
-            ? BuildOverrideSet(ctx, job.BoardOverride)
-            : null;
+        object? boardOverrides = job.IncludeBoard && !isBoardTier ? BuildOverrideSet(ctx, job.BoardOverride) : null;
 
-        object frame = renderMethod.Invoke(null, [
+        object frame = InvokeRejectingBadOverrides(renderMethod, [
             job.UnitId,
             job.Spec,
             tierEnum,
-            job.Size,
             overrideSet,
             harnessTweaks,
             boardOverrides,
             job.IncludeBoard && !isBoardTier,
             isBoardTier,
             _paths.UnitsTxtPath,
-            _paths.OverridesDir,
-        ])!;
+        ]);
 
         HarnessRenderResult main = PackMainResult(frame);
         HarnessRenderResult? board = job.IncludeBoard && !isBoardTier ? PackBoardResult(frame) : null;
         return (main, board);
     }
 
-    /// <summary>Builds a harness <c>PixelOverrideSet</c> directly from <paramref name="tierData"/> without JSON roundtrips.</summary>
-    public static object BuildOverrideSet(HarnessPipelineContext ctx, PfoTierData? tierData)
+    /// <summary>
+    /// Invokes a harness render that applies saved overrides. The harness refuses overrides painted on another canvas, and
+    /// that refusal is the caller's bad request, not a server fault, so it surfaces as an <see cref="ArgumentException"/>
+    /// carrying the harness's message unchanged.
+    /// </summary>
+    internal static object InvokeRejectingBadOverrides(MethodInfo render, object?[] args)
+    {
+        try
+        {
+            return render.Invoke(null, args)!;
+        }
+        catch (TargetInvocationException ex) when (ex.InnerException is InvalidDataException bad)
+        {
+            throw new ArgumentException(bad.Message, bad);
+        }
+    }
+
+    /// <summary>
+    /// Builds the harness <c>PaintedOverrides</c> of <paramref name="tierData"/>, tagged with the canvas it was painted on, without
+    /// JSON roundtrips; <c>null</c> when the tier has no data.
+    /// </summary>
+    public static object? BuildOverrideSet(HarnessPipelineContext ctx, PfoTierData? tierData)
     {
         ArgumentNullException.ThrowIfNull(ctx);
         if (tierData is null)
         {
-            return EmptyOverrideSet(ctx);
+            return null;
         }
 
-        if (ctx.UnitForgeApiType is null)
-        {
-            return EmptyOverrideSet(ctx);
-        }
-
-        MethodInfo buildMethod = ctx.UnitForgeApiType.GetMethod("BuildOverrideSet")
+        MethodInfo buildMethod = ctx.UnitForgeApiType?.GetMethod("BuildOverrideSet")
             ?? throw new MissingMethodException("UnitForgeApi.BuildOverrideSet not found.");
         Array semInputs = BuildSemanticLayerInputs(ctx, tierData.SemanticLayers);
         Array rgbaInputs = BuildRgbaLayerInputs(ctx, tierData.RgbaLayers);
-        return buildMethod.Invoke(null, [semInputs, rgbaInputs])!;
+        return buildMethod.Invoke(null, [tierData.CanvasSize.Width, tierData.CanvasSize.Height, semInputs, rgbaInputs])!;
     }
 
     /// <summary>Constructs a harness <c>ProceduralTweaks</c> object from <paramref name="tweaks"/>.</summary>
@@ -145,21 +155,20 @@ public sealed class UnitForgeApiExecutor
             ["shadow"] = (byte[])GetProp(frame, "ShadowRgba"),
         };
 
-    private static HarnessRenderResult? PackBoardResult(object frame)
+    private static HarnessRenderResult PackBoardResult(object frame)
     {
-        object? boardSpriteObj = frame.GetType().GetProperty("BoardSpriteRgba")?.GetValue(frame);
-        if (boardSpriteObj is not byte[] boardSprite)
-        {
-            return null;
-        }
-
-        byte[]? boardComposite = frame.GetType().GetProperty("BoardCompositeRgba")?.GetValue(frame) as byte[];
+        object boardSpriteCanvas = GetProp(frame, "BoardSprite");
         Dictionary<string, byte[]> channels = new(StringComparer.OrdinalIgnoreCase)
         {
-            ["final"] = boardSprite,
-            ["composite"] = boardComposite ?? boardSprite,
+            ["final"] = (byte[])GetProp(frame, "BoardSpriteRgba"),
+            ["composite"] = (byte[])GetProp(frame, "BoardCompositeRgba"),
         };
-        return new HarnessRenderResult { Width = BoardSize, Height = BoardSize, Channels = channels };
+        return new HarnessRenderResult
+        {
+            Width = (int)GetProp(boardSpriteCanvas, "Width"),
+            Height = (int)GetProp(boardSpriteCanvas, "Height"),
+            Channels = channels,
+        };
     }
 
     private static Array BuildSemanticLayerInputs(HarnessPipelineContext ctx, List<PfoSemanticLayer> layers)
@@ -252,19 +261,14 @@ public sealed class UnitForgeApiExecutor
         return dict;
     }
 
-    private static object EmptyOverrideSet(HarnessPipelineContext ctx)
-    {
-        Type setType = ctx.PixelForgeAssembly.GetType("PixelForge.Passes.PixelOverrideSet", throwOnError: true)!;
-        return setType.GetProperty("Empty", BindingFlags.Public | BindingFlags.Static)!.GetValue(null)!;
-    }
-
     private static object ParseTierEnum(Type tierEnumType, string tier)
     {
         string enumName = tier.ToLowerInvariant() switch
         {
+            "standard" or "board" => "Standard",
             "elite" => "Elite",
             "champion" => "Champion",
-            _ => "Standard",
+            _ => throw new ArgumentOutOfRangeException(nameof(tier), tier, "Unknown unit tier."),
         };
         return Enum.Parse(tierEnumType, enumName, ignoreCase: true);
     }

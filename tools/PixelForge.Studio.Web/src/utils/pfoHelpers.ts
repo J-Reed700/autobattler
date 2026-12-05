@@ -53,50 +53,49 @@ export function hasModifiedTweaks(tweaks: ProceduralTweaks | undefined | null): 
   );
 }
 
+function createEmptyRgbaLayer(): RgbaLayer {
+  return {
+    id: "rgba-1",
+    name: "RGBA Polish Layer",
+    visible: true,
+    locked: false,
+    opacity: 1.0,
+    blendMode: "normal",
+    pixels: [],
+  };
+}
+
+function createEmptySemanticLayer(): SemanticLayer {
+  return {
+    id: "sem-1",
+    name: "Semantic Override",
+    stage: "pre_outline",
+    visible: true,
+    locked: false,
+    ops: [],
+  };
+}
+
+/** Empty layers on a canvas of the size the server rendered; the size is never guessed. */
 export function createEmptyTierData(
-  width = 150,
-  height = 150,
+  width: number,
+  height: number,
   anchor?: AnchorInfo
 ): PfoTierData {
   return {
     canvasSize: [width, height],
     anchor,
-    semanticLayers: [
-      {
-        id: "sem-1",
-        name: "Semantic Override",
-        stage: "pre_outline",
-        visible: true,
-        locked: false,
-        ops: [],
-      },
-    ],
-    rgbaLayers: [
-      {
-        id: "rgba-1",
-        name: "RGBA Polish Layer",
-        visible: true,
-        locked: false,
-        opacity: 1.0,
-        blendMode: "normal",
-        pixels: [],
-      },
-    ],
+    semanticLayers: [createEmptySemanticLayer()],
+    rgbaLayers: [createEmptyRgbaLayer()],
   };
 }
 
+/** A document with no tiers yet: each tier is added once the server has rendered it and reported its canvas. */
 export function createEmptyPfoDocument(
   unitId: string,
   spec: string,
-  assetKind = "unitforge",
-  defaultWidth = 150,
-  defaultHeight = 150
+  assetKind = "unitforge"
 ): PfoDocument {
-  const keys = getTierKeysForAsset(assetKind);
-  const tiers: Partial<Record<PfoTierKey, PfoTierData>> = {};
-  for (const key of keys) {
-    tiers[key] = createEmptyTierData(defaultWidth, defaultHeight);
-  }
   return {
     schemaVersion: 1,
     assetKind,
@@ -104,7 +103,7 @@ export function createEmptyPfoDocument(
     spec,
     updatedAt: new Date().toISOString(),
     proceduralTweaks: undefined,
-    tiers,
+    tiers: {},
   };
 }
 
@@ -112,50 +111,45 @@ export function normalizePfoDocument(
   doc: PfoDocument | null,
   unitId: string,
   spec: string,
-  assetKind = "unitforge",
-  defaultWidth = 150,
-  defaultHeight = 150
+  assetKind = "unitforge"
 ): PfoDocument {
   if (!doc) {
-    return createEmptyPfoDocument(unitId, spec, assetKind, defaultWidth, defaultHeight);
+    return createEmptyPfoDocument(unitId, spec, assetKind);
   }
   const keys = getTierKeysForAsset(assetKind);
   const tiers: Partial<Record<PfoTierKey, PfoTierData>> = { ...doc.tiers };
   for (const key of keys) {
     const existing = tiers[key];
-    if (!existing) {
-      tiers[key] = createEmptyTierData(defaultWidth, defaultHeight);
-    } else {
-      tiers[key] = {
-        canvasSize: existing.canvasSize ?? [defaultWidth, defaultHeight],
-        anchor: existing.anchor,
-        semanticLayers:
-          existing.semanticLayers && existing.semanticLayers.length > 0
-            ? existing.semanticLayers.map((l, i) => ({
-                ...l,
-                id: l.id || `sem-${i + 1}`,
-                name: l.name || `Semantic ${i + 1}`,
-                stage: l.stage === "post_outline" ? "post_outline" : "pre_outline",
-                visible: l.visible ?? true,
-                locked: l.locked ?? false,
-                ops: [...(l.ops ?? [])],
-              }))
-            : createEmptyTierData(defaultWidth, defaultHeight).semanticLayers,
-        rgbaLayers:
-          existing.rgbaLayers && existing.rgbaLayers.length > 0
-            ? existing.rgbaLayers.map((l, i) => ({
-                ...l,
-                id: l.id || `rgba-${i + 1}`,
-                name: l.name || `RGBA Polish ${i + 1}`,
-                visible: l.visible ?? true,
-                locked: l.locked ?? false,
-                opacity: typeof l.opacity === "number" ? l.opacity : 1.0,
-                blendMode: l.blendMode ?? "normal",
-                pixels: [...(l.pixels ?? [])],
-              }))
-            : createEmptyTierData(defaultWidth, defaultHeight).rgbaLayers,
-      };
-    }
+    if (!existing) continue;
+    tiers[key] = {
+      canvasSize: existing.canvasSize,
+      anchor: existing.anchor,
+      semanticLayers:
+        existing.semanticLayers && existing.semanticLayers.length > 0
+          ? existing.semanticLayers.map((l, i) => ({
+              ...l,
+              id: l.id || `sem-${i + 1}`,
+              name: l.name || `Semantic ${i + 1}`,
+              stage: l.stage === "post_outline" ? "post_outline" : "pre_outline",
+              visible: l.visible ?? true,
+              locked: l.locked ?? false,
+              ops: [...(l.ops ?? [])],
+            }))
+          : [createEmptySemanticLayer()],
+      rgbaLayers:
+        existing.rgbaLayers && existing.rgbaLayers.length > 0
+          ? existing.rgbaLayers.map((l, i) => ({
+              ...l,
+              id: l.id || `rgba-${i + 1}`,
+              name: l.name || `RGBA Polish ${i + 1}`,
+              visible: l.visible ?? true,
+              locked: l.locked ?? false,
+              opacity: typeof l.opacity === "number" ? l.opacity : 1.0,
+              blendMode: l.blendMode ?? "normal",
+              pixels: [...(l.pixels ?? [])],
+            }))
+          : [createEmptyRgbaLayer()],
+    };
   }
   return {
     schemaVersion: doc.schemaVersion || 1,
@@ -168,8 +162,33 @@ export function normalizePfoDocument(
   };
 }
 
-export function getTierData(doc: PfoDocument, tier: PfoTierKey): PfoTierData {
-  return doc.tiers[tier] ?? createEmptyTierData(150, 150);
+export function findTierData(
+  doc: PfoDocument,
+  tier: PfoTierKey
+): PfoTierData | undefined {
+  return doc.tiers[tier];
+}
+
+export function requireTierData(doc: PfoDocument, tier: PfoTierKey): PfoTierData {
+  const data = doc.tiers[tier];
+  if (!data) {
+    throw new Error(`The document has no '${tier}' tier to edit.`);
+  }
+  return data;
+}
+
+/** The document with an empty `tier` on a `width` by `height` canvas, unchanged when it already has that tier. */
+export function withTierData(
+  doc: PfoDocument,
+  tier: PfoTierKey,
+  width: number,
+  height: number
+): PfoDocument {
+  if (doc.tiers[tier]) return doc;
+  return {
+    ...doc,
+    tiers: { ...doc.tiers, [tier]: createEmptyTierData(width, height) },
+  };
 }
 
 export function clonePfo(doc: PfoDocument): PfoDocument {
@@ -223,7 +242,7 @@ export function resolveActiveLayer(
   if (tierData.semanticLayers.length > 0) {
     return { kind: "semantic", layer: tierData.semanticLayers[0], index: 0 };
   }
-  const fallback = createEmptyTierData().rgbaLayers[0];
+  const fallback = createEmptyRgbaLayer();
   return { kind: "rgba", layer: fallback, index: 0 };
 }
 

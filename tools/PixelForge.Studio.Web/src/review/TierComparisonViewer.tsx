@@ -20,11 +20,11 @@ import type {
 } from "../types/studio";
 import { computePointsBbox, simplifyRdp } from "../utils/pixelMath";
 
-const TIERS: { id: TierId | "board"; label: string; size: number }[] = [
-  { id: "standard", label: "Standard", size: 150 },
-  { id: "elite", label: "Elite", size: 150 },
-  { id: "champion", label: "Champion", size: 150 },
-  { id: "board", label: "Board 96px", size: 96 },
+const TIERS: { id: TierId | "board"; label: string }[] = [
+  { id: "standard", label: "Standard" },
+  { id: "elite", label: "Elite" },
+  { id: "champion", label: "Champion" },
+  { id: "board", label: "Board" },
 ];
 
 const SEVERITY_COLORS: Record<string, string> = {
@@ -78,6 +78,11 @@ export function TierComparisonViewer({
   const [focusZoom, setFocusZoom] = useState(4);
   const [draft, setDraft] = useState<DraftShape | null>(null);
   const draggingDividerRef = useRef(false);
+  // A tier image is as large as its render was, so annotations are drawn on the side its after image reports once it
+  // loads. Sides are kept by image, so a panel never draws on a side measured from another item's image or a before image.
+  const [imageSides, setImageSides] = useState<Partial<Record<string, number>>>(
+    {}
+  );
 
   const hasBefore = useMemo(() => {
     if (!item.before) return false;
@@ -331,7 +336,7 @@ export function TierComparisonViewer({
       <div
         className={`tier-grid ${focusedTier ? "focused" : "quad"}`}
       >
-        {visibleTiers.map(({ id, label, size }) => {
+        {visibleTiers.map(({ id, label }) => {
           const afterRel = item.renders[id];
           const beforeRel = item.before?.[id];
           const afterUrl = afterRel
@@ -340,17 +345,24 @@ export function TierComparisonViewer({
           const beforeUrl = beforeRel
             ? studioApi.reviewFileUrl(batchId, beforeRel)
             : null;
+          const shownUrl =
+            afterUrl && (blinkBefore && beforeUrl ? beforeUrl : afterUrl);
+          const size = afterUrl ? imageSides[afterUrl] : undefined;
 
           const tierAnns = annotations.filter(
             (a) => a.tier === id || a.allTiers
           );
-          const panelPx = focusedTier ? size * focusZoom : undefined;
+          const panelPx =
+            focusedTier && size !== undefined ? size * focusZoom : undefined;
 
           return (
             <div key={id} className="tier-panel">
               <div className="tier-panel-header">
                 <span className="tier-panel-title">
-                  {label} <span className="muted mono">{size}×{size}</span>
+                  {label}{" "}
+                  {size !== undefined && (
+                    <span className="muted mono">{size}×{size}</span>
+                  )}
                 </span>
                 <div className="tier-panel-actions">
                   {beforeUrl && swipeEnabled && (
@@ -385,12 +397,20 @@ export function TierComparisonViewer({
                   }}
                 >
                   {/* Base image (After, or Before when blinkBefore active) */}
-                  {afterUrl && (
+                  {shownUrl && (
                     <img
-                      src={blinkBefore && beforeUrl ? beforeUrl : afterUrl}
+                      src={shownUrl}
                       alt={`${item.unitId} ${label}`}
                       className="tier-img"
                       draggable={false}
+                      onLoad={(e) => {
+                        const side = e.currentTarget.naturalWidth;
+                        setImageSides((prev) =>
+                          prev[shownUrl] === side
+                            ? prev
+                            : { ...prev, [shownUrl]: side }
+                        );
+                      }}
                     />
                   )}
 
@@ -423,172 +443,174 @@ export function TierComparisonViewer({
                   )}
 
                   {/* SVG Annotation Layer snapped to native pixel coords */}
-                  <svg
-                    className={`annotation-svg tool-${tool}`}
-                    viewBox={`0 0 ${size} ${size}`}
-                    preserveAspectRatio="none"
-                    onPointerDown={(e) => handleSvgPointerDown(e, id, size)}
-                    onPointerMove={(e) => handleSvgPointerMove(e, id, size)}
-                    onPointerUp={(e) => handleSvgPointerUp(e, id, size)}
-                  >
-                    <defs>
-                      {Object.entries(SEVERITY_COLORS).map(([sev, color]) => (
-                        <marker
-                          key={sev}
-                          id={`arrow-${id}-${sev}`}
-                          markerWidth="6"
-                          markerHeight="6"
-                          refX="5"
-                          refY="3"
-                          orient="auto"
-                        >
-                          <path d="M0,0 L6,3 L0,6 Z" fill={color} />
-                        </marker>
-                      ))}
-                    </defs>
+                  {size !== undefined && (
+                    <svg
+                      className={`annotation-svg tool-${tool}`}
+                      viewBox={`0 0 ${size} ${size}`}
+                      preserveAspectRatio="none"
+                      onPointerDown={(e) => handleSvgPointerDown(e, id, size)}
+                      onPointerMove={(e) => handleSvgPointerMove(e, id, size)}
+                      onPointerUp={(e) => handleSvgPointerUp(e, id, size)}
+                    >
+                      <defs>
+                        {Object.entries(SEVERITY_COLORS).map(([sev, color]) => (
+                          <marker
+                            key={sev}
+                            id={`arrow-${id}-${sev}`}
+                            markerWidth="6"
+                            markerHeight="6"
+                            refX="5"
+                            refY="3"
+                            orient="auto"
+                          >
+                            <path d="M0,0 L6,3 L0,6 Z" fill={color} />
+                          </marker>
+                        ))}
+                      </defs>
 
-                    {tierAnns.map((ann) => {
-                      const color =
-                        SEVERITY_COLORS[ann.severity] ?? "#38bdf8";
-                      const isSelected = ann.id === selectedAnnotationId;
-                      const strokeW = isSelected ? 2.5 : 1.75;
-                      const [bx, by, bw, bh] = ann.bboxPx;
-                      const badgeX =
-                        ann.pinPx?.[0] ?? ann.arrowTailPx?.[0] ?? bx;
-                      const badgeY =
-                        ann.pinPx?.[1] ?? ann.arrowTailPx?.[1] ?? by;
+                      {tierAnns.map((ann) => {
+                        const color =
+                          SEVERITY_COLORS[ann.severity] ?? "#38bdf8";
+                        const isSelected = ann.id === selectedAnnotationId;
+                        const strokeW = isSelected ? 2.5 : 1.75;
+                        const [bx, by, bw, bh] = ann.bboxPx;
+                        const badgeX =
+                          ann.pinPx?.[0] ?? ann.arrowTailPx?.[0] ?? bx;
+                        const badgeY =
+                          ann.pinPx?.[1] ?? ann.arrowTailPx?.[1] ?? by;
 
-                      return (
-                        <g
-                          key={ann.id}
-                          className={`ann-group ${isSelected ? "selected" : ""}`}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onSelectAnnotation(ann.id);
-                          }}
-                        >
-                          {ann.tool === "lasso" && ann.polygonPx && (
-                            <polygon
-                              points={ann.polygonPx
-                                .map(([px, py]) => `${px},${py}`)
-                                .join(" ")}
-                              fill={`${color}1f`}
-                              stroke={color}
-                              strokeWidth={strokeW}
-                              vectorEffect="non-scaling-stroke"
-                            />
-                          )}
-
-                          {ann.tool === "box" && (
-                            <rect
-                              x={bx}
-                              y={by}
-                              width={bw}
-                              height={bh}
-                              fill={`${color}1f`}
-                              stroke={color}
-                              strokeWidth={strokeW}
-                              vectorEffect="non-scaling-stroke"
-                            />
-                          )}
-
-                          {ann.tool === "arrow" &&
-                            ann.arrowTailPx &&
-                            ann.arrowTipPx && (
-                              <line
-                                x1={ann.arrowTailPx[0]}
-                                y1={ann.arrowTailPx[1]}
-                                x2={ann.arrowTipPx[0]}
-                                y2={ann.arrowTipPx[1]}
+                        return (
+                          <g
+                            key={ann.id}
+                            className={`ann-group ${isSelected ? "selected" : ""}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelectAnnotation(ann.id);
+                            }}
+                          >
+                            {ann.tool === "lasso" && ann.polygonPx && (
+                              <polygon
+                                points={ann.polygonPx
+                                  .map(([px, py]) => `${px},${py}`)
+                                  .join(" ")}
+                                fill={`${color}1f`}
                                 stroke={color}
                                 strokeWidth={strokeW}
                                 vectorEffect="non-scaling-stroke"
-                                markerEnd={`url(#arrow-${id}-${
-                                  SEVERITY_COLORS[ann.severity]
-                                    ? ann.severity
-                                    : "Polish"
-                                })`}
                               />
                             )}
 
-                          {ann.tool === "pin" && ann.pinPx && (
-                            <circle
-                              cx={ann.pinPx[0]}
-                              cy={ann.pinPx[1]}
-                              r={3}
-                              fill={color}
-                              stroke="#0b0e14"
-                              strokeWidth={1}
+                            {ann.tool === "box" && (
+                              <rect
+                                x={bx}
+                                y={by}
+                                width={bw}
+                                height={bh}
+                                fill={`${color}1f`}
+                                stroke={color}
+                                strokeWidth={strokeW}
+                                vectorEffect="non-scaling-stroke"
+                              />
+                            )}
+
+                            {ann.tool === "arrow" &&
+                              ann.arrowTailPx &&
+                              ann.arrowTipPx && (
+                                <line
+                                  x1={ann.arrowTailPx[0]}
+                                  y1={ann.arrowTailPx[1]}
+                                  x2={ann.arrowTipPx[0]}
+                                  y2={ann.arrowTipPx[1]}
+                                  stroke={color}
+                                  strokeWidth={strokeW}
+                                  vectorEffect="non-scaling-stroke"
+                                  markerEnd={`url(#arrow-${id}-${
+                                    SEVERITY_COLORS[ann.severity]
+                                      ? ann.severity
+                                      : "Polish"
+                                  })`}
+                                />
+                              )}
+
+                            {ann.tool === "pin" && ann.pinPx && (
+                              <circle
+                                cx={ann.pinPx[0]}
+                                cy={ann.pinPx[1]}
+                                r={3}
+                                fill={color}
+                                stroke="#0b0e14"
+                                strokeWidth={1}
+                                vectorEffect="non-scaling-stroke"
+                              />
+                            )}
+
+                            {/* Numbered callout pill in SVG native coordinates */}
+                            <g transform={`translate(${badgeX}, ${Math.max(8, badgeY - 2)})`}>
+                              <circle
+                                cx={0}
+                                cy={0}
+                                r={Math.max(4.5, size * 0.036)}
+                                fill={color}
+                                stroke="#0b0e14"
+                                strokeWidth={1}
+                                vectorEffect="non-scaling-stroke"
+                              />
+                              <text
+                                x={0}
+                                y={Math.max(1.8, size * 0.013)}
+                                textAnchor="middle"
+                                fontSize={Math.max(5, size * 0.042)}
+                                fontWeight="700"
+                                fill="#0b0e14"
+                              >
+                                {ann.id}
+                              </text>
+                            </g>
+                          </g>
+                        );
+                      })}
+
+                      {/* Live Draft Shape */}
+                      {draft && draft.tier === id && (
+                        <g className="ann-draft">
+                          {tool === "lasso" && (
+                            <polyline
+                              points={draft.points
+                                .map(([px, py]) => `${px},${py}`)
+                                .join(" ")}
+                              fill="rgba(56, 189, 248, 0.14)"
+                              stroke="#38bdf8"
+                              strokeWidth={2}
                               vectorEffect="non-scaling-stroke"
                             />
                           )}
-
-                          {/* Numbered callout pill in SVG native coordinates */}
-                          <g transform={`translate(${badgeX}, ${Math.max(8, badgeY - 2)})`}>
-                            <circle
-                              cx={0}
-                              cy={0}
-                              r={Math.max(4.5, size * 0.036)}
-                              fill={color}
-                              stroke="#0b0e14"
-                              strokeWidth={1}
+                          {tool === "box" && (
+                            <rect
+                              x={Math.min(draft.start[0], draft.end[0])}
+                              y={Math.min(draft.start[1], draft.end[1])}
+                              width={Math.max(1, Math.abs(draft.end[0] - draft.start[0]))}
+                              height={Math.max(1, Math.abs(draft.end[1] - draft.start[1]))}
+                              fill="rgba(56, 189, 248, 0.14)"
+                              stroke="#38bdf8"
+                              strokeWidth={2}
                               vectorEffect="non-scaling-stroke"
                             />
-                            <text
-                              x={0}
-                              y={Math.max(1.8, size * 0.013)}
-                              textAnchor="middle"
-                              fontSize={Math.max(5, size * 0.042)}
-                              fontWeight="700"
-                              fill="#0b0e14"
-                            >
-                              {ann.id}
-                            </text>
-                          </g>
+                          )}
+                          {tool === "arrow" && (
+                            <line
+                              x1={draft.start[0]}
+                              y1={draft.start[1]}
+                              x2={draft.end[0]}
+                              y2={draft.end[1]}
+                              stroke="#38bdf8"
+                              strokeWidth={2}
+                              vectorEffect="non-scaling-stroke"
+                            />
+                          )}
                         </g>
-                      );
-                    })}
-
-                    {/* Live Draft Shape */}
-                    {draft && draft.tier === id && (
-                      <g className="ann-draft">
-                        {tool === "lasso" && (
-                          <polyline
-                            points={draft.points
-                              .map(([px, py]) => `${px},${py}`)
-                              .join(" ")}
-                            fill="rgba(56, 189, 248, 0.14)"
-                            stroke="#38bdf8"
-                            strokeWidth={2}
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        )}
-                        {tool === "box" && (
-                          <rect
-                            x={Math.min(draft.start[0], draft.end[0])}
-                            y={Math.min(draft.start[1], draft.end[1])}
-                            width={Math.max(1, Math.abs(draft.end[0] - draft.start[0]))}
-                            height={Math.max(1, Math.abs(draft.end[1] - draft.start[1]))}
-                            fill="rgba(56, 189, 248, 0.14)"
-                            stroke="#38bdf8"
-                            strokeWidth={2}
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        )}
-                        {tool === "arrow" && (
-                          <line
-                            x1={draft.start[0]}
-                            y1={draft.start[1]}
-                            x2={draft.end[0]}
-                            y2={draft.end[1]}
-                            stroke="#38bdf8"
-                            strokeWidth={2}
-                            vectorEffect="non-scaling-stroke"
-                          />
-                        )}
-                      </g>
-                    )}
-                  </svg>
+                      )}
+                    </svg>
+                  )}
                 </div>
               </div>
             </div>
