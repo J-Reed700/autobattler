@@ -115,8 +115,8 @@ internal sealed class BattleSnapshotBuilder
                 DefId: u.Definition.Id,
                 Name: u.Definition.Name,
                 UnitClass: u.Definition.Profile.UnitClass,
-                MovementArchetype: u.Definition.Profile.MovementArchetype,
-                TargetingPriority: u.Definition.Profile.TargetingPriority,
+                MovementArchetype: u.MovementArchetype,
+                TargetingPriority: u.TargetingPriority,
                 Traits: u.Definition.Profile.Traits,
                 IsLegendaryHero: u.IsLegendaryHero),
             Condition: new UnitConditionSnapshot(
@@ -125,7 +125,8 @@ internal sealed class BattleSnapshotBuilder
                 Mana: u.Mana,
                 IsFrozen: u.Statuses.IsFrozen,
                 Statuses: u.Statuses.AllStacks.ToFrozenDictionary(),
-                CanReposition: _battle.CanRepositionUnit(u.Id)),
+                CanReposition: _battle.CanRepositionUnit(u.Id),
+                BossPhase: BuildBossPhase(u)),
             Stats: BuildStats(u),
             Loadout: BuildLoadout(u));
 
@@ -153,6 +154,24 @@ internal sealed class BattleSnapshotBuilder
                 Haste: baseline.Offense.Haste),
             AttachedAugments: u.AttachedAugments.Select(a => a.Id).ToList(),
             EquippedItemIds: u.EquippedItems.Select(i => i.Id).ToList());
+    }
+
+    private static BossPhaseSnapshot? BuildBossPhase(Unit u)
+    {
+        IReadOnlyList<BossPhaseDefinition> phases = u.Definition.Kit.Phases;
+        if (phases.Count == 0)
+        {
+            return null;
+        }
+
+        BossPhaseDefinition? next = u.NextPhase;
+        return new BossPhaseSnapshot(
+            PhaseNumber: u.ActivePhaseIndex + 1,
+            TotalPhases: phases.Count + 1,
+            ActivePhaseName: u.ActivePhase?.Name,
+            NextThresholdPercent: next?.HpThresholdPercent,
+            NextPhaseName: next?.Name,
+            Thresholds: phases.Select(p => p.HpThresholdPercent).ToList());
     }
 
     // A living unit always stands on the board: the aggregate places a unit before adding it and removes it
@@ -241,18 +260,19 @@ internal sealed class BattleSnapshotBuilder
         foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
         {
             HexCoord enemyPos = PositionOf(enemy);
-            PositionedUnit? target = playerTargets.Count > 0
-                ? _targeting.SelectTarget(new PositionedUnit(enemy, enemyPos), playerTargets)
+            TargetSelection? selection = playerTargets.Count > 0
+                ? _targeting.SelectTarget(new TargetingContext(new PositionedUnit(enemy, enemyPos), playerTargets, _battle.Threat))
                 : null;
             bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,
                 EnemyPosition: enemyPos,
-                TargetUnitId: target?.Unit.Id,
-                TargetPosition: target?.Pos,
+                TargetUnitId: selection?.Target.Unit.Id,
+                TargetPosition: selection?.Target.Pos,
                 PredictedDamage: BasicAttackDamage.For(enemy, enemySynergies),
-                WillCastAbilitySoon: willCastAbilitySoon));
+                WillCastAbilitySoon: willCastAbilitySoon,
+                Reason: selection?.Reason));
         }
 
         return intents;

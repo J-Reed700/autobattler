@@ -517,7 +517,7 @@
     "name": "Plasma Marksman",
     "unitClass": "Champion",
     "movementArchetype": "Skirmisher",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "Nearest",
     "reforming": false,
     "traits": [
       "Flux"
@@ -694,7 +694,36 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Breach Lockdown",
+        "hpThresholdPercent": 0.6,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "HighestMana",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "commander_ossuary",
@@ -1594,7 +1623,99 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Gravity Collapse",
+        "hpThresholdPercent": 0.65,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "HighestMana",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusCaster",
+        "transitionEffects": [
+          {
+            "kind": "shiftPolarity",
+            "bonusConduit": 0
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "lowestHealth",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "pull",
+                "toward": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 2
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 20,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Event Horizon",
+        "hpThresholdPercent": 0.3,
+        "movementArchetype": "Anchor",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "all",
+              "side": "Enemies"
+            },
+            "actions": [
+              {
+                "kind": "applyStatus",
+                "status": "Stasis",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 24,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "seraphina_solar_vanguard",
@@ -2325,7 +2446,67 @@
         }
       ]
     },
-    "innateTriggerIds": []
+    "innateTriggerIds": [],
+    "bossPhases": [
+      {
+        "name": "Crucible Meltdown",
+        "hpThresholdPercent": 0.55,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "damage",
+                "damageType": "Flux",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 8,
+                  "fluxRatio": 0.0
+                }
+              }
+            ],
+            "riders": [
+              {
+                "kind": "statusOnHit",
+                "status": "PlasmaBurn",
+                "stacks": 2
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
   },
   {
     "id": "horizon_wraith",
@@ -5168,7 +5349,7 @@
       "critChance": 0.08,
       "critMultiplier": 1.5,
       "leech": 0.0,
-      "range": 2,
+      "range": 1,
       "moveTicks": 24
     },
     "activeAbility": {
@@ -5221,6 +5402,49 @@
     },
     "innateTriggerIds": [
       "innate_boss_scrap_turret_drop"
+    ],
+    "bossPhases": [
+      {
+        "name": "Crusher Overdrive",
+        "hpThresholdPercent": 0.55,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 10,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "buff",
+                "modifier": {
+                  "attack": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -5283,7 +5507,7 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "self"
           },
           "actions": [
             {
@@ -5300,6 +5524,39 @@
     },
     "innateTriggerIds": [
       "innate_boss_eclipse_phase_shift"
+    ],
+    "bossPhases": [
+      {
+        "name": "Umbral Hunt",
+        "hpThresholdPercent": 0.6,
+        "movementArchetype": "PhaseStalker",
+        "targetingPriority": "CommanderHunter",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "shiftPolarity",
+            "bonusConduit": 0
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 18,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -5402,6 +5659,105 @@
     },
     "innateTriggerIds": [
       "innate_boss_leviathan_ram"
+    ],
+    "bossPhases": [
+      {
+        "name": "Full-Burn Charge",
+        "hpThresholdPercent": 0.65,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 28,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "buff",
+                "modifier": {
+                  "attack": 3
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Apex Rampage",
+        "hpThresholdPercent": 0.3,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "CommanderHunter",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 1
+            },
+            "actions": [
+              {
+                "kind": "knockback",
+                "awayFrom": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 1,
+                "collisionDamage": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 28,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -6891,7 +7247,7 @@
         {
           "kind": "targeted",
           "targets": {
-            "kind": "primaryTarget"
+            "kind": "self"
           },
           "actions": [
             {
@@ -7584,7 +7940,7 @@
     "name": "Rift Phantom",
     "unitClass": "Champion",
     "movementArchetype": "PhaseStalker",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "CommanderHunter",
     "reforming": false,
     "traits": [
       "Reaper"
@@ -7907,6 +8263,39 @@
     },
     "innateTriggerIds": [
       "innate_boss_brood_feast"
+    ],
+    "bossPhases": [
+      {
+        "name": "Hive Frenzy",
+        "hpThresholdPercent": 0.5,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": false,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "applyStatus",
+                "status": "Blight",
+                "stacks": 1
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -8175,8 +8564,8 @@
               "side": "Enemies",
               "center": {
                 "firstOf": [
-                  "SourceHex",
-                  "TargetHex"
+                  "TargetHex",
+                  "SourceHex"
                 ]
               },
               "radius": 2
@@ -8355,7 +8744,7 @@
     "name": "Slip Stalker",
     "unitClass": "Champion",
     "movementArchetype": "PhaseStalker",
-    "targetingPriority": "LowestHp",
+    "targetingPriority": "CommanderHunter",
     "reforming": false,
     "traits": [
       "Chrono",
@@ -8508,6 +8897,64 @@
     },
     "innateTriggerIds": [
       "innate_boss_dreadnought_shell"
+    ],
+    "bossPhases": [
+      {
+        "name": "Point-Blank Broadside",
+        "hpThresholdPercent": 0.55,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "Nearest",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "knockback",
+                "awayFrom": {
+                  "firstOf": [
+                    "SourceHex"
+                  ]
+                },
+                "distance": 1,
+                "collisionDamage": {
+                  "kind": "fluxScaled",
+                  "base": 10,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 22,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   },
   {
@@ -9077,6 +9524,100 @@
     },
     "innateTriggerIds": [
       "innate_boss_harvester_feast"
+    ],
+    "bossPhases": [
+      {
+        "name": "Reaping Frenzy",
+        "hpThresholdPercent": 0.65,
+        "movementArchetype": "PhaseStalker",
+        "targetingPriority": "LowestHp",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusWeakest",
+        "transitionEffects": [
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "withinRadius",
+              "side": "Enemies",
+              "center": {
+                "firstOf": [
+                  "SourceHex"
+                ]
+              },
+              "radius": 2
+            },
+            "actions": [
+              {
+                "kind": "applyStatus",
+                "status": "RiftBleed",
+                "stacks": 1
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 12,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Soul Eclipse",
+        "hpThresholdPercent": 0.3,
+        "movementArchetype": "Vanguard",
+        "targetingPriority": "CommanderHunter",
+        "surgeNextWave": true,
+        "clearThreat": true,
+        "squadOrder": "FocusAggressor",
+        "transitionEffects": [
+          {
+            "kind": "shiftPolarity",
+            "bonusConduit": 0
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "grantShield",
+                "amount": {
+                  "kind": "fluxScaled",
+                  "base": 14,
+                  "fluxRatio": 0.0
+                }
+              }
+            ]
+          },
+          {
+            "kind": "targeted",
+            "targets": {
+              "kind": "self"
+            },
+            "actions": [
+              {
+                "kind": "buff",
+                "modifier": {
+                  "attack": 2
+                }
+              }
+            ]
+          }
+        ]
+      }
     ]
   }
 ]

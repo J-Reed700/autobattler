@@ -116,7 +116,7 @@ public static class UnitDossierText
     /// <summary>The preview line of what reaching Apex adds, <paramref name="summary"/>.</summary>
     public static string ApexPreview(string summary) => $"★★★ Apex: {summary}";
 
-    private static string ArchetypeName(MovementArchetype archetype) => archetype switch
+    internal static string ArchetypeName(MovementArchetype archetype) => archetype switch
     {
         MovementArchetype.Vanguard => "Vanguard",
         MovementArchetype.PhaseStalker => "Phase Stalker",
@@ -127,7 +127,7 @@ public static class UnitDossierText
         _ => throw new ArgumentOutOfRangeException(nameof(archetype), archetype, "Not a movement archetype.")
     };
 
-    private static string TargetingName(TargetingPriority priority) => priority switch
+    internal static string TargetingName(TargetingPriority priority) => priority switch
     {
         TargetingPriority.Nearest => "Nearest",
         TargetingPriority.LowestHp => "Lowest HP",

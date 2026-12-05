@@ -34,7 +34,8 @@ internal sealed class BoardEventEffects
         new UnitBlinkedEffect(),
         new UnitPromotedEffect(),
         new UnitDiedEffect(),
-        new PolarityShiftedEffect()
+        new PolarityShiftedEffect(),
+        new BossPhaseShiftedEffect()
     ];
 
     /// <summary>

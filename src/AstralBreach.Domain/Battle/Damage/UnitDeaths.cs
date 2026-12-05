@@ -1,4 +1,3 @@
-using AstralBreach.Domain.Battle.Deployment;
 using AstralBreach.Domain.Battle.Economy;
 using AstralBreach.Domain.Battle.Spawning;
 using AstralBreach.Domain.Battle.Timeline;
@@ -16,7 +15,7 @@ namespace AstralBreach.Domain.Battle.Damage;
 /// </summary>
 internal sealed class UnitDeaths(
     BattleRoster roster,
-    Repositioning repositioning,
+    IReadOnlyList<Action<UnitId>> cleanups,
     CommandEconomy economy,
     SwarmSummons swarm,
     BattleSynergies synergies,
@@ -27,7 +26,10 @@ internal sealed class UnitDeaths(
     {
         HexCoord lastHex = roster.PositionOfPlaced(dead);
         roster.RemoveFromBoard(dead.Id);
-        repositioning.Forget(dead.Id);
+        foreach (Action<UnitId> forget in cleanups)
+        {
+            forget(dead.Id);
+        }
         switch (dead.Faction)
         {
             case Faction.Player:

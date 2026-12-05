@@ -79,13 +79,18 @@ public sealed class Unit
     public UnitStats TierBaseline => UnitTierBonus.BaselineAt(Tier, Definition);
 
     public int ForgeCount { get; private set; }
+    public int ActivePhaseIndex { get; private set; }
+    public BossPhaseDefinition? ActivePhase => ActivePhaseIndex > 0 ? Definition.Kit.Phases[ActivePhaseIndex - 1] : null;
+    public BossPhaseDefinition? NextPhase => ActivePhaseIndex < Definition.Kit.Phases.Count ? Definition.Kit.Phases[ActivePhaseIndex] : null;
+    public MovementArchetype MovementArchetype => ActivePhase?.MovementArchetype ?? Definition.Profile.MovementArchetype;
+    public TargetingPriority TargetingPriority => ActivePhase?.TargetingPriority ?? Definition.Profile.TargetingPriority;
 
     public bool IsAlive => CurrentHp > 0;
     public bool IsCommander => Definition.Profile.UnitClass == UnitClass.Commander;
     public bool IsChampion => Definition.Profile.UnitClass == UnitClass.Champion;
     public bool IsBoss => Definition.Profile.UnitClass == UnitClass.Boss;
     public bool IsLegendaryHero => Definition.Profile.IsLegendaryHero;
-    public bool IsImmobile => Definition.Profile.MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
+    public bool IsImmobile => MovementArchetype == MovementArchetype.Anchor || Stats.MoveTicks <= 0;
 
     public int EffectiveAttack => (int)Math.Max(1, Math.Round(Stats.Offense.Attack * EscalationMultiplier));
     public int EffectiveFlux => (int)Math.Max(0, Math.Round(Stats.Offense.Flux * EscalationMultiplier));
@@ -109,6 +114,19 @@ public sealed class Unit
     }
 
     public void RecordForge() => ForgeCount++;
+
+    /// <summary>Advances a living boss into its next defined phase and returns that phase.</summary>
+    /// <exception cref="InvalidOperationException">The unit is dead or has no remaining phases.</exception>
+    public BossPhaseDefinition AdvancePhase()
+    {
+        if (!IsAlive || ActivePhaseIndex >= Definition.Kit.Phases.Count)
+        {
+            throw new InvalidOperationException($"Unit {Id.Value} cannot advance phase at index {ActivePhaseIndex}.");
+        }
+
+        ActivePhaseIndex++;
+        return ActivePhase!;
+    }
 
     /// <summary>The unit has used its opening blink, which a phase stalker makes once.</summary>
     public void MarkOpeningBlink() => HasPerformedOpeningBlink = true;

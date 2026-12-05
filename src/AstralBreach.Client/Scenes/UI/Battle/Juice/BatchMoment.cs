@@ -15,5 +15,6 @@ internal enum BatchMoment
     Promote,
     CommanderDamaged,
     Cast,
-    ShieldGain
+    ShieldGain,
+    BossPhaseShift
 }

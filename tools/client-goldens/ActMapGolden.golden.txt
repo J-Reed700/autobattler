@@ -42029,6 +42029,26 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[13]~ Scroll
   layout_mode = 2
   size_flags_horizontal = 3
   vertical_scroll_mode = 0
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[15]~/[1]~ Button visible
+  position = (117.0000, 0.0000)
+  size = (164.0000, 32.0000)
+  minimum_size = (164.0000, 32.0000)
+  custom_minimum_size = (0.0000, 32.0000)
+  layout_mode = 2
+  tooltip_text = "Open Command Deck & Cybernetic Armory (1 unequipped gear item(s) in stash!)"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 11
+  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
+  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
+  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
+  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
+  text = "DECK (13 · 1 GEAR)"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (129.3185, 10.0464)
   size = (42.0000, 56.0000)
@@ -45582,7 +45602,7 @@ gone draws of StarChartLanesCanvas, call 443
 gone draws of StarChartLanesCanvas, call 444
 gone draws of StarChartLanesCanvas, call 445
 event NodeSelected(Node#4)
--- checkpoint 74 at frame 75: #f9c6d9021aaaf82b over 621 blocks
+-- checkpoint 74 at frame 75: #81cc54fec89e2b0f over 621 blocks
 event unhandled input: Left release at (242.8159, 153.9824)
 == checkpoint 75 at frame 76: that anomaly shrine picked: the map hidden again
 resource ShaderMaterial#e4e9ae0ca6e4fbf5
@@ -50077,7 +50097,7 @@ gone /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[5]~/[0]~/[0]~/[1]~/[0]~/[0
 gone draws of StarChartLanesCanvas, call 217
 gone draws of StarChartLanesCanvas, call 218
 gone draws of StarChartLanesCanvas, call 219
--- checkpoint 79 at frame 80: #52144585be66f67d over 843 blocks
+-- checkpoint 79 at frame 80: #e31c7f32512a13d5 over 843 blocks
 == checkpoint 80 at frame 81: the toast dismissed
 resource ShaderMaterial#392e80c15f83b69c
   shader = Shader#56964ebf58a895dd
@@ -51454,7 +51474,7 @@ draws of StarChartLanesCanvas, call 431: arc (333.7690, 87.5756) radius=33.5000 
 draws of StarChartLanesCanvas, call 432: arc (333.7690, 87.5756) radius=33.5000 from=5.6415 to=6.1499 points=14 rgba(0.7800, 0.2200, 0.1200, 0.8500) width=1.5000 antialiased=True
 draws of StarChartLanesCanvas, call 433: arc (333.7690, 87.5756) radius=36.3866 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.5752) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 434: arc (967.2256, 722.0340) radius=38.4187 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5891) width=2.1000 antialiased=True
--- checkpoint 81 at frame 82: #c75b0ec1ecbff67b over 843 blocks
+-- checkpoint 81 at frame 82: #3da0cd749162e505 over 843 blocks
 event ToggleModeRequested()
 == checkpoint 82 at frame 83: the map synced on the same news: the toast stays dismissed
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -52173,7 +52193,7 @@ draws of StarChartLanesCanvas, call 432: arc (333.7690, 87.5756) radius=33.5000 
 draws of StarChartLanesCanvas, call 433: arc (333.7690, 87.5756) radius=36.2118 from=0.0000 to=6.2832 points=40 rgba(0.8600, 0.6200, 0.1600, 0.5909) width=1.8000 antialiased=True
 draws of StarChartLanesCanvas, call 434: arc (967.2256, 722.0340) radius=38.3141 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5793) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 30 draws, the latest with 2 calls
--- checkpoint 83 at frame 84: #14c2e8a6a30b5cd4 over 843 blocks
+-- checkpoint 83 at frame 84: #a2b19f3dbcbfc558 over 843 blocks
 event ToggleModeRequested()
 == checkpoint 84 at frame 85: and back to clash
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
@@ -52351,22 +52371,6 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[2]~ TextureRect visib
   texture = ImageTexture#f088f6afa089bfb2
   expand_mode = 1
   stretch_mode = 6
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (58.0000, 19.0000)
-  minimum_size = (43.0000, 19.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 14
-  text = "23/88"
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ ColorRect visible
-  position = (1.0000, 1.0000)
-  size = (56.0000, 2.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  color = rgba(0.7650, 0.3100, 0.3550, 1.0000)
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[7]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (45.0000, 19.0000)
@@ -52385,6 +52389,26 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[9]~/[1]~ La
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
   text = "FLOOR 7 / 12"
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[15]~/[1]~ Button visible
+  position = (117.0000, 0.0000)
+  size = (164.0000, 32.0000)
+  minimum_size = (164.0000, 32.0000)
+  custom_minimum_size = (0.0000, 32.0000)
+  layout_mode = 2
+  tooltip_text = "Open Command Deck & Cybernetic Armory (1 unequipped gear item(s) in stash!)"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 11
+  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
+  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
+  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
+  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
+  text = "DECK (17 · 1 GEAR)"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (723.9451, -6.7890)
   size = (42.0000, 56.0000)
@@ -53196,6 +53220,26 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[9]~/[1]~ La
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
   text = "FLOOR 8 / 12"
+node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[15]~/[1]~ Button visible
+  position = (117.0000, 0.0000)
+  size = (164.0000, 32.0000)
+  minimum_size = (164.0000, 32.0000)
+  custom_minimum_size = (0.0000, 32.0000)
+  layout_mode = 2
+  tooltip_text = "Open Command Deck & Cybernetic Armory (1 unequipped gear item(s) in stash!)"
+  focus_mode = 0
+  mouse_default_cursor_shape = 2
+  theme_override_colors/font_color = rgba(0.8240, 0.6510, 0.3530, 1.0000)
+  theme_override_colors/font_pressed_color = rgba(0.9020, 0.7450, 0.4710, 1.0000)
+  theme_override_colors/font_hover_color = rgba(0.9250, 0.9370, 0.9570, 1.0000)
+  theme_override_colors/font_disabled_color = rgba(0.3800, 0.4200, 0.4800, 0.5500)
+  theme_override_fonts/font = FontVariation#d6c3e8a28fa69522
+  theme_override_font_sizes/font_size = 11
+  theme_override_styles/normal = StyleBoxFlat#a9a1b9fefbb49d09
+  theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
+  theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
+  theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
+  text = "DECK (18 · 1 GEAR)"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (823.8720, -6.8640)
   size = (42.0000, 56.0000)
@@ -53609,13 +53653,13 @@ gone draws of StarChartLanesCanvas, call 366
 gone draws of StarChartLanesCanvas, call 367
 gone draws of StarChartLanesCanvas, call 368
 gone draws of StarChartLanesCanvas, call 369
--- checkpoint 87 at frame 88: #a5a469e4e5c1a2ae over 770 blocks
--- checkpoint 88 at frame 89: #8bdb3502f2dac57c over 772 blocks
--- checkpoint 89 at frame 90: #9b1a21d0ee361a38 over 772 blocks
--- checkpoint 90 at frame 91: #b91366fe223e6b88 over 772 blocks
--- checkpoint 91 at frame 92: #e7a223d567183a38 over 772 blocks
--- checkpoint 92 at frame 93: #82926effa138df76 over 772 blocks
--- checkpoint 93 at frame 94: #3cedf0c3544c75cf over 772 blocks
+-- checkpoint 87 at frame 88: #a0efb95d2e0ba35a over 770 blocks
+-- checkpoint 88 at frame 89: #daeb8b1bffeb5124 over 772 blocks
+-- checkpoint 89 at frame 90: #42121cf96a627db8 over 772 blocks
+-- checkpoint 90 at frame 91: #c24b648ee1ff25e8 over 772 blocks
+-- checkpoint 91 at frame 92: #118dcdc7d98c4061 over 772 blocks
+-- checkpoint 92 at frame 93: #df2e034947b7d26f over 772 blocks
+-- checkpoint 93 at frame 94: #d0eefaa698d746f1 over 772 blocks
 == checkpoint 94 at frame 95: a stroke inked before the boss
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[0]~/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6942, 0.0000)
@@ -53806,14 +53850,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ La
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "33/88"
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[2]~/[0]~ ColorRect visible
-  position = (1.0000, 1.0000)
-  size = (56.0000, 2.0000)
-  minimum_size = (0.0000, 0.0000)
-  layout_mode = 2
-  mouse_filter = 2
-  color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
+  text = "88/88"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[7]~/[1]~ Label visible
   position = (0.0000, 14.0000)
   size = (45.0000, 19.0000)
@@ -53885,7 +53922,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[15]~/[1]~ B
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (12 · 2 GEAR)"
+  text = "DECK (19 · 2 GEAR)"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (1122.6654, -7.1998)
   size = (42.0000, 56.0000)
@@ -54407,7 +54444,7 @@ gone draws of StarChartLanesCanvas, call 349
 gone draws of StarChartLanesCanvas, call 350
 gone draws of StarChartLanesCanvas, call 351
 event NodeSelected(Node#50)
--- checkpoint 96 at frame 97: #a8e3c36b98f83af1 over 664 blocks
+-- checkpoint 96 at frame 97: #4101e39e50a40063 over 664 blocks
 event unhandled input: Left release at (1250.0065, 472.0000)
 == checkpoint 97 at frame 98: the boss picked: the map hidden for its battle
 resource ShaderMaterial#dd09e21db20ed8fc
@@ -55569,7 +55606,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ La
   theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
   theme_override_fonts/font = FontFile#bf31b866a38f2505
   theme_override_font_sizes/font_size = 14
-  text = "82/98"
+  text = "98/98"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[6]~ ColorRect visible
   position = (618.0000, 6.0000)
   size = (1.0000, 26.0000)
@@ -61368,15 +61405,6 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~ HBoxContaine
   minimum_size = (1215.0000, 38.0000)
   layout_mode = 2
   theme_override_constants/separation = 12
-node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[5]~/[1]~ Label visible
-  position = (0.0000, 14.0000)
-  size = (58.0000, 19.0000)
-  minimum_size = (43.0000, 19.0000)
-  layout_mode = 2
-  theme_override_colors/font_color = rgba(0.3550, 0.6850, 0.5250, 1.0000)
-  theme_override_fonts/font = FontFile#bf31b866a38f2505
-  theme_override_font_sizes/font_size = 14
-  text = "98/98"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[7]~ VBoxContainer visible
   position = (631.0000, 2.0000)
   size = (54.0000, 33.0000)
@@ -61475,7 +61503,7 @@ node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[0]~/[0]~/[1]~/[0]~/[15]~/[1]~ B
   theme_override_styles/pressed = StyleBoxFlat#5035745950cb4099
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
-  text = "DECK (13 · 2 GEAR)"
+  text = "DECK (26 · 2 GEAR)"
 node /ActMapGolden/[1]Main/[0]ActMapScreen/[1]~/[1]~/[2]~/[0]~ Control (StarChartCommanderPin) visible
   position = (1121.4199, -2.8142)
   size = (42.0000, 56.0000)
@@ -74251,7 +74279,7 @@ draws of StarChartLanesCanvas, call 1305: arc (146.8243, 596.7614) radius=35.002
 draws of StarChartLanesCanvas, call 1306: arc (964.7489, 86.0000) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartLanesCanvas, call 1307: arc (943.5324, 323.8639) radius=38.2800 from=0.0000 to=6.2832 points=32 rgba(0.7600, 0.1600, 0.1600, 0.5761) width=2.1000 antialiased=True
 draws of StarChartSketchCanvas: 47 draws, the latest with 0 calls
--- checkpoint 111 at frame 112: #2116a7c47c4e3732 over 1729 blocks
+-- checkpoint 111 at frame 112: #926101e8c7a2db9f over 1729 blocks
 event SaveAndReturnToTitleRequested()
 == checkpoint 112 at frame 113: the menu: the run saved, and the title hides the map
 node /ActMapGolden/[1]Main/[0]ActMapScreen Control (ActMapScreen) hidden

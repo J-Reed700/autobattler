@@ -117,25 +117,79 @@ public sealed class CombatTickService : ICombatTickService
         }
 
         var actor = new PositionedUnit(unit, unitPos.Value);
-        if (_targeting.SelectTarget(actor, enemies) is not { } target)
+        if (_targeting.SelectTarget(new TargetingContext(actor, enemies, battle.Threat)) is not { } selection)
         {
             return;
         }
-
-        // Cast active Mana ability if ready!
-        if (unit.CanCastAbility && unit.Definition.Kit.ActiveAbility is not null)
+        if (ShouldLockTarget(selection.Reason))
         {
-            ExecuteAbilityCast(battle, unit, target.Unit, target.Pos);
-            battle.EventBus.Flush();
-            return;
+            battle.LockTarget(unit.Id, selection.Target.Unit.Id);
         }
-
-        if (unit.MoveCooldownTicks <= 0 && TryMove(battle, actor, target, enemies))
+        if (TryExecuteAbility(battle, actor, selection, enemies))
         {
             return;
         }
+        if (unit.MoveCooldownTicks <= 0 && TryMove(battle, actor, selection.Target, enemies))
+        {
+            return;
+        }
+        TryBasicAttack(battle, actor, ResolveAttackTarget(actor, selection, enemies));
+    }
 
-        TryBasicAttack(battle, actor, target);
+    private static bool ShouldLockTarget(TargetReason reason) => reason switch
+    {
+        TargetReason.Role or TargetReason.Threat or TargetReason.CommanderHunt => true,
+        TargetReason.Taunted or TargetReason.Guarded => false,
+        _ => throw new ArgumentOutOfRangeException(nameof(reason), reason, "Unhandled target reason.")
+    };
+
+    private bool TryExecuteAbility(
+        BattleAggregate battle,
+        PositionedUnit actor,
+        TargetSelection selection,
+        IReadOnlyList<PositionedUnit> enemies)
+    {
+        if (!actor.Unit.CanCastAbility || actor.Unit.Definition.Kit.ActiveAbility is not { } ability)
+        {
+            return false;
+        }
+
+        List<PositionedUnit> allies = GetPositionedAliveUnits(battle, actor.Unit.Faction)
+            .Where(a => a.Unit.Id != actor.Unit.Id)
+            .ToList();
+        IReadOnlyList<PositionedUnit> aimPool = selection.Reason == TargetReason.Taunted
+            ? [selection.Target]
+            : CommanderScreening.Filter(actor.Unit, enemies);
+        var context = new AbilityCastContext(actor, aimPool, allies, battle.Polarity);
+        if (!AbilityTactics.ShouldCast(ability, context))
+        {
+            return false;
+        }
+
+        PositionedUnit castTarget = AbilityTactics.ChooseCastTarget(ability, context, selection.Target);
+        ExecuteAbilityCast(battle, actor.Unit, castTarget.Unit, castTarget.Pos);
+        battle.EventBus.Flush();
+        return true;
+    }
+
+    private static PositionedUnit ResolveAttackTarget(
+        PositionedUnit actor,
+        TargetSelection selection,
+        IReadOnlyList<PositionedUnit> enemies)
+    {
+        int range = actor.Unit.Stats.Range;
+        if (actor.Pos.DistanceTo(selection.Target.Pos) <= range || selection.Reason == TargetReason.Taunted)
+        {
+            return selection.Target;
+        }
+
+        PositionedUnit? reachableFallback = CommanderScreening.Filter(actor.Unit, enemies)
+            .Where(e => actor.Pos.DistanceTo(e.Pos) <= range)
+            .OrderBy(e => actor.Pos.DistanceTo(e.Pos))
+            .ThenBy(e => e.Unit.Id)
+            .Cast<PositionedUnit?>()
+            .FirstOrDefault();
+        return reachableFallback ?? selection.Target;
     }
 
     /// <summary>Movement / Opening Blink / Skirmish Dash. Returns true when the unit moved, which ends its turn.</summary>

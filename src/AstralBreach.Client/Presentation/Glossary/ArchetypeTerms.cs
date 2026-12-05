@@ -16,7 +16,7 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • BACKLINE TELEPORTER", AstralPalette.FluxViolet),
             pattern: @"Phase[\s\-]+Stalker",
-            body: "Teleports to an open hex behind the furthest enemy backliner at the start of its first active Clash Pulse.",
+            body: "Teleports at the start of its first active Clash Pulse to ambush the furthest non-Commander enemy—or hunt enemy Commanders directly for dedicated Commander Hunters.",
             relatedIds: ["clash_pulse", "skirmisher", "trait_reaper"]),
 
         GlossaryTerm.Of(
@@ -34,8 +34,8 @@ internal static class ArchetypeTerms
             kind: GlossaryKind.Archetype,
             badge: new GlossaryBadge("ARCHETYPE • FRONTLINE TANK", AstralPalette.Gold),
             pattern: @"Bulwark",
-            body: $"Armored frontline defender with high Armor that projects Taunt on enemies within {Amount(RuleFigures.Current.Combat.TauntRadius)} hexes to target it first.",
-            relatedIds: ["taunt", "armor", "shield", "trait_aegis"]),
+            body: $"Armored frontline defender with high Armor that projects Taunt on enemies within {Amount(RuleFigures.Current.Combat.TauntRadius)} hexes to target it first, guards allies within {Amount(RuleFigures.Current.Combat.Threat.GuardRadius)} {(RuleFigures.Current.Combat.Threat.GuardRadius == 1 ? "hex" : "hexes")}, and builds {Figure(RuleFigures.Current.Combat.Threat.BulwarkThreatMultiplier)}× combat threat.",
+            relatedIds: ["taunt", "threat", "armor", "shield", "trait_aegis"]),
 
         GlossaryTerm.Of(
             id: "vanguard",

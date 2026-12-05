@@ -11,6 +11,7 @@ public sealed class MovementPolicyResolver : IMovementPolicy
 {
     private readonly CommanderBacklineMovementPolicy _commander;
     private readonly ApproachTargetMovementPolicy _approach;
+    private readonly BulwarkMovementPolicy _bulwark;
     private readonly PhaseStalkerMovementPolicy _phaseStalker;
     private readonly SkirmisherMovementPolicy _skirmisher;
 
@@ -20,6 +21,7 @@ public sealed class MovementPolicyResolver : IMovementPolicy
 
         _commander = new CommanderBacklineMovementPolicy(pathfinder);
         _approach = new ApproachTargetMovementPolicy(pathfinder);
+        _bulwark = new BulwarkMovementPolicy(pathfinder, _approach);
         _phaseStalker = new PhaseStalkerMovementPolicy(_approach);
         _skirmisher = new SkirmisherMovementPolicy(_approach);
     }
@@ -36,13 +38,13 @@ public sealed class MovementPolicyResolver : IMovementPolicy
 
         return actor.IsCommander
             ? _commander.DecideMove(situation)
-            : PolicyFor(actor.Definition.Profile.MovementArchetype).DecideMove(situation);
+            : PolicyFor(actor.MovementArchetype).DecideMove(situation);
     }
 
     private IMovementPolicy PolicyFor(MovementArchetype archetype) => archetype switch
     {
         MovementArchetype.Vanguard => _approach,
-        MovementArchetype.Bulwark => _approach,
+        MovementArchetype.Bulwark => _bulwark,
         MovementArchetype.Swarm => _approach,
         MovementArchetype.PhaseStalker => _phaseStalker,
         MovementArchetype.Skirmisher => _skirmisher,
