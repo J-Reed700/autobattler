@@ -1,5 +1,5 @@
 # client golden: ReliquaryVaultGolden
-# canvas texture filter: Linear
+# canvas texture filter: LinearWithMipmaps
 == checkpoint 1 at frame 2: added as GameApp adds it, before the run reaches a vault: built and hidden
 resource FontFile#73d42da48a9fe225
   data = bytes[104068] #95aa02c7c43096e0
@@ -188,7 +188,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -202,7 +201,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -216,7 +214,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -725,7 +722,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -739,7 +735,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -753,7 +748,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9993, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1070,7 +1064,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
@@ -1258,7 +1251,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
@@ -1436,7 +1428,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 4
   material = ShaderMaterial#cc655a50be11e171
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
@@ -1559,13 +1550,12 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EXTRACT CACHE"
--- checkpoint 3 at frame 4: #869820ab34d686d4 over 93 blocks
+-- checkpoint 3 at frame 4: #20f7d3d4a03f4377 over 93 blocks
 == checkpoint 4 at frame 5: a click on the backdrop beside the dossier
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9994, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1579,7 +1569,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9987, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1593,7 +1582,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9971, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1604,14 +1592,13 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Escape"
--- checkpoint 5 at frame 6: #e0186eef7a10ebd4 over 93 blocks
+-- checkpoint 5 at frame 6: #e8ac70c8c746c5ed over 93 blocks
 event unhandled input: "Escape"
 == checkpoint 6 at frame 7: Escape, which the vault leaves alone
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9987, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1625,7 +1612,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9970, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1639,7 +1625,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9935, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1649,7 +1634,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 7 at frame 8: #7c0cc7660ef9957c over 93 blocks
+-- checkpoint 7 at frame 8: #32f796e5a3922333 over 93 blocks
 event ClaimItemRequested()
 == checkpoint 8 at frame 9: CLAIM GEAR: the gear claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1663,7 +1648,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9978, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1677,7 +1661,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9946, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1691,7 +1674,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9884, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1713,7 +1695,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9972, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1727,7 +1708,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9932, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1741,7 +1721,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9853, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1751,7 +1730,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 10 at frame 11: #520ecb8dce378b7a over 93 blocks
+-- checkpoint 10 at frame 11: #b6934d5c4c59f473 over 93 blocks
 event ClaimRelicRequested()
 == checkpoint 11 at frame 12: CLAIM RELIC: the relic claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1765,7 +1744,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9958, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1779,7 +1757,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9898, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1793,7 +1770,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9780, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1815,7 +1791,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9950, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1829,7 +1804,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9879, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1843,7 +1817,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9738, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1853,7 +1826,7 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   texture = ImageTexture#048d2fd002c21aab
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 13 at frame 14: #b48cd07897b2a795 over 93 blocks
+-- checkpoint 13 at frame 14: #6664e4992eaad672 over 93 blocks
 event ClaimSalvageCacheRequested()
 == checkpoint 14 at frame 15: EXTRACT CACHE: the cache claimed and back on the map
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView Control (ReliquaryVaultView) hidden
@@ -1867,7 +1840,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9931, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1881,7 +1853,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9836, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1895,7 +1866,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9644, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1917,7 +1887,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9921, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1931,7 +1900,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9811, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1945,7 +1913,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9591, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1968,7 +1935,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1982,7 +1948,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9785, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -1996,7 +1961,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9535, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2018,7 +1982,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9899, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2032,7 +1995,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9758, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2046,7 +2008,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9475, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2088,7 +2049,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9887, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2102,7 +2062,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9728, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2116,7 +2075,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9411, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2327,13 +2285,12 @@ gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[3]~/[0]~/[0]~
 gone /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]~/[0]~/[1]~/[0]~/[4]~/[0]~/[0]~/[1]~/[0]~/[5]~
--- checkpoint 19 at frame 20: #167bb068d4556b02 over 91 blocks
+-- checkpoint 19 at frame 20: #dbb48e27b975138b over 91 blocks
 == checkpoint 20 at frame 21: the gear column's disabled button, which does nothing
 node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9860, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2347,7 +2304,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9664, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2361,7 +2317,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9273, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2376,7 +2331,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9846, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2390,7 +2344,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9630, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2404,7 +2357,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9199, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2497,7 +2449,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2
@@ -2802,7 +2753,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[0]~ TextureR
   position = (-44.9831, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2816,7 +2766,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[1]~ TextureR
   position = (-51.9594, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -2830,7 +2779,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[0]~/[1]~/[2]~ TextureR
   position = (-65.9120, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -3077,7 +3025,6 @@ node /ReliquaryVaultGolden/[0]Main/[0]ReliquaryVaultView/[1]~/[1]~/[0]~/[0]~/[0]
   position = (0.0000, 0.0000)
   size = (34.0000, 34.0000)
   minimum_size = (34.0000, 34.0000)
-  texture_filter = 4
   material = ShaderMaterial#7b7ef9a8d5332366
   custom_minimum_size = (34.0000, 34.0000)
   layout_mode = 2

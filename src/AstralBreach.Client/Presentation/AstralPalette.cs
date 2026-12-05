@@ -76,6 +76,9 @@ public static class AstralPalette
     public static readonly Color ArmamentArmor = new(0.42f, 0.74f, 0.86f, 1.0f);       // Armament: Armor
     public static readonly Color ArmamentAura = new(0.74f, 0.52f, 0.96f, 1.0f);        // Armament: Aura
 
+    /// <summary>The scrim every modal lays over the screen behind it.</summary>
+    public static readonly Color ModalScrim = new(0.015f, 0.018f, 0.028f, 0.82f);
+
     /// <summary>The signature color of the faction tagged <paramref name="factionTag"/>; neutral cards take gold.</summary>
     /// <exception cref="ArgumentOutOfRangeException">The tag names no faction.</exception>
     public static Color ForFaction(string factionTag)

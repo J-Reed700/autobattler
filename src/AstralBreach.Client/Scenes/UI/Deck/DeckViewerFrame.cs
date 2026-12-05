@@ -13,7 +13,7 @@ internal static class DeckViewerFrame
     public static VBoxContainer Build(Control overlay)
     {
         ArgumentNullException.ThrowIfNull(overlay);
-        AstralUiKit.ConfigureModalOverlay(overlay, DeckViewerPalette.BackdropScrim);
+        AstralUiKit.ConfigureModalOverlay(overlay);
 
         var outerMargin = new MarginContainer();
         outerMargin.SetAnchorsPreset(Control.LayoutPreset.FullRect);

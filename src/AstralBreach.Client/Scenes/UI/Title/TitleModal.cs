@@ -16,7 +16,7 @@ internal sealed class TitleModal
     {
         ArgumentNullException.ThrowIfNull(title);
         ArgumentNullException.ThrowIfNull(look);
-        _overlay = AstralUiKit.CreateModalOverlay(title, look.Name, look.ZIndex, TitlePalette.ModalScrim);
+        _overlay = AstralUiKit.CreateModalOverlay(title, look.Name, look.ZIndex);
         PanelContainer card = AddCard(_overlay, look);
         Column = AddColumn(card, look);
         AddHeader(Column, eyebrow, heading, look.Accent, Close);

@@ -117,7 +117,6 @@ internal sealed class CommanderCard
         Texture = art.GetUnitPortrait(identity.Unit),
         ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
         StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-        TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
         MouseFilter = Control.MouseFilterEnum.Ignore
     };
 

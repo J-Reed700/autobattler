@@ -48,7 +48,6 @@ public static class ProceduralBackdropLibrary
             Texture = texture,
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-            TextureFilter = CanvasItem.TextureFilterEnum.Linear,
             MouseFilter = Control.MouseFilterEnum.Ignore,
         };
         rect.SetAnchorsPreset(Control.LayoutPreset.FullRect);

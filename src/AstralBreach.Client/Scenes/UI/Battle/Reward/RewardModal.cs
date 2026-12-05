@@ -10,8 +10,6 @@ namespace AstralBreach.Client.Scenes.UI.Battle.Reward;
 /// </summary>
 internal sealed class RewardModal
 {
-    private static readonly Color ScrimColor = new(0.015f, 0.018f, 0.028f, 0.82f);
-
     private readonly Control _overlay;
     private readonly ScrollContainer _scroll;
     private readonly ColorRect _topStrip;
@@ -19,7 +17,7 @@ internal sealed class RewardModal
     /// <summary>Builds the hidden modal on top of <paramref name="screen"/>.</summary>
     public RewardModal(Control screen)
     {
-        _overlay = AstralUiKit.CreateModalOverlay(screen, "RewardModalOverlay", zIndex: 100, ScrimColor);
+        _overlay = AstralUiKit.CreateModalOverlay(screen, "RewardModalOverlay", zIndex: 100);
         _scroll = CreateScroll();
         _overlay.AddChild(_scroll);
 
