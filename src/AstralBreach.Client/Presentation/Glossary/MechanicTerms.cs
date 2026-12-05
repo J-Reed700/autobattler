@@ -56,7 +56,16 @@ internal static class MechanicTerms
             badge: new GlossaryBadge($"TARGETING CONTROL • {Amount(Rules.Combat.TauntRadius)}-HEX AURA", AstralPalette.Gold),
             pattern: @"Taunt(?:ed|s|ing)?",
             body: $"Compels enemies within {Amount(Rules.Combat.TauntRadius)} hexes to prioritize attacking this unit before other targets. Core frontline role of Bulwark defenders.",
-            relatedIds: ["bulwark", "armor", "shield"]),
+            relatedIds: ["bulwark", "threat", "armor", "shield"]),
+
+        GlossaryTerm.Of(
+            id: "threat",
+            title: "Combat Threat",
+            kind: GlossaryKind.Mechanic,
+            badge: new GlossaryBadge("AGGRO • TARGET SWITCHING", AstralPalette.Gold),
+            pattern: @"Aggro|Combat\s+Threat",
+            body: $"Damage, nearby healing/shielding, and status stacks build threat against enemies; Bulwark hits generate {Figure(Rules.Combat.Threat.BulwarkThreatMultiplier)}× threat. Switching away from a locked target requires +{PercentOver(Rules.Combat.Threat.MeleePullMultiplier)}% more threat in melee or +{PercentOver(Rules.Combat.Threat.RangedPullMultiplier)}% at range.",
+            relatedIds: ["taunt", "bulwark"]),
 
         GlossaryTerm.Of(
             id: "shield",

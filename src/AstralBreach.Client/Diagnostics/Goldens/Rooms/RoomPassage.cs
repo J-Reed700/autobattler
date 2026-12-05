@@ -1,4 +1,5 @@
 using AstralBreach.Application.Services;
+using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
 
@@ -7,7 +8,7 @@ namespace AstralBreach.Client.Diagnostics.Goldens.Rooms;
 /// <summary>
 /// Takes the golden run through a node on its way, back to the act map, as the smoke test's driver does: wins a
 /// battle, leaves a market or an armory, takes a vault's salvage cache, rests at a forge, and makes a shrine's first
-/// choice the run accepts. It also walks the run on through such nodes to its next battle.
+/// survivable choice the run accepts. It also walks the run on through such nodes to its next battle.
 /// </summary>
 internal static class RoomPassage
 {
@@ -75,9 +76,13 @@ internal static class RoomPassage
 
     private static void ChooseAtShrine(RunSession run)
     {
-        AnomalyEventDefinition shrine = run.GetSnapshot().PhaseState.ActiveEvent
+        RunSnapshot snapshot = run.GetSnapshot();
+        AnomalyEventDefinition shrine = snapshot.PhaseState.ActiveEvent
             ?? throw new InvalidOperationException("The shrine shows no event.");
-        if (!Enumerable.Range(0, shrine.Choices.Count).Any(choice => run.ResolveAnomalyChoice(choice).Succeeded))
+        int currentHp = snapshot.Commander.CurrentHp;
+        IEnumerable<int> choices = Enumerable.Range(0, shrine.Choices.Count)
+            .OrderBy(i => currentHp + shrine.Choices[i].Resources.HpDelta <= 0);
+        if (!choices.Any(choice => run.ResolveAnomalyChoice(choice).Succeeded))
         {
             throw new InvalidOperationException($"The shrine accepted none of its {shrine.Choices.Count} choices.");
         }

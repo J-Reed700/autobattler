@@ -12,7 +12,9 @@ public sealed class TargetingBoundaryTests
     private static int? Select(TargetingPriority priority, HexCoord actorPos, params PositionedUnit[] enemies)
     {
         Unit actor = NewUnit(99, Faction.Player).Targeting(priority).Build();
-        return new TargetingPolicyResolver().SelectTarget(new PositionedUnit(actor, actorPos), enemies)?.Unit.Id.Value;
+        return new TargetingPolicyResolver()
+            .SelectTarget(TargetingContext.WithoutThreat(new PositionedUnit(actor, actorPos), enemies))
+            ?.Target.Unit.Id.Value;
     }
 
     [Theory]

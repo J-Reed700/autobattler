@@ -28,6 +28,8 @@ public sealed class StatusContainer : IStatusReadout
 
     public bool IsFrozen => FreezeRemainingTicks > 0;
 
+    public bool HasNegativeStatus => IsFrozen || _stacks.Any(pair => pair.Value > 0 && IsNegative(pair.Key));
+
     public int GetStacks(StatusType status) =>
         _stacks.TryGetValue(status, out int count) ? count : 0;
 

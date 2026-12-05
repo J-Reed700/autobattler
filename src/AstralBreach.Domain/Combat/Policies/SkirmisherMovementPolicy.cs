@@ -6,9 +6,7 @@ namespace AstralBreach.Domain.Combat.Policies;
 
 /// <summary>
 /// Skirmishers fight at range and sidestep <see cref="DashHexes"/> hex away if an enemy enters melee distance (1) when
-/// dash is off cooldown.
-/// That sidestep is a <see cref="MovementActionType.Retreat"/>, which alone puts the dash on cooldown; every other move
-/// is the approach policy's.
+/// dash is off cooldown, preferring tiles that keep their primary target in firing range.
 /// </summary>
 public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMovementPolicy
 {
@@ -24,14 +22,19 @@ public sealed class SkirmisherMovementPolicy(IMovementPolicy approach) : IMoveme
         bool threatenedInMelee = enemies.Any(e => actor.Pos.DistanceTo(e.Pos) == 1);
         if (threatenedInMelee && actor.Unit.SkirmishDashCooldownTicks <= 0)
         {
+            HexCoord targetPos = situation.Target.Pos;
+            int range = actor.Unit.Stats.Range;
             HexCoord? retreatHex = grid.AllHexes
-                .Where(h => actor.Pos.DistanceTo(h) == DashHexes && !grid.IsOccupied(h))
-                .OrderByDescending(h => enemies.Min(e => h.DistanceTo(e.Pos)))
+                .Where(h => actor.Pos.DistanceTo(h) == DashHexes &&
+                            !grid.IsOccupied(h) &&
+                            enemies.Min(e => h.DistanceTo(e.Pos)) > 1)
+                .OrderByDescending(h => h.DistanceTo(targetPos) <= range ? 1 : 0)
+                .ThenByDescending(h => enemies.Min(e => h.DistanceTo(e.Pos)))
                 .ThenBy(h => h)
                 .Cast<HexCoord?>()
                 .FirstOrDefault();
 
-            if (retreatHex.HasValue && enemies.Min(e => retreatHex.Value.DistanceTo(e.Pos)) > 1)
+            if (retreatHex.HasValue)
             {
                 return MovementDecision.RetreatTo(retreatHex.Value);
             }

@@ -122,10 +122,29 @@ internal sealed class ActMapStage
         Sync();
     }
 
-    /// <summary>Passes the room the run has entered as the room goldens pass it, back to the map, which is synced.</summary>
+    /// <summary>
+    /// Passes the room the run has entered back to the map, which is synced. Battles take the reward's first offered
+    /// card before leaving so the act-map walk enters later bosses with drafted reinforcements rather than a bare
+    /// starter deck; other rooms pass as the room goldens pass them.
+    /// </summary>
     public void PassRoom()
     {
-        RoomPassage.Through(Run, _meta);
+        if (Run.GetSnapshot().Phase == RunPhase.InBattle)
+        {
+            RoomBattle.Fight(Run, _meta);
+            BattleRewardSnapshot? reward = Run.GetSnapshot().PhaseState.PendingReward;
+            if (reward is { CardChoices.Count: > 0 })
+            {
+                RoomRequire.Succeeded(Run.ClaimRewardCard(reward.CardChoices[0].CardDefId), "claiming the battle's first card reward");
+            }
+
+            RoomRequire.Succeeded(Run.FinishReward(), "leaving the battle's reward");
+        }
+        else
+        {
+            RoomPassage.Through(Run, _meta);
+        }
+
         Sync();
     }
 

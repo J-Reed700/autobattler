@@ -141,9 +141,10 @@ public sealed class MovementSituationTests
     {
         PositionedUnit actor = At(1, Faction.Player, 0, 2);
 
-        var thrown = Assert.Throws<ArgumentNullException>(() => new TargetingPolicyResolver().SelectTarget(actor, null!));
+        var thrown = Assert.Throws<ArgumentNullException>(() =>
+            new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(actor, null!)));
 
-        Assert.Equal("enemies", thrown.ParamName);
+        Assert.Equal("Enemies", thrown.ParamName);
     }
 
     [Fact]
@@ -151,6 +152,6 @@ public sealed class MovementSituationTests
     {
         PositionedUnit actor = At(1, Faction.Player, 0, 2);
 
-        Assert.Null(new TargetingPolicyResolver().SelectTarget(actor, []));
+        Assert.Null(new TargetingPolicyResolver().SelectTarget(TargetingContext.WithoutThreat(actor, [])));
     }
 }

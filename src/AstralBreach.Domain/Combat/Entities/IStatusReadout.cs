@@ -11,6 +11,9 @@ public interface IStatusReadout
     /// <summary>Whether the unit is frozen: it cannot move, attack or cast.</summary>
     bool IsFrozen { get; }
 
+    /// <summary>Whether the unit bears any negative status or is frozen.</summary>
+    bool HasNegativeStatus { get; }
+
     /// <summary>Every status the unit bears, with its stacks.</summary>
     IReadOnlyDictionary<StatusType, int> AllStacks { get; }
 

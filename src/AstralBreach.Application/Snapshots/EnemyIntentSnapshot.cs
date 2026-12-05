@@ -8,4 +8,5 @@ public sealed record EnemyIntentSnapshot(
     UnitId? TargetUnitId,
     HexCoord? TargetPosition,
     int PredictedDamage,
-    bool WillCastAbilitySoon);
+    bool WillCastAbilitySoon,
+    TargetReason? Reason);

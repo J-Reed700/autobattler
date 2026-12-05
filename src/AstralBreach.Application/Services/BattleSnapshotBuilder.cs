@@ -241,18 +241,19 @@ internal sealed class BattleSnapshotBuilder
         foreach (Unit enemy in _battle.GetAliveUnits(Faction.Enemy).OrderBy(u => u.Id))
         {
             HexCoord enemyPos = PositionOf(enemy);
-            PositionedUnit? target = playerTargets.Count > 0
-                ? _targeting.SelectTarget(new PositionedUnit(enemy, enemyPos), playerTargets)
+            TargetSelection? selection = playerTargets.Count > 0
+                ? _targeting.SelectTarget(new TargetingContext(new PositionedUnit(enemy, enemyPos), playerTargets, _battle.Threat))
                 : null;
             bool willCastAbilitySoon = enemy.Stats.Mana.Max > 0 && enemy.Mana >= enemy.Stats.Mana.Max * AbilityImminentManaFraction;
 
             intents.Add(new EnemyIntentSnapshot(
                 EnemyUnitId: enemy.Id,
                 EnemyPosition: enemyPos,
-                TargetUnitId: target?.Unit.Id,
-                TargetPosition: target?.Pos,
+                TargetUnitId: selection?.Target.Unit.Id,
+                TargetPosition: selection?.Target.Pos,
                 PredictedDamage: BasicAttackDamage.For(enemy, enemySynergies),
-                WillCastAbilitySoon: willCastAbilitySoon));
+                WillCastAbilitySoon: willCastAbilitySoon,
+                Reason: selection?.Reason));
         }
 
         return intents;

@@ -4,6 +4,7 @@ using AstralBreach.Client.Presentation.Glossary;
 using AstralBreach.Domain.Combat;
 using AstralBreach.Domain.Combat.Entities;
 using AstralBreach.Domain.Combat.Policies;
+using AstralBreach.Domain.Combat.Threat;
 using AstralBreach.Domain.Combat.Statuses;
 using AstralBreach.Domain.Combat.Traits;
 using AstralBreach.Domain.Content;
@@ -58,9 +59,20 @@ public sealed class GlossaryFiguresTests
     [Fact]
     public void TauntAndBulwarkStateTheTauntRadius()
     {
-        Assert.Contains($"within {TargetingPolicyResolver.BulwarkTauntRadius} hexes", BodyOf("taunt"), StringComparison.Ordinal);
-        Assert.Contains($"{TargetingPolicyResolver.BulwarkTauntRadius}-HEX AURA", MetaOf("taunt"), StringComparison.Ordinal);
-        Assert.Contains($"within {TargetingPolicyResolver.BulwarkTauntRadius} hexes", BodyOf("bulwark"), StringComparison.Ordinal);
+        Assert.Contains($"within {ThreatTuning.BulwarkTauntRadius} hexes", BodyOf("taunt"), StringComparison.Ordinal);
+        Assert.Contains($"{ThreatTuning.BulwarkTauntRadius}-HEX AURA", MetaOf("taunt"), StringComparison.Ordinal);
+        Assert.Contains($"within {ThreatTuning.BulwarkTauntRadius} hexes", BodyOf("bulwark"), StringComparison.Ordinal);
+        Assert.Contains($"within {ThreatTuning.BulwarkGuardRadius}", BodyOf("bulwark"), StringComparison.Ordinal);
+        Assert.Contains($"{ThreatTuning.BulwarkThreatMultiplier:0.##}× combat threat", BodyOf("bulwark"), StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void ThreatEntryStatesItsBulwarkAndHysteresisMultipliers()
+    {
+        string body = BodyOf("threat");
+        Assert.Contains($"{ThreatTuning.BulwarkThreatMultiplier:0.##}× threat", body, StringComparison.Ordinal);
+        Assert.Contains($"+{Over(ThreatTuning.MeleePullMultiplier)}% more threat in melee", body, StringComparison.Ordinal);
+        Assert.Contains($"+{Over(ThreatTuning.RangedPullMultiplier)}% at range", body, StringComparison.Ordinal);
     }
 
     [Fact]
