@@ -1,5 +1,5 @@
 # client golden: TitleGolden
-# canvas texture filter: Linear
+# canvas texture filter: LinearWithMipmaps
 == checkpoint 1 at frame 2: first launch: nothing owned, no expedition finished and none saved, so no CONTINUE
 resource FontFile#73d42da48a9fe225
   data = bytes[104068] #95aa02c7c43096e0
@@ -638,7 +638,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-45.0000, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -652,7 +651,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9999, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -666,7 +664,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9998, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -859,7 +856,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[0]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#c93466a112ba6031
@@ -1081,7 +1077,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#2a692597abd8bffb
@@ -1303,7 +1298,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#6b9b506ba6c41fbc
@@ -1525,7 +1519,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[3]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#7f7d859a9838a17a
@@ -1747,7 +1740,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#8e9c2019323dd59d
@@ -1969,7 +1961,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   position = (1.0000, 1.0000)
   size = (74.0000, 74.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 4
   layout_mode = 2
   mouse_filter = 2
   texture = ImageTexture#f4bb30c1b7ccba7c
@@ -2536,7 +2527,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[0]~ ColorRect visib
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  color = rgba(0.0150, 0.0180, 0.0280, 0.8600)
+  color = rgba(0.0150, 0.0180, 0.0280, 0.8200)
 node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -2911,7 +2902,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[0]~ ColorRect v
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
-  color = rgba(0.0150, 0.0180, 0.0280, 0.8600)
+  color = rgba(0.0150, 0.0180, 0.0280, 0.8200)
 node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~ MarginContainer visible
   position = (0.0000, 0.0000)
   size = (1440.0000, 900.0000)
@@ -4549,14 +4540,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
 event unhandled input: "Escape"
--- checkpoint 2 at frame 3: #e0cdfdec46f68ff5 over 427 blocks
+-- checkpoint 2 at frame 3: #21dbe8645797a434 over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 3 at frame 4: Escape with nothing open, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9997, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4570,7 +4560,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9992, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4584,7 +4573,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9984, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4594,13 +4582,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 4 at frame 5: #928621d00d951458 over 427 blocks
+-- checkpoint 4 at frame 5: #b4d992ef905558df over 427 blocks
 == checkpoint 5 at frame 6: RUN CODEX: an empty archive
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9991, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4614,7 +4601,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9979, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4628,7 +4614,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9955, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -4994,13 +4979,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "No completed expeditions recorded yet. Embark into the Breach to populate your Run Codex."
   horizontal_alignment = 1
   autowrap_mode = 3
--- checkpoint 6 at frame 7: #37d1958b59783404 over 427 blocks
+-- checkpoint 6 at frame 7: #f363b3398b3b45b1 over 427 blocks
 == checkpoint 7 at frame 8: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9983, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5014,7 +4998,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9959, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5028,7 +5011,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5046,13 +5028,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 8 at frame 9: #75800ccf03b51dea over 427 blocks
+-- checkpoint 8 at frame 9: #cdf6bc37530cf9ef over 427 blocks
 == checkpoint 9 at frame 10: WARDROBE: every trophy locked
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9972, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5066,7 +5047,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9932, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -5080,7 +5060,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9853, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6531,14 +6510,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 10 at frame 11: #8593098974da21b3 over 427 blocks
+-- checkpoint 10 at frame 11: #268de3e48e2ed3a3 over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 11 at frame 12: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9958, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6552,7 +6530,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9898, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6566,7 +6543,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9780, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6584,13 +6560,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 12 at frame 13: #9c39f0d1a2c4d806 over 427 blocks
+-- checkpoint 12 at frame 13: #6218c6dd9a87824b over 427 blocks
 == checkpoint 13 at frame 14: SELECT COMMANDER on Kaelen
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9941, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6604,7 +6579,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9858, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6618,7 +6592,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9693, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6774,13 +6747,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 14 at frame 15: #51ce1a67b19f4f33 over 427 blocks
+-- checkpoint 14 at frame 15: #53bfe9a408be9a36 over 427 blocks
 == checkpoint 15 at frame 16: SELECT COMMANDER on Vexia
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9921, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6794,7 +6766,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9811, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6808,7 +6779,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9591, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6964,13 +6934,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[2]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 16 at frame 17: #6d7d0a60ae8d8589 over 427 blocks
+-- checkpoint 16 at frame 17: #ccbbb83957b5a754 over 427 blocks
 == checkpoint 17 at frame 18: SELECT COMMANDER on Solarius
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9899, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6984,7 +6953,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9758, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -6998,7 +6966,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9475, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7368,13 +7335,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 18 at frame 19: #25401084c31ed191 over 427 blocks
+-- checkpoint 18 at frame 19: #41a4e2a8a2fd4ba0 over 427 blocks
 == checkpoint 19 at frame 20: SELECT COMMANDER on Selene
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9874, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7388,7 +7354,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9697, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7402,7 +7367,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9344, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7558,13 +7522,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[4]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 20 at frame 21: #be0e35872ef9982f over 427 blocks
+-- checkpoint 20 at frame 21: #47e172020bf0eb11 over 427 blocks
 == checkpoint 21 at frame 22: SELECT COMMANDER on Varek
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9846, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7578,7 +7541,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9630, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7592,7 +7554,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9199, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7818,13 +7779,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 22 at frame 23: #966b979188399d05 over 427 blocks
+-- checkpoint 22 at frame 23: #b6b1aa30d6735ab1 over 427 blocks
 == checkpoint 23 at frame 24: SELECT COMMANDER on Vaelis again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9815, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7838,7 +7798,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9556, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -7852,7 +7811,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.9039, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8169,13 +8127,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~ PanelContainer visi
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_styles/panel = StyleBoxFlat#14d6cd78fafbdff0
--- checkpoint 24 at frame 25: #34f08a1fd1249028 over 427 blocks
+-- checkpoint 24 at frame 25: #ef3d7547bd9bb4d5 over 427 blocks
 == checkpoint 25 at frame 26: Real-Time Blitz
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9782, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8189,7 +8146,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9476, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8203,7 +8159,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.8864, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8263,13 +8218,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 26 at frame 27: #66ff933a657b30db over 427 blocks
+-- checkpoint 26 at frame 27: #fdd8f70e1e10a98e over 427 blocks
 == checkpoint 27 at frame 28: Tactical Clash again
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9745, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8283,7 +8237,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9389, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8297,7 +8250,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.8676, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8357,13 +8309,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
   autowrap_mode = 3
--- checkpoint 28 at frame 29: #e782fe1d62a2d544 over 427 blocks
+-- checkpoint 28 at frame 29: #663d760462a224d6 over 427 blocks
 == checkpoint 29 at frame 30: Real-Time Blitz for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9706, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8377,7 +8328,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9295, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8391,7 +8341,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.8472, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8451,13 +8400,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Continuous combat with regenerating Energy, instant deployment, and card-hover Bullet-Time."
   autowrap_mode = 3
--- checkpoint 30 at frame 31: #92a0c7db027c2595 over 427 blocks
+-- checkpoint 30 at frame 31: #cc8fabf2e72fa6b3 over 427 blocks
 == checkpoint 31 at frame 32: - at depth 0, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9664, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8471,7 +8419,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9194, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8485,7 +8432,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.8254, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8495,7 +8441,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 32 at frame 33: #78e6ffc3fe76110c over 427 blocks
+-- checkpoint 32 at frame 33: #1a174652abf6fa00 over 427 blocks
 == checkpoint 33 at frame 34: +: depth 1
 resource StyleBoxFlat#810949c4d6cf9859
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -8514,7 +8460,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9620, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8528,7 +8473,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.9087, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8542,7 +8486,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.8022, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8663,13 +8606,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 34 at frame 35: #ad3b75dd8f6faef8 over 427 blocks
+-- checkpoint 34 at frame 35: #85538225362920f6 over 427 blocks
 == checkpoint 35 at frame 36: +: depth 2
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9572, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8683,7 +8625,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8973, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8697,7 +8638,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.7776, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8799,13 +8739,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 36 at frame 37: #2372fa6804c781bd over 427 blocks
+-- checkpoint 36 at frame 37: #4fda702f93fb106b over 427 blocks
 == checkpoint 37 at frame 38: +: depth 3
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9522, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8819,7 +8758,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8853, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8833,7 +8771,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.7515, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8935,13 +8872,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[4]~
   fit_content = true
   scroll_active = false
   meta_underlined = false
--- checkpoint 38 at frame 39: #f3c391558f60e878 over 427 blocks
+-- checkpoint 38 at frame 39: #49796022a626fbb1 over 427 blocks
 == checkpoint 39 at frame 40: +: depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9469, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8955,7 +8891,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8726, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -8969,7 +8904,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.7239, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10549,7 +10483,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~/[3]~
   theme_override_styles/hover = StyleBoxFlat#181665abd9762fab
   theme_override_styles/disabled = StyleBoxFlat#619ff431242e78a6
   text = "WARDROBE (0/24)"
--- checkpoint 40 at frame 41: #e7a1cf8aee38c81d over 427 blocks
+-- checkpoint 40 at frame 41: #217fe7c16aebd8fa over 427 blocks
 == checkpoint 41 at frame 42: +: depth 5, the deepest
 resource StyleBoxFlat#9050db4470fff907
   bg_color = rgba(0.0430, 0.0500, 0.0660, 0.9600)
@@ -10568,7 +10502,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9413, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10582,7 +10515,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8592, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10596,7 +10528,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.6949, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10786,13 +10717,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 42 at frame 43: #36ff30c237cf23da over 427 blocks
+-- checkpoint 42 at frame 43: #cce5f507192ebc8d over 427 blocks
 == checkpoint 43 at frame 44: + at depth 5, disabled: nothing changes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9355, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10806,7 +10736,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8452, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10820,7 +10749,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.6645, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10830,13 +10758,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 44 at frame 45: #cd0fb933c7af4508 over 427 blocks
+-- checkpoint 44 at frame 45: #8f57fc31d52aee5e over 427 blocks
 == checkpoint 45 at frame 46: -: back to depth 4
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9294, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10850,7 +10777,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8305, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -10864,7 +10790,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.6326, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11053,13 +10978,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[2]~ HBox
   layout_mode = 2
   theme_override_constants/separation = 14
   alignment = 1
--- checkpoint 46 at frame 47: #1f2e1c8508870203 over 427 blocks
+-- checkpoint 46 at frame 47: #88570ff765401528 over 427 blocks
 == checkpoint 47 at frame 48: Kaelen for the first expedition
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9230, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11073,7 +10997,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.8151, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11087,7 +11010,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.5993, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11243,13 +11165,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[1]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#a3151f349f33aa8d
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECTED"
--- checkpoint 48 at frame 49: #5bf8d84236f4f68d over 427 blocks
+-- checkpoint 48 at frame 49: #93bac575a26da1a9 over 427 blocks
 == checkpoint 49 at frame 50: the seed field focused, for the numeric seed 424242
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.9163, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11263,7 +11184,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.7991, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11277,7 +11197,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.5646, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11305,40 +11224,39 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 8
--- checkpoint 50 at frame 51: #98e7b722577d6e55 over 427 blocks
+-- checkpoint 50 at frame 51: #bd88cd8737ec0e34 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 51 at frame 52: #b66e798a851fe664 over 427 blocks
+-- checkpoint 51 at frame 52: #4bfbb5da5ff7fa7f over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 52 at frame 53: #2d9ca98f439da668 over 427 blocks
+-- checkpoint 52 at frame 53: #f1959b3350551610 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 53 at frame 54: #d169436de2789fa5 over 427 blocks
+-- checkpoint 53 at frame 54: #7b249ad81d9bb181 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 54 at frame 55: #f52f0e7617b8c784 over 427 blocks
+-- checkpoint 54 at frame 55: #7ed74c404e7b3a1e over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 55 at frame 56: #5ee8ea7daa0c1fba over 427 blocks
+-- checkpoint 55 at frame 56: #ce0532ed93cbbdf5 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 56 at frame 57: #c3b62c78f9ac50da over 427 blocks
+-- checkpoint 56 at frame 57: #4fe56e77e5d9884a over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 57 at frame 58: #17aa9519ce8f22cf over 427 blocks
+-- checkpoint 57 at frame 58: #c67fbc9f0bb23950 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 58 at frame 59: #4b94768f1db811b5 over 427 blocks
+-- checkpoint 58 at frame 59: #961820299040f649 over 427 blocks
 event unhandled input: "4"
--- checkpoint 59 at frame 60: #4952976789f96bce over 427 blocks
+-- checkpoint 59 at frame 60: #240048157d5fc5d1 over 427 blocks
 event unhandled input: "2"
--- checkpoint 60 at frame 61: #24a2a9088dc54d25 over 427 blocks
+-- checkpoint 60 at frame 61: #0a2770604c2b21c1 over 427 blocks
 event unhandled input: "4"
--- checkpoint 61 at frame 62: #45adc68113f7e0db over 427 blocks
+-- checkpoint 61 at frame 62: #1c32df3b26ad91ef over 427 blocks
 event unhandled input: "2"
--- checkpoint 62 at frame 63: #e0b6d6153b76c211 over 427 blocks
+-- checkpoint 62 at frame 63: #e2f3d5bd4d339a09 over 427 blocks
 event unhandled input: "4"
--- checkpoint 63 at frame 64: #bb616a9ae3a8ff56 over 427 blocks
+-- checkpoint 63 at frame 64: #90156c300b8153e5 over 427 blocks
 event unhandled input: "2"
 == checkpoint 64 at frame 65: the numeric seed 424242 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8574, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11352,7 +11270,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.6579, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11366,7 +11283,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.2587, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11394,13 +11310,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 6
--- checkpoint 65 at frame 66: #ff3f656ac7ab920d over 427 blocks
+-- checkpoint 65 at frame 66: #ae3a07c3a93bfe78 over 427 blocks
 == checkpoint 66 at frame 67: RUN CODEX, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8484, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11414,7 +11329,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.6363, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11428,7 +11342,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.2119, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11446,14 +11359,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control visible
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 67 at frame 68: #3bc0f907142735e2 over 427 blocks
+-- checkpoint 67 at frame 68: #5188f10bd51f734f over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 68 at frame 69: the codex closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8392, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11467,7 +11379,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.6140, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11481,7 +11392,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.1637, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11500,14 +11410,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   anchor_right = 1.0000
   anchor_bottom = 1.0000
 event unhandled input: "Escape"
--- checkpoint 69 at frame 70: #7bd62334e8dcade6 over 427 blocks
+-- checkpoint 69 at frame 70: #8bc43e0006cf22d6 over 427 blocks
 event unhandled input: "Escape"
 == checkpoint 70 at frame 71: Escape with the codex closed, which the title leaves unhandled
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8296, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11521,7 +11430,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.5911, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11535,7 +11443,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.1141, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11545,7 +11452,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 71 at frame 72: #cc18a816f549509f over 427 blocks
+-- checkpoint 71 at frame 72: #de6792905d354350 over 427 blocks
 event StartRunRequested(kaelen, RealtimeBlitz, 424242, 4)
 == checkpoint 72 at frame 73: EMBARK with the numeric seed 424242: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -11559,7 +11466,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8198, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11573,7 +11479,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.5676, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11587,7 +11492,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.0630, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11609,7 +11513,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8148, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11623,7 +11526,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.5555, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -11637,7 +11539,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-65.0370, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13110,13 +13011,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 74 at frame 75: #25148491abf11cd4 over 427 blocks
+-- checkpoint 74 at frame 75: #febe5d385024f805 over 427 blocks
 == checkpoint 75 at frame 76: Tactical Clash for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.8046, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13130,7 +13030,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.5310, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13144,7 +13043,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.9838, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13204,13 +13102,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[0]~
   theme_override_font_sizes/font_size = 12
   text = "Paused Command Phase (5 Energy opening / 4 Energy pulses, 1-hex Commander step) + 5.0s Clash Pulses."
   autowrap_mode = 3
--- checkpoint 76 at frame 77: #47c906211af704d8 over 427 blocks
+-- checkpoint 76 at frame 77: #06773fef5d00caba over 427 blocks
 == checkpoint 77 at frame 78: the seed field focused, for the text seed 'astral tide ', hashed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.7941, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13224,7 +13121,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.5058, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13238,7 +13134,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.9293, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13248,48 +13143,47 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 78 at frame 79: #dc05e6a88e431ac8 over 427 blocks
+-- checkpoint 78 at frame 79: #308656ecfb9f7a4a over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 79 at frame 80: #c49c058ac74a50a6 over 427 blocks
+-- checkpoint 79 at frame 80: #0b5c003d0018c038 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 80 at frame 81: #caeea3fd69d71794 over 427 blocks
+-- checkpoint 80 at frame 81: #76fa86f3c40f8a6b over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 81 at frame 82: #4e0d36b3053721d9 over 427 blocks
+-- checkpoint 81 at frame 82: #f48863c8c1cc64ec over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 82 at frame 83: #5525e3a4eb86f820 over 427 blocks
+-- checkpoint 82 at frame 83: #9a1faa95bc74cb68 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 83 at frame 84: #51bc1142591e179b over 427 blocks
+-- checkpoint 83 at frame 84: #3261a31bdeae9904 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 84 at frame 85: #0f62c210dcb301d1 over 427 blocks
+-- checkpoint 84 at frame 85: #bac6e6ac84d37dde over 427 blocks
 event unhandled input: "A"
--- checkpoint 85 at frame 86: #70fcab3040fd02ee over 427 blocks
+-- checkpoint 85 at frame 86: #1123b5e7652065f2 over 427 blocks
 event unhandled input: "S"
--- checkpoint 86 at frame 87: #e25968424d965c09 over 427 blocks
+-- checkpoint 86 at frame 87: #020cbd5f35ba8bb7 over 427 blocks
 event unhandled input: "T"
--- checkpoint 87 at frame 88: #c4f509650def3f33 over 427 blocks
+-- checkpoint 87 at frame 88: #3d7e2ea3efa49552 over 427 blocks
 event unhandled input: "R"
--- checkpoint 88 at frame 89: #19ee61ae1d5b8719 over 427 blocks
+-- checkpoint 88 at frame 89: #55f27bf664a1daff over 427 blocks
 event unhandled input: "A"
--- checkpoint 89 at frame 90: #cc969aeb185ca5a3 over 427 blocks
+-- checkpoint 89 at frame 90: #8ac392aac64e4d1b over 427 blocks
 event unhandled input: "L"
--- checkpoint 90 at frame 91: #ef4a3868c38eb318 over 427 blocks
+-- checkpoint 90 at frame 91: #8900caff6902c4bf over 427 blocks
 event unhandled input: "Space"
--- checkpoint 91 at frame 92: #9f808b8577c28aac over 427 blocks
+-- checkpoint 91 at frame 92: #770b7e4a3b8b5911 over 427 blocks
 event unhandled input: "T"
--- checkpoint 92 at frame 93: #97509bacd958704b over 427 blocks
+-- checkpoint 92 at frame 93: #034264465b9f2643 over 427 blocks
 event unhandled input: "I"
--- checkpoint 93 at frame 94: #87b1400a7711d813 over 427 blocks
+-- checkpoint 93 at frame 94: #f6903317ab46ef43 over 427 blocks
 event unhandled input: "D"
--- checkpoint 94 at frame 95: #97962de02e9f2999 over 427 blocks
+-- checkpoint 94 at frame 95: #87098bf0da478bb6 over 427 blocks
 event unhandled input: "E"
--- checkpoint 95 at frame 96: #dc8f30356db598f3 over 427 blocks
+-- checkpoint 95 at frame 96: #bd2ca9611f58352b over 427 blocks
 event unhandled input: "Space"
 == checkpoint 96 at frame 97: the text seed 'astral tide ', hashed typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6812, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13303,7 +13197,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.2348, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13317,7 +13210,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.3421, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13345,7 +13237,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 12
--- checkpoint 97 at frame 98: #44e3ecb19778ebf4 over 427 blocks
+-- checkpoint 97 at frame 98: #2f40a395fb663bcd over 427 blocks
 event StartRunRequested(kaelen, TacticalClash, 17379597925801703454, 4)
 == checkpoint 98 at frame 99: EMBARK with the text seed 'astral tide ', hashed: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13359,7 +13251,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6679, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13373,7 +13264,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.2030, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13387,7 +13277,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.2731, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13409,7 +13298,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6612, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13423,7 +13311,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.1868, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13437,7 +13324,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.2381, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13447,13 +13333,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 100 at frame 101: #a3c5ff6286a0f3f7 over 427 blocks
+-- checkpoint 100 at frame 101: #1b111937e1fb8757 over 427 blocks
 == checkpoint 101 at frame 102: Selene for the next expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6475, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13467,7 +13352,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.1540, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13481,7 +13365,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.1670, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13851,13 +13734,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 102 at frame 103: #eab169bd04a287f8 over 427 blocks
+-- checkpoint 102 at frame 103: #aa6bf8b9d924ce9b over 427 blocks
 == checkpoint 103 at frame 104: the seed field focused, for an empty seed, which falls back to the title's own
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.6336, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13871,7 +13753,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-51.1206, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13885,7 +13766,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-64.0946, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13895,36 +13775,35 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 104 at frame 105: #1a711561ea41c95e over 427 blocks
+-- checkpoint 104 at frame 105: #c62071bbeed9bcff over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 105 at frame 106: #65a38f09c618946e over 427 blocks
+-- checkpoint 105 at frame 106: #e833df9e3cd5daa0 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 106 at frame 107: #818a4f8ab45ef824 over 427 blocks
+-- checkpoint 106 at frame 107: #831f3d5d32a551ed over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 107 at frame 108: #fa18ab8cb1ad0cc8 over 427 blocks
+-- checkpoint 107 at frame 108: #6313b90666a363c6 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 108 at frame 109: #144f8eabbc14667e over 427 blocks
+-- checkpoint 108 at frame 109: #5488dfce40575632 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 109 at frame 110: #0a874c2e5f6225e3 over 427 blocks
+-- checkpoint 109 at frame 110: #417b44fd5de91c1f over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 110 at frame 111: #b1089cd744d8290e over 427 blocks
+-- checkpoint 110 at frame 111: #8e39004fb1c48bcb over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 111 at frame 112: #1fe394f057fab1ff over 427 blocks
+-- checkpoint 111 at frame 112: #a54d90b5284b01b2 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 112 at frame 113: #91c41e63627976cd over 427 blocks
+-- checkpoint 112 at frame 113: #901ee9f1a11cb756 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 113 at frame 114: #75f0150e3f6e668b over 427 blocks
+-- checkpoint 113 at frame 114: #04c7d7493028beb9 over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 114 at frame 115: #98d4ce4e88b2b3dc over 427 blocks
+-- checkpoint 114 at frame 115: #5df490966b06c33c over 427 blocks
 event unhandled input: "Backspace"
--- checkpoint 115 at frame 116: #e9312e61ce8ca6e5 over 427 blocks
+-- checkpoint 115 at frame 116: #a7552f2053132e79 over 427 blocks
 event unhandled input: "Backspace"
 == checkpoint 116 at frame 117: an empty seed, which falls back to the title's own typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5368, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13938,7 +13817,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.8883, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13952,7 +13830,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.5913, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -13978,7 +13855,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   theme_override_styles/focus = StyleBoxFlat#cb8401f755949779
   placeholder_text = "Numeric or text seed"
   max_length = 24
--- checkpoint 117 at frame 118: #19319f6cd1651f6e over 427 blocks
+-- checkpoint 117 at frame 118: #18a902b47f7b4689 over 427 blocks
 event StartRunRequested(selene, TacticalClash, 20261128, 4)
 == checkpoint 118 at frame 119: EMBARK with an empty seed, which falls back to the title's own: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -13992,7 +13869,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5209, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14006,7 +13882,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.8503, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14020,7 +13895,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.5089, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14042,7 +13916,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.5129, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14056,7 +13929,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.8310, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14070,7 +13942,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.4672, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14089,13 +13960,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_fonts/font = FontFile#73d42da48a9fe225
   theme_override_font_sizes/font_size = 12
   text = "Customizing Selene, The Eclipse Weaver — 0/4 slots equipped, 0/24 trophies unlocked (Elite & Boss bonus drops)."
--- checkpoint 120 at frame 121: #dcac80ae5e9362a4 over 427 blocks
+-- checkpoint 120 at frame 121: #735385843a09b605 over 427 blocks
 == checkpoint 121 at frame 122: the seed field focused, for the seed 0, hashed as text
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4967, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14109,7 +13979,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.7921, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14123,7 +13992,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.3828, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14133,14 +14001,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 122 at frame 123: #1133406a95b8f24a over 427 blocks
+-- checkpoint 122 at frame 123: #86707f8ed848a0d8 over 427 blocks
 event unhandled input: "0"
 == checkpoint 123 at frame 124: the seed 0, hashed as text typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4802, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14154,7 +14021,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.7525, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14168,7 +14034,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.2971, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14196,7 +14061,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 124 at frame 125: #ab5d6adb34d0824e over 427 blocks
+-- checkpoint 124 at frame 125: #52ee0f4edf0610f1 over 427 blocks
 event StartRunRequested(selene, TacticalClash, 12638135523509116079, 4)
 == checkpoint 125 at frame 126: EMBARK with the seed 0, hashed as text: the run starts and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -14210,7 +14075,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4635, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14224,7 +14088,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.7124, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14238,7 +14101,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.2102, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14260,7 +14122,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4550, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14274,7 +14135,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.6921, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14288,7 +14148,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.1662, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14298,7 +14157,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 127 at frame 128: #2d83e79bab1237a4 over 427 blocks
+-- checkpoint 127 at frame 128: #f92348c81eb0d252 over 427 blocks
 event ContinueRunRequested()
 == checkpoint 128 at frame 129: CONTINUE SAVED RUN: the saved run resumes and the title hides
 node /TitleGolden/[1]Main/[0]TitleScreen Control (TitleScreen) hidden
@@ -14312,7 +14171,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4379, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14326,7 +14184,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.6510, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14340,7 +14197,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.0772, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14362,7 +14218,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4293, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14376,7 +14231,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.6303, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14390,7 +14244,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-63.0323, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14413,7 +14266,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4206, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14427,7 +14279,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.6094, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14441,7 +14292,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.9870, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14480,7 +14330,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4118, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14494,7 +14343,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.5883, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14508,7 +14356,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.9414, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14531,7 +14378,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.4030, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14545,7 +14391,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.5671, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14559,7 +14404,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.8955, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14581,7 +14425,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3941, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14595,7 +14438,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.5458, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14609,7 +14451,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.8492, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14669,7 +14510,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3851, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14683,7 +14523,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.5243, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -14697,7 +14536,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.8027, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -15942,13 +15780,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_fonts/font = FontVariation#b414380c9d46ce0c
   theme_override_font_sizes/font_size = 13
   text = "Starforged Anvil Pauldrons · MYTHIC"
--- checkpoint 135 at frame 136: #7b688ebc2c4bfbeb over 451 blocks
+-- checkpoint 135 at frame 136: #04d072d315e768d2 over 451 blocks
 == checkpoint 136 at frame 137: RUN CODEX: two lost expeditions
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3670, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -15962,7 +15799,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.4809, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -15976,7 +15812,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.7086, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16221,13 +16056,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 11"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 137 at frame 138: #da163e1481f261d5 over 451 blocks
+-- checkpoint 137 at frame 138: #b4c4cc2a4c2ce1c8 over 451 blocks
 == checkpoint 138 at frame 139: a click on the codex's backdrop, which leaves the codex open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3487, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16241,7 +16075,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.4369, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16255,7 +16088,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.6133, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16266,14 +16098,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   expand_mode = 1
   stretch_mode = 6
 event unhandled input: "Enter"
--- checkpoint 139 at frame 140: #115b2caa567b3662 over 451 blocks
+-- checkpoint 139 at frame 140: #ae3dfd7ec11b6d62 over 451 blocks
 event unhandled input: "Enter"
 == checkpoint 140 at frame 141: Enter, which leaves the codex open: only Escape closes it
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3301, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16287,7 +16118,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.3923, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16301,7 +16131,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.5167, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16311,14 +16140,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 141 at frame 142: #99ed4cfb0333c0b7 over 451 blocks
+-- checkpoint 141 at frame 142: #d025e34dcb97b2c2 over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 142 at frame 143: the codex closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.3113, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16332,7 +16160,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.3471, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16346,7 +16173,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.4188, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16364,13 +16190,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 143 at frame 144: #9775df87220c684f over 451 blocks
+-- checkpoint 143 at frame 144: #b00f7da9c9abb7f0 over 451 blocks
 == checkpoint 144 at frame 145: Kaelen selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2922, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16384,7 +16209,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.3014, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16398,7 +16222,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.3197, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16768,13 +16591,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[2]~/[5]~/[0]~/[1]~/[0]~
   theme_override_styles/hover = StyleBoxFlat#ae33360fa6dcb651
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "SELECT COMMANDER"
--- checkpoint 145 at frame 146: #02191e795ecce26f over 451 blocks
+-- checkpoint 145 at frame 146: #ca1c46c4abc5e807 over 451 blocks
 == checkpoint 146 at frame 147: WARDROBE for Kaelen: three trophies to wear
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2729, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16788,7 +16610,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.2551, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -16802,7 +16623,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.2193, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18213,7 +18033,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 147 at frame 148: #3d241f486158f548 over 451 blocks
+-- checkpoint 147 at frame 148: #19f8a8271db89e35 over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, cos_crown_breach_laurel)
 event unhandled input: Left release at (654.0000, 347.0000)
 == checkpoint 148 at frame 149: EQUIP the crown: Kaelen wears it
@@ -18236,7 +18056,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2534, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18250,7 +18069,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.2082, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18264,7 +18082,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.1177, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18530,7 +18347,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 149 at frame 150: #8711040585dfe0e2 over 451 blocks
+-- checkpoint 149 at frame 150: #7bcdb390b81ddcd8 over 451 blocks
 event EquipCosmeticRequested(kaelen, Aura, cos_aura_stasis_facets)
 event unhandled input: Left release at (654.0000, 602.0000)
 == checkpoint 150 at frame 151: EQUIP the aura
@@ -18538,7 +18355,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2336, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18552,7 +18368,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.1607, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18566,7 +18381,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-62.0148, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18612,7 +18426,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 151 at frame 152: #7e1b09684a77313a over 451 blocks
+-- checkpoint 151 at frame 152: #1c5144d8c93697ca over 451 blocks
 event EquipCosmeticRequested(kaelen, Crown, null)
 event unhandled input: Left release at (654.0000, 347.0000)
 == checkpoint 152 at frame 153: UNEQUIP the crown
@@ -18620,7 +18434,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.2136, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18634,7 +18447,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-50.1127, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18648,7 +18460,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-61.9107, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18694,28 +18505,27 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#c81372aa861e6d20
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "EQUIP"
--- checkpoint 153 at frame 154: #a5fc0d03fd5526b9 over 451 blocks
+-- checkpoint 153 at frame 154: #906530aa086f1f74 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 154 at frame 155: #a49414c5ab15758d over 451 blocks
+-- checkpoint 154 at frame 155: #75dcc516bcd7b843 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 155 at frame 156: #bb304ce16aef89a3 over 451 blocks
+-- checkpoint 155 at frame 156: #c46edc41ea40ecd8 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 156 at frame 157: #10478c0b56ab77a9 over 451 blocks
+-- checkpoint 156 at frame 157: #b57f3a2832ebd1aa over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 157 at frame 158: #be20664a21696ae1 over 451 blocks
+-- checkpoint 157 at frame 158: #781c4c69d82ae32d over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 158 at frame 159: #609a56a2a845f9d6 over 451 blocks
+-- checkpoint 158 at frame 159: #d5bd57f41d0cd8bc over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 159 at frame 160: #3e42a09ff66b6a07 over 451 blocks
+-- checkpoint 159 at frame 160: #6658d3a69e7a6c2d over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
--- checkpoint 160 at frame 161: #eeeed9c54a4a6ffe over 451 blocks
+-- checkpoint 160 at frame 161: #3c9fbecb1012e2d6 over 451 blocks
 event unhandled input: WheelDown release at (720.0000, 498.0000)
 == checkpoint 161 at frame 162: scrolled into view for: EQUIP the mantle
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.1206, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18729,7 +18539,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.8895, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18743,7 +18552,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-61.4273, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18769,7 +18577,7 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   layout_mode = 2
   size_flags_horizontal = 3
   theme_override_constants/separation = 10
--- checkpoint 162 at frame 163: #2d75e290b430caf2 over 451 blocks
+-- checkpoint 162 at frame 163: #024124d3f10fa8d9 over 451 blocks
 event EquipCosmeticRequested(kaelen, Mantle, cos_mantle_umbral_crescents)
 event unhandled input: Left release at (654.0000, 683.0000)
 == checkpoint 163 at frame 164: EQUIP the mantle
@@ -18777,7 +18585,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0993, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18791,7 +18598,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.8384, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18805,7 +18611,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-61.3165, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18851,13 +18656,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_styles/hover = StyleBoxFlat#5791a7135c8dda03
   theme_override_styles/disabled = StyleBoxFlat#8ce7311bb4452fa7
   text = "UNEQUIP"
--- checkpoint 164 at frame 165: #ef94bb4ad801d947 over 451 blocks
+-- checkpoint 164 at frame 165: #2f46ab435352d203 over 451 blocks
 == checkpoint 165 at frame 166: a click on the wardrobe's backdrop, which leaves the wardrobe open
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0778, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18871,7 +18675,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.7867, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18885,7 +18688,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-61.2046, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18895,13 +18697,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 166 at frame 167: #709f645740eb1641 over 451 blocks
+-- checkpoint 166 at frame 167: #d4d5abc314e267dd over 451 blocks
 == checkpoint 167 at frame 168: the wardrobe closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0560, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18915,7 +18716,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.7345, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18929,7 +18729,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-61.0915, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18947,13 +18746,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 168 at frame 169: #6c15334187840f10 over 451 blocks
+-- checkpoint 168 at frame 169: #00856b2f688bb595 over 451 blocks
 == checkpoint 169 at frame 170: Vaelis selected
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0341, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18967,7 +18765,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.6818, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -18981,7 +18778,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.9771, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19143,7 +18939,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0230, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19157,7 +18952,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.6552, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19171,7 +18965,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.9195, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19181,13 +18974,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 171 at frame 172: #fde806d5c2a18a58 over 451 blocks
+-- checkpoint 171 at frame 172: #24c4eb2d8c64a6f5 over 451 blocks
 == checkpoint 172 at frame 173: WARDROBE for Vaelis, who wears nothing, opened with Escape still held
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-44.0007, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19201,7 +18993,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.6016, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19215,7 +19006,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.8035, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19302,7 +19092,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9894, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19316,7 +19105,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.5746, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19330,7 +19118,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.7450, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19346,7 +19133,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9781, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19360,7 +19146,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.5475, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19374,7 +19159,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.6862, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19384,14 +19168,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   texture = ImageTexture#ffbc3920e5d68815
   expand_mode = 1
   stretch_mode = 6
--- checkpoint 175 at frame 176: #35b05af9dfc4e99f over 451 blocks
+-- checkpoint 175 at frame 176: #d15bec6666f27f5a over 451 blocks
 event unhandled input: "Escape"
 == checkpoint 176 at frame 177: the wardrobe closed by Escape
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9554, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19405,7 +19188,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.4929, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19419,7 +19201,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.5678, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19442,7 +19223,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9439, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19456,7 +19236,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.4653, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -19470,7 +19249,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.5082, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21394,13 +21172,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 178 at frame 179: #eceacb3a0393598d over 465 blocks
+-- checkpoint 178 at frame 179: #ac1918f93190ac03 over 465 blocks
 == checkpoint 179 at frame 180: RUN CODEX: two victories and a defeat
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.9208, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21414,7 +21191,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.4099, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21428,7 +21204,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.3881, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21783,13 +21558,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay/[1]~/[0]~/[0]~/[0]~/
   text = "SEED 31337"
   horizontal_alignment = 2
   vertical_alignment = 1
--- checkpoint 180 at frame 181: #6fa1d9b6202abce9 over 465 blocks
+-- checkpoint 180 at frame 181: #de21ab0be28e8f3d over 465 blocks
 == checkpoint 181 at frame 182: the codex closed by its CLOSE
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8975, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21803,7 +21577,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.3539, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21817,7 +21590,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.2668, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21835,13 +21607,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[2]RunCodexOverlay Control hidden
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
--- checkpoint 182 at frame 183: #9dea11185d852b43 over 465 blocks
+-- checkpoint 182 at frame 183: #a37d81f21cce71cb over 465 blocks
 == checkpoint 183 at frame 184: the seed field focused, for the seed 7
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8739, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21855,7 +21626,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.2974, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21869,7 +21639,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-60.1445, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21897,18 +21666,17 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 2
--- checkpoint 184 at frame 185: #db303b0f02774644 over 465 blocks
+-- checkpoint 184 at frame 185: #58114fbec58a5011 over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 185 at frame 186: #3d5694e59bd7d6dc over 465 blocks
+-- checkpoint 185 at frame 186: #66d4af410f307170 over 465 blocks
 event unhandled input: "Backspace"
--- checkpoint 186 at frame 187: #261c1908e73f9119 over 465 blocks
+-- checkpoint 186 at frame 187: #071ae704d96b992d over 465 blocks
 event unhandled input: "7"
 == checkpoint 187 at frame 188: the seed 7 typed
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8262, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21922,7 +21690,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.1829, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21936,7 +21703,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-59.8963, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21964,13 +21730,12 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[1]~/[0]~/[0]~/[3]~/[0]~/[0]~/[0]~/[2]~
   placeholder_text = "Numeric or text seed"
   max_length = 24
   caret_column = 1
--- checkpoint 188 at frame 189: #5b1242dafbed4759 over 465 blocks
+-- checkpoint 188 at frame 189: #a99885abe4f2ead2 over 465 blocks
 == checkpoint 189 at frame 190: WARDROBE, which takes the focus from the seed field
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.8020, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21984,7 +21749,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.1249, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -21998,7 +21762,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-59.7706, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -23400,14 +23163,13 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[3]HeroWardrobeOverlay/[1]~/[0]~/[0]~/[
   theme_override_font_sizes/font_size = 11
   text = "LOCKED — Elite & Boss Trophy Drop"
   autowrap_mode = 3
--- checkpoint 190 at frame 191: #d273ef9c1b781fc2 over 465 blocks
+-- checkpoint 190 at frame 191: #92be80b61f9f0513 over 465 blocks
 event unhandled input: "Escape"
 == checkpoint 191 at frame 192: the wardrobe closed by Escape, which the seed field no longer takes
 node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[0]~ TextureRect visible
   position = (-43.7776, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -23421,7 +23183,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[1]~ TextureRect visible
   position = (-49.0663, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000
@@ -23435,7 +23196,6 @@ node /TitleGolden/[1]Main/[0]TitleScreen/[0]~/[1]~/[2]~ TextureRect visible
   position = (-59.6437, 0.0000)
   size = (1520.0000, 900.0000)
   minimum_size = (0.0000, 0.0000)
-  texture_filter = 2
   layout_mode = 0
   anchor_right = 1.0000
   anchor_bottom = 1.0000

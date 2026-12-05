@@ -33,7 +33,6 @@ internal sealed class CommanderPortrait
         {
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps,
             MouseFilter = Control.MouseFilterEnum.Ignore
         };
         frame.AddChild(_avatar);

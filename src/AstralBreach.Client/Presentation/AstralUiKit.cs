@@ -139,20 +139,20 @@ public static class AstralUiKit
 
     /// <summary>
     /// Adds a hidden, full-screen modal overlay called <paramref name="name"/> to <paramref name="host"/>, drawn at
-    /// <paramref name="zIndex"/>. It stops the mouse and carries a scrim of <paramref name="scrimColor"/>; the modal adds its card over it.
+    /// <paramref name="zIndex"/>. It stops the mouse and carries the modal scrim; the modal adds its card over it.
     /// </summary>
-    public static Control CreateModalOverlay(Control host, string name, int zIndex, Color scrimColor)
+    public static Control CreateModalOverlay(Control host, string name, int zIndex)
     {
         ArgumentNullException.ThrowIfNull(host);
         ArgumentException.ThrowIfNullOrWhiteSpace(name);
-        return UiChromeBuilders.CreateModalOverlay(host, name, zIndex, scrimColor);
+        return UiChromeBuilders.CreateModalOverlay(host, name, zIndex);
     }
 
-    /// <summary>Makes <paramref name="overlay"/>, a node that is already the modal, a full-screen overlay: it stops the mouse and carries a scrim of <paramref name="scrimColor"/>.</summary>
-    public static void ConfigureModalOverlay(Control overlay, Color scrimColor)
+    /// <summary>Makes <paramref name="overlay"/>, a node that is already the modal, a full-screen overlay: it stops the mouse and carries the modal scrim.</summary>
+    public static void ConfigureModalOverlay(Control overlay)
     {
         ArgumentNullException.ThrowIfNull(overlay);
-        UiChromeBuilders.ConfigureModalOverlay(overlay, scrimColor);
+        UiChromeBuilders.ConfigureModalOverlay(overlay);
     }
 
     public static Color ForItemRarity(ItemRarity rarity) => rarity switch

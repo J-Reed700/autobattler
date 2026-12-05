@@ -130,7 +130,6 @@ internal sealed partial class StarChartDossierPanel : PanelContainer
                 Texture = tex,
                 ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
                 StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                TextureFilter = TextureFilterEnum.LinearWithMipmaps,
                 MouseFilter = MouseFilterEnum.Ignore
             });
             _squadStrip.AddChild(frame);

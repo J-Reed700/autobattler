@@ -53,9 +53,6 @@ float frostFacet(vec2 p) {
 void fragment() {
 	vec2 centered = UV - 0.5;
 	float d = sdHexagon(centered, hex_radius);
-	if (d > 0.004) {
-		discard;
-	}
 
 	float aa = max(fwidth(d), 0.0015);
 	vec2 p_uv = (centered / 0.96) + 0.5;

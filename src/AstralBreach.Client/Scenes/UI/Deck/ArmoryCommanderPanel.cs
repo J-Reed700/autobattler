@@ -67,8 +67,7 @@ internal static class ArmoryCommanderPanel
         {
             Texture = art.GetUnitPortrait(commander.Portrait),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-            TextureFilter = CanvasItem.TextureFilterEnum.LinearWithMipmaps
+            StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered
         });
     }
 

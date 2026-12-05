@@ -1,5 +1,5 @@
 # client golden: HandCardGolden
-# canvas texture filter: Linear
+# canvas texture filter: LinearWithMipmaps
 == checkpoint 1 at frame 2: built, no card
 resource FontFile#bf31b866a38f2505
   data = bytes[140216] #d3c38e55c78f5b0f
@@ -445,7 +445,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -593,7 +592,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -752,7 +750,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#3c9b8a98aa61e2ae
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -966,7 +963,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1112,7 +1108,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1256,7 +1251,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1376,7 +1370,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1531,7 +1524,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1706,7 +1698,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -1866,7 +1857,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2008,7 +1998,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2142,7 +2131,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2278,7 +2266,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2370,7 +2357,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2504,7 +2490,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2693,7 +2678,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#afd3785a418e6b29
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -2912,7 +2896,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#2352f9c449cf1757
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3090,7 +3073,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3247,7 +3229,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c7cf401ca586e864
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3391,7 +3372,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#cde4e3f4a4311c10
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3489,7 +3469,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#c6af287680214cb8
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3669,7 +3648,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -3830,7 +3808,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4014,7 +3991,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4190,7 +4166,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#44f247a30783a72e
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4277,7 +4252,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#1bbbd26555af9667
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4394,7 +4368,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#aa6c17d484be110d
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4543,7 +4516,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#3c9b8a98aa61e2ae
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4673,7 +4645,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#b04aa32b1d2a6ed6
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4803,7 +4774,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4891,7 +4861,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#6f097fcd406cc2ea
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4900,10 +4869,10 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   expand_mode = 1
   stretch_mode = 6
 == checkpoint 39 at frame 40: right-clicked: pressed
--- checkpoint 40 at frame 41: #696b0fe1e3a11956 over 25 blocks
+-- checkpoint 40 at frame 41: #3d0c622a65890e19 over 25 blocks
 event CardSelected(Card#5 card_arm_starforged_glaive cost 1 payable upgrade 0)
 == checkpoint 41 at frame 42: clicked: pressed
--- checkpoint 42 at frame 43: #696b0fe1e3a11956 over 25 blocks
+-- checkpoint 42 at frame 43: #3d0c622a65890e19 over 25 blocks
 == checkpoint 43 at frame 44: selected by its owner while hovered
 resource StyleBoxFlat#44ba342030667088
   content_margin_left = 1.0000
@@ -4960,7 +4929,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#d6d449209aa2e8a4
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2
@@ -4985,7 +4953,6 @@ node /HandCardGolden/[0]Stage/[0]Card/[0]~/[1]~/[0]~/[2]~/[0]~ TextureRect visib
   position = (0.0000, 0.0000)
   size = (142.0000, 52.0000)
   minimum_size = (0.0000, 52.0000)
-  texture_filter = 4
   material = ShaderMaterial#6f097fcd406cc2ea
   custom_minimum_size = (0.0000, 52.0000)
   layout_mode = 2

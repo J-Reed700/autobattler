@@ -37,7 +37,6 @@ internal sealed partial class StarChartNodeWidget : Control
             Texture = ResolveTexture(node),
             ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
             StretchMode = TextureRect.StretchModeEnum.KeepAspectCovered,
-            TextureFilter = TextureFilterEnum.LinearWithMipmaps,
             MouseFilter = MouseFilterEnum.Ignore
         };
         _medallionRect.SetAnchorsPreset(LayoutPreset.FullRect);

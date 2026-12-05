@@ -4,7 +4,7 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
 /// The <see cref="ArrayMesh"/> of a standee card's hexagon, so the silhouette is cut by real triangle edges that MSAA
-/// antialiases.
+/// antialiases. The standee shader discards nothing, so it relies on the mesh alone to cut the silhouette.
 /// </summary>
 internal static class StandeeHexMesh
 {
