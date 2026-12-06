@@ -71,7 +71,8 @@ public sealed class SdfAssetCatalog : IDisposable
     private IReadOnlyList<AssetSummary> ReadFromContext(HarnessPipelineContext ctx)
     {
         List<AssetSummary> items = [];
-        AddKeys(items, ReadKnownKeys(ctx.MapEmblemRendererType), "emblem", "Map Emblem", 64, 64, DefaultSdfLayers);
+        int emblemSize = (int)ctx.MapEmblemRendererType.GetField("NativeSize")!.GetRawConstantValue()!;
+        AddKeys(items, ReadKnownKeys(ctx.MapEmblemRendererType), "emblem", "Map Emblem", emblemSize, emblemSize, DefaultSdfLayers);
         AddKeys(items, ReadKnownKeys(ctx.CardArtRendererType), "card", "Card Banner", 160, 80, DefaultSdfLayers);
         AddKeys(items, ReadKnownKeys(ctx.BackdropRendererType), "backdrop", "Backdrop", 320, 180, BackdropLayers);
         return items;
