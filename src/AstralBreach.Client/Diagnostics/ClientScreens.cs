@@ -25,6 +25,7 @@ public sealed class ClientScreens
         ArmoryRelay = FindSingle<ArmoryRelayView>(host);
         ActTransition = FindSingle<ActTransitionScreen>(host);
         RunEnd = FindSingle<RunEndScreen>(host);
+        Leaderboard = FindSingle<LeaderboardOverlay>(host);
         DeckViewer = FindSingle<DeckViewerOverlay>(host);
         Glossary = FindSingle<GlossaryStackOverlay>(host);
 
@@ -53,6 +54,7 @@ public sealed class ClientScreens
     public ArmoryRelayView ArmoryRelay { get; }
     public ActTransitionScreen ActTransition { get; }
     public RunEndScreen RunEnd { get; }
+    public LeaderboardOverlay Leaderboard { get; }
     public DeckViewerOverlay DeckViewer { get; }
     public GlossaryStackOverlay Glossary { get; }
 

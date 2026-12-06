@@ -2,12 +2,11 @@ using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Meta;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Application.Services;
 
 /// <summary>
-/// The player's progress across runs: their run history and records, and their Hero cosmetics. Every change is saved as
+/// The player's progress across runs: their run history, Breach Leaderboard records, and Hero cosmetics. Every change is saved as
 /// it happens.
 /// </summary>
 public sealed class MetaProgression
@@ -49,6 +48,9 @@ public sealed class MetaProgression
     }
 
     public MetaSnapshot GetSnapshot() => _snapshot;
+
+    /// <summary>Returns the 1-based overall leaderboard rank of <paramref name="runId"/>, or null if not retained in the top list.</summary>
+    public int? RankOf(RunId runId) => _profile.RankOf(runId);
 
     /// <summary>
     /// Adds the cosmetic the run's last won fight dropped to the player's collection: the one place the game unlocks a
@@ -100,22 +102,8 @@ public sealed class MetaProgression
             throw new ArgumentException($"Only a finished run can be recorded, but this one is in {run.Phase}.", nameof(session));
         }
 
-        Apply(_profile.RecordRun(ToHistoryEntry(run, completedAtUtc)));
+        Apply(_profile.RecordRun(RunScoreEvaluator.ToHistoryEntry(run, completedAtUtc)));
     }
-
-    private static RunHistoryEntry ToHistoryEntry(RunSnapshot run, DateTimeOffset completedAtUtc) => new(
-        Identity: new RunIdentity(
-            RunId: run.Settings.RunId,
-            Seed: run.Settings.Seed,
-            CommanderId: run.Commander.Definition.Id,
-            Mode: run.Settings.Mode,
-            BreachDepth: run.Settings.BreachDepth),
-        Outcome: new RunOutcome(
-            Victory: run.Phase == RunPhase.Victory,
-            ActReached: run.Progress.ActNumber,
-            BattlesWon: run.Progress.BattlesWon,
-            ElitesDefeated: run.Progress.ElitesDefeated),
-        CompletedAtUtc: completedAtUtc);
 
     private void Apply(MetaProfile updated)
     {

@@ -1,3 +1,4 @@
+using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using Godot;
@@ -17,6 +18,7 @@ internal sealed class GameAppScreens
     public ArmoryRelayView ArmoryRelay { get; }
     public ActTransitionScreen ActTransition { get; }
     public RunEndScreen RunEnd { get; }
+    public LeaderboardOverlay Leaderboard { get; }
     public DeckViewerOverlay DeckOverlay { get; }
     public GlossaryStackOverlay GlossaryOverlay { get; }
 
@@ -32,6 +34,7 @@ internal sealed class GameAppScreens
         ArmoryRelay = AddScreen(host, new ArmoryRelayView(art) { Name = "ArmoryRelayView" });
         ActTransition = AddScreen(host, new ActTransitionScreen(art) { Name = "ActTransitionScreen" });
         RunEnd = AddScreen(host, new RunEndScreen(art) { Name = "RunEndScreen" });
+        Leaderboard = AddScreen(host, new LeaderboardOverlay(art) { Name = "LeaderboardOverlay", ZIndex = 190 });
         DeckOverlay = AddScreen(host, new DeckViewerOverlay(art) { Name = "DeckViewerOverlay", ZIndex = 200 });
 
         // Mount GlossaryStackOverlay last so reverse-tree _UnhandledInput intercepts Esc/RMB before other screens.
@@ -51,15 +54,17 @@ internal sealed class GameAppScreens
         ArmoryRelay.Visible = false;
         ActTransition.Visible = false;
         RunEnd.Visible = false;
+        Leaderboard.Visible = false;
         DeckOverlay.Visible = false;
     }
 
-    public void RefreshMeta(MetaSnapshot meta, Action redrawOpenDeck)
+    public void RefreshMeta(MetaSnapshot meta, IContentCatalog catalog, Action redrawOpenDeck)
     {
         Title.RefreshMeta(meta);
         Battle.RefreshHeroCosmetics(meta.Cosmetics);
         ActTransition.RefreshHeroCosmetics(meta.Cosmetics);
         RunEnd.RefreshHeroCosmetics(meta.Cosmetics);
+        Leaderboard.RefreshMeta(meta, catalog);
         if (DeckOverlay.Visible)
         {
             redrawOpenDeck();

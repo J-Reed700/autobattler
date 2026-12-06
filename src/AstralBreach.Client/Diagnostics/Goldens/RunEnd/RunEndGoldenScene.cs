@@ -15,6 +15,8 @@ namespace AstralBreach.Client.Diagnostics.Goldens.RunEnd;
 /// </summary>
 public sealed partial class RunEndGoldenScene : Node
 {
+    private static readonly RunId PinnedRunId = new("golden-runend-vaelis-loss");
+
     private GoldenSceneHost _host = null!;
 
     public override void _Ready()
@@ -33,11 +35,17 @@ public sealed partial class RunEndGoldenScene : Node
         var log = new LastBattleLog(lost.KillingBlowSummary, lost.CommanderBlows);
 
         // GameApp's sync of a finished run: ShowMetaProgress redraws the screen's cosmetics, then the summary shows
-        // with the log of the run's last battle. Recording the run in the player's history changes nothing it shows.
+        // with the log of the run's last battle and its leaderboard rank.
         var stage = new RoomStage(this, screen, lost, RunPhase.Defeat, snapshot =>
         {
             wardrobe.Redraw();
-            screen.ShowSummary(snapshot, catalog, wardrobe.Cosmetics, log.KillingBlowSummary, log.CommanderBlows);
+            screen.ShowSummary(
+                RunEndSnapshots.WithRunId(snapshot, PinnedRunId),
+                catalog,
+                wardrobe.Cosmetics,
+                log.KillingBlowSummary,
+                log.CommanderBlows,
+                leaderboardRank: 1);
         });
         Listen(screen, stage, wardrobe, new GoldenEvents(recording));
         var sentinel = new UnhandledInputSentinel { Name = "UnhandledInput" };
@@ -55,6 +63,7 @@ public sealed partial class RunEndGoldenScene : Node
     {
         screen.PlayAgainRequested += events.Of(nameof(RunEndScreen.PlayAgainRequested));
         screen.ReturnToTitleRequested += events.Of(nameof(RunEndScreen.ReturnToTitleRequested));
+        screen.OpenLeaderboardRequested += events.Of<RunId>(nameof(RunEndScreen.OpenLeaderboardRequested));
         screen.EquipCosmeticRequested +=
             events.Of<CommanderDefId, CosmeticSlot, CosmeticDefId?>(nameof(RunEndScreen.EquipCosmeticRequested));
         screen.PlayAgainRequested += stage.Leave;

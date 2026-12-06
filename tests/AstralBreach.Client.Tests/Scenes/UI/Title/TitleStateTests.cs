@@ -94,17 +94,33 @@ public sealed class TitleStateTests
     {
         var state = new TitleState();
         state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
-        MetaSnapshot later = FreshMeta() with { TotalActs = 4 };
+        MetaSnapshot later = FreshMeta() with { Limits = new MetaLimitsSnapshot(20, 50, 4) };
 
         state.RefreshMeta(later);
 
         Assert.Same(later, state.Meta);
     }
 
+    [Fact]
+    public void ApplyingSetupSetsCommanderModeSeedAndDepthAndRejectsInvalidDepth()
+    {
+        var state = new TitleState();
+        state.Configure(ShippedContent.Catalog, hasSavedRun: false, FreshMeta());
+
+        state.ApplySetup(new CommanderDefId("selene"), BattleModeKind.RealtimeBlitz, 777UL, 4);
+
+        Assert.Equal(new CommanderDefId("selene"), state.Commander);
+        Assert.Equal(BattleModeKind.RealtimeBlitz, state.Mode);
+        Assert.Equal(777UL, state.Seed);
+        Assert.Equal(4, state.BreachDepth);
+        Assert.Throws<ArgumentOutOfRangeException>(() => state.ApplySetup(new CommanderDefId("selene"), BattleModeKind.TacticalClash, 1UL, 6));
+    }
+
     private static MetaSnapshot FreshMeta() => new(
-        new RunRecordsSnapshot(0, 0, null, new Dictionary<CommanderDefId, int>()),
+        new RunRecordsSnapshot(0, 0, null, new Dictionary<CommanderDefId, int>(), 0, null, new WinStreakSnapshot(0, 0)),
         [],
-        20,
-        3,
+        [],
+        [],
+        new MetaLimitsSnapshot(20, 50, 3),
         HeroCosmeticsSnapshot.Empty);
 }

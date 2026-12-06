@@ -1,41 +1,50 @@
 using System.Collections.Immutable;
 using AstralBreach.Domain.Content;
 using AstralBreach.Domain.Primitives;
-using AstralBreach.Domain.Run;
 
 namespace AstralBreach.Domain.Meta;
 
 /// <summary>
-/// Cross-run meta-progression profile tracking highest cleared Breach Depths,
-/// recent run history, and unlocked/equipped strictly cosmetic Hero trophies.
+/// Cross-run meta-progression profile tracking lifetime commander records, win streaks,
+/// recent and top-ranked Breach Leaderboard runs, and strictly cosmetic Hero trophies.
 /// </summary>
 public sealed record MetaProfile
 {
     public const int MaxRecentRuns = 20;
+    public const int MaxLeaderboardRuns = 50;
 
     private MetaProfile(
-        ImmutableDictionary<CommanderDefId, int> highestDepthByCommander,
-        int totalRuns,
-        int totalVictories,
-        ImmutableArray<RunHistoryEntry> recentRuns,
+        ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords,
+        WinStreaks streaks,
+        ImmutableArray<RunHistoryEntry> recordedRuns,
         ImmutableArray<CosmeticDefId> unlockedCosmeticIds,
         ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander)
     {
-        HighestDepthByCommander = highestDepthByCommander;
-        TotalRuns = totalRuns;
-        TotalVictories = totalVictories;
-        RecentRuns = recentRuns;
+        CommanderRecords = commanderRecords;
+        Streaks = streaks;
+        RecordedRuns = recordedRuns;
+        RecentRuns = [.. recordedRuns.Take(MaxRecentRuns)];
+        LeaderboardRuns = [.. recordedRuns.Order(LeaderboardRanker.Instance).Take(MaxLeaderboardRuns)];
+        HighestDepthByCommander = BuildHighestDepthByCommander(commanderRecords);
         UnlockedCosmeticIds = unlockedCosmeticIds;
         EquippedCosmeticsByCommander = equippedCosmeticsByCommander;
     }
 
     public static MetaProfile Empty => new(
-        highestDepthByCommander: ImmutableDictionary<CommanderDefId, int>.Empty,
-        totalRuns: 0,
-        totalVictories: 0,
-        recentRuns: ImmutableArray<RunHistoryEntry>.Empty,
+        commanderRecords: ImmutableDictionary<CommanderDefId, CommanderRecord>.Empty,
+        streaks: WinStreaks.Empty,
+        recordedRuns: ImmutableArray<RunHistoryEntry>.Empty,
         unlockedCosmeticIds: ImmutableArray<CosmeticDefId>.Empty,
         equippedCosmeticsByCommander: ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>.Empty);
+
+    /// <summary>Lifetime career aggregates keyed by commander.</summary>
+    public IReadOnlyDictionary<CommanderDefId, CommanderRecord> CommanderRecords { get; private init; }
+
+    /// <summary>Current and all-time best consecutive victory streaks.</summary>
+    public WinStreaks Streaks { get; private init; }
+
+    /// <summary>Deduplicated union of the latest runs and top-ranked leaderboard runs, newest recorded first.</summary>
+    public IReadOnlyList<RunHistoryEntry> RecordedRuns { get; private init; }
 
     /// <summary>The highest Breach Depth each commander has won a run at; a commander who never won has no entry.</summary>
     public IReadOnlyDictionary<CommanderDefId, int> HighestDepthByCommander { get; private init; }
@@ -43,12 +52,21 @@ public sealed record MetaProfile
     /// <summary>The highest Breach Depth any commander has won a run at, or null when no run has been won.</summary>
     public int? HighestBreachDepthCleared => HighestDepthByCommander.Count == 0 ? null : HighestDepthByCommander.Values.Max();
 
-    public int TotalRuns { get; private init; }
+    public int TotalRuns => CommanderRecords.Values.Sum(static record => record.Runs);
 
-    public int TotalVictories { get; private init; }
+    public int TotalVictories => CommanderRecords.Values.Sum(static record => record.Victories);
+
+    /// <summary>Highest evaluated total score across all recorded runs, or 0 when no runs have been completed.</summary>
+    public int BestScore => CommanderRecords.Count == 0 ? 0 : CommanderRecords.Values.Max(static record => record.BestScore);
+
+    /// <summary>Highest grade achieved across all recorded runs, or null when no runs have been completed.</summary>
+    public RunGrade? BestGrade => TotalRuns == 0 ? null : RunScoreCalculator.GradeFor(BestScore);
 
     /// <summary>The latest finished runs, newest first, at most <see cref="MaxRecentRuns"/>.</summary>
     public IReadOnlyList<RunHistoryEntry> RecentRuns { get; private init; }
+
+    /// <summary>The top finished runs ordered by <see cref="LeaderboardRanker"/>, at most <see cref="MaxLeaderboardRuns"/>.</summary>
+    public IReadOnlyList<RunHistoryEntry> LeaderboardRuns { get; private init; }
 
     public IReadOnlyList<CosmeticDefId> UnlockedCosmeticIds { get; private init; }
 
@@ -57,32 +75,50 @@ public sealed record MetaProfile
 
     /// <summary>
     /// Restores a saved profile, refusing one that recording runs and dressing commanders can't produce or that refers to
-    /// commanders or cosmetics <paramref name="content"/> doesn't define.
+    /// content <paramref name="content"/> doesn't define.
     /// </summary>
     /// <exception cref="UnreachableStateException">The profile breaks one of the rules in <see cref="MetaProfileRules"/>.</exception>
     /// <exception cref="UnknownContentException">The profile refers to content <paramref name="content"/> doesn't define.</exception>
     public static MetaProfile Restore(
-        IReadOnlyDictionary<CommanderDefId, int> highestDepthByCommander,
-        int totalRuns,
-        int totalVictories,
-        IReadOnlyList<RunHistoryEntry> recentRuns,
+        IReadOnlyDictionary<CommanderDefId, CommanderRecord> commanderRecords,
+        WinStreaks streaks,
+        IReadOnlyList<RunHistoryEntry> recordedRuns,
         IReadOnlyList<CosmeticDefId> unlockedCosmeticIds,
         IReadOnlyDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> equippedCosmeticsByCommander,
         IContentDefinitions content)
     {
+        ArgumentNullException.ThrowIfNull(commanderRecords);
+        ArgumentNullException.ThrowIfNull(streaks);
+        ArgumentNullException.ThrowIfNull(recordedRuns);
+        ArgumentNullException.ThrowIfNull(unlockedCosmeticIds);
+        ArgumentNullException.ThrowIfNull(equippedCosmeticsByCommander);
         ArgumentNullException.ThrowIfNull(content);
-        var profile = new MetaProfile(
-            highestDepthByCommander.ToImmutableDictionary(),
-            totalRuns,
-            totalVictories,
-            [.. recentRuns],
-            [.. unlockedCosmeticIds],
+
+        ImmutableDictionary<CommanderDefId, CommanderRecord> immutableRecords = commanderRecords.ToImmutableDictionary();
+        ImmutableArray<RunHistoryEntry> immutableRuns = [.. recordedRuns];
+        ImmutableArray<CosmeticDefId> immutableUnlocked = [.. unlockedCosmeticIds];
+        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> immutableEquipped =
             equippedCosmeticsByCommander.ToImmutableDictionary(
                 static byCommander => byCommander.Key,
-                static byCommander => (IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>)byCommander.Value.ToImmutableDictionary()));
-        MetaProfileRules.Check(profile, content);
-        MetaProfileContentReferences.Check(profile, content);
-        return profile;
+                static byCommander => (IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>)byCommander.Value.ToImmutableDictionary());
+
+        MetaProfileRules.Check(immutableRecords, streaks, immutableRuns, immutableUnlocked, immutableEquipped, content);
+        MetaProfileContentReferences.Check(immutableRecords, immutableRuns, immutableUnlocked, immutableEquipped, content);
+        return new MetaProfile(immutableRecords, streaks, immutableRuns, immutableUnlocked, immutableEquipped);
+    }
+
+    /// <summary>Returns the 1-based overall leaderboard rank of <paramref name="runId"/>, or null if not retained in the top list.</summary>
+    public int? RankOf(RunId runId)
+    {
+        for (int i = 0; i < LeaderboardRuns.Count; i++)
+        {
+            if (LeaderboardRuns[i].Identity.RunId == runId)
+            {
+                return i + 1;
+            }
+        }
+
+        return null;
     }
 
     public bool IsCosmeticUnlocked(CosmeticDefId id) => UnlockedCosmeticIds.Contains(id);
@@ -118,55 +154,37 @@ public sealed record MetaProfile
     public MetaProfile RecordRun(RunHistoryEntry entry)
     {
         ArgumentNullException.ThrowIfNull(entry);
-        if (RecentRuns.Any(existing => existing.Identity.RunId == entry.Identity.RunId))
+        if (RecordedRuns.Any(existing => existing.Identity.RunId == entry.Identity.RunId))
         {
             return this;
         }
 
-        ImmutableDictionary<CommanderDefId, int> byCommander =
-            HighestDepthByCommander is ImmutableDictionary<CommanderDefId, int> immutable
-                ? immutable
-                : HighestDepthByCommander.ToImmutableDictionary();
-        if (entry.Outcome.Victory)
-        {
-            RunIdentity run = entry.Identity;
-            byCommander = byCommander.SetItem(
-                run.CommanderId,
-                byCommander.TryGetValue(run.CommanderId, out int existing) ? Math.Max(existing, run.BreachDepth) : run.BreachDepth);
-        }
+        int score = RunScoreCalculator.Evaluate(entry).TotalScore;
+        ImmutableDictionary<CommanderDefId, CommanderRecord> updatedRecords = UpdateRecords(entry, score);
+        WinStreaks updatedStreaks = entry.Outcome.Victory ? Streaks.AfterVictory() : Streaks.AfterDefeat();
+        ImmutableArray<RunHistoryEntry> retainedRuns = RetainRuns(entry);
 
-        int keepExistingCount = Math.Min(MaxRecentRuns - 1, RecentRuns.Count);
-        ImmutableArray<RunHistoryEntry>.Builder updatedRecent = ImmutableArray.CreateBuilder<RunHistoryEntry>(keepExistingCount + 1);
-        updatedRecent.Add(entry);
-        for (int i = 0; i < keepExistingCount; i++)
-        {
-            updatedRecent.Add(RecentRuns[i]);
-        }
-
-        return this with
-        {
-            HighestDepthByCommander = byCommander,
-            TotalRuns = TotalRuns + 1,
-            TotalVictories = TotalVictories + (entry.Outcome.Victory ? 1 : 0),
-            RecentRuns = updatedRecent.MoveToImmutable()
-        };
+        return new MetaProfile(
+            updatedRecords,
+            updatedStreaks,
+            retainedRuns,
+            [.. UnlockedCosmeticIds],
+            AsImmutableEquipped());
     }
 
     public bool Equals(MetaProfile? other) =>
         other is not null &&
-        TotalRuns == other.TotalRuns &&
-        TotalVictories == other.TotalVictories &&
-        RecentRuns.SequenceEqual(other.RecentRuns) &&
+        Streaks == other.Streaks &&
+        RecordedRuns.SequenceEqual(other.RecordedRuns) &&
         UnlockedCosmeticIds.SequenceEqual(other.UnlockedCosmeticIds) &&
-        DictionariesEqual(HighestDepthByCommander, other.HighestDepthByCommander) &&
+        DictionariesEqual(CommanderRecords, other.CommanderRecords) &&
         EquippedDictionariesEqual(EquippedCosmeticsByCommander, other.EquippedCosmeticsByCommander);
 
     public override int GetHashCode()
     {
         var hash = new HashCode();
-        hash.Add(TotalRuns);
-        hash.Add(TotalVictories);
-        foreach (RunHistoryEntry entry in RecentRuns)
+        hash.Add(Streaks);
+        foreach (RunHistoryEntry entry in RecordedRuns)
         {
             hash.Add(entry);
         }
@@ -176,7 +194,7 @@ public sealed record MetaProfile
             hash.Add(unlocked);
         }
 
-        foreach (KeyValuePair<CommanderDefId, int> pair in HighestDepthByCommander.OrderBy(static p => p.Key.Value, StringComparer.Ordinal))
+        foreach (KeyValuePair<CommanderDefId, CommanderRecord> pair in CommanderRecords.OrderBy(static p => p.Key.Value, StringComparer.Ordinal))
         {
             hash.Add(pair.Key);
             hash.Add(pair.Value);
@@ -196,6 +214,62 @@ public sealed record MetaProfile
         return hash.ToHashCode();
     }
 
+    private ImmutableDictionary<CommanderDefId, CommanderRecord> UpdateRecords(RunHistoryEntry entry, int score)
+    {
+        ImmutableDictionary<CommanderDefId, CommanderRecord> records =
+            CommanderRecords is ImmutableDictionary<CommanderDefId, CommanderRecord> immutable
+                ? immutable
+                : CommanderRecords.ToImmutableDictionary();
+        CommanderDefId commanderId = entry.Identity.CommanderId;
+        CommanderRecord next = records.TryGetValue(commanderId, out CommanderRecord? existing)
+            ? existing.WithRun(entry, score)
+            : CommanderRecord.FromFirstRun(entry, score);
+        return records.SetItem(commanderId, next);
+    }
+
+    private ImmutableArray<RunHistoryEntry> RetainRuns(RunHistoryEntry newest)
+    {
+        List<RunHistoryEntry> candidates = new(RecordedRuns.Count + 1) { newest };
+        candidates.AddRange(RecordedRuns);
+        HashSet<RunId> topIds = candidates
+            .Order(LeaderboardRanker.Instance)
+            .Take(MaxLeaderboardRuns)
+            .Select(static e => e.Identity.RunId)
+            .ToHashSet();
+
+        List<RunHistoryEntry> retained = new(candidates.Count);
+        for (int i = 0; i < candidates.Count; i++)
+        {
+            RunHistoryEntry item = candidates[i];
+            if (i < MaxRecentRuns || topIds.Contains(item.Identity.RunId))
+            {
+                retained.Add(item);
+            }
+        }
+
+        return [.. retained];
+    }
+
+    private static ImmutableDictionary<CommanderDefId, int> BuildHighestDepthByCommander(
+        ImmutableDictionary<CommanderDefId, CommanderRecord> commanderRecords)
+    {
+        ImmutableDictionary<CommanderDefId, int>.Builder depths = ImmutableDictionary.CreateBuilder<CommanderDefId, int>();
+        foreach ((CommanderDefId commanderId, CommanderRecord record) in commanderRecords)
+        {
+            if (record.HighestDepthCleared is int cleared)
+            {
+                depths.Add(commanderId, cleared);
+            }
+        }
+
+        return depths.ToImmutable();
+    }
+
+    private ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> AsImmutableEquipped() =>
+        EquippedCosmeticsByCommander is ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> immutable
+            ? immutable
+            : EquippedCosmeticsByCommander.ToImmutableDictionary();
+
     private CosmeticDefId? WornInSlot(CommanderDefId commanderId, CosmeticSlot slot) =>
         GetEquippedCosmetics(commanderId).TryGetValue(slot, out CosmeticDefId worn) ? worn : null;
 
@@ -205,10 +279,7 @@ public sealed record MetaProfile
         ImmutableDictionary<CosmeticSlot, CosmeticDefId> commanderSlots =
             GetEquippedCosmetics(commanderId).ToImmutableDictionary();
         commanderSlots = cosmeticId.HasValue ? commanderSlots.SetItem(slot, cosmeticId.Value) : commanderSlots.Remove(slot);
-        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> updatedAll =
-            EquippedCosmeticsByCommander is ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> immutable
-                ? immutable
-                : EquippedCosmeticsByCommander.ToImmutableDictionary();
+        ImmutableDictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>> updatedAll = AsImmutableEquipped();
         updatedAll = commanderSlots.Count == 0
             ? updatedAll.Remove(commanderId)
             : updatedAll.SetItem(commanderId, commanderSlots);

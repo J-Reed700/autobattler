@@ -49,6 +49,7 @@ public sealed partial class TitleGoldenScene : Node
         title.StartRunRequested +=
             events.Of<CommanderDefId, BattleModeKind, ulong, int>(nameof(TitleScreen.StartRunRequested));
         title.ContinueRunRequested += events.Of(nameof(TitleScreen.ContinueRunRequested));
+        title.OpenLeaderboardRequested += events.Of(nameof(TitleScreen.OpenLeaderboardRequested));
         title.EquipCosmeticRequested +=
             events.Of<CommanderDefId, CosmeticSlot, CosmeticDefId?>(nameof(TitleScreen.EquipCosmeticRequested));
         title.StartRunRequested += stage.StartRun;
