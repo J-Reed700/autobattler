@@ -76,7 +76,7 @@ public sealed class MetaProgressionTests
     {
         var repository = new InMemoryMetaRepository();
         var cmd = Catalog.GetCommander(Vaelis);
-        var entry = new RunHistoryEntry(
+        var entry = RunHistoryEntry.Create(
             new RunIdentity(RunIds.For(42UL, Vaelis, TestHelpers.RunStamp), 42UL, Vaelis, BattleModeKind.RealtimeBlitz, 3),
             new RunOutcome(true, 3, 9, 2, 18),
             new RunPerformance(60, 75, 110, cmd.StartingKit.DeckCardIds.Count, 2, 1, 1),
@@ -96,7 +96,6 @@ public sealed class MetaProgressionTests
         Assert.Equal(new RunOutcomeSnapshot(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 2, FloorsCleared: 18), run.Outcome);
         Assert.Single(meta.Leaderboard);
         Assert.Equal(1, meta.Leaderboard[0].OverallRank);
-        Assert.Equal(RunActs.Total, meta.Limits.TotalActs);
         Assert.True(meta.Cosmetics.IsUnlocked(Crown));
         Assert.Equal(Crown, meta.Cosmetics.EquippedFor(Vaelis)[CosmeticSlot.Crown]);
     }
@@ -209,7 +208,7 @@ public sealed class MetaProgressionTests
         Assert.Equal(
             new RunOutcomeSnapshot(true, won.Progress.ActNumber, won.Progress.BattlesWon, won.Progress.ElitesDefeated, won.Progress.FloorsCleared),
             run.Outcome);
-        Assert.Equal(1, progression.RankOf(won.Settings.RunId));
+        Assert.Equal(1, progression.StandingOf(won.Settings.RunId).LeaderboardRank);
         Assert.Empty(meta.Cosmetics.UnlockedIds);
         Assert.Equal(1, repository.SaveCount);
     }

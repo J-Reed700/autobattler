@@ -7,8 +7,9 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Domain.Tests.Meta;
 
 /// <summary>
-/// One case per clause in MetaProfileRules and MetaProfileContentReferences: totals/streaks, commander records,
-/// recorded run identity/outcome/performance, retention caps, cosmetics, content references, and accepted boundary profiles.
+/// One case per clause in MetaProfileRules, MetaProfileCareerRules, and MetaProfileContentReferences:
+/// stored score integrity, retention window, career/commander/mode/milestone consistency, cosmetics, content references,
+/// and acceptance of historical scores under rebalanced scoring weights.
 /// </summary>
 public sealed class MetaProfileRulesTests
 {
@@ -20,25 +21,58 @@ public sealed class MetaProfileRulesTests
     private static readonly ImmutableArray<(string Name, string Message, Func<MetaProfileParts> Parts)> Cases =
     [
         ("commander record with zero runs", "with 0 runs; only played commanders have records.",
-            static () => WithRecord(r => r with { Runs = 0, Victories = 0, HighestDepthCleared = null })),
+            static () => WithRecord(r => r with { Runs = 0, Victories = 0, ClearedDepths = [] })),
         ("commander victories above runs", "with 2 victories in 1 runs.",
             static () => WithRecord(r => r with { Runs = 1, Victories = 2 })),
         ("cleared depth with zero victories", "cleared to depth 2 with no victories.",
-            static () => WithRecord(r => r with { Victories = 0, HighestDepthCleared = 2 })),
-        ("victory without cleared depth", "with 1 victories but no cleared breach depth.",
-            static () => WithRecord(r => r with { HighestDepthCleared = null })),
+            static () => WithRecord(r => r with { Victories = 0, ClearedDepths = [2] })),
+        ("victory without cleared depth", "with 0 cleared depths across 1 victories.",
+            static () => WithRecord(r => r with { ClearedDepths = [] })),
         ("commander cleared below min depth", $"cleared to breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
-            static () => WithRecord(r => r with { HighestDepthCleared = BreachDepthModifiers.MinBreachDepth - 1 })),
+            static () => WithRecord(r => r with { ClearedDepths = [BreachDepthModifiers.MinBreachDepth - 1] })),
+        ("unsorted cleared depths", "cleared depths unsorted or duplicated at 1.",
+            static () => MetaProfileParts.FromRuns([MetaProfileParts.Victory, MetaProfileParts.Entry(99, true, RunActs.Total, 1)]) with
+            {
+                Career = MetaProfileParts.FromRuns([MetaProfileParts.Victory, MetaProfileParts.Entry(99, true, RunActs.Total, 1)]).Career with
+                {
+                    Commanders = new Dictionary<CommanderDefId, CommanderRecord>
+                    {
+                        [MetaProfileParts.Commander] = new(2, 2, [2, 1], new(2000, RunGrade.B), 8, 2)
+                    }
+                }
+            }),
         ("negative best score", "has best score -1; it is never below 0.",
-            static () => WithRecord(r => r with { BestScore = -1 })),
+            static () => WithRecord(r => r with { Best = r.Best with { Score = -1 } })),
         ("more elites than battles in commander record", "defeating 5 elites in 4 battles.",
             static () => WithRecord(r => r with { TotalBattlesWon = 4, TotalElitesDefeated = 5 })),
+        ("mode totals conflict with commander totals", "mode totals do not match commander totals.",
+            static () => MetaProfileParts.Recorded with
+            {
+                Career = MetaProfileParts.Recorded.Career with
+                {
+                    Modes = new Dictionary<BattleModeKind, ModeRecord>
+                    {
+                        [BattleModeKind.TacticalClash] = new(99, 1, 2, MetaProfileParts.Recorded.Career.Records.HighestScore!.Value)
+                    }
+                }
+            }),
+        ("career highest score below commander best", "highest score milestone does not match commander best score",
+            static () => MetaProfileParts.Recorded with
+            {
+                Career = MetaProfileParts.Recorded.Career with
+                {
+                    Records = MetaProfileParts.Recorded.Career.Records with
+                    {
+                        HighestScore = MetaProfileParts.Recorded.Career.Records.HighestScore! with { Value = 1, Score = 1 }
+                    }
+                }
+            }),
         ("negative current win streak", "has current win streak -1",
-            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(-1, 1) }),
+            static () => WithStreaks(new WinStreaks(-1, 1))),
         ("best streak below current", "best win streak 0 below current streak 1.",
-            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(1, 0) }),
+            static () => WithStreaks(new WinStreaks(1, 0))),
         ("best streak above victories", "best win streak 2 across 1 total victories.",
-            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(1, 2) }),
+            static () => WithStreaks(new WinStreaks(1, 2))),
         ("too many recorded runs", $"has {MetaProfile.MaxRecentRuns + MetaProfile.MaxLeaderboardRuns + 1} recorded runs",
             static () => TooManyRecordedRuns()),
         ("run outside recent 20 and top 50 retention window", $"is neither among the latest {MetaProfile.MaxRecentRuns} nor the top {MetaProfile.MaxLeaderboardRuns}.",
@@ -61,8 +95,12 @@ public sealed class MetaProfileRulesTests
             static () => WithDefeat(static defeat => defeat with { Performance = defeat.Performance with { DeckSize = 5 } })),
         ("upgrades above deck size", "has 5 upgraded cards in a deck of 4.",
             static () => WithDefeat(static defeat => defeat with { Performance = defeat.Performance with { UpgradedCards = 5 } })),
+        ("stored score line sum mismatch", "do not equal line sum",
+            static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { BaseAndMasteryPoints = defeat.Score.BaseAndMasteryPoints + 10 } })),
+        ("stored total score breakdown mismatch", "from its stored breakdown.",
+            static () => WithDefeat(static defeat => defeat with { Score = defeat.Score with { TotalScore = defeat.Score.TotalScore + 5 } })),
         ("commander record best score below run score", "below recorded run score",
-            static () => WithRecord(r => r with { BestScore = 10 })),
+            static () => WithRecord(r => r with { Best = r.Best with { Score = 10 } })),
         ("cosmetic unlocked twice", "unlocks a cosmetic twice",
             static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Crown] }),
         ("cosmetic worn in wrong slot", "wearing cos_crown in its Aura slot",
@@ -74,9 +112,16 @@ public sealed class MetaProfileRulesTests
         ("commander with lifetime records", "commander with lifetime records cmd_removed",
             static () => MetaProfileParts.Recorded with
             {
-                CommanderRecords = new Dictionary<CommanderDefId, CommanderRecord>(MetaProfileParts.Recorded.CommanderRecords)
+                Career = MetaProfileParts.Recorded.Career with
                 {
-                    [Removed] = new(1, 0, null, 100, 1, 0)
+                    Commanders = new Dictionary<CommanderDefId, CommanderRecord>(MetaProfileParts.Recorded.Career.Commanders)
+                    {
+                        [Removed] = new(1, 0, [], new(100, RunGrade.D), 1, 0)
+                    },
+                    Modes = new Dictionary<BattleModeKind, ModeRecord>
+                    {
+                        [BattleModeKind.TacticalClash] = new(3, 1, 2, MetaProfileParts.Recorded.Career.Records.HighestScore!.Value)
+                    }
                 }
             }),
         ("commander in run history", "commander in the run history cmd_removed",
@@ -113,14 +158,17 @@ public sealed class MetaProfileRulesTests
         ("recorded", static () => MetaProfileParts.Recorded),
         ("fresh", Fresh),
         ("loss in first fight", static () => MetaProfileParts.FromRuns([
-            MetaProfileParts.Entry(seed: 10, victory: false, actReached: 1) with
-            {
-                Outcome = new RunOutcome(false, 1, 0, 0, 0)
-            }
+            RunHistoryEntry.Create(
+                MetaProfileParts.Entry(seed: 10, victory: false, actReached: 1).Identity,
+                new RunOutcome(false, 1, 0, 0, 0),
+                MetaProfileParts.Entry(seed: 10, victory: false, actReached: 1).Performance,
+                MetaProfileParts.Entry(seed: 10, victory: false, actReached: 1).Build,
+                MetaProfileParts.Defeat.CompletedAtUtc)
         ])),
         ("victory at deepest depth", static () => MetaProfileParts.FromRuns([
             MetaProfileParts.Entry(seed: 11, victory: true, actReached: RunActs.Total, breachDepth: BreachDepthModifiers.MaxBreachDepth)
-        ]))
+        ])),
+        ("historical scoring balance patch", HistoricalBalancePatch)
     ];
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
@@ -136,6 +184,7 @@ public sealed class MetaProfileRulesTests
         MetaProfile restored = parts.Restore();
 
         Assert.Equal(parts.RecordedRuns, restored.RecordedRuns);
+        Assert.Equal(parts.Career, restored.Career);
     }
 
     [Theory]
@@ -160,19 +209,40 @@ public sealed class MetaProfileRulesTests
         Assert.Contains(message, error.Message, StringComparison.Ordinal);
     }
 
+    private static MetaProfileParts HistoricalBalancePatch()
+    {
+        // A run scored under legacy weights/multiplier/grade thresholds preserves its stored values when restored.
+        RunHistoryEntry template = MetaProfileParts.Victory;
+        RunScoreBreakdown legacyScore = new(
+            BaseAndMasteryPoints: 2500,
+            FeatPoints: 400,
+            DepthMultiplierPercent: 120,
+            TotalScore: 3480,
+            Grade: RunGrade.S,
+            Lines: [new RunScoreLine(RunScoreLineKind.VictoryClear, 1, 2500)],
+            Feats: [new RunScoreFeat(RunScoreFeatKind.UnbrokenHull, 400)]);
+        RunHistoryEntry historicalEntry = template with { Score = legacyScore };
+        return MetaProfileParts.FromRuns([historicalEntry]);
+    }
+
     private static MetaProfileParts Fresh() => new(
-        new Dictionary<CommanderDefId, CommanderRecord>(),
-        WinStreaks.Empty,
+        CareerProgress.Empty,
         [],
         [],
         new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>());
 
+    private static MetaProfileParts WithStreaks(WinStreaks streaks) =>
+        MetaProfileParts.Recorded with { Career = MetaProfileParts.Recorded.Career with { Streaks = streaks } };
+
     private static MetaProfileParts WithRecord(Func<CommanderRecord, CommanderRecord> change) =>
         MetaProfileParts.Recorded with
         {
-            CommanderRecords = new Dictionary<CommanderDefId, CommanderRecord>
+            Career = MetaProfileParts.Recorded.Career with
             {
-                [MetaProfileParts.Commander] = change(MetaProfileParts.Recorded.CommanderRecords[MetaProfileParts.Commander])
+                Commanders = new Dictionary<CommanderDefId, CommanderRecord>
+                {
+                    [MetaProfileParts.Commander] = change(MetaProfileParts.Recorded.Career.Commanders[MetaProfileParts.Commander])
+                }
             }
         };
 
@@ -191,14 +261,26 @@ public sealed class MetaProfileRulesTests
 
     private static MetaProfileParts UnretainedEntry()
     {
+        // Indices 0..19 are top wins (recent window), index 20 is the unretained loss (#51), indices 21..50 are top wins.
         List<RunHistoryEntry> runs = [];
-        for (int i = 1; i <= MetaProfile.MaxLeaderboardRuns; i++)
+        for (int i = 1; i <= MetaProfile.MaxRecentRuns; i++)
         {
             runs.Add(MetaProfileParts.Entry((ulong)i, victory: true, actReached: RunActs.Total, breachDepth: 3));
         }
 
-        // Index 50 (>= MaxRecentRuns = 20) and ranked #51 (> MaxLeaderboardRuns = 50).
-        runs.Add(MetaProfileParts.Entry(9999UL, victory: false, actReached: 1) with { Outcome = new RunOutcome(false, 1, 0, 0, 0) });
+        RunHistoryEntry lossTemplate = MetaProfileParts.Entry(9999UL, victory: false, actReached: 1);
+        runs.Add(RunHistoryEntry.Create(
+            lossTemplate.Identity,
+            new RunOutcome(false, 1, 0, 0, 0),
+            lossTemplate.Performance,
+            lossTemplate.Build,
+            lossTemplate.CompletedAtUtc));
+
+        for (int i = MetaProfile.MaxRecentRuns + 1; i <= MetaProfile.MaxLeaderboardRuns; i++)
+        {
+            runs.Add(MetaProfileParts.Entry((ulong)i, victory: true, actReached: RunActs.Total, breachDepth: 3));
+        }
+
         return MetaProfileParts.FromRuns(runs);
     }
 }

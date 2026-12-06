@@ -1,5 +1,5 @@
-using System.Collections.Frozen;
 using AstralBreach.Application.Ports;
+using AstralBreach.Application.Rules;
 using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Content;
@@ -7,10 +7,15 @@ using AstralBreach.Domain.Primitives;
 
 namespace AstralBreach.Client.Diagnostics.Goldens.Leaderboard;
 
-/// <summary>Deterministic empty and populated meta snapshots for the Leaderboard golden scene.</summary>
+/// <summary>Deterministic empty and populated meta snapshots for the Leaderboard golden scene built through Domain/Application.</summary>
 internal static class LeaderboardSnapshots
 {
     private static readonly DateTimeOffset BaseTime = new(2026, 11, 20, 12, 0, 0, TimeSpan.Zero);
+
+    private static readonly Guid VaelisStamp = new("a1000000-0000-4000-8000-000000000005");
+    private static readonly Guid SeleneStamp = new("a1000000-0000-4000-8000-000000000003");
+    private static readonly Guid KaelenStamp = new("a1000000-0000-4000-8000-000000000002");
+    private static readonly Guid VexiaStamp = new("a1000000-0000-4000-8000-000000000001");
 
     public static MetaSnapshot Empty(IContentCatalog catalog)
     {
@@ -21,111 +26,74 @@ internal static class LeaderboardSnapshots
     public static MetaSnapshot Populated(IContentCatalog catalog)
     {
         ArgumentNullException.ThrowIfNull(catalog);
-        List<RunHistorySnapshot> runs =
+        // Recorded oldest to newest so MetaProfile.RecentRuns ends up newest first (vaelis, selene, kaelen, vexia).
+        RecordedRunInput[] runs =
         [
-            WithTuning(catalog, BaseRun(catalog, "vaelis", BattleModeKind.RealtimeBlitz, 5, 5005UL, BaseTime.AddHours(-1), victory: true), extraRelics: 5, hullLost: 0, salvage: 310, upgrades: 5, enchants: 2),
-            WithTuning(catalog, BaseRun(catalog, "selene", BattleModeKind.TacticalClash, 3, 3003UL, BaseTime.AddHours(-4), victory: true), extraRelics: 3, hullLost: 12, salvage: 185, upgrades: 4, enchants: 1),
-            WithTuning(catalog, BaseRun(catalog, "kaelen", BattleModeKind.RealtimeBlitz, 2, 2002UL, BaseTime.AddHours(-8), victory: true), extraRelics: 2, hullLost: 20, salvage: 120, upgrades: 2, enchants: 1),
-            WithTuning(catalog, BaseRun(catalog, "vexia", BattleModeKind.TacticalClash, 1, 1001UL, BaseTime.AddHours(-12), victory: false), extraRelics: 1, hullLost: 0, salvage: 65, upgrades: 1, enchants: 0)
+            RunInput(catalog, new("vexia", VexiaStamp, 1001UL, BattleModeKind.TacticalClash, 1, Victory: false), BaseTime.AddHours(-12), new(1, 0, 65, 1, 0)),
+            RunInput(catalog, new("kaelen", KaelenStamp, 2002UL, BattleModeKind.RealtimeBlitz, 2, Victory: true), BaseTime.AddHours(-8), new(2, 20, 120, 2, 1)),
+            RunInput(catalog, new("selene", SeleneStamp, 3003UL, BattleModeKind.TacticalClash, 3, Victory: true), BaseTime.AddHours(-4), new(3, 12, 185, 4, 1)),
+            RunInput(catalog, new("vaelis", VaelisStamp, 5005UL, BattleModeKind.RealtimeBlitz, 5, Victory: true), BaseTime.AddHours(-1), new(5, 0, 310, 5, 2))
         ];
 
-        List<LeaderboardEntrySnapshot> ranked =
-        [
-            .. runs.OrderByDescending(static r => r.Score.TotalScore)
-                .Select(static (r, i) => new LeaderboardEntrySnapshot(i + 1, r))
-        ];
-
-        RunHistorySnapshot top = ranked[0].Run;
-        Dictionary<CommanderDefId, int> bestDepths = new()
-        {
-            [new("vaelis")] = 5,
-            [new("selene")] = 3,
-            [new("kaelen")] = 2
-        };
-
-        return new MetaSnapshot(
-            new RunRecordsSnapshot(4, 3, 5, bestDepths.ToFrozenDictionary(), top.Score.TotalScore, top.Score.Grade, new WinStreakSnapshot(3, 3)),
-            RecentRuns: runs,
-            Leaderboard: ranked,
-            CommanderStandings: BuildStandings(catalog, runs),
-            Limits: new MetaLimitsSnapshot(20, 50, 3),
-            HeroCosmeticsSnapshot.Empty);
+        return MetaProgression.UnsavedFromRuns(catalog, runs).GetSnapshot();
     }
 
-    private static IReadOnlyList<CommanderStandingSnapshot> BuildStandings(IContentCatalog catalog, List<RunHistorySnapshot> runs)
+    public static RunId SeleneRunId(MetaSnapshot populated)
     {
-        List<CommanderStandingSnapshot> list = [];
-        foreach (CommanderDefinition cmd in catalog.Commanders.Values.OrderBy(static c => c.RosterOrder))
-        {
-            List<RunHistorySnapshot> matching = [.. runs.Where(r => r.CommanderId == cmd.Id)];
-            if (matching.Count == 0)
-            {
-                list.Add(new CommanderStandingSnapshot(cmd.Id, cmd.Name, 0, 0, null, new(0, null), new(0, 0)));
-                continue;
-            }
-
-            RunHistorySnapshot best = matching.OrderByDescending(static r => r.Score.TotalScore).First();
-            int? bestDepth = matching.Where(static r => r.Outcome.Victory).Select(static r => (int?)r.Settings.BreachDepth).Max();
-            list.Add(new CommanderStandingSnapshot(
-                cmd.Id,
-                cmd.Name,
-                matching.Count,
-                matching.Count(static r => r.Outcome.Victory),
-                bestDepth,
-                new(best.Score.TotalScore, best.Score.Grade),
-                new(matching.Sum(static r => r.Outcome.BattlesWon), matching.Sum(static r => r.Outcome.ElitesDefeated))));
-        }
-
-        return list;
+        ArgumentNullException.ThrowIfNull(populated);
+        return populated.Leaderboard.Single(static entry => entry.Run.CommanderId.Value == "selene").Run.Settings.RunId;
     }
 
-    private static RunHistorySnapshot BaseRun(
+    private static RecordedRunInput RunInput(
         IContentCatalog catalog,
-        string commanderKey,
-        BattleModeKind mode,
-        int depth,
-        ulong seed,
+        RunSpec spec,
         DateTimeOffset completedAt,
-        bool victory)
+        RunTuning tuning)
     {
-        CommanderDefinition cmd = catalog.GetCommander(new CommanderDefId(commanderKey));
+        CommanderDefinition cmd = catalog.GetCommander(new CommanderDefId(spec.CommanderKey));
         int maxHp = catalog.GetUnit(cmd.UnitDefId).BaseStats.MaxHp;
-        var settings = new RunSettingsSnapshot(new RunId($"golden-lb-{commanderKey}-{depth}"), seed, mode, depth);
-        var outcome = victory
-            ? new RunOutcomeSnapshot(true, 3, 12 + depth, 2 + (depth / 2), 18 + (depth / 2))
+        var outcome = spec.Victory
+            ? new RunOutcomeSnapshot(true, RuleFigures.Current.Run.LastAct, 12 + spec.Depth, 2 + (spec.Depth / 2), 18 + (spec.Depth / 2))
             : new RunOutcomeSnapshot(false, 2, 6, 1, 10);
-        var telemetry = new RunTelemetrySnapshot(
-            new RunPerformanceSnapshot(victory ? maxHp : 0, maxHp, 0, cmd.StartingKit.DeckCardIds.Count, 0, 0, 0),
-            new RunBuildSnapshot([cmd.StartingKit.RelicId], cmd.StartingKit.DeckCardIds));
-        RunScoreSnapshot score = RunScoreEvaluator.Evaluate(settings, cmd.Id, outcome, telemetry);
-        return new RunHistorySnapshot(settings, cmd.Id, cmd.Name, outcome, telemetry, score, completedAt);
-    }
-
-    private static RunHistorySnapshot WithTuning(
-        IContentCatalog catalog,
-        RunHistorySnapshot run,
-        int extraRelics,
-        int hullLost,
-        int salvage,
-        int upgrades,
-        int enchants)
-    {
-        CommanderDefinition cmd = catalog.GetCommander(run.CommanderId);
-        List<RelicDefId> relics =
+        RelicDefId[] relics =
         [
             cmd.StartingKit.RelicId,
-            .. catalog.Relics.Values.Where(r => r.Id != cmd.StartingKit.RelicId).OrderBy(static r => r.Id.Value, StringComparer.Ordinal).Take(extraRelics).Select(static r => r.Id)
+            .. catalog.Relics.Values
+                .Where(r => r.Id != cmd.StartingKit.RelicId)
+                .OrderBy(static r => r.Id.Value, StringComparer.Ordinal)
+                .Take(tuning.ExtraRelics)
+                .Select(static r => r.Id)
         ];
-        RunPerformanceSnapshot perf = run.Telemetry.Performance with
-        {
-            RemainingHp = run.Outcome.Victory ? run.Telemetry.Performance.MaxHp - hullLost : 0,
-            FinalSalvage = salvage,
-            UpgradedCards = upgrades,
-            EnchantedCards = enchants,
-            EquippedGearCount = upgrades
-        };
-        RunTelemetrySnapshot telemetry = new(perf, run.Telemetry.Build with { RelicIds = relics });
-        RunScoreSnapshot score = RunScoreEvaluator.Evaluate(run.Settings, run.CommanderId, run.Outcome, telemetry);
-        return run with { Telemetry = telemetry, Score = score };
+        var perf = new RunPerformanceInput(
+            RemainingHp: spec.Victory ? maxHp - tuning.HullLost : 0,
+            MaxHp: maxHp,
+            FinalSalvage: tuning.Salvage,
+            DeckSize: cmd.StartingKit.DeckCardIds.Count,
+            UpgradedCards: tuning.Upgrades,
+            EnchantedCards: tuning.Enchants,
+            EquippedGearCount: tuning.Upgrades);
+
+        return new RecordedRunInput(
+            spec.Seed,
+            spec.Stamp,
+            cmd.Id,
+            spec.Mode,
+            spec.Depth,
+            new RecordedRunDetailsInput(outcome, perf, new RunBuildSnapshot(relics, cmd.StartingKit.DeckCardIds), completedAt));
     }
+
+    private sealed record RunSpec(
+        string CommanderKey,
+        Guid Stamp,
+        ulong Seed,
+        BattleModeKind Mode,
+        int Depth,
+        bool Victory);
+
+    private sealed record RunTuning(
+        int ExtraRelics,
+        int HullLost,
+        int Salvage,
+        int Upgrades,
+        int Enchants);
 }

@@ -18,12 +18,12 @@ public sealed class BreachDepthModifiersTests
 
     private static readonly ImmutableArray<BreachDepthModifiers> Expected =
     [
-        new(0, new BreachEnemyModifiers(1.0, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, []),
-        new(1, new BreachEnemyModifiers(1.12, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, [Rule1]),
-        new(2, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, [Rule1, Rule2]),
-        new(3, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(-15, 0), 1.15, [Rule1, Rule2, Rule3]),
-        new(4, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 1), new BreachStartModifiers(-15, 0), 1.15, [Rule1, Rule2, Rule3, Rule4]),
-        new(5, new BreachEnemyModifiers(1.12, 1.12, 1.15, 0.85, 1), new BreachStartModifiers(-15, -10), 1.15, [Rule1, Rule2, Rule3, Rule4, Rule5]),
+        new(0, new BreachEnemyModifiers(1.0, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, 100, []),
+        new(1, new BreachEnemyModifiers(1.12, 1.0, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, 115, [Rule1]),
+        new(2, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(0, 0), 1.0, 130, [Rule1, Rule2]),
+        new(3, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 0), new BreachStartModifiers(-15, 0), 1.15, 150, [Rule1, Rule2, Rule3]),
+        new(4, new BreachEnemyModifiers(1.12, 1.12, 1.0, 1.0, 1), new BreachStartModifiers(-15, 0), 1.15, 175, [Rule1, Rule2, Rule3, Rule4]),
+        new(5, new BreachEnemyModifiers(1.12, 1.12, 1.15, 0.85, 1), new BreachStartModifiers(-15, -10), 1.15, 200, [Rule1, Rule2, Rule3, Rule4, Rule5]),
     ];
 
     [Theory]
@@ -42,6 +42,7 @@ public sealed class BreachDepthModifiersTests
         Assert.Equal(expected.Enemies.HpMultiplier, actual.Enemies.HpMultiplier);
         Assert.Equal(expected.Enemies.DamageMultiplier, actual.Enemies.DamageMultiplier);
         Assert.Equal(expected.ShopPriceMultiplier, actual.ShopPriceMultiplier);
+        Assert.Equal(expected.ScoreMultiplierPercent, actual.ScoreMultiplierPercent);
         Assert.Equal(expected.Start.SalvageDelta, actual.Start.SalvageDelta);
         Assert.Equal(expected.Enemies.WavePulseReduction, actual.Enemies.WavePulseReduction);
         Assert.Equal(expected.Enemies.EliteBossHpBonusMultiplier, actual.Enemies.EliteBossHpBonusMultiplier);

@@ -77,11 +77,7 @@ internal sealed class TitleState
     /// <summary>Applies a complete expedition setup loaded from the leaderboard.</summary>
     public void ApplySetup(CommanderDefId commander, BattleModeKind mode, ulong seed, int breachDepth)
     {
-        if (!BreachDepthModifiers.IsBreachDepth(breachDepth))
-        {
-            throw new ArgumentOutOfRangeException(nameof(breachDepth), breachDepth, $"{breachDepth} is not a breach depth; {BreachDepthModifiers.PlayedRange}.");
-        }
-
+        _ = BreachDepthModifiers.ForDepth(breachDepth);
         _commander = commander;
         Mode = mode;
         Seed = seed;

@@ -93,13 +93,8 @@ public sealed record RuleFigures(
             RunScoreTuning.BlitzCommanderBonus,
             RunScoreTuning.VaultTycoonThreshold,
             RunScoreTuning.VaultTycoonBonus),
-        new ScoreGradeFigures(
-            RunScoreTuning.GradeSPlusMin,
-            RunScoreTuning.GradeSMin,
-            RunScoreTuning.GradeAMin,
-            RunScoreTuning.GradeBMin,
-            RunScoreTuning.GradeCMin),
-        RunScoreTuning.DepthMultiplierPercents);
+        [.. RunScoreTuning.GradeThresholds.Select(static band => new ScoreGradeBandFigure(band.Grade, band.MinScore))],
+        [.. BreachDepthModifiers.All.Select(static depth => new DepthScoreMultiplierFigure(depth.Depth, depth.ScoreMultiplierPercent))]);
 
     private static BreachFigures BreachFiguresNow()
     {
