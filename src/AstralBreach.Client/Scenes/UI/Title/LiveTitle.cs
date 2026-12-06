@@ -1,5 +1,6 @@
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
+using AstralBreach.Client.Scenes.UI.Leaderboard;
 using AstralBreach.Domain.Primitives;
 using Godot;
 
@@ -7,7 +8,7 @@ namespace AstralBreach.Client.Scenes.UI.Title;
 
 /// <summary>
 /// The title's built scene: its backdrop, banner and commander cards, the run configuration bar with its launch row,
-/// and the run codex and hero wardrobe over them. It shows what the title's state holds, and turns the player's picks
+/// and the hero wardrobe over them. It shows what the title's state holds, and turns the player's picks
 /// into the state and the title's signals.
 /// </summary>
 internal sealed class LiveTitle
@@ -19,10 +20,9 @@ internal sealed class LiveTitle
     private readonly SectorSeedColumn _seed;
     private readonly BreachDepthColumn _depth;
     private readonly TitleActionRow _actions;
-    private readonly RunCodexModal _codex;
     private readonly HeroWardrobeModal _wardrobe;
 
-    /// <summary>Builds the title's scene into <paramref name="title"/>, with no commanders yet and both modals closed.</summary>
+    /// <summary>Builds the title's scene into <paramref name="title"/>, with no commanders yet and the wardrobe closed.</summary>
     public LiveTitle(ArtLibrary art, Control title, TitleState state, TitleSignals signals)
     {
         ArgumentNullException.ThrowIfNull(title);
@@ -49,14 +49,13 @@ internal sealed class LiveTitle
         _seed = new SectorSeedColumn(config.Strip, SectorSeed.Text(state.Seed), RollSeed);
         config.AddRule();
         _depth = new BreachDepthColumn(config.Strip, AdjustBreachDepth);
-        _actions = new TitleActionRow(config.Column, Embark, signals.ContinueRun, OpenCodex, OpenWardrobe);
+        _actions = new TitleActionRow(config.Column, Embark, signals.ContinueRun, signals.OpenLeaderboard, OpenWardrobe);
 
-        _codex = new RunCodexModal(title);
         _wardrobe = new HeroWardrobeModal(title, Dress);
     }
 
-    /// <summary>Whether the run codex or the hero wardrobe is open over the title.</summary>
-    public bool AnyModalOpen => _wardrobe.IsOpen || _codex.IsOpen;
+    /// <summary>Whether the hero wardrobe is open over the title.</summary>
+    public bool AnyModalOpen => _wardrobe.IsOpen;
 
     /// <summary>
     /// Shows everything the state holds: the commanders, the run's settings, the launch row and the player's progress.
@@ -64,7 +63,6 @@ internal sealed class LiveTitle
     public void ShowConfigured()
     {
         _wardrobe.Close();
-        _codex.Close();
         _commanders.Show(CommanderCardMapper.Roster(_state.Catalog, _state.Meta.Records), _state.Commander);
         _protocol.Show(RunSetupMapper.Protocol(_state.Mode));
         _depth.Show(RunSetupMapper.Depth(_state.BreachDepth));
@@ -72,27 +70,26 @@ internal sealed class LiveTitle
         ShowMeta();
     }
 
-    /// <summary>Redraws the codex and the wardrobe, and their buttons' tallies, from the player's progress.</summary>
+    /// <summary>Updates commander, mode, seed field, and depth controls after applying a loaded setup.</summary>
+    public void ShowAppliedSetup()
+    {
+        _commanders.ShowSelected(_state.Commander);
+        _protocol.Show(RunSetupMapper.Protocol(_state.Mode));
+        _seed.ShowSeed(SectorSeed.Text(_state.Seed));
+        _depth.Show(RunSetupMapper.Depth(_state.BreachDepth));
+    }
+
+    /// <summary>Redraws the wardrobe and the action row button tallies from the player's progress.</summary>
     public void ShowMeta()
     {
         MetaSnapshot meta = _state.Meta;
-        _actions.ShowCodex(RunCodexMapper.ButtonText(meta.Records));
+        _actions.ShowLeaderboard(LeaderboardButtonText.ForTitle(meta.Records));
         _actions.ShowWardrobe(HeroWardrobeMapper.ButtonText(_state.Catalog, meta.Cosmetics));
-        _codex.Show(RunCodexMapper.Map(meta));
         _wardrobe.Show(HeroWardrobeMapper.Map(_state.Catalog, meta.Cosmetics, _state.Commander));
     }
 
-    /// <summary>Closes the modal on top: the wardrobe while it's open, otherwise the codex.</summary>
-    public void CloseTopModal()
-    {
-        if (_wardrobe.IsOpen)
-        {
-            _wardrobe.Close();
-            return;
-        }
-
-        _codex.Close();
-    }
+    /// <summary>Closes the modal on top: the wardrobe.</summary>
+    public void CloseTopModal() => _wardrobe.Close();
 
     /// <summary>Puts <paramref name="seedText"/> in the seed field, as typing it would.</summary>
     public void TypeSeed(string seedText) => _seed.ShowSeed(seedText);
@@ -124,10 +121,6 @@ internal sealed class LiveTitle
         _state.UseSeed(SectorSeed.Roll(Random.Shared));
         _seed.ShowSeed(SectorSeed.Text(_state.Seed));
     }
-
-    // ShowMeta keeps the codex current, as it shows only the player's progress; the wardrobe, which also shows the
-    // selected commander, is redrawn as it opens.
-    private void OpenCodex() => _codex.Open();
 
     private void OpenWardrobe()
     {

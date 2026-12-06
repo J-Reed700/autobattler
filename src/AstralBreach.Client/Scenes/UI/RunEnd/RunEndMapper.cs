@@ -1,4 +1,5 @@
 using System.Globalization;
+using AstralBreach.Application.Services;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Client.Presentation;
 using AstralBreach.Client.Scenes.UI.Parts;
@@ -8,7 +9,7 @@ using AstralBreach.Domain.Primitives;
 namespace AstralBreach.Client.Scenes.UI.RunEnd;
 
 /// <summary>
-/// Turns a finished run into what the run end shows: the backdrop, the outcome header, the commander, the telemetry,
+/// Turns a finished run into what the run end shows: the backdrop, the outcome header, the commander, score &amp; telemetry,
 /// the debrief, the final boss's cosmetic drop and the relics recovered.
 /// </summary>
 internal static class RunEndMapper
@@ -20,7 +21,11 @@ internal static class RunEndMapper
     /// What the run end shows of <paramref name="run"/>. A lost run's post-mortem shows <paramref name="fatalSummary"/>
     /// (null when no killing blow was recorded) and the last entries of <paramref name="fatalLog"/>.
     /// </summary>
-    public static RunEndModel Map(RunSnapshot run, string? fatalSummary, IReadOnlyList<string> fatalLog)
+    public static RunEndModel Map(
+        RunSnapshot run,
+        string? fatalSummary,
+        IReadOnlyList<string> fatalLog,
+        int? leaderboardRank)
     {
         ArgumentNullException.ThrowIfNull(run);
         ArgumentNullException.ThrowIfNull(fatalLog);
@@ -32,10 +37,24 @@ internal static class RunEndMapper
             BackdropKey(run, victory),
             Outcome(run, victory, accent),
             Commander(run, depth),
-            RunEndStats.For(run, accent),
+            new RunEndTelemetryModel(Score(run, leaderboardRank), RunEndStats.For(run, accent)),
             victory ? RunEndDebriefs.Commendation(run, depth) : RunEndDebriefs.PostMortem(run, fatalSummary, fatalLog),
             run.PhaseState.VictoryCosmeticReward,
             Relics(run.Inventory.Relics));
+    }
+
+    private static RunEndScoreModel Score(RunSnapshot run, int? leaderboardRank)
+    {
+        RunScoreSnapshot evaluated = RunScoreEvaluator.Evaluate(run);
+        string? rankText = leaderboardRank is int rank ? RunScoreText.RankStanding(rank) : null;
+        return new RunEndScoreModel(
+            run.Settings.RunId,
+            evaluated.Grade,
+            RunScoreText.FormatScore(evaluated.TotalScore),
+            RunScoreText.FormatMultiplier(evaluated.DepthMultiplierPercent),
+            rankText,
+            leaderboardRank == 1,
+            [.. evaluated.Feats.Select(static f => (RunScoreText.FeatName(f.Kind), RunScoreText.FeatDescription(f.Kind)))]);
     }
 
     private static string BackdropKey(RunSnapshot run, bool victory)

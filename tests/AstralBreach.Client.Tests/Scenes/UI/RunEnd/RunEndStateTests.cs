@@ -24,12 +24,12 @@ public sealed class RunEndStateTests
     public void TheLatestSummaryIsShownWithItsCatalogAndCosmeticsUntilTheCommanderIsDressed()
     {
         IContentCatalog catalog = _runs.Content.Catalog;
-        RunEndModel summary = RunEndMapper.Map(_runs.Ended(RunPhase.Victory, 3), fatalSummary: null, fatalLog: []);
+        RunEndModel summary = RunEndMapper.Map(_runs.Ended(RunPhase.Victory, 3), fatalSummary: null, fatalLog: [], leaderboardRank: 1);
         HeroCosmeticsSnapshot given = HeroCosmeticsSnapshot.Empty with { };
         HeroCosmeticsSnapshot dressed = HeroCosmeticsSnapshot.Empty with { };
         var state = new RunEndState();
 
-        state.Summarise(RunEndMapper.Map(_runs.Ended(RunPhase.Defeat, 2), fatalSummary: null, fatalLog: []), catalog, HeroCosmeticsSnapshot.Empty);
+        state.Summarise(RunEndMapper.Map(_runs.Ended(RunPhase.Defeat, 2), fatalSummary: null, fatalLog: [], leaderboardRank: null), catalog, HeroCosmeticsSnapshot.Empty);
         state.Summarise(summary, catalog, given);
         Assert.True(state.Summarised);
         Assert.Same(summary, state.Shown);

@@ -17,9 +17,13 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
 
     private readonly RealContentFixture _content;
     private readonly TempSaveDirectory _directory = new();
-    private readonly MetaProfile _profile = TwoRunProfile();
+    private readonly MetaProfile _profile;
 
-    public MetaRepositoryRoundTripTests(RealContentFixture content) => _content = content;
+    public MetaRepositoryRoundTripTests(RealContentFixture content)
+    {
+        _content = content;
+        _profile = TwoRunProfile();
+    }
 
     public void Dispose() => _directory.Dispose();
 
@@ -102,9 +106,11 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
         return new JsonMetaRepository(MetaPath).Load(_content.Catalog).Value!;
     }
 
-    private static MetaProfile TwoRunProfile()
+    private MetaProfile TwoRunProfile()
     {
         var completedAt = new DateTimeOffset(2026, 11, 29, 6, 30, 0, TimeSpan.Zero);
+        var vaelisCmd = _content.Catalog.GetCommander(Vaelis);
+        var kaelenCmd = _content.Catalog.GetCommander(Kaelen);
         return MetaProfile.Empty
             .RecordRun(new RunHistoryEntry(
                 new RunIdentity(
@@ -113,7 +119,9 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                     CommanderId: Vaelis,
                     Mode: BattleModeKind.TacticalClash,
                     BreachDepth: 3),
-                new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 11, ElitesDefeated: 2),
+                new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 11, ElitesDefeated: 2, FloorsCleared: 20),
+                new RunPerformance(60, 75, 140, vaelisCmd.StartingKit.DeckCardIds.Count, 2, 1, 2),
+                new RunBuildSummary([vabilisRelic(vabilis: vaelisCmd)], vaelisCmd.StartingKit.DeckCardIds),
                 CompletedAtUtc: completedAt))
             .RecordRun(new RunHistoryEntry(
                 new RunIdentity(
@@ -122,7 +130,11 @@ public sealed class MetaRepositoryRoundTripTests : IClassFixture<RealContentFixt
                     CommanderId: Kaelen,
                     Mode: BattleModeKind.RealtimeBlitz,
                     BreachDepth: 5),
-                new RunOutcome(Victory: false, ActReached: 2, BattlesWon: 5, ElitesDefeated: 1),
+                new RunOutcome(Victory: false, ActReached: 2, BattlesWon: 5, ElitesDefeated: 1, FloorsCleared: 9),
+                new RunPerformance(0, 80, 50, kaelenCmd.StartingKit.DeckCardIds.Count, 1, 0, 0),
+                new RunBuildSummary([kaelenCmd.StartingKit.RelicId], kaelenCmd.StartingKit.DeckCardIds),
                 CompletedAtUtc: completedAt.AddHours(1)));
+
+        static RelicDefId vabilisRelic(AstralBreach.Domain.Content.CommanderDefinition vabilis) => vabilis.StartingKit.RelicId;
     }
 }

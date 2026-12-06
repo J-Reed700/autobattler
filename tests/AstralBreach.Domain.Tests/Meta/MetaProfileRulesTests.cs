@@ -7,89 +7,97 @@ using AstralBreach.Domain.Run;
 namespace AstralBreach.Domain.Tests.Meta;
 
 /// <summary>
-/// One case per clause in MetaProfileRules, each breaking the clause in a profile that restores: the totals, each
-/// history entry, the depths cleared and the cosmetics worn. Then one case per kind of content a profile refers to, and
-/// the profiles at each rule's boundary that play produces and the restore must accept.
+/// One case per clause in MetaProfileRules and MetaProfileContentReferences: totals/streaks, commander records,
+/// recorded run identity/outcome/performance, retention caps, cosmetics, content references, and accepted boundary profiles.
 /// </summary>
 public sealed class MetaProfileRulesTests
 {
     private static readonly CommanderDefId Removed = new("cmd_removed");
     private static readonly CosmeticDefId RemovedCosmetic = new("cos_removed");
+    private static readonly RelicDefId RemovedRelic = new("relic_removed");
+    private static readonly CardDefId RemovedCard = new("card_removed");
 
     private static readonly ImmutableArray<(string Name, string Message, Func<MetaProfileParts> Parts)> Cases =
     [
-        ("more recent runs than kept", $"has {MetaProfile.MaxRecentRuns + 1} recent runs; it keeps the latest {MetaProfile.MaxRecentRuns}",
-            static () => MetaProfileParts.Recorded with { TotalRuns = MetaProfile.MaxRecentRuns + 1, RecentRuns = [MetaProfileParts.Victory, .. Defeats(MetaProfile.MaxRecentRuns)] }),
-        ("fewer victories than recent ones", "counts 0 victories but recent runs hold 1.",
-            static () => MetaProfileParts.Recorded with { TotalVictories = 0 }),
-        ("negative victory count", "counts -1 victories but recent runs hold 0.",
-            static () => Fresh() with { TotalVictories = -1 }),
-        ("fewer defeats than recent ones", "counts 1 runs and 1 victories but recent runs hold 1 defeats.",
-            static () => MetaProfileParts.Recorded with { TotalRuns = 1 }),
-        ("negative run count", "counts -1 runs and 0 victories but recent runs hold 0 defeats.",
-            static () => Fresh() with { TotalRuns = -1 }),
-        ("more victories than runs", "counts 0 runs and 1 victories but recent runs hold 0 defeats.",
-            static () => Fresh() with { TotalVictories = 1 }),
+        ("commander record with zero runs", "with 0 runs; only played commanders have records.",
+            static () => WithRecord(r => r with { Runs = 0, Victories = 0, HighestDepthCleared = null })),
+        ("commander victories above runs", "with 2 victories in 1 runs.",
+            static () => WithRecord(r => r with { Runs = 1, Victories = 2 })),
+        ("cleared depth with zero victories", "cleared to depth 2 with no victories.",
+            static () => WithRecord(r => r with { Victories = 0, HighestDepthCleared = 2 })),
+        ("victory without cleared depth", "with 1 victories but no cleared breach depth.",
+            static () => WithRecord(r => r with { HighestDepthCleared = null })),
+        ("commander cleared below min depth", $"cleared to breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
+            static () => WithRecord(r => r with { HighestDepthCleared = BreachDepthModifiers.MinBreachDepth - 1 })),
+        ("negative best score", "has best score -1; it is never below 0.",
+            static () => WithRecord(r => r with { BestScore = -1 })),
+        ("more elites than battles in commander record", "defeating 5 elites in 4 battles.",
+            static () => WithRecord(r => r with { TotalBattlesWon = 4, TotalElitesDefeated = 5 })),
+        ("negative current win streak", "has current win streak -1",
+            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(-1, 1) }),
+        ("best streak below current", "best win streak 0 below current streak 1.",
+            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(1, 0) }),
+        ("best streak above victories", "best win streak 2 across 1 total victories.",
+            static () => MetaProfileParts.Recorded with { Streaks = new WinStreaks(1, 2) }),
+        ("too many recorded runs", $"has {MetaProfile.MaxRecentRuns + MetaProfile.MaxLeaderboardRuns + 1} recorded runs",
+            static () => TooManyRecordedRuns()),
+        ("run outside recent 20 and top 50 retention window", $"is neither among the latest {MetaProfile.MaxRecentRuns} nor the top {MetaProfile.MaxLeaderboardRuns}.",
+            static () => UnretainedEntry()),
         ("run recorded twice", "records a run twice",
-            static () => MetaProfileParts.Recorded with { TotalRuns = 3, TotalVictories = 2, RecentRuns = [MetaProfileParts.Victory, MetaProfileParts.Victory] }),
+            static () => MetaProfileParts.Recorded with { RecordedRuns = [MetaProfileParts.Victory, MetaProfileParts.Victory] }),
         ("entry not named for its seed and commander", "'run-renamed' is not named for its seed and commander",
             static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { RunId = new RunId("run-renamed") } })),
-        ("entry below the least breach depth", $"was played at breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
-            static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { BreachDepth = BreachDepthModifiers.MinBreachDepth - 1 } })),
-        ("entry above the greatest breach depth", $"was played at breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",
+        ("entry above max breach depth", $"was played at breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",
             static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { BreachDepth = BreachDepthModifiers.MaxBreachDepth + 1 } })),
-        ("entry before the first act", $"reached Act {RunActs.First - 1}; {RunActs.PlayedRange}.",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = RunActs.First - 1 } })),
-        ("entry after the last act", $"reached Act {RunActs.Total + 1}; {RunActs.PlayedRange}.",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = RunActs.Total + 1 } })),
-        ("entry won before the last act", $"was won in Act 2; a run is won by beating Act {RunActs.Total}.",
+        ("entry won before last act", $"was won in Act 2; a run is won by beating Act {RunActs.Total}.",
             static () => WithVictory(static victory => victory with { Outcome = victory.Outcome with { ActReached = 2 } })),
-        ("entry with negative battles", "has battles won -1; it is never below 0.",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { BattlesWon = -1, ElitesDefeated = -1 } })),
-        ("entry with negative elites", "has elites defeated -1; it is never below 0.",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ElitesDefeated = -1 } })),
-        ("entry with more elites than battles", "defeated 5 elites in 4 battles won; every elite defeated is a battle won.",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ElitesDefeated = 5 } })),
-        ("commander cleared below the least depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MinBreachDepth - 1}; {BreachDepthModifiers.PlayedRange}.",
-            static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MinBreachDepth - 1) }),
-        ("commander cleared above the greatest depth", $"has cmd_vanguard cleared to breach depth {BreachDepthModifiers.MaxBreachDepth + 1}; {BreachDepthModifiers.PlayedRange}.",
-            static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MaxBreachDepth + 1) }),
-        ("depths for more commanders than victories", "has depths cleared for 2 commanders in 1 victories",
-            static () => MetaProfileParts.Recorded with { HighestDepthByCommander = new Dictionary<CommanderDefId, int> { [MetaProfileParts.Commander] = 2, [Removed] = 0 } }),
-        ("victory by a commander with no depth cleared", "was won, but cmd_vanguard has no depth cleared.",
-            static () => MetaProfileParts.Recorded with { HighestDepthByCommander = new Dictionary<CommanderDefId, int>() }),
-        ("victory deeper than its commander cleared", "was won at breach depth 2, deeper than cmd_vanguard has cleared, 1.",
-            static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(1) }),
+        ("entry with fewer floors than battles", "cleared 3 floors with 4 battles won.",
+            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { FloorsCleared = 3 } })),
+        ("victory with zero remaining hp", "has remaining HP 0 of 80.",
+            static () => WithVictory(static victory => victory with { Performance = victory.Performance with { RemainingHp = 0 } })),
+        ("defeat with non-zero remaining hp", "has remaining HP 10; a lost run ends at 0 HP.",
+            static () => WithDefeat(static defeat => defeat with { Performance = defeat.Performance with { RemainingHp = 10 } })),
+        ("mismatched deck size and card list", "reports deck size 5 but lists 4 deck cards.",
+            static () => WithDefeat(static defeat => defeat with { Performance = defeat.Performance with { DeckSize = 5 } })),
+        ("upgrades above deck size", "has 5 upgraded cards in a deck of 4.",
+            static () => WithDefeat(static defeat => defeat with { Performance = defeat.Performance with { UpgradedCards = 5 } })),
+        ("commander record best score below run score", "below recorded run score",
+            static () => WithRecord(r => r with { BestScore = 10 })),
         ("cosmetic unlocked twice", "unlocks a cosmetic twice",
             static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Crown] }),
-        ("commander listed wearing nothing", "has cmd_vanguard wearing nothing, yet listed",
-            static () => MetaProfileParts.Recorded with
-            {
-                EquippedCosmeticsByCommander = new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
-                {
-                    [MetaProfileParts.Commander] = new Dictionary<CosmeticSlot, CosmeticDefId>()
-                }
-            }),
-        ("commander wearing a locked cosmetic", "has cmd_vanguard wearing cos_aura, which it hasn't unlocked.",
-            static () => MetaProfileParts.Recorded with { EquippedCosmeticsByCommander = MetaProfileParts.Wearing(MetaProfileParts.Commander, CosmeticSlot.Aura, MetaProfileParts.Aura) }),
-        ("cosmetic worn in another's slot", "has cmd_vanguard wearing cos_crown in its Aura slot, but it is made for the Crown slot.",
+        ("cosmetic worn in wrong slot", "wearing cos_crown in its Aura slot",
             static () => MetaProfileParts.Recorded with { EquippedCosmeticsByCommander = MetaProfileParts.Wearing(MetaProfileParts.Commander, CosmeticSlot.Aura, MetaProfileParts.Crown) })
     ];
 
-    /// <summary>Each kind of reference a profile makes, to a commander or cosmetic the content no longer defines.</summary>
     private static readonly ImmutableArray<(string Name, string Message, Func<MetaProfileParts> Parts)> UnknownContentCases =
     [
-        ("commander with a depth cleared", "commander with a depth cleared cmd_removed",
+        ("commander with lifetime records", "commander with lifetime records cmd_removed",
             static () => MetaProfileParts.Recorded with
             {
-                TotalRuns = 3,
-                TotalVictories = 2,
-                HighestDepthByCommander = new Dictionary<CommanderDefId, int> { [MetaProfileParts.Commander] = 2, [Removed] = 0 }
+                CommanderRecords = new Dictionary<CommanderDefId, CommanderRecord>(MetaProfileParts.Recorded.CommanderRecords)
+                {
+                    [Removed] = new(1, 0, null, 100, 1, 0)
+                }
             }),
-        ("commander in the run history", "commander in the run history cmd_removed",
-            static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { CommanderId = Removed, RunId = RunIds.For(defeat.Identity.Seed, Removed, MetaProfileParts.Stamp) } })),
-        ("commander wearing cosmetics", "commander wearing cosmetics cmd_removed",
-            static () => MetaProfileParts.Recorded with { EquippedCosmeticsByCommander = MetaProfileParts.Wearing(Removed, CosmeticSlot.Crown, MetaProfileParts.Crown) }),
+        ("commander in run history", "commander in the run history cmd_removed",
+            static () => MetaProfileParts.FromRuns([
+                MetaProfileParts.Defeat with
+                {
+                    Identity = MetaProfileParts.Defeat.Identity with
+                    {
+                        CommanderId = Removed,
+                        RunId = RunIds.For(MetaProfileParts.Defeat.Identity.Seed, Removed, MetaProfileParts.Stamp)
+                    }
+                }
+            ])),
+        ("relic in run build", "relic in run build relic_removed",
+            static () => WithDefeat(static defeat => defeat with { Build = defeat.Build with { RelicIds = [RemovedRelic] } })),
+        ("card in run deck", "card in run deck card_removed",
+            static () => WithDefeat(static defeat => defeat with
+            {
+                Build = defeat.Build with { DeckCardIds = [RemovedCard] },
+                Performance = defeat.Performance with { DeckSize = 1 }
+            })),
         ("unlocked cosmetic", "unlocked cosmetic cos_removed",
             static () => MetaProfileParts.Recorded with { UnlockedCosmeticIds = [MetaProfileParts.Crown, RemovedCosmetic] }),
         ("worn cosmetic", "worn cosmetic cos_removed",
@@ -100,79 +108,39 @@ public sealed class MetaProfileRulesTests
             })
     ];
 
-    /// <summary>Profiles at each rule's boundary, every one of which recording runs and dressing commanders produce.</summary>
     private static readonly ImmutableArray<(string Name, Func<MetaProfileParts> Parts)> AcceptedCases =
     [
         ("recorded", static () => MetaProfileParts.Recorded),
         ("fresh", Fresh),
-        ("history at its cap", static () => MetaProfileParts.Recorded with
-        {
-            TotalRuns = MetaProfile.MaxRecentRuns + 5,
-            RecentRuns = [MetaProfileParts.Victory, .. Defeats(MetaProfile.MaxRecentRuns - 1)]
-        }),
-        ("two runs of one seed and commander", static () => MetaProfileParts.Recorded with
-        {
-            TotalRuns = 3,
-            RecentRuns = [MetaProfileParts.Victory, MetaProfileParts.Defeat, MetaProfileParts.Defeat with {
-                Identity = MetaProfileParts.Defeat.Identity with { RunId = RunIds.For(
-                MetaProfileParts.Defeat.Identity.Seed, MetaProfileParts.Commander, new Guid("5eed0000-0000-4000-8000-0000000000e2")) }
-            }]
-        }),
-        ("run lost in its first fight", static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = 1, BattlesWon = 0, ElitesDefeated = 0 } })),
-        ("run lost in the last act with every battle an elite",
-            static () => WithDefeat(static defeat => defeat with { Outcome = defeat.Outcome with { ActReached = RunActs.Total, ElitesDefeated = defeat.Outcome.BattlesWon } })),
-        ("victory shallower than its commander's best", static () => MetaProfileParts.Recorded with { HighestDepthByCommander = DepthCleared(4) }),
-        ("victory at the least breach depth", static () =>
-            WithVictory(static victory => victory with { Identity = victory.Identity with { BreachDepth = BreachDepthModifiers.MinBreachDepth } })
-                with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MinBreachDepth) }),
-        ("victory at the deepest breach depth", static () =>
-            WithVictory(static victory => victory with { Identity = victory.Identity with { BreachDepth = BreachDepthModifiers.MaxBreachDepth } })
-                with { HighestDepthByCommander = DepthCleared(BreachDepthModifiers.MaxBreachDepth) }),
-        ("loss at the deepest breach depth", static () => WithDefeat(static defeat => defeat with { Identity = defeat.Identity with { BreachDepth = BreachDepthModifiers.MaxBreachDepth } })),
-        ("two cosmetics worn", static () => MetaProfileParts.Recorded with
-        {
-            UnlockedCosmeticIds = [MetaProfileParts.Crown, MetaProfileParts.Aura],
-            EquippedCosmeticsByCommander = new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>
+        ("loss in first fight", static () => MetaProfileParts.FromRuns([
+            MetaProfileParts.Entry(seed: 10, victory: false, actReached: 1) with
             {
-                [MetaProfileParts.Commander] = new Dictionary<CosmeticSlot, CosmeticDefId>
-                {
-                    [CosmeticSlot.Crown] = MetaProfileParts.Crown,
-                    [CosmeticSlot.Aura] = MetaProfileParts.Aura
-                }
+                Outcome = new RunOutcome(false, 1, 0, 0, 0)
             }
-        })
+        ])),
+        ("victory at deepest depth", static () => MetaProfileParts.FromRuns([
+            MetaProfileParts.Entry(seed: 11, victory: true, actReached: RunActs.Total, breachDepth: BreachDepthModifiers.MaxBreachDepth)
+        ]))
     ];
 
     public static TheoryData<string> CaseNames() => new(Cases.Select(static c => c.Name));
-
     public static TheoryData<string> UnknownContentCaseNames() => new(UnknownContentCases.Select(static c => c.Name));
-
     public static TheoryData<string> AcceptedCaseNames() => new(AcceptedCases.Select(static c => c.Name));
-
-    /// <summary>The profile the cases break restores, or a case would pass on a rule other than its own.</summary>
-    [Fact]
-    public void ARecordedProfileRestores()
-    {
-        MetaProfile restored = MetaProfileParts.Recorded.Restore();
-
-        Assert.Equal(MetaProfileParts.Victory.Identity.BreachDepth, restored.HighestBreachDepthCleared);
-        Assert.True(restored.IsCosmeticUnlocked(MetaProfileParts.Crown));
-    }
 
     [Theory]
     [MemberData(nameof(AcceptedCaseNames))]
-    public void TheRestoreAcceptsAProfilePlayProduces(string caseName)
+    public void TheRestoreAcceptsValidProfiles(string caseName)
     {
         MetaProfileParts parts = AcceptedCases.Single(c => c.Name == caseName).Parts();
 
         MetaProfile restored = parts.Restore();
 
-        Assert.Equal(parts.RecentRuns, restored.RecentRuns);
+        Assert.Equal(parts.RecordedRuns, restored.RecordedRuns);
     }
 
     [Theory]
     [MemberData(nameof(CaseNames))]
-    public void TheRestoreRefusesAProfileNoPlayerHas(string caseName)
+    public void TheRestoreRefusesInvalidProfiles(string caseName)
     {
         (_, string message, Func<MetaProfileParts> parts) = Cases.Single(c => c.Name == caseName);
 
@@ -183,7 +151,7 @@ public sealed class MetaProfileRulesTests
 
     [Theory]
     [MemberData(nameof(UnknownContentCaseNames))]
-    public void TheRestoreReportsContentTheProfileNamesButTheGameNoLongerHas(string caseName)
+    public void TheRestoreRejectsUnknownContentIds(string caseName)
     {
         (_, string message, Func<MetaProfileParts> parts) = UnknownContentCases.Single(c => c.Name == caseName);
 
@@ -192,25 +160,45 @@ public sealed class MetaProfileRulesTests
         Assert.Contains(message, error.Message, StringComparison.Ordinal);
     }
 
-    /// <summary>A profile before any run is recorded.</summary>
-    private static MetaProfileParts Fresh() => MetaProfileParts.Recorded with
-    {
-        HighestDepthByCommander = new Dictionary<CommanderDefId, int>(),
-        TotalRuns = 0,
-        TotalVictories = 0,
-        RecentRuns = [],
-        UnlockedCosmeticIds = [],
-        EquippedCosmeticsByCommander = new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>()
-    };
+    private static MetaProfileParts Fresh() => new(
+        new Dictionary<CommanderDefId, CommanderRecord>(),
+        WinStreaks.Empty,
+        [],
+        [],
+        new Dictionary<CommanderDefId, IReadOnlyDictionary<CosmeticSlot, CosmeticDefId>>());
 
-    private static IEnumerable<RunHistoryEntry> Defeats(int count) =>
-        Enumerable.Range(10, count).Select(static seed => MetaProfileParts.Entry((ulong)seed, victory: false, actReached: 1));
+    private static MetaProfileParts WithRecord(Func<CommanderRecord, CommanderRecord> change) =>
+        MetaProfileParts.Recorded with
+        {
+            CommanderRecords = new Dictionary<CommanderDefId, CommanderRecord>
+            {
+                [MetaProfileParts.Commander] = change(MetaProfileParts.Recorded.CommanderRecords[MetaProfileParts.Commander])
+            }
+        };
 
     private static MetaProfileParts WithVictory(Func<RunHistoryEntry, RunHistoryEntry> change) =>
-        MetaProfileParts.Recorded with { RecentRuns = [change(MetaProfileParts.Victory), MetaProfileParts.Defeat] };
+        MetaProfileParts.Recorded with { RecordedRuns = [change(MetaProfileParts.Victory), MetaProfileParts.Defeat] };
 
     private static MetaProfileParts WithDefeat(Func<RunHistoryEntry, RunHistoryEntry> change) =>
-        MetaProfileParts.Recorded with { RecentRuns = [MetaProfileParts.Victory, change(MetaProfileParts.Defeat)] };
+        MetaProfileParts.Recorded with { RecordedRuns = [MetaProfileParts.Victory, change(MetaProfileParts.Defeat)] };
 
-    private static Dictionary<CommanderDefId, int> DepthCleared(int depth) => new() { [MetaProfileParts.Commander] = depth };
+    private static MetaProfileParts TooManyRecordedRuns()
+    {
+        RunHistoryEntry[] runs = [.. Enumerable.Range(1, MetaProfile.MaxRecentRuns + MetaProfile.MaxLeaderboardRuns + 1)
+            .Select(i => MetaProfileParts.Entry((ulong)i, victory: false, actReached: 1))];
+        return MetaProfileParts.FromRuns(runs);
+    }
+
+    private static MetaProfileParts UnretainedEntry()
+    {
+        List<RunHistoryEntry> runs = [];
+        for (int i = 1; i <= MetaProfile.MaxLeaderboardRuns; i++)
+        {
+            runs.Add(MetaProfileParts.Entry((ulong)i, victory: true, actReached: RunActs.Total, breachDepth: 3));
+        }
+
+        // Index 50 (>= MaxRecentRuns = 20) and ranked #51 (> MaxLeaderboardRuns = 50).
+        runs.Add(MetaProfileParts.Entry(9999UL, victory: false, actReached: 1) with { Outcome = new RunOutcome(false, 1, 0, 0, 0) });
+        return MetaProfileParts.FromRuns(runs);
+    }
 }

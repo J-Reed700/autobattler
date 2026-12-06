@@ -14,13 +14,14 @@ internal sealed class LiveRunEnd
 {
     // The summary's top and bottom padding, small enough that the tightest debrief, with its shelf of
     // RelicCard.Height cards, fits on one screen without scrolling.
-    private const int SummaryPaddingVertical = 25;
+    private const int SummaryPaddingVertical = 16;
 
     private readonly RunEndState _state;
     private readonly SwitchableBackdrop _backdrop;
     private readonly ColorRect _topAccentBar;
     private readonly RunEndHeader _header;
     private readonly RunEndCommanderTray _commander;
+    private readonly RunEndScorePanel _score;
     private readonly RunEndStatGrid _stats;
     private readonly RunEndDebrief _debrief;
     private readonly CosmeticTrophyShowcase _victoryTrophy;
@@ -45,6 +46,7 @@ internal sealed class LiveRunEnd
 
         _header = new RunEndHeader(rootCol);
         _commander = new RunEndCommanderTray(art, rootCol);
+        _score = new RunEndScorePanel(rootCol);
         _stats = new RunEndStatGrid(rootCol);
         _debrief = new RunEndDebrief(rootCol);
 
@@ -54,7 +56,7 @@ internal sealed class LiveRunEnd
 
         _relics = new RunEndRelicShelf(art, rootCol);
         rootCol.AddChild(AstralUiKit.CreateFiligreeDivider(AstralPalette.HairlineStrong, 0.65f));
-        RunEndActions.Add(rootCol, signals.PlayAgain, signals.ReturnToTitle);
+        RunEndActions.Add(rootCol, signals.PlayAgain, signals.OpenLeaderboard, signals.ReturnToTitle);
     }
 
     /// <summary>Shows the backdrop the state's summary names.</summary>
@@ -69,7 +71,8 @@ internal sealed class LiveRunEnd
         _topAccentBar.Color = accent;
         _header.Show(summary.Outcome, accent);
         _commander.Show(summary.Commander);
-        _stats.Show(summary.Stats);
+        _score.Show(summary.Telemetry.Score);
+        _stats.Show(summary.Telemetry.Stats);
         _debrief.Show(summary.Debrief, accent);
         _victoryTrophy.ShowTrophy(summary.Trophy, summary.Commander.Id, _state.Catalog, _state.Cosmetics);
         _relics.Show(summary.Relics);
@@ -96,8 +99,8 @@ internal sealed class LiveRunEnd
         };
         outerMargin.AddThemeConstantOverride("margin_left", 56);
         outerMargin.AddThemeConstantOverride("margin_right", 56);
-        outerMargin.AddThemeConstantOverride("margin_top", 28);
-        outerMargin.AddThemeConstantOverride("margin_bottom", 28);
+        outerMargin.AddThemeConstantOverride("margin_top", 14);
+        outerMargin.AddThemeConstantOverride("margin_bottom", 14);
         scroll.AddChild(outerMargin);
 
         var center = new CenterContainer
@@ -143,7 +146,7 @@ internal sealed class LiveRunEnd
         panelShell.AddChild(innerMargin);
 
         var rootCol = new VBoxContainer { SizeFlagsHorizontal = Control.SizeFlags.ExpandFill };
-        rootCol.AddThemeConstantOverride("separation", 20);
+        rootCol.AddThemeConstantOverride("separation", 12);
         innerMargin.AddChild(rootCol);
         return rootCol;
     }

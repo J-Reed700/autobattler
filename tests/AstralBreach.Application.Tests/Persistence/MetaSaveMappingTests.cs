@@ -26,8 +26,8 @@ public sealed class MetaSaveMappingTests : IDisposable
     {
         string path = _directory.PathFor(MetaFileName);
         File.WriteAllText(path, $$"""
-            { "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": 0,
-              "totalVictories": 0, "recentRuns": [], "unlockedCosmeticIds": ["a"],
+            { "schemaVersion": 2, "profile": { "commanderRecords": {}, "streaks": { "current": 0, "best": 0 },
+              "recordedRuns": [], "unlockedCosmeticIds": ["a"],
               "equippedCosmeticsByCommander": { "vaelis": { "{{slotName}}": "a" } } } }
             """);
 

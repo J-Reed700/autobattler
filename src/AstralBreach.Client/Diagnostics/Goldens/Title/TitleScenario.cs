@@ -8,11 +8,11 @@ using Godot;
 namespace AstralBreach.Client.Diagnostics.Goldens.Title;
 
 /// <summary>
-/// The title golden's script. A first launch opens and closes the empty codex and wardrobe, walks every commander, both
-/// modes and the breach depth's range, and embarks with typed seeds, coming back to the title after each run it starts,
-/// then continues the saved run by the button and by the smoke test's hooks. A seasoned profile then shows its lost
-/// expeditions and dresses a commander in its trophies, with stray keys and a held Escape on the way, and made progress
-/// shows the victories no quick run reaches. Last, the wardrobe opened over a typed seed closes by Escape.
+/// The title golden's script. A first launch checks Escape, opens and closes the wardrobe, and presses LEADERBOARD,
+/// walks every commander, both modes and the breach depth's range, and embarks with typed seeds, coming back to the title
+/// after each run it starts, then continues the saved run by the button and by the smoke test's hooks. A seasoned profile
+/// then shows its lost expeditions on LEADERBOARD and dresses a commander in its trophies, with stray keys and a held Escape
+/// on the way, made progress shows cleared depths and scores, and ApplyRunSetup + TypedUnderTheWardrobe are exercised.
 /// </summary>
 internal sealed class TitleScenario
 {
@@ -24,7 +24,7 @@ internal sealed class TitleScenario
     private const string Deeper = "+";
     private const string Embark = "EMBARK INTO THE BREACH";
     private const string Continue = "CONTINUE SAVED RUN";
-    private const string Codex = "RUN CODEX";
+    private const string Leaderboard = "LEADERBOARD";
     private const string Wardrobe = "WARDROBE";
     private const string Close = "CLOSE";
     private const string Equip = "EQUIP";
@@ -72,8 +72,7 @@ internal sealed class TitleScenario
             () => _stage.Launch(TitleProfile.FirstLaunch(_catalog)),
             "first launch: nothing owned, no expedition finished and none saved, so no CONTINUE"),
         () => _steps.Key(Key.Escape, "Escape with nothing open, which the title leaves unhandled"),
-        () => OnPage(() => Starting(Codex), "RUN CODEX: an empty archive"),
-        () => _steps.Click(Button(Close, 0), "the codex closed by its CLOSE"),
+        () => OnPage(() => Starting(Leaderboard), "LEADERBOARD button pressed on empty profile"),
         () => OnPage(() => Starting(Wardrobe), "WARDROBE: every trophy locked"),
         () => _steps.Key(Key.Escape, "the wardrobe closed by Escape"));
 
@@ -102,9 +101,7 @@ internal sealed class TitleScenario
         () => OnPage(() => Commander(Kaelen), "Kaelen for the first expedition"),
         () => OnPage(SeedField, "the seed field focused, for the numeric seed 424242"),
         () => _keyboard.Retype(SeedField(), "424242", "the numeric seed 424242 typed"),
-        () => OnPage(() => Starting(Codex), "RUN CODEX, which takes the focus from the seed field"),
-        () => _steps.Key(Key.Escape, "the codex closed by Escape, which the seed field no longer takes"),
-        () => _steps.Key(Key.Escape, "Escape with the codex closed, which the title leaves unhandled"),
+        () => _steps.Key(Key.Escape, "Escape with the seed field focused and no modal open"),
         () => Embarking("the numeric seed 424242"),
         () => OnPage(() => Button(Tactical, 0), "Tactical Clash for the next expeditions"),
         () => Expedition("astral tide ", "the text seed 'astral tide ', hashed"),
@@ -124,10 +121,7 @@ internal sealed class TitleScenario
         () => RoomSteps.Call(
             () => _stage.Launch(TitleProfile.Seasoned(_catalog)),
             "launched with a seasoned profile: three trophies, two lost expeditions, no saved run"),
-        () => OnPage(() => Starting(Codex), "RUN CODEX: two lost expeditions"),
-        () => _steps.ClickAt(Backdrop, "a click on the codex's backdrop, which leaves the codex open"),
-        () => _steps.Key(Key.Enter, "Enter, which leaves the codex open: only Escape closes it"),
-        () => _steps.Key(Key.Escape, "the codex closed by Escape"));
+        () => OnPage(() => Starting(Leaderboard), "LEADERBOARD requested with two lost expeditions"));
 
     private IEnumerable<GoldenCue> Dressing() => RoomSteps.InOrder(
         () => OnPage(() => Commander(Kaelen), "Kaelen selected"),
@@ -148,9 +142,11 @@ internal sealed class TitleScenario
     private IEnumerable<GoldenCue> MadeProgress() => RoomSteps.InOrder(
         () => RoomSteps.Call(
             () => _stage.ShowMade(meta => TitleSnapshots.TwoVictories(meta, _catalog)),
-            "made: two victories before the latest loss, with cleared depths on Selene's and Solarius's cards"),
-        () => OnPage(() => Starting(Codex), "RUN CODEX: two victories and a defeat"),
-        () => _steps.Click(Button(Close, 0), "the codex closed by its CLOSE"));
+            "made: two victories before the latest loss, with cleared depths and top score on title"),
+        () => OnPage(() => Starting(Leaderboard), "LEADERBOARD requested with victories"),
+        () => RoomSteps.Call(
+            () => _title.ApplyRunSetup(new CommanderDefId("selene"), BattleModeKind.RealtimeBlitz, 777UL, 3),
+            "setup loaded from leaderboard: Selene, Blitz, seed 777, Depth 3"));
 
     // A modal opened over the seed field the player typed in takes the keyboard from it, so Escape closes the modal: the
     // codex's case in TypedSeeds, the wardrobe's here.
