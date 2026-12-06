@@ -27,9 +27,9 @@ public sealed class StandeeSizeTests
     [Fact]
     public void EachSizeIsBiggerThanTheOneBelow()
     {
-        Assert.Equal(new StandeeSize(1.0f, 1.40f, 0.84f, 1.48f, 1.08f), StandeeSize.Plain);
-        Assert.Equal(new StandeeSize(1.07f, 1.40f * 1.07f, 0.84f, 1.48f, 1.08f), StandeeSize.Apex);
-        Assert.Equal(new StandeeSize(1.12f, 1.40f * 1.12f, 0.90f, 1.62f, 1.12f), StandeeSize.Hero);
-        Assert.Equal(new StandeeSize(1.18f, 1.68f, 0.94f, 1.76f, 1.18f), StandeeSize.Large);
+        Assert.Equal(new StandeeSize(1.0f, 1.68f, 0.78f, 1.58f, 1.08f), StandeeSize.Plain);
+        Assert.Equal(new StandeeSize(1.07f, 1.78f, 0.82f, 1.68f, 1.08f), StandeeSize.Apex);
+        Assert.Equal(new StandeeSize(1.12f, 1.86f, 0.85f, 1.74f, 1.12f), StandeeSize.Hero);
+        Assert.Equal(new StandeeSize(1.18f, 2.00f, 0.91f, 1.84f, 1.18f), StandeeSize.Large);
     }
 }

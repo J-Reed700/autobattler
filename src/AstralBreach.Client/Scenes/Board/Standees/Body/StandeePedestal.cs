@@ -24,12 +24,13 @@ internal sealed class StandeePedestal
 
     private readonly MeshInstance3D _base;
     private readonly MeshInstance3D _rim;
+    private readonly MeshInstance3D _contactShadow;
     private readonly StandardMaterial3D _rimMaterial = new()
     {
         AlbedoColor = AstralPalette.PlayerAccent.Darkened(RimShade),
         EmissionEnabled = true,
         Emission = AstralPalette.PlayerAccent,
-        EmissionEnergyMultiplier = 1.85f,
+        EmissionEnergyMultiplier = 1.35f,
         Roughness = 0.3f
     };
 
@@ -39,14 +40,16 @@ internal sealed class StandeePedestal
     {
         _base = AddBase(standee);
         _rim = AddRim(standee, _rimMaterial);
+        _contactShadow = AddContactShadow(standee);
         _halo = AddHalo(standee);
     }
 
-    /// <summary>Makes the base and rim <paramref name="scale"/> times as wide as built.</summary>
+    /// <summary>Makes the base, rim, and contact shadow <paramref name="scale"/> times as wide as built.</summary>
     public void Resize(float scale)
     {
         _base.Scale = new Vector3(scale, 1.0f, scale);
         _rim.Scale = new Vector3(scale, 1.0f, scale);
+        _contactShadow.Scale = new Vector3(scale, 1.0f, scale);
     }
 
     public void Glow(PedestalGlow glow)
@@ -104,6 +107,25 @@ internal sealed class StandeePedestal
         };
         standee.AddChild(rim);
         return rim;
+    }
+
+    // A soft translucent contact shadow under the cutout's boots so it sits firmly on the pedestal.
+    private static MeshInstance3D AddContactShadow(Node3D standee)
+    {
+        var shadow = new MeshInstance3D
+        {
+            Name = "ContactShadow",
+            Mesh = new CylinderMesh { TopRadius = 0.44f, BottomRadius = 0.44f, Height = 0.004f, RadialSegments = 20, Rings = 1 },
+            MaterialOverride = new StandardMaterial3D
+            {
+                AlbedoColor = BoardPalette.StandeeContactShadow,
+                Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+                ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded
+            },
+            Position = new Vector3(0.0f, 0.083f, 0.0f)
+        };
+        standee.AddChild(shadow);
+        return shadow;
     }
 
     // The radiant golden apex halo around the pedestal, hidden until the unit reaches the apex.

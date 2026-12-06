@@ -10,15 +10,16 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Motion;
 /// </summary>
 internal sealed class StandeeMotion
 {
-    /// <summary>How far, in degrees, a standee's card pitches back toward the camera at rest.</summary>
-    public const float CardTiltDegrees = -34.0f;
+    /// <summary>How far, in degrees, a standee's cutout pitches back toward the camera at rest.</summary>
+    public const float CardTiltDegrees = -26.0f;
 
     // How far a held standee swells, as a share of its size, once fully lifted.
     private const float HeldSwell = 0.18f;
 
     // How high the card bobs as it idles, and how fast in radians a second.
-    private const float BobHeight = 0.028f;
+    private const float BobHeight = 0.016f;
     private const float BobSpeed = 2.5f;
+    private const float BreathSpeed = 2.2f;
 
     // How strong a burst a blink lands with, against a promotion's full one.
     private const float BlinkBurst = 0.65f;
@@ -110,6 +111,8 @@ internal sealed class StandeeMotion
             0.0f,
             strike.RollDegrees + kick.RollDegrees + tilt.RollDegrees);
         Vector3 cardScale = Vector3.One * _burst.Advance(delta);
+        float breath = Beat.Wave(BreathSpeed);
+        cardScale *= new Vector3(1.0f - (0.012f * breath), 1.0f + (0.018f * breath), 1.0f);
         cardScale *= strike.Scale;
         cardScale *= kick.Scale;
         cardScale *= cast.Scale;

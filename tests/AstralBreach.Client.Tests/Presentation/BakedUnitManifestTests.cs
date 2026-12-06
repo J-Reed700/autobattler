@@ -27,6 +27,20 @@ public sealed class BakedUnitManifestTests
     }
 
     [Fact]
+    public void EveryUnitTheManifestNamesHasItsThreeCutoutsUnderExactlyItsId()
+    {
+        string unitsDirectory = Path.GetDirectoryName(OnDisk(UnitForgeAssetPaths.ManifestResPath))!;
+        HashSet<string> files = Directory.GetFiles(unitsDirectory).Select(Path.GetFileName).ToHashSet(StringComparer.Ordinal)!;
+
+        IReadOnlyList<string> ids = ManifestIds();
+
+        Assert.NotEmpty(ids);
+        Assert.All(ids, id => Assert.All(
+            Enumerable.Range(1, 3).Select(tier => UnitForgeAssetPaths.CutoutResPath(id, tier)),
+            resPath => Assert.Contains(Path.GetFileName(OnDisk(resPath)), files)));
+    }
+
+    [Fact]
     public void TheManifestNamesEachUnitOnceRegardlessOfCase()
     {
         IReadOnlyList<string> ids = ManifestIds();
@@ -47,6 +61,8 @@ public sealed class BakedUnitManifestTests
         HashSet<string> expectedFiles = actual
             .SelectMany(id => Enumerable.Range(1, 3)
                 .Select(tier => Path.GetFileName(OnDisk(UnitForgeAssetPaths.PortraitResPath(id, tier))))
+                .Concat(Enumerable.Range(1, 3)
+                    .Select(tier => Path.GetFileName(OnDisk(UnitForgeAssetPaths.CutoutResPath(id, tier)))))
                 .Append(Path.GetFileName(OnDisk(UnitForgeAssetPaths.StripResPath(id)))))
             .ToHashSet(StringComparer.Ordinal);
         string[] actualPngs = [.. Directory.GetFiles(unitsDirectory, "*.png").Select(Path.GetFileName).OfType<string>()];

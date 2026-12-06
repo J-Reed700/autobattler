@@ -94,4 +94,54 @@ public sealed class ArtLibraryTests
             Assert.Same(results[0], results[i]);
         }
     }
+
+    [Fact]
+    public void BakedCutoutsMapPromotionStagesAndCacheOncePerTier()
+    {
+        var requests = new List<string>();
+        var baked = new BakedUnitArt(
+            () => """{"units":[{"unitId":"Forge_Hero"}]}""",
+            path =>
+            {
+                requests.Add(path);
+                return null!;
+            });
+        var art = new ArtLibrary(
+            baked,
+            renderUnitCutout: id => throw new InvalidOperationException($"Unexpected fallback render for {id}"));
+
+        art.GetUnitCutout("forge_hero", PromotionStage.Base);
+        art.GetUnitCutout("FORGE_HERO", PromotionStage.Base);
+        art.GetUnitCutout("forge_hero", PromotionStage.Veteran);
+        art.GetUnitCutout("forge_hero", PromotionStage.Apex);
+        art.GetUnitCutout("forge_hero", PromotionStage.PastApex);
+
+        Assert.Equal(
+            [
+                "res://Assets/Units/Forge_Hero_cutout_standard.png",
+                "res://Assets/Units/Forge_Hero_cutout_elite.png",
+                "res://Assets/Units/Forge_Hero_cutout_champion.png",
+            ],
+            requests);
+        Assert.Throws<ArgumentOutOfRangeException>(() => art.GetUnitCutout("forge_hero", (PromotionStage)99));
+    }
+
+    [Fact]
+    public void UnbakedUnitCutoutFallsBackToRenderedSpriteAndCachesIt()
+    {
+        var rendered = new List<string>();
+        var baked = new BakedUnitArt(() => """{"units":[{"unitId":"forge_hero"}]}""", _ => null!);
+        var art = new ArtLibrary(
+            baked,
+            renderUnitCutout: id =>
+            {
+                rendered.Add(id);
+                return null!;
+            });
+
+        art.GetUnitCutout("  custom_unit  ", PromotionStage.Base);
+        art.GetUnitCutout("custom_unit", PromotionStage.Apex);
+
+        Assert.Equal(["custom_unit"], rendered);
+    }
 }

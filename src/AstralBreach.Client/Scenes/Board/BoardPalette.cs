@@ -19,6 +19,7 @@ internal static class BoardPalette
     public static readonly Color EmberGlow = new(0.48f, 0.86f, 1.0f, 0.72f);
     public static readonly Color EmberSprite = new(0.58f, 0.90f, 1.0f, 0.55f);
     public static readonly Color MonolithBody = new(0.045f, 0.055f, 0.095f, 1.0f);
+    public static readonly Color StandeeContactShadow = new(0.01f, 0.01f, 0.02f, 0.62f);
 
     // Hex slabs by starting zone: the slab's face, then its glowing edge
     public static readonly Color PlayerZoneBase = new(0.06f, 0.11f, 0.20f, 1.0f);
@@ -75,7 +76,15 @@ internal static class BoardPalette
     public static readonly Color IntentBadgeFill = new(0.10f, 0.04f, 0.06f, 0.90f);
     public static readonly Color TierStarsFill = new(0.06f, 0.05f, 0.03f, 0.90f);
     public static readonly Color TelemetryPlate = new(0.03f, 0.04f, 0.08f, 0.84f);
+    public static readonly Color TelemetryPlateBorder = new(0.10f, 0.14f, 0.22f, 0.85f);
     public static readonly Color TelemetryTrack = new(0.08f, 0.09f, 0.14f, 0.95f);
+    public static readonly Color SegmentTickMinor = new(0.02f, 0.03f, 0.06f, 0.62f);
+    public static readonly Color SegmentTickMajor = new(0.01f, 0.02f, 0.04f, 0.88f);
+    public static readonly Color IncomingDamageFill = new(1.0f, 0.22f, 0.26f, 1.0f);
+    public static readonly Color IncomingDamageCap = new(1.0f, 0.72f, 0.35f, 0.92f);
+    public static readonly Color LethalBadgeFill = new(0.24f, 0.04f, 0.06f, 0.94f);
+    public static readonly Color LethalBadgeBorder = new(1.0f, 0.32f, 0.36f, 0.95f);
+    public static readonly Color LethalBadgeText = new(1.0f, 0.78f, 0.78f, 1.0f);
 
     /// <summary>The spark color of a status landing on a unit.</summary>
     public static Color ForStatusBurst(StatusType status) => status switch

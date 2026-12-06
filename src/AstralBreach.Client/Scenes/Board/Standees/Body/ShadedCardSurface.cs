@@ -4,8 +4,8 @@ using Godot;
 namespace AstralBreach.Client.Scenes.Board.Standees.Body;
 
 /// <summary>
-/// A card drawn with the standee shader, which frames the portrait in the rim color, mirrors it as its paint says, and
-/// shows the unit's statuses, tier foil, shield and hit flash.
+/// A transparent cutout drawn with the standee shader, which outlines and tints the silhouette, mirrors it as its paint
+/// says, and shows the unit's statuses, tier foil, shield and hit flash.
 /// </summary>
 internal sealed class ShadedCardSurface
 {
@@ -14,7 +14,6 @@ internal sealed class ShadedCardSurface
     public ShadedCardSurface(Shader shader)
     {
         _material = new ShaderMaterial { Shader = shader };
-        _material.SetShaderParameter("hex_radius", StandeeHexGeometry.CircumradiusRatio);
     }
 
     public Material Material => _material;
