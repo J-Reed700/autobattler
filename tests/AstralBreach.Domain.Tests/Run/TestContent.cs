@@ -67,6 +67,10 @@ internal sealed record TestContent : IContentDefinitions
     public TestContent WithEncounters(IEnumerable<EncounterDefinition> encounters) =>
         this with { Encounters = Replacing(Encounters, encounters, static encounter => encounter.Id) };
 
+    /// <summary>This content with <paramref name="commander"/> defined beside the commanders it has.</summary>
+    public TestContent WithCommander(CommanderDefinition commander) =>
+        this with { Commanders = Commanders.Values.Append(commander).ToDictionary(static defined => defined.Id) };
+
     /// <summary>This content defining <paramref name="events"/> in place of their stand-ins, as a shrine answers from its event's choices.</summary>
     public TestContent WithEvents(IEnumerable<AnomalyEventDefinition> events) =>
         this with { AnomalyEvents = Replacing(AnomalyEvents, events, static anomalyEvent => anomalyEvent.Id) };
@@ -76,7 +80,7 @@ internal sealed record TestContent : IContentDefinitions
     public IReadOnlyDictionary<CardDefId, CardDefinition> Cards { get; init; } = new Dictionary<CardDefId, CardDefinition>();
     public IReadOnlyDictionary<RelicDefId, RelicDefinition> Relics { get; init; } = new Dictionary<RelicDefId, RelicDefinition>();
     public IReadOnlyDictionary<EncounterDefId, EncounterDefinition> Encounters { get; init; }
-    public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders { get; }
+    public IReadOnlyDictionary<CommanderDefId, CommanderDefinition> Commanders { get; init; }
     public IReadOnlyDictionary<EnchantmentDefId, CardEnchantmentDefinition> Enchantments { get; init; } = new Dictionary<EnchantmentDefId, CardEnchantmentDefinition>();
     public IReadOnlyDictionary<AnomalyEventDefId, AnomalyEventDefinition> AnomalyEvents { get; init; }
     public IReadOnlyDictionary<ItemDefId, ItemDefinition> Items { get; init; } = new Dictionary<ItemDefId, ItemDefinition>();

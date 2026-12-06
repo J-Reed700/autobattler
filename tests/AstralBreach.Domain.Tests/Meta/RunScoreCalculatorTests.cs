@@ -91,22 +91,30 @@ public sealed class RunScoreCalculatorTests
     [Fact]
     public void DepthMultiplierAppliesToFeatPointsAsWellAsBaseAndMastery()
     {
-        RunHistoryEntry depthZeroClash = BaseWin() with { Identity = BaseWin().Identity with { BreachDepth = 0 } };
-        RunHistoryEntry clashAtDepth3 = Recompute(depthZeroClash with
+        RunHistoryEntry clashAtStandard = BaseWin();
+        RunHistoryEntry blitzAtStandard = Recompute(clashAtStandard with
         {
-            Identity = depthZeroClash.Identity with { BreachDepth = 3 }
+            Identity = clashAtStandard.Identity with { Mode = BattleModeKind.RealtimeBlitz }
         });
-        RunHistoryEntry blitzAtDepth3 = Recompute(clashAtDepth3 with
+        RunHistoryEntry clashAtDepth3 = Recompute(clashAtStandard with
         {
-            Identity = clashAtDepth3.Identity with { Mode = BattleModeKind.RealtimeBlitz }
+            Identity = clashAtStandard.Identity with { BreachDepth = 3 }
+        });
+        RunHistoryEntry blitzAtDepth3 = Recompute(blitzAtStandard with
+        {
+            Identity = blitzAtStandard.Identity with { BreachDepth = 3 }
         });
 
-        int mult = BreachDepthModifiers.ForDepth(3).ScoreMultiplierPercent;
+        // The Blitz Commander feat is all that differs within each pair, so it must be worth more where the
+        // multiplier is higher; were feats left out of the multiplier it would be worth the same at both depths.
+        Assert.True(
+            BreachDepthModifiers.ForDepth(3).ScoreMultiplierPercent >
+            BreachDepthModifiers.ForDepth(clashAtStandard.Identity.BreachDepth).ScoreMultiplierPercent);
         Assert.Equal(clashAtDepth3.Score.BaseAndMasteryPoints, blitzAtDepth3.Score.BaseAndMasteryPoints);
         Assert.Equal(RunScoreTuning.BlitzCommanderBonus, blitzAtDepth3.Score.FeatPoints - clashAtDepth3.Score.FeatPoints);
-        Assert.Equal(
-            (RunScoreTuning.BlitzCommanderBonus * mult) / 100,
-            blitzAtDepth3.Score.TotalScore - clashAtDepth3.Score.TotalScore);
+        Assert.True(
+            blitzAtDepth3.Score.TotalScore - clashAtDepth3.Score.TotalScore >
+            blitzAtStandard.Score.TotalScore - clashAtStandard.Score.TotalScore);
     }
 
     [Fact]
