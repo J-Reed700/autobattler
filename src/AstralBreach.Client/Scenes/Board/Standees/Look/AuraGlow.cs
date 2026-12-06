@@ -11,11 +11,11 @@ namespace AstralBreach.Client.Scenes.Board.Standees.Look;
 internal readonly record struct AuraGlow(bool Visible, Color Color, float Energy)
 {
     // How bright a light in the rim color is.
-    private const float RimEnergy = 1.4f;
+    private const float RimEnergy = 0.85f;
 
     public static AuraGlow Of(StandeeRank rank, Color rim) =>
         rank.Large ? new AuraGlow(true, rim, RimEnergy)
-        : rank.Apex ? new AuraGlow(true, AstralPalette.TierApexGold, 1.80f)
-        : rank.Hero ? new AuraGlow(true, AstralPalette.Gold, 1.65f)
+        : rank.Apex ? new AuraGlow(true, AstralPalette.TierApexGold, 1.15f)
+        : rank.Hero ? new AuraGlow(true, AstralPalette.Gold, 1.05f)
         : new AuraGlow(false, rim, RimEnergy);
 }

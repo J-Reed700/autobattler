@@ -20,6 +20,10 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
 
     public void Paint(OverlayFrame frame)
     {
+        Dictionary<HexCoord, int>? incomingByHex = frame.Snapshot.Flow.Phase == BattlePhase.Command
+            ? CollectIncomingDamage(frame.Snapshot.Forecast.EnemyIntents)
+            : null;
+
         // The roster shows every unit of the bound snapshot, so each has a standee.
         foreach (UnitSnapshot unit in frame.Snapshot.Battlefield.Units)
         {
@@ -35,9 +39,26 @@ internal sealed class UnitTelemetryLayer : IOverlayLayer
             // HP / Shield / Mana bars anchored at base of pedestal
             if (UnitHudAnchors.TryProjectBars(frame, standee, out Vector2 barPx))
             {
-                VitalBars.Paint(frame, unit, barPx);
+                int incoming = unit.Faction == Faction.Player && incomingByHex is not null
+                    ? incomingByHex.GetValueOrDefault(unit.Position)
+                    : 0;
+                VitalBars.Paint(frame, unit, barPx, incoming);
             }
         }
+    }
+
+    private static Dictionary<HexCoord, int> CollectIncomingDamage(IReadOnlyList<EnemyIntentSnapshot> intents)
+    {
+        var totals = new Dictionary<HexCoord, int>();
+        foreach (EnemyIntentSnapshot intent in intents)
+        {
+            if (intent.TargetPosition is HexCoord target)
+            {
+                totals[target] = totals.GetValueOrDefault(target) + intent.PredictedDamage;
+            }
+        }
+
+        return totals;
     }
 
     private static void PaintTierStars(OverlayFrame frame, UnitSnapshot unit, Vector2 headPx)

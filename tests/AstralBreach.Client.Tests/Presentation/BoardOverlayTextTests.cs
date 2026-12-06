@@ -35,4 +35,7 @@ public sealed class BoardOverlayTextTests
 
     [Fact]
     public void ABreachBadgeNamesItsPulse() => Assert.Equal("BREACH P3", BoardOverlayText.ForBreach(3));
+
+    [Fact]
+    public void TheLethalBadgeIsCapitalized() => Assert.Equal("LETHAL", BoardOverlayText.Lethal);
 }

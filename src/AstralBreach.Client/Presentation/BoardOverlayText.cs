@@ -6,6 +6,9 @@ namespace AstralBreach.Client.Presentation;
 /// <summary>The words the board's overlay draws over its hexes: an enemy's predicted strike and a breach's badge.</summary>
 public static class BoardOverlayText
 {
+    /// <summary>The badge shown beside a player unit's bars when incoming enemy damage is fatal.</summary>
+    public const string Lethal = "LETHAL";
+
     /// <summary>The badge of a strike that deals <paramref name="damage"/>, e.g. "12 DMG".</summary>
     public static string ForStrike(int damage) => string.Create(CultureInfo.InvariantCulture, $"{damage} DMG");
 

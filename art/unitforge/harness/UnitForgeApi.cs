@@ -92,12 +92,15 @@ public sealed record StudioRenderFrame(
     StudioPaletteRamp[] PaletteRamps,
     StudioFaceBox[] FaceBoxes);
 
-/// <summary>Baked Godot game asset bundle: the three opaque tier tokens and the wide card strip.</summary>
+/// <summary>Baked Godot game asset bundle: the three opaque tier tokens, the three transparent tier cutouts, and the wide card strip.</summary>
 public sealed record GodotUnitPack(
     PixelCanvas StandardToken,
     PixelCanvas EliteToken,
     PixelCanvas ChampionToken,
-    PixelCanvas WideStrip);
+    PixelCanvas WideStrip,
+    PixelCanvas StandardCutout,
+    PixelCanvas EliteCutout,
+    PixelCanvas ChampionCutout);
 
 /// <summary>Public in-process entry point for PixelForge Studio hosting <c>Harness.dll</c> directly.</summary>
 public static class UnitForgeApi
@@ -220,7 +223,7 @@ public static class UnitForgeApi
             StudioDiagnostics.BuildFaceBoxes(main.Faces));
     }
 
-    /// <summary>Renders the three opaque tier tokens, each fitted to its own pose, plus the wide card strip made from the standard sprite.</summary>
+    /// <summary>Renders the three opaque tier tokens and transparent tier cutouts, each fitted to its own pose, plus the wide card strip made from the standard sprite.</summary>
     public static GodotUnitPack RenderGodotPack(
         string unitId,
         string spec,
@@ -238,7 +241,14 @@ public static class UnitForgeApi
         (TierRender champion, _) = RenderPackTier(unitId, Tier.Champion, tiers, championOverride, tweaks);
         PixelCanvas strip = ComposeWideStrip(standard.Sprite, standardSrc.Look.Backdrop, standardSrc.Look.Energy);
 
-        return new GodotUnitPack(standard.Composite, elite.Composite, champion.Composite, strip);
+        return new GodotUnitPack(
+            standard.Composite,
+            elite.Composite,
+            champion.Composite,
+            strip,
+            standard.Sprite,
+            elite.Sprite,
+            champion.Sprite);
     }
 
     /// <summary>Composes a wide card banner with upper-body head framing on the unit's faction halo backdrop.</summary>

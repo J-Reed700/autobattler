@@ -28,11 +28,12 @@ public sealed class StandeeMotionTests
 
         StandeePose pose = motion.Advance(Frame, CardRest);
 
+        float breath = motion.Beat.Wave(2.2f);
         Assert.Equal(Hex, pose.Position);
         Assert.Equal(Vector3.One, pose.Scale);
         Assert.Equal(new Vector3(StandeeMotion.CardTiltDegrees, 0.0f, 0.0f), pose.CardRotationDegrees);
-        Assert.Equal(Vector3.One, pose.CardScale);
-        Assert.Equal(CardRest + (0.028f * motion.Beat.Wave(2.5f)), pose.CardPosition.Y);
+        Assert.Equal(new Vector3(1.0f - (0.012f * breath), 1.0f + (0.018f * breath), 1.0f), pose.CardScale);
+        Assert.Equal(CardRest + (0.016f * motion.Beat.Wave(2.5f)), pose.CardPosition.Y);
     }
 
     [Fact]
@@ -92,9 +93,10 @@ public sealed class StandeeMotionTests
         motion.BlinkTo(blinkedTo);
         StandeePose pose = motion.Advance(Frame, CardRest);
 
+        float breath = motion.Beat.Wave(2.2f);
         Assert.Equal(blinkedTo, pose.Position);
         Assert.Equal(new Vector3(StandeeMotion.CardTiltDegrees, 0.0f, 0.0f), pose.CardRotationDegrees);
-        Assert.Equal(1.0f + (0.28f * (0.65f - (2.4f * Frame))), pose.CardScale.X, 5);
+        Assert.Equal((1.0f + (0.28f * (0.65f - (2.4f * Frame)))) * (1.0f - (0.012f * breath)), pose.CardScale.X, 5);
     }
 
     private static StandeeMotion Settled()

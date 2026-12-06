@@ -8,9 +8,9 @@ using PixelForge.Studio.Server.Web;
 namespace PixelForge.Studio.Server.Export;
 
 /// <summary>
-/// Bakes the opaque tier portraits plus a wide card strip per UnitForge unit, with its procedural tweaks and saved pixel
-/// overrides applied, into <c>src/AstralBreach.Client/Assets/Units</c>. Each file takes its size from the canvas the
-/// harness rendered.
+/// Bakes the opaque tier portraits, transparent tier cutouts, and wide card strip per UnitForge unit, with its
+/// procedural tweaks and saved pixel overrides applied, into <c>src/AstralBreach.Client/Assets/Units</c>. Each file
+/// takes its size from the canvas the harness rendered.
 /// </summary>
 public sealed class GodotAssetExportService
 {
@@ -123,6 +123,9 @@ public sealed class GodotAssetExportService
             ("StandardToken", "standard", $"{unitId}_standard.png"),
             ("EliteToken", "elite", $"{unitId}_elite.png"),
             ("ChampionToken", "champion", $"{unitId}_champion.png"),
+            ("StandardCutout", "cutout_standard", $"{unitId}_cutout_standard.png"),
+            ("EliteCutout", "cutout_elite", $"{unitId}_cutout_elite.png"),
+            ("ChampionCutout", "cutout_champion", $"{unitId}_cutout_champion.png"),
             ("WideStrip", "strip", $"{unitId}_strip.png"),
         ];
 

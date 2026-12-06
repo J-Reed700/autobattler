@@ -22,7 +22,7 @@ internal sealed class StandeeCard
         _card = new MeshInstance3D
         {
             Name = "StandeeCard",
-            Mesh = StandeeHexMesh.Create(size.CardSize),
+            Mesh = new QuadMesh { Size = new Vector2(size.CardSize, size.CardSize) },
             MaterialOverride = _surface.Material,
             Position = new Vector3(0.0f, size.CardRestHeight, 0.0f),
             RotationDegrees = new Vector3(StandeeMotion.CardTiltDegrees, 0.0f, 0.0f)
@@ -30,8 +30,8 @@ internal sealed class StandeeCard
         standee.AddChild(_card);
     }
 
-    /// <summary>Makes the card <paramref name="size"/> wide and high.</summary>
-    public void Resize(float size) => _card.Mesh = StandeeHexMesh.Create(size);
+    /// <summary>Makes the cutout quad <paramref name="size"/> wide and high.</summary>
+    public void Resize(float size) => _card.Mesh = new QuadMesh { Size = new Vector2(size, size) };
 
     public void Pose(StandeePose pose)
     {
