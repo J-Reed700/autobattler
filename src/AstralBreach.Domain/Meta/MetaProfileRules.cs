@@ -130,7 +130,7 @@ internal static class MetaProfileRules
         CheckScoreLines(id, score);
         CheckScoreFeats(id, score);
 
-        int expectedTotal = ((score.BaseAndMasteryPoints + score.FeatPoints) * score.DepthMultiplierPercent) / RunScoreCalculator.PercentBase;
+        int expectedTotal = RunScoreCalculator.TotalScore(score.BaseAndMasteryPoints, score.FeatPoints, score.DepthMultiplierPercent);
         UnreachableStateException.ThrowUnless(
             score.TotalScore == expectedTotal,
             $"Saved run '{id}' has total score {score.TotalScore}, expected {expectedTotal} from its stored breakdown.");

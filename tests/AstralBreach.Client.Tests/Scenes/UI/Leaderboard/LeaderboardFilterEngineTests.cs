@@ -70,6 +70,47 @@ public sealed class LeaderboardFilterEngineTests
         Assert.Equal("vaelis", LeaderboardFilterEngine.SortCommanders([highRateLowScore, lowRateHighScore], LeaderboardCommanderSortKind.Runs)[0].CommanderId.Value);
     }
 
+    [Theory]
+    [InlineData("BestScore")]
+    [InlineData("WinRate")]
+    public void ACommanderYetToPlayRanksBelowOneWhoLostEveryRun(string sortName)
+    {
+        LeaderboardCommanderSortKind sort = Enum.Parse<LeaderboardCommanderSortKind>(sortName);
+        // Aria sorts first by name, so only the sort itself can put her last.
+        CommanderStandingSnapshot yetToPlay = Standing("Aria", runs: 0, victories: 0, highestCleared: null, bestScore: null);
+        CommanderStandingSnapshot lostEveryRun = Standing("Brann", runs: 3, victories: 0, highestCleared: null, bestScore: 40);
+
+        IReadOnlyList<CommanderStandingSnapshot> ordered = LeaderboardFilterEngine.SortCommanders([yetToPlay, lostEveryRun], sort);
+
+        Assert.Equal(["Brann", "Aria"], ordered.Select(static standing => standing.CommanderName));
+    }
+
+    [Fact]
+    public void ACommanderWhoClearedTheShallowestDepthRanksAboveOneWhoNeverWon()
+    {
+        // Aria sorts first by name and by score, so only her missing depth can put her last.
+        CommanderStandingSnapshot neverWon = Standing("Aria", runs: 2, victories: 0, highestCleared: null, bestScore: 1500);
+        CommanderStandingSnapshot shallowest = Standing("Brann", runs: 1, victories: 1, highestCleared: BreachDepthModifiers.MinBreachDepth, bestScore: 900);
+
+        IReadOnlyList<CommanderStandingSnapshot> ordered =
+            LeaderboardFilterEngine.SortCommanders([neverWon, shallowest], LeaderboardCommanderSortKind.BestDepth);
+
+        Assert.Equal(["Brann", "Aria"], ordered.Select(static standing => standing.CommanderName));
+    }
+
+    [Fact]
+    public void CommandersTiedOnTheSortRankByBestScoreThenByName()
+    {
+        CommanderStandingSnapshot cora = Standing("Cora", runs: 4, victories: 1, highestCleared: 1, bestScore: 1200);
+        CommanderStandingSnapshot brann = Standing("Brann", runs: 4, victories: 0, highestCleared: null, bestScore: 1200);
+        CommanderStandingSnapshot dax = Standing("Dax", runs: 4, victories: 2, highestCleared: 2, bestScore: 1800);
+
+        IReadOnlyList<CommanderStandingSnapshot> ordered =
+            LeaderboardFilterEngine.SortCommanders([cora, brann, dax], LeaderboardCommanderSortKind.Runs);
+
+        Assert.Equal(["Dax", "Brann", "Cora"], ordered.Select(static standing => standing.CommanderName));
+    }
+
     internal static IReadOnlyList<LeaderboardEntrySnapshot> SampleEntries() => SampleMeta().Leaderboard;
 
     internal static MetaSnapshot SampleMeta()
@@ -121,6 +162,15 @@ public sealed class LeaderboardFilterEngineTests
                 new RunBuildSnapshot([cmd.StartingKit.RelicId], cmd.StartingKit.DeckCardIds),
                 completedAt));
     }
+
+    private static CommanderStandingSnapshot Standing(string name, int runs, int victories, int? highestCleared, int? bestScore) => new(
+        new CommanderDefId(name.ToLowerInvariant()),
+        name,
+        runs,
+        victories,
+        new CommanderDepthRecordSnapshot(highestCleared, highestCleared is int depth ? [depth] : []),
+        new CommanderScoreBestSnapshot(bestScore, bestScore.HasValue ? RunGrade.B : null),
+        new CommanderCombatTotalsSnapshot(TotalBattlesWon: 0, TotalElitesDefeated: 0));
 
     internal sealed record SampleRunSpec(
         string CommanderKey,

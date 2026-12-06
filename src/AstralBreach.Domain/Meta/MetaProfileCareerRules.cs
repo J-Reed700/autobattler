@@ -208,7 +208,7 @@ internal static class MetaProfileCareerRules
             records.DeepestVictory is { } deepest && deepest.Value == highestDepth && deepest.Value == deepest.BreachDepth,
             $"Saved profile deepest victory milestone does not match highest cleared depth {highestDepth}.");
         UnreachableStateException.ThrowUnless(
-            records.CleanestVictory is { Value: >= 0 and <= 100 },
+            records.CleanestVictory is { Value: >= 0 and <= RunScoreCalculator.PercentBase },
             "Saved profile is missing a valid cleanest victory milestone.");
         UnreachableStateException.ThrowUnless(
             records.LeanestVictory is { Value: >= 1 },
@@ -232,11 +232,11 @@ internal static class MetaProfileCareerRules
 
     private static void CheckMilestonesAgainstRuns(CareerRecords records, ImmutableArray<RunHistoryEntry> recordedRuns)
     {
+        // Two milestones need no check here. The highest score equals the best commander's best score, and no retained run
+        // scored above its commander's best. The deepest victory equals the highest depth a commander cleared, and every
+        // retained win's depth is among its commander's cleared depths.
         foreach (RunHistoryEntry run in recordedRuns)
         {
-            UnreachableStateException.ThrowUnless(
-                records.HighestScore!.Value >= run.Score.TotalScore,
-                $"Saved highest score milestone is below retained run '{run.Identity.RunId}'.");
             UnreachableStateException.ThrowUnless(
                 (records.MostElites?.Value ?? 0) >= run.Outcome.ElitesDefeated,
                 $"Saved elites milestone is below retained run '{run.Identity.RunId}'.");
@@ -250,7 +250,6 @@ internal static class MetaProfileCareerRules
             if (run.Outcome.Victory)
             {
                 UnreachableStateException.ThrowUnless(
-                    records.DeepestVictory!.Value >= run.Identity.BreachDepth &&
                     records.CleanestVictory!.Value >= RunScoreCalculator.HullIntegrityPercent(run.Performance) &&
                     records.LeanestVictory!.Value <= run.Performance.DeckSize,
                     $"Saved victory milestones conflict with retained win '{run.Identity.RunId}'.");

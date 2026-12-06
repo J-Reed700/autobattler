@@ -1,4 +1,3 @@
-using System.Collections.Immutable;
 using AstralBreach.Application.Ports;
 using AstralBreach.Application.Snapshots;
 using AstralBreach.Domain.Meta;
@@ -9,13 +8,10 @@ namespace AstralBreach.Application.Services;
 /// <summary>Builds lifetime <see cref="LeaderboardAnalyticsSnapshot"/> data directly from Domain records.</summary>
 internal static class MetaAnalyticsSnapshotBuilder
 {
-    private static readonly ImmutableArray<BattleModeKind> Modes =
-        [BattleModeKind.TacticalClash, BattleModeKind.RealtimeBlitz];
-
     public static LeaderboardAnalyticsSnapshot Build(MetaProfile profile, IContentCatalog catalog)
     {
         CareerRecordsSnapshot milestones = MapCareerRecords(profile, profile.CareerRecords, catalog);
-        ModeStandingSnapshot[] modes = [.. Modes.Select(mode => MapMode(mode, profile))];
+        ModeStandingSnapshot[] modes = [.. Enum.GetValues<BattleModeKind>().Select(mode => MapMode(mode, profile))];
         return new LeaderboardAnalyticsSnapshot(milestones, modes, profile.LeaderboardGradeCounts());
     }
 

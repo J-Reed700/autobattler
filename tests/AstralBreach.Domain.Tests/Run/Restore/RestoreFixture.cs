@@ -114,11 +114,12 @@ internal static class RestoreFixture
     /// <summary>In battle on the last act's boss.</summary>
     public static (RunMemento Memento, ActMap Map) OnTheLastBoss()
     {
-        RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
-        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId));
+        RunPlayer player = GearedOnTheLastBoss();
         return (player.Memento(), player.Run.Map);
     }
+
+    /// <summary>The last act's boss beaten: the run won, with the forge-enchanted card and the gear on it and the commander.</summary>
+    public static RunAggregate WonGeared() => GearedOnTheLastBoss().WinBattle().Run;
 
     /// <summary>The started run with the first card of its deck, a unit, changed.</summary>
     public static RunMemento StartedWithFirstCard(Func<RunCardEntry, RunCardEntry> change) =>
@@ -142,6 +143,13 @@ internal static class RestoreFixture
     public static ActTransitionState Transition => AtTransition().Position.Room.PendingActTransition!;
 
     private static RunPlayer Start() => RunPlayer.Start(Seed, RestoreContent.CommanderUnit, breachDepth: 0);
+
+    private static RunPlayer GearedOnTheLastBoss()
+    {
+        RunPlayer player = GearedOnTheBoss().WinBattle().AdvanceAct(Seed);
+        player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId)).WinBattle().AdvanceAct(Seed);
+        return player.SelectVia(player.Run.Map.GetNode(player.Run.Map.BossNodeId));
+    }
 
     private static MapNode NodeOf(ActMap map, MapNodeType type) =>
         map.Nodes.OrderBy(static node => (node.Placement.Floor, node.Placement.Lane)).First(node => node.NodeType == type && !node.IsApex);
