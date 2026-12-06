@@ -39,16 +39,14 @@ public sealed record HornCrown : IPart
         foreach (float side in new[] { 1f, -1f })
         {
             Vector3[] sided = [.. curve.Select(p => p with { X = p.X * side })];
-            u.Rigid(Seat.Bone, Tube(Horn, sided, radii, 7, 0.65f, Vector3.UnitZ), frame);
             if (Glow is { } g)
             {
-                Vector3[] tip =
-                [
-                    sided[2] + new Vector3(0.012f * side, 0f, 0.012f),
-                    sided[3] + new Vector3(0.01f * side, 0f, 0.012f),
-                    Vector3.Lerp(sided[3], sided[4], 0.88f) + new Vector3(0.004f * side, 0f, 0.01f),
-                ];
-                u.Rigid(Seat.Bone, Tube(g, tip, [0.013f, 0.011f, 0.005f], 6, 0.6f, Vector3.UnitZ), frame);
+                u.Rigid(Seat.Bone, Tube(Horn, sided[..3], [0.026f, 0.024f, 0.02f], 7, 0.65f, Vector3.UnitZ), frame);
+                u.Rigid(Seat.Bone, Tube(g, sided[2..], [0.02f, 0.015f, 0.004f], 7, 0.65f, Vector3.UnitZ), frame);
+            }
+            else
+            {
+                u.Rigid(Seat.Bone, Tube(Horn, sided, radii, 7, 0.65f, Vector3.UnitZ), frame);
             }
         }
         // Central brow crest plate binding the two horn roots (non-emissive so it never reads as a third eye).

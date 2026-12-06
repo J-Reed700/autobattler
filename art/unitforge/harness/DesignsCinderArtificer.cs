@@ -81,7 +81,6 @@ public static partial class Designs
                 Girth = girth, Belt = MaterialSlot.Hide, Opening = 56f,
                 Kick = champion ? 8f : veteran ? 6f : 4f,
             },
-            new GrenadeBandolier { Girth = girth, Count = 2 },
             new LimbPlate
             {
                 Span = new(0.5f, 1.02f),
@@ -96,7 +95,7 @@ public static partial class Designs
             },
             new SalvoCannon
             {
-                Aim = new(-0.25f, -0.2f, 0.95f), Shroud = veteran ? MaterialSlot.Gunmetal : null,
+                Aim = new(-0.34f, -0.34f, 0.88f), Shroud = veteran ? MaterialSlot.Gunmetal : null,
                 Count = veteran ? 6 : 3, Badge = champion ? MaterialSlot.Gold : null,
             },
             new LitGrenade
@@ -126,7 +125,7 @@ public static partial class Designs
     /// </summary>
     private static void Windup(UnitBuild u)
     {
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.6f, 0.45f, -0.66f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.65f, 0.25f, -0.66f));
         Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.35f, 0.75f, -0.56f));
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.25f, -0.9f, 0.35f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.05f, -0.05f, 1f));

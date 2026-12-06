@@ -23,8 +23,9 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.16f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.18f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.54f, "shoulder.L", "shoulder.R")
+            .Bones(1.16f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.12f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bone("neck", 1.15f, 0.48f)
@@ -53,8 +54,8 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.56f, -0.78f, 0.18f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.34f, 0.24f, 0.88f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.48f, -0.82f, 0.14f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.32f, -0.36f, 0.84f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.58f, -0.80f, 0.14f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.38f, -0.36f, 0.80f));
         Hands.Curl(u, "hand.L", 55f);
     }
 
@@ -74,7 +75,7 @@ public static partial class Designs
                 "#8aff36", "#ebffcf") with { Seat = hood },
             new Breastplate
             {
-                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Bone, Keel = MaterialSlot.Bone,
+                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Bone, Width = 1.24f, Keel = null,
                 Plackart = elite ? MaterialSlot.Bone : null,
             },
             new ScallopedSkirt
@@ -104,8 +105,8 @@ public static partial class Designs
         {
             u.With(new PlatePauldrons
             {
-                Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Bone, Trim = MaterialSlot.Armor,
-                Lames = 3, Size = 1.04f, Tip = 36f, Droop = 44f,
+                Offset = new(0.03f, -0.02f, 0f), Plate = MaterialSlot.Bone, Trim = MaterialSlot.Armor,
+                Lames = 3, Size = 0.94f, Tip = 34f,
             });
         }
         if (!champion) return;

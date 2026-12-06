@@ -35,8 +35,8 @@ public static partial class Designs
             .Bone("neck", 1.1f, 0.38f)
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#8a5a3c")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#6a6460")))
-            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#f0b440", 0.12f))
-            .Style(MaterialSlot.Gold, MutedStyles.Dulled("#d8a238", 0.12f))
+            .Style(MaterialSlot.Trim, SurfaceStyle.Satin(Rgb.FromHex("#e8ae3c")))
+            .Style(MaterialSlot.Gold, SurfaceStyle.Satin(Rgb.FromHex("#c8902e")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#7a2e1e")))
             .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3e3a3a")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#120e12")))
@@ -168,20 +168,23 @@ public static partial class Designs
         Matrix4x4 seat = Matrix4x4.CreateScale(s) * Rot(0f, 0f, -18f) * At(px, 0f, 0f);
         Vector2[] anvil =
         [
-            V(-0.105f, 0.02f), V(0.115f, 0.02f), V(0.09f, 0.078f), V(0.185f, 0.142f),
-            V(0.158f, 0.174f), V(-0.125f, 0.174f), V(-0.148f, 0.138f), V(-0.08f, 0.078f),
+            V(-0.115f, 0.028f), V(0.125f, 0.028f), V(0.10f, 0.082f), V(0.245f, 0.142f),
+            V(0.175f, 0.178f), V(-0.145f, 0.178f), V(-0.175f, 0.136f), V(-0.088f, 0.082f),
+        ];
+        Vector2[] anvilRim =
+        [
+            V(-0.132f, 0.014f), V(0.142f, 0.014f), V(0.118f, 0.072f), V(0.268f, 0.142f),
+            V(0.188f, 0.196f), V(-0.162f, 0.196f), V(-0.196f, 0.138f), V(-0.106f, 0.072f),
         ];
         Symmetry.Pair(u, "spine.003", Box(MaterialSlot.Energy, 0.14f, 0.024f, 0.15f, 0.006f),
             At(0.01f, -0.022f, 0.015f) * seat, shoulder);
         Symmetry.Pair(u, "spine.003", Dome(MaterialSlot.Armor, 0.145f, 0.1f, seg: 16, lip: 0.018f), seat, shoulder);
-        Symmetry.Pair(u, "spine.003", Shell(MaterialSlot.Gold, [V(0.146f, -0.015f), V(0.151f, 0.015f)],
+        Symmetry.Pair(u, "spine.003", Shell(MaterialSlot.Gunmetal, [V(0.146f, -0.015f), V(0.151f, 0.015f)],
             0.014f, 360f, null, 90f, 16), seat, shoulder);
-        Symmetry.Pair(u, "spine.003", Slab(MaterialSlot.Gold, 0.185f, 0.018f, anvil),
-            At(0.012f, 0.025f, 0f) * seat, shoulder);
-        Symmetry.Pair(u, "spine.003", Spike(MaterialSlot.Trim, 0.038f, 0.105f, 6).Moved(Rot(0f, 0f, -72f)),
-            At(0.145f, 0.15f, 0f) * seat, shoulder);
-        Symmetry.Pair(u, "spine.003", Spike(MaterialSlot.Trim, 0.03f, 0.064f, 6).Moved(Rot(0f, 0f, 62f)),
-            At(-0.115f, 0.148f, 0f) * seat, shoulder);
+        Symmetry.Pair(u, "spine.003", Shape.BladeSlab(MaterialSlot.Gunmetal, anvilRim, 0.145f),
+            At(0.012f, 0.025f, -0.008f) * seat, shoulder);
+        Symmetry.Pair(u, "spine.003", Shape.BladeSlab(MaterialSlot.Gold, anvil, 0.17f),
+            At(0.012f, 0.025f, 0.012f) * seat, shoulder);
         if (!elite) return;
 
         Matrix4x4 step = Matrix4x4.CreateScale(s) * Rot(0f, 0f, -26f) * At(px + 0.062f, -0.068f, 0f);
@@ -225,7 +228,7 @@ public static partial class Designs
                 Plate = MaterialSlot.Armor,
                 Trim = MaterialSlot.Gold,
                 Knee = MaterialSlot.Gold,
-                Pointed = true,
+                Pointed = false,
                 Sabatons = elite ? 1.42f : 1.18f,
             });
         u.Pair("thigh.L", Box(MaterialSlot.Armor, 0.095f, 0.24f, 0.18f, 0.02f),

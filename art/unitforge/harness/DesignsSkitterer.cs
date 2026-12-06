@@ -49,9 +49,57 @@ public static partial class Designs
             new JointedLegs { Femur = 0.05f, Tibia = 0.036f },
             head,
             Faces.Skitterer(eye, look));
+        AttachCarapaceDetail(u, elite);
         if (elite) u.With(new ArchRibs { Centre = SporeSacShape.Centre, Radii = sac, Thickness = 0.026f });
         if (tier == Tier.Champion) SkittererCrown(u, head with { Mandible = 0.28f }, Faces.Skitterer(eye, look));
         return u;
+    }
+
+    /// <summary>
+    /// Adds symmetrical segmented chitin bands and paired flank bone studs across the carapace on every tier so the
+    /// trilobite shell reads with crisp armored texture instead of a flat slab.
+    /// </summary>
+    private static void AttachCarapaceDetail(UnitBuild u, bool elite)
+    {
+        (string Bone, float Z, float Swell)[] ribs =
+        [
+            ("chest", 0.36f, 0.96f),
+            ("chest", 0.14f, 0.92f),
+            ("body", -0.08f, 0.87f),
+            ("abdomen", -0.74f, 0.72f),
+        ];
+        foreach (var (bone, z, swell) in ribs)
+        {
+            float w = (0.54f * swell) + 0.012f;
+            float a = (0.28f * (0.6f + (0.4f * swell))) + 0.012f;
+            Vector3[] arc = [.. Enumerable.Range(0, 11).Select(i =>
+            {
+                float ang = MathF.PI * i / 10f;
+                return new Vector3(w * MathF.Cos(ang), 0.22f + (a * MathF.Sin(ang)), z);
+            })];
+            u.Rigid(bone, Tube(MaterialSlot.Hide, arc, 0.024f, 6), Id);
+        }
+        (string Bone, float Z, float X)[] studs =
+        [
+            ("chest", 0.28f, 0.49f),
+            ("body", 0.04f, 0.46f),
+            ("body", -0.20f, 0.42f),
+            ("abdomen", -0.52f, 0.38f),
+        ];
+        foreach (var (bone, z, x) in studs)
+        {
+            foreach (float side in new[] { -1f, 1f })
+            {
+                u.Rigid(bone, Ball(MaterialSlot.Bone, 0.036f, 0.028f, 0.048f, 8, 5),
+                    At(side * x, 0.27f, z));
+            }
+        }
+        if (elite)
+        {
+            u.Rigid("chest", Tube(MaterialSlot.Bone,
+                [new(0f, 0.485f, 0.46f), new(0f, 0.505f, 0.26f), new(0f, 0.495f, 0.06f)],
+                [0.026f, 0.030f, 0.024f], 6), Id);
+        }
     }
 
     /// <summary>
@@ -59,9 +107,9 @@ public static partial class Designs
     /// and dimmed bone; and a sac glow kept to its bright tones, so its edge never shows a dark green stem.
     /// </summary>
     private static UnitBuild SkittererStyles(UnitBuild u) => u
-        .Style(MaterialSlot.Armor, TwoTone.Of("#817567", 0.035f, 0.035f))
-        .Style(MaterialSlot.Hide, TwoTone.Of("#5d4e5a", 0.06f, 0.03f))
-        .Style(MaterialSlot.Gunmetal, TwoTone.Of("#58525f", 0.02f, 0.02f))
+        .Style(MaterialSlot.Armor, TwoTone.Of("#817567", 0.13f, 0.07f))
+        .Style(MaterialSlot.Hide, TwoTone.Of("#524450", 0.10f, 0.04f))
+        .Style(MaterialSlot.Gunmetal, TwoTone.Of("#58525f", 0.05f, 0.03f))
         .Style(MaterialSlot.Bone, TwoTone.Bone)
         .Style(MaterialSlot.Energy, new SurfaceStyle(PaletteRamp.Create(Rgb.FromHex("#82d83a"), new RampStyle(Steps: 4, ShadowDrop: 0.08f, HighlightLift: 0.06f, HueShiftDegrees: 6f, ChromaScale: 1.3f)), 0f, 1f, true));
 

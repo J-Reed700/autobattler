@@ -14,23 +14,28 @@ public sealed record SmithApron : IPart
 
     private static string[] Lap => ["spine.001", "hips", "thigh.L", "thigh.R"];
 
-    /// <summary>The bib's fall as (radius, height), collarbone to waist.</summary>
-    private static Vector2[] Bib => [V(0.13f, 1.44f), V(0.158f, 1.36f), V(0.16f, 1.26f), V(0.148f, 1.15f)];
-
     private static readonly Vector2 Plan = new(1f, 0.92f);
 
     public MaterialSlot Leather { get; init; } = MaterialSlot.Hide;
+
+    /// <summary>Draws the chest bib above the waist; disable when worn under a cuirass.</summary>
+    public bool Bib { get; init; } = true;
+
+    /// <summary>Scales the apron's horizontal/depth plan round the torso.</summary>
+    public float Width { get; init; } = 1f;
 
     /// <summary>An iron plate over the bib, when set.</summary>
     public MaterialSlot? Plates { get; init; }
 
     public void Attach(UnitBuild u)
     {
-        u.Soft(Shell(Leather, Bib, 0.012f, 116f, Plan, 90f, 14), At(0, 0, -0.012f), Chest);
-        foreach (float s in new[] { -1f, 1f })
-        {
-            u.Soft(Shell(Leather, [V(0.152f, 1.16f), V(0.175f, 1.0f), V(0.19f, 0.8f), V(0.2f, 0.6f)], 0.012f, 62f, Plan, 90f - (s * 33f), 8), At(0, 0, -0.012f), Lap);
-        }
-        if (Plates is { } iron) u.Soft(Shell(iron, [V(0.178f, 1.39f), V(0.176f, 1.22f)], 0.01f, 64f, Plan, 90f, 8), At(0, 0, -0.012f), Chest);
+        Vector2 plan = new(Plan.X * Width, Plan.Y * Width);
+        Vector2 skirtPlan = new(1.02f * Width, 0.94f * Width);
+        if (Bib) u.Soft(Shell(Leather, BibProfile, 0.012f, 116f, plan, 90f, 14), At(0, 0, -0.012f), Chest);
+        u.Soft(Shell(Leather, [V(0.190f, 0.60f), V(0.184f, 0.80f), V(0.172f, 1.00f), V(0.156f, 1.16f)],
+            0.013f, 134f, skirtPlan, 90f, 14), At(0, 0, -0.012f), Lap);
+        if (Plates is { } iron) u.Soft(Shell(iron, [V(0.178f, 1.39f), V(0.176f, 1.22f)], 0.01f, 64f, plan, 90f, 8), At(0, 0, -0.012f), Chest);
     }
+
+    private static Vector2[] BibProfile => [V(0.13f, 1.44f), V(0.158f, 1.36f), V(0.16f, 1.26f), V(0.148f, 1.15f)];
 }

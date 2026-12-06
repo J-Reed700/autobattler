@@ -25,7 +25,7 @@ public static partial class Designs
         var u = new UnitBuild(Ual, UnitFaction.Kinetic)
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
-            .Paint(MaterialSlot.Armor, "spine.001", "spine.002", "spine.003", "hand.L", "hand.R")
+            .Paint(MaterialSlot.Armor, "neck", "spine.001", "spine.002", "spine.003", "hand.L", "hand.R")
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(0.88f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(0.98f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
@@ -35,6 +35,7 @@ public static partial class Designs
             .Style(MaterialSlot.Plate, Dulled("#c8ccd4", 0.22f))
             .Style(MaterialSlot.Trim, Dulled("#ee9a3a"))
             .Scaled(tier.Size() * 1.06f);
+        ChestSquare.Level(u);
         TokenStance.Square(u, headOn: true);
         ValkyrieStance(u);
         Hands.Curl(u, "hand.L", 72f);
@@ -49,12 +50,12 @@ public static partial class Designs
                 Visor = MaterialSlot.Abyss, VisorReach = 0.54f },
             Faces.PilotVisor(),
             ValkyrieCrest(tier),
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = null,
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Width = 1.04f, Keel = null,
                 Plackart = elite ? MaterialSlot.Gunmetal : null },
             new PlatePauldrons { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Lames = elite ? 2 : 1,
-                Size = king ? 1.04f : elite ? 0.98f : 0.9f },
+                Size = king ? 1.04f : elite ? 0.98f : 0.9f, Tip = 34f },
             new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Armor, ClosedCuff = true },
-            new Tassets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Size = 0.88f,
+            new Tassets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Trim, Size = 0.88f,
                 Tabard = MaterialSlot.Cloth },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Knee = MaterialSlot.Plate,
                 Pointed = true, Sabatons = elite ? 1.2f : 1f },

@@ -21,10 +21,12 @@ public static partial class Designs
         var u = new UnitBuild(Ual, UnitFaction.Kinetic)
             .Standing("Pistol_Aim_Neutral", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
-            .Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(1.06f, 1.02f, "spine.001", "spine.002", "spine.003")
-            .Bones(0.95f, 1.08f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.02f, 1.12f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.14f, 1.06f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(1.14f, 1.10f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Glow(Rgb.FromHex("#ff6a3a"))
             .Style(MaterialSlot.Armor, MutedStyles.Dulled("#a8423e"))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c8ccd4")))
@@ -81,7 +83,7 @@ public static partial class Designs
         },
         new Breastplate
         {
-            Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = MaterialSlot.Gunmetal,
+            Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = null,
             Plackart = elite ? MaterialSlot.Gunmetal : null,
         },
         new DomePauldrons

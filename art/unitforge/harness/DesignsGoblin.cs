@@ -19,15 +19,16 @@ public static partial class Designs
         var u = GoblinPalette(new UnitBuild(Ual, UnitFaction.Neutral))
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Skin), ("M_Joints", MaterialSlot.Skin))
-            .Bone("head", 1.46f, 1.46f).Bone("neck", 0.9f, 0.8f)
+            .Bone("head", 1.46f, 1.46f).Bone("neck", 0.72f, 0.85f)
+            .Paint(MaterialSlot.Hide, "neck")
             .Bones(1.0f, 0.84f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.25f, 1.25f, "hand.L", "hand.R")
             .Bones(1.55f, 1.25f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Bones(1.0f, 0.6f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.15f, 1.15f, "foot.L", "foot.R", "toe.L", "toe.R")
             .Bones(1.0f, 0.88f, "spine.001", "spine.002", "spine.003")
-            .Tilt("spine.001", 8f).Tilt("spine.002", 16f).Tilt("spine.003", 12f)
-            .Tilt("neck", -20f).Tilt("upper_arm.L", 18f).Tilt("upper_arm.R", 18f)
+            .Tilt("spine.001", 6f).Tilt("spine.002", 12f).Tilt("spine.003", 10f)
+            .Tilt("neck", -14f).Tilt("upper_arm.L", 18f).Tilt("upper_arm.R", 18f)
             .Scaled(0.78f * tier.Size());
         TokenStance.Square(u);
         GoblinPose(u, king);

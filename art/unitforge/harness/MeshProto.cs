@@ -238,10 +238,14 @@ public static class MeshProto
         var (cam, light, buffer) = Frame(tris, camera, look, marks, lightOverride);
         if (ao) MeshRaster.ScreenOcclusionWithPalette(buffer, cam.PixelWorldSize, look.Palette);
         ToneMap tones = new CelShader(look.Palette, light, cam.Forward, cam.PixelWorldSize * 7.5f).Shade(buffer);
+        SurfaceCleanupPass.RestrainNoisyRimAndGlint(buffer, tones, cam.PixelWorldSize);
+        ToneMap preEdge = tones.Clone();
         EdgeLinePass.Standard(cam.PixelWorldSize).Apply(buffer, tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
         LineThinningPass.Apply(tones, look.Palette);
         OrphanCleanupPass.Apply(tones);
+        SurfaceCleanupPass.ProtectCleanSurfacesPostEdge(buffer, tones, preEdge, cam.PixelWorldSize);
+        SurfaceCleanupPass.CleanArtifactsAndPinholes(buffer, tones, preEdge, look.Palette, cam.PixelWorldSize);
 
         bool hasPreSemantic = overrides is { IsEmpty: false } && overrides.HasSemanticStage(OverrideStage.PreOutline);
         bool hasPostSemantic = overrides is { IsEmpty: false } && overrides.HasSemanticStage(OverrideStage.PostOutline);

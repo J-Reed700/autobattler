@@ -27,9 +27,9 @@ public static partial class Designs
         var u = new UnitBuild(new FloatRig(hover, top, crownTop), UnitFaction.Forge)
             .Standing(ProceduralRig.Idle, 0f)
             .Glow(Rgb.FromHex("#ff6a1a"))
-            .Style(MaterialSlot.Armor, TwoTone.Of("#7a462c", 0.09f, 0.05f))
-            .Style(MaterialSlot.Plate, TwoTone.Of("#585458", 0.09f, 0.05f))
-            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#363236", 0.07f, 0.05f))
+            .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#7a462c")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#585458")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#363236")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#e8a238")))
             .Style(MaterialSlot.Gold, SurfaceStyle.Metal(Rgb.FromHex("#d89828")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0a0810")))
@@ -81,12 +81,12 @@ public static partial class Designs
     private static void CinderCollarAndVents(UnitBuild u, Matrix4x4 view, bool elite, bool champion)
     {
         float g = champion ? 1.15f : elite ? 1.08f : 1f;
-        // Heavy blackened-iron collar ringing the furnace crown with bold brass lugs.
-        u.Rigid("body", Faceted.Band(MaterialSlot.Plate, 8, 90f, 0.16f * g, 0.320f * g, 0.18f, 0.33f), view);
-        u.Rigid("body", Faceted.Slab(MaterialSlot.Gunmetal, 8, 90f, 0.24f * g, 0.28f, 0.36f, 0.014f), view);
-        u.Rigid("body", Faceted.Band(MaterialSlot.Trim, 8, 90f, 0.25f * g, 0.330f * g, 0.23f, 0.280f), view);
-        Symmetry.Pair(u, "body", Box(MaterialSlot.Trim, 0.08f, 0.11f, 0.09f, 0.01f),
-            At(0.24f * g, 0.26f, 0.15f), view);
+        // Heavy blackened-iron collar ringing the furnace crown with bold brass lugs (non-overlapping bands).
+        u.Rigid("body", Faceted.Band(MaterialSlot.Plate, 8, 90f, 0.16f * g, 0.316f * g, 0.16f, 0.23f), view);
+        u.Rigid("body", Faceted.Band(MaterialSlot.Trim, 8, 90f, 0.24f * g, 0.332f * g, 0.23f, 0.285f), view);
+        u.Rigid("body", Faceted.Slab(MaterialSlot.Gunmetal, 8, 90f, 0.255f * g, 0.285f, 0.365f, 0.014f), view);
+        Symmetry.Pair(u, "body", Box(MaterialSlot.Trim, 0.075f, 0.095f, 0.085f, 0.01f),
+            At(0.245f * g, 0.258f, 0.155f), view);
 
         if (!champion)
         {

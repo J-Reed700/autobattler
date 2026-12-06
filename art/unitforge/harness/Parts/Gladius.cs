@@ -31,9 +31,13 @@ public sealed record Gladius : IPart
     /// <summary>A ridge down the middle of the blade, standing proud of both flats, when set.</summary>
     public MaterialSlot? Ridge { get; init; }
 
+    /// <summary>A plate mitt of this slot closed over the fingers, when set, so the fist reads as one clean block round the hilt.</summary>
+    public MaterialSlot? Mitt { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 fist = StanceSpace.TurnedToward(u, Hand, Hands.Grip(u, Hand, Aim), Facing);
+        if (Mitt is { } mitt) u.Rigid(Hand, Ball(mitt, 0.064f, 0.072f, 0.064f, 14, 7), fist);
         u.Rigid(Hand, Tube(Grip, [new(0, -0.09f, 0), new(0, 0.075f, 0)], 0.016f, 8), fist);
         u.Rigid(Hand, Ball(Guard, 0.054f, 0.02f, 0.034f, 12, 5), At(0, 0.088f, 0) * fist);
         u.Rigid(Hand, Ball(Pommel, 0.036f, 0.03f, 0.036f, 12, 6), At(0, -0.112f, 0) * fist);

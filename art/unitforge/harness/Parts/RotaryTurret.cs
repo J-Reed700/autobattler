@@ -74,6 +74,7 @@ public sealed record RotaryTurret : IPart
         }
         u.Rigid(ShaftBone, Slab(Shield, 0.055f, 0.008f, Polygons.Regular(12, 0.105f)), At(0f, 0f, 0.53f) * aimFrame);
         u.Rigid(ShaftBone, Slab(Armour, 0.06f, 0.008f, Polygons.Regular(12, 0.11f)), At(0f, 0f, 0.34f) * aimFrame);
+        u.Rigid(ShaftBone, Cyl(Barrels, 0.118f, 0.08f, 12, 0.008f), Rot(90f) * At(0f, 0f, 0.19f) * aimFrame);
     }
 
     private void AttachBlastShield(UnitBuild u, Matrix4x4 aimFrame)
@@ -82,14 +83,12 @@ public sealed record RotaryTurret : IPart
         Matrix4x4 shieldAt = Rot(-16f) * At(0f, 0.02f, 0.17f) * aimFrame;
         u.Rigid(ShaftBone, Box(Shield, width, 0.36f, thick, 0.012f), shieldAt);
 
-        Matrix4x4 front = At(0f, 0f, (thick * 0.5f) + 0.004f) * shieldAt;
-        u.Rigid(ShaftBone, Box(Armour, width * 0.94f, 0.06f, 0.02f, 0.004f), At(0f, 0.145f, 0f) * front);
-        u.Rigid(ShaftBone, Box(StripeDark, width * 0.92f, 0.11f, 0.02f, 0.004f), At(0f, -0.12f, 0f) * front);
-        foreach (float hx in new[] { -0.13f, 0f, 0.13f })
-        {
-            u.Rigid(ShaftBone, Box(Hazard, 0.058f, 0.115f, 0.028f, 0.004f),
-                Rot(0f, 0f, 38f) * At(hx, -0.12f, 0.006f) * front);
-        }
+        Matrix4x4 front = At(0f, 0f, (thick * 0.5f) + 0.012f) * shieldAt;
+        u.Rigid(ShaftBone, Box(Barrels, width * 1.02f, 0.088f, 0.032f, 0.005f), At(0f, 0.148f, -0.006f) * front);
+        u.Rigid(ShaftBone, Box(Armour, width * 0.96f, 0.068f, 0.034f, 0.005f), At(0f, 0.148f, 0.002f) * front);
+        u.Rigid(ShaftBone, Box(StripeDark, width * 0.98f, 0.020f, 0.036f, 0.003f), At(0f, 0.106f, 0.003f) * front);
+        u.Rigid(ShaftBone, Box(StripeDark, width * 0.92f, 0.09f, 0.024f, 0.004f), At(0f, -0.135f, 0f) * front);
+        u.Rigid(ShaftBone, Box(Hazard, width * 0.88f, 0.042f, 0.028f, 0.004f), At(0f, -0.135f, 0.006f) * front);
 
         if (Armoured)
         {
@@ -98,7 +97,8 @@ public sealed record RotaryTurret : IPart
                 u.Rigid(ShaftBone, Box(Armour, 0.16f, 0.34f, 0.052f, 0.01f),
                     Rot(0f, side * -28f, 0f) * At(side * (width * 0.52f), 0f, -0.04f) * shieldAt);
             }
-            u.Rigid(ShaftBone, Box(Armour, width * 0.92f, 0.07f, 0.08f, 0.01f), At(0f, 0.20f, -0.01f) * shieldAt);
+            u.Rigid(ShaftBone, Box(Barrels, width * 1.02f, 0.095f, 0.092f, 0.010f), At(0f, 0.212f, -0.006f) * shieldAt);
+            u.Rigid(ShaftBone, Box(Armour, width * 0.95f, 0.072f, 0.094f, 0.010f), At(0f, 0.205f, 0.006f) * shieldAt);
         }
     }
 

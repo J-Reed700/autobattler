@@ -52,15 +52,20 @@ public sealed record Tabard : IPart
     public void Attach(UnitBuild u)
     {
         Vector2[] fall = Cut();
+        if (Belt is null && Top <= 1.05f && fall.Length >= 2)
+        {
+            fall[^1] = V(fall[^1].X * 0.82f, fall[^1].Y);
+        }
         Vector2 plan = new(1f, Depth), hem = fall[0];
+        int seg = Math.Max(8, (int)MathF.Ceiling(Sweep / 10f));
         foreach (float centre in new[] { 90f, 270f })
         {
-            u.Soft(Shell(Cloth, fall, 0.012f, Sweep, plan, centre, 10), Id, Hang);
+            u.Soft(Shell(Cloth, fall, 0.012f, Sweep, plan, centre, seg), Id, Hang);
             u.Soft(Shell(Trim, [V(hem.X + 0.002f, hem.Y - 0.004f), V(hem.X + 0.001f, hem.Y + 0.032f)], 0.014f,
-                Sweep + 2f, plan, centre, 10), Id, Hang);
+                Sweep + 2f, plan, centre, seg), Id, Hang);
         }
-        if (Belt is { } belt) u.Rigid("hips", Shell(belt, [V(0.183f, 0.99f), V(0.181f, 1.05f)], 0.02f, 360f, new(1f,
-            0.8f), 90f, 18), Id);
+        if (Belt is { } belt) u.Rigid("hips", Shell(belt, [V(0.186f, 0.99f), V(0.184f, 1.05f)], 0.022f, 360f,
+            new(1f, MathF.Max(0.84f, Depth + 0.06f)), 90f, 22), Id);
         if (Star)
         {
             float starZ = Plated is not null ? (0.204f * Depth) + 0.014f : (Along(StarHeight).X * Depth) + 0.008f;

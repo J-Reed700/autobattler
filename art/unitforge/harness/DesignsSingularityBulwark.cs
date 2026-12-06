@@ -25,8 +25,9 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Paint(MaterialSlot.Armor, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.24f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.30f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.10f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.52f, "shoulder.L", "shoulder.R")
+            .Bones(1.24f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.20f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.16f, 1.16f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Tilt("spine.001", -8f).Tilt("spine.002", -8f).Tilt("spine.003", -6f)
@@ -69,10 +70,10 @@ public static partial class Designs
                 VisorSweep = elite ? 102f : 116f, Slit = MaterialSlot.Abyss,
                 Glare = ("#44e8ff", "#e8fbff"), Squared = true,
             },
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = null,
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Width = 1.24f, Keel = null,
                 Plackart = elite ? MaterialSlot.Plate : null },
-            new PlatePauldrons { Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Gunmetal,
-                Trim = MaterialSlot.Trim, Lames = elite ? 3 : 2, Tip = 36f, Droop = 44f },
+            new PlatePauldrons { Offset = new(0.032f, -0.015f, 0f), Plate = MaterialSlot.Gunmetal,
+                Trim = MaterialSlot.Trim, Lames = elite ? 3 : 2, Size = elite ? 0.96f : 0.90f, Tip = 34f },
             new LimbPlate { Bone = "forearm.L", Span = new Vector2(0.16f, 0.82f), Radii = new Vector2(0.072f, 0.058f),
                 Plate = MaterialSlot.Armor, Rim = MaterialSlot.Trim },
             new BoxTassets { Plate = MaterialSlot.Armor, Edge = MaterialSlot.Trim, Lames = elite ? 3 : 2 },
@@ -107,8 +108,9 @@ public static partial class Designs
             },
             _ => new LongHammer
             {
-                Hand = "hand.L", Aim = aim, Strike = Vector3.UnitX, Haft = 0.68f, Head = 0.36f, Beak = 0.16f,
-                Cog = 8, Metal = MaterialSlot.Crystal, Shaft = MaterialSlot.Plate, Mitt = MaterialSlot.Plate,
+                Hand = "hand.L", Aim = aim, Strike = Vector3.UnitX, Haft = 0.72f, Head = 0.36f, Beak = 0.18f,
+                Metal = MaterialSlot.Gunmetal, Bands = MaterialSlot.Trim, CoreBand = MaterialSlot.Energy,
+                Shaft = MaterialSlot.Plate, Mitt = MaterialSlot.Plate,
             },
         };
     }

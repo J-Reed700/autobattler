@@ -19,13 +19,15 @@ public sealed record GoblinHead : IPart
     {
         Vector3[] spine =
         [
-            new(0, 1.575f, 0.052f), new(0, 1.594f, 0.046f), new(0, 1.62f, 0.036f),
-            new(0, 1.655f, 0.022f), new(0, 1.69f, 0.008f), new(0, 1.722f, -0.004f),
+            new(0, 1.574f, 0.092f), new(0, 1.592f, 0.082f), new(0, 1.620f, 0.054f),
+            new(0, 1.655f, 0.026f), new(0, 1.69f, 0.008f), new(0, 1.722f, -0.004f),
             new(0, 1.75f, -0.012f), new(0, 1.768f, -0.016f),
         ];
         Seat.Rigid(u, Shape.Sweep(Skin, spine,
-            [0.03f, 0.056f, 0.07f, 0.078f, 0.08f, 0.076f, 0.058f, 0.02f],
-            [0.026f, 0.046f, 0.06f, 0.07f, 0.076f, 0.074f, 0.058f, 0.02f], 16, Vector3.UnitZ), Id);
+            [0.036f, 0.060f, 0.072f, 0.078f, 0.08f, 0.076f, 0.058f, 0.02f],
+            [0.026f, 0.048f, 0.062f, 0.07f, 0.076f, 0.074f, 0.058f, 0.02f], 16, Vector3.UnitZ), Id);
+        // Subtle under-jaw collar shadow separates the goblin's chin cleanly from his hunched chest.
+        u.Rigid("neck", Cyl(Inner, 0.058f, 0.046f, 12), At(0f, 1.552f, 0.018f));
         Vector3[] nose =
         [
             new(0, 1.682f, 0.074f), new(0, 1.668f, 0.1f),

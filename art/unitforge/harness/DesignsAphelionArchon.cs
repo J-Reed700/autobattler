@@ -56,8 +56,8 @@ public static partial class Designs
             Faces.MaskVisor(CrescentHeaddress.EyeLine, "#d47aff", "#f5e6ff", MaterialSlot.Bone),
             new HighCollar { Plate = MaterialSlot.Trim, Trim = elite ? MaterialSlot.Plate : null,
                 Height = elite ? 1.58f : 1.55f, Flare = elite ? 1.14f : 1.02f, Sweep = elite ? 140f : 130f },
-            new Robe { Cloth = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Cloth,
-                Buckle = MaterialSlot.Trim, Sleeves = Sides.None, Top = 1.45f },
+            new Robe { Cloth = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Sash = elite ? null : MaterialSlot.Cloth,
+                Buckle = elite ? null : MaterialSlot.Trim, Sleeves = Sides.None, Top = 1.45f },
             new NightCloak { Hem = champion ? 0.16f : elite ? 0.2f : 0.34f, Spread = elite ? 0.04f : -0.02f,
                 WingLift = elite ? 0.8f : 0.65f, Star = MaterialSlot.Energy,
                 Trim = champion ? MaterialSlot.Trim : MaterialSlot.Armor });

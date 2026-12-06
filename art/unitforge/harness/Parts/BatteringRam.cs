@@ -37,15 +37,24 @@ public sealed record BatteringRam : IPart
     /// <summary>Glowing perimeter rim around the ram head, when set (champion upgrade).</summary>
     public MaterialSlot? HeadGlow { get; init; }
 
+    /// <summary>Armored gauntlet material wrapping both fists cleanly over the top handles when set.</summary>
+    public MaterialSlot? FistShell { get; init; }
+
     public void Attach(UnitBuild u)
     {
         Matrix4x4 rear = Hands.Grip(u, Hand, Aim);
         Matrix4x4 at = StanceSpace.TurnedToward(u, Hand, rear, Vector3.UnitY);
-        u.Rigid(Hand, Tube(Grip, [new(0f, -0.09f, 0f), new(0f, 0.09f, 0f)], WeaponGrip.Haft, 7), at);
-        u.Rigid(Hand, Cyl(Grip, 0.022f, 0.085f, 8), Rot(90f, 0f, 0f) * At(0f, -0.09f, -0.045f) * at);
-        u.Rigid(Hand, Cyl(Grip, 0.022f, 0.085f, 8), Rot(90f, 0f, 0f) * At(0f, 0.09f, -0.045f) * at);
+        u.Rigid(Hand, Tube(Grip,
+            [new(0f, -0.095f, 0f), new(0f, -0.072f, 0f), new(0f, -0.064f, 0f), new(0f, 0.064f, 0f), new(0f, 0.072f, 0f), new(0f, 0.095f, 0f)],
+            [0.018f, 0.018f, 0.012f, 0.012f, 0.018f, 0.018f], 7), at);
+        u.Rigid(Hand, Cyl(Grip, 0.020f, 0.115f, 8), Rot(90f, 0f, 0f) * At(0f, -0.092f, -0.072f) * at);
+        u.Rigid(Hand, Cyl(Grip, 0.020f, 0.115f, 8), Rot(90f, 0f, 0f) * At(0f, 0.092f, -0.072f) * at);
+        if (FistShell is { } fist)
+        {
+            u.Rigid(Hand, Box(fist, 0.076f, 0.094f, 0.072f, 0.018f), At(0f, 0f, 0.010f) * at);
+        }
 
-        Matrix4x4 ram = At(0f, 0f, -0.105f) * at;
+        Matrix4x4 ram = At(0f, 0f, -0.125f) * at;
         float rearEnd = -0.22f, bodyLen = Length - rearEnd;
         u.Rigid(Hand, Cyl(Body, 0.075f, bodyLen, 12), At(0f, (rearEnd + Length) * 0.5f, 0f) * ram);
         u.Rigid(Hand, Cyl(Trim, 0.082f, 0.045f, 12), At(0f, rearEnd + 0.05f, 0f) * ram);
@@ -58,14 +67,20 @@ public sealed record BatteringRam : IPart
     private void AttachFrontTopHandle(UnitBuild u, Matrix4x4 ram)
     {
         Matrix4x4 foreGrip = StanceSpace.TurnedToward(u, Fore, Hands.Grip(u, Fore, Aim), Vector3.UnitY);
-        u.Rigid(Fore, Tube(Grip, [new(0f, -0.09f, 0f), new(0f, 0.09f, 0f)], WeaponGrip.Haft, 7), foreGrip);
+        u.Rigid(Fore, Tube(Grip,
+            [new(0f, -0.095f, 0f), new(0f, -0.072f, 0f), new(0f, -0.064f, 0f), new(0f, 0.064f, 0f), new(0f, 0.072f, 0f), new(0f, 0.095f, 0f)],
+            [0.018f, 0.018f, 0.012f, 0.012f, 0.018f, 0.018f], 7), foreGrip);
+        if (FistShell is { } fist)
+        {
+            u.Rigid(Fore, Box(fist, 0.076f, 0.094f, 0.072f, 0.018f), At(0f, 0f, 0.010f) * foreGrip);
+        }
         Vector3 line = Vector3.Normalize(Aim);
         Vector3 ramOrigin = StanceSpace.Posed(u, Hand, Vector3.Transform(Vector3.Zero, ram));
-        foreach (float y in new[] { -0.085f, 0.085f })
+        foreach (float y in new[] { -0.092f, 0.092f })
         {
             Vector3 bar = StanceSpace.Posed(u, Fore, Vector3.Transform(new(0f, y, 0f), foreGrip));
             Vector3 hit = ramOrigin + (Vector3.Dot(bar - ramOrigin, line) * line);
-            u.Rigid(Hand, Tube(Grip, StanceSpace.Unposed(u, Hand, [bar, hit]), 0.022f, 8), Id);
+            u.Rigid(Hand, Tube(Grip, StanceSpace.Unposed(u, Hand, [bar, hit]), 0.020f, 8), Id);
         }
     }
 

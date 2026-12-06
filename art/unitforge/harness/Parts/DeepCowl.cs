@@ -165,11 +165,37 @@ public sealed record DeepCowl : IPart
         MaterialSlot mantle = ShoulderMantle ?? Cloth;
         Vector2[] fall = [V(0.24f, 1.3f), V(0.225f, 1.4f), V(0.19f, 1.48f), V(0.12f, 1.54f)];
         Vector2 plan = new(MantleWidth, MantleDepth);
+        if (MantleSweep >= 359f)
+        {
+            var (clip, phase) = Posing.Stance(u);
+            Matrix4x4 chest = u.Skin(clip, phase)[u.Rig["spine.003"]] * u.Turn(clip);
+            Matrix4x4.Invert(chest, out Matrix4x4 invChest);
+            Vector3 toward = Vector3.Normalize(Vector3.TransformNormal(ScreenPlane.Toward(u), invChest));
+            float frontRad = MathF.Atan2(toward.Z / plan.Y, toward.X / plan.X);
+            float startDeg = (frontRad * 180f / MathF.PI) - 180f;
+            float Dip(float ang)
+            {
+                float d = MathF.Atan2(MathF.Sin(ang - frontRad), MathF.Cos(ang - frontRad));
+                float t = MathF.Max(0f, 1f - (MathF.Abs(d) / (46f * MathF.PI / 180f)));
+                return 0.085f * t;
+            }
+            Vector2[] mProf =
+            [
+                fall[0] with { X = fall[0].X - 0.014f }, fall[0], fall[1], fall[2], fall[3],
+                fall[3] with { X = fall[3].X - 0.014f }, fall[0] with { X = fall[0].X - 0.014f },
+            ];
+            u.Rigid("spine.003", Shape.Lathe(mantle, mProf, 26, radii: plan, sweepDegrees: 360f, startDegrees: startDeg,
+                dipY: (k, ang) => k is 0 or 1 or 6 ? Dip(ang) : 0f), At(0, 0, -0.02f));
+            Vector2[] hProf =
+            [
+                V(0.232f, 1.292f), V(0.246f, 1.292f), V(0.246f, 1.314f), V(0.232f, 1.314f), V(0.232f, 1.292f),
+            ];
+            u.Rigid("spine.003", Shape.Lathe(Hem ?? Rim, hProf, 26, radii: plan, sweepDegrees: 360f, startDegrees: startDeg,
+                dipY: (_, ang) => Dip(ang)), At(0, 0, -0.02f));
+            return;
+        }
         u.Rigid("spine.003", Shell(mantle, fall, 0.014f, MantleSweep, plan, 270f, 18), At(0, 0, -0.02f));
         u.Rigid("spine.003", Shell(Hem ?? Rim, [V(0.242f, 1.292f), V(0.242f, 1.314f)], 0.012f, MantleSweep, plan, 270f,
             18), At(0, 0, -0.02f));
-        if (MantleSweep < 360f) return;
-        u.Rigid("spine.003", Slab(mantle, 0.014f, 0.004f, V(-0.1f * MantleWidth, 0.02f), V(0.1f * MantleWidth, 0.02f),
-            V(0, -0.09f)), Rot(-10) * At(0, 1.3f, 0.15f + ((MantleDepth - 0.74f) * 0.24f)));
     }
 }

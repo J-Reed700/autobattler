@@ -34,7 +34,11 @@ public static class TokenStance
         _ = u.Turn(stance.Clip);
         LevelHips(u);
         PlantLegs(u, knees);
-        if (headOn) FaceViewer(u, stance.Clip);
+        if (headOn)
+        {
+            u.HeadSquared = true;
+            FaceViewer(u, stance.Clip);
+        }
         else FaceFront(u);
     }
 

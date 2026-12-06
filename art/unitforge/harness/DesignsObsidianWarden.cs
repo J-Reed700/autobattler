@@ -125,21 +125,21 @@ public static partial class Designs
 
         if (elite)
         {
-            Symmetry.Pair(u, "spine.002", Box(MaterialSlot.Gunmetal, 0.12f, 0.30f, 0.32f, 0.02f),
-                Rot(0f, 0f, -10f) * At(0.24f, -0.02f, 0f), chest);
-            Symmetry.Pair(u, "spine.002", Box(MaterialSlot.Crystal, 0.04f, 0.22f, 0.33f, 0.008f),
-                Rot(0f, 0f, -10f) * At(0.285f, -0.02f, 0f), chest);
+            Symmetry.Pair(u, "spine.002", Box(MaterialSlot.Armor, 0.08f, 0.26f, 0.30f, 0.018f),
+                Rot(0f, 0f, -6f) * At(0.22f, 0.02f, 0f), chest);
         }
 
-        // Stiff crimson-trimmed Void-sigil edict sash hanging cleanly OVER the legs from pelvis belt.
+        // Continuous armoured obsidian waist belt + clean dark-cloth Void-sigil edict sash.
         Matrix4x4 waist = ViewerFrame.On(u, "hips", new Vector3(0f, 0.96f, 0.04f), 0f);
-        u.Rigid("hips", Box(MaterialSlot.Gunmetal, 0.42f, 0.10f, 0.28f, 0.018f), At(0f, 0.03f, -0.02f) * waist);
-        u.Rigid("hips", Box(MaterialSlot.Trim, 0.11f, 0.085f, 0.05f, 0.008f), At(0f, 0.03f, 0.125f) * waist);
+        u.Rigid("hips", Box(MaterialSlot.Armor, 0.44f, 0.095f, 0.30f, 0.016f), At(0f, 0.03f, -0.01f) * waist);
+        u.Rigid("hips", Box(MaterialSlot.Plate, 0.45f, 0.026f, 0.31f, 0.006f), At(0f, 0.068f, -0.01f) * waist);
+        u.Rigid("hips", Box(MaterialSlot.Plate, 0.45f, 0.026f, 0.31f, 0.006f), At(0f, -0.008f, -0.01f) * waist);
+        u.Rigid("hips", Box(MaterialSlot.Crystal, 0.09f, 0.075f, 0.045f, 0.008f), At(0f, 0.03f, 0.145f) * waist);
         u.Rigid("hips", Slab(MaterialSlot.Cloth, 0.044f, 0.008f,
-            V(-0.11f, 0f), V(0.11f, 0f), V(0.095f, -0.44f), V(0f, -0.52f), V(-0.095f, -0.44f)),
+            V(-0.11f, 0f), V(0.11f, 0f), V(0.10f, -0.44f), V(0f, -0.50f), V(-0.10f, -0.44f)),
             Rot(-6f, 0f, 0f) * At(0f, -0.01f, 0.132f) * waist);
-        u.Rigid("hips", Slab(MaterialSlot.Trim, 0.048f, 0.005f,
-            V(-0.115f, -0.41f), V(0.115f, -0.41f), V(0.095f, -0.46f), V(0f, -0.54f), V(-0.095f, -0.46f)),
+        u.Rigid("hips", Slab(MaterialSlot.Plate, 0.048f, 0.005f,
+            V(-0.11f, -0.42f), V(0.11f, -0.42f), V(0.098f, -0.455f), V(0f, -0.515f), V(-0.098f, -0.455f)),
             Rot(-6f, 0f, 0f) * At(0f, -0.01f, 0.135f) * waist);
         u.Rigid("hips", Slab(MaterialSlot.Energy, 0.02f, 0.004f,
             V(0f, -0.14f), V(0.030f, -0.22f), V(0f, -0.30f), V(-0.030f, -0.22f)),
@@ -241,16 +241,16 @@ public static partial class Designs
         Matrix4x4 fist = LimbFrame.Along(u, "hand.R", palm, handDir, outFace);
         float gs = champion ? 1.24f : elite ? 1.12f : 1f;
 
-        u.Rigid("hand.R", Cyl(MaterialSlot.Gunmetal, 0.060f * gs, 0.048f * gs, 8), At(0f, -0.056f * gs, 0f) * fist);
-        u.Rigid("hand.R", Cyl(MaterialSlot.Armor, 0.064f * gs, 0.018f * gs, 8), At(0f, -0.038f * gs, 0f) * fist);
-        u.Rigid("hand.R", Box(MaterialSlot.Gunmetal, 0.108f * gs, 0.116f * gs, 0.098f * gs, 0.016f),
-            At(0f, 0.010f * gs, 0f) * fist);
-        u.Rigid("hand.R", Box(MaterialSlot.Armor, 0.100f * gs, 0.038f * gs, 0.050f * gs, 0.008f),
-            At(0f, 0.004f * gs, 0.034f * gs) * fist);
-        u.Rigid("hand.R", Box(MaterialSlot.Crystal, 0.082f * gs, 0.028f * gs, 0.028f, 0.005f),
-            At(0f, 0.012f * gs, 0.054f * gs) * fist);
-        u.Rigid("hand.R", Box(MaterialSlot.Gunmetal, 0.096f * gs, 0.044f * gs, 0.064f * gs, 0.012f),
-            At(0f, 0.050f * gs, 0.016f * gs) * fist);
+        u.Rigid("hand.R", Cyl(MaterialSlot.Armor, 0.062f * gs, 0.052f * gs, 8), At(0f, -0.052f * gs, 0f) * fist);
+        u.Rigid("hand.R", Cyl(MaterialSlot.Plate, 0.066f * gs, 0.020f * gs, 8), At(0f, -0.036f * gs, 0f) * fist);
+        u.Rigid("hand.R", Box(MaterialSlot.Armor, 0.112f * gs, 0.128f * gs, 0.104f * gs, 0.020f),
+            At(0f, 0.022f * gs, 0f) * fist);
+        u.Rigid("hand.R", Box(MaterialSlot.Plate, 0.104f * gs, 0.042f * gs, 0.054f * gs, 0.010f),
+            At(0f, 0.018f * gs, 0.038f * gs) * fist);
+        u.Rigid("hand.R", Box(MaterialSlot.Crystal, 0.086f * gs, 0.028f * gs, 0.028f, 0.005f),
+            At(0f, 0.026f * gs, 0.058f * gs) * fist);
+        u.Rigid("hand.R", Box(MaterialSlot.Plate, 0.098f * gs, 0.056f * gs, 0.068f * gs, 0.014f),
+            At(0f, 0.072f * gs, 0.014f * gs) * fist);
         if (champion)
         {
             u.Rigid("hand.R", Slab(MaterialSlot.Gunmetal, 0.036f, 0.006f,
@@ -321,16 +321,16 @@ public static partial class Designs
 
     private static void AttachWardenHalo(UnitBuild u)
     {
-        Matrix4x4 halo = ViewerFrame.On(u, "head", new Vector3(0f, 1.88f, 0f), 0.22f);
-        u.Rigid("head", Torus.Of(MaterialSlot.Energy, 0.36f, 0.026f, 24, 8).Moved(Rot(90f)), halo);
-        u.Rigid("head", Torus.Of(MaterialSlot.Crystal, 0.31f, 0.016f, 24, 6).Moved(Rot(90f)),
+        Matrix4x4 halo = ViewerFrame.On(u, "head", new Vector3(0f, 1.93f, 0f), 0.22f);
+        u.Rigid("head", Torus.Of(MaterialSlot.Energy, 0.28f, 0.024f, 28, 8).Moved(Rot(90f)), halo);
+        u.Rigid("head", Torus.Of(MaterialSlot.Crystal, 0.23f, 0.015f, 28, 6).Moved(Rot(90f)),
             At(0f, 0f, -0.01f) * halo);
         foreach (float angle in new[] { -56f, 0f, 56f })
         {
             float rad = angle * MathF.PI / 180f;
-            Vector3 p = new(MathF.Sin(rad) * 0.36f, MathF.Cos(rad) * 0.36f, 0f);
+            Vector3 p = new(MathF.Sin(rad) * 0.28f, MathF.Cos(rad) * 0.28f, 0f);
             u.Rigid("head", Slab(MaterialSlot.Crystal, 0.028f, 0.005f,
-                V(0f, -0.055f), V(0.034f, 0f), V(0f, 0.075f), V(-0.034f, 0f)),
+                V(0f, -0.048f), V(0.030f, 0f), V(0f, 0.066f), V(-0.030f, 0f)),
                 Rot(0f, 0f, -angle) * At(p) * halo);
         }
     }

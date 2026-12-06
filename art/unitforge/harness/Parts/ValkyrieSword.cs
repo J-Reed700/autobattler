@@ -72,13 +72,13 @@ public sealed record ValkyrieSword : IPart
         float root = 0.12f, top = root + Length, shoulder = root + (Length * 0.8f);
         float w = Width, wMid = w * 0.82f;
         Vector2[] blade = [V(-w, root), V(w, root), V(wMid, shoulder), V(0f, top), V(-wMid, shoulder)];
-        u.Rigid(Hand, Slab(Blade, 0.016f, 0.003f, blade), grip);
+        u.Rigid(Hand, Shape.BladeSlab(Blade, blade, 0.016f), grip);
         if (Fuller is { } fuller)
         {
             float fw = w * 0.46f, start = root + 0.05f, end = root + (Length * 0.74f);
             Vector2[] strip = [V(-fw, start), V(fw, start), V(fw * 0.65f, end),
                 V(0f, end + 0.06f), V(-fw * 0.65f, end)];
-            u.Rigid(Hand, Slab(fuller, 0.026f, 0.003f, strip), grip);
+            u.Rigid(Hand, Shape.Inlay(fuller, strip, 0.018f), grip);
         }
     }
 }

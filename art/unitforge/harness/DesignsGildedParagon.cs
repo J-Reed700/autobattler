@@ -45,7 +45,7 @@ public static partial class Designs
         bool champion = tier == Tier.Champion;
         u.With(new FanCrestHelm { Crest = champion ? 0.3f : 0.2f, Inlay = champion ? MaterialSlot.Crystal : null },
             new Cuirass { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gold },
-            new Tabard { Top = 1.08f, Hem = 0.7f, Sweep = 58f, Depth = 0.92f, Belt = null, Star = true },
+            new Tabard { Top = 1.08f, Hem = 0.65f, Sweep = 132f, Depth = 0.96f, Belt = null, Star = true },
             new PlatePauldrons { Seat = Seat.On("shoulder.L").Then(Matrix4x4.CreateTranslation(0, -0.035f, 0)), Plate = MaterialSlot.Plate, Trim = MaterialSlot.Plate, Lames = 0, Tip = 40f },
             new LimbPlate { Span = new(-0.06f, 0.9f), Radii = new(0.08f, 0.068f), Rim = MaterialSlot.Gold },
             new SmithGauntlets { Iron = MaterialSlot.Armor, Rim = MaterialSlot.Gold },

@@ -24,19 +24,21 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.28f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.3f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.10f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.52f, "shoulder.L", "shoulder.R")
+            .Bones(1.26f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.22f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
             .Style(MaterialSlot.Lava, Kit.Ember("#ff7a1a"))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(tier.Size());
-        TokenStance.Square(u, 40f, headOn: true);
+        ChestSquare.Level(u);
+        TokenStance.Square(u, 32f, headOn: true);
         MortarStance(u);
-        u.With(MortarHelm, new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Plate : null },
-            new PlatePauldrons { Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2, Size = elite ? 1.1f : 1f },
-            new Gauntlets { Trim = MaterialSlot.Gunmetal, Couter = elite ? MaterialSlot.Armor : null },
+        u.With(MortarHelm, new Breastplate { Width = 1.24f, Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Plate : null },
+            new PlatePauldrons { Offset = new(0.032f, -0.015f, 0f), Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2, Size = elite ? 0.96f : 0.90f },
+            new Gauntlets { Trim = MaterialSlot.Gunmetal, Couter = elite ? MaterialSlot.Armor : null, ClosedCuff = true, HandPlate = false },
                 new Tassets { Trim = MaterialSlot.Armor },
             new Greaves { Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Armor, Sabatons = elite ? 1.25f : 1f },
             new ShellRack { Count = elite ? 4 : 3 }, new SightLens(), MortarGun(tier));
@@ -71,7 +73,7 @@ public static partial class Designs
     /// </summary>
     private static MortarTube MortarGun(Tier tier) => new()
     {
-        Spikes = MaterialSlot.Armor, Jacket = tier >= Tier.Elite ? MaterialSlot.Plate : null,
+        Spikes = null, Jacket = tier >= Tier.Elite ? MaterialSlot.Plate : null,
             Length = 0.85f + (0.1f * (int)tier),
         Radius = 0.07f + (0.008f * (int)tier),
     };

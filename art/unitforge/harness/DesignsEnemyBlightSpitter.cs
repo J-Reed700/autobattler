@@ -29,10 +29,12 @@ public static partial class Designs
             .Paint(MaterialSlot.Armor, "thigh.L", "thigh.R", "shin.L", "shin.R",
                 "foot.L", "foot.R", "toe.L", "toe.R")
             .Paint(MaterialSlot.Hide, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.06f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.06f, 1.54f, "shoulder.L", "shoulder.R")
             .Bones(1.06f * girth, 1.04f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.08f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.14f, 1.14f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.16f, 1.10f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Tilt("spine.001", 16f).Tilt("spine.002", 18f).Tilt("spine.003", 18f)
             .Style(MaterialSlot.Plate, TwoTone.Of("#d8ccb0", 0.08f, 0.04f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#07050c")))
@@ -56,16 +58,16 @@ public static partial class Designs
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
         Vector3 shR = Limbs.Head(u, "upper_arm.R");
         float liftR = ScreenPlane.Lift(u, shR - chest);
-        Vector3 lobAt = shR + ScreenPlane.Mirrored(u, -1f, 0.36f, -0.02f + liftR)
-            + (ScreenPlane.Toward(u) * 0.26f);
-        Limbs.Reach(u, ".R", lobAt, ScreenPlane.Mirrored(u, -1f, 0.56f, -0.44f));
-        Hands.Curl(u, "hand.R", 50f);
+        Vector3 lobAt = shR + ScreenPlane.Mirrored(u, -1f, 0.46f, -0.04f + liftR)
+            + (ScreenPlane.Toward(u) * 0.14f);
+        Limbs.Reach(u, ".R", lobAt, ScreenPlane.Mirrored(u, -1f, 0.64f, -0.40f));
+        Hands.Curl(u, "hand.R", 44f);
 
         Vector3 shL = Limbs.Head(u, "upper_arm.L");
         float liftL = ScreenPlane.Lift(u, shL - chest);
-        Vector3 lowAt = shL + ScreenPlane.Mirrored(u, 1f, 0.32f, -0.34f + liftL)
-            + (ScreenPlane.Toward(u) * 0.22f);
-        Limbs.Reach(u, ".L", lowAt, ScreenPlane.Mirrored(u, 1f, 0.48f, -0.32f));
+        Vector3 lowAt = shL + ScreenPlane.Mirrored(u, 1f, 0.42f, -0.32f + liftL)
+            + (ScreenPlane.Toward(u) * 0.14f);
+        Limbs.Reach(u, ".L", lowAt, ScreenPlane.Mirrored(u, 1f, 0.56f, -0.30f));
         Hands.Curl(u, "hand.L", 60f);
     }
 
@@ -73,7 +75,7 @@ public static partial class Designs
     private static void SpitterBodyAndHead(UnitBuild u, bool elite, bool champion)
     {
         u.With(
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate,
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Width = 1.24f,
                 Keel = null, Plackart = elite ? MaterialSlot.Plate : null },
             new ScallopedSkirt { Hem = 0.46f, Apron = 0.64f, Flare = champion ? 1.36f : 1.16f,
                 Belt = MaterialSlot.Bone, Cloth = MaterialSlot.Cloth, Buckle = MaterialSlot.Energy },
@@ -85,7 +87,7 @@ public static partial class Designs
         if (elite)
         {
             u.With(
-                new DomePauldrons { Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Plate, Size = 1.06f },
+                new DomePauldrons { Offset = new(0.035f, -0.025f, 0f), Plate = MaterialSlot.Plate, Size = 0.96f },
                 new LimbPlate { Bone = "thigh.L", Span = new(0.18f, 0.84f), Radii = new(0.094f, 0.076f),
                     Plate = MaterialSlot.Plate, Rim = MaterialSlot.Bone });
         }
@@ -179,8 +181,8 @@ public static partial class Designs
                     [0.020f, 0.016f, 0.007f], 6), palm);
             }
         }
-        float globR = champion ? 0.12f : elite ? 0.10f : 0.086f;
-        Matrix4x4 globAt = u.Rig.Place("hand.R", 1.0f, new Vector3(0f, 0.06f, 0.05f));
+        float globR = champion ? 0.105f : elite ? 0.092f : 0.080f;
+        Matrix4x4 globAt = u.Rig.Place("hand.R", 1.0f, new Vector3(0f, 0.15f, 0.06f));
         u.Rigid("hand.R", Ball(MaterialSlot.Energy, globR, 10), globAt);
     }
 }

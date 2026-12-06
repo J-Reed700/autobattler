@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-05T20:34:03.7343520Z",
+  "exportedAt": "2026-12-06T01:01:20.5910680Z",
   "unitCount": 138,
   "units": [
     {
@@ -358,7 +358,7 @@
     {
       "unitId": "commander_selene",
       "spec": "u:commander_selene:Sword_Idle:0.3",
-      "hasOverride": true,
+      "hasOverride": false,
       "files": {
         "standard": "src/AstralBreach.Client/Assets/Units/commander_selene_standard.png",
         "elite": "src/AstralBreach.Client/Assets/Units/commander_selene_elite.png",

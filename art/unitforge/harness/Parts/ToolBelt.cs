@@ -12,19 +12,18 @@ public sealed record ToolBelt : IPart
 
     public MaterialSlot Buckle { get; init; } = MaterialSlot.Trim;
 
-    /// <summary>The calipers.</summary>
+    /// <summary>The calipers (kept for API compatibility).</summary>
     public MaterialSlot Iron { get; init; } = MaterialSlot.Plate;
+
+    /// <summary>Scales the belt radius outward to sit proud over scaled cuirasses or aprons.</summary>
+    public float Width { get; init; } = 1f;
 
     public void Attach(UnitBuild u)
     {
-        u.Rigid("hips", Shell(Belt, [V(0.168f, 0.99f), V(0.162f, 1.05f)], 0.02f, 360f, new(1f, 0.84f), 90f, 18), Id);
-        u.Rigid("hips", Box(Buckle, 0.055f, 0.05f, 0.02f, 0.006f), At(0, 1.02f, 0.15f));
-        u.Rigid("hips", Box(Belt, 0.028f, 0.03f, 0.016f, 0.004f), At(0, 1.02f, 0.162f));
-        Vector3 clip = new(-0.155f, 1.0f, 0.075f);
-        foreach (float s in new[] { -1f, 1f })
-        {
-            Vector3[] leg = [clip, clip + new Vector3(s * 0.016f, -0.07f, 0.004f), clip + new Vector3(s * 0.006f, -0.15f, 0.008f)];
-            u.Soft(Tube(Iron, leg, [0.007f, 0.006f, 0.004f], 5), Id, "hips", "thigh.R");
-        }
+        Vector2 beltPlan = new(1.02f * Width, 0.94f * Width);
+        u.Rigid("hips", Shell(Belt, [V(0.188f, 0.986f), V(0.196f, 0.996f), V(0.196f, 1.044f), V(0.188f, 1.054f)],
+            0.022f, 360f, beltPlan, 90f, 20), Id);
+        u.Rigid("hips", Box(Buckle, 0.055f, 0.05f, 0.02f, 0.006f), At(0, 1.02f, 0.184f * Width));
+        u.Rigid("hips", Box(Belt, 0.028f, 0.03f, 0.016f, 0.004f), At(0, 1.02f, 0.192f * Width));
     }
 }

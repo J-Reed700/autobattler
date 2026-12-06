@@ -18,10 +18,10 @@ public static partial class Designs
     {
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
         var u = new UnitBuild(new StructureRig(0.40f, 0.86f, 1.44f, 0.5f), UnitFaction.Forge)
-            .Style(MaterialSlot.Armor, TwoTone.Of("#8a5a3c", 0.08f, 0.06f))
-            .Style(MaterialSlot.Plate, TwoTone.Of("#6e6864", 0.08f, 0.05f))
+            .Style(MaterialSlot.Armor, TwoTone.Of("#8a5a3c", 0.24f, 0.05f))
+            .Style(MaterialSlot.Plate, TwoTone.Of("#6e6864", 0.16f, 0.04f))
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#f0b440")))
-            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#464246", 0.06f, 0.05f))
+            .Style(MaterialSlot.Gunmetal, TwoTone.Of("#464246", 0.12f, 0.04f))
             .Style(MaterialSlot.Stone, TwoTone.Of("#7a6852", 0.08f, 0.05f))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0c0a14")))
             .Style(MaterialSlot.Energy, Ember("#ff8a2a"))

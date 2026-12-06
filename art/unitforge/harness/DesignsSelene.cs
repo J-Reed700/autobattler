@@ -28,6 +28,8 @@ public static partial class Designs
             .Bones(1.05f, 1.05f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Scaled(tier.Size());
         StyleSelene(u);
+        AlignChest(u);
+        Reach.Aim(u, "neck", "spine.003", Vector3.UnitY);
         TokenStance.Square(u, headOn: true);
         SelenePose(u);
         AttachSeleneParts(u, tier);
@@ -51,14 +53,16 @@ public static partial class Designs
     private static void AttachSeleneParts(UnitBuild u, Tier tier)
     {
         bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
-        u.With(new LunarMask { Mask = MaterialSlot.Plate, Veil = MaterialSlot.Cloth, Brow = MaterialSlot.Trim },
-            Faces.MaskVisor(LunarMask.EyeLine, "#ffaa3a", "#fff6d6", MaterialSlot.Plate),
+        Vector3 maskShift = tier == Tier.Standard ? new(-0.008f, 0f, 0f) : Vector3.Zero;
+        u.With(new LunarMask { Mask = MaterialSlot.Plate, Veil = MaterialSlot.Cloth, Brow = MaterialSlot.Trim,
+                MaskOffset = maskShift },
+            Faces.MaskVisor(LunarMask.EyeLine + maskShift, "#ffaa3a", "#fff6d6", MaterialSlot.Plate),
             new CrescentTiara { Centre = new(0, 1.915f, 0.045f), Radius = 0.105f, Span = 140f,
                 Band = null, Bead = false, TubeScale = 0.65f },
             new HighCollar { Plate = MaterialSlot.Plate, Trim = elite ? MaterialSlot.Trim : null,
                 Height = elite ? 1.59f : 1.56f, Flare = elite ? 1.15f : 1.02f, Sweep = elite ? 145f : 135f },
-            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Armor,
-                Buckle = MaterialSlot.Trim, Top = 1.45f, Sleeves = Sides.None },
+            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = elite ? null : MaterialSlot.Armor,
+                Buckle = elite ? null : MaterialSlot.Trim, Top = 1.45f, Sleeves = Sides.None },
             new GiltCuffs(),
             new Cape { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Hem = champion ? 0.14f : 0.18f,
                 Flare = champion ? 3.25f : elite ? 2.85f : 2.45f, BackOffset = 0.05f, HemHeight = 0.085f,

@@ -3,6 +3,7 @@ using AstralBreach.Art.Units.Profile;
 using PixelForge.Palette;
 using PixelForge.Sdf;
 using PixelForge.Shading;
+using static Kit;
 using static MutedStyles;
 
 /// <summary>
@@ -28,7 +29,7 @@ public static partial class Designs
             .Bones(1.12f, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.08f, 1f, "spine.002", "spine.003")
             .Bone("head", 1.08f, 1.08f)
-            .Tilt("forearm.L", 28f).Tilt("upper_arm.R", 0f, -45f, -35f)
+            .Tilt("upper_arm.R", 0f, -45f, -35f)
             .Style(MaterialSlot.Armor, Dulled("#3f8a86"))
             .Style(MaterialSlot.Trim, Dulled("#e0b452"))
             .Style(MaterialSlot.Crystal, new SurfaceStyle(
@@ -38,19 +39,24 @@ public static partial class Designs
             .Scaled(tier.Size());
         ChestSquare.Level(u);
         TokenStance.Square(u);
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.66f, -0.74f, 0.06f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.84f, -0.08f, 0.38f));
         u.Paint(MaterialSlot.Gunmetal, ["shin.L", "shin.R", "foot.L", "foot.R", "toe.L", "toe.R"]);
         u.Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")]);
         u.With(new GearCrestHelm { Across = true }, WardenVisor(),
-            new Cuirass { Trim = MaterialSlot.Armor, Belt = MaterialSlot.Trim },
             new Tabard { Sweep = 54f, Hem = 0.6f, Top = 1.02f,
-                Trim = MaterialSlot.Cloth, Plated = elite ? MaterialSlot.Armor : null },
-            new DomePauldrons { Size = elite ? 1.24f : 1f, Screen = true },
-            new CarriedHourglass { Size = elite ? 0.45f : 0.4f, Braced = elite, Finials = king },
-            new KneePlates { Material = MaterialSlot.Trim },
+                Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null, Plated = elite ? MaterialSlot.Armor : null },
+            new DomePauldrons { Size = elite ? 1.24f : 1.08f, Screen = true,
+                Offset = new(elite ? 0.010f : 0f, 0.008f, 0.095f) },
+            new CarriedHourglass { Size = elite ? 0.42f : 0.38f, Face = new Vector3(0.42f, 0.05f, 0.90f), Braced = elite, Finials = king },
             Polearm(tier));
+        u.Rigid("hips", Shell(MaterialSlot.Trim,
+            [V(0.194f, 0.992f), V(0.202f, 1.004f), V(0.202f, 1.052f), V(0.194f, 1.064f)],
+            0.024f, 360f, new(1.02f, 0.94f), 90f, 22), Id);
+        if (!elite) u.With(new Cuirass { Trim = MaterialSlot.Armor, Belt = null }, new KneePlates { Material = MaterialSlot.Trim });
         if (elite)
         {
-            u.With(new Breastplate { Keel = null, Plackart = MaterialSlot.Armor },
+            u.With(new Breastplate { Width = 1.08f, Keel = null, Plackart = MaterialSlot.Armor, BoldCollar = true },
                 new Greaves { Trim = MaterialSlot.Trim, Knee = MaterialSlot.Trim, Pointed = true });
         }
         if (king)

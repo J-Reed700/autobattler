@@ -62,8 +62,8 @@ public static partial class Designs
             new Tabard { Top = 1.08f, Hem = 0.7f, Sweep = 58f, Depth = 0.92f, Belt = null },
             new PlatePauldrons
             {
-                Seat = Seat.On("shoulder.L").Then(Matrix4x4.CreateTranslation(0, -0.035f, 0)),
-                Tip = 40f, Size = champion ? 1.14f : veteran ? 1.0f : 0.88f, Plate = MaterialSlot.Armor,
+                Offset = new(0f, 0.005f, 0.015f),
+                Tip = 32f, Size = champion ? 1.16f : veteran ? 1.04f : 0.90f, Plate = MaterialSlot.Armor,
                 Lames = champion ? 2 : veteran ? 1 : 0,
             },
             DuelistSabre(tier));

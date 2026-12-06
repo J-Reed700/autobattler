@@ -76,8 +76,8 @@ public static partial class Designs
             Faces.StraightVisor(y: 1.703f, z: 0.123f),
             new ArmillaryTorso
             {
-                Radius = elite ? 0.24f : 0.225f, RingTube = elite ? 0.03f : 0.026f, Lugs = elite,
-                CoreSize = new Vector2(0.052f, 0.074f),
+                Radius = elite ? 0.194f : 0.184f, RingTube = elite ? 0.024f : 0.022f, Lugs = elite,
+                CoreSize = new Vector2(0.050f, 0.074f),
             });
         u.Rigid("head", Cyl(MaterialSlot.Gunmetal, 0.088f, 0.045f, 12), At(0f, 1.52f, 0.02f));
         if (elite)

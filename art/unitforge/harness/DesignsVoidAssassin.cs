@@ -103,7 +103,7 @@ public static partial class Designs
             Hand = side > 0f ? "hand.L" : "hand.R",
             Point = ScreenPlane.Mirrored(u, side, 0.72f, -0.7f),
             Face = ScreenPlane.Toward(u),
-            CurveSide = -side,
+            CurveSide = side,
             Length = tier switch { Tier.Champion => 0.62f, Tier.Elite => 0.52f, _ => 0.42f },
             Width = tier switch { Tier.Champion => 0.11f, Tier.Elite => 0.095f, _ => 0.08f },
             Blade = MaterialSlot.Plate,

@@ -82,10 +82,10 @@ public static partial class Designs
                 MantleSweep = 235f,
             },
             Faces.Executioner("#5fffd0", "#e6fff6"),
-            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Armor,
-                Buckle = MaterialSlot.Trim, Sleeves = Sides.Both },
+            new Robe { Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = elite ? null : MaterialSlot.Armor,
+                Buckle = elite ? null : MaterialSlot.Trim, Sleeves = Sides.Both },
             new Tabard { Cloth = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Belt = null,
-                Top = 1.0f, Hem = 0.48f, Sweep = 52f, Depth = 0.94f });
+                Top = 0.96f, Hem = 0.48f, Sweep = 52f, Depth = 0.94f });
         if (elite)
         {
             u.With(new Bodice { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Point = 0.05f },

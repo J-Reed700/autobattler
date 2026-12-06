@@ -26,7 +26,10 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(1.06f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.12f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.10f * girth, 1.28f, "upper_arm.L", "forearm.L")
+            .Bones(1.10f * girth, 1.14f, "upper_arm.R", "forearm.R")
+            .Bones(1.15f, 1.08f, "hand.L", "hand.R")
+            .Bones(1.48f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Bones(1.08f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
             .Style(MaterialSlot.Skin, HumanHead.Flesh("#e3ab86"))
             .Style(MaterialSlot.Hair, SurfaceStyle.Matte(Rgb.FromHex(BearerHair)))
@@ -42,8 +45,9 @@ public static partial class Designs
         var tabard = new Tabard { Hem = 0.7f, Sweep = 124f, Depth = 0.84f, Belt = MaterialSlot.Gunmetal };
         u.With(head, new PlumedHelm { Seat = seat }, BearerVisor(seat), elite ? tabard with { Top = 1f } : tabard,
             new Greaves { Knee = MaterialSlot.Armor },
-            new Gauntlets { Sides = Sides.Left, Trim = MaterialSlot.Armor }, new Gauntlets { Sides = Sides.Right,
-                Size = elite ? 1.4f : 1.2f, Trim = MaterialSlot.Armor }, BearerBuckler(elite), BearerBlade(tier));
+            new Gauntlets { Sides = Sides.Left, Trim = elite ? MaterialSlot.Trim : MaterialSlot.Armor, ClosedCuff = true, HandPlate = false },
+            new Gauntlets { Sides = Sides.Right, Size = elite ? 1.4f : 1.2f, Trim = MaterialSlot.Armor },
+            BearerBuckler(elite), BearerBlade(tier));
         if (elite) u.With(new Breastplate { Keel = null }, new PlatePauldrons { Size = 0.8f });
         if (tier == Tier.Champion) u.With(new HexHalo { Centre = new Vector3(0f, 1.68f, -0.15f),
             Face = new Vector3(0.45f, 0f, 0.9f), Count = 4, Radius = 0.37f, Span = 164f, Plate = MaterialSlot.Stone,

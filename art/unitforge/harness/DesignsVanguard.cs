@@ -47,16 +47,17 @@ public static partial class Designs
             new DialCuirass { Collar = elite ? MaterialSlot.Gunmetal : null }, new BoxTassets(),
             new Tabard { Top = 1f, Hem = 0.52f, Sweep = 36f, Trim = MaterialSlot.Gunmetal,
                 Belt = MaterialSlot.Gunmetal },
-            new BellWheel { Bronze = MaterialSlot.Gold, Braced = elite, Shift = wheelShift },
+            new BellWheel { Bronze = MaterialSlot.Gold, Mouth = MaterialSlot.Trim, Clapper = MaterialSlot.Trim,
+                Braced = elite, Shift = wheelShift, Top = king ? 2.30f : 2.24f, Drop = king ? 0.04f : 0f },
             Hammer(tier));
         if (elite) u.With(new DomePauldrons { Size = king ? 1.42f : 1.22f });
         if (king)
         {
             u.With(new ClockDial
             {
-                Centre = new Vector3(wheelShift, 2.21f, -0.21f), Radius = 0.16f, Hour = null, Minute = 34f,
-                Needles = true, Hub = 0.22f, Ticks = false,
-                Face = MaterialSlot.Armor, Hands = MaterialSlot.Energy,
+                Centre = new Vector3(wheelShift, 2.35f, -0.20f), Radius = 0.135f, Hour = 90f, Minute = 0f,
+                Needles = true, Hub = 0.14f, Ticks = false,
+                Face = MaterialSlot.Cloth, Hands = MaterialSlot.Energy,
             });
         }
         return u;
@@ -69,12 +70,12 @@ public static partial class Designs
     private static LongHammer Hammer(Tier tier)
     {
         var hammer = new LongHammer { Hand = "hand.R", Metal = MaterialSlot.Stone, Shaft = MaterialSlot.Gunmetal,
-            Aim = new Vector3(-0.75f, 0.62f, -0.5f), Strike = new Vector3(1f, 0, 0), Haft = 0.7f, Head = 0.25f };
+            Aim = new Vector3(-0.75f, 0.62f, -0.5f), Strike = new Vector3(-1f, 0, 0), Haft = 0.7f, Head = 0.25f };
         return tier switch
         {
             Tier.Standard => hammer,
             Tier.Elite => hammer with { Haft = 0.78f, Head = 0.28f, Beak = 0.14f },
-            _ => hammer with { Haft = 0.85f, Head = 0.37f, Beak = 0.18f, Cog = 8 },
+            _ => hammer with { Haft = 0.85f, Head = 0.34f, Beak = 0.15f, CoreBand = MaterialSlot.Energy },
         };
     }
 

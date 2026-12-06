@@ -36,8 +36,8 @@ public sealed record LitGrenade : IPart
 
     public void Attach(UnitBuild u)
     {
-        Matrix4x4 at = At(0, Radius * 0.25f, -Radius * 0.75f) * StanceSpace.TurnedToward(u, Hand, Hands.Grip(u, Hand, Aim), Facing);
-        Hands.Curl(u, Hand, 50f);
+        Matrix4x4 at = At(0, Radius * 0.92f, Radius * 0.16f) * StanceSpace.TurnedToward(u, Hand, Hands.Grip(u, Hand, Aim), Facing);
+        Hands.Curl(u, Hand, 76f);
         u.Rigid(Hand, Ball(Shell, Radius, 14), at);
         if (Straps is { } straps)
         {

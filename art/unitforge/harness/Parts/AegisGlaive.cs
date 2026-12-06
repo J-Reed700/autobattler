@@ -53,8 +53,9 @@ public sealed record AegisGlaive : IPart
         u.Rigid(Hand, Tube(Shaft, [new(0, -Butt, 0), new(0, -0.12f, 0), new(0, -0.08f, 0), new(0, 0.1f, 0), new(0,
             0.14f, 0), new(0, Length, 0)], [0.02f, 0.02f, 0.015f, 0.015f, 0.02f, 0.02f], 8), fist);
         u.Rigid(Hand, Spike(Trim, 0.022f, 0.1f, 6), Rot(0, 0, 180) * At(0, -Butt, 0) * fist);
-        u.Rigid(Hand, Cyl(Trim, 0.03f, 0.03f, 8), At(0, 0.14f, 0) * fist);
-        u.Rigid(Hand, Cyl(Trim, 0.03f, 0.03f, 8), At(0, Length * 0.55f, 0) * fist);
+        u.Rigid(Hand, Cyl(Trim, 0.038f, 0.03f, 8), At(0, 0.14f, 0) * fist);
+        u.Rigid(Hand, Cyl(Trim, 0.038f, 0.03f, 8), At(0, Length * 0.45f, 0) * fist);
+        u.Rigid(Hand, Cyl(Trim, 0.038f, 0.03f, 8), At(0, Length * 0.74f, 0) * fist);
         u.Rigid(Hand, Cyl(Trim, Guard, 0.03f, 6), At(0, Length, 0) * fist);
         u.Rigid(Hand, Cyl(Shaft, 0.03f, 0.06f, 8), At(0, Length + 0.04f, 0) * fist);
         BladeAt(u, At(0, Length + 0.05f, 0) * fist);

@@ -92,11 +92,16 @@ public sealed class UnitBuild
             for (int t = r.Start.Value; t < r.End.Value; t++)
             {
                 var (a, b, c, _, g) = Mesh.Tris[t];
-                if (Owned(owners, a) && Owned(owners, b) && Owned(owners, c)) Mesh.Tris[t] = (a, b, c, key, g);
+                int owned = (Owned(owners, a) ? 1 : 0) + (Owned(owners, b) ? 1 : 0) + (Owned(owners, c) ? 1 : 0);
+                if (owned >= 2) Mesh.Tris[t] = (a, b, c, key, g);
             }
         }
         return this;
     }
+
+    internal bool ChestSquared { get; set; }
+
+    internal bool HeadSquared { get; set; }
 
     /// <summary>Whether vertex <paramref name="v"/> of the body belongs mostly to one of <paramref name="bones"/>.</summary>
     private bool Owned(HashSet<int> bones, int v) => bones.Contains(Mesh.J[v].A) && Mesh.W[v].X > 0.5f;

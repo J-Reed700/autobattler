@@ -9,7 +9,7 @@ using static Kit;
 /// </summary>
 public sealed record MagLance : IPart
 {
-    private const float Haft = 0.016f;
+    private const float Haft = 0.015f;
 
     public string Hand { get; init; } = "hand.R";
 
@@ -50,8 +50,8 @@ public sealed record MagLance : IPart
     {
         Matrix4x4 grip = Hands.Grip(u, Hand, Vector3.Normalize(Aim));
         float neck = Above - HeadLength;
-        u.Rigid(Hand, Tube(Shaft, [new(0, -Below, 0), new(0, -0.055f, 0), new(0, -0.045f, 0), new(0, 0.045f, 0),
-            new(0, 0.055f, 0), new(0, neck + 0.02f, 0)], [0.028f, 0.028f, Haft, Haft, 0.03f, 0.036f], 8), grip);
+        u.Rigid(Hand, Tube(Shaft, [new(0, -Below, 0), new(0, -0.078f, 0), new(0, -0.068f, 0), new(0, 0.068f, 0),
+            new(0, 0.078f, 0), new(0, neck + 0.02f, 0)], [0.028f, 0.028f, Haft, Haft, 0.03f, 0.036f], 8), grip);
         u.Rigid(Hand, Cyl(Trim, 0.036f, 0.032f, 8), At(0f, -Below, 0f) * grip);
         u.Rigid(Hand, Cyl(Trim, 0.048f, 0.045f, 10), At(0f, neck, 0f) * grip);
         if (Blunt) AttachBluntHead(u, grip, neck);

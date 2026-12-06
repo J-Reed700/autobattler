@@ -23,12 +23,12 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Hide), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Cloth, "neck")
-            .Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Paint(MaterialSlot.Cloth, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Bones(0.96f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(0.96f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(0.98f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.12f, 1.12f, "hand.L", "hand.R")
-            .Bones(1.42f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
+            .Bones(1.06f, 1.06f, "hand.L", "hand.R")
+            .Bones(1.16f, 1.04f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Tilt("spine.001", 6f).Tilt("spine.002", 6f)
             .Scaled(0.96f * tier.Size());
 
@@ -109,7 +109,7 @@ public static partial class Designs
         return [.. new[] { 1f, -1f }.Select(side => new LongKnife
         {
             Hand = side > 0f ? "hand.L" : "hand.R",
-            Point = ScreenPlane.Mirrored(u, side, 0.70f, -0.74f) + (ScreenPlane.Toward(u) * 0.12f),
+            Point = ScreenPlane.Mirrored(u, side, 0.34f, -0.94f) + (ScreenPlane.Toward(u) * 0.10f),
             Face = ScreenPlane.Toward(u),
             Blade = champion ? new(0.54f, 0.13f) : elite ? new(0.43f, 0.105f) : new(0.34f, 0.085f),
             Outline = elite ? notched : LongKnife.Knife,
@@ -117,8 +117,9 @@ public static partial class Designs
             Steel = MaterialSlot.Energy,
             Fuller = elite ? MaterialSlot.Plate : null,
             Fittings = MaterialSlot.Trim,
-            Grip = MaterialSlot.Gunmetal,
-            Cup = champion ? 0.048f : 0f,
+            Guard = 0.075f,
+            Grip = MaterialSlot.Plate,
+            Cup = 0f,
         })];
     }
 }

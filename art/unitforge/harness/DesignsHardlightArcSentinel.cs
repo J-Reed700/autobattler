@@ -86,14 +86,14 @@ public static partial class Designs
         new Greathelm
         {
             Metal = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Hem = MaterialSlot.Gunmetal,
-            Dome = 0.94f, Drop = 0.90f, Brow = 0.008f, Ridge = false, Tee = false,
+            Dome = 0.94f, Drop = 0.90f, Brow = 0.004f, Ridge = false, Tee = false,
             Visor = 0.036f, VisorSweep = 128f, Slit = MaterialSlot.Abyss,
             Glare = ("#5ff2ff", "#eaffff"), Squared = true,
         },
         new Breastplate
         {
             Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-            Keel = tier == Tier.Champion ? MaterialSlot.Stone : MaterialSlot.Trim,
+            Keel = null,
             Plackart = elite ? MaterialSlot.Plate : null,
         },
         new DomePauldrons
@@ -108,8 +108,8 @@ public static partial class Designs
         },
         new Tabard
         {
-            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = MaterialSlot.Gunmetal,
-            Top = 1.03f, Hem = 0.44f, Star = true, Plated = elite ? MaterialSlot.Plate : null,
+            Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Belt = null,
+            Top = 1.00f, Hem = 0.44f, Star = true, Plated = elite ? MaterialSlot.Plate : null,
         },
         new Greaves
         {

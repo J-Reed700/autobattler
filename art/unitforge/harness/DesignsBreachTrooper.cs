@@ -21,16 +21,18 @@ public static partial class Designs
         var u = new UnitBuild(Ual, UnitFaction.Neutral)
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
-            .Paint(MaterialSlot.Gunmetal,
-                ["foot.L", "foot.R", "toe.L", "toe.R", .. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.1f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.08f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.16f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.1f, 1.1f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Paint(MaterialSlot.Gunmetal, ["foot.L", "foot.R", "toe.L", "toe.R"])
+            .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(0.96f * (elite ? 1.04f : 1f), 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.04f, 1.24f, "shoulder.L", "shoulder.R")
+            .Bones(1.04f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(1.14f, 1.10f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#6e7480")))
-            .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#b0aca0")))
+            .Style(MaterialSlot.Plate, SurfaceStyle.Matte(Rgb.FromHex("#a8a294")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#4a5060")))
-            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Metal(Rgb.FromHex("#40444c")))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#40444c")))
             .Style(MaterialSlot.Hide, SurfaceStyle.Matte(Rgb.FromHex("#585e6d")))
             .Style(MaterialSlot.Bone, SurfaceStyle.Satin(Rgb.FromHex("#7c8694")))
             .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#d0a048")))
@@ -40,7 +42,11 @@ public static partial class Designs
             .Backdropped(Rgb.FromHex("#161a22"))
             .Scaled(tier.Size());
         ChestSquare.Level(u);
+        AlignChest(u);
         TokenStance.Square(u, knees: 16f, headOn: true);
+        Vector3 across = ScreenPlane.Across(u);
+        Reach.Aim(u, "shoulder.L", "spine.003", across + new Vector3(0f, 0.10f, 0f));
+        Reach.Aim(u, "shoulder.R", "spine.003", -across + new Vector3(0f, 0.22f, 0f));
         AttachTrooperGear(u, tier, elite, girth, PortArms(u));
         return u;
     }
@@ -50,15 +56,18 @@ public static partial class Designs
         u.With(
             new RespiratorHelm { Ridge = elite, Filters = true },
             Faces.LegionGoggles(),
-            new FlakVest { Girth = 1.08f * girth, Armor = elite ? MaterialSlot.Armor : null },
-            new BedrollPack { Caps = elite ? MaterialSlot.Armor : null },
+            new FlakVest { Girth = elite ? 1.02f : 1.00f, Width = elite ? 0.86f : 0.90f,
+                Vest = MaterialSlot.Plate, Gear = MaterialSlot.Gunmetal,
+                Armor = elite ? MaterialSlot.Armor : null },
+            new BedrollPack { Mount = new(0f, 1.32f, -0.22f), Caps = elite ? MaterialSlot.Armor : null },
             new LimbPlate { Span = new(0.5f, 1.02f), Radii = new(0.068f, 0.062f),
                 Plate = MaterialSlot.Gunmetal, Rim = MaterialSlot.Gunmetal },
             TrooperMaul(tier, aim));
         if (elite)
         {
             u.With(
-                new DomePauldrons { Seat = Seat.On("shoulder.L"), Plate = MaterialSlot.Armor, Size = 1.06f },
+                new DomePauldrons { Screen = true, Offset = new(0f, 0.026f, 0f),
+                    Plate = MaterialSlot.Armor, Size = 1.06f },
                 new ShinGuards { Plate = MaterialSlot.Armor, Works = MaterialSlot.Gunmetal,
                     Knees = MaterialSlot.Armor, Sweep = 210f, Girth = 1.12f });
         }
@@ -96,10 +105,17 @@ public static partial class Designs
     {
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) / 2f;
         Vector3 toward = ScreenPlane.Toward(u);
-        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.22f, -0.24f) + (toward * 0.24f);
-        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.22f, 0.04f) + (toward * 0.26f);
-        Limbs.Reach(u, ".L", rear, ScreenPlane.Mirrored(u, 1f, 0.25f, -0.6f));
-        Limbs.Reach(u, ".R", front, ScreenPlane.Mirrored(u, -1f, 0.2f, -0.6f));
-        return Vector3.Normalize(front - rear);
+        Vector3 rear = chest + ScreenPlane.Mirrored(u, 1f, 0.30f, -0.35f) + (toward * 0.22f);
+        Vector3 front = chest + ScreenPlane.Mirrored(u, -1f, 0.26f, -0.19f) + (toward * 0.26f);
+        Vector3 aim = Vector3.Normalize(front - rear);
+        Limbs.Reach(u, ".L", rear, ScreenPlane.Mirrored(u, 1f, 0.45f, -0.55f));
+        Limbs.Reach(u, ".R", front, ScreenPlane.Mirrored(u, -1f, 0.45f, -0.55f));
+        for (int pass = 0; pass < 3; pass++)
+        {
+            Vector3 pRear = FistCentre(u, "hand.L", aim);
+            Vector3 pFront = FistCentre(u, "hand.R", aim);
+            aim = Vector3.Normalize(pFront - pRear);
+        }
+        return aim;
     }
 }

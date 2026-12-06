@@ -12,10 +12,10 @@ using static Kit;
 /// </summary>
 public sealed record Bodice : IPart
 {
-    private static string[] Torso => ["spine.003", "spine.002", "spine.001"];
+    private static string[] Torso => ["spine.003", "spine.002", "spine.001", "hips"];
 
-    /// <summary>The plan's depth against its width.</summary>
-    private static readonly Vector2 Plan = new(1f, 0.78f);
+    /// <summary>The plan's depth against its width (clears flaring robes and tabards on slim-waisted rigs).</summary>
+    private static readonly Vector2 Plan = new(1f, 0.92f);
 
     /// <summary>The shell's fall as (radius, height), hem to top.</summary>
     private static Vector2[] Fall => [V(0.176f, 1.02f), V(0.172f, 1.1f), V(0.192f, 1.2f), V(0.214f, 1.3f), V(0.206f, 1.37f)];
@@ -31,20 +31,35 @@ public sealed record Bodice : IPart
     public void Attach(UnitBuild u)
     {
         const float T = 0.016f;
-        u.Soft(Shell(Plate, Fall, T, 360f, Plan, 90f, 20), Id, Torso);
-        Vector2 hem = Fall[0];
-        u.Soft(Shell(Trim, [V(hem.X + 0.006f, hem.Y - 0.022f), V(hem.X + 0.006f, hem.Y + 0.022f)], T + 0.01f, 360f, Plan, 90f, 20), Id, Torso);
-
-        Stomacher(u);
-    }
-
-    /// <summary>The stomacher: a plate point over the belly from just above the hem down past it, edged in gilt along its two lower sides.</summary>
-    private void Stomacher(UnitBuild u)
-    {
-        const float W = 0.075f;
-        float hem = Fall[0].Y, front = (Fall[0].X * Plan.Y) + 0.006f, tip = hem - Point;
-        u.Soft(Slab(Plate, 0.012f, 0.003f, V(-W, hem + 0.04f), V(0, tip), V(W, hem + 0.04f)).Moved(At(0, 0, front)), Id, Torso);
-        Vector3[] edge = [new(-W, hem + 0.01f, front + 0.008f), new(0, tip, front + 0.008f), new(W, hem + 0.01f, front + 0.008f)];
-        u.Soft(Tube(Trim, edge, 0.016f, 6), Id, Torso);
+        var (clip, phase) = Posing.Stance(u);
+        Matrix4x4 waist = u.Skin(clip, phase)[u.Rig["spine.001"]] * u.Turn(clip);
+        Matrix4x4.Invert(waist, out Matrix4x4 invWaist);
+        Vector3 toward = Vector3.Normalize(Vector3.TransformNormal(ScreenPlane.Toward(u), invWaist));
+        float frontRad = MathF.Atan2(toward.Z / Plan.Y, toward.X / Plan.X);
+        float startDeg = (frontRad * 180f / MathF.PI) - 180f;
+        float Dip(float ang)
+        {
+            float d = MathF.Atan2(MathF.Sin(ang - frontRad), MathF.Cos(ang - frontRad));
+            float t = MathF.Max(0f, 1f - (MathF.Abs(d) / (58f * MathF.PI / 180f)));
+            return Point * t;
+        }
+        Vector2[] fall = Fall;
+        Vector2[] plateShell =
+        [
+            fall[0] with { X = fall[0].X - T }, fall[0], .. fall[1..^1], fall[^1],
+            fall[^1] with { X = fall[^1].X - T }, fall[0] with { X = fall[0].X - T },
+        ];
+        u.Soft(Shape.Lathe(Plate, plateShell, 28, smoothProfile: false, faceted: false, radii: Plan,
+            sweepDegrees: 360f, startDegrees: startDeg,
+            dipY: (k, ang) => k is 0 or 1 or 7 ? Dip(ang) : 0f), Id, Torso);
+        Vector2 hem = fall[0];
+        Vector2[] girdle =
+        [
+            V(hem.X - 0.008f, hem.Y - 0.026f), V(hem.X + 0.024f, hem.Y - 0.024f),
+            V(hem.X + 0.024f, hem.Y + 0.024f), V(hem.X - 0.008f, hem.Y + 0.026f),
+            V(hem.X - 0.008f, hem.Y - 0.026f),
+        ];
+        u.Soft(Shape.Lathe(Trim, girdle, 28, smoothProfile: false, faceted: false, radii: Plan,
+            sweepDegrees: 360f, startDegrees: startDeg, dipY: (_, ang) => Dip(ang)), Id, Torso);
     }
 }

@@ -38,12 +38,12 @@ public sealed record ReEntryPetals : IPart
     public void Attach(UnitBuild u)
     {
         Matrix4x4 hub = CenteredFrame(u);
-        u.Rigid(Bone, Cyl(MaterialSlot.Gunmetal, 0.08f, 0.06f, 12).Moved(Rot(90f, 0f, 0f)),
+        u.Rigid(Bone, Cyl(MaterialSlot.Gunmetal, 0.055f, 0.06f, 12).Moved(Rot(90f, 0f, 0f)),
             At(0f, -0.04f, 0f) * hub);
         foreach (float side in new[] { -1f, 1f })
         {
-            AttachPetal(u, hub, side, angle: side * 48f, yOff: 0.02f, len: Length);
-            AttachPetal(u, hub, side, angle: side * 116f, yOff: -0.05f, len: Length * 0.88f);
+            AttachPetal(u, hub, side, angle: side * 48f, yOff: 0.02f, len: Length, rootX: 0.21f);
+            AttachPetal(u, hub, side, angle: side * 116f, yOff: -0.05f, len: Length * 0.88f, rootX: 0.22f);
         }
     }
 
@@ -58,20 +58,20 @@ public sealed record ReEntryPetals : IPart
         return StanceSpace.Unposed(u, Bone, world);
     }
 
-    private void AttachPetal(UnitBuild u, Matrix4x4 hub, float side, float angle, float yOff, float len)
+    private void AttachPetal(UnitBuild u, Matrix4x4 hub, float side, float angle, float yOff, float len, float rootX)
     {
         float w = Width;
         Vector2[] shell = [V(-w * 0.42f, 0.06f), V(w * 0.42f, 0.06f), V(w, len * 0.68f), V(w * 0.58f, len),
             V(-w * 0.58f, len), V(-w, len * 0.68f)];
-        Matrix4x4 pose = Rot(0f, 0f, -angle) * At(side * 0.09f, yOff, -0.02f) * hub;
-        u.Rigid(Bone, Slab(Outer, 0.024f, 0.005f, shell), pose);
+        Matrix4x4 pose = Rot(0f, 0f, -angle) * At(side * rootX, yOff, -0.02f) * hub;
+        u.Rigid(Bone, Shape.BladeSlab(Outer, shell, 0.024f), pose);
         Vector2[] glow = [V(-w * 0.52f, len * 0.9f), V(w * 0.52f, len * 0.9f), V(w * 0.58f, len + 0.015f),
             V(-w * 0.58f, len + 0.015f)];
-        u.Rigid(Bone, Slab(Edge, 0.028f, 0.004f, glow), pose);
+        u.Rigid(Bone, Shape.BladeSlab(Edge, glow, 0.026f), pose);
         if (!Layered) return;
         Vector2[] liner = [V(-w * 0.3f, 0.1f), V(w * 0.3f, 0.1f), V(w * 0.72f, len * 0.66f),
             V(w * 0.42f, len * 0.86f), V(-w * 0.42f, len * 0.86f), V(-w * 0.72f, len * 0.66f)];
-        u.Rigid(Bone, Slab(Inner, 0.02f, 0.004f, liner), At(0f, 0f, 0.012f) * pose);
+        u.Rigid(Bone, Shape.Inlay(Inner, liner, 0.026f), pose);
         u.Rigid(Bone, Box(Rib, 0.032f, len * 0.72f, 0.022f, 0.004f), At(0f, len * 0.46f, 0.018f) * pose);
     }
 }

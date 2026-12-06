@@ -56,7 +56,6 @@ public static partial class Designs
             new Tassets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Tabard = MaterialSlot.Cloth },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gunmetal, Knee = MaterialSlot.Plate,
                 Sabatons = elite ? 1.25f : 1f },
-            new RecoilSpike(),
             new RecoilCannon
             {
                 Aim = aim, Hand = "hand.L", Fore = "hand.R", Baffles = elite ? 4 : 3,

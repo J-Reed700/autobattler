@@ -21,9 +21,9 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Abyss), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Gunmetal, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
                         .Paint(MaterialSlot.Gunmetal, "foot.L", "foot.R", "toe.L", "toe.R")
-            .Bones(1.5f, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.3f, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bone("spine.001", 1.2f, 1f).Bone("spine.002", 1.4f, 1f).Bone("spine.003", 1.6f, 1f)
+            .Bones(1.38f, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.42f, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bone("spine.001", 1.18f, 1f).Bone("spine.002", 1.28f, 1f).Bone("spine.003", 1.38f, 1f)
             .Bones(1.2f, 1.2f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Hide, SurfaceStyle.Satin(Rgb.FromHex("#80402a")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Satin(Rgb.FromHex("#5a5c6c")))
@@ -38,17 +38,22 @@ public static partial class Designs
             .Style(MaterialSlot.Energy, Kit.Ember("#ffb050"))
             .Backdropped(Rgb.FromHex("#2a140c"))
             .Scaled(tier.Size() * 1.14f);
+        AlignChest(u);
         TokenStance.Square(u, headOn: true);
         bool veteran = tier >= Tier.Elite, champion = tier == Tier.Champion;
         u.With(new Greathelm { Metal = MaterialSlot.Plate, Flat = true, Trim = MaterialSlot.Gunmetal,
             Recess = MaterialSlot.Abyss, Visor = 0.03f },
-            new Cuirass { Plate = MaterialSlot.Abyss, Trim = MaterialSlot.Armor, Width = 1.2f,
-                Belt = MaterialSlot.Armor },
-            new SmithApron { Leather = MaterialSlot.Hide, Plates = veteran ? MaterialSlot.Armor : null },
-            new SlagCrust { Lumps = veteran ? 5 : 3, Size = champion ? 1.25f : 1f },
-            new FurnacePack { Body = MaterialSlot.Armor, Lid = MaterialSlot.Armor, Size = veteran ? 1.2f : 1.05f },
+            new Cuirass { Plate = MaterialSlot.Abyss, Trim = MaterialSlot.Armor, Width = 1.24f, Depth = 1.28f, Belt = null },
+            new SmithApron { Leather = MaterialSlot.Hide, Bib = false, Plates = null, Width = 1.00f },
+            new ToolBelt { Belt = MaterialSlot.Armor, Buckle = MaterialSlot.Gold, Width = 1.24f },
+            new Greaves { Plate = MaterialSlot.Abyss, Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor,
+                Sabatons = veteran ? 1.25f : 1.12f },
+            new SlagCrust { Seat = Seat.On("shoulder.L"), Offset = new(0.065f, -0.02f, 0.02f),
+                Lumps = veteran ? 5 : 3, Size = champion ? 1.35f : 1f },
+            new FurnacePack { Body = MaterialSlot.Armor, Lid = MaterialSlot.Armor, Straps = MaterialSlot.Abyss,
+                Size = champion ? 1.28f : veteran ? 1.16f : 1.04f },
             JuggernautMaul(tier));
-        if (champion) u.With(new FlameBladeCrest { Crown = new(0, 1.84f, 0.003f), Height = 0.3f, Lean = 38f });
+        if (champion) u.With(new FlameBladeCrest { Crown = new(0, 1.84f, 0.003f), Height = 0.36f, Lean = 42f });
         return u;
     }
 

@@ -118,7 +118,8 @@ public sealed class Shape
     /// <paramref name="radii"/> squashes the revolution into an ellipse (X, Z); a sweep below 360 leaves an open shell.
     /// </summary>
     public static Shape Lathe(MaterialSlot slot, IReadOnlyList<Vector2> profile, int segments, bool smoothProfile = false,
-        bool faceted = false, Vector2? radii = null, float sweepDegrees = 360f, float startDegrees = 0f)
+        bool faceted = false, Vector2? radii = null, float sweepDegrees = 360f, float startDegrees = 0f,
+        Func<int, float, float>? dipY = null)
     {
         var s = new Shape(slot);
         Vector2 e = radii ?? Vector2.One;
@@ -135,7 +136,8 @@ public sealed class Shape
             Vector2 sum = segNormal[Math.Clamp(k - 1, 0, n - 2)] + segNormal[Math.Clamp(k, 0, n - 2)];
             return sum.LengthSquared() > 1e-12f ? Vector2.Normalize(sum) : segNormal[seg];
         }
-        Vector3 At(Vector2 p, float ang) => new(p.X * MathF.Cos(ang) * e.X, p.Y, p.X * MathF.Sin(ang) * e.Y);
+        Vector3 At(Vector2 p, float ang, int k) =>
+            new(p.X * MathF.Cos(ang) * e.X, p.Y - (dipY?.Invoke(k, ang) ?? 0f), p.X * MathF.Sin(ang) * e.Y);
         Vector3 Nrm(Vector2 nn, float ang) => Vector3.Normalize(new Vector3(nn.X * MathF.Cos(ang) / e.X, nn.Y, nn.X * MathF.Sin(ang) / e.Y));
         float start = startDegrees * MathF.PI / 180f, sweep = sweepDegrees * MathF.PI / 180f;
         for (int j = 0; j < segments; j++)
@@ -145,7 +147,7 @@ public sealed class Shape
             {
                 Vector2 p0 = profile[k], p1 = profile[k + 1];
                 Vector2 n0 = VertexNormal(k, k), n1 = VertexNormal(k + 1, k);
-                Vector3 A = At(p0, a0), B = At(p1, a0), C = At(p1, a1), D = At(p0, a1);
+                Vector3 A = At(p0, a0, k), B = At(p1, a0, k + 1), C = At(p1, a1, k + 1), D = At(p0, a1, k);
                 Vector3 nA = Nrm(n0, faceted ? am : a0), nB = Nrm(n1, faceted ? am : a0), nC = Nrm(n1, faceted ? am : a1), nD = Nrm(n0, faceted ? am : a1);
                 if (Vector3.DistanceSquared(B, C) > 1e-12f) s.Tri(A, B, C, nA, nB, nC);
                 if (Vector3.DistanceSquared(A, D) > 1e-12f) s.Tri(A, C, D, nA, nC, nD);
@@ -277,6 +279,44 @@ public sealed class Shape
             int m = (j + 1) % sides;
             s.Flat(path[0], ring[0, j], ring[0, m], -t[0]);
             s.Flat(path[n - 1], ring[n - 1, j], ring[n - 1, m], t[n - 1]);
+        }
+        return s;
+    }
+
+    /// <summary>A flat wall-less front/back inlay polygon with strictly flat ±Z normals.</summary>
+    public static Shape Inlay(MaterialSlot slot, IReadOnlyList<Vector2> outline, float depth)
+    {
+        var s = new Shape(slot);
+        var p = outline.ToList();
+        if (SignedArea(p) < 0) p.Reverse();
+        float h = depth * 0.5f;
+        foreach (var (i0, i1, i2) in Triangulate(p))
+        {
+            s.Tri(V(p[i0], h), V(p[i1], h), V(p[i2], h), Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ);
+            s.Tri(V(p[i0], -h), V(p[i2], -h), V(p[i1], -h), -Vector3.UnitZ, -Vector3.UnitZ, -Vector3.UnitZ);
+        }
+        return s;
+
+        static Vector3 V(Vector2 q, float z) => new(q.X, q.Y, z);
+    }
+
+    /// <summary>A flat-faced blade or shield slab: crisp front/back inlay faces plus split perimeter side quads carrying strictly flat ±Z normals.</summary>
+    public static Shape BladeSlab(MaterialSlot slot, IReadOnlyList<Vector2> outline, float depth)
+    {
+        var s = Inlay(slot, outline, depth);
+        var p = outline.ToList();
+        if (SignedArea(p) < 0) p.Reverse();
+        float h = depth * 0.5f;
+        for (int k = 0; k < p.Count; k++)
+        {
+            int m = (k + 1) % p.Count;
+            Vector3 f0 = new(p[k].X, p[k].Y, h), f1 = new(p[m].X, p[m].Y, h);
+            Vector3 m0 = new(p[k].X, p[k].Y, 0f), m1 = new(p[m].X, p[m].Y, 0f);
+            Vector3 b0 = new(p[k].X, p[k].Y, -h), b1 = new(p[m].X, p[m].Y, -h);
+            s.Tri(f0, m0, m1, Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ);
+            s.Tri(f0, m1, f1, Vector3.UnitZ, Vector3.UnitZ, Vector3.UnitZ);
+            s.Tri(m0, b0, b1, -Vector3.UnitZ, -Vector3.UnitZ, -Vector3.UnitZ);
+            s.Tri(m0, b1, m1, -Vector3.UnitZ, -Vector3.UnitZ, -Vector3.UnitZ);
         }
         return s;
     }

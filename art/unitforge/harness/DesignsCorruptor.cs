@@ -56,16 +56,18 @@ public static partial class Designs
             .Bones(1.22f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(1.3f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.2f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Tilt("spine.002", 15f).Tilt("spine.003", 20f).Bone("neck", 1.2f, 0.35f)
+            .Bones(1.16f, 1.12f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
+            .Tilt("spine.002", 12f).Tilt("spine.003", 16f).Bone("neck", 1.2f, 0.35f)
             .Scaled(tier.Size());
-        TokenStance.Square(u, knees: 50f);
+        ChestSquare.Level(u);
+        TokenStance.Square(u, knees: 36f, headOn: true);
         CorruptorStoop(u);
         u.With(new Greathelm { Flat = true, Tee = false, Ridge = false, Visor = 0.04f, Metal = MaterialSlot.Gunmetal,
-            Trim = MaterialSlot.Armor, Slit = MaterialSlot.Abyss, Glare = ("#9cff4a", "#eaffc8") },
-            new Breastplate { Keel = null, Plackart = elite ? MaterialSlot.Armor : null },
-            new PlatePauldrons { Lames = elite ? 3 : 2, Size = elite ? 1.15f : 1f },
-            new Gauntlets { Trim = MaterialSlot.Armor }, new Tassets { Trim = MaterialSlot.Armor },
+            Trim = MaterialSlot.Armor, Slit = MaterialSlot.Abyss, Glare = ("#9cff4a", "#eaffc8"), Squared = true },
+            new Breastplate { Keel = null, Trim = MaterialSlot.Trim, Plackart = elite ? MaterialSlot.Armor : null },
+            new PlatePauldrons { Lames = elite ? 3 : 2, Size = elite ? 1.12f : 1f },
+            new Gauntlets { Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false }, new Tassets { Trim = MaterialSlot.Trim },
             new Greaves { Trim = MaterialSlot.Armor, Knee = MaterialSlot.Armor, Pointed = true },
             new SporeChimneys
             {
@@ -85,8 +87,8 @@ public static partial class Designs
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
         Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.25f, -1f, 0.15f));
         Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(0.2f, 0.05f, 0.95f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.62f, -0.78f, 0.12f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.68f, 0.12f, 0.72f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.72f, -0.68f, 0.12f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.84f, 0.16f, 0.50f));
         Hands.Curl(u, "hand.L", 75f);
     }
 
@@ -150,10 +152,10 @@ public static partial class Designs
             Hand = "hand.R", Face = new Vector3(0.05f, 0f, 1f), Width = 0.56f * wide.X, Height = 0.85f * wide.Y,
             Ground = null, Shift = -0.12f, Standoff = 0.15f, Lattice = null,
             Rim = whole ? MaterialSlot.Trim : MaterialSlot.Gunmetal, RimWidth = 0.05f,
-                Break = whole ? null : [.. CorruptorBreak.Select(p => p * wide)], Stain = MaterialSlot.Wood,
+                Break = whole ? null : [.. CorruptorBreak.Select(p => p * wide)], Stain = null,
             Backing = elite ? MaterialSlot.Hair : null, Overhang = 0.04f,
                 Crust = elite && !whole ? MaterialSlot.Trim : null,
-            Cracks = whole ? [] : [.. CorruptorCracks(tier).Select(c => c.Select(p => p * wide).ToArray())],
+            Cracks = [.. CorruptorCracks(tier).Select(c => c.Select(p => p * wide).ToArray())],
                 Burn = MaterialSlot.Crystal,
             Emblem = MaterialSlot.Armor, EmblemAt = whole ? new Vector2(0.01f, 0.04f) : new Vector2(0.03f,
                 -0.13f) * wide,

@@ -25,13 +25,16 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.22f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.26f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.08f, 1.50f, "shoulder.L", "shoulder.R")
+            .Bones(1.20f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.2f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.15f, 1.15f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.15f, 1.12f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.15f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Style(MaterialSlot.Plate, Dulled("#c8ccd4", 0.22f))
             .Style(MaterialSlot.Trim, Dulled("#ee9a3a"))
             .Scaled(tier.Size() * 1.08f);
+        ChestSquare.Level(u);
         TokenStance.Square(u, headOn: true);
         AnchorStance(u);
         Hands.Curl(u, "hand.L", 75f);
@@ -44,10 +47,10 @@ public static partial class Designs
         u.With(new GearCrestHelm { CrestSize = 0f, Metal = MaterialSlot.Plate, Brow = false,
                 Visor = MaterialSlot.Abyss, VisorReach = 0.52f },
             Faces.PilotVisor(),
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Keel = null,
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Width = 1.24f, Keel = null,
                 Plackart = elite ? MaterialSlot.Plate : null },
-            new PlatePauldrons { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Lames = elite ? 2 : 1,
-                Size = elite ? 1.02f : 0.96f },
+            new PlatePauldrons { Offset = new(0.032f, -0.015f, 0f), Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Lames = elite ? 2 : 1,
+                Size = elite ? 0.96f : 0.90f },
             new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, ClosedCuff = true },
             new Tassets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Tabard = MaterialSlot.Cloth },
             new Greaves { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Plate, Knee = MaterialSlot.Plate,
@@ -60,9 +63,9 @@ public static partial class Designs
     private static void AnchorStance(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.42f, -0.9f, 0.08f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.4f, 0.1f, 0.9f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.42f, -0.9f, 0.08f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.50f, -0.86f, 0.08f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.50f, 0.08f, 0.86f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.50f, -0.86f, 0.08f));
         Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.25f, -0.15f, 0.95f));
     }
 

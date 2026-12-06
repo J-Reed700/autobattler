@@ -40,7 +40,7 @@ public sealed record HexTarge : IPart
         Hands.Curl(u, Arm.Replace("forearm", "hand", StringComparison.Ordinal), 75f);
         Matrix4x4 board = At(0, 0, Standoff) * LimbFrame.Square(u, Arm, Mount, Face, Vector3.UnitY);
         Vector2[] outline = Polygons.Regular(6, Radius, Pointy ? 90f : 0f);
-        u.Rigid(Arm, Slab(Board, Depth, 0.008f, outline), board);
-        foreach (Vector2[] quad in Polygons.Band(outline, RimWidth)) u.Rigid(Arm, Slab(Rim, Depth * 1.5f, 0.006f, quad), At(0, 0, Depth * 0.3f) * board);
+        u.Rigid(Arm, Shape.BladeSlab(Board, outline, Depth), board);
+        foreach (Vector2[] quad in Polygons.Band(outline, RimWidth)) u.Rigid(Arm, Slab(Rim, Depth * 1.25f, 0.006f, quad), At(0, 0, Depth * 0.3f) * board);
     }
 }

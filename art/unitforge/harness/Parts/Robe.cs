@@ -17,7 +17,7 @@ public sealed record Robe : IPart
     /// <summary>The hem and the cuffs.</summary>
     public MaterialSlot Trim { get; init; } = MaterialSlot.Trim;
 
-    public MaterialSlot Sash { get; init; } = MaterialSlot.Stone;
+    public MaterialSlot? Sash { get; init; } = MaterialSlot.Stone;
 
     /// <summary>A disc clasping the sash at the front, when set.</summary>
     public MaterialSlot? Buckle { get; init; }
@@ -45,10 +45,13 @@ public sealed record Robe : IPart
         foreach (float fold in Folds) u.Soft(Fold(fold), At(0, 0, -0.01f), Legs);
         u.Soft(Shell(Trim, [V(0.301f, 0.105f), V(0.301f, 0.135f)], 0.014f, 360f, Plan, 90f, 20), At(0, 0, -0.01f),
             Legs);
-        u.Rigid("hips", Shell(Sash, [V(0.176f, 0.99f), V(0.168f, 1.05f)], 0.02f, 360f, new(1f, 0.82f), 90f, 18), Id);
-        if (Buckle is { } buckle) u.Rigid("hips", Cyl(buckle, 0.034f, 0.014f, 10).Moved(Rot(90)), At(0, 1.02f, 0.146f));
-        Vector3[] tail = [new(0.06f, 1.0f, 0.146f), new(0.066f, 0.85f, 0.152f), new(0.072f, 0.7f, 0.16f)];
-        u.Soft(Tube(Sash, tail, [0.022f, 0.022f, 0.018f], 6, 0.3f, Vector3.UnitZ), Id, "hips", "thigh.L");
+        if (Sash is { } sash)
+        {
+            u.Rigid("hips", Shell(sash, [V(0.176f, 0.99f), V(0.168f, 1.05f)], 0.02f, 360f, new(1f, 0.82f), 90f, 18), Id);
+            if (Buckle is { } buckle) u.Rigid("hips", Cyl(buckle, 0.034f, 0.014f, 10).Moved(Rot(90)), At(0, 1.02f, 0.146f));
+            Vector3[] tail = [new(0.06f, 1.0f, 0.146f), new(0.066f, 0.85f, 0.152f), new(0.072f, 0.7f, 0.16f)];
+            u.Soft(Tube(sash, tail, [0.022f, 0.022f, 0.018f], 6, 0.3f, Vector3.UnitZ), Id, "hips", "thigh.L");
+        }
         if (Sleeves == Sides.None) return;
         Matrix4x4 sleeve = Rot(0, 0, -90) * At(0.466f, 1.441f, -0.068f);
         Seat arm = Seat.On("forearm.L");

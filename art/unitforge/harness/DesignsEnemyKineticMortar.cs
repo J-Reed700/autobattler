@@ -24,10 +24,12 @@ public static partial class Designs
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Cloth), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Plate, ["forearm.L", "forearm.R", .. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.22f * girth, 1f, "spine.001", "spine.002", "spine.003")
-            .Bones(1.16f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
+            .Bones(1.08f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.10f, 1.54f, "shoulder.L", "shoulder.R")
+            .Bones(1.14f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.20f * girth, 0.98f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.14f, 1.10f, "hand.L", "hand.R")
+            .Bones(1.44f, 1.12f, [.. Hands.Digits("hand.L"), .. Hands.Digits("hand.R")])
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#343642")))
             .Style(MaterialSlot.Armor, TwoTone.Of("#a83a36", 0.10f, 0.05f))
             .Style(MaterialSlot.Plate, TwoTone.Of("#c2c6d0", 0.09f, 0.05f))
@@ -38,8 +40,8 @@ public static partial class Designs
             .Backdropped(Rgb.FromHex("#241214"))
             .Scaled(1.06f * tier.Size());
 
-        TokenStance.Square(u, knees: 22f, headOn: true);
         ChestSquare.Level(u);
+        TokenStance.Square(u, knees: 22f, headOn: true);
         PoseKineticMortar(u);
         AttachMortarArmorAndHelm(u, elite, champion);
         AttachShoulderMortar(u, elite, champion);
@@ -54,11 +56,11 @@ public static partial class Designs
         Vector3 chest = (Limbs.Head(u, "upper_arm.L") + Limbs.Head(u, "upper_arm.R")) * 0.5f;
         Vector3 shL = Limbs.Head(u, "upper_arm.L"), shR = Limbs.Head(u, "upper_arm.R");
         float liftL = ScreenPlane.Lift(u, shL - chest), liftR = ScreenPlane.Lift(u, shR - chest);
-        Vector3 triggerAt = shL + ScreenPlane.Mirrored(u, 1f, 0.34f, 0.04f + liftL)
-            + (ScreenPlane.Toward(u) * 0.20f);
-        Vector3 shieldAt = shR + ScreenPlane.Mirrored(u, -1f, 0.40f, -0.34f + liftR)
-            + (ScreenPlane.Toward(u) * 0.28f);
-        Limbs.Reach(u, ".L", triggerAt, ScreenPlane.Mirrored(u, 1f, 0.54f, -0.26f));
+        Vector3 triggerAt = shL + ScreenPlane.Mirrored(u, 1f, 0.50f, -0.14f + liftL)
+            + (ScreenPlane.Toward(u) * 0.12f);
+        Vector3 shieldAt = shR + ScreenPlane.Mirrored(u, -1f, 0.44f, -0.36f + liftR)
+            + (ScreenPlane.Toward(u) * 0.24f);
+        Limbs.Reach(u, ".L", triggerAt, ScreenPlane.Mirrored(u, 1f, 0.64f, -0.24f));
         Limbs.Reach(u, ".R", shieldAt, ScreenPlane.Mirrored(u, -1f, 0.58f, -0.36f));
         Hands.Curl(u, "hand.L", 65f);
         Hands.Curl(u, "hand.R", 70f);
@@ -74,10 +76,12 @@ public static partial class Designs
                 Slit = MaterialSlot.Abyss, Recess = MaterialSlot.Abyss, Tee = false, Squared = true,
                 Glare = ("#ff6a3a", "#fff2e6"), Visor = 0.034f, Brow = 0.008f, Dome = 0.86f, Flare = 0.14f,
             },
-            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-                Keel = null, Plackart = elite ? MaterialSlot.Plate : null },
-            new PlatePauldrons { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
-                Lames = elite ? 3 : 2, Size = champion ? 1.24f : elite ? 1.14f : 1.04f },
+            new Breastplate { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Width = 1.24f,
+                Keel = null, Plackart = elite ? MaterialSlot.Gunmetal : null },
+            new PlatePauldrons { Seat = Seat.On("shoulder.L"), Offset = new(0.085f, -0.035f, 0f),
+                Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
+                Lames = elite ? 3 : 2, Size = champion ? 1.02f : elite ? 0.96f : 0.90f, Tip = 34f, Droop = 42f },
+            new Gauntlets { Sides = Sides.Left, Plate = MaterialSlot.Gunmetal, Trim = MaterialSlot.Trim, ClosedCuff = true, HandPlate = false },
             new BoxTassets { Plate = MaterialSlot.Plate, Edge = MaterialSlot.Trim, Lames = champion ? 3 : 2 },
             new Greaves { Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim, Knee = MaterialSlot.Armor,
                 Pointed = champion, Sabatons = elite ? 1.18f : 1.06f });
@@ -113,12 +117,6 @@ public static partial class Designs
         Matrix4x4 leverGrip = Hands.Grip(u, "hand.L", new Vector3(-0.35f, 0.9f, -0.15f));
         u.Rigid("hand.L", Cyl(MaterialSlot.Gunmetal, 0.024f, 0.28f, 8), At(0f, 0.06f, 0f) * leverGrip);
         u.Rigid("hand.L", Cyl(MaterialSlot.Trim, 0.032f, 0.045f, 8), At(0f, 0.19f, 0f) * leverGrip);
-        if (champion)
-        {
-            Matrix4x4 flank = Symmetry.ChestFrame(u, 1.24f, -0.22f);
-            u.Rigid("spine.002", Box(MaterialSlot.Armor, 0.12f, 0.42f, 0.14f, 0.014f),
-                At(-0.24f, 0.10f, 0f) * flank);
-        }
     }
 
     /// <summary>Builds a single heavy siege mortar tube with recoil bands, vented brake, and glowing bore.</summary>

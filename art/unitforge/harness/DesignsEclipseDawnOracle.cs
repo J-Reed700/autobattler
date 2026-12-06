@@ -44,10 +44,10 @@ public static partial class Designs
         ChestSquare.Level(u);
         TokenStance.Square(u, knees: 12f, headOn: true);
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.42f, -0.84f, 0.16f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.22f, 0.12f, 0.96f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.46f, -0.78f, 0.24f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.28f, 0.34f, 0.90f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.46f, -0.82f, 0.16f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.44f, 0.12f, 0.88f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.62f, -0.72f, 0.22f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.74f, 0.42f, 0.36f));
     }
 
     /// <summary>Equips mask, dual-polarity pauldrons, robes, sun staff, umbral orb, and solar crown.</summary>
@@ -60,13 +60,13 @@ public static partial class Designs
             new Bodice { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, Point = elite ? 0.13f : 0.10f },
             new Robe
             {
-                Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = MaterialSlot.Armor,
-                Buckle = MaterialSlot.Trim, Top = 1.44f,
+                Cloth = MaterialSlot.Cloth, Trim = MaterialSlot.Trim, Sash = null,
+                Buckle = null, Top = 1.44f,
             },
             new DomePauldrons
             {
-                Screen = true, Plate = MaterialSlot.Trim, RightPlate = MaterialSlot.Armor,
-                Size = tier switch { Tier.Standard => 0.94f, Tier.Elite => 1.10f, _ => 1.24f },
+                Screen = true, Plate = MaterialSlot.Armor, RightPlate = MaterialSlot.Armor,
+                Size = tier switch { Tier.Standard => 0.92f, Tier.Elite => 1.04f, _ => 1.12f },
             },
             new CrescentTiara
             {

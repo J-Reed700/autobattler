@@ -29,7 +29,8 @@ public sealed record BellWheel : IPart
     /// the lip reads as a cup.
     /// </summary>
     private static Vector2[] Body =>
-        [V(0, -0.92f), V(0.98f, -0.92f), V(0.9f, -0.82f), V(0.74f, -0.68f), V(0.64f, -0.5f), V(0.6f, -0.3f), V(0.58f, -0.15f), V(0.5f, -0.04f), V(0.3f, 0), V(0, 0.01f)];
+        [V(0, -0.92f), V(1.00f, -0.92f), V(0.86f, -0.78f), V(0.64f, -0.58f), V(0.54f, -0.34f), V(0.50f, -0.14f),
+            V(0.38f, -0.02f), V(0, 0.01f)];
 
     /// <summary>The glowing ring round the lip's outer face, as the unit bell's (radius, height), its foot then its top.</summary>
     private static Vector2[] Lip => [V(1.01f, -0.95f), V(0.95f, -0.83f)];
@@ -61,6 +62,12 @@ public sealed record BellWheel : IPart
     /// <summary>The glowing band round the bell's lip.</summary>
     public MaterialSlot Mouth { get; init; } = MaterialSlot.Energy;
 
+    /// <summary>Optional clapper ball hanging cleanly inside the flared bell mouth.</summary>
+    public MaterialSlot? Clapper { get; init; } = MaterialSlot.Trim;
+
+    /// <summary>Lowers the bell and shackle further inside the arch when crowned by a chest/overhead clock.</summary>
+    public float Drop { get; init; }
+
     public bool Braced { get; init; }
 
     public void Attach(UnitBuild u)
@@ -72,10 +79,15 @@ public sealed record BellWheel : IPart
         float foot = hub - (Radius * MathF.Sin(Wrap)), yoke = (Radius - band) * MathF.Cos(Wrap);
         Seat.Rigid(u, Box(Iron, 2f * yoke, 0.15f, Back - Depth + 0.04f, 0.02f), At(Shift, foot, (Back + Depth) / 2f));
         if (Braced) Brace(u, band, hub, plane);
-        float crown = Top - band;
-        Seat.Rigid(u, Cyl(Iron, 0.022f, 0.05f, 8), At(0, crown - 0.01f, 0) * plane);
-        Seat.Rigid(u, Shape.Lathe(Bronze, Scaled(Body), 16, smoothProfile: true), At(0, crown - 0.03f, 0) * plane);
-        Seat.Rigid(u, Shell(Mouth, Scaled(Lip), 0.012f, 360f, null, 90f, 16), At(0, crown - 0.03f, 0) * plane);
+        float crown = Top - band, shackleH = 0.05f + Drop;
+        Seat.Rigid(u, Cyl(Iron, 0.022f, shackleH, 8), At(0, crown - (shackleH * 0.5f) + 0.01f, 0) * plane);
+        float bellTop = crown - 0.045f - Drop;
+        Seat.Rigid(u, Shape.Lathe(Bronze, Scaled(Body), 16, smoothProfile: true), At(0, bellTop, 0) * plane);
+        Seat.Rigid(u, Shell(Mouth, Scaled(Lip), 0.012f, 360f, null, 90f, 16), At(0, bellTop, 0) * plane);
+        if (Clapper is { } clapper)
+        {
+            Seat.Rigid(u, Ball(clapper, Bell.X * 0.30f, 10), At(0, bellTop - (Bell.Y * 0.96f), 0) * plane);
+        }
     }
 
     /// <summary>

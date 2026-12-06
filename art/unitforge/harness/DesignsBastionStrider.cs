@@ -32,8 +32,8 @@ public static partial class Designs
             .Bone("neck", 1f, 0.35f)
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#5f86b0")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#c9d3dc")))
-            .Style(MaterialSlot.Trim, SurfaceStyle.Metal(Rgb.FromHex("#d8a948")))
-            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Metal(Rgb.FromHex("#4a5262")))
+            .Style(MaterialSlot.Trim, MutedStyles.Dulled("#d8a948"))
+            .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#4a5262")))
             .Style(MaterialSlot.Abyss, SurfaceStyle.Matte(Rgb.FromHex("#0e1622")))
             .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
             .Style(MaterialSlot.Energy, Kit.Ember("#5ff2ff"))
@@ -94,10 +94,10 @@ public static partial class Designs
         {
             u.With(new HexHalo
             {
-                Centre = new Vector3(0f, 1.81f, -0.18f),
+                Centre = new Vector3(0f, 1.90f, -0.18f),
                 Face = ScreenPlane.Toward(u),
-                Radius = 0.44f,
-                Span = 92f,
+                Radius = 0.40f,
+                Span = 74f,
                 Shard = 0.068f,
                 Plate = MaterialSlot.Stone,
                 Edge = MaterialSlot.Trim,
@@ -225,7 +225,8 @@ public static partial class Designs
                 Pointed = true,
                 Sabatons = elite ? 1.28f : 1.1f,
             });
-        u.Rigid("hips", Box(MaterialSlot.Gunmetal, 0.34f, 0.14f, 0.22f, 0.02f), At(0f, 0.96f, 0f));
+        u.Rigid("hips", Box(MaterialSlot.Gunmetal, 0.38f, 0.16f, 0.28f, 0.02f), At(0f, 0.96f, 0f));
+        u.Rigid("hips", Box(MaterialSlot.Trim, 0.40f, 0.036f, 0.29f, 0.008f), At(0f, 1.03f, 0f));
         u.Pair("hips", Box(MaterialSlot.Armor, 0.08f, 0.18f, 0.22f, 0.014f),
             Rot(0f, 0f, 14f) * At(0.185f, 0.91f, 0.01f));
         u.Pair("foot.L", Slab(MaterialSlot.Gunmetal, 0.048f, 0.008f, Polygons.Regular(6, 0.12f)).Moved(Rot(90)),

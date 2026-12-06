@@ -44,7 +44,7 @@ public sealed record Anvil : IPart
 
     public MaterialSlot Metal { get; init; } = MaterialSlot.Plate;
 
-    public MaterialSlot Seam { get; init; } = MaterialSlot.Lava;
+    public MaterialSlot? Seam { get; init; } = MaterialSlot.Lava;
 
     public MaterialSlot Chain { get; init; } = MaterialSlot.Gunmetal;
 
@@ -56,7 +56,7 @@ public sealed record Anvil : IPart
         Matrix4x4 frame = Frame(), at = StanceSpace.Unposed(u, Bone, frame);
         u.Rigid(Bone, Slab(Metal, Width, 0.02f, Body), at);
         u.Rigid(Bone, Shape.Lathe(Metal, HornProfile, 12, smoothProfile: true).Moved(Rot(0, 0, 94f) * At(-0.17f, 0.43f, 0)), at);
-        u.Rigid(Bone, Box(Seam, 0.56f, 0.1f, Width + 0.016f, 0.01f), At(0.1f, 0.415f, 0) * at);
+        if (Seam is { } seam) u.Rigid(Bone, Box(seam, 0.56f, 0.1f, Width + 0.016f, 0.01f), At(0.1f, 0.415f, 0) * at);
         if (Gilt is { } gold) u.Rigid(Bone, Box(gold, 0.66f, 0.05f, Width + 0.03f, 0.01f), At(0.1f, 0.51f, 0) * at);
         foreach (float x in Legs)
         {

@@ -24,12 +24,12 @@ public static partial class Designs
             .Body(["head"], ("M_Main", MaterialSlot.Hide), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Hide, ["thigh.L", "thigh.R", "shin.L", "shin.R",
                 "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R"])
-            .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Paint(MaterialSlot.Plate, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Paint(MaterialSlot.Gunmetal, ["foot.L", "foot.R", "toe.L", "toe.R"])
             .Bones(1.02f * girth, 1f, "spine.001", "spine.002", "spine.003")
             .Bones(1.1f * girth, 1.04f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
             .Bones(1.1f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.12f, 1.12f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.22f, 1.22f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Armor, SurfaceStyle.Satin(Rgb.FromHex("#8892a2")))
             .Style(MaterialSlot.Plate, SurfaceStyle.Satin(Rgb.FromHex("#b0aca0")))
             .Style(MaterialSlot.Cloth, SurfaceStyle.Matte(Rgb.FromHex("#5c6678")))
@@ -57,9 +57,9 @@ public static partial class Designs
             new Poncho
             {
                 Girth = girth, Hem = MaterialSlot.Hide,
-                Armor = elite ? MaterialSlot.Plate : null, Cells = MaterialSlot.Crystal,
+                Armor = elite ? MaterialSlot.Plate : null, Cells = MaterialSlot.Trim,
             },
-            new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Gunmetal },
+            new Gauntlets { Plate = MaterialSlot.Armor, Trim = MaterialSlot.Trim, HandPlate = false },
             new LimbPlate { Span = new(0.5f, 1.02f), Radii = new(0.066f, 0.06f),
                 Plate = MaterialSlot.Gunmetal, Rim = MaterialSlot.Gunmetal },
             MarksmanRifle(tier, aim));
@@ -102,10 +102,10 @@ public static partial class Designs
     private static Vector3 AimPlasmaRifle(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.74f, -0.62f, 0.25f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.34f, 0.2f, 0.92f));
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.46f, -0.8f, 0.38f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.46f, 0.22f, 0.86f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.76f, -0.58f, 0.18f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(-0.20f, 0.08f, 0.84f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.62f, -0.72f, 0.25f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.42f, 0.14f, 0.78f));
         return Vector3.Normalize(new Vector3(-1f, 0.04f, 0.08f));
     }
 }

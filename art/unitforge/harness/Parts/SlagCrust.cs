@@ -27,16 +27,23 @@ public sealed record SlagCrust : IPart
     /// <summary>Scales the whole heap about the joint.</summary>
     public float Size { get; init; } = 1f;
 
+    /// <summary>Mirrored bind-space offset from the shoulder joint (+X outward, +Y upward).</summary>
+    public Vector3 Offset { get; init; }
+
     public void Attach(UnitBuild u)
     {
-        Vector3 joint = new(0.2f, 1.47f, -0.065f);
+        Vector3 joint = new Vector3(0.2f, 1.47f, -0.065f) + Offset;
         Matrix4x4 grow = Matrix4x4.CreateScale(Size, joint);
         foreach (Vector4 lump in Heap.Take(Lumps))
         {
-            Seat.Pair(u, Ball(Stone, lump.W, lump.W * 0.85f, lump.W, 10, 6), At(lump.X, lump.Y, lump.Z) * grow);
+            Seat.Pair(u, Ball(Stone, lump.W, lump.W * 0.85f, lump.W, 10, 6),
+                At(lump.X + Offset.X, lump.Y + Offset.Y, lump.Z + Offset.Z) * grow);
         }
-        Seat.Pair(u, Tube(Seam, [new(0.15f, 1.52f, -0.02f), new(0.23f, 1.53f, -0.03f), new(0.29f, 1.49f, -0.01f)],
+        Seat.Pair(u, Tube(Seam,
+            [new Vector3(0.15f, 1.52f, -0.02f) + Offset, new Vector3(0.23f, 1.53f, -0.03f) + Offset, new Vector3(0.29f, 1.49f, -0.01f) + Offset],
             0.008f, 5), grow);
-        Seat.Pair(u, Tube(Seam, [new(0.2f, 1.45f, -0.15f), new(0.25f, 1.49f, -0.1f)], 0.007f, 5), grow);
+        Seat.Pair(u, Tube(Seam,
+            [new Vector3(0.2f, 1.45f, -0.15f) + Offset, new Vector3(0.25f, 1.49f, -0.1f) + Offset],
+            0.007f, 5), grow);
     }
 }

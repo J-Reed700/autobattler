@@ -67,7 +67,7 @@ public sealed record CrescentShield : IPart
         if (Boss is { } boss)
         {
             float cx = -(Width * 0.5f) + (Belly * 0.45f);
-            u.Rigid(Hand, Slab(boss, 0.022f, 0.006f, Polygons.Regular(12, 0.095f)), At(cx, 0f, Depth * 0.52f) * board);
+            u.Rigid(Hand, Shape.Inlay(boss, Polygons.Regular(16, 0.092f), Depth + 0.008f), At(cx, 0f, 0f) * board);
         }
     }
 

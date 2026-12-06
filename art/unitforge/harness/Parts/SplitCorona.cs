@@ -52,7 +52,9 @@ public sealed record SplitCorona : IPart
     /// <summary>Attaches the matte-black disc, split spiky corona, and optional outer halo.</summary>
     public void Attach(UnitBuild u)
     {
-        Matrix4x4 frame = ViewerFrame.On(u, Bone, Centre with { Z = 0f }, -Centre.Z);
+        Matrix4x4 frame = u.Rig.Index.ContainsKey("upper_arm.L") && u.Rig.Index.ContainsKey("upper_arm.R")
+            ? Symmetry.ChestFrame(u, Centre.Y, Centre.Z, Bone)
+            : ViewerFrame.On(u, Bone, Centre with { Z = 0f }, -Centre.Z);
         u.Rigid(Bone, Slab(Disc, 0.020f, 0.004f, Polygons.Regular(28, Radius)), At(0f, 0f, 0.006f) * frame);
         AttachHalfRim(u, frame, +1f, SolarRay, SolarTrim);
         AttachHalfRim(u, frame, -1f, UmbralRay, UmbralTrim);

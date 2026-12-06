@@ -17,31 +17,57 @@ public static partial class Designs
 {
     private static UnitBuild ArcDragoon(Tier tier)
     {
-        bool elite = tier >= Tier.Elite;
-        float girth = elite ? 1.12f : 1f;
+        bool elite = tier >= Tier.Elite, champion = tier == Tier.Champion;
+        float girth = champion ? 1.22f : elite ? 1.15f : 1f;
         var u = new UnitBuild(Ual, UnitFaction.Aegis)
             .Standing("Sword_Idle", 0.3f)
             .Body(["head"], ("M_Main", MaterialSlot.Gunmetal), ("M_Joints", MaterialSlot.Gunmetal))
             .Paint(MaterialSlot.Armor, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
-            .Bones(1.1f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.04f * girth, 1f, "spine.001", "spine.002", "spine.003")
+            .Bones(1.06f, champion ? 1.54f : elite ? 1.50f : 1.46f, "shoulder.L", "shoulder.R")
             .Bones(1.12f * girth, 1f, "upper_arm.L", "upper_arm.R", "forearm.L", "forearm.R")
-            .Bones(1.04f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
-            .Bones(1.08f, 1.08f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
+            .Bones(1.06f * girth, 1f, "thigh.L", "thigh.R", "shin.L", "shin.R")
+            .Bones(1.10f, 1.10f, [.. Hands.Of("hand.L"), .. Hands.Of("hand.R")])
             .Style(MaterialSlot.Trim, MutedStyles.Dulled("#deb04c"))
             .Style(MaterialSlot.Gunmetal, SurfaceStyle.Satin(Rgb.FromHex("#3d4658")))
             .Style(MaterialSlot.Crystal, SurfaceStyle.Glow(Rgb.FromHex("#066f80")))
             .Style(MaterialSlot.Stone, Hardlight.Style)
             .Scaled(tier.Size());
+        AlignChest(u);
         TokenStance.Square(u, headOn: true);
         DragoonStance(u);
-        u.With(DragoonHelm, new BladeCrest { Metal = MaterialSlot.Plate, Height = 0.12f },
-            new Breastplate { Keel = null, Trim = MaterialSlot.Armor, Plackart = elite ? MaterialSlot.Plate : null },
-            new PlatePauldrons { Plate = MaterialSlot.Plate, Lames = elite ? 3 : 2,
-                Size = tier == Tier.Champion ? 1.2f : elite ? 1.1f : 1f },
-            new Rerebraces { Trim = MaterialSlot.Gunmetal }, new Gauntlets { Trim = MaterialSlot.Gunmetal },
-            new Tassets { Trim = MaterialSlot.Armor }, new Greaves { Trim = MaterialSlot.Gunmetal,
-                Knee = MaterialSlot.Armor, Sabatons = elite ? 1.2f : 1f },
-            DragoonJets(tier), DragoonGlaive(tier), DragoonGuard(elite));
+        u.With(DragoonHelm,
+            new BladeCrest { Metal = elite ? MaterialSlot.Trim : MaterialSlot.Plate,
+                Height = champion ? 0.27f : elite ? 0.21f : 0.12f },
+            new Breastplate { Width = champion ? 1.26f : elite ? 1.24f : 1.20f,
+                Keel = elite ? MaterialSlot.Trim : null, Trim = MaterialSlot.Trim,
+                Plackart = elite ? MaterialSlot.Plate : null },
+            new PlatePauldrons { Offset = new(champion ? 0.036f : elite ? 0.032f : 0.028f, -0.016f, 0f),
+                Plate = MaterialSlot.Plate, Trim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
+                Lames = champion ? 4 : elite ? 3 : 2,
+                Size = champion ? 1.18f : elite ? 1.08f : 0.90f },
+            new Rerebraces { Trim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal },
+            new Gauntlets { Trim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
+                Couter = elite ? MaterialSlot.Plate : null, ClosedCuff = true, HandPlate = false },
+            new Tassets { Plate = MaterialSlot.Armor, Trim = elite ? MaterialSlot.Trim : MaterialSlot.Armor,
+                Tabard = elite ? MaterialSlot.Cloth : null },
+            new Greaves { Trim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
+                Knee = elite ? MaterialSlot.Plate : MaterialSlot.Armor, Pointed = elite,
+                Sabatons = champion ? 1.32f : elite ? 1.22f : 1f,
+                Girth = champion ? 1.18f : elite ? 1.06f : 1f },
+            DragoonJets(tier), DragoonGlaive(tier), DragoonGuard(u, tier));
+        if (elite)
+        {
+            u.With(
+                new HelmWings { Plate = MaterialSlot.Plate, Trim = MaterialSlot.Trim,
+                    Length = champion ? 0.22f : 0.16f },
+                new Cape { Cloth = MaterialSlot.Armor, Trim = MaterialSlot.Trim,
+                    Hem = champion ? 0.20f : 0.28f, Flare = champion ? 2.35f : 1.95f });
+        }
+        if (champion)
+        {
+            u.With(new HardlightWings { Spine = MaterialSlot.Trim, Feather = MaterialSlot.Stone, Scale = 0.88f });
+        }
         return u;
     }
 
@@ -52,10 +78,10 @@ public static partial class Designs
     private static void DragoonStance(UnitBuild u)
     {
         Posing.Mirror(u, ".R", "spine.003", "shoulder");
-        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.5f, -0.85f, 0.15f));
-        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.35f, 0.1f, 0.93f));
-        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.45f, -0.88f, 0.1f));
-        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.3f, 0.1f, 0.95f));
+        Reach.Aim(u, "upper_arm.R", "shoulder.R", new Vector3(-0.66f, -0.72f, 0.20f));
+        Reach.Aim(u, "forearm.R", "upper_arm.R", new Vector3(-0.68f, 0.10f, 0.72f));
+        Reach.Aim(u, "upper_arm.L", "shoulder.L", new Vector3(0.66f, -0.72f, 0.18f));
+        Reach.Aim(u, "forearm.L", "upper_arm.L", new Vector3(0.64f, 0.08f, 0.76f));
     }
 
     /// <summary>
@@ -76,9 +102,12 @@ public static partial class Designs
     private static JumpJetPack DragoonJets(Tier tier) => new()
     {
         Casing = MaterialSlot.Armor, Housing = tier >= Tier.Elite ? MaterialSlot.Plate : null,
-        Flare = tier == Tier.Champion ? 0.16f : 0f, Mount = new Vector3(0f, 1.3f, -0.2f), Splay = -9f,
-            Rise = 0.3f + (0.06f * (int)tier), Length = 0.2f,
-        Size = tier >= Tier.Elite ? new Vector3(0.62f, 0.22f, 0.11f) : new Vector3(0.56f, 0.2f, 0.1f),
+        SquareToViewer = true,
+        Flare = tier == Tier.Champion ? 0.18f : 0f, Mount = new Vector3(0f, 1.32f, -0.22f), Splay = -9f,
+            Rise = 0.30f + (0.07f * (int)tier), Length = 0.22f,
+        Size = tier == Tier.Champion ? new Vector3(0.68f, 0.24f, 0.12f)
+            : tier >= Tier.Elite ? new Vector3(0.64f, 0.22f, 0.11f)
+            : new Vector3(0.56f, 0.2f, 0.1f),
     };
 
     /// <summary>
@@ -89,31 +118,38 @@ public static partial class Designs
     {
         Tier.Champion => new AegisGlaive
         {
-            Hand = "hand.R", Aim = new Vector3(-0.04f, 1f, 0f), Reach = 0.95f, Breadth = 0.165f, Guard = 0.11f,
+            Hand = "hand.R", Aim = Vector3.UnitY, Reach = 1.02f, Breadth = 0.18f, Guard = 0.12f,
                 Blade = MaterialSlot.Stone,
-            Banner = new PoleBanner { Width = 0.22f, Height = 0.36f, Cloth = MaterialSlot.Plate,
+            Banner = new PoleBanner { Clear = 0.055f, Width = 0.25f, Height = 0.40f, Cloth = MaterialSlot.Plate,
                 Charge = MaterialSlot.Armor },
         },
         Tier.Elite => new AegisGlaive
         {
-            Hand = "hand.R", Aim = new Vector3(-0.04f, 1f, 0f), Reach = 0.82f, Breadth = 0.14f, Guard = 0.1f,
-            Banner = new PoleBanner { Width = 0.14f, Height = 0.2f, Cloth = MaterialSlot.Cloth, Charge = null },
+            Hand = "hand.R", Aim = Vector3.UnitY, Reach = 0.86f, Breadth = 0.15f, Guard = 0.105f,
+            Banner = new PoleBanner { Clear = 0.055f, Width = 0.16f, Height = 0.24f, Cloth = MaterialSlot.Cloth, Charge = null },
         },
         _ => new AegisGlaive
         {
-            Hand = "hand.R", Aim = new Vector3(-0.04f, 1f, 0f), Reach = 0.7f, Breadth = 0.115f,
-            Banner = new PoleBanner { Width = 0.12f, Height = 0.16f, Cloth = MaterialSlot.Cloth, Charge = null },
+            Hand = "hand.R", Aim = Vector3.UnitY, Reach = 0.7f, Breadth = 0.115f,
+            Banner = new PoleBanner { Clear = 0.055f, Width = 0.12f, Height = 0.16f, Cloth = MaterialSlot.Cloth, Charge = null },
         },
     };
 
     /// <summary>
-    /// The vambrace guard: a small white hex strapped over the left forearm, gold-rimmed on the elite and up.
+    /// The vambrace guard: a crisp upright white hex strapped over the left forearm facing square to the viewer,
+    /// gold-rimmed and larger on elite and champion tiers.
     /// </summary>
-    private static HexTarge DragoonGuard(bool elite) => new()
+    private static HexTarge DragoonGuard(UnitBuild u, Tier tier)
     {
-        Arm = "forearm.L", Mount = new Vector3(0.7f, 1.441f, -0.068f), Face = new Vector3(0.25f, 0f, 1f),
-            Radius = elite ? 0.17f : 0.15f,
-        Standoff = 0.1f, Board = MaterialSlot.Plate, Rim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
-            RimWidth = 0.03f, Depth = 0.03f,
-    };
+        bool elite = tier >= Tier.Elite;
+        return new()
+        {
+            Arm = "forearm.L", Mount = new Vector3(0.70f, 1.441f, -0.068f), Face = ScreenPlane.Toward(u),
+            Pointy = true,
+            Radius = tier == Tier.Champion ? 0.255f : elite ? 0.22f : 0.175f,
+            Standoff = tier == Tier.Champion ? 0.24f : elite ? 0.22f : 0.20f,
+            Board = MaterialSlot.Plate, Rim = elite ? MaterialSlot.Trim : MaterialSlot.Gunmetal,
+            RimWidth = elite ? 0.036f : 0.03f, Depth = 0.032f,
+        };
+    }
 }
