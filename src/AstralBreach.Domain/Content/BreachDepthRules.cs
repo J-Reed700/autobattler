@@ -17,6 +17,11 @@ internal static class BreachDepthRules
     private const double AstralSingularityEliteBossHp = 1.15;
     private const double AstralSingularityEliteBossCooldown = 0.85;
     private const int AstralSingularityCommanderMaxHp = -10;
+    private const int ReinforcedVanguardScorePercent = 115;
+    private const int HardenedOrdnanceScorePercent = 130;
+    private const int VolatileEconomyScorePercent = 150;
+    private const int AcceleratedWavesScorePercent = 175;
+    private const int AstralSingularityScorePercent = 200;
 
     /// <summary>Depth 0: no modifier changes anything.</summary>
     public static BreachDepthModifiers Standard { get; } = new(
@@ -37,15 +42,15 @@ internal static class BreachDepthRules
     [
         new(
             Kind: BreachDepthRuleKind.ReinforcedVanguard,
-            ScoreMultiplierPercent: 115,
+            ScoreMultiplierPercent: ReinforcedVanguardScorePercent,
             Change: depth => depth with { Enemies = depth.Enemies with { HpMultiplier = ReinforcedVanguardEnemyHp } }),
         new(
             Kind: BreachDepthRuleKind.HardenedOrdnance,
-            ScoreMultiplierPercent: 130,
+            ScoreMultiplierPercent: HardenedOrdnanceScorePercent,
             Change: depth => depth with { Enemies = depth.Enemies with { DamageMultiplier = HardenedOrdnanceEnemyDamage } }),
         new(
             Kind: BreachDepthRuleKind.VolatileEconomy,
-            ScoreMultiplierPercent: 150,
+            ScoreMultiplierPercent: VolatileEconomyScorePercent,
             Change: depth => depth with
             {
                 ShopPriceMultiplier = VolatileEconomyShopPrice,
@@ -53,11 +58,11 @@ internal static class BreachDepthRules
             }),
         new(
             Kind: BreachDepthRuleKind.AcceleratedWaves,
-            ScoreMultiplierPercent: 175,
+            ScoreMultiplierPercent: AcceleratedWavesScorePercent,
             Change: depth => depth with { Enemies = depth.Enemies with { WavePulseReduction = AcceleratedWavesPulseReduction } }),
         new(
             Kind: BreachDepthRuleKind.AstralSingularity,
-            ScoreMultiplierPercent: 200,
+            ScoreMultiplierPercent: AstralSingularityScorePercent,
             Change: depth => depth with
             {
                 Enemies = depth.Enemies with

@@ -92,9 +92,9 @@ internal static class LeaderboardFilterEngine
     {
         int primary = sort switch
         {
-            LeaderboardCommanderSortKind.BestScore => (right.Best.Score ?? -1).CompareTo(left.Best.Score ?? -1),
-            LeaderboardCommanderSortKind.WinRate => WinRatio(right).CompareTo(WinRatio(left)),
-            LeaderboardCommanderSortKind.BestDepth => (right.Depths.HighestCleared ?? -1).CompareTo(left.Depths.HighestCleared ?? -1),
+            LeaderboardCommanderSortKind.BestScore => Nullable.Compare(right.Best.Score, left.Best.Score),
+            LeaderboardCommanderSortKind.WinRate => Nullable.Compare(WinRatio(right), WinRatio(left)),
+            LeaderboardCommanderSortKind.BestDepth => Nullable.Compare(right.Depths.HighestCleared, left.Depths.HighestCleared),
             LeaderboardCommanderSortKind.Runs => right.Runs.CompareTo(left.Runs),
             _ => throw new ArgumentOutOfRangeException(nameof(sort), sort, "Not a commander sort kind.")
         };
@@ -104,10 +104,11 @@ internal static class LeaderboardFilterEngine
             return primary;
         }
 
-        int scoreTie = (right.Best.Score ?? -1).CompareTo(left.Best.Score ?? -1);
+        int scoreTie = Nullable.Compare(right.Best.Score, left.Best.Score);
         return scoreTie != 0 ? scoreTie : string.CompareOrdinal(left.CommanderName, right.CommanderName);
     }
 
-    private static double WinRatio(CommanderStandingSnapshot standing) =>
-        standing.Runs > 0 ? (double)standing.Victories / standing.Runs : -1.0;
+    /// <summary>The share of runs won, or none for a commander yet to play, who has no rate to rank by.</summary>
+    private static double? WinRatio(CommanderStandingSnapshot standing) =>
+        standing.Runs > 0 ? (double)standing.Victories / standing.Runs : null;
 }

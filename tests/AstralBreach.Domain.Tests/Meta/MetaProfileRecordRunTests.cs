@@ -136,6 +136,40 @@ public sealed class MetaProfileRecordRunTests
         Assert.Equal((1, 1), (profile.ModeRecords[BattleModeKind.RealtimeBlitz].Runs, profile.ModeRecords[BattleModeKind.RealtimeBlitz].Victories));
     }
 
+    [Fact]
+    public void AMilestoneTieGoesToTheHigherScoringRunWhicheverWasRecordedFirst()
+    {
+        RunHistoryEntry blitzWin = WinEntry("run-blitz", 5UL, Vaelis, BattleModeKind.RealtimeBlitz, 2, 40);
+        RunHistoryEntry clashWin = WinEntry("run-clash", 6UL, Kaelen, BattleModeKind.TacticalClash, 2, 50);
+        Assert.Equal(blitzWin.Identity.BreachDepth, clashWin.Identity.BreachDepth);
+        Assert.Equal(blitzWin.Performance.DeckSize, clashWin.Performance.DeckSize);
+        Assert.True(blitzWin.Score.TotalScore > clashWin.Score.TotalScore);
+
+        MetaProfile higherFirst = MetaProfile.Empty.RecordRun(blitzWin).RecordRun(clashWin);
+        MetaProfile higherLast = MetaProfile.Empty.RecordRun(clashWin).RecordRun(blitzWin);
+
+        // DeepestVictory ties through PickHigher, LeanestVictory through PickLower.
+        Assert.Equal(blitzWin.Identity.RunId, higherFirst.CareerRecords.DeepestVictory!.RunId);
+        Assert.Equal(blitzWin.Identity.RunId, higherLast.CareerRecords.DeepestVictory!.RunId);
+        Assert.Equal(blitzWin.Identity.RunId, higherFirst.CareerRecords.LeanestVictory!.RunId);
+        Assert.Equal(blitzWin.Identity.RunId, higherLast.CareerRecords.LeanestVictory!.RunId);
+    }
+
+    [Fact]
+    public void GradeCountsCoverTheLeaderboardNotEveryRetainedRun()
+    {
+        MetaProfile profile = BuildAgedOutProfile(AgedOutRecordSetter());
+        Assert.True(profile.RecordedRuns.Count > profile.LeaderboardRuns.Count);
+
+        IReadOnlyDictionary<RunGrade, int> counts = profile.LeaderboardGradeCounts();
+
+        Assert.Equal(RunGrades.AllDescending.Length, counts.Count);
+        foreach (RunGrade grade in RunGrades.AllDescending)
+        {
+            Assert.Equal(profile.LeaderboardRuns.Count(run => run.Score.Grade == grade), counts[grade]);
+        }
+    }
+
     private static RunHistoryEntry AgedOutRecordSetter() => RunHistoryEntry.Create(
         new RunIdentity(new RunId("aged-record-setter"), 999UL, Vaelis, BattleModeKind.RealtimeBlitz, 0),
         new RunOutcome(true, RunActs.Total, BattlesWon: 10, ElitesDefeated: 9, FloorsCleared: 18),
