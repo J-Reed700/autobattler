@@ -112,7 +112,7 @@ public sealed class GeneratedSaveCoverageTests
     {
         JsonObject[] profiles = [.. GeneratedSaveSet.OfKind(SaveFileKind.Meta).Select(static save => save.Root()["profile"]!.AsObject())];
 
-        Assert.Contains(profiles, static p => p["recentRuns"]!.AsArray().Count == MetaProfile.MaxRecentRuns);
+        Assert.Contains(profiles, static p => p["recordedRuns"]!.AsArray().Count >= MetaProfile.MaxRecentRuns);
         Assert.Contains(profiles, static p => p["unlockedCosmeticIds"]!.AsArray().Count > 0);
         Assert.Contains(profiles, static p => p["equippedCosmeticsByCommander"]!.AsObject().Count > 1);
     }

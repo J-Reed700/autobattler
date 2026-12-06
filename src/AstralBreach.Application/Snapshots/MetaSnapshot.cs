@@ -1,12 +1,13 @@
 namespace AstralBreach.Application.Snapshots;
 
 /// <summary>
-/// The player's progress across runs: their lifetime records, their latest finished runs (newest first) and how many of
-/// the latest the profile keeps, the number of acts every run has, and their Hero cosmetics.
+/// The player's progress across runs: lifetime records, latest runs, top ranked leaderboard entries,
+/// per-commander lifetime standings, retention limits, and Hero cosmetics.
 /// </summary>
 public sealed record MetaSnapshot(
     RunRecordsSnapshot Records,
     IReadOnlyList<RunHistorySnapshot> RecentRuns,
-    int MaxRecentRuns,
-    int TotalActs,
+    IReadOnlyList<LeaderboardEntrySnapshot> Leaderboard,
+    IReadOnlyList<CommanderStandingSnapshot> CommanderStandings,
+    MetaLimitsSnapshot Limits,
     HeroCosmeticsSnapshot Cosmetics);

@@ -16,6 +16,16 @@ internal sealed class RunHistoryEntryDto
     public required int ActReached { get; init; }
     public required int BattlesWon { get; init; }
     public required int ElitesDefeated { get; init; }
+    public required int FloorsCleared { get; init; }
+    public required int RemainingHp { get; init; }
+    public required int MaxHp { get; init; }
+    public required int FinalSalvage { get; init; }
+    public required int DeckSize { get; init; }
+    public required int UpgradedCards { get; init; }
+    public required int EnchantedCards { get; init; }
+    public required int EquippedGearCount { get; init; }
+    public required IReadOnlyList<RelicDefId> RelicIds { get; init; }
+    public required IReadOnlyList<CardDefId> DeckCardIds { get; init; }
     public required DateTimeOffset CompletedAtUtc { get; init; }
 
     public static RunHistoryEntryDto FromDomain(RunHistoryEntry entry)
@@ -32,12 +42,26 @@ internal sealed class RunHistoryEntryDto
             ActReached = entry.Outcome.ActReached,
             BattlesWon = entry.Outcome.BattlesWon,
             ElitesDefeated = entry.Outcome.ElitesDefeated,
+            FloorsCleared = entry.Outcome.FloorsCleared,
+            RemainingHp = entry.Performance.RemainingHp,
+            MaxHp = entry.Performance.MaxHp,
+            FinalSalvage = entry.Performance.FinalSalvage,
+            DeckSize = entry.Performance.DeckSize,
+            UpgradedCards = entry.Performance.UpgradedCards,
+            EnchantedCards = entry.Performance.EnchantedCards,
+            EquippedGearCount = entry.Performance.EquippedGearCount,
+            RelicIds = entry.Build.RelicIds,
+            DeckCardIds = entry.Build.DeckCardIds,
             CompletedAtUtc = entry.CompletedAtUtc
         };
     }
 
     public RunHistoryEntry ToDomain() => new(
         new RunIdentity(RunId, Seed, CommanderId, Mode, BreachDepth),
-        new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated),
+        new RunOutcome(Victory, ActReached, BattlesWon, ElitesDefeated, FloorsCleared),
+        new RunPerformance(RemainingHp, MaxHp, FinalSalvage, DeckSize, UpgradedCards, EnchantedCards, EquippedGearCount),
+        new RunBuildSummary(
+            RelicIds ?? throw new InvalidDataException($"Run '{RunId}' has null relic list."),
+            DeckCardIds ?? throw new InvalidDataException($"Run '{RunId}' has null deck card list.")),
         CompletedAtUtc);
 }

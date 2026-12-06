@@ -41,7 +41,7 @@ internal sealed class RunEndStatGrid
         var panel = new PanelContainer
         {
             SizeFlagsHorizontal = Control.SizeFlags.ExpandFill,
-            CustomMinimumSize = new Vector2(220f, 70f)
+            CustomMinimumSize = new Vector2(220f, 58f)
         };
         panel.AddThemeStyleboxOverride("panel", AstralUiKit.MakeInsetTrayStyle(AstralPalette.Hairline, cornerRadius: 2));
         grid.AddChild(panel);
@@ -49,8 +49,8 @@ internal sealed class RunEndStatGrid
         var margin = new MarginContainer();
         margin.AddThemeConstantOverride("margin_left", 16);
         margin.AddThemeConstantOverride("margin_right", 16);
-        margin.AddThemeConstantOverride("margin_top", 10);
-        margin.AddThemeConstantOverride("margin_bottom", 10);
+        margin.AddThemeConstantOverride("margin_top", 6);
+        margin.AddThemeConstantOverride("margin_bottom", 6);
         panel.AddChild(margin);
 
         var col = new VBoxContainer { Alignment = BoxContainer.AlignmentMode.Center };

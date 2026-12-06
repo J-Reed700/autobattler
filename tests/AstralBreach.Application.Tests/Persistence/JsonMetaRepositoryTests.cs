@@ -60,13 +60,14 @@ public sealed class JsonMetaRepositoryTests : IDisposable
 
     [Theory]
     [InlineData("""{ "schemaVersion": 999, "profile": {} }""", SaveLoadStatus.Incompatible)]
+    [InlineData("""{ "schemaVersion": 1, "profile": {} }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "HighestBreachDepthCleared": 4, "TotalRuns": 9 }""", SaveLoadStatus.Incompatible)]
     [InlineData("""{ "unrelated": true }""", SaveLoadStatus.Incompatible)]
     [InlineData("{ not json", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 1, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": 0, "totalVictories": 0, "recentRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": {}, "totalRuns": -1, "totalVictories": 0, "recentRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
-    [InlineData("""{ "schemaVersion": 1, "profile": { "highestDepthByCommander": { "": 0 }, "totalRuns": 1, "totalVictories": 1, "recentRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 2, "profile": { "totalRuns": 3 } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": {}, "streaks": { "current": 0, "best": 0 }, "recordedRuns": [null], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": {}, "streaks": { "current": -1, "best": 0 }, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
+    [InlineData("""{ "schemaVersion": 2, "profile": { "commanderRecords": { "": { "runs": 1, "victories": 1, "highestDepthCleared": 0, "bestScore": 100, "totalBattlesWon": 1, "totalElitesDefeated": 0 } }, "streaks": { "current": 1, "best": 1 }, "recordedRuns": [], "unlockedCosmeticIds": [], "equippedCosmeticsByCommander": {} } }""", SaveLoadStatus.Corrupt)]
     public void UnusableFileIsReportedAndSetAsideUntouched(string json, SaveLoadStatus expected)
     {
         string path = _directory.PathFor(MetaFileName);
@@ -162,13 +163,19 @@ public sealed class JsonMetaRepositoryTests : IDisposable
         }
     }
 
-    private static RunHistoryEntry SampleRun() => new(
-        new RunIdentity(
-            RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
-            Seed: 99UL,
-            CommanderId: Vaelis,
-            Mode: BattleModeKind.TacticalClash,
-            BreachDepth: 2),
-        new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 1),
-        new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
+    private static RunHistoryEntry SampleRun()
+    {
+        var cmd = Catalog.GetCommander(Vaelis);
+        return new RunHistoryEntry(
+            new RunIdentity(
+                RunId: RunIds.For(99UL, Vaelis, TestHelpers.RunStamp),
+                Seed: 99UL,
+                CommanderId: Vaelis,
+                Mode: BattleModeKind.TacticalClash,
+                BreachDepth: 2),
+            new RunOutcome(Victory: true, ActReached: 3, BattlesWon: 9, ElitesDefeated: 1, FloorsCleared: 18),
+            new RunPerformance(60, 75, 120, cmd.StartingKit.DeckCardIds.Count, 2, 1, 1),
+            new RunBuildSummary([cmd.StartingKit.RelicId], cmd.StartingKit.DeckCardIds),
+            new DateTimeOffset(2026, 11, 29, 0, 0, 0, TimeSpan.Zero));
+    }
 }

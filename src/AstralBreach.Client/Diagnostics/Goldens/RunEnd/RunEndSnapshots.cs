@@ -40,6 +40,10 @@ internal static class RunEndSnapshots
     public static RunSnapshot AtDepth(RunSnapshot finished, int depth) =>
         finished with { Settings = finished.Settings with { BreachDepth = depth } };
 
+    /// <summary>The run pinned to a deterministic <paramref name="runId"/> for golden repeatability.</summary>
+    public static RunSnapshot WithRunId(RunSnapshot finished, RunId runId) =>
+        finished with { Settings = finished.Settings with { RunId = runId } };
+
     /// <summary>
     /// The lost run won instead: every floor of every act cleared, the last with half the hull left, and
     /// <paramref name="trophy"/>, if any, awarded for it.

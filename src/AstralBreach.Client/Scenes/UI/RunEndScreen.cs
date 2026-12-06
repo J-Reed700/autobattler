@@ -27,6 +27,7 @@ public sealed partial class RunEndScreen : Control
 
     public event Action? PlayAgainRequested;
     public event Action? ReturnToTitleRequested;
+    public event Action<RunId>? OpenLeaderboardRequested;
     /// <summary>Asks to dress the commander in a cosmetic, or (with null) to empty its slot.</summary>
     public event Action<CommanderDefId, CosmeticSlot, CosmeticDefId?>? EquipCosmeticRequested;
 
@@ -43,7 +44,7 @@ public sealed partial class RunEndScreen : Control
     }
 
     /// <summary>
-    /// Populates the debrief screen with final run telemetry and the Hero cosmetics the player owns and wears. For a lost
+    /// Populates the debrief screen with final run telemetry, score/rank, and the Hero cosmetics the player owns and wears. For a lost
     /// run, the post-mortem shows <paramref name="fatalSummary"/> (null when no killing blow was recorded) and the last
     /// entries of <paramref name="fatalLog"/>.
     /// </summary>
@@ -52,14 +53,15 @@ public sealed partial class RunEndScreen : Control
         IContentCatalog catalog,
         HeroCosmeticsSnapshot cosmetics,
         string? fatalSummary,
-        IReadOnlyList<string> fatalLog)
+        IReadOnlyList<string> fatalLog,
+        int? leaderboardRank)
     {
         ArgumentNullException.ThrowIfNull(snapshot);
         ArgumentNullException.ThrowIfNull(catalog);
         ArgumentNullException.ThrowIfNull(cosmetics);
         ArgumentNullException.ThrowIfNull(fatalLog);
 
-        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog), catalog, cosmetics);
+        _state.Summarise(RunEndMapper.Map(snapshot, fatalSummary, fatalLog, leaderboardRank), catalog, cosmetics);
         EnsureSceneBuilt();
         Live.ShowBackdrop();
         Live.Show();
@@ -78,6 +80,7 @@ public sealed partial class RunEndScreen : Control
     private RunEndSignals Signals() => new(
         () => PlayAgainRequested?.Invoke(),
         () => ReturnToTitleRequested?.Invoke(),
+        () => OpenLeaderboardRequested?.Invoke(_state.Shown.Telemetry.Score.RunId),
         (commander, slot, cosmetic) => EquipCosmeticRequested?.Invoke(commander, slot, cosmetic));
 
     // Smoke-test seam (Diagnostics/SmokeTestDriver): each member does exactly what the matching control does.

@@ -10,6 +10,7 @@ internal static class GameAppWiring
         WireMarketAndShrine(screens, app);
         WireVaultAndArmory(screens, app);
         WireTransitionAndEnd(screens, app);
+        WireLeaderboardOverlay(screens, app);
         WireDeckOverlay(screens, app);
     }
 
@@ -17,6 +18,7 @@ internal static class GameAppWiring
     {
         screens.Title.StartRunRequested += app.OnStartNewRun;
         screens.Title.ContinueRunRequested += app.OnContinueRun;
+        screens.Title.OpenLeaderboardRequested += () => app.OpenLeaderboard(highlightRunId: null);
         screens.Title.EquipCosmeticRequested += app.OnEquipCosmeticRequested;
 
         screens.ActMap.NodeSelected += app.OnMapNodeSelected;
@@ -69,8 +71,15 @@ internal static class GameAppWiring
         screens.ActTransition.ProceedToNextActRequested += () => app.ExecuteRunAction(s => s.ProceedToNextAct(), sfx => sfx.PlayDeploy());
 
         screens.RunEnd.EquipCosmeticRequested += app.OnEquipCosmeticRequested;
+        screens.RunEnd.OpenLeaderboardRequested += runId => app.OpenLeaderboard(runId);
         screens.RunEnd.PlayAgainRequested += app.OnPlayAgainRequested;
         screens.RunEnd.ReturnToTitleRequested += app.OnReturnToTitleRequested;
+    }
+
+    private static void WireLeaderboardOverlay(GameAppScreens screens, GameApp app)
+    {
+        screens.Leaderboard.CloseRequested += app.OnCloseLeaderboardRequested;
+        screens.Leaderboard.ReplaySeedRequested += app.OnReplaySeedRequested;
     }
 
     private static void WireDeckOverlay(GameAppScreens screens, GameApp app)
